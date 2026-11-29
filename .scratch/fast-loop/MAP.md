@@ -11,12 +11,12 @@ One spec that makes the Mac do much less work for each test run, and that makes 
 
 - The destination: free runners only, one spec for both clocks, five ceilings plus a stretch goal, a diff run on each PR, a full run on main that gates the deploy, and three new glossary terms. `decisions/01-grill-destination.md`.
 - The baselines: the hook takes 68 s on any site or `.scratch` change, because it runs all 2060 site tests. One evidence run takes under 31 s and grows no swap. `decisions/02-research-local-baselines.md`.
+- The select rule: the member map plus Bun `--changed`, with a list of paths that force the full set. Two rules disagree on `GLOSSARY.md`, and the member graph misses `apps/pipeline/tests/fakes.py`. `decisions/03-research-select-rule.md`.
+- The CI levers: the sparse checkout first, then the skip of a records-only PR, the api shards, and the slow pipeline test. The full run has a floor of about 250 s. The 5 min ceiling from merge to live needs the deploy build beside the full run. `decisions/04-research-ci-levers.md`.
 - The evidence files stay on `main`. Each CI job and each agent worktree uses a sparse checkout that drops the evidence of other features. `decisions/05-grill-evidence-files.md`.
 
 ## NOT YET SPECIFIED
 
-- How does the select rule map paths to tests, and what does it miss? `decisions/03-research-select-rule.md`.
-- Which CI levers save the most, measured on the main of today? `decisions/04-research-ci-levers.md`.
 - What happens when the full run on main is red? `decisions/06-grill-red-full-run.md`.
 - Do the agent evidence runs move to a GitHub job, or stay local and run lighter? `decisions/07-grill-evidence-runs.md`.
 - What limits the idle weight of the Mac? `decisions/08-grill-idle-weight.md`.
