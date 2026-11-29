@@ -40,3 +40,5 @@ The findings:
 9. **Against ticket 03.** Land sees every file read, so it closes the gaps of ticket 03: the `fs` reads, the `fakes.py` edge, the fixtures, and the client TOML files. It cannot see inputs that are not files, such as the clock. The ticket 03 rule can skip whole jobs, and it also runs in the hook.
 
 So Land cannot replace the ticket 03 rule. It can add to that rule, only in the diff run in CI.
+
+**Brian chose on 2026-11-29 not to use Land for now.** The spec builds only the select rule of ticket 03. The Action is a closed binary, 9 days old, with no license, and it runs as root in CI. A later spec can try Land when it is more mature, as a trial in the diff run only, pinned to a full SHA.
