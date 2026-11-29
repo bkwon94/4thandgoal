@@ -4,7 +4,7 @@ Map: `.scratch/fast-loop/MAP.md`.
 
 **Kind:** spec
 
-**Blocked by:** 02, 03, 04, 05, 06, 07, 08
+**Blocked by:** 02, 03, 04, 05, 06, 07, 08, 10
 
 **Status:** open
 

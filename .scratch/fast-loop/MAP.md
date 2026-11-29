@@ -15,11 +15,12 @@ One spec that makes the Mac do much less work for each test run, and that makes 
 - The CI levers: the sparse checkout first, then the skip of a records-only PR, the api shards, and the slow pipeline test. The full run has a floor of about 250 s. The 5 min ceiling from merge to live needs the deploy build beside the full run. `decisions/04-research-ci-levers.md`.
 - A red full run: the next `4ag` skill stops and offers a Bug run, the deploy waits for green, and a PR can still merge. A `publish` push gets a select-rule run, not a full run. `decisions/06-grill-red-full-run.md`.
 - The evidence runs stay on the Mac. Each run is lighter, and a lock with a logged wait caps the runs at the same time. `decisions/07-grill-evidence-runs.md`.
+- One lock with 2 slots caps every heavy run on the Mac, and each run cleans up all that it started. `decisions/08-grill-idle-weight.md`.
 - The evidence files stay on `main`. Each CI job and each agent worktree uses a sparse checkout that drops the evidence of other features. `decisions/05-grill-evidence-files.md`.
 
 ## NOT YET SPECIFIED
 
-- What limits the idle weight of the Mac? `decisions/08-grill-idle-weight.md`.
+- Can the free part of Land be the select rule? `decisions/10-research-land.md`.
 - The hand-off to the spec. `decisions/09-spec-hand-off.md`.
 
 ## OUT OF SCOPE
@@ -28,4 +29,5 @@ One spec that makes the Mac do much less work for each test run, and that makes 
 - A self-hosted runner. The Mac has too few cores, and it would add load to the Mac.
 - A rewrite of the history to remove the old evidence files. It needs a force push to `main`.
 - A move of the evidence runs to a GitHub job. Each round would be slower, and its jobs would slow `Check`.
+- The merge flow and the paid runners of Land. Its merge flow breaks ADR 0019, and Brian chose free only.
 - A move of tests to a nightly run. Brian chose a full run on each push to main instead.
