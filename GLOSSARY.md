@@ -1424,7 +1424,7 @@ The run of the `Check` workflow on a pull request, with only the tests that the 
 _Avoid_: Fast check, PR check, partial run
 
 **Full run**:
-The run of every test, on each push to the record branch. A red full run blocks the deploy.
+The run of every test, on each push to the record branch except a weekly publish. A red full run blocks the deploy.
 _Avoid_: Main check, nightly, full check
 
 **Select rule**:
