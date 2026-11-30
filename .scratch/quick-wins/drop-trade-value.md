@@ -1,7 +1,7 @@
 # Remove Trade Value from the Roster grade
 
 Kind: quick-win
-Status: in-progress
+Status: done
 Branch: `win-drop-trade-value`.
 Source: the session of 2026-11-30.
 Boundary: Brian overrides rule 3. 1 item of one kind; no new term or ADR; the key `trade_value` leaves the parts of `managers.json`; each done condition is one sentence.
@@ -62,3 +62,8 @@ Smoke: flows `Front door`, `Manager page`, `Analyzer`. "Smoke run: 3 flows, 3 pa
 
 One commit attempt of the builder failed in the hook, and its log was not saved, so the cause is not known. The next attempt and each later `make check-fast` pass.
 On the week 11 data, the branch changes two letters: roster 9 of cpc goes from A to B, and roster 2 of norcal goes from D to C. The other three part ranks match the published file.
+
+Closes with the squash merge of the PR of `win-drop-trade-value`. Commits: `80031268`, `1b9c1a97`, `ec9c0056`, `68ce1928`, `a48f5ef0`, `b062fb30`. Date: 2026-11-30.
+The loop went red with 0 pass and 3 fail, then green with 3 pass and 0 fail, and `make check-fast BASE=main` passes.
+The published letters keep the old formula until the next weekly build of each client.
+Read 8 files: packages/managers/python/src/managers/grade.py, packages/managers/python/src/managers/tunables.py, packages/managers/site/schema/managers.ts, packages/managers/site/page/grade-dial.tsx, apps/api/src/cornerstone_api/personal_facts.py, apps/api/src/cornerstone_api/free_tools.py, apps/site/src/grade-three-parts.test.tsx, GLOSSARY.md.
