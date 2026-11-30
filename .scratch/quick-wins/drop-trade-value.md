@@ -52,7 +52,7 @@ Ran 3 tests across 1 file.
 ```
 
 `make check-fast BASE=main` passes at `1b9c1a97`. The loop reads the fixture `managers.json` that still holds the old part, so it proves the site drops the part as it reads the file.
-Test verdict: pending
+Test verdict: PASS
 
 ## Smoke
 
