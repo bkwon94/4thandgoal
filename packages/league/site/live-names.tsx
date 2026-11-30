@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 /* One team as the build published it: its names in the season, newest first, and its newest avatar URL. */
 export type PublishedTeam = { rosterId: number; names: string[]; avatarUrl: string | null };
@@ -110,6 +110,39 @@ function avatarSwaps(
   return swaps;
 }
 
+/* The answer of the mounted part, for useLiveName. Null before Sleeper answers and where the part is off. */
+let shown: { teams: PublishedTeam[]; live: LiveTeams } | null = null;
+const watchers = new Set<() => void>();
+
+function show(next: typeof shown) {
+  shown = next;
+  for (const watcher of watchers) watcher();
+}
+
+function watch(watcher: () => void): () => void {
+  watchers.add(watcher);
+  return () => watchers.delete(watcher);
+}
+
+/* The Live name of a team, or its published name until Sleeper answers. A name whose letters each have their own node
+   needs this hook, because no text node holds the full name, so the swap of the text does not find it. A name that the
+   roster never had in the season stays, because the page is of another season and its roster is another team.
+   The hook reads the roster, not the text, so a Live name that another team once had is safe. */
+export function useLiveName(rosterId: number, published: string): string {
+  const now = useSyncExternalStore(
+    watch,
+    () => liveNameOf(rosterId, published),
+    () => null,
+  );
+  return now ?? published;
+}
+
+function liveNameOf(rosterId: number, published: string): string | null {
+  const team = shown?.teams.find((each) => each.rosterId === rosterId);
+  if (!team?.names.includes(published)) return null;
+  return shown?.live[String(rosterId)]?.name || null;
+}
+
 /* The text that this part wrote in each node. A node that still holds it needs no new swap. */
 const written = new WeakMap<Node, string>();
 
@@ -186,6 +219,12 @@ export function LiveNames({
   const avatars = live
     ? avatarSwaps(teams, live)
     : new Map<number, { from: string | null; to: string }>();
+
+  useEffect(() => {
+    if (!on || !live) return;
+    show({ teams, live });
+    return () => show(null);
+  }, [teams, live, on]);
 
   useEffect(() => {
     if (!on || !live) return;

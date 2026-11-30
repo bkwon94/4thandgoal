@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Hero } from "@cpc/design/parts/hero";
 import { Tile } from "@cpc/design/parts/tile";
+import { useLiveName } from "@cpc/league/live-names";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { GradeDial } from "./grade-dial";
 import type { IndexRow } from "./index-list";
@@ -20,9 +21,11 @@ type Layer = { row: IndexRow; key: number };
 
 /* The hero of one row: the race word, the team name, the facts, the four arcs, the grade letter, and the manager link. */
 function StageHero({ row, teams }: { row: IndexRow; teams: number }) {
+  // The text swap of the Live name changes text only, so the label reads the Live name through the hook.
+  const name = useLiveName(row.id, row.name);
   return (
     <Hero
-      label={`Stage: ${row.name}`}
+      label={`Stage: ${name}`}
       level={2}
       eyebrow={row.group === null ? undefined : RACE_WORDS[row.group]}
       // The stage is narrower than a page hero, and a long one-word name, such as Mitseeker5000, would run under the meta.

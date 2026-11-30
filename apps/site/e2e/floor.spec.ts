@@ -241,8 +241,13 @@ for (const theme of THEMES) {
     await openPage(page, `${server.url}${MANAGERS_ROUTE}`, theme);
     const second = page.locator(`${INDEX_ROW}:nth-child(2)`);
     await second.hover();
-    const name = (await second.locator(".ix-name").textContent())!;
-    await expect(page.getByRole("region", { name: `Stage: ${name}` })).toBeVisible();
+    // The Live name can land between the read of the row and the read of the stage, so each pass reads both again.
+    await expect(async () => {
+      const name = (await second.locator(".ix-name").textContent())!;
+      await expect(page.getByRole("region", { name: `Stage: ${name}` })).toBeVisible({
+        timeout: 500,
+      });
+    }).toPass({ timeout: 5000 });
     const failures = await textFloor(page, label, started);
     failures.push(...(await scanTargets(page)).failures, ...(await scanContrast(page)));
     expect(failures, `${label} breaks the readability floor`).toEqual([]);

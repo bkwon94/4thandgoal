@@ -43,6 +43,22 @@
     "steps": [{ "expect": "[data-hero-slot=eyebrow] >> text=/Week \\d+/" }, { "expect": "#motw" }, { "expect": "#standings" }]
   },
   {
+    "name": "Managers index",
+    "globs": ["apps/site/src/app/_routes/managers/**", "packages/managers/site/**"],
+    "route": "/{season}/managers/",
+    "expected": "The managers index: the title Managers and the Index list with one row per team. The \"index\" shot shows the closed rows. A tap on the first row opens its card, and the \"open\" shot shows it. A renamed team shows its Live name in its row.",
+    "claude": false,
+    "layout": true,
+    "steps": [
+      { "expect": "h1 >> text=Managers" },
+      { "expect": "role=list[name=\"Index List\"] >> .ix-name" },
+      { "shot": "index" },
+      { "click": "role=list[name=\"Index List\"] >> role=button" },
+      { "expect": "role=list[name=\"Index List\"] >> role=link[name=/Manager page of /] >> visible=true" },
+      { "shot": "open" }
+    ]
+  },
+  {
     "name": "Manager page",
     "globs": ["apps/site/src/app/_routes/managers/**", "packages/managers/site/**"],
     "route": "/{season}/managers/",

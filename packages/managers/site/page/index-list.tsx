@@ -7,6 +7,7 @@
 import { Button } from "@cpc/design/ui/button";
 import { type CSSProperties, Fragment, useState } from "react";
 import { Avatar } from "@cpc/league/avatar";
+import { useLiveName } from "@cpc/league/live-names";
 import { OpenCard } from "@cpc/design/parts/open-card";
 import { cn } from "@cpc/design/lib/utils";
 import type { ManagerGrade } from "../schema/manager-types";
@@ -48,8 +49,10 @@ function wordsOf(name: string): string[][] {
 
 /* The letter roll of the item: each letter is a one-line window that holds the muted letter and an ink copy under it.
    An open row slides each letter up one line, a letter later than the one before, so the ink name rolls in from the left.
-   The copy is CSS content with empty alt text, so the name reads once and the text of the row holds the name once. */
-function RollName({ name }: { name: string }) {
+   The copy is CSS content with empty alt text, so the name reads once and the text of the row holds the name once.
+   The letters split the name over nodes, so the roll takes the Live name from the hook and React writes its letters. */
+function RollName({ id, name: published }: { id: number; name: string }) {
+  const name = useLiveName(id, published);
   let index = 0;
   return (
     <span className="ix-name">
@@ -177,7 +180,7 @@ export function IndexList({ rows, teams }: { rows: IndexRow[]; teams: number }) 
                   >
                     <span className="text-meta text-ink-2 font-mono tabular-nums">{row.place}</span>
                     <Avatar src={row.avatar} />
-                    <RollName name={row.name} />
+                    <RollName id={row.id} name={row.name} />
                     <span className="text-body text-ink-2 font-mono tabular-nums">
                       {row.odds === null ? "—" : `${row.odds}%`}
                     </span>
