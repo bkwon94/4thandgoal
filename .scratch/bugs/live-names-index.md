@@ -12,9 +12,44 @@ Boundary: holds. 1 item of one kind; no new term or ADR; no moved seam; each don
 
 Done condition: On the Managers index, each row of a renamed team shows the Live name after the Sleeper calls answer, in the muted letters and in the ink letters of an open row.
 Method: diagnosing-bugs
-Cause: pending
-Red: pending
-Green: pending
+Cause: `RollName` in `packages/managers/site/page/index-list.tsx` writes each letter in its own text node, and `swapText` in `packages/league/site/live-names.tsx` reads one text node at a time, so it finds no full old name in a row.
+Red: at `8a0ef20b` with `packages/managers/site/page/index-list.test.tsx` of `5ee1780f`, `(cd apps/site && bun test --isolate ../../packages/managers/site/page/index-list.test.tsx)`
+
+```text
+error: expect(received).toEqual(expected)
+
+-     "ink": "The Chili's Baby Back Gibbs Appreciation Society",
+-     "muted": "The Chili's Baby Back Gibbs Appreciation Society",
++     "ink": "All You Need Is Love",
++     "muted": "All You Need Is Love",
+
+-     "ink": "Nix",
+-     "muted": "Nix",
++     "ink": "Teehee",
++     "muted": "Teehee",
+
+-     "ink": "👩‍👩‍👧 Bijan 🏳️‍🌈 Mustard",
+-     "muted": "👩‍👩‍👧 Bijan 🏳️‍🌈 Mustard",
++     "ink": "Maye d'force B with U",
++     "muted": "Maye d'force B with U",
+
+(fail) IndexList > shows the Live name of each renamed team in the muted letters and in the ink letters [1087.82ms]
+
+ 4 pass
+ 1 fail
+ 34 expect() calls
+Ran 5 tests across 1 file. [1.75s]
+```
+
+Green: at `5ee1780f`, `(cd apps/site && bun test --isolate ../../packages/managers/site/page/index-list.test.tsx)`
+
+```text
+ 5 pass
+ 0 fail
+ 22 expect() calls
+Ran 5 tests across 1 file. [1325.00ms]
+```
+
 Test verdict: pending
 
 ## Comments
