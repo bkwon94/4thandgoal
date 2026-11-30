@@ -12,8 +12,46 @@ Boundary: Brian overrides rule 3. 1 item of one kind; no new term or ADR; the ke
 
 Done condition: For each client, the Roster grade reads only projection 50, production 33, and depth 17, no page or Answer names Trade Value as a part of the grade, and the site still builds from a published `managers.json` that holds the old part.
 Method: tdd
-Red: pending
-Green: pending
+Red: at `80031268` with `apps/site/src/grade-three-parts.test.tsx` of `1b9c1a97`, `cd apps/site && bun test --isolate src/grade-three-parts.test.tsx`
+
+```text
+src/grade-three-parts.test.tsx:
+error: expect(received).toEqual(expected)
+  {
+-   "depth": 17,
+-   "production": 33,
+-   "projection": 50,
++   "depth": 15,
++   "production": 30,
++   "projection": 45,
++   "trade_value": 10,
+  }
+(fail) The Roster grade has three parts > weighs projection 50, production 33, and depth 17 in the pipeline
+@@ -3,2 +3,3 @@
+    "production",
++   "trade_value",
+    "depth",
+(fail) The Roster grade has three parts > reads an old managers file that holds trade_value, and drops that part
+Expected length: 3
+Received length: 4
+(fail) The Roster grade has three parts > draws three arcs of one row, with no Trade Value and no hole in the grid
+ 0 pass
+ 3 fail
+```
+
+The hook runs the site unit tests, so it rejects a red commit. The loop and the fix share one commit, as "When the hook runs the loop" says.
+
+Green: at `1b9c1a97`, `cd apps/site && bun test --isolate src/grade-three-parts.test.tsx`
+
+```text
+bun test v1.4.5 (a7733435c)
+ 3 pass
+ 0 fail
+ 22 expect() calls
+Ran 3 tests across 1 file.
+```
+
+`make check-fast BASE=main` passes at `1b9c1a97`. The loop reads the fixture `managers.json` that still holds the old part, so it proves the site drops the part as it reads the file.
 Test verdict: pending
 
 ## Comments

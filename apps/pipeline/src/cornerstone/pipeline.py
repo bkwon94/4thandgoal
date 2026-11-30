@@ -606,7 +606,7 @@ def _write_season_files(client: Client, season: int, week: int, raw_path: Path, 
     if "rankings" in client.values.packages:
         _write_rankings_or_warn(season, week, bundle, blurbs.get(RANKINGS_CHAPTER), lambda: history, client)
     # The managers file reads the same saved history, so it comes right after the rankings file.
-    # The snapshot, the projections ahead, and the chart load inside this try, so their failure skips only this file.
+    # The snapshot and the projections ahead load inside this try, so their failure skips only this file.
     # A client that omits the managers package gets no managers file, so the build loads none of its inputs.
     if not _takes_managers(client):
         return
