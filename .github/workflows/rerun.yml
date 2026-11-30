@@ -29,6 +29,11 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
+          # No job reads an evidence file, and the files weigh 158 MB. Non-cone mode lets the exclusion work.
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
 
       # The run always reads its scripts from main. A PR that edits scripts/rerun.py or scripts/scope.py must not judge itself.
       # The folder is untracked in the checkout of the PR, so the checkouts of the script leave it alone.

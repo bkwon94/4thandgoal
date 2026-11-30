@@ -54,6 +54,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ env.DEPLOY_REF }}
+          # No job reads an evidence file, and the files weigh 158 MB. Non-cone mode lets the exclusion work.
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
       - name: List the clients
         id: list
         run: |
@@ -87,6 +92,11 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ env.DEPLOY_REF }}
+          # No job reads an evidence file, and the files weigh 158 MB. Non-cone mode lets the exclusion work.
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
 
       # The pnpm version comes from the packageManager field of the site package.json.
       - name: Set up pnpm

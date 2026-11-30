@@ -43,6 +43,11 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 2
+          # No job reads an evidence file, and the files weigh 158 MB. Non-cone mode lets the exclusion work.
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
       # A squash merge puts one commit on main, so the diff against the parent holds the whole change.
       # The weekly publish pushes two commits, and neither touches a path of this list.
       # The glob magic gives each pattern the meaning of a GitHub path filter: "*" stops at "/", and "**" does not.
@@ -90,6 +95,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          # No job reads an evidence file, and the files weigh 158 MB. Non-cone mode lets the exclusion work.
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
       - uses: superfly/flyctl-actions/setup-flyctl@v1
       # --remote-only builds the image on a Fly builder, so the runner needs no Docker.
       - name: Deploy the API

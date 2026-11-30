@@ -10,8 +10,8 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance test AT-17.
 
 **Status:** ready-for-agent
 
-- [ ] Each job of `Check`, `Deploy sites`, `Deploy API`, and the other PR workflows checks out no file under an evidence folder.
-- [ ] Each test that reads `.scratch` markdown still passes.
+- [x] Each job of `Check`, `Deploy sites`, `Deploy API`, and the other PR workflows checks out no file under an evidence folder.
+- [x] Each test that reads `.scratch` markdown still passes.
 - [ ] A real run shows the checkout step of AT-17.
 
 ## Comments
