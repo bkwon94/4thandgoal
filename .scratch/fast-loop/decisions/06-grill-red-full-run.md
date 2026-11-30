@@ -27,5 +27,5 @@ Brian decided these on 2026-11-29.
 
 The reasons against the other options:
 
-- An automatic revert is unsafe. 10 of the last 40 runs of `Check` on `main` were red, and many were flaky tests.
+- An automatic revert is unsafe. 10 of the last 40 runs of `Check` on `main` were red. Nobody read their logs, so some can be flaky tests, and a revert would then undo good work.
 - A hard block of every PR needs a rule that marks the fix PR. A flaky full run would then block all work.

@@ -166,5 +166,5 @@ Brian checks these seams with the spec.
 - A `.scratch`-only PR may run 0 site tests in CI now, so the tracker rule test may not run. One real CI log must confirm this before a ticket relies on it.
 - The Bun facts of ticket 03 come from a probe, not from the Bun source. A ticket that relies on a detail, such as a `require` or a `.css` import, reads the source first.
 - After the sparse checkout, 158 MB of other `.scratch` PNG files stay in the checkout. A later spec can drop them too.
-- 10 of the last 40 runs of `Check` on `main` were red, many from flaky tests. Each flaky test that this work finds gets a fix of its cause or a delete with the reason.
+- 10 of the last 40 runs of `Check` on `main` were red. Nobody read their logs, so the share of flaky tests is not known. Each flaky test that this work finds gets a fix of its cause or a delete with the reason.
 - Run the CI dispatches of the evidence one at a time, because two runs at the same time pass the limit of 20 jobs.

@@ -152,13 +152,13 @@ When: `Check` runs.
 Then: No job is skipped. The evidence records the wall time.
 Evidence: The run id and the job list with the conclusion and the time of each job.
 
-AT-19: A red full run starts no deploy
+AT-19: A red full run uploads nothing
 App: root
 Stories: 6
-Given: A real red run of `Check` on `main` from the last 40 runs.
-When: The deploy workflows read its `workflow_run` event.
-Then: No deploy job ran for that commit. `Deploy sites` and `Deploy API` show a skipped deploy or no run.
-Evidence: The run id of the red run, and the runs of `Deploy sites` and `Deploy API` for the same commit.
+Given: Two red runs. The first is a real red run of `Check` on `main` from the last 40 runs. The second is a run of the changed deploy on a throwaway branch, where one test fails on purpose and a harmless `echo` replaces each upload command. The throwaway branch reads no deploy secret.
+When: The deploy workflows read the result of each red run.
+Then: No upload ran for either red run. On the throwaway branch, the deploy build ran beside the full run and the `echo` step did not run.
+Evidence: The run id of the red run on `main`, and the runs of `Deploy sites` and `Deploy API` for the same commit. The run id of the throwaway run, its job and step list, the diff of the throwaway branch, and a second throwaway run with a passing test where the `echo` step ran.
 
 AT-20: A merge goes live in 5 min or less
 App: root
@@ -445,4 +445,4 @@ Out of scope "An automatic revert and a hard block": AT-46
 
 ## Revisions
 
-None yet.
+- 2026-11-30: AT-19 also asks for a red run on the changed deploy. The first text proved only the rule of today. Brian agreed to the change.
