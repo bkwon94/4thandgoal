@@ -1,5 +1,5 @@
 """
-The roster grade and the slot ranks of the managers file, from the rosters, the projections, the points, and the chart.
+The roster grade and the slot ranks of the managers file, from the rosters, the projections, and the points.
 The score stays in the pipeline. The entry carries the letter, one rank and one depth word per position, and one
 rank per part of the score.
 """
@@ -55,16 +55,13 @@ class Starter(BaseModel):
 
 
 class GradeParts(NamedTuple):
-    """The four parts of the score, each from 0 to 1. GRADE_WEIGHTS weighs each one."""
+    """The three parts of the score, each from 0 to 1. GRADE_WEIGHTS weighs each one."""
     # The mean of two reads by the projections ahead, each against the league from 0 at the lowest roster to 1 at
     # the highest: the mean of each ranked starter's place above the line, and the best lineup's total.
     projection: float
     # The best lineup's total by the season points per game against the league, from 0 at the lowest roster to 1
     # at the highest.
     production: float
-    # The sum of the chart values of the roster against the league, from 0 at the lowest roster to 1 at the
-    # highest. It is 0 for every roster when the week has no chart.
-    trade_value: float
     # The mean of two reads against the league, from 0 at the lowest roster to 1 at the highest. One is one less
     # GRADE_HOLE_COST per hole, never under 0. The other is the mean over the positions of the depth against the
     # starters plus the spares.
@@ -155,7 +152,7 @@ def position_ranks(values: dict[str, float], positions: dict[str, str]) -> dict[
 
 
 def roster_parts(inputs: SeasonInputs) -> dict[int, GradeParts]:
-    """The four parts of the score of each roster of the snapshot, by roster id. GLOSSARY.md, "Roster grade"."""
+    """The three parts of the score of each roster of the snapshot, by roster id. GLOSSARY.md, "Roster grade"."""
     return {rid: read.parts(league) for rid, read, league in _league_reads(inputs)}
 
 
@@ -169,7 +166,6 @@ def roster_grades(inputs: SeasonInputs) -> dict[int, ManagerGrade]:
     ranks = {position: _ranks({rid: read.position_total(position) for rid, read, _ in reads})
              for position in SLOT_POSITIONS}
     parts = {rid: read.parts(league) for rid, read, league in reads}
-    # With no chart every roster has trade value 0, so the roster id alone breaks that tie and sets the rank.
     part_ranks = {key: _ranks({rid: getattr(parts[rid], key) for rid in parts}) for key in GRADE_WEIGHTS}
     grades = {}
     for rid, read, _ in reads:
@@ -199,17 +195,16 @@ def roster_starters(inputs: SeasonInputs) -> dict[int, list[Starter]]:
 
 
 class _League(NamedTuple):
-    """The five reads of one roster against the league, each from 0 at the lowest roster to 1 at the highest."""
+    """The four reads of one roster against the league, each from 0 at the lowest roster to 1 at the highest."""
     places: float
     lineup: float
     production: float
-    trade_value: float
     depth: float
 
 
 def _league_reads(inputs: SeasonInputs) -> list[tuple[int, "_RosterRead", _League]]:
     """The read of each roster and its parts against the league, in roster id order."""
-    snapshot, projections_ahead, chart = inputs.snapshot, inputs.projections_ahead, inputs.chart
+    snapshot, projections_ahead = inputs.snapshot, inputs.projections_ahead
     # The grade has no meaning without the rosters and the projections, so the caller checks for both first.
     if snapshot is None or projections_ahead is None:
         raise ValueError("the roster grade needs a snapshot and the projections ahead")
@@ -220,12 +215,8 @@ def _league_reads(inputs: SeasonInputs) -> list[tuple[int, "_RosterRead", _Leagu
     places = _against_league({rid: read.places_total() for rid, read in reads.items()})
     lineup = _against_league({rid: read.lineup_total for rid, read in reads.items()})
     production = _against_league({rid: read.best_lineup_total(per_game) for rid, read in reads.items()})
-    # A player the chart does not list counts 0. With no chart, no roster has a trade value.
-    trade_value = (_against_league({rid: sum(chart.values.get(pid, 0.0) for pid in snapshot.rosters[rid])
-                                    for rid in reads})
-                   if chart is not None else dict.fromkeys(reads, 0.0))
     depth = _against_league({rid: read.depth_total() for rid, read in reads.items()})
-    return [(rid, reads[rid], _League(places[rid], lineup[rid], production[rid], trade_value[rid], depth[rid]))
+    return [(rid, reads[rid], _League(places[rid], lineup[rid], production[rid], depth[rid]))
             for rid in sorted(reads)]
 
 
@@ -327,11 +318,10 @@ class _RosterRead:
         return (max(0.0, 1 - GRADE_HOLE_COST * holes) + sum(depth) / len(depth)) / 2
 
     def parts(self, league: "_League") -> GradeParts:
-        """The four parts of the score from the league read alone, so each part runs 0 to 1 across the league."""
+        """The three parts of the score from the league read alone, so each part runs 0 to 1 across the league."""
         return GradeParts(
             projection=(league.places + league.lineup) / 2,
             production=league.production,
-            trade_value=league.trade_value,
             depth=league.depth,
         )
 

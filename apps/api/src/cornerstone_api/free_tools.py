@@ -41,10 +41,9 @@ GRADE_MEANINGS = {
              "C, and D. More than one team can hold the same letter.",
     "grade_rank": "The place of the roster in the league by the score behind its letter: 1 is the best roster of the "
                   "league and 12 is the weakest. No two teams share a place.",
-    "parts": "The four parts of the roster grade, each with the rank of the team on that part, from 1, the best of "
+    "parts": "The three parts of the roster grade, each with the rank of the team on that part, from 1, the best of "
              "the league, to 12. Projection Ahead reads the starters by the projections to the end of the regular "
-             "season. Season Production reads the best lineup by the points per game so far. Trade Value reads the "
-             "market value of the whole roster. Depth And Holes reads the spare starters and the empty starter slots.",
+             "season. Season Production reads the best lineup by the points per game so far. Depth And Holes reads the spare starters and the empty starter slots.",
     "as_of": "`as_of` says every grade here is from the live league today, so say \"as of today\". The grade of the "
              "managers page is from the last week of the weekly build, so it can differ.",
 }

@@ -77,7 +77,7 @@ function RollName({ id, name: published }: { id: number; name: string }) {
   );
 }
 
-/* The grade of the open row: the letter and the grade read, then the four arcs of the Grade dial in one row. */
+/* The grade of the open row: the letter and the grade read, then the three arcs of the Grade dial in one row. */
 function RowGrade({ grade, teams }: { grade: ManagerGrade; teams: number }) {
   return (
     <div className="gap-sp-3 flex flex-col">

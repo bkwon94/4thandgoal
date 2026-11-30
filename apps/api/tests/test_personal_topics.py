@@ -366,7 +366,7 @@ def test_how_you_stack_up_shows_the_four_parts_of_the_roster_grade_with_their_ra
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     block = _block(_chunks(_ask(api, "stack_up")))
-    assert [row["label"] for row in block["rows"]] == ["Projection Ahead", "Season Production", "Trade Value",
+    assert [row["label"] for row in block["rows"]] == ["Projection Ahead", "Season Production",
                                                        "Depth And Holes"]
     assert all(row["value"].endswith(" of 12") for row in block["rows"])
     facts = _facts(writer.requests[0])

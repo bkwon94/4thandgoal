@@ -641,12 +641,12 @@ describe("Reduced motion on the manager page", () => {
     const arcs = within(dial).getAllByRole("img");
     const lit = () =>
       arcs.map((arc) => arc.querySelectorAll('[data-blade][data-on="true"]').length);
-    // The fixture entry ranks 1st, 4th, 7th, and 10th on the four parts.
-    expect(lit()).toEqual([12, 9, 6, 3]);
+    // The fixture entry ranks 1st, 4th, and 10th on the three parts.
+    expect(lit()).toEqual([12, 9, 3]);
     // The dial never darkens the lit blades to wait for the view, and no blade carries a stagger delay.
     await new Promise((done) => setTimeout(done, 50));
     expect(dial.hasAttribute("data-wait")).toBe(false);
-    expect(lit()).toEqual([12, 9, 6, 3]);
+    expect(lit()).toEqual([12, 9, 3]);
     dial
       .querySelectorAll<HTMLElement>("[data-blade]")
       .forEach((blade) => expect(blade.style.transitionDelay).toBe(""));

@@ -39,7 +39,7 @@ describe("Grade popover", () => {
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
   });
 
-  it("lists the four parts in order, each with its rank of the league, after a click", async () => {
+  it("lists the three parts in order, each with its rank of the league, after a click", async () => {
     const popover = await openPopover();
     expect(
       within(popover)
@@ -48,7 +48,6 @@ describe("Grade popover", () => {
     ).toEqual([
       "Projection Ahead · 9th of 12",
       "Season Production · 12th of 12",
-      "Trade Value · 3rd of 12",
       "Depth And Holes · 6th of 12",
     ]);
   });
