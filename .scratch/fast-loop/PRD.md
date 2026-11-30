@@ -5,7 +5,7 @@ Date: 2026-11-29
 Apps: both. The site gets a select rule for its unit tests and browser tests, a lighter evidence run, and a lighter smoke run. The pipeline and the api get a select rule for their pytest members and the api tests in 2 shards. The root gets the select rule, the lock, the sparse checkout, and the changes to the `Check` and deploy workflows and to the `4ag` skills.
 Spec branch: `fast-loop`.
 Source: the map `.scratch/fast-loop/MAP.md` and decision tickets 01 to 10. The sessions of 2026-11-28 and 2026-11-29. ADRs 0019, 0026, 0033, 0037 (each PR of code carries a smoke run, a rerun, and a rebuild), and 0038 (the site checks run on Bun).
-Tickets: none yet. `4ag:to-tickets` writes them.
+Tickets: 01 to 15, in `issues/`.
 
 ## Problem Statement
 

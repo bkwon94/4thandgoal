@@ -1,0 +1,17 @@
+# 04: Each CI job checks out no evidence file
+
+Spec: `.scratch/fast-loop/PRD.md`. Acceptance test AT-17.
+
+**App:** both
+
+**What to build:** Each job of `Check` and of the deploys uses a sparse checkout that drops the evidence folders.
+
+**Blocked by:** none
+
+**Status:** ready-for-agent
+
+- [ ] Each job of `Check`, `Deploy sites`, `Deploy API`, and the other PR workflows checks out no file under an evidence folder.
+- [ ] Each test that reads `.scratch` markdown still passes.
+- [ ] A real run shows the checkout step of AT-17.
+
+## Comments
