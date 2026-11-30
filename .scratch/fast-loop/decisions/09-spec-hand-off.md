@@ -6,7 +6,7 @@ Map: `.scratch/fast-loop/MAP.md`.
 
 **Blocked by:** 02, 03, 04, 05, 06, 07, 08, 10
 
-**Status:** open
+**Status:** done
 
 ## Question
 
@@ -16,4 +16,4 @@ The spec also records one small choice. Ticket 04 found that the 5 min ceiling f
 
 ## Decision
 
-None yet.
+Brian approved `.scratch/fast-loop/PRD.md` on 2026-11-29. The spec records the small choice of this ticket under Implementation Decisions: the deploy build runs beside the full run, and only the upload waits for green.

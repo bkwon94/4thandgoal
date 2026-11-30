@@ -17,11 +17,11 @@ One spec that makes the Mac do much less work for each test run, and that makes 
 - The evidence runs stay on the Mac. Each run is lighter, and a lock with a logged wait caps the runs at the same time. `decisions/07-grill-evidence-runs.md`.
 - One lock with 2 slots caps every heavy run on the Mac, and each run cleans up all that it started. `decisions/08-grill-idle-weight.md`.
 - Land is not used for now. Its free Action works only in CI, and it is a closed binary, 9 days old. The spec builds only the select rule of ticket 03. `decisions/10-research-land.md`.
+- The spec is `PRD.md`, approved 2026-11-29. The deploy build runs beside the full run. `decisions/09-spec-hand-off.md`.
 - The evidence files stay on `main`. Each CI job and each agent worktree uses a sparse checkout that drops the evidence of other features. `decisions/05-grill-evidence-files.md`.
 
 ## NOT YET SPECIFIED
 
-- The hand-off to the spec. `decisions/09-spec-hand-off.md`.
 
 ## OUT OF SCOPE
 
