@@ -52,4 +52,10 @@ Ran 5 tests across 1 file. [1325.00ms]
 
 Test verdict: pending
 
+## Smoke
+
+Smoke: flows `Front door`, `Passphrase`, `Week report`, `Manager page`, `Analyzer`, `Power rankings`, `Midseason report`. "Smoke run: 7 flows, 7 passed, 0 failed". Shots in `.scratch/bugs/live-names-index/smoke/`.
+
 ## Comments
+
+The builder ran the smoke flows once before this run. That run had 7 flows, 6 passed, and 1 failed: `Manager page` at 390x660 WebKit, step 4 `{"wait":"url"}`. A probe of that step failed 4 of 120 times on the base build and 6 of 120 times on the fix build, so the flake is on `main` too. This run does not fix it.
