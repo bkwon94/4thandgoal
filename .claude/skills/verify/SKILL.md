@@ -10,7 +10,7 @@ A smoke run drives the flows of the site through the evidence runner, in WebKit 
 
 The flow list is `flows.json` beside this file. Each flow has a name, the globs of the code it covers, a route, its steps in the step-list shape of the evidence runner, its expected results, the flag `claude` for a flow that calls Claude, and the flag `layout` for a flow whose layout changes with the width. The route `{latest-week}` opens the latest published week of the client. In a route, `{season}` gives the season of that week.
 
-The flow list holds seven flows: Front door, Passphrase, Week report, Manager page, Analyzer, Power rankings, and Midseason report. It holds no flow of the egg board, because the board writes to a live store.
+The flow list holds eight flows: Front door, Passphrase, Week report, Managers index, Manager page, Analyzer, Power rankings, and Midseason report. It holds no flow of the egg board, because the board writes to a live store.
 
 ## Pick the flows
 
