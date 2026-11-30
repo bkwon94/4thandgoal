@@ -54,4 +54,11 @@ Ran 3 tests across 1 file.
 `make check-fast BASE=main` passes at `1b9c1a97`. The loop reads the fixture `managers.json` that still holds the old part, so it proves the site drops the part as it reads the file.
 Test verdict: pending
 
+## Smoke
+
+Smoke: flows `Front door`, `Manager page`, `Analyzer`. "Smoke run: 3 flows, 3 passed, 0 failed". Shots in `.scratch/quick-wins/drop-trade-value/smoke/`.
+
 ## Comments
+
+One commit attempt of the builder failed in the hook, and its log was not saved, so the cause is not known. The next attempt and each later `make check-fast` pass.
+On the week 11 data, the branch changes two letters: roster 9 of cpc goes from A to B, and roster 2 of norcal goes from D to C. The other three part ranks match the published file.
