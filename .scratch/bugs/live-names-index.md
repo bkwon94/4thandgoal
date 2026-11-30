@@ -64,3 +64,5 @@ Closes with the squash merge of the PR of `bug-live-names-index`. Commits: `8a0e
 The loop went red with 4 pass and 1 fail, then green with 5 pass and 0 fail, and the site suite has 2062 pass and 0 fail.
 The first Judge gave FAIL on the smoke evidence, and a fresh Judge gave PASS after the one fix round, with no change to the fix.
 Read 6 files: packages/league/site/live-names.tsx, packages/managers/site/page/index-list.tsx, packages/managers/site/page/index-list.test.tsx, .claude/skills/verify/flows.json, .claude/skills/verify/SKILL.md, apps/site/scripts/flow-pick.test.mjs.
+
+After the close, CI found that the floor test `stage floor: cpc /2026/managers/ hover on row 2` failed, because the `aria-label` of the stage kept the published name, and commit `7fe328ec` gives the label the Live name.
