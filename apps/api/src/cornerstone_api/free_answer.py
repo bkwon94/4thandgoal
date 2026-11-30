@@ -165,7 +165,7 @@ def team_roster(ctx: RunContext[FreeDeps], team: str) -> dict:
 @AGENT.tool
 def roster_grades(ctx: RunContext[FreeDeps]) -> dict:
     """The roster grade of every team of the league now, best first: the letter, the place of the roster in the
-    league, and the rank of each of the four parts of the grade."""
+    league, and the rank of each of the three parts of the grade."""
     return _call(ctx, "roster_grades", "roster_grades")
 
 
@@ -340,8 +340,7 @@ def season_data(served: Any, season: int, week: int, teams: dict[int, str],
         # loader and the projections ahead come from the personal Topics as they are, so no second loader exists.
         loaded = league()
         snapshot = loaded.snapshot
-        inputs = SeasonInputs(history=snapshot.stats, snapshot=snapshot, projections_ahead=_ahead(snapshot),
-                              chart=snapshot.chart)
+        inputs = SeasonInputs(history=snapshot.stats, snapshot=snapshot, projections_ahead=_ahead(snapshot))
         return free_tools.LeagueGrades(grades=loaded.grades, places=roster_places(inputs))
 
     return free_tools.SeasonData(season=season, week=week, teams=teams,

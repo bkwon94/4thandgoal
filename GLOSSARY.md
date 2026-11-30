@@ -141,7 +141,7 @@ The one part that opens and closes a card with more detail: a head, then a panel
 _Avoid_: Accordion, expander, collapsible, drawer
 
 **Grade dial**:
-Four arcs, one for each part of the Roster grade, each lit by the rank of the team on that part. Each arc has one blade per team, and rank 1 lights every blade. Season So Far shows it large, and an open row of the Index list shows it small.
+Three arcs, one for each part of the Roster grade, each lit by the rank of the team on that part. Each arc has one blade per team, and rank 1 lights every blade. Season So Far shows it large, and an open row of the Index list shows it small.
 _Avoid_: Gauge, meter, health ring, radar
 
 **Trend tile**:
@@ -1037,8 +1037,8 @@ A player taken off a roster and put in the waiver pool, in a week.
 _Avoid_: Cut, release, waive
 
 **Roster grade**:
-The letter, A to D, that says how good a roster is now, from a 0 to 100 score of four parts.
-The parts are the projection ahead, the season production, the trade value, and the depth and holes.
+The letter, A to D, that says how good a roster is now, from a 0 to 100 score of three parts.
+The parts are the projection ahead, the season production, and the depth and holes.
 The slot ranks read the current roster by the projections ahead, never by recent points or injury status.
 The file carries the rank of the roster on each part, from 1 to 12, and never the score.
 The read is the grade in words from the slot ranks: strong in the top quarter, soft in the bottom quarter, deep with a spare, thin at a hole.

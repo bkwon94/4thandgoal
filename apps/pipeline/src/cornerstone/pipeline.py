@@ -30,7 +30,6 @@ from cornerstone.topics import write_topics_or_warn
 from facts.chapters import RANKINGS_CHAPTER
 from facts.verifier import page_words, reserved_words, write_and_verify
 from facts.writer import ClaudeCall
-from league.chart import match_chart, saved_chart_read
 from league.claude_port import Writer
 from league.client import Client
 from league.history import (
@@ -47,7 +46,6 @@ from league.models import (
     Blurb,
     BuildRecord,
     Bundle,
-    ChartValues,
     History,
     NflverseWeek,
     OddsResult,
@@ -57,7 +55,6 @@ from league.models import (
     VerifyFile,
     VerifyResult,
     Week,
-    week_lines,
 )
 from league.nflverse import nflverse_week
 from league.parse import parse_trades, parse_week
@@ -700,7 +697,7 @@ def _season_inputs(
     raw_path = raw_dir(client.folder, season, week)
     return SeasonInputs(
         history=history, snapshot=_managers_snapshot(season, week, raw, client),
-        projections_ahead=_projections_ahead(raw_path), chart=_managers_chart(client, week, raw),
+        projections_ahead=_projections_ahead(raw_path),
     )
 
 
@@ -760,18 +757,6 @@ def _write_managers(
         inputs, season, teams, build_dir(client.folder), players=players, roster_slots=slots, week_awards=week_awards,
         median_game=client.settings.median_game,
     )
-
-
-def _managers_chart(client: Client, week: int, raw: dict | None) -> ChartValues | None:
-    """The trade values of the saved chart read of the week for the roster grade. None, with one log line, when no
-    read is saved or the week has no raw data. It never fetches or reads an image."""
-    # A client with no chart reads no saved chart read either: each of its chart values is 0.
-    chart = saved_chart_read(client.nfl_dir, week, chart=client.chart) if raw is not None and client.chart is not None else None
-    if chart is None:
-        # The grade still goes out. Its trade value part is 0 for every roster.
-        log.info("Week %d has no chart, so the roster grade has no trade value.", week)
-        return None
-    return match_chart(chart, week_lines(parse_week(raw)))
 
 
 def _projections_ahead(raw_path: Path) -> ProjectionsAhead | None:

@@ -27,7 +27,7 @@ FACT_GROUPS: dict[str, tuple[str, ...]] = {
 }
 
 # The name of each part of the roster grade, as the managers page names it (packages/managers/site/page/part-names.ts).
-PART_NAMES = {"projection": "Projection Ahead", "production": "Season Production", "trade_value": "Trade Value",
+PART_NAMES = {"projection": "Projection Ahead", "production": "Season Production",
               "depth": "Depth And Holes"}
 
 # What each depth word of the slot ranks means (GLOSSARY.md, "Depth"). The slice carries the meaning with the word, so
@@ -64,8 +64,7 @@ def _ahead(snapshot: Snapshot) -> dict[int, dict[str, float]]:
 
 def live_grades(snapshot: Snapshot) -> tuple[dict[int, ManagerGrade], dict[int, list[Starter]]]:
     """The roster grade and the starters of each roster now, with the formula of the managers page."""
-    inputs = SeasonInputs(history=snapshot.stats, snapshot=snapshot, projections_ahead=_ahead(snapshot),
-                          chart=snapshot.chart)
+    inputs = SeasonInputs(history=snapshot.stats, snapshot=snapshot, projections_ahead=_ahead(snapshot))
     return roster_grades(inputs), roster_starters(inputs)
 
 

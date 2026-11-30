@@ -100,16 +100,22 @@ export const slotRankSchema = z.object({
 
 /* One part of the grade: the roster's rank on the part, 1 to 12. */
 export const gradePartSchema = z.object({
-  key: z.enum(["projection", "production", "trade_value", "depth"]),
+  key: z.enum(["projection", "production", "depth"]),
   rank: z.number(),
 });
 
-/* The roster grade: the letter, the slot ranks in the order QB, RB, WR, TE, and the four parts in the order projection,
-   production, trade value, depth. The file never carries the score. */
+/* A published file from before the grade dropped Trade Value still holds that part until the next weekly build.
+   The schema drops it as it reads, so no reader sees it. */
+const OLD_PART_KEY = "trade_value";
+const dropOldParts = (parts: unknown) =>
+  Array.isArray(parts) ? parts.filter((part) => part?.key !== OLD_PART_KEY) : parts;
+
+/* The roster grade: the letter, the slot ranks in the order QB, RB, WR, TE, and the three parts in the order projection,
+   production, depth. The file never carries the score. */
 export const managerGradeSchema = z.object({
   letter: z.string(),
   slots: z.array(slotRankSchema),
-  parts: z.array(gradePartSchema),
+  parts: z.preprocess(dropOldParts, z.array(gradePartSchema)),
   read: z.string(),
 });
 

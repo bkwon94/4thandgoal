@@ -18,7 +18,7 @@ const SWAP_MS = 1000;
 /* One layer of the stage. The key grows with each swap, so React mounts a new layer and its wipe plays once. */
 type Layer = { row: IndexRow; key: number };
 
-/* The hero of one row: the race word, the team name, the facts, the four arcs, the grade letter, and the manager link. */
+/* The hero of one row: the race word, the team name, the facts, the three arcs, the grade letter, and the manager link. */
 function StageHero({ row, teams }: { row: IndexRow; teams: number }) {
   return (
     <Hero

@@ -245,7 +245,8 @@ describe("the targets of a manager page", () => {
     expect(idsOf("result")).toHaveLength(manager.weeks.length);
     expect(idsOf("odds")).toEqual(["odds-playoff", "odds-bye", "odds-seed"]);
     expect(idsOf("roster-slot")).toHaveLength(manager.grade.slots.length);
-    expect(idsOf("roster-part")).toHaveLength(manager.grade.parts.length);
+    // The saved file still holds the old trade_value part, and the schema drops it, so the page has three parts.
+    expect(idsOf("roster-part")).toHaveLength(3);
     expect(idsOf("best-adds")).toHaveLength(manager.best_adds.length);
     expect(idsOf("move").length).toBeGreaterThan(0);
     expectUnique(ids());

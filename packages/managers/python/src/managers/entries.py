@@ -40,7 +40,7 @@ class ManagerEntry(BaseModel):
     weeks: list[SeasonWeek]
     bench: Bench | None
     awards: AwardCounts
-    # The roster grade from the current rosters, the projections ahead, the season points, and the chart. None when
+    # The roster grade from the current rosters, the projections ahead, the season points. None when
     # the build has no snapshot or no projections ahead.
     grade: ManagerGrade | None = None
 

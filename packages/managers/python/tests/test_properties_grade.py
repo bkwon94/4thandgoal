@@ -30,9 +30,9 @@ def test_the_weights_sum_to_100():
     assert sum(GRADE_WEIGHTS.values()) == 100
 
 
-@given(unit, unit, unit, unit)
-def test_the_score_stays_in_0_to_100_when_each_part_is_in_0_to_1(projection, production, trade_value, depth):
-    score = grade_score(GradeParts(projection, production, trade_value, depth))
+@given(unit, unit, unit)
+def test_the_score_stays_in_0_to_100_when_each_part_is_in_0_to_1(projection, production, depth):
+    score = grade_score(GradeParts(projection, production, depth))
     assert 0 <= score <= 100
 
 
