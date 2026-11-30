@@ -127,6 +127,8 @@ describe("IndexList", () => {
     expect(rowNames()).toEqual(rows.map((row) => both(row.name)));
     const stage = document.querySelector<HTMLElement>("[data-ix-stage]")!;
     await waitFor(() => expect(stage.querySelector("h2")?.textContent).toBe(live[0]));
+    // The label of the stage region has the Live name too, so a reader and the floor find the region by it.
+    expect(within(stage).getByRole("region", { name: `Stage: ${live[0]}` })).toBeTruthy();
     await waitFor(() => expect(rowNames()).toEqual(live.map(both)));
 
     // An open row keeps both copies, and its hidden label has the Live name too.
@@ -142,6 +144,9 @@ describe("IndexList", () => {
     await waitFor(() =>
       expect(stage.querySelector(".ix-layer:not([data-under]) h2")?.textContent).toBe(live[2]),
     );
+    expect(
+      stage.querySelector(".ix-layer:not([data-under]) [aria-label]")?.getAttribute("aria-label"),
+    ).toBe(`Stage: ${live[2]}`);
 
     // A filter remounts the list with the Live names, and the way back does too.
     const chips = within(screen.getByRole("group", { name: "Playoff Race" }));
