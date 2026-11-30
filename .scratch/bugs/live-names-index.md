@@ -50,7 +50,7 @@ Green: at `5ee1780f`, `(cd apps/site && bun test --isolate ../../packages/manage
 Ran 5 tests across 1 file. [1325.00ms]
 ```
 
-Test verdict: pending
+Test verdict: FAIL Question 3: no named flow is the Managers index, and the opened `Manager page` shots show only one manager's own page, so the smoke run does not show the changed index rows with a Live name.
 
 ## Smoke
 
