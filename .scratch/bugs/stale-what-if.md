@@ -77,4 +77,8 @@ OK
 ```
 Test verdict: pending
 
+## Smoke
+
+Smoke: flow `The Race`, a temporary flow of this run, because the flow list has no flow of the sim page and the pick gave none. It opens `/sim/2026/`, taps "Win and beat the median", and expects the Week 13 heading after the answer of the local API. "Smoke run: 1 flow, 1 passed, 0 failed". The first run was red on one overlap: the flow ended mid-page, under the sticky header. The flow now scrolls to the top at its end. Shots in `.scratch/bugs/stale-what-if/smoke/`.
+
 ## Comments
