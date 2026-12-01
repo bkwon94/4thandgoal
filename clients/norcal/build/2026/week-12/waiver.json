@@ -1,0 +1,2702 @@
+{
+  "schema_version": 1,
+  "week": 12,
+  "built": "2026-12-01T12:16:40.480699-05:00",
+  "buckets": {
+    "best_adds": [
+      {
+        "player_id": "13322",
+        "name": "Sam Roush",
+        "position": "TE",
+        "team": "CHI",
+        "week_projection": 7.85,
+        "ros_projection": 28.77,
+        "scores": {
+          "usage": 1.0,
+          "environment": 0.7903,
+          "projection": 0.9766
+        },
+        "board_score": 0.9324,
+        "trending_count": 1177603,
+        "facts": [
+          {
+            "id": "W.usage.13322",
+            "text": "Sam Roush played 91% of snaps and took 5 targets last week, up from 46% and 1.",
+            "numbers": [
+              "91",
+              "5",
+              "46",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          {
+            "id": "W.env.13322",
+            "text": "CHI runs the 1st fastest offense and passes on 51% of neutral downs.",
+            "numbers": [
+              "51",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          {
+            "id": "WV.trending.13322",
+            "text": "Sam Roush was added in 1177603 Sleeper leagues in the last day.",
+            "numbers": [
+              "1177603"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          {
+            "id": "WV.research.13322.1",
+            "text": "A ClutchPoints Week 13 waiver column, published on Yahoo Sports, lists Sam Roush as a deep sleeper who is now the Bears' starting tight end because Cole Kmet is out for the year and Colston Loveland is out for at least the next few weeks. Source: Yahoo Sports (ClutchPoints), https://sports.yahoo.com/fantasy/articles/fantasy-football-top-10-waiver-153233069.html",
+            "numbers": [
+              "13"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          {
+            "id": "WV.research.13322.2",
+            "text": "The same column says Roush is 0.1% rostered in ESPN leagues and should be Caleb Williams' TE1, which gives him a TE2 floor. Source: Yahoo Sports (ClutchPoints), https://sports.yahoo.com/fantasy/articles/fantasy-football-top-10-waiver-153233069.html",
+            "numbers": [
+              "0.1",
+              "1",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 12,
+          "fact": {
+            "id": "waiver_price_13322",
+            "text": "Bid $12 to win Sam Roush. The top bid of another manager is about $11.19, from puurdygood with $100 left. The last winning TE claim in the last 3 weeks is $2.",
+            "numbers": [
+              "12",
+              "11.19",
+              "100",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          "last_like": {
+            "player_id": "8111",
+            "name": "Cade Otton",
+            "roster_id": 12,
+            "team": "The Dart Side",
+            "week": 10,
+            "bid": 2
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "A ClutchPoints Week 13 waiver column, published on Yahoo Sports, lists Sam Roush as a deep sleeper who is now the Bears' starting tight end because Cole Kmet is out for the year and Colston Loveland is out for at least the next few weeks.",
+            "url": "https://sports.yahoo.com/fantasy/articles/fantasy-football-top-10-waiver-153233069.html",
+            "source": "Yahoo Sports (ClutchPoints)",
+            "date": "2026-12-01",
+            "stance": "backs"
+          },
+          {
+            "text": "The same column says Roush is 0.1% rostered in ESPN leagues and should be Caleb Williams' TE1, which gives him a TE2 floor.",
+            "url": "https://sports.yahoo.com/fantasy/articles/fantasy-football-top-10-waiver-153233069.html",
+            "source": "Yahoo Sports (ClutchPoints)",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11729",
+        "name": "Sione Vaki",
+        "position": "RB",
+        "team": "DET",
+        "week_projection": 4.41,
+        "ros_projection": 22.01,
+        "scores": {
+          "usage": 0.8182,
+          "environment": 0.9032,
+          "projection": 0.9667
+        },
+        "board_score": 0.8734,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.11729",
+            "text": "Sione Vaki played 25% of snaps and took 6 carries last week, up from 22% and 1.",
+            "numbers": [
+              "25",
+              "6",
+              "22",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Sione Vaki"
+            ]
+          },
+          {
+            "id": "W.env.11729",
+            "text": "DET runs the 6th fastest offense and succeeds on 50% of runs.",
+            "numbers": [
+              "50",
+              "6"
+            ],
+            "teams": [],
+            "players": [
+              "Sione Vaki"
+            ]
+          },
+          {
+            "id": "WV.research.11729.1",
+            "text": "RotoBaller lists Sione Vaki, 2% rostered, as a high-upside handcuff behind Jahmyr Gibbs and says he has a 26.6% snap share and a 16.8% rush share since Week 8. Source: RotoBaller, https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-13-2026/2002173",
+            "numbers": [
+              "2",
+              "26.6",
+              "16.8",
+              "8"
+            ],
+            "teams": [],
+            "players": [
+              "Sione Vaki"
+            ]
+          },
+          {
+            "id": "WV.research.11729.2",
+            "text": "RotoBaller says no one on Detroit's depth chart is a real threat to Vaki's backup role, which makes him useful insurance ahead of the fantasy playoffs. Source: RotoBaller, https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-13-2026/2002173",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Sione Vaki"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 12,
+          "fact": {
+            "id": "waiver_price_11729",
+            "text": "Bid $12 to win Sione Vaki. The top bid of another manager is about $10.48, from puurdygood with $100 left. The last winning RB claim in the last 3 weeks is $11.",
+            "numbers": [
+              "12",
+              "10.48",
+              "100",
+              "3",
+              "11"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Sione Vaki"
+            ]
+          },
+          "last_like": {
+            "player_id": "8408",
+            "name": "Jordan Mason",
+            "roster_id": 2,
+            "team": "VarsityBlue2",
+            "week": 11,
+            "bid": 11
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 6,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "RotoBaller lists Sione Vaki, 2% rostered, as a high-upside handcuff behind Jahmyr Gibbs and says he has a 26.6% snap share and a 16.8% rush share since Week 8.",
+            "url": "https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-13-2026/2002173",
+            "source": "RotoBaller",
+            "date": "2026-12-01",
+            "stance": "backs"
+          },
+          {
+            "text": "RotoBaller says no one on Detroit's depth chart is a real threat to Vaki's backup role, which makes him useful insurance ahead of the fantasy playoffs.",
+            "url": "https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-13-2026/2002173",
+            "source": "RotoBaller",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "6451",
+        "name": "Stephen Carlson",
+        "position": "TE",
+        "team": "CHI",
+        "week_projection": 2.1,
+        "ros_projection": 4.98,
+        "scores": {
+          "usage": 0.9722,
+          "environment": 0.7903,
+          "projection": 0.7368
+        },
+        "board_score": 0.8706,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.6451",
+            "text": "Stephen Carlson played 47% of snaps and took 4 targets last week, up from 7% and 0.",
+            "numbers": [
+              "47",
+              "4",
+              "7",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Stephen Carlson"
+            ]
+          },
+          {
+            "id": "W.env.6451",
+            "text": "CHI runs the 1st fastest offense and passes on 51% of neutral downs.",
+            "numbers": [
+              "51",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Stephen Carlson"
+            ]
+          },
+          {
+            "id": "WV.research.6451.1",
+            "text": "The Fantasy Footballers list Stephen Carlson at a 47% snap share last week, and say he caught 2 of 4 targets for 30 yards while doing more of the blocking and fullback-style work. Source: Fantasy Footballers, https://www.thefantasyfootballers.com/analysis/select-select-snap-count-observations-transactions-for-week-13-fantasy-football/",
+            "numbers": [
+              "47",
+              "2",
+              "4",
+              "30"
+            ],
+            "teams": [],
+            "players": [
+              "Stephen Carlson"
+            ]
+          },
+          {
+            "id": "WV.research.6451.2",
+            "text": "The Fantasy Footballers say managers can leave Carlson on waivers even if Colston Loveland misses time, because Carlson splits the tight end work with Sam Roush, who played 91% of snaps. Source: Fantasy Footballers, https://www.thefantasyfootballers.com/analysis/select-select-snap-count-observations-transactions-for-week-13-fantasy-football/",
+            "numbers": [
+              "91"
+            ],
+            "teams": [],
+            "players": [
+              "Stephen Carlson"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 11,
+          "fact": {
+            "id": "waiver_price_6451",
+            "text": "Bid $11 to win Stephen Carlson. The top bid of another manager is about $10.45, from puurdygood with $100 left. The last winning TE claim in the last 3 weeks is $2.",
+            "numbers": [
+              "11",
+              "10.45",
+              "100",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Stephen Carlson"
+            ]
+          },
+          "last_like": {
+            "player_id": "8111",
+            "name": "Cade Otton",
+            "roster_id": 12,
+            "team": "The Dart Side",
+            "week": 10,
+            "bid": 2
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "The Fantasy Footballers list Stephen Carlson at a 47% snap share last week, and say he caught 2 of 4 targets for 30 yards while doing more of the blocking and fullback-style work.",
+            "url": "https://www.thefantasyfootballers.com/analysis/select-select-snap-count-observations-transactions-for-week-13-fantasy-football/",
+            "source": "Fantasy Footballers",
+            "date": "2026-12-01",
+            "stance": "backs"
+          },
+          {
+            "text": "The Fantasy Footballers say managers can leave Carlson on waivers even if Colston Loveland misses time, because Carlson splits the tight end work with Sam Roush, who played 91% of snaps.",
+            "url": "https://www.thefantasyfootballers.com/analysis/select-select-snap-count-observations-transactions-for-week-13-fantasy-football/",
+            "source": "Fantasy Footballers",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "13285",
+        "name": "Malachi Fields",
+        "position": "WR",
+        "team": "NYG",
+        "week_projection": 6.09,
+        "ros_projection": 31.11,
+        "scores": {
+          "usage": 0.8889,
+          "environment": 0.5968,
+          "projection": 0.9915
+        },
+        "board_score": 0.8218,
+        "trending_count": 537345,
+        "facts": [
+          {
+            "id": "W.usage.13285",
+            "text": "Malachi Fields played 88% of snaps and took 8 targets last week, up from 87% and 5.",
+            "numbers": [
+              "88",
+              "8",
+              "87",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Malachi Fields"
+            ]
+          },
+          {
+            "id": "W.env.13285",
+            "text": "NYG runs the 7th fastest offense and passes on 49% of neutral downs.",
+            "numbers": [
+              "49",
+              "7"
+            ],
+            "teams": [],
+            "players": [
+              "Malachi Fields"
+            ]
+          },
+          {
+            "id": "WV.trending.13285",
+            "text": "Malachi Fields was added in 537345 Sleeper leagues in the last day.",
+            "numbers": [
+              "537345"
+            ],
+            "teams": [],
+            "players": [
+              "Malachi Fields"
+            ]
+          },
+          {
+            "id": "WV.research.13285.1",
+            "text": "PFN's Jacob Infante named Malachi Fields one of 5 must-add waiver players for Week 13 after a breakout game for the Giants. Source: Yahoo Sports (PFN video), https://sports.yahoo.com/general/videos/week-13-fantasy-football-waiver-175955771.html",
+            "numbers": [
+              "5",
+              "13"
+            ],
+            "teams": [],
+            "players": [
+              "Malachi Fields"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 26,
+          "fact": {
+            "id": "waiver_price_13285",
+            "text": "Bid $26 to win Malachi Fields. The top bid of another manager is about $9.86, from puurdygood with $100 left. The last winning WR claim in the last 3 weeks is $25.",
+            "numbers": [
+              "26",
+              "9.86",
+              "100",
+              "3",
+              "25"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Malachi Fields"
+            ]
+          },
+          "last_like": {
+            "player_id": "12499",
+            "name": "Elic Ayomanor",
+            "roster_id": 5,
+            "team": "Skol Daddy",
+            "week": 10,
+            "bid": 25
+          },
+          "outbid": {
+            "13": 11,
+            "14": 10,
+            "19": 9,
+            "27": 8,
+            "35": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "100": 8
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "PFN's Jacob Infante named Malachi Fields one of 5 must-add waiver players for Week 13 after a breakout game for the Giants.",
+            "url": "https://sports.yahoo.com/general/videos/week-13-fantasy-football-waiver-175955771.html",
+            "source": "Yahoo Sports (PFN video)",
+            "date": "2026-11-30",
+            "stance": "backs"
+          }
+        ]
+      },
+      {
+        "player_id": "13299",
+        "name": "Nate Boerkircher",
+        "position": "TE",
+        "team": "JAX",
+        "week_projection": 2.66,
+        "ros_projection": 14.24,
+        "scores": {
+          "usage": 0.9444,
+          "environment": 0.5484,
+          "projection": 0.8713
+        },
+        "board_score": 0.811,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.13299",
+            "text": "Nate Boerkircher played 68% of snaps and took 1 targets last week, up from 31% and 0.",
+            "numbers": [
+              "68",
+              "1",
+              "31",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Nate Boerkircher"
+            ]
+          },
+          {
+            "id": "W.env.13299",
+            "text": "JAX runs the 20th fastest offense and passes on 52% of neutral downs.",
+            "numbers": [
+              "52",
+              "20"
+            ],
+            "teams": [],
+            "players": [
+              "Nate Boerkircher"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 10,
+          "fact": {
+            "id": "waiver_price_13299",
+            "text": "Bid $10 to win Nate Boerkircher. The top bid of another manager is about $9.73, from puurdygood with $100 left. The last winning TE claim in the last 3 weeks is $2.",
+            "numbers": [
+              "10",
+              "9.73",
+              "100",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Nate Boerkircher"
+            ]
+          },
+          "last_like": {
+            "player_id": "8111",
+            "name": "Cade Otton",
+            "roster_id": 12,
+            "team": "The Dart Side",
+            "week": 10,
+            "bid": 2
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 7,
+        "injury_status": null,
+        "return_week": null,
+        "research": []
+      },
+      {
+        "player_id": "9229",
+        "name": "Anthony Richardson Sr.",
+        "position": "QB",
+        "team": "IND",
+        "week_projection": 0.0,
+        "ros_projection": 59.31,
+        "scores": {
+          "usage": 1.0,
+          "environment": 0.4032,
+          "projection": 0.9255
+        },
+        "board_score": 0.8061,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.9229",
+            "text": "Anthony Richardson Sr. played 100% of snaps and took 11 carries last week, up from 6% and 1.",
+            "numbers": [
+              "100",
+              "11",
+              "6",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Anthony Richardson Sr."
+            ]
+          },
+          {
+            "id": "W.env.9229",
+            "text": "IND runs the 13th fastest offense and passes on 47% of neutral downs.",
+            "numbers": [
+              "47",
+              "13"
+            ],
+            "teams": [],
+            "players": [
+              "Anthony Richardson Sr."
+            ]
+          },
+          {
+            "id": "WV.research.9229.1",
+            "text": "Athlon Sports writer HC Green says Anthony Richardson threw for 198 yards, ran for 53 yards and scored a rushing touchdown in his first start, and a second rushing touchdown was taken away by a penalty. Source: Athlon Sports via Yahoo Sports, https://sports.yahoo.com/fantasy/articles/fantasy-football-week-13-waiver-073648980.html",
+            "numbers": [
+              "198",
+              "53"
+            ],
+            "teams": [],
+            "players": [
+              "Anthony Richardson Sr."
+            ]
+          }
+        ],
+        "price": {
+          "bid": 11,
+          "fact": {
+            "id": "waiver_price_9229",
+            "text": "Bid $11 to win Anthony Richardson Sr.. The top bid of another manager is about $9.67, from puurdygood with $100 left. The last winning QB claim in the last 3 weeks is $10.",
+            "numbers": [
+              "11",
+              "9.67",
+              "100",
+              "3",
+              "10"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Anthony Richardson Sr."
+            ]
+          },
+          "last_like": {
+            "player_id": "11563",
+            "name": "Bo Nix",
+            "roster_id": 11,
+            "team": "Breece Mode",
+            "week": 10,
+            "bid": 10
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 13,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Athlon Sports writer HC Green says Anthony Richardson threw for 198 yards, ran for 53 yards and scored a rushing touchdown in his first start, and a second rushing touchdown was taken away by a penalty.",
+            "url": "https://sports.yahoo.com/fantasy/articles/fantasy-football-week-13-waiver-073648980.html",
+            "source": "Athlon Sports via Yahoo Sports",
+            "date": "2026-12-01",
+            "stance": "backs"
+          }
+        ]
+      },
+      {
+        "player_id": "13477",
+        "name": "Colbie Young",
+        "position": "WR",
+        "team": "CIN",
+        "week_projection": 0.12,
+        "ros_projection": 0.63,
+        "scores": {
+          "usage": 0.9259,
+          "environment": 0.6935,
+          "projection": 0.5983
+        },
+        "board_score": 0.7907,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.13477",
+            "text": "Colbie Young played 63% of snaps and took 1 targets last week, up from 38% and 2.",
+            "numbers": [
+              "63",
+              "1",
+              "38",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Colbie Young"
+            ]
+          },
+          {
+            "id": "W.env.13477",
+            "text": "CIN runs the 20th fastest offense and passes on 62% of neutral downs.",
+            "numbers": [
+              "62",
+              "20"
+            ],
+            "teams": [],
+            "players": [
+              "Colbie Young"
+            ]
+          },
+          {
+            "id": "WV.research.13477.1",
+            "text": "In his Week 13 waiver column, Justin Boone lists Colbie Young as a 0% rostered dart-throw flex option at CLE if a starter is out. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-pickups-183859952.html",
+            "numbers": [
+              "13",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Colbie Young"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 26,
+          "fact": {
+            "id": "waiver_price_13477",
+            "text": "Bid $26 to win Colbie Young. The top bid of another manager is about $9.49, from puurdygood with $100 left. The last winning WR claim in the last 3 weeks is $25.",
+            "numbers": [
+              "26",
+              "9.49",
+              "100",
+              "3",
+              "25"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Colbie Young"
+            ]
+          },
+          "last_like": {
+            "player_id": "12499",
+            "name": "Elic Ayomanor",
+            "roster_id": 5,
+            "team": "Skol Daddy",
+            "week": 10,
+            "bid": 25
+          },
+          "outbid": {
+            "13": 11,
+            "14": 10,
+            "19": 9,
+            "27": 8,
+            "35": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "100": 8
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 6,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "In his Week 13 waiver column, Justin Boone lists Colbie Young as a 0% rostered dart-throw flex option at CLE if a starter is out.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-pickups-183859952.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "2359",
+        "name": "Ameer Abdullah",
+        "position": "RB",
+        "team": "JAX",
+        "week_projection": 0.75,
+        "ros_projection": 3.73,
+        "scores": {
+          "usage": 0.9091,
+          "environment": 0.5161,
+          "projection": 0.775
+        },
+        "board_score": 0.7644,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.2359",
+            "text": "Ameer Abdullah played 32% of snaps and took 8 carries last week, up from 0% and 0.",
+            "numbers": [
+              "32",
+              "8",
+              "0",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Ameer Abdullah"
+            ]
+          },
+          {
+            "id": "W.env.2359",
+            "text": "JAX runs the 20th fastest offense and succeeds on 44% of runs.",
+            "numbers": [
+              "44",
+              "20"
+            ],
+            "teams": [],
+            "players": [
+              "Ameer Abdullah"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 12,
+          "fact": {
+            "id": "waiver_price_2359",
+            "text": "Bid $12 to win Ameer Abdullah. The top bid of another manager is about $9.17, from puurdygood with $100 left. The last winning RB claim in the last 3 weeks is $11.",
+            "numbers": [
+              "12",
+              "9.17",
+              "100",
+              "3",
+              "11"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Ameer Abdullah"
+            ]
+          },
+          "last_like": {
+            "player_id": "8408",
+            "name": "Jordan Mason",
+            "roster_id": 2,
+            "team": "VarsityBlue2",
+            "week": 11,
+            "bid": 11
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 7,
+        "injury_status": null,
+        "return_week": null,
+        "research": []
+      }
+    ],
+    "trending": [
+      {
+        "player_id": "13322",
+        "name": "Sam Roush",
+        "position": "TE",
+        "team": "CHI",
+        "week_projection": 7.85,
+        "ros_projection": 28.77,
+        "scores": {
+          "usage": 1.0,
+          "environment": 0.7903,
+          "projection": 0.9766
+        },
+        "board_score": 0.9324,
+        "trending_count": 1177603,
+        "facts": [
+          {
+            "id": "W.usage.13322",
+            "text": "Sam Roush played 91% of snaps and took 5 targets last week, up from 46% and 1.",
+            "numbers": [
+              "91",
+              "5",
+              "46",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          {
+            "id": "W.env.13322",
+            "text": "CHI runs the 1st fastest offense and passes on 51% of neutral downs.",
+            "numbers": [
+              "51",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          {
+            "id": "WV.trending.13322",
+            "text": "Sam Roush was added in 1177603 Sleeper leagues in the last day.",
+            "numbers": [
+              "1177603"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          {
+            "id": "WV.research.13322.1",
+            "text": "A ClutchPoints Week 13 waiver column, published on Yahoo Sports, lists Sam Roush as a deep sleeper who is now the Bears' starting tight end because Cole Kmet is out for the year and Colston Loveland is out for at least the next few weeks. Source: Yahoo Sports (ClutchPoints), https://sports.yahoo.com/fantasy/articles/fantasy-football-top-10-waiver-153233069.html",
+            "numbers": [
+              "13"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          {
+            "id": "WV.research.13322.2",
+            "text": "The same column says Roush is 0.1% rostered in ESPN leagues and should be Caleb Williams' TE1, which gives him a TE2 floor. Source: Yahoo Sports (ClutchPoints), https://sports.yahoo.com/fantasy/articles/fantasy-football-top-10-waiver-153233069.html",
+            "numbers": [
+              "0.1",
+              "1",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 12,
+          "fact": {
+            "id": "waiver_price_13322",
+            "text": "Bid $12 to win Sam Roush. The top bid of another manager is about $11.19, from puurdygood with $100 left. The last winning TE claim in the last 3 weeks is $2.",
+            "numbers": [
+              "12",
+              "11.19",
+              "100",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          "last_like": {
+            "player_id": "8111",
+            "name": "Cade Otton",
+            "roster_id": 12,
+            "team": "The Dart Side",
+            "week": 10,
+            "bid": 2
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "A ClutchPoints Week 13 waiver column, published on Yahoo Sports, lists Sam Roush as a deep sleeper who is now the Bears' starting tight end because Cole Kmet is out for the year and Colston Loveland is out for at least the next few weeks.",
+            "url": "https://sports.yahoo.com/fantasy/articles/fantasy-football-top-10-waiver-153233069.html",
+            "source": "Yahoo Sports (ClutchPoints)",
+            "date": "2026-12-01",
+            "stance": "backs"
+          },
+          {
+            "text": "The same column says Roush is 0.1% rostered in ESPN leagues and should be Caleb Williams' TE1, which gives him a TE2 floor.",
+            "url": "https://sports.yahoo.com/fantasy/articles/fantasy-football-top-10-waiver-153233069.html",
+            "source": "Yahoo Sports (ClutchPoints)",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "13285",
+        "name": "Malachi Fields",
+        "position": "WR",
+        "team": "NYG",
+        "week_projection": 6.09,
+        "ros_projection": 31.11,
+        "scores": {
+          "usage": 0.8889,
+          "environment": 0.5968,
+          "projection": 0.9915
+        },
+        "board_score": 0.8218,
+        "trending_count": 537345,
+        "facts": [
+          {
+            "id": "W.usage.13285",
+            "text": "Malachi Fields played 88% of snaps and took 8 targets last week, up from 87% and 5.",
+            "numbers": [
+              "88",
+              "8",
+              "87",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Malachi Fields"
+            ]
+          },
+          {
+            "id": "W.env.13285",
+            "text": "NYG runs the 7th fastest offense and passes on 49% of neutral downs.",
+            "numbers": [
+              "49",
+              "7"
+            ],
+            "teams": [],
+            "players": [
+              "Malachi Fields"
+            ]
+          },
+          {
+            "id": "WV.trending.13285",
+            "text": "Malachi Fields was added in 537345 Sleeper leagues in the last day.",
+            "numbers": [
+              "537345"
+            ],
+            "teams": [],
+            "players": [
+              "Malachi Fields"
+            ]
+          },
+          {
+            "id": "WV.research.13285.1",
+            "text": "PFN's Jacob Infante named Malachi Fields one of 5 must-add waiver players for Week 13 after a breakout game for the Giants. Source: Yahoo Sports (PFN video), https://sports.yahoo.com/general/videos/week-13-fantasy-football-waiver-175955771.html",
+            "numbers": [
+              "5",
+              "13"
+            ],
+            "teams": [],
+            "players": [
+              "Malachi Fields"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 26,
+          "fact": {
+            "id": "waiver_price_13285",
+            "text": "Bid $26 to win Malachi Fields. The top bid of another manager is about $9.86, from puurdygood with $100 left. The last winning WR claim in the last 3 weeks is $25.",
+            "numbers": [
+              "26",
+              "9.86",
+              "100",
+              "3",
+              "25"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Malachi Fields"
+            ]
+          },
+          "last_like": {
+            "player_id": "12499",
+            "name": "Elic Ayomanor",
+            "roster_id": 5,
+            "team": "Skol Daddy",
+            "week": 10,
+            "bid": 25
+          },
+          "outbid": {
+            "13": 11,
+            "14": 10,
+            "19": 9,
+            "27": 8,
+            "35": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "100": 8
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "PFN's Jacob Infante named Malachi Fields one of 5 must-add waiver players for Week 13 after a breakout game for the Giants.",
+            "url": "https://sports.yahoo.com/general/videos/week-13-fantasy-football-waiver-175955771.html",
+            "source": "Yahoo Sports (PFN video)",
+            "date": "2026-11-30",
+            "stance": "backs"
+          }
+        ]
+      },
+      {
+        "player_id": "12524",
+        "name": "Shedeur Sanders",
+        "position": "QB",
+        "team": "CLE",
+        "week_projection": 13.82,
+        "ros_projection": 73.14,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.5968,
+          "projection": 0.9681
+        },
+        "board_score": 0.3727,
+        "trending_count": 503960,
+        "facts": [
+          {
+            "id": "W.env.12524",
+            "text": "CLE runs the 14th fastest offense and passes on 51% of neutral downs.",
+            "numbers": [
+              "51",
+              "14"
+            ],
+            "teams": [],
+            "players": [
+              "Shedeur Sanders"
+            ]
+          },
+          {
+            "id": "WV.trending.12524",
+            "text": "Shedeur Sanders was added in 503960 Sleeper leagues in the last day.",
+            "numbers": [
+              "503960"
+            ],
+            "teams": [],
+            "players": [
+              "Shedeur Sanders"
+            ]
+          },
+          {
+            "id": "WV.research.12524.1",
+            "text": "The Browns say head coach Todd Monken named Shedeur Sanders the starting quarterback after Deshaun Watson was ruled out for the season and will have surgery on a fractured left tibial plateau. Source: Cleveland Browns, https://www.clevelandbrowns.com/news/shedeur-sanders-becomes-starting-quarterback-for-the-browns-ahead-of-week-13",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Shedeur Sanders"
+            ]
+          },
+          {
+            "id": "WV.research.12524.2",
+            "text": "Yahoo Sports reports that Monken named Sanders the starter after Watson's season-ending knee injury. Source: Yahoo Sports, https://sports.yahoo.com/nfl/articles/browns-shedeur-sanders-gets-honest-023420534.html",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Shedeur Sanders"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 11,
+          "fact": {
+            "id": "waiver_price_12524",
+            "text": "Bid $11 to win Shedeur Sanders. The top bid of another manager is about $4.47, from puurdygood with $100 left. The last winning QB claim in the last 3 weeks is $10.",
+            "numbers": [
+              "11",
+              "4.47",
+              "100",
+              "3",
+              "10"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Shedeur Sanders"
+            ]
+          },
+          "last_like": {
+            "player_id": "11563",
+            "name": "Bo Nix",
+            "roster_id": 11,
+            "team": "Breece Mode",
+            "week": 10,
+            "bid": 10
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "The Browns say head coach Todd Monken named Shedeur Sanders the starting quarterback after Deshaun Watson was ruled out for the season and will have surgery on a fractured left tibial plateau.",
+            "url": "https://www.clevelandbrowns.com/news/shedeur-sanders-becomes-starting-quarterback-for-the-browns-ahead-of-week-13",
+            "source": "Cleveland Browns",
+            "date": "2026-12-01",
+            "stance": "news"
+          },
+          {
+            "text": "Yahoo Sports reports that Monken named Sanders the starter after Watson's season-ending knee injury.",
+            "url": "https://sports.yahoo.com/nfl/articles/browns-shedeur-sanders-gets-honest-023420534.html",
+            "source": "Yahoo Sports",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11557",
+        "name": "Joe Milton",
+        "position": "QB",
+        "team": "PHI",
+        "week_projection": 15.3,
+        "ros_projection": 66.85,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.3387,
+          "projection": 0.9468
+        },
+        "board_score": 0.291,
+        "trending_count": 386176,
+        "facts": [
+          {
+            "id": "W.usage.11557",
+            "text": "Joe Milton played 100% of snaps and took 0 carries last week, level with 100% and 3.",
+            "numbers": [
+              "100",
+              "0",
+              "100",
+              "3"
+            ],
+            "teams": [],
+            "players": [
+              "Joe Milton"
+            ]
+          },
+          {
+            "id": "W.env.11557",
+            "text": "PHI runs the 27th fastest offense and passes on 51% of neutral downs.",
+            "numbers": [
+              "51",
+              "27"
+            ],
+            "teams": [],
+            "players": [
+              "Joe Milton"
+            ]
+          },
+          {
+            "id": "WV.trending.11557",
+            "text": "Joe Milton was added in 386176 Sleeper leagues in the last day.",
+            "numbers": [
+              "386176"
+            ],
+            "teams": [],
+            "players": [
+              "Joe Milton"
+            ]
+          },
+          {
+            "id": "WV.research.11557.1",
+            "text": "Sports Illustrated lists Joe Milton as an early Week 13 waiver target, noting he threw for 331 yards and 3 touchdowns with 1 interception against Dallas on Thanksgiving. Source: Sports Illustrated, https://www.si.com/onsi/fantasy/waiver-wire/early-week-13-fantasy-football-waiver-wire-targets-joe-milton-josh-cameron",
+            "numbers": [
+              "13",
+              "331",
+              "3",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Joe Milton"
+            ]
+          },
+          {
+            "id": "WV.research.11557.2",
+            "text": "Sports Illustrated cites a report from Ian Rapoport that the Eagles are expected to tender Milton in the offseason and keep him as their backup quarterback. Source: Sports Illustrated, https://www.si.com/onsi/fantasy/waiver-wire/early-week-13-fantasy-football-waiver-wire-targets-joe-milton-josh-cameron",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Joe Milton"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 11,
+          "fact": {
+            "id": "waiver_price_11557",
+            "text": "Bid $11 to win Joe Milton. The top bid of another manager is about $3.49, from puurdygood with $100 left. The last winning QB claim in the last 3 weeks is $10.",
+            "numbers": [
+              "11",
+              "3.49",
+              "100",
+              "3",
+              "10"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Joe Milton"
+            ]
+          },
+          "last_like": {
+            "player_id": "11563",
+            "name": "Bo Nix",
+            "roster_id": 11,
+            "team": "Breece Mode",
+            "week": 10,
+            "bid": 10
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Sports Illustrated lists Joe Milton as an early Week 13 waiver target, noting he threw for 331 yards and 3 touchdowns with 1 interception against Dallas on Thanksgiving.",
+            "url": "https://www.si.com/onsi/fantasy/waiver-wire/early-week-13-fantasy-football-waiver-wire-targets-joe-milton-josh-cameron",
+            "source": "Sports Illustrated",
+            "date": "2026-12-01",
+            "stance": "news"
+          },
+          {
+            "text": "Sports Illustrated cites a report from Ian Rapoport that the Eagles are expected to tender Milton in the offseason and keep him as their backup quarterback.",
+            "url": "https://www.si.com/onsi/fantasy/waiver-wire/early-week-13-fantasy-football-waiver-wire-targets-joe-milton-josh-cameron",
+            "source": "Sports Illustrated",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "6783",
+        "name": "Jerry Jeudy",
+        "position": "WR",
+        "team": "CLE",
+        "week_projection": 3.87,
+        "ros_projection": 19.79,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.5968,
+          "projection": 0.9274
+        },
+        "board_score": 0.3645,
+        "trending_count": 229203,
+        "facts": [
+          {
+            "id": "W.env.6783",
+            "text": "CLE runs the 14th fastest offense and passes on 51% of neutral downs.",
+            "numbers": [
+              "51",
+              "14"
+            ],
+            "teams": [],
+            "players": [
+              "Jerry Jeudy"
+            ]
+          },
+          {
+            "id": "WV.trending.6783",
+            "text": "Jerry Jeudy was added in 229203 Sleeper leagues in the last day.",
+            "numbers": [
+              "229203"
+            ],
+            "teams": [],
+            "players": [
+              "Jerry Jeudy"
+            ]
+          },
+          {
+            "id": "WV.research.6783.1",
+            "text": "In his Week 13 waiver column, Justin Boone lists Jerry Jeudy as a risky flex option against CIN, to use only if a starter is out, and notes he is 3% rostered. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-pickups-183859952.html",
+            "numbers": [
+              "13",
+              "3"
+            ],
+            "teams": [],
+            "players": [
+              "Jerry Jeudy"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 26,
+          "fact": {
+            "id": "waiver_price_6783",
+            "text": "Bid $26 to win Jerry Jeudy. The top bid of another manager is about $4.37, from puurdygood with $100 left. The last winning WR claim in the last 3 weeks is $25.",
+            "numbers": [
+              "26",
+              "4.37",
+              "100",
+              "3",
+              "25"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Jerry Jeudy"
+            ]
+          },
+          "last_like": {
+            "player_id": "12499",
+            "name": "Elic Ayomanor",
+            "roster_id": 5,
+            "team": "Skol Daddy",
+            "week": 10,
+            "bid": 25
+          },
+          "outbid": {
+            "13": 11,
+            "14": 10,
+            "19": 9,
+            "27": 8,
+            "35": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "100": 8
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "In his Week 13 waiver column, Justin Boone lists Jerry Jeudy as a risky flex option against CIN, to use only if a starter is out, and notes he is 3% rostered.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-pickups-183859952.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-11-30",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "4943",
+        "name": "Sam Darnold",
+        "position": "QB",
+        "team": "SEA",
+        "week_projection": 21.13,
+        "ros_projection": 83.48,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.3065,
+          "projection": 1.0
+        },
+        "board_score": 0.2919,
+        "trending_count": 189075,
+        "facts": [
+          {
+            "id": "W.env.4943",
+            "text": "SEA runs the 16th fastest offense and passes on 45% of neutral downs.",
+            "numbers": [
+              "45",
+              "16"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Darnold"
+            ]
+          },
+          {
+            "id": "WV.trending.4943",
+            "text": "Sam Darnold was added in 189075 Sleeper leagues in the last day.",
+            "numbers": [
+              "189075"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Darnold"
+            ]
+          },
+          {
+            "id": "WV.research.4943.1",
+            "text": "In his Week 13 waiver column, Justin Boone lists Sam Darnold as a quarterback pickup for a game against Dallas and says he is 29% rostered. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-pickups-183859952.html",
+            "numbers": [
+              "13",
+              "29"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Darnold"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 11,
+          "fact": {
+            "id": "waiver_price_4943",
+            "text": "Bid $11 to win Sam Darnold. The top bid of another manager is about $3.5, from puurdygood with $100 left. The last winning QB claim in the last 3 weeks is $10.",
+            "numbers": [
+              "11",
+              "3.5",
+              "100",
+              "3",
+              "10"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Sam Darnold"
+            ]
+          },
+          "last_like": {
+            "player_id": "11563",
+            "name": "Bo Nix",
+            "roster_id": 11,
+            "team": "Breece Mode",
+            "week": 10,
+            "bid": 10
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "In his Week 13 waiver column, Justin Boone lists Sam Darnold as a quarterback pickup for a game against Dallas and says he is 29% rostered.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-pickups-183859952.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-11-30",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11603",
+        "name": "AJ Barner",
+        "position": "TE",
+        "team": "SEA",
+        "week_projection": 9.03,
+        "ros_projection": 37.92,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.3065,
+          "projection": 1.0
+        },
+        "board_score": 0.2919,
+        "trending_count": 151866,
+        "facts": [
+          {
+            "id": "W.env.11603",
+            "text": "SEA runs the 16th fastest offense and passes on 45% of neutral downs.",
+            "numbers": [
+              "45",
+              "16"
+            ],
+            "teams": [],
+            "players": [
+              "AJ Barner"
+            ]
+          },
+          {
+            "id": "WV.trending.11603",
+            "text": "AJ Barner was added in 151866 Sleeper leagues in the last day.",
+            "numbers": [
+              "151866"
+            ],
+            "teams": [],
+            "players": [
+              "AJ Barner"
+            ]
+          },
+          {
+            "id": "WV.research.11603.1",
+            "text": "In his Week 13 waiver column, Justin Boone lists AJ Barner as a tight end option for the game against DAL and says he is 9% rostered. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-pickups-183859952.html",
+            "numbers": [
+              "13",
+              "9"
+            ],
+            "teams": [],
+            "players": [
+              "AJ Barner"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 4,
+          "fact": {
+            "id": "waiver_price_11603",
+            "text": "Bid $4 to win AJ Barner. The top bid of another manager is about $3.5, from puurdygood with $100 left. The last winning TE claim in the last 3 weeks is $2.",
+            "numbers": [
+              "4",
+              "3.5",
+              "100",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "AJ Barner"
+            ]
+          },
+          "last_like": {
+            "player_id": "8111",
+            "name": "Cade Otton",
+            "roster_id": 12,
+            "team": "The Dart Side",
+            "week": 10,
+            "bid": 2
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "In his Week 13 waiver column, Justin Boone lists AJ Barner as a tight end option for the game against DAL and says he is 9% rostered.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-pickups-183859952.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "4039",
+        "name": "Cooper Kupp",
+        "position": "WR",
+        "team": "SEA",
+        "week_projection": 7.76,
+        "ros_projection": 33.07,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.3065,
+          "projection": 0.9957
+        },
+        "board_score": 0.2911,
+        "trending_count": 107370,
+        "facts": [
+          {
+            "id": "W.env.4039",
+            "text": "SEA runs the 16th fastest offense and passes on 45% of neutral downs.",
+            "numbers": [
+              "45",
+              "16"
+            ],
+            "teams": [],
+            "players": [
+              "Cooper Kupp"
+            ]
+          },
+          {
+            "id": "WV.trending.4039",
+            "text": "Cooper Kupp was added in 107370 Sleeper leagues in the last day.",
+            "numbers": [
+              "107370"
+            ],
+            "teams": [],
+            "players": [
+              "Cooper Kupp"
+            ]
+          },
+          {
+            "id": "WV.research.4039.1",
+            "text": "Yahoo Fantasy's Week 13 waiver wire column lists Cooper Kupp as a wide receiver pickup for his game against DAL and shows him at 9% rostered. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-adds-153822595.html",
+            "numbers": [
+              "13",
+              "9"
+            ],
+            "teams": [],
+            "players": [
+              "Cooper Kupp"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 26,
+          "fact": {
+            "id": "waiver_price_4039",
+            "text": "Bid $26 to win Cooper Kupp. The top bid of another manager is about $3.49, from puurdygood with $100 left. The last winning WR claim in the last 3 weeks is $25.",
+            "numbers": [
+              "26",
+              "3.49",
+              "100",
+              "3",
+              "25"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Cooper Kupp"
+            ]
+          },
+          "last_like": {
+            "player_id": "12499",
+            "name": "Elic Ayomanor",
+            "roster_id": 5,
+            "team": "Skol Daddy",
+            "week": 10,
+            "bid": 25
+          },
+          "outbid": {
+            "13": 11,
+            "14": 10,
+            "19": 9,
+            "27": 8,
+            "35": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "100": 8
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Yahoo Fantasy's Week 13 waiver wire column lists Cooper Kupp as a wide receiver pickup for his game against DAL and shows him at 9% rostered.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-adds-153822595.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      }
+    ],
+    "sneaky": [
+      {
+        "player_id": "4602",
+        "name": "Robert Tonyan",
+        "position": "TE",
+        "team": "PIT",
+        "week_projection": 0.08,
+        "ros_projection": 0.41,
+        "scores": {
+          "usage": 0.8056,
+          "environment": 0.6452,
+          "projection": 0.4737
+        },
+        "board_score": 0.6911,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.4602",
+            "text": "Robert Tonyan played 21% of snaps and took 0 targets last week, up from 0% and 0.",
+            "numbers": [
+              "21",
+              "0",
+              "0",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Robert Tonyan"
+            ]
+          },
+          {
+            "id": "W.env.4602",
+            "text": "PIT runs the 18th fastest offense and passes on 54% of neutral downs.",
+            "numbers": [
+              "54",
+              "18"
+            ],
+            "teams": [],
+            "players": [
+              "Robert Tonyan"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 9,
+          "fact": {
+            "id": "waiver_price_4602",
+            "text": "Bid $9 to win Robert Tonyan. The top bid of another manager is about $8.29, from puurdygood with $100 left. The last winning TE claim in the last 3 weeks is $2.",
+            "numbers": [
+              "9",
+              "8.29",
+              "100",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Robert Tonyan"
+            ]
+          },
+          "last_like": {
+            "player_id": "8111",
+            "name": "Cade Otton",
+            "roster_id": 12,
+            "team": "The Dart Side",
+            "week": 10,
+            "bid": 2
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "usage_rise",
+        "bye": 9,
+        "injury_status": null,
+        "return_week": null,
+        "research": []
+      },
+      {
+        "player_id": "5857",
+        "name": "Noah Fant",
+        "position": "TE",
+        "team": "NO",
+        "week_projection": 3.65,
+        "ros_projection": 19.5,
+        "scores": {
+          "usage": 0.5278,
+          "environment": 0.8387,
+          "projection": 0.9123
+        },
+        "board_score": 0.698,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.5857",
+            "text": "Noah Fant played 83% of snaps and took 4 targets last week, up from 68% and 5.",
+            "numbers": [
+              "83",
+              "4",
+              "68",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Noah Fant"
+            ]
+          },
+          {
+            "id": "W.env.5857",
+            "text": "NO runs the 3rd fastest offense and passes on 52% of neutral downs.",
+            "numbers": [
+              "52",
+              "3"
+            ],
+            "teams": [],
+            "players": [
+              "Noah Fant"
+            ]
+          },
+          {
+            "id": "WV.story.5857",
+            "text": "Juwan Johnson is out, and Noah Fant is next on the depth chart.",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Noah Fant",
+              "Juwan Johnson"
+            ]
+          },
+          {
+            "id": "WV.research.5857.1",
+            "text": "CBS Sports reported that Noah Fant, who had a calf injury, was active for Week 12 at Cincinnati and was in line to be the Saints' No. 1 tight end with Juwan Johnson out because of a hamstring injury. Source: CBS Sports, https://www.cbssports.com/fantasy/football/news/saints-noah-fant-active-in-week-12/",
+            "numbers": [
+              "12",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Noah Fant"
+            ]
+          },
+          {
+            "id": "WV.research.5857.2",
+            "text": "TSN reported that the Saints ruled out Juwan Johnson with hamstring and wrist injuries and listed Noah Fant as questionable with a calf injury before the Bengals game. Source: TSN, https://www.tsn.ca/nfl/article/saints-rule-te-johnson-out-vs-bengals-fant-questionable-n1-50613922/",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Noah Fant"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 9,
+          "fact": {
+            "id": "waiver_price_5857",
+            "text": "Bid $9 to win Noah Fant. The top bid of another manager is about $8.38, from puurdygood with $100 left. The last winning TE claim in the last 3 weeks is $2.",
+            "numbers": [
+              "9",
+              "8.38",
+              "100",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Noah Fant"
+            ]
+          },
+          "last_like": {
+            "player_id": "8111",
+            "name": "Cade Otton",
+            "roster_id": 12,
+            "team": "The Dart Side",
+            "week": 10,
+            "bid": 2
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "behind_injury",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "CBS Sports reported that Noah Fant, who had a calf injury, was active for Week 12 at Cincinnati and was in line to be the Saints' No. 1 tight end with Juwan Johnson out because of a hamstring injury.",
+            "url": "https://www.cbssports.com/fantasy/football/news/saints-noah-fant-active-in-week-12/",
+            "source": "CBS Sports",
+            "date": "2026-11-29",
+            "stance": "backs"
+          },
+          {
+            "text": "TSN reported that the Saints ruled out Juwan Johnson with hamstring and wrist injuries and listed Noah Fant as questionable with a calf injury before the Bengals game.",
+            "url": "https://www.tsn.ca/nfl/article/saints-rule-te-johnson-out-vs-bengals-fant-questionable-n1-50613922/",
+            "source": "TSN",
+            "date": "2026-11-28",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "4314",
+        "name": "Johnny Mundt",
+        "position": "TE",
+        "team": "PHI",
+        "week_projection": 0.95,
+        "ros_projection": 4.47,
+        "scores": {
+          "usage": 0.1667,
+          "environment": 0.3387,
+          "projection": 0.7018
+        },
+        "board_score": 0.3253,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.4314",
+            "text": "Johnny Mundt played 20% of snaps and took 0 targets last week, up from 15% and 0.",
+            "numbers": [
+              "20",
+              "0",
+              "15",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Johnny Mundt"
+            ]
+          },
+          {
+            "id": "W.env.4314",
+            "text": "PHI runs the 27th fastest offense and passes on 51% of neutral downs.",
+            "numbers": [
+              "51",
+              "27"
+            ],
+            "teams": [],
+            "players": [
+              "Johnny Mundt"
+            ]
+          },
+          {
+            "id": "WV.story.4314",
+            "text": "Dallas Goedert is out, and Johnny Mundt is next on the depth chart.",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Johnny Mundt",
+              "Dallas Goedert"
+            ]
+          },
+          {
+            "id": "WV.research.4314.1",
+            "text": "CBS Sports said Dallas Goedert hurt his shoulder and could miss the Week 13 game at Arizona, and that Johnny Mundt, Zach Ertz and rookie Eli Stowers could all see bigger roles if he sits. Source: CBS Sports, https://www.cbssports.com/fantasy/football/news/eagles-dallas-goedert-seen-with-right-arm-in-sling/",
+            "numbers": [
+              "13"
+            ],
+            "teams": [],
+            "players": [
+              "Johnny Mundt"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 4,
+          "fact": {
+            "id": "waiver_price_4314",
+            "text": "Bid $4 to win Johnny Mundt. The top bid of another manager is about $3.9, from puurdygood with $100 left. The last winning TE claim in the last 3 weeks is $2.",
+            "numbers": [
+              "4",
+              "3.9",
+              "100",
+              "3",
+              "2"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Johnny Mundt"
+            ]
+          },
+          "last_like": {
+            "player_id": "8111",
+            "name": "Cade Otton",
+            "roster_id": 12,
+            "team": "The Dart Side",
+            "week": 10,
+            "bid": 2
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "behind_injury",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "CBS Sports said Dallas Goedert hurt his shoulder and could miss the Week 13 game at Arizona, and that Johnny Mundt, Zach Ertz and rookie Eli Stowers could all see bigger roles if he sits.",
+            "url": "https://www.cbssports.com/fantasy/football/news/eagles-dallas-goedert-seen-with-right-arm-in-sling/",
+            "source": "CBS Sports",
+            "date": "2026-11-27",
+            "stance": "news"
+          }
+        ]
+      }
+    ],
+    "stashes": [
+      {
+        "player_id": "9511",
+        "name": "Keaton Mitchell",
+        "position": "RB",
+        "team": "LAC",
+        "week_projection": 5.0,
+        "ros_projection": 27.37,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.5645,
+          "projection": 1.0
+        },
+        "board_score": 0.3694,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.env.9511",
+            "text": "LAC runs the 12th fastest offense and succeeds on 42% of runs.",
+            "numbers": [
+              "42",
+              "12"
+            ],
+            "teams": [],
+            "players": [
+              "Keaton Mitchell"
+            ]
+          },
+          {
+            "id": "WV.research.9511.1",
+            "text": "Justin Boone lists Keaton Mitchell (16% rostered) among his Week 13 running back waiver adds, with a matchup at TB. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-adds-153822595.html",
+            "numbers": [
+              "16",
+              "13"
+            ],
+            "teams": [],
+            "players": [
+              "Keaton Mitchell"
+            ]
+          },
+          {
+            "id": "WV.research.9511.2",
+            "text": "RotoBaller lists Mitchell as a bench stash because he missed Week 12 with a knee injury, and says the Chargers have used a committee of several backs. Source: RotoBaller, https://www.rotoballer.com/week-13-fantasy-football-waiver-wire-pickups-stashes-all-positions-2026-2/2007999",
+            "numbers": [
+              "12"
+            ],
+            "teams": [],
+            "players": [
+              "Keaton Mitchell"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 12,
+          "fact": {
+            "id": "waiver_price_9511",
+            "text": "Bid $12 to win Keaton Mitchell. The top bid of another manager is about $4.43, from puurdygood with $100 left. The last winning RB claim in the last 3 weeks is $11.",
+            "numbers": [
+              "12",
+              "4.43",
+              "100",
+              "3",
+              "11"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Keaton Mitchell"
+            ]
+          },
+          "last_like": {
+            "player_id": "8408",
+            "name": "Jordan Mason",
+            "roster_id": 2,
+            "team": "VarsityBlue2",
+            "week": 11,
+            "bid": 11
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "handcuff",
+        "bye": 7,
+        "injury_status": "Out",
+        "return_week": null,
+        "research": [
+          {
+            "text": "Justin Boone lists Keaton Mitchell (16% rostered) among his Week 13 running back waiver adds, with a matchup at TB.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-adds-153822595.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-01",
+            "stance": "news"
+          },
+          {
+            "text": "RotoBaller lists Mitchell as a bench stash because he missed Week 12 with a knee injury, and says the Chargers have used a committee of several backs.",
+            "url": "https://www.rotoballer.com/week-13-fantasy-football-waiver-wire-pickups-stashes-all-positions-2026-2/2007999",
+            "source": "RotoBaller",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "6039",
+        "name": "Ty Johnson",
+        "position": "RB",
+        "team": "BUF",
+        "week_projection": 5.35,
+        "ros_projection": 27.18,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.871,
+          "projection": 0.9917
+        },
+        "board_score": 0.4596,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.6039",
+            "text": "Ty Johnson played 28% of snaps and took 0 carries last week, down from 36% and 1.",
+            "numbers": [
+              "28",
+              "0",
+              "36",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Ty Johnson"
+            ]
+          },
+          {
+            "id": "W.env.6039",
+            "text": "BUF runs the 7th fastest offense and succeeds on 48% of runs.",
+            "numbers": [
+              "48",
+              "7"
+            ],
+            "teams": [],
+            "players": [
+              "Ty Johnson"
+            ]
+          },
+          {
+            "id": "WV.research.6039.1",
+            "text": "RotoBaller says Ty Johnson is not a priority waiver add: he has 8 carries for 13 yards in 9 games, but he has caught 27 of 28 targets for 281 yards as Buffalo's pass-catching back behind James Cook. Source: RotoBaller, https://www.rotoballer.com/player-news/ty-johnson-not-a-priority-waiver-wire-addition-despite-pass-catching-role/2009382",
+            "numbers": [
+              "8",
+              "13",
+              "9",
+              "27",
+              "28",
+              "281"
+            ],
+            "teams": [],
+            "players": [
+              "Ty Johnson"
+            ]
+          },
+          {
+            "id": "WV.research.6039.2",
+            "text": "RotoBaller's Rob lists Ty Johnson, who is 3% rostered, only as a deep-league stash for Week 13. Source: RotoBaller, https://www.rotoballer.com/week-13-fantasy-football-waiver-wire-pickups-stashes-all-positions-2026-2/2007999",
+            "numbers": [
+              "3",
+              "13"
+            ],
+            "teams": [],
+            "players": [
+              "Ty Johnson"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 12,
+          "fact": {
+            "id": "waiver_price_6039",
+            "text": "Bid $12 to win Ty Johnson. The top bid of another manager is about $5.52, from puurdygood with $100 left. The last winning RB claim in the last 3 weeks is $11.",
+            "numbers": [
+              "12",
+              "5.52",
+              "100",
+              "3",
+              "11"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Ty Johnson"
+            ]
+          },
+          "last_like": {
+            "player_id": "8408",
+            "name": "Jordan Mason",
+            "roster_id": 2,
+            "team": "VarsityBlue2",
+            "week": 11,
+            "bid": 11
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "handcuff",
+        "bye": 7,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "RotoBaller says Ty Johnson is not a priority waiver add: he has 8 carries for 13 yards in 9 games, but he has caught 27 of 28 targets for 281 yards as Buffalo's pass-catching back behind James Cook.",
+            "url": "https://www.rotoballer.com/player-news/ty-johnson-not-a-priority-waiver-wire-addition-despite-pass-catching-role/2009382",
+            "source": "RotoBaller",
+            "date": "2026-12-01",
+            "stance": "backs"
+          },
+          {
+            "text": "RotoBaller's Rob lists Ty Johnson, who is 3% rostered, only as a deep-league stash for Week 13.",
+            "url": "https://www.rotoballer.com/week-13-fantasy-football-waiver-wire-pickups-stashes-all-positions-2026-2/2007999",
+            "source": "RotoBaller",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11577",
+        "name": "Will Shipley",
+        "position": "RB",
+        "team": "PHI",
+        "week_projection": 6.35,
+        "ros_projection": 26.13,
+        "scores": {
+          "usage": 1.0,
+          "environment": 0.0968,
+          "projection": 0.9833
+        },
+        "board_score": 0.7257,
+        "trending_count": 97028,
+        "facts": [
+          {
+            "id": "W.usage.11577",
+            "text": "Will Shipley played 83% of snaps and took 10 carries last week, up from 36% and 4.",
+            "numbers": [
+              "83",
+              "10",
+              "36",
+              "4"
+            ],
+            "teams": [],
+            "players": [
+              "Will Shipley"
+            ]
+          },
+          {
+            "id": "W.env.11577",
+            "text": "PHI runs the 27th fastest offense and succeeds on 35% of runs.",
+            "numbers": [
+              "35",
+              "27"
+            ],
+            "teams": [],
+            "players": [
+              "Will Shipley"
+            ]
+          },
+          {
+            "id": "WV.trending.11577",
+            "text": "Will Shipley was added in 97028 Sleeper leagues in the last day.",
+            "numbers": [
+              "97028"
+            ],
+            "teams": [],
+            "players": [
+              "Will Shipley"
+            ]
+          },
+          {
+            "id": "WV.research.11577.1",
+            "text": "Yahoo Fantasy's Week 13 waiver column ranks Will Shipley 4th among its top 10 overall pickups and says he turned 10 carries into 46 yards against the Cowboys. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-adds-153822595.html",
+            "numbers": [
+              "13",
+              "4",
+              "10",
+              "10",
+              "46"
+            ],
+            "teams": [],
+            "players": [
+              "Will Shipley"
+            ]
+          },
+          {
+            "id": "WV.research.11577.2",
+            "text": "Yahoo Fantasy says Shipley is worth adding in case Saquon Barkley cannot play, and that he could be a low-end RB2 if he starts against Arizona. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-adds-153822595.html",
+            "numbers": [
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Will Shipley"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 12,
+          "fact": {
+            "id": "waiver_price_11577",
+            "text": "Bid $12 to win Will Shipley. The top bid of another manager is about $8.71, from puurdygood with $100 left. The last winning RB claim in the last 3 weeks is $11.",
+            "numbers": [
+              "12",
+              "8.71",
+              "100",
+              "3",
+              "11"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Will Shipley"
+            ]
+          },
+          "last_like": {
+            "player_id": "8408",
+            "name": "Jordan Mason",
+            "roster_id": 2,
+            "team": "VarsityBlue2",
+            "week": 11,
+            "bid": 11
+          },
+          "outbid": {
+            "13": 11,
+            "14": 11,
+            "19": 11,
+            "27": 11,
+            "35": 11,
+            "49": 11,
+            "69": 11,
+            "70": 11,
+            "89": 11,
+            "90": 11,
+            "92": 11,
+            "100": 11
+          }
+        },
+        "drop": null,
+        "reason": "handcuff",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Yahoo Fantasy's Week 13 waiver column ranks Will Shipley 4th among its top 10 overall pickups and says he turned 10 carries into 46 yards against the Cowboys.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-adds-153822595.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-01",
+            "stance": "backs"
+          },
+          {
+            "text": "Yahoo Fantasy says Shipley is worth adding in case Saquon Barkley cannot play, and that he could be a low-end RB2 if he starts against Arizona.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-waiver-wire-josh-cameron-konata-mumpfield-among-top-adds-153822595.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-01",
+            "stance": "news"
+          }
+        ]
+      }
+    ],
+    "drops": []
+  },
+  "budgets": [
+    {
+      "roster_id": 1,
+      "budget_left": 100,
+      "waiver_order": 1
+    },
+    {
+      "roster_id": 2,
+      "budget_left": 27,
+      "waiver_order": 9
+    },
+    {
+      "roster_id": 3,
+      "budget_left": 13,
+      "waiver_order": 5
+    },
+    {
+      "roster_id": 4,
+      "budget_left": 70,
+      "waiver_order": 10
+    },
+    {
+      "roster_id": 5,
+      "budget_left": 35,
+      "waiver_order": 4
+    },
+    {
+      "roster_id": 6,
+      "budget_left": 92,
+      "waiver_order": 2
+    },
+    {
+      "roster_id": 7,
+      "budget_left": 19,
+      "waiver_order": 11
+    },
+    {
+      "roster_id": 8,
+      "budget_left": 49,
+      "waiver_order": 12
+    },
+    {
+      "roster_id": 9,
+      "budget_left": 89,
+      "waiver_order": 3
+    },
+    {
+      "roster_id": 10,
+      "budget_left": 90,
+      "waiver_order": 7
+    },
+    {
+      "roster_id": 11,
+      "budget_left": 14,
+      "waiver_order": 6
+    },
+    {
+      "roster_id": 12,
+      "budget_left": 69,
+      "waiver_order": 8
+    }
+  ],
+  "experts_missing": false
+}
