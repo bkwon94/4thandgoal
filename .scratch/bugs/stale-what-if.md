@@ -1,7 +1,7 @@
 # The What-if answers from an older week
 
 Kind: bug
-Status: in-progress
+Status: done
 Branch: `bug-stale-what-if`.
 Source: the session of 2026-12-01.
 Boundary: holds. 2 items of one kind; no new term or ADR (the gate of ADR 0017 stays, and its path list gains the sim files that the image holds); no moved seam; each done condition is one sentence.
@@ -82,3 +82,10 @@ Test verdict: PASS
 Smoke: flow `The Race`, a temporary flow of this run, because the flow list has no flow of the sim page and the pick gave none. It opens `/sim/2026/`, taps "Win and beat the median", and expects the Week 13 heading after the answer of the local API. "Smoke run: 1 flow, 1 passed, 0 failed". The first run was red on one overlap: the flow ended mid-page, under the sticky header. The flow now scrolls to the top at its end. Shots in `.scratch/bugs/stale-what-if/smoke/`.
 
 ## Comments
+
+The close comment:
+
+1. Closes with the squash merge of the PR of `bug-stale-what-if`. Commits: `1644c1c2`, `30ecc5f0`. Date: 2026-12-01.
+2. The loop of each item went red, then green. `make check-fast BASE=main` passes, with 2066 site tests and 271 script tests.
+3. The path gate still omits `rankings.json`, `waiver.json`, and the `sim`, `eggs`, and `managers` packages, which the image holds. A comment in `apps/api/Dockerfile.dockerignore` says that each push to `main` deploys the API, which is false. The flow list of `verify` has no flow of the sim page.
+4. Read 25 files: packages/sim/site/page/use-what-if.ts, packages/sim/site/page/sim-page.tsx, packages/sim/site/page/week-card.tsx, packages/sim/site/page/week-card.test.tsx, packages/sim/site/page/README.md, packages/sim/site/fixtures/sim.ts, packages/sim/site/fixtures/what-if-api.ts, packages/sim/site/fixtures/README.md, packages/sim/site/lib/what-if-api.ts, packages/sim/site/schema/what-if.ts, packages/sim/site/page/in-playoffs.test.tsx, packages/sim/site/stage/sim-stage.test.tsx, packages/sim/python/src/sim/published.py, apps/site/src/app/_routes/sim/your-sim-page.tsx, apps/site/AGENTS.md, apps/api/src/cornerstone_api/what_if.py, apps/api/Dockerfile.dockerignore, .github/workflows/deploy-api.yml, .github/workflows/check.yml, scripts/changed_apps.py, scripts/test_changed_apps.py, docs/adr/0015-a-port-has-one-fake.md, docs/adr/0017-a-deploy-of-the-api-runs-on-every-green-main-push.md, apps/pipeline/docs/runbook-site-api.md, .claude/skills/verify/SKILL.md.
