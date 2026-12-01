@@ -1,0 +1,1530 @@
+{
+  "schema_version": 2,
+  "season": 2026,
+  "week": 12,
+  "dates": "Nov 26 – Nov 30, 2026",
+  "publish_date": "Tue Dec 1, 2026",
+  "teams": {
+    "1": {
+      "roster_id": 1,
+      "name": "puurdygood",
+      "owner": "puurdygood",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/15d8afe3bd93111eed3ba87289274be3",
+      "wins": 8,
+      "losses": 4,
+      "points_for": 1484.32
+    },
+    "2": {
+      "roster_id": 2,
+      "name": "VarsityBlue2",
+      "owner": "VarsityBlue2",
+      "avatar_url": null,
+      "wins": 4,
+      "losses": 8,
+      "points_for": 1351.78
+    },
+    "3": {
+      "roster_id": 3,
+      "name": "BobBuckstein",
+      "owner": "BobBuckstein",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/d55d1f7075eda01948318de4af616075",
+      "wins": 7,
+      "losses": 5,
+      "points_for": 1449.78
+    },
+    "4": {
+      "roster_id": 4,
+      "name": "The Mean Machine",
+      "owner": "ebashrr",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/aa3757d78d955308dd59f3e8f0279310",
+      "wins": 3,
+      "losses": 9,
+      "points_for": 1270.3
+    },
+    "5": {
+      "roster_id": 5,
+      "name": "Skol Daddy",
+      "owner": "CoachOpa",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/9cb4f8c1cd10932bd54300be0172da87",
+      "wins": 6,
+      "losses": 6,
+      "points_for": 1584.12
+    },
+    "6": {
+      "roster_id": 6,
+      "name": "Mitseeker5000",
+      "owner": "Mitseeker5000",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/1837a5892ccc37af990477480a82960a",
+      "wins": 8,
+      "losses": 4,
+      "points_for": 1642.02
+    },
+    "7": {
+      "roster_id": 7,
+      "name": "Bo Girds",
+      "owner": "bkwon",
+      "avatar_url": "https://sleepercdn.com/uploads/07bb6c8073ecdfa7326fe4f04bbf8983.jpg",
+      "wins": 6,
+      "losses": 6,
+      "points_for": 1537.88
+    },
+    "8": {
+      "roster_id": 8,
+      "name": "Hock Tua 💦",
+      "owner": "JuJuCase",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/9cd4f84783fdf0a7fbe4459ff905eff1",
+      "wins": 7,
+      "losses": 5,
+      "points_for": 1609.3
+    },
+    "9": {
+      "roster_id": 9,
+      "name": "kaiedmonds",
+      "owner": "kaiedmonds",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/b3338675f635c2c1f42b469621d38ec6",
+      "wins": 7,
+      "losses": 5,
+      "points_for": 1574.66
+    },
+    "10": {
+      "roster_id": 10,
+      "name": "Davlionman",
+      "owner": "Davlionman",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/693c46ffc5727c288cc43658a283eb71",
+      "wins": 8,
+      "losses": 4,
+      "points_for": 1469.02
+    },
+    "11": {
+      "roster_id": 11,
+      "name": "Breece Mode",
+      "owner": "smiddyj7",
+      "avatar_url": "https://sleepercdn.com/uploads/0875d8e398f7d5dc3c03b363eb9518ff.jpg",
+      "wins": 5,
+      "losses": 7,
+      "points_for": 1517.62
+    },
+    "12": {
+      "roster_id": 12,
+      "name": "The Dart Side",
+      "owner": "rgomes7",
+      "avatar_url": "https://sleepercdn.com/uploads/fbe9820cc44d4c8f2b27551b41d72bea.jpg",
+      "wins": 3,
+      "losses": 9,
+      "points_for": 1224.98
+    }
+  },
+  "pick": {
+    "reason": "Closest Finish",
+    "sides": [
+      {
+        "team": {
+          "roster_id": 1,
+          "name": "puurdygood",
+          "owner": "puurdygood",
+          "avatar_url": "https://sleepercdn.com/avatars/thumbs/15d8afe3bd93111eed3ba87289274be3",
+          "wins": 8,
+          "losses": 4,
+          "points_for": 1484.32
+        },
+        "score": 116.94,
+        "top": {
+          "player_id": "4034",
+          "name": "Christian McCaffrey",
+          "position": "RB",
+          "nfl_team": "SF",
+          "points": 19.1,
+          "projection": 17.66,
+          "season_avg": null,
+          "started": true,
+          "slot": "FLEX",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "winner": true,
+        "loser": false
+      },
+      {
+        "team": {
+          "roster_id": 4,
+          "name": "The Mean Machine",
+          "owner": "ebashrr",
+          "avatar_url": "https://sleepercdn.com/avatars/thumbs/aa3757d78d955308dd59f3e8f0279310",
+          "wins": 3,
+          "losses": 9,
+          "points_for": 1270.3
+        },
+        "score": 109.02,
+        "top": {
+          "player_id": "6813",
+          "name": "Jonathan Taylor",
+          "position": "RB",
+          "nfl_team": "IND",
+          "points": 32.9,
+          "projection": 15.94,
+          "season_avg": null,
+          "started": true,
+          "slot": "RB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "winner": false,
+        "loser": true
+      }
+    ]
+  },
+  "motw": {
+    "matchup_id": 3,
+    "winner": 1,
+    "loser": 4,
+    "score_w": 116.94,
+    "score_l": 109.02,
+    "margin": 7.92,
+    "top_scorer": {
+      "1": {
+        "player_id": "4034",
+        "name": "Christian McCaffrey",
+        "position": "RB",
+        "nfl_team": "SF",
+        "points": 19.1,
+        "projection": 17.66,
+        "season_avg": null,
+        "started": true,
+        "slot": "FLEX",
+        "injury_status": null,
+        "injury_body_part": null
+      },
+      "4": {
+        "player_id": "6813",
+        "name": "Jonathan Taylor",
+        "position": "RB",
+        "nfl_team": "IND",
+        "points": 32.9,
+        "projection": 15.94,
+        "season_avg": null,
+        "started": true,
+        "slot": "RB",
+        "injury_status": null,
+        "injury_body_part": null
+      }
+    },
+    "drivers": [
+      {
+        "player_id": "6813",
+        "name": "Jonathan Taylor",
+        "position": "RB",
+        "nfl_team": "IND",
+        "points": 32.9,
+        "projection": 15.94,
+        "season_avg": null,
+        "started": true,
+        "slot": "RB",
+        "injury_status": null,
+        "injury_body_part": null
+      }
+    ],
+    "swing": [
+      {
+        "player_id": "4034",
+        "name": "Christian McCaffrey",
+        "position": "RB",
+        "nfl_team": "SF",
+        "points": 19.1,
+        "projection": 17.66,
+        "season_avg": null,
+        "started": true,
+        "slot": "FLEX",
+        "injury_status": null,
+        "injury_body_part": null
+      },
+      {
+        "player_id": "8150",
+        "name": "Kyren Williams",
+        "position": "RB",
+        "nfl_team": "LAR",
+        "points": 16.5,
+        "projection": 14.74,
+        "season_avg": null,
+        "started": true,
+        "slot": "RB",
+        "injury_status": "Questionable",
+        "injury_body_part": "Toe"
+      },
+      {
+        "player_id": "7569",
+        "name": "Nico Collins",
+        "position": "WR",
+        "nfl_team": "HOU",
+        "points": 16.2,
+        "projection": 17.46,
+        "season_avg": null,
+        "started": true,
+        "slot": "WR",
+        "injury_status": null,
+        "injury_body_part": null
+      },
+      {
+        "player_id": "4199",
+        "name": "Aaron Jones Sr.",
+        "position": "RB",
+        "nfl_team": "MIN",
+        "points": 14.0,
+        "projection": 11.17,
+        "season_avg": null,
+        "started": true,
+        "slot": "RB",
+        "injury_status": null,
+        "injury_body_part": null
+      },
+      {
+        "player_id": "12526",
+        "name": "Tetairoa McMillan",
+        "position": "WR",
+        "nfl_team": "CAR",
+        "points": 13.7,
+        "projection": 14.17,
+        "season_avg": null,
+        "started": true,
+        "slot": "FLEX",
+        "injury_status": null,
+        "injury_body_part": null
+      },
+      {
+        "player_id": "1166",
+        "name": "Kirk Cousins",
+        "position": "QB",
+        "nfl_team": "MIN",
+        "points": 12.24,
+        "projection": 17.55,
+        "season_avg": null,
+        "started": true,
+        "slot": "QB",
+        "injury_status": null,
+        "injury_body_part": null
+      },
+      {
+        "player_id": "12506",
+        "name": "Harold Fannin Jr.",
+        "position": "TE",
+        "nfl_team": "CLE",
+        "points": 10.9,
+        "projection": 10.59,
+        "season_avg": null,
+        "started": true,
+        "slot": "FLEX",
+        "injury_status": null,
+        "injury_body_part": null
+      },
+      {
+        "player_id": "9480",
+        "name": "Brenton Strange",
+        "position": "TE",
+        "nfl_team": "JAX",
+        "points": 10.8,
+        "projection": null,
+        "season_avg": null,
+        "started": true,
+        "slot": "TE",
+        "injury_status": "Out",
+        "injury_body_part": "Concussion"
+      }
+    ],
+    "bench_regret": [
+      [
+        {
+          "player_id": "4177",
+          "name": "Mack Hollins",
+          "position": "WR",
+          "nfl_team": "NE",
+          "points": 12.2,
+          "projection": 8.57,
+          "season_avg": null,
+          "started": false,
+          "slot": null,
+          "injury_status": "Questionable",
+          "injury_body_part": "Ankle"
+        },
+        {
+          "player_id": "6801",
+          "name": "Tee Higgins",
+          "position": "WR",
+          "nfl_team": "CIN",
+          "points": 0.0,
+          "projection": null,
+          "season_avg": null,
+          "started": true,
+          "slot": "FLEX",
+          "injury_status": "Out",
+          "injury_body_part": "Hamstring"
+        }
+      ]
+    ],
+    "recent_moves": [
+      {
+        "player_id": "11565",
+        "roster_id": 4,
+        "kind": "free_agent",
+        "week": 12,
+        "bid": null
+      }
+    ]
+  },
+  "game_changer": {
+    "award": {
+      "key": "game_changer",
+      "line": {
+        "player_id": "7525",
+        "name": "DeVonta Smith",
+        "position": "WR",
+        "nfl_team": "PHI",
+        "points": 43.0,
+        "projection": 14.13,
+        "season_avg": null,
+        "started": true,
+        "slot": "WR",
+        "injury_status": "Questionable",
+        "injury_body_part": "Back"
+      },
+      "roster_id": 5,
+      "matchup_id": 1,
+      "reason": "DeVonta Smith scored 43.0 on a 14.13 projection, 28.87 over, in a 30.52-point win."
+    },
+    "team": "Skol Daddy"
+  },
+  "awards": [
+    {
+      "title": "Top Scorer",
+      "missing": false,
+      "player": "Jahmyr Gibbs",
+      "player_id": "9221",
+      "points": 48.2,
+      "team": "Davlionman",
+      "projection": null
+    },
+    {
+      "title": "MVB · Most Valuable Benchwarmer",
+      "missing": false,
+      "player": "Bryce Young",
+      "player_id": "9228",
+      "points": 24.16,
+      "team": "The Dart Side",
+      "projection": null
+    },
+    {
+      "title": "Underperformer",
+      "missing": false,
+      "player": "Ja'Marr Chase",
+      "player_id": "7564",
+      "points": 2.5,
+      "team": "Skol Daddy",
+      "projection": 20.26
+    },
+    {
+      "title": "Overachiever",
+      "missing": false,
+      "player": "DeVonta Smith",
+      "player_id": "7525",
+      "points": 43.0,
+      "team": "Skol Daddy",
+      "projection": 14.13
+    }
+  ],
+  "leaders": [
+    {
+      "position": "QB",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Dak Prescott",
+          "player_id": "3294",
+          "nfl_team": "DAL",
+          "points": 30.54,
+          "team": "VarsityBlue2"
+        },
+        {
+          "rank": 2,
+          "player": "Caleb Williams",
+          "player_id": "11560",
+          "nfl_team": "CHI",
+          "points": 29.3,
+          "team": "kaiedmonds"
+        },
+        {
+          "rank": 3,
+          "player": "C.J. Stroud",
+          "player_id": "9758",
+          "nfl_team": "HOU",
+          "points": 28.54,
+          "team": "Davlionman"
+        }
+      ]
+    },
+    {
+      "position": "RB",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Jahmyr Gibbs",
+          "player_id": "9221",
+          "nfl_team": "DET",
+          "points": 48.2,
+          "team": "Davlionman"
+        },
+        {
+          "rank": 2,
+          "player": "Chuba Hubbard",
+          "player_id": "7594",
+          "nfl_team": "CAR",
+          "points": 44.0,
+          "team": "kaiedmonds"
+        },
+        {
+          "rank": 3,
+          "player": "Rhamondre Stevenson",
+          "player_id": "7611",
+          "nfl_team": "NE",
+          "points": 42.0,
+          "team": "Breece Mode"
+        }
+      ]
+    },
+    {
+      "position": "WR",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "DeVonta Smith",
+          "player_id": "7525",
+          "nfl_team": "PHI",
+          "points": 43.0,
+          "team": "Skol Daddy"
+        },
+        {
+          "rank": 2,
+          "player": "Jalen Coker",
+          "player_id": "11646",
+          "nfl_team": "CAR",
+          "points": 28.2,
+          "team": "BobBuckstein"
+        },
+        {
+          "rank": 3,
+          "player": "Jaxon Smith-Njigba",
+          "player_id": "9488",
+          "nfl_team": "SEA",
+          "points": 26.8,
+          "team": "Breece Mode"
+        }
+      ]
+    },
+    {
+      "position": "TE",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Trey McBride",
+          "player_id": "8130",
+          "nfl_team": "ARI",
+          "points": 18.7,
+          "team": "Hock Tua 💦"
+        },
+        {
+          "rank": 2,
+          "player": "T.J. Hockenson",
+          "player_id": "5844",
+          "nfl_team": "MIN",
+          "points": 18.3,
+          "team": "Skol Daddy"
+        },
+        {
+          "rank": 3,
+          "player": "Sam LaPorta",
+          "player_id": "10859",
+          "nfl_team": "DET",
+          "points": 14.4,
+          "team": "VarsityBlue2"
+        }
+      ]
+    }
+  ],
+  "trades": [],
+  "matchups": [
+    {
+      "id": 1,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 5,
+            "name": "Skol Daddy",
+            "owner": "CoachOpa",
+            "avatar_url": "https://sleepercdn.com/avatars/thumbs/9cb4f8c1cd10932bd54300be0172da87",
+            "wins": 6,
+            "losses": 6,
+            "points_for": 1584.12
+          },
+          "score": 137.94,
+          "top": {
+            "player_id": "7525",
+            "name": "DeVonta Smith",
+            "position": "WR",
+            "nfl_team": "PHI",
+            "points": 43.0,
+            "projection": 14.13,
+            "season_avg": null,
+            "started": true,
+            "slot": "WR",
+            "injury_status": "Questionable",
+            "injury_body_part": "Back"
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 7,
+            "name": "Bo Girds",
+            "owner": "bkwon",
+            "avatar_url": "https://sleepercdn.com/uploads/07bb6c8073ecdfa7326fe4f04bbf8983.jpg",
+            "wins": 6,
+            "losses": 6,
+            "points_for": 1537.88
+          },
+          "score": 107.42,
+          "top": {
+            "player_id": "9997",
+            "name": "Zay Flowers",
+            "position": "WR",
+            "nfl_team": "BAL",
+            "points": 22.0,
+            "projection": 16.48,
+            "season_avg": null,
+            "started": true,
+            "slot": "WR",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "Skol Daddy beat Bo Girds in an upset and climbed to 7th, with DeVonta Smith's 43 outscoring the margin on his own. The losers fell out of the playoff spots, and the new pickups Jack Bech and Josh Cameron managed 1.3 and 10.8. Brock Bowers is now listed Out, while Joe Burrow and DeVonta Smith are now listed Questionable."
+    },
+    {
+      "id": 2,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 6,
+            "name": "Mitseeker5000",
+            "owner": "Mitseeker5000",
+            "avatar_url": "https://sleepercdn.com/avatars/thumbs/1837a5892ccc37af990477480a82960a",
+            "wins": 8,
+            "losses": 4,
+            "points_for": 1642.02
+          },
+          "score": 168.0,
+          "top": {
+            "player_id": "7588",
+            "name": "Javonte Williams",
+            "position": "RB",
+            "nfl_team": "DAL",
+            "points": 33.3,
+            "projection": 19.36,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 11,
+            "name": "Breece Mode",
+            "owner": "smiddyj7",
+            "avatar_url": "https://sleepercdn.com/uploads/0875d8e398f7d5dc3c03b363eb9518ff.jpg",
+            "wins": 5,
+            "losses": 7,
+            "points_for": 1517.62
+          },
+          "score": 130.62,
+          "top": {
+            "player_id": "7611",
+            "name": "Rhamondre Stevenson",
+            "position": "RB",
+            "nfl_team": "NE",
+            "points": 42.0,
+            "projection": 15.29,
+            "season_avg": null,
+            "started": true,
+            "slot": "FLEX",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "Mitseeker5000 grabbed the lead after Thursday, never gave it back, and stays on top of the standings. The losing side got 42 from Rhamondre Stevenson and 2.3 from Breece Hall, the actual Breece in Breece Mode. They have now lost 3 straight, and their playoff odds slid to about 3% this week."
+    },
+    {
+      "id": 3,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 1,
+            "name": "puurdygood",
+            "owner": "puurdygood",
+            "avatar_url": "https://sleepercdn.com/avatars/thumbs/15d8afe3bd93111eed3ba87289274be3",
+            "wins": 8,
+            "losses": 4,
+            "points_for": 1484.32
+          },
+          "score": 116.94,
+          "top": {
+            "player_id": "4034",
+            "name": "Christian McCaffrey",
+            "position": "RB",
+            "nfl_team": "SF",
+            "points": 19.1,
+            "projection": 17.66,
+            "season_avg": null,
+            "started": true,
+            "slot": "FLEX",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 4,
+            "name": "The Mean Machine",
+            "owner": "ebashrr",
+            "avatar_url": "https://sleepercdn.com/avatars/thumbs/aa3757d78d955308dd59f3e8f0279310",
+            "wins": 3,
+            "losses": 9,
+            "points_for": 1270.3
+          },
+          "score": 109.02,
+          "top": {
+            "player_id": "6813",
+            "name": "Jonathan Taylor",
+            "position": "RB",
+            "nfl_team": "IND",
+            "points": 32.9,
+            "projection": 15.94,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": true,
+      "recap": "Down 5.78 after Sunday night, puurdygood took the win on Monday with Tetairoa McMillan scoring 13.7, even with Brenton Strange hurt in his game and now listed Out and Kyren Williams now listed Questionable. The Mean Machine started Tee Higgins, listed Questionable before kickoff and now listed Out, for a goose egg while Mack Hollins sat on the bench, a swap that would have flipped the result. New pickup J.J. McCarthy managed 15.62, the losing streak is now 5, and they are officially out of the playoff race."
+    },
+    {
+      "id": 4,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 3,
+            "name": "BobBuckstein",
+            "owner": "BobBuckstein",
+            "avatar_url": "https://sleepercdn.com/avatars/thumbs/d55d1f7075eda01948318de4af616075",
+            "wins": 7,
+            "losses": 5,
+            "points_for": 1449.78
+          },
+          "score": 110.24,
+          "top": {
+            "player_id": "11646",
+            "name": "Jalen Coker",
+            "position": "WR",
+            "nfl_team": "CAR",
+            "points": 28.2,
+            "projection": 11.02,
+            "season_avg": null,
+            "started": true,
+            "slot": "FLEX",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 2,
+            "name": "VarsityBlue2",
+            "owner": "VarsityBlue2",
+            "avatar_url": null,
+            "wins": 4,
+            "losses": 8,
+            "points_for": 1351.78
+          },
+          "score": 86.54,
+          "top": {
+            "player_id": "3294",
+            "name": "Dak Prescott",
+            "position": "QB",
+            "nfl_team": "DAL",
+            "points": 30.54,
+            "projection": 20.78,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "VarsityBlue2 held the lead through Sunday night, then Jalen Coker dropped 28.2 on Monday for BobBuckstein and outscored the margin on his own. The win slides them into the last playoff spot, while the losers are now out of the playoff race, with 13.5 from new pickup Jordan Mason buying nothing. Saquon Barkley, Cam Skattebo and Antonio Williams are now listed Questionable, and Colston Loveland is now listed Out."
+    },
+    {
+      "id": 5,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 10,
+            "name": "Davlionman",
+            "owner": "Davlionman",
+            "avatar_url": "https://sleepercdn.com/avatars/thumbs/693c46ffc5727c288cc43658a283eb71",
+            "wins": 8,
+            "losses": 4,
+            "points_for": 1469.02
+          },
+          "score": 143.04,
+          "top": {
+            "player_id": "9221",
+            "name": "Jahmyr Gibbs",
+            "position": "RB",
+            "nfl_team": "DET",
+            "points": 48.2,
+            "projection": 26.11,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 12,
+            "name": "The Dart Side",
+            "owner": "rgomes7",
+            "avatar_url": "https://sleepercdn.com/uploads/fbe9820cc44d4c8f2b27551b41d72bea.jpg",
+            "wins": 3,
+            "losses": 9,
+            "points_for": 1224.98
+          },
+          "score": 128.42,
+          "top": {
+            "player_id": "11620",
+            "name": "Rome Odunze",
+            "position": "WR",
+            "nfl_team": "CHI",
+            "points": 26.7,
+            "projection": 12.88,
+            "season_avg": null,
+            "started": true,
+            "slot": "WR",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "Jahmyr Gibbs won it with 48.2, and Davlionman climbed to 3rd after trailing through Friday. The Dart Side posted a season high and still lost, and at 3-9 their playoff odds hit 0% this week. Their quarterback Tyler Shough is now listed Questionable with a shoulder issue, though this side has nothing left to play for."
+    },
+    {
+      "id": 6,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 9,
+            "name": "kaiedmonds",
+            "owner": "kaiedmonds",
+            "avatar_url": "https://sleepercdn.com/avatars/thumbs/b3338675f635c2c1f42b469621d38ec6",
+            "wins": 7,
+            "losses": 5,
+            "points_for": 1574.66
+          },
+          "score": 169.9,
+          "top": {
+            "player_id": "7594",
+            "name": "Chuba Hubbard",
+            "position": "RB",
+            "nfl_team": "CAR",
+            "points": 44.0,
+            "projection": 15.61,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 8,
+            "name": "Hock Tua 💦",
+            "owner": "JuJuCase",
+            "avatar_url": "https://sleepercdn.com/avatars/thumbs/9cd4f84783fdf0a7fbe4459ff905eff1",
+            "wins": 7,
+            "losses": 5,
+            "points_for": 1609.3
+          },
+          "score": 143.66,
+          "top": {
+            "player_id": "11584",
+            "name": "Bucky Irving",
+            "position": "RB",
+            "nfl_team": "TB",
+            "points": 29.7,
+            "projection": 20.73,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "Chuba Hubbard won it for kaiedmonds, dropping 44 as they beat Hock Tua 💦 by 26.24 in an upset. The losers slid to 4th, and the winners' playoff odds climbed to about 84% this week. Christian Watson was hurt in this game and is now listed Out, while Deebo Samuel Sr., also hurt in this one, is now listed Questionable, as are Ollie Gordon II, Zach Charbonnet and Caleb Williams."
+    }
+  ],
+  "median": null,
+  "table": [
+    {
+      "standing": {
+        "rank": 1,
+        "roster_id": 6,
+        "wins": 8,
+        "losses": 4,
+        "points_for": 1642.02,
+        "in_playoffs": true,
+        "games_from_cut": 1,
+        "schedule_strength": 0.33,
+        "strength_rank": 10
+      },
+      "team": {
+        "roster_id": 6,
+        "name": "Mitseeker5000",
+        "owner": "Mitseeker5000",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/1837a5892ccc37af990477480a82960a",
+        "wins": 8,
+        "losses": 4,
+        "points_for": 1642.02
+      }
+    },
+    {
+      "standing": {
+        "rank": 2,
+        "roster_id": 1,
+        "wins": 8,
+        "losses": 4,
+        "points_for": 1484.32,
+        "in_playoffs": true,
+        "games_from_cut": 1,
+        "schedule_strength": 0.5,
+        "strength_rank": 7
+      },
+      "team": {
+        "roster_id": 1,
+        "name": "puurdygood",
+        "owner": "puurdygood",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/15d8afe3bd93111eed3ba87289274be3",
+        "wins": 8,
+        "losses": 4,
+        "points_for": 1484.32
+      }
+    },
+    {
+      "standing": {
+        "rank": 3,
+        "roster_id": 10,
+        "wins": 8,
+        "losses": 4,
+        "points_for": 1469.02,
+        "in_playoffs": true,
+        "games_from_cut": 1,
+        "schedule_strength": 0.58,
+        "strength_rank": 4
+      },
+      "team": {
+        "roster_id": 10,
+        "name": "Davlionman",
+        "owner": "Davlionman",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/693c46ffc5727c288cc43658a283eb71",
+        "wins": 8,
+        "losses": 4,
+        "points_for": 1469.02
+      }
+    },
+    {
+      "standing": {
+        "rank": 4,
+        "roster_id": 8,
+        "wins": 7,
+        "losses": 5,
+        "points_for": 1609.3,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": 0.67,
+        "strength_rank": 1
+      },
+      "team": {
+        "roster_id": 8,
+        "name": "Hock Tua 💦",
+        "owner": "JuJuCase",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/9cd4f84783fdf0a7fbe4459ff905eff1",
+        "wins": 7,
+        "losses": 5,
+        "points_for": 1609.3
+      }
+    },
+    {
+      "standing": {
+        "rank": 5,
+        "roster_id": 9,
+        "wins": 7,
+        "losses": 5,
+        "points_for": 1574.66,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": 0.58,
+        "strength_rank": 5
+      },
+      "team": {
+        "roster_id": 9,
+        "name": "kaiedmonds",
+        "owner": "kaiedmonds",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/b3338675f635c2c1f42b469621d38ec6",
+        "wins": 7,
+        "losses": 5,
+        "points_for": 1574.66
+      }
+    },
+    {
+      "standing": {
+        "rank": 6,
+        "roster_id": 3,
+        "wins": 7,
+        "losses": 5,
+        "points_for": 1449.78,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": 0.58,
+        "strength_rank": 6
+      },
+      "team": {
+        "roster_id": 3,
+        "name": "BobBuckstein",
+        "owner": "BobBuckstein",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/d55d1f7075eda01948318de4af616075",
+        "wins": 7,
+        "losses": 5,
+        "points_for": 1449.78
+      }
+    },
+    {
+      "standing": {
+        "rank": 7,
+        "roster_id": 5,
+        "wins": 6,
+        "losses": 6,
+        "points_for": 1584.12,
+        "in_playoffs": false,
+        "games_from_cut": -1,
+        "schedule_strength": 0.42,
+        "strength_rank": 9
+      },
+      "team": {
+        "roster_id": 5,
+        "name": "Skol Daddy",
+        "owner": "CoachOpa",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/9cb4f8c1cd10932bd54300be0172da87",
+        "wins": 6,
+        "losses": 6,
+        "points_for": 1584.12
+      }
+    },
+    {
+      "standing": {
+        "rank": 8,
+        "roster_id": 7,
+        "wins": 6,
+        "losses": 6,
+        "points_for": 1537.88,
+        "in_playoffs": false,
+        "games_from_cut": -1,
+        "schedule_strength": 0.67,
+        "strength_rank": 2
+      },
+      "team": {
+        "roster_id": 7,
+        "name": "Bo Girds",
+        "owner": "bkwon",
+        "avatar_url": "https://sleepercdn.com/uploads/07bb6c8073ecdfa7326fe4f04bbf8983.jpg",
+        "wins": 6,
+        "losses": 6,
+        "points_for": 1537.88
+      }
+    },
+    {
+      "standing": {
+        "rank": 9,
+        "roster_id": 11,
+        "wins": 5,
+        "losses": 7,
+        "points_for": 1517.62,
+        "in_playoffs": false,
+        "games_from_cut": -2,
+        "schedule_strength": 0.5,
+        "strength_rank": 8
+      },
+      "team": {
+        "roster_id": 11,
+        "name": "Breece Mode",
+        "owner": "smiddyj7",
+        "avatar_url": "https://sleepercdn.com/uploads/0875d8e398f7d5dc3c03b363eb9518ff.jpg",
+        "wins": 5,
+        "losses": 7,
+        "points_for": 1517.62
+      }
+    },
+    {
+      "standing": {
+        "rank": 10,
+        "roster_id": 2,
+        "wins": 4,
+        "losses": 8,
+        "points_for": 1351.78,
+        "in_playoffs": false,
+        "games_from_cut": -3,
+        "schedule_strength": 0.67,
+        "strength_rank": 3
+      },
+      "team": {
+        "roster_id": 2,
+        "name": "VarsityBlue2",
+        "owner": "VarsityBlue2",
+        "avatar_url": null,
+        "wins": 4,
+        "losses": 8,
+        "points_for": 1351.78
+      }
+    },
+    {
+      "standing": {
+        "rank": 11,
+        "roster_id": 4,
+        "wins": 3,
+        "losses": 9,
+        "points_for": 1270.3,
+        "in_playoffs": false,
+        "games_from_cut": -4,
+        "schedule_strength": 0.25,
+        "strength_rank": 11
+      },
+      "team": {
+        "roster_id": 4,
+        "name": "The Mean Machine",
+        "owner": "ebashrr",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/aa3757d78d955308dd59f3e8f0279310",
+        "wins": 3,
+        "losses": 9,
+        "points_for": 1270.3
+      }
+    },
+    {
+      "standing": {
+        "rank": 12,
+        "roster_id": 12,
+        "wins": 3,
+        "losses": 9,
+        "points_for": 1224.98,
+        "in_playoffs": false,
+        "games_from_cut": -4,
+        "schedule_strength": 0.25,
+        "strength_rank": 12
+      },
+      "team": {
+        "roster_id": 12,
+        "name": "The Dart Side",
+        "owner": "rgomes7",
+        "avatar_url": "https://sleepercdn.com/uploads/fbe9820cc44d4c8f2b27551b41d72bea.jpg",
+        "wins": 3,
+        "losses": 9,
+        "points_for": 1224.98
+      }
+    }
+  ],
+  "next": [
+    {
+      "a": {
+        "roster_id": 5,
+        "name": "Skol Daddy",
+        "owner": "CoachOpa",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/9cb4f8c1cd10932bd54300be0172da87",
+        "wins": 6,
+        "losses": 6,
+        "points_for": 1584.12,
+        "byes": [
+          {
+            "player_id": "11604",
+            "name": "Brock Bowers",
+            "position": "TE",
+            "key": true
+          },
+          {
+            "player_id": "5012",
+            "name": "Mark Andrews",
+            "position": "TE",
+            "key": false
+          },
+          {
+            "player_id": "1373",
+            "name": "Geno Smith",
+            "position": "QB",
+            "key": false
+          }
+        ]
+      },
+      "b": {
+        "roster_id": 11,
+        "name": "Breece Mode",
+        "owner": "smiddyj7",
+        "avatar_url": "https://sleepercdn.com/uploads/0875d8e398f7d5dc3c03b363eb9518ff.jpg",
+        "wins": 5,
+        "losses": 7,
+        "points_for": 1517.62,
+        "byes": [
+          {
+            "player_id": "12518",
+            "name": "Tyler Warren",
+            "position": "TE",
+            "key": true
+          },
+          {
+            "player_id": "3198",
+            "name": "Derrick Henry",
+            "position": "RB",
+            "key": true
+          },
+          {
+            "player_id": "8155",
+            "name": "Breece Hall",
+            "position": "RB",
+            "key": true
+          },
+          {
+            "player_id": "8146",
+            "name": "Garrett Wilson",
+            "position": "WR",
+            "key": true
+          },
+          {
+            "player_id": "13305",
+            "name": "Mike Washington Jr.",
+            "position": "RB",
+            "key": false
+          },
+          {
+            "player_id": "10213",
+            "name": "Tre Tucker",
+            "position": "WR",
+            "key": false
+          }
+        ]
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 1,
+        "name": "puurdygood",
+        "owner": "puurdygood",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/15d8afe3bd93111eed3ba87289274be3",
+        "wins": 8,
+        "losses": 4,
+        "points_for": 1484.32,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 7,
+        "name": "Bo Girds",
+        "owner": "bkwon",
+        "avatar_url": "https://sleepercdn.com/uploads/07bb6c8073ecdfa7326fe4f04bbf8983.jpg",
+        "wins": 6,
+        "losses": 6,
+        "points_for": 1537.88,
+        "byes": [
+          {
+            "player_id": "5995",
+            "name": "Justice Hill",
+            "position": "RB",
+            "key": true
+          },
+          {
+            "player_id": "9997",
+            "name": "Zay Flowers",
+            "position": "WR",
+            "key": true
+          },
+          {
+            "player_id": "13269",
+            "name": "Fernando Mendoza",
+            "position": "QB",
+            "key": false
+          },
+          {
+            "player_id": "12527",
+            "name": "Ashton Jeanty",
+            "position": "RB",
+            "key": false
+          },
+          {
+            "player_id": "12483",
+            "name": "Jack Bech",
+            "position": "WR",
+            "key": false
+          }
+        ]
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 2,
+        "name": "VarsityBlue2",
+        "owner": "VarsityBlue2",
+        "avatar_url": null,
+        "wins": 4,
+        "losses": 8,
+        "points_for": 1351.78,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 6,
+        "name": "Mitseeker5000",
+        "owner": "Mitseeker5000",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/1837a5892ccc37af990477480a82960a",
+        "wins": 8,
+        "losses": 4,
+        "points_for": 1642.02,
+        "byes": [
+          {
+            "player_id": "12498",
+            "name": "Mason Taylor",
+            "position": "TE",
+            "key": false
+          }
+        ]
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 4,
+        "name": "The Mean Machine",
+        "owner": "ebashrr",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/aa3757d78d955308dd59f3e8f0279310",
+        "wins": 3,
+        "losses": 9,
+        "points_for": 1270.3,
+        "byes": [
+          {
+            "player_id": "6813",
+            "name": "Jonathan Taylor",
+            "position": "RB",
+            "key": true
+          }
+        ]
+      },
+      "b": {
+        "roster_id": 12,
+        "name": "The Dart Side",
+        "owner": "rgomes7",
+        "avatar_url": "https://sleepercdn.com/uploads/fbe9820cc44d4c8f2b27551b41d72bea.jpg",
+        "wins": 3,
+        "losses": 9,
+        "points_for": 1224.98,
+        "byes": [
+          {
+            "player_id": "13293",
+            "name": "Ja'Kobi Lane",
+            "position": "WR",
+            "key": false
+          }
+        ]
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 3,
+        "name": "BobBuckstein",
+        "owner": "BobBuckstein",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/d55d1f7075eda01948318de4af616075",
+        "wins": 7,
+        "losses": 5,
+        "points_for": 1449.78,
+        "byes": [
+          {
+            "player_id": "9482",
+            "name": "Michael Mayer",
+            "position": "TE",
+            "key": false
+          },
+          {
+            "player_id": "11625",
+            "name": "Adonai Mitchell",
+            "position": "WR",
+            "key": false
+          }
+        ]
+      },
+      "b": {
+        "roster_id": 9,
+        "name": "kaiedmonds",
+        "owner": "kaiedmonds",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/b3338675f635c2c1f42b469621d38ec6",
+        "wins": 7,
+        "losses": 5,
+        "points_for": 1574.66,
+        "byes": []
+      },
+      "must_watch": true,
+      "reason": "BobBuckstein puts a 3-game win streak on the line, and both sit near the cut"
+    },
+    {
+      "a": {
+        "roster_id": 8,
+        "name": "Hock Tua 💦",
+        "owner": "JuJuCase",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/9cd4f84783fdf0a7fbe4459ff905eff1",
+        "wins": 7,
+        "losses": 5,
+        "points_for": 1609.3,
+        "byes": [
+          {
+            "player_id": "13276",
+            "name": "Omar Cooper Jr.",
+            "position": "WR",
+            "key": false
+          },
+          {
+            "player_id": "4881",
+            "name": "Lamar Jackson",
+            "position": "QB",
+            "key": false
+          }
+        ]
+      },
+      "b": {
+        "roster_id": 10,
+        "name": "Davlionman",
+        "owner": "Davlionman",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/693c46ffc5727c288cc43658a283eb71",
+        "wins": 8,
+        "losses": 4,
+        "points_for": 1469.02,
+        "byes": [
+          {
+            "player_id": "11576",
+            "name": "Braelon Allen",
+            "position": "RB",
+            "key": true
+          },
+          {
+            "player_id": "13424",
+            "name": "Seth McGowan",
+            "position": "RB",
+            "key": false
+          },
+          {
+            "player_id": "8142",
+            "name": "Alec Pierce",
+            "position": "WR",
+            "key": false
+          }
+        ]
+      },
+      "must_watch": true,
+      "reason": "Both sit near the cut, and lineups project 136.5 and 132.6 in a projected shootout"
+    }
+  ],
+  "blurbs": {
+    "motw": "Jonathan Taylor went for 32.9 and The Mean Machine still lost to puurdygood by 7.92. They led by 5.78 after Sunday night before Monday flipped it, with Tetairoa McMillan putting up 13.7 for the other side. Tee Higgins, listed Questionable before his game, started and scored 0 while Mack Hollins sat on the bench with 12.2, a swap that would have flipped the result. J.J. McCarthy, the new pickup off free agency, gave them 15.62, 1.4 short of his projection. Higgins is now listed Out, as is Brenton Strange after getting hurt in this game, and Kyren Williams and Treylon Burks are now listed Questionable. That makes 5 straight losses and a team now out of the playoff race, while the winners climbed to 2nd this week.",
+    "game_changer": "DeVonta Smith put up 43 for Skol Daddy on a projection of just 14.13. No started receiver in the league scored more this week. Without Smith, that is a loss: his 43 outscored the 30.52 margin over Bo Girds on his own. The win came in an upset, with his side sitting 8th before the week against a 5th-place opponent. Smith is now listed Questionable with a back issue as of Tuesday.",
+    "awards": "Skol Daddy's DeVonta Smith took both Game Changer and Overachiever, putting up 43 on a 14.13 projection. The same lineup also started the Underperformer, Ja'Marr Chase, who managed 2.5 on a 20.26 projection. Davlionman's Jahmyr Gibbs was Top Scorer, while The Dart Side left the MVB, Bryce Young, sitting on the bench. J.J. McCarthy, the new pickup for The Mean Machine, scored 15.62 and came in just under projection.",
+    "position_leaders": "Jahmyr Gibbs topped every started running back with 48.2 for Davlionman. Chuba Hubbard was close behind at 44 for kaiedmonds, handling 93 percent of his team's carries. DeVonta Smith led the receivers with 43 for Skol Daddy, on the 3rd-biggest share of his team's targets and air yards among started WRs. Trey McBride led the tight ends for Hock Tua 💦 and led them in passing volume too.",
+    "recap_1": "Skol Daddy beat Bo Girds in an upset and climbed to 7th, with DeVonta Smith's 43 outscoring the margin on his own. The losers fell out of the playoff spots, and the new pickups Jack Bech and Josh Cameron managed 1.3 and 10.8. Brock Bowers is now listed Out, while Joe Burrow and DeVonta Smith are now listed Questionable.",
+    "recap_2": "Mitseeker5000 grabbed the lead after Thursday, never gave it back, and stays on top of the standings. The losing side got 42 from Rhamondre Stevenson and 2.3 from Breece Hall, the actual Breece in Breece Mode. They have now lost 3 straight, and their playoff odds slid to about 3% this week.",
+    "recap_3": "Down 5.78 after Sunday night, puurdygood took the win on Monday with Tetairoa McMillan scoring 13.7, even with Brenton Strange hurt in his game and now listed Out and Kyren Williams now listed Questionable. The Mean Machine started Tee Higgins, listed Questionable before kickoff and now listed Out, for a goose egg while Mack Hollins sat on the bench, a swap that would have flipped the result. New pickup J.J. McCarthy managed 15.62, the losing streak is now 5, and they are officially out of the playoff race.",
+    "recap_4": "VarsityBlue2 held the lead through Sunday night, then Jalen Coker dropped 28.2 on Monday for BobBuckstein and outscored the margin on his own. The win slides them into the last playoff spot, while the losers are now out of the playoff race, with 13.5 from new pickup Jordan Mason buying nothing. Saquon Barkley, Cam Skattebo and Antonio Williams are now listed Questionable, and Colston Loveland is now listed Out.",
+    "recap_5": "Jahmyr Gibbs won it with 48.2, and Davlionman climbed to 3rd after trailing through Friday. The Dart Side posted a season high and still lost, and at 3-9 their playoff odds hit 0% this week. Their quarterback Tyler Shough is now listed Questionable with a shoulder issue, though this side has nothing left to play for.",
+    "recap_6": "Chuba Hubbard won it for kaiedmonds, dropping 44 as they beat Hock Tua 💦 by 26.24 in an upset. The losers slid to 4th, and the winners' playoff odds climbed to about 84% this week. Christian Watson was hurt in this game and is now listed Out, while Deebo Samuel Sr., also hurt in this one, is now listed Questionable, as are Ollie Gordon II, Zach Charbonnet and Caleb Williams.",
+    "next_week": "BobBuckstein puts a 3-game win streak on the line against kaiedmonds, with both sides sitting right at the cut. The streak side's playoff odds go to 90% with a win and 42% with a loss. Hock Tua 💦 against Davlionman is a top-of-the-table shootout, with lineups projected at 136.5 and 132.6. The side projecting higher lands at 99% playoff odds with a win and 78% with a loss. The Mean Machine puts a 5-game losing streak on the line against The Dart Side, both 3-9 and below the cut, in a showdown of the awful. Skol Daddy loses Brock Bowers to a bye, and nobody on that bench can fill his slot.",
+    "rankings": "Mitseeker5000 takes the top spot, up 3 places after a 37-point win. They lead the league in scoring and sit 1st in the standings at 8-4. Playoff odds of about 99% mean the banner can go to the printer. BobBuckstein climbs to 2nd on the back of 3 straight wins. That's a 7-5 record holding down the last playoff spot. kaiedmonds rose to 3rd after a 26-point win over the league's runner-up. The offense is humming at 145.25 a week over the last 3 weeks. Playoff odds of about 84% look comfortable from here. Davlionman moved up to 4th by beating the last-place team by 15. That win lifted them to 3rd in the standings at 8-4. Their scoring sits mid-pack, so the record is doing the talking. puurdygood climbed to 5th off an 8-point squeaker. They sit 2nd in the standings while ranking dead last in schedule played. Skol Daddy jumped 2 spots on a 31-point beatdown. Their scoring rank rose to 2nd in the league. At 6-6, they still sit 1 game below the cut. Hock Tua 💦 tumbled 5 spots after a 26-point loss. They've dropped 2 straight while posting 148.48 a week lately. Scoring that much and still losing takes real talent. Bo Girds crashed 7 places after a 31-point loss. Their results over the last 3 weeks slid all the way to 7th. They now sit outside the playoff spots. VarsityBlue2 holds at 9th with a 4-8 record. They're out of the playoff race, and the hardest remaining schedule awaits anyway. Breece Mode stays 10th and has now lost 3 straight. Playoff odds of about 3% are hanging by a thread. The Dart Side holds 11th at 3-9, already out of the playoff race. At least their scoring is trending up lately. The Mean Machine sits last in the power rankings on a 5-game losing streak. This side has produced 94.13 a week over the last 3 weeks. Not very mean."
+  },
+  "avatars": {
+    "1": "avatars/1.jpg",
+    "2": "../../images/avatar-default.svg",
+    "3": "avatars/3.jpg",
+    "4": "avatars/4.jpg",
+    "5": "avatars/5.jpg",
+    "6": "avatars/6.jpg",
+    "7": "avatars/7.jpg",
+    "8": "avatars/8.jpg",
+    "9": "avatars/9.jpg",
+    "10": "avatars/10.jpg",
+    "11": "avatars/11.jpg",
+    "12": "avatars/12.jpg"
+  },
+  "headshots": {
+    "7525": "headshots/7525.png",
+    "9221": "headshots/9221.png",
+    "9228": "headshots/9228.png",
+    "7564": "headshots/7564.png",
+    "3294": "headshots/3294.png",
+    "11560": "headshots/11560.png",
+    "9758": "headshots/9758.png",
+    "7594": "headshots/7594.png",
+    "7611": "headshots/7611.png",
+    "11646": "headshots/11646.png",
+    "9488": "headshots/9488.png",
+    "8130": "headshots/8130.png",
+    "5844": "headshots/5844.png",
+    "10859": "headshots/10859.png"
+  },
+  "summary": "Week 12 · Nov 26 – Nov 30, 2026 · puurdygood vs The Mean Machine"
+}

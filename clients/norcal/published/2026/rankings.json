@@ -1964,7 +1964,7 @@
           "rank": 4,
           "movement": 4,
           "components": {
-            "standing": 3,
+            "standing": 2,
             "form": 6,
             "schedule_played": 1,
             "scoring": 5
@@ -1999,7 +1999,7 @@
           "rank": 5,
           "movement": 5,
           "components": {
-            "standing": 2,
+            "standing": 3,
             "form": 4,
             "schedule_played": 12,
             "scoring": 6
@@ -3722,6 +3722,477 @@
             "bye": 0,
             "seed": null,
             "status": "open"
+          }
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "rows": [
+        {
+          "roster_id": 6,
+          "name": "Mitseeker5000",
+          "wins": 8,
+          "losses": 4,
+          "rank": 1,
+          "movement": 3,
+          "components": {
+            "standing": 1,
+            "form": 3,
+            "schedule_played": 3,
+            "scoring": 1
+          },
+          "blurb": [
+            {
+              "text": "Mitseeker5000 takes the top spot, up 3 places after a 37-point win.",
+              "fact_ids": [
+                "PR.6",
+                "PR.6.why"
+              ]
+            },
+            {
+              "text": "They lead the league in scoring and sit 1st in the standings at 8-4.",
+              "fact_ids": [
+                "PR.6",
+                "S.1"
+              ]
+            },
+            {
+              "text": "Playoff odds of about 99% mean the banner can go to the printer.",
+              "fact_ids": [
+                "ODDS.6"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 99,
+            "bye": 70,
+            "seed": 1,
+            "status": "open"
+          }
+        },
+        {
+          "roster_id": 3,
+          "name": "BobBuckstein",
+          "wins": 7,
+          "losses": 5,
+          "rank": 2,
+          "movement": 1,
+          "components": {
+            "standing": 6,
+            "form": 1,
+            "schedule_played": 2,
+            "scoring": 6
+          },
+          "blurb": [
+            {
+              "text": "BobBuckstein climbs to 2nd on the back of 3 straight wins.",
+              "fact_ids": [
+                "PR.3",
+                "H.3.streak"
+              ]
+            },
+            {
+              "text": "That's a 7-5 record holding down the last playoff spot.",
+              "fact_ids": [
+                "S.6"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 66,
+            "bye": 9,
+            "seed": 6,
+            "status": "open"
+          }
+        },
+        {
+          "roster_id": 9,
+          "name": "kaiedmonds",
+          "wins": 7,
+          "losses": 5,
+          "rank": 3,
+          "movement": 2,
+          "components": {
+            "standing": 5,
+            "form": 2,
+            "schedule_played": 4,
+            "scoring": 4
+          },
+          "blurb": [
+            {
+              "text": "kaiedmonds rose to 3rd after a 26-point win over the league's runner-up.",
+              "fact_ids": [
+                "PR.9",
+                "PR.9.why"
+              ]
+            },
+            {
+              "text": "The offense is humming at 145.25 a week over the last 3 weeks.",
+              "fact_ids": [
+                "H.9.trend"
+              ]
+            },
+            {
+              "text": "Playoff odds of about 84% look comfortable from here.",
+              "fact_ids": [
+                "ODDS.9"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 84,
+            "bye": 19,
+            "seed": 5,
+            "status": "open"
+          }
+        },
+        {
+          "roster_id": 10,
+          "name": "Davlionman",
+          "wins": 8,
+          "losses": 4,
+          "rank": 4,
+          "movement": 2,
+          "components": {
+            "standing": 3,
+            "form": 4,
+            "schedule_played": 5,
+            "scoring": 8
+          },
+          "blurb": [
+            {
+              "text": "Davlionman moved up to 4th by beating the last-place team by 15.",
+              "fact_ids": [
+                "PR.10",
+                "PR.10.why"
+              ]
+            },
+            {
+              "text": "That win lifted them to 3rd in the standings at 8-4.",
+              "fact_ids": [
+                "PR.10.why",
+                "S.3"
+              ]
+            },
+            {
+              "text": "Their scoring sits mid-pack, so the record is doing the talking.",
+              "fact_ids": [
+                "PR.10"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 92,
+            "bye": 32,
+            "seed": 3,
+            "status": "open"
+          }
+        },
+        {
+          "roster_id": 1,
+          "name": "puurdygood",
+          "wins": 8,
+          "losses": 4,
+          "rank": 5,
+          "movement": 2,
+          "components": {
+            "standing": 2,
+            "form": 5,
+            "schedule_played": 12,
+            "scoring": 7
+          },
+          "blurb": [
+            {
+              "text": "puurdygood climbed to 5th off an 8-point squeaker.",
+              "fact_ids": [
+                "PR.1",
+                "PR.1.why"
+              ]
+            },
+            {
+              "text": "They sit 2nd in the standings while ranking dead last in schedule played.",
+              "fact_ids": [
+                "PR.1"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 92,
+            "bye": 43,
+            "seed": 3,
+            "status": "open"
+          }
+        },
+        {
+          "roster_id": 5,
+          "name": "Skol Daddy",
+          "wins": 6,
+          "losses": 6,
+          "rank": 6,
+          "movement": 2,
+          "components": {
+            "standing": 7,
+            "form": 6,
+            "schedule_played": 7,
+            "scoring": 2
+          },
+          "blurb": [
+            {
+              "text": "Skol Daddy jumped 2 spots on a 31-point beatdown.",
+              "fact_ids": [
+                "PR.5",
+                "PR.5.why"
+              ]
+            },
+            {
+              "text": "Their scoring rank rose to 2nd in the league.",
+              "fact_ids": [
+                "PR.5.why"
+              ]
+            },
+            {
+              "text": "At 6-6, they still sit 1 game below the cut.",
+              "fact_ids": [
+                "S.7"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 42,
+            "bye": 1,
+            "seed": null,
+            "status": "open"
+          }
+        },
+        {
+          "roster_id": 8,
+          "name": "Hock Tua 💦",
+          "wins": 7,
+          "losses": 5,
+          "rank": 7,
+          "movement": -5,
+          "components": {
+            "standing": 4,
+            "form": 8,
+            "schedule_played": 1,
+            "scoring": 3
+          },
+          "blurb": [
+            {
+              "text": "Hock Tua 💦 tumbled 5 spots after a 26-point loss.",
+              "fact_ids": [
+                "PR.8",
+                "PR.8.why"
+              ]
+            },
+            {
+              "text": "They've dropped 2 straight while posting 148.48 a week lately.",
+              "fact_ids": [
+                "H.8.streak",
+                "H.8.trend"
+              ]
+            },
+            {
+              "text": "Scoring that much and still losing takes real talent.",
+              "fact_ids": [
+                "H.8.streak",
+                "H.8.trend"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 90,
+            "bye": 27,
+            "seed": 4,
+            "status": "open"
+          }
+        },
+        {
+          "roster_id": 7,
+          "name": "Bo Girds",
+          "wins": 6,
+          "losses": 6,
+          "rank": 8,
+          "movement": -7,
+          "components": {
+            "standing": 8,
+            "form": 7,
+            "schedule_played": 8,
+            "scoring": 5
+          },
+          "blurb": [
+            {
+              "text": "Bo Girds crashed 7 places after a 31-point loss.",
+              "fact_ids": [
+                "PR.7",
+                "PR.7.why"
+              ]
+            },
+            {
+              "text": "Their results over the last 3 weeks slid all the way to 7th.",
+              "fact_ids": [
+                "PR.7.why"
+              ]
+            },
+            {
+              "text": "They now sit outside the playoff spots.",
+              "fact_ids": [
+                "S.8"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 30,
+            "bye": 1,
+            "seed": null,
+            "status": "open"
+          }
+        },
+        {
+          "roster_id": 2,
+          "name": "VarsityBlue2",
+          "wins": 4,
+          "losses": 8,
+          "rank": 9,
+          "movement": 0,
+          "components": {
+            "standing": 10,
+            "form": 9,
+            "schedule_played": 6,
+            "scoring": 10
+          },
+          "blurb": [
+            {
+              "text": "VarsityBlue2 holds at 9th with a 4-8 record.",
+              "fact_ids": [
+                "PR.2",
+                "S.10"
+              ]
+            },
+            {
+              "text": "They're out of the playoff race, and the hardest remaining schedule awaits anyway.",
+              "fact_ids": [
+                "ODDS.2",
+                "ODDS.2.why"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 11,
+          "name": "Breece Mode",
+          "wins": 5,
+          "losses": 7,
+          "rank": 10,
+          "movement": 0,
+          "components": {
+            "standing": 9,
+            "form": 11,
+            "schedule_played": 10,
+            "scoring": 9
+          },
+          "blurb": [
+            {
+              "text": "Breece Mode stays 10th and has now lost 3 straight.",
+              "fact_ids": [
+                "PR.11",
+                "H.11.streak"
+              ]
+            },
+            {
+              "text": "Playoff odds of about 3% are hanging by a thread.",
+              "fact_ids": [
+                "ODDS.11"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 3,
+            "bye": 0,
+            "seed": null,
+            "status": "open"
+          }
+        },
+        {
+          "roster_id": 12,
+          "name": "The Dart Side",
+          "wins": 3,
+          "losses": 9,
+          "rank": 11,
+          "movement": 0,
+          "components": {
+            "standing": 12,
+            "form": 10,
+            "schedule_played": 9,
+            "scoring": 12
+          },
+          "blurb": [
+            {
+              "text": "The Dart Side holds 11th at 3-9, already out of the playoff race.",
+              "fact_ids": [
+                "PR.12",
+                "S.12",
+                "ODDS.12"
+              ]
+            },
+            {
+              "text": "At least their scoring is trending up lately.",
+              "fact_ids": [
+                "H.12.trend"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 4,
+          "name": "The Mean Machine",
+          "wins": 3,
+          "losses": 9,
+          "rank": 12,
+          "movement": 0,
+          "components": {
+            "standing": 11,
+            "form": 12,
+            "schedule_played": 11,
+            "scoring": 11
+          },
+          "blurb": [
+            {
+              "text": "The Mean Machine sits last in the power rankings on a 5-game losing streak.",
+              "fact_ids": [
+                "PR.4",
+                "H.4.streak"
+              ]
+            },
+            {
+              "text": "This side has produced 94.13 a week over the last 3 weeks.",
+              "fact_ids": [
+                "H.4.trend"
+              ]
+            },
+            {
+              "text": "Not very mean.",
+              "fact_ids": []
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
           }
         }
       ]
