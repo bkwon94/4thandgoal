@@ -93,7 +93,7 @@ function PlayoffSimPage({
 }) {
   const file = sim.pages[you];
   const playoffs = file.playoffs!;
-  const what = useWhatIf(file, whatIf);
+  const what = useWhatIf(sim, file, whatIf);
   const shown = what.page.playoffs ?? playoffs;
   const name = nameOf(sim, you);
   const live = playoffs.alive && playoffs.champion === null;
@@ -180,7 +180,7 @@ function RegularSimPage({
 }) {
   const file = sim.pages[you];
   const name = nameOf(sim, you);
-  const what = useWhatIf(file, whatIf);
+  const what = useWhatIf(sim, file, whatIf);
   const page = what.page;
   const [goal, setGoal] = useState<GoalKey>(() => openGoal(file));
   const [cardOpen, setCardOpen] = useState(true);

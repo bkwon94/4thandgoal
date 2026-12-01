@@ -1,12 +1,17 @@
 /**
- * Tests for the week card of The Race on the real CPC week 11 sim file and the NorCal week 10 file, with Bo Girds as Your
+ * Tests for the week card of The Race on the real CPC week 11 and week 12 sim files and the NorCal week 10 file, with Bo Girds as Your
  * team: the Score to beat, the result tiles, the root-for list of each result, the tiebreak gap, and the What-if of a tile.
  */
 import "@cpc/design/ui/sheet-jsdom";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, spyOn } from "bun:test";
-import { norcalWeekSim, weekElevenSim } from "../fixtures/sim";
-import { elevenLossBelow, elevenWinAbove, fakeWhatIfApi } from "../fixtures/what-if-api";
+import { norcalWeekSim, weekElevenSim, weekTwelveSim } from "../fixtures/sim";
+import {
+  elevenLossBelow,
+  elevenWinAbove,
+  fakeWhatIfApi,
+  staleWinAbove,
+} from "../fixtures/what-if-api";
 import { SimPage } from "./sim-page";
 
 beforeEach(() => {
@@ -157,6 +162,42 @@ describe("a tap on a result tile", () => {
     expect(tile("Lose and miss the median").getAttribute("aria-pressed")).toBe("true");
     expect(tile("Lose and miss the median").textContent).toContain(`${answer.page.playoff}%`);
     expect(tile("Win and beat the median").textContent).toContain(`${card.goals.spot.odds[0]}%`);
+  });
+
+  it("keeps the week 13 heading, matchups, and odds when the API answers from week 11", async () => {
+    const twelve = weekTwelveSim;
+    const thirteen = twelve.pages[YOU].week_card!;
+    expect([thirteen.week, staleWinAbove.week, staleWinAbove.page.week_card!.week]).toEqual([
+      13, 11, 12,
+    ]);
+    const api = fakeWhatIfApi();
+    render(<SimPage sim={twelve} you={YOU} whatIf={api} />);
+    const before = { odds: cardOdds(), finishes: finishOdds(), board: boardOdds() };
+    fireEvent.click(tile("Win and beat the median"));
+    expect(api.calls.map((call) => call.ask)).toEqual([
+      { you: YOU, set: [{ week: 13, game: "win", median: "above" }] },
+    ]);
+    expect(yourTeam().getAttribute("aria-busy")).toBe("true");
+    await waitFor(() => expect(yourTeam().getAttribute("aria-busy")).toBe("false"));
+    await waitFor(() =>
+      expect(within(weekCard()).getByText(/^If you win and beat the median/)).toBeTruthy(),
+    );
+    const n = twelve.names;
+    const matchups = thirteen.goals.spot.root_for[0].map((root) =>
+      root.odds - root.other < 1
+        ? `${n[root.winner]} vs ${n[root.loser]}Doesn't matter`
+        : `${n[root.winner]} beats ${n[root.loser]}→ ${root.odds}%${n[root.loser]} wins→ ${root.other}%`,
+    );
+    expect(matchups).toHaveLength(5);
+    expect({
+      heading: within(weekCard()).getByRole("heading").textContent,
+      rootFor: within(rootFor())
+        .getAllByRole("listitem")
+        .map((row) => row.textContent),
+    }).toEqual({ heading: `Week 13 vs ${n[thirteen.opponent]}`, rootFor: matchups });
+    expect({ odds: cardOdds(), finishes: finishOdds(), board: boardOdds() }).toEqual(before);
+    expect(screen.getByText("The What-if is not available now.")).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole("region", { name: "What-if" })).toBeNull());
   });
 
   it("keeps the numbers of the file with the API down, shows a quiet note, and roots for the tapped result", async () => {

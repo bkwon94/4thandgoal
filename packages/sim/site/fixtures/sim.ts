@@ -10,6 +10,7 @@ import playoffsJson from "./week-sim-playoffs.json";
 import roundTwoJson from "./week-sim-round-2.json";
 import finalJson from "./week-sim-final.json";
 import weekElevenJson from "./week-sim-week-11.json";
+import weekTwelveJson from "./week-sim-week-12.json";
 import { simSchema, weekSimSchema } from "../schema/sim";
 
 /* The parse runs at import, so a stale fixture fails at once. */
@@ -20,6 +21,9 @@ export const weekSim = weekSimSchema.parse(weekJson);
 
 /* CPC 2026 week 11, the week of The Race acceptance tests: 3 weeks left, and Bo Girds at 11-11. */
 export const weekElevenSim = weekSimSchema.parse(weekElevenJson);
+
+/* CPC 2026 week 12, whose week card is week 13. The published file, unchanged. */
+export const weekTwelveSim = weekSimSchema.parse(weekTwelveJson);
 
 /* NorCal 2026 week 10, a league with no median game. */
 export const norcalWeekSim = weekSimSchema.parse(norcalWeekJson);
