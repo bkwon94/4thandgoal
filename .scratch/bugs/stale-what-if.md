@@ -47,7 +47,7 @@ Green: at `1644c1c2`, `cd apps/site && bun test --isolate ../../packages/sim/sit
  84 expect() calls
 Ran 10 tests across 1 file. [1304.00ms]
 ```
-Test verdict: pending
+Test verdict: PASS
 
 ### 2. A publish of a new sim file does not deploy the API
 
@@ -75,7 +75,7 @@ test_a_publish_with_no_week_sim_file_deploys_nothing (test_deploy_api_gate.ThePa
 Ran 4 tests in 0.407s
 OK
 ```
-Test verdict: pending
+Test verdict: PASS
 
 ## Smoke
 
