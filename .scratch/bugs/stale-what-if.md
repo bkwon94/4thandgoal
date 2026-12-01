@@ -53,9 +53,28 @@ Test verdict: pending
 
 Done condition: A push to `main` whose only API input is a new `clients/*/published/*/week-*/sim.json`, such as `dcb77b8b`, passes the path gate of `deploy-api.yml`.
 Method: diagnosing-bugs
-Cause: pending
-Red: pending
-Green: pending
+Cause: the path list of the job `changes` in `.github/workflows/deploy-api.yml` holds no published sim file, though the image holds it and `what_if.py` reads the latest one. So the gate writes `api=false` for a publish whose only API input is a new `sim.json`.
+Red: at `4bf417c0` with `scripts/test_deploy_api_gate.py` of `30ecc5f0`, `python3 -B -m unittest discover -s scripts -p 'test_deploy_api_gate.py' -v`
+
+```text
+FAIL: test_a_publish_of_a_new_week_sim_file_deploys_the_api (test_deploy_api_gate.ThePathGate.test_a_publish_of_a_new_week_sim_file_deploys_the_api)
+AssertionError: 'api=false' != 'api=true'
+- api=false
++ api=true
+Ran 4 tests in 0.402s
+FAILED (failures=1)
+```
+
+Green: at `30ecc5f0`, `python3 -B -m unittest discover -s scripts -p 'test_deploy_api_gate.py' -v`
+
+```text
+test_a_change_to_only_the_site_deploys_nothing (test_deploy_api_gate.ThePathGate.test_a_change_to_only_the_site_deploys_nothing) ... ok
+test_a_change_to_the_api_deploys_the_api (test_deploy_api_gate.ThePathGate.test_a_change_to_the_api_deploys_the_api) ... ok
+test_a_publish_of_a_new_week_sim_file_deploys_the_api (test_deploy_api_gate.ThePathGate.test_a_publish_of_a_new_week_sim_file_deploys_the_api) ... ok
+test_a_publish_with_no_week_sim_file_deploys_nothing (test_deploy_api_gate.ThePathGate.test_a_publish_with_no_week_sim_file_deploys_nothing) ... ok
+Ran 4 tests in 0.407s
+OK
+```
 Test verdict: pending
 
 ## Comments
