@@ -146,6 +146,17 @@ function liveNameOf(rosterId: number, published: string): string | null {
 /* The text that this part wrote in each node. A node that still holds it needs no new swap. */
 const written = new WeakMap<Node, string>();
 
+/* The text with each whole old name swapped. A name inside a word stays, so a team named "J" never swaps the J of
+   "Jahmyr Gibbs". */
+function swapWhole(text: string, old: string, now: string): string {
+  if (!text.includes(old)) return text;
+  const escaped = old.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return text.replace(
+    new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "gu"),
+    () => now,
+  );
+}
+
 /* Swap each full old name in each text node under the root. */
 function swapText(root: Node, swaps: [string, string][]) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -155,7 +166,7 @@ function swapText(root: Node, swaps: [string, string][]) {
     const parent = node.parentElement?.tagName;
     if (parent === "SCRIPT" || parent === "STYLE") continue;
     let next = text;
-    for (const [old, now] of swaps) if (next.includes(old)) next = next.split(old).join(now);
+    for (const [old, now] of swaps) next = swapWhole(next, old, now);
     if (next !== text) {
       written.set(node, next);
       node.nodeValue = next;
