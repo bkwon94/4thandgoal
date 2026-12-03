@@ -130,7 +130,8 @@ function Shell({
       role="dialog"
       aria-modal="true"
       aria-labelledby="egg-end-title"
-      className="p-gutter fixed inset-0 z-50 grid place-items-center overflow-y-auto"
+      // overscroll-contain: a scroll past the end of the card stays in the dialog and never moves the page under the scrim.
+      className="p-gutter fixed inset-0 z-50 grid place-items-center overflow-y-auto overscroll-contain"
     >
       <div aria-hidden="true" className="egg-scrim bg-band/80 fixed inset-0" />
       <HeroFrame label={label} className="egg-hero egg-hero-in w-full max-w-sm">

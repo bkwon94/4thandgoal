@@ -159,7 +159,8 @@ export function ClaimSheet({
         <SheetGrip className="mt-sp-3 h-sp-1 w-sp-6" />
         {/* The body scrolls when its content is taller than the sheet. Each part with no content of its own to hold its
             height takes flex-none, or the column shrinks it: the hero, whose overflow-hidden lets it shrink. */}
-        <div className="gap-sp-5 px-gutter pt-sp-3 pb-sp-6 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
+        {/* oxlint-disable-next-line design/no-arbitrary-value -- the home bar of an iPhone needs the safe-area inset, which no token adds to a step */}
+        <div className="gap-sp-5 px-gutter pt-sp-3 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pb-[calc(var(--spacing-sp-6)+env(safe-area-inset-bottom))]">
           <div className="egg-up gap-sp-3 rounded-tile border-rule-dark bg-band p-sp-3 text-on-dark relative flex flex-none items-center overflow-hidden border">
             <span className="relative flex-none">
               {/* The ground reaches the edges of the hero on the left, top, and bottom. On the right it stops at the edge of

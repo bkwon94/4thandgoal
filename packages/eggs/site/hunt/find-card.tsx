@@ -69,7 +69,8 @@ export function FindCard({ letter, origin, onClaim, onClose }: FindCardProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="egg-find-title"
-      className="p-gutter fixed inset-0 z-50 grid place-items-center overflow-y-auto"
+      // overscroll-contain: a scroll past the end of the card stays in the dialog and never moves the page under the scrim.
+      className="p-gutter fixed inset-0 z-50 grid place-items-center overflow-y-auto overscroll-contain"
     >
       <div aria-hidden="true" className="egg-scrim bg-band/75 fixed inset-0" />
       {motion && origin && phase === "egg" && (
