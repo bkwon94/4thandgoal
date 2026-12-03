@@ -9,6 +9,9 @@ import { EggButton, EggButtonScreen } from "./egg-button";
 
 afterEach(cleanup);
 
+/* The empty slot of the size of the button. It shows no egg and no name, so the hunt stays hidden until it starts. */
+const EMPTY_SLOT = '<span aria-hidden="true" data-egg-slot="" class="size-touch flex-none"></span>';
+
 describe("EggButton", () => {
   it("opens the egg board and names the count left in its badge", () => {
     render(<EggButton left={6} href="/eggs/" />);
@@ -37,17 +40,17 @@ describe("EggButtonScreen", () => {
     expect((await screen.findByRole("link", { name })).textContent).toBe(String(board.counts.left));
   });
 
-  it("renders nothing before the first drop", async () => {
+  it("holds only an empty slot before the first drop", async () => {
     const api = fakeEggsApi({ match: false }, {}, { ...board, last_drop: null });
     const { container } = render(<EggButtonScreen api={api} href="/eggs/" />);
     await act(async () => {});
-    expect(container.innerHTML).toBe("");
+    expect(container.innerHTML).toBe(EMPTY_SLOT);
   });
 
-  it("renders nothing while the board loads", () => {
+  it("holds only an empty slot while the board loads, so the band does not move when the button fills it", () => {
     const { container } = render(
       <EggButtonScreen api={fakeEggsApi({ match: false })} href="/eggs/" />,
     );
-    expect(container.innerHTML).toBe("");
+    expect(container.innerHTML).toBe(EMPTY_SLOT);
   });
 });

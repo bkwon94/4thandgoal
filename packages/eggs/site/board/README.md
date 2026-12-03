@@ -6,7 +6,7 @@
 - The screen in `egg-board-screen.tsx`, which reads the board from the API at each visit. Before the first drop, or on a failed call, it shows the closed content of the app.
 - The egg button in `egg-button.tsx`: a link to the egg board for the top band, with a red badge of the count left to find.
 - The egg banner in `egg-banner.tsx`: the strip under the top band of the home page. It names the day of the last drop, such as "6 eggs dropped today · 6 left", then "6 eggs dropped Tue · 5 left". A hide stays in this browser until the next drop.
-- `use-board.ts`: the board for the button, the banner, and the hunt. Each shows nothing while it loads, when the call fails, or before the first drop.
+- `use-board.ts`: the board for the button, the banner, and the hunt. Each shows nothing while it loads, when the call fails, or before the first drop. The button holds an empty slot of its own size then, so the top band does not move when it fills in.
 
 ## Ports
 
