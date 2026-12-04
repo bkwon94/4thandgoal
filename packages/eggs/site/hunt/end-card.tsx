@@ -171,7 +171,7 @@ function Shell({
             {board && (
               <a
                 href="/eggs/"
-                className="min-h-touch rounded-pill px-sp-4 text-body text-accent-text inline-flex items-center font-bold"
+                className="press min-h-touch rounded-pill px-sp-4 text-body text-accent-text inline-flex items-center font-bold"
               >
                 See the egg board
               </a>

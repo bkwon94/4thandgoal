@@ -129,7 +129,7 @@ export function WeekPlanSheet({
               className={cn(
                 PRESS,
                 "min-h-touch rounded-report bg-accent text-on-dark px-sp-3 text-body hover-fine:opacity-90 flex w-full flex-none items-center justify-center font-bold tabular-nums",
-                "transition-opacity duration-150 ease-out",
+                "transition-[opacity,transform] duration-150 ease-out",
               )}
             >
               {tryText(header)}

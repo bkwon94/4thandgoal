@@ -202,7 +202,7 @@ export function OpenCard({
           aria-controls={panelId}
           aria-label={open ? "Hide the details" : "Show the details"}
           onClick={() => setOpen(!open)}
-          className="min-h-touch text-mute grid w-full cursor-pointer place-items-center border-0 bg-transparent p-0 [-webkit-tap-highlight-color:transparent]"
+          className="press min-h-touch text-mute grid w-full cursor-pointer place-items-center border-0 bg-transparent p-0 [-webkit-tap-highlight-color:transparent]"
         >
           <ChevronDown aria-hidden="true" className="oc-chevron size-sp-5" strokeWidth={1.6} />
         </Button>

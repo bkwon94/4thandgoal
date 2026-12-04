@@ -26,7 +26,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const ROW = cn(
   PRESS,
-  "min-h-touch rounded-report hover-fine:bg-raised w-full text-left transition-[background-color] duration-150 ease-out",
+  "min-h-touch rounded-report hover-fine:bg-raised w-full text-left transition-[background-color,transform] duration-150 ease-out",
   "px-sp-2 py-sp-2 gap-x-sp-3 gap-y-sp-1 grid grid-cols-[1fr_3.25rem] items-center",
 );
 

@@ -233,7 +233,7 @@ function TeamRow({
       type="button"
       aria-pressed={lit}
       onClick={onClick}
-      className="press min-h-touch gap-sp-3 rounded-card px-sp-3 py-sp-1 text-ink hover:bg-card focus-visible:outline-accent aria-pressed:bg-card flex w-full cursor-pointer items-center text-left focus-visible:outline-2"
+      className="press min-h-touch gap-sp-3 rounded-card px-sp-3 py-sp-1 text-ink hover-fine:bg-card focus-visible:outline-accent aria-pressed:bg-card flex w-full cursor-pointer items-center text-left focus-visible:outline-2"
     >
       {avatar ? (
         <Avatar src={avatar} />

@@ -116,7 +116,7 @@ export function Suggestions({
             setShown(null);
             onMore(!moreOpen);
           }}
-          className="press door-sheen min-h-touch gap-sp-1 rounded-pill border-door-hair bg-card px-sp-4 text-body text-ink hover-fine:bg-raised aria-expanded:border-ink aria-expanded:bg-raised flex flex-none snap-start items-center border leading-tight font-semibold transition-colors duration-150"
+          className="press door-sheen min-h-touch gap-sp-1 rounded-pill border-door-hair bg-card px-sp-4 text-body text-ink hover-fine:bg-raised aria-expanded:border-ink aria-expanded:bg-raised flex flex-none snap-start items-center border leading-tight font-semibold transition-[background-color,border-color,transform] duration-150"
         >
           <span>More</span>
           <ChevronDownIcon
@@ -166,7 +166,7 @@ export function Suggestions({
                   ? fadeIn(FAST, index * STAGGER)
                   : { ...CHIP_GLIDE, layout: GLIDE, opacity: fadeIn(FAST, index * STAGGER) }
               }
-              className="press door-sheen min-h-touch rounded-pill border-door-hair bg-card px-sp-4 hover-fine:bg-raised aria-expanded:border-ink aria-expanded:bg-raised flex flex-none snap-start items-center border text-left transition-colors duration-150"
+              className="press door-sheen min-h-touch rounded-pill border-door-hair bg-card px-sp-4 hover-fine:bg-raised aria-expanded:border-ink aria-expanded:bg-raised flex flex-none snap-start items-center border text-left transition-[background-color,border-color,transform] duration-150"
             >
               <span
                 aria-hidden
@@ -211,7 +211,7 @@ export function Suggestions({
                     off ? undefined : { y: 0, filter: "blur(0px)", transition: fadeIn(FAST) }
                   }
                   exit={off ? undefined : { y: -4, filter: "blur(2px)", transition: fadeIn(QUICK) }}
-                  className="press door-sheen min-h-touch gap-sp-3 rounded-tile border-door-hair bg-card px-sp-4 py-sp-2 hover-fine:bg-raised relative flex w-full items-center border text-left transition-colors duration-150"
+                  className="press door-sheen min-h-touch gap-sp-3 rounded-tile border-door-hair bg-card px-sp-4 py-sp-2 hover-fine:bg-raised relative flex w-full items-center border text-left transition-[background-color,border-color,transform] duration-150"
                 >
                   {/* A tap on another chip cross-fades the fact in place with a soft blur, both at once and with no move
                       (Text swap soft). The old fact leaves the flow, so the strip never grows for the overlap. */}
@@ -298,7 +298,7 @@ export function Suggestions({
                       aria-label={ready ? `${topic.name}: ${fact}` : `${topic.name}: opens soon`}
                       onMouseDown={keepFocus}
                       onClick={() => pick(topic.key)}
-                      className="press min-h-touch gap-sp-0 rounded-tile px-sp-3 py-sp-2 hover-fine:enabled:bg-raised flex w-full flex-col items-start justify-center text-left transition-colors duration-150 disabled:cursor-default"
+                      className="press min-h-touch gap-sp-0 rounded-tile px-sp-3 py-sp-2 hover-fine:enabled:bg-raised flex w-full flex-col items-start justify-center text-left transition-[background-color,border-color,transform] duration-150 disabled:cursor-default"
                     >
                       {/* The name over its fact, as on a chip, so a long fact never cuts its number. */}
                       <span

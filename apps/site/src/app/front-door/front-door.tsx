@@ -588,7 +588,7 @@ export function FrontDoor({
                           ask(example);
                           closeKeyboard();
                         }}
-                        className="press min-h-touch text-ink decoration-door-hair hover-fine:decoration-ink inline-flex items-center underline decoration-1 underline-offset-4 transition-colors duration-150"
+                        className="press min-h-touch text-ink decoration-door-hair hover-fine:decoration-ink inline-flex items-center underline decoration-1 underline-offset-4 transition-[text-decoration-color,transform] duration-150"
                       >
                         <span aria-hidden>&ldquo;</span>
                         {example}

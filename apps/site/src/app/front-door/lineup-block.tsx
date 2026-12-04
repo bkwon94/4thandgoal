@@ -330,7 +330,7 @@ function TotalToggle({
   onChange: (withSwaps: boolean) => void;
 }) {
   const segment =
-    "press relative z-1 min-h-touch cursor-pointer rounded-pill bg-transparent px-sp-3 font-mono text-meta leading-tight whitespace-nowrap transition-colors duration-150 aria-pressed:font-semibold aria-pressed:text-ink aria-[pressed=false]:text-mute";
+    "press relative z-1 min-h-touch cursor-pointer rounded-pill bg-transparent px-sp-3 font-mono text-meta leading-tight whitespace-nowrap transition-[color,transform] duration-150 aria-pressed:font-semibold aria-pressed:text-ink aria-[pressed=false]:text-mute";
   return (
     <span className="rounded-pill bg-raised p-sp-0 relative inline-grid grid-cols-2">
       <span

@@ -124,7 +124,7 @@ export function TeamSheet({
                   type="button"
                   aria-pressed={picked}
                   onClick={() => choose(team.id)}
-                  className="press min-h-row-touch gap-sp-3 rounded-tile px-sp-3 hover-fine:bg-raised aria-pressed:border-ink aria-pressed:bg-raised flex w-full items-center border border-transparent text-left transition-colors duration-150"
+                  className="press min-h-row-touch gap-sp-3 rounded-tile px-sp-3 hover-fine:bg-raised aria-pressed:border-ink aria-pressed:bg-raised flex w-full items-center border border-transparent text-left transition-[background-color,border-color,transform] duration-150"
                 >
                   {team.avatar ? (
                     <img

@@ -61,7 +61,7 @@ function BulletRow({
         aria-controls={factId}
         onClick={() => setOpen(!open)}
         {...openId("bullet", idBase, index)}
-        className="min-h-touch gap-x-sp-1 px-sp-1 py-sp-2 text-lead text-ink-2 focus-visible:outline-accent grid w-full cursor-pointer grid-cols-[var(--spacing-sp-4)_minmax(0,1fr)_auto] items-start text-left focus-visible:outline-2 focus-visible:-outline-offset-2"
+        className="press min-h-touch gap-x-sp-1 px-sp-1 py-sp-2 text-lead text-ink-2 focus-visible:outline-accent grid w-full cursor-pointer grid-cols-[var(--spacing-sp-4)_minmax(0,1fr)_auto] items-start text-left focus-visible:outline-2 focus-visible:-outline-offset-2"
       >
         <Mark mark={bullet.mark} /> <span data-bullet-text>{bullet.text}</span>
         <ChevronDown

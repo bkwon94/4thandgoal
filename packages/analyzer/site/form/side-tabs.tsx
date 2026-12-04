@@ -76,9 +76,9 @@ export function SideTabs({ label, tabs }: { label: string; tabs: SideTab[] }) {
               onKeyDown={onKeyDown}
               {...openId("side-tab", tab.key)}
               className={cn(
-                "min-h-touch rounded-pill px-sp-2 py-sp-1 text-meta relative min-w-0 cursor-pointer leading-tight font-bold text-balance break-words transition-colors duration-250 ease-out motion-reduce:transition-none",
+                "press min-h-touch rounded-pill px-sp-2 py-sp-1 text-meta relative min-w-0 cursor-pointer leading-tight font-bold text-balance break-words transition-[color,transform] duration-250 ease-out motion-reduce:transition-none",
                 "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
-                selected ? "text-on-dark" : "text-ink hover:text-accent-ink",
+                selected ? "text-on-dark" : "text-ink hover-fine:text-accent-ink",
               )}
             >
               <span className="line-clamp-2">{tab.label}</span>
