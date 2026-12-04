@@ -34,7 +34,7 @@ export function TeamSheet({ open, title, teams, taken, onPick, onClose }: TeamSh
                 type="button"
                 disabled={inTrade}
                 onClick={() => onPick(team.roster_id)}
-                className="press min-h-touch gap-sp-3 rounded-card px-sp-3 py-sp-1 text-ink hover:bg-card focus-visible:outline-accent flex w-full cursor-pointer items-center text-left focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40"
+                className="press min-h-touch gap-sp-3 rounded-card px-sp-3 py-sp-1 text-ink hover-fine:bg-card focus-visible:outline-accent flex w-full cursor-pointer items-center text-left focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Avatar src={team.avatar ?? AVATAR_FALLBACK} />
                 <span className="flex min-w-0 flex-col">

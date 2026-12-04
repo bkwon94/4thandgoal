@@ -138,7 +138,7 @@ export function IndexList({ rows, teams }: { rows: IndexRow[]; teams: number }) 
                 disabled={count === 0}
                 onClick={() => choose(chip)}
                 className={cn(
-                  "press min-h-touch rounded-pill px-sp-4 text-body inline-flex cursor-pointer items-center border-0 font-semibold transition-colors duration-300 disabled:cursor-default disabled:opacity-60",
+                  "press min-h-touch rounded-pill px-sp-4 text-body inline-flex cursor-pointer items-center border-0 font-semibold [transition:var(--press),background-color_300ms_ease-out,color_300ms_ease-out] disabled:cursor-default disabled:opacity-60",
                   on ? "bg-ink text-page" : "text-ink-2 bg-transparent",
                 )}
               >
@@ -166,7 +166,7 @@ export function IndexList({ rows, teams }: { rows: IndexRow[]; teams: number }) 
                 onEnter={() => setStageId(row.id)}
                 // The rule under the open row turns ink, as in the item. From the desktop tier the rule of the row in the stage turns ink too.
                 headClassName={cn(
-                  "py-sp-1 justify-center border-b transition-colors duration-300",
+                  "py-sp-1 justify-center border-b [transition:var(--press),border-color_300ms_ease-out]",
                   open ? "border-ink" : "border-rule",
                   row === staged && "desktop:border-ink",
                 )}

@@ -244,7 +244,7 @@ function Player({
     const moved = step.kind === "after" && settled;
     body = (
       <div className="gap-sp-2 flex h-full min-h-0 flex-col">
-        <span className="text-stat text-on-dark leading-tight font-bold">{`Week ${week.week}`}</span>
+        <span className="text-stat text-on-dark leading-tight font-bold tabular-nums">{`Week ${week.week}`}</span>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={part}

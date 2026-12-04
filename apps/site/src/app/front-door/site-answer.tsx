@@ -95,7 +95,7 @@ function PageRow({ page, index }: { page: SitePage; index: number }) {
     <motion.li {...rowIn(off, index)} className="border-rule border-b last:border-b-0">
       <a
         href={page.href}
-        className="group -mx-sp-2 min-h-row-touch gap-x-sp-3 rounded-tile px-sp-2 py-sp-2 text-ink hover-fine:bg-raised grid grid-cols-[auto_minmax(0,1fr)_auto] items-center no-underline transition-colors duration-150 ease-out"
+        className="press group -mx-sp-2 min-h-row-touch gap-x-sp-3 rounded-tile px-sp-2 py-sp-2 text-ink hover-fine:bg-raised grid grid-cols-[auto_minmax(0,1fr)_auto] items-center no-underline transition-[background-color,transform] duration-150 ease-out"
       >
         <span
           className={`grid size-9 place-items-center rounded-[10px] ${page.tool ? TOOL_TINT : READ_ICON_BOX}`}

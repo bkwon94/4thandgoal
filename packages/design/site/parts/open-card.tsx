@@ -126,8 +126,10 @@ export function OpenCard({
   }, []);
 
   // With motion off, every duration is 0, so the card reaches its end state at once (ADR 0028).
+  // The server cannot read the setting, so the inline duration is the same on the server and the client, and the
+  // hydration matches. The reduced-motion rule of globals.css sets --oc-dur to 0s, before the script runs too.
   const vars = {
-    "--oc-dur": off ? "0s" : `${OPEN_CARD_DURATION}s`,
+    "--oc-dur": `${OPEN_CARD_DURATION}s`,
     "--oc-spring": SPRING,
   } as CSSProperties;
   const row = look === "row";
@@ -200,7 +202,7 @@ export function OpenCard({
           aria-controls={panelId}
           aria-label={open ? "Hide the details" : "Show the details"}
           onClick={() => setOpen(!open)}
-          className="min-h-touch text-mute grid w-full cursor-pointer place-items-center border-0 bg-transparent p-0 [-webkit-tap-highlight-color:transparent]"
+          className="press min-h-touch text-mute grid w-full cursor-pointer place-items-center border-0 bg-transparent p-0 [-webkit-tap-highlight-color:transparent]"
         >
           <ChevronDown aria-hidden="true" className="oc-chevron size-sp-5" strokeWidth={1.6} />
         </Button>

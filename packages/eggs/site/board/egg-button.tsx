@@ -48,9 +48,15 @@ export function EggButton({ left, href }: EggButtonProps) {
   );
 }
 
-/* The egg button of the top band: it reads the count left from the API at each visit. It renders nothing while the
-   board loads, when the call fails, and before the first egg drop, so the hunt stays hidden until it starts. */
+/* The egg button of the top band: it reads the count left from the API at each visit. While the board loads, when the
+   call fails, and before the first egg drop, it holds an empty slot of the size of the button, so the hunt stays hidden
+   until it starts. The answer of the API comes after the first paint, and the slot keeps the theme button and the pill
+   bar in place when the button fills it. */
 export function EggButtonScreen({ api, href }: { api: EggsApi; href: string }) {
   const board = useHuntBoard(api);
-  return board === null ? null : <EggButton left={board.counts.left} href={href} />;
+  return board === null ? (
+    <span aria-hidden="true" data-egg-slot="" className="size-touch flex-none" />
+  ) : (
+    <EggButton left={board.counts.left} href={href} />
+  );
 }

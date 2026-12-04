@@ -36,7 +36,7 @@ const GRID_ABOUT = "grid grid-cols-[5.5rem_1fr_5.75rem] items-center gap-x-sp-3"
 const ROW = cn(
   PRESS,
   "min-h-touch rounded-report hover-fine:bg-raised aria-expanded:bg-raised px-sp-2 py-sp-2 w-full text-left",
-  "transition-[background-color] duration-150 ease-out",
+  "transition-[background-color,transform] duration-150 ease-out",
 );
 
 /* A bar that fills to its percent from the left. A Goal change or a What-if moves each bar with the stagger of 40 ms of
@@ -173,7 +173,7 @@ export function FinishList({
 const PATH_ROW = cn(
   PRESS,
   "-mx-sp-2 gap-sp-2 rounded-report px-sp-2 py-sp-2 hover-fine:bg-raised min-h-touch flex items-center text-left",
-  "transition-[background-color] duration-150 ease-out",
+  "transition-[background-color,transform] duration-150 ease-out",
 );
 
 /* The Paths of one Finish under its line, or the one sentence of its case. Each Path with a Week plan is a row that opens

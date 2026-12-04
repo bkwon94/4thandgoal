@@ -28,7 +28,7 @@ type Play = { run: number; take: number; step: number; still: boolean };
 const randomRun = (count: number) => Math.floor(Math.random() * count);
 
 const BUTTON =
-  "min-h-touch rounded-report px-sp-4 font-mono text-meta font-bold tracking-caps uppercase";
+  "press min-h-touch rounded-report px-sp-4 font-mono text-meta font-bold tracking-caps uppercase";
 
 /* The week of the strip at a beat: the regular week, the last regular week through the split, then the bracket week. */
 function weekAt(season: ReplaySeason, beat: Beat): number {

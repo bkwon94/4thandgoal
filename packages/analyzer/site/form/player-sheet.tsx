@@ -38,7 +38,7 @@ type PlayerSheetProps = {
 const PILL =
   "press min-h-touch min-w-touch flex-none cursor-pointer rounded-pill border px-sp-4 text-meta font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const PILL_ON = "border-accent bg-accent text-on-dark";
-const PILL_OFF = "border-rule bg-card text-ink hover:bg-raised";
+const PILL_OFF = "border-rule bg-card text-ink hover-fine:bg-raised";
 
 export function PlayerSheet({
   open,
@@ -136,7 +136,7 @@ export function PlayerSheet({
                 }
                 className={cn(
                   "press min-h-touch gap-sp-3 rounded-card px-sp-3 py-sp-1 text-ink focus-visible:outline-accent flex w-full cursor-pointer items-center border text-left focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40",
-                  on ? "border-accent bg-card" : "hover:bg-card border-transparent",
+                  on ? "border-accent bg-card" : "hover-fine:bg-card border-transparent",
                 )}
               >
                 <Headshot

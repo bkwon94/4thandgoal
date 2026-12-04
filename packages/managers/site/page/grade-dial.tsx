@@ -91,7 +91,8 @@ function Arc({ part, teams, size, off, tone }: ArcProps) {
               data-blade
               data-on={on}
               // A lit blade stays dark while the dial waits for the view, then fills in a stagger from the left end.
-              // With motion off the blade has no delay, and the reduced-motion rule of globals.css drops the duration.
+              // With motion off the dial never waits, so no blade changes color and the delay never runs. The delay stays
+              // in the style, so the server HTML and the client render match. The reduced-motion rule of globals.css drops the duration.
               className={cn(
                 "rounded-pill absolute transition-[background-color] duration-240 ease-[cubic-bezier(0.4,0,0.2,1)]",
                 on ? cn("bg-accent", colors.wait) : colors.off,
@@ -104,7 +105,7 @@ function Arc({ part, teams, size, off, tone }: ArcProps) {
                 // The blade turns on the center of the arc, which sits RADIUS plus half a blade under the top of the blade.
                 transformOrigin: `50% ${((RADIUS + BLADE_H / 2) / BLADE_H) * 100}%`,
                 transform: `rotate(${-SWEEP / 2 + i * step}deg)`,
-                ...(off ? {} : { transitionDelay: `${i * BLADE_STAGGER_MS}ms` }),
+                transitionDelay: `${i * BLADE_STAGGER_MS}ms`,
               }}
             />
           );

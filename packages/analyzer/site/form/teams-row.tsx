@@ -77,7 +77,7 @@ export function TeamsRow({ slots, onPickSlot, onAdd, locked }: TeamsRowProps) {
             disabled={locked}
             onClick={onAdd}
             aria-label="Add a team"
-            className={`press ${FACE} border-rule bg-card text-ink hover:border-accent focus-visible:outline-accent cursor-pointer border-dashed focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed`}
+            className={`press ${FACE} border-rule bg-card text-ink hover-fine:border-accent focus-visible:outline-accent cursor-pointer border-dashed focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed`}
           >
             <PlusIcon aria-hidden="true" className="size-sp-5" />
           </Button>

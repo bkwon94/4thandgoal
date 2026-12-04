@@ -98,7 +98,7 @@ export function PassphraseSheet({
               type="submit"
               aria-label="Use this passphrase"
               disabled={!typed}
-              className="press size-send bg-accent text-on-dark disabled:bg-raised disabled:text-mute flex flex-none items-center justify-center rounded-full transition-colors duration-150"
+              className="press size-send bg-accent text-on-dark disabled:bg-raised disabled:text-mute flex flex-none items-center justify-center rounded-full transition-[background-color,color,transform] duration-150"
             >
               <ArrowUpIcon aria-hidden className="size-sp-5" strokeWidth={2.25} />
             </Button>

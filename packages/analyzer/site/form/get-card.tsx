@@ -35,7 +35,7 @@ type GetCardProps = {
 
 /* A small control of the card: a touch target with a muted icon. */
 const ICON_BUTTON =
-  "press grid size-touch flex-none cursor-pointer place-items-center rounded-pill text-mute hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40";
+  "press grid size-touch flex-none cursor-pointer place-items-center rounded-pill text-mute hover-fine:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40";
 
 export function GetCard({
   title,
@@ -119,7 +119,7 @@ export function GetCard({
           type="button"
           disabled={!canAdd || locked}
           onClick={onAdd}
-          className="press min-h-touch gap-sp-2 rounded-pill border-rule px-sp-4 text-meta text-ink hover:border-accent focus-visible:outline-accent disabled:text-mute flex w-full cursor-pointer items-center justify-center border border-dashed font-bold focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed"
+          className="press min-h-touch gap-sp-2 rounded-pill border-rule px-sp-4 text-meta text-ink hover-fine:border-accent focus-visible:outline-accent disabled:text-mute flex w-full cursor-pointer items-center justify-center border border-dashed font-bold focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed"
         >
           <PlusIcon aria-hidden="true" className="size-sp-4" />
           Add a player {title} gets

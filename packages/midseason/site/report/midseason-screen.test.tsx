@@ -347,13 +347,13 @@ describe("MidseasonScreen", () => {
     expect(line.getAttribute("aria-hidden")).toBe("true");
     expect(line.className).toMatch(/(^|\s)h-sp-0(\s|$)/);
     expect(line.className).toMatch(/(^|\s)bg-accent(\s|$)/);
-    expect(line.className).toMatch(/(^|\s)transition-\[left\](\s|$)/);
-    expect([line.style.left, line.style.width]).toEqual(["20%", "20%"]);
+    expect(line.className).toMatch(/(^|\s)transition-transform(\s|$)/);
+    expect([line.style.transform, line.style.width]).toEqual(["translateX(100%)", "20%"]);
     buttons[4].focus();
     expect(document.activeElement).toBe(buttons[4]);
     fireEvent.click(buttons[4]);
     expect(buttons[4].getAttribute("aria-pressed")).toBe("true");
-    expect(line.style.left).toBe("80%");
+    expect(line.style.transform).toBe("translateX(400%)");
   });
 
   it("puts Free agent in the second line of the DEF #3 row, with 77.8 points", () => {

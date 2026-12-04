@@ -385,7 +385,7 @@ function SimButtons({
   const base = cn(
     PRESS,
     "min-h-touch gap-sp-2 rounded-report px-sp-3 text-body flex flex-1 items-center justify-center font-bold",
-    "transition-opacity duration-150 ease-out disabled:opacity-50",
+    "transition-[opacity,transform] duration-150 ease-out disabled:opacity-50",
   );
   return (
     <div className="gap-sp-2 flex w-full">

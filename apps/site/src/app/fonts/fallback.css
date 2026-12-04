@@ -1,4 +1,34 @@
 /*
+ * The fallback faces of Space Grotesk and JetBrains Mono: local fonts that show until each woff2 file loads, sized so
+ * the text keeps its lines when the file swaps in.
+ */
+
+/* The fallback of Space Grotesk for the weights 300 to 500. Arial has no light or medium face, so the regular face
+   stands in. The size-adjust is the width of the site text in Space Grotesk over its width in Arial, about 1.07 at
+   each of these weights. The vertical metrics are those of Space Grotesk, 0.984 em up and 0.292 em down, over 1.07. */
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 300 500;
+  size-adjust: 107%;
+  ascent-override: 91.96%;
+  descent-override: 27.29%;
+  line-gap-override: 0%;
+}
+
+/* The fallback of Space Grotesk for the weights 600 to 700. Arial Bold is wider than Arial, so its size-adjust is
+   about 1.007, and its vertical metrics are those of Space Grotesk over 1.007. */
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 700;
+  size-adjust: 100.7%;
+  ascent-override: 97.72%;
+  descent-override: 28.99%;
+  line-gap-override: 0%;
+}
+
+/*
  * The fallback face of JetBrains Mono: a local monospace font that shows until the woff2 file loads.
  * JetBrains Mono, Menlo, and Courier New all advance about 0.6 em, so the number columns stay aligned at the swap.
  */
