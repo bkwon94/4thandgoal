@@ -404,10 +404,13 @@ function WordCard({
       <span className="rounded-pill bg-raised block h-1 w-full overflow-hidden">
         <span
           className={cn(
-            "rounded-pill ease-rise block h-full transition-[width] duration-500",
+            "ease-rise block h-full w-full transition-[clip-path] duration-500",
             picked ? "bg-accent" : open ? "bg-ink" : "bg-mute",
           )}
-          style={{ width: `${Math.round((shown / word.word.length) * 100)}%` }}
+          // The fill grows on a clip, not on its width, so the browser runs no layout per frame. The round inset keeps the pill end.
+          style={{
+            clipPath: `inset(0 ${100 - Math.round((shown / word.word.length) * 100)}% 0 0 round 9999px)`,
+          }}
         />
       </span>
       <span className="text-meta text-mute">{note}</span>

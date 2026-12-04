@@ -162,7 +162,8 @@ describe("Reduced motion on the blocks of an Answer (AT-39)", () => {
       // The detail shows in the same tap: no hidden panel, and an Open card waits on no timer.
       expect(detail.hasAttribute("hidden")).toBe(false);
       const card = detail.closest<HTMLElement>(".open-card");
-      if (card) expect(card.style.getPropertyValue("--oc-dur")).toBe("0s");
+      // The inline value matches the server HTML. The reduced-motion rule of globals.css sets --oc-dur to 0s.
+      if (card) expect(card.style.getPropertyValue("--oc-dur")).toBe("0.45s");
       expectNoMove(container);
       await expectShown(detail);
     },

@@ -563,14 +563,14 @@ function MoreLine({ left }: { left: number }) {
           "col-start-1 row-start-1",
           off
             ? "text-mute"
-            : "[background-image:linear-gradient(90deg,var(--color-mute)_0%,var(--color-mute)_40%,var(--color-ink)_50%,var(--color-mute)_60%,var(--color-mute)_100%)] [background-size:400%_100%] bg-clip-text text-transparent",
+            : "shimmer-sweep [background-image:linear-gradient(90deg,var(--color-mute)_0%,var(--color-mute)_40%,var(--color-ink)_50%,var(--color-mute)_60%,var(--color-mute)_100%)] [background-size:400%_100%] bg-clip-text text-transparent",
         )}
-        initial={off ? false : { opacity: 0, filter: "blur(2px)", backgroundPosition: "100% 0%" }}
-        animate={off ? undefined : { opacity: 1, filter: "blur(0px)", backgroundPosition: "0% 0%" }}
+        // The sweep is the CSS shimmer-sweep, so it keeps its pace while the trades stream. Framer Motion runs only the blur in.
+        initial={off ? false : { opacity: 0, filter: "blur(2px)" }}
+        animate={off ? undefined : { opacity: 1, filter: "blur(0px)" }}
         transition={{
           opacity: { duration: 0.15, ease: "easeInOut" },
           filter: { duration: 0.15, ease: "easeInOut" },
-          backgroundPosition: { duration: 2, ease: "linear", repeat: Infinity },
         }}
       >
         {text}

@@ -82,7 +82,7 @@ export function Top10({ chapter }: { chapter: Top10Chapter }) {
       blurb={chapter.blurb}
     >
       {/* Each segment is a 44px text button, and aria-pressed tells a screen reader which one is chosen. A 2px accent
-          underline slides under the chosen one. It is a CSS transition, so the reduced-motion rule of globals.css stops it. */}
+          underline slides under the chosen one on a transform, so the slide stays on the GPU. It is a CSS transition, so the reduced-motion rule of globals.css stops it. */}
       <div role="group" aria-label="Position" className="border-rule relative flex border-b">
         {boards.map(({ position }) => {
           const on = position === board?.position;
@@ -106,9 +106,10 @@ export function Top10({ chapter }: { chapter: Top10Chapter }) {
         <span
           aria-hidden="true"
           data-underline
-          className="h-sp-0 bg-accent ease-rise absolute -bottom-px transition-[left] duration-300"
+          className="h-sp-0 bg-accent ease-rise absolute -bottom-px left-0 transition-transform duration-300"
           style={{
-            left: `${(chosenIndex * 100) / boards.length}%`,
+            // A translate percent is of the width of the line, which is one segment wide.
+            transform: `translateX(${chosenIndex * 100}%)`,
             width: `${100 / boards.length}%`,
           }}
         />

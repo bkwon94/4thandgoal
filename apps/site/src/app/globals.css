@@ -529,7 +529,7 @@
   }
 }
 /* The Open card, after the method of the Showcase Card item (ADR 0028). The part sets --oc-dur and --oc-spring, the
-   curve from its spring sampler, and sets --oc-dur to 0s with reduced motion. A child selector of the open state and a
+   curve from its spring sampler, and the reduced-motion rule here sets --oc-dur to 0s. A child selector of the open state and a
    long linear() curve cannot be Tailwind classes cleanly, so they live here. */
 @layer components {
   /* The height grows from 0fr to 1fr, the one height method of the site. The inner box clips the panel while it grows. */
@@ -589,6 +589,13 @@
     a:hover > .oc-roll > span,
     a:hover > .oc-roll::after {
       translate: 0 -100%;
+    }
+  }
+  /* Reduced motion ends each move of the card at once. The rule is CSS, so the server HTML and the first client render
+       hold the same inline value. The !important wins over the inline duration of the part. */
+  @media (prefers-reduced-motion: reduce) {
+    .open-card {
+      --oc-dur: 0s !important;
     }
   }
 }
@@ -653,13 +660,13 @@
     border-radius: var(--radius-hero);
   }
   .ix-layer[data-in] {
-    animation: ix-wipe 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: ix-wipe 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .ix-layer[data-in] > * {
-    animation: ix-zoom 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: ix-zoom 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .ix-layer[data-under] > * {
-    animation: ix-sink 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: ix-sink 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   /* Reduced motion drops the stagger delays too, so the roll and the rows reach the end state at once. */
   @media (prefers-reduced-motion: reduce) {
@@ -1177,7 +1184,7 @@
   }
   /* A tap pulls the stub to its full tilt before it leaves. */
   .egg-stub-pull {
-    transition: transform 0.35s ease-in;
+    transition: transform 0.35s var(--ease-out);
   }
   /* The torn stub flutters off to the top right and fades. */
   .egg-stub-flutter {
@@ -1864,6 +1871,19 @@ html:not([data-hydrated]) [data-draw] {
 @media (prefers-reduced-motion: reduce) {
   .stream-word {
     animation-name: stream-word-fade;
+    /* The catch-all rule at the end of the reduced-motion rules sets each animation to 0ms, so the fade keeps its time here. */
+    animation-duration: 350ms !important;
+  }
+}
+
+/* The shimmer of a line of work in flight: a band of the ink sweeps the muted text on a linear loop of 2 s. It is a CSS
+   animation, so the sweep holds its pace while the script streams the answer. Under reduced motion it holds still. */
+.shimmer-sweep {
+  animation: t-think-shimmer 2000ms linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-sweep {
+    animation: none;
   }
 }
 
