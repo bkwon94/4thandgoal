@@ -10,8 +10,8 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-9 and AT-10.
 
 **Status:** ready-for-agent
 
-- [ ] `cornerstone --help` lists no `egg-draft` and no `egg-drop`.
-- [ ] `cornerstone publish --help` shows no `--eggs-file`.
-- [ ] A CLI test shows that the last step of `publish` is the step before the old egg drop.
-- [ ] The Makefile of the pipeline has no egg target.
+- [x] `cornerstone --help` lists no `egg-draft` and no `egg-drop`.
+- [x] `cornerstone publish --help` shows no `--eggs-file`.
+- [x] A CLI test shows that the last step of `publish` is the step before the old egg drop.
+- [x] The Makefile of the pipeline has no egg target.
 - [ ] `make check-fast` passes.

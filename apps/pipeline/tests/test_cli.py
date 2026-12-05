@@ -323,33 +323,26 @@ def test_the_settings_command_prints_the_derived_sizes(tmp_path, monkeypatch, ca
     assert "star_rank_by_position: {'QB': 6, 'RB': 12, 'WR': 12, 'TE': 6}" in out
 
 
-BAD_EGG_FILE = '[[eggs]]\nweek = 8\ntarget = "t"\naction = "tap3"\nconfirmed = true\n'
+def test_the_cli_has_no_egg_command_and_publish_takes_no_egg_file():
+    from cornerstone import cli
+
+    parser = cli.build_parser()
+    commands = parser._subparsers._group_actions[0].choices
+    assert "egg-draft" not in commands
+    assert "egg-drop" not in commands
+    assert "--eggs-file" not in commands["publish"].format_help()
 
 
-def test_the_egg_drop_command_with_a_bad_egg_file_exits_non_zero_and_names_the_problem(tmp_path, monkeypatch, capsys):
-    from test_midseason import CPC_PROVIDER
-
+def test_the_last_step_of_the_publish_is_the_publish_itself(tmp_path, monkeypatch, capsys):
+    # The publish ends with the push of the week. No step follows it.
     from cornerstone import cli
 
     cli_root(tmp_path)
     monkeypatch.chdir(tmp_path)
-    egg_file = tmp_path / "2026.toml"
-    egg_file.write_text(BAD_EGG_FILE, encoding="utf-8")
-    args = ["egg-drop", "--client", "cpc", "--season", "2026", "--week", "8", "--eggs-file", str(egg_file)]
-    assert cli.main(args, provider=CPC_PROVIDER) == 2
-    out = capsys.readouterr().out
-    assert str(egg_file) in out and "no page in egg 1" in out
-
-
-def test_the_drop_after_the_publish_warns_on_a_bad_egg_file_with_the_same_message(tmp_path):
-    from cornerstone.egg_drop import drop_after_publish
-
-    egg_file = tmp_path / "2026.toml"
-    egg_file.write_text(BAD_EGG_FILE, encoding="utf-8")
-    line = drop_after_publish(cpc_client(root=tmp_path), 8, egg_file)
-    assert line.startswith("WARNING: the egg drop of week 8 failed:")
-    assert str(egg_file) in line and "no page in egg 1" in line
-    assert "make egg-drop CLIENT=cpc WEEK=8" in line
+    monkeypatch.setattr("builtins.input", lambda prompt: "y")
+    monkeypatch.setattr(cli, "run_publish", lambda *args: "PUBLISHED week 8")
+    assert cli.main(["publish", "--client", "cpc", "--season", "2026", "--week", "8"]) == 0
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "PUBLISHED week 8"
 
 
 def test_chart_reads_a_placed_png_once_and_prints_the_row_count(tmp_path, monkeypatch, capsys):
