@@ -8,7 +8,7 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-11, AT-12, and AT-24.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] `GET /clients/cpc/eggs/board` and `POST /clients/cpc/eggs/check` on the local evidence API answer 404.
 - [x] The local API starts with no `CORNERSTONE_COMMISSIONER_KEY_*` and no `CORNERSTONE_EGGS_DIR`, and `GET /health` answers 200.
