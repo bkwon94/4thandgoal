@@ -492,13 +492,6 @@ function writeFile(file, text) {
   writeFileSync(file, text);
 }
 
-/* The values of the client with only the packages that the site renders, each one a key of ROUTES. The client check
-   of the pipeline owns the list of the packages that a client may take, so a package of the list with no part in the
-   site gets no route, no menu item, and no import line. */
-function sitePackages(values) {
-  return { ...values, packages: values.packages.filter((name) => Object.hasOwn(ROUTES, name)) };
-}
-
 /* Build the client `slug`: check its client.toml, then write the generated files of the site app `site`. */
 export function buildClient({
   slug,
@@ -506,7 +499,7 @@ export function buildClient({
   site = join(root, "apps", "site"),
   now = Date.now(),
 }) {
-  const values = sitePackages(readClient(root, slug));
+  const values = readClient(root, slug);
   const brand = readBrand(root, slug);
   const copy = readCopy(root, slug);
   const published = join(root, "clients", slug, "published");

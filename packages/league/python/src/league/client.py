@@ -41,7 +41,7 @@ V = TypeVar("V", bound=PackageValues)
 TABLES_SCHEMA = {"type": "object", "additionalProperties": {"type": "object"}}
 
 # The packages a client chooses. league, facts, and design are in every client, so the list never names them.
-PackageName = Literal["week", "rankings", "managers", "waiver", "analyzer", "sim", "midseason", "eggs"]
+PackageName = Literal["week", "rankings", "managers", "waiver", "analyzer", "sim", "midseason"]
 # Each package that needs another package, with the package it needs. The midseason report ends on the sim, and the
 # app wires the two, so a client that takes midseason takes sim too.
 PACKAGE_NEEDS: dict[PackageName, PackageName] = {"midseason": "sim"}
@@ -192,6 +192,9 @@ def _lines(err: ValidationError, prefix: tuple[str, ...] = ()) -> list[str]:
             reason = "is not a known key"
         elif error["type"] == "missing":
             reason = "is required"
+        elif error["type"] == "literal_error":
+            # The pydantic text lists the values it accepts but not the bad value, so the line names it too.
+            reason = f"{error['input']!r} is not a value it accepts. {reason}"
         out.append(f"- {where}: {reason}" if where else f"- {reason}")
     return out
 

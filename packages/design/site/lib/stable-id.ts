@@ -10,13 +10,6 @@ export const STABLE_ID = "data-stable-id";
 /* The mark of the analyzer result, on its root: the trade key. */
 export const TRADE_KEY = "data-trade-key";
 
-/* The marks that only the listener of packages/eggs reads. No part of the site sets them. */
-export const OPEN_ID = "data-open-id";
-export const SIM_CHAMPION = "data-sim-champion";
-export const SIM_SEEDS = "data-sim-seeds";
-export const TRADE_ANSWER = "data-trade-answer";
-export const NOT_FOUND = "data-not-found";
-
 /* The stable id of the data that an element renders, as a string. Each part is in lower case, and each run of marks
    that is not a letter or a digit is one dash. */
 export function stableKey(...parts: (string | number)[]): string {

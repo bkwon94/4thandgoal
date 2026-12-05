@@ -10,10 +10,10 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-13 to AT-17, and AT-23
 
 **Status:** ready-for-agent
 
-- [ ] `packages/eggs/` does not exist, and no workspace config names it.
-- [ ] A fresh install passes, and `git grep -n -e cpc-eggs -e @cpc/eggs -- uv.lock pnpm-lock.yaml` prints nothing.
-- [ ] The client check of `cpc` passes with the packages `week`, `rankings`, `managers`, `analyzer`, `midseason`, and `sim`.
-- [ ] The client check on a temp copy of the `cpc` config with `"eggs"` added fails, and its message names `eggs`.
+- [x] `packages/eggs/` does not exist, and no workspace config names it.
+- [x] A fresh install passes, and `git grep -n -e cpc-eggs -e @cpc/eggs -- uv.lock pnpm-lock.yaml` prints nothing.
+- [x] The client check of `cpc` passes with the packages `week`, `rankings`, `managers`, `analyzer`, `midseason`, and `sim`.
+- [x] The client check on a temp copy of the `cpc` config with `"eggs"` added fails, and its message names `eggs`.
 - [ ] The search of AT-17 lists only files whose hits are plain prose.
-- [ ] No file under `clients/*/published` or `clients/*/data` changes.
+- [x] No file under `clients/*/published` or `clients/*/data` changes.
 - [ ] The check `Check` passes in CI, with no `eggs` Playwright project.

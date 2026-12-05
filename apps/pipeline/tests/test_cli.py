@@ -276,7 +276,7 @@ def test_the_check_client_command_names_sim_for_a_client_with_midseason_and_no_s
 
     cli_root(tmp_path)
     path = tmp_path / "clients" / "cpc" / "client.toml"
-    path.write_text(path.read_text(encoding="utf-8").replace('"midseason", "sim", "eggs"]', '"midseason", "eggs"]', 1))
+    path.write_text(path.read_text(encoding="utf-8").replace('"midseason", "sim"]', '"midseason"]', 1))
     # The menu items for sim go too, so only the midseason rule fails.
     path.write_text(path.read_text(encoding="utf-8").replace('  { package = "sim" },\n', ""))
     assert cli.main(["check-client", str(path.parent)]) == 2
