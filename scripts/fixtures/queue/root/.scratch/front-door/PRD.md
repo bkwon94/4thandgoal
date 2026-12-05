@@ -238,7 +238,7 @@ The prototype hit rate was about 35 of 40 under these rules. The questions are i
 - At 80% of the monthly cap, the API logs one alert. It sends no email, because the API has no mail sender. Brian, 2026-11-10.
 - Past a cap, everything that costs nothing still works. A new Claude Answer shows a calm line with the 3 closest Topics. The team line reads "That's 25 questions today. Ask again tomorrow." The league line reads "The league's question budget is used up for this month. It resets on <date>." Neither line names a manager.
 - The ask box needs the league passphrase, through the `X-League-Passphrase` header that the API uses now.
-- The API keeps the counts and the miss log in a store on its Fly volume, like the egg store.
+- The API keeps the counts and the miss log in a store on its Fly volume, like the ask store.
 
 ### The weekly build
 

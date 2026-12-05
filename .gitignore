@@ -21,7 +21,7 @@ apps/site/wrangler.jsonc
 # Playwright writes the trace and the page snapshot of each failed floor test here.
 apps/site/test-results/
 # A local API store is a SQLite file in a folder under data/. A store can hold secrets, and the repo is public, so no
-# commit may hold one, even the store of a feature that the repo no longer has.
+# commit may hold one, whichever feature owns the store.
 data/*/*.sqlite*
 # The API stores the miss log of the ask box of each client here when CORNERSTONE_ASK_DIR is not set. Each entry holds
 # a question as a manager typed it, and the repo is public, so no commit may hold these files (ADR 0031).
