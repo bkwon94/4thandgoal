@@ -10,8 +10,8 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-11, AT-12, and AT-24.
 
 **Status:** ready-for-agent
 
-- [ ] `GET /clients/cpc/eggs/board` and `POST /clients/cpc/eggs/check` on the local evidence API answer 404.
-- [ ] The local API starts with no `CORNERSTONE_COMMISSIONER_KEY_*` and no `CORNERSTONE_EGGS_DIR`, and `GET /health` answers 200.
-- [ ] The egg tests of the API are gone, and each other API test that named eggs keeps its real assert.
+- [x] `GET /clients/cpc/eggs/board` and `POST /clients/cpc/eggs/check` on the local evidence API answer 404.
+- [x] The local API starts with no `CORNERSTONE_COMMISSIONER_KEY_*` and no `CORNERSTONE_EGGS_DIR`, and `GET /health` answers 200.
+- [x] The egg tests of the API are gone, and each other API test that named eggs keeps its real assert.
 - [ ] `fly releases` shows no release from the spec branch, and `fly secrets list` still holds the commissioner keys.
-- [ ] `make check-fast` passes.
+- [x] `make check-fast` passes.

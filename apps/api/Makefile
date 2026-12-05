@@ -39,18 +39,17 @@ check-fast: lint typecheck rules ## Run lint, typecheck, and the rule tests
 
 # The API reads clients/ and data/ under the repo root, so the repo it reads is the root.
 # Each client needs its own passphrase, so the target sets one for each folder under clients/, such as
-# CORNERSTONE_PASSPHRASE_CPC=localtest. It sets the test commissioner key localkey for each folder too, such as
-# CORNERSTONE_COMMISSIONER_KEY_CPC=localkey. The API reads it only for a client of the eggs package.
-PASSPHRASES = $(foreach slug,$(notdir $(wildcard $(ROOT)/clients/*)),CORNERSTONE_PASSPHRASE_$(shell echo $(slug) | tr a-z A-Z)=localtest CORNERSTONE_COMMISSIONER_KEY_$(shell echo $(slug) | tr a-z A-Z)=localkey)
+# CORNERSTONE_PASSPHRASE_CPC=localtest.
+PASSPHRASES = $(foreach slug,$(notdir $(wildcard $(ROOT)/clients/*)),CORNERSTONE_PASSPHRASE_$(shell echo $(slug) | tr a-z A-Z)=localtest)
 
-api: ## Run the API on port 8080 with the test passphrase localtest and the test commissioner key localkey
+api: ## Run the API on port 8080 with the test passphrase localtest
 	$(PASSPHRASES) CORNERSTONE_REPO=$(ROOT) $(RUN) uvicorn --factory cornerstone_api.app:app_from_env --port 8080
 
 # Evidence runs only: an analyzer test of an evidence run makes many requests, and the default limit of 10 would
 # make it wait 61 s. The API stays real. Fly never sets the value, so production keeps 10.
 # The API answers only the origins it allows, so this target allows one origin, API_ORIGIN. A smoke run and an evidence
 # round start this target themselves, each with a free API_PORT and the origin of its own site server. The defaults are
-# the port 8080 and EVIDENCE_ORIGIN of apps/site/e2e/evidence.ts, for the egg hunt and for a run by hand.
+# the port 8080 and EVIDENCE_ORIGIN of apps/site/e2e/evidence.ts, for a run by hand.
 API_PORT ?= 8080
 API_ORIGIN ?= http://127.0.0.1:4173
 # The evidence API runs beside the checks of the same checkout. The --exact sync of uv run removes each package that
