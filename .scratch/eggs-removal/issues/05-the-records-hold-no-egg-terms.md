@@ -8,7 +8,7 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-18 to AT-22.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] `grep -in egg GLOSSARY.md` prints nothing, and **Commissioner** has a definition with no egg.
 - [ ] Each ticket under `.scratch/` whose path or title names eggs is `done` or `wontfix`, and `docs/agents/state.md` has no egg row.
