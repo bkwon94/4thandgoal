@@ -641,8 +641,7 @@ def week_9_raw():
 def _week_9_api(repo: Path, sources, jev: FakeJev, writer: Writer, raw=None) -> TestClient:
     """The app over the recorded week 9 data, in trade week 10. `raw` changes the Sleeper data, such as a roster."""
     week_9 = load_raw(WEEK_9_RAW) if raw is None else raw
-    settings = Settings(passphrases={"cpc": test_api.PASSPHRASE}, repo=repo, result_cache_dir=repo / "results",
-                        commissioner_keys={"cpc": "commissioner-test"})
+    settings = Settings(passphrases={"cpc": test_api.PASSPHRASE}, repo=repo, result_cache_dir=repo / "results")
     nine = dataclasses.replace(sources, fetch_sleeper=lambda league_id: (week_9, WEEK_9_FETCHED),
                                fetch_trending=_week_9_trending, clock=lambda: WEEK_10_NOW)
     return _api(settings, nine, jev, writer)

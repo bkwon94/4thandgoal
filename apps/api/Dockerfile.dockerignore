@@ -1,5 +1,5 @@
 # The files that go into the Cornerstone API image. The build context is the repo root, so the list starts empty.
-# The image keeps the workspace files, the lock file, the pyproject of the pipeline, the league, facts, analyzer, eggs,
+# The image keeps the workspace files, the lock file, the pyproject of the pipeline, the league, facts, analyzer,
 # managers, and sim packages, the API, the deploy script, the values of each client, and the tracked data of each
 # client and the NFL.
 # The published pages and the assets of each client are for the site, so the image leaves them out.
@@ -22,8 +22,6 @@
 !packages/facts/python/src
 !packages/analyzer/python/pyproject.toml
 !packages/analyzer/python/src
-!packages/eggs/python/pyproject.toml
-!packages/eggs/python/src
 !packages/managers/python/pyproject.toml
 !packages/managers/python/src
 !packages/sim/python/pyproject.toml

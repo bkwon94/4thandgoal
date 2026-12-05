@@ -201,7 +201,6 @@ version = "0.1.0"
 source = { editable = "apps/api" }
 dependencies = [
     { name = "cpc-analyzer" },
-    { name = "cpc-eggs" },
     { name = "cpc-facts" },
     { name = "cpc-league" },
     { name = "cpc-managers" },
@@ -225,7 +224,6 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "cpc-analyzer", editable = "packages/analyzer/python" },
-    { name = "cpc-eggs", editable = "packages/eggs/python" },
     { name = "cpc-facts", editable = "packages/facts/python" },
     { name = "cpc-league", editable = "packages/league/python" },
     { name = "cpc-managers", editable = "packages/managers/python" },
