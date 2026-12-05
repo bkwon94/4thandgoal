@@ -8,7 +8,7 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-13 to AT-17, and AT-23
 
 **Blocked by:** 01, 02, 03
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] `packages/eggs/` does not exist, and no workspace config names it.
 - [x] A fresh install passes, and `git grep -n -e cpc-eggs -e @cpc/eggs -- uv.lock pnpm-lock.yaml` prints nothing.
