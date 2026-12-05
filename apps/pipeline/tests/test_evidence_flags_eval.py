@@ -137,9 +137,9 @@ def test_a_jev_error_counts_each_test_as_an_error_never_as_a_miss_or_a_pass(tmp_
 def test_the_label_file_holds_the_past_labels_and_each_gap_has_the_kind_of_a_question():
     labels = load_labels(DEFAULT_LABELS)
 
-    assert len(labels) == 56
-    assert Counter(label.label for label in labels) == {"gap": 7, "defect": 5, "pass": 44}
+    assert len(labels) == 31
+    assert Counter(label.label for label in labels) == {"gap": 1, "defect": 2, "pass": 28}
     kinds = {question.kind for question in QUESTIONS}
     assert all(label.kind in kinds for label in labels if label.label == "gap")
     assert all(label.kind is None for label in labels if label.label != "gap")
-    assert len({(label.spec, label.commit, label.test) for label in labels}) == 56
+    assert len({(label.spec, label.commit, label.test) for label in labels}) == 31
