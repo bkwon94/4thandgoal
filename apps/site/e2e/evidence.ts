@@ -32,8 +32,9 @@ const CLIENT = "cpc";
 export const LOCAL_API = process.env.LOCAL_API_URL ?? "http://localhost:8080";
 
 /*
- * The default port of a site server for the local API. The API answers only the origins it allows, and make -C apps/api api-evidence
- * allows EVIDENCE_ORIGIN when the caller sets no API_ORIGIN. A smoke run and an evidence round serve on a free port.
+ * The default port of a site server for the local API. The API answers only the origins it allows, and
+ * make -C apps/api api-evidence allows EVIDENCE_ORIGIN when the caller sets no API_ORIGIN. A smoke run and an evidence
+ * round serve on a free port.
  */
 export const EVIDENCE_PORT = 4173;
 export const EVIDENCE_ORIGIN = `http://127.0.0.1:${EVIDENCE_PORT}`;
