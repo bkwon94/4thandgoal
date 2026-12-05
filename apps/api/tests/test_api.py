@@ -232,7 +232,7 @@ def test_health_needs_no_passphrase(settings, sources):
 
 
 @pytest.mark.parametrize("method, path", [("GET", "/clients/cpc/eggs/board"), ("POST", "/clients/cpc/eggs/check")])
-def test_an_old_eggs_path_answers_404_with_the_passphrase_and_without(settings, sources, method, path):
+def test_an_eggs_path_answers_404_with_the_passphrase_and_without(settings, sources, method, path):
     client = _client(settings, sources)
     assert client.request(method, path, headers=HEADERS, json={}).status_code == 404
     assert client.request(method, path, json={}).status_code == 404
