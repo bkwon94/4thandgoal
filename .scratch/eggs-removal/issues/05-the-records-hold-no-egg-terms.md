@@ -10,9 +10,9 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-18 to AT-22.
 
 **Status:** ready-for-agent
 
-- [ ] `grep -in egg GLOSSARY.md` prints nothing, and **Commissioner** has a definition with no egg.
+- [x] `grep -in egg GLOSSARY.md` prints nothing, and **Commissioner** has a definition with no egg.
 - [ ] Each ticket under `.scratch/` whose path or title names eggs is `done` or `wontfix`, and `docs/agents/state.md` has no egg row.
-- [ ] `git diff --stat main...eggs-removal -- docs/adr` prints nothing.
-- [ ] `git diff --name-only --diff-filter=D main...eggs-removal -- .scratch` prints nothing.
-- [ ] `.scratch/eggs-removal/fly-steps.md` holds each Fly command and its check.
-- [ ] `make check-fast` passes.
+- [x] `git diff --stat main...eggs-removal -- docs/adr` prints nothing.
+- [x] `git diff --name-only --diff-filter=D main...eggs-removal -- .scratch` prints nothing.
+- [x] `.scratch/eggs-removal/fly-steps.md` holds each Fly command and its check.
+- [x] `make check-fast` passes.
