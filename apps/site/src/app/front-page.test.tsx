@@ -190,8 +190,8 @@ describe("HomePage", () => {
     const fetchStub = mock();
     stubGlobal("fetch", fetchStub);
     render(<HomePage />);
-    // A part of the page or the shell that calls the API on load calls it within a few frames.
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    // The page effects of a part that calls the API on load run once the page has rendered.
+    await waitFor(() => expect(screen.getByText("Week 6")).toBeTruthy());
     expect(fetchStub.mock.calls).toEqual([]);
   });
 });
