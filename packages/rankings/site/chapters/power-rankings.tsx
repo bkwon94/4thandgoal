@@ -22,7 +22,7 @@ import { stagger } from "@cpc/design/lib/motion";
 import type { Components, Odds, RankingsRow, RankingsWeek } from "../schema/rankings-types";
 import { cn } from "@cpc/design/lib/utils";
 import { useWeekChoice } from "./week-choice";
-import { openId, stableId, stableKey, textId } from "@cpc/design/lib/stable-id";
+import { stableId, stableKey, textId } from "@cpc/design/lib/stable-id";
 
 /* The order and the names of the four part ranks. */
 const COMPONENTS: { key: keyof Components; name: string }[] = [
@@ -187,7 +187,7 @@ function TopHero({
 function chipsOf(row: RankingsRow): ReactNode[] {
   const odds = row.odds;
   return [
-    // The egg hunt names each part of the rank by the same id as the tile of the ladder before it.
+    // Each part of the rank takes the same id as the tile of the ladder before it.
     ...COMPONENTS.map(({ key, name }) => (
       <span {...stableId("ladder", row.roster_id, name)}>{`${name} ${row.components[key]}`}</span>
     )),
@@ -233,8 +233,7 @@ function LadderCard({
         as="div"
         // The id names the team, so a check can open the card of one team by its control.
         panelId={`ladder-${row.roster_id}`}
-        // The egg hunt names the toggle and the blurb by ids from the data.
-        headMarks={openId("card", row.roster_id)}
+        // The blurb takes an id from its text.
         textMarks={row.blurb.length > 0 ? textId("blurb", blurbText(row)) : undefined}
         // The head takes the inset of the panel, so the rank panel and the open panel line up, as in the shell of the item.
         headClassName="p-sp-2 pb-0"
@@ -333,7 +332,6 @@ function WeekChips({
           type="button"
           aria-pressed={week === chosen}
           aria-label={`Week ${week}`}
-          {...openId("week", week)}
           onClick={() => choose(week)}
           className={cn(
             "press min-h-touch min-w-touch rounded-card px-sp-3 text-row flex-none cursor-pointer border-0 font-extrabold tabular-nums",

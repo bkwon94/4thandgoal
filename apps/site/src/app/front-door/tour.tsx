@@ -510,8 +510,7 @@ function Stops({ stops, onEnd }: { stops: Stop[]; onEnd: () => void }) {
 
   return (
     <>
-      {/* The spotlight sits above the top band and below the card. Its wide shadow is the dim, and it takes no press. It
-          carries no stable id, so a hold on the dim sends no egg check. */}
+      {/* The spotlight sits above the top band and below the card. Its wide shadow is the dim, and it takes no press. */}
       {createPortal(
         <motion.div
           aria-hidden

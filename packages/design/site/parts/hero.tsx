@@ -149,8 +149,7 @@ function Slots({
 /* The text of a hero sits on the band color, the grid, and the low corner glow of .hero-texture. The glow stays off the
    text, so the text needs no plate (ADR 0036), and the pixel scan of the floor checks its contrast.
    The art layer comes first in the markup and the content box is relative, so the content paints over the art.
-   The frame takes free content for the parts of the egg hunt only: the find card, the end card, and the egg word slider.
-   Each has its own tuned layout over the ground of the egg hunt. Every other hero uses Hero and its seven slots.
+   The frame takes free content. Hero renders its seven slots in it, and every hero of the site uses Hero.
    `art` replaces the static texture with live art that the page gives, such as the mesh of the analyzer. It is a prop and
    not a child, so a page can change the ground under the slots and never the slots. The art draws its own grid and glow,
    and it sits in the same layer with the same marker, so the floor still finds the hero and reads its text by pixels.

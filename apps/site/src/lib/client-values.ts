@@ -9,7 +9,7 @@ import type { Destination } from "@cpc/design/shell/nav";
 
 /* A package that a client takes or omits. league, facts, and design are in every client, so the list never names them. */
 export type PackageName =
-  "week" | "rankings" | "managers" | "waiver" | "analyzer" | "sim" | "midseason" | "eggs";
+  "week" | "rankings" | "managers" | "waiver" | "analyzer" | "sim" | "midseason";
 
 /* The values of the client that the site reads. */
 export type ClientValues = {
@@ -58,13 +58,7 @@ export type SiteLine = { blurb: string; tool: boolean };
 /* The site line of each package of the client that can show in the Site answer. */
 export type SiteLines = Partial<Record<PackageName, SiteLine>>;
 
-/* The part of a package that every page mounts, such as the egg hunt. */
-export type PagePart = ComponentType;
-
-/* The button of a package in the top band of every page, such as the egg button. */
-export type BandPart = ComponentType;
-
-/* The strip of a package under the top band of the home page, such as the egg banner, or a sheet that it opens there, such as the Announcement. */
+/* The strip of a package under the top band of the home page, or a sheet that it opens there, such as the Announcement. */
 export type HomeBanner = ComponentType;
 
 /* The tile of a package on a week page, such as the Sim tile, after Standings. It gives the rail link and the tile, or

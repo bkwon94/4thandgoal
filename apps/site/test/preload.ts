@@ -95,7 +95,7 @@ Object.defineProperty(Node.prototype, Bun.inspect.custom, {
   },
 });
 
-// The site of the build calls the live API, such as the board of the egg button in the shell of each page. A test
+// The site of the build calls the live API, such as the teams route on the home page. A test
 // that renders a page with no stub of `fetch` then sends a real request, and the run prints a CORS block or a refused
 // connection after the test ends. So each test starts with a `fetch` that rejects each call to another host, as when
 // the API is down, and passes a call to a local server of a test to the real `fetch`. A test that needs an answer of

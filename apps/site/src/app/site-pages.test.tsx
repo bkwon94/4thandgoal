@@ -141,6 +141,5 @@ describe("the list view of NorCal (AT-13)", () => {
       expect(existsSync(proof[href!]), href!).toBe(true);
     // The week label comes from the NorCal data, and no page of a package outside NorCal shows.
     expect(container.textContent).toContain("Week 8");
-    expect(container.textContent).not.toMatch(/Egg/);
   });
 });

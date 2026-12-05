@@ -11,10 +11,10 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-1 to AT-8.
 **Status:** ready-for-agent
 
 - [ ] The home page of `cpc` for `2026` week 12 shows no egg banner, at 375, 768, and 1280 px in both themes.
-- [ ] The menu sheet lists no egg board entry.
+- [x] The menu sheet lists no egg board entry.
 - [ ] `/eggs/` shows the same 404 page as `/no-such-page/`.
 - [ ] A 2 s hold on a manager avatar at 390 x 660 in iPhone WebKit shows no "Crack the egg" button and sends no request to `/eggs/`.
 - [ ] A browser run over the home page, the week page, a manager page, the analyzer, and the front door logs no request to `/eggs/`.
 - [ ] The smoke runs of the analyzer, the manager page, and the front door flows pass.
-- [ ] The site no longer names `@cpc/eggs` as a dependency or a transpiled package.
-- [ ] `make check-fast` passes.
+- [x] The site no longer names `@cpc/eggs` as a dependency or a transpiled package.
+- [x] `make check-fast` passes.

@@ -120,11 +120,11 @@ describe("TopBand", () => {
         brand={BRAND}
         menu={MENU}
         pageHref="/"
-        actions={<a href="/eggs/">Egg board</a>}
+        actions={<button type="button">Replay the tour</button>}
       />,
     );
     const band = screen.getByRole("banner");
-    const action = within(band).getByRole("link", { name: "Egg board" });
+    const action = within(band).getByRole("button", { name: "Replay the tour" });
     const theme = within(band).getByRole("button", { name: /Switch to (light|dark) theme/ });
     expect(action.compareDocumentPosition(theme) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(action.parentElement).toBe(theme.parentElement);

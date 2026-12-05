@@ -273,9 +273,9 @@ describe("the list view of a site question", () => {
       ["ManagersEach manager, with the grades of the season.", "/2026/managers/"],
       ["Midseason ReportThe midseason awards, grades, and roasts.", "/midseason/2026/"],
     ]);
-    // The list view is the launcher: no rows of the card, no Home, no egg board, and no past week.
+    // The list view is the launcher: no rows of the card, no Home, and no past week.
     expect(within(view).queryByRole("list", { name: "Pages" })).toBeNull();
-    expect(view.textContent).not.toMatch(/Home|Egg|Week 7/);
+    expect(view.textContent).not.toMatch(/Home|Week 7/);
   });
 });
 

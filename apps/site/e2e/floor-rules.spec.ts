@@ -232,21 +232,6 @@ test("a hero where the pixel scan finds no text fails and names the hero", async
   ]);
 });
 
-test("the egg banner is a hero of its own, so the pixel scan reads its line over the hero texture", async ({
-  page,
-}) => {
-  await page.setViewportSize(PHONE);
-  await page.setContent(`<main style="background:#fff">
-    <section aria-label="Egg drop" class="hero-texture" style="background:#101418 radial-gradient(ellipse 60% 80% at 0% 0%, #ff4040, transparent 70%);color:#f5f5f5;padding:8px">
-      <span class="line" style="font-size:16px;color:#9a9a9a">3 eggs dropped</span>
-    </section>
-  </main>`);
-  const failures = await scanContrast(page);
-  expect(failures).toEqual([
-    expect.stringMatching(/^pixel: hero "Egg drop" span\.line "3 eggs dropped" is \d\.\d\d:1/),
-  ]);
-});
-
 test("axe color-contrast with a scope checks only the open part, so text that the open part covers passes", async ({
   page,
 }) => {

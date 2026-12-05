@@ -30,7 +30,7 @@ type TileProps = {
   // The chart under the note. A tile with no trend has no chart.
   trend?: TileTrend;
   tone?: "page" | "hero";
-  // The stable id of the tile, from the data that it renders, so the egg hunt can name it.
+  // The stable id of the tile, from the data that it renders.
   stable?: string;
   className?: string;
 };
