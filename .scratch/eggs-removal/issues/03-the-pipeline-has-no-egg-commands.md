@@ -8,7 +8,7 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-9 and AT-10.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] `cornerstone --help` lists no `egg-draft` and no `egg-drop`.
 - [x] `cornerstone publish --help` shows no `--eggs-file`.
