@@ -18,10 +18,10 @@ Each part that ui-sdk ships comes from its one wrapper in `packages/design/site/
 - `design-rule-no-raw-element` grows: it fails an import of `@base-ui/react`, a `framer-motion` import inside a part, and a raw `<button>`, `<input>`, `<select>`, or `<dialog>` outside `packages/design/site/ui/`. The error text names the wrapper. Brian, 2026-12-05.
 - ADR 0039 makes ui-sdk the source of the whole site and supersedes the ADR 0037 rule that no spec rewrites old parts. Brian, 2026-12-05.
 - `GLOSSARY.md` gets **Behavior** and **Wrapper**. Brian, 2026-12-05.
+- beta.2 to beta.24 breaks no type. The risk is Drawer behavior in `sheet`, so the bump is the first ticket, alone, with the sheet e2e tests. `globals.css` imports `@ui-sdk/core/layer.css`. `decisions/01-research-beta-24-changes.md`.
 
 ## NOT YET SPECIFIED
 
-- What breaks in the 9 ui-sdk wrappers from `0.1.0-beta.2` to `0.1.0-beta.24`, and what new parts the move can use? `decisions/01-research-beta-24-changes.md`.
 - Which ui-sdk part replaces each part of the 235 UI files, which parts need a build from `@ui-sdk/core`, and which `framer-motion` uses sit inside a part? `decisions/02-research-part-inventory.md`.
 - What must each wrapper expose now, so the agent spec adds tools with no second pass over every file? `decisions/03-research-agent-ready-wrappers.md`.
 - Does a pixel diff at the four viewports hold steady with fonts and motion, and at what threshold? `decisions/04-prototype-pixel-diff.md`.
