@@ -19,7 +19,7 @@ ACCEPTANCE = """# Demo: acceptance tests
 
 AT-1: A clock window holds
 App: pipeline
-Given: A test egg with the clock window 11 PM to midnight ET.
+Given: A test rule with the clock window 11 PM to midnight ET.
 When: POST its check at a time inside the window.
 Then: The check inside the window matches.
 Evidence: the test output of the check, with its time.
@@ -33,7 +33,7 @@ Evidence: the log.
 """
 
 ONE_PASSED = "1 passed in 0.25s\n"
-CLOCK = "$ curl -s -X POST http://127.0.0.1:8080/eggs/check --time 23:30ET\n{\"match\":true}\n"
+CLOCK = "$ curl -s -X POST http://127.0.0.1:8080/rules/check --time 23:30ET\n{\"match\":true}\n"
 
 
 EVIDENCE = ("# Demo: evidence\n\n## AT-1: A clock window holds\n\nApp: pipeline\n"

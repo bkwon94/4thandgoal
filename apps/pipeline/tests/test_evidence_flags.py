@@ -14,8 +14,9 @@ from cornerstone import cli, evidence_flags
 from cornerstone.evidence_questions import QUESTIONS, in_flow
 from league.jev_port import JevError, JevImage
 
-# The real files of easter-eggs AT-32 at the round 566d11e7, where the Judge failed it: twelve shots and two logs.
-AT_32 = Path(__file__).parent / "fixtures" / "evidence_flags" / "easter-eggs"
+# The real files of deadline-week AT-37 at the commit 98d79f98: six still shots and one log. Its Then line asks that
+# the avatars light up one after another, and the real run of evidence-flags gave it a (b) flag.
+AT_37 = Path(__file__).parent / "fixtures" / "evidence_flags" / "deadline-week"
 
 ACCEPTANCE = """# Demo: acceptance tests
 
@@ -24,7 +25,7 @@ ACCEPTANCE = """# Demo: acceptance tests
 AT-1: A clock window holds
 App: pipeline
 Stories: 1
-Given: A test egg with the clock window 11 PM to midnight ET.
+Given: A test rule with the clock window 11 PM to midnight ET.
 When: POST its check at a time outside the window.
 Then: The answer is no match. The same check inside the window matches.
 Evidence: the test output of both checks, with the time of each.
@@ -63,7 +64,7 @@ def _scratch(root: Path, slug: str = "demo", acceptance: str = ACCEPTANCE, evide
     (folder / "ACCEPTANCE.md").write_text(acceptance, encoding="utf-8")
     (folder / "EVIDENCE.md").write_text(evidence, encoding="utf-8")
     (folder / "evidence" / "AT-1" / "output.txt").write_text(
-        "$ curl -s -X POST http://127.0.0.1:8080/eggs/check\n{\"match\":false}\n1 passed in 0.25s\n", encoding="utf-8")
+        "$ curl -s -X POST http://127.0.0.1:8080/rules/check\n{\"match\":false}\n1 passed in 0.25s\n", encoding="utf-8")
     return folder
 
 
@@ -126,16 +127,16 @@ def _in_range(size: tuple[int, int]) -> bool:
 
 
 def test_every_real_shot_of_a_test_goes_to_jev_as_tiles_that_fit(tmp_path, capsys):
-    shutil.copytree(AT_32, tmp_path / ".scratch" / "easter-eggs")
+    shutil.copytree(AT_37, tmp_path / ".scratch" / "deadline-week")
     jev = FakeJev(answer=_by_prefix(c_=0.05))
 
-    code = cli.main(["evidence-flags", "easter-eggs", "AT-32", "--root", str(tmp_path)], jev=jev)
+    code = cli.main(["evidence-flags", "deadline-week", "AT-37", "--root", str(tmp_path)], jev=jev)
 
     assert code == 0
     assert capsys.readouterr().out.strip().splitlines()[-1].startswith("Evidence flags: 1 tests, 0 flags, 0 errors")
     evidence = jev.requests[0].state["evidence"]
     listed = [path for path in evidence["file_names"] if path.endswith(".png")]
-    assert len(listed) == 12
+    assert len(listed) == 6
     assert list(evidence["screenshots"]) == listed
     for path, tiles in evidence["screenshots"].items():
         sizes = _sizes(tiles)
@@ -143,8 +144,8 @@ def test_every_real_shot_of_a_test_goes_to_jev_as_tiles_that_fit(tmp_path, capsy
         print(path, len(tiles), sizes)
         assert sizes and all(_in_range(size) for size in sizes)
     # Each text file goes in full.
-    steps = (AT_32 / "evidence" / "AT-32" / "steps.txt").read_text(encoding="utf-8")
-    assert evidence["text_files"]["evidence/AT-32/steps.txt"] == steps
+    log = (AT_37 / "evidence" / "AT-37" / "measure.jsonl").read_text(encoding="utf-8")
+    assert evidence["text_files"]["evidence/AT-37/measure.jsonl"] == log
 
 
 def _png(path: Path, width: int, height: int, noise: bool = False) -> None:
@@ -305,14 +306,14 @@ def _by_prefix(default: float = 0.95, **answers: float):
 
 
 def test_motion_with_only_still_shots_gets_a_b_flag(tmp_path, capsys):
-    shutil.copytree(AT_32, tmp_path / ".scratch" / "easter-eggs")
+    shutil.copytree(AT_37, tmp_path / ".scratch" / "deadline-week")
     jev = FakeJev(answer=_by_prefix(b_asks_motion=0.95, b_logs_motion=0.05, c_=0.05, d_rel=0.05))
 
-    code = cli.main(["evidence-flags", "easter-eggs", "AT-32", "--root", str(tmp_path)], jev=jev)
+    code = cli.main(["evidence-flags", "deadline-week", "AT-37", "--root", str(tmp_path)], jev=jev)
 
     assert code == 0
-    flags = (tmp_path / ".scratch" / "easter-eggs" / "FLAGS.md").read_text(encoding="utf-8")
-    assert "## AT-32, question (b)" in flags
+    flags = (tmp_path / ".scratch" / "deadline-week" / "FLAGS.md").read_text(encoding="utf-8")
+    assert "## AT-37, question (b)" in flags
     assert "Probability: 0.90" in flags
     assert "question (a)" not in flags and "question (c)" not in flags and "question (d)" not in flags
 
