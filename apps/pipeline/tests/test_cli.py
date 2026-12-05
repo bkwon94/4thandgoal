@@ -6,6 +6,7 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
 from cpc import cli_root, cpc_client
 from fakes import FakeJev
 
@@ -323,14 +324,20 @@ def test_the_settings_command_prints_the_derived_sizes(tmp_path, monkeypatch, ca
     assert "star_rank_by_position: {'QB': 6, 'RB': 12, 'WR': 12, 'TE': 6}" in out
 
 
-def test_the_cli_has_no_egg_command_and_publish_takes_no_egg_file():
+def test_the_cli_has_no_egg_command_and_publish_takes_no_egg_file(capsys):
+    # A parse of an unknown command or an unknown option exits with 2 and names it, through the public parser.
     from cornerstone import cli
 
-    parser = cli.build_parser()
-    commands = parser._subparsers._group_actions[0].choices
-    assert "egg-draft" not in commands
-    assert "egg-drop" not in commands
-    assert "--eggs-file" not in commands["publish"].format_help()
+    for command in ("egg-draft", "egg-drop"):
+        with pytest.raises(SystemExit) as stop:
+            cli.build_parser().parse_args([command])
+        assert stop.value.code == 2
+        assert f"invalid choice: '{command}'" in capsys.readouterr().err
+    publish = ["publish", "--client", "cpc", "--season", "2026", "--week", "8"]
+    with pytest.raises(SystemExit) as stop:
+        cli.build_parser().parse_args([*publish, "--eggs-file", "eggs.toml"])
+    assert stop.value.code == 2
+    assert "unrecognized arguments: --eggs-file" in capsys.readouterr().err
 
 
 def test_the_last_step_of_the_publish_is_the_publish_itself(tmp_path, monkeypatch, capsys):
