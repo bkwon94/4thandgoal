@@ -2,8 +2,8 @@
 The app factory of the Cornerstone API: CORS, the passphrase check, the rate limits, and the routes of each client.
 The service needs CORNERSTONE_PASSPHRASE_<SLUG> for each client, such as CORNERSTONE_PASSPHRASE_CPC,
 ANTHROPIC_API_KEY for the Claude call, and TYPESAFE_API_KEY for the Jev call of the Advisor.
-It reads CORNERSTONE_REPO, CORNERSTONE_RESULT_CACHE_DIR, CORNERSTONE_ASK_DIR, and
-CORNERSTONE_ALLOWED_ORIGINS when set. TYPESAFE_API_KEY serves the Jev route of the ask box too.
+It reads CORNERSTONE_REPO, CORNERSTONE_RESULT_CACHE_DIR, CORNERSTONE_ASK_DIR, and CORNERSTONE_ALLOWED_ORIGINS when
+set. TYPESAFE_API_KEY serves the Jev route of the ask box too.
 Run it with `uv run uvicorn --factory cornerstone_api.app:app_from_env --host 0.0.0.0 --port 8080`.
 At start it reads each client folder under clients/, and a bad client.toml stops the start.
 Each client answers at /clients/<slug>/. The old paths with no client answer as cpc, so an old page still works.
@@ -85,8 +85,8 @@ class _RateLimited(Exception):
 
 
 def _guard(request: Request) -> None:
-    """Stop a request past the rate limit or without the passphrase of its client. Every route runs it, except health,
-    the What-if, and the cheap read routes, which run their own guard.
+    """Stop a request past the rate limit or without the passphrase of its client. Every route runs it, except health, the
+    What-if, and the cheap read routes, which run their own guard.
 
     The client is the slug of the path. An old path with no client checks the passphrase of DEFAULT_SLUG.
     """

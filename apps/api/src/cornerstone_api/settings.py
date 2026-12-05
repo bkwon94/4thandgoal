@@ -1,7 +1,6 @@
 """
-The settings of the API app: the passphrase of each client, the repo, the result cache
-directory, the ask directory, and the origins. Settings.from_env reads them from the environment, so the deploy sets
-them as secrets and variables.
+The settings of the API app: the passphrase of each client, the repo, the result cache directory, the ask directory,
+and the origins. Settings.from_env reads them from the environment, so the deploy sets them as secrets and variables.
 """
 import os
 from collections.abc import Iterable, Mapping
