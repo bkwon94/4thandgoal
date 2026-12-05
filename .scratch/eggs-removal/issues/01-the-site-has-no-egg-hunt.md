@@ -8,7 +8,7 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-1 to AT-8.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [ ] The home page of `cpc` for `2026` week 12 shows no egg banner, at 375, 768, and 1280 px in both themes.
 - [x] The menu sheet lists no egg board entry.
