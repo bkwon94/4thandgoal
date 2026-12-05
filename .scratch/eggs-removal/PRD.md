@@ -5,7 +5,7 @@ Date: 2026-12-05
 Apps: both, plus the API. The site loses the egg board page, the egg banner, the egg hunt, and its tests. The API loses the eggs routes, the egg store, and its settings. The pipeline loses the `egg-draft` and `egg-drop` commands and the egg drop step of `publish`.
 Spec branch: `eggs-removal`.
 Source: the grill session of 2026-12-05, Q1 to Q6. No map, because no fog was left. ADR 0033 sent the change here, because it moves a seam.
-Tickets: none yet. `4ag:to-tickets` writes them.
+Tickets: 01 to 05, in `issues/`.
 
 ## Problem Statement
 
