@@ -258,6 +258,14 @@ _Avoid_: Semantic token, alias, design variable
 A look token that names one size on a fixed scale, such as the third spacing step. It has no role, and a role token may point at it.
 _Avoid_: Primitive, base token, raw value
 
+**Wrapper**:
+The one file of the design package that owns one ui-sdk part, gives it the look, and is the only file that imports it.
+_Avoid_: Adapter, shim, component wrapper, ui-sdk component
+
+**Behavior**:
+A unit of interaction logic with no look, such as a focus trap, roving focus, a drag, or a dismiss, that a part composes.
+_Avoid_: Hook, mixin, headless component, primitive
+
 ## Pipeline language
 
 The pipeline builds the weekly report page for the Cornerstone fantasy football league. It turns Sleeper and nflverse
