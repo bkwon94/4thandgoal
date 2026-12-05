@@ -13,7 +13,6 @@ const nextConfig: NextConfig = {
   transpilePackages: [
     "@cpc/analyzer",
     "@cpc/design",
-    "@cpc/eggs",
     "@cpc/league",
     "@cpc/managers",
     "@cpc/midseason",

@@ -20,9 +20,6 @@ importers:
       '@cpc/design':
         specifier: workspace:*
         version: link:../../packages/design/site
-      '@cpc/eggs':
-        specifier: workspace:*
-        version: link:../../packages/eggs/site
       '@cpc/league':
         specifier: workspace:*
         version: link:../../packages/league/site

@@ -25,19 +25,10 @@ export default function FrontDoorPage({ pageHref = homeHref() }: { pageHref?: st
       <TopBand
         {...shell}
         pageHref={pageHref}
-        actions={
-          door ? (
-            <>
-              {shell.actions}
-              <TourButton />
-            </>
-          ) : (
-            shell.actions
-          )
-        }
+        actions={door ? <TourButton /> : undefined}
         menuFoot={door ? <TourRow /> : undefined}
       />
-      {/* The strip of each package under the top band, edge to edge, such as the egg banner after an egg drop. */}
+      {/* The strip or the sheet of each package under the top band, such as the Announcement of the season sim. */}
       {homeBanners.map((Banner, index) => (
         <Banner key={index} />
       ))}

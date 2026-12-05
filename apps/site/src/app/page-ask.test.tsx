@@ -1,7 +1,7 @@
 /**
  * Tests for the ask box of the front door at /. Each test renders the page with the fixed copy of the published data of cpc,
  * types a question, and reads the Thread. fetch is a test stub that answers as the ask route of the API does. Each other
- * call of the page, such as the egg board, gets a 404, so only the ask route counts.
+ * call of the page gets a 404, so only the ask route counts.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";

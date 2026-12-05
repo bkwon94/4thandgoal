@@ -21,12 +21,10 @@ const TARGET_SELECTOR =
   "a[href], button, input:not([type=hidden]), select, textarea, summary, label[for], [role=button], [role=link], [role=tab]";
 const PROXY_CONTROL_SELECTOR = `${TARGET_SELECTOR}, [role=radio], [role=checkbox], [role=switch]`;
 
-/* The two forms of a hero. A hero is a `section` that carries the hero texture. HeroFrame renders a section whose art layer, a direct child
-   with aria-hidden, holds `[data-hero-art="texture"]`. The egg banner is a `section.hero-texture` itself. HERO_SELECTOR
-   names both. A text of a hero is each element of the hero that holds a visible text node of its own, outside an
+/* The form of a hero. A hero is a `section` that carries the hero texture. HeroFrame renders a section whose art layer, a direct child
+   with aria-hidden, holds `[data-hero-art="texture"]`. HERO_SELECTOR names it. A text of a hero is each element of the hero that holds a visible text node of its own, outside an
    SVG. An aria-hidden text counts, because a sighted reader still reads it. Its box is the box of each line of its text, not the box of the element. */
-export const HERO_SELECTOR =
-  'section:has(> [aria-hidden="true"] > [data-hero-art="texture"]), section.hero-texture';
+export const HERO_SELECTOR = 'section:has(> [aria-hidden="true"] > [data-hero-art="texture"])';
 /* Every hero text reaches 4.5 to 1, large or not (ADR 0036), so a glow that grows can never pass a title at 3 to 1. */
 export const HERO_MIN_RATIO = 4.5;
 /* The reasons of an axe incomplete result that the pixel scan of a hero can judge: art under the text, and a text so

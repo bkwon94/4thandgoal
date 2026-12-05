@@ -46,9 +46,8 @@ type OpenCardProps = {
   action?: OpenCardAction | null;
   // Extra panel content after the text and before the action, such as the Grade dial of an Index list row.
   children?: ReactNode;
-  // Data attributes of the head toggle, the panel, and the text, such as the stable ids that the egg hunt names.
-  // The panel takes its marks only while open, so a closed card shows no target of its panel.
-  headMarks?: Marks;
+  // Data attributes of the panel and the text, such as their stable ids.
+  // The panel takes its marks only while open, so a closed card shows no mark of its panel.
   panelMarks?: Marks;
   textMarks?: Marks;
   // The element of the card. A card in a list is an li.
@@ -72,7 +71,6 @@ export function OpenCard({
   text,
   action,
   children,
-  headMarks,
   panelMarks,
   textMarks,
   as: Element = "li",
@@ -141,7 +139,6 @@ export function OpenCard({
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        {...headMarks}
         onClick={() => setOpen(!open)}
         className={cn(
           "press min-h-touch gap-sp-3 p-sp-4 flex w-full cursor-pointer flex-col border-0 bg-transparent pb-0 text-left text-inherit [-webkit-tap-highlight-color:transparent]",

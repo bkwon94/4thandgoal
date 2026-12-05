@@ -7,7 +7,6 @@
 import { Button } from "@cpc/design/ui/button";
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@cpc/design/lib/utils";
-import { openId } from "@cpc/design/lib/stable-id";
 
 /* One tab: its key, the team name on the tab, and the panel it opens. */
 export type SideTab = { key: string | number; label: string; panel: ReactNode };
@@ -25,7 +24,7 @@ function nextIndex(key: string, index: number, count: number): number | null {
    The tabs share the bar in equal columns, so the pill moves by its own width per step and needs no measure of a tab.
    A long team name wraps to two lines in its column, so a 3-team trade fits the phone width with no scroll.
    The pill slides with the brand ease-out in 250 ms, and the label color turns in step. Reduced motion moves both at once.
-   Each panel stays in the page and a closed panel is hidden, so a screen reader and the egg hunt find every side. */
+   Each panel stays in the page and a closed panel is hidden, so a screen reader finds every side. */
 export function SideTabs({ label, tabs }: { label: string; tabs: SideTab[] }) {
   const [open, setOpen] = useState(0);
   const base = useId();
@@ -74,7 +73,6 @@ export function SideTabs({ label, tabs }: { label: string; tabs: SideTab[] }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setOpen(index)}
               onKeyDown={onKeyDown}
-              {...openId("side-tab", tab.key)}
               className={cn(
                 "press min-h-touch rounded-pill px-sp-2 py-sp-1 text-meta relative min-w-0 cursor-pointer leading-tight font-bold text-balance break-words transition-[color,transform] duration-250 ease-out motion-reduce:transition-none",
                 "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
