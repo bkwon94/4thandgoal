@@ -119,3 +119,18 @@ test("the top edge of the menu sheet stays still when the motion of Past weeks s
   // 30 frames is about 0.5 s, more than the 20 still frames that samplesWhenStill waits for.
   await checkTopEdge(page, 30);
 });
+
+/* Seam 1 of eggs-removal: the open menu sheet lists no entry that names eggs or an egg board. */
+test("the menu sheet lists no egg entry", async ({ page }) => {
+  await page.route(
+    (url) => url.hostname !== "127.0.0.1",
+    (route) => route.abort(),
+  );
+  await page.goto(`${server.url}/rankings/`);
+  await page.getByRole("button", { name: "Open the menu" }).click();
+  const sheet = page.locator("[data-menu-sheet]:not([data-slot='drawer-backdrop'])");
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole("link", { name: /egg/i })).toHaveCount(0);
+  await expect(sheet.locator('a[href*="egg"]')).toHaveCount(0);
+  expect(await sheet.innerText()).not.toMatch(/egg/i);
+});
