@@ -4,13 +4,13 @@ Map: `.scratch/ui-sdk-everywhere/MAP.md`.
 
 **Kind:** grill
 
-**Blocked by:** 02
+**Blocked by:** 02, 03
 
 **Status:** open
 
 ## Question
 
-The inventory of ticket 02 leaves 11 judgment calls. Each one changes a ticket or a look. The notes are in `decisions/02-research-part-inventory.notes.md`, section "Open points for Brian".
+The inventory of ticket 02 leaves 11 judgment calls, and ticket 03 adds 6. Each one changes a ticket or a look. The notes are in `decisions/02-research-part-inventory.notes.md`, section "Open points for Brian".
 
 1. Does content motion inside a sheet count as page motion?
 2. Does `PendingButton` merge into `Button`?
@@ -23,6 +23,15 @@ The inventory of ticket 02 leaves 11 judgment calls. Each one changes a ticket o
 9. Does the Open card take only the Collapsible state and `hiddenUntilFound`, with its motion kept in CSS, or stay hand-built?
 10. Which egg spots move in the eggs dialogs ticket? Brian confirms each one.
 11. Does the lint also fail `motion.<element>` for each element it bans? `motion.button` gets past it at 4 places now.
+
+From `decisions/03-research-agent-ready-wrappers.notes.md`, section "Open points for Brian":
+
+12. Do the marks on the 5 paid call sites go in now or in the agent spec, and which mark: `data-agent-confirm` or `data-agent-hidden`?
+13. Does this spec move the 37 raw `<a>` links to `Button render={<a />}`, or does the agent spec?
+14. Do the avatars get `aria-hidden`, or a name each?
+15. Do the egg hunt and the claim tear stay hidden from agents?
+16. Does the Tour stop card stay hidden from agents?
+17. Does this spec add a test per wrapper that `aria-label` and `data-agent-*` reach the element?
 
 ## Decision
 
