@@ -263,9 +263,9 @@ A good test drives the front door from outside: a request to the API, a page ren
 
 ### The seams
 
-1. **The API endpoints.** The ask endpoint, the Suggestions endpoint, and the key check run through `TestClient` with recorded Sleeper data, `FakeJev`, and a test model of Pydantic AI. They test the route table, the stream parts, the cache, the stale check, the caps, the passphrase, and the miss log. Prior art: `apps/api/tests/test_eggs.py` and `test_api.py`, with the fakes in `apps/pipeline/tests/fakes.py`.
+1. **The API endpoints.** The ask endpoint, the Suggestions endpoint, and the key check run through `TestClient` with recorded Sleeper data, `FakeJev`, and a test model of Pydantic AI. They test the route table, the stream parts, the cache, the stale check, the caps, the passphrase, and the miss log. Prior art: `apps/api/tests/test_api.py`, with the fakes in `apps/pipeline/tests/fakes.py`.
 2. **The front door page.** A vitest page test renders `/` with the real published data of `cpc` and a recorded stream. It tests the sheet, the Suggestions, "More", the Thread, the stale line, the cap lines, and Clear. Prior art: `apps/site/src/app/page.test.tsx`.
-3. **The browser run.** A Playwright run drives the front door against the local API, on a phone viewport, in light and dark, with axe and with reduced motion. Prior art: `apps/site/e2e/eggs.spec.ts`.
+3. **The browser run.** A Playwright run drives the front door against the local API, on a phone viewport, in light and dark, with axe and with reduced motion. Prior art: `apps/site/e2e/floor.spec.ts`.
 4. **The weekly build.** A pipeline test builds a week from recorded data and checks the Answers of the league Topics in the published week. Prior art: the build tests of the pipeline.
 5. **The route eval.** A test with the `live` marker sends the question set of decision 09 to the real Jev and reports the hit rate. It fails below 52 of the 59 questions with an expected route. It asserts no single probability. The questions name teams of the league and no manager, so they sit in the repo.
 

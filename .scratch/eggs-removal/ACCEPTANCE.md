@@ -11,8 +11,8 @@ App: site
 Stories: 1
 Given: the site built for the client `cpc` with the published data of `2026` week 12.
 When: the reader opens the home page `/`.
-Then: the page shows no egg banner and no text with the word "egg", and the top band sits directly above the next block with no empty gap.
-Evidence: screenshots of the page at 375, 768, and 1280 px, each in the light theme and the dark theme.
+Then: the page shows no egg banner and no text with the word "egg", and its first block sits at the same place as on `main` in the same state.
+Evidence: screenshots of the page at 375, 768, and 1280 px, each in the light theme and the dark theme, on the spec branch and on `main`.
 
 AT-2: The menu has no egg board entry
 App: site
@@ -49,7 +49,7 @@ Evidence: the network log of each page, filtered to the path `/eggs/`, and the f
 AT-6: The trade analyzer gives a result as before
 App: site
 Stories: 5, 19, 20
-Given: the site built for `cpc` with `2026` week 12, with a local API.
+Given: the site built for `norcal` with `2026` week 12, with a local API. The trade deadline of `cpc` has passed, and `norcal` trades stay open until 2026-12-15.
 When: the reader runs the analyzer flow of the flow list in a smoke run.
 Then: the flow passes, and the result card shows a Lean for the trade.
 Evidence: the smoke run log and the screenshots of the result card at 375, 768, and 1280 px, each in the light theme and the dark theme.
@@ -240,3 +240,4 @@ Out of scope "a new feature in the space of the egg banner": AT-1
 ## Revisions
 
 - 2026-12-05: AT-17 allows a test file whose egg lines only prove the removal. The PRD Testing Decisions ask for such tests at each seam. Brian approved.
+- 2026-12-05: AT-1 compares the place of the first block with `main`, because the front door centers its block by design. AT-6 runs on `norcal`, because the `cpc` trade deadline has passed. Brian approved both.

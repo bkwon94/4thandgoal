@@ -39,7 +39,7 @@ Check. The first command answers `200`. The second answers `404`:
 
 ```
 curl -s -o /dev/null -w "%{http_code}\n" https://cpcfantasy-api.fly.dev/health
-curl -s -o /dev/null -w "%{http_code}\n" https://cpcfantasy-api.fly.dev/eggs/board
+curl -s -o /dev/null -w "%{http_code}\n" https://cpcfantasy-api.fly.dev/clients/cpc/eggs/board
 ```
 
 ## Outside the repo
