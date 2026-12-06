@@ -657,3 +657,23 @@ for (const width of [375, 1280]) {
     expect(trophy.y + trophy.height).toBeLessThanOrEqual(avatar.y + 1);
   });
 }
+
+/* Seam 1 of eggs-removal: the home page shows no egg banner, and the old egg board path /eggs/ shows the same 404 page as a
+   path that no page has. The menu check sits in menu-sheet.spec.ts. */
+test("the home page shows no egg banner", async ({ page }) => {
+  await openPage(page, `${server.url}/`, "dark");
+  await expect(page.getByRole("region", { name: "Egg drop" })).toHaveCount(0);
+  await expect(page.locator('a[href*="egg"]')).toHaveCount(0);
+});
+
+test("the old egg board path shows the same 404 page as a path that no page has", async ({
+  page,
+}) => {
+  const missing = await page.goto(`${server.url}/no-such-page/`);
+  expect(missing?.status()).toBe(404);
+  const missingText = await page.locator("body").innerText();
+  const response = await page.goto(`${server.url}/eggs/`);
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+  expect(await page.locator("body").innerText()).toBe(missingText);
+});
