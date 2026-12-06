@@ -1,0 +1,19 @@
+
+> 4thandgoal-site@0.1.0 evidence /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/eggs-removal/apps/site
+> node scripts/evidence.mjs "eggs-removal"
+
+
+Running 1 test using 1 worker
+
+site http://127.0.0.1:55142, API http://127.0.0.1:55143, API log /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/evidence-api-T1AsJ3/api.log
+build cpc: 8.0 s
+AT-1 / cpc: 12 shots in 42.0 s
+AT-2 / cpc: 4 shots in 25.8 s
+AT-3 /eggs/ cpc: 6 shots in 17.1 s
+AT-6 /analyze/ cpc: 6 shots in 16.6 s
+AT-7 /2026/managers/3/ cpc: 6 shots in 18.2 s
+AT-8 / cpc: 24 shots in 89.9 s
+Total: 6 tests of eggs-removal in 217.6 s
+  ✓  1 [evidence] › e2e/evidence.spec.ts:34:5 › the evidence of eggs-removal (3.7m)
+
+  1 passed (3.7m)

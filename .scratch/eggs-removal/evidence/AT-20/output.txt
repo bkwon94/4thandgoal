@@ -1,0 +1,19 @@
+$ cmp .scratch/eggs-removal/fly-steps.md .scratch/eggs-removal/evidence/AT-20/pr-section.md && echo byte-equal
+byte-equal
+
+$ grep -nE "rm -rf /data/eggs|fly secrets unset|fly secrets list|curl|ls /data|^## Step|^Check" .scratch/eggs-removal/evidence/AT-20/pr-section.md
+8:## Step 1: Delete the egg folder on the volume
+13:fly ssh console -a cpcfantasy-api -C "rm -rf /data/eggs"
+16:Check. The command prints `No such file or directory` and exits non-zero:
+19:fly ssh console -a cpcfantasy-api -C "ls /data/eggs"
+22:## Step 2: Unset the commissioner key
+27:fly secrets unset CORNERSTONE_COMMISSIONER_KEY_CPC -a cpcfantasy-api
+30:Check. The command prints nothing:
+33:fly secrets list -a cpcfantasy-api | grep COMMISSIONER
+36:## Step 3: Check that the API runs
+38:Check. The first command answers `200`. The second answers `404`:
+41:curl -s -o /dev/null -w "%{http_code}\n" https://cpcfantasy-api.fly.dev/health
+42:curl -s -o /dev/null -w "%{http_code}\n" https://cpcfantasy-api.fly.dev/clients/cpc/eggs/board
+
+$ git grep -l -e "\"eggs\"" -e "values.eggs" main -- "clients/*/client.toml"
+main:clients/cpc/client.toml

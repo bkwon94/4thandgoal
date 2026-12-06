@@ -1,0 +1,55 @@
+$ gh run view 47595463234 --json ...   # the check Check, started with gh workflow run check.yml --ref eggs-removal
+url: https://github.com/bkwon94/4thandgoal/actions/runs/47595463234
+head: a6f7e19791495459270b1f05fdad8d69de2037a8
+event: workflow_dispatch
+status: completed
+conclusion: success
+started: 2026-12-06T01:54:24Z
+ended: 2026-12-06T02:01:22Z
+jobs:
+  pipeline-serial: success
+  api: success
+  packages: success
+  pipeline-parallel (2): success
+  scripts: success
+  site-browser (1): success
+  pipeline-parallel (1): success
+  site-browser (6): success
+  site-browser (4): success
+  site-unit (1): success
+  site-browser (5): success
+  site-browser (7): success
+  site-browser (3): success
+  site-browser (2): success
+  check: success
+
+$ grep -nE "name: ['\"]" apps/site/playwright.config.ts
+42:      name: "rules",
+55:      name: "floor",
+65:      name: "floor-timing",
+74:      name: "grade-bar",
+79:    { name: "trades-closed", testMatch: "trades-closed.spec.ts" },
+81:    { name: "evidence", testMatch: "evidence.spec.ts", use: { reducedMotion: "no-preference" } },
+84:    { name: "smoke", testMatch: "smoke.spec.ts", use: { reducedMotion: "no-preference" } },
+87:    { name: "open-card", testMatch: "open-card.spec.ts", use: { reducedMotion: "no-preference" } },
+$ grep -c "eggs" apps/site/playwright.config.ts
+0
+$ git log --oneline a6f7e197..HEAD --stat   # the commits after the CI run
+0cbbb476 Revise AT-1 and AT-6 of eggs-removal, and fix two egg lines of the records
+ .scratch/eggs-removal/ACCEPTANCE.md                    | 7 ++++---
+ .scratch/eggs-removal/fly-steps.md                     | 2 +-
+ scripts/fixtures/queue/root/.scratch/front-door/PRD.md | 4 ++--
+ 3 files changed, 7 insertions(+), 6 deletions(-)
+The local full check, make check, ran in the Spec worktree from 2026-12-06T01:54:19.383Z to 2026-12-06T02:06:38.174Z. It ended with exit 2: 230 floor tests passed and 71 failed on timeouts, while the site evidence work ran on the same Mac. Log tail:
+ 1 on the Suggestions of Bo Girds and the same four Stops (AT-1, AT-5, AT-6) 
+    [floor] › e2e/front-door.spec.ts:77:5 › the 3 widest chip labels show whole in one row with More at 375px (AT-42) 
+    [floor] › e2e/page-scenes.spec.ts:143:7 › the static heroes of cpc › the analyzer has no scene before a grade, and its title hero is static (AT-35, AT-44) 
+  9 skipped
+  230 passed (8.1m)
+ ELIFECYCLE  Command failed with exit code 1.
+The site check:floor of the client cpc failed.
+ ELIFECYCLE  Command failed with exit code 1.
+ ELIFECYCLE  Command failed with exit code 1.
+make: *** [check] Error 1
+
+The site member then ran again alone, make -C apps/site check, from 2026-12-06T02:07:22.171Z to 2026-12-06T02:24:10.783Z, and ended with EXIT=0.

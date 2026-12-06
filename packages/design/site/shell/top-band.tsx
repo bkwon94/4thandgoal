@@ -21,8 +21,8 @@ type TopBandProps = {
   pageHref?: string;
   // The head of a page with no hero, such as its week line, under the band. A page with a hero passes none.
   children?: ReactNode;
-  // The buttons of the packages of the client, such as the egg button, just before the theme button. The app layer
-  // passes them, so the shell names no package. A client with none passes none.
+  // The buttons of the page, such as the replay of the Tour on the front door, just before the theme button. The app
+  // layer passes them, so the shell names no part of a page. A page with none passes none.
   actions?: ReactNode;
   // The rows of the open page at the foot of the menu sheet, such as the replay of the Tour on the front door. The app
   // layer passes them, so the shell names no part of a page. A page with none passes none.

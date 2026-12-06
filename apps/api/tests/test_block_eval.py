@@ -54,8 +54,7 @@ def _chunks(response) -> list[dict]:
 def test_the_block_eval_hits_at_least_17_of_20(tmp_path):
     clients = [client for client in load_clients(REPO) if client.slug == "cpc"]
     settings = Settings(passphrases={"cpc": PASSPHRASE}, repo=REPO, result_cache_dir=tmp_path / "results",
-                        commissioner_keys={"cpc": "block-eval"}, ask_dir=tmp_path / "ask", eggs_dir=tmp_path / "eggs",
-                        rate_limit_per_minute=600)
+                        ask_dir=tmp_path / "ask", rate_limit_per_minute=600)
     app = create_app(settings, clients)
     api = TestClient(app)
     season = clients[0].values.latest_season

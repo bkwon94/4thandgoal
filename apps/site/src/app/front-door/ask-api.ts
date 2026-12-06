@@ -27,7 +27,6 @@ const PAGE_KEYS: Record<PackageName, true> = {
   analyzer: true,
   sim: true,
   midseason: true,
-  eggs: true,
 };
 
 const isPageKey = (value: string): value is PackageName => Object.hasOwn(PAGE_KEYS, value);

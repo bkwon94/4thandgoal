@@ -129,7 +129,7 @@ def _api(repo: Path, raw_dir: Path, jev: FakeJev, model: FunctionModel, chart: C
     """The test app. With `chart`, the live snapshot of the roster grades reads it, and the trending list is empty.
     `def_projections` gives the Sleeper DEF projections of a week."""
     settings = Settings(passphrases={"cpc": PASSPHRASE}, repo=repo, result_cache_dir=repo / "results",
-                        commissioner_keys={"cpc": "commissioner-test"}, ask_dir=repo / "ask",
+                        ask_dir=repo / "ask",
                         rate_limit_per_minute=600)
     client = cpc_client(at=repo, models=VALUE_MODELS)
     sources = Sources(client, fetch_sleeper=lambda league_id: (load_raw(raw_dir), NOW),

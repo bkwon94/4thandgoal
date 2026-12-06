@@ -13,8 +13,7 @@ import "@cpc/design/ui/sheet-jsdom";
 import { DeadlineBanner } from "@cpc/analyzer/deadline/deadline-banner";
 import { apiTarget, finderOn } from "@/lib/config";
 import { clientValues } from "@/generated/client-values";
-import { BandPart } from "./_routes/eggs/band";
-import { deadlineStrip, shellProps, menuPages, pageTitle, takesEggs } from "./shell-props";
+import { deadlineStrip, shellProps, menuPages, pageTitle } from "./shell-props";
 
 /* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
    sets the folder, and the preload puts the real one back after each test. */
@@ -206,10 +205,8 @@ describe("shellProps of cpc", () => {
     }
   });
 
-  it("puts the egg button of the eggs package in the top band, and the menu keeps its five items", () => {
+  it("gives the menu of cpc its five items", () => {
     const shell = shellProps();
-    // The egg button renders only after the board of the API names a drop, so the test reads the part in the slot.
-    expect((shell.actions as ReactElement[]).map((part) => part.type)).toEqual([BandPart]);
     render(createElement(TopBand, { ...shell, pageHref: "/" }));
     fireEvent.click(
       within(screen.getByRole("banner")).getByRole("button", { name: "Open the menu" }),
@@ -218,12 +215,6 @@ describe("shellProps of cpc", () => {
       within(screen.getByRole("navigation", { name: "Pages" })).getAllByRole("link"),
     ).toHaveLength(5);
     cleanup();
-  });
-});
-
-describe("takesEggs", () => {
-  it("is true for cpc, which lists the eggs package, the same switch that gives it the egg button", () => {
-    expect(takesEggs()).toBe(true);
   });
 });
 

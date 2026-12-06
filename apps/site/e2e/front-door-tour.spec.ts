@@ -24,12 +24,8 @@ test.afterAll(async () => {
 type Rect = { x: number; y: number; width: number; height: number };
 
 /* A browser with Your team and a kept passphrase, and with no seen key. Each call off the test server fails, because the
-   run uses no real API. The egg checks that the page tries to send are kept, so a test can count them. */
+   run uses no real API. */
 async function openTour(page: Page, width: number, height = 900) {
-  const eggChecks: string[] = [];
-  page.on("request", (request) => {
-    if (request.url().includes("/eggs/check")) eggChecks.push(request.url());
-  });
   await page.route(
     (url) => url.hostname !== "127.0.0.1",
     (route) => route.abort(),
@@ -42,7 +38,6 @@ async function openTour(page: Page, width: number, height = 900) {
   }, BO_GIRDS);
   await page.setViewportSize({ width, height });
   await page.goto(`${server.url}${DOOR}`);
-  return eggChecks;
 }
 
 const card = (page: Page, name: string) => page.getByRole("dialog", { name });
@@ -278,29 +273,6 @@ test("Tab moves only between Skip and Next at Stop 2 at 1280 px (AT-30)", async 
   }
   console.log(`AT-30 focused element after each Tab: ${JSON.stringify(focused)}`);
   expect(new Set(focused)).toEqual(new Set(["Skip", "Next"]));
-});
-
-test("a 2 s hold on the dim and on the card sends no egg check (AT-33)", async ({ page }) => {
-  // The evidence of AT-33 is the network log of the test, so the test keeps each request and prints it.
-  const requests: string[] = [];
-  page.on("request", (request) => requests.push(`${request.method()} ${request.url()}`));
-  const eggChecks = await openTour(page, 390, 660);
-  await expect(card(page, "Suggestions")).toBeVisible();
-  const point = await dimPoint(page);
-  await page.mouse.move(point.x, point.y);
-  await page.mouse.down();
-  await page.waitForTimeout(2000);
-  await page.mouse.up();
-  const line = card(page, "Ask").getByText(/^Type any question/);
-  const lineBox = (await line.boundingBox())!;
-  await page.mouse.move(lineBox.x + lineBox.width / 2, lineBox.y + lineBox.height / 2);
-  await page.mouse.down();
-  await page.waitForTimeout(2000);
-  await page.mouse.up();
-  console.log(`AT-33 network log, ${requests.length} requests:\n${requests.join("\n")}`);
-  console.log(`AT-33 egg check requests: ${JSON.stringify(eggChecks)}`);
-  expect(eggChecks).toEqual([]);
-  await expect(page.getByRole("button", { name: "Crack the egg" })).toHaveCount(0);
 });
 
 /* The copy of the Stops, word for word from the table of the PRD. Each client shows the same copy. */

@@ -1,0 +1,116 @@
+{
+  "route": "/analyze/",
+  "clients": [
+    "norcal"
+  ],
+  "steps": [
+    {
+      "fill": {
+        "selector": "input[type=password]",
+        "value": "localtest"
+      }
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": "role=button[name=\"Pick Your Team\"]"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "expect": "role=dialog[name=\"Pick Your Team\"] >> role=list[name=\"Teams\"] >> button:has-text(\"puurdygood\")"
+    },
+    {
+      "click": "role=dialog[name=\"Pick Your Team\"] >> role=list[name=\"Teams\"] >> button:has-text(\"puurdygood\")"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "click": "role=button[name=\"Pick Team Two\"]"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "expect": "role=dialog[name=\"Pick Team Two\"] >> role=list[name=\"Teams\"] >> button:has-text(\"VarsityBlue2\")"
+    },
+    {
+      "click": "role=dialog[name=\"Pick Team Two\"] >> role=list[name=\"Teams\"] >> button:has-text(\"VarsityBlue2\")"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "click": "role=button[name=\"Add a player Your Team gets\"]"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "fill": {
+        "selector": "role=dialog >> input[aria-label=\"Search players\"]",
+        "value": "McConkey"
+      }
+    },
+    {
+      "expect": "role=dialog >> role=checkbox[name=/Ladd McConkey/]"
+    },
+    {
+      "click": "role=dialog >> role=checkbox[name=/Ladd McConkey/]"
+    },
+    {
+      "click": "role=dialog >> role=button[name=/^Done/]"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "click": "role=button[name=\"Add a player Team Two gets\"]"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "fill": {
+        "selector": "role=dialog >> input[aria-label=\"Search players\"]",
+        "value": "DJ Moore"
+      }
+    },
+    {
+      "expect": "role=dialog >> role=checkbox[name=/DJ Moore/]"
+    },
+    {
+      "click": "role=dialog >> role=checkbox[name=/DJ Moore/]"
+    },
+    {
+      "click": "role=dialog >> role=button[name=/^Done/]"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "expect": "role=button[name=\"Grade the Trade\"]"
+    },
+    {
+      "click": "role=button[name=\"Grade the Trade\"]"
+    },
+    {
+      "wait": "[data-stable-id=lean-word]"
+    },
+    {
+      "expect": "role=list[name=\"The Lean scale\"]"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "shot": "result"
+    }
+  ]
+}

@@ -9,7 +9,6 @@ import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { thousands } from "@cpc/design/format/format";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
-import { SIM_CHAMPION, SIM_SEEDS } from "@cpc/design/lib/stable-id";
 import type { Sim } from "../schema/sim-types";
 import { type Beat, beatsOf } from "./beats";
 import { Bracket } from "./bracket";
@@ -194,19 +193,9 @@ export function SimReplay({
       ? new Map(season.seeds.map((seed) => [seed.roster_id, seed.seed]))
       : null;
   const pace: Pace = { off, still: play?.still ?? false };
-  // The outcome of the run on the root of the replay: the seeds once the regular season ends, and the champion once
-  // the replay shows the champion. The egg hunt reads them as the condition of a sim egg.
-  const outcome = {
-    ...(seeds !== null
-      ? { [SIM_SEEDS]: [...seeds].map(([roster, seed]) => `${roster}:${seed}`).join(" ") }
-      : {}),
-    ...(season !== null && beat?.kind === "champion"
-      ? { [SIM_CHAMPION]: season.champion.roster_id }
-      : {}),
-  };
 
   return (
-    <section aria-labelledby="sim-heading" className="gap-sp-3 flex flex-col" {...outcome}>
+    <section aria-labelledby="sim-heading" className="gap-sp-3 flex flex-col">
       <div className="gap-x-sp-3 gap-y-sp-1 flex flex-wrap items-baseline justify-between">
         <h3 id="sim-heading" className="text-stat m-0 leading-tight font-bold">
           Sim the Rest of the Season

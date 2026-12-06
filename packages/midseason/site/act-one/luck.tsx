@@ -123,7 +123,7 @@ function LuckTable({ teams }: { teams: TeamLuck[] }) {
               </th>
               <td className={cn(CELL, "text-right")}>{num(team.head_to_head_wins)}</td>
               <td className={cn(CELL, "text-right")}>{team.all_play_wins.toFixed(2)}</td>
-              {/* The stable id derives from the roster, so the egg listener can name the cell. Every row has one. */}
+              {/* The stable id derives from the roster. Every row has one. */}
               <td
                 data-luck
                 {...stableId("luck", team.roster_id)}

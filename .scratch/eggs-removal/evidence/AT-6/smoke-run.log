@@ -1,0 +1,15 @@
+
+> 4thandgoal-site@0.1.0 smoke /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/eggs-removal/apps/site
+> node scripts/smoke.mjs "--out" ".scratch/eggs-removal/evidence/AT-6/smoke" "--client" "norcal" "Analyzer"
+
+
+Running 1 test using 1 worker
+
+site http://127.0.0.1:50193, API http://127.0.0.1:50194, API log /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/eggs-removal/.scratch/eggs-removal/evidence/AT-6/smoke/api.log
+build norcal: 8.0 s
+build norcal: Trades open
+PASS Analyzer 390x660 webkit in 36.3 s
+Smoke run: 1 flow, 1 passed, 0 failed
+  ✓  1 [smoke] › e2e/smoke.spec.ts:24:5 › the smoke run of norcal (46.5s)
+
+  1 passed (46.9s)

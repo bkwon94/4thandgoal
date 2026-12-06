@@ -1,29 +1,14 @@
 /**
- * The stable id of an element that the egg hunt can name, and the marks of the state that an egg check reads.
- * A content package tags its elements with these names, so no content package imports the eggs package.
+ * The stable id of an element, a name from its data that a test or the smoke run can find, and the marks of the state of a part.
+ * A content package tags its elements with these names.
  */
 
-/* The attribute of each element that an egg check can name. The value derives from the data that the element
-   renders, such as the chapter, the roster, and the row, so a new render of the same data keeps the id. Every element
-   of each class of target carries one on every page, with an egg or not, so no id marks an egg. */
+/* The attribute of an element with a stable id. The value derives from the data that the element renders, such as
+   the chapter, the roster, and the row, so a new render of the same data keeps the id. */
 export const STABLE_ID = "data-stable-id";
 
-/* The attribute of an element whose open state is a condition, such as a "Show all", a chip, or a fold. The element
-   is open when it has aria-expanded, aria-pressed, aria-selected, or aria-checked true, the open attribute, or a
-   data-state of open or on. */
-export const OPEN_ID = "data-open-id";
-
-/* The marks of the outcome of the sim replay, on its root: the roster id of the champion, and the seed of each roster
-   as "roster:seed" with a space between. */
-export const SIM_CHAMPION = "data-sim-champion";
-export const SIM_SEEDS = "data-sim-seeds";
-
-/* The marks of the analyzer result, on its root: the trade key and the answer of the Lean, as yes, no, or not as is. */
+/* The mark of the analyzer result, on its root: the trade key. */
 export const TRADE_KEY = "data-trade-key";
-export const TRADE_ANSWER = "data-trade-answer";
-
-/* The mark of the 404 page. */
-export const NOT_FOUND = "data-not-found";
 
 /* The stable id of the data that an element renders, as a string. Each part is in lower case, and each run of marks
    that is not a letter or a digit is one dash. */
@@ -53,10 +38,4 @@ export function textId(prefix: string, text: string): { [STABLE_ID]: string } {
     hash = Math.imul(hash, 0x01000193) >>> 0;
   }
   return stableId(prefix, hash.toString(36));
-}
-
-/* The open id of a toggle whose open state is a condition, as props to spread on the element. The parts join as in
-   stableId. */
-export function openId(...parts: (string | number)[]): { [OPEN_ID]: string } {
-  return { [OPEN_ID]: stableKey(...parts) };
 }

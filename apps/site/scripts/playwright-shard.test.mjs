@@ -38,11 +38,9 @@ describe("the Playwright config", () => {
     expect((await configWithShard("")).shard).toBeNull();
   });
 
-  it("gives the serial projects floor-timing and eggs one worker, so a shard never runs two of their tests at once", async () => {
+  it("gives the serial project floor-timing one worker, so a shard never runs two of its tests at once", async () => {
     const config = await configWithShard("1/4");
-    const project = (name) => config.projects.find((each) => each.name === name);
-    expect(project("floor-timing").workers).toBe(1);
-    expect(project("eggs").workers).toBe(1);
+    expect(config.projects.find((each) => each.name === "floor-timing").workers).toBe(1);
   });
 
   it("splits floor-timing by test, not by file, so its tests spread over the shards", async () => {
@@ -68,32 +66,12 @@ describe("the split of the shard reporter", () => {
       expect(shards.flat().toSorted()).toEqual(tests.toSorted());
     }
   });
-
-  it("keeps each file of a project in wholeFileProjects in one shard", () => {
-    const options = {
-      wholeFileProjects: ["eggs"],
-      projectOf: (test) => (test.startsWith("a") ? "eggs" : "floor"),
-      fileOf: (test) => test[0],
-    };
-    expect(inShard(tests, { current: 1, total: 2 }, options)).toEqual([
-      "a1",
-      "a2",
-      "a3",
-      "a4",
-      "b2",
-    ]);
-    expect(inShard(tests, { current: 2, total: 2 }, options)).toEqual(["b1", "c1"]);
-  });
 });
 
 describe("the reporter of the Playwright config", () => {
-  it("keeps whole the files of each project that is not fully parallel, and only those", async () => {
+  it("names the shard reporter with no option, and no project of the config is serial by file", async () => {
     const config = await configWithShard("1/4");
-    const [, [path, options]] = config.reporter;
-    expect(path).toBe("./scripts/playwright-shard-reporter.mjs");
-    const serial = config.projects
-      .filter((each) => each.fullyParallel === false)
-      .map((each) => each.name);
-    expect(options.wholeFileProjects).toEqual(serial);
+    expect(config.reporter[1]).toEqual(["./scripts/playwright-shard-reporter.mjs"]);
+    expect(config.projects.filter((each) => each.fullyParallel === false)).toEqual([]);
   });
 });

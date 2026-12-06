@@ -1,0 +1,34 @@
+Requests whose path contains /eggs/: 0
+Full request count: 30
+
+All requests:
+GET http://127.0.0.1:4790/
+GET http://127.0.0.1:4790/_next/static/media/jetbrains_mono_latin_variable.p.1bkzbscqrt8rl.woff2
+GET http://127.0.0.1:4790/_next/static/media/space_grotesk_latin_variable.p.2cyn07wtgehh0.woff2
+GET http://127.0.0.1:4790/brand/logo.png
+GET http://127.0.0.1:4790/_next/static/chunks/1y303dp7wf_iz.css
+GET http://127.0.0.1:4790/_next/static/chunks/11o6rkh4ukjvp.js
+GET http://127.0.0.1:4790/_next/static/chunks/0z-r5rf7nvyzy.js
+GET http://127.0.0.1:4790/_next/static/chunks/3v2866qq15xx4.js
+GET http://127.0.0.1:4790/_next/static/chunks/1qa27gpwe4boo.js
+GET http://127.0.0.1:4790/_next/static/chunks/turbopack-2u1d16houkiyo.js
+GET http://127.0.0.1:4790/_next/static/chunks/074e5hr_lp89_.js
+GET http://127.0.0.1:4790/_next/static/chunks/3ppk_o981wq_u.js
+GET http://127.0.0.1:4790/_next/static/chunks/2bpsymq533f83.js
+GET http://127.0.0.1:4790/_next/static/chunks/2pdt_9_xyan03.js
+GET http://127.0.0.1:4790/_next/static/chunks/3_stafb6oxm9c.js
+GET https://gc.zgo.at/count.js
+GET https://api.sleeper.app/v1/league/1386167364424318976/rosters
+GET https://api.sleeper.app/v1/league/1386167364424318976/users
+GET http://127.0.0.1:4790/2026/week-12/avatars/8.webp
+GET http://127.0.0.1:4790/2026/week-12/avatars/2.jpg
+GET http://127.0.0.1:4790/2026/week-12/avatars/6.jpg
+GET http://127.0.0.1:4790/2026/week-12/avatars/9.jpg
+GET http://127.0.0.1:4790/2026/week-12/avatars/7.jpg
+GET http://127.0.0.1:4790/2026/week-12/avatars/3.jpg
+GET http://127.0.0.1:4790/2026/week-12/avatars/4.jpg
+GET http://127.0.0.1:4790/2026/week-12/avatars/10.jpg
+GET http://127.0.0.1:4790/2026/week-12/avatars/12.jpg
+GET http://127.0.0.1:4790/2026/week-12/avatars/5.jpg
+GET http://127.0.0.1:4790/2026/week-12/avatars/1.jpg
+GET http://127.0.0.1:4790/2026/week-12/avatars/11.webp

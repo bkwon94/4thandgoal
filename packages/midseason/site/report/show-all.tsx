@@ -7,7 +7,6 @@
 import { Button } from "@cpc/design/ui/button";
 import { useState, type ReactNode } from "react";
 import { cn } from "@cpc/design/lib/utils";
-import { openId } from "@cpc/design/lib/stable-id";
 
 /* The rows that a long list shows before the reader opens it. */
 export const FIRST_ROWS = 5;
@@ -36,7 +35,6 @@ export function ShowAll({
           type="button"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
-          {...openId("show-all", label)}
           className="press min-h-touch gap-sp-2 text-meta tracking-caps text-accent-ink flex cursor-pointer items-center self-start bg-transparent p-0 font-mono font-bold"
         >
           {open ? `Show top ${FIRST_ROWS}` : `Show all ${rows.length}`}

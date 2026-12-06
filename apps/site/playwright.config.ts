@@ -29,11 +29,7 @@ export default defineConfig({
   shard: shardOfEnv(process.env.PLAYWRIGHT_SHARD),
   // The reporter in playwright-shard-reporter.mjs gives each shard each Nth test of the run, so each shard gets a part of
   // each slow file. The built-in split gives a block of tests in a row, which put each slow first file in shard 1.
-  // The option names the projects that are not fully parallel, so their files stay whole in one shard.
-  reporter: [
-    ["list"],
-    ["./scripts/playwright-shard-reporter.mjs", { wholeFileProjects: ["eggs"] }],
-  ],
+  reporter: [["list"], ["./scripts/playwright-shard-reporter.mjs"]],
   use: {
     ...devices["Desktop Chrome"],
     // The reveal starts each section at opacity 0. axe skips hidden text, so the check reads the page with no motion.
@@ -64,8 +60,7 @@ export default defineConfig({
     // with one worker (scripts/check-floor.mjs does both). CPU load from other workers delays a frame, so a limit of 100 ms
     // fails in a parallel run and holds in a run alone.
     // The one worker still runs one test at a time. fullyParallel lets a shard take single tests, not a whole file, so the
-    // timing tests spread over the shards of CI. Most of them sit in one file. The project is not in wholeFileProjects of the
-    // shard reporter for the same reason.
+    // timing tests spread over the shards of CI. Most of them sit in one file.
     {
       name: "floor-timing",
       testMatch: FLOOR_SPECS,
@@ -90,9 +85,5 @@ export default defineConfig({
     // The project "open-card" checks find-in-page and the frame rate of the Open card on the export of cpc, with motion on.
     // It records evidence for ADR 0028, so no check of CI runs it.
     { name: "open-card", testMatch: "open-card.spec.ts", use: { reducedMotion: "no-preference" } },
-    // The end-to-end run of the egg hunt against the local API. It starts no API, unlike the smoke run and the evidence
-    // round, so run make -C apps/api api-evidence first, with its default port and origin.
-    // One worker, because the two widths claim the same test egg one after the other.
-    { name: "eggs", testMatch: "eggs.spec.ts", fullyParallel: false, workers: 1 },
   ],
 });

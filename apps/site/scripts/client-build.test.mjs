@@ -139,36 +139,23 @@ describe("the client build", () => {
       "(client)/analyze/page.tsx",
       // The front door is off, so the build writes its hidden route (ticket 43).
       "(client)/ask/page.tsx",
-      "(client)/eggs/page.tsx",
       "(client)/rankings/page.tsx",
     ]);
   });
 
-  it("gives a client of the eggs package the /eggs/ route and the egg hunt on every page through the registry", () => {
+  it("gives cpc only the packages that the site renders, and imports each part from one of them", () => {
     const repo = tempRepo();
     buildClient(repo);
-    expect(routeFiles(repo.site)).toContain("(client)/eggs/page.tsx");
+    const packages = clientValuesOf(repo.site).packages;
+    expect(packages).toEqual(["week", "rankings", "managers", "analyzer", "midseason", "sim"]);
     const registry = readFileSync(join(repo.site, "src", "generated", "registry.ts"), "utf8");
-    expect(registry).toContain(
-      'import { PagePart as eggsPagePart } from "@/app/_routes/eggs/hunt";',
+    const sources = [...registry.matchAll(/from "@\/app\/_routes\/([a-z]+)\//g)].map(
+      (match) => match[1],
     );
-    expect(registry).toContain("export const pageParts: PagePart[] = [eggsPagePart];");
-  });
-
-  it("gives a client of the eggs package the egg button in the top band and the egg banner on the home page", () => {
-    const repo = tempRepo();
-    buildClient(repo);
-    const registry = readFileSync(join(repo.site, "src", "generated", "registry.ts"), "utf8");
-    expect(registry).toContain(
-      'import { BandPart as eggsBandPart } from "@/app/_routes/eggs/band";',
-    );
-    expect(registry).toContain("export const bandParts: BandPart[] = [eggsBandPart];");
-    expect(registry).toContain(
-      'import { HomeBanner as eggsHomeBanner } from "@/app/_routes/eggs/home-banner";',
-    );
-    expect(registry).toContain(
-      "export const homeBanners: HomeBanner[] = [eggsHomeBanner, simHomeBanner];",
-    );
+    expect(sources.length).toBeGreaterThan(0);
+    for (const source of sources) expect(packages).toContain(source);
+    // The client still takes sim, so its home page keeps the Announcement of the season sim.
+    expect(registry).toContain("export const homeBanners: HomeBanner[] = [simHomeBanner];");
   });
 
   it("gives a client of the sim package the Announcement of the season sim on the home page", () => {
@@ -215,23 +202,6 @@ describe("the client build", () => {
     expect(plain).toContain("export const weekTiles: WeekTile[] = [];");
   });
 
-  it("gives a client without the eggs package no /eggs/ route and no egg hunt", () => {
-    const repo = tempRepo(
-      CPC_TOML.replace(', "eggs"]', "]").replace(
-        /\n# The roster of the commissioner[^\n]*\n\[values\.eggs\]\n[^\n]*\n/,
-        "\n",
-      ),
-    );
-    buildClient(repo);
-    expect(routeFiles(repo.site)).not.toContain("(client)/eggs/page.tsx");
-    const registry = readFileSync(join(repo.site, "src", "generated", "registry.ts"), "utf8");
-    expect(registry).not.toContain("eggs");
-    expect(registry).toContain("export const pageParts: PagePart[] = [];");
-    expect(registry).toContain("export const bandParts: BandPart[] = [];");
-    // The client still takes sim, so its home page keeps the Announcement of the season sim.
-    expect(registry).toContain("export const homeBanners: HomeBanner[] = [simHomeBanner];");
-  });
-
   it("starts each generated file with a GENERATED line that names the client file", () => {
     const repo = tempRepo();
     published(repo.root, "cpc", "2026/week-06/page.json");
@@ -254,7 +224,7 @@ describe("the client build", () => {
   });
 
   it("writes the waiver route when the list takes waiver and a week has a waiver file", () => {
-    const repo = tempRepo(CPC_TOML.replace('"eggs"]', '"eggs", "waiver"]'));
+    const repo = tempRepo(CPC_TOML.replace(/^packages = \[(.*)\]$/m, 'packages = [$1, "waiver"]'));
     published(repo.root, "cpc", "2026/week-06/page.json");
     published(repo.root, "cpc", "2026/week-06/waiver.json");
     buildClient(repo);
@@ -764,7 +734,7 @@ describe("the client build", () => {
     const toml = CPC_TOML.slice(0, CPC_TOML.indexOf("# Each item names"));
     const repo = tempRepo(toml);
     buildClient(repo);
-    // The menu values keep midseason, sim, and eggs, but the shell gives them no menu item.
+    // The menu values keep midseason and sim, but the shell gives them no menu item.
     expect(clientValuesOf(repo.site).menu).toEqual({
       items: [
         { page: "home" },
@@ -774,7 +744,6 @@ describe("the client build", () => {
         { package: "analyzer" },
         { package: "midseason" },
         { package: "sim" },
-        { package: "eggs" },
       ],
     });
   });

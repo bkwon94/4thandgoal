@@ -5,7 +5,6 @@
 // Relative import, not the @ alias: next.config imports this module, and its loader does not resolve the alias.
 // A type import only, so the next.config loader never loads the analyzer package.
 import type { ApiTarget } from "@cpc/analyzer/lib/api";
-import type { EggsTarget } from "@cpc/eggs/lib/api";
 import type { WhatIfTarget } from "@cpc/sim/lib/what-if-api";
 import type { AskTarget } from "../app/front-door/ask-api";
 import { clientValues } from "../generated/client-values";
@@ -21,9 +20,6 @@ export const leagueId = clientValues.leagueId;
 // The API of the analyzer: the base URL, the slug of the client of the build, and the season. Each call goes to
 // /clients/<slug>/ of the API.
 export const apiTarget: ApiTarget = { url: apiUrl, client: clientValues.slug, season };
-
-// The eggs routes of the API: the base URL and the slug of the client. Each call goes to /clients/<slug>/eggs/.
-export const eggsTarget: EggsTarget = { url: apiUrl, client: clientValues.slug };
 
 // The What-if of the sim page: the base URL and the slug of the client. Each call goes to /clients/<slug>/sim/what-if.
 export const simTarget: WhatIfTarget = { url: apiUrl, client: clientValues.slug };
