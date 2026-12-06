@@ -1,0 +1,6 @@
+$ uv run --exact --package cornerstone cornerstone check-client clients/cpc
+clients/cpc/client.toml passes the check.
+
+$ grep -n '^packages' clients/cpc/client.toml
+3:packages = ["week", "rankings", "managers", "analyzer", "midseason", "sim"]
+

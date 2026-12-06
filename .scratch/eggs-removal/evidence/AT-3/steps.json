@@ -1,0 +1,14 @@
+{
+  "route": "/eggs/",
+  "steps": [
+    {
+      "wait": "main"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "shot": "eggs"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+$ curl -si http://127.0.0.1:8123/clients/cpc/eggs/board
+HTTP/1.1 404 Not Found
+date: Sun, 06 Dec 2026 01:56:39 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+vary: Origin
+
+{"detail":"Not Found"}
+
+$ curl -si -X POST http://127.0.0.1:8123/clients/cpc/eggs/check -H 'content-type: application/json' -d '{}'
+HTTP/1.1 404 Not Found
+date: Sun, 06 Dec 2026 01:56:40 GMT
+server: uvicorn
+content-length: 22
+content-type: application/json
+vary: Origin
+
+{"detail":"Not Found"}
+

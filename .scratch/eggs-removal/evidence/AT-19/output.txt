@@ -1,0 +1,55 @@
+$ zsh at19.sh   (the loop below; it lists each .scratch/**/issues/*.md whose path or first heading has "egg", with its Status line)
+
+cd /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/eggs-removal
+echo "Tickets: files under .scratch/*/issues/ and .scratch/*/*/issues/ whose path or first heading has egg"
+for f in $(find .scratch -path '*/issues/*.md' | sort); do
+  t=$(grep -m1 '^# ' "$f")
+  if echo "$f $t" | grep -qi egg; then
+    s=$(grep -m1 -i '^[*]*Status:[*]*' "$f"); echo "$f | $t | ${s:-NO Status LINE}"
+  fi
+done
+echo
+echo "Count by Status:"
+for f in $(find .scratch -path '*/issues/*.md' | sort); do t=$(grep -m1 '^# ' "$f"); if echo "$f $t" | grep -qi egg; then grep -m1 -i '^[*]*Status:[*]*' "$f"; fi; done | sort | uniq -c
+
+--- output ---
+Tickets: files under .scratch/*/issues/ and .scratch/*/*/issues/ whose path or first heading has egg
+.scratch/design-checks-speed/issues/09-move-analyzer-eggs-managers.md | # 09: Move the tests of analyzer, eggs, and managers | **Status:** done
+.scratch/easter-eggs/issues/01-one-egg-from-the-drop-to-the-board.md | # 01: One egg from the drop to the board | **Status:** done
+.scratch/easter-eggs/issues/02-the-rules-of-the-claim-and-the-undo.md | # 02: The rules of the claim and the undo | **Status:** done
+.scratch/easter-eggs/issues/03-the-letter-rule-and-the-drop-each-tuesday.md | # 03: The letter rule and the drop each Tuesday | **Status:** done
+.scratch/easter-eggs/issues/04-every-egg-kind-and-the-limit-of-the-check.md | # 04: Every egg kind and the limit of the check | **Status:** done
+.scratch/easter-eggs/issues/05-the-find-and-the-claim-in-the-look-of-the-site.md | # 05: The find and the claim in the look of the site | **Status:** done
+.scratch/easter-eggs/issues/06-the-egg-board-the-egg-button-and-the-egg-banner.md | # 06: The egg board, the egg button, and the egg banner | **Status:** done
+.scratch/easter-eggs/issues/07-the-catalog-after-the-hands-on-test.md | # 07: The catalog after the hands-on test | **Status:** done
+.scratch/easter-eggs/issues/08-the-hero-text-and-the-sheet-on-a-phone.md | # 08: The hero text and the claim sheet on a phone | **Status:** done
+.scratch/easter-eggs/issues/09-one-even-row-of-slots.md | # 09: One even row of slots | **Status:** done
+.scratch/easter-eggs/issues/10-no-hold-egg-on-a-blurb.md | # 10: No hold egg on a blurb | **Status:** done
+.scratch/easter-eggs/issues/11-the-egg-board-in-the-oval-look.md | # 11: The egg board in the oval look | **Status:** done
+.scratch/easter-eggs/issues/12-the-sheet-title-clear-of-the-oval.md | # 12: The sheet title clear of the oval | **Status:** done
+.scratch/egg-polish/issues/01-crack-from-the-tap-point.md | # 01: The crack starts at the tap point | **Status:** done
+.scratch/egg-polish/issues/02-claim-ticket-tap-and-key-tear.md | # 02: The claim ticket, torn by a tap or a key | **Status:** done
+.scratch/egg-polish/issues/03-drag-tear.md | # 03: The drag tear | **Status:** done
+.scratch/egg-polish/issues/04-board-hero-on-the-slots.md | # 04: The egg board hero on the hero slots | **Status:** done
+.scratch/egg-polish/issues/05-egg-word-slider.md | # 05: The egg word slider | **Status:** done
+.scratch/egg-polish/issues/06-slider-motion.md | # 06: The motion of the slider | **Status:** done
+.scratch/egg-polish/issues/07-full-path-and-floor.md | # 07: The full path and the floor | **Status:** done
+.scratch/eggs-removal/issues/01-the-site-has-no-egg-hunt.md | # 01: The site has no egg hunt, banner, board, or menu entry | **Status:** done
+.scratch/eggs-removal/issues/02-the-api-serves-no-eggs-routes.md | # 02: The API serves no eggs routes and starts with no commissioner key | **Status:** done
+.scratch/eggs-removal/issues/03-the-pipeline-has-no-egg-commands.md | # 03: The pipeline has no egg commands, and publish runs no egg drop | **Status:** done
+.scratch/eggs-removal/issues/04-the-eggs-package-is-gone.md | # 04: The eggs package and the eggs client package are gone | **Status:** done
+.scratch/eggs-removal/issues/05-the-records-hold-no-egg-terms.md | # 05: The records hold no egg terms and no open egg tickets, and the Fly steps are written | **Status:** done
+
+Count by Status:
+  25 **Status:** done
+$ grep -in egg docs/agents/state.md; echo "grep exit $?"
+grep exit 1
+$ sed -n '/^| Feature/,/^$/p' docs/agents/state.md
+| Feature | App | Next ticket | Blocked by | Hold |
+| --- | --- | --- | --- | --- |
+| `manager-pages` | site | 11 the bench sentence and the odds change words | none | |
+| `manager-pages` | pipeline | 12 drop-awards-from-managers-entry | | |
+| `modular` | pipeline | 20 remove-the-chart-parameter-of-context | | |
+| `site-pages` | site | 09 the home page test reads a class name | none | |
+| `tone` | pipeline | 10 remove-names-is-case-sensitive | | |
+| `week-8-fixes` | pipeline | 08 the-scoring-component-fact-names-the-component | | |

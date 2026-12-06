@@ -1,0 +1,46 @@
+$ uv run --exact --package cornerstone cornerstone --help
+Uninstalled 10 packages in 48ms
+usage: cornerstone [-h]
+                   {build,publish,rewrite,page-json,facts,rankings,sim,sim-fixtures,midseason,midseason-publish,history,chart,advisor-eval,spares-list,backtest,settings,check-client,evidence-flags,evidence-flags-eval}
+                   ...
+
+Build the weekly Cornerstone report.
+
+positional arguments:
+  {build,publish,rewrite,page-json,facts,rankings,sim,sim-fixtures,midseason,midseason-publish,history,chart,advisor-eval,spares-list,backtest,settings,check-client,evidence-flags,evidence-flags-eval}
+    build               build the report for a week
+    publish             publish the built report
+    rewrite             rewrite one chapter of the report
+    page-json           write page.json and waiver.json for a saved week
+    facts               rebuild facts.json of a saved week from its saved
+                        inputs, with no Claude or network call
+    rankings            write the rankings blurb and rankings.json for a saved
+                        week
+    sim                 write week-NN/sim.json of a saved week into the build
+                        folder, the sim step of the build
+    sim-fixtures        write the playoff and season-end fixtures of the sim
+                        page tests from a saved week
+    midseason           write the midseason report of a saved week into the
+                        build folder of the season
+    midseason-publish   check each blurb of the midseason draft again, then
+                        commit and push midseason.json and sim.json
+    history             fetch and cache past weeks
+    chart               fetch, read, and match the trade value chart of a week
+    advisor-eval        read each trade of a test set with the real Advisor
+                        and the real Jev
+    spares-list         run the Spares tree on every pair of the live week
+                        with the live Jev
+    backtest            check each Backtest mark against the tree with the
+                        live Jev
+    settings            print the League settings and the sizes of a season
+    check-client        check the client.toml of a client folder and the
+                        exported schema
+    evidence-flags      ask Jev about the evidence of each acceptance test and
+                        add each flag to FLAGS.md
+    evidence-flags-eval
+                        run each Evidence flag question on the labeled past
+                        tests and give the bar result
+
+options:
+  -h, --help            show this help message and exit
+

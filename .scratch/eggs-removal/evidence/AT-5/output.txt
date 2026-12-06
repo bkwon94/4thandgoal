@@ -1,0 +1,11 @@
+1-home /: loaded /, title "Cornerstone Fantasy Football League"
+  all requests: 30, requests whose path contains /eggs/: 0
+2-week-12 /2026/week-12/: loaded /2026/week-12/, title "Week 12 · Cornerstone Fantasy Football League"
+  all requests: 34, requests whose path contains /eggs/: 0
+3-manager-lil-fridge /2026/managers/3/: loaded /2026/managers/3/, title "Lil Fridge · Cornerstone Fantasy Football League"
+  all requests: 36, requests whose path contains /eggs/: 0
+4-trade-analyzer /analyze/: loaded /analyze/, title "Trade Analyzer · Cornerstone Fantasy Football League"
+  all requests: 15, requests whose path contains /eggs/: 0
+5-front-door /: loaded /, title "Cornerstone Fantasy Football League"
+  front door: the question "who has the best roster" got an answer marked Checked
+  all requests: 31, requests whose path contains /eggs/: 0
