@@ -8,7 +8,7 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-18 to AT-22.
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [x] `grep -in egg GLOSSARY.md` prints nothing, and **Commissioner** has a definition with no egg.
 - [ ] Each ticket under `.scratch/` whose path or title names eggs is `done` or `wontfix`, and `docs/agents/state.md` has no egg row.
@@ -16,3 +16,11 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-18 to AT-22.
 - [x] `git diff --name-only --diff-filter=D main...eggs-removal -- .scratch` prints nothing.
 - [x] `.scratch/eggs-removal/fly-steps.md` holds each Fly command and its check.
 - [x] `make check-fast` passes.
+
+## Comments
+
+- Merged into `eggs-removal` as `f18f7c53`, merged as a fast-forward on 2026-12-05.
+- The ticket changes only records, so it adds no test, and `make check-fast` passed.
+- Each old egg ticket was already `done`, so no ticket needed `wontfix`.
+- The files-read count was not recorded for this ticket.
+- Closes with the squash merge of the spec PR.

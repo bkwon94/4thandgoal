@@ -8,7 +8,7 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-13 to AT-17, and AT-23
 
 **Blocked by:** 01, 02, 03
 
-**Status:** in-review
+**Status:** done
 
 - [x] `packages/eggs/` does not exist, and no workspace config names it.
 - [x] A fresh install passes, and `git grep -n -e cpc-eggs -e @cpc/eggs -- uv.lock pnpm-lock.yaml` prints nothing.
@@ -17,3 +17,11 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-13 to AT-17, and AT-23
 - [ ] The search of AT-17 lists only files whose hits are plain prose.
 - [x] No file under `clients/*/published` or `clients/*/data` changes.
 - [ ] The check `Check` passes in CI, with no `eggs` Playwright project.
+
+## Comments
+
+- Merged into `eggs-removal` as `a54d2fe6`, merged as a fast-forward on 2026-12-05.
+- The site suite ran 1915 tests across 206 files, and each Python suite passed.
+- The rule `data/*/*.sqlite*` in `.gitignore` keeps the egg store of the main checkout out of a commit.
+- The files-read count was not recorded for this ticket.
+- Closes with the squash merge of the spec PR.

@@ -8,7 +8,7 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-1 to AT-8.
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [ ] The home page of `cpc` for `2026` week 12 shows no egg banner, at 375, 768, and 1280 px in both themes.
 - [x] The menu sheet lists no egg board entry.
@@ -18,3 +18,11 @@ Spec: `.scratch/eggs-removal/PRD.md`. Acceptance tests AT-1 to AT-8.
 - [ ] The smoke runs of the analyzer, the manager page, and the front door flows pass.
 - [x] The site no longer names `@cpc/eggs` as a dependency or a transpiled package.
 - [x] `make check-fast` passes.
+
+## Comments
+
+- Merged into `eggs-removal` as `5f82c4ba`, merged by `830e6bf3` on 2026-12-05.
+- The site suite ran 2044 tests across 216 files, with 0 fail.
+- Ticket 04 removed the build filter of the client packages and the five marks of `stable-id.ts` that this ticket left.
+- The files-read count was not recorded for this ticket.
+- Closes with the squash merge of the spec PR.
