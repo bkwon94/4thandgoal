@@ -6,7 +6,7 @@ Map: `.scratch/ui-sdk-everywhere/MAP.md`.
 
 **Blocked by:** 02, 03
 
-**Status:** open
+**Status:** done
 
 ## Question
 
@@ -35,4 +35,24 @@ From `decisions/03-research-agent-ready-wrappers.notes.md`, section "Open points
 
 ## Decision
 
-None yet.
+Brian decided each item, 2026-12-06. Items 10 and 15 drop, because the eggs are removed on the branch `eggs-removal`.
+
+1. Content motion inside a sheet counts as page motion and stays on `framer-motion`. ui-sdk owns the open, the close, and the drag of the sheet.
+2. `PendingButton` merges into `Button` as a `pending` prop. One part has one wrapper (ADR 0035).
+3. `ui/select.tsx` is deleted, because it has no user.
+4. A chip row that switches a view uses `Tabs`. A chip row that filters uses `ToggleGroup`. The step bar uses `SegmentedControl`. A row that does both uses `Tabs`.
+5. The 4 native `title` hints stay. A ui-sdk Tooltip does not open on a tap.
+6. The password fields use `Input` with `type="password"`, so the look stays the same.
+7. Toast, Progress, Separator, and Timeline get no site code. `bar-fill.tsx` and `steps.tsx` stay.
+8. `sheet-grip` and `sheet-bleed` move from `data-slot` to `data-name`, with their test reads. ui-sdk owns `data-slot`.
+9. The Open card uses ui-sdk `Collapsible` for its state and `hiddenUntilFound`. The CSS keeps the spring and blur of ADR 0028. Ticket 03 shows that a hand-built Open card is invisible to agents.
+10. Dropped: the eggs are removed.
+11. The lint also fails `motion.<element>` for each element it bans. The 4 `motion.button` spots move.
+12. The marks on the paid call sites wait for the agent spec, which also picks the kind of mark.
+13. The move of the raw `<a>` links to `Button render={<a />}` waits for the agent spec.
+14. An avatar gets `aria-hidden` when the manager name sits next to it. Otherwise it gets a name.
+15. Dropped: the eggs are removed.
+16. The Tour stop card stays hidden from agents.
+17. Each wrapper gets one test that `aria-label` and `data-agent-*` reach the element.
+18. `ui/dialog.tsx` is deleted, because its only planned users were the egg cards. The lint names `Sheet` for a raw `<dialog>`.
+19. `eggs-removal` merges to `main` first. The spec branch merges `main` before `4ag:to-spec` runs. The spec drops the egg spots from the inventory of ticket 02, and no new research runs.
