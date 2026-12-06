@@ -22,10 +22,10 @@ Each part that ui-sdk ships comes from its one wrapper in `packages/design/site/
 - Each part maps to a ui-sdk part except 2 builds from core. The `button` wrapper is the widest change. 5 of 59 `framer-motion` files hold motion inside a part. No test reads a Base UI slot. The order has 11 tickets after the bump. `decisions/02-research-part-inventory.md`.
 - An agent finds each ui-sdk part by itself. A wrapper needs a ui-sdk part, an accessible name, and a pass-through of `aria-*`, `data-agent-*`, `render`, and `ref`. Each wrapper spreads its props now, so no wrapper needs a new prop. `decisions/03-research-agent-ready-wrappers.md`.
 - `PendingButton` merges into `Button`. `ui/select.tsx` and `ui/dialog.tsx` go. Chips use Tabs or ToggleGroup by role. Password fields use `Input`. The Open card takes `Collapsible` and keeps its CSS motion. The lint also bans `motion.<element>`. Each wrapper gets a pass-through test. Paid-action marks and link moves wait for the agent spec. `eggs-removal` merges first. `decisions/06-grill-part-choices.md`.
+- The pixel diff uses `toHaveScreenshot` with reduced motion, `threshold: 0.1`, and `maxDiffPixels: 0`, and it gives 36 of 36 matches on one commit. `/` gets a viewport shot. Each open state of each moved part gets a shot too. `decisions/04-prototype-pixel-diff.md`.
 
 ## NOT YET SPECIFIED
 
-- Does a pixel diff at the four viewports hold steady with fonts and motion, and at what threshold? `decisions/04-prototype-pixel-diff.md`.
 - The hand-off to the spec. `decisions/05-spec-hand-off.md`.
 
 ## OUT OF SCOPE
