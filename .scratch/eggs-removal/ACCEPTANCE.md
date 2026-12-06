@@ -139,8 +139,8 @@ App: both
 Stories: 19, 21, 23, 29, 30
 Given: the spec branch at its last commit.
 When: the reader runs `git grep -il egg -- ':!.scratch' ':!docs/adr' ':!clients/*/data' ':!clients/*/published' ':!clients/*/build'`.
-Then: each file it lists holds the word only in plain prose that is not the feature, such as "goose egg", and `packages/eggs/` does not exist.
-Evidence: the command, its output, and for each listed file the lines that match.
+Then: `packages/eggs/` does not exist, and each file it lists is one of two kinds. Kind 1 holds the word only in plain prose that is not the feature, such as "goose egg". Kind 2 is a test file whose each egg line proves the removal: it asserts that an eggs path, command, flag, or package is absent, answers 404, or fails the check.
+Evidence: the command, its output, and for each listed file the lines that match, with its kind.
 
 AT-18: The glossary has no egg terms and keeps Commissioner
 App: both
@@ -239,4 +239,4 @@ Out of scope "a new feature in the space of the egg banner": AT-1
 
 ## Revisions
 
-None yet.
+- 2026-12-05: AT-17 allows a test file whose egg lines only prove the removal. The PRD Testing Decisions ask for such tests at each seam. Brian approved.
