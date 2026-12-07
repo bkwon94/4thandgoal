@@ -404,13 +404,13 @@ for (const width of [768, 1024, 1280]) {
 test(`the week chips of the Ladder of ${CLIENT} stay on one row at 375px`, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   await openPage(page, `${server.url}/rankings/`, "dark");
-  const group = page.getByRole("group", { name: "Week" });
+  const group = page.getByRole("tablist", { name: "Week" });
   const chips = await group
-    .getByRole("button")
+    .getByRole("tab")
     .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
   expect(chips.length).toBeGreaterThan(1);
   expect(new Set(chips).size).toBe(1);
-  const chosen = await group.locator('button[aria-pressed="true"]').boundingBox();
+  const chosen = await group.locator('[role="tab"][aria-selected="true"]').boundingBox();
   const box = await group.boundingBox();
   expect(chosen!.x).toBeGreaterThanOrEqual(box!.x);
   expect(chosen!.x + chosen!.width).toBeLessThanOrEqual(box!.x + box!.width);
@@ -538,9 +538,27 @@ test(`midseason top 10: ${CLIENT} ${MIDSEASON_ROUTE} opens on RB at 375px`, asyn
   await page.setViewportSize({ width: 375, height: 900 });
   await openPage(page, `${server.url}${MIDSEASON_ROUTE}`, "dark");
   const chapter = page.locator("#top10");
-  await expect(chapter.getByRole("button", { name: "RB" })).toHaveAttribute("aria-pressed", "true");
+  await expect(chapter.getByRole("tab", { name: "RB" })).toHaveAttribute("aria-selected", "true");
   await expect(chapter.getByRole("list")).toHaveCount(1);
   await expect(chapter.getByRole("list", { name: "RB top 10" })).toBeVisible();
+});
+
+/* AT-24: the Position top 10 switch switches a view, so it is a tablist, and a press on the second chip selects it. */
+test(`midseason top 10 tabs: ${CLIENT} ${MIDSEASON_ROUTE} the position switch is a tablist at 375px`, async ({
+  page,
+}) => {
+  test.skip(!hasReport, `${CLIENT} builds no midseason report`);
+  await page.setViewportSize({ width: 375, height: 900 });
+  await openPage(page, `${server.url}${MIDSEASON_ROUTE}`, "dark");
+  const list = page.locator("#top10").getByRole("tablist", { name: "Position" });
+  const tabs = list.getByRole("tab");
+  const names = await tabs.allTextContents();
+  console.log(`midseason top 10 tabs: ${CLIENT}: tablist "Position" with tabs ${names.join(", ")}`);
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(
+    page.locator("#top10").getByRole("list", { name: `${names[1]} top 10` }),
+  ).toBeVisible();
 });
 
 /* AT-33: the odds of all runs sit below the replay at every width, and the stage takes the full width of the column.

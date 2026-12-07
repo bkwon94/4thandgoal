@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { Button } from "@cpc/design/ui/button";
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@cpc/design/ui/tabs";
 import { useState } from "react";
 import { oneDecimal } from "@cpc/design/format/format";
 import { cn } from "@cpc/design/lib/utils";
@@ -81,47 +81,56 @@ export function Top10({ chapter }: { chapter: Top10Chapter }) {
       note="Total league points"
       blurb={chapter.blurb}
     >
-      {/* Each segment is a 44px text button, and aria-pressed tells a screen reader which one is chosen. A 2px accent
-          underline slides under the chosen one on a transform, so the slide stays on the GPU. It is a CSS transition, so the reduced-motion rule of globals.css stops it. */}
-      <div role="group" aria-label="Position" className="border-rule relative flex border-b">
-        {boards.map(({ position }) => {
-          const on = position === board?.position;
-          return (
-            <Button
-              variant="plain"
-              key={position}
-              type="button"
-              aria-pressed={on}
-              onClick={() => setChosen(position)}
-              className={cn(
-                "press min-h-touch min-w-touch text-meta tracking-caps flex-1 cursor-pointer font-mono font-bold",
-                on ? "text-ink" : "text-mute hover-fine:text-ink-2",
-              )}
-            >
-              {position}
-            </Button>
-          );
-        })}
-        <span
-          aria-hidden="true"
-          data-underline
-          className="h-sp-0 bg-accent ease-rise absolute -bottom-px left-0 transition-transform duration-300"
-          style={{
-            // A translate percent is of the width of the line, which is one segment wide.
-            transform: `translateX(${chosenIndex * 100}%)`,
-            width: `${100 / boards.length}%`,
-          }}
-        />
-      </div>
-      {board !== undefined && (
-        <ReportCard className="py-sp-1">
-          <ol aria-label={`${board.position} top 10`} className="m-0 list-none p-0">
-            {board.players.map((player) => (
-              <Row key={player.player_id} player={player} />
-            ))}
-          </ol>
-        </ReportCard>
-      )}
+      {/* The switch picks the board, so it is tabs: one Tab stop, and the arrow keys between the segments. Each segment is a
+          44px text tab, and aria-selected tells a screen reader which one is chosen. The 2px accent underline is the indicator
+          of the tabs, and it slides under the chosen one on a transform, so the slide stays on the GPU. It is a CSS transition,
+          so the reduced-motion rule of globals.css stops it, and the first placement does not slide. The root adds no box, so the chapter spaces the switch and the board as before. */}
+      <Tabs
+        value={board?.position ?? null}
+        onValueChange={(next) => next !== null && setChosen(next)}
+        className="contents"
+      >
+        <TabsList aria-label="Position" className="border-rule relative flex border-b">
+          {boards.map(({ position }) => {
+            const on = position === board?.position;
+            return (
+              <TabsTab
+                key={position}
+                value={position}
+                className={cn(
+                  "press min-h-touch min-w-touch text-meta tracking-caps flex-1 cursor-pointer font-mono font-bold",
+                  on ? "text-ink" : "text-mute hover-fine:text-ink-2",
+                )}
+              >
+                {position}
+              </TabsTab>
+            );
+          })}
+          <TabsIndicator
+            aria-hidden="true"
+            data-underline
+            className="h-sp-0 bg-accent ease-rise absolute -bottom-px left-0 transition-transform duration-300 data-[activation-direction=none]:transition-none"
+            style={{
+              // The segments share the row in equal parts, so the line is one segment wide and moves on a transform.
+              // A translate percent is of the width of the line. The static page draws it before the tabs measure.
+              transform: `translateX(${chosenIndex * 100}%)`,
+              width: `${100 / boards.length}%`,
+            }}
+          />
+        </TabsList>
+        {/* One panel takes the value of the chosen position and holds its board. */}
+        {board !== undefined && (
+          <TabsPanel value={board.position}>
+            <ReportCard className="py-sp-1">
+              <ol aria-label={`${board.position} top 10`} className="m-0 list-none p-0">
+                {board.players.map((player) => (
+                  <Row key={player.player_id} player={player} />
+                ))}
+              </ol>
+            </ReportCard>
+          </TabsPanel>
+        )}
+      </Tabs>
     </ReportChapter>
   );
 }

@@ -3,6 +3,9 @@
  * Run it with make pixel-diff, which writes the base shots from main and then compares the export of the work tree against them.
  */
 import { type Page, expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { rawTeams } from "../src/fixtures/raw-teams";
 import { skipAnnouncements } from "./announcement";
 import { skipTour } from "./tour";
 
@@ -40,8 +43,42 @@ type OpenState = {
   belowDesktop?: boolean;
   // The front door states start as a manager with a kept team, no kept passphrase, and the Tour and each Announcement seen.
   keptTeam?: boolean;
+  // The API calls that the state needs, answered from recorded data before the page loads.
+  api?: (page: Page) => Promise<void>;
   open: (page: Page) => Promise<void>;
 };
+
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "*",
+  "access-control-allow-methods": "GET, POST",
+};
+
+/*
+ * Trade T of analyzer-stage.spec.ts in cpc: Bo Girds gives Kenneth Walker III to Teehee for Tee Higgins and Bhayshul Tuten.
+ * The teams route answers with the week 10 rosters, and the grade answers with the real grade of that trade, recorded
+ * once from the local API. So the sides show with no live Claude call, the same on each run.
+ */
+const TRADE_QUERY = "?team=6&with=12&give=8151&get=6801,12490";
+async function answerTrade(page: Page) {
+  const teams = JSON.stringify({ teams: rawTeams("cpc", "week-10") });
+  const grade = readFileSync(
+    join(process.cwd(), "e2e", "fixtures", "analyze-trade-t.json"),
+    "utf8",
+  );
+  await page.route(
+    (url) => /\/(teams|analyze)$/.test(url.pathname),
+    (route) => {
+      if (route.request().method() === "OPTIONS")
+        return route.fulfill({ status: 204, headers: CORS });
+      const body = new globalThis.URL(route.request().url()).pathname.endsWith("/teams")
+        ? teams
+        : grade;
+      return route.fulfill({ status: 200, headers: CORS, contentType: "application/json", body });
+    },
+  );
+  await page.addInitScript(() => localStorage.setItem("cpc.passphrase", "test"));
+}
 
 async function openMenu(page: Page) {
   await page.getByRole("button", { name: "Open the menu" }).click();
@@ -58,7 +95,7 @@ async function openMore(page: Page) {
 
 /*
  * The open states of AT-2 that hold still on two runs of one commit. Each gets a viewport shot. The second side tab of
- * the analyzer is not here: the sides show only after a grade, and each grade comes from a live Claude call.
+ * the analyzer shows the recorded grade of trade T.
  */
 const OPEN_STATES: OpenState[] = [
   { name: "menu-sheet", route: "/rankings/", belowDesktop: true, open: openMenu },
@@ -81,6 +118,18 @@ const OPEN_STATES: OpenState[] = [
       await grade.scrollIntoViewIfNeeded();
       await grade.click();
       await expect(grade).toHaveAttribute("aria-expanded", "true");
+    },
+  },
+  {
+    name: "second-side-tab",
+    route: `/analyze/${TRADE_QUERY}`,
+    api: answerTrade,
+    open: async (page) => {
+      await page.getByRole("button", { name: "Grade the Trade" }).click();
+      const second = page.getByRole("tablist", { name: "The sides" }).getByRole("tab").nth(1);
+      await second.scrollIntoViewIfNeeded();
+      await second.click();
+      await expect(second).toHaveAttribute("aria-selected", "true");
     },
   },
   // The "More" panel of the Suggestions is one of the disclosures of ticket 10.
@@ -186,6 +235,7 @@ for (const state of OPEN_STATES) {
         localStorage.removeItem("cpc.passphrase");
       });
     }
+    await state.api?.(page);
     await page.goto(`${URL}${state.route}`);
     await settle(page);
     await state.open(page);

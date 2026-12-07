@@ -5,6 +5,7 @@
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@cpc/design/ui/tabs";
 import { Toggle, ToggleGroup } from "@cpc/design/ui/toggle-group";
 import { CheckIcon } from "lucide-react";
 import { useState } from "react";
@@ -80,95 +81,107 @@ export function PlayerSheet({
         </Button>
       }
     >
-      <div role="tablist" aria-label="From team" className="gap-sp-2 flex overflow-x-auto">
-        {sources.map((s, index) => (
-          <Button
-            variant="plain"
-            key={s.sideId}
-            type="button"
-            role="tab"
-            aria-selected={s === source}
-            onClick={() => setTab(index)}
-            className={cn(PILL, "max-w-full truncate", s === source ? PILL_ON : PILL_OFF)}
-          >
-            {s.team.team}
-          </Button>
-        ))}
-      </div>
-      <input
-        type="search"
-        aria-label="Search players"
-        placeholder="Search players"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        className="min-h-touch rounded-card border-rule bg-card px-sp-3 text-lead text-ink placeholder:text-mute focus-visible:outline-accent w-full border focus-visible:outline-2"
-      />
-      {/* The chips filter the list, so they are a toggle group: one Tab stop, and the arrow keys between the chips.
-          One chip always stays on, and All shows every player. */}
-      <ToggleGroup<Position>
-        aria-label="Position"
-        value={[position]}
-        deselectable={false}
-        onValueChange={(next) => next[0] && setPosition(next[0])}
-        className="gap-sp-2 flex flex-wrap"
+      {/* The tabs pick the team whose players the list shows. The root is one column with the gap of the sheet, so each part
+          keeps its place. The search and the chips apply to each team, so only the list of the open team sits in its panel. */}
+      <Tabs
+        value={source ? String(source.sideId) : null}
+        onValueChange={(next) => {
+          const index = sources.findIndex((s) => String(s.sideId) === next);
+          if (index >= 0) setTab(index);
+        }}
+        className="gap-sp-3 flex flex-col"
       >
-        {POSITIONS.map((p) => (
-          <Toggle key={p} value={p} className={cn(PILL, p === position ? PILL_ON : PILL_OFF)}>
-            {p}
-          </Toggle>
-        ))}
-      </ToggleGroup>
-      <ul
-        aria-label={source ? `Players of ${source.team.team}` : "Players"}
-        className="gap-sp-1 m-0 flex list-none flex-col p-0"
-      >
-        {players.map((player) => {
-          const on = checked(player.player_id);
-          const goesTo = elsewhere.get(player.player_id);
-          return (
-            <li key={player.player_id}>
-              <Button
-                variant="plain"
-                type="button"
-                role="checkbox"
-                aria-checked={on}
-                disabled={goesTo !== undefined}
-                onClick={() =>
-                  source && onToggle({ playerId: player.player_id, fromSide: source.sideId })
-                }
-                className={cn(
-                  "press min-h-touch gap-sp-3 rounded-card px-sp-3 py-sp-1 text-ink focus-visible:outline-accent flex w-full cursor-pointer items-center border text-left focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40",
-                  on ? "border-accent bg-card" : "hover-fine:bg-card border-transparent",
-                )}
-              >
-                <Headshot
-                  src={player.headshot || HEADSHOT_FALLBACK}
-                  size="avatar"
-                  lazy
-                  className="bg-raised flex-none rounded-full object-cover object-top"
-                />
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <b className="text-row truncate leading-tight font-bold">{player.name}</b>
-                  <span className="text-meta text-mute">
-                    {player.position} {player.nfl_team ?? "FA"}
-                    {goesTo !== undefined && ` · to ${goesTo}`}
-                  </span>
-                </span>
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "size-sp-6 grid flex-none place-items-center rounded-full border",
-                    on ? "border-accent bg-accent text-on-dark" : "border-rule",
-                  )}
-                >
-                  {on && <CheckIcon className="size-sp-4" />}
-                </span>
-              </Button>
-            </li>
-          );
-        })}
-      </ul>
-      {players.length === 0 && <p className="text-lead text-mute m-0">No player matches.</p>}
+        <TabsList aria-label="From team" className="gap-sp-2 flex overflow-x-auto">
+          {sources.map((s) => (
+            <TabsTab
+              key={s.sideId}
+              value={String(s.sideId)}
+              className={cn(PILL, "max-w-full truncate", s === source ? PILL_ON : PILL_OFF)}
+            >
+              {s.team.team}
+            </TabsTab>
+          ))}
+        </TabsList>
+        <input
+          type="search"
+          aria-label="Search players"
+          placeholder="Search players"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          className="min-h-touch rounded-card border-rule bg-card px-sp-3 text-lead text-ink placeholder:text-mute focus-visible:outline-accent w-full border focus-visible:outline-2"
+        />
+        {/* The chips filter the list, so they are a toggle group: one Tab stop, and the arrow keys between the chips.
+            One chip always stays on, and All shows every player. */}
+        <ToggleGroup<Position>
+          aria-label="Position"
+          value={[position]}
+          deselectable={false}
+          onValueChange={(next) => next[0] && setPosition(next[0])}
+          className="gap-sp-2 flex flex-wrap"
+        >
+          {POSITIONS.map((p) => (
+            <Toggle key={p} value={p} className={cn(PILL, p === position ? PILL_ON : PILL_OFF)}>
+              {p}
+            </Toggle>
+          ))}
+        </ToggleGroup>
+        {/* One panel takes the value of the open team and holds its list. */}
+        {source && (
+          <TabsPanel value={String(source.sideId)} className="gap-sp-3 flex flex-col">
+            <ul
+              aria-label={source ? `Players of ${source.team.team}` : "Players"}
+              className="gap-sp-1 m-0 flex list-none flex-col p-0"
+            >
+              {players.map((player) => {
+                const on = checked(player.player_id);
+                const goesTo = elsewhere.get(player.player_id);
+                return (
+                  <li key={player.player_id}>
+                    <Button
+                      variant="plain"
+                      type="button"
+                      role="checkbox"
+                      aria-checked={on}
+                      disabled={goesTo !== undefined}
+                      onClick={() =>
+                        source && onToggle({ playerId: player.player_id, fromSide: source.sideId })
+                      }
+                      className={cn(
+                        "press min-h-touch gap-sp-3 rounded-card px-sp-3 py-sp-1 text-ink focus-visible:outline-accent flex w-full cursor-pointer items-center border text-left focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40",
+                        on ? "border-accent bg-card" : "hover-fine:bg-card border-transparent",
+                      )}
+                    >
+                      <Headshot
+                        src={player.headshot || HEADSHOT_FALLBACK}
+                        size="avatar"
+                        lazy
+                        className="bg-raised flex-none rounded-full object-cover object-top"
+                      />
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <b className="text-row truncate leading-tight font-bold">{player.name}</b>
+                        <span className="text-meta text-mute">
+                          {player.position} {player.nfl_team ?? "FA"}
+                          {goesTo !== undefined && ` · to ${goesTo}`}
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "size-sp-6 grid flex-none place-items-center rounded-full border",
+                          on ? "border-accent bg-accent text-on-dark" : "border-rule",
+                        )}
+                      >
+                        {on && <CheckIcon className="size-sp-4" />}
+                      </span>
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+            {players.length === 0 && <p className="text-lead text-mute m-0">No player matches.</p>}
+          </TabsPanel>
+        )}
+      </Tabs>
     </Sheet>
   );
 }

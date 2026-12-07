@@ -14,6 +14,7 @@ import { ScrollArea, ScrollAreaContent, ScrollAreaViewport } from "./scroll-area
 import { SegmentedControl, SegmentedControlItem } from "./segmented-control";
 import { Sheet, SheetContent, SheetTitle } from "./sheet";
 import { StopCard, StopCardContent, StopCardTitle } from "./stop-card";
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "./tabs";
 import { Toggle, ToggleGroup } from "./toggle-group";
 
 afterEach(cleanup);
@@ -107,6 +108,22 @@ describe("the pass-through of each Wrapper", () => {
     );
     expectPassThrough(screen.getByRole("group", { name: "Positions" }), "Positions");
     expectPassThrough(screen.getByRole("button", { name: "Quarterbacks" }), "Quarterbacks");
+  });
+
+  it("tabs", () => {
+    render(
+      <Tabs defaultValue="mine">
+        <TabsList aria-label="The sides" {...agent}>
+          <TabsTab value="mine" aria-label="Your Team" {...agent}>
+            Mine
+          </TabsTab>
+          <TabsIndicator />
+        </TabsList>
+        <TabsPanel value="mine">Each read</TabsPanel>
+      </Tabs>,
+    );
+    expectPassThrough(screen.getByRole("tablist", { name: "The sides" }), "The sides");
+    expectPassThrough(screen.getByRole("tab", { name: "Your Team" }), "Your Team");
   });
 
   it("bar-chart", () => {

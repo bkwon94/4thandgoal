@@ -60,10 +60,10 @@ pnpm typecheck
 
 1. It builds the static export of `main` and of the work tree, each with `CLIENT=cpc` and the same `BUILD_NOW`.
 2. It writes the base shots from the export of `main`, then compares the export of the work tree against them.
-3. It shoots 9 routes and 7 open states at 390x660 WebKit, 810x980, 1080x740, and 1280x800.
+3. It shoots 9 routes and 8 open states at 390x660 WebKit, 810x980, 1080x740, and 1280x800.
 
 The menu sheet and the Past weeks menu get no shot at 1080x740 and 1280x800, because the desktop tier hides them.
-The second side tab of the analyzer gets no shot, because the sides show only after a live Claude call.
+The second side tab of the analyzer shows the recorded grade of trade T, so the run makes no live Claude call.
 The settings come from decision 04 of `ui-sdk-everywhere`: reduced motion, `threshold: 0.1`, and `maxDiffPixels: 0`.
 
 Each part ticket of `ui-sdk-everywhere` runs it before its merge into the Spec branch. The Judge reads its HTML report as evidence.
