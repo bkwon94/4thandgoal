@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-29.
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] Each of the 13 disclosures is a ui-sdk `Collapsible`.
 - [x] With the menu sheet open, a press of `Past weeks` opens the panel and sets `aria-expanded="true"` (AT-29).
