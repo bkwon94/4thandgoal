@@ -36,15 +36,24 @@ describe("the button", () => {
     expect(fallback).toContain("bg-primary");
   });
 
-  it("renders the element of the render prop as the button", () => {
+  it("renders the element of the render prop as the button, with its own attributes", () => {
+    let presses = 0;
     render(
-      <Button variant="plain" render={<a href="#grade" />}>
+      <Button
+        variant="plain"
+        render={<span data-agent-test="grade" />}
+        onClick={() => {
+          presses += 1;
+        }}
+      >
         Go to the grade
       </Button>,
     );
-    const link = screen.getByRole("link", { name: "Go to the grade" });
-    expect(link.getAttribute("href")).toBe("#grade");
-    expect(link.getAttribute("data-slot")).toBe("button");
+    const button = screen.getByRole("button", { name: "Go to the grade" });
+    expect(button.tagName).toBe("SPAN");
+    expect(button.getAttribute("data-agent-test")).toBe("grade");
+    fireEvent.click(button);
+    expect(presses).toBe(1);
   });
 
   it("with pending, goes pending on a press whose handler returns a Promise, and keeps its label and its focus", async () => {
