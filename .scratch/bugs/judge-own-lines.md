@@ -1,7 +1,7 @@
 # The Judge of a partial round writes its own lines
 
 Kind: bug
-Status: in-progress
+Status: done
 Branch: `bug-judge-own-lines`.
 Source: the queue task `implement: the Judge of a partial round writes its own lines into VERDICTS.md`.
 Boundary: holds. 1 item of one kind; no new term or ADR; no moved seam; each done condition is one sentence.
@@ -41,3 +41,8 @@ Test verdict: PASS
 Smoke: none, no site or API change.
 
 ## Comments
+
+- Closes with the squash merge of the PR of `bug-judge-own-lines`. Commits: `9edf4fa7`, `60f5a8a0`, `b7f18ad6`, `41726b26`. Date: 2026-12-07.
+- The loop `PartialJudgeTest` went red with 2 failures, then green with 2 passed; `scripts.test_skill_smoke` runs 14 tests, all OK.
+- The quick Judge copy step in `.claude/plugin/skills/quick/format.md` and `quick/judge.md` has the same pattern and may need the same fix later.
+- Read 5 files: .claude/plugin/skills/implement/judge.md, .claude/plugin/skills/implement/SKILL.md, .claude/plugin/skills/implement/pr.md, scripts/test_skill_smoke.py, .claude/plugin/skills/quick/format.md.
