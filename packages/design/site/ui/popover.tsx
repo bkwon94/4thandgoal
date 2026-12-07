@@ -29,13 +29,14 @@ function PopoverTrigger({ ...props }: React.ComponentProps<typeof Trigger>) {
 // It grows out of its trigger: a fade and a scale from 0.95 over 160 ms on --ease-out, and it leaves along the same path
 // in 100 ms, so a back-out feels instant. Motion is scale and opacity only (ADR 0024). Reduced motion turns each
 // transition off, so the popover opens and closes at once.
-// A popover that flips above its trigger takes its place from its bottom edge, so a height with a fraction of a pixel puts
-// its top and its text between pixels. The height rounds to a whole pixel, so the text lands on the pixel grid.
+// ui-sdk places the content with CSS anchor positioning and rounds the trigger edge to a whole pixel. When the content
+// flips above its trigger, its fallback `flip-y` sets its bottom edge on that rounded value, so its top can land 1 px off
+// the place that a top rounded as a whole gives. A popover that can flip sets its own fallback, as the grade popover does.
 function PopoverContent({ className, ...props }: React.ComponentProps<typeof Content>) {
   return (
     <Content
       className={cn(
-        "bg-popover text-popover-foreground ring-foreground/10 m-0 flex [height:calc-size(auto,round(size,1px))] w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-lg border-0 p-2.5 text-sm shadow-md ring-1 outline-hidden",
+        "bg-popover text-popover-foreground ring-foreground/10 m-0 flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-lg border-0 p-2.5 text-sm shadow-md ring-1 outline-hidden",
         "transition-[opacity,scale] duration-160 ease-(--ease-out) data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-95 motion-safe:data-starting-style:scale-95 motion-reduce:transition-none",
         className,
       )}

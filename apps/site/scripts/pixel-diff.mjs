@@ -77,7 +77,7 @@ async function shots(out, port, args) {
       "pnpm",
       ["exec", "playwright", "test", "-c", "pixel-diff.config.ts", ...args],
       {
-        env: { ...process.env, PIXEL_URL: server.url, PIXEL_DIR: DIR },
+        env: { ...process.env, PIXEL_URL: server.url, PIXEL_DIR: DIR, BUILD_NOW },
       },
     );
   } finally {

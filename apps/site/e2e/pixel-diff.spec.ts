@@ -12,6 +12,10 @@ import { skipTour } from "./tour";
 // scripts/pixel-diff.mjs serves one export at this URL for each pass.
 const URL = process.env.PIXEL_URL ?? "";
 
+// scripts/pixel-diff.mjs gives the BUILD_NOW of both builds. The front door greets by the hour of the browser clock, and the
+// deadline banner reads it too, so each shot pins the browser clock to it. A run that crosses midnight then shoots one greeting.
+const BUILD_NOW = process.env.BUILD_NOW ?? "";
+
 // The week of the acceptance tests of ui-sdk-everywhere, and the manager page with the longest team name of cpc.
 const WEEK = "/2026/week-12/";
 const MANAGER = "/2026/managers/7/";
@@ -234,6 +238,8 @@ async function visit(page: Page, route: string) {
 
 test.beforeEach(async ({ page }) => {
   test.skip(!URL, "Run it with make pixel-diff.");
+  // The clock stays at BUILD_NOW, and each timer still runs.
+  await page.clock.setFixedTime(new Date(BUILD_NOW));
   const hydrated = new Promise<void>((done) => (releaseAborts = done));
   // A request to another host, such as the live API or a headshot of a CDN, can answer in another way on each run.
   await page.route(
