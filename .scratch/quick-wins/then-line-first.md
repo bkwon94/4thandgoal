@@ -1,7 +1,7 @@
 # Change the Then line after Brian approves a test change
 
 Kind: quick-win
-Status: in-progress
+Status: done
 Branch: `win-then-line-first`.
 Source: the queue task `implement: change the Then line, not only a Revision, after Brian approves a test change`.
 Boundary: holds. 1 item of one kind; no new term or ADR; no moved seam; each done condition is one sentence.
@@ -34,3 +34,8 @@ Test verdict: PASS
 Smoke: none, no site or API change.
 
 ## Comments
+
+- Closes with the squash merge of the PR of `win-then-line-first`. Commits: `25da22d8`, `a133f817`, `f6e597ae`, `99eb86b3`. Date: 2026-12-07.
+- The test went red with 1 failure of 13, then green with 13 passed.
+- The run `bug-judge-own-lines` also edits `judge.md`, so a merge of main may be needed.
+- Read 3 files: .claude/plugin/skills/implement/judge.md, scripts/test_skill_smoke.py, .claude/plugin/skills/quick/format.md.
