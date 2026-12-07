@@ -1,4 +1,4 @@
-ACCEPTANCE.md: 840d2d92cc39997281d65c286e899229148f312e
+ACCEPTANCE.md: fbe5cefb6ebc2506bd43d11450d317a83626cc54
 EVIDENCE.md: ce8d1dbecf90166438ceaf538bc9140c8da6097b
 
 Test verdicts
@@ -6,7 +6,7 @@ AT-1: PASS
 AT-2: PASS
 AT-3: PASS
 AT-4: PASS
-AT-5: FAIL The Then line allows only the ui-sdk and Base UI changes, but evidence/AT-5/output.txt shows the diff also adds the direct dependency "@cpc/design": "workspace:*" to packages/league/site/package.json.
+AT-5: BLOCKED The Then line says the only direct-dependency changes are `@ui-sdk/react`, `@ui-sdk/core`, and the removal of `@base-ui/react`, but output.txt shows the diff also adds `"@cpc/design": "workspace:*"` as a dependency of `packages/league/site`.
 AT-6: PASS
 AT-7: PASS
 AT-8: PASS
