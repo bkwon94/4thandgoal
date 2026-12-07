@@ -120,6 +120,38 @@ test("the top edge of the menu sheet stays still when the motion of Past weeks s
   await checkTopEdge(page, 30);
 });
 
+/* AT-7 of ui-sdk-everywhere: a swipe closes the open menu sheet, and the menu button takes the focus back. The sheet
+   drops from the top band, so its edge is the top, and the swipe that closes it moves up toward the band. */
+test("a swipe toward the band closes the menu sheet, and the menu button takes the focus back", async ({
+  page,
+}) => {
+  await page.route(
+    (url) => url.hostname !== "127.0.0.1",
+    (route) => route.abort(),
+  );
+  await page.goto(`${server.url}/rankings/`);
+  const button = page.getByRole("button", { name: "Open the menu" });
+  await button.click();
+  const sheet = page.locator("[data-menu-sheet]:not([data-slot='drawer-backdrop'])");
+  await expect(sheet).toBeVisible();
+  // Wait for the drop of the sheet to end, so the swipe starts on a sheet at rest.
+  await startSamples(page, readSheet);
+  await samplesWhenStill<{ top: number; list: number }>(page);
+
+  // The swipe starts on the grip at the foot of the sheet and moves up past the top of the view, in small steps, as a
+  // finger does.
+  const box = (await sheet.locator('[data-slot="sheet-grip"]').boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, 0, { steps: 20 });
+  await page.mouse.up();
+
+  await expect(sheet).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
 /* Seam 1 of eggs-removal: the open menu sheet lists no entry that names eggs or an egg board. */
 test("the menu sheet lists no egg entry", async ({ page }) => {
   await page.route(
