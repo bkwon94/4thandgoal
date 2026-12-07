@@ -6,7 +6,7 @@ Map: `.scratch/ui-sdk-everywhere/MAP.md`.
 
 **Blocked by:** 01, 02, 03, 04, 06
 
-**Status:** open
+**Status:** done
 
 ## Question
 
@@ -14,4 +14,4 @@ When 01 to 04 and 06 are done, `4ag:to-spec` writes `PRD.md` from the map and th
 
 ## Decision
 
-None yet.
+`PRD.md` holds the spec. Brian approved it on 2026-12-06. It records the ticket order, with the pixel diff harness first and the bump second and alone. It also records the `Field` wrapper, the pixel diff as a `make` target outside CI, and the text of each lint error.

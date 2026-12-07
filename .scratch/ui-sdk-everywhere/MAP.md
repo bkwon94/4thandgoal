@@ -23,10 +23,11 @@ Each part that ui-sdk ships comes from its one wrapper in `packages/design/site/
 - An agent finds each ui-sdk part by itself. A wrapper needs a ui-sdk part, an accessible name, and a pass-through of `aria-*`, `data-agent-*`, `render`, and `ref`. Each wrapper spreads its props now, so no wrapper needs a new prop. `decisions/03-research-agent-ready-wrappers.md`.
 - `PendingButton` merges into `Button`. `ui/select.tsx` and `ui/dialog.tsx` go. Chips use Tabs or ToggleGroup by role. Password fields use `Input`. The Open card takes `Collapsible` and keeps its CSS motion. The lint also bans `motion.<element>`. Each wrapper gets a pass-through test. Paid-action marks and link moves wait for the agent spec. `eggs-removal` merges first. `decisions/06-grill-part-choices.md`.
 - The pixel diff uses `toHaveScreenshot` with reduced motion, `threshold: 0.1`, and `maxDiffPixels: 0`, and it gives 36 of 36 matches on one commit. `/` gets a viewport shot. Each open state of each moved part gets a shot too. `decisions/04-prototype-pixel-diff.md`.
+- The spec is `PRD.md`, with 12 tickets: the pixel diff harness first, then the bump alone. Brian approved it on 2026-12-06. `decisions/05-spec-hand-off.md`.
 
 ## NOT YET SPECIFIED
 
-- The hand-off to the spec. `decisions/05-spec-hand-off.md`.
+None.
 
 ## OUT OF SCOPE
 
