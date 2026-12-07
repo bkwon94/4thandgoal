@@ -79,5 +79,20 @@ class QuickSmokeTest(unittest.TestCase):
         self.assertLess(skill.index("## Step 7: the smoke run"), skill.index("## Step 8: the quick Judge"))
 
 
+class ImplementJudgeHardStopTest(unittest.TestCase):
+    def test_hard_stop_changes_the_then_line_before_the_revision_line(self):
+        judge = text(IMPLEMENT / "judge.md")
+        hard_stop = re.search(r"### The hard stop\n(.+?)(?=\n\*\*Stop rule)", judge, re.S).group(1)
+        steps = [
+            "load the skill `4ag:to-acceptance`",
+            "Change the Then line first",
+            "add the dated Revision line",
+        ]
+        for step in steps:
+            self.assertIn(step, hard_stop)
+        positions = [hard_stop.index(step) for step in steps]
+        self.assertEqual(positions, sorted(positions))
+
+
 if __name__ == "__main__":
     unittest.main()

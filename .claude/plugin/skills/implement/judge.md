@@ -127,7 +127,7 @@ After the fix round, a test that does not have PASS stops stage 4. If the Judge 
 2. Open no PR.
 3. Tell Brian the test and the reason of the Judge, quoted from `VERDICTS.md`.
 
-Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with `4ag:to-acceptance` and Brian.
+Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with `4ag:to-acceptance` and Brian. After Brian approves a change of a test, load the skill `4ag:to-acceptance`. Change the Then line first. Then add the dated Revision line.
 
 A test that `evidence.md` skipped, because its ticket is `blocked`, gets no fix round. Its FAIL stays until the ticket builds. Then [`pr.md`](pr.md#a-second-start) runs the Judge on it.
 
