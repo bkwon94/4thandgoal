@@ -27,7 +27,7 @@ Green: at `a133f817`, `python3 -m unittest scripts.test_skill_smoke -v`
 Ran 13 tests in 0.002s
 OK
 ```
-Test verdict: pending
+Test verdict: PASS
 
 ## Smoke
 
