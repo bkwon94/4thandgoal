@@ -124,10 +124,35 @@ const OPEN_STATES: OpenState[] = [
 const shotName = (route: string) =>
   `route-${route.replace(/^\/|\/$/g, "").replace(/\//g, "-") || "home"}.png`;
 
-/* Wait until the page holds still: no request in flight, and each font loaded. */
-async function settle(page: Page) {
+/*
+ * Wait until the page holds still: no request in flight, each font loaded, and each image loaded or failed.
+ * A lazy image below the fold starts to load only when it nears the viewport, so a full-page shot scrolls down first.
+ * A viewport shot shows no image below the fold, so it skips a lazy image that has not started, which never ends.
+ * A request to another host aborts, so a headshot of a CDN ends as a failed image, the same on each run.
+ */
+async function settle(page: Page, { scroll = false } = {}) {
   await page.waitForLoadState("networkidle");
-  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await page.evaluate(async (scrollDown) => {
+    await document.fonts.ready;
+    if (scrollDown) {
+      for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight / 2) {
+        window.scrollTo(0, y);
+        await new Promise((done) => setTimeout(done, 50));
+      }
+      window.scrollTo(0, 0);
+    }
+    await Promise.all(
+      Array.from(document.images, (img) =>
+        img.complete || (!scrollDown && img.loading === "lazy")
+          ? undefined
+          : new Promise((done) => {
+              img.addEventListener("load", done, { once: true });
+              img.addEventListener("error", done, { once: true });
+            }),
+      ),
+    );
+  }, scroll);
+  await page.waitForLoadState("networkidle");
 }
 
 test.beforeEach(async ({ page }) => {
@@ -142,7 +167,7 @@ test.beforeEach(async ({ page }) => {
 for (const { route, fullPage } of ROUTES) {
   test(`route ${route}`, async ({ page }) => {
     await page.goto(`${URL}${route}`);
-    await settle(page);
+    await settle(page, { scroll: fullPage });
     await expect(page).toHaveScreenshot(shotName(route), { fullPage });
   });
 }
