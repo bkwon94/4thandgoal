@@ -12,8 +12,21 @@ Boundary: holds. 1 item of one kind; no new term or ADR; no moved seam; each don
 
 Done condition: A test in `scripts/test_skill_smoke.py` passes when the hard stop of `judge.md` says to load `4ag:to-acceptance`, change the Then line first, and then add the Revision line.
 Method: tdd.
-Red: pending
-Green: pending
+Red: at `25da22d8` with `scripts/test_skill_smoke.py` of `a133f817`, `python3 -m unittest scripts.test_skill_smoke -v`
+
+```text
+FAIL: test_hard_stop_changes_the_then_line_before_the_revision_line (scripts.test_skill_smoke.ImplementJudgeHardStopTest.test_hard_stop_changes_the_then_line_before_the_revision_line)
+AssertionError: 'load the skill `4ag:to-acceptance`' not found in '...Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with `4ag:to-acceptance` and Brian...'
+Ran 13 tests in 0.004s
+FAILED (failures=1)
+```
+
+Green: at `a133f817`, `python3 -m unittest scripts.test_skill_smoke -v`
+
+```text
+Ran 13 tests in 0.002s
+OK
+```
 Test verdict: pending
 
 ## Smoke
