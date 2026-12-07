@@ -2,7 +2,7 @@
 
 ## Knows
 
-- The button, the collapsible, the dialog, the input, the label, the popover, the scroll area, the segmented control, the select, the sheet, the stop card, and the toggle group. Most of them wrap a Base UI primitive and add the site styles.
+- The button, the collapsible, the input, the label, the popover, the scroll area, the segmented control, the sheet, the stop card, and the toggle group. The button and the popover wrap a Base UI primitive. The others wrap a ui-sdk part. Each one adds the site styles.
 - The sheet wraps the ui-sdk `Drawer`: root, trigger, backdrop, content, grip, title, and close. `sheet.tsx` imports `@ui-sdk`. The content of a top or bottom sheet has a bleed past its anchored edge. A drag past the open height stretches the sheet a little, and the bleed keeps that edge on the screen.
 - The pending button wraps the ui-sdk `Button`. `pending-button.tsx` is the second file that imports `@ui-sdk`. It has its own name because `button.tsx` is the shadcn button.
 - The toggle group wraps the ui-sdk `Toggle` and `ToggleGroup`. `toggle-group.tsx` is the third file that imports `@ui-sdk`. The scroll area wraps the ui-sdk `ScrollArea`: root, viewport, and content. `scroll-area.tsx` imports `@ui-sdk`. The viewport is the native scroller and hides its scrollbar, so a part sets only its size, mask, and padding. The bar chart (`bar-chart.tsx`) is built from `@ui-sdk/core`, because ui-sdk ships no chart: one named group, one tab stop, the arrow keys between bars, and a press that picks a bar.
@@ -10,7 +10,7 @@
 - The collapsible wraps the ui-sdk `Collapsible`: root, trigger, and panel. `collapsible.tsx` imports `@ui-sdk`. The panel animates its height, and reduced motion opens it at once.
 - The stop card wraps the ui-sdk `Popover` for the Tour: root, content, title, and line. It is modal, has no trigger, and never turns into a sheet. `stop-card.tsx` imports `@ui-sdk`. It has its own name because `popover.tsx` is the Base UI popover.
 - `SheetGrip` is the plain bar that shows a sheet drags. A sheet with one snap point takes it, not the handle button of the `Drawer`. `sheet-jsdom.ts` holds the jsdom stand-ins that a test imports before it opens the sheet.
-- The label is the form label. The red label that opens a chapter is `site/parts/label.tsx`.
+- The label wraps the ui-sdk `Label`, and the input wraps the ui-sdk `Input`. The red label that opens a chapter is `site/parts/label.tsx`. `pass-through.test.tsx` proves that each Wrapper passes `aria-label` and `data-agent-test` to the element with the role.
 
 ## Ports
 
@@ -20,5 +20,5 @@ None.
 
 - It knows no league term. A component that shows a team, a player, or a week is a part in `site/parts/`, or it lives in its page folder.
 - It holds no state of the site and no `cn` helper. `site/lib/utils.ts` holds the helper.
-- No file outside this folder imports `@ui-sdk` or renders a raw `<button>` or `<dialog>`. In `.oxlintrc.json`, `no-restricted-imports` fails the import, and `design/no-raw-element` fails the element and names its wrapper. For a button it names `Button` for an action that ends at once, and `PendingButton` for an async action. A `Button` with `variant="plain"` keeps your own classes. For a dialog it names `Dialog`. Test files may render a raw element.
+- No file outside this folder imports `@ui-sdk` or renders a raw `<button>` or `<dialog>`. In `.oxlintrc.json`, `no-restricted-imports` fails the import, and `design/no-raw-element` fails the element and names its wrapper. For a button it names `Button` for an action that ends at once, and `PendingButton` for an async action. A `Button` with `variant="plain"` keeps your own classes. For a dialog it names `Sheet`. Test files may render a raw element.
 - It reads no file, no env, and no config, and it calls no loader (ADR 0012).

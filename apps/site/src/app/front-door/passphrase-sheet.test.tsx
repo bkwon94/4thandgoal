@@ -35,7 +35,7 @@ describe("the passphrase sheet of the front door", () => {
     render(
       <PassphraseSheet siteName="Test league" wrong={false} onPassphrase={noop} onClose={noop} />,
     );
-    expect(document.querySelector('[data-slot="sheet-grip"]')).toBeTruthy();
+    expect(document.querySelector('[data-name="sheet-grip"]')).toBeTruthy();
     await waitFor(() =>
       expect(document.activeElement).toBe(
         screen.getByLabelText("League passphrase", { selector: "input" }),

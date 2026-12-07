@@ -26,7 +26,7 @@ describe("the element rule", () => {
     expect(status).not.toBe(0);
     expect(output).toContain("design(no-raw-element)");
     expect(output).toContain("raw-dialog.tsx:6:");
-    expect(output).toContain("packages/design/site/ui/dialog.tsx");
+    expect(output).toContain("`Sheet` from packages/design/site/ui/sheet.tsx");
   });
 
   it("passes a raw button in a test file", () => {
