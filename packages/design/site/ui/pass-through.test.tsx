@@ -7,9 +7,12 @@ import { afterEach, describe, expect, it } from "bun:test";
 // The jsdom stand-ins that the Drawer and the popover need.
 import "./sheet-jsdom";
 import { BarChart, BarChartBar } from "./bar-chart";
+import { Checkbox, CheckboxGroup } from "./checkbox";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "./collapsible";
+import { Field, FieldLabel } from "./field";
 import { Input } from "./input";
 import { Label } from "./label";
+import { Radio, RadioGroup } from "./radio";
 import { ScrollArea, ScrollAreaContent, ScrollAreaViewport } from "./scroll-area";
 import { SegmentedControl, SegmentedControlItem } from "./segmented-control";
 import { Sheet, SheetContent, SheetTitle } from "./sheet";
@@ -39,6 +42,40 @@ describe("the pass-through of each Wrapper", () => {
   it("input", () => {
     render(<Input aria-label="Passphrase" {...agent} />);
     expectPassThrough(screen.getByRole("textbox", { name: "Passphrase" }), "Passphrase");
+  });
+
+  it("radio", () => {
+    render(
+      <RadioGroup aria-label="Your team" {...agent}>
+        <Radio value="1" aria-label="Alpha" {...agent} />
+      </RadioGroup>,
+    );
+    expectPassThrough(screen.getByRole("radiogroup", { name: "Your team" }), "Your team");
+    expectPassThrough(screen.getByRole("radio", { name: "Alpha" }), "Alpha");
+  });
+
+  it("checkbox", () => {
+    render(
+      <CheckboxGroup aria-label="Players" {...agent}>
+        <Checkbox value="p1" aria-label="Josh Allen" {...agent} />
+      </CheckboxGroup>,
+    );
+    expectPassThrough(screen.getByRole("group", { name: "Players" }), "Players");
+    expectPassThrough(screen.getByRole("checkbox", { name: "Josh Allen" }), "Josh Allen");
+  });
+
+  it("field", () => {
+    render(
+      <Field aria-label="Passphrase field" {...agent}>
+        <FieldLabel>Passphrase</FieldLabel>
+        <Input />
+      </Field>,
+    );
+    // A field has no ARIA role, so the test reads the root of the field around the named textbox.
+    const field = screen
+      .getByRole("textbox", { name: "Passphrase" })
+      .closest('[data-slot="field"]');
+    expectPassThrough(field as HTMLElement, "Passphrase field");
   });
 
   it("collapsible", () => {

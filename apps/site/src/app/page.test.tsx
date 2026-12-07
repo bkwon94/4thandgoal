@@ -67,10 +67,10 @@ describe("the front door of cpc", () => {
   it("asks for Your team in a sheet that lists the 12 teams, with no skip, no close, and no login (AT-1)", async () => {
     render(<HomePage />);
     const sheet = await screen.findByRole("dialog", { name: "Which team is yours?" });
-    const teams = within(sheet).getAllByRole("button");
+    const teams = within(sheet).getAllByRole("radio");
     expect(teams).toHaveLength(12);
     expect(teams[0].textContent).toContain("All You Need Is Love");
-    expect(within(sheet).getByRole("button", { name: /Lil Fridge/ })).toBeTruthy();
+    expect(within(sheet).getByRole("radio", { name: /Lil Fridge/ })).toBeTruthy();
     expect(
       within(sheet).queryByRole("button", { name: /skip|close|later|log ?in|sign ?in/i }),
     ).toBeNull();
@@ -81,7 +81,7 @@ describe("the front door of cpc", () => {
   it("keeps Your team after a reload, so no sheet shows and the empty Thread asks about Lil Fridge (AT-2)", async () => {
     render(<HomePage />);
     const sheet = await screen.findByRole("dialog", { name: "Which team is yours?" });
-    fireEvent.click(within(sheet).getByRole("button", { name: /Lil Fridge/ }));
+    fireEvent.click(within(sheet).getByRole("radio", { name: /Lil Fridge/ }));
     // The check lands, then the sheet leaves.
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), { timeout: 3000 });
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Ask about Lil Fridge");
@@ -135,10 +135,10 @@ describe("the front door of cpc", () => {
     const sheet = await screen.findByRole("dialog", { name: "Which team is yours?" });
     expect(
       within(sheet)
-        .getByRole("button", { name: /Lil Fridge/ })
-        .getAttribute("aria-pressed"),
+        .getByRole("radio", { name: /Lil Fridge/ })
+        .getAttribute("aria-checked"),
     ).toBe("true");
-    fireEvent.click(within(sheet).getByRole("button", { name: /Bo Girds/ }));
+    fireEvent.click(within(sheet).getByRole("radio", { name: /Bo Girds/ }));
     await screen.findByRole("heading", { level: 1, name: "Ask about Bo Girds" }, { timeout: 3000 });
     expect(localStorage.getItem("cpc.your-team")).toBe("6");
   });
@@ -346,8 +346,8 @@ describe("the front door of NorCal", () => {
     const Home = await homeOfClient("norcal");
     render(<Home />);
     const sheet = await screen.findByRole("dialog", { name: "Which team is yours?" });
-    expect(within(sheet).getAllByRole("button")).toHaveLength(12);
-    expect(within(sheet).getByRole("button", { name: /kaiedmonds/ })).toBeTruthy();
+    expect(within(sheet).getAllByRole("radio")).toHaveLength(12);
+    expect(within(sheet).getByRole("radio", { name: /kaiedmonds/ })).toBeTruthy();
   });
 });
 
@@ -395,7 +395,7 @@ describe("the Thread of Lil Fridge", () => {
       fireEvent.click(screen.getByRole("button", { name: `Your team: ${from}. Change the team` }));
       fireEvent.click(
         within(await screen.findByRole("dialog", { name: "Which team is yours?" })).getByRole(
-          "button",
+          "radio",
           { name: new RegExp(to) },
         ),
       );

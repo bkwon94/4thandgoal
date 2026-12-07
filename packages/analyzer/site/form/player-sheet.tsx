@@ -5,6 +5,8 @@
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
+import { Checkbox, CheckboxGroup } from "@cpc/design/ui/checkbox";
+import { Input } from "@cpc/design/ui/input";
 import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 import { Headshot } from "@cpc/league/headshot";
@@ -94,7 +96,8 @@ export function PlayerSheet({
           </Button>
         ))}
       </div>
-      <input
+      <Input
+        variant="plain"
         type="search"
         aria-label="Search players"
         placeholder="Search players"
@@ -116,24 +119,30 @@ export function PlayerSheet({
           </Button>
         ))}
       </div>
-      <ul
+      {/* The group holds the checked players of this team. A press reports the whole list, so the toggled player is the
+          one id that the list gains or loses. */}
+      <CheckboxGroup
         aria-label={source ? `Players of ${source.team.team}` : "Players"}
-        className="gap-sp-1 m-0 flex list-none flex-col p-0"
+        value={players.filter((p) => checked(p.player_id)).map((p) => p.player_id)}
+        onValueChange={(next, details) => {
+          const was = players.filter((p) => checked(p.player_id)).map((p) => p.player_id);
+          const toggled = [
+            ...next.filter((id) => !was.includes(id)),
+            ...was.filter((id) => !next.includes(id)),
+          ][0];
+          if (!source || toggled === undefined) return details.cancel();
+          onToggle({ playerId: toggled, fromSide: source.sideId });
+        }}
+        className="gap-sp-1 flex flex-col"
       >
         {players.map((player) => {
           const on = checked(player.player_id);
           const goesTo = elsewhere.get(player.player_id);
           return (
-            <li key={player.player_id}>
-              <Button
-                variant="plain"
-                type="button"
-                role="checkbox"
-                aria-checked={on}
+            <div key={player.player_id}>
+              <Checkbox
+                value={player.player_id}
                 disabled={goesTo !== undefined}
-                onClick={() =>
-                  source && onToggle({ playerId: player.player_id, fromSide: source.sideId })
-                }
                 className={cn(
                   "press min-h-touch gap-sp-3 rounded-card px-sp-3 py-sp-1 text-ink focus-visible:outline-accent flex w-full cursor-pointer items-center border text-left focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40",
                   on ? "border-accent bg-card" : "hover-fine:bg-card border-transparent",
@@ -161,11 +170,11 @@ export function PlayerSheet({
                 >
                   {on && <CheckIcon className="size-sp-4" />}
                 </span>
-              </Button>
-            </li>
+              </Checkbox>
+            </div>
           );
         })}
-      </ul>
+      </CheckboxGroup>
       {players.length === 0 && <p className="text-lead text-mute m-0">No player matches.</p>}
     </Sheet>
   );

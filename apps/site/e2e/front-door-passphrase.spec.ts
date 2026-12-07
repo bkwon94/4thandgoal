@@ -184,7 +184,7 @@ test.describe("the passphrase box of the passphrase modal with the iOS keyboard 
     await stallKeyboardSlide(page);
     await startClock(page);
     await page.goto(`${server.url}${DOOR}`);
-    await page.getByRole("dialog").getByRole("button").first().tap();
+    await page.getByRole("dialog").getByRole("radio").first().tap();
     await expect(
       page.getByRole("dialog"),
       "the pick of the team closes the sheet, and no modal opens on its own",

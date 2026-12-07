@@ -324,7 +324,7 @@ test("a new browser shows no Tour over the team sheet, then Stop 1 on the Sugges
   await page.waitForTimeout(1200);
   await expect(page.locator("[data-tour-card]")).toHaveCount(0);
   await expect(hole(page)).toHaveCount(0);
-  await sheet.getByRole("button", { name: /Bo Girds/ }).click();
+  await sheet.getByRole("radio", { name: /Bo Girds/ }).click();
   const stop = card(page, "Suggestions");
   await expect(stop).toBeVisible();
   await expect(sheet).toHaveCount(0);

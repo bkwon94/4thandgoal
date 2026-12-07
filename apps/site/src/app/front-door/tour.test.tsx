@@ -299,7 +299,7 @@ describe("the Stop card", () => {
 /* A new browser: no Your team, so the team sheet opens first. The reader picks Bo Girds by name, and the sheet leaves. */
 async function pickBoGirds() {
   const sheet = await screen.findByRole("dialog", { name: "Which team is yours?" });
-  fireEvent.click(within(sheet).getByRole("button", { name: /Bo Girds/ }));
+  fireEvent.click(within(sheet).getByRole("radio", { name: /Bo Girds/ }));
 }
 
 describe("the start of the Tour", () => {

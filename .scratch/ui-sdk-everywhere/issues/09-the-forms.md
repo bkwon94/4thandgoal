@@ -10,9 +10,9 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-26 to AT-28.
 
 **Status:** ready-for-agent
 
-- [ ] The `radio`, `checkbox`, and `field` Wrappers exist, and each has its pass-through test.
-- [ ] In the team sheet, a pick sets `role="radio"` and `aria-checked="true"` and shows the check mark (AT-26).
-- [ ] In the player sheet, a press sets `aria-checked="true"` on a ui-sdk `Checkbox` (AT-27).
-- [ ] `getByLabel` finds the passphrase field, of type `password`, with no show toggle (AT-28).
-- [ ] No raw `<input>` is left outside the ui folder.
-- [ ] Each box of the ticket holds after the pixel diff target passes against `main`, with 0 failed shots. The team sheet and passphrase sheet open-state shots are in the run.
+- [x] The `radio`, `checkbox`, and `field` Wrappers exist, and each has its pass-through test.
+- [x] In the team sheet, a pick sets `role="radio"` and `aria-checked="true"` and shows the check mark (AT-26).
+- [x] In the player sheet, a press sets `aria-checked="true"` on a ui-sdk `Checkbox` (AT-27).
+- [x] `getByLabel` finds the passphrase field, of type `password`, with no show toggle (AT-28).
+- [x] No raw `<input>` is left outside the ui folder.
+- [x] Each box of the ticket holds after the pixel diff target passes against `main`, with 0 failed shots. The team sheet and passphrase sheet open-state shots are in the run.

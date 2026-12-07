@@ -1037,6 +1037,24 @@ html:not([data-hydrated]) [data-draw] {
     scale: 1 -1;
   }
 }
+/* The check of the team sheet pick (transitions-dev, checkbox check). The path sets pathLength="1", so the dash of 1 is the
+   whole path. The check draws in on --duration-fast and --ease-smooth-out once its Radio indicator has data-checked.
+   Under reduced motion it shows at once. */
+@utility pick-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 250ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+    opacity 50ms linear 80ms;
+  [data-checked] > svg > & {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
 /* The Send Halo: a ring and a glow of the accent that grow with --halo, from 0 for an empty field to 1 for a full one.
    It grows on --duration-fast and --ease-smooth-out. Under reduced motion it steps, with no grow. */
 @utility send-halo {

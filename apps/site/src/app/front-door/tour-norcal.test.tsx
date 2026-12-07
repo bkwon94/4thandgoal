@@ -52,7 +52,7 @@ describe("the Tour of the norcal front door", () => {
   it("shows the same four Stops, copy, and counts after the pick of Bo Girds on a new browser (AT-6)", async () => {
     render(<HomePage />);
     const sheet = await screen.findByRole("dialog", { name: "Which team is yours?" });
-    fireEvent.click(within(sheet).getByRole("button", { name: /Bo Girds/ }));
+    fireEvent.click(within(sheet).getByRole("radio", { name: /Bo Girds/ }));
     for (const [index, stop] of COPY.entries()) {
       const card = await screen.findByRole("dialog", { name: stop.header }, { timeout: 2000 });
       expect(within(card).getByText(stop.line)).toBeTruthy();

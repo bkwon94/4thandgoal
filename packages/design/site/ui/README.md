@@ -2,7 +2,7 @@
 
 ## Knows
 
-- The button, the collapsible, the input, the label, the popover, the scroll area, the segmented control, the sheet, the stop card, and the toggle group. The popover wraps a Base UI primitive. The others wrap a ui-sdk part. Each one adds the site styles.
+- The button, the checkbox, the collapsible, the field, the input, the label, the popover, the radio, the scroll area, the segmented control, the sheet, the stop card, and the toggle group. The popover wraps a Base UI primitive. The others wrap a ui-sdk part. Each one adds the site styles.
 - The sheet wraps the ui-sdk `Drawer`: root, trigger, backdrop, content, grip, title, and close. `sheet.tsx` imports `@ui-sdk`. The content of a top or bottom sheet has a bleed past its anchored edge. A drag past the open height stretches the sheet a little, and the bleed keeps that edge on the screen.
 - The button wraps the ui-sdk `Button`, with the cva variants of the site. `variant="plain"` keeps only the given classes. The `pending` prop marks an async action: a Promise that `onClick` returns keeps the button pending, with `aria-busy` and `data-pending`. With no `pending`, the button drops that Promise and stays pressable. A `render` prop gives another element, such as a `motion.button` for page motion.
 - The toggle group wraps the ui-sdk `Toggle` and `ToggleGroup`. `toggle-group.tsx` imports `@ui-sdk`. The scroll area wraps the ui-sdk `ScrollArea`: root, viewport, and content. `scroll-area.tsx` imports `@ui-sdk`. The viewport is the native scroller and hides its scrollbar, so a part sets only its size, mask, and padding. The bar chart (`bar-chart.tsx`) is built from `@ui-sdk/core`, because ui-sdk ships no chart: one named group, one tab stop, the arrow keys between bars, and a press that picks a bar.
@@ -10,7 +10,7 @@
 - The collapsible wraps the ui-sdk `Collapsible`: root, trigger, and panel. `collapsible.tsx` imports `@ui-sdk`. The panel animates its height, and reduced motion opens it at once.
 - The stop card wraps the ui-sdk `Popover` for the Tour: root, content, title, and line. It is modal, has no trigger, and never turns into a sheet. `stop-card.tsx` imports `@ui-sdk`. It has its own name because `popover.tsx` is the Base UI popover.
 - `SheetGrip` is the plain bar that shows a sheet drags. A sheet with one snap point takes it, not the handle button of the `Drawer`. `sheet-jsdom.ts` holds the jsdom stand-ins that a test imports before it opens the sheet.
-- The label wraps the ui-sdk `Label`, and the input wraps the ui-sdk `Input`. The red label that opens a chapter is `site/parts/label.tsx`. `pass-through.test.tsx` proves that each Wrapper passes `aria-label` and `data-agent-test` to the element with the role.
+- The label wraps the ui-sdk `Label`, and the input wraps the ui-sdk `Input`. `variant="plain"` keeps only the given classes, for a field inside a styled box of its own, such as the pill of the ask box. The radio, the checkbox, and the field wrap the ui-sdk `RadioGroup`, `CheckboxGroup`, and `Field` with their parts. Each item reports `aria-checked` and `data-checked`. `Field render={<form />}` makes the form the field.
 
 ## Ports
 
