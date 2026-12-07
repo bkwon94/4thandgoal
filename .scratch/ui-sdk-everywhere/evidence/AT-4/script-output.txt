@@ -1,0 +1,18 @@
+# cwd: apps/site of a detached worktree of 8600fea2. Export: CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 NEXT_PUBLIC_API_URL=http://127.0.0.1:9 pnpm build. Each request to another host aborts.
+# Script: evidence/scripts/zz-evidence-4.spec.ts. It is not in the repo.
+$ ZZ_MATCH=zz-evidence-4.spec.ts CLIENT=cpc pnpm exec playwright test -c zz-evidence.config.ts --retries=0
+
+Running 3 tests using 1 worker
+
+AT-4 375 px: matchMedia(prefers-reduced-motion: reduce) = true
+AT-4 375 px: popover visible = true, trigger aria-expanded = true, document.getAnimations(): {"all":0,"running":0,"states":[]}
+  ✓  1 e2e/zz-evidence-4.spec.ts:16:7 › AT-4 the grade popover opens with reduced motion at 375 px (456ms)
+AT-4 768 px: matchMedia(prefers-reduced-motion: reduce) = true
+AT-4 768 px: popover visible = true, trigger aria-expanded = true, document.getAnimations(): {"all":0,"running":0,"states":[]}
+  ✓  2 e2e/zz-evidence-4.spec.ts:16:7 › AT-4 the grade popover opens with reduced motion at 768 px (315ms)
+AT-4 1280 px: matchMedia(prefers-reduced-motion: reduce) = true
+AT-4 1280 px: popover visible = true, trigger aria-expanded = true, document.getAnimations(): {"all":0,"running":0,"states":[]}
+  ✓  3 e2e/zz-evidence-4.spec.ts:16:7 › AT-4 the grade popover opens with reduced motion at 1280 px (291ms)
+
+  3 passed (1.6s)
+EXIT 0

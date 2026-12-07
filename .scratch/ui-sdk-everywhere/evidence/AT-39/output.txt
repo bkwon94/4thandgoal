@@ -1,0 +1,24 @@
+# cwd: <Spec worktree> at 8600fea2
+$ echo "ref: HEAD ($(git rev-parse --short HEAD))"; echo "--- data-agent-confirm:"; git grep -n "data-agent-confirm" HEAD -- apps/site packages; echo "[git grep exit $?; 1 means no match]"; echo "--- data-agent-hidden:"; git grep -n "data-agent-hidden" HEAD -- apps/site packages; echo "--- render={<a:"; git grep -n -F "render={<a" HEAD -- apps/site packages; echo "[git grep exit $?]"; echo "count: $(git grep -n -F "render={<a" HEAD -- apps/site packages | wc -l)"
+ref: HEAD (8600fea2)
+--- data-agent-confirm:
+[git grep exit 1; 1 means no match]
+--- data-agent-hidden:
+HEAD:apps/site/src/app/front-door/tour.test.tsx:93:    expect(card.hasAttribute("data-agent-hidden")).toBe(true);
+HEAD:apps/site/src/app/front-door/tour.tsx:544:          data-agent-hidden
+--- render={<a:
+[git grep exit 1]
+count:        0
+[exit 0]
+
+# cwd: <Spec worktree> at 8600fea2
+$ echo "ref: main ($(git rev-parse --short main))"; echo "--- data-agent-confirm:"; git grep -n "data-agent-confirm" main -- apps/site packages; echo "[git grep exit $?; 1 means no match]"; echo "--- data-agent-hidden:"; git grep -n "data-agent-hidden" main -- apps/site packages; echo "--- render={<a:"; git grep -n -F "render={<a" main -- apps/site packages; echo "[git grep exit $?]"; echo "count: $(git grep -n -F "render={<a" main -- apps/site packages | wc -l)"
+ref: main (1db5f10b)
+--- data-agent-confirm:
+[git grep exit 1; 1 means no match]
+--- data-agent-hidden:
+--- render={<a:
+[git grep exit 1]
+count:        0
+[exit 0]
+

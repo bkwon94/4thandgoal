@@ -1,0 +1,1121 @@
+$ make pixel-diff   # in a scratch copy of the Spec branch at e0f536a3, with --radius-card: 18px
+pnpm pixel-diff
+
+> 4thandgoal-site@0.1.0 pixel-diff /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site
+> node scripts/pixel-diff.mjs
+
+(node:62982) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/local-api.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+pixel diff: base main (1db5f10b), BUILD_NOW 2026-11-21T09:55:00-05:00, folder /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev
+
+> 4thandgoal-site@0.1.0 prebuild /private/var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/base/apps/site
+> node scripts/client-build.mjs
+
+(node:63020) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/base/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/base/apps/site/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> 4thandgoal-site@0.1.0 build /private/var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/base/apps/site
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 80ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 883ms
+  Running TypeScript ...
+  Finished TypeScript in 973ms ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/27) ...
+  Generating static pages using 9 workers (6/27) 
+  Generating static pages using 9 workers (13/27) 
+  Generating static pages using 9 workers (20/27) 
+✓ Generating static pages using 9 workers (27/27) in 1794ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[season]/[week]
+│ ├ ● /2026/week-06
+│ ├ ● /2026/week-07
+│ ├ ● /2026/week-08
+│ └ ● [+4 more paths]
+├   /[season]/managers
+│ └ ● /2026/managers
+├   /[season]/managers/[roster]
+│ ├ ● /2026/managers/3
+│ ├ ● /2026/managers/9
+│ ├ ● /2026/managers/5
+│ └ ● [+9 more paths]
+├ ○ /analyze
+├   /midseason/[season]
+│ └ ● /midseason/2026
+├ ○ /rankings
+└   /sim/[season]
+  └ ● /sim/2026
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+
+> 4thandgoal-site@0.1.0 prebuild /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site
+> node scripts/client-build.mjs
+
+(node:63102) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> 4thandgoal-site@0.1.0 build /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 78ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1221ms
+  Running TypeScript ...
+  Finished TypeScript in 845ms ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/27) ...
+  Generating static pages using 9 workers (6/27) 
+  Generating static pages using 9 workers (13/27) 
+  Generating static pages using 9 workers (20/27) 
+✓ Generating static pages using 9 workers (27/27) in 2.1s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[season]/[week]
+│ ├ ● /2026/week-06
+│ ├ ● /2026/week-07
+│ ├ ● /2026/week-08
+│ └ ● [+4 more paths]
+├   /[season]/managers
+│ └ ● /2026/managers
+├   /[season]/managers/[roster]
+│ ├ ● /2026/managers/3
+│ ├ ● /2026/managers/9
+│ ├ ● /2026/managers/5
+│ └ ● [+9 more paths]
+├ ○ /analyze
+├   /midseason/[season]
+│ └ ● /midseason/2026
+├ ○ /rankings
+└   /sim/[season]
+  └ ● /sim/2026
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+
+Running 68 tests using 2 workers
+
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-home.png, writing actual.
+  ✓   1 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route / (2.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-2026-week-12.png, writing actual.
+  ✓   2 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (3.8s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-rankings.png, writing actual.
+  ✓   3 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (2.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-2026-managers.png, writing actual.
+  ✓   4 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.6s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-analyze.png, writing actual.
+  ✓   6 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-2026-managers-7.png, writing actual.
+  ✓   5 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (3.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-sim-2026.png, writing actual.
+  ✓   8 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-404-pixel-diff.png, writing actual.
+  ✓   9 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-menu-sheet.png, writing actual.
+  ✓  10 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet (1.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-midseason-2026.png, writing actual.
+  ✓   7 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (5.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-past-weeks.png, writing actual.
+  ✓  11 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks (1.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-grade-popover.png, writing actual.
+  ✓  12 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.7s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-second-side-tab.png, writing actual.
+  ✓  13 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.4s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-disclosure.png, writing actual.
+  ✓  14 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-team-sheet.png, writing actual.
+  ✓  16 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (1.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-open-card.png, writing actual.
+  ✓  15 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.8s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-passphrase-sheet.png, writing actual.
+  ✓  17 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (1.7s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-home.png, writing actual.
+  ✓  18 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route / (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-rankings.png, writing actual.
+  ✓  19 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-2026-managers.png, writing actual.
+  ✓  21 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-2026-week-12.png, writing actual.
+  ✓  20 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (2.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-analyze.png, writing actual.
+  ✓  23 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-2026-managers-7.png, writing actual.
+  ✓  22 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (2.6s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-sim-2026.png, writing actual.
+  ✓  25 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (988ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-404-pixel-diff.png, writing actual.
+  ✓  26 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (984ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-midseason-2026.png, writing actual.
+  ✓  24 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (3.8s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-menu-sheet.png, writing actual.
+  ✓  27 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-past-weeks.png, writing actual.
+  ✓  28 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-grade-popover.png, writing actual.
+  ✓  29 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-second-side-tab.png, writing actual.
+  ✓  30 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-disclosure.png, writing actual.
+  ✓  31 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-open-card.png, writing actual.
+  ✓  32 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-team-sheet.png, writing actual.
+  ✓  33 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-passphrase-sheet.png, writing actual.
+  ✓  34 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (1.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-home.png, writing actual.
+  ✓  35 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route / (972ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-rankings.png, writing actual.
+  ✓  37 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.7s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-2026-week-12.png, writing actual.
+  ✓  36 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (2.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-2026-managers.png, writing actual.
+  ✓  38 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-analyze.png, writing actual.
+  ✓  40 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-2026-managers-7.png, writing actual.
+  ✓  39 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (3.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-sim-2026.png, writing actual.
+  ✓  42 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (961ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-404-pixel-diff.png, writing actual.
+  ✓  43 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (928ms)
+  -  44 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet
+  -  45 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-midseason-2026.png, writing actual.
+  ✓  41 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (4.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-grade-popover.png, writing actual.
+  ✓  46 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-second-side-tab.png, writing actual.
+  ✓  47 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-disclosure.png, writing actual.
+  ✓  48 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (937ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-team-sheet.png, writing actual.
+  ✓  50 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-open-card.png, writing actual.
+  ✓  49 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.4s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-passphrase-sheet.png, writing actual.
+  ✓  51 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (1.4s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-home.png, writing actual.
+  ✓  52 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route / (973ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-rankings.png, writing actual.
+  ✓  53 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.7s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-2026-week-12.png, writing actual.
+  ✓  54 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (2.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-2026-managers.png, writing actual.
+  ✓  55 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-analyze.png, writing actual.
+  ✓  57 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-2026-managers-7.png, writing actual.
+  ✓  56 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (3.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-sim-2026.png, writing actual.
+  ✓  59 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (992ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-404-pixel-diff.png, writing actual.
+  ✓  60 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (972ms)
+  -  61 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet
+  -  62 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-midseason-2026.png, writing actual.
+  ✓  58 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (4.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-grade-popover.png, writing actual.
+  ✓  63 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-second-side-tab.png, writing actual.
+  ✓  64 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-disclosure.png, writing actual.
+  ✓  65 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (983ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-open-card.png, writing actual.
+  ✓  66 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-team-sheet.png, writing actual.
+  ✓  67 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-passphrase-sheet.png, writing actual.
+  ✓  68 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (1.4s)
+
+  4 skipped
+  64 passed (56.0s)
+
+Running 68 tests using 2 workers
+
+  ✓   2 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route / (1.6s)
+  ✓   3 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.7s)
+  ✘   1 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (4.0s)
+  ✓   4 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.3s)
+  ✘   6 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.4s)
+  ✓   5 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (3.5s)
+  ✓   8 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (1.1s)
+  ✓   9 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (966ms)
+  ✓   7 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (4.7s)
+  ✘  10 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet (1.5s)
+  ✘  11 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks (1.5s)
+  ✓  12 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.8s)
+  ✓  14 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.1s)
+  ✓  13 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.5s)
+  ✓  16 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (1.1s)
+  ✘  15 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.7s)
+  ✓  17 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (1.2s)
+  ✓  18 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route / (893ms)
+  ✓  20 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.3s)
+  ✓  21 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (929ms)
+  ✘  19 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (3.2s)
+  ✓  22 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (2.4s)
+  ✘  23 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.3s)
+  ✓  25 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (947ms)
+  ✓  26 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (868ms)
+  ✓  24 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (3.2s)
+  ✘  27 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet (1.2s)
+  ✓  28 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks (920ms)
+  ✓  29 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (991ms)
+  ✓  30 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (984ms)
+  ✘  31 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.5s)
+  ✘  32 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.6s)
+  ✓  33 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (1.0s)
+  ✓  34 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (980ms)
+  ✓  35 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route / (875ms)
+  ✓  37 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.6s)
+  ✓  38 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.0s)
+  ✘  36 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (4.2s)
+  ✘  40 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.3s)
+  ✓  39 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (3.1s)
+  ✓  41 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (884ms)
+  ✓  43 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (834ms)
+  -  44 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet
+  -  45 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks
+  ✓  46 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (921ms)
+  ✓  47 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.0s)
+  ✓  42 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (3.8s)
+  ✘  48 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.1s)
+  ✘  49 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.3s)
+  ✓  50 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (936ms)
+  ✓  51 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (929ms)
+  ✓  52 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route / (838ms)
+  ✓  54 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.6s)
+  ✓  55 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.0s)
+  ✘  53 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (4.2s)
+  ✓  56 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (2.8s)
+  ✘  57 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.3s)
+  ✓  59 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (925ms)
+  ✓  60 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (832ms)
+  -  61 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet
+  -  62 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks
+  ✓  63 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.0s)
+  ✓  58 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (3.8s)
+  ✓  64 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.1s)
+  ✘  65 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.2s)
+  ✘  66 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.4s)
+  ✓  67 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (982ms)
+  ✓  68 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (938ms)
+
+
+  1) [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ ────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      118 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: route-2026-week-12.png
+
+    Call log:
+      - Expect "toHaveScreenshot(route-2026-week-12.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 118 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 118 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      256 |     await visit(page, route);
+      257 |     await settle(page, { scroll: fullPage });
+    > 258 |     await expect(page).toHaveScreenshot(shotName(route), { fullPage });
+          |                        ^
+      259 |   });
+      260 | }
+      261 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:258:24
+
+    attachment #1: route-2026-week-12 (image/png) ──────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-2026-week-12.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--390x660-webkit/route-2026-week-12-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--390x660-webkit/route-2026-week-12-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--390x660-webkit/error-context.md
+
+  2) [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ ─────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      54 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: route-analyze.png
+
+    Call log:
+      - Expect "toHaveScreenshot(route-analyze.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 54 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 54 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      256 |     await visit(page, route);
+      257 |     await settle(page, { scroll: fullPage });
+    > 258 |     await expect(page).toHaveScreenshot(shotName(route), { fullPage });
+          |                        ^
+      259 |   });
+      260 | }
+      261 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:258:24
+
+    attachment #1: route-analyze (image/png) ───────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-analyze.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--390x660-webkit/route-analyze-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--390x660-webkit/route-analyze-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--390x660-webkit/error-context.md
+
+  3) [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet ───────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      6 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: open-menu-sheet.png
+
+    Call log:
+      - Expect "toHaveScreenshot(open-menu-sheet.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 6 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 6 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      279 |     await state.open(page);
+      280 |     await settle(page);
+    > 281 |     await expect(page).toHaveScreenshot(`open-${state.name}.png`);
+          |                        ^
+      282 |   });
+      283 | }
+      284 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:281:24
+
+    attachment #1: open-menu-sheet (image/png) ─────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-menu-sheet.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-menu-sheet-390x660-webkit/open-menu-sheet-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-menu-sheet-390x660-webkit/open-menu-sheet-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-menu-sheet-390x660-webkit/error-context.md
+
+  4) [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks ───────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      6 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: open-past-weeks.png
+
+    Call log:
+      - Expect "toHaveScreenshot(open-past-weeks.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 6 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 6 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      279 |     await state.open(page);
+      280 |     await settle(page);
+    > 281 |     await expect(page).toHaveScreenshot(`open-${state.name}.png`);
+          |                        ^
+      282 |   });
+      283 | }
+      284 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:281:24
+
+    attachment #1: open-past-weeks (image/png) ─────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-past-weeks.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-past-weeks-390x660-webkit/open-past-weeks-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-past-weeks-390x660-webkit/open-past-weeks-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-past-weeks-390x660-webkit/error-context.md
+
+  5) [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state open-card ────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      32 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: open-open-card.png
+
+    Call log:
+      - Expect "toHaveScreenshot(open-open-card.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 32 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 32 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      279 |     await state.open(page);
+      280 |     await settle(page);
+    > 281 |     await expect(page).toHaveScreenshot(`open-${state.name}.png`);
+          |                        ^
+      282 |   });
+      283 | }
+      284 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:281:24
+
+    attachment #1: open-open-card (image/png) ──────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-open-card.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-390x660-webkit/open-open-card-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-390x660-webkit/open-open-card-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-390x660-webkit/error-context.md
+
+  6) [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ ───────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      144 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: route-2026-week-12.png
+
+    Call log:
+      - Expect "toHaveScreenshot(route-2026-week-12.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 144 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 144 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      256 |     await visit(page, route);
+      257 |     await settle(page, { scroll: fullPage });
+    > 258 |     await expect(page).toHaveScreenshot(shotName(route), { fullPage });
+          |                        ^
+      259 |   });
+      260 | }
+      261 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:258:24
+
+    attachment #1: route-2026-week-12 (image/png) ──────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-2026-week-12.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--810x980/route-2026-week-12-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--810x980/route-2026-week-12-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--810x980/error-context.md
+
+  7) [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ ────────────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      33 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: route-analyze.png
+
+    Call log:
+      - Expect "toHaveScreenshot(route-analyze.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 33 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 33 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      256 |     await visit(page, route);
+      257 |     await settle(page, { scroll: fullPage });
+    > 258 |     await expect(page).toHaveScreenshot(shotName(route), { fullPage });
+          |                        ^
+      259 |   });
+      260 | }
+      261 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:258:24
+
+    attachment #1: route-analyze (image/png) ───────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-analyze.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--810x980/route-analyze-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--810x980/route-analyze-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--810x980/error-context.md
+
+  8) [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet ──────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      17 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: open-menu-sheet.png
+
+    Call log:
+      - Expect "toHaveScreenshot(open-menu-sheet.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 17 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 17 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      279 |     await state.open(page);
+      280 |     await settle(page);
+    > 281 |     await expect(page).toHaveScreenshot(`open-${state.name}.png`);
+          |                        ^
+      282 |   });
+      283 | }
+      284 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:281:24
+
+    attachment #1: open-menu-sheet (image/png) ─────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-menu-sheet.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-menu-sheet-810x980/open-menu-sheet-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-menu-sheet-810x980/open-menu-sheet-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-menu-sheet-810x980/error-context.md
+
+  9) [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure ──────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      3 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: open-disclosure.png
+
+    Call log:
+      - Expect "toHaveScreenshot(open-disclosure.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 8215 pixels (ratio 0.02 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 8223 pixels (ratio 0.02 of all image pixels) are different.
+      - waiting 250ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 3 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      279 |     await state.open(page);
+      280 |     await settle(page);
+    > 281 |     await expect(page).toHaveScreenshot(`open-${state.name}.png`);
+          |                        ^
+      282 |   });
+      283 | }
+      284 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:281:24
+
+    attachment #1: open-disclosure (image/png) ─────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-disclosure.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-disclosure-810x980/open-disclosure-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-disclosure-810x980/open-disclosure-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-disclosure-810x980/error-context.md
+
+  10) [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state open-card ──────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      38 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: open-open-card.png
+
+    Call log:
+      - Expect "toHaveScreenshot(open-open-card.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 5477 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 5439 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 250ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 38 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      279 |     await state.open(page);
+      280 |     await settle(page);
+    > 281 |     await expect(page).toHaveScreenshot(`open-${state.name}.png`);
+          |                        ^
+      282 |   });
+      283 | }
+      284 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:281:24
+
+    attachment #1: open-open-card (image/png) ──────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-open-card.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-810x980/open-open-card-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-810x980/open-open-card-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-810x980/error-context.md
+
+  11) [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ ─────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      144 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: route-2026-week-12.png
+
+    Call log:
+      - Expect "toHaveScreenshot(route-2026-week-12.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 144 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 144 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      256 |     await visit(page, route);
+      257 |     await settle(page, { scroll: fullPage });
+    > 258 |     await expect(page).toHaveScreenshot(shotName(route), { fullPage });
+          |                        ^
+      259 |   });
+      260 | }
+      261 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:258:24
+
+    attachment #1: route-2026-week-12 (image/png) ──────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-2026-week-12.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--1080x740/route-2026-week-12-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--1080x740/route-2026-week-12-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--1080x740/error-context.md
+
+  12) [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ ──────────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      33 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: route-analyze.png
+
+    Call log:
+      - Expect "toHaveScreenshot(route-analyze.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 33 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 33 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      256 |     await visit(page, route);
+      257 |     await settle(page, { scroll: fullPage });
+    > 258 |     await expect(page).toHaveScreenshot(shotName(route), { fullPage });
+          |                        ^
+      259 |   });
+      260 | }
+      261 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:258:24
+
+    attachment #1: route-analyze (image/png) ───────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-analyze.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--1080x740/route-analyze-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--1080x740/route-analyze-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--1080x740/error-context.md
+
+  13) [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure ────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      3 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: open-disclosure.png
+
+    Call log:
+      - Expect "toHaveScreenshot(open-disclosure.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 3 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 3 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      279 |     await state.open(page);
+      280 |     await settle(page);
+    > 281 |     await expect(page).toHaveScreenshot(`open-${state.name}.png`);
+          |                        ^
+      282 |   });
+      283 | }
+      284 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:281:24
+
+    attachment #1: open-disclosure (image/png) ─────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-disclosure.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-disclosure-1080x740/open-disclosure-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-disclosure-1080x740/open-disclosure-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-disclosure-1080x740/error-context.md
+
+  14) [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state open-card ─────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      38 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: open-open-card.png
+
+    Call log:
+      - Expect "toHaveScreenshot(open-open-card.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 38 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 38 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      279 |     await state.open(page);
+      280 |     await settle(page);
+    > 281 |     await expect(page).toHaveScreenshot(`open-${state.name}.png`);
+          |                        ^
+      282 |   });
+      283 | }
+      284 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:281:24
+
+    attachment #1: open-open-card (image/png) ──────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-open-card.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-1080x740/open-open-card-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-1080x740/open-open-card-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-1080x740/error-context.md
+
+  15) [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ ─────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      144 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: route-2026-week-12.png
+
+    Call log:
+      - Expect "toHaveScreenshot(route-2026-week-12.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 144 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 144 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      256 |     await visit(page, route);
+      257 |     await settle(page, { scroll: fullPage });
+    > 258 |     await expect(page).toHaveScreenshot(shotName(route), { fullPage });
+          |                        ^
+      259 |   });
+      260 | }
+      261 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:258:24
+
+    attachment #1: route-2026-week-12 (image/png) ──────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-2026-week-12.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--1280x800/route-2026-week-12-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--1280x800/route-2026-week-12-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-2026-week-12--1280x800/error-context.md
+
+  16) [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ ──────────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      33 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: route-analyze.png
+
+    Call log:
+      - Expect "toHaveScreenshot(route-analyze.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 33 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 33 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      256 |     await visit(page, route);
+      257 |     await settle(page, { scroll: fullPage });
+    > 258 |     await expect(page).toHaveScreenshot(shotName(route), { fullPage });
+          |                        ^
+      259 |   });
+      260 | }
+      261 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:258:24
+
+    attachment #1: route-analyze (image/png) ───────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-analyze.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--1280x800/route-analyze-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--1280x800/route-analyze-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-route-analyze--1280x800/error-context.md
+
+  17) [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure ────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      3 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: open-disclosure.png
+
+    Call log:
+      - Expect "toHaveScreenshot(open-disclosure.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 3 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 3 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      279 |     await state.open(page);
+      280 |     await settle(page);
+    > 281 |     await expect(page).toHaveScreenshot(`open-${state.name}.png`);
+          |                        ^
+      282 |   });
+      283 | }
+      284 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:281:24
+
+    attachment #1: open-disclosure (image/png) ─────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-disclosure.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-disclosure-1280x800/open-disclosure-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-disclosure-1280x800/open-disclosure-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-disclosure-1280x800/error-context.md
+
+  18) [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state open-card ─────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      38 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: open-open-card.png
+
+    Call log:
+      - Expect "toHaveScreenshot(open-open-card.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 38 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 38 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      279 |     await state.open(page);
+      280 |     await settle(page);
+    > 281 |     await expect(page).toHaveScreenshot(`open-${state.name}.png`);
+          |                        ^
+      282 |   });
+      283 | }
+      284 |
+        at /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/pixel-diff.spec.ts:281:24
+
+    attachment #1: open-open-card (image/png) ──────────────────────────────────────────────────────
+    Expected: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-open-card.png
+    Received: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-1280x800/open-open-card-actual.png
+    Diff:     ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-1280x800/open-open-card-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../../../../var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/results/pixel-diff-open-state-open-card-1280x800/error-context.md
+
+  18 failed
+    [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ ─────────────────────────
+    [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ ──────────────────────────────
+    [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet ────────────────────────
+    [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks ────────────────────────
+    [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state open-card ─────────────────────────
+    [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ ────────────────────────────────
+    [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ ─────────────────────────────────────
+    [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet ───────────────────────────────
+    [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure ───────────────────────────────
+    [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state open-card ────────────────────────────────
+    [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ ───────────────────────────────
+    [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ ────────────────────────────────────
+    [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure ──────────────────────────────
+    [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state open-card ───────────────────────────────
+    [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ ───────────────────────────────
+    [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ ────────────────────────────────────
+    [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure ──────────────────────────────
+    [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state open-card ───────────────────────────────
+  4 skipped
+  46 passed (58.1s)
+pixel diff: a shot differs. Report: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/report/index.html
+ ELIFECYCLE  Command failed with exit code 1.
+make: *** [pixel-diff] Error 1
+EXIT 2

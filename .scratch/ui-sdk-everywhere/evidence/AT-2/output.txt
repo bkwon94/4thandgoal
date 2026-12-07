@@ -1,0 +1,342 @@
+$ make pixel-diff
+pnpm pixel-diff
+
+> 4thandgoal-site@0.1.0 pixel-diff /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site
+> node scripts/pixel-diff.mjs
+
+(node:61293) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/e2e/local-api.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+pixel diff: base main (1db5f10b), BUILD_NOW 2026-11-21T09:55:00-05:00, folder /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev
+Scope: all 10 workspace projects
+(node:61351) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +393
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 393, reused 393, downloaded 0, added 294
+Progress: resolved 393, reused 393, downloaded 0, added 391
+Progress: resolved 393, reused 393, downloaded 0, added 393, done
+Done in 3.1s
+
+> 4thandgoal-site@0.1.0 prebuild /private/var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/base/apps/site
+> node scripts/client-build.mjs
+
+(node:61378) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/base/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/base/apps/site/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> 4thandgoal-site@0.1.0 build /private/var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/base/apps/site
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 473ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.2s
+  Running TypeScript ...
+  Finished TypeScript in 2.4s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/27) ...
+  Generating static pages using 9 workers (6/27) 
+  Generating static pages using 9 workers (13/27) 
+  Generating static pages using 9 workers (20/27) 
+✓ Generating static pages using 9 workers (27/27) in 1338ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[season]/[week]
+│ ├ ● /2026/week-06
+│ ├ ● /2026/week-07
+│ ├ ● /2026/week-08
+│ └ ● [+4 more paths]
+├   /[season]/managers
+│ └ ● /2026/managers
+├   /[season]/managers/[roster]
+│ ├ ● /2026/managers/3
+│ ├ ● /2026/managers/9
+│ ├ ● /2026/managers/5
+│ └ ● [+9 more paths]
+├ ○ /analyze
+├   /midseason/[season]
+│ └ ● /midseason/2026
+├ ○ /rankings
+└   /sim/[season]
+  └ ● /sim/2026
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+
+> 4thandgoal-site@0.1.0 prebuild /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site
+> node scripts/client-build.mjs
+
+(node:61471) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> 4thandgoal-site@0.1.0 build /private/tmp/claude-503/s/840261493018/scratchpad/uise-ev/apps/site
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 68ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.0s
+  Running TypeScript ...
+  Finished TypeScript in 1861ms ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/27) ...
+  Generating static pages using 9 workers (6/27) 
+  Generating static pages using 9 workers (13/27) 
+  Generating static pages using 9 workers (20/27) 
+✓ Generating static pages using 9 workers (27/27) in 1483ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[season]/[week]
+│ ├ ● /2026/week-06
+│ ├ ● /2026/week-07
+│ ├ ● /2026/week-08
+│ └ ● [+4 more paths]
+├   /[season]/managers
+│ └ ● /2026/managers
+├   /[season]/managers/[roster]
+│ ├ ● /2026/managers/3
+│ ├ ● /2026/managers/9
+│ ├ ● /2026/managers/5
+│ └ ● [+9 more paths]
+├ ○ /analyze
+├   /midseason/[season]
+│ └ ● /midseason/2026
+├ ○ /rankings
+└   /sim/[season]
+  └ ● /sim/2026
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+
+Running 68 tests using 2 workers
+
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-home.png, writing actual.
+  ✓   2 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route / (1.4s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-2026-week-12.png, writing actual.
+  ✓   1 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (3.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-rankings.png, writing actual.
+  ✓   3 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.9s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-2026-managers.png, writing actual.
+  ✓   4 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-analyze.png, writing actual.
+  ✓   6 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-2026-managers-7.png, writing actual.
+  ✓   5 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (3.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-sim-2026.png, writing actual.
+  ✓   8 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-404-pixel-diff.png, writing actual.
+  ✓   9 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-menu-sheet.png, writing actual.
+  ✓  10 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet (1.4s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/route-midseason-2026.png, writing actual.
+  ✓   7 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (5.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-past-weeks.png, writing actual.
+  ✓  11 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks (1.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-grade-popover.png, writing actual.
+  ✓  12 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.6s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-second-side-tab.png, writing actual.
+  ✓  13 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-disclosure.png, writing actual.
+  ✓  14 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-open-card.png, writing actual.
+  ✓  15 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-team-sheet.png, writing actual.
+  ✓  16 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-home.png, writing actual.
+  ✓  18 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route / (995ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/390x660-webkit/open-passphrase-sheet.png, writing actual.
+  ✓  17 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (1.6s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-rankings.png, writing actual.
+  ✓  20 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-2026-week-12.png, writing actual.
+  ✓  19 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (2.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-2026-managers.png, writing actual.
+  ✓  21 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (999ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-analyze.png, writing actual.
+  ✓  23 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-2026-managers-7.png, writing actual.
+  ✓  22 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (2.7s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-sim-2026.png, writing actual.
+  ✓  25 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (987ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-404-pixel-diff.png, writing actual.
+  ✓  26 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (945ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-menu-sheet.png, writing actual.
+  ✓  27 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet (971ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/route-midseason-2026.png, writing actual.
+  ✓  24 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (3.7s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-past-weeks.png, writing actual.
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-grade-popover.png, writing actual.
+  ✓  28 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks (1.1s)
+  ✓  29 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-disclosure.png, writing actual.
+  ✓  31 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-second-side-tab.png, writing actual.
+  ✓  30 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-team-sheet.png, writing actual.
+  ✓  33 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (977ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-open-card.png, writing actual.
+  ✓  32 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.4s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/810x980/open-passphrase-sheet.png, writing actual.
+  ✓  34 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (1.4s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-home.png, writing actual.
+  ✓  35 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route / (946ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-rankings.png, writing actual.
+  ✓  36 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.6s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-2026-week-12.png, writing actual.
+  ✓  37 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (2.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-2026-managers.png, writing actual.
+  ✓  38 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-analyze.png, writing actual.
+  ✓  40 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-2026-managers-7.png, writing actual.
+  ✓  39 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (3.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-sim-2026.png, writing actual.
+  ✓  42 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (970ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-404-pixel-diff.png, writing actual.
+  ✓  43 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (965ms)
+  -  44 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet
+  -  45 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/route-midseason-2026.png, writing actual.
+  ✓  41 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (4.4s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-grade-popover.png, writing actual.
+  ✓  46 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-second-side-tab.png, writing actual.
+  ✓  47 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-disclosure.png, writing actual.
+  ✓  48 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (960ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-open-card.png, writing actual.
+  ✓  49 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.4s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-team-sheet.png, writing actual.
+  ✓  50 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1080x740/open-passphrase-sheet.png, writing actual.
+  ✓  51 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (1.4s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-home.png, writing actual.
+  ✓  52 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route / (961ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-rankings.png, writing actual.
+  ✓  53 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.7s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-2026-week-12.png, writing actual.
+  ✓  54 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (2.4s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-2026-managers.png, writing actual.
+  ✓  55 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-analyze.png, writing actual.
+  ✓  57 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-2026-managers-7.png, writing actual.
+  ✓  56 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (3.3s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-sim-2026.png, writing actual.
+  ✓  59 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-404-pixel-diff.png, writing actual.
+  ✓  60 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (988ms)
+  -  61 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet
+  -  62 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/route-midseason-2026.png, writing actual.
+  ✓  58 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (4.5s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-grade-popover.png, writing actual.
+  ✓  63 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-second-side-tab.png, writing actual.
+  ✓  64 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.2s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-disclosure.png, writing actual.
+  ✓  65 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (984ms)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-open-card.png, writing actual.
+  ✓  66 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.1s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-team-sheet.png, writing actual.
+  ✓  67 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (1.0s)
+A snapshot doesn't exist at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/shots/1280x800/open-passphrase-sheet.png, writing actual.
+  ✓  68 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (1.7s)
+
+  4 skipped
+  64 passed (54.6s)
+
+Running 68 tests using 2 workers
+
+  ✓   2 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route / (1.8s)
+  ✓   1 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (3.4s)
+  ✓   3 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.9s)
+  ✓   4 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.4s)
+  ✓   6 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.4s)
+  ✓   5 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (4.3s)
+  ✓   8 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (1.3s)
+  ✓   9 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (1.1s)
+  ✓   7 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (5.0s)
+  ✓  10 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet (1.3s)
+  ✓  11 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks (1.3s)
+  ✓  12 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.5s)
+  ✓  13 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.2s)
+  ✓  14 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.1s)
+  ✓  15 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.5s)
+  ✓  16 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (1.2s)
+  ✓  17 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (1.2s)
+  ✓  18 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route / (860ms)
+  ✓  20 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.3s)
+  ✓  19 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (1.9s)
+  ✓  21 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (920ms)
+  ✓  23 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (890ms)
+  ✓  22 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (2.3s)
+  ✓  25 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (1.4s)
+  ✓  26 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (855ms)
+  ✓  24 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (3.8s)
+  ✓  27 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet (876ms)
+  ✓  28 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks (937ms)
+  ✓  29 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (990ms)
+  ✓  30 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (979ms)
+  ✓  31 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (839ms)
+  ✓  33 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (897ms)
+  ✓  32 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.5s)
+  ✓  34 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (940ms)
+  ✓  35 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route / (928ms)
+  ✓  37 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.5s)
+  ✓  36 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (2.2s)
+  ✓  38 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.0s)
+  ✓  40 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (872ms)
+  ✓  39 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (2.9s)
+  ✓  42 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (1.0s)
+  ✓  43 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (860ms)
+  -  44 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet
+  -  45 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks
+  ✓  41 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (3.9s)
+  ✓  46 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.1s)
+  ✓  47 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.4s)
+  ✓  48 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (994ms)
+  ✓  49 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.0s)
+  ✓  50 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (949ms)
+  ✓  51 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (921ms)
+  ✓  52 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route / (850ms)
+  ✓  54 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /rankings/ (1.5s)
+  ✓  53 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (2.2s)
+  ✓  55 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/ (1.1s)
+  ✓  57 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (922ms)
+  ✓  56 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/managers/7/ (3.0s)
+  ✓  59 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /sim/2026/ (896ms)
+  ✓  60 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /404-pixel-diff/ (993ms)
+  -  61 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet
+  -  62 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks
+  ✓  58 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /midseason/2026/ (4.0s)
+  ✓  63 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state grade-popover (1.1s)
+  ✓  64 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state second-side-tab (1.2s)
+  ✓  65 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (930ms)
+  ✓  66 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.0s)
+  ✓  67 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state team-sheet (969ms)
+  ✓  68 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state passphrase-sheet (1.0s)
+
+  4 skipped
+  64 passed (51.8s)
+pixel diff: no shot differs. Report: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/report/index.html
+EXIT 0

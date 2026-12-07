@@ -1,0 +1,21 @@
+{
+  "route": "/rankings/",
+  "widths": [
+    375,
+    768
+  ],
+  "steps": [
+    {
+      "click": "button[aria-label='Open the menu']"
+    },
+    {
+      "wait": "[role=dialog]"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "shot": "menu-sheet"
+    }
+  ]
+}

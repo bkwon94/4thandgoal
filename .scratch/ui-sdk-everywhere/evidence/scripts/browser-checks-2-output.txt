@@ -1,0 +1,38 @@
+# cwd: apps/site of a detached worktree of 8600fea2. Export: CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 NEXT_PUBLIC_API_URL=http://127.0.0.1:8791 pnpm build
+# Local evidence API: make -C apps/api api-evidence API_PORT=8791 API_ORIGIN=http://127.0.0.1:8792, with ~/.secrets sourced in the same shell. Real Sleeper data, real Claude calls.
+# Script: evidence/scripts/zz-evidence-2.spec.ts. It is not in the repo.
+$ ZZ_MATCH=zz-evidence-2.spec.ts CLIENT=cpc pnpm exec playwright test -c zz-evidence.config.ts --retries=0
+
+Running 3 tests using 1 worker
+
+AT-27 group: {"role":"group","label":"Players of Omarion Himpton","slot":"checkbox-group"}
+AT-27 first row before the press: {"text":"Omarion HamptonRB LAC","role":"checkbox","checked":"false","slot":"checkbox"}
+AT-27 first row after the press: {"text":"Omarion HamptonRB LAC","role":"checkbox","checked":"true","slot":"checkbox"}
+AT-27 second row after the press: {"text":"Luther Burden IIIWR CHI","checked":"false"}
+  ✓  1 e2e/zz-evidence-2.spec.ts:28:5 › AT-27 the player sheet list is a checkbox group, and a press checks the first player (2.4s)
+AT-35 toggles: 12
+AT-35 toggle: {"name":"Fernando Mendoza, QB","pressed":"false","slot":"toggle","visibleText":"MendozaQB"}
+AT-35 toggle: {"name":"Kirk Cousins, QB","pressed":"false","slot":"toggle","visibleText":"CousinsQB"}
+AT-35 toggle: {"name":"Blake Corum, RB","pressed":"false","slot":"toggle","visibleText":"CorumRB"}
+AT-35 toggle: {"name":"Cam Skattebo, RB","pressed":"false","slot":"toggle","visibleText":"SkatteboRB"}
+AT-35 toggle: {"name":"Devin Singletary, RB","pressed":"false","slot":"toggle","visibleText":"SingletaryRB"}
+AT-35 toggle: {"name":"Kenneth Walker III, RB","pressed":"false","slot":"toggle","visibleText":"WalkerRB"}
+AT-35 toggle: {"name":"Elic Ayomanor, WR","pressed":"false","slot":"toggle","visibleText":"AyomanorWR"}
+AT-35 toggle: {"name":"Josh Cameron, WR","pressed":"false","slot":"toggle","visibleText":"CameronWR"}
+AT-35 toggle: {"name":"Matthew Golden, WR","pressed":"false","slot":"toggle","visibleText":"GoldenWR"}
+AT-35 toggle: {"name":"Parker Washington, WR","pressed":"false","slot":"toggle","visibleText":"WashingtonWR"}
+AT-35 toggle: {"name":"Zay Flowers, WR","pressed":"false","slot":"toggle","visibleText":"FlowersWR"}
+AT-35 toggle: {"name":"Trey McBride, TE","pressed":"false","slot":"toggle","visibleText":"McBrideTE"}
+AT-35 toggles with empty visible text: 0
+  ✓  2 e2e/zz-evidence-2.spec.ts:45:5 › AT-35 each toggle of the trade block shows visible text (313ms)
+AT-19 Your Team gets: Omarion HamptonRB LAC
+AT-19 Team Two gets: Blake CorumRB LAR
+AT-19 before the press: {"text":"Grade the Trade","disabled":false,"ariaDisabled":null,"ariaBusy":null,"pending":null}
+AT-19 change: +9 ms {"text":"Grading…","disabled":false,"ariaDisabled":"true","ariaBusy":"true","connected":true,"gradeShown":false}
+AT-19 change: +117 ms {"text":"Grade the Trade","disabled":false,"ariaDisabled":null,"ariaBusy":null,"connected":true,"gradeShown":false}
+AT-19 change: no grade after 200 s
+AT-19 the same button 1.5 s after the grade shows: {"text":"Grade the Trade","disabled":false,"ariaBusy":null,"connected":true}
+AT-19 buttons whose name has Grade after the grade shows: [{"text":"Grade the Trade","disabled":false,"visible":true}]
+  ✓  3 e2e/zz-evidence-2.spec.ts:65:5 › AT-19 the Grade button shows the pending state and is disabled until the grade shows (3.4m)
+
+  3 passed (3.5m)

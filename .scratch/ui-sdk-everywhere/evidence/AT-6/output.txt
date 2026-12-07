@@ -1,0 +1,19 @@
+# cwd: <Spec worktree> at 8600fea2
+$ grep -n -E '@import|@layer' apps/site/src/app/globals.css; echo '--- lines that are a bare "@layer ui-sdk;":'; grep -n -E '^\s*@layer ui-sdk;' apps/site/src/app/globals.css; echo "[grep exit $?]"
+7:@import "@ui-sdk/core/layer.css";
+8:@import "tailwindcss";
+9:@import "tw-animate-css";
+10:@import "shadcn/tailwind.css";
+12:@import "../generated/brand.css";
+402:@layer base {
+492:@layer components {
+501:@layer components {
+524:@layer components {
+598:@layer components {
+712:@layer components {
+829:@layer components {
+868:@layer components {
+--- lines that are a bare "@layer ui-sdk;":
+[grep exit 1]
+[exit 0]
+

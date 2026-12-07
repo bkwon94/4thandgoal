@@ -1,0 +1,7 @@
+The shots managers-<width>-<theme>.png come from the evidence runner (steps.json, round 2).
+The shots of the team sheet come from agent-browser, because the runner takes one route per test, and this test names two pages.
+Site: the static export of CLIENT=cpc at 8600fea2, BUILD_NOW=2026-11-21T09:55:00-05:00, NEXT_PUBLIC_API_URL=http://127.0.0.1:9 (a port with no server), served on http://127.0.0.1:8793 by apps/site/e2e/serve.ts, which answers a missing path with 404.html.
+Each call to https://api.4thandgoal.app aborts.
+Script: evidence/scripts/agent-browser-shots.sh (block AT-33). Log: evidence/scripts/agent-browser-run-1.txt.
+For each width and theme: clear local storage, set cpc.theme, open / (a first visit opens the team sheet), take team-sheet-<width>-<theme>.png (viewport).
+The snapshots snapshot-managers.yml and snapshot-team-sheet.yml come from evidence/scripts/zz-evidence-1.spec.ts (Playwright ariaSnapshot), output in evidence/scripts/browser-checks-1-output.txt.

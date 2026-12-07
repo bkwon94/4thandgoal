@@ -1,0 +1,55 @@
+- main:
+  - heading "Managers" [level=1]
+  - text: 12 teams · through week 12
+  - group "Playoff Race":
+    - button "All 12" [pressed]:
+      - text: All
+      - superscript: "12"
+    - button "In 5":
+      - text: In
+      - superscript: "5"
+    - button "Bubble 2":
+      - text: Bubble
+      - superscript: "2"
+    - button "Out 5":
+      - text: Out
+      - superscript: "5"
+  - list "Index List":
+    - listitem:
+      - button "1 C h i l i ' s B a b y B a c k G i b b s 99%"
+    - listitem:
+      - button "2 L i l F r i d g e 100%"
+    - listitem:
+      - button "3 T e e z N u t s 98%"
+    - listitem:
+      - button "4 💿 🐑 93%"
+    - listitem:
+      - button "5 O m a r i o n H i m p t o n 49%"
+    - listitem:
+      - button "6 T h e B l u e T e n t 86%"
+    - listitem:
+      - button "7 N i c o C o l l i n s i z e r 1%"
+    - listitem:
+      - button "8 B e n g a l s B u d d i e s 64%"
+    - listitem:
+      - button "9 N F C L e a s t 0%"
+    - listitem:
+      - button "10 I m m a c u l a t e C o n c e p c i o n 0%"
+    - listitem:
+      - button "11 B o G i r d s 10%"
+    - listitem:
+      - button "12 U n s o l i c i t e d D a k P i c k s 0%"
+  - 'region "Stage: Chili''s Baby Back Gibbs"':
+    - text: In
+    - heading "Chili's Baby Back Gibbs" [level=2]
+    - text: "16-8 · Power #1 · 99% playoff"
+    - list "Grade Dial":
+      - listitem:
+        - 'img "Projection Ahead: 2nd of 12, 50% of the grade"': 2nd Projection Ahead 50%
+      - listitem:
+        - 'img "Season Production: 2nd of 12, 33% of the grade"': 2nd Season Production 33%
+      - listitem:
+        - 'img "Depth And Holes: 11th of 12, 17% of the grade"': 11th Depth And Holes 17%
+    - text: Grade A
+    - link "Manager page of Chili's Baby Back Gibbs":
+      - /url: /2026/managers/9/

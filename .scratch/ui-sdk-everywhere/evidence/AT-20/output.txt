@@ -1,0 +1,15 @@
+# cwd: <Spec worktree> at 8600fea2
+$ grep -rnE "sheet-grip|sheet-bleed" apps/site packages/*/site --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=out --exclude-dir=test-results; echo "--- data-slot forms:"; grep -rnE "data-slot=.sheet-(grip|bleed)|data-slot\]?.?=.?.sheet-(grip|bleed)" apps/site packages/*/site --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=out --exclude-dir=test-results; echo "[grep exit $?]"
+apps/site/e2e/menu-sheet.spec.ts:184:  const box = (await sheet.locator('[data-name="sheet-grip"]').boundingBox())!;
+apps/site/src/app/front-door/passphrase-sheet.test.tsx:38:    expect(document.querySelector('[data-name="sheet-grip"]')).toBeTruthy();
+packages/design/site/ui/sheet.test.tsx:49:    expect(dialog.querySelector('[data-name="sheet-grip"]')?.getAttribute("aria-hidden")).toBe(
+packages/design/site/ui/sheet.test.tsx:83:  const bleed = sheet.querySelector('[data-name="sheet-bleed"]');
+packages/design/site/ui/sheet.test.tsx:90:  const grip = sheet.querySelector('[data-name="sheet-grip"]')!;
+packages/analyzer/site/form/sheet.test.tsx:38:    expect(document.querySelector('[data-name="sheet-grip"]')).toBeTruthy();
+packages/analyzer/site/form/passphrase-dialog.test.tsx:28:    expect(document.querySelector('[data-name="sheet-grip"]')).toBeNull();
+packages/design/site/ui/sheet.tsx:87:    data-name="sheet-bleed"
+packages/design/site/ui/sheet.tsx:98:      data-name="sheet-grip"
+--- data-slot forms:
+[grep exit 1]
+[exit 0]
+

@@ -1,0 +1,34 @@
+# The rule test of design/no-raw-element. It runs the real Oxlint config of the repo root on each fixture.
+# cwd: <Spec worktree> at 8600fea2
+$ cd apps/site && bun test --isolate ./src/design-rule-no-raw-element.test.ts
+bun test v1.4.5 (a7733435c)
+
+ 11 pass
+ 0 fail
+ 48 expect() calls
+Ran 11 tests across 1 file. [1235.00ms]
+[exit 0]
+
+# cwd: <Spec worktree> at 8600fea2
+$ cat packages/design/lint/fixtures/no-raw-element/outside/raw-select.tsx; echo "--- the lint of the fixture:"; apps/site/node_modules/.bin/oxlint --format default packages/design/lint/fixtures/no-raw-element/outside/raw-select.tsx
+/**
+ * A lint fixture: a file outside the ui folder that renders a raw select.
+ * The element rule test expects design(no-raw-element) to fail it at line 6.
+ */
+export function Part() {
+  return <select defaultValue="a" />;
+}
+--- the lint of the fixture:
+
+  x design(no-raw-element): A raw <select> skips the wrapper of the ui folder. Use `RadioGroup` for a short list, or `Tabs` to switch a view.
+   ,-[packages/design/lint/fixtures/no-raw-element/outside/raw-select.tsx:6:10]
+ 5 | export function Part() {
+ 6 |   return <select defaultValue="a" />;
+   :          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 7 | }
+   `----
+
+Found 0 warnings and 1 error.
+Finished in 41ms on 1 file with 5 rules using 10 threads.
+[exit 1]
+

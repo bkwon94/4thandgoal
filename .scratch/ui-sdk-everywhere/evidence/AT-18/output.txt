@@ -1,0 +1,9 @@
+# cwd: <Spec worktree> at 8600fea2
+$ ls packages/design/site/ui/select.tsx packages/design/site/ui/dialog.tsx packages/design/site/ui/pending-button.tsx; echo "--- imports:"; grep -rnE "ui/select|ui/dialog|pending-button" apps/site packages/*/site --include='*.ts' --include='*.tsx' --include='*.mjs' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=out --exclude-dir=test-results; echo "[grep exit $?; 1 means no match]"
+"packages/design/site/ui/select.tsx": No such file or directory (os error 2)
+"packages/design/site/ui/dialog.tsx": No such file or directory (os error 2)
+"packages/design/site/ui/pending-button.tsx": No such file or directory (os error 2)
+--- imports:
+[grep exit 1; 1 means no match]
+[exit 0]
+

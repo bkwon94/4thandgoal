@@ -1,0 +1,48 @@
+# The rule test of design/no-raw-element. It runs the real Oxlint config of the repo root on each fixture.
+# cwd: <Spec worktree> at 8600fea2
+$ cd apps/site && bun test --isolate ./src/design-rule-no-raw-element.test.ts
+bun test v1.4.5 (a7733435c)
+
+ 11 pass
+ 0 fail
+ 48 expect() calls
+Ran 11 tests across 1 file. [1253.00ms]
+[exit 0]
+
+# cwd: <Spec worktree> at 8600fea2
+$ cat packages/design/lint/fixtures/no-raw-element/site/ui/framer-motion-import.tsx; echo "--- the lint of the fixture:"; apps/site/node_modules/.bin/oxlint --format default packages/design/lint/fixtures/no-raw-element/site/ui/framer-motion-import.tsx
+/**
+ * A lint fixture: a file in a copy of the ui folder that imports framer-motion.
+ * Motion inside a part comes from ui-sdk, so the element rule fails the import at line 5.
+ */
+import { motion } from "framer-motion";
+
+export const Part = motion.div;
+--- the lint of the fixture:
+
+  x design(no-raw-element): Motion inside a part comes from ui-sdk state attributes. Page motion stays outside the ui folder.
+   ,-[packages/design/lint/fixtures/no-raw-element/site/ui/framer-motion-import.tsx:5:1]
+ 4 |  */
+ 5 | import { motion } from "framer-motion";
+   : ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 6 | 
+   `----
+
+Found 0 warnings and 1 error.
+Finished in 40ms on 1 file with 5 rules using 10 threads.
+[exit 1]
+
+# cwd: <Spec worktree> at 8600fea2
+$ cat packages/design/lint/fixtures/no-raw-element/outside/framer-motion-import.tsx; echo "--- the lint of the fixture:"; apps/site/node_modules/.bin/oxlint --format default packages/design/lint/fixtures/no-raw-element/outside/framer-motion-import.tsx
+/**
+ * A lint fixture: a file outside the ui folder that imports framer-motion for page motion.
+ * Page motion stays on framer-motion, so the element rule passes it.
+ */
+import { motion } from "framer-motion";
+
+export const Part = motion.div;
+--- the lint of the fixture:
+Found 0 warnings and 0 errors.
+Finished in 39ms on 1 file with 5 rules using 10 threads.
+[exit 0]
+

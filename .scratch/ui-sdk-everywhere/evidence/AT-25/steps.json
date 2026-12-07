@@ -1,0 +1,32 @@
+{
+  "route": "/sim/2026/",
+  "steps": [
+    {
+      "click": "ul[aria-label=Teams] button:has-text('Bo Girds')"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "click": "button:has-text('Sim week')"
+    },
+    {
+      "wait": "[aria-label='Parts of the week']"
+    },
+    {
+      "click": "button:has-text('Skip')"
+    },
+    {
+      "wait": 400
+    },
+    {
+      "click": "[aria-label='Parts of the week'] [role=radio] >> nth=1"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "shot": "after-press"
+    }
+  ]
+}
