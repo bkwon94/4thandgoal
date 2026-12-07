@@ -43,7 +43,7 @@ App: site
 Stories: 7, 39
 Given: the Spec branch and `main`
 When: the agent diffs each `package.json` and `pnpm-lock.yaml` against `main`
-Then: the only changes of a direct dependency are `@ui-sdk/react` and `@ui-sdk/core` at exactly `0.1.0-beta.24` with no caret, and `@base-ui/react` gone from each `package.json` and from the lock file
+Then: the only changes of a direct dependency are `@ui-sdk/react` and `@ui-sdk/core` at exactly `0.1.0-beta.24` with no caret, `@base-ui/react` gone from each `package.json` and from the lock file, and the workspace link `"@cpc/design": "workspace:*"` in `packages/league/site/package.json`
 Evidence: the command and its output.
 
 AT-6: The global stylesheet imports the ui-sdk layer
@@ -386,4 +386,4 @@ Out of scope "The egg hunt": no test. Reason: `eggs-removal` removed it on `main
 
 - 2026-12-07, Brian: AT-7 reads "swipes it up", not "swipes it down". The menu sheet uses `side="top"` on `main` too, so a swipe up closes it.
 - 2026-12-07, Brian: in AT-2, the menu sheet and the Past weeks menu have shots at 390x660 WebKit and 810x980 only. From 1024 px, the pill bar replaces the menu sheet, so neither state exists at 1080x740 or 1280x800. Each other open state keeps a shot at each of the 4 viewports.
-- 2026-12-07, Brian: AT-5 also allows `"@cpc/design": "workspace:*"` in `packages/league/site/package.json`. The PRD makes the league `Avatar` and `Headshot` call the `avatar` Wrapper of the design package, so league must declare that workspace package. It is a package of this repo, not a new outside dependency, so story 39 still holds.
+- 2026-12-07, Brian: the Then line of AT-5 now also allows `"@cpc/design": "workspace:*"` in `packages/league/site/package.json`. The PRD makes the league `Avatar` and `Headshot` call the `avatar` Wrapper of the design package, so league must declare that workspace package. It is a package of this repo, not a new outside dependency, so story 39 still holds.
