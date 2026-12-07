@@ -5,7 +5,7 @@ Date: 2026-12-06
 Apps: site. Each part of `apps/site/src` and of each `packages/*/site` moves to its ui-sdk wrapper. The pipeline and the API have no UI and do not change.
 Spec branch: `ui-sdk-everywhere`.
 Source: the map `.scratch/ui-sdk-everywhere/MAP.md` and decision tickets 01 to 06. ADR 0039, which supersedes one consequence of ADR 0037. ADRs 0028 and 0035.
-Tickets: none yet. `4ag:to-tickets` writes them.
+Tickets: 01 to 12, in `issues/`.
 
 ## Problem Statement
 

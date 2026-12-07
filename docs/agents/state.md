@@ -15,6 +15,7 @@ names `.scratch/waiver/pipeline/issues/09-*.md`. A feature with no subfolder has
 | `manager-pages` | pipeline | 12 drop-awards-from-managers-entry | | |
 | `modular` | pipeline | 20 remove-the-chart-parameter-of-context | | |
 | `site-pages` | site | 09 the home page test reads a class name | none | |
+| `ui-sdk-everywhere` | site | 01 the pixel diff harness | none | |
 | `tone` | pipeline | 10 remove-names-is-case-sensitive | | |
 | `week-8-fixes` | pipeline | 08 the-scoring-component-fact-names-the-component | | |
 
