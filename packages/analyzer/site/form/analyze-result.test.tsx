@@ -2,7 +2,7 @@
  * Tests for the analyzer result. The API fixture document is the one input, and each test reads the screen.
  * They check what a reader sees, not the class names.
  */
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import {
   analyzeResponse as fixtureJson,
@@ -210,6 +210,8 @@ describe("AnalyzeResult", () => {
     const readCase = screen.getByText(fixture.case);
     expect(button.getAttribute("aria-expanded")).toBe("false");
     expect(button.getAttribute("aria-controls")).toBe(readCase.id);
+    // The Case grows in place under a ui-sdk Collapsible, so the trigger needs no panel.
+    expect(button.closest("[data-slot='collapsible']")).not.toBeNull();
     expect(readCase.className).toContain("line-clamp-3");
     fireEvent.click(button);
     expect(readCase.className).not.toContain("line-clamp-3");
@@ -362,17 +364,19 @@ describe("AnalyzeResult", () => {
     }
   });
 
-  it("opens the fact of a row under it on a tap, and closes it on a second tap", () => {
+  it("opens the fact of a row under it on a tap, and closes it on a second tap", async () => {
     render(<AnalyzeResult doc={fixture} />);
     const bullet = fixture.sides[0].bullets[0];
     const row = within(openPanel()).getByRole("button", { name: `${bullet.mark} ${bullet.text}` });
     const fact = within(openPanel()).getByText(bullet.fact_text);
     expect(row.getAttribute("aria-expanded")).toBe("false");
-    expect(fact.closest("[aria-hidden='true']")).not.toBeNull();
+    // The fact waits in the closed panel of a ui-sdk Collapsible.
+    expect(fact.closest("[data-slot='collapsible-panel']")).not.toBeNull();
+    expect(fact.closest("[hidden]")).not.toBeNull();
     fireEvent.click(row);
     expect(row.getAttribute("aria-expanded")).toBe("true");
     expect(row.getAttribute("aria-controls")).toBe(fact.closest("[id]")?.id ?? null);
-    expect(fact.closest("[aria-hidden='true']")).toBeNull();
+    await waitFor(() => expect(fact.closest("[hidden]")).toBeNull());
     expect(row.compareDocumentPosition(fact) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     fireEvent.click(row);
     expect(row.getAttribute("aria-expanded")).toBe("false");

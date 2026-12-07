@@ -5,7 +5,7 @@
  */
 "use client";
 
-import { Button } from "@cpc/design/ui/button";
+import { Collapsible, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { motion } from "framer-motion";
 import { forwardRef, useId, useState, type ReactNode } from "react";
 import { ArrowRightIcon } from "lucide-react";
@@ -169,8 +169,9 @@ function LeanBlock({ lean }: { lean: Lean }) {
 function CaseText({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   const id = useId();
+  // The Case grows in place, so the Collapsible has no panel, and the button names the text it opens.
   return (
-    <div className="gap-sp-1 flex flex-col items-start">
+    <Collapsible open={open} onOpenChange={setOpen} className="gap-sp-1 flex flex-col items-start">
       <p
         id={id}
         className={`text-body leading-body text-ink-2 m-0 ${open ? "" : "max-tablet:line-clamp-4"}`}
@@ -178,18 +179,14 @@ function CaseText({ text }: { text: string }) {
         {text}
       </p>
       {!open && (
-        <Button
-          variant="plain"
-          type="button"
-          aria-expanded={false}
+        <CollapsibleTrigger
           aria-controls={id}
-          onClick={() => setOpen(true)}
           className="press -mx-sp-2 min-h-touch rounded-pill px-sp-2 text-meta text-accent-ink tablet:hidden font-semibold underline underline-offset-4"
         >
           Read the full case
-        </Button>
+        </CollapsibleTrigger>
       )}
-    </div>
+    </Collapsible>
   );
 }
 

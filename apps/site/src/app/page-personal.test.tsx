@@ -483,7 +483,9 @@ describe("Start or sit", () => {
     expect(buttons).toHaveLength(1);
     expect(buttons[0].textContent).toContain("Jared Goff");
     const detail = document.getElementById(buttons[0].getAttribute("aria-controls") ?? "");
-    expect(detail?.getAttribute("aria-hidden")).toBe("false");
+    // The detail is the open panel of a ui-sdk Collapsible.
+    expect(detail?.getAttribute("data-slot")).toBe("collapsible-panel");
+    expect(detail?.hasAttribute("hidden")).toBe(false);
     expect(detail?.textContent).toBe(
       "Chest · No practice report yetStart J. Goff if he is active. If he is ruled out, start P. Mahomes.",
     );
@@ -504,7 +506,9 @@ describe("Start or sit", () => {
     fireEvent.click(closed);
     expect(closed.getAttribute("aria-expanded")).toBe("true");
     // The detail opens inside its own row, under its line, so no row above it changes.
-    expect(row?.lastElementChild?.getAttribute("aria-hidden")).toBe("false");
+    const detail = row?.querySelector("[data-slot='collapsible-panel']");
+    expect(detail).not.toBeNull();
+    await waitFor(() => expect(detail?.hasAttribute("hidden")).toBe(false));
     expect(rowsOf(answer).map((item) => item.textContent)).toEqual(before);
     expect(
       above.map((item) => item.querySelector("button")?.getAttribute("aria-expanded") ?? null),
