@@ -178,6 +178,7 @@ const shotName = (route: string) =>
  * A lazy image below the fold starts to load only when it nears the viewport, so a full-page shot scrolls down first.
  * A viewport shot shows no image below the fold, so it skips a lazy image that has not started, which never ends.
  * A request to another host aborts, so a headshot of a CDN ends as a failed image, the same on each run.
+ * Each image waits for its decode too, because WebKit can paint an image that is still in decode with another scale filter.
  */
 async function settle(page: Page, { scroll = false } = {}) {
   await page.waitForLoadState("networkidle");
@@ -200,22 +201,53 @@ async function settle(page: Page, { scroll = false } = {}) {
             }),
       ),
     );
+    // A failed image rejects its decode, and a lazy image that has not started holds its decode until it loads.
+    await Promise.all(
+      Array.from(document.images, (img) =>
+        img.complete && img.naturalWidth > 0 ? img.decode().catch(() => undefined) : undefined,
+      ),
+    );
   }, scroll);
   await page.waitForLoadState("networkidle");
 }
 
+/*
+ * The release of the held aborts of the page of the running test. A worker runs one test at a time, so one slot holds it.
+ * A headshot swaps to the default image in a React onError. An image that fails before hydration fires no onError and
+ * shows a broken image, and one that fails after hydration shows the default image. So each abort waits for hydration,
+ * and each failed image ends as the default image that a reader sees, on each run and on both exports.
+ */
+let releaseAborts = () => {};
+
+/* Opens the route, waits until React hydrates each image of another host, and then lets the held aborts go. */
+async function visit(page: Page, route: string) {
+  // The load event waits for each held image, so the visit waits only for the DOM.
+  await page.goto(`${URL}${route}`, { waitUntil: "domcontentloaded" });
+  // React puts its props on each node that it hydrates, under a key that starts with __reactProps.
+  await page.waitForFunction(() =>
+    Array.from(document.images)
+      .filter((img) => !img.src.startsWith(location.origin))
+      .every((img) => Object.keys(img).some((key) => key.startsWith("__reactProps"))),
+  );
+  releaseAborts();
+}
+
 test.beforeEach(async ({ page }) => {
   test.skip(!URL, "Run it with make pixel-diff.");
+  const hydrated = new Promise<void>((done) => (releaseAborts = done));
   // A request to another host, such as the live API or a headshot of a CDN, can answer in another way on each run.
   await page.route(
     (url) => url.hostname !== "127.0.0.1" && url.hostname !== "localhost",
-    (route) => route.abort(),
+    async (route) => {
+      await hydrated;
+      await route.abort();
+    },
   );
 });
 
 for (const { route, fullPage } of ROUTES) {
   test(`route ${route}`, async ({ page }) => {
-    await page.goto(`${URL}${route}`);
+    await visit(page, route);
     await settle(page, { scroll: fullPage });
     await expect(page).toHaveScreenshot(shotName(route), { fullPage });
   });
@@ -236,7 +268,7 @@ for (const state of OPEN_STATES) {
       });
     }
     await state.api?.(page);
-    await page.goto(`${URL}${state.route}`);
+    await visit(page, state.route);
     await settle(page);
     await state.open(page);
     await settle(page);
