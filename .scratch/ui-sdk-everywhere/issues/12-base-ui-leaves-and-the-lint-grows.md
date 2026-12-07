@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-5, AT-10, AT-11, 
 
 **Blocked by:** 03, 04, 05, 06, 07, 08, 09, 10, 11
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] `@base-ui/react` is in no `package.json` and not in the lock file (AT-5).
 - [x] The rule test has a fixture for each new case, and each error text matches the PRD (AT-10, AT-11, AT-13 to AT-15).
