@@ -4,10 +4,10 @@
  */
 
 /* Each raw element maps to the wrapper of the ui folder that replaces it. The rule cannot tell a sync action from an
-   async one, so the button text names both wrappers. */
+   async one, so the button text names the prop for an async action. */
 const WRAPPERS = {
   button:
-    '`Button` from packages/design/site/ui/button.tsx (`variant="plain"` keeps your own classes), or `PendingButton` from packages/design/site/ui/pending-button.tsx for an async action',
+    '`Button` from the ui folder. `variant="plain"` keeps your own classes, and `pending` marks an async action',
   dialog: "Dialog from packages/design/site/ui/dialog.tsx",
 };
 

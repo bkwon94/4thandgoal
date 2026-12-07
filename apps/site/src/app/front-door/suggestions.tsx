@@ -8,7 +8,7 @@
 
 import { Button } from "@cpc/design/ui/button";
 import { AnimatePresence, motion, useIsPresent } from "framer-motion";
-import { type ComponentProps, useId, useState } from "react";
+import { type ComponentProps, type ReactNode, useId, useState } from "react";
 import { ChevronDownIcon } from "lucide-react";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { closeKeyboard, keepFocus } from "./keyboard-tap";
@@ -30,14 +30,27 @@ const CHIP_GLIDE = { type: "spring", bounce: 0, duration: 0.4 } as const;
 
 /* One Suggestion chip. A chip that leaves, such as a tapped chip while it morphs into its question, hides from a screen
    reader and takes no second tap, so a quick double tap never opens its Topic twice. */
-function SuggestionChip(props: ComponentProps<typeof motion.button>) {
+function SuggestionChip({
+  onClick,
+  className,
+  children,
+  ...motionProps
+}: Omit<ComponentProps<typeof motion.button>, "onClick" | "children"> & {
+  onClick: () => void;
+  children: ReactNode;
+}) {
   const present = useIsPresent();
   return (
-    <motion.button
-      {...props}
+    <Button
+      variant="plain"
+      onClick={onClick}
+      className={className}
       aria-hidden={present ? undefined : true}
       disabled={!present || undefined}
-    />
+      render={<motion.button {...motionProps} />}
+    >
+      {children}
+    </Button>
   );
 }
 
@@ -199,18 +212,24 @@ export function Suggestions({
               }
             >
               <div className="pt-sp-2">
-                <motion.button
-                  type="button"
+                <Button
+                  variant="plain"
                   aria-label={`Open ${strip.name}`}
                   onMouseDown={keepFocus}
                   onClick={() => pick(strip.key)}
                   // The strip drops from the row on --distance-micro with --blur-small, so it reads as the chip opening,
                   // and it leaves faster than it came. With motion off, only the opacity moves.
-                  initial={off ? false : { y: -4, filter: "blur(2px)" }}
-                  animate={
-                    off ? undefined : { y: 0, filter: "blur(0px)", transition: fadeIn(FAST) }
+                  render={
+                    <motion.button
+                      initial={off ? false : { y: -4, filter: "blur(2px)" }}
+                      animate={
+                        off ? undefined : { y: 0, filter: "blur(0px)", transition: fadeIn(FAST) }
+                      }
+                      exit={
+                        off ? undefined : { y: -4, filter: "blur(2px)", transition: fadeIn(QUICK) }
+                      }
+                    />
                   }
-                  exit={off ? undefined : { y: -4, filter: "blur(2px)", transition: fadeIn(QUICK) }}
                   className="press door-sheen min-h-touch gap-sp-3 rounded-tile border-door-hair bg-card px-sp-4 py-sp-2 hover-fine:bg-raised relative flex w-full items-center border text-left transition-[background-color,border-color,transform] duration-150"
                 >
                   {/* A tap on another chip cross-fades the fact in place with a soft blur, both at once and with no move
@@ -237,7 +256,7 @@ export function Suggestions({
                   >
                     Open →
                   </span>
-                </motion.button>
+                </Button>
               </div>
             </motion.div>
           )}

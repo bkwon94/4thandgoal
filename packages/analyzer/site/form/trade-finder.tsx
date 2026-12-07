@@ -20,7 +20,6 @@ import { StageLines } from "./stage-lines";
 import { TradeBlock } from "./trade-block";
 import { Button } from "@cpc/design/ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
-import { PendingButton } from "@cpc/design/ui/pending-button";
 import {
   SegmentedControl,
   SegmentedControlIndicator,
@@ -860,7 +859,9 @@ export function TradeFinder({
   const action =
     find.status === "error" ? (
       // The retry starts a new search, so it is async, as the find button is.
-      <PendingButton
+      <Button
+        variant="plain"
+        pending
         onClick={submit}
         disabled={locked || asker === null}
         pendingAnnouncement=""
@@ -868,16 +869,18 @@ export function TradeFinder({
       >
         <RotateCcw aria-hidden="true" className="size-sp-4" />
         Try Again
-      </PendingButton>
+      </Button>
     ) : (
-      <PendingButton
+      <Button
+        variant="plain"
+        pending
         onClick={submit}
         disabled={locked || asker === null}
         pendingAnnouncement=""
         className="press h-touch rounded-card bg-accent px-sp-4 text-lead text-on-dark focus-visible:outline-on-dark flex w-full cursor-pointer items-center justify-center font-bold focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 data-pending:opacity-80"
       >
         Find a Trade
-      </PendingButton>
+      </Button>
     );
 
   // The cards: the trades of the stream so far while the search runs, then the document.
