@@ -74,7 +74,7 @@ export function PositionLeaders({
     <WeekChapter id="leaders" title="Position leaders">
       {/* The chips switch the board, so they are tabs: one Tab stop, and the arrow keys between the chips.
           Each chip is a 44px pill. The chosen chip is filled, and aria-selected tells a screen reader which one.
-          The root adds no box, so the chapter spaces the chips, the board, and the prose as before. */}
+          The root adds no box, so the chapter spaces the chips, the board, and the prose as its own children. */}
       <Tabs
         value={board?.position ?? null}
         onValueChange={(next) => next !== null && setChosen(next)}

@@ -363,7 +363,7 @@ export function PowerRankings({
           </p>
         )}
       </div>
-      {/* The root adds no box, so the chapter spaces the chips and the cards as before. */}
+      {/* The root adds no box, so the chapter spaces the chips and the cards as its own children. */}
       <Tabs
         value={String(week.week)}
         onValueChange={(next) => next !== null && choose(Number(next))}
