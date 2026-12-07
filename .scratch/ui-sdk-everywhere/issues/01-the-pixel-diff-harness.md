@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-1, AT-2, and AT-3
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The target runs reduced motion, `animations: "disabled"`, a hidden caret, a wait for `networkidle` and `document.fonts.ready`, and an abort of each request that does not go to localhost.
 - [x] The target sets `threshold: 0.1` and `maxDiffPixels: 0`. `/` gets a viewport shot, each other route a full-page shot, and each open state a viewport shot.
