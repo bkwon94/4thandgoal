@@ -316,43 +316,46 @@ describe("MidseasonScreen", () => {
   it("opens Position top 10 on RB, shows one position, and switches to QB with Josh Allen first", () => {
     renderReport();
     const chapter = within(document.getElementById("top10")!);
-    const group = within(chapter.getByRole("group", { name: "Position" }));
-    expect(group.getAllByRole("button").map((button) => button.textContent)).toEqual([
+    const group = within(chapter.getByRole("tablist", { name: "Position" }));
+    expect(group.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
       "QB",
       "RB",
       "WR",
       "TE",
       "DEF",
     ]);
-    expect(group.getByRole("button", { name: "RB" }).getAttribute("aria-pressed")).toBe("true");
+    expect(group.getByRole("tab", { name: "RB" }).getAttribute("aria-selected")).toBe("true");
     expect(chapter.getAllByRole("list")).toHaveLength(1);
     expect(chapter.getByRole("list", { name: "RB top 10" }).children).toHaveLength(10);
-    fireEvent.click(group.getByRole("button", { name: "QB" }));
+    fireEvent.click(group.getByRole("tab", { name: "QB" }));
     const qb = chapter.getByRole("list", { name: "QB top 10" });
     expect(chapter.getAllByRole("list")).toHaveLength(1);
     expect(qb.firstElementChild?.textContent).toContain("Josh Allen");
   });
 
-  it("draws the position switch as text segments with an accent underline that slides to the chosen one", () => {
+  it("draws the position switch as text tabs with an accent underline, the indicator of the tabs", () => {
     // AT-56. The underline is a CSS transition, so the reduced-motion rule of globals.css stops its slide.
     renderReport();
-    const group = screen.getByRole("group", { name: "Position" });
-    const buttons = within(group).getAllByRole("button");
-    for (const button of buttons) {
-      expect(button.className).not.toMatch(/(^|\s)(rounded-|border|bg-)/);
-      // A native button with no negative tabindex, so Tab reaches each segment and the focus ring of the site shows.
-      expect(button.getAttribute("tabindex")).not.toBe("-1");
+    const group = screen.getByRole("tablist", { name: "Position" });
+    const tabs = within(group).getAllByRole("tab");
+    for (const tab of tabs) {
+      expect(tab.className).not.toMatch(/(^|\s)(rounded-|border|bg-)/);
     }
+    // The row is one Tab stop on the chosen tab, and the arrow keys move between the tabs (AT-24).
+    expect(tabs.map((tab) => tab.getAttribute("tabindex"))).toEqual(["-1", "0", "-1", "-1", "-1"]);
     const line = group.querySelector<HTMLElement>("[data-underline]")!;
     expect(line.getAttribute("aria-hidden")).toBe("true");
+    expect(line.getAttribute("data-slot")).toBe("tabs-indicator");
     expect(line.className).toMatch(/(^|\s)h-sp-0(\s|$)/);
     expect(line.className).toMatch(/(^|\s)bg-accent(\s|$)/);
-    expect(line.className).toMatch(/(^|\s)transition-transform(\s|$)/);
     expect([line.style.transform, line.style.width]).toEqual(["translateX(100%)", "20%"]);
-    buttons[4].focus();
-    expect(document.activeElement).toBe(buttons[4]);
-    fireEvent.click(buttons[4]);
-    expect(buttons[4].getAttribute("aria-pressed")).toBe("true");
+    tabs[1].focus();
+    fireEvent.keyDown(tabs[1], { key: "ArrowRight" });
+    expect(document.activeElement).toBe(tabs[2]);
+    expect(tabs[2].getAttribute("aria-selected")).toBe("true");
+    fireEvent.click(tabs[4]);
+    expect(tabs[4].getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("list", { name: "DEF top 10" })).toBeTruthy();
     expect(line.style.transform).toBe("translateX(400%)");
   });
 
@@ -360,7 +363,7 @@ describe("MidseasonScreen", () => {
     // AT-55 and AT-58. The Buccaneers are on the wire, so the second line names no manager.
     renderReport();
     const chapter = within(document.getElementById("top10")!);
-    fireEvent.click(chapter.getByRole("button", { name: "DEF" }));
+    fireEvent.click(chapter.getByRole("tab", { name: "DEF" }));
     const third = chapter.getByRole("list", { name: "DEF top 10" }).children[2];
     expect(third.textContent).toContain("Tampa Bay Buccaneers");
     expect(within(third as HTMLElement).getByText("Free agent").parentElement!.textContent).toBe(

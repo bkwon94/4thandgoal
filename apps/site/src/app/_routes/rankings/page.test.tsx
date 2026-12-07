@@ -76,7 +76,7 @@ describe("RankingsPage", () => {
     render(<RankingsPage />);
     const page = document.body;
     const chip = (week: number) =>
-      within(screen.getByRole("group", { name: "Week" })).getByRole("button", {
+      within(screen.getByRole("tablist", { name: "Week" })).getByRole("tab", {
         name: `Week ${week}`,
       });
     expect(page.textContent).toContain("WEEK 6");

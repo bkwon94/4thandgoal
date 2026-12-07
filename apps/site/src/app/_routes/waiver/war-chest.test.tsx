@@ -76,7 +76,7 @@ describe("the budget ring", () => {
 describe("the bucket tabs", () => {
   it("shows one short tab per bucket in the file", () => {
     renderBoard();
-    const tabs = within(screen.getByRole("group", { name: "Buckets" })).getAllByRole("button");
+    const tabs = within(screen.getByRole("tablist", { name: "Buckets" })).getAllByRole("tab");
     expect(tabs.map((tab) => tab.textContent)).toEqual([
       "Best",
       "Trending",
@@ -84,15 +84,15 @@ describe("the bucket tabs", () => {
       "Stash",
       "Drops",
     ]);
-    expect(tabs[0].getAttribute("aria-pressed")).toBe("true");
+    expect(tabs[0].getAttribute("aria-selected")).toBe("true");
   });
 
   it("switches the bucket, and the sheet keeps its player", () => {
     renderBoard();
     fireEvent.click(within(field()).getByRole("button", { name: /Courtland Sutton/ }));
     expect(within(sheet()).getByRole("heading", { name: "Courtland Sutton" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Stash" }));
-    expect(screen.getByRole("button", { name: "Stash" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("tab", { name: "Stash" }));
+    expect(screen.getByRole("tab", { name: "Stash" }).getAttribute("aria-selected")).toBe("true");
     expect(
       within(field())
         .getAllByRole("button")
@@ -204,14 +204,14 @@ describe("the sheet", () => {
 
   it("shows the trending count with a thousands separator", () => {
     renderBoard();
-    fireEvent.click(screen.getByRole("button", { name: "Trending" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Trending" }));
     fireEvent.click(within(field()).getByRole("button", { name: "Courtland Sutton, $3" }));
     expect(within(sheet()).getByText("31,877 adds on Sleeper in the last day")).toBeTruthy();
   });
 
   it("shows the injury status and the return week on the meta line", () => {
     renderBoard();
-    fireEvent.click(screen.getByRole("button", { name: "Stash" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Stash" }));
     fireEvent.click(within(field()).getByRole("button", { name: "Mark Andrews, $8" }));
     expect(within(sheet()).getByText("TE · BAL · Bye 7 · IR · Back week 9")).toBeTruthy();
   });
@@ -248,7 +248,7 @@ describe("the sheet", () => {
 describe("the drops bucket", () => {
   it("names the roster that holds each drop on his headshot sheet, with the pool player who beats him", () => {
     renderBoard();
-    fireEvent.click(screen.getByRole("button", { name: "Drops" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Drops" }));
     // A drop has no price, so his headshot has no price tag and his name is the whole label.
     fireEvent.click(within(field()).getByRole("button", { name: "Austin Ekeler" }));
     const open = within(sheet());
@@ -265,7 +265,7 @@ describe("the drops bucket", () => {
       player_id: `${ekeler.player_id}-${index}`,
     }));
     renderBoard({ ...waiver, buckets: { ...waiver.buckets, drops } });
-    fireEvent.click(screen.getByRole("button", { name: "Drops" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Drops" }));
     const rows = rowsOf("Also");
     expect(rows).toHaveLength(1);
     expect(within(rows[0]).getByText("RB · WAS · Bye 12 · On Lil Fridge")).toBeTruthy();
@@ -283,7 +283,7 @@ describe("the list", () => {
 
   it("is not there for a bucket of six or fewer", () => {
     renderBoard();
-    fireEvent.click(screen.getByRole("button", { name: "Sneaky" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Sneaky" }));
     expect(screen.queryByRole("list", { name: "Also" })).toBeNull();
   });
 });
@@ -419,7 +419,7 @@ describe("the ring and the sheet with a pick", () => {
   it("shows no outbid box for a drop, which has no price", () => {
     localStorage.setItem("cpc.waiver-team", "3");
     renderBoard();
-    fireEvent.click(screen.getByRole("button", { name: "Drops" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Drops" }));
     fireEvent.click(within(field()).getByRole("button", { name: "Austin Ekeler" }));
     expect(within(sheet()).queryByText("Can outbid you")).toBeNull();
   });
@@ -450,13 +450,13 @@ describe("the drops bucket with a pick", () => {
   it("lists the viewer's own drop candidates first", () => {
     localStorage.setItem("cpc.waiver-team", "6");
     renderBoard();
-    fireEvent.click(screen.getByRole("button", { name: "Drops" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Drops" }));
     expect(dropNames()).toEqual(["Darren Waller", "Austin Ekeler"]);
   });
 
   it("keeps the file order with no pick", () => {
     renderBoard();
-    fireEvent.click(screen.getByRole("button", { name: "Drops" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Drops" }));
     expect(dropNames()).toEqual(["Austin Ekeler", "Darren Waller"]);
   });
 });

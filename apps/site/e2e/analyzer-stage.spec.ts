@@ -1335,6 +1335,34 @@ const shownBelowHero = (page: Page) =>
     };
   }, READ_HERO);
 
+/* AT-22: the side tabs are ui-sdk Tabs, so ArrowRight moves the focus and the selection to the next side tab. */
+test.describe("the side tabs", () => {
+  for (const width of [375, 768, 1280]) {
+    for (const theme of ["light", "dark"] as const) {
+      test(`side tabs: ${CLIENT} ArrowRight moves the focus and aria-selected to the next side tab, ${theme} ${width}px (AT-22)`, async ({
+        page,
+      }, info) => {
+        await page.setViewportSize({ width, height: 900 });
+        await gradeNow(page, theme);
+        const tabs = page.getByRole("tablist", { name: "The sides" }).getByRole("tab");
+        await tabs.first().focus();
+        await page.keyboard.press("ArrowRight");
+        await expect(tabs.nth(1)).toBeFocused();
+        await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+        await expect(tabs.first()).toHaveAttribute("aria-selected", "false");
+        const panel = page.getByRole("tabpanel", { name: (await tabs.nth(1).textContent())! });
+        await expect(panel).toBeVisible();
+        console.log(
+          `side tabs: ${CLIENT} ${theme} ${width}px: the focus and aria-selected moved to "${await tabs.nth(1).textContent()}"`,
+        );
+        await page
+          .getByRole("tablist", { name: "The sides" })
+          .screenshot({ path: info.outputPath(`side-tab-second-${CLIENT}-${theme}-${width}.png`) });
+      });
+    }
+  }
+});
+
 test.describe("the result, with motion off", () => {
   for (const width of [375, 768, 1280]) {
     for (const theme of ["light", "dark"] as const) {

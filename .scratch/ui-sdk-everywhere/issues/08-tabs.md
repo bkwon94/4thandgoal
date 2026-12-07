@@ -10,8 +10,8 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-22 and AT-24.
 
 **Status:** ready-for-agent
 
-- [ ] The `tabs` Wrapper exists, and its pass-through test passes.
-- [ ] On `/analyze/`, ArrowRight moves the focus and `aria-selected="true"` to the next side tab (AT-22).
-- [ ] Each view-switch chip row has `role="tablist"`, and each chip has `role="tab"` (AT-24).
-- [ ] No hand-built arrow-key handler of a tab set is left.
-- [ ] Each box of the ticket holds after the pixel diff target passes against `main`, with 0 failed shots. The second analyzer side tab open-state shot is in the run.
+- [x] The `tabs` Wrapper exists, and its pass-through test passes.
+- [x] On `/analyze/`, ArrowRight moves the focus and `aria-selected="true"` to the next side tab (AT-22).
+- [x] Each view-switch chip row has `role="tablist"`, and each chip has `role="tab"` (AT-24).
+- [x] No hand-built arrow-key handler of a tab set is left.
+- [x] Each box of the ticket holds after the pixel diff target passes against `main`, with 0 failed shots. The second analyzer side tab open-state shot is in the run.
