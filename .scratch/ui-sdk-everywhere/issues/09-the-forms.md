@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-26 to AT-28.
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The `radio`, `checkbox`, and `field` Wrappers exist, and each has its pass-through test.
 - [x] In the team sheet, a pick sets `role="radio"` and `aria-checked="true"` and shows the check mark (AT-26).
