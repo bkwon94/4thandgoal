@@ -386,3 +386,4 @@ Out of scope "The egg hunt": no test. Reason: `eggs-removal` removed it on `main
 
 - 2026-12-07, Brian: AT-7 reads "swipes it up", not "swipes it down". The menu sheet uses `side="top"` on `main` too, so a swipe up closes it.
 - 2026-12-07, Brian: in AT-2, the menu sheet and the Past weeks menu have shots at 390x660 WebKit and 810x980 only. From 1024 px, the pill bar replaces the menu sheet, so neither state exists at 1080x740 or 1280x800. Each other open state keeps a shot at each of the 4 viewports.
+- 2026-12-07, Brian: AT-5 also allows `"@cpc/design": "workspace:*"` in `packages/league/site/package.json`. The PRD makes the league `Avatar` and `Headshot` call the `avatar` Wrapper of the design package, so league must declare that workspace package. It is a package of this repo, not a new outside dependency, so story 39 still holds.
