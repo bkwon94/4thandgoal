@@ -903,6 +903,17 @@ describe("TradeFinder", () => {
     );
   });
 
+  it("marks the partner row of the pick as a pressed toggle", async () => {
+    await pickPartner(/Lil Fridge/);
+    const rows = await partnerRows();
+    const lit = rows.filter((row) => row.getAttribute("aria-pressed") === "true");
+    expect(lit.map((row) => row.textContent)).toEqual([expect.stringContaining("Lil Fridge")]);
+    // The ui-sdk Toggle sets data-pressed with aria-pressed, so the row styles its state from the part.
+    expect(rows.map((row) => row.hasAttribute("data-pressed"))).toEqual(
+      rows.map((row) => row === lit[0]),
+    );
+  });
+
   it("hands a pick of Your team to the form", async () => {
     fireEvent.click(screen.getByRole("button", { name: /Your team/ }));
     const rows = within(await screen.findByRole("list", { name: "Teams" })).getAllByRole("button");

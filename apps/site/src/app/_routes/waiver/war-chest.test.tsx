@@ -121,6 +121,32 @@ describe("the drift field", () => {
     expect(sizes).toEqual(["88px", "64px", "64px", "52px", "52px", "52px"]);
   });
 
+  it("marks the orb of the sheet player as a pressed toggle", () => {
+    renderBoard();
+    const orbs = within(field()).getAllByRole("button");
+    // The sheet opens on the first player of the bucket, so his orb is the one pressed toggle.
+    expect(orbs.map((orb) => orb.getAttribute("aria-pressed"))).toEqual([
+      "true",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+    ]);
+    // The ui-sdk Toggle sets data-pressed with aria-pressed, so the orb styles its state from the part.
+    expect(orbs.map((orb) => orb.hasAttribute("data-pressed"))).toEqual([
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
+    fireEvent.click(orbs[2]);
+    expect(orbs[2].hasAttribute("data-pressed")).toBe(true);
+    expect(within(sheet()).getByRole("heading", { name: "Mark Andrews" })).toBeTruthy();
+  });
+
   it("drifts with motion on, and stops when the document is hidden", () => {
     renderBoard();
     expect(field().getAttribute("data-drift")).toBe("on");

@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { Button } from "@cpc/design/ui/button";
+import { Toggle, ToggleGroup } from "@cpc/design/ui/toggle-group";
 import { type CSSProperties, Fragment, useState } from "react";
 import { Avatar } from "@cpc/league/avatar";
 import { useLiveName } from "@cpc/league/live-names";
@@ -118,36 +118,37 @@ export function IndexList({ rows, teams }: { rows: IndexRow[]; teams: number }) 
     // oxlint-disable-next-line design/no-arbitrary-value -- the gap is 5 percent of the width, as in the layout of the item
     <div className="ix desktop:grid desktop:grid-cols-[minmax(0,53fr)_minmax(0,42fr)] desktop:items-start desktop:gap-x-[5%]">
       <div>
-        {/* The id is the target of the playoff race Answer of the front door. */}
-        <div
+        {/* The id is the target of the playoff race Answer of the front door.
+            The chips filter the ledger, so they are a toggle group: one Tab stop, and the arrow keys between the chips. */}
+        <ToggleGroup<Filter>
           id="race"
-          role="group"
           aria-label="Playoff Race"
+          value={[filter]}
+          // A press on the pressed chip empties the group, and an empty group is the filter All.
+          onValueChange={(next) => choose(next[0] ?? "all")}
           className="scroll-mt-band-height gap-sp-1 flex flex-wrap"
         >
           {CHIPS.map(({ filter: chip, label }) => {
             const count = countOf(chip);
             const on = chip === filter;
             return (
-              <Button
-                variant="plain"
+              <Toggle
                 key={chip}
-                type="button"
-                aria-pressed={on}
-                // A chip with no team stays in view with its count of 0, and it cannot be pressed.
+                value={chip}
+                // A chip with no team stays in view with its count of 0, and it cannot be pressed. In a group a disabled
+                // chip keeps its place for the arrow keys and carries aria-disabled, not the native attribute.
                 disabled={count === 0}
-                onClick={() => choose(chip)}
                 className={cn(
-                  "press min-h-touch rounded-pill px-sp-4 text-body inline-flex cursor-pointer items-center border-0 font-semibold [transition:var(--press),background-color_300ms_ease-out,color_300ms_ease-out] disabled:cursor-default disabled:opacity-60",
+                  "press min-h-touch rounded-pill px-sp-4 text-body inline-flex cursor-pointer items-center border-0 font-semibold [transition:var(--press),background-color_300ms_ease-out,color_300ms_ease-out] aria-disabled:cursor-default aria-disabled:opacity-60",
                   on ? "bg-ink text-page" : "text-ink-2 bg-transparent",
                 )}
               >
                 {label}
                 <sup className="ml-sp-0 text-meta font-mono leading-none tabular-nums">{count}</sup>
-              </Button>
+              </Toggle>
             );
           })}
-        </div>
+        </ToggleGroup>
         {/* The list remounts on a new filter, so the rows of the filter enter again in a stagger, as in the item. */}
         <ul
           key={filter}

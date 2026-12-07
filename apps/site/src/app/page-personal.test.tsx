@@ -551,11 +551,12 @@ describe("Start or sit", () => {
     render(<HomePage />);
     await tapInMore("Start or sit");
     const answer = await articleWith("Start or sit", "Swap over");
-    const toggle = within(answer).getByRole("group", { name: "Lineup total" });
-    const swaps = within(toggle).getByRole("button", { name: "With 2 Swaps" });
-    const projection = within(toggle).getByRole("button", { name: "By projection" });
+    // The two totals are one segmented control: a radio group with one checked total.
+    const toggle = within(answer).getByRole("radiogroup", { name: "Total" });
+    const swaps = within(toggle).getByRole("radio", { name: "With 2 Swaps" });
+    const projection = within(toggle).getByRole("radio", { name: "By projection" });
     // The lineup shows the Swaps, so the total with the Swaps shows first.
-    expect(swaps.getAttribute("aria-pressed")).toBe("true");
+    expect(swaps.getAttribute("aria-checked")).toBe("true");
     expect(totalOf(answer)).toBe("104.7");
     const sum = rowsOf(answer).reduce(
       (total, row) =>
@@ -564,7 +565,7 @@ describe("Start or sit", () => {
     );
     expect(sum.toFixed(1)).toBe("104.7");
     fireEvent.click(projection);
-    expect(projection.getAttribute("aria-pressed")).toBe("true");
+    expect(projection.getAttribute("aria-checked")).toBe("true");
     expect(totalOf(answer)).toBe("121.7");
     fireEvent.click(swaps);
     expect(totalOf(answer)).toBe("104.7");

@@ -127,6 +127,25 @@ describe("Trade block", () => {
     expect(walker.textContent).toBe("WalkerRB");
   });
 
+  it("shows visible text that is not empty on each toggle, so an agent that reads the text names each one (AT-35)", () => {
+    renderFinder(6);
+    /* The text a reader sees: each text node outside an aria-hidden part and outside the sr-only class. */
+    const visibleText = (element: Element): string =>
+      [...element.childNodes]
+        .map((node) => {
+          if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? "";
+          if (!(node instanceof Element)) return "";
+          if (node.getAttribute("aria-hidden") === "true" || node.classList.contains("sr-only"))
+            return "";
+          return visibleText(node);
+        })
+        .join("");
+    const toggles = within(strip()).getAllByRole("button");
+    expect(toggles).toHaveLength(14);
+    for (const item of toggles) expect(visibleText(item).trim()).not.toBe("");
+    expect(visibleText(toggle("Trey McBride, TE"))).toBe("McBrideTE");
+  });
+
   it("puts a tapped player on the block with a ring and a check at the front, and a second tap takes him off", () => {
     renderFinder(6);
     expect(screen.getByText("0 of 3")).toBeTruthy();

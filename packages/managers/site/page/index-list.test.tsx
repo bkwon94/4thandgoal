@@ -85,12 +85,36 @@ function cpcRows(): IndexRow[] {
 }
 
 describe("IndexList", () => {
+  it("makes the Playoff Race chips one Tab stop, and ArrowRight moves the focus to the next chip", () => {
+    render(<IndexList rows={cpcRows()} teams={12} />);
+    const chips = within(screen.getByRole("group", { name: "Playoff Race" })).getAllByRole(
+      "button",
+    );
+    // One chip holds the Tab stop of the row. Each other chip leaves the Tab order.
+    expect(chips.map((chip) => chip.tabIndex)).toEqual([0, -1, -1, -1]);
+    chips[0].focus();
+    fireEvent.keyDown(chips[0], { key: "ArrowRight" });
+    expect(document.activeElement).toBe(chips[1]);
+    // The arrow moves the focus, and the filter stays on All until a press.
+    expect(chips[0].getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("clears the filter to All on a second press of the pressed chip", () => {
+    render(<IndexList rows={cpcRows()} teams={12} />);
+    const chips = within(screen.getByRole("group", { name: "Playoff Race" }));
+    const into = chips.getByRole("button", { name: /^In/ });
+    fireEvent.click(into);
+    expect(into.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(into);
+    expect(chips.getByRole("button", { name: /All/ }).getAttribute("aria-pressed")).toBe("true");
+  });
+
   it("keeps a chip with no team in view with a count of 0, and it cannot be pressed", () => {
     render(<IndexList rows={cpcRows()} teams={12} />);
     const chips = within(screen.getByRole("group", { name: "Playoff Race" }));
     const out = chips.getByRole("button", { name: /Out/ });
     expect(out.textContent).toBe("Out0");
-    expect(out.hasAttribute("disabled")).toBe(true);
+    expect(out.getAttribute("aria-disabled")).toBe("true");
     fireEvent.click(out);
     expect(chips.getByRole("button", { name: /All/ }).getAttribute("aria-pressed")).toBe("true");
     expect(

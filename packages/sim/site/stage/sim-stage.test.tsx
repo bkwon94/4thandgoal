@@ -26,7 +26,8 @@ const OPPONENT = "Maye d'force B with U";
 
 const stage = () => screen.getByRole("region", { name: "Sim replay" });
 const controls = () => within(stage()).getByRole("group", { name: "Replay controls" });
-const tab = (name: string) => within(stage()).getByRole("button", { name });
+/* The step bar is a segmented control, so each step is a radio of one radio group. */
+const tab = (name: string) => within(stage()).getByRole("radio", { name });
 const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 
 /* Moves the fake clock on and lets each effect of the replay run. */
@@ -47,8 +48,8 @@ describe("Sim week 11", () => {
     // Run 0 of the file: Bo Girds scores 100.2 and Maye d'force B with U scores 140.7. The median is 101.55.
     render(<SimPage sim={weekSim} you={YOU} random={() => 0} />);
     press("Sim week 11");
-    expect(within(stage()).getByRole("list", { name: "Parts of the week" })).toBeTruthy();
-    expect(tab("Games").getAttribute("aria-current")).toBe("step");
+    expect(within(stage()).getByRole("radiogroup", { name: "Parts of the week" })).toBeTruthy();
+    expect(tab("Games").getAttribute("aria-checked")).toBe("true");
     // The part not yet played stays off.
     expect(tab("Standings").hasAttribute("disabled")).toBe(true);
 
@@ -66,7 +67,7 @@ describe("Sim week 11", () => {
 
     // The standings follow the games by themselves, then the rows move to the order after the week.
     await wait(2400, 700);
-    expect(tab("Standings").getAttribute("aria-current")).toBe("step");
+    expect(tab("Standings").getAttribute("aria-checked")).toBe("true");
     const standings = within(within(stage()).getByRole("list", { name: "Standings" })).getAllByRole(
       "listitem",
     );
@@ -97,8 +98,29 @@ describe("Sim week 11", () => {
     fireEvent.click(tab("Games"));
     // The part on the stage leaves before the next part comes in.
     await wait(500);
-    expect(tab("Games").getAttribute("aria-current")).toBe("step");
+    expect(tab("Games").getAttribute("aria-checked")).toBe("true");
     expect(games()[0].textContent).toMatch(/^Bo Girds/);
+  });
+});
+
+describe("the step bar", () => {
+  it("is a segmented control with one indicator, and a tap on a played step checks it (AT-25)", async () => {
+    render(<SimPage sim={weekSim} you={YOU} random={() => 0} />);
+    press("Sim week 11");
+    const bar = within(stage()).getByRole("radiogroup", { name: "Parts of the week" });
+    // One indicator marks the checked step. The screen reader skips it, because it is presentational.
+    expect(bar.querySelectorAll('[role="presentation"]')).toHaveLength(1);
+    // Skip plays the games to their end, then Skip moves on to the standings.
+    fireEvent.click(within(controls()).getByRole("button", { name: "Skip" }));
+    fireEvent.click(within(controls()).getByRole("button", { name: "Skip" }));
+    await wait(16);
+    expect(tab("Standings").getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(tab("Games"));
+    await wait(16);
+    expect(tab("Games").getAttribute("aria-checked")).toBe("true");
+    expect(tab("Standings").getAttribute("aria-checked")).toBe("false");
+    // The tap pauses the replay, so the reader can look.
+    expect(within(controls()).getByRole("button", { name: "Play" })).toBeTruthy();
   });
 });
 
@@ -108,10 +130,10 @@ describe("Sim the season", () => {
     render(<SimPage sim={weekSim} you={YOU} random={() => 0} />);
     press("Sim the season");
     expect(document.documentElement.style.overflow).toBe("hidden");
-    const screens = within(stage()).getByRole("list", { name: "Screens" });
+    const screens = within(stage()).getByRole("radiogroup", { name: "Screens" });
     expect(
       within(screens)
-        .getAllByRole("button")
+        .getAllByRole("radio")
         .map((button) => button.textContent),
     ).toEqual(["Season", "Playoffs", "Champion"]);
     expect(tab("Playoffs").hasAttribute("disabled")).toBe(true);
@@ -136,7 +158,7 @@ describe("Sim the season", () => {
     // The playoffs play one round at a time.
     fireEvent.click(within(controls()).getByRole("button", { name: "Skip" }));
     await wait(0);
-    expect(tab("Playoffs").getAttribute("aria-current")).toBe("step");
+    expect(tab("Playoffs").getAttribute("aria-checked")).toBe("true");
     const rounds = () => within(stage()).getAllByRole("region", { name: /, week 1[5-7]$/ });
     expect(rounds().map((round) => round.getAttribute("aria-label"))).toEqual(["Round 1, week 15"]);
     await wait(1500, 2000);
@@ -148,7 +170,7 @@ describe("Sim the season", () => {
 
     // The champion, and one line on where Your team finished.
     await wait(800, 2000);
-    expect(tab("Champion").getAttribute("aria-current")).toBe("step");
+    expect(tab("Champion").getAttribute("aria-checked")).toBe("true");
     expect(within(stage()).getByRole("heading", { name: "Lil Fridge" })).toBeTruthy();
     expect(
       within(stage()).getByText(/^Your team finished 8th at \d+-\d+ and missed the playoffs\.$/),
