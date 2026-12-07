@@ -80,10 +80,11 @@ function SheetContent({
   );
 }
 
+// The grip and the bleed carry data-name, because ui-sdk owns data-slot.
 const sheetBleed = (
   <div
     aria-hidden
-    data-slot="sheet-bleed"
+    data-name="sheet-bleed"
     className="pointer-events-none absolute -inset-x-px hidden h-[6rem] bg-inherit group-data-[side=bottom]/sheet:top-full group-data-[side=bottom]/sheet:block group-data-[side=top]/sheet:bottom-full group-data-[side=top]/sheet:block"
   />
 );
@@ -94,7 +95,7 @@ function SheetGrip({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       aria-hidden
-      data-slot="sheet-grip"
+      data-name="sheet-grip"
       className={cn("rounded-pill bg-rule mx-auto h-1.5 w-10 flex-none", className)}
       {...props}
     />

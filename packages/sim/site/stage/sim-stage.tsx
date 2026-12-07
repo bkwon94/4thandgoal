@@ -71,11 +71,15 @@ function Tabs({
         <li key={s.id}>
           {/* The reduced-motion rule of the site stops the CSS transition of the opacity, so under reduced motion the
               fade from off to on is an inline motion of its own. */}
-          <motion.button
-            type="button"
-            initial={false}
-            animate={off ? { opacity: open[i] ? 1 : 0.4 } : undefined}
-            transition={FADE_IN}
+          <Button
+            variant="plain"
+            render={
+              <motion.button
+                initial={false}
+                animate={off ? { opacity: open[i] ? 1 : 0.4 } : undefined}
+                transition={FADE_IN}
+              />
+            }
             aria-current={i === at ? "step" : undefined}
             disabled={!open[i]}
             onClick={() => onGo(i)}
@@ -99,7 +103,7 @@ function Tabs({
                 className="inset-x-sp-2 bottom-sp-2 rounded-report bg-accent absolute h-0.5"
               />
             )}
-          </motion.button>
+          </Button>
         </li>
       ))}
     </ol>

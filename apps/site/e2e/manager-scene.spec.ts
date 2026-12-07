@@ -184,5 +184,21 @@ test.describe(`the scene of a manager page of ${CLIENT}`, () => {
       await trigger.click();
       await expect(page.getByRole("dialog", { name: "How The Grade Reads" })).toBeVisible();
     });
+
+    // The project runs with reduced motion, so the popover opens at once: no CSS transition and no animation runs.
+    test(`opens the grade popover with no running animation under reduced motion, at ${width} px (AT-4)`, async ({
+      page,
+    }) => {
+      await openManager(page, width);
+      const trigger = page.getByRole("button", { name: /^Grade [A-F][+-]?, how the grade reads$/ });
+      test.skip((await trigger.count()) === 0, "This manager has no grade.");
+      await trigger.click();
+      await expect(page.getByRole("dialog", { name: "How The Grade Reads" })).toBeVisible();
+      const running = await page.evaluate(
+        () =>
+          document.getAnimations().filter((animation) => animation.playState === "running").length,
+      );
+      expect(running).toBe(0);
+    });
   }
 });

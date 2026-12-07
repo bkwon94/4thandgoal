@@ -46,7 +46,7 @@ describe("the sheet", () => {
         .getAllByRole("button")
         .map((button) => button.textContent),
     ).toEqual(["Close"]);
-    expect(dialog.querySelector('[data-slot="sheet-grip"]')?.getAttribute("aria-hidden")).toBe(
+    expect(dialog.querySelector('[data-name="sheet-grip"]')?.getAttribute("aria-hidden")).toBe(
       "true",
     );
   });
@@ -80,14 +80,14 @@ function translateY(sheet: HTMLElement): number {
 /* The bleed is the element past the anchored edge of the sheet. jsdom cannot measure it, so this reads its height
    from its one class, in rem of 16 px. */
 function bleedHeight(sheet: HTMLElement): number {
-  const bleed = sheet.querySelector('[data-slot="sheet-bleed"]');
+  const bleed = sheet.querySelector('[data-name="sheet-bleed"]');
   const match = bleed?.className.match(/(?:^|\s)h-\[(\d+(?:\.\d+)?)rem\]/);
   return match ? Number(match[1]) * 16 : 0;
 }
 
 /* A mouse drag on the grip, from one y to another, in steps. It returns the place of the sheet before the pointer lets go. */
 async function dragGrip(sheet: HTMLElement, from: number, to: number): Promise<number> {
-  const grip = sheet.querySelector('[data-slot="sheet-grip"]')!;
+  const grip = sheet.querySelector('[data-name="sheet-grip"]')!;
   const pointer = { pointerId: 1, pointerType: "mouse", button: 0 };
   fireEvent.pointerDown(grip, { ...pointer, clientX: 100, clientY: from });
   for (let step = 1; step <= 4; step++) {

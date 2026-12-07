@@ -10,8 +10,8 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-2 and AT-4.
 
 **Status:** ready-for-agent
 
-- [ ] The `popover` Wrapper renders ui-sdk `Popover`, and its pass-through test passes.
-- [ ] The grade popover has no `framer-motion` import for its open and close.
-- [ ] With `prefers-reduced-motion: reduce`, the open popover has 0 animations that run (AT-4).
-- [ ] The grade popover tests, the manager hero tests, and the manager scene e2e spec pass.
-- [ ] Each box of the ticket holds after the pixel diff target passes against `main`, with 0 failed shots. The grade popover open-state shot is in the run.
+- [x] The `popover` Wrapper renders ui-sdk `Popover`, and its pass-through test passes.
+- [x] The grade popover has no `framer-motion` import for its open and close.
+- [x] With `prefers-reduced-motion: reduce`, the open popover has 0 animations that run (AT-4).
+- [x] The grade popover tests, the manager hero tests, and the manager scene e2e spec pass.
+- [x] Each box of the ticket holds after the pixel diff target passes against `main`, with 0 failed shots. The grade popover open-state shot is in the run.
