@@ -1,5 +1,5 @@
 ACCEPTANCE.md: a4924b3324d72fd8aa270ad435605330227b6b96
-EVIDENCE.md: ce8d1dbecf90166438ceaf538bc9140c8da6097b
+EVIDENCE.md: 4ecfbe8f45cb3ca87b39eaf1412ba483fbc8ba86
 
 Test verdicts
 AT-1: PASS
@@ -25,7 +25,7 @@ AT-20: PASS
 AT-21: PASS
 AT-22: PASS
 AT-23: PASS
-AT-24: FAIL The Then line needs `aria-selected="true"` on the second chip, but `e2e-output.txt` logs only the tablist and its tabs, and no file shows that attribute after the press.
+AT-24: PASS
 AT-25: PASS
 AT-26: PASS
 AT-27: PASS
