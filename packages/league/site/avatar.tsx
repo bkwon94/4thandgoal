@@ -14,7 +14,7 @@ const SIZES = {
   ring: "size-ring-avatar",
 } as const;
 
-/* The size class comes first and the className follows. A plain join keeps each class list as the page had it, because cn can merge or drop a name it does not know.
+/* The size class comes first and the className follows. A plain join keeps each class list exactly as the caller gives it, because cn can merge or drop a name it does not know.
    A spot with no team name next to the avatar passes the name, so a screen reader knows whose picture it is. */
 export function Avatar({
   src,

@@ -220,7 +220,7 @@ export function WarChest({
         viewerId={viewer?.roster_id ?? null}
       />
       {/* The bucket chips switch the drift field, so they are tabs: one Tab stop, and the arrow keys between the chips.
-          The root adds no box, so the chapter spaces the chips and the field as before. */}
+          The root adds no box, so the chapter spaces the chips and the field as its own children. */}
       <Tabs
         value={bucket}
         onValueChange={(next) => next !== null && setBucket(next)}

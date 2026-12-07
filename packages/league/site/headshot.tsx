@@ -14,7 +14,7 @@ const SIZES = { avatar: "size-avatar" } as const;
 /* A className sets the shape and the layout.
    A headshot below the fold passes lazy. The top story's cutout passes priority, so the browser fetches the biggest image of the first view first.
    A defense id has no CDN image, so the default headshot stays in its place.
-   The size class comes first and the className follows. A plain join keeps each class list as the page had it, because cn can merge or drop a name it does not know. */
+   The size class comes first and the className follows. A plain join keeps each class list exactly as the caller gives it, because cn can merge or drop a name it does not know. */
 export function Headshot({
   src,
   size,

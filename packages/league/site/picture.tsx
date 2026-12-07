@@ -7,7 +7,7 @@
 import type { CSSProperties } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@cpc/design/ui/avatar";
 
-/* The root takes no box of its own, so the image and the default image each sit in the layout as the plain image did.
+/* The root takes no box of its own, so the image and the default image each sit in the layout of the parent, and only the size and the className of the image set its box.
    With no name, a name sits next to the picture, so the whole picture is hidden from a screen reader.
    With a name, the image and the default image each carry it as their alt text. */
 export function Picture({
