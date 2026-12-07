@@ -338,11 +338,11 @@ describe("TradeForm", () => {
     expect(within(card("Your Team")).getByText("Pukancun on 3")).toBeTruthy();
   });
 
-  it("swaps a failed avatar to the default image once", async () => {
+  it("shows the default image for a failed avatar", async () => {
     await pickTeam("Your Team", "Pukancun on 3");
     const img = slot("Your Team").querySelector("img")!;
     fireEvent.error(img);
-    expect(img.getAttribute("src")).toContain("/images/avatar-default.svg");
+    expect(slot("Your Team").querySelector('img[src$="/images/avatar-default.svg"]')).toBeTruthy();
   });
 
   it("dims a team that is in the trade in the team sheet", async () => {
@@ -390,6 +390,24 @@ describe("TradeForm", () => {
     expect(open.getAllByRole("checkbox").map((r) => r.textContent)).toEqual(["Ana OneWR NYJ"]);
   });
 
+  it("makes the position chips one Tab stop, moves the focus with ArrowRight, and keeps a chip on a second press", async () => {
+    await pickTeam("Your Team", "Pukancun on 3");
+    await pickTeam("Team Two", "Blitz Bakers");
+    fireEvent.click(addPlayer("Team Two"));
+    const open = within(await screen.findByRole("dialog"));
+    const chips = within(open.getByRole("group", { name: "Position" })).getAllByRole("button");
+    // The pressed chip All holds the Tab stop of the row. Each other chip leaves the Tab order.
+    expect(chips.map((chip) => chip.tabIndex)).toEqual([0, -1, -1, -1, -1, -1]);
+    chips[0].focus();
+    fireEvent.keyDown(chips[0], { key: "ArrowRight" });
+    expect(document.activeElement).toBe(chips[1]);
+    // The chip filters the list, and a second press of the pressed chip keeps it, so the row always has one chip on.
+    fireEvent.click(chips[1]);
+    fireEvent.click(chips[1]);
+    expect(chips[1].getAttribute("aria-pressed")).toBe("true");
+    expect(open.getAllByRole("checkbox").map((r) => r.textContent)).toEqual(["Ana TwoQB NYJ"]);
+  });
+
   it("toggles a check with a tap on a row, and the Done button counts the picks", async () => {
     await pickTeam("Your Team", "Pukancun on 3");
     await pickTeam("Team Two", "Blitz Bakers");
@@ -403,6 +421,23 @@ describe("TradeForm", () => {
     fireEvent.click(benOne);
     expect(benOne.getAttribute("aria-checked")).toBe("false");
     expect(open.getByRole("button", { name: "Done · 1" })).toBeTruthy();
+  });
+
+  it("holds the players in one checkbox group, and a press checks a player (AT-27)", async () => {
+    await pickTeam("Your Team", "Pukancun on 3");
+    await pickTeam("Team Two", "Blitz Bakers");
+    fireEvent.click(addPlayer("Your Team"));
+    const open = within(await screen.findByRole("dialog"));
+    const group = within(open.getByRole("group", { name: "Players of Blitz Bakers" }));
+    const benOne = group.getByRole("checkbox", { name: /Ben One/ });
+    expect(benOne.getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(benOne);
+    expect(group.getByRole("checkbox", { name: /Ben One/ }).getAttribute("aria-checked")).toBe(
+      "true",
+    );
+    expect(group.getByRole("checkbox", { name: /Ben Two/ }).getAttribute("aria-checked")).toBe(
+      "false",
+    );
   });
 
   it("lists each picked player on the card with a from tag, after Done", async () => {

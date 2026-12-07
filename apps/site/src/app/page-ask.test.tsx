@@ -294,10 +294,10 @@ describe("the passphrase modal", () => {
   const passphraseModal = () =>
     screen.findByRole("dialog", { name: "What is the league passphrase?" });
   const thread = () => screen.getByRole("region", { name: "Thread" });
-  const passphraseForm = () => screen.findByRole("form", { name: "League passphrase" });
+  const passphraseForm = () => screen.findByRole("form", { name: "Passphrase" });
 
   async function typePassphrase(value: string) {
-    const form = within(await passphraseModal()).getByRole("form", { name: "League passphrase" });
+    const form = within(await passphraseModal()).getByRole("form", { name: "Passphrase" });
     fireEvent.change(within(form).getByLabelText("League passphrase"), { target: { value } });
     fireEvent.submit(form);
   }
@@ -322,7 +322,7 @@ describe("the passphrase modal", () => {
     render(<HomePage />);
     fireEvent.click(
       within(await screen.findByRole("dialog", { name: "Which team is yours?" })).getByRole(
-        "button",
+        "radio",
         { name: /Lil Fridge/ },
       ),
     );
@@ -374,7 +374,7 @@ describe("the passphrase modal", () => {
     render(<HomePage />);
     await ask("who am i playing sunday");
     await passphraseForm();
-    expect(within(thread()).queryByRole("form", { name: "League passphrase" })).toBeNull();
+    expect(within(thread()).queryByRole("form", { name: "Passphrase" })).toBeNull();
     await passphraseModal();
     expect(askCalls()).toHaveLength(0);
     await typePassphrase(PASSPHRASE);
@@ -388,7 +388,7 @@ describe("the passphrase modal", () => {
     render(<HomePage />);
     await ask("who am i playing sunday");
     await passphraseForm();
-    expect(within(thread()).queryByRole("form", { name: "League passphrase" })).toBeNull();
+    expect(within(thread()).queryByRole("form", { name: "Passphrase" })).toBeNull();
     expect((await passphraseModal()).textContent).toContain("did not match");
     expect(localStorage.getItem("cpc.passphrase")).toBeNull();
     await typePassphrase("the-right-one");
@@ -435,7 +435,7 @@ describe("the passphrase modal", () => {
     render(<HomePage />);
     await ask("who am i playing sunday");
     const field = within(
-      within(await passphraseModal()).getByRole("form", { name: "League passphrase" }),
+      within(await passphraseModal()).getByRole("form", { name: "Passphrase" }),
     ).getByLabelText("League passphrase");
     act(() => field.blur());
     expect(document.documentElement.hasAttribute("data-keyboard")).toBe(false);

@@ -12,6 +12,7 @@ import { type CSSProperties, Fragment, useEffect, useMemo, useRef, useState } fr
 import { ChevronsUpDownIcon } from "lucide-react";
 import { clearPassphrase, getPassphrase, setPassphrase } from "@cpc/analyzer/lib/passphrase";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
+import { Avatar } from "@cpc/league/avatar";
 import { useKeyboardRaised } from "@cpc/design/shell/keyboard";
 import type { DoorAnswer, DoorTeam } from "@/lib/data/front-door-data";
 import { analyzeHref } from "@/lib/routes";
@@ -532,12 +533,10 @@ export function FrontDoor({
       className="press -ml-sp-2 min-h-touch gap-sp-2 rounded-pill px-sp-2 text-meta text-mute hover-fine:text-ink flex min-w-0 items-center leading-tight"
     >
       {team.avatar ? (
-        <img
+        <Avatar
           src={team.avatar}
-          alt=""
-          width={20}
-          height={20}
-          className="size-sp-5 bg-raised flex-none rounded-full object-cover"
+          size={20}
+          className="bg-raised flex-none rounded-full object-cover"
         />
       ) : (
         <span aria-hidden className="size-sp-5 bg-raised flex-none rounded-full" />

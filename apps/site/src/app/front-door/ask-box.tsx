@@ -6,6 +6,8 @@
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
+import { Field } from "@cpc/design/ui/field";
+import { Input } from "@cpc/design/ui/input";
 import { type CSSProperties, useState } from "react";
 import { ArrowUpIcon } from "lucide-react";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
@@ -28,7 +30,9 @@ export function AskBox({
   // The field opens the keyboard on a phone, so the dock of the shell tucks away while it has the focus.
   const keyboard = useKeyboardField();
   return (
-    <form
+    // The form is the Field, so the Field ties the one field to it.
+    <Field
+      render={<form />}
       aria-label="Ask"
       className="door-glass door-lift min-h-ask gap-sp-2 rounded-pill border-door-hair py-sp-1 pr-sp-1 pl-sp-5 focus-within:border-door-focus flex w-full items-center border transition-[border-color] duration-150"
       onSubmit={(event) => {
@@ -42,7 +46,8 @@ export function AskBox({
       }}
     >
       {/* 16px or more, so iOS does not zoom the page when the field takes the focus. */}
-      <input
+      <Input
+        variant="plain"
         value={value}
         onChange={(event) => setValue(event.target.value)}
         onFocus={keyboard.onFocus}
@@ -76,6 +81,6 @@ export function AskBox({
           <ArrowUpIcon aria-hidden className="size-sp-5" strokeWidth={2.25} />
         )}
       </Button>
-    </form>
+    </Field>
   );
 }

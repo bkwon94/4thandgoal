@@ -1,0 +1,13 @@
+diff --git a/apps/site/src/app/globals.css b/apps/site/src/app/globals.css
+index bdb9e047..4e22b808 100644
+--- a/apps/site/src/app/globals.css
++++ b/apps/site/src/app/globals.css
+@@ -59,7 +59,7 @@
+   /* The radii of the look: the hero, a card, a tile, and a full pill for a button and a bar.
+        rounded-sm paints the tags and the bars, so it takes the pill. */
+   --radius-hero: 24px;
+-  --radius-card: 20px;
++  --radius-card: 18px;
+   --radius-tile: 18px;
+   --radius-pill: 9999px;
+   /* A letter tile: a square with a soft corner, as the squares of the logo. */

@@ -87,6 +87,12 @@ describe("the Tour of the front door", () => {
     expect(described).toContain(COPY[0].line);
   });
 
+  it("keeps the Stop card hidden from agents (AT-36)", async () => {
+    render(<HomePage />);
+    const card = await findCard("Suggestions");
+    expect(card.hasAttribute("data-agent-hidden")).toBe(true);
+  });
+
   it('writes "1" to the seen key when Stop 1 opens (AT-23)', async () => {
     render(<HomePage />);
     await findCard("Suggestions");
@@ -293,7 +299,7 @@ describe("the Stop card", () => {
 /* A new browser: no Your team, so the team sheet opens first. The reader picks Bo Girds by name, and the sheet leaves. */
 async function pickBoGirds() {
   const sheet = await screen.findByRole("dialog", { name: "Which team is yours?" });
-  fireEvent.click(within(sheet).getByRole("button", { name: /Bo Girds/ }));
+  fireEvent.click(within(sheet).getByRole("radio", { name: /Bo Girds/ }));
 }
 
 describe("the start of the Tour", () => {

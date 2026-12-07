@@ -1,0 +1,6 @@
+The shots of AT-32 come from agent-browser, because the test aborts each avatar request.
+Site: the static export of CLIENT=cpc at 8600fea2, BUILD_NOW=2026-11-21T09:55:00-05:00, NEXT_PUBLIC_API_URL=http://127.0.0.1:9 (a port with no server), served on http://127.0.0.1:8793 by apps/site/e2e/serve.ts, which answers a missing path with 404.html.
+Each call to https://api.4thandgoal.app aborts.
+Script: evidence/scripts/agent-browser-shots-3.sh. Log: evidence/scripts/agent-browser-run-3.txt. It runs in a fresh browser session, so no cached avatar loads. (The AT-32 block of run 1 used a browser with a cache, and its avatars loaded; run 3 replaced those shots.)
+Each request to http://127.0.0.1:8793/2026/week-12/avatars/* aborts. For each width and theme: set cpc.theme, open /2026/managers/, scroll to the end and back, count each image of main by visibility, shown file, and load, take managers-<width>-<theme>.png --full.
+The comparison with main comes from evidence/scripts/zz-evidence-1.spec.ts, output in evidence/scripts/browser-checks-1-output.txt (lines AT-32), with row shots script-row1-*.png.

@@ -5,6 +5,7 @@
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
+import { Collapsible, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { motion } from "framer-motion";
 import { PencilIcon } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -286,8 +287,9 @@ function LeanScale({ lean, off }: { lean: Lean; off: boolean }) {
 function CaseText({ readCase }: { readCase: string }) {
   const [open, setOpen] = useState(false);
   const id = useId();
+  // The Case grows in place, so the Collapsible has no panel, and the button names the text it opens.
   return (
-    <div className="gap-sp-1 flex flex-col items-start">
+    <Collapsible open={open} onOpenChange={setOpen} className="gap-sp-1 flex flex-col items-start">
       <div className="max-w-measure">
         <p
           id={id}
@@ -301,18 +303,14 @@ function CaseText({ readCase }: { readCase: string }) {
         </p>
       </div>
       {!open && (
-        <Button
-          variant="plain"
-          type="button"
-          aria-expanded={false}
+        <CollapsibleTrigger
           aria-controls={id}
-          onClick={() => setOpen(true)}
           className="press min-h-touch text-meta text-accent-text focus-visible:outline-accent-text tablet:hidden cursor-pointer font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           Read the full case
-        </Button>
+        </CollapsibleTrigger>
       )}
-    </div>
+    </Collapsible>
   );
 }
 
@@ -426,8 +424,9 @@ function ReasonFold({ reason }: { reason: string }) {
     observer.observe(el);
     return () => observer.disconnect();
   }, [reason, open]);
+  // The reason grows in place, so the Collapsible has no panel, and More names the text it opens.
   return (
-    <div className="flex flex-col items-start">
+    <Collapsible open={open} onOpenChange={setOpen} className="flex flex-col items-start">
       <p
         ref={ref}
         id={id}
@@ -437,18 +436,14 @@ function ReasonFold({ reason }: { reason: string }) {
         {reason}
       </p>
       {long && !open && (
-        <Button
-          variant="plain"
-          type="button"
-          aria-expanded={false}
+        <CollapsibleTrigger
           aria-controls={id}
-          onClick={() => setOpen(true)}
           className="press -my-sp-1 min-h-touch min-w-touch text-meta text-accent-ink focus-visible:outline-accent inline-flex cursor-pointer items-center font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           More
-        </Button>
+        </CollapsibleTrigger>
       )}
-    </div>
+    </Collapsible>
   );
 }
 

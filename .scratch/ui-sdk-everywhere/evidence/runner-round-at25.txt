@@ -1,0 +1,18 @@
+# The round of AT-25 alone, after a fix of its first step. A perl alarm of 300 s bounds the run.
+# cwd: <Spec worktree> at 8600fea2, with ~/.secrets sourced in the same shell.
+$ BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm --dir apps/site evidence ui-sdk-everywhere AT-25
+
+> 4thandgoal-site@0.1.0 evidence /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/apps/site
+> node scripts/evidence.mjs "ui-sdk-everywhere" "AT-25"
+
+
+Running 1 test using 1 worker
+
+site http://127.0.0.1:63800, API http://127.0.0.1:63801, API log /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/evidence-api-WAMjZA/api.log
+build cpc: 4.5 s
+AT-25 /sim/2026/ cpc: 6 shots in 50.4 s
+Total: 1 test of ui-sdk-everywhere in 54.9 s
+  ✓  1 [evidence] › e2e/evidence.spec.ts:34:5 › the evidence of ui-sdk-everywhere (56.9s)
+
+  1 passed (57.5s)
+EXIT 0

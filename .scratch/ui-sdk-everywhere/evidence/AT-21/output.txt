@@ -1,0 +1,6 @@
+# Outside the ui folder, the test files, and the e2e specs.
+# cwd: <Spec worktree> at 8600fea2
+$ grep -rnE 'role="tab"|role="checkbox"|aria-pressed' apps/site packages/*/site --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=out --exclude-dir=test-results --exclude-dir=e2e | grep -v "packages/design/site/ui/" | grep -vE "\.test\.tsx?:|\.spec\.ts:"; echo "[grep exit $?; 1 means no match]"
+[grep exit 1; 1 means no match]
+[exit 0]
+

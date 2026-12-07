@@ -1,0 +1,38 @@
+{
+  "route": "/analyze/",
+  "steps": [
+    {
+      "fill": {
+        "selector": "input[type=password]",
+        "value": "localtest"
+      }
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": "button[role=radio]:has-text('Find a trade')"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": "button:has-text('Pick a team')"
+    },
+    {
+      "click": "[role=dialog] button:has-text('Bo Girds')"
+    },
+    {
+      "wait": "[aria-label='Trade block']"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "shot": "trade-block"
+    }
+  ]
+}

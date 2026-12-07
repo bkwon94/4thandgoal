@@ -7,3 +7,4 @@ The site mixes two sources of interactive parts: shadcn parts such as `button.ts
 - A part that ui-sdk does not ship may be built by hand, or from `@ui-sdk/core`, per the `ui-sdk` skill.
 - An old shadcn part stays until a ticket changes it. That ticket moves it to ui-sdk, so no spec rewrites old parts for their own sake.
 - A prototype may build a part by hand for speed. Its spec uses the ui-sdk part.
+- ADR 0039 supersedes the second consequence: the whole site moves to ui-sdk.

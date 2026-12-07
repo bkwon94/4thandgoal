@@ -1,0 +1,9 @@
+# cwd: apps/site of a detached worktree of e0f536a3. Export: CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm build
+$ CLIENT=cpc pnpm exec playwright test --retries=0 --project=floor e2e/floor.spec.ts -g "midseason top 10 tabs"
+Running 1 test using 1 worker
+
+midseason top 10 tabs: cpc: tablist "Position" with tabs QB, RB, WR, TE, DEF
+  ✓  1 [floor] › e2e/floor.spec.ts:547:5 › midseason top 10 tabs: cpc /midseason/2026/ the position switch is a tablist at 375px (346ms)
+
+  1 passed (899ms)
+EXIT 0

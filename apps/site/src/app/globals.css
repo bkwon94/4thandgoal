@@ -2,8 +2,9 @@
  * Tailwind entry, the design tokens, and the shadcn theme variables for the app routes. The brand of the client adds
  * the color roles. The fonts and the radii belong to the look, so they live here (ADR 0024). Pages in public/ do not load this file. Every other hex color and pixel size lives here.
  */
-/* The ui-sdk layer comes first, so the styles of the site win over the CSS that ui-sdk adds. */
-@layer ui-sdk;
+/* The ui-sdk layer comes first, so the styles of the site win over the CSS that ui-sdk adds. The layer file declares
+   the layer and holds the rules that the server HTML needs before hydration. */
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -469,18 +470,19 @@
   /* A control on a touch screen. Two quick taps on a control, such as a step of the season sim, would zoom the page,
      so manipulation keeps the pan and the pinch zoom and turns off only the double-tap zoom. It also lets the tap fire
      at once. A long press on a button would select its label, and a label is a control, not content, so a button takes
-     no text selection. Body text keeps its selection, so a manager can still copy a name or a score. */
+     no text selection. Body text keeps its selection, so a manager can still copy a name or a score.
+     A tab of the ui-sdk Tabs is the one element in a tablist with aria-selected, so that selector picks each tab. */
   a[href],
   button,
   summary,
   label,
   [role="button"],
-  [role="tab"] {
+  [role="tablist"] [aria-selected] {
     touch-action: manipulation;
   }
   button,
   [role="button"],
-  [role="tab"] {
+  [role="tablist"] [aria-selected] {
     -webkit-user-select: none;
     user-select: none;
   }
@@ -520,20 +522,23 @@
    curve from its spring sampler, and the reduced-motion rule here sets --oc-dur to 0s. A child selector of the open state and a
    long linear() curve cannot be Tailwind classes cleanly, so they live here. */
 @layer components {
-  /* The height grows from 0fr to 1fr, the one height method of the site. The inner box clips the panel while it grows. */
+  /* The height grows from 0fr to 1fr, the one height method of the site. The inner box clips the panel while it grows.
+     The open state reads the data-open of the Collapsible panel, which drops it before the panel checks for a running
+     transition. So a close starts its transitions at once, and the panel stays shown until they end. */
   .oc-body {
     display: grid;
     grid-template-rows: 0fr;
     transition: grid-template-rows var(--oc-dur) var(--oc-spring);
   }
-  .open-card[data-open="true"] .oc-body {
+  .oc-body:has(> .oc-inner[data-open]) {
     grid-template-rows: 1fr;
   }
   .oc-inner {
     min-height: 0;
     overflow: hidden;
   }
-  /* The details come into focus from a 6px blur with a short rise, a beat behind the height, so no half-drawn text shows. */
+  /* The details come into focus from a 6px blur with a short rise, a beat behind the height, so no half-drawn text shows.
+     The panel finishes each transition that starts in the frame it opens, so the open starts from data-starting-style. */
   .oc-panel {
     opacity: 0;
     filter: blur(6px);
@@ -543,7 +548,7 @@
       filter calc(var(--oc-dur) * 0.9) ease,
       translate var(--oc-dur) var(--oc-spring);
   }
-  .open-card[data-open="true"] .oc-panel {
+  .oc-inner[data-open]:not([data-starting-style]) .oc-panel {
     opacity: 1;
     filter: blur(0);
     translate: 0 0;
@@ -1020,20 +1025,30 @@ html:not([data-hydrated]) [data-draw] {
     }
   }
 }
-/* The weeks under "Past weeks" grow on the grid rows, as the accordion of transitions-dev, on --duration-fast and
-   --ease-smooth-out. The chevron flips with them. Under reduced motion both step. */
-@utility menu-past {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 250ms cubic-bezier(0.22, 1, 0.36, 1);
-  &[data-open] {
-    grid-template-rows: 1fr;
-  }
-}
+/* The weeks under "Past weeks" grow in the grow panel of ui/collapsible, as the accordion of transitions-dev, on
+   --duration-fast and --ease-smooth-out. The chevron flips with them. Under reduced motion both step. */
 @utility menu-chevron {
   transition: scale 250ms cubic-bezier(0.22, 1, 0.36, 1);
   &[data-open] {
     scale: 1 -1;
+  }
+}
+/* The check of the team sheet pick (transitions-dev, checkbox check). The path sets pathLength="1", so the dash of 1 is the
+   whole path. The check draws in on --duration-fast and --ease-smooth-out once its Radio indicator has data-checked.
+   Under reduced motion it shows at once. */
+@utility pick-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 250ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+    opacity 50ms linear 80ms;
+  [data-checked] > svg > & {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 /* The Send Halo: a ring and a glow of the accent that grow with --halo, from 0 for an empty field to 1 for a full one.

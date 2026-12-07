@@ -494,7 +494,7 @@ describe("Reduced motion on the static pages", () => {
   it("fades the sheet of Your team in on the front door, with no move and no blur (AT-46 of front-door)", async () => {
     render(<HomePage />);
     const sheet = await screen.findByRole("dialog", { name: "Which team is yours?" });
-    const row = within(sheet).getAllByRole("button")[0];
+    const row = within(sheet).getAllByRole("radio")[0];
     for (let box: HTMLElement | null = row; box; box = box.parentElement) {
       expect(box.style.transform).not.toMatch(/translate/);
       expect(box.style.filter).not.toMatch(/blur/);
@@ -503,7 +503,7 @@ describe("Reduced motion on the static pages", () => {
     await waitFor(() => expect(row.parentElement!.style.opacity).toBe("1"));
   });
 
-  it("fades the strip of a Suggestion in and across to another fact, with no move and no blur (AT-43, AT-44)", async () => {
+  it("opens the strip of a Suggestion and moves it to another fact, with no move and no blur (AT-43, AT-44)", async () => {
     localStorage.setItem("cpc.your-team", "3");
     // A kept passphrase lets the first tap show the fact strip with no passphrase modal first.
     localStorage.setItem("cpc.passphrase", "cornerstone-test");
@@ -523,8 +523,16 @@ describe("Reduced motion on the static pages", () => {
         expect(part.style.filter).not.toMatch(/blur/);
         expect(part.style.height).not.toBe("0px");
       }
-      // The fade of the strip ends at full opacity.
-      await waitFor(() => expect(box.style.opacity).toBe("1"));
+      // The strip opens in the grow panel that the chip controls, which turns each of its transitions off. happy-dom
+      // loads no Tailwind CSS, so no computed style holds the motion here, and the test reads the classes. The menu-sheet
+      // e2e spec measures the reduced-motion open of the grow panel in a browser.
+      const panel = document.getElementById(chip.getAttribute("aria-controls")!)!;
+      expect(panel.contains(strip)).toBe(true);
+      expect(panel.hasAttribute("hidden")).toBe(false);
+      for (const part of [panel, ...panel.querySelectorAll<HTMLElement>("*")].filter((el) =>
+        /(^|\s)transition-\[(grid|opacity)/.test(el.className),
+      ))
+        expect(part.className).toContain("motion-reduce:transition-none");
     }
   });
 

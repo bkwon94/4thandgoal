@@ -1,0 +1,85 @@
+# cwd: apps/site of a detached worktree of 8600fea2. Export: CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm build (no API URL; each request to another host aborts).
+# Script: evidence/scripts/zz-evidence-1.spec.ts, config: evidence/scripts/zz-evidence.config.ts. Neither file is in the repo.
+$ ZZ_DIR=<evidence folder> ZZ_MAIN_OUT=<out/ of the main copy 1db5f10b, built with the same BUILD_NOW> CLIENT=cpc pnpm exec playwright test -c zz-evidence.config.ts --retries=0
+
+Running 10 tests using 1 worker
+
+AT-23 row: {"role":"group","label":"Playoff Race","slot":"toggle-group"}
+AT-23 chips: [{"text":"All12","tabindex":"0","pressed":"true"},{"text":"In5","tabindex":"-1","pressed":"false"},{"text":"Bubble2","tabindex":"-1","pressed":"false"},{"text":"Out5","tabindex":"-1","pressed":"false"}]
+AT-23 chips with tabindex 0: 1
+AT-23 focus before the Tab: {"tag":"BUTTON","text":"","inRow":false}
+AT-23 focus after one Tab: {"text":"All12","inRow":true}
+AT-23 focus after ArrowRight: {"text":"In5","inRow":true}
+AT-23 focus after a second Tab: {"text":"1Chili's Baby Back Gibbs99%","inRow":false}
+  ✓   1 e2e/zz-evidence-1.spec.ts:22:5 › AT-23 the Playoff Race filter row on /2026/managers/ has one Tab stop, and ArrowRight moves the focus (295ms)
+AT-25 start button: Sim week 13
+AT-25 bar: {"role":"radiogroup","label":"Parts of the week","slot":"segmented-control"}
+AT-25 steps: ["Games","Standings"]
+AT-25 after the press on the second step: {"checked":[["Games","false","segmented-control-item"],["Standings","true","segmented-control-item"]],"indicators":1,"indicator":{"box":{"x":86,"w":76,"y":99,"h":2},"slot":"segmented-control-indicator"},"second":{"x":78,"w":92,"y":65,"h":44}}
+  ✓   2 e2e/zz-evidence-1.spec.ts:52:5 › AT-25 the step bar of the sim page is a segmented control, and its indicator sits under the pressed second step (1.8s)
+AT-26 second team row before the pick: Bengals Buddies14-10 · 6th
+AT-26 the pick closed the sheet; the sheet opens again with the button Change the team
+AT-26 rows after the pick: [{"text":"💿 🐑15-9 · 4th","role":"radio","checked":"false","svgs":1,"check":true},{"text":"Bengals Buddies14-10 · 6th","role":"radio","checked":"true","svgs":1,"check":true},{"text":"Bo Girds11-13 · 8th","role":"radio","checked":"false","svgs":1,"check":true},{"text":"Chili's Baby Back Gibbs16-8 · 2nd","role":"radio","checked":"false","svgs":1,"check":true}]
+  ✓   3 e2e/zz-evidence-1.spec.ts:82:5 › AT-26 a pick in the team sheet is a radio with aria-checked and the check mark (1.6s)
+AT-28 getByLabel("League passphrase") count: 1
+AT-28 field: {"tag":"INPUT","type":"password","label":"League passphrase","placeholder":"League passphrase"}
+AT-28 buttons in the sheet: ["Use this passphrase","Not now"]
+AT-28 buttons whose name has show, hide, or reveal: 0
+  ✓   4 e2e/zz-evidence-1.spec.ts:103:5 › AT-28 the passphrase field: getByLabel finds one field of type password, with no show toggle (1.2s)
+AT-29 before the press: aria-expanded false
+AT-29 after the press: aria-expanded true ; panel id ui-sdk-_r_0_-panel
+AT-29 the panel lists: ["WK 11","WK 10","WK 09","WK 08","WK 07","WK 06"]
+AT-29 trigger data-slot: collapsible-trigger
+  ✓   5 e2e/zz-evidence-1.spec.ts:124:5 › AT-29 Past weeks in the menu sheet opens its panel, and the trigger has aria-expanded true (1.2s)
+AT-32 branch (abort after hydration): 24 images in main
+AT-32 branch:   12 x visible=false shown=/2026/week-12/avatars/<n> loaded=false
+AT-32 branch:   12 x visible=true shown=/images/avatar-default.svg loaded=true
+AT-32 main (abort after hydration): 12 images in main
+AT-32 main:   12 x visible=true shown=/images/avatar-default.svg loaded=true
+  ✓   6 e2e/zz-evidence-1.spec.ts:163:7 › AT-32 each avatar on /2026/managers/ with each image of another host aborted, after hydration: the branch and main (3.2s)
+AT-32 branch (abort at once): 24 images in main
+AT-32 branch:   12 x visible=false shown=/2026/week-12/avatars/<n> loaded=false
+AT-32 branch:   12 x visible=true shown=/images/avatar-default.svg loaded=true
+AT-32 main (abort at once): 12 images in main
+AT-32 main:   12 x visible=true shown=/2026/week-12/avatars/<n> loaded=false
+  ✓   7 e2e/zz-evidence-1.spec.ts:163:7 › AT-32 each avatar on /2026/managers/ with each image of another host aborted, at once: the branch and main (3.1s)
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"1Chili's Baby Back Gibbs99%"}
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"2Lil Fridge100%"}
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"3Teez Nuts98%"}
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"4💿 🐑93%"}
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"5Omarion Himpton49%"}
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"6The Blue Tent86%"}
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"7Nico Collinsizer1%"}
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"8Bengals Buddies64%"}
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"9NFC Least0%"}
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"10Immaculate Concepcion0%"}
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"11Bo Girds10%"}
+AT-33 /2026/managers/: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"12Unsolicited Dak Picks0%"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"💿 🐑15-9 · 4th"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"Bengals Buddies14-10 · 6th"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"Bo Girds11-13 · 8th"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"Chili's Baby Back Gibbs16-8 · 2nd"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"Immaculate Concepcion9-15 · 10th"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"Lil Fridge17-7 · 1st"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"NFC Least5-19 · 12th"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"Nico Collinsizer10-14 · 9th"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"Omarion Himpton12-12 · 7th"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"Teez Nuts15-9 · 3rd"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"The Blue Tent14-10 · 5th"}
+AT-33 / team sheet: {"slot":"avatar","tag":"SPAN","ariaHidden":true,"role":null,"name":"","rowText":"Unsolicited Dak Picks6-18 · 11th"}
+  ✓   8 e2e/zz-evidence-1.spec.ts:197:5 › AT-33 avatars on /2026/managers/ and on / with the team sheet open: accessibility snapshots and a read of each avatar (850ms)
+AT-34 meters: 7
+AT-34 meter: {"name":"Share of the points","now":"50.4","min":"0","max":"100","text":"50.4%","slot":"meter"}
+AT-34 meter: {"name":"Share of the points","now":"60.1","min":"0","max":"100","text":"60.1%","slot":"meter"}
+AT-34 meter: {"name":"Share of the points","now":"53.5","min":"0","max":"100","text":"53.5%","slot":"meter"}
+AT-34 meter: {"name":"Share of the points","now":"55.2","min":"0","max":"100","text":"55.2%","slot":"meter"}
+AT-34 meter: {"name":"Share of the points","now":"52.5","min":"0","max":"100","text":"52.5%","slot":"meter"}
+AT-34 meter: {"name":"Share of the points","now":"51.9","min":"0","max":"100","text":"51.9%","slot":"meter"}
+AT-34 meter: {"name":"Share of the points","now":"50.4","min":"0","max":"100","text":"50.4%","slot":"meter"}
+AT-34 elements with share in data-slot or class share-bar: 0
+  ✓   9 e2e/zz-evidence-1.spec.ts:215:5 › AT-34 each share bar on /2026/week-12/ is a meter with a value (785ms)
+AT-36 stop card: {"cardHasMark":true,"markValue":"true","markRole":"dialog","markText":"Suggestions1 of 4Picks for your team right now. Tap one to open it, or tap More for the full list.SkipNext","all":1}
+  ✓  10 e2e/zz-evidence-1.spec.ts:229:5 › AT-36 the first stop card of the Tour has data-agent-hidden (1.5s)
+
+  10 passed (16.1s)
+EXIT 0

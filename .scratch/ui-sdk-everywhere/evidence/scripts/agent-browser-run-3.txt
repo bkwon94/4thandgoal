@@ -1,0 +1,176 @@
++ agent-browser --session at32 network route https://api.4thandgoal.app/** --abort
+✓ Done
++ agent-browser --session at32 network route http://127.0.0.1:8793/2026/week-12/avatars/* --abort
+✓ Done
++ agent-browser --session at32 set viewport 375 900
+✓ Done
++ agent-browser --session at32 open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser --session at32 eval localStorage.clear(); localStorage.setItem('cpc.theme','light')
+null
++ agent-browser --session at32 open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 500
+✓ Done
++ agent-browser --session at32 eval JSON.stringify([...document.querySelectorAll('main img')].map(i => 'visible=' + i.checkVisibility({opacityProperty:true}) + ' shown=' + i.currentSrc.replace(location.origin,'').replace(/avatars\/\d+\.\w+$/,'avatars/<n>') + ' loaded=' + (i.naturalWidth > 0)).reduce((m,k) => (m[k] = (m[k] || 0) + 1, m), {}))
+"{\"visible=false shown=/2026/week-12/avatars/<n> loaded=false\":12,\"visible=true shown=/images/avatar-default.svg loaded=true\":12}"
++ agent-browser --session at32 screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-375-light.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-375-light.png
++ agent-browser --session at32 set viewport 375 900
+✓ Done
++ agent-browser --session at32 open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser --session at32 eval localStorage.clear(); localStorage.setItem('cpc.theme','dark')
+null
++ agent-browser --session at32 open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 500
+✓ Done
++ agent-browser --session at32 eval JSON.stringify([...document.querySelectorAll('main img')].map(i => 'visible=' + i.checkVisibility({opacityProperty:true}) + ' shown=' + i.currentSrc.replace(location.origin,'').replace(/avatars\/\d+\.\w+$/,'avatars/<n>') + ' loaded=' + (i.naturalWidth > 0)).reduce((m,k) => (m[k] = (m[k] || 0) + 1, m), {}))
+"{\"visible=false shown=/2026/week-12/avatars/<n> loaded=false\":12,\"visible=true shown=/images/avatar-default.svg loaded=true\":12}"
++ agent-browser --session at32 screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-375-dark.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-375-dark.png
++ agent-browser --session at32 set viewport 768 900
+✓ Done
++ agent-browser --session at32 open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser --session at32 eval localStorage.clear(); localStorage.setItem('cpc.theme','light')
+null
++ agent-browser --session at32 open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 500
+✓ Done
++ agent-browser --session at32 eval JSON.stringify([...document.querySelectorAll('main img')].map(i => 'visible=' + i.checkVisibility({opacityProperty:true}) + ' shown=' + i.currentSrc.replace(location.origin,'').replace(/avatars\/\d+\.\w+$/,'avatars/<n>') + ' loaded=' + (i.naturalWidth > 0)).reduce((m,k) => (m[k] = (m[k] || 0) + 1, m), {}))
+"{\"visible=false shown=/2026/week-12/avatars/<n> loaded=false\":12,\"visible=true shown=/images/avatar-default.svg loaded=true\":12}"
++ agent-browser --session at32 screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-768-light.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-768-light.png
++ agent-browser --session at32 set viewport 768 900
+✓ Done
++ agent-browser --session at32 open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser --session at32 eval localStorage.clear(); localStorage.setItem('cpc.theme','dark')
+null
++ agent-browser --session at32 open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 500
+✓ Done
++ agent-browser --session at32 eval JSON.stringify([...document.querySelectorAll('main img')].map(i => 'visible=' + i.checkVisibility({opacityProperty:true}) + ' shown=' + i.currentSrc.replace(location.origin,'').replace(/avatars\/\d+\.\w+$/,'avatars/<n>') + ' loaded=' + (i.naturalWidth > 0)).reduce((m,k) => (m[k] = (m[k] || 0) + 1, m), {}))
+"{\"visible=false shown=/2026/week-12/avatars/<n> loaded=false\":12,\"visible=true shown=/images/avatar-default.svg loaded=true\":12}"
++ agent-browser --session at32 screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-768-dark.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-768-dark.png
++ agent-browser --session at32 set viewport 1280 900
+✓ Done
++ agent-browser --session at32 open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser --session at32 eval localStorage.clear(); localStorage.setItem('cpc.theme','light')
+null
++ agent-browser --session at32 open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 500
+✓ Done
++ agent-browser --session at32 eval JSON.stringify([...document.querySelectorAll('main img')].map(i => 'visible=' + i.checkVisibility({opacityProperty:true}) + ' shown=' + i.currentSrc.replace(location.origin,'').replace(/avatars\/\d+\.\w+$/,'avatars/<n>') + ' loaded=' + (i.naturalWidth > 0)).reduce((m,k) => (m[k] = (m[k] || 0) + 1, m), {}))
+"{\"visible=false shown=/2026/week-12/avatars/<n> loaded=false\":12,\"visible=true shown=/images/avatar-default.svg loaded=true\":12}"
++ agent-browser --session at32 screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-1280-light.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-1280-light.png
++ agent-browser --session at32 set viewport 1280 900
+✓ Done
++ agent-browser --session at32 open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser --session at32 eval localStorage.clear(); localStorage.setItem('cpc.theme','dark')
+null
++ agent-browser --session at32 open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 1500
+✓ Done
++ agent-browser --session at32 eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser --session at32 wait 500
+✓ Done
++ agent-browser --session at32 eval JSON.stringify([...document.querySelectorAll('main img')].map(i => 'visible=' + i.checkVisibility({opacityProperty:true}) + ' shown=' + i.currentSrc.replace(location.origin,'').replace(/avatars\/\d+\.\w+$/,'avatars/<n>') + ' loaded=' + (i.naturalWidth > 0)).reduce((m,k) => (m[k] = (m[k] || 0) + 1, m), {}))
+"{\"visible=false shown=/2026/week-12/avatars/<n> loaded=false\":12,\"visible=true shown=/images/avatar-default.svg loaded=true\":12}"
++ agent-browser --session at32 screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-1280-dark.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-1280-dark.png
++ agent-browser --session at32 network unroute
+✓ Done
++ agent-browser --session at32 close
+✓ Browser closed

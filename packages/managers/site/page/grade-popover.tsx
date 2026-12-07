@@ -4,8 +4,6 @@
  */
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
 import {
   Popover,
   PopoverClose,
@@ -16,12 +14,7 @@ import {
 import { ordinal } from "@cpc/design/format/format";
 import type { ManagerGrade } from "../schema/manager-types";
 import { PART_NAMES } from "./part-names";
-import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
-import { DURATION, EASE_OUT, INSTANT } from "@cpc/design/lib/motion";
 import { stableId, textId } from "@cpc/design/lib/stable-id";
-
-/* The scale the popover starts from. It matches the Past Weeks popover, so the popover grows out of the letter and does not pop. */
-const POPOVER_SCALE = 0.95;
 
 /* The quiet mark beside the Grade label: a circled "i" that tells the letter opens more.
    It is an image with no text, so the label text stays "Grade". The button carries the name, so the mark is hidden from a screen reader. */
@@ -43,19 +36,13 @@ export function GradeMark() {
 }
 
 export function GradePopover({ grade, teams }: { grade: ManagerGrade; teams: number }) {
-  const off = useMotionOff();
-  const [open, setOpen] = useState(false);
-  // The popover leaves faster than it enters, along the same path. With motion off it leaves at once.
-  const exit = off
-    ? { opacity: 0, transition: INSTANT }
-    : {
-        opacity: 0,
-        scale: POPOVER_SCALE,
-        transition: { duration: DURATION.popoverExit, ease: EASE_OUT },
-      };
   return (
     // Focus stays inside the open popover, as it does in the Past Weeks one. The page still scrolls and takes a tap outside.
-    <Popover open={open} onOpenChange={setOpen} modal="trap-focus">
+    // The popover renders in the body, so it takes the type of the page and not the display type of the letter around the trigger.
+    <Popover
+      modal="trap-focus"
+      container={typeof document === "undefined" ? undefined : document.body}
+    >
       {/* The button keeps the look of the plain letter: the size, the weight, and the color come from the number around it.
           It sits in the hero, so it needs no plate, and it is a full tap target on each side. */}
       <PopoverTrigger
@@ -64,51 +51,39 @@ export function GradePopover({ grade, teams }: { grade: ManagerGrade; teams: num
       >
         {grade.letter}
       </PopoverTrigger>
-      {/* Framer Motion owns the scale and the fade, so the CSS keyframes and the CSS transition of the primitive are off,
-          for the same WebKit blink that the Past Weeks popover avoids. The collision padding keeps the popover
-          one gutter inside the viewport, and the width never runs past two gutters on a phone. */}
-      <AnimatePresence>
-        {open && (
-          <PopoverContent
-            keepMounted
-            align="start"
-            sideOffset={8}
-            collisionPadding={16}
-            className="gap-sp-4 p-sp-4 w-[min(20rem,calc(100vw-2*var(--spacing-gutter)))] rounded-none transition-none data-closed:animate-none data-open:animate-none"
-            render={
-              <motion.div
-                initial={off ? false : { opacity: 0, scale: POPOVER_SCALE }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={exit}
-                transition={off ? INSTANT : { duration: DURATION.popover, ease: EASE_OUT }}
-              />
-            }
-          >
-            <PopoverTitle className="text-meta tracking-caps text-mute m-0 leading-tight font-semibold uppercase">
-              How The Grade Reads
-            </PopoverTitle>
-            {/* The read comes first: the grade in words, from the pipeline, so a reader gets the gist before the ranks. */}
-            <p className="text-body text-ink m-0" {...textId("blurb", grade.read)}>
-              {grade.read}
-            </p>
-            {/* One line per part. The rank is the one emphasis, so the part name and "of 12" stay quiet. */}
-            <ul className="gap-sp-2 text-body text-ink-2 m-0 flex list-none flex-col p-0 tabular-nums">
-              {grade.parts.map((part) => (
-                <li key={part.key} {...stableId("grade-part", part.key)}>
-                  {`${PART_NAMES[part.key]} · `}
-                  <span className="text-ink font-semibold">{ordinal(part.rank)}</span>
-                  <span className="text-mute">{` of ${teams}`}</span>
-                </li>
-              ))}
-            </ul>
-            {/* Base UI asks for a close control in a popover that traps focus, so a touch screen reader can leave it.
-                A keyboard closes the popover with Escape, so Tab skips the control, and it shows to no one. */}
-            <PopoverClose tabIndex={-1} className="sr-only">
-              Close How The Grade Reads
-            </PopoverClose>
-          </PopoverContent>
-        )}
-      </AnimatePresence>
+      {/* The wrapper owns the scale and the fade from the letter. The collision padding keeps the popover
+          one gutter inside the viewport, and the width never runs past two gutters on a phone.
+          The fallback puts the popover above the letter at the trigger edge with no rounding, so a flipped popover
+          lands on the same pixel row as a top rounded as a whole. The `flip-y` fallback of ui-sdk can land 1 px off. */}
+      <PopoverContent
+        align="start"
+        sideOffset={8}
+        collisionPadding={16}
+        className="gap-sp-4 p-sp-4 w-[min(20rem,calc(100vw-2*var(--spacing-gutter)))] rounded-none [position-try-fallbacks:block-start_span-inline-end]!"
+      >
+        <PopoverTitle className="text-meta tracking-caps text-mute m-0 leading-tight font-semibold uppercase">
+          How The Grade Reads
+        </PopoverTitle>
+        {/* The read comes first: the grade in words, from the pipeline, so a reader gets the gist before the ranks. */}
+        <p className="text-body text-ink m-0" {...textId("blurb", grade.read)}>
+          {grade.read}
+        </p>
+        {/* One line per part. The rank is the one emphasis, so the part name and "of 12" stay quiet. */}
+        <ul className="gap-sp-2 text-body text-ink-2 m-0 flex list-none flex-col p-0 tabular-nums">
+          {grade.parts.map((part) => (
+            <li key={part.key} {...stableId("grade-part", part.key)}>
+              {`${PART_NAMES[part.key]} · `}
+              <span className="text-ink font-semibold">{ordinal(part.rank)}</span>
+              <span className="text-mute">{` of ${teams}`}</span>
+            </li>
+          ))}
+        </ul>
+        {/* The popover traps focus, so it keeps a close control that a touch screen reader can use to leave it.
+            A keyboard closes the popover with Escape, so Tab skips the control, and it shows to no one. */}
+        <PopoverClose tabIndex={-1} className="sr-only">
+          Close How The Grade Reads
+        </PopoverClose>
+      </PopoverContent>
     </Popover>
   );
 }

@@ -75,7 +75,7 @@ describe("the replay of the sim page with reduced motion", () => {
     const steps = stepsOf(replaySeason({ ...weekSim, sample: [weekSim.sample[0]] }, 0), "season");
     const seen = new Set<string>();
     for (const step of steps) {
-      seen.add(within(stage()).getByRole("button", { current: "step" }).textContent ?? "");
+      seen.add(within(stage()).getByRole("radio", { checked: true }).textContent ?? "");
       await playChecked(Math.max(step.ms, 100), stage);
     }
     expect([...seen]).toEqual(["Season", "Playoffs", "Champion"]);
@@ -88,7 +88,7 @@ describe("the replay of the sim page with reduced motion", () => {
     await playChecked(700, stage);
     await playChecked(3400, stage);
     await playChecked(1000, stage);
-    expect(within(stage()).getByRole("button", { current: "step" }).textContent).toBe("Standings");
+    expect(within(stage()).getByRole("radio", { checked: true }).textContent).toBe("Standings");
     expect(within(stage()).getByRole("list", { name: "Standings" })).toBeTruthy();
   });
 });
@@ -186,8 +186,8 @@ describe("each change under reduced motion is a fade", () => {
   it("fades the Playoffs tab from off to on, with no step from 0.4 to 1", async () => {
     render(<SimPage sim={weekSim} you={YOU} random={() => 0} />);
     fireEvent.click(screen.getByRole("button", { name: "Sim the season" }));
-    const tab = () => within(stage()).getByRole("button", { name: "Playoffs" });
-    for (let i = 0; i < 40 && tab().getAttribute("aria-current") !== "step"; i += 1) {
+    const tab = () => within(stage()).getByRole("radio", { name: "Playoffs" });
+    for (let i = 0; i < 40 && tab().getAttribute("aria-checked") !== "true"; i += 1) {
       await act(async () => {
         fireEvent.click(within(stage()).getByRole("button", { name: "Skip" }));
         jest.advanceTimersByTime(16);

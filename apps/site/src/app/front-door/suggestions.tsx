@@ -8,21 +8,12 @@
 
 import { Button } from "@cpc/design/ui/button";
 import { AnimatePresence, motion, useIsPresent } from "framer-motion";
-import { type ComponentProps, useId, useState } from "react";
+import { type ComponentProps, type ReactNode, useId, useRef, useState } from "react";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { ChevronDownIcon } from "lucide-react";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { closeKeyboard, keepFocus } from "./keyboard-tap";
-import {
-  FAST,
-  GLIDE,
-  MORE_SPRING,
-  QUICK,
-  SMOOTH,
-  STAGGER,
-  fadeIn,
-  morphId,
-  staggerOf,
-} from "./motion";
+import { FAST, GLIDE, QUICK, STAGGER, fadeIn, morphId, staggerOf } from "./motion";
 import { openTopics, type Topic } from "./topics";
 
 /* A chip keeps its place when the row changes: a chip that leaves fades out, and the others glide to their new place. */
@@ -30,14 +21,27 @@ const CHIP_GLIDE = { type: "spring", bounce: 0, duration: 0.4 } as const;
 
 /* One Suggestion chip. A chip that leaves, such as a tapped chip while it morphs into its question, hides from a screen
    reader and takes no second tap, so a quick double tap never opens its Topic twice. */
-function SuggestionChip(props: ComponentProps<typeof motion.button>) {
+function SuggestionChip({
+  onClick,
+  className,
+  children,
+  ...motionProps
+}: Omit<ComponentProps<typeof motion.button>, "onClick" | "children"> & {
+  onClick: () => void;
+  children: ReactNode;
+}) {
   const present = useIsPresent();
   return (
-    <motion.button
-      {...props}
+    <Button
+      variant="plain"
+      onClick={onClick}
+      className={className}
       aria-hidden={present ? undefined : true}
       disabled={!present || undefined}
-    />
+      render={<motion.button {...motionProps} />}
+    >
+      {children}
+    </Button>
   );
 }
 
@@ -64,7 +68,6 @@ export function Suggestions({
 }) {
   const off = useMotionOff();
   const offered = openTopics(tradesClosed);
-  const panelId = useId();
   const stripId = useId();
   // The key of the chip whose fact shows in the strip. The tap is the reveal, not a long press: a long press is hard to
   // find on the web, and it fights the text callout of iOS (decision 02).
@@ -91,9 +94,14 @@ export function Suggestions({
     .filter((topic): topic is Topic => !!topic);
   // The strip shows only while its chip is in the row and the "More" panel is shut.
   const strip = moreOpen ? undefined : topics.find((topic) => topic.key === shown);
+  // The strip keeps its last Topic while it closes, so its text holds still until the panel is shut.
+  const kept = useRef(strip);
+  if (strip) kept.current = strip;
+  const stripShown = strip ?? kept.current;
   return (
     // No gap here: the strip and the panel each carry their own 8px above, so a shut strip adds no height to the foot.
-    <div className="flex flex-col">
+    // The root is the Collapsible of the "More" panel.
+    <Collapsible open={moreOpen} className="flex flex-col">
       {/* The row is one line at every state of the Thread, so the Thread gets the screen (decision 02). A chip shows
           only a short name of its Topic, and each pill keeps a full 16px side pad, so the text never touches its border.
           A narrow screen may not fit "More" and 3 chips, so the row scrolls sideways and a chip may wait past the right
@@ -106,13 +114,12 @@ export function Suggestions({
         aria-busy={picks === null || undefined}
         className="-mx-gutter -my-sp-1 scroll-px-gutter gap-sp-2 px-gutter py-sp-1 flex snap-x [scrollbar-width:none] flex-nowrap overflow-x-auto overscroll-x-contain [&::-webkit-scrollbar]:hidden"
       >
-        <Button
-          variant="plain"
-          type="button"
-          aria-expanded={moreOpen}
-          aria-controls={panelId}
+        <CollapsibleTrigger
           onMouseDown={keepFocus}
-          onClick={() => {
+          // A press of a ui-sdk trigger moves the focus to it, which closes the keyboard. The default stays prevented, so
+          // the part skips its press, and the open state of the root still sets aria-expanded.
+          onClick={(event) => {
+            event.preventDefault();
             setShown(null);
             onMore(!moreOpen);
           }}
@@ -124,7 +131,7 @@ export function Suggestions({
             className={`size-sp-4 text-mute flex-none transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${moreOpen ? "-scale-y-100" : ""}`}
             strokeWidth={2.25}
           />
-        </Button>
+        </CollapsibleTrigger>
         {picks === null && (
           // The placeholders hold the size of a chip, with one still bar for the name. They do not pulse, so the dock
           // stays quiet for the moment until the chips land.
@@ -178,146 +185,93 @@ export function Suggestions({
           ))}
         </AnimatePresence>
       </div>
-      <div id={stripId}>
-        <AnimatePresence initial={false}>
-          {strip && (
-            // The strip grows the foot from 0 to its height, so the row above it rises with it and never jumps. With
-            // motion off, the height jumps and only the opacity fades.
-            <motion.div
-              key="strip"
-              className="overflow-hidden"
-              initial={off ? { opacity: 0 } : { opacity: 0, height: 0 }}
-              animate={
-                off
-                  ? { opacity: 1, transition: fadeIn(FAST) }
-                  : { opacity: 1, height: "auto", transition: fadeIn(FAST) }
-              }
-              exit={
-                off
-                  ? { opacity: 0, transition: fadeIn(QUICK) }
-                  : { opacity: 0, height: 0, transition: fadeIn(QUICK) }
-              }
-            >
-              <div className="pt-sp-2">
-                <motion.button
-                  type="button"
-                  aria-label={`Open ${strip.name}`}
-                  onMouseDown={keepFocus}
-                  onClick={() => pick(strip.key)}
-                  // The strip drops from the row on --distance-micro with --blur-small, so it reads as the chip opening,
-                  // and it leaves faster than it came. With motion off, only the opacity moves.
-                  initial={off ? false : { y: -4, filter: "blur(2px)" }}
-                  animate={
-                    off ? undefined : { y: 0, filter: "blur(0px)", transition: fadeIn(FAST) }
-                  }
-                  exit={off ? undefined : { y: -4, filter: "blur(2px)", transition: fadeIn(QUICK) }}
-                  className="press door-sheen min-h-touch gap-sp-3 rounded-tile border-door-hair bg-card px-sp-4 py-sp-2 hover-fine:bg-raised relative flex w-full items-center border text-left transition-[background-color,border-color,transform] duration-150"
-                >
-                  {/* A tap on another chip cross-fades the fact in place with a soft blur, both at once and with no move
-                      (Text swap soft). The old fact leaves the flow, so the strip never grows for the overlap. */}
-                  <span className="relative min-w-0 flex-1">
-                    <AnimatePresence initial={false} mode="popLayout">
-                      {/* The chip shows a short name, so the strip shows the full name of the Topic over its fact. */}
-                      <motion.span
-                        key={strip.key}
-                        initial={off ? { opacity: 0 } : { opacity: 0, filter: "blur(2px)" }}
-                        animate={off ? { opacity: 1 } : { opacity: 1, filter: "blur(0px)" }}
-                        exit={off ? { opacity: 0 } : { opacity: 0, filter: "blur(2px)" }}
-                        transition={{ duration: QUICK, ease: "easeInOut" }}
-                        className="text-meta text-ink block leading-tight"
-                      >
-                        <span className="font-semibold">{strip.name}</span>{" "}
-                        <span className="font-mono tabular-nums">{facts[strip.key]}</span>
-                      </motion.span>
-                    </AnimatePresence>
-                  </span>
-                  <span
-                    aria-hidden
-                    className="text-meta text-ink flex-none leading-tight font-semibold"
-                  >
-                    Open →
-                  </span>
-                </motion.button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-      <AnimatePresence initial={false}>
-        {moreOpen && (
-          <motion.div
-            key="more"
-            id={panelId}
-            // The panel springs open from the More pill at its top left, so it reads as the pill opening (Morph Navbar).
-            // It starts from --scale-large and --distance-micro up, small enough to read as the pill, and settles on a
-            // hair of bounce. The fade and the blur stay on --duration-fast, so the spring never flashes the content.
-            style={{ transformOrigin: "top left" }}
-            initial={off ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -4, filter: "blur(2px)" }}
-            animate={
-              off
-                ? { opacity: 1, transition: fadeIn(FAST) }
-                : {
-                    opacity: 1,
-                    scale: 1,
-                    y: 0,
-                    filter: "blur(0px)",
-                    transition: { ...MORE_SPRING, opacity: fadeIn(FAST), filter: fadeIn(FAST) },
-                  }
-            }
-            exit={
-              off
-                ? { opacity: 0, transition: fadeIn(QUICK) }
-                : {
-                    opacity: 0,
-                    scale: 0.99,
-                    filter: "blur(2px)",
-                    transition: { duration: QUICK, ease: SMOOTH },
-                  }
-            }
-            className="door-lift mt-sp-2 rounded-card border-door-hair bg-card overflow-hidden border"
-          >
-            <ul
-              aria-label="All Topics"
-              className="max-h-more p-sp-1 m-0 flex list-none flex-col overflow-y-auto overscroll-contain"
-            >
-              {offered.map((topic, index) => {
-                const fact = facts[topic.key];
-                // A live Topic opens with the API. Until then its row shows, so no Topic is missing, but it takes no tap.
-                const ready = fact !== undefined;
-                return (
-                  <motion.li
-                    key={topic.key}
-                    initial={off ? { opacity: 0 } : { opacity: 0, y: 4 }}
-                    animate={off ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                    transition={fadeIn(FAST, 0.04 + staggerOf(index))}
-                  >
-                    <Button
-                      variant="plain"
-                      type="button"
-                      disabled={!ready}
-                      aria-label={ready ? `${topic.name}: ${fact}` : `${topic.name}: opens soon`}
-                      onMouseDown={keepFocus}
-                      onClick={() => pick(topic.key)}
-                      className="press min-h-touch gap-sp-0 rounded-tile px-sp-3 py-sp-2 hover-fine:enabled:bg-raised flex w-full flex-col items-start justify-center text-left transition-[background-color,border-color,transform] duration-150 disabled:cursor-default"
+      {/* The strip grows the foot from 0 to its height in the grow panel, so the row above it rises with it and never
+          jumps, and its text comes into focus from a soft blur. Each chip names the strip, so the strip is a Collapsible
+          with no trigger of its own: one ui-sdk trigger cannot carry the open state of each chip. */}
+      <Collapsible open={!!strip} render={<div id={stripId} />}>
+        <CollapsiblePanel grow>
+          {stripShown && (
+            <div className="pt-sp-2">
+              <Button
+                variant="plain"
+                aria-label={`Open ${stripShown.name}`}
+                onMouseDown={keepFocus}
+                onClick={() => pick(stripShown.key)}
+                className="press door-sheen min-h-touch gap-sp-3 rounded-tile border-door-hair bg-card px-sp-4 py-sp-2 hover-fine:bg-raised relative flex w-full items-center border text-left transition-[background-color,border-color,transform] duration-150"
+              >
+                {/* A tap on another chip cross-fades the fact in place with a soft blur, both at once and with no move
+                    (Text swap soft). The old fact leaves the flow, so the strip never grows for the overlap. */}
+                <span className="relative min-w-0 flex-1">
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {/* The chip shows a short name, so the strip shows the full name of the Topic over its fact. */}
+                    <motion.span
+                      key={stripShown.key}
+                      initial={off ? { opacity: 0 } : { opacity: 0, filter: "blur(2px)" }}
+                      animate={off ? { opacity: 1 } : { opacity: 1, filter: "blur(0px)" }}
+                      exit={off ? { opacity: 0 } : { opacity: 0, filter: "blur(2px)" }}
+                      transition={{ duration: QUICK, ease: "easeInOut" }}
+                      className="text-meta text-ink block leading-tight"
                     >
-                      {/* The name over its fact, as on a chip, so a long fact never cuts its number. */}
-                      <span
-                        data-topic-name=""
-                        className={`text-body leading-tight font-semibold ${ready ? "text-ink" : "text-mute"}`}
-                      >
-                        {topic.name}
-                      </span>
-                      <span className="text-meta text-mute max-w-full truncate font-mono leading-tight tabular-nums">
-                        {ready ? fact : "Opens soon"}
-                      </span>
-                    </Button>
-                  </motion.li>
-                );
-              })}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+                      <span className="font-semibold">{stripShown.name}</span>{" "}
+                      <span className="font-mono tabular-nums">{facts[stripShown.key]}</span>
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+                <span
+                  aria-hidden
+                  className="text-meta text-ink flex-none leading-tight font-semibold"
+                >
+                  Open →
+                </span>
+              </Button>
+            </div>
+          )}
+        </CollapsiblePanel>
+      </Collapsible>
+      {/* The panel opens from the More pill at its top left, so it reads as the pill opening (Morph Navbar). It starts
+          from --scale-large and --distance-micro up with --blur-small, and settles on --duration-fast and
+          --ease-smooth-out. It leaves on --duration-quick to --scale-tiny. Reduced motion opens it with no motion. */}
+      <CollapsiblePanel className="door-lift mt-sp-2 rounded-card border-door-hair bg-card motion-safe:data-starting-style:-translate-y-sp-1 origin-top-left overflow-hidden border transition-[opacity,scale,translate,filter] data-ending-style:duration-150 motion-safe:data-ending-style:translate-y-0 motion-safe:data-ending-style:scale-99 motion-safe:data-ending-style:blur-[2px] motion-safe:data-starting-style:scale-96 motion-safe:data-starting-style:blur-[2px] motion-reduce:transition-none">
+        <ul
+          aria-label="All Topics"
+          className="max-h-more p-sp-1 m-0 flex list-none flex-col overflow-y-auto overscroll-contain"
+        >
+          {offered.map((topic, index) => {
+            const fact = facts[topic.key];
+            // A live Topic opens with the API. Until then its row shows, so no Topic is missing, but it takes no tap.
+            const ready = fact !== undefined;
+            return (
+              <motion.li
+                key={topic.key}
+                initial={off ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                animate={off ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                transition={fadeIn(FAST, 0.04 + staggerOf(index))}
+              >
+                <Button
+                  variant="plain"
+                  type="button"
+                  disabled={!ready}
+                  aria-label={ready ? `${topic.name}: ${fact}` : `${topic.name}: opens soon`}
+                  onMouseDown={keepFocus}
+                  onClick={() => pick(topic.key)}
+                  className="press min-h-touch gap-sp-0 rounded-tile px-sp-3 py-sp-2 hover-fine:enabled:bg-raised flex w-full flex-col items-start justify-center text-left transition-[background-color,border-color,transform] duration-150 disabled:cursor-default"
+                >
+                  {/* The name over its fact, as on a chip, so a long fact never cuts its number. */}
+                  <span
+                    data-topic-name=""
+                    className={`text-body leading-tight font-semibold ${ready ? "text-ink" : "text-mute"}`}
+                  >
+                    {topic.name}
+                  </span>
+                  <span className="text-meta text-mute max-w-full truncate font-mono leading-tight tabular-nums">
+                    {ready ? fact : "Opens soon"}
+                  </span>
+                </Button>
+              </motion.li>
+            );
+          })}
+        </ul>
+      </CollapsiblePanel>
+    </Collapsible>
   );
 }

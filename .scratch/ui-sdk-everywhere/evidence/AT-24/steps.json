@@ -1,0 +1,17 @@
+{
+  "route": "/midseason/2026/",
+  "steps": [
+    {
+      "scroll": "#top10"
+    },
+    {
+      "click": "#top10 [role=tab] >> nth=1"
+    },
+    {
+      "wait": 600
+    },
+    {
+      "shot": "after-press"
+    }
+  ]
+}

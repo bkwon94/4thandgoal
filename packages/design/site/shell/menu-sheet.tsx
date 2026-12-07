@@ -4,7 +4,6 @@
  */
 "use client";
 
-import { Button } from "../ui/button";
 import {
   ArrowLeftRightIcon,
   CalendarDaysIcon,
@@ -19,15 +18,8 @@ import {
   XIcon,
   type LucideIcon,
 } from "lucide-react";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";
 import {
   Sheet,
   SheetBackdrop,
@@ -248,51 +240,39 @@ export function MenuSheet({ items: all, weeks, current, pageHref, foot }: MenuSh
 type PastWeeksProps = { weeks: WeekLink[]; pageHref?: string; open: boolean; onToggle: () => void };
 
 /* "Past weeks" under the week row, and the chips of each week older than the newest that it opens, newest first. The list grows on the
-   grid rows, so it pushes the rows under it down and never covers them. */
+   grid rows of the grow panel, so it pushes the rows under it down and never covers them. */
 function PastWeeks({ weeks, pageHref, open, onToggle }: PastWeeksProps) {
-  const id = useId();
   return (
-    // oxlint-disable-next-line design/no-arbitrary-value -- the chips line up under the label, past the 44 px icon and one step
-    <div className="pl-[calc(var(--spacing-touch)+var(--spacing-sp-5))]">
-      <Button
-        variant="plain"
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={onToggle}
-        className="press min-h-touch gap-sp-1 text-meta text-ink-2 hover-fine:text-ink flex items-center font-semibold"
-      >
+    <Collapsible
+      open={open}
+      onOpenChange={onToggle}
+      // oxlint-disable-next-line design/no-arbitrary-value -- the chips line up under the label, past the 44 px icon and one step
+      className="pl-[calc(var(--spacing-touch)+var(--spacing-sp-5))]"
+    >
+      <CollapsibleTrigger className="press min-h-touch gap-sp-1 text-meta text-ink-2 hover-fine:text-ink flex items-center font-semibold">
         Past weeks
         <ChevronDownIcon
           aria-hidden
           data-open={open || undefined}
           className="menu-chevron size-sp-4"
         />
-      </Button>
+      </CollapsibleTrigger>
       {/* The pad sits on the inner list, never on the grid track, so the closed track has no height left. */}
-      <div
-        id={id}
-        data-open={open || undefined}
-        aria-hidden={!open || undefined}
-        inert={!open}
-        className="menu-past"
-      >
-        <div className="min-h-0 overflow-hidden">
-          <ul aria-label="Past weeks" className="gap-sp-2 pb-sp-2 m-0 flex list-none flex-wrap p-0">
-            {weeks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  aria-current={link.href === pageHref ? "page" : undefined}
-                  className="press min-h-touch min-w-touch rounded-pill border-rule bg-card px-sp-4 text-meta tracking-caps text-ink aria-[current=page]:border-accent flex items-center justify-center border font-mono font-bold no-underline"
-                >
-                  {weekChipLabel(link.number)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
+      <CollapsiblePanel grow>
+        <ul aria-label="Past weeks" className="gap-sp-2 pb-sp-2 m-0 flex list-none flex-wrap p-0">
+          {weeks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                aria-current={link.href === pageHref ? "page" : undefined}
+                className="press min-h-touch min-w-touch rounded-pill border-rule bg-card px-sp-4 text-meta tracking-caps text-ink aria-[current=page]:border-accent flex items-center justify-center border font-mono font-bold no-underline"
+              >
+                {weekChipLabel(link.number)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </CollapsiblePanel>
+    </Collapsible>
   );
 }

@@ -1,0 +1,7 @@
+# The lines of the log of the local evidence API (127.0.0.1:8791) for each press of Grade, run date 2026-12-07.
+$ grep -n "POST /clients/.*/analyze\|Press of analyze" api.log
+54:INFO:     127.0.0.1:59989 - "POST /clients/cpc/analyze HTTP/1.1" 410 Gone
+93:INFO:     analyzer.routes: Press of analyze for norcal: time=23.4s cost=$0.0750 claude_calls=1
+94:INFO:     127.0.0.1:62402 - "POST /clients/norcal/analyze HTTP/1.1" 200 OK
+110:INFO:     analyzer.routes: Press of analyze for norcal: time=3.4s cost=$0.0000 claude_calls=0
+111:INFO:     127.0.0.1:62984 - "POST /clients/norcal/analyze HTTP/1.1" 200 OK

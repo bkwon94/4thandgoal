@@ -39,7 +39,7 @@
     "../../packages/design/site/shell/theme-button.test.tsx": 80,
     "../../packages/design/site/shell/top-band.test.tsx": 223,
     "../../packages/design/site/shell/usage-script.test.tsx": 61,
-    "../../packages/design/site/ui/pending-button.test.tsx": 1156,
+    "../../packages/design/site/ui/button.test.tsx": 1156,
     "../../packages/design/site/ui/sheet.test.tsx": 100,
     "../../packages/league/site/avatar.test.tsx": 53,
     "../../packages/league/site/headshot.test.tsx": 48,

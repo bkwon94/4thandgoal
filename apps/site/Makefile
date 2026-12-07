@@ -2,7 +2,7 @@
 # Each target wraps a pnpm script or a deploy step. Run "make" to list them.
 # The dev, build, and serve targets need the client slug, such as "make build CLIENT=cpc". Make passes CLIENT to pnpm.
 
-.PHONY: help install dev dev-local build test typecheck check serve deploy
+.PHONY: help install dev dev-local build test typecheck check pixel-diff serve deploy
 .DEFAULT_GOAL := help
 
 help: ## List the targets
@@ -31,6 +31,11 @@ typecheck: ## Check the types
 # The list of steps is in the "check" script of package.json, so CI and make run the same steps.
 check: ## Run typecheck, test, build, and the export check
 	pnpm check
+
+# Each part ticket of ui-sdk-everywhere runs it before its merge into the Spec branch. CI does not run it, because its
+# base is main at the time of the run. Set PIXEL_BASE to compare against another ref. It needs Node 24 or later.
+pixel-diff: ## Compare each route and open state of the work tree with main, pixel by pixel
+	pnpm pixel-diff
 
 # The API must run on port 8080 from apps/api. Start it with "make -C ../api api".
 serve: ## Build against the local API and serve out/ on port 3000

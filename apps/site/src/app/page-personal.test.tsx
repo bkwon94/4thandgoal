@@ -443,7 +443,8 @@ describe("Start or sit", () => {
     expect(JSON.parse(personalCalls()[0][1].body)).toMatchObject({ topic: "start_sit" });
     const answer = await articleWith("Start or sit", "Week 10 lineup");
     const rows = rowsOf(answer);
-    expect(rows.map((row) => row.getAttribute("data-slot"))).toEqual([
+    // Each row starts with the label of its lineup slot.
+    expect(rows.map((row) => row.textContent?.match(/^(QB|RB|WR|TE|FLEX|DEF)/)?.[0])).toEqual([
       "QB",
       "RB",
       "RB",
@@ -483,7 +484,8 @@ describe("Start or sit", () => {
     expect(buttons).toHaveLength(1);
     expect(buttons[0].textContent).toContain("Jared Goff");
     const detail = document.getElementById(buttons[0].getAttribute("aria-controls") ?? "");
-    expect(detail?.getAttribute("aria-hidden")).toBe("false");
+    // The detail is the open panel that the row controls.
+    expect(detail?.hasAttribute("hidden")).toBe(false);
     expect(detail?.textContent).toBe(
       "Chest · No practice report yetStart J. Goff if he is active. If he is ruled out, start P. Mahomes.",
     );
@@ -504,7 +506,9 @@ describe("Start or sit", () => {
     fireEvent.click(closed);
     expect(closed.getAttribute("aria-expanded")).toBe("true");
     // The detail opens inside its own row, under its line, so no row above it changes.
-    expect(row?.lastElementChild?.getAttribute("aria-hidden")).toBe("false");
+    const detail = document.getElementById(closed.getAttribute("aria-controls") ?? "");
+    expect(row?.contains(detail ?? null)).toBe(true);
+    await waitFor(() => expect(detail?.hasAttribute("hidden")).toBe(false));
     expect(rowsOf(answer).map((item) => item.textContent)).toEqual(before);
     expect(
       above.map((item) => item.querySelector("button")?.getAttribute("aria-expanded") ?? null),
@@ -551,11 +555,12 @@ describe("Start or sit", () => {
     render(<HomePage />);
     await tapInMore("Start or sit");
     const answer = await articleWith("Start or sit", "Swap over");
-    const toggle = within(answer).getByRole("group", { name: "Lineup total" });
-    const swaps = within(toggle).getByRole("button", { name: "With 2 Swaps" });
-    const projection = within(toggle).getByRole("button", { name: "By projection" });
+    // The two totals are one segmented control: a radio group with one checked total.
+    const toggle = within(answer).getByRole("radiogroup", { name: "Total" });
+    const swaps = within(toggle).getByRole("radio", { name: "With 2 Swaps" });
+    const projection = within(toggle).getByRole("radio", { name: "By projection" });
     // The lineup shows the Swaps, so the total with the Swaps shows first.
-    expect(swaps.getAttribute("aria-pressed")).toBe("true");
+    expect(swaps.getAttribute("aria-checked")).toBe("true");
     expect(totalOf(answer)).toBe("104.7");
     const sum = rowsOf(answer).reduce(
       (total, row) =>
@@ -564,7 +569,7 @@ describe("Start or sit", () => {
     );
     expect(sum.toFixed(1)).toBe("104.7");
     fireEvent.click(projection);
-    expect(projection.getAttribute("aria-pressed")).toBe("true");
+    expect(projection.getAttribute("aria-checked")).toBe("true");
     expect(totalOf(answer)).toBe("121.7");
     fireEvent.click(swaps);
     expect(totalOf(answer)).toBe("104.7");

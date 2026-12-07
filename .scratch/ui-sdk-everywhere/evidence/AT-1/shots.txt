@@ -1,0 +1,39 @@
+Shots of the compare pass of one run of make pixel-diff (viewport | shot | result).
+The same run serves AT-1 and AT-2. Source: output.txt.
+
+390x660-webkit | route / | passed
+390x660-webkit | route /2026/week-12/ | passed
+390x660-webkit | route /rankings/ | passed
+390x660-webkit | route /2026/managers/ | passed
+390x660-webkit | route /analyze/ | passed
+390x660-webkit | route /2026/managers/7/ | passed
+390x660-webkit | route /sim/2026/ | passed
+390x660-webkit | route /404-pixel-diff/ | passed
+390x660-webkit | route /midseason/2026/ | passed
+810x980 | route / | passed
+810x980 | route /rankings/ | passed
+810x980 | route /2026/week-12/ | passed
+810x980 | route /2026/managers/ | passed
+810x980 | route /analyze/ | passed
+810x980 | route /2026/managers/7/ | passed
+810x980 | route /sim/2026/ | passed
+810x980 | route /404-pixel-diff/ | passed
+810x980 | route /midseason/2026/ | passed
+1080x740 | route / | passed
+1080x740 | route /rankings/ | passed
+1080x740 | route /2026/week-12/ | passed
+1080x740 | route /2026/managers/ | passed
+1080x740 | route /analyze/ | passed
+1080x740 | route /2026/managers/7/ | passed
+1080x740 | route /sim/2026/ | passed
+1080x740 | route /404-pixel-diff/ | passed
+1080x740 | route /midseason/2026/ | passed
+1280x800 | route / | passed
+1280x800 | route /rankings/ | passed
+1280x800 | route /2026/week-12/ | passed
+1280x800 | route /2026/managers/ | passed
+1280x800 | route /analyze/ | passed
+1280x800 | route /2026/managers/7/ | passed
+1280x800 | route /sim/2026/ | passed
+1280x800 | route /404-pixel-diff/ | passed
+1280x800 | route /midseason/2026/ | passed

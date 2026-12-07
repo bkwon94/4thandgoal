@@ -228,6 +228,9 @@ describe("the trade report card", () => {
     expect(list.children).toHaveLength(5);
     const button = chapter.getByRole("button", { name: `Show all ${rest}` });
     expect(button.getAttribute("aria-expanded")).toBe("false");
+    // The list grows in place under a ui-sdk Collapsible, and Show all names the list it opens.
+    expect(button.closest("[data-slot='collapsible']")).not.toBeNull();
+    expect(button.getAttribute("aria-controls")).toBe(list.id);
     fireEvent.click(button);
     expect(list.children).toHaveLength(rest);
     expect(chapter.getByRole("button", { name: "Show top 5" }).getAttribute("aria-expanded")).toBe(

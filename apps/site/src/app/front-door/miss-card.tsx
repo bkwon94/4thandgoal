@@ -62,17 +62,21 @@ export function TopicChip({
   const off = useMotionOff();
   const name = TOPICS.find((candidate) => candidate.key === topic)?.name ?? topic;
   return (
-    <motion.button
-      type="button"
+    <Button
+      variant="plain"
       onClick={() => onPick(topic)}
-      initial={off ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-      animate={off ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-      transition={fadeIn(FAST, 0.2 + index * STAGGER)}
+      render={
+        <motion.button
+          initial={off ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+          animate={off ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+          transition={fadeIn(FAST, 0.2 + index * STAGGER)}
+        />
+      }
       className="press min-h-touch rounded-pill border-rule bg-page px-sp-4 text-body text-ink hover-fine:bg-raised flex items-center border leading-tight font-semibold transition-[background-color,transform] duration-150"
     >
       {name}
       {team && <span className="ml-sp-2 text-mute font-normal">{team}</span>}
-    </motion.button>
+    </Button>
   );
 }
 

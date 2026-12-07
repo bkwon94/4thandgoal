@@ -5,7 +5,13 @@
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
-import { useId, useState } from "react";
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from "@cpc/design/ui/segmented-control";
+import { useState } from "react";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { ChevronDownIcon, LockIcon } from "lucide-react";
 import { z } from "zod";
 
@@ -188,43 +194,26 @@ function RowLine({ row, open }: { row: LineupRow; open: boolean | null }) {
 const ROW_GRID = "grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-x-sp-3 py-sp-2";
 
 /* The detail of a row: a fact line, then the main line under a red rule. It opens taller in place and comes into focus
-   from a blur, so only the rows under it move down. With reduced motion it shows with no move. */
-function Detail({
-  id,
-  open,
-  fact,
-  line,
-}: {
-  id: string;
-  open: boolean;
-  fact: string;
-  line: string | null;
-}) {
+   from a blur in the grow panel, so only the rows under it move down. With reduced motion it shows with no move. */
+function Detail({ fact, line }: { fact: string; line: string | null }) {
   return (
-    <div
-      id={id}
-      aria-hidden={!open}
-      inert={!open}
-      className={`grid transition-[grid-template-rows] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
-    >
-      <div className="min-h-0 overflow-hidden">
-        <div
-          // oxlint-disable-next-line design/no-arbitrary-value -- the detail lines up under the 3rem rank column plus one step, a one-off
-          className={`gap-sp-2 pb-sp-3 ml-[calc(3rem+var(--spacing-sp-3))] flex flex-col transition-[opacity,filter] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:blur-none motion-reduce:transition-none ${open ? "opacity-100 blur-none" : "opacity-0 blur-[4px]"}`}
-        >
-          <p className="text-meta text-mute m-0 font-mono leading-tight">{fact}</p>
-          {line && (
-            // The reason of a Swap comes after the check, so it lands in the open row with a soft focus from a blur.
-            <p
-              key={line}
-              className="border-accent pl-sp-2 text-body leading-body text-ink m-0 border-l-2 transition-[opacity,filter] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:blur-none starting:opacity-0 starting:blur-[2px]"
-            >
-              {line}
-            </p>
-          )}
-        </div>
+    <CollapsiblePanel grow>
+      <div
+        // oxlint-disable-next-line design/no-arbitrary-value -- the detail lines up under the 3rem rank column plus one step, a one-off
+        className="gap-sp-2 pb-sp-3 ml-[calc(3rem+var(--spacing-sp-3))] flex flex-col"
+      >
+        <p className="text-meta text-mute m-0 font-mono leading-tight">{fact}</p>
+        {line && (
+          // The reason of a Swap comes after the check, so it lands in the open row with a soft focus from a blur.
+          <p
+            key={line}
+            className="border-accent pl-sp-2 text-body leading-body text-ink m-0 border-l-2 transition-[opacity,filter] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:blur-none starting:opacity-0 starting:blur-[2px]"
+          >
+            {line}
+          </p>
+        )}
       </div>
-    </div>
+    </CollapsiblePanel>
   );
 }
 
@@ -246,7 +235,6 @@ function detailOf(row: LineupRow): { fact: string; line: string | null } | null 
 
 /* One slot of the lineup. A row with detail is a button that opens the detail in place. */
 function Row({ row, open, onToggle }: { row: LineupRow; open: boolean; onToggle: () => void }) {
-  const id = useId();
   const detail = detailOf(row);
   if (!detail) {
     return (
@@ -257,17 +245,14 @@ function Row({ row, open, onToggle }: { row: LineupRow; open: boolean; onToggle:
   }
   return (
     <li className="border-rule border-b last:border-b-0" data-slot={row.slot}>
-      <Button
-        variant="plain"
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={onToggle}
-        className={`${ROW_GRID} press w-full cursor-pointer bg-transparent text-left`}
-      >
-        <RowLine row={row} open={open} />
-      </Button>
-      <Detail id={id} open={open} fact={detail.fact} line={detail.line} />
+      <Collapsible open={open} onOpenChange={onToggle}>
+        <CollapsibleTrigger
+          className={`${ROW_GRID} press w-full cursor-pointer bg-transparent text-left`}
+        >
+          <RowLine row={row} open={open} />
+        </CollapsibleTrigger>
+        <Detail fact={detail.fact} line={detail.line} />
+      </Collapsible>
     </li>
   );
 }
@@ -318,8 +303,12 @@ function RollingTotal({ value }: { value: number }) {
   );
 }
 
-/* The toggle of the header: the total by projection or the total with the Swaps. Two equal segments, so the pill slides
-   by its own width on the compositor and a quick second tap retargets it. Reduced motion moves it with no slide. */
+/* The toggle of the header: the total by projection or the total with the Swaps, as a segmented control with its own look.
+   The two segments are equal, so the indicator slides by one segment width, and a quick second tap retargets it.
+   The first placement and reduced motion move it with no slide. */
+const SEGMENT =
+  "press relative z-1 min-h-touch cursor-pointer rounded-pill bg-transparent px-sp-3 font-mono text-meta leading-tight whitespace-nowrap transition-[color,transform] duration-150 data-checked:font-semibold data-checked:text-ink data-unchecked:text-mute";
+
 function TotalToggle({
   swaps,
   withSwaps,
@@ -329,33 +318,22 @@ function TotalToggle({
   withSwaps: boolean;
   onChange: (withSwaps: boolean) => void;
 }) {
-  const segment =
-    "press relative z-1 min-h-touch cursor-pointer rounded-pill bg-transparent px-sp-3 font-mono text-meta leading-tight whitespace-nowrap transition-[color,transform] duration-150 aria-pressed:font-semibold aria-pressed:text-ink aria-[pressed=false]:text-mute";
   return (
-    <span className="rounded-pill bg-raised p-sp-0 relative inline-grid grid-cols-2">
-      <span
-        aria-hidden
-        className={`rounded-pill border-door-hair bg-card inset-y-sp-0 left-sp-0 absolute w-[calc(50%-var(--spacing-sp-0))] border transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${withSwaps ? "translate-x-full" : "translate-x-0"}`}
-      />
-      <Button
-        variant="plain"
-        type="button"
-        aria-pressed={!withSwaps}
-        onClick={() => onChange(false)}
-        className={segment}
-      >
+    <SegmentedControl
+      look="bare"
+      aria-label="Total"
+      value={withSwaps ? "swaps" : "projection"}
+      onValueChange={(next) => next !== null && onChange(next === "swaps")}
+      className="rounded-pill bg-raised p-sp-0 relative isolate inline-grid grid-cols-2"
+    >
+      <SegmentedControlIndicator className="rounded-pill border-door-hair bg-card absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) border transition-[left] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-[activation-direction=none]:transition-none motion-reduce:transition-none" />
+      <SegmentedControlItem value="projection" className={SEGMENT}>
         By projection
-      </Button>
-      <Button
-        variant="plain"
-        type="button"
-        aria-pressed={withSwaps}
-        onClick={() => onChange(true)}
-        className={segment}
-      >
+      </SegmentedControlItem>
+      <SegmentedControlItem value="swaps" className={SEGMENT}>
         {swapsLabel(swaps)}
-      </Button>
-    </span>
+      </SegmentedControlItem>
+    </SegmentedControl>
   );
 }
 

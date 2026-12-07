@@ -1,0 +1,848 @@
++ agent-browser network route https://api.4thandgoal.app/** --abort
+✓ Done
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser scrollintoview [aria-label="Playoff Race"]
+✓ Done
++ agent-browser focus [aria-label="Playoff Race"] button
+✓ Done
++ agent-browser press Shift+Tab
+✓ Done
++ agent-browser press Tab
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"All12 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-375-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-375-light.png
++ agent-browser press ArrowRight
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"In5 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-375-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-375-light.png
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [role=dialog] [role=radio]:nth-child(2)
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser click button[aria-label*="Change the team"]
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser eval [...document.querySelectorAll('[role=dialog] [role=radio]')].slice(0,3).map(e => e.textContent.trim() + ' aria-checked=' + e.getAttribute('aria-checked')).join(' / ')
+"💿 🐑15-9 · 4th aria-checked=false / Bengals Buddies14-10 · 6th aria-checked=false / Bo Girds11-13 · 8th aria-checked=false"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-375-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-375-light.png
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [aria-label="Suggestions"] button:has-text("More")
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 800
+✓ Done
++ agent-browser click [aria-label="All Topics"] button
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-375-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-375-light.png
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); 
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 800
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-375-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-375-light.png
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval (() => { const c = document.querySelector('[data-agent-hidden]'); return c ? c.getAttribute('role') + ' data-agent-hidden=' + c.getAttribute('data-agent-hidden') + ' | ' + c.textContent.trim().slice(0,60) : 'none'; })()
+"dialog data-agent-hidden=true | Suggestions1 of 4Picks for your team right now. Tap one to o"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-375-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-375-light.png
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser scrollintoview [aria-label="Playoff Race"]
+✓ Done
++ agent-browser focus [aria-label="Playoff Race"] button
+✓ Done
++ agent-browser press Shift+Tab
+✓ Done
++ agent-browser press Tab
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"All12 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-375-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-375-dark.png
++ agent-browser press ArrowRight
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"In5 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-375-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-375-dark.png
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [role=dialog] [role=radio]:nth-child(2)
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser click button[aria-label*="Change the team"]
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser eval [...document.querySelectorAll('[role=dialog] [role=radio]')].slice(0,3).map(e => e.textContent.trim() + ' aria-checked=' + e.getAttribute('aria-checked')).join(' / ')
+"💿 🐑15-9 · 4th aria-checked=false / Bengals Buddies14-10 · 6th aria-checked=false / Bo Girds11-13 · 8th aria-checked=false"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-375-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-375-dark.png
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [aria-label="Suggestions"] button:has-text("More")
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 800
+✓ Done
++ agent-browser click [aria-label="All Topics"] button
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-375-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-375-dark.png
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); 
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 800
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-375-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-375-dark.png
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval (() => { const c = document.querySelector('[data-agent-hidden]'); return c ? c.getAttribute('role') + ' data-agent-hidden=' + c.getAttribute('data-agent-hidden') + ' | ' + c.textContent.trim().slice(0,60) : 'none'; })()
+"dialog data-agent-hidden=true | Suggestions1 of 4Picks for your team right now. Tap one to o"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-375-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-375-dark.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser scrollintoview [aria-label="Playoff Race"]
+✓ Done
++ agent-browser focus [aria-label="Playoff Race"] button
+✓ Done
++ agent-browser press Shift+Tab
+✓ Done
++ agent-browser press Tab
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"All12 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-768-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-768-light.png
++ agent-browser press ArrowRight
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"In5 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-768-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-768-light.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [role=dialog] [role=radio]:nth-child(2)
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser click button[aria-label*="Change the team"]
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser eval [...document.querySelectorAll('[role=dialog] [role=radio]')].slice(0,3).map(e => e.textContent.trim() + ' aria-checked=' + e.getAttribute('aria-checked')).join(' / ')
+"💿 🐑15-9 · 4th aria-checked=false / Bengals Buddies14-10 · 6th aria-checked=false / Bo Girds11-13 · 8th aria-checked=false"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-768-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-768-light.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [aria-label="Suggestions"] button:has-text("More")
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 800
+✓ Done
++ agent-browser click [aria-label="All Topics"] button
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-768-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-768-light.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); 
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 800
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-768-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-768-light.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval (() => { const c = document.querySelector('[data-agent-hidden]'); return c ? c.getAttribute('role') + ' data-agent-hidden=' + c.getAttribute('data-agent-hidden') + ' | ' + c.textContent.trim().slice(0,60) : 'none'; })()
+"dialog data-agent-hidden=true | Suggestions1 of 4Picks for your team right now. Tap one to o"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-768-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-768-light.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser scrollintoview [aria-label="Playoff Race"]
+✓ Done
++ agent-browser focus [aria-label="Playoff Race"] button
+✓ Done
++ agent-browser press Shift+Tab
+✓ Done
++ agent-browser press Tab
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"All12 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-768-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-768-dark.png
++ agent-browser press ArrowRight
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"In5 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-768-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-768-dark.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [role=dialog] [role=radio]:nth-child(2)
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser click button[aria-label*="Change the team"]
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser eval [...document.querySelectorAll('[role=dialog] [role=radio]')].slice(0,3).map(e => e.textContent.trim() + ' aria-checked=' + e.getAttribute('aria-checked')).join(' / ')
+"💿 🐑15-9 · 4th aria-checked=false / Bengals Buddies14-10 · 6th aria-checked=false / Bo Girds11-13 · 8th aria-checked=false"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-768-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-768-dark.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [aria-label="Suggestions"] button:has-text("More")
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 800
+✓ Done
++ agent-browser click [aria-label="All Topics"] button
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-768-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-768-dark.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); 
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 800
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-768-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-768-dark.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval (() => { const c = document.querySelector('[data-agent-hidden]'); return c ? c.getAttribute('role') + ' data-agent-hidden=' + c.getAttribute('data-agent-hidden') + ' | ' + c.textContent.trim().slice(0,60) : 'none'; })()
+"dialog data-agent-hidden=true | Suggestions1 of 4Picks for your team right now. Tap one to o"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-768-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-768-dark.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser scrollintoview [aria-label="Playoff Race"]
+✓ Done
++ agent-browser focus [aria-label="Playoff Race"] button
+✓ Done
++ agent-browser press Shift+Tab
+✓ Done
++ agent-browser press Tab
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"All12 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-1280-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-1280-light.png
++ agent-browser press ArrowRight
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"In5 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-1280-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-1280-light.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [role=dialog] [role=radio]:nth-child(2)
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser click button[aria-label*="Change the team"]
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser eval [...document.querySelectorAll('[role=dialog] [role=radio]')].slice(0,3).map(e => e.textContent.trim() + ' aria-checked=' + e.getAttribute('aria-checked')).join(' / ')
+"💿 🐑15-9 · 4th aria-checked=false / Bengals Buddies14-10 · 6th aria-checked=false / Bo Girds11-13 · 8th aria-checked=false"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-1280-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-1280-light.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [aria-label="Suggestions"] button:has-text("More")
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 800
+✓ Done
++ agent-browser click [aria-label="All Topics"] button
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-1280-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-1280-light.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); 
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 800
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-1280-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-1280-light.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval (() => { const c = document.querySelector('[data-agent-hidden]'); return c ? c.getAttribute('role') + ' data-agent-hidden=' + c.getAttribute('data-agent-hidden') + ' | ' + c.textContent.trim().slice(0,60) : 'none'; })()
+"dialog data-agent-hidden=true | Suggestions1 of 4Picks for your team right now. Tap one to o"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-1280-light.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-1280-light.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser scrollintoview [aria-label="Playoff Race"]
+✓ Done
++ agent-browser focus [aria-label="Playoff Race"] button
+✓ Done
++ agent-browser press Shift+Tab
+✓ Done
++ agent-browser press Tab
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"All12 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-1280-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/tab-1280-dark.png
++ agent-browser press ArrowRight
+✓ Done
++ agent-browser eval document.activeElement.textContent.trim() + ' | in the row: ' + !!document.activeElement.closest('[aria-label="Playoff Race"]')
+"In5 | in the row: true"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-1280-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-23/arrow-right-1280-dark.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [role=dialog] [role=radio]:nth-child(2)
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser click button[aria-label*="Change the team"]
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser eval [...document.querySelectorAll('[role=dialog] [role=radio]')].slice(0,3).map(e => e.textContent.trim() + ' aria-checked=' + e.getAttribute('aria-checked')).join(' / ')
+"💿 🐑15-9 · 4th aria-checked=false / Bengals Buddies14-10 · 6th aria-checked=false / Bo Girds11-13 · 8th aria-checked=false"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-1280-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-26/after-pick-1280-dark.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.tour-seen','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser click [aria-label="Suggestions"] button:has-text("More")
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 800
+✓ Done
++ agent-browser click [aria-label="All Topics"] button
+✗ Element not found. Verify the selector is correct and the element exists in the DOM.
++ agent-browser wait 1200
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-1280-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-28/passphrase-sheet-1280-dark.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); 
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 800
+✓ Done
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-1280-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-33/team-sheet-1280-dark.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); localStorage.setItem('cpc.your-team','1'); localStorage.setItem('cpc.announcement.the-race-2026','seen');
+null
++ agent-browser open http://127.0.0.1:8793/
+✓ Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/
++ agent-browser wait 1500
+✓ Done
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval (() => { const c = document.querySelector('[data-agent-hidden]'); return c ? c.getAttribute('role') + ' data-agent-hidden=' + c.getAttribute('data-agent-hidden') + ' | ' + c.textContent.trim().slice(0,60) : 'none'; })()
+"dialog data-agent-hidden=true | Suggestions1 of 4Picks for your team right now. Tap one to o"
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-1280-dark.png
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-36/stop-card-1280-dark.png
++ agent-browser network route **/avatars/** --abort
+✓ Done
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser wait 500
+✓ Done
++ agent-browser eval [...document.querySelectorAll('main img')].filter(i => i.checkVisibility({opacityProperty:true})).map(i => i.currentSrc.replace(location.origin,'')).reduce((m,s)=>(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]=(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]||0)+1,m),{})
+{
+  "/2026/week-12/avatars/<n>": 12
+}
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-375-light.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-375-light.png
++ agent-browser set viewport 375 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser wait 500
+✓ Done
++ agent-browser eval [...document.querySelectorAll('main img')].filter(i => i.checkVisibility({opacityProperty:true})).map(i => i.currentSrc.replace(location.origin,'')).reduce((m,s)=>(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]=(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]||0)+1,m),{})
+{
+  "/2026/week-12/avatars/<n>": 12
+}
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-375-dark.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-375-dark.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser wait 500
+✓ Done
++ agent-browser eval [...document.querySelectorAll('main img')].filter(i => i.checkVisibility({opacityProperty:true})).map(i => i.currentSrc.replace(location.origin,'')).reduce((m,s)=>(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]=(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]||0)+1,m),{})
+{
+  "/2026/week-12/avatars/<n>": 12
+}
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-768-light.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-768-light.png
++ agent-browser set viewport 768 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser wait 500
+✓ Done
++ agent-browser eval [...document.querySelectorAll('main img')].filter(i => i.checkVisibility({opacityProperty:true})).map(i => i.currentSrc.replace(location.origin,'')).reduce((m,s)=>(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]=(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]||0)+1,m),{})
+{
+  "/2026/week-12/avatars/<n>": 12
+}
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-768-dark.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-768-dark.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','light'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser wait 500
+✓ Done
++ agent-browser eval [...document.querySelectorAll('main img')].filter(i => i.checkVisibility({opacityProperty:true})).map(i => i.currentSrc.replace(location.origin,'')).reduce((m,s)=>(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]=(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]||0)+1,m),{})
+{
+  "/2026/week-12/avatars/<n>": 12
+}
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-1280-light.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-1280-light.png
++ agent-browser set viewport 1280 900
+✓ Done
++ agent-browser open http://127.0.0.1:8793/404-blank/
+✓ Page Not Found · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/404-blank/
++ agent-browser eval localStorage.clear(); localStorage.setItem('cpc.theme','dark'); 
+null
++ agent-browser open http://127.0.0.1:8793/2026/managers/
+✓ Managers · Cornerstone Fantasy Football League
+  http://127.0.0.1:8793/2026/managers/
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, document.body.scrollHeight)
+{
+  "interrupted": false
+}
++ agent-browser wait 1500
+✓ Done
++ agent-browser eval window.scrollTo(0, 0)
+{
+  "interrupted": false
+}
++ agent-browser wait 500
+✓ Done
++ agent-browser eval [...document.querySelectorAll('main img')].filter(i => i.checkVisibility({opacityProperty:true})).map(i => i.currentSrc.replace(location.origin,'')).reduce((m,s)=>(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]=(m[s.replace(/avatars\/\d+\.\w+$/,'avatars/<n>')]||0)+1,m),{})
+{
+  "/2026/week-12/avatars/<n>": 12
+}
++ agent-browser screenshot /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-1280-dark.png --full
+✓ Screenshot saved to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/.scratch/ui-sdk-everywhere/evidence/AT-32/managers-1280-dark.png
++ agent-browser network unroute
+✓ Done
++ agent-browser close
+✓ Browser closed

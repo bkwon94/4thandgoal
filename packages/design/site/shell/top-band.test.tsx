@@ -341,6 +341,17 @@ describe("The menu sheet and the top band of the front door (AT-45, AT-47)", () 
     ]);
   });
 
+  it("opens Past weeks as a ui-sdk Collapsible, with aria-expanded on its trigger (AT-29)", () => {
+    renderDoorBand("/");
+    fireEvent.click(menuButton());
+    const past = within(sheet()).getByRole("button", { name: "Past weeks" });
+    fireEvent.click(past);
+    expect(past.getAttribute("aria-expanded")).toBe("true");
+    const panel = document.getElementById(past.getAttribute("aria-controls") ?? "")!;
+    expect(panel.hasAttribute("hidden")).toBe(false);
+    expect(within(panel).getByRole("list", { name: "Past weeks" })).toBeTruthy();
+  });
+
   it("shows no Past weeks when the newest week is the one published week", () => {
     renderDoorBand("/", { items: MENU.items, weeks: MENU.weeks.slice(0, 1) });
     fireEvent.click(menuButton());

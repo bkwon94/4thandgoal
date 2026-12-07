@@ -1,0 +1,48 @@
+# The failed shots and the summary lines of output.txt, the run with --radius-card: 18px.
+# cwd: <Spec worktree> at 8600fea2
+$ grep -nE "✘|failed|passed|pixel diff:|EXIT" .scratch/ui-sdk-everywhere/evidence/AT-3/output.txt
+11:pixel diff: base main (1db5f10b), BUILD_NOW 2026-11-21T09:55:00-05:00, folder /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev
+255:  64 passed (56.0s)
+261:  ✘   1 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (4.0s)
+263:  ✘   6 [390x660-webkit] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.4s)
+268:  ✘  10 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet (1.5s)
+269:  ✘  11 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state past-weeks (1.5s)
+274:  ✘  15 [390x660-webkit] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.7s)
+279:  ✘  19 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (3.2s)
+281:  ✘  23 [810x980] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.3s)
+285:  ✘  27 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state menu-sheet (1.2s)
+289:  ✘  31 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.5s)
+290:  ✘  32 [810x980] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.6s)
+296:  ✘  36 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (4.2s)
+297:  ✘  40 [1080x740] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.3s)
+306:  ✘  48 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.1s)
+307:  ✘  49 [1080x740] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.3s)
+313:  ✘  53 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /2026/week-12/ (4.2s)
+315:  ✘  57 [1280x800] › e2e/pixel-diff.spec.ts:255:7 › route /analyze/ (1.3s)
+323:  ✘  65 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state disclosure (1.2s)
+324:  ✘  66 [1280x800] › e2e/pixel-diff.spec.ts:263:7 › open state open-card (1.4s)
+331:    Error: expect(page).toHaveScreenshot(expected) failed
+373:    Error: expect(page).toHaveScreenshot(expected) failed
+415:    Error: expect(page).toHaveScreenshot(expected) failed
+457:    Error: expect(page).toHaveScreenshot(expected) failed
+499:    Error: expect(page).toHaveScreenshot(expected) failed
+541:    Error: expect(page).toHaveScreenshot(expected) failed
+583:    Error: expect(page).toHaveScreenshot(expected) failed
+625:    Error: expect(page).toHaveScreenshot(expected) failed
+667:    Error: expect(page).toHaveScreenshot(expected) failed
+715:    Error: expect(page).toHaveScreenshot(expected) failed
+763:    Error: expect(page).toHaveScreenshot(expected) failed
+805:    Error: expect(page).toHaveScreenshot(expected) failed
+847:    Error: expect(page).toHaveScreenshot(expected) failed
+889:    Error: expect(page).toHaveScreenshot(expected) failed
+931:    Error: expect(page).toHaveScreenshot(expected) failed
+973:    Error: expect(page).toHaveScreenshot(expected) failed
+1015:    Error: expect(page).toHaveScreenshot(expected) failed
+1057:    Error: expect(page).toHaveScreenshot(expected) failed
+1097:  18 failed
+1117:  46 passed (58.1s)
+1118:pixel diff: a shot differs. Report: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/4thandgoal-pixel-diff/uise-ev/report/index.html
+1119: ELIFECYCLE  Command failed with exit code 1.
+1121:EXIT 2
+[exit 0]
+

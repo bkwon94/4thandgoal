@@ -57,4 +57,46 @@ describe("the team sheet", () => {
     expect(screen.getByRole("dialog", { name: "Which team is yours?" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
   });
+
+  it("makes a pick a checked radio that shows the check mark (AT-26)", async () => {
+    const picked: number[] = [];
+    render(
+      <TeamSheet
+        siteName="Test league"
+        teams={TEAMS}
+        current={null}
+        onPick={(id) => picked.push(id)}
+      />,
+    );
+    expect(screen.getByRole("radiogroup", { name: "Which team is yours?" })).toBeTruthy();
+    const beta = screen.getByRole("radio", { name: /Beta/ });
+    expect(beta.getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(beta);
+    expect(beta.getAttribute("aria-checked")).toBe("true");
+    expect(screen.getByRole("radio", { name: /Alpha/ }).getAttribute("aria-checked")).toBe("false");
+    // The check mark is the indicator of the radio, so it carries the checked state of its row.
+    expect(beta.querySelector("svg")?.closest("[data-checked]")).toBeTruthy();
+    await waitFor(() => expect(picked).toEqual([2]));
+  });
+
+  it("moves the focus with an arrow key and picks no team, so the sheet stays open", async () => {
+    const picked: number[] = [];
+    render(
+      <TeamSheet
+        siteName="Test league"
+        teams={TEAMS}
+        current={null}
+        onPick={(id) => picked.push(id)}
+      />,
+    );
+    const alpha = screen.getByRole("radio", { name: /Alpha/ });
+    alpha.focus();
+    fireEvent.keyDown(alpha, { key: "ArrowDown" });
+    const beta = screen.getByRole("radio", { name: /Beta/ });
+    expect(document.activeElement).toBe(beta);
+    expect(beta.getAttribute("aria-checked")).toBe("false");
+    await new Promise((done) => setTimeout(done, 600));
+    expect(picked).toEqual([]);
+    expect(screen.getByRole("dialog", { name: "Which team is yours?" })).toBeTruthy();
+  });
 });

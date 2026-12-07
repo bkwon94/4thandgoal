@@ -26,7 +26,6 @@ import { ModeSwitch } from "./mode-switch";
 import { TradeFinder } from "./trade-finder";
 import { TradeOnStage, type StageSide } from "./trade-on-stage";
 import { Button } from "@cpc/design/ui/button";
-import { PendingButton } from "@cpc/design/ui/pending-button";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { useRequest } from "./use-request";
 import { stageLines, type StageTrade } from "../lib/stage-lines";
@@ -609,7 +608,9 @@ export function TradeForm({
   const result = grade.status === "done" && !findMode && (
     <div ref={resultRef}>
       {fromCard && (
-        <PendingButton
+        <Button
+          variant="plain"
+          pending
           // The same step as the back gesture. The popstate of the browser returns the page to the cards.
           onClick={() => window.history.back()}
           pendingAnnouncement=""
@@ -617,7 +618,7 @@ export function TradeForm({
         >
           <ArrowLeftIcon aria-hidden="true" className="size-sp-4" />
           Back to trade ideas
-        </PendingButton>
+        </Button>
       )}
       <AnalyzeResult doc={grade.doc} avatars={avatars} onEdit={edit} />
     </div>
