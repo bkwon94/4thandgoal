@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-12, AT-17, AT-18,
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The `label` and `input` Wrappers render ui-sdk `Label` and `Input`, and the analyzer passphrase dialog still works.
 - [x] The `select` and `dialog` Wrappers do not exist, and no file imports them.
