@@ -5,16 +5,9 @@
 "use client";
 
 import { AVATAR_FALLBACK } from "./images";
-import { Picture } from "./picture";
+import { Picture, type PictureSize } from "./picture";
 
-/* A named size maps to a size class of the theme. A number sets the width and the height in pixels, for a size that comes from a layout table. */
-const SIZES = {
-  avatar: "size-avatar",
-  headshot: "size-headshot",
-  ring: "size-ring-avatar",
-} as const;
-
-/* The size class comes first and the className follows. A plain join keeps each class list exactly as the caller gives it, because cn can merge or drop a name it does not know.
+/* A named size maps to a size class of the theme, and a number sets the size in pixels. Picture turns the size into a class or a style.
    A spot with no team name next to the avatar passes the name, so a screen reader knows whose picture it is. */
 export function Avatar({
   src,
@@ -24,18 +17,11 @@ export function Avatar({
   name,
 }: {
   src: string;
-  size?: keyof typeof SIZES | number;
+  size?: PictureSize;
   className?: string;
   name?: string;
 }) {
-  const named = typeof size === "string";
   return (
-    <Picture
-      src={src}
-      fallback={AVATAR_FALLBACK}
-      name={name}
-      style={named ? undefined : { width: size, height: size }}
-      className={named ? `${SIZES[size]} ${className}` : className}
-    />
+    <Picture src={src} fallback={AVATAR_FALLBACK} name={name} size={size} className={className} />
   );
 }
