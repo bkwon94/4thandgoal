@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-32 to AT-34.
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The `avatar` and `meter` Wrappers exist, and each has its pass-through test.
 - [x] The league avatar and headshot keep their names and call the `avatar` Wrapper. No raw avatar image is left.
