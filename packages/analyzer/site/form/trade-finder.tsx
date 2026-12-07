@@ -232,7 +232,7 @@ function TeamRow({
       pressed={lit}
       // A press on the lit row picks it again, so the row calls the pick in both states.
       onPressedChange={onClick}
-      className="press min-h-touch gap-sp-3 rounded-card px-sp-3 py-sp-1 text-ink hover-fine:bg-card focus-visible:outline-accent aria-pressed:bg-card flex w-full cursor-pointer items-center text-left focus-visible:outline-2"
+      className="press min-h-touch gap-sp-3 rounded-card px-sp-3 py-sp-1 text-ink hover-fine:bg-card focus-visible:outline-accent data-pressed:bg-card flex w-full cursor-pointer items-center text-left focus-visible:outline-2"
     >
       {avatar ? (
         <Avatar src={avatar} />

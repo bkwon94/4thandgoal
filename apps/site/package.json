@@ -35,7 +35,6 @@
   },
   "dependencies": {
     "@ai-sdk/react": "4.0.163",
-    "@base-ui/react": "^1.9.0",
     "@cpc/analyzer": "workspace:*",
     "@cpc/design": "workspace:*",
     "@cpc/league": "workspace:*",
