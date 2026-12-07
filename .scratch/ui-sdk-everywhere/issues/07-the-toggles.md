@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-23, AT-25, and AT
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The close comment lists the 7 rows, each as a filter or a view switch.
 - [x] Each filter row is a ui-sdk `ToggleGroup`. One Tab reaches it, and ArrowRight moves within it (AT-23).
