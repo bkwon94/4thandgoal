@@ -1285,30 +1285,6 @@ _Avoid_: Flag, feature flag, setting, option
 One thing that we deploy, such as the site or the API. An app holds only the build config, the routes, and the code that wires the packages. It holds no rule of a domain.
 _Avoid_: Shell (that is the frame of a page), service, project
 
-**Egg**:
-One hidden spot on the site that holds one letter. The first manager who finds it and claims it gets the letter, and then the egg is gone. Only a client that takes the eggs package has eggs.
-_Avoid_: Easter egg (in the code), secret, prize, hidden spot
-
-**Egg kind**:
-The way to find one egg: a target, such as an avatar or a cell of a table, an action, such as a double-tap or a long press, and an optional condition, such as light mode.
-_Avoid_: Egg type, template, egg idea, trigger
-
-**Egg word**:
-One of the three words that a manager fills with letters: CORNERSTONE, LANSDALE, and EAGLES. A claimed letter counts toward one egg word only. The first manager to fill an egg word wins its prize.
-_Avoid_: Word (alone), target word, puzzle
-
-**Egg drop**:
-The batch of six eggs that goes live each Tuesday with the weekly publish. The API gives each egg of a drop its letter by a public rule.
-_Avoid_: Release, batch, spawn
-
-**Hunter**:
-The manager who claims one egg. Each egg has at most one hunter.
-_Avoid_: Finder (that is the trade code of the analyzer), winner, claimer
-
-**Egg board**:
-The page of the site that shows the letters of each manager in each egg word, the count of eggs left, and the winner of each egg word. It never shows where an egg hides.
-_Avoid_: Finders board, leaderboard, egg ledger, board (alone; that is the board score)
-
 **Deadline week**:
 The event of the trade deadline on the site of one client. It runs from its deploy until the Lock, then it turns off by itself. The value `deadline_week = true` under `[values.analyzer]` turns it on. A Lock alone does not.
 _Avoid_: Deadline event, trade week, promo
@@ -1329,16 +1305,8 @@ _Avoid_: Trades off, locked, offseason, close (alone)
 The live list of the trades that Sleeper accepts in the league during Deadline week, newest first, in a sheet that the Deadline banner opens.
 _Avoid_: Feed, ticker, transaction history (that is the list of the weekly build)
 
-**Egg banner**:
-The slim strip under the top band of the home page that shows the count of eggs of the last egg drop, its day, and the count of eggs left to find. It links to the egg board and names no spot.
-_Avoid_: Drop banner, alert, announcement, toast
-
-**Claim ticket**:
-The ticket at the foot of the claim sheet that shows the letter, the egg word or the block, and the team. A manager tears its stub to send the claim.
-_Avoid_: Claim button, receipt, coupon
-
 **Commissioner**:
-The person who places the eggs, cannot hunt, and can undo a claim. Site copy says "the commissioner" and never names the person.
+The person who runs the league of a client. Site copy says "the commissioner" and never names the person.
 _Avoid_: Admin, owner, a real name
 
 ## Workflow

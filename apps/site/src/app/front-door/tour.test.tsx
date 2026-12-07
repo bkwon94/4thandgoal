@@ -191,17 +191,6 @@ describe("the Tour of the front door", () => {
       localStorage.removeItem("cpc.tour-seen");
     }
   });
-
-  it("puts no stable id on the dim or the card, so a hold in the Tour sends no egg check (AT-33)", async () => {
-    render(<HomePage />);
-    const card = await findCard("Suggestions");
-    const hole = document.querySelector("[data-tour-hole]")!;
-    expect(hole).toBeTruthy();
-    for (const part of [hole, card]) {
-      expect(part.closest("[data-stable-id]")).toBeNull();
-      expect(part.querySelector("[data-stable-id]")).toBeNull();
-    }
-  });
 });
 
 describe("the Stops of the Tour", () => {

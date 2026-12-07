@@ -31,7 +31,7 @@ class RateLimiter:
     def __init__(self, limit: int, clock: Callable[[], float] = time.monotonic, window: int = WINDOW_SECONDS) -> None:
         self.limit = limit
         self.clock = clock
-        # The length of each window in seconds. The egg check counts in a window of one hour.
+        # The length of each window in seconds.
         self.window = window
         # The start of the current window and the count in it, by address.
         self.windows: dict[str, tuple[float, int]] = {}

@@ -9,7 +9,7 @@ import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 import type { Bullet, Mark as MarkKind } from "../lib/analyze-types";
 import { cn } from "@cpc/design/lib/utils";
-import { openId, stableId } from "@cpc/design/lib/stable-id";
+import { stableId } from "@cpc/design/lib/stable-id";
 
 /* The Mark of a Bullet. The glyph is decorative, so a screen reader hears the word. Each band heading takes the color of its Mark. */
 const MARKS = {
@@ -60,7 +60,6 @@ function BulletRow({
         aria-expanded={open}
         aria-controls={factId}
         onClick={() => setOpen(!open)}
-        {...openId("bullet", idBase, index)}
         className="press min-h-touch gap-x-sp-1 px-sp-1 py-sp-2 text-lead text-ink-2 focus-visible:outline-accent grid w-full cursor-pointer grid-cols-[var(--spacing-sp-4)_minmax(0,1fr)_auto] items-start text-left focus-visible:outline-2 focus-visible:-outline-offset-2"
       >
         <Mark mark={bullet.mark} /> <span data-bullet-text>{bullet.text}</span>

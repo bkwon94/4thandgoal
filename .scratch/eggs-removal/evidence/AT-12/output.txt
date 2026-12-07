@@ -1,0 +1,74 @@
+$ env | grep CORNERSTONE_
+grep exit 1
+
+$ make -C apps/api api-evidence API_PORT=8123 API_ORIGIN=http://127.0.0.1:4173   (run in the fresh worktree; env -u CORNERSTONE_EGGS_DIR and env -u for each CORNERSTONE_COMMISSIONER_KEY_* variable; the env check below shows none are set. The signed query values of one GitHub URL in the log are replaced with REDACTED.)
+CORNERSTONE_PASSPHRASE_CPC=localtest CORNERSTONE_PASSPHRASE_NORCAL=localtest CORNERSTONE_RATE_LIMIT_PER_MINUTE=600 CORNERSTONE_ALLOWED_ORIGINS=http://127.0.0.1:4173 CORNERSTONE_REPO=/private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh UV_PROJECT_ENVIRONMENT=/private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh/.venv-api-evidence uv run --exact --package cpc-api uvicorn --factory cornerstone_api.app:app_from_env --host 127.0.0.1 --port 8123
+Using CPython 3.11.10 interpreter at: /Users/brian.kwon/.pyenv/versions/3.11.10/bin/python3.11
+Creating virtual environment at: /private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh/.venv-api-evidence
+Installed 50 packages in 239ms
+INFO:     Started server process [33420]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8123 (Press CTRL+C to quit)
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/state/nfl "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1386167364424318976/rosters "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2026/13?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1386167364424318976 "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1386167364424318976/users "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1386167364424318976/matchups/13 "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1386167364424318976/matchups/14 "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1386167364424318976/transactions/13 "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2026/13?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/players/nfl "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1386167364424318976/winners_bracket "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv "HTTP/1.1 302 Found"
+INFO:     httpx: HTTP Request: GET https://release-assets.githubusercontent.com/github-production-release-asset/452908115/99a4cc03-7dbf-4c55-be33-a310a62fa836?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T02%3A47%3A43Z&rscd=attachment%3B+filename%3Dgames.csv&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T01%3A47%3A43Z&ske=2026-12-06T02%3A47%3A43Z&sks=b&skv=2018-11-09&sig=REDACTED&jwt=REDACTED&response-content-disposition=attachment%3B%20filename%3Dgames.csv&response-content-type=application%2Foctet-stream "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz "HTTP/1.1 302 Found"
+INFO:     httpx: HTTP Request: GET https://release-assets.githubusercontent.com/github-production-release-asset/452908115/58e2292a-fc6f-439e-b704-53c3b66593c9?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T02%3A39%3A54Z&rscd=attachment%3B+filename%3Ddepth_charts_2026.csv.gz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T01%3A39%3A05Z&ske=2026-12-06T02%3A39%3A54Z&sks=b&skv=2018-11-09&sig=REDACTED&jwt=REDACTED&response-content-disposition=attachment%3B%20filename%3Ddepth_charts_2026.csv.gz&response-content-type=application%2Foctet-stream "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://github.com/dynastyprocess/data/raw/master/files/db_playerids.csv "HTTP/1.1 302 Found"
+INFO:     httpx: HTTP Request: GET https://raw.githubusercontent.com/dynastyprocess/data/master/files/db_playerids.csv "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz "HTTP/1.1 302 Found"
+INFO:     httpx: HTTP Request: GET https://release-assets.githubusercontent.com/github-production-release-asset/452908115/3bf4da1a-b111-44bc-9250-b8727794b0b2?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T02%3A35%3A22Z&rscd=attachment%3B+filename%3Dinjuries_2026.csv.gz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T01%3A34%3A23Z&ske=2026-12-06T02%3A35%3A22Z&sks=b&skv=2018-11-09&sig=REDACTED&jwt=REDACTED&response-content-disposition=attachment%3B%20filename%3Dinjuries_2026.csv.gz&response-content-type=application%2Foctet-stream "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://github.com/ffverse/ffopportunity/releases/download/latest-data/ep_weekly_2026.csv "HTTP/1.1 302 Found"
+INFO:     httpx: HTTP Request: GET https://release-assets.githubusercontent.com/github-production-release-asset/372253066/189576bb-78ca-4c42-a429-9cf257ae8b8a?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T02%3A46%3A06Z&rscd=attachment%3B+filename%3Dep_weekly_2026.csv&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T01%3A45%3A27Z&ske=2026-12-06T02%3A46%3A06Z&sks=b&skv=2018-11-09&sig=REDACTED&jwt=REDACTED&response-content-disposition=attachment%3B%20filename%3Dep_weekly_2026.csv&response-content-type=application%2Foctet-stream "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz "HTTP/1.1 302 Found"
+INFO:     httpx: HTTP Request: GET https://release-assets.githubusercontent.com/github-production-release-asset/452908115/2fab53cc-7096-4ac6-af86-096632608066?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T02%3A36%3A05Z&rscd=attachment%3B+filename%3Dstats_player_week_2026.csv.gz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T01%3A35%3A36Z&ske=2026-12-06T02%3A36%3A05Z&sks=b&skv=2018-11-09&sig=REDACTED&jwt=REDACTED&response-content-disposition=attachment%3B%20filename%3Dstats_player_week_2026.csv.gz&response-content-type=application%2Foctet-stream "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz "HTTP/1.1 302 Found"
+INFO:     httpx: HTTP Request: GET https://release-assets.githubusercontent.com/github-production-release-asset/452908115/65f9b460-2480-43b0-93c0-413c657518b1?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T02%3A44%3A29Z&rscd=attachment%3B+filename%3Dstats_team_week_2026.csv.gz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T01%3A44%3A05Z&ske=2026-12-06T02%3A44%3A29Z&sks=b&skv=2018-11-09&sig=REDACTED&jwt=REDACTED&response-content-disposition=attachment%3B%20filename%3Dstats_team_week_2026.csv.gz&response-content-type=application%2Foctet-stream "HTTP/1.1 200 OK"
+INFO:     league.past_seasons: Downloading the past season file of 2023
+INFO:     httpx: HTTP Request: GET https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv.gz "HTTP/1.1 302 Found"
+INFO:     httpx: HTTP Request: GET https://release-assets.githubusercontent.com/github-production-release-asset/452908115/e7e873b1-1fda-49b6-8e4d-5c34c2780c5e?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T02%3A49%3A32Z&rscd=attachment%3B+filename%3Dstats_player_week_2023.csv.gz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T01%3A48%3A39Z&ske=2026-12-06T02%3A49%3A32Z&sks=b&skv=2018-11-09&sig=REDACTED&jwt=REDACTED&response-content-disposition=attachment%3B%20filename%3Dstats_player_week_2023.csv.gz&response-content-type=application%2Foctet-stream "HTTP/1.1 200 OK"
+INFO:     league.past_seasons: Downloading the past season file of 2024
+INFO:     httpx: HTTP Request: GET https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv.gz "HTTP/1.1 302 Found"
+INFO:     httpx: HTTP Request: GET https://release-assets.githubusercontent.com/github-production-release-asset/452908115/158d1ca4-cf1c-4493-9ea6-8b4256e25118?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T02%3A52%3A12Z&rscd=attachment%3B+filename%3Dstats_player_week_2024.csv.gz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T01%3A51%3A22Z&ske=2026-12-06T02%3A52%3A12Z&sks=b&skv=2018-11-09&sig=REDACTED&jwt=REDACTED&response-content-disposition=attachment%3B%20filename%3Dstats_player_week_2024.csv.gz&response-content-type=application%2Foctet-stream "HTTP/1.1 200 OK"
+INFO:     league.past_seasons: Downloading the past season file of 2025
+INFO:     httpx: HTTP Request: GET https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz "HTTP/1.1 302 Found"
+INFO:     httpx: HTTP Request: GET https://release-assets.githubusercontent.com/github-production-release-asset/452908115/d8b0180e-0f72-41f7-a4f5-eb9228cce5db?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T02%3A39%3A05Z&rscd=attachment%3B+filename%3Dstats_player_week_2025.csv.gz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T01%3A38%3A43Z&ske=2026-12-06T02%3A39%3A05Z&sks=b&skv=2018-11-09&sig=REDACTED&jwt=REDACTED&response-content-disposition=attachment%3B%20filename%3Dstats_player_week_2025.csv.gz&response-content-type=application%2Foctet-stream "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://peakedinhighskool.com/wp-json/wp/v2/media?search=1QB0.5PPR4pt&_fields=date,source_url&per_page=100 "HTTP/1.1 200 OK"
+WARNING:     league.chart: The site lists no chart for week 13, so the week gets no trade values
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/state/nfl "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1402948824305049600/rosters "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2026/13?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1402948824305049600 "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1402948824305049600/users "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1402948824305049600/matchups/13 "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1402948824305049600/matchups/14 "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1402948824305049600/transactions/13 "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2026/13?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1402948824305049600/winners_bracket "HTTP/1.1 200 OK"
+INFO:     httpx: HTTP Request: GET https://peakedinhighskool.com/wp-json/wp/v2/media?search=1QB1.0PPR4pt&_fields=date,source_url&per_page=100 "HTTP/1.1 200 OK"
+WARNING:     league.chart: The site lists no chart for week 13, so the week gets no trade values
+INFO:     127.0.0.1:54718 - "GET /clients/cpc/eggs/board HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54719 - "POST /clients/cpc/eggs/check HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54720 - "GET /health HTTP/1.1" 200 OK
+
+
+$ curl -si http://127.0.0.1:8123/health
+HTTP/1.1 200 OK
+date: Sun, 06 Dec 2026 01:56:40 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+vary: Origin
+
+{"status":"ok"}

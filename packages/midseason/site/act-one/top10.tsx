@@ -13,7 +13,7 @@ import { ReportCard } from "../report/report-card";
 import { ReportPhoto } from "../report/report-photo";
 import { ReportChapter } from "../report/report-chapter";
 import type { PositionBoard, Top10Chapter, TopPlayer } from "../schema/midseason-types";
-import { openId, stableId } from "@cpc/design/lib/stable-id";
+import { stableId } from "@cpc/design/lib/stable-id";
 
 /* The board that the chapter opens on (decision ticket 10). A league with no RB board opens on its first board. */
 export const FIRST_POSITION = "RB";
@@ -93,7 +93,6 @@ export function Top10({ chapter }: { chapter: Top10Chapter }) {
               type="button"
               aria-pressed={on}
               onClick={() => setChosen(position)}
-              {...openId("chip", position)}
               className={cn(
                 "press min-h-touch min-w-touch text-meta tracking-caps flex-1 cursor-pointer font-mono font-bold",
                 on ? "text-ink" : "text-mute hover-fine:text-ink-2",

@@ -14,7 +14,7 @@ import { PhotoFrame } from "@cpc/design/parts/photo-frame";
 import type { HeadshotMap, LeaderBoard, LeaderRow } from "../schema/week-types";
 import { photoOf } from "../parts/photo";
 import { WeekChapter } from "../parts/week-chapter";
-import { openId, stableId, textId } from "@cpc/design/lib/stable-id";
+import { stableId, textId } from "@cpc/design/lib/stable-id";
 
 /* One row: the rank, the round photo, the player over the fantasy team, and the points. A long name cuts at its end. */
 function Row({
@@ -82,7 +82,6 @@ export function PositionLeaders({
               key={position}
               type="button"
               aria-pressed={on}
-              {...openId("chip", position)}
               onClick={() => setChosen(position)}
               className={cn(
                 "press min-h-touch min-w-touch rounded-pill text-meta flex-1 cursor-pointer border font-mono font-bold",

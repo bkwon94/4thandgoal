@@ -139,10 +139,7 @@ def _api(settings, sources, slug: str = "cpc", now: datetime = BEFORE_KICKOFF, w
     """An app over cpc and norcal, each on its recorded week 10."""
     cpc = _sources(_here(sources, settings), "cpc", now, **source_changes)
     _saved_weeks(cpc.client.folder)
-    values = cpc.client.values.model_copy(
-        update={"packages": [name for name in cpc.client.values.packages if name != "eggs"]})
-    norcal = _sources(dataclasses.replace(cpc, client=cpc.client.model_copy(update={"slug": "norcal",
-                                                                                      "values": values})),
+    norcal = _sources(dataclasses.replace(cpc, client=cpc.client.model_copy(update={"slug": "norcal"})),
                       "norcal", now, **source_changes)
     settings = dataclasses.replace(settings, passphrases={"cpc": PASSPHRASE,
                                                           "norcal": NORCAL_HEADERS["X-League-Passphrase"]})

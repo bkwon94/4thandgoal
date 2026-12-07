@@ -64,9 +64,4 @@ describe("the flow pick", () => {
     ];
     expect(pickFlows(flows, files).flows).toEqual(["Week report", "Power rankings"]);
   });
-
-  it("names no route of the egg board in the flow list", () => {
-    for (const flow of flows) expect(flow.route).not.toMatch(/\/eggs\//);
-    expect(flows.flatMap((flow) => flow.globs).filter((glob) => glob.includes("eggs"))).toEqual([]);
-  });
 });

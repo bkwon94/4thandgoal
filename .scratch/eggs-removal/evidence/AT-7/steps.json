@@ -1,0 +1,14 @@
+{
+  "route": "/2026/managers/3/",
+  "steps": [
+    {
+      "wait": "[data-hero-slot=title]"
+    },
+    {
+      "wait": "#roster"
+    },
+    {
+      "shot": "manager"
+    }
+  ]
+}

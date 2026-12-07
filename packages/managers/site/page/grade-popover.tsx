@@ -18,7 +18,7 @@ import type { ManagerGrade } from "../schema/manager-types";
 import { PART_NAMES } from "./part-names";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { DURATION, EASE_OUT, INSTANT } from "@cpc/design/lib/motion";
-import { openId, stableId, textId } from "@cpc/design/lib/stable-id";
+import { stableId, textId } from "@cpc/design/lib/stable-id";
 
 /* The scale the popover starts from. It matches the Past Weeks popover, so the popover grows out of the letter and does not pop. */
 const POPOVER_SCALE = 0.95;
@@ -60,7 +60,6 @@ export function GradePopover({ grade, teams }: { grade: ManagerGrade; teams: num
           It sits in the hero, so it needs no plate, and it is a full tap target on each side. */}
       <PopoverTrigger
         aria-label={`Grade ${grade.letter}, how the grade reads`}
-        {...openId("popover-grade")}
         className="press min-w-touch focus-visible:outline-accent cursor-pointer border-0 font-[inherit] leading-[inherit] text-inherit focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         {grade.letter}

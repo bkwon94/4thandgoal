@@ -1,0 +1,66 @@
+$ uv run --exact --package cornerstone cornerstone publish --help
+usage: cornerstone publish [-h] [--client CLIENT] [--week WEEK]
+                           [--season SEASON]
+
+options:
+  -h, --help       show this help message and exit
+  --client CLIENT  the client slug, the name of its folder under clients/
+  --week WEEK
+  --season SEASON
+
+$ uv run --exact --package cornerstone pytest -v apps/pipeline/tests/test_cli.py::test_the_last_step_of_the_publish_is_the_publish_itself
+============================= test session starts ==============================
+platform darwin -- Python 3.11.10, pytest-9.1.1, pluggy-1.7.0 -- /private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh/apps/pipeline
+configfile: pyproject.toml
+plugins: xdist-3.8.0, anyio-4.15.1
+collecting ... collected 1 item
+
+apps/pipeline/tests/test_cli.py::test_the_last_step_of_the_publish_is_the_publish_itself PASSED [100%]
+
+============================== 1 passed in 0.18s ===============================
+
+$ grep -n -A30 "def test_the_last_step_of_the_publish_is_the_publish_itself" apps/pipeline/tests/test_cli.py
+343:def test_the_last_step_of_the_publish_is_the_publish_itself(tmp_path, monkeypatch, capsys):
+344-    # The publish ends with the push of the week. No step follows it.
+345-    from cornerstone import cli
+346-
+347-    cli_root(tmp_path)
+348-    monkeypatch.chdir(tmp_path)
+349-    monkeypatch.setattr("builtins.input", lambda prompt: "y")
+350-    monkeypatch.setattr(cli, "run_publish", lambda *args: "PUBLISHED week 8")
+351-    assert cli.main(["publish", "--client", "cpc", "--season", "2026", "--week", "8"]) == 0
+352-    assert capsys.readouterr().out.strip().splitlines()[-1] == "PUBLISHED week 8"
+353-
+354-
+355-def test_chart_reads_a_placed_png_once_and_prints_the_row_count(tmp_path, monkeypatch, capsys):
+$ grep -n -B2 -A25 '"publish"' apps/pipeline/src/cornerstone/cli.py   # the publish branch of the CLI on the spec branch
+66-    build.add_argument("--refetch", action="store_true", help="fetch even when raw data is saved")
+67-
+68:    publish = sub.add_parser("publish", parents=[named], help="publish the built report")
+69-    publish.add_argument("--week", type=int)
+70-    publish.add_argument("--season", type=int)
+71-
+72-    rewrite = sub.add_parser("rewrite", parents=[named], help="rewrite one chapter of the report")
+73-    rewrite.add_argument("--week", type=int)
+74-    rewrite.add_argument("--season", type=int)
+75-    rewrite.add_argument("--chapter", type=str, required=True)
+76-
+77-    page_json = sub.add_parser("page-json", parents=[named], help="write page.json and waiver.json for a saved week")
+78-    page_json.add_argument("--week", type=int)
+79-    page_json.add_argument("--season", type=int)
+80-
+81-    facts = sub.add_parser("facts", parents=[named],
+82-                           help="rebuild facts.json of a saved week from its saved inputs, with no Claude or network call")
+83-    facts.add_argument("--week", type=int)
+84-    facts.add_argument("--season", type=int)
+85-
+86-    rankings = sub.add_parser("rankings", parents=[named], help="write the rankings blurb and rankings.json for a saved week")
+87-    rankings.add_argument("--week", type=int)
+88-    rankings.add_argument("--season", type=int)
+89-
+90-    sim = sub.add_parser("sim", parents=[named],
+91-                         help="write week-NN/sim.json of a saved week into the build folder, the sim step of the build")
+92-    sim.add_argument("--week", type=int)
+93-    sim.add_argument("--season", type=int)

@@ -241,8 +241,6 @@ LAYER_OF: dict[str, str] = {
     "managers.render": "output",
     "publish": "output",
     "advisor_eval": "output",
-    "egg_drop": "output",
-    "egg_draft": "output",
     "evidence_flags": "output",
     "evidence_eval": "output",
     "pipeline": "output",

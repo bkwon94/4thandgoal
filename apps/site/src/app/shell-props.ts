@@ -1,11 +1,11 @@
 /**
- * Builds the shell props of every page from client.toml, brand.toml, and copy.toml: the title, the brand, the menu, and the band buttons.
+ * Builds the shell props of every page from client.toml, brand.toml, and copy.toml: the title, the brand, the menu, and the strip.
  * It reads public/ at build time in the app layer, so the shell itself reads no file and builds no route.
  */
 import type { Brand, NavItem, NavKind, SiteMenu } from "@cpc/design/shell/nav";
 import { clientValues } from "@/generated/client-values";
 import { createElement, type ReactNode } from "react";
-import { bandParts, menuLinks } from "@/generated/registry";
+import { menuLinks } from "@/generated/registry";
 import type { ClientValues, MenuItem, MenuLinks } from "@/lib/client-values";
 import { listWeekSummaries } from "@/lib/data/week-data";
 import { analyzeHref, homeHref, logoSrc } from "@/lib/routes";
@@ -30,8 +30,6 @@ export function menuPages(items: MenuItem[], links: MenuLinks, home: string): Na
   return items.flatMap((item): NavItem[] => {
     if ("page" in item)
       return [{ kind: "home", label: item.label ?? "Home", short: "Home", href: home }];
-    // The egg board is not a menu item, so the menu keeps its items. The egg button of the top band opens it.
-    if (item.package === "eggs") return [];
     // The midseason report adds no menu item yet: a sixth item overflows the pill bar of CPC at 1280px. The home
     // takeover and the report tile link to the report.
     if (item.package === "midseason") return [];
@@ -50,12 +48,6 @@ export function pageTitle(copy: ClientValues["copy"] = clientValues.copy, page?:
 /* The subtitle of the week page: the tagline of copy.toml. */
 export function weekSubtitle(): string {
   return clientValues.copy.tagline;
-}
-
-/* True when the client takes the eggs package. The registry lists the packages of the client, so this is the same
-   switch that gives the egg button to the top band. The layout and the CSS use it to scope the marks of the hunt. */
-export function takesEggs(): boolean {
-  return clientValues.packages.includes("eggs");
 }
 
 /* The Deadline banner of a client with a Lock and deadline_week on, for a build before the Lock. The build clock decides:
@@ -80,7 +72,6 @@ export function shellProps(): {
   title: string;
   brand: Brand;
   menu: SiteMenu;
-  actions: ReactNode;
   strip: ReactNode;
 } {
   // The registry holds only the packages of the client, so an omitted package has no link and no code in the bundle.
@@ -93,8 +84,6 @@ export function shellProps(): {
     title: clientValues.copy.masthead,
     brand: { home, logo: logoSrc(clientValues.brand.logo) },
     menu: { items: menuPages(clientValues.menu.items, menuLinks, home), weeks },
-    // The button of each package of the client, such as the egg button. The registry lists only the packages of the client.
-    actions: bandParts.map((Part, index) => createElement(Part, { key: index })),
     // The Deadline banner under the row of the band during Deadline week. A client with no Lock has none.
     strip: deadlineStrip(),
   };
