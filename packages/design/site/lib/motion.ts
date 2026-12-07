@@ -35,10 +35,6 @@ export const DURATION = {
   page: 0.3,
   // A picker list opens or closes. A layout change needs a little more time than a press.
   collapse: 0.24,
-  // A popover, such as the grade popover, scales in from its trigger. It is short, because the reader asked for it with a click.
-  popover: 0.16,
-  // A popover leaves. It is faster than its entry, so a back-out feels instant.
-  popoverExit: 0.1,
   // The decision word lands. It is a little slower than the rest, so the call lands with a beat.
   decision: 0.36,
   // The fairness line lands under the decision. It is a little faster than the decision word, so the decision stays the lead.
