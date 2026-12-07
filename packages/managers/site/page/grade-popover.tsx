@@ -52,12 +52,14 @@ export function GradePopover({ grade, teams }: { grade: ManagerGrade; teams: num
         {grade.letter}
       </PopoverTrigger>
       {/* The wrapper owns the scale and the fade from the letter. The collision padding keeps the popover
-          one gutter inside the viewport, and the width never runs past two gutters on a phone. */}
+          one gutter inside the viewport, and the width never runs past two gutters on a phone.
+          The fallback puts the popover above the letter at the trigger edge with no rounding, so a flipped popover
+          lands on the same pixel row as a top rounded as a whole. The `flip-y` fallback of ui-sdk can land 1 px off. */}
       <PopoverContent
         align="start"
         sideOffset={8}
         collisionPadding={16}
-        className="gap-sp-4 p-sp-4 w-[min(20rem,calc(100vw-2*var(--spacing-gutter)))] rounded-none"
+        className="gap-sp-4 p-sp-4 w-[min(20rem,calc(100vw-2*var(--spacing-gutter)))] rounded-none [position-try-fallbacks:block-start_span-inline-end]!"
       >
         <PopoverTitle className="text-meta tracking-caps text-mute m-0 leading-tight font-semibold uppercase">
           How The Grade Reads
