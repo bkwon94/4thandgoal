@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-9, AT-18, and AT-
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The `button` Wrapper renders ui-sdk `Button`, and its pass-through test passes.
 - [x] The `pending-button` Wrapper does not exist, and each of its 3 users passes `pending` to `Button`.
