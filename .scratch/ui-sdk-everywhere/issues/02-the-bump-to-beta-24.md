@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-5 and AT-6 to AT-
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] Both packages read `0.1.0-beta.24` with no caret, and the lock file has no other ui-sdk version.
 - [x] The global stylesheet imports `@ui-sdk/core/layer.css` and has no bare `@layer ui-sdk;` line.
