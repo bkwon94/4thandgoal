@@ -94,5 +94,25 @@ class ImplementJudgeHardStopTest(unittest.TestCase):
         self.assertEqual(positions, sorted(positions))
 
 
+class PartialJudgeTest(unittest.TestCase):
+    def some_tests_only(self) -> str:
+        judge = text(IMPLEMENT / "judge.md")
+        return judge.split("### Some tests only", 1)[1].split("\n### ", 1)[0]
+
+    def test_the_judge_of_a_partial_round_writes_its_own_lines_and_shas(self):
+        brief = re.search(r"````text\n(.+?)````", self.some_tests_only(), re.S).group(1)
+        self.assertNotIn("Write no file", brief)
+        self.assertIn("VERDICTS.md", brief)
+        self.assertIn("two SHA lines", brief)
+        self.assertIn("Change no other line", brief)
+        self.assertRegex(brief, r"(?i)do not read the old line")
+
+    def test_no_step_tells_the_orchestrator_to_copy_or_change_a_verdicts_line(self):
+        for name in ("judge.md", "pr.md"):
+            body = text(IMPLEMENT / name)
+            self.assertNotRegex(body, r"(?i)\bcop(y|ies)\b[^\n]*\b(Judge|reply|VERDICTS)")
+            self.assertNotRegex(body, r"(?i)orchestrator writes its reply")
+
+
 if __name__ == "__main__":
     unittest.main()
