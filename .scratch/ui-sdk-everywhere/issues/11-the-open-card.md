@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-30 and AT-31.
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The Open card renders a ui-sdk `Collapsible` with `hiddenUntilFound`.
 - [x] A search for text that sits only inside a closed card opens the card (AT-30).
