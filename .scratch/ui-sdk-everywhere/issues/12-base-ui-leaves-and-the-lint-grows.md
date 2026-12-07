@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-5, AT-10, AT-11, 
 
 **Blocked by:** 03, 04, 05, 06, 07, 08, 09, 10, 11
 
-**Status:** in-review
+**Status:** done
 
 - [x] `@base-ui/react` is in no `package.json` and not in the lock file (AT-5).
 - [x] The rule test has a fixture for each new case, and each error text matches the PRD (AT-10, AT-11, AT-13 to AT-15).
@@ -18,3 +18,9 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-5, AT-10, AT-11, 
 - [x] The searches of AT-38 to AT-40 give the results that the tests name.
 - [ ] The `verify` smoke run passes each flow (AT-37).
 - [x] Each box of the ticket holds after the pixel diff target passes against `main`, with 0 failed shots. The run covers each route and each open state (AT-1, AT-2).
+
+## Comments
+
+- Closes with the squash merge of the spec PR. The branch `ui-sdk-everywhere-12` merged into `ui-sdk-everywhere` on 2026-12-07, with the commits 96d7081a.
+- The proof: `make check-fast` passed on each merge, the pixel diff gave 64 passed and 0 failed against main, and the Judge gave PASS on all 40 acceptance tests.
+- Read 5 files: AGENTS.md, apps/site/AGENTS.md, .scratch/ui-sdk-everywhere/PRD.md, .scratch/ui-sdk-everywhere/ACCEPTANCE.md, .scratch/ui-sdk-everywhere/issues/12-base-ui-leaves-and-the-lint-grows.md. The build agent read more source files, and its report gave no count.

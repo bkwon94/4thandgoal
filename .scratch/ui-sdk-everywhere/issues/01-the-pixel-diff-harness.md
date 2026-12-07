@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-1, AT-2, and AT-3
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [x] The target runs reduced motion, `animations: "disabled"`, a hidden caret, a wait for `networkidle` and `document.fonts.ready`, and an abort of each request that does not go to localhost.
 - [x] The target sets `threshold: 0.1` and `maxDiffPixels: 0`. `/` gets a viewport shot, each other route a full-page shot, and each open state a viewport shot.
@@ -16,3 +16,9 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-1, AT-2, and AT-3
 - [x] A scratch change of `--radius-card` from 20px to 18px fails at least 1 shot (AT-3). The change is not committed.
 - [x] The base shots are not committed, and CI does not run the target.
 - [x] The README of the site app names the target and when a ticket runs it.
+
+## Comments
+
+- Closes with the squash merge of the spec PR. The branch `ui-sdk-everywhere-01` merged into `ui-sdk-everywhere` on 2026-12-07, with the commits bae8b98f, 9e8398e8, ebd61b10, ba95967d.
+- The proof: `make check-fast` passed on each merge, the pixel diff gave 64 passed and 0 failed against main, and the Judge gave PASS on all 40 acceptance tests.
+- Read 5 files: AGENTS.md, apps/site/AGENTS.md, .scratch/ui-sdk-everywhere/PRD.md, .scratch/ui-sdk-everywhere/ACCEPTANCE.md, .scratch/ui-sdk-everywhere/issues/01-the-pixel-diff-harness.md. The build agent read more source files, and its report gave no count.

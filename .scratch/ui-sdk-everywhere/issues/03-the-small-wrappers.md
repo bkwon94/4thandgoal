@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-12, AT-17, AT-18,
 
 **Blocked by:** 02
 
-**Status:** in-review
+**Status:** done
 
 - [x] The `label` and `input` Wrappers render ui-sdk `Label` and `Input`, and the analyzer passphrase dialog still works.
 - [x] The `select` and `dialog` Wrappers do not exist, and no file imports them.
@@ -17,3 +17,9 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-12, AT-17, AT-18,
 - [x] The Tour stop card has `data-agent-hidden` (AT-36).
 - [x] `label`, `input`, `collapsible`, `scroll-area`, `segmented-control`, `sheet`, `stop-card`, `toggle-group`, and `bar-chart` each have one test that `aria-label` and `data-agent-test` reach the element with the role.
 - [x] Each box of the ticket holds after the pixel diff target passes against `main`, with 0 failed shots.
+
+## Comments
+
+- Closes with the squash merge of the spec PR. The branch `ui-sdk-everywhere-03` merged into `ui-sdk-everywhere` on 2026-12-07, with the commits a453908e.
+- The proof: `make check-fast` passed on each merge, the pixel diff gave 64 passed and 0 failed against main, and the Judge gave PASS on all 40 acceptance tests.
+- Read 5 files: AGENTS.md, apps/site/AGENTS.md, .scratch/ui-sdk-everywhere/PRD.md, .scratch/ui-sdk-everywhere/ACCEPTANCE.md, .scratch/ui-sdk-everywhere/issues/03-the-small-wrappers.md. The build agent read more source files, and its report gave no count.

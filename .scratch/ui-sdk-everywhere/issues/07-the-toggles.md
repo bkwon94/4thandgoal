@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-23, AT-25, and AT
 
 **Blocked by:** 06
 
-**Status:** in-review
+**Status:** done
 
 - [x] The close comment lists the 7 rows, each as a filter or a view switch.
 - [x] Each filter row is a ui-sdk `ToggleGroup`. One Tab reaches it, and ArrowRight moves within it (AT-23).
@@ -38,3 +38,7 @@ Other changes of this ticket:
 - The drift field orb and the partner row of the finder (`TeamRow`) are ui-sdk `Toggle`.
 - The lineup total switch and the sim step bar are `SegmentedControl`. The wrapper takes `look="bare"`, so a part with its own look keeps only the behavior. The step bar indicator replaces the `stage-mark` `layoutId` slide. It slides in 250 ms with the brand ease-out, and it jumps with reduced motion and on its first placement.
 - A real browser check at 390x660 put the new step bar mark at the same box as the old mark: 24, 99, 42 by 2 under Games.
+
+- Closes with the squash merge of the spec PR. The branch `ui-sdk-everywhere-07` merged into `ui-sdk-everywhere` on 2026-12-07, with the commits a7047c61.
+- The proof: `make check-fast` passed on each merge, the pixel diff gave 64 passed and 0 failed against main, and the Judge gave PASS on all 40 acceptance tests.
+- Read 5 files: AGENTS.md, apps/site/AGENTS.md, .scratch/ui-sdk-everywhere/PRD.md, .scratch/ui-sdk-everywhere/ACCEPTANCE.md, .scratch/ui-sdk-everywhere/issues/07-the-toggles.md. The build agent read more source files, and its report gave no count.

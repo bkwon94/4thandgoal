@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-26 to AT-28.
 
 **Blocked by:** 06
 
-**Status:** in-review
+**Status:** done
 
 - [x] The `radio`, `checkbox`, and `field` Wrappers exist, and each has its pass-through test.
 - [x] In the team sheet, a pick sets `role="radio"` and `aria-checked="true"` and shows the check mark (AT-26).
@@ -16,3 +16,9 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-26 to AT-28.
 - [x] `getByLabel` finds the passphrase field, of type `password`, with no show toggle (AT-28).
 - [x] No raw `<input>` is left outside the ui folder.
 - [x] Each box of the ticket holds after the pixel diff target passes against `main`, with 0 failed shots. The team sheet and passphrase sheet open-state shots are in the run.
+
+## Comments
+
+- Closes with the squash merge of the spec PR. The branch `ui-sdk-everywhere-09` merged into `ui-sdk-everywhere` on 2026-12-07, with the commits ebc9577b.
+- The proof: `make check-fast` passed on each merge, the pixel diff gave 64 passed and 0 failed against main, and the Judge gave PASS on all 40 acceptance tests.
+- Read 5 files: AGENTS.md, apps/site/AGENTS.md, .scratch/ui-sdk-everywhere/PRD.md, .scratch/ui-sdk-everywhere/ACCEPTANCE.md, .scratch/ui-sdk-everywhere/issues/09-the-forms.md. The build agent read more source files, and its report gave no count.

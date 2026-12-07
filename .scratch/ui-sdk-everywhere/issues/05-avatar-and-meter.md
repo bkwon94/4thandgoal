@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-32 to AT-34.
 
 **Blocked by:** 02
 
-**Status:** in-review
+**Status:** done
 
 - [x] The `avatar` and `meter` Wrappers exist, and each has its pass-through test.
 - [x] The league avatar and headshot keep their names and call the `avatar` Wrapper. No raw avatar image is left.
@@ -23,3 +23,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-32 to AT-34.
 
 - 2026-12-07, Brian: accept the pixel diffs of the avatar move.
 - 2026-12-07, the build agent: the second build gives 0 failed shots. The harness now holds each abort until hydration and waits for each image decode, so the 6 shots match. AT-1 and AT-2 need no Revision for this ticket.
+
+- Closes with the squash merge of the spec PR. The branch `ui-sdk-everywhere-05` merged into `ui-sdk-everywhere` on 2026-12-07, with the commits a8a0d26e.
+- The proof: `make check-fast` passed on each merge, the pixel diff gave 64 passed and 0 failed against main, and the Judge gave PASS on all 40 acceptance tests.
+- Read 5 files: AGENTS.md, apps/site/AGENTS.md, .scratch/ui-sdk-everywhere/PRD.md, .scratch/ui-sdk-everywhere/ACCEPTANCE.md, .scratch/ui-sdk-everywhere/issues/05-avatar-and-meter.md. The build agent read more source files, and its report gave no count.
