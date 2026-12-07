@@ -122,8 +122,7 @@ describe("the trade card of a Trade check", () => {
     );
     const why = within(card).getByRole("button", { name: /Why/ });
     expect(why.getAttribute("aria-expanded")).toBe("false");
-    // The Case waits in the closed panel of a ui-sdk Collapsible.
-    expect(detailOf(why).getAttribute("data-slot")).toBe("collapsible-panel");
+    // The Case waits in the closed panel that Why controls.
     expect(detailOf(why).hasAttribute("hidden")).toBe(true);
     fireEvent.click(why);
     expect(why.getAttribute("aria-expanded")).toBe("true");
@@ -159,7 +158,7 @@ describe("the trade card of Trade ideas", () => {
     expect(offers[0].textContent).toContain("Sell Henry while his season rank still looks good");
     expect(rows.map((row) => row.getAttribute("aria-expanded"))).toEqual(["true", "false"]);
     const first = detailOf(rows[0]);
-    expect(first.getAttribute("data-slot")).toBe("collapsible-panel");
+    expect(first.hasAttribute("hidden")).toBe(false);
     expect(
       within(first)
         .getAllByRole("list", { name: /\bgets?$/ })

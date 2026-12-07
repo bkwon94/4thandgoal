@@ -77,19 +77,16 @@ describe("OpenCard", () => {
     // After beforematch the browser itself drops the hidden attribute. happy-dom does not, so the open-card e2e spec checks it.
   });
 
-  it("renders a ui-sdk Collapsible whose two toggles and panel share one state", () => {
+  it("binds its two toggles and its panel to one open state", () => {
     const { head, panel, chevron } = renderCard();
-    // The panel is the Collapsible panel with hiddenUntilFound, and both toggles sit in the same root.
-    expect(panel.getAttribute("data-slot")).toBe("collapsible-panel");
-    expect(panel.closest('[data-slot="collapsible"]')).toBe(
-      head.closest('[data-slot="collapsible"]'),
-    );
-    expect(chevron.closest('[data-slot="collapsible"]')).toBe(
-      head.closest('[data-slot="collapsible"]'),
-    );
+    // Both toggles control the one panel, so a tap on either one opens it and sets the state of the other.
+    expect(head.getAttribute("aria-controls")).toBe(panel.id);
+    expect(chevron.getAttribute("aria-controls")).toBe(panel.id);
     fireEvent.click(chevron);
     expect(head.getAttribute("aria-expanded")).toBe("true");
-    expect(panel.hasAttribute("data-open")).toBe(true);
+    expect(panel.hasAttribute("hidden")).toBe(false);
+    fireEvent.click(head);
+    expect(chevron.getAttribute("aria-expanded")).toBe("false");
   });
 
   it("draws a row with no frame and no chevron, with the head as the one toggle and the extra panel content", () => {

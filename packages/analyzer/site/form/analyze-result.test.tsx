@@ -210,8 +210,6 @@ describe("AnalyzeResult", () => {
     const readCase = screen.getByText(fixture.case);
     expect(button.getAttribute("aria-expanded")).toBe("false");
     expect(button.getAttribute("aria-controls")).toBe(readCase.id);
-    // The Case grows in place under a ui-sdk Collapsible, so the trigger needs no panel.
-    expect(button.closest("[data-slot='collapsible']")).not.toBeNull();
     expect(readCase.className).toContain("line-clamp-3");
     fireEvent.click(button);
     expect(readCase.className).not.toContain("line-clamp-3");
@@ -370,9 +368,8 @@ describe("AnalyzeResult", () => {
     const row = within(openPanel()).getByRole("button", { name: `${bullet.mark} ${bullet.text}` });
     const fact = within(openPanel()).getByText(bullet.fact_text);
     expect(row.getAttribute("aria-expanded")).toBe("false");
-    // The fact waits in the closed panel of a ui-sdk Collapsible.
-    expect(fact.closest("[data-slot='collapsible-panel']")).not.toBeNull();
-    expect(fact.closest("[hidden]")).not.toBeNull();
+    // The fact waits in the closed panel that the row controls.
+    expect(row.getAttribute("aria-controls")).toBe(fact.closest("[hidden]")?.id ?? null);
     fireEvent.click(row);
     expect(row.getAttribute("aria-expanded")).toBe("true");
     expect(row.getAttribute("aria-controls")).toBe(fact.closest("[id]")?.id ?? null);

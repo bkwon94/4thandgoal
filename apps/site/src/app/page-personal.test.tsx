@@ -443,7 +443,8 @@ describe("Start or sit", () => {
     expect(JSON.parse(personalCalls()[0][1].body)).toMatchObject({ topic: "start_sit" });
     const answer = await articleWith("Start or sit", "Week 10 lineup");
     const rows = rowsOf(answer);
-    expect(rows.map((row) => row.getAttribute("data-slot"))).toEqual([
+    // Each row starts with the label of its lineup slot.
+    expect(rows.map((row) => row.textContent?.match(/^(QB|RB|WR|TE|FLEX|DEF)/)?.[0])).toEqual([
       "QB",
       "RB",
       "RB",
@@ -483,8 +484,7 @@ describe("Start or sit", () => {
     expect(buttons).toHaveLength(1);
     expect(buttons[0].textContent).toContain("Jared Goff");
     const detail = document.getElementById(buttons[0].getAttribute("aria-controls") ?? "");
-    // The detail is the open panel of a ui-sdk Collapsible.
-    expect(detail?.getAttribute("data-slot")).toBe("collapsible-panel");
+    // The detail is the open panel that the row controls.
     expect(detail?.hasAttribute("hidden")).toBe(false);
     expect(detail?.textContent).toBe(
       "Chest · No practice report yetStart J. Goff if he is active. If he is ruled out, start P. Mahomes.",
@@ -506,8 +506,8 @@ describe("Start or sit", () => {
     fireEvent.click(closed);
     expect(closed.getAttribute("aria-expanded")).toBe("true");
     // The detail opens inside its own row, under its line, so no row above it changes.
-    const detail = row?.querySelector("[data-slot='collapsible-panel']");
-    expect(detail).not.toBeNull();
+    const detail = document.getElementById(closed.getAttribute("aria-controls") ?? "");
+    expect(row?.contains(detail ?? null)).toBe(true);
     await waitFor(() => expect(detail?.hasAttribute("hidden")).toBe(false));
     expect(rowsOf(answer).map((item) => item.textContent)).toEqual(before);
     expect(

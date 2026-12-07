@@ -60,9 +60,17 @@ test("find-in-page opens a closed row of the Index list, a card that its list co
   await page.setViewportSize({ width: 1280, height: 800 });
   // The words are the last line of the third row, read from the built page, so the test holds no text of the pipeline.
   await page.goto(`${server.url}/2026/managers/`);
-  const panels = page.locator('.open-card [data-slot="collapsible-panel"]');
-  const id = await panels.nth(2).getAttribute("id");
-  const words = (await panels.nth(2).locator("p").last().textContent())
+  // Each row has a toggle that controls its panel, so the ids come from aria-controls, in the order of the list.
+  const ids = [
+    ...new Set(
+      await page
+        .getByRole("main")
+        .locator("button[aria-controls]")
+        .evaluateAll((toggles) => toggles.map((toggle) => toggle.getAttribute("aria-controls"))),
+    ),
+  ];
+  const id = ids[2];
+  const words = (await page.locator(`#${id}`).locator("p").last().textContent())
     ?.trim()
     .replace(/[.!?]$/, "");
   if (!id || !words) throw new Error("the third row of the Index list has no text");

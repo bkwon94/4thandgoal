@@ -348,7 +348,7 @@ describe("The menu sheet and the top band of the front door (AT-45, AT-47)", () 
     fireEvent.click(past);
     expect(past.getAttribute("aria-expanded")).toBe("true");
     const panel = document.getElementById(past.getAttribute("aria-controls") ?? "")!;
-    expect(panel.getAttribute("data-slot")).toBe("collapsible-panel");
+    expect(panel.hasAttribute("hidden")).toBe(false);
     expect(within(panel).getByRole("list", { name: "Past weeks" })).toBeTruthy();
   });
 

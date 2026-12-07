@@ -18,7 +18,6 @@ describe("the button", () => {
     render(<Button variant="plain" aria-label="Close the sheet" data-agent-test="close" />);
     const button = screen.getByRole("button", { name: "Close the sheet" });
     expect(button.getAttribute("data-agent-test")).toBe("close");
-    expect(button.getAttribute("data-slot")).toBe("button");
   });
 
   it("keeps only the given classes for the plain variant, and adds the site classes for the default variant", () => {

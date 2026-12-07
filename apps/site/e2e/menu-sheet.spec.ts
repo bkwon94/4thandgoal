@@ -25,15 +25,20 @@ test.afterAll(async () => {
   await server.close();
 });
 
-/* The top edge of the menu sheet and the height of the list of weeks, in px, as the page lays them out on this frame. */
-const readSheet = () => ({
-  top: document
-    .querySelector("[data-menu-sheet]:not([data-slot='drawer-backdrop'])")!
-    .getBoundingClientRect().top,
-  list: document
-    .querySelector("[data-menu-sheet] [data-slot='collapsible-panel']")!
-    .getBoundingClientRect().height,
-});
+/* The top edge of the menu sheet and the height of the list of weeks, in px, as the page lays them out on this frame. The
+   sheet is the dialog that holds the nav "Pages", and the list is the panel that "Past weeks" controls. The function
+   runs in the page, so it holds its own lookups. */
+const readSheet = () => {
+  const sheet = document.querySelector('nav[aria-label="Pages"]')!.closest('[role="dialog"]')!;
+  const past = [...sheet.querySelectorAll("button")].find(
+    (button) => button.textContent?.trim() === "Past weeks",
+  )!;
+  return {
+    top: sheet.getBoundingClientRect().top,
+    list: document.getElementById(past.getAttribute("aria-controls")!)!.getBoundingClientRect()
+      .height,
+  };
+};
 
 /* Hold each tap on "Past weeks" for `frames` frames before the page gets it. A slow CI runner starts the motion of the
    list late after the tap, and this makes that late start the same on each run. The page code does not change. */
@@ -66,13 +71,7 @@ async function holdPastTaps(page: Page, frames: number) {
    before a late motion out of the still check. */
 async function togglePast(page: Page, expanded: boolean) {
   const button = page.getByRole("button", { name: "Past weeks" });
-  const listHeight = () =>
-    page.evaluate(
-      () =>
-        document
-          .querySelector("[data-menu-sheet] [data-slot='collapsible-panel']")!
-          .getBoundingClientRect().height,
-    );
+  const listHeight = () => page.evaluate(readSheet).then((sheet) => sheet.list);
   const before = await listHeight();
   await page.evaluate(() => {
     (window as unknown as { doorSamples: unknown[] }).doorSamples = [];
@@ -91,7 +90,7 @@ async function checkTopEdge(page: Page, hold: number) {
   );
   await page.goto(`${server.url}/rankings/`);
   await page.getByRole("button", { name: "Open the menu" }).click();
-  const sheet = page.locator("[data-menu-sheet]:not([data-slot='drawer-backdrop'])");
+  const sheet = page.getByRole("dialog", { name: "Pages" });
   await expect(sheet).toBeVisible();
   // Wait for the drop of the sheet to end, so the samples hold only the motion of "Past weeks".
   await startSamples(page, readSheet);
@@ -127,6 +126,41 @@ test("the top edge of the menu sheet stays still when the motion of Past weeks s
   await checkTopEdge(page, 30);
 });
 
+/* With reduced motion the list of weeks opens at full height on the first frame after the tap, and no part of its
+   panel runs a transition. */
+test("with reduced motion Past weeks opens at once, with no transition", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route(
+    (url) => url.hostname !== "127.0.0.1",
+    (route) => route.abort(),
+  );
+  await page.goto(`${server.url}/rankings/`);
+  await page.getByRole("button", { name: "Open the menu" }).click();
+  await expect(page.getByRole("dialog", { name: "Pages" })).toBeVisible();
+  const past = page.getByRole("button", { name: "Past weeks" });
+  const id = (await past.getAttribute("aria-controls"))!;
+  await past.click();
+  await expect(past).toHaveAttribute("aria-expanded", "true");
+  // The next frame after the open holds the end state: the full height, and no running transition in the panel.
+  const first = await page.locator(`#${id}`).evaluate(
+    (panel) =>
+      new Promise<{ height: number; running: number }>((resolve) =>
+        requestAnimationFrame(() =>
+          resolve({
+            height: panel.getBoundingClientRect().height,
+            running: panel
+              .getAnimations({ subtree: true })
+              .filter((animation) => animation.playState === "running").length,
+          }),
+        ),
+      ),
+  );
+  const list = page.getByRole("list", { name: "Past weeks" });
+  const full = (await list.boundingBox())!.height;
+  expect(first.running).toBe(0);
+  expect(first.height).toBeGreaterThanOrEqual(full);
+});
+
 /* AT-7 of ui-sdk-everywhere: a swipe closes the open menu sheet, and the menu button takes the focus back. The sheet
    drops from the top band, so its edge is the top, and the swipe that closes it moves up toward the band. */
 test("a swipe toward the band closes the menu sheet, and the menu button takes the focus back", async ({
@@ -139,7 +173,7 @@ test("a swipe toward the band closes the menu sheet, and the menu button takes t
   await page.goto(`${server.url}/rankings/`);
   const button = page.getByRole("button", { name: "Open the menu" });
   await button.click();
-  const sheet = page.locator("[data-menu-sheet]:not([data-slot='drawer-backdrop'])");
+  const sheet = page.getByRole("dialog", { name: "Pages" });
   await expect(sheet).toBeVisible();
   // Wait for the drop of the sheet to end, so the swipe starts on a sheet at rest.
   await startSamples(page, readSheet);
@@ -167,7 +201,7 @@ test("the menu sheet lists no egg entry", async ({ page }) => {
   );
   await page.goto(`${server.url}/rankings/`);
   await page.getByRole("button", { name: "Open the menu" }).click();
-  const sheet = page.locator("[data-menu-sheet]:not([data-slot='drawer-backdrop'])");
+  const sheet = page.getByRole("dialog", { name: "Pages" });
   await expect(sheet).toBeVisible();
   await expect(sheet.getByRole("link", { name: /egg/i })).toHaveCount(0);
   await expect(sheet.locator('a[href*="egg"]')).toHaveCount(0);

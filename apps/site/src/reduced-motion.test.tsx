@@ -523,8 +523,11 @@ describe("Reduced motion on the static pages", () => {
         expect(part.style.filter).not.toMatch(/blur/);
         expect(part.style.height).not.toBe("0px");
       }
-      // The strip opens in the grow panel of a ui-sdk Collapsible, which turns each of its transitions off.
-      const panel = strip.closest<HTMLElement>("[data-slot='collapsible-panel']")!;
+      // The strip opens in the grow panel that the chip controls, which turns each of its transitions off. happy-dom
+      // loads no Tailwind CSS, so no computed style holds the motion here, and the test reads the classes. The menu-sheet
+      // e2e spec measures the reduced-motion open of the grow panel in a browser.
+      const panel = document.getElementById(chip.getAttribute("aria-controls")!)!;
+      expect(panel.contains(strip)).toBe(true);
       expect(panel.hasAttribute("hidden")).toBe(false);
       for (const part of [panel, ...panel.querySelectorAll<HTMLElement>("*")].filter((el) =>
         /(^|\s)transition-\[(grid|opacity)/.test(el.className),

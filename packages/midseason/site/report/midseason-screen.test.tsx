@@ -345,7 +345,6 @@ describe("MidseasonScreen", () => {
     expect(tabs.map((tab) => tab.getAttribute("tabindex"))).toEqual(["-1", "0", "-1", "-1", "-1"]);
     const line = group.querySelector<HTMLElement>("[data-underline]")!;
     expect(line.getAttribute("aria-hidden")).toBe("true");
-    expect(line.getAttribute("data-slot")).toBe("tabs-indicator");
     expect(line.className).toMatch(/(^|\s)h-sp-0(\s|$)/);
     expect(line.className).toMatch(/(^|\s)bg-accent(\s|$)/);
     expect([line.style.transform, line.style.width]).toEqual(["translateX(100%)", "20%"]);

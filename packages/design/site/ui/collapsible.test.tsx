@@ -44,8 +44,11 @@ describe("Collapsible", () => {
 
   it("grows the panel on the grid rows, and turns each move off for reduced motion", () => {
     render(<Fold grow />);
-    fireEvent.click(screen.getByRole("button", { name: "Show the fold" }));
-    const panel = document.querySelector<HTMLElement>("[data-slot='collapsible-panel']")!;
+    const trigger = screen.getByRole("button", { name: "Show the fold" });
+    fireEvent.click(trigger);
+    const panel = document.getElementById(trigger.getAttribute("aria-controls")!)!;
+    // happy-dom loads no Tailwind CSS, so no computed style holds the motion here, and the test reads the classes. The
+    // menu-sheet e2e spec measures the grow and the reduced-motion open in a browser.
     const moving = [panel, ...panel.querySelectorAll<HTMLElement>("*")].filter((part) =>
       /(^|\s)transition-/.test(part.className),
     );
