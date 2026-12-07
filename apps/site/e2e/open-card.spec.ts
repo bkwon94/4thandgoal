@@ -1,5 +1,6 @@
 /**
- * The browser checks of the Open card on the static export in out/ of CLIENT=cpc: find-in-page on a closed card, and the frame rate of an open.
+ * The browser checks of the Open card on the static export in out/ of CLIENT=cpc: find-in-page on a closed card, the close, reduced motion,
+ * and the frame rate of an open.
  * Run them after CLIENT=cpc pnpm build, with pnpm check:open-card. The frame rate is evidence for ADR 0028 and no gate of CI.
  */
 import { expect, test } from "@playwright/test";
@@ -51,6 +52,80 @@ test("find-in-page finds a word of a closed recap, and the match opens the card 
   await expect(head).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator(`#recap-${GAME}`)).not.toHaveAttribute("hidden", /.*/);
   console.log(`find: "${words}" opened recap-${GAME}`);
+});
+
+test("find-in-page opens a closed row of the Index list, a card that its list controls (AT-30)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  // The words are the last line of the third row, read from the built page, so the test holds no text of the pipeline.
+  await page.goto(`${server.url}/2026/managers/`);
+  const panels = page.locator('.open-card [data-slot="collapsible-panel"]');
+  const id = await panels.nth(2).getAttribute("id");
+  const words = (await panels.nth(2).locator("p").last().textContent())
+    ?.trim()
+    .replace(/[.!?]$/, "");
+  if (!id || !words) throw new Error("the third row of the Index list has no text");
+  await page.goto("about:blank");
+  await page.goto(`${server.url}/2026/managers/#:~:text=${encodeURIComponent(words)}`);
+  const panel = page.locator(`#${id}`);
+  await expect(page.locator(`button[aria-controls="${id}"]`).first()).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await expect(panel).not.toHaveAttribute("hidden", /.*/);
+  console.log(`find: "${words}" opened ${id}`);
+});
+
+test("a close keeps the panel shown until its spring and blur end, then hides it until found", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(`${server.url}${ROUTE}`);
+  const head = page.locator(`button[aria-controls="recap-${GAME}"]:not([aria-label])`);
+  const panel = page.locator(`#recap-${GAME}`);
+  await head.click();
+  await expect(panel).not.toHaveAttribute("hidden", /.*/);
+  // The open ends after the blur, a beat behind the height, so the details are sharp before the close.
+  await expect(panel.locator(".oc-panel")).toHaveCSS("opacity", "1");
+  await head.click();
+  // One frame after the tap the details still show while they blur out, so the close does not cut them.
+  const mid = await panel.evaluate(
+    (element) =>
+      new Promise<{ hidden: string | null; height: number }>((resolve) =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() =>
+            resolve({
+              hidden: element.getAttribute("hidden"),
+              height: element.getBoundingClientRect().height,
+            }),
+          ),
+        ),
+      ),
+  );
+  expect(mid.hidden).toBeNull();
+  expect(mid.height).toBeGreaterThan(0);
+  await expect(panel).toHaveAttribute("hidden", "until-found");
+  await expect(head).toHaveAttribute("aria-expanded", "false");
+});
+
+test("with reduced motion a card opens at once, with no blur and no rise", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(`${server.url}${ROUTE}`);
+  const head = page.locator(`button[aria-controls="recap-${GAME}"]:not([aria-label])`);
+  await head.click();
+  // The reduced-motion rule sets --oc-dur to 0s, so the next frame holds the end state.
+  const end = await page.locator(`#recap-${GAME} .oc-panel`).evaluate(
+    (element) =>
+      new Promise<string[]>((resolve) =>
+        requestAnimationFrame(() => {
+          const style = getComputedStyle(element);
+          resolve([style.opacity, style.filter, style.translate]);
+        }),
+      ),
+  );
+  expect(end).toEqual(["1", "blur(0px)", "0px"]);
 });
 
 test("the open of a game card keeps its frame rate on a slow phone (AT-10)", async ({ page }) => {

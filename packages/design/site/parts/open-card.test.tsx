@@ -46,7 +46,7 @@ describe("OpenCard", () => {
     expect(chevron.getAttribute("aria-expanded")).toBe("true");
     expect(chevron.getAttribute("aria-label")).toBe("Hide the details");
     expect(panel.hasAttribute("hidden")).toBe(false);
-    expect(head.closest("[data-open]")?.getAttribute("data-open")).toBe("true");
+    expect(head.closest(".open-card")?.getAttribute("data-open")).toBe("true");
     expect(
       within(panel)
         .getAllByRole("listitem")
@@ -62,7 +62,7 @@ describe("OpenCard", () => {
     fireEvent.click(head);
     fireEvent.click(chevron);
     expect(head.getAttribute("aria-expanded")).toBe("false");
-    expect(head.closest("[data-open]")?.getAttribute("data-open")).toBe("false");
+    expect(head.closest(".open-card")?.getAttribute("data-open")).toBe("false");
     await waitFor(() => expect(panel.getAttribute("hidden")).toBe("until-found"));
   });
 
@@ -73,7 +73,23 @@ describe("OpenCard", () => {
       panel.dispatchEvent(new Event("beforematch", { bubbles: true }));
     });
     expect(head.getAttribute("aria-expanded")).toBe("true");
-    expect(panel.hasAttribute("hidden")).toBe(false);
+    expect(head.closest(".open-card")?.getAttribute("data-open")).toBe("true");
+    // After beforematch the browser itself drops the hidden attribute. happy-dom does not, so the open-card e2e spec checks it.
+  });
+
+  it("renders a ui-sdk Collapsible whose two toggles and panel share one state", () => {
+    const { head, panel, chevron } = renderCard();
+    // The panel is the Collapsible panel with hiddenUntilFound, and both toggles sit in the same root.
+    expect(panel.getAttribute("data-slot")).toBe("collapsible-panel");
+    expect(panel.closest('[data-slot="collapsible"]')).toBe(
+      head.closest('[data-slot="collapsible"]'),
+    );
+    expect(chevron.closest('[data-slot="collapsible"]')).toBe(
+      head.closest('[data-slot="collapsible"]'),
+    );
+    fireEvent.click(chevron);
+    expect(head.getAttribute("aria-expanded")).toBe("true");
+    expect(panel.hasAttribute("data-open")).toBe(true);
   });
 
   it("draws a row with no frame and no chevron, with the head as the one toggle and the extra panel content", () => {
