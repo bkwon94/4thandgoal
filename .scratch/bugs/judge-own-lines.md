@@ -34,7 +34,7 @@ Ran 2 tests in 0.001s
 
 OK
 ```
-Test verdict: pending
+Test verdict: PASS
 
 ## Smoke
 
