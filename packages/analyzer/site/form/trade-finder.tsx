@@ -20,6 +20,7 @@ import { StageLines } from "./stage-lines";
 import { TradeBlock } from "./trade-block";
 import { Button } from "@cpc/design/ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
+import { Toggle } from "@cpc/design/ui/toggle-group";
 import {
   SegmentedControl,
   SegmentedControlIndicator,
@@ -227,11 +228,10 @@ function TeamRow({
   avatar?: string;
 }) {
   return (
-    <Button
-      variant="plain"
-      type="button"
-      aria-pressed={lit}
-      onClick={onClick}
+    <Toggle
+      pressed={lit}
+      // A press on the lit row picks it again, so the row calls the pick in both states.
+      onPressedChange={onClick}
       className="press min-h-touch gap-sp-3 rounded-card px-sp-3 py-sp-1 text-ink hover-fine:bg-card focus-visible:outline-accent aria-pressed:bg-card flex w-full cursor-pointer items-center text-left focus-visible:outline-2"
     >
       {avatar ? (
@@ -248,7 +248,7 @@ function TeamRow({
         <b className="text-row truncate leading-tight font-bold">{name}</b>
         <span className="text-meta text-mute">{meta}</span>
       </span>
-    </Button>
+    </Toggle>
   );
 }
 

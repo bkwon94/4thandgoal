@@ -5,6 +5,7 @@
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
+import { Toggle, ToggleGroup } from "@cpc/design/ui/toggle-group";
 import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 import { Headshot } from "@cpc/league/headshot";
@@ -102,20 +103,21 @@ export function PlayerSheet({
         onChange={(event) => setQuery(event.target.value)}
         className="min-h-touch rounded-card border-rule bg-card px-sp-3 text-lead text-ink placeholder:text-mute focus-visible:outline-accent w-full border focus-visible:outline-2"
       />
-      <div role="group" aria-label="Position" className="gap-sp-2 flex flex-wrap">
+      {/* The chips filter the list, so they are a toggle group: one Tab stop, and the arrow keys between the chips.
+          One chip always stays on, and All shows every player. */}
+      <ToggleGroup<Position>
+        aria-label="Position"
+        value={[position]}
+        deselectable={false}
+        onValueChange={(next) => next[0] && setPosition(next[0])}
+        className="gap-sp-2 flex flex-wrap"
+      >
         {POSITIONS.map((p) => (
-          <Button
-            variant="plain"
-            key={p}
-            type="button"
-            aria-pressed={p === position}
-            onClick={() => setPosition(p)}
-            className={cn(PILL, p === position ? PILL_ON : PILL_OFF)}
-          >
+          <Toggle key={p} value={p} className={cn(PILL, p === position ? PILL_ON : PILL_OFF)}>
             {p}
-          </Button>
+          </Toggle>
         ))}
-      </div>
+      </ToggleGroup>
       <ul
         aria-label={source ? `Players of ${source.team.team}` : "Players"}
         className="gap-sp-1 m-0 flex list-none flex-col p-0"

@@ -5,6 +5,11 @@
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from "@cpc/design/ui/segmented-control";
 import { useId, useState } from "react";
 import { ChevronDownIcon, LockIcon } from "lucide-react";
 import { z } from "zod";
@@ -318,8 +323,12 @@ function RollingTotal({ value }: { value: number }) {
   );
 }
 
-/* The toggle of the header: the total by projection or the total with the Swaps. Two equal segments, so the pill slides
-   by its own width on the compositor and a quick second tap retargets it. Reduced motion moves it with no slide. */
+/* The toggle of the header: the total by projection or the total with the Swaps, as a segmented control with its own look.
+   The two segments are equal, so the indicator slides by one segment width, and a quick second tap retargets it.
+   The first placement and reduced motion move it with no slide. */
+const SEGMENT =
+  "press relative z-1 min-h-touch cursor-pointer rounded-pill bg-transparent px-sp-3 font-mono text-meta leading-tight whitespace-nowrap transition-[color,transform] duration-150 data-checked:font-semibold data-checked:text-ink data-unchecked:text-mute";
+
 function TotalToggle({
   swaps,
   withSwaps,
@@ -329,33 +338,22 @@ function TotalToggle({
   withSwaps: boolean;
   onChange: (withSwaps: boolean) => void;
 }) {
-  const segment =
-    "press relative z-1 min-h-touch cursor-pointer rounded-pill bg-transparent px-sp-3 font-mono text-meta leading-tight whitespace-nowrap transition-[color,transform] duration-150 aria-pressed:font-semibold aria-pressed:text-ink aria-[pressed=false]:text-mute";
   return (
-    <span className="rounded-pill bg-raised p-sp-0 relative inline-grid grid-cols-2">
-      <span
-        aria-hidden
-        className={`rounded-pill border-door-hair bg-card inset-y-sp-0 left-sp-0 absolute w-[calc(50%-var(--spacing-sp-0))] border transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${withSwaps ? "translate-x-full" : "translate-x-0"}`}
-      />
-      <Button
-        variant="plain"
-        type="button"
-        aria-pressed={!withSwaps}
-        onClick={() => onChange(false)}
-        className={segment}
-      >
+    <SegmentedControl
+      look="bare"
+      aria-label="Total"
+      value={withSwaps ? "swaps" : "projection"}
+      onValueChange={(next) => next !== null && onChange(next === "swaps")}
+      className="rounded-pill bg-raised p-sp-0 relative isolate inline-grid grid-cols-2"
+    >
+      <SegmentedControlIndicator className="rounded-pill border-door-hair bg-card absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) border transition-[left] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-[activation-direction=none]:transition-none motion-reduce:transition-none" />
+      <SegmentedControlItem value="projection" className={SEGMENT}>
         By projection
-      </Button>
-      <Button
-        variant="plain"
-        type="button"
-        aria-pressed={withSwaps}
-        onClick={() => onChange(true)}
-        className={segment}
-      >
+      </SegmentedControlItem>
+      <SegmentedControlItem value="swaps" className={SEGMENT}>
         {swapsLabel(swaps)}
-      </Button>
-    </span>
+      </SegmentedControlItem>
+    </SegmentedControl>
   );
 }
 

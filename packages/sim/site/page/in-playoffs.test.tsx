@@ -268,14 +268,14 @@ describe("Sim the season in the playoffs", () => {
     render(<SimPage sim={roundTwoWeekSim} you={seed(roundTwoWeekSim, 1)} random={() => 0} />);
     fireEvent.click(screen.getByRole("button", { name: "Sim the season" }));
     const stage = screen.getByRole("region", { name: "Sim replay" });
-    const screens = within(stage).getByRole("list", { name: "Screens" });
+    const screens = within(stage).getByRole("radiogroup", { name: "Screens" });
     expect(
       within(screens)
-        .getAllByRole("button")
-        .map((button) => button.textContent),
+        .getAllByRole("radio")
+        .map((step) => step.textContent),
     ).toEqual(["Playoffs", "Champion"]);
     expect(
-      within(screens).getByRole("button", { name: "Playoffs" }).getAttribute("aria-current"),
-    ).toBe("step");
+      within(screens).getByRole("radio", { name: "Playoffs" }).getAttribute("aria-checked"),
+    ).toBe("true");
   });
 });
