@@ -4,7 +4,6 @@
  */
 "use client";
 
-import { Button } from "@cpc/design/ui/button";
 import { motion } from "framer-motion";
 import { XIcon } from "lucide-react";
 import { useRef, useState } from "react";
@@ -16,9 +15,10 @@ import {
   SheetGrip,
   SheetTitle,
 } from "@cpc/design/ui/sheet";
+import { Radio, RadioGroup, RadioIndicator } from "@cpc/design/ui/radio";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import type { DoorTeam } from "@/lib/data/front-door-data";
-import { FAST, SMOOTH, fadeIn, staggerOf } from "./motion";
+import { fadeIn, staggerOf } from "./motion";
 
 /* The check lands, then the sheet leaves, so the tap reads as done before the page changes. */
 const PICK_BEAT_MS = 420;
@@ -99,32 +99,40 @@ export function TeamSheet({
           <span className="text-meta tracking-caps text-mute font-mono leading-tight uppercase">
             {siteName}
           </span>
-          <SheetTitle className="text-score m-0 leading-tight font-bold tracking-tight">
+          <SheetTitle
+            id="your-team-title"
+            className="text-score m-0 leading-tight font-bold tracking-tight"
+          >
             Which team is yours?
           </SheetTitle>
           <p id="your-team-line" className="text-lead leading-body text-ink-2 m-0">
             Pick once. This page then answers for your team.
           </p>
         </div>
-        {/* The list scrolls inside the sheet. Its end keeps the home bar of an iPhone clear. */}
-        {/* oxlint-disable-next-line design/no-arbitrary-value -- the home bar of an iPhone needs the safe-area inset, which no token adds to a step */}
-        <ul className="gap-sp-1 px-sp-3 pt-sp-1 tablet:pb-sp-4 m-0 flex min-h-0 list-none flex-col overflow-y-auto overscroll-contain pb-[calc(var(--spacing-sp-4)+env(safe-area-inset-bottom))]">
+        {/* The list scrolls inside the sheet. Its end keeps the home bar of an iPhone clear. A press picks a team. An arrow
+            key moves the focus and picks nothing, because a pick closes the sheet, and the reader must reach each team first. */}
+        <RadioGroup
+          aria-labelledby="your-team-title"
+          value={chosen === null ? null : String(chosen)}
+          onValueChange={(next, details) => {
+            if (details.reason !== "item-press" || next === null) return details.cancel();
+            choose(Number(next));
+          }}
+          // oxlint-disable-next-line design/no-arbitrary-value -- the home bar of an iPhone needs the safe-area inset, which no token adds to a step
+          className="gap-sp-1 px-sp-3 pt-sp-1 tablet:pb-sp-4 m-0 flex min-h-0 list-none flex-col overflow-y-auto overscroll-contain pb-[calc(var(--spacing-sp-4)+env(safe-area-inset-bottom))]"
+        >
           {teams.map((team, index) => {
-            const picked = chosen === team.id;
             return (
-              <motion.li
+              <motion.div
                 key={team.id}
                 // With motion off, a row shows at once, so a scan of the floor never reads a row in mid-fade.
                 initial={off ? false : { opacity: 0, y: 8 }}
                 animate={off ? { opacity: 1 } : { opacity: 1, y: 0 }}
                 transition={fadeIn(0.35, 0.12 + staggerOf(index))}
               >
-                <Button
-                  variant="plain"
-                  type="button"
-                  aria-pressed={picked}
-                  onClick={() => choose(team.id)}
-                  className="press min-h-row-touch gap-sp-3 rounded-tile px-sp-3 hover-fine:bg-raised aria-pressed:border-ink aria-pressed:bg-raised flex w-full items-center border border-transparent text-left transition-[background-color,border-color,transform] duration-150"
+                <Radio
+                  value={String(team.id)}
+                  className="press min-h-row-touch gap-sp-3 rounded-tile px-sp-3 hover-fine:bg-raised data-checked:border-ink data-checked:bg-raised flex w-full items-center border border-transparent text-left transition-[background-color,border-color,transform] duration-150"
                 >
                   {team.avatar ? (
                     <img
@@ -143,44 +151,37 @@ export function TeamSheet({
                   <span className="text-meta text-mute flex-none font-mono leading-tight tabular-nums">
                     {team.wins}-{team.losses} · {ordinal(team.rank)}
                   </span>
-                  <PickMark on={picked} off={off} />
-                </Button>
-              </motion.li>
+                  <PickMark />
+                </Radio>
+              </motion.div>
             );
           })}
-        </ul>
+        </RadioGroup>
       </SheetContent>
     </Sheet>
   );
 }
 
-/* The mark of the picked row: the ring fills with ink, then the check draws in (transitions-dev, checkbox check).
-   With motion off, the check shows at once. The mark has no bounce (decision 07). */
-function PickMark({ on, off }: { on: boolean; off: boolean }) {
+/* The mark of the picked row: the Radio indicator. The ring fills with ink, then the check draws in (`pick-check` in
+   globals.css). The mark has no bounce (decision 07). */
+function PickMark() {
   return (
-    <span
+    <RadioIndicator
+      keepMounted
       aria-hidden
-      className={`size-sp-5 flex flex-none items-center justify-center rounded-full border transition-colors duration-150 ${on ? "border-ink bg-ink text-card" : "border-rule"}`}
+      className="size-sp-5 border-rule data-checked:border-ink data-checked:bg-ink data-checked:text-card flex flex-none items-center justify-center rounded-full border transition-colors duration-150"
     >
       <svg viewBox="0 0 16 16" className="size-sp-3" fill="none">
-        <motion.path
+        <path
           d="M3.5 8.5l3 3 6-7"
+          pathLength={1}
           stroke="currentColor"
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={false}
-          animate={{ pathLength: on ? 1 : 0, opacity: on ? 1 : 0 }}
-          transition={
-            off
-              ? { duration: 0 }
-              : {
-                  pathLength: { duration: FAST, ease: SMOOTH, delay: 0.08 },
-                  opacity: { duration: 0.05, delay: 0.08 },
-                }
-          }
+          className="pick-check"
         />
       </svg>
-    </span>
+    </RadioIndicator>
   );
 }

@@ -494,7 +494,7 @@ describe("Reduced motion on the static pages", () => {
   it("fades the sheet of Your team in on the front door, with no move and no blur (AT-46 of front-door)", async () => {
     render(<HomePage />);
     const sheet = await screen.findByRole("dialog", { name: "Which team is yours?" });
-    const row = within(sheet).getAllByRole("button")[0];
+    const row = within(sheet).getAllByRole("radio")[0];
     for (let box: HTMLElement | null = row; box; box = box.parentElement) {
       expect(box.style.transform).not.toMatch(/translate/);
       expect(box.style.filter).not.toMatch(/blur/);

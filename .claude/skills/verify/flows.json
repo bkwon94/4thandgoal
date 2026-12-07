@@ -7,7 +7,7 @@
     "claude": true,
     "layout": true,
     "steps": [
-      { "click": "role=dialog[name=\"Which team is yours?\"] >> role=button" },
+      { "click": "role=dialog[name=\"Which team is yours?\"] >> role=radio" },
       { "click": "role=dialog[name=\"Suggestions\"] >> role=button[name=\"Skip\"]" },
       { "expect": "h1 >> text=/^Ask about /" },
       { "expect": "role=group[name=\"Suggestions\"]" },
@@ -26,7 +26,7 @@
     "claude": false,
     "layout": false,
     "steps": [
-      { "click": "role=dialog[name=\"Which team is yours?\"] >> role=button" },
+      { "click": "role=dialog[name=\"Which team is yours?\"] >> role=radio" },
       { "click": "role=dialog[name=\"Suggestions\"] >> role=button[name=\"Skip\"]" },
       { "click": "role=button[name=\"who has the best roster\"]" },
       { "expect": "role=dialog[name=\"What is the league passphrase?\"]" },

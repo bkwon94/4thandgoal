@@ -43,6 +43,28 @@ describe("the passphrase sheet of the front door", () => {
     );
   });
 
+  it("has one field by the label League passphrase, of type password, with no show toggle (AT-28)", () => {
+    render(
+      <PassphraseSheet siteName="Test league" wrong={false} onPassphrase={noop} onClose={noop} />,
+    );
+    const fields = screen.getAllByLabelText("League passphrase");
+    expect(fields.length).toBe(1);
+    expect(fields[0].tagName).toBe("INPUT");
+    expect(fields[0].getAttribute("type")).toBe("password");
+    const sheet = screen.getByRole("dialog", { name: "What is the league passphrase?" });
+    expect(sheet.querySelectorAll("input:not([aria-hidden])").length).toBe(1);
+    expect(screen.queryByRole("button", { name: /show|hide|reveal/i })).toBeNull();
+    expect(screen.getByRole("form", { name: "Passphrase" }).contains(fields[0])).toBe(true);
+  });
+
+  it("ties the field to its form as a ui-sdk Field", () => {
+    render(
+      <PassphraseSheet siteName="Test league" wrong={false} onPassphrase={noop} onClose={noop} />,
+    );
+    // The Field wires the id of its control, so the field has one even though the sheet sets none.
+    expect(screen.getByLabelText("League passphrase").id).not.toBe("");
+  });
+
   it("leaves the lift above the keyboard to the Drawer, so the content keeps its height", () => {
     render(
       <PassphraseSheet siteName="Test league" wrong={false} onPassphrase={noop} onClose={noop} />,

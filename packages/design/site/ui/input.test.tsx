@@ -22,4 +22,13 @@ describe("Input", () => {
     });
     expect(changes).toEqual(["abc input-change"]);
   });
+
+  it("keeps only the given classes with variant plain", () => {
+    render(
+      <Input variant="plain" aria-label="Ask a question" className="text-lead bg-transparent" />,
+    );
+    expect(screen.getByRole("textbox", { name: "Ask a question" }).className).toBe(
+      "text-lead bg-transparent",
+    );
+  });
 });

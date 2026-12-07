@@ -423,6 +423,23 @@ describe("TradeForm", () => {
     expect(open.getByRole("button", { name: "Done · 1" })).toBeTruthy();
   });
 
+  it("holds the players in one checkbox group, and a press checks a player (AT-27)", async () => {
+    await pickTeam("Your Team", "Pukancun on 3");
+    await pickTeam("Team Two", "Blitz Bakers");
+    fireEvent.click(addPlayer("Your Team"));
+    const open = within(await screen.findByRole("dialog"));
+    const group = within(open.getByRole("group", { name: "Players of Blitz Bakers" }));
+    const benOne = group.getByRole("checkbox", { name: /Ben One/ });
+    expect(benOne.getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(benOne);
+    expect(group.getByRole("checkbox", { name: /Ben One/ }).getAttribute("aria-checked")).toBe(
+      "true",
+    );
+    expect(group.getByRole("checkbox", { name: /Ben Two/ }).getAttribute("aria-checked")).toBe(
+      "false",
+    );
+  });
+
   it("lists each picked player on the card with a from tag, after Done", async () => {
     await pickTeam("Your Team", "Pukancun on 3");
     await pickTeam("Team Two", "Blitz Bakers");

@@ -7,6 +7,8 @@
 import { Button } from "@cpc/design/ui/button";
 import { ArrowUpIcon } from "lucide-react";
 import { useRef, useState } from "react";
+import { Field } from "@cpc/design/ui/field";
+import { Input } from "@cpc/design/ui/input";
 import { Sheet, SheetBackdrop, SheetContent, SheetGrip, SheetTitle } from "@cpc/design/ui/sheet";
 import { useKeyboardField } from "@cpc/design/shell/keyboard";
 
@@ -71,15 +73,19 @@ export function PassphraseSheet({
         {/* The end of the sheet keeps the home bar of an iPhone clear. The keyboard covers the home bar, so the pad drops then. */}
         {/* oxlint-disable-next-line design/no-arbitrary-value -- the home bar of an iPhone needs the safe-area inset, which no token adds to a step */}
         <div className="gap-sp-2 px-sp-5 pt-sp-1 tablet:pb-sp-4 flex flex-col pb-[calc(var(--spacing-sp-4)+var(--spacing-door-safe))]">
-          <form
-            aria-label="League passphrase"
+          {/* The form is the Field, so the Field ties the one password field to it. The form name is short, so the label
+              "League passphrase" finds only the field. */}
+          <Field
+            render={<form />}
+            aria-label="Passphrase"
             className="min-h-ask gap-sp-2 rounded-pill border-rule bg-page py-sp-1 pr-sp-1 pl-sp-5 focus-within:border-ink flex items-center border transition-[border-color] duration-150"
             onSubmit={(event) => {
               event.preventDefault();
               if (typed) onPassphrase(typed);
             }}
           >
-            <input
+            <Input
+              variant="plain"
               type="password"
               value={value}
               onChange={(event) => setValue(event.target.value)}
@@ -102,7 +108,7 @@ export function PassphraseSheet({
             >
               <ArrowUpIcon aria-hidden className="size-sp-5" strokeWidth={2.25} />
             </Button>
-          </form>
+          </Field>
           <Button
             variant="plain"
             type="button"

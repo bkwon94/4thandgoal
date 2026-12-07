@@ -432,7 +432,7 @@ describe("the Change link", () => {
     fireEvent.click(screen.getByRole("button", { name: "Change your team" }));
     expect(chip()).toBeNull();
     const checked = within(pickList()!).getByRole("radio", { checked: true });
-    expect(checked.closest("label")?.textContent).toContain("Lil Fridge");
+    expect(checked.textContent).toContain("Lil Fridge");
     expect(document.activeElement).toBe(checked);
     fireEvent.click(within(pickList()!).getByRole("radio", { name: /Bo Girds/ }));
     expect(within(chip()!).getByText("Bo Girds")).toBeTruthy();
