@@ -87,6 +87,12 @@ describe("the Tour of the front door", () => {
     expect(described).toContain(COPY[0].line);
   });
 
+  it("keeps the Stop card hidden from agents (AT-36)", async () => {
+    render(<HomePage />);
+    const card = await findCard("Suggestions");
+    expect(card.hasAttribute("data-agent-hidden")).toBe(true);
+  });
+
   it('writes "1" to the seen key when Stop 1 opens (AT-23)', async () => {
     render(<HomePage />);
     await findCard("Suggestions");

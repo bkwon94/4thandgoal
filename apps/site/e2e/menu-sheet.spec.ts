@@ -140,7 +140,7 @@ test("a swipe toward the band closes the menu sheet, and the menu button takes t
 
   // The swipe starts on the grip at the foot of the sheet and moves up past the top of the view, in small steps, as a
   // finger does.
-  const box = (await sheet.locator('[data-slot="sheet-grip"]').boundingBox())!;
+  const box = (await sheet.locator('[data-name="sheet-grip"]').boundingBox())!;
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   await page.mouse.move(x, y);

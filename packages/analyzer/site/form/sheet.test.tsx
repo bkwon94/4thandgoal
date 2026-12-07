@@ -35,7 +35,7 @@ describe("the sheet of the analyzer", () => {
         <p>Body</p>
       </Sheet>,
     );
-    expect(document.querySelector('[data-slot="sheet-grip"]')).toBeTruthy();
+    expect(document.querySelector('[data-name="sheet-grip"]')).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Your Team" })).toBeTruthy();
     expect(screen.getByText("Body")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Done" })).toBeTruthy();

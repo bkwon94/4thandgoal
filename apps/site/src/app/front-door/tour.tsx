@@ -539,7 +539,9 @@ function Stops({ stops, onEnd }: { stops: Stop[]; onEnd: () => void }) {
         {/* The content fills the screen and takes no press, so a press anywhere off the card is a press outside. The
             important inset wins over the inline place that the positioner writes. Its fade on close is the wait of the
             exit, so the card and the dim leave together on QUICK. */}
+        {/* The Tour is help for a person, so an agent of the page skips the card. */}
         <StopCardContent
+          data-agent-hidden
           anchor={{ x: 0, y: 0 }}
           className="pointer-events-none !inset-0 h-dvh w-screen transition-opacity data-[ending-style]:opacity-0"
           style={{
