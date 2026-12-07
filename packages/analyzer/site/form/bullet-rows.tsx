@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { Button } from "@cpc/design/ui/button";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 import type { Bullet, Mark as MarkKind } from "../lib/analyze-types";
@@ -31,11 +31,11 @@ function Mark({ mark }: { mark: MarkKind }) {
   );
 }
 
-/* One Bullet as a row. The row is the button of an accordion, so a tap opens its fact under it.
-   The height grows from 0fr to 1fr, the one height method of the site, and the chevron flips with scaleY(-1).
-   The open state and the close state take the same 250 ms with the brand ease-out, so a tap back feels as quick.
+/* One Bullet as a row. The row is the trigger of a Collapsible, so a tap opens its fact under it.
+   The grow panel grows the height from 0fr to 1fr, the one height method of the site, and the chevron flips with scaleY(-1).
+   The open state and the close state take the same 250 ms, so a tap back feels as quick.
    The fact fades in from a 2 px blur with the height, so no half-drawn text shows. Reduced motion opens it at once.
-   A closed fact is inert and hidden from a screen reader, so the reader hears only the open facts.
+   A closed fact stays hidden in the page, so the reader hears only the open facts.
    index is the place of the Bullet in its side, so the stable id stays the same in any band order. */
 function BulletRow({
   bullet,
@@ -47,40 +47,25 @@ function BulletRow({
   index: number;
 }) {
   const [open, setOpen] = useState(false);
-  const factId = useId();
   return (
     <li
       {...stableId("bullet", idBase, index)}
       data-open={open}
       className="group/row border-rule border-b last:border-b-0"
     >
-      <Button
-        variant="plain"
-        type="button"
-        aria-expanded={open}
-        aria-controls={factId}
-        onClick={() => setOpen(!open)}
-        className="press min-h-touch gap-x-sp-1 px-sp-1 py-sp-2 text-lead text-ink-2 focus-visible:outline-accent grid w-full cursor-pointer grid-cols-[var(--spacing-sp-4)_minmax(0,1fr)_auto] items-start text-left focus-visible:outline-2 focus-visible:-outline-offset-2"
-      >
-        <Mark mark={bullet.mark} /> <span data-bullet-text>{bullet.text}</span>
-        <ChevronDown
-          aria-hidden="true"
-          className="mt-sp-0 size-sp-5 text-mute transition-transform duration-250 ease-out group-data-[open=true]/row:[transform:scaleY(-1)] motion-reduce:transition-none [&_path]:[vector-effect:non-scaling-stroke]"
-        />
-      </Button>
-      <div
-        id={factId}
-        aria-hidden={!open}
-        inert={!open}
-        className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-250 ease-out group-data-[open=true]/row:grid-rows-[1fr] motion-reduce:transition-none"
-      >
-        <div className="min-h-0 overflow-hidden">
+      <Collapsible open={open} onOpenChange={setOpen}>
+        <CollapsibleTrigger className="press min-h-touch gap-x-sp-1 px-sp-1 py-sp-2 text-lead text-ink-2 focus-visible:outline-accent grid w-full cursor-pointer grid-cols-[var(--spacing-sp-4)_minmax(0,1fr)_auto] items-start text-left focus-visible:outline-2 focus-visible:-outline-offset-2">
+          <Mark mark={bullet.mark} /> <span data-bullet-text>{bullet.text}</span>
+          <ChevronDown
+            aria-hidden="true"
+            className="mt-sp-0 size-sp-5 text-mute transition-transform duration-250 ease-out group-data-[open=true]/row:[transform:scaleY(-1)] motion-reduce:transition-none [&_path]:[vector-effect:non-scaling-stroke]"
+          />
+        </CollapsibleTrigger>
+        <CollapsiblePanel grow>
           {/* The padding sits on the inner box, never on the 0fr track, so the closed row keeps no strip of height. */}
-          <p className="pr-sp-1 pb-sp-3 pl-sp-6 text-meta text-mute m-0 opacity-0 blur-[2px] transition-[opacity,filter] duration-250 ease-out group-data-[open=true]/row:opacity-100 group-data-[open=true]/row:blur-none motion-reduce:transition-none">
-            {bullet.fact_text}
-          </p>
-        </div>
-      </div>
+          <p className="pr-sp-1 pb-sp-3 pl-sp-6 text-meta text-mute m-0">{bullet.fact_text}</p>
+        </CollapsiblePanel>
+      </Collapsible>
     </li>
   );
 }

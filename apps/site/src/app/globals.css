@@ -1024,16 +1024,8 @@ html:not([data-hydrated]) [data-draw] {
     }
   }
 }
-/* The weeks under "Past weeks" grow on the grid rows, as the accordion of transitions-dev, on --duration-fast and
-   --ease-smooth-out. The chevron flips with them. Under reduced motion both step. */
-@utility menu-past {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 250ms cubic-bezier(0.22, 1, 0.36, 1);
-  &[data-open] {
-    grid-template-rows: 1fr;
-  }
-}
+/* The weeks under "Past weeks" grow in the grow panel of ui/collapsible, as the accordion of transitions-dev, on
+   --duration-fast and --ease-smooth-out. The chevron flips with them. Under reduced motion both step. */
 @utility menu-chevron {
   transition: scale 250ms cubic-bezier(0.22, 1, 0.36, 1);
   &[data-open] {

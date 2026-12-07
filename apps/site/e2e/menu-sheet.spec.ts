@@ -30,7 +30,9 @@ const readSheet = () => ({
   top: document
     .querySelector("[data-menu-sheet]:not([data-slot='drawer-backdrop'])")!
     .getBoundingClientRect().top,
-  list: document.querySelector(".menu-past")!.getBoundingClientRect().height,
+  list: document
+    .querySelector("[data-menu-sheet] [data-slot='collapsible-panel']")!
+    .getBoundingClientRect().height,
 });
 
 /* Hold each tap on "Past weeks" for `frames` frames before the page gets it. A slow CI runner starts the motion of the
@@ -65,7 +67,12 @@ async function holdPastTaps(page: Page, frames: number) {
 async function togglePast(page: Page, expanded: boolean) {
   const button = page.getByRole("button", { name: "Past weeks" });
   const listHeight = () =>
-    page.evaluate(() => document.querySelector(".menu-past")!.getBoundingClientRect().height);
+    page.evaluate(
+      () =>
+        document
+          .querySelector("[data-menu-sheet] [data-slot='collapsible-panel']")!
+          .getBoundingClientRect().height,
+    );
   const before = await listHeight();
   await page.evaluate(() => {
     (window as unknown as { doorSamples: unknown[] }).doorSamples = [];

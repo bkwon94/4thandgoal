@@ -10,7 +10,8 @@ import {
   SegmentedControlIndicator,
   SegmentedControlItem,
 } from "@cpc/design/ui/segmented-control";
-import { useId, useState } from "react";
+import { useState } from "react";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { ChevronDownIcon, LockIcon } from "lucide-react";
 import { z } from "zod";
 
@@ -193,43 +194,26 @@ function RowLine({ row, open }: { row: LineupRow; open: boolean | null }) {
 const ROW_GRID = "grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-x-sp-3 py-sp-2";
 
 /* The detail of a row: a fact line, then the main line under a red rule. It opens taller in place and comes into focus
-   from a blur, so only the rows under it move down. With reduced motion it shows with no move. */
-function Detail({
-  id,
-  open,
-  fact,
-  line,
-}: {
-  id: string;
-  open: boolean;
-  fact: string;
-  line: string | null;
-}) {
+   from a blur in the grow panel, so only the rows under it move down. With reduced motion it shows with no move. */
+function Detail({ fact, line }: { fact: string; line: string | null }) {
   return (
-    <div
-      id={id}
-      aria-hidden={!open}
-      inert={!open}
-      className={`grid transition-[grid-template-rows] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
-    >
-      <div className="min-h-0 overflow-hidden">
-        <div
-          // oxlint-disable-next-line design/no-arbitrary-value -- the detail lines up under the 3rem rank column plus one step, a one-off
-          className={`gap-sp-2 pb-sp-3 ml-[calc(3rem+var(--spacing-sp-3))] flex flex-col transition-[opacity,filter] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:blur-none motion-reduce:transition-none ${open ? "opacity-100 blur-none" : "opacity-0 blur-[4px]"}`}
-        >
-          <p className="text-meta text-mute m-0 font-mono leading-tight">{fact}</p>
-          {line && (
-            // The reason of a Swap comes after the check, so it lands in the open row with a soft focus from a blur.
-            <p
-              key={line}
-              className="border-accent pl-sp-2 text-body leading-body text-ink m-0 border-l-2 transition-[opacity,filter] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:blur-none starting:opacity-0 starting:blur-[2px]"
-            >
-              {line}
-            </p>
-          )}
-        </div>
+    <CollapsiblePanel grow>
+      <div
+        // oxlint-disable-next-line design/no-arbitrary-value -- the detail lines up under the 3rem rank column plus one step, a one-off
+        className="gap-sp-2 pb-sp-3 ml-[calc(3rem+var(--spacing-sp-3))] flex flex-col"
+      >
+        <p className="text-meta text-mute m-0 font-mono leading-tight">{fact}</p>
+        {line && (
+          // The reason of a Swap comes after the check, so it lands in the open row with a soft focus from a blur.
+          <p
+            key={line}
+            className="border-accent pl-sp-2 text-body leading-body text-ink m-0 border-l-2 transition-[opacity,filter] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:blur-none starting:opacity-0 starting:blur-[2px]"
+          >
+            {line}
+          </p>
+        )}
       </div>
-    </div>
+    </CollapsiblePanel>
   );
 }
 
@@ -251,7 +235,6 @@ function detailOf(row: LineupRow): { fact: string; line: string | null } | null 
 
 /* One slot of the lineup. A row with detail is a button that opens the detail in place. */
 function Row({ row, open, onToggle }: { row: LineupRow; open: boolean; onToggle: () => void }) {
-  const id = useId();
   const detail = detailOf(row);
   if (!detail) {
     return (
@@ -262,17 +245,14 @@ function Row({ row, open, onToggle }: { row: LineupRow; open: boolean; onToggle:
   }
   return (
     <li className="border-rule border-b last:border-b-0" data-slot={row.slot}>
-      <Button
-        variant="plain"
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={onToggle}
-        className={`${ROW_GRID} press w-full cursor-pointer bg-transparent text-left`}
-      >
-        <RowLine row={row} open={open} />
-      </Button>
-      <Detail id={id} open={open} fact={detail.fact} line={detail.line} />
+      <Collapsible open={open} onOpenChange={onToggle}>
+        <CollapsibleTrigger
+          className={`${ROW_GRID} press w-full cursor-pointer bg-transparent text-left`}
+        >
+          <RowLine row={row} open={open} />
+        </CollapsibleTrigger>
+        <Detail fact={detail.fact} line={detail.line} />
+      </Collapsible>
     </li>
   );
 }

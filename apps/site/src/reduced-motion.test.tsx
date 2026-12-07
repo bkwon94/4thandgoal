@@ -503,7 +503,7 @@ describe("Reduced motion on the static pages", () => {
     await waitFor(() => expect(row.parentElement!.style.opacity).toBe("1"));
   });
 
-  it("fades the strip of a Suggestion in and across to another fact, with no move and no blur (AT-43, AT-44)", async () => {
+  it("opens the strip of a Suggestion and moves it to another fact, with no move and no blur (AT-43, AT-44)", async () => {
     localStorage.setItem("cpc.your-team", "3");
     // A kept passphrase lets the first tap show the fact strip with no passphrase modal first.
     localStorage.setItem("cpc.passphrase", "cornerstone-test");
@@ -523,8 +523,13 @@ describe("Reduced motion on the static pages", () => {
         expect(part.style.filter).not.toMatch(/blur/);
         expect(part.style.height).not.toBe("0px");
       }
-      // The fade of the strip ends at full opacity.
-      await waitFor(() => expect(box.style.opacity).toBe("1"));
+      // The strip opens in the grow panel of a ui-sdk Collapsible, which turns each of its transitions off.
+      const panel = strip.closest<HTMLElement>("[data-slot='collapsible-panel']")!;
+      expect(panel.hasAttribute("hidden")).toBe(false);
+      for (const part of [panel, ...panel.querySelectorAll<HTMLElement>("*")].filter((el) =>
+        /(^|\s)transition-\[(grid|opacity)/.test(el.className),
+      ))
+        expect(part.className).toContain("motion-reduce:transition-none");
     }
   });
 

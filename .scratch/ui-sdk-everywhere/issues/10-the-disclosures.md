@@ -10,8 +10,8 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-29.
 
 **Status:** ready-for-agent
 
-- [ ] Each of the 13 disclosures is a ui-sdk `Collapsible`.
-- [ ] With the menu sheet open, a press of `Past weeks` opens the panel and sets `aria-expanded="true"` (AT-29).
-- [ ] The finish list and the suggestions have no `framer-motion` code for an open or a close.
-- [ ] The front door e2e specs pass with 0 retries.
-- [ ] Each box of the ticket holds after the pixel diff target passes against `main`, with 0 failed shots. The open disclosure and Past weeks open-state shots are in the run.
+- [x] Each of the 13 disclosures is a ui-sdk `Collapsible`.
+- [x] With the menu sheet open, a press of `Past weeks` opens the panel and sets `aria-expanded="true"` (AT-29).
+- [x] The finish list and the suggestions have no `framer-motion` code for an open or a close.
+- [x] The front door e2e specs pass with 0 retries.
+- [x] Each box of the ticket holds after the pixel diff target passes against `main`, with 0 failed shots. The open disclosure and Past weeks open-state shots are in the run.

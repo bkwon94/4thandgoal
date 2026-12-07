@@ -2,7 +2,7 @@
  * Tests for the trade card of the front door at /: the two sides with the points of each player, the tug bar, and the
  * Lean of a Trade check, and the one card of Trade ideas with a row per offer. The streams are real runs with the card.
  */
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import { stubGlobal } from "../../test/stubs";
 import { readFixtureSite } from "@/fixtures/sites";
@@ -122,11 +122,13 @@ describe("the trade card of a Trade check", () => {
     );
     const why = within(card).getByRole("button", { name: /Why/ });
     expect(why.getAttribute("aria-expanded")).toBe("false");
-    expect(detailOf(why).getAttribute("aria-hidden")).toBe("true");
+    // The Case waits in the closed panel of a ui-sdk Collapsible.
+    expect(detailOf(why).getAttribute("data-slot")).toBe("collapsible-panel");
+    expect(detailOf(why).hasAttribute("hidden")).toBe(true);
     fireEvent.click(why);
     expect(why.getAttribute("aria-expanded")).toBe("true");
     const detail = detailOf(why);
-    expect(detail.getAttribute("aria-hidden")).toBe("false");
+    await waitFor(() => expect(detail.hasAttribute("hidden")).toBe(false));
     expect(detail.textContent).toContain("If Bo Girds will say yes, send this right away");
     expect(detail.querySelectorAll("[data-bullet-text]")).toHaveLength(3);
   });
@@ -157,6 +159,7 @@ describe("the trade card of Trade ideas", () => {
     expect(offers[0].textContent).toContain("Sell Henry while his season rank still looks good");
     expect(rows.map((row) => row.getAttribute("aria-expanded"))).toEqual(["true", "false"]);
     const first = detailOf(rows[0]);
+    expect(first.getAttribute("data-slot")).toBe("collapsible-panel");
     expect(
       within(first)
         .getAllByRole("list", { name: /\bgets?$/ })

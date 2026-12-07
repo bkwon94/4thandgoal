@@ -14,10 +14,6 @@ export const SHEET_SPRING: Transition = { type: "spring", bounce: 0.12, duration
    Suggestion morphs into its question on it. Critically damped, as a reposition of apple-design. */
 export const GLIDE: Transition = { type: "spring", bounce: 0, duration: 0.45 };
 
-/* "More" springs open from its pill with a hair of bounce, as the Morph Navbar of scrolltide. Only the open springs: a
-   close never bounces, so it gets out of the way. */
-export const MORE_SPRING: Transition = { type: "spring", bounce: 0.15, duration: 0.4 };
-
 /* The layoutId that a Suggestion chip and the question of its Answer share, so the chip morphs into the question. */
 export const morphId = (key: string) => `suggestion-${key}`;
 
