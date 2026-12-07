@@ -99,6 +99,8 @@ function expectNoMove(root: HTMLElement) {
    about one second. The happy-dom animation runs in real time, so the wait is longer than the default of one second.
    The hidden native radio of a segmented control item is a form proxy that never shows, so the check skips it. */
 async function expectShown(root: HTMLElement) {
+  // happy-dom loads no image, and an avatar keeps its image out of sight until it loads, so each image loads here as in a browser.
+  root.querySelectorAll("img").forEach((img) => fireEvent.load(img));
   await waitFor(
     () => {
       for (const part of [root, ...root.querySelectorAll<HTMLElement>("*")]) {

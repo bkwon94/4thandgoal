@@ -49,12 +49,17 @@ function TeamRow({
   );
 }
 
-/* A chip of the best player of one side: the small avatar of its team, then "Best", the player, and the points. */
+/* A chip of the best player of one side: the small avatar of its team, then "Best", the player, and the points.
+   No team name sits in the chip, so the avatar carries it. */
 function BestChip({ side, avatars }: { side: MatchupSide; avatars: AvatarMap }) {
   if (side.top === null) return null;
   return (
     <>
-      <Avatar src={avatarSrc(avatars, side.team.roster_id)} size={CHIP_AVATAR} />
+      <Avatar
+        src={avatarSrc(avatars, side.team.roster_id)}
+        size={CHIP_AVATAR}
+        name={side.team.name}
+      />
       {`Best ${shortName(side.top.name)} ${num(side.top.points)}`}
     </>
   );

@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { type ReactNode, forwardRef } from "react";
 import { ArrowRightIcon } from "lucide-react";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
+import { Avatar } from "@cpc/league/avatar";
 import type { DoorAnswer } from "@/lib/data/front-door-data";
 import type { TopicRow } from "@/lib/data/topics-schema";
 import { type LiveSource, readTimeLine, useLiveMatchup } from "./live-matchup";
@@ -172,12 +173,10 @@ function AnswerRow({ row, avatar }: { row: TopicRow; avatar: string | null | und
           className={`h-sp-5 w-sp-1 rounded-pill ${row.you ? "bg-accent" : "bg-rule"}`}
         />
       ) : avatar ? (
-        <img
+        <Avatar
           src={avatar}
-          alt=""
-          width={24}
-          height={24}
-          className={`size-sp-6 bg-raised flex-none rounded-full object-cover ${row.you ? "ring-accent ring-2" : ""}`}
+          size={24}
+          className={`bg-raised flex-none rounded-full object-cover ${row.you ? "ring-accent ring-2" : ""}`}
         />
       ) : (
         <span aria-hidden className="size-sp-6 bg-raised flex-none rounded-full" />

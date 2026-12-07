@@ -4,6 +4,7 @@
  */
 "use client";
 
+import { Avatar } from "@cpc/league/avatar";
 import { motion } from "framer-motion";
 import { XIcon } from "lucide-react";
 import { useRef, useState } from "react";
@@ -135,12 +136,9 @@ export function TeamSheet({
                   className="press min-h-row-touch gap-sp-3 rounded-tile px-sp-3 hover-fine:bg-raised data-checked:border-ink data-checked:bg-raised flex w-full items-center border border-transparent text-left transition-[background-color,border-color,transform] duration-150"
                 >
                   {team.avatar ? (
-                    <img
+                    <Avatar
                       src={team.avatar}
-                      alt=""
-                      width={28}
-                      height={28}
-                      className="size-avatar bg-raised flex-none rounded-full object-cover"
+                      className="bg-raised flex-none rounded-full object-cover"
                     />
                   ) : (
                     <span aria-hidden className="size-avatar bg-raised flex-none rounded-full" />
