@@ -11,6 +11,7 @@ import {
   Collapsible as Root,
   CollapsiblePanel as Panel,
   CollapsibleTrigger as Trigger,
+  createCollapsibleController,
 } from "@ui-sdk/react/collapsible";
 import { cn } from "../lib/utils";
 
@@ -37,4 +38,4 @@ function CollapsiblePanel({ className, ...props }: React.ComponentProps<typeof P
   );
 }
 
-export { Collapsible, CollapsiblePanel, CollapsibleTrigger };
+export { Collapsible, CollapsiblePanel, CollapsibleTrigger, createCollapsibleController };

@@ -521,20 +521,23 @@
    curve from its spring sampler, and the reduced-motion rule here sets --oc-dur to 0s. A child selector of the open state and a
    long linear() curve cannot be Tailwind classes cleanly, so they live here. */
 @layer components {
-  /* The height grows from 0fr to 1fr, the one height method of the site. The inner box clips the panel while it grows. */
+  /* The height grows from 0fr to 1fr, the one height method of the site. The inner box clips the panel while it grows.
+     The open state reads the data-open of the Collapsible panel, which drops it before the panel checks for a running
+     transition. So a close starts its transitions at once, and the panel stays shown until they end. */
   .oc-body {
     display: grid;
     grid-template-rows: 0fr;
     transition: grid-template-rows var(--oc-dur) var(--oc-spring);
   }
-  .open-card[data-open="true"] .oc-body {
+  .oc-body:has(> .oc-inner[data-open]) {
     grid-template-rows: 1fr;
   }
   .oc-inner {
     min-height: 0;
     overflow: hidden;
   }
-  /* The details come into focus from a 6px blur with a short rise, a beat behind the height, so no half-drawn text shows. */
+  /* The details come into focus from a 6px blur with a short rise, a beat behind the height, so no half-drawn text shows.
+     The panel finishes each transition that starts in the frame it opens, so the open starts from data-starting-style. */
   .oc-panel {
     opacity: 0;
     filter: blur(6px);
@@ -544,7 +547,7 @@
       filter calc(var(--oc-dur) * 0.9) ease,
       translate var(--oc-dur) var(--oc-spring);
   }
-  .open-card[data-open="true"] .oc-panel {
+  .oc-inner[data-open]:not([data-starting-style]) .oc-panel {
     opacity: 1;
     filter: blur(0);
     translate: 0 0;

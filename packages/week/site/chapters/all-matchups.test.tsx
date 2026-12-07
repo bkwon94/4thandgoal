@@ -132,7 +132,7 @@ describe("AllMatchups", () => {
     expect(links[0].textContent).toBe("Manager page of The Blue Tent");
     expect(links[0].getAttribute("href")).toBe(`/2026/managers/${pick.sides[0].team.roster_id}/`);
     // The open card takes the brand edge.
-    expect(button.closest("[data-open]")?.getAttribute("data-open")).toBe("true");
+    expect(button.closest(".open-card")?.getAttribute("data-open")).toBe("true");
   });
 
   it("closes the recap on a second tap", async () => {
@@ -142,7 +142,7 @@ describe("AllMatchups", () => {
     fireEvent.click(button);
     expect(button.getAttribute("aria-expanded")).toBe("false");
     await waitFor(() => expect(panelOf(button).getAttribute("hidden")).toBe("until-found"));
-    expect(button.closest("[data-open]")?.getAttribute("data-open")).toBe("false");
+    expect(button.closest(".open-card")?.getAttribute("data-open")).toBe("false");
   });
 
   it("shows no Manager page link when the season has no managers file", () => {
