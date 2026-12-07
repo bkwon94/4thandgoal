@@ -470,18 +470,19 @@
   /* A control on a touch screen. Two quick taps on a control, such as a step of the season sim, would zoom the page,
      so manipulation keeps the pan and the pinch zoom and turns off only the double-tap zoom. It also lets the tap fire
      at once. A long press on a button would select its label, and a label is a control, not content, so a button takes
-     no text selection. Body text keeps its selection, so a manager can still copy a name or a score. */
+     no text selection. Body text keeps its selection, so a manager can still copy a name or a score.
+     A tab of the ui-sdk Tabs is the one element in a tablist with aria-selected, so that selector picks each tab. */
   a[href],
   button,
   summary,
   label,
   [role="button"],
-  [role="tab"] {
+  [role="tablist"] [aria-selected] {
     touch-action: manipulation;
   }
   button,
   [role="button"],
-  [role="tab"] {
+  [role="tablist"] [aria-selected] {
     -webkit-user-select: none;
     user-select: none;
   }
