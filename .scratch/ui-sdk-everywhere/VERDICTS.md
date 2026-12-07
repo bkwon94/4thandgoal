@@ -1,4 +1,4 @@
-ACCEPTANCE.md: fbe5cefb6ebc2506bd43d11450d317a83626cc54
+ACCEPTANCE.md: a4924b3324d72fd8aa270ad435605330227b6b96
 EVIDENCE.md: ce8d1dbecf90166438ceaf538bc9140c8da6097b
 
 Test verdicts
@@ -6,7 +6,7 @@ AT-1: PASS
 AT-2: PASS
 AT-3: PASS
 AT-4: PASS
-AT-5: BLOCKED The Then line says the only direct-dependency changes are `@ui-sdk/react`, `@ui-sdk/core`, and the removal of `@base-ui/react`, but output.txt shows the diff also adds `"@cpc/design": "workspace:*"` as a dependency of `packages/league/site`.
+AT-5: PASS
 AT-6: PASS
 AT-7: PASS
 AT-8: PASS
@@ -25,7 +25,7 @@ AT-20: PASS
 AT-21: PASS
 AT-22: PASS
 AT-23: PASS
-AT-24: PASS
+AT-24: FAIL The Then line needs `aria-selected="true"` on the second chip, but `e2e-output.txt` logs only the tablist and its tabs, and no file shows that attribute after the press.
 AT-25: PASS
 AT-26: PASS
 AT-27: PASS
