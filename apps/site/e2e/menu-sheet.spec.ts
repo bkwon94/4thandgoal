@@ -126,8 +126,11 @@ test("the top edge of the menu sheet stays still when the motion of Past weeks s
   await checkTopEdge(page, 30);
 });
 
-/* With reduced motion the list of weeks opens at full height on the first frame after the tap, and no part of its
-   panel runs a transition. */
+/* With reduced motion the list of weeks opens at full height at once, and no part of its panel runs a transition.
+   The panel of ui-sdk holds data-starting-style from the tap until a frame and a timer later, and the start style of the
+   grow panel is a row of 0fr. A busy runner can paint a frame inside that span, so a read one frame after the tap can
+   see a height of 0 with no motion at all. The test reads the panel at the moment the start style leaves it instead.
+   With motion on, a transition of the rows starts at that moment, and the height is near 0. */
 test("with reduced motion Past weeks opens at once, with no transition", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.route(
@@ -139,22 +142,30 @@ test("with reduced motion Past weeks opens at once, with no transition", async (
   await expect(page.getByRole("dialog", { name: "Pages" })).toBeVisible();
   const past = page.getByRole("button", { name: "Past weeks" });
   const id = (await past.getAttribute("aria-controls"))!;
+  // Watch the panel before the tap, so the read happens on the change of its attributes and not after a fixed time.
+  await page.locator(`#${id}`).evaluate((panel) => {
+    const store = window as unknown as { pastOpen?: { height: number; running: number } };
+    const observer = new MutationObserver(() => {
+      if (panel.hasAttribute("hidden") || panel.hasAttribute("data-starting-style")) return;
+      if (!panel.hasAttribute("data-open")) return;
+      observer.disconnect();
+      store.pastOpen = {
+        height: panel.getBoundingClientRect().height,
+        running: panel
+          .getAnimations({ subtree: true })
+          .filter((animation) => animation.playState === "running").length,
+      };
+    });
+    observer.observe(panel, { attributes: true });
+  });
   await past.click();
   await expect(past).toHaveAttribute("aria-expanded", "true");
-  // The next frame after the open holds the end state: the full height, and no running transition in the panel.
-  const first = await page.locator(`#${id}`).evaluate(
-    (panel) =>
-      new Promise<{ height: number; running: number }>((resolve) =>
-        requestAnimationFrame(() =>
-          resolve({
-            height: panel.getBoundingClientRect().height,
-            running: panel
-              .getAnimations({ subtree: true })
-              .filter((animation) => animation.playState === "running").length,
-          }),
-        ),
-      ),
-  );
+  // The panel at the moment its start style leaves holds the end state: the full height, and no running transition.
+  const first = (await (
+    await page.waitForFunction(
+      () => (window as unknown as { pastOpen?: { height: number; running: number } }).pastOpen,
+    )
+  ).jsonValue())!;
   const list = page.getByRole("list", { name: "Past weeks" });
   const full = (await list.boundingBox())!.height;
   expect(first.running).toBe(0);
