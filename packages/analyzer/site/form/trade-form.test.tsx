@@ -338,11 +338,11 @@ describe("TradeForm", () => {
     expect(within(card("Your Team")).getByText("Pukancun on 3")).toBeTruthy();
   });
 
-  it("swaps a failed avatar to the default image once", async () => {
+  it("shows the default image for a failed avatar", async () => {
     await pickTeam("Your Team", "Pukancun on 3");
     const img = slot("Your Team").querySelector("img")!;
     fireEvent.error(img);
-    expect(img.getAttribute("src")).toContain("/images/avatar-default.svg");
+    expect(slot("Your Team").querySelector('img[src$="/images/avatar-default.svg"]')).toBeTruthy();
   });
 
   it("dims a team that is in the trade in the team sheet", async () => {

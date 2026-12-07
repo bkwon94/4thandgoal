@@ -34,11 +34,11 @@ describe("TeamPicker avatar", () => {
     expect(renderPicker(null).getAttribute("src")).toBe(DEFAULT_SRC);
   });
 
-  it("swaps to the default avatar when a real avatar fails to load", () => {
+  it("shows the default avatar when a real avatar fails to load", () => {
     const img = renderPicker("https://cdn.test/a.png");
     expect(img.getAttribute("src")).toBe("https://cdn.test/a.png");
     fireEvent.error(img);
-    expect(img.getAttribute("src")).toBe(DEFAULT_SRC);
+    expect(img.parentElement!.querySelector(`img[src="${DEFAULT_SRC}"]`)).toBeTruthy();
   });
 });
 

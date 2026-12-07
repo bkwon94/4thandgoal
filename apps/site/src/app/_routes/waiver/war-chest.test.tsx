@@ -117,7 +117,12 @@ describe("the drift field", () => {
       "Courtland Sutton, $3",
     ]);
     expect(within(orbs[0]).getByText("$23")).toBeTruthy();
-    const sizes = orbs.map((orb) => orb.querySelector("img")!.style.width);
+    // Each headshot loads, so its image takes its size in place of the default image.
+    const sizes = orbs.map((orb) => {
+      const img = orb.querySelector("img")!;
+      fireEvent.load(img);
+      return img.style.width;
+    });
     expect(sizes).toEqual(["88px", "64px", "64px", "52px", "52px", "52px"]);
   });
 
@@ -289,12 +294,16 @@ describe("the list", () => {
 });
 
 describe("the headshots", () => {
-  it("shows the Sleeper headshot, and swaps a missing one to the default once", () => {
+  it("shows the Sleeper headshot, and the default one in place of a missing one", () => {
     renderBoard();
     const img = within(field()).getAllByRole("button")[0].querySelector("img")!;
     expect(img.getAttribute("src")).toBe("https://sleepercdn.com/content/nfl/players/7567.jpg");
     fireEvent.error(img);
-    expect(img.getAttribute("src")).toBe("/images/headshot-default.svg");
+    expect(
+      within(field())
+        .getAllByRole("button")[0]
+        .querySelector('img[src="/images/headshot-default.svg"]'),
+    ).toBeTruthy();
     // A second error keeps the default, so a missing default file never loops.
     img.setAttribute("src", "broken.svg");
     fireEvent.error(img);

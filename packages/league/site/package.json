@@ -10,6 +10,9 @@
     "./images": "./images.ts",
     "./live-names": "./live-names.tsx"
   },
+  "dependencies": {
+    "@cpc/design": "workspace:*"
+  },
   "peerDependencies": {
     "react": "^19.3.1"
   },
