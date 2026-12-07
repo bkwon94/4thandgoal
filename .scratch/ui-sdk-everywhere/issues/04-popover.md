@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-2 and AT-4.
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The `popover` Wrapper renders ui-sdk `Popover`, and its pass-through test passes.
 - [x] The grade popover has no `framer-motion` import for its open and close.
