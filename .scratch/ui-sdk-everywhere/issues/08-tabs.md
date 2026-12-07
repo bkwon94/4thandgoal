@@ -8,7 +8,7 @@ Spec: `.scratch/ui-sdk-everywhere/PRD.md`. Acceptance tests AT-22 and AT-24.
 
 **Blocked by:** 07
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The `tabs` Wrapper exists, and its pass-through test passes.
 - [x] On `/analyze/`, ArrowRight moves the focus and `aria-selected="true"` to the next side tab (AT-22).
