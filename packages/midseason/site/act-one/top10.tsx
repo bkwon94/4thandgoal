@@ -84,7 +84,7 @@ export function Top10({ chapter }: { chapter: Top10Chapter }) {
       {/* The switch picks the board, so it is tabs: one Tab stop, and the arrow keys between the segments. Each segment is a
           44px text tab, and aria-selected tells a screen reader which one is chosen. The 2px accent underline is the indicator
           of the tabs, and it slides under the chosen one on a transform, so the slide stays on the GPU. It is a CSS transition,
-          so the reduced-motion rule of globals.css stops it, and the first placement does not slide. The root adds no box, so the chapter spaces the switch and the board as before. */}
+          so the reduced-motion rule of globals.css stops it, and the first placement does not slide. The root adds no box, so the chapter spaces the switch and the board as its own children. */}
       <Tabs
         value={board?.position ?? null}
         onValueChange={(next) => next !== null && setChosen(next)}
