@@ -54,6 +54,23 @@ pnpm typecheck
 
 `pnpm check` runs typecheck, test, build, and `check:export`. CI runs it on every push. `pnpm check:fast` runs typecheck and test. The commit hook runs it. The hook does not run `pnpm install`. If the hook fails in a worktree with no `node_modules`, run `pnpm install`.
 
+## Pixel diff
+
+`make pixel-diff` proves that a change keeps the look of the site. Run it in `apps/site/` with Node 24 or later.
+
+1. It builds the static export of `main` and of the work tree, each with `CLIENT=cpc` and the same `BUILD_NOW`.
+2. It writes the base shots from the export of `main`, then compares the export of the work tree against them.
+3. It shoots 9 routes and 7 open states at 390x660 WebKit, 810x980, 1080x740, and 1280x800.
+
+The menu sheet and the Past weeks menu get no shot at 1080x740 and 1280x800, because the desktop tier hides them.
+The second side tab of the analyzer gets no shot, because the sides show only after a live Claude call.
+The settings come from decision 04 of `ui-sdk-everywhere`: reduced motion, `threshold: 0.1`, and `maxDiffPixels: 0`.
+
+Each part ticket of `ui-sdk-everywhere` runs it before its merge into the Spec branch. The Judge reads its HTML report as evidence.
+The shots and the report go to a folder per worktree under the temp folder of the system, and the run prints its path.
+No shot is committed, and CI does not run the target, because its base is `main` at the time of the run.
+Set `PIXEL_BASE` to compare against another ref.
+
 ## Schema version
 
 The week pages read `page.json` at schema version 2. The build fails loud on any other version.

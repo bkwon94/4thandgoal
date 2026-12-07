@@ -1,0 +1,170 @@
+/**
+ * The pixel diff of each route and each open state of the static export at PIXEL_URL, at 390x660 WebKit, 810x980, 1080x740, and 1280x800.
+ * Run it with make pixel-diff, which writes the base shots from main and then compares the export of the work tree against them.
+ */
+import { type Page, expect, test } from "@playwright/test";
+import { skipAnnouncements } from "./announcement";
+import { skipTour } from "./tour";
+
+// scripts/pixel-diff.mjs serves one export at this URL for each pass.
+const URL = process.env.PIXEL_URL ?? "";
+
+// The week of the acceptance tests of ui-sdk-everywhere, and the manager page with the longest team name of cpc.
+const WEEK = "/2026/week-12/";
+const MANAGER = "/2026/managers/7/";
+
+// The desktop tier starts at 64rem, and from there the pill bar takes the place of the menu sheet and its button.
+const DESKTOP_WIDTH = 1024;
+
+/*
+ * The 9 routes. Each route gets a full-page shot, except /. The front door opens the fixed team sheet on a first visit,
+ * and a full-page shot of a page taller than the viewport resizes the viewport and moves that sheet (decision 04).
+ */
+const ROUTES: { route: string; fullPage: boolean }[] = [
+  { route: "/", fullPage: false },
+  { route: WEEK, fullPage: true },
+  { route: "/rankings/", fullPage: true },
+  { route: "/2026/managers/", fullPage: true },
+  { route: MANAGER, fullPage: true },
+  { route: "/analyze/", fullPage: true },
+  { route: "/midseason/2026/", fullPage: true },
+  { route: "/sim/2026/", fullPage: true },
+  // No page has this path, so the server gives 404.html, as the Worker does.
+  { route: "/404-pixel-diff/", fullPage: true },
+];
+
+/* An open state: the route, the taps that open the part, and whether only the phone and tablet tiers show the part. */
+type OpenState = {
+  name: string;
+  route: string;
+  belowDesktop?: boolean;
+  // The front door states start as a manager with a kept team, no kept passphrase, and the Tour and each Announcement seen.
+  keptTeam?: boolean;
+  open: (page: Page) => Promise<void>;
+};
+
+async function openMenu(page: Page) {
+  await page.getByRole("button", { name: "Open the menu" }).click();
+  await expect(page.locator("[data-menu-sheet]:not([data-slot='drawer-backdrop'])")).toBeVisible();
+}
+
+async function openMore(page: Page) {
+  const more = page
+    .getByRole("group", { name: "Suggestions" })
+    .getByRole("button", { name: "More" });
+  await more.click();
+  await expect(more).toHaveAttribute("aria-expanded", "true");
+}
+
+/*
+ * The open states of AT-2 that hold still on two runs of one commit. Each gets a viewport shot. The second side tab of
+ * the analyzer is not here: the sides show only after a grade, and each grade comes from a live Claude call.
+ */
+const OPEN_STATES: OpenState[] = [
+  { name: "menu-sheet", route: "/rankings/", belowDesktop: true, open: openMenu },
+  {
+    name: "past-weeks",
+    route: "/rankings/",
+    belowDesktop: true,
+    open: async (page) => {
+      await openMenu(page);
+      const past = page.getByRole("button", { name: "Past weeks" });
+      await past.click();
+      await expect(past).toHaveAttribute("aria-expanded", "true");
+    },
+  },
+  {
+    name: "grade-popover",
+    route: MANAGER,
+    open: async (page) => {
+      const grade = page.getByRole("button", { name: /how the grade reads/ }).first();
+      await grade.scrollIntoViewIfNeeded();
+      await grade.click();
+      await expect(grade).toHaveAttribute("aria-expanded", "true");
+    },
+  },
+  // The "More" panel of the Suggestions is one of the disclosures of ticket 10.
+  { name: "disclosure", route: "/", keptTeam: true, open: openMore },
+  {
+    // The Open card of game 3 of the week, as the floor opens it.
+    name: "open-card",
+    route: WEEK,
+    open: async (page) => {
+      const head = page.locator('button[aria-controls="recap-3"]:not([aria-label])');
+      await head.scrollIntoViewIfNeeded();
+      await head.click();
+      await expect(head).toHaveAttribute("aria-expanded", "true");
+    },
+  },
+  {
+    name: "team-sheet",
+    route: "/",
+    keptTeam: true,
+    open: async (page) => {
+      await page.getByRole("button", { name: /Change the team/ }).click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+    },
+  },
+  {
+    // A weekly Topic from "More" needs no API, and the first action with no kept passphrase opens the passphrase sheet.
+    name: "passphrase-sheet",
+    route: "/",
+    keptTeam: true,
+    open: async (page) => {
+      await openMore(page);
+      await page.getByRole("list", { name: "All Topics" }).getByRole("button").first().click();
+      await expect(
+        page.getByRole("dialog", { name: "What is the league passphrase?" }),
+      ).toBeVisible();
+    },
+  },
+];
+
+/* The name of a shot file for a route, such as "route-2026-week-12" or "route-home". */
+const shotName = (route: string) =>
+  `route-${route.replace(/^\/|\/$/g, "").replace(/\//g, "-") || "home"}.png`;
+
+/* Wait until the page holds still: no request in flight, and each font loaded. */
+async function settle(page: Page) {
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+}
+
+test.beforeEach(async ({ page }) => {
+  test.skip(!URL, "Run it with make pixel-diff.");
+  // A request to another host, such as the live API or a headshot of a CDN, can answer in another way on each run.
+  await page.route(
+    (url) => url.hostname !== "127.0.0.1" && url.hostname !== "localhost",
+    (route) => route.abort(),
+  );
+});
+
+for (const { route, fullPage } of ROUTES) {
+  test(`route ${route}`, async ({ page }) => {
+    await page.goto(`${URL}${route}`);
+    await settle(page);
+    await expect(page).toHaveScreenshot(shotName(route), { fullPage });
+  });
+}
+
+for (const state of OPEN_STATES) {
+  test(`open state ${state.name}`, async ({ page, viewport }) => {
+    test.skip(
+      !!state.belowDesktop && (viewport?.width ?? 0) >= DESKTOP_WIDTH,
+      "The desktop tier hides the menu sheet.",
+    );
+    if (state.keptTeam) {
+      await skipTour(page);
+      await skipAnnouncements(page);
+      await page.addInitScript(() => {
+        localStorage.setItem("cpc.your-team", "1");
+        localStorage.removeItem("cpc.passphrase");
+      });
+    }
+    await page.goto(`${URL}${state.route}`);
+    await settle(page);
+    await state.open(page);
+    await settle(page);
+    await expect(page).toHaveScreenshot(`open-${state.name}.png`);
+  });
+}
