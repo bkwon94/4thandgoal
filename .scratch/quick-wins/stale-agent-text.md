@@ -84,10 +84,10 @@ Green: at `aeab720f`, the diff of the text. `make check-fast BASE=main` passes.
 - `GLOSSARY.md`: Primitive is a ui-sdk wrapper; the Site language intro names each client. `ui/README.md` and `lib/README.md` say ui-sdk wrappers.
 - READMEs: `apps/site/README.md` check text and the missing runbook; `useDeadline` and `deadline.ts` leave the design READMEs; `CHAPTER_SOURCES` holds sim; the week fixtures are a fixed copy.
 - Skipped: each claim under `docs/adr/`, `docs/agents/folder-move.md` (item 1), and the two README paths that item 2 fixed.
-Test verdict: pending
+Test verdict: none
 
 ## Smoke
 
-Smoke: pending
+Smoke: flows `Front door`, `Passphrase`, `Week report`, `Managers index`, `Manager page`, `Analyzer`, `Power rankings`, `Midseason report`. "Smoke run: 8 flows, 8 passed, 0 failed". Shots in `.scratch/quick-wins/stale-agent-text/smoke/`.
 
 ## Comments
