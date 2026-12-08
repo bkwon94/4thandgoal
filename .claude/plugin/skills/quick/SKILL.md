@@ -73,12 +73,11 @@ If a rule fails, do the boundary stop below. Make no branch, no quick file, and 
 ## Step 4: make the branch and the quick file
 
 1. Choose a slug of two to four lowercase words with hyphens. The branch is `bug-<slug>` for Bugs, or `win-<slug>` for Quick wins. Check that `git branch --list '<branch>'` prints nothing.
-2. Run this in the main checkout: `git worktree add .claude/worktrees/<branch> -b <branch> main`.
-3. Do the setup of the worktree in [`../implement/build.md`](../implement/build.md#the-setup-of-a-worktree).
-4. In the worktree, write the quick file in the shape of [`format.md`](format.md). The path is `.scratch/bugs/<slug>.md` for Bugs, or `.scratch/quick-wins/<slug>.md` for Quick wins.
-5. Commit the quick file with the message `Quick run: <title>`. The hook must pass.
-6. For each item from the queue, run `python3 scripts/queue.py take "<task name>" <path of the quick file>`. This puts the key line first in the task, so the next push finds the task and makes no duplicate.
-7. Run `python3 scripts/queue.py push <path of the quick file>`. The task gets the label `in-progress`.
+2. Run `python3 scripts/worktree.py <branch> main`.
+3. In the worktree, write the quick file in the shape of [`format.md`](format.md). The path is `.scratch/bugs/<slug>.md` for Bugs, or `.scratch/quick-wins/<slug>.md` for Quick wins.
+4. Commit the quick file with the message `Quick run: <title>`. The hook must pass.
+5. For each item from the queue, run `python3 scripts/queue.py take "<task name>" <path of the quick file>`. This puts the key line first in the task, so the next push finds the task and makes no duplicate.
+6. Run `python3 scripts/queue.py push <path of the quick file>`. The task gets the label `in-progress`.
 
 ## Step 5: stop once for "go"
 
