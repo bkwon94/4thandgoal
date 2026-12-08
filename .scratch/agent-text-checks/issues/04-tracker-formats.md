@@ -1,0 +1,20 @@
+# 04: Rule tests hold the tracker refs and formats
+
+Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-21 to AT-28.
+
+**App:** both
+
+**What to build:** Rule tests of the root scripts fail a bad ticket file name, a `Blocked by` number with no ticket, and a state row that skips the lowest open ticket. They fail a map or a decision ticket with a bad shape, an acceptance test with no ticket, and a ticket or a spec with a missing header line. The format pages and the templates leave the text of `4ag:plan`, `4ag:to-spec`, and `4ag:to-tickets`.
+
+**Blocked by:** none
+
+**Status:** ready-for-agent
+
+- [ ] Each Rule test lives in the root scripts and reads the tracked files only.
+- [ ] Each rule applies to the new shape of a feature only. Each old feature passes in its old shape.
+- [ ] The Rule tests print the Offenses of AT-21 to AT-28.
+- [ ] Each test file runs in 1 second or less.
+- [ ] The prose of each rule is gone from the issue tracker page, the state page, and the three skills. A skill that still needs a shape names the Rule test command.
+- [ ] `make check-fast` passes on the real tracker.
+
+## Comments

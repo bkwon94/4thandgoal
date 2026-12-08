@@ -5,7 +5,7 @@ Date: 2026-12-08
 Apps: both. The site gets lint rules for its tests and a caller for the network leak check. The pipeline gets no code change. The root gets the Rule tests, the Step scripts, the guard of `main`, the new offenses of the verdict script, and the cuts in the `AGENTS.md` files, in `docs/agents/`, and in the `4ag` skills.
 Spec branch: `agent-text-checks`.
 Source: the map `.scratch/agent-text-checks/MAP.md` and decision tickets 01 to 09. The audit in `.scratch/quick-wins/stale-agent-text/inventory/inv-1.md`, `inv-2.md`, and `inv-3.md`. ADRs 0016, 0019, 0021, 0026, 0033.
-Tickets: none yet. `4ag:to-tickets` writes them.
+Tickets: 01 to 14, in `issues/`.
 
 ## Problem Statement
 
