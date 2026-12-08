@@ -54,8 +54,8 @@ The outcome statement has two parts: what the feature does, and the goal that it
 
 ## Stage 2: clear one decision ticket
 
-1. Work in the worktree of the Spec branch `<slug>`. Run `python3 scripts/queue.py pull <slug>` there, and commit each changed `Status:` line. Read `.scratch/<slug>/MAP.md`. Read the Kind, Blocked by, and Status lines of each decision ticket: `grep -H '^\*\*' .scratch/<slug>/decisions/*.md`.
-2. Choose the decision ticket that Brian names. Otherwise choose the lowest open number whose blockers are done. A `spec` ticket comes last.
+1. Work in the worktree of the Spec branch `<slug>`. Run `python3 scripts/queue.py pull <slug>` there, and commit each changed `Status:` line. Read `.scratch/<slug>/MAP.md`.
+2. Choose the decision ticket that Brian names. Otherwise run `python3 scripts/frontier.py <slug> --decisions`.
 3. If no ticket is open except `spec` tickets, go to [`build-out.md`](build-out.md).
 4. Clear the ticket by its kind:
    - `grill`: load the skill `grilling` and the skill `domain-modeling`.

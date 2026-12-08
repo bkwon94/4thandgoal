@@ -14,7 +14,7 @@ Put Node 24 or later first on PATH (see Commits in AGENTS.md). Your own merge co
 
 ### The frontier
 
-The frontier is each ticket whose Status is not `done`, `in-review`, `blocked`, or `wontfix`, and whose blockers are each `done` or `in-review`. Read the lines with `grep -H '^\*\*' .scratch/<slug>/issues/*.md` in the Spec worktree.
+Run `python3 scripts/frontier.py <slug>` in the Spec worktree.
 
 If the frontier is empty and no ticket is `ready-for-agent`, go to stage 2.
 
