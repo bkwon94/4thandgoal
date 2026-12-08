@@ -1,7 +1,7 @@
 # Bye week on the manager page: verdicts of the Judge
 
 ACCEPTANCE.md: 65e54bdb07b680a6cf8681619744d2801238d8cd
-EVIDENCE.md: 2c9190e920450cdf11252caf55ee87ab9e7f7b89
+EVIDENCE.md: 60e5c7bbc90d0f9dfc9506ab787e2ace4aaff680
 
 Test verdicts
 AT-1: PASS
