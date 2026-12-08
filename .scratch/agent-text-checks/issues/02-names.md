@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-9 to AT-12.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The name check reads the names from the data files of each client, and its output never prints a name.
 - [x] A name in a PR title or body is an offense of the verdict script, as AT-9 asks. A clean PR passes, as AT-10 asks.
