@@ -16,7 +16,7 @@ Run each call at the root of the checkout or worktree. A failed call prints a wa
 
 Start with the merge sweep: `python3 scripts/queue.py sweep`.
 
-Then pull the triage of Brian into the Spec worktree. See step 5 of [The Spec branch](build.md#the-spec-branch).
+Then pull the triage of Brian into the Spec worktree. See step 3 of [The Spec branch](build.md#the-spec-branch).
 
 ## Before you start
 

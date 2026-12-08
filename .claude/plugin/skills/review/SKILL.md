@@ -21,7 +21,7 @@ Start with the merge sweep: `python3 scripts/queue.py sweep`.
 1. Check that these global skills are in the available skill list: `tdd`, `agent-browser`. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
 2. Run `gh auth status`. If it fails, stop. Tell Brian to run `gh auth login`.
 3. Read the PR: `gh pr view <PR number> --json number,state,baseRefName,headRefName,headRefOid,url`. If it is not open, or its base is not `main`, stop and tell Brian.
-4. The head branch is the Spec branch `<slug>`. Find its worktree with `git worktree list`. If it has none, run `git worktree add .claude/worktrees/<slug> <slug>` in the main checkout. Do the setup of the worktree in [`../implement/build.md`](../implement/build.md#the-setup-of-a-worktree).
+4. The head branch is the Spec branch `<slug>`. Find its worktree with `git worktree list`. If it has none, run `python3 scripts/worktree.py <slug> main`.
 5. Run `git pull --ff-only` in the worktree. Read `.scratch/<slug>/PRD.md` and `.scratch/<slug>/ACCEPTANCE.md`.
 
 ## Steps
