@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-47.
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The command prints the branch, the PR number, and the stage times of PR #109, as AT-47 asks.
 - [x] Each text assert of the deleted steps in the Retro skill test becomes a test of the command.
