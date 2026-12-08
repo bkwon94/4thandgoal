@@ -669,79 +669,20 @@
     "next_week": [
       {
         "chapter": "next_week",
-        "code_failures": [],
-        "verdicts": [
-          {
-            "index": 0,
-            "supported": true,
-            "reason": "Both teams are 6-20 and below the cut, and NX.4v11 names it a Must Watch rematch with Dak Picks' 6-game loss streak on the line."
-          },
-          {
-            "index": 1,
-            "supported": true,
-            "reason": "SW.4v11 states both teams are out either way."
-          },
-          {
-            "index": 2,
-            "supported": true,
-            "reason": "NX.5v8 marks it Must Watch, and the table, cut, and streak facts support top-four, near the cut, and the 3-game win streak."
-          },
-          {
-            "index": 3,
-            "supported": true,
-            "reason": "SW.5v8 states both teams are in either way."
-          },
-          {
-            "index": 4,
-            "supported": true,
-            "reason": "The streak, rematch, bye, and cover facts support every claim."
-          },
-          {
-            "index": 5,
-            "supported": false,
-            "reason": "Calling it 'the shootout to watch' singles it out over HOU at WAS, a comparison no fact states; only the 12 starters is supported."
-          }
+        "code_failures": [
+          "[0] the sentence holds 3 numbers; the limit is 2"
         ],
+        "verdicts": [],
         "passed": false,
         "sentences": [
-          "NFC Least and Unsolicited Dak Picks, both 6-20 and below the cut, meet in a Must Watch rematch with a 6-game losing streak on the line for the Dak Picks side.",
-          "Nothing swings here: both sides are out either way.",
-          "Teez Nuts and 💿 🐑 is the other Must Watch, a top-four meeting near the cut where 💿 🐑 puts a 3-game win streak on the line.",
-          "That one holds too, since both sides are in either way.",
-          "Lil Fridge brings a 5-game win streak into the rematch with Bo Girds, who have Trey McBride on bye and nobody on the bench to fill his slot.",
-          "KC at CIN is the shootout to watch, with 12 league starters in it."
+          "Lil Fridge puts a 5-game win streak on the line against Bo Girds, a rematch of a week 3 game it won by 24.86.",
+          "The leaders are in either way, while the challenger's playoff odds land at 40% with a win and 1% with a loss.",
+          "The Blue Tent gets a revenge shot at Bengals Buddies in a game that sits right on the cut.",
+          "The first side holds either way, while their opponent's playoff odds go to 99% with a win and 68% with a loss.",
+          "Unsolicited Dak Picks brings a 6-game losing streak into the basement bout with NFC Least, both 6-20 and below the cut.",
+          "Also below the cut: 9-17 Immaculate Concepcion against 12-14 Omarion Himpton."
         ],
-        "jev": {
-          "model": "jev-1.14.0",
-          "answers": [
-            {
-              "index": 0,
-              "yes": 0.97
-            },
-            {
-              "index": 1,
-              "yes": 0.83
-            },
-            {
-              "index": 2,
-              "yes": 0.88
-            },
-            {
-              "index": 3,
-              "yes": 0.88
-            },
-            {
-              "index": 4,
-              "yes": 0.94
-            },
-            {
-              "index": 5,
-              "yes": 0.82
-            }
-          ],
-          "input_tokens": 6570,
-          "error": null
-        }
+        "jev": null
       },
       {
         "chapter": "next_week",
@@ -750,77 +691,90 @@
           {
             "index": 0,
             "supported": true,
-            "reason": "NX.4v11 marks it Must Watch with the 6-game loss streak, and S.11 and S.12 give both teams 6-20 and below the cut."
+            "reason": "NX.3v6.rematch gives the week 3 rematch Lil Fridge won by 24.86, and NX.3v6.streak gives the 5-game win streak on the line."
           },
           {
             "index": 1,
             "supported": true,
-            "reason": "SW.4v11 says both teams are out either way; the pride line is tone."
+            "reason": "SW.3v6 says Lil Fridge (1st) is in either way and puts Bo Girds at 40% with a win and 1% with a loss."
           },
           {
             "index": 2,
             "supported": true,
-            "reason": "NX.5v8 marks it Must Watch with a 3-game win streak, and NX.5v8.cut puts Teez Nuts 1 game above the cut."
+            "reason": "NX.1v2.cut says the game is near the cut, with Bengals Buddies at the cut, and NX.1v2.rematch and NX.1v2.revenge give the rematch and the week 3 loser's revenge."
           },
           {
             "index": 3,
             "supported": true,
-            "reason": "SW.5v8 says both teams are in either way."
+            "reason": "SW.1v2 says The Blue Tent, the week 3 loser, is in either way, and puts Bengals Buddies, the week 3 winner, at 99% with a win and 68% with a loss."
           },
           {
             "index": 4,
             "supported": true,
-            "reason": "NX.3v6.streak gives the 5-game win streak, and NX.bye.6.8130 with its cover fact says McBride is on bye and no bench player can fill his slot."
+            "reason": "S.10 and S.8 give the 9-17 and 12-14 records, with both teams out of the playoff spots and below the cut."
           },
           {
             "index": 5,
             "supported": true,
-            "reason": "NX.shootout.KCvCIN gives the shootout, the 12 league starters, and lists both Mahomes and Burrow."
+            "reason": "S.11 and S.12 give both teams at 6-20, ranked 11th and 12th and below the cut, and NX.4v11.streak gives Unsolicited Dak Picks' 6-game losing streak."
           }
         ],
         "passed": true,
         "sentences": [
-          "Unsolicited Dak Picks puts a 6-game losing streak on the line against NFC Least, both teams 6-20 and below the cut, in a Must Watch showdown of the awful.",
-          "Both are out of the playoffs either way, so nothing holds but the pride.",
-          "The other Must Watch has 💿 🐑 bringing a 3-game win streak against Teez Nuts, who sit 1 game above the cut.",
-          "Neither side moves on the result: both are in the playoffs either way.",
-          "Lil Fridge puts a 5-game win streak on the line against Bo Girds, who lose Trey McBride to a bye with nobody on the bench to fill his slot.",
-          "KC at CIN is a shootout with 12 league starters in it, Patrick Mahomes and Joe Burrow among them."
+          "Bo Girds get a rematch with Lil Fridge, who won the first meeting by 24.86 and now put a 5-game win streak on the line.",
+          "The leaders are in either way, but the challengers land at 40% playoff odds with a win and 1% with a loss.",
+          "The Blue Tent and Bengals Buddies meet right at the cut in a rematch, with the first meeting's losers chasing revenge.",
+          "Those losers are in either way, while the winners of that first game get 99% playoff odds with a win and 68% with a loss.",
+          "Immaculate Concepcion at 9-17 and Omarion Himpton at 12-14 both sit below the cut.",
+          "At the bottom, NFC Least and Unsolicited Dak Picks, both 6-20 and below the cut, stage a showdown of the awful with the latter on a 6-game losing streak."
         ],
-        "jev": {
-          "model": "jev-1.14.0",
-          "answers": [
-            {
-              "index": 0,
-              "yes": 0.86
-            },
-            {
-              "index": 1,
-              "yes": 0.75
-            },
-            {
-              "index": 2,
-              "yes": 0.93
-            },
-            {
-              "index": 3,
-              "yes": 0.94
-            },
-            {
-              "index": 4,
-              "yes": 0.92
-            },
-            {
-              "index": 5,
-              "yes": 0.98
-            }
-          ],
-          "input_tokens": 6566,
-          "error": null
-        }
+        "jev": null
       }
     ],
     "rankings": [
+      {
+        "chapter": "rankings",
+        "code_failures": [
+          "[5] number word 'two' is not in the cited facts"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "Lil Fridge climbs to the top after a 28-point win over the 10th-place team.",
+          "They have won 5 straight.",
+          "A playoff spot is already locked up.",
+          "💿 🐑 jumps 2 places on the back of a 47-point beatdown.",
+          "This side has averaged 126.05 over the last 3 weeks.",
+          "A team named with two emoji has clinched a playoff spot.",
+          "Chili's Baby Back Gibbs slides 2 places after eating that 47-point loss.",
+          "They still lead the league in scoring and have clinched a playoff spot.",
+          "The Blue Tent moves up 2 places after a 42-point rout.",
+          "That rout hides a slump: 97.2 a week lately, under a season average of 107.02.",
+          "A playoff spot is clinched anyway.",
+          "Teez Nuts won by 10 and still fell 2 places.",
+          "Scoring has sagged to 96.21 a week of late, from 111.04 on the season.",
+          "The playoff spot is clinched, slump and all.",
+          "Bo Girds rockets up 5 places after an 8-point win over the last-place team.",
+          "At 13-13, they still sit 2 games below the cut.",
+          "Playoff odds sit at about 18%.",
+          "Bengals Buddies edge up 1 place after a 21-point win.",
+          "They hold the last playoff spot with playoff odds of about 82%.",
+          "They are also 0-3 at the median over the last 3 weeks.",
+          "Omarion Himpton falls 3 places after that 21-point loss.",
+          "The team that projects 123 a week from here is out of the playoff race.",
+          "NFC Least holds 9th despite sitting 12th in the standings.",
+          "At 6-20, the name is accurate.",
+          "They have lost 2 straight.",
+          "Nico Collinsizer drops 3 places after getting run over by 42.",
+          "They are out of the playoff race with the hardest remaining schedule still to play.",
+          "Immaculate Concepcion slips 1 place after a 28-point loss.",
+          "That makes 3 straight losses, and they are out of the playoff race.",
+          "Unsolicited Dak Picks stay planted at 12th with a 6-20 record.",
+          "The losing streak is at 6 straight.",
+          "Nobody asked for this either."
+        ],
+        "jev": null
+      },
       {
         "chapter": "rankings",
         "code_failures": [],
@@ -828,7 +782,7 @@
           {
             "index": 0,
             "supported": true,
-            "reason": "PR.3 gives 1st, up 1 place; PR.3.why gives the 28-point win."
+            "reason": "PR.3 gives 1st, up 1; PR.3.why gives the 28-point win over the 10th-place team."
           },
           {
             "index": 1,
@@ -838,344 +792,178 @@
           {
             "index": 2,
             "supported": true,
-            "reason": "S.1 gives the 19-7 record, 4 games above the cut."
+            "reason": "PR.8 and PR.8.why give up 2 places after a 47-point win."
           },
           {
             "index": 3,
             "supported": true,
-            "reason": "PR.8 gives 2nd, up 2 places; PR.8.why gives the 47-point win."
+            "reason": "H.8.trend gives 126.05 over the last 3 weeks against a 109.98 season average."
           },
           {
             "index": 4,
             "supported": true,
-            "reason": "PR.8.why says results over the last 3 weeks rose to 1st."
+            "reason": "ODDS.8 says clinched; PR.8 ranks the team 1st in results over the last 3 weeks."
           },
           {
             "index": 5,
             "supported": true,
-            "reason": "H.8.trend gives 126.05, up from 109.98; ODDS.8 says clinched."
+            "reason": "PR.9 and PR.9.why give down 2 places after a 47-point loss."
           },
           {
             "index": 6,
             "supported": true,
-            "reason": "PR.9 and PR.9.why give down 2 places after a 47-point loss."
+            "reason": "PR.9 gives 1st in scoring; ODDS.9 says clinched; the ribs line is a joke."
           },
           {
             "index": 7,
             "supported": true,
-            "reason": "PR.9 gives 1st in scoring; ODDS.9 says clinched."
+            "reason": "PR.1 and PR.1.why give up 2 places after a 42-point win."
           },
           {
             "index": 8,
             "supported": true,
-            "reason": "PR.1 and PR.1.why give up 2 places after a 42-point win."
+            "reason": "H.1.trend gives 97.2 a week, down from 107.02."
           },
           {
             "index": 9,
             "supported": true,
-            "reason": "H.1.trend gives 97.2, down from 107.02."
+            "reason": "ODDS.1 says clinched."
           },
           {
             "index": 10,
             "supported": true,
-            "reason": "ODDS.1 says clinched."
+            "reason": "PR.5.why gives a 10-point win and a drop of 2 places."
           },
           {
             "index": 11,
             "supported": true,
-            "reason": "PR.5 and PR.5.why give a 10-point win and a drop of 2 places."
+            "reason": "H.5.trend gives 96.21, down from 111.04."
           },
           {
             "index": 12,
             "supported": true,
-            "reason": "H.5.trend gives 96.21, down from 111.04."
+            "reason": "ODDS.5 says clinched."
           },
           {
             "index": 13,
             "supported": true,
-            "reason": "ODDS.5 says clinched."
+            "reason": "PR.6.why gives up 5 after an 8-point win over the 12th-place team, last of 12."
           },
           {
             "index": 14,
             "supported": true,
-            "reason": "PR.6 and PR.6.why give up 5 places after an 8-point win over the 12th-place team, which is last."
+            "reason": "ODDS.6 gives about 18%; S.7 gives 13-13 and 2 games below the cut."
           },
           {
             "index": 15,
             "supported": true,
-            "reason": "S.7 gives 13-13, 2 games below the cut."
+            "reason": "S.6 gives the last playoff spot; PR.2 and PR.2.why give up 1 after a 21-point win."
           },
           {
             "index": 16,
             "supported": true,
-            "reason": "ODDS.6 gives about 18%."
+            "reason": "PR.2 gives 0-3 at the median over the last 3 weeks."
           },
           {
             "index": 17,
             "supported": true,
-            "reason": "PR.2 and PR.2.why give up 1 place after a 21-point win."
+            "reason": "ODDS.2 gives about 82%."
           },
           {
             "index": 18,
             "supported": true,
-            "reason": "S.6 gives the last playoff spot; ODDS.2 gives about 82%."
+            "reason": "PR.12 and PR.12.why give down 3 after a 21-point loss."
           },
           {
             "index": 19,
             "supported": true,
-            "reason": "PR.2 gives 0-3 at the median over the last 3 weeks."
+            "reason": "ODDS.12 says out of the race; ODDS.12.why gives 123 a week; the rest is opinion."
           },
           {
             "index": 20,
             "supported": true,
-            "reason": "PR.12 and PR.12.why give down 3 places after a 21-point loss."
+            "reason": "A reaction with no factual claim."
           },
           {
             "index": 21,
             "supported": true,
-            "reason": "H.12.trend gives 88.79, down from 106.8."
+            "reason": "PR.4 gives 9th, held; S.12 gives 6-20 in 12th, last of 12."
           },
           {
             "index": 22,
             "supported": true,
-            "reason": "S.8 gives 12-14; ODDS.12 says out of the playoff race."
+            "reason": "ODDS.4 says out of the race; H.4.trend gives 108.43, up from 93.85."
           },
           {
             "index": 23,
             "supported": true,
-            "reason": "PR.4 gives 9th, no move; PR.4 and S.12 give 12th in standing, which is last."
+            "reason": "PR.10 and PR.10.why give down 3 after a 42-point loss."
           },
           {
             "index": 24,
             "supported": true,
-            "reason": "S.12 gives 6-20; the rest is a joke."
+            "reason": "ODDS.10 says out of the race; ODDS.10.why gives the hardest remaining schedule."
           },
           {
             "index": 25,
             "supported": true,
-            "reason": "ODDS.4 says out of the race; H.4.streak gives lost 2 straight."
+            "reason": "PR.7 gives 11th; PR.7.why gives a 28-point loss to the 1st-place team."
           },
           {
             "index": 26,
             "supported": true,
-            "reason": "PR.10 and PR.10.why give down 3 places after a 42-point loss."
+            "reason": "H.7.streak gives 3 straight losses; ODDS.7 says out of the race."
           },
           {
             "index": 27,
             "supported": true,
-            "reason": "ODDS.10 says out of the race; ODDS.10.why gives the hardest remaining schedule."
+            "reason": "PR.11 gives 12th of 12, no move; H.11.streak gives 6 straight losses."
           },
           {
             "index": 28,
             "supported": true,
-            "reason": "PR.7 and PR.7.why give down 1 place after a 28-point loss to the 1st-place team."
+            "reason": "PR.11 gives 0-3 at the median over the last 3 weeks; the opening line is a joke."
           },
           {
             "index": 29,
             "supported": true,
-            "reason": "H.7.streak gives lost 3 straight."
-          },
-          {
-            "index": 30,
-            "supported": true,
-            "reason": "ODDS.7 says out of the playoff race."
-          },
-          {
-            "index": 31,
-            "supported": true,
-            "reason": "PR.11 and PR.11.why give held 12th."
-          },
-          {
-            "index": 32,
-            "supported": true,
-            "reason": "H.11.streak gives 6 straight losses; S.11 gives 6-20."
-          },
-          {
-            "index": 33,
-            "supported": true,
-            "reason": "No fact IDs and no claim."
+            "reason": "ODDS.11.why gives the easiest remaining schedule and a projection of 88 a week."
           }
         ],
         "passed": true,
         "sentences": [
-          "Lil Fridge climbs to the top after a 28-point win.",
-          "That makes 5 straight, and the playoff spot is already clinched.",
-          "A 19-7 record leaves this side 4 games above the cut.",
-          "💿 🐑 climbs to 2nd on the back of a 47-point win.",
-          "Their results over the last 3 weeks now rank 1st.",
-          "Weekly scoring is up to 126.05 lately, and the playoff spot is clinched.",
+          "Lil Fridge climbs to the top after a 28-point win over the 10th-place team.",
+          "The win streak is at 5 straight, and the playoff spot is clinched.",
+          "💿 🐑 climbs 2 places after a 47-point win.",
+          "They have averaged 126.05 lately against a season mark of 109.98.",
+          "Clinched, and nobody has better results over the last 3 weeks.",
           "Chili's Baby Back Gibbs slides 2 places after eating that 47-point loss.",
-          "They still rank 1st in scoring and have clinched a playoff spot.",
-          "The Blue Tent moves up 2 places behind a 42-point win.",
-          "Scoring over the last 3 weeks has actually dipped to 97.2 a week.",
-          "Playoff spot clinched all the same.",
+          "Still 1st in scoring and already clinched, so the ribs will keep.",
+          "The Blue Tent rises 2 places on a 42-point win.",
+          "The recent scoring is down, though: 97.2 a week lately against a 107.02 average.",
+          "The playoff spot is clinched anyway.",
           "Teez Nuts won by 10 and still fell 2 places.",
-          "Weekly scoring has sagged to 96.21 over the last 3 weeks.",
-          "The playoff spot is locked anyway.",
-          "Bo Girds rockets up 5 places after an 8-point win over the last-place team.",
-          "At 13-13 they still sit 2 games below the cut.",
-          "Playoff odds sit at about 18%.",
-          "Bengals Buddies inch up 1 place after a 21-point win.",
-          "They hold the last playoff spot with playoff odds of about 82%.",
-          "They are also 0-3 against the median over that stretch.",
-          "Omarion Himpton drops 3 places after a 21-point loss.",
-          "Scoring has cratered to 88.79 a week over the last 3 weeks.",
-          "At 12-14, this side is out of the playoff race.",
-          "NFC Least holds 9th despite owning the worst standing in the league.",
-          "A 6-20 record is about as least as it gets.",
-          "They are out of the playoff race and have lost 2 straight.",
+          "They are averaging 96.21 lately, down from 111.04 on the season.",
+          "Clinched all the same.",
+          "Bo Girds leaps 5 places after an 8-point win over the last-place team.",
+          "Playoff odds sit at about 18%, with the 13-13 record parked below the cut.",
+          "Bengals Buddies hold the last playoff spot and climb 1 place after a 21-point win.",
+          "The median has been a different story: 0-3 there over the last 3 weeks.",
+          "Playoff odds sit at about 82%.",
+          "Omarion Himpton drops 3 places on a 21-point loss.",
+          "They are out of the playoff race, and a projection of 123 a week from here now serves no one.",
+          "Brutal timing.",
+          "NFC Least holds 9th despite a 6-20 record that sits last in the standings.",
+          "Out of the playoff race, and only now scoring 108.43 a week.",
           "Nico Collinsizer falls 3 places after a 42-point loss.",
-          "They are out of the playoff race and face the hardest remaining schedule.",
-          "Immaculate Concepcion slips 1 place after a 28-point loss to the league leader.",
-          "Nothing immaculate about 3 straight losses.",
-          "They are out of the playoff race.",
-          "Unsolicited Dak Picks hold down 12th for another week.",
-          "That is 6 straight losses and a 6-20 record.",
-          "Nobody asked."
+          "Out of the playoff race, with the hardest remaining schedule still to play.",
+          "Immaculate Concepcion slips to 11th after a 28-point loss to the leaders.",
+          "That makes 3 straight losses for a team now out of the playoff race.",
+          "Unsolicited Dak Picks stay at the bottom with 6 straight losses.",
+          "Nobody asked for these picks either: 0-3 at the median over the last 3 weeks.",
+          "They even get the easiest remaining schedule and still project 88 a week."
         ],
-        "jev": {
-          "model": "jev-1.14.0",
-          "answers": [
-            {
-              "index": 0,
-              "yes": 0.96
-            },
-            {
-              "index": 1,
-              "yes": 0.92
-            },
-            {
-              "index": 2,
-              "yes": 0.93
-            },
-            {
-              "index": 3,
-              "yes": 0.84
-            },
-            {
-              "index": 4,
-              "yes": 0.9
-            },
-            {
-              "index": 5,
-              "yes": 0.85
-            },
-            {
-              "index": 6,
-              "yes": 0.91
-            },
-            {
-              "index": 7,
-              "yes": 0.93
-            },
-            {
-              "index": 8,
-              "yes": 0.9
-            },
-            {
-              "index": 9,
-              "yes": 0.86
-            },
-            {
-              "index": 10,
-              "yes": 0.79
-            },
-            {
-              "index": 11,
-              "yes": 0.94
-            },
-            {
-              "index": 12,
-              "yes": 0.9
-            },
-            {
-              "index": 13,
-              "yes": 0.64
-            },
-            {
-              "index": 14,
-              "yes": 0.89
-            },
-            {
-              "index": 15,
-              "yes": 0.88
-            },
-            {
-              "index": 16,
-              "yes": 0.91
-            },
-            {
-              "index": 17,
-              "yes": 0.91
-            },
-            {
-              "index": 18,
-              "yes": 0.91
-            },
-            {
-              "index": 19,
-              "yes": 0.89
-            },
-            {
-              "index": 20,
-              "yes": 0.94
-            },
-            {
-              "index": 21,
-              "yes": 0.74
-            },
-            {
-              "index": 22,
-              "yes": 0.87
-            },
-            {
-              "index": 23,
-              "yes": 0.87
-            },
-            {
-              "index": 24,
-              "yes": 0.7
-            },
-            {
-              "index": 25,
-              "yes": 0.84
-            },
-            {
-              "index": 26,
-              "yes": 0.92
-            },
-            {
-              "index": 27,
-              "yes": 0.88
-            },
-            {
-              "index": 28,
-              "yes": 0.93
-            },
-            {
-              "index": 29,
-              "yes": 0.96
-            },
-            {
-              "index": 30,
-              "yes": 0.61
-            },
-            {
-              "index": 31,
-              "yes": 0.95
-            },
-            {
-              "index": 32,
-              "yes": 0.91
-            },
-            {
-              "index": 33,
-              "yes": 0.94
-            }
-          ],
-          "input_tokens": 11120,
-          "error": null
-        }
+        "jev": null
       }
     ]
   }
