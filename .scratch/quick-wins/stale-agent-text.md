@@ -12,9 +12,9 @@ Boundary: holds. 4 items of one kind; no new term or ADR; no moved seam; each do
 
 Done condition: `docs/agents/folder-move.md` is gone, and `rg -l folder-move` outside `.scratch/` finds no link to it.
 Method: text only.
-Red: pending
-Green: pending
-Test verdict: pending
+Red: none, text only.
+Green: at `8c4ba800`, the diff of the text: `git show --stat 8c4ba800` deletes `docs/agents/folder-move.md`. `rg -l folder-move --glob '!.scratch/**'` prints nothing.
+Test verdict: none
 
 ### 2. A README names only paths that exist
 
