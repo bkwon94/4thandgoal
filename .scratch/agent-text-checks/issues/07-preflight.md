@@ -15,6 +15,6 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-35 and AT-36.
 - [x] The command runs the Merge sweep, as AT-36 asks. A failed `td` call still prints a warning and stops nothing.
 - [x] A check that needs a harness tool, such as the skill list of the session, stays in the skill in the neutral words of the harness table.
 - [x] Each text assert of the deleted prose in the skill tests becomes a test of the command.
-- [ ] `make check-fast` passes.
+- [x] `make check-fast` passes.
 
 ## Comments
