@@ -5,7 +5,7 @@ A term sits in the section of the app that owns it. The workflow terms hold for 
 
 ## Site language
 
-The public site of the Cornerstone Fantasy Football League. It renders the weekly report, the power rankings, and the trade analyzer that the pipeline publishes.
+The public site of each client league under `clients/`, such as `cpc` and `norcal`. It renders the weekly report, the power rankings, and the trade analyzer that the pipeline publishes.
 
 **Top band**:
 The band at the top of every page with the brand mark and the theme button. On a desktop it also holds the pill bar. Below the desktop tier it holds the menu button.
@@ -231,7 +231,7 @@ A React component that takes data and returns markup, shared across pages: the c
 _Avoid_: Widget, shared component, common component, block
 
 **Primitive**:
-A shadcn control under the parts: a button, a select, a dialog, a popover. A primitive knows nothing of the league.
+A ui-sdk wrapper under the parts, in `packages/design/site/ui/`: a button, a sheet, a popover, the tabs (ADR 0039). A primitive knows nothing of the league.
 _Avoid_: Base component, atom, ui element
 
 **Shell**:

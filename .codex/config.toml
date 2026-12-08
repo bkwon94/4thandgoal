@@ -5,7 +5,7 @@
 # Start Codex at the main checkout root, so each worktree under .claude/worktrees/ is inside the workspace.
 # A session started in a linked worktree keeps the gitdir of that worktree read-only, so it cannot commit there.
 # Codex loads this file only when the main checkout root is a trusted project in ~/.codex/config.toml.
-# The GitHub ruleset on main, the skill text, and the prek hook keep agents off main, not this sandbox (ADR 0019).
+# The GitHub ruleset on main and the skill text keep agents off main, not this sandbox (ADR 0019). No hook guards main.
 
 default_permissions = "4ag"
 # Why: the 4ag skills run unattended subagents, so no prompt can wait for approval. The GitHub ruleset on main is the guard.

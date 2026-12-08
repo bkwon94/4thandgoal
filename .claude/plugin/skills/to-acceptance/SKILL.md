@@ -35,7 +35,7 @@ Then complete the wait task of the spec: `python3 scripts/queue.py wait <slug> a
 - **One behavior.** One When and one Then, so a FAIL names one defect.
 - **Real data.** Name a real week, such as `2026` week 8. Use no mock.
 - **Concrete values.** Name the manager, the player, or the number, so two readers see the same result.
-- **Site evidence.** Screenshots at 375, 768, and 1280 px, each in the light theme and the dark theme (ADR 0006).
+- **Site evidence.** Screenshots at 375, 768, and 1280 px, each in the light theme and the dark theme, the defaults of `apps/site/e2e/evidence.ts`.
 - **Pipeline evidence.** The command and its output, or the `page.json` fields that change, for a real week.
 - **Both apps.** A test of both apps names the pipeline evidence and the site evidence.
 - **Out of scope.** Add a test for an Out of Scope item that an agent can build by mistake. Its Then says it does not happen.

@@ -37,7 +37,7 @@ Then complete the wait task of the tests: `python3 scripts/queue.py wait <slug> 
 
 ## The ticket
 
-Copy the shape of `.scratch/one/issues/*.md`:
+Copy the shape of `.scratch/trusted-green/issues/*.md`:
 
 ```markdown
 # <NN>: <Ticket title>

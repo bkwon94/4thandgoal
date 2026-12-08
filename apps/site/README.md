@@ -52,7 +52,7 @@ pnpm test
 pnpm typecheck
 ```
 
-`pnpm check` runs typecheck, test, build, and `check:export`. CI runs it on every push. `pnpm check:fast` runs typecheck and test. The commit hook runs it. The hook does not run `pnpm install`. If the hook fails in a worktree with no `node_modules`, run `pnpm install`.
+`pnpm check` runs `check:fast`, then `check:browser`. `check:browser` runs the rules of the floor, then the build and the checks of each client. CI runs the two halves as `make check-site-unit` and `make check-site-browser`. `pnpm check:fast` runs the client build of `cpc`, the lint, the format check, typecheck, and test. The commit hook runs it. The hook does not run `pnpm install`. If the hook fails in a worktree with no `node_modules`, run `pnpm install`.
 
 ## Pixel diff
 
@@ -96,11 +96,10 @@ path, because each client serves at the root of its own host.
 
 A push to `main` runs the check, then deploys each client. The workflow is `.github/workflows/deploy-sites.yml`.
 It has one job per folder under `clients/`. Each job builds the export with `CLIENT=<slug>`, runs `check:export`,
-and deploys `out/` with `cloudflare/wrangler-action`. A failed step stops the deploy of that client.
+and deploys `out/` with the Cloudflare action `wrangler-action`. A failed step stops the deploy of that client.
 
 The prebuild step writes `wrangler.jsonc` for `CLIENT`. Git ignores the file. It declares no route, because Brian adds
-the Custom Domain in the Cloudflare dashboard. `docs/runbook-site-host.md` holds the deploy, the dry run, the
-dashboard steps, and the Redirect Rule of `cpcfantasy.com`.
+the Custom Domain in the Cloudflare dashboard.
 
 The Python publish in `apps/pipeline` writes the week folder, with `page.json` and the images, into `clients/cpc/published/` and pushes to
 `main`. That push starts the deploy.

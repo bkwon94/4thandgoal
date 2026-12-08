@@ -83,6 +83,7 @@ Narrow `widths`, `themes`, and `clients` only to match the Evidence line of the 
 | `{"fill": {"selector": "<selector>", "value": "<text>"}}` | Types the text into the first field that matches. |
 | `{"scroll": "<selector>"}` or `{"scroll": "end"}` | Scrolls the element into view, or scrolls to the end of the page. |
 | `{"wait": "<selector>"}`, `{"wait": "url"}`, or `{"wait": <ms>}` | Waits for the element to show, for the URL to change after the last click, or for a time. |
+| `{"expect": "<selector>"}` | Checks that the element is visible. A missing element fails the run. |
 | `{"shot": "<name>"}` | Takes a full-page shot with the name, such as `before`. |
 | `{"url": true}` | Writes the URL of the page to a file. |
 

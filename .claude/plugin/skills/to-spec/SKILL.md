@@ -32,7 +32,7 @@ Start with the merge sweep: `python3 scripts/queue.py sweep`.
 
 ## The header
 
-Copy this shape from `.scratch/one/PRD.md`:
+Copy this shape from `.scratch/trusted-green/PRD.md`:
 
 ```markdown
 # <Feature title>
