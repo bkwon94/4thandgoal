@@ -43,8 +43,27 @@ Test verdict: pending
 
 Done condition: a rule test fails when a file in `docs/adr/` has no link in `docs/adr/README.md`, and it passes on the repo.
 Method: tdd
-Red: pending
-Green: pending
+Red: at `9c84c9b0` with `scripts/test_adr_index.py` of `45879afb`, `python3 -B -m unittest discover -s scripts -p 'test_adr_index.py'`. The hook runs this test, so the loop and the fix share the commit `45879afb`. The output is cut to the first and last offenses.
+
+```text
+FAIL: test_each_adr_file_is_linked_and_each_link_resolves (test_adr_index.TheAdrIndexRule.test_each_adr_file_is_linked_and_each_link_resolves)
+docs/adr/README.md:1  adr/not-indexed
+  docs/adr/0022-a-client-is-one-root-folder-that-both-apps-read.md has no link in docs/adr/README.md.
+  Rule: the ADR index links each ADR file (docs/adr/0016-the-rules-are-checks.md).
+  Fix: add a row for 0022-a-client-is-one-root-folder-that-both-apps-read.md to the table in docs/adr/README.md.
+... 18 more offenses, among them both 0031 files, 0037-the-season-sim..., and 0038-the-value-screen...
+docs/adr/README.md:1  adr/not-indexed
+  docs/adr/0039-the-whole-site-is-built-from-ui-sdk.md has no link in docs/adr/README.md.
+Ran 1 test in 0.009s
+FAILED (failures=1)
+```
+
+Green: at `45879afb`, `python3 -B -m unittest discover -s scripts -p 'test_adr_index.py'`
+
+```text
+Ran 1 test in 0.009s
+OK
+```
 Test verdict: pending
 
 ### 4. Fix the stale claims of the audit
