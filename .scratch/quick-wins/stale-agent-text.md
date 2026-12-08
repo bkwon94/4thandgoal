@@ -20,8 +20,23 @@ Test verdict: none
 
 Done condition: a rule test fails when a `README.md` under `apps/` or `packages/` names a repo path in backticks that does not exist, and it passes on every README of the repo.
 Method: tdd
-Red: pending
-Green: pending
+Red: at `e58d94fc` with `scripts/test_readme_paths.py` of `4d46ef17`, `python3 -B -m unittest discover -s scripts -p 'test_readme_paths.py'`
+
+```text
+FAIL: test_each_path_a_readme_names_exists (test_readme_paths.TheReadmePathRule.test_each_path_a_readme_names_exists)
+apps/site/README.md:99  readme/missing-path
+packages/design/site/ui/README.md:23  readme/missing-path
+packages/week/python/src/week/sheet/README.md:22  readme/missing-path
+Ran 1 test in 5.572s
+FAILED (failures=1)
+```
+
+Green: at `4d46ef17`, `python3 -B -m unittest discover -s scripts -p 'test_readme_paths.py'`
+
+```text
+Ran 1 test in 5.484s
+OK
+```
 Test verdict: pending
 
 ### 3. The ADR index lists each ADR file
