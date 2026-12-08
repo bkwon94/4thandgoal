@@ -1322,8 +1322,8 @@
       {
         "a": 3,
         "b": 8,
-        "must_watch": true,
-        "reason": "Return of T Mac puts a 3-game win streak on the line and sits near the cut",
+        "must_watch": false,
+        "reason": null,
         "a_byes": [
           {
             "player_id": "5947",
@@ -1349,8 +1349,8 @@
       {
         "a": 1,
         "b": 9,
-        "must_watch": false,
-        "reason": null,
+        "must_watch": true,
+        "reason": "Both sit near the cut",
         "a_byes": [],
         "b_byes": [
           {
@@ -6762,7 +6762,7 @@
       },
       "NX.3v8": {
         "id": "NX.3v8",
-        "text": "Next week Lil Fridge (10-2, 1st) plays Return of T Mac (6-6, 7th). Must Watch: Return of T Mac puts a 3-game win streak on the line and sits near the cut.",
+        "text": "Next week Lil Fridge (10-2, 1st) plays Return of T Mac (6-6, 7th).",
         "numbers": [
           "10",
           "2",
@@ -6771,8 +6771,7 @@
           "6",
           "6",
           "6-6",
-          "7",
-          "3"
+          "7"
         ],
         "teams": [
           "Lil Fridge",
@@ -6782,7 +6781,7 @@
       },
       "NX.1v9": {
         "id": "NX.1v9",
-        "text": "Next week Brock ‘N’ Roll (6-6, 6th) plays Maye d'force B with U (7-5, 4th).",
+        "text": "Next week Brock ‘N’ Roll (6-6, 6th) plays Maye d'force B with U (7-5, 4th). Must Watch: Both sit near the cut.",
         "numbers": [
           "6",
           "6",
@@ -11583,18 +11582,18 @@
         ],
         "players": []
       },
-      "SW.3v8": {
-        "id": "SW.3v8",
-        "text": "A win puts the playoff odds of Lil Fridge at 99%, a loss at 93%. A win puts the playoff odds of Return of T Mac at 57%, a loss at 32%.",
+      "SW.1v9": {
+        "id": "SW.1v9",
+        "text": "A win puts the playoff odds of Brock ‘N’ Roll at 75%, a loss at 49%. A win puts the playoff odds of Maye d'force B with U at 86%, a loss at 64%.",
         "numbers": [
-          "99",
-          "93",
-          "57",
-          "32"
+          "75",
+          "49",
+          "86",
+          "64"
         ],
         "teams": [
-          "Lil Fridge",
-          "Return of T Mac"
+          "Brock ‘N’ Roll",
+          "Maye d'force B with U"
         ],
         "players": []
       },
@@ -13105,7 +13104,7 @@
           "SOS.11",
           "SOS.7",
           "SOS.4",
-          "SW.3v8",
+          "SW.1v9",
           "SW.10v11",
           "H.3.streak",
           "H.8.streak",
