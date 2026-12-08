@@ -360,7 +360,9 @@ the head-to-head game and the median game. The `ODDS.` fact also gives the bye o
 _Avoid_: playoff chances, chance, probability, projection (that is a player's projected points)
 
 **Must Watch**:
-One of the two next-week games with the highest storyline score. The page marks it and gives its reason.
+One of the two top next-week games. The games rank first by the sum, over both teams, of the change in playoff
+odds that a win or a loss makes. The storyline score breaks a tie. With no odds, the storyline score alone ranks
+the games. The page marks a Must Watch game and gives its reason.
 _Avoid_: game of the week (that is this week's matchup of the week), featured game
 
 **Storyline**:

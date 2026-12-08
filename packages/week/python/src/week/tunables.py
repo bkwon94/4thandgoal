@@ -7,8 +7,8 @@ Each number has a name and a reason, beside the rule that reads it. The numbers 
 # GLOSSARY.md, "Projected shootout": the top four of the league.
 SHOOTOUT_TOP = 4
 
-# The next-week storylines: the weight of each kind. GLOSSARY.md, "Storyline". A game's storyline score is the sum,
-# and the two games with the highest score are Must Watch. Stakes and a streak count most, because a reader feels
+# The next-week storylines: the weight of each kind. GLOSSARY.md, "Storyline". A game's storyline score is the sum.
+# The change in playoff odds ranks the Must Watch games first, and the score breaks a tie. GLOSSARY.md, "Must Watch". Stakes and a streak count most, because a reader feels
 # them every week. A shootout and the top of the table count next. A rematch and revenge only add color.
 # The order is the order of the reason when two weights tie: a streak comes before near the cut.
 STORYLINE_WEIGHTS = {"streak": 3, "cut": 3, "shootout": 2, "table": 2, "rematch": 1, "revenge": 1}
