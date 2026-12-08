@@ -1402,3 +1402,15 @@ _Avoid_: Feature map, test plan, scenario list
 **Retro**:
 One run of `4ag:retro` over one finished quick run or spec build. It proposes fixes to the environment of the agent, not to the code, and Brian accepts each one.
 _Avoid_: Debrief, postmortem, review
+
+**Rule test**:
+A test, a lint rule, or a hook step that fails when the repo breaks one rule. It prints each offense with the rule and the fix.
+_Avoid_: Check (alone), guard, validator
+
+**Offense**:
+One place where the repo breaks one rule, as a rule test prints it.
+_Avoid_: Violation, error, finding
+
+**Step script**:
+A script under `scripts/` that does one sequence of steps of a skill. The skill names its command, not its steps.
+_Avoid_: Helper, tool, automation

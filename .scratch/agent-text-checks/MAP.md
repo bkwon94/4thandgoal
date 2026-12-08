@@ -1,0 +1,33 @@
+# Agent text checks: map
+
+App: both.
+Spec branch: `agent-text-checks`.
+
+## DESTINATION
+
+One spec moves the enforceable rules of the workflow text into Rule tests and Step scripts, and deletes the prose that they replace. After it, an agent reads only judgment calls in the root and app `AGENTS.md` files, in `docs/agents/`, and in the 4ag skills.
+
+## DECISIONS SO FAR
+
+- The spec covers the 30 candidates of `.scratch/quick-wins/stale-agent-text/inventory/inv-1.md`, `inv-2.md`, and `inv-3.md`. `decisions/01-grill-destination.md`.
+- The prose goes in full: a Rule test leaves no line, and a Step script leaves one command line. `decisions/01-grill-destination.md`.
+- The ticket that adds a Rule test or a Step script also deletes its prose and replaces each test that asserts the prose. `decisions/01-grill-destination.md`.
+- One spec holds all 30, with a kill rule for a script that is longer than its prose or that replaces a judgment call. `decisions/01-grill-destination.md`.
+- The glossary has the terms Rule test, Offense, and Step script. `decisions/01-grill-destination.md`.
+
+## NOT YET SPECIFIED
+
+- How does the quick Judge reply reach the quick file: a copy script, or the quick Judge itself? `decisions/02-prototype-quick-judge-reply.md`.
+- How does the main commit guard tell an agent from Brian? `decisions/03-grill-main-commit-guard.md`.
+- Where does each Rule test run: the hook, `make check-fast`, or CI only? `decisions/04-grill-where-each-rule-test-runs.md`.
+- Which lands first, this spec or `fast-loop`? `decisions/05-grill-order-with-fast-loop.md`.
+- Which of the 30 candidates stay, and how do they group into tickets? `decisions/06-grill-final-candidate-list.md`.
+- Does ADR 0016 get an amendment for the Step script and the full-delete rule? `decisions/07-spec-adr-for-step-scripts.md`.
+- How does each Step script run in Claude Code and in Codex? `decisions/08-spec-both-harnesses.md`.
+- How does the spec record the size of the text before and after? `decisions/09-spec-byte-count-record.md`.
+
+## OUT OF SCOPE
+
+- The rules of `GLOSSARY.md` in `inv-4.md`, such as the `_Avoid_` lint. They are mostly rules of product code, and they fit a second spec.
+- The rules of the READMEs and the ADRs in `inv-5.md`. The same reason applies, and an ADR is a record that loads only on demand.
+- The ablation eval of the agent text. It runs after this spec merges, on the full cut.
