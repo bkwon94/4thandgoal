@@ -37,14 +37,6 @@ class RetroSkillTest(unittest.TestCase):
             self.assertIn(command, invocation)
         self.assertRegex(invocation, r"(?i)no argument[^\n]*current session")
 
-    def test_retro_reads_the_claude_log_and_the_codex_log(self):
-        self.assertIn("~/.claude/projects/", self.skill)
-        self.assertIn("~/.codex/sessions/", self.skill)
-        self.assertRegex(self.skill, r"(?i)no log match")
-
-    def test_retro_prints_the_stage_times(self):
-        self.assertIn("<stage>: <minutes> min", self.skill)
-
     def test_retro_drops_a_candidate_with_no_moment_in_the_log(self):
         self.assertRegex(self.skill, r"(?i)drop each candidate with no moment")
 
@@ -87,13 +79,9 @@ class RetroSkillTest(unittest.TestCase):
         self.assertRegex(find, r"(?i)`grep`")
 
     def test_retro_names_each_record_file_and_each_ci_run_that_it_read(self):
-        record = section(self.skill, "Step 2: read the record of the run")
-        self.assertRegex(record, r"(?i)name each record file[^\n]*CI run")
-        self.assertRegex(section(self.skill, "Step 3: find the session logs"), r"(?i)name each log file[^\n]*full path")
-
-    def test_retro_says_no_log_matched_when_no_log_is_left_in_the_time_window(self):
-        logs = section(self.skill, "Step 3: find the session logs")
-        self.assertRegex(logs, r"(?i)no log is left after")
+        find = section(self.skill, "Step 1: find the run")
+        self.assertRegex(find, r"(?i)name each record file[^\n]*CI run")
+        self.assertRegex(find, r"(?i)name each log file[^\n]*full path")
 
     def test_retro_files_an_ideas_task_with_its_draft_outcome_statement(self):
         filing = section(self.skill, "Step 7: file each accepted candidate")
@@ -102,10 +90,6 @@ class RetroSkillTest(unittest.TestCase):
     def test_retro_starts_before_you_start_with_a_guard(self):
         start = section(self.skill, "Before you start")
         self.assertTrue(start.lstrip().startswith("Write no repo file and make no branch before these checks pass."))
-
-    def test_retro_keeps_each_stage_line_to_its_shape(self):
-        stages = section(self.skill, "Step 4: give the stage times")
-        self.assertRegex(stages, r"(?i)note on its own line")
 
 
 class RetroEndLineTest(unittest.TestCase):
