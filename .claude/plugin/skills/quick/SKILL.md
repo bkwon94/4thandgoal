@@ -173,7 +173,7 @@ Run the quick Judge once over each item whose method is not `text only`. See [`j
 1. Close the quick file, as [`format.md`](format.md#the-close) shows. Commit with the message `Close the quick run <slug>`. This is the last commit before the push.
 2. Push the branch: `git push -u origin <branch>`.
 3. Write the PR body of [`format.md`](format.md#the-pr) to a file in a scratch folder outside the repo, `<scratch>`.
-4. Check the body for the name of a league manager, as [`format.md`](format.md#no-manager-name) shows. Fix each hit.
+4. Run `python3 scripts/names.py <file> "<prefix> <title>"`.
 5. Run `gh pr create --base main --head <branch> --title "<prefix> <title>" --body-file <file>`. The prefix is `Bug:` for Bugs, or `Quick win:` for Quick wins.
 6. Run `python3 scripts/queue.py wait <folder> merge-pr <PR number>`. The folder is `bugs` or `quick-wins`. The wait task lands in `Bugs` or `Quick Wins`.
 7. Wait for the CI check: `gh pr checks <PR number> --watch`. If the check `Check` fails, read the log with `gh run view <run id> --log-failed`. Fix the cause in its own commit, then push.
@@ -196,7 +196,6 @@ At step 3, no branch and no quick file exist, so skip part 1. Run `git status --
 - Run each `git worktree` command in the main checkout. Commit only in the worktree of the run, never on `main`.
 - Never use `--no-verify`. Never force-push. Never merge to `main`. Brian merges the PR.
 - Never write a Test verdict. Copy only the lines of the quick Judge. See [`judge.md`](judge.md).
-- Never name a league manager in the PR title or body (ADR 0021).
 - Only the merge puts `Status: done` on `main`. A quick file gets no row in `docs/agents/state.md`.
 
 ## A second start
