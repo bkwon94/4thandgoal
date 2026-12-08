@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-48 and AT-49.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [ ] The command passes on the Mac of Brian, as AT-48 asks.
 - [x] The command names a missing skill link and its setup step, as AT-49 asks.
