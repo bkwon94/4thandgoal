@@ -37,7 +37,7 @@ Green: at `4d46ef17`, `python3 -B -m unittest discover -s scripts -p 'test_readm
 Ran 1 test in 5.484s
 OK
 ```
-Test verdict: pending
+Test verdict: PASS
 
 ### 3. The ADR index lists each ADR file
 
@@ -64,7 +64,7 @@ Green: at `45879afb`, `python3 -B -m unittest discover -s scripts -p 'test_adr_i
 Ran 1 test in 0.009s
 OK
 ```
-Test verdict: pending
+Test verdict: PASS
 
 ### 4. Fix the stale claims of the audit
 
