@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-46.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The command prints the round number and the threads of PR #109, as AT-46 asks.
 - [x] The subcommands that write to GitHub have a `--dry-run` option, and the tests use it.
