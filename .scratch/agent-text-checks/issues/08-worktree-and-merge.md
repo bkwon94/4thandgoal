@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-37 to AT-39.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] A new worktree passes the hook on its first commit, as AT-37 asks.
 - [x] A green merge sets the ticket to `in-review`, as AT-38 asks.
