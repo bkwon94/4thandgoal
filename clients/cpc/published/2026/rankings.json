@@ -4215,23 +4215,17 @@
           },
           "blurb": [
             {
-              "text": "Lil Fridge climbs to the top after a 28-point win.",
+              "text": "Lil Fridge climbs to the top after a 28-point win over the 10th-place team.",
               "fact_ids": [
                 "PR.3",
                 "PR.3.why"
               ]
             },
             {
-              "text": "That makes 5 straight, and the playoff spot is already clinched.",
+              "text": "The win streak is at 5 straight, and the playoff spot is clinched.",
               "fact_ids": [
                 "H.3.streak",
                 "ODDS.3"
-              ]
-            },
-            {
-              "text": "A 19-7 record leaves this side 4 games above the cut.",
-              "fact_ids": [
-                "S.1"
               ]
             }
           ],
@@ -4257,23 +4251,23 @@
           },
           "blurb": [
             {
-              "text": "💿 🐑 climbs to 2nd on the back of a 47-point win.",
+              "text": "💿 🐑 climbs 2 places after a 47-point win.",
               "fact_ids": [
                 "PR.8",
                 "PR.8.why"
               ]
             },
             {
-              "text": "Their results over the last 3 weeks now rank 1st.",
+              "text": "They have averaged 126.05 lately against a season mark of 109.98.",
               "fact_ids": [
-                "PR.8.why"
+                "H.8.trend"
               ]
             },
             {
-              "text": "Weekly scoring is up to 126.05 lately, and the playoff spot is clinched.",
+              "text": "Clinched, and nobody has better results over the last 3 weeks.",
               "fact_ids": [
-                "H.8.trend",
-                "ODDS.8"
+                "ODDS.8",
+                "PR.8"
               ]
             }
           ],
@@ -4306,7 +4300,7 @@
               ]
             },
             {
-              "text": "They still rank 1st in scoring and have clinched a playoff spot.",
+              "text": "Still 1st in scoring and already clinched, so the ribs will keep.",
               "fact_ids": [
                 "PR.9",
                 "ODDS.9"
@@ -4335,20 +4329,20 @@
           },
           "blurb": [
             {
-              "text": "The Blue Tent moves up 2 places behind a 42-point win.",
+              "text": "The Blue Tent rises 2 places on a 42-point win.",
               "fact_ids": [
                 "PR.1",
                 "PR.1.why"
               ]
             },
             {
-              "text": "Scoring over the last 3 weeks has actually dipped to 97.2 a week.",
+              "text": "The recent scoring is down, though: 97.2 a week lately against a 107.02 average.",
               "fact_ids": [
                 "H.1.trend"
               ]
             },
             {
-              "text": "Playoff spot clinched all the same.",
+              "text": "The playoff spot is clinched anyway.",
               "fact_ids": [
                 "ODDS.1"
               ]
@@ -4383,13 +4377,13 @@
               ]
             },
             {
-              "text": "Weekly scoring has sagged to 96.21 over the last 3 weeks.",
+              "text": "They are averaging 96.21 lately, down from 111.04 on the season.",
               "fact_ids": [
                 "H.5.trend"
               ]
             },
             {
-              "text": "The playoff spot is locked anyway.",
+              "text": "Clinched all the same.",
               "fact_ids": [
                 "ODDS.5"
               ]
@@ -4417,22 +4411,17 @@
           },
           "blurb": [
             {
-              "text": "Bo Girds rockets up 5 places after an 8-point win over the last-place team.",
+              "text": "Bo Girds leaps 5 places after an 8-point win over the last-place team.",
               "fact_ids": [
                 "PR.6",
                 "PR.6.why"
               ]
             },
             {
-              "text": "At 13-13 they still sit 2 games below the cut.",
+              "text": "Playoff odds sit at about 18%, with the 13-13 record parked below the cut.",
               "fact_ids": [
+                "ODDS.6",
                 "S.7"
-              ]
-            },
-            {
-              "text": "Playoff odds sit at about 18%.",
-              "fact_ids": [
-                "ODDS.6"
               ]
             }
           ],
@@ -4458,23 +4447,23 @@
           },
           "blurb": [
             {
-              "text": "Bengals Buddies inch up 1 place after a 21-point win.",
+              "text": "Bengals Buddies hold the last playoff spot and climb 1 place after a 21-point win.",
               "fact_ids": [
                 "PR.2",
-                "PR.2.why"
+                "PR.2.why",
+                "S.6"
               ]
             },
             {
-              "text": "They hold the last playoff spot with playoff odds of about 82%.",
-              "fact_ids": [
-                "S.6",
-                "ODDS.2"
-              ]
-            },
-            {
-              "text": "They are also 0-3 against the median over that stretch.",
+              "text": "The median has been a different story: 0-3 there over the last 3 weeks.",
               "fact_ids": [
                 "PR.2"
+              ]
+            },
+            {
+              "text": "Playoff odds sit at about 82%.",
+              "fact_ids": [
+                "ODDS.2"
               ]
             }
           ],
@@ -4500,24 +4489,22 @@
           },
           "blurb": [
             {
-              "text": "Omarion Himpton drops 3 places after a 21-point loss.",
+              "text": "Omarion Himpton drops 3 places on a 21-point loss.",
               "fact_ids": [
                 "PR.12",
                 "PR.12.why"
               ]
             },
             {
-              "text": "Scoring has cratered to 88.79 a week over the last 3 weeks.",
+              "text": "They are out of the playoff race, and a projection of 123 a week from here now serves no one.",
               "fact_ids": [
-                "H.12.trend"
+                "ODDS.12",
+                "ODDS.12.why"
               ]
             },
             {
-              "text": "At 12-14, this side is out of the playoff race.",
-              "fact_ids": [
-                "S.8",
-                "ODDS.12"
-              ]
+              "text": "Brutal timing.",
+              "fact_ids": []
             }
           ],
           "odds": {
@@ -4542,7 +4529,7 @@
           },
           "blurb": [
             {
-              "text": "NFC Least holds 9th despite owning the worst standing in the league.",
+              "text": "NFC Least holds 9th despite a 6-20 record that sits last in the standings.",
               "fact_ids": [
                 "PR.4",
                 "PR.4.why",
@@ -4550,16 +4537,10 @@
               ]
             },
             {
-              "text": "A 6-20 record is about as least as it gets.",
-              "fact_ids": [
-                "S.12"
-              ]
-            },
-            {
-              "text": "They are out of the playoff race and have lost 2 straight.",
+              "text": "Out of the playoff race, and only now scoring 108.43 a week.",
               "fact_ids": [
                 "ODDS.4",
-                "H.4.streak"
+                "H.4.trend"
               ]
             }
           ],
@@ -4592,7 +4573,7 @@
               ]
             },
             {
-              "text": "They are out of the playoff race and face the hardest remaining schedule.",
+              "text": "Out of the playoff race, with the hardest remaining schedule still to play.",
               "fact_ids": [
                 "ODDS.10",
                 "ODDS.10.why"
@@ -4621,21 +4602,16 @@
           },
           "blurb": [
             {
-              "text": "Immaculate Concepcion slips 1 place after a 28-point loss to the league leader.",
+              "text": "Immaculate Concepcion slips to 11th after a 28-point loss to the leaders.",
               "fact_ids": [
                 "PR.7",
                 "PR.7.why"
               ]
             },
             {
-              "text": "Nothing immaculate about 3 straight losses.",
+              "text": "That makes 3 straight losses for a team now out of the playoff race.",
               "fact_ids": [
-                "H.7.streak"
-              ]
-            },
-            {
-              "text": "They are out of the playoff race.",
-              "fact_ids": [
+                "H.7.streak",
                 "ODDS.7"
               ]
             }
@@ -4662,22 +4638,24 @@
           },
           "blurb": [
             {
-              "text": "Unsolicited Dak Picks hold down 12th for another week.",
+              "text": "Unsolicited Dak Picks stay at the bottom with 6 straight losses.",
               "fact_ids": [
                 "PR.11",
-                "PR.11.why"
+                "H.11.streak"
               ]
             },
             {
-              "text": "That is 6 straight losses and a 6-20 record.",
+              "text": "Nobody asked for these picks either: 0-3 at the median over the last 3 weeks.",
               "fact_ids": [
-                "H.11.streak",
-                "S.11"
+                "PR.11"
               ]
             },
             {
-              "text": "Nobody asked.",
-              "fact_ids": []
+              "text": "They even get the easiest remaining schedule and still project 88 a week.",
+              "fact_ids": [
+                "ODDS.11",
+                "ODDS.11.why"
+              ]
             }
           ],
           "odds": {
