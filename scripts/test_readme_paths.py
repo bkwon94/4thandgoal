@@ -87,7 +87,7 @@ def offenses() -> list[str]:
                     found.append(
                         f"{shown}:{number}  readme/missing-path\n"
                         f"  {shown} names {token}, which does not exist.\n"
-                        "  Rule: a README names only paths that exist (docs/adr/0016-a-rule-is-a-test-that-prints-its-fix.md).\n"
+                        "  Rule: a README names only paths that exist (docs/adr/0016-the-rules-are-checks.md).\n"
                         "  Fix: correct the path, or remove the line."
                     )
     return found
