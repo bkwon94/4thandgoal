@@ -15,6 +15,6 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-9 to AT-12.
 - [x] Each of the two skills holds one command line for the name check before its `gh pr create` line, as AT-11 asks.
 - [x] `queue.py add` prints no `td` command and exits 1 on a name, as AT-12 asks.
 - [x] The inline script and its prose are gone from the text of `4ag:quick` and `4ag:retro`.
-- [ ] `make check-fast` passes.
+- [x] `make check-fast` passes.
 
 ## Comments
