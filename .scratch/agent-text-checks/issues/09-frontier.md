@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-40 and AT-41.
 
 **Blocked by:** 08
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The command prints the eight tickets of AT-40 for `fast-loop`.
 - [x] The command prints decision ticket 02 for AT-41.
