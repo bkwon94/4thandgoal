@@ -33,24 +33,72 @@ Test verdict: pending
 ## Rebuild
 
 Rebuild:
+- cpc `facts.json` `$.data.next[0].must_watch`: Lil Fridge vs Bo Girds swings 39 points of playoff odds, so it becomes Must Watch.
+- cpc `facts.json` `$.data.next[0].reason`: The new Must Watch game gets the reason of its streak and its rematch.
+- cpc `facts.json` `$.data.next[2].must_watch`: NFC Least vs Unsolicited Dak Picks swings 0, so it is no longer Must Watch.
+- cpc `facts.json` `$.data.next[2].reason`: A game that is not Must Watch has no reason.
+- cpc `facts.json` `$.data.next[3].must_watch`: The Blue Tent vs Bengals Buddies swings 31 points of playoff odds, so it becomes Must Watch.
+- cpc `facts.json` `$.data.next[3].reason`: The new Must Watch game gets the reason of the cut and its rematch.
+- cpc `facts.json` `$.data.next[4].must_watch`: Teez Nuts vs the 8 team swings 0, so it is no longer Must Watch.
+- cpc `facts.json` `$.data.next[4].reason`: A game that is not Must Watch has no reason.
+- cpc `facts.json` `$.sheet.facts.NX.3v6.text`: The Must Watch line of the fact follows the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.3v6.numbers[8]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.3v6.numbers[9]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.3v6.numbers[10]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.4v11.text`: The Must Watch line of the fact follows the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.4v11.numbers[8]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.4v11.numbers[9]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.4v11.numbers[10]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.1v2.text`: The Must Watch line of the fact follows the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.1v2.numbers[8]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.1v2.numbers[9]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.5v8.text`: The Must Watch line of the fact follows the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.NX.5v8.numbers[8]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- cpc `facts.json` `$.sheet.facts.SW.4v11`: The swing fact follows the Must Watch games.
+- cpc `facts.json` `$.sheet.facts.SW.5v8`: The swing fact follows the Must Watch games.
+- cpc `facts.json` `$.sheet.facts.SW.3v6`: The swing fact follows the Must Watch games.
+- cpc `facts.json` `$.sheet.facts.SW.1v2`: The swing fact follows the Must Watch games.
+- cpc `facts.json` `$.sheet.chapters[11].fact_ids[68]`: The next week chapter cites the swing facts of the new Must Watch games.
+- cpc `facts.json` `$.sheet.chapters[11].fact_ids[69]`: The next week chapter cites the swing facts of the new Must Watch games.
 - cpc `page.json` `$.next[0].must_watch`: Lil Fridge vs Bo Girds swings 39 points of playoff odds, so it becomes Must Watch.
-- cpc `page.json` `$.next[0].reason`: the new Must Watch game gets the reason of its streak and its rematch.
+- cpc `page.json` `$.next[0].reason`: The new Must Watch game gets the reason of its streak and its rematch.
 - cpc `page.json` `$.next[2].must_watch`: NFC Least vs Unsolicited Dak Picks swings 0, so it is no longer Must Watch.
-- cpc `page.json` `$.next[2].reason`: a game that is not Must Watch has no reason.
+- cpc `page.json` `$.next[2].reason`: A game that is not Must Watch has no reason.
 - cpc `page.json` `$.next[3].must_watch`: The Blue Tent vs Bengals Buddies swings 31 points of playoff odds, so it becomes Must Watch.
-- cpc `page.json` `$.next[3].reason`: the new Must Watch game gets the reason of the cut and its rematch.
+- cpc `page.json` `$.next[3].reason`: The new Must Watch game gets the reason of the cut and its rematch.
 - cpc `page.json` `$.next[4].must_watch`: Teez Nuts vs the 8 team swings 0, so it is no longer Must Watch.
-- cpc `page.json` `$.next[4].reason`: a game that is not Must Watch has no reason.
-- cpc `page.json` `$.blurbs.next_week`: the prose of the next week names the new Must Watch games.
-- cpc `facts.json` `$.data.next`: the `must_watch` and `reason` values change as in `page.json`.
-- cpc `facts.json` `$.sheet.facts["NX.3v6"].text`: the fact gains the Must Watch line.
-- cpc `facts.json` `$.sheet.facts["NX.1v2"].text`: the fact gains the Must Watch line.
-- cpc `facts.json` `$.sheet.facts["NX.4v11"].text`: the fact loses the Must Watch line.
-- cpc `facts.json` `$.sheet.facts["NX.5v8"].text`: the fact loses the Must Watch line.
-- cpc `facts.json` `$.sheet.facts["SW.3v6"]`: the swing fact of a new Must Watch game appears.
-- cpc `facts.json` `$.sheet.facts["SW.1v2"]`: the swing fact of a new Must Watch game appears.
-- cpc `facts.json` `$.sheet.facts["SW.4v11"]`: the swing fact of a game that is no longer Must Watch goes away.
-- cpc `facts.json` `$.sheet.facts["SW.5v8"]`: the swing fact of a game that is no longer Must Watch goes away.
-- cpc `facts.json` `$.sheet.chapters[?(@.key=="next_week")].fact_ids`: the next week chapter cites `SW.3v6` and `SW.1v2` in place of `SW.4v11` and `SW.5v8`.
+- cpc `page.json` `$.next[4].reason`: A game that is not Must Watch has no reason.
+- norcal `facts.json` `$.data.next[0].must_watch`: The change in playoff odds ranks this game in or out of Must Watch.
+- norcal `facts.json` `$.data.next[0].reason`: The reason follows the Must Watch mark of the game.
+- norcal `facts.json` `$.data.next[3].must_watch`: The change in playoff odds ranks this game in or out of Must Watch.
+- norcal `facts.json` `$.data.next[3].reason`: The reason follows the Must Watch mark of the game.
+- norcal `facts.json` `$.data.next[4].must_watch`: The change in playoff odds ranks this game in or out of Must Watch.
+- norcal `facts.json` `$.data.next[4].reason`: The reason follows the Must Watch mark of the game.
+- norcal `facts.json` `$.data.next[5].must_watch`: The change in playoff odds ranks this game in or out of Must Watch.
+- norcal `facts.json` `$.data.next[5].reason`: The reason follows the Must Watch mark of the game.
+- norcal `facts.json` `$.sheet.facts.NX.1v5.text`: The Must Watch line of the fact follows the Must Watch mark of the game.
+- norcal `facts.json` `$.sheet.facts.NX.1v5.numbers[8]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- norcal `facts.json` `$.sheet.facts.NX.1v5.numbers[9]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- norcal `facts.json` `$.sheet.facts.NX.6v9.text`: The Must Watch line of the fact follows the Must Watch mark of the game.
+- norcal `facts.json` `$.sheet.facts.NX.6v9.numbers[8]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- norcal `facts.json` `$.sheet.facts.NX.4v8.text`: The Must Watch line of the fact follows the Must Watch mark of the game.
+- norcal `facts.json` `$.sheet.facts.NX.4v8.numbers[8]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- norcal `facts.json` `$.sheet.facts.NX.3v10.text`: The Must Watch line of the fact follows the Must Watch mark of the game.
+- norcal `facts.json` `$.sheet.facts.NX.3v10.numbers[8]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- norcal `facts.json` `$.sheet.facts.NX.3v10.numbers[9]`: The numbers of the Must Watch line follow the Must Watch mark of the game.
+- norcal `facts.json` `$.sheet.facts.SW.6v9`: The swing fact follows the Must Watch games.
+- norcal `facts.json` `$.sheet.facts.SW.4v8`: The swing fact follows the Must Watch games.
+- norcal `facts.json` `$.sheet.facts.SW.1v5`: The swing fact follows the Must Watch games.
+- norcal `facts.json` `$.sheet.facts.SW.3v10`: The swing fact follows the Must Watch games.
+- norcal `facts.json` `$.sheet.chapters[10].fact_ids[75]`: The next week chapter cites the swing facts of the new Must Watch games.
+- norcal `facts.json` `$.sheet.chapters[10].fact_ids[76]`: The next week chapter cites the swing facts of the new Must Watch games.
+- norcal `page.json` `$.next[0].must_watch`: The change in playoff odds ranks this game in or out of Must Watch.
+- norcal `page.json` `$.next[0].reason`: The reason follows the Must Watch mark of the game.
+- norcal `page.json` `$.next[3].must_watch`: The change in playoff odds ranks this game in or out of Must Watch.
+- norcal `page.json` `$.next[3].reason`: The reason follows the Must Watch mark of the game.
+- norcal `page.json` `$.next[4].must_watch`: The change in playoff odds ranks this game in or out of Must Watch.
+- norcal `page.json` `$.next[4].reason`: The reason follows the Must Watch mark of the game.
+- norcal `page.json` `$.next[5].must_watch`: The change in playoff odds ranks this game in or out of Must Watch.
+- norcal `page.json` `$.next[5].reason`: The reason follows the Must Watch mark of the game.
 
 ## Comments
