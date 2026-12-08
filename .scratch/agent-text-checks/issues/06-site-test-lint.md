@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-32 to AT-34.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] Each trap is one lint rule with one bad fixture and one good fixture.
 - [x] The lint fails as AT-32 and AT-33 ask.
