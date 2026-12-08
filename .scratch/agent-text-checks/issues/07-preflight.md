@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-35 and AT-36.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The command takes the name of the skill and the feature slug.
 - [x] A gap gives exit code 1 and one line with the fix, as AT-35 asks.
