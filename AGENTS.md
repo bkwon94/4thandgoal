@@ -20,7 +20,7 @@ Write all output in Simplified Technical English. Rules: `~/.claude/rules/commun
 
 ## The flow
 
-ADRs 0018 to 0021 and ADR 0026 set the flow. ADR 0026 supersedes ADR 0020. The spec `.scratch/one/` builds it, so its own tickets still merge to `main` as before.
+ADRs 0018 to 0021 and ADR 0026 set the flow. ADR 0026 supersedes ADR 0020.
 
 1. `main` is the record branch. No agent commits on `main` or pushes to `main` (ADR 0019).
 2. A spec branch is named `<slug>` and starts from `main`.
@@ -59,7 +59,7 @@ The 4ag skills run in Claude Code and in Codex. The skill text uses neutral word
 | With the strong model | `model: opus`. | `model: "gpt-6-astra"` with `reasoning_effort: "high"`. |
 | The permission profile of the harness | The permission of the session itself. | The profile `4ag` in `.codex/config.toml`. The fix is in `docs/agents/codex.md`. |
 | The global skill `research` | `mattpocock-skills:research`. | `mattpocock-skills:research` in the skill list. It counts as present when `~/.agents/skills/research/SKILL.md` exists. |
-| The global skill `diagnosing-bugs` | `mattpocock-skills:diagnosing-bugs`. | `mattpocock-skills:diagnosing-bugs` in the skill list. It counts as present when `~/.agents/skills/diagnosing-bugs/SKILL.md` exists. Step 8 of `docs/agents/codex.md` installs it. |
+| The global skill `diagnosing-bugs` | `mattpocock-skills:diagnosing-bugs`. | `mattpocock-skills:diagnosing-bugs` in the skill list. It counts as present when `~/.agents/skills/diagnosing-bugs/SKILL.md` exists. Step 6 of `docs/agents/codex.md` installs it. |
 
 Each other global skill has the same name in both harnesses.
 

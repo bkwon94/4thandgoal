@@ -1,4 +1,4 @@
-# packages/design/site/ui: the shadcn primitives
+# packages/design/site/ui: the ui-sdk wrappers
 
 ## Knows
 
