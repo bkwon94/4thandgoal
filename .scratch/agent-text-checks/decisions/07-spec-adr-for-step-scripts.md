@@ -6,7 +6,7 @@ Map: `.scratch/agent-text-checks/MAP.md`.
 
 **Blocked by:** 06
 
-**Status:** open
+**Status:** done
 
 ## Question
 
@@ -14,4 +14,4 @@ ADR 0016 says that the rules are checks. It does not name the Step script, and i
 
 ## Decision
 
-None yet.
+Brian approved the spec on 2026-12-08, and the spec records the choice. One new ADR, number 0040, amends ADR 0016. It records the Step script, the full delete of prose, the cap of 120 lines, the limit of 1 second per test file, and the folder for slow tests. The same ADR amends ADR 0033 for the quick Judge and ADR 0019 for the guard of `main`. The ticket of the root guards writes it. See "Decision ticket 07" in `.scratch/agent-text-checks/PRD.md`.
