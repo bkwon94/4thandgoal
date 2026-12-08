@@ -1,7 +1,7 @@
 # Stale agent text and two doc checks
 
 Kind: quick-win
-Status: in-progress
+Status: done
 Branch: `win-stale-agent-text`.
 Source: the session of 2026-12-07. The audit is in `.scratch/quick-wins/stale-agent-text/inventory/`.
 Boundary: holds. 4 items of one kind; no new term or ADR; no moved seam; each done condition is one sentence.
@@ -91,3 +91,8 @@ Test verdict: none
 Smoke: flows `Front door`, `Passphrase`, `Week report`, `Managers index`, `Manager page`, `Analyzer`, `Power rankings`, `Midseason report`. "Smoke run: 8 flows, 8 passed, 0 failed". Shots in `.scratch/quick-wins/stale-agent-text/smoke/`.
 
 ## Comments
+
+- Closes with the squash merge of the PR of `win-stale-agent-text`. Commits: `c63c36f4`, `8c4ba800`, `e58d94fc`, `4d46ef17`, `b5d06174`, `9c84c9b0`, `45879afb`, `a892a666`, `aeab720f`, `73df9554`, `72adf2be`, `c902e5bc`, `5310b74c`. Date: 2026-12-07.
+- The root script tests pass, `make check-fast BASE=main` passes with 1985 site tests, and the loops of items 2 and 3 went red, then green.
+- The auto-mode classifier blocked the orchestrator copy of the Judge verdicts, so Brian ran the copy; a script for that copy belongs in the spec of the rules as checks.
+- Read 9 files: AGENTS.md, .claude/plugin/skills/quick/SKILL.md, .claude/plugin/skills/quick/format.md, .claude/plugin/skills/quick/judge.md, .claude/plugin/skills/implement/build.md, docs/agents/issue-tracker.md, docs/adr/0033-a-quick-run-skips-the-spec-flow.md, GLOSSARY.md, docs/adr/0016-the-rules-are-checks.md.
