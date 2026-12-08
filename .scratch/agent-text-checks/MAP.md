@@ -15,10 +15,10 @@ One spec moves the enforceable rules of the workflow text into Rule tests and St
 - One spec holds all 30, with a kill rule for a script that is longer than its prose or that replaces a judgment call. `decisions/01-grill-destination.md`.
 - The glossary has the terms Rule test, Offense, and Step script. `decisions/01-grill-destination.md`.
 - The quick Judge writes its `Test verdict:` lines into the quick file itself, and a Step script checks the diff. No script copies the reply. `decisions/02-prototype-quick-judge-reply.md`.
+- The guard of `main` stops each commit on `main`, from an agent or from Brian, except a commit of only the three publish folders. No switch opens it. `decisions/03-grill-main-commit-guard.md`.
 
 ## NOT YET SPECIFIED
 
-- How does the main commit guard tell an agent from Brian? `decisions/03-grill-main-commit-guard.md`.
 - Where does each Rule test run: the hook, `make check-fast`, or CI only? `decisions/04-grill-where-each-rule-test-runs.md`.
 - Which lands first, this spec or `fast-loop`? `decisions/05-grill-order-with-fast-loop.md`.
 - Which of the 30 candidates stay, and how do they group into tickets? `decisions/06-grill-final-candidate-list.md`.
