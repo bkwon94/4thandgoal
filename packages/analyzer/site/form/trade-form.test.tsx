@@ -1059,7 +1059,6 @@ describe("TradeForm", () => {
 
     expect(signal!.aborted).toBe(true);
     expect(errorSpy).not.toHaveBeenCalled();
-    errorSpy.mockRestore();
   });
 });
 

@@ -2,7 +2,7 @@
  * Tests for the boot script. They run the same string the root layout inlines, against jsdom.
  * The export ships the dark class on the root, so each test starts dark and reads the class after the script runs.
  */
-import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";
 import { BOOT_SCRIPT, DARK_CLASS, paintOf, THEME_KEY } from "./theme";
 
 const root = document.documentElement;
@@ -19,7 +19,6 @@ beforeEach(() => {
 afterEach(() => {
   root.classList.remove(DARK_CLASS);
   localStorage.clear();
-  mock.restore();
 });
 
 describe("boot script", () => {
