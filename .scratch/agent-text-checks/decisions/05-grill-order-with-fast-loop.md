@@ -26,4 +26,4 @@ The reasons. Tickets 10, 13, and 14 of `fast-loop` add prose to the skills, and 
 
 The facts behind it. On 2026-12-08 all 15 tickets of `fast-loop` were `ready-for-agent`. The Spec branch `fast-loop` was 12 commits ahead of `main` and 38 commits behind it, and it was not on origin. Ticket 03 changes `check-fast` and the hook. Ticket 10 adds a start check to each 4ag skill. Ticket 13 changes the worktree steps of `4ag:implement` and `4ag:quick`. Ticket 14 writes lines in the `AGENTS.md` files and the skills. The commit `115cb6b2` touches `rebuild.yml`, `rerun.yml`, and one new test. This spec touches `verdict.yml` and `check.yml`, so no conflict is likely. The PRD of `fast-loop` has no line on the scripts lane.
 
-Notes for the spec. The revision of the four `fast-loop` tickets is not a ticket of this spec. A wait task in the queue holds it.
+Notes for the spec. The revision of the four `fast-loop` tickets is not a ticket of this spec. A task in the queue section `Ideas` holds it, because `queue.py wait` has no kind for it.

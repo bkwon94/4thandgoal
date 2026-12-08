@@ -31,5 +31,5 @@ One spec moves the enforceable rules of the workflow text into Rule tests and St
 - The rules of `GLOSSARY.md` in `inv-4.md`, such as the `_Avoid_` lint. They are mostly rules of product code, and they fit a second spec.
 - The rules of the READMEs and the ADRs in `inv-5.md`. The same reason applies, and an ADR is a record that loads only on demand.
 - A required status `check` in the ruleset `main`. It is a ruleset change with its own risk, and a task in the queue section `Ideas` holds it.
-- The revision of tickets 03, 10, 13, and 14 of `fast-loop`. It belongs to that spec and runs after this spec merges.
+- The revision of tickets 03, 10, 13, and 14 of `fast-loop`. It belongs to that spec and runs after this spec merges. A task in the queue section `Ideas` holds it.
 - The ablation eval of the agent text. It runs after this spec merges, on the full cut.
