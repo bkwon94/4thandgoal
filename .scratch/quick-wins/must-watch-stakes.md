@@ -30,6 +30,10 @@ Green: at `890a3b35`, `cd apps/pipeline && uv run --exact --package cornerstone 
 ```
 Test verdict: pending
 
+## Smoke
+
+Smoke: none, no site or API change.
+
 ## Rebuild
 
 Rebuild:
