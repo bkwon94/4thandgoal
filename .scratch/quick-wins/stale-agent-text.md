@@ -70,8 +70,20 @@ Test verdict: pending
 
 Done condition: each STALE claim in `inventory/inv-1.md` to `inv-5.md` outside `docs/adr/` is true against the code or removed.
 Method: text only.
-Red: pending
-Green: pending
+Red: none, text only.
+Green: at `aeab720f`, the diff of the text. `make check-fast BASE=main` passes.
+
+- `AGENTS.md`: drop the dead note that the tickets of `.scratch/one/` merge to `main`; the Codex step number is 6.
+- `apps/site/AGENTS.md`: the title names 4thandgoal; CI runs `make check-site-unit` and `make check-site-browser`.
+- `apps/pipeline/AGENTS.md`: the clients under `clients/`; three commands push `main`; seven triage labels.
+- `.codex/config.toml`: the ruleset and the skill text guard `main`; no hook does.
+- `docs/agents/codex.md`: steps 3 and 6 of the codex-flow merge are gone, and the steps are renumbered.
+- `docs/agents/state.md`: the week 9 hold is gone. `docs/agents/triage-labels.md`: the template line is gone.
+- `implement/evidence.md`: the verb table has `expect`.
+- `to-spec` and `to-tickets`: the shape comes from `.scratch/trusted-green/`. `to-acceptance`: the widths cite `apps/site/e2e/evidence.ts`.
+- `GLOSSARY.md`: Primitive is a ui-sdk wrapper; the Site language intro names each client. `ui/README.md` and `lib/README.md` say ui-sdk wrappers.
+- READMEs: `apps/site/README.md` check text and the missing runbook; `useDeadline` and `deadline.ts` leave the design READMEs; `CHAPTER_SOURCES` holds sim; the week fixtures are a fixed copy.
+- Skipped: each claim under `docs/adr/`, `docs/agents/folder-move.md` (item 1), and the two README paths that item 2 fixed.
 Test verdict: pending
 
 ## Smoke
