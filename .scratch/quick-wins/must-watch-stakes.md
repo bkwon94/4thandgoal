@@ -1,7 +1,7 @@
 # Must Watch picks the games with playoff stakes
 
 Kind: quick-win
-Status: in-progress
+Status: done
 Branch: `win-must-watch-stakes`.
 Source: the session of 2026-12-08.
 Boundary: holds. 1 item of one kind; no new term or ADR, only the definition of the existing term Must Watch changes; no moved seam, `page.json` keeps its shape; the done condition is one sentence.
@@ -106,3 +106,8 @@ Rebuild:
 - norcal `page.json` `$.next[5].reason`: The reason follows the Must Watch mark of the game.
 
 ## Comments
+
+- Closes with the squash merge of the PR of `win-must-watch-stakes`. Commits: `61186389`, `890a3b35`. Date: 2026-12-08.
+- The loop went red at `61186389` and green at `890a3b35`; the pipeline suite passes, and `make check-fast BASE=main` exits 0.
+- After the merge, rebuild the week 13 facts of cpc and norcal from the saved data, rewrite `next_week` and `rankings`, and publish each client again.
+- Read 9 files: AGENTS.md, apps/pipeline/AGENTS.md, GLOSSARY.md, docs/agents/issue-tracker.md, docs/adr/0033-a-quick-run-skips-the-spec-flow.md, packages/week/python/src/week/facts_league.py, packages/week/python/src/week/tunables.py, packages/week/python/src/week/sheet/base.py, scripts/rebuild.py.
