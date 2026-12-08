@@ -54,7 +54,7 @@ each `page.json` to list the weeks on the home page.
 To write the file for a saved week, run `cornerstone page-json --client <slug> --season <S> --week <W>`. The
 command reads the saved facts and blurbs. It makes no writer call and no network call.
 
-Bump `PAGE_SCHEMA_VERSION` in `src/cornerstone/render.py` when a key changes meaning or leaves.
+Bump `PAGE_SCHEMA_VERSION` in `packages/week/python/src/week/page.py` when a key changes meaning or leaves.
 A new key does not need a bump.
 
 Schema version 2 removed the `asset_version` and `root` keys. Only the retired templates read them.

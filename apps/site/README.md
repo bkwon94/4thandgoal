@@ -96,7 +96,7 @@ path, because each client serves at the root of its own host.
 
 A push to `main` runs the check, then deploys each client. The workflow is `.github/workflows/deploy-sites.yml`.
 It has one job per folder under `clients/`. Each job builds the export with `CLIENT=<slug>`, runs `check:export`,
-and deploys `out/` with `cloudflare/wrangler-action`. A failed step stops the deploy of that client.
+and deploys `out/` with the Cloudflare action `wrangler-action`. A failed step stops the deploy of that client.
 
 The prebuild step writes `wrangler.jsonc` for `CLIENT`. Git ignores the file. It declares no route, because Brian adds
 the Custom Domain in the Cloudflare dashboard. `docs/runbook-site-host.md` holds the deploy, the dry run, the
