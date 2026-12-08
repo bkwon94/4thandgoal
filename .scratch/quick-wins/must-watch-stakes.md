@@ -28,7 +28,7 @@ Green: at `890a3b35`, `cd apps/pipeline && uv run --exact --package cornerstone 
 .                                                                        [100%]
 1 passed, 50 deselected in 3.39s
 ```
-Test verdict: pending
+Test verdict: PASS
 
 ## Smoke
 
