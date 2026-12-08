@@ -1,0 +1,47 @@
+# Stale agent text and two doc checks
+
+Kind: quick-win
+Status: in-progress
+Branch: `win-stale-agent-text`.
+Source: the session of 2026-12-07. The audit is in `.scratch/quick-wins/stale-agent-text/inventory/`.
+Boundary: holds. 4 items of one kind; no new term or ADR; no moved seam; each done condition is one sentence.
+
+## Items
+
+### 1. Remove the done runbook of the folder move
+
+Done condition: `docs/agents/folder-move.md` is gone, and `rg -l folder-move` outside `.scratch/` finds no link to it.
+Method: text only.
+Red: pending
+Green: pending
+Test verdict: pending
+
+### 2. A README names only paths that exist
+
+Done condition: a rule test fails when a `README.md` under `apps/` or `packages/` names a repo path in backticks that does not exist, and it passes on every README of the repo.
+Method: tdd
+Red: pending
+Green: pending
+Test verdict: pending
+
+### 3. The ADR index lists each ADR file
+
+Done condition: a rule test fails when a file in `docs/adr/` has no link in `docs/adr/README.md`, and it passes on the repo.
+Method: tdd
+Red: pending
+Green: pending
+Test verdict: pending
+
+### 4. Fix the stale claims of the audit
+
+Done condition: each STALE claim in `inventory/inv-1.md` to `inv-5.md` outside `docs/adr/` is true against the code or removed.
+Method: text only.
+Red: pending
+Green: pending
+Test verdict: pending
+
+## Smoke
+
+Smoke: pending
+
+## Comments
