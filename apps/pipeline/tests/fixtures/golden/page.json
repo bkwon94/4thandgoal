@@ -1822,8 +1822,8 @@
         "points_for": 618.97,
         "byes": []
       },
-      "must_watch": true,
-      "reason": "Return of T Mac puts a 3-game win streak on the line and sits near the cut"
+      "must_watch": false,
+      "reason": null
     },
     {
       "a": {
@@ -1853,8 +1853,8 @@
           }
         ]
       },
-      "must_watch": false,
-      "reason": null
+      "must_watch": true,
+      "reason": "Both sit near the cut"
     },
     {
       "a": {

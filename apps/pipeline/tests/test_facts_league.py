@@ -5,7 +5,9 @@ They run on the real week 6 fixture.
 from pathlib import Path
 
 import pytest
+from conftest import SAVED, saved_repo
 from cpc import cpc_client
+from fakes import no_news
 
 from cornerstone.sheet import projected_totals
 from league.history import load_history
@@ -474,6 +476,20 @@ def test_the_storyline_weights_come_from_the_tunables(fixture_raw_dir, monkeypat
     monkeypatch.setattr(facts_league, "STORYLINE_WEIGHTS", {**tunables.STORYLINE_WEIGHTS, "cut": 7})
     nx = next_week(_hand_week(fixture_raw_dir), _hand_table(from_cut={1: 1}), client=CLIENT)
     assert [s.weight for s in _game(nx, 1, 3).storylines] == [7]
+
+
+def test_week_13_must_watch_games_are_the_two_with_the_largest_swing_in_playoff_odds(tmp_path):
+    # Week 13 of 2026, from the odds of the season sim. A win or a loss moves Bo Girds (6) from 40% to 1% and
+    # Bengals Buddies (2) from 99% to 68%. So Lil Fridge vs Bo Girds swings 39, and The Blue Tent vs Bengals
+    # Buddies swings 31. Each other game swings 0, so the storyline score of 4v11 and 5v8 comes after the swing.
+    from cornerstone.pipeline import make_bundle
+
+    if not (SAVED / "week-13" / "raw").exists():
+        pytest.skip("saved week 13 is not on this machine")
+    bundle, _ = make_bundle(2026, 13, news=no_news, client=cpc_client(at=saved_repo(tmp_path, 13)))
+    must_watch = [(bundle.data.teams[n.a].name, bundle.data.teams[n.b].name) for n in bundle.data.next if n.must_watch]
+    assert must_watch == [("Lil Fridge", "Bo Girds"), ("The Blue Tent", "Bengals Buddies")]
+    assert all(n.reason for n in bundle.data.next if n.must_watch)
 
 
 def test_week_7_must_watch_games_and_reasons():
