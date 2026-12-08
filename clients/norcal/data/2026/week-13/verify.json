@@ -103,16 +103,15 @@
       {
         "chapter": "game_changer",
         "code_failures": [
-          "[4] number 2 is not in the cited facts AW.game_changer.news, M4.driver.11620"
+          "[3] number 2 is not in the cited facts M4.driver.11620, AW.game_changer.news, RANK.11620"
         ],
         "verdicts": [],
         "passed": false,
         "sentences": [
           "Rome Odunze turned a 12.18 projection into 29.9 for The Dart Side.",
-          "They beat The Mean Machine by 2.48 in an upset, and without Odunze, that is a loss.",
-          "That was 12th place toppling 11th, a basement brawl with the bottom team coming out on top.",
-          "Basement drama at its finest.",
-          "Odunze caught 2 touchdowns against the Jaguars and won it outright."
+          "That 12th-place side beat 11th-place The Mean Machine in an upset, a fight over who gets to feel slightly less embarrassed.",
+          "Odunze outscored the margin on his own, so without him, that is a loss.",
+          "He won it with 2 touchdowns against the Jaguars, finishing 4th among started WRs."
         ],
         "jev": null
       },
@@ -123,64 +122,38 @@
           {
             "index": 0,
             "supported": true,
-            "reason": "The cited facts state that Odunze scored 29.9 on a 12.18 projection for The Dart Side."
+            "reason": "AW.game_changer and M4.starter give Odunze 29.9 on a 12.18 projection for The Dart Side as the Game Changer."
           },
           {
             "index": 1,
-            "supported": false,
-            "reason": "The facts give The Dart Side as 12th but never give the league size, so 'last place' is not supported. The margin, the upset and the 11th-place opponent are supported."
+            "supported": true,
+            "reason": "The news fact gives 129 yards against the Jaguars, and RANK.11620 ranks him 4 of 43 among started WRs."
           },
           {
             "index": 2,
             "supported": true,
-            "reason": "M4.swing.11620 names Odunze as a swing player, so the 'without X, that is a loss' phrasing is allowed."
+            "reason": "M4.result gives the 102.9 to 100.42 loss for The Mean Machine, and M4.upset calls it an upset."
           },
           {
             "index": 3,
             "supported": true,
-            "reason": "M4.driver.11620 makes Odunze a margin driver with a 17.72 gap against a 2.48 margin, which supports 'won it' and the comparison."
+            "reason": "M4.swing makes him a swing player, which allows 'without X, that is a loss'. M4.driver makes him a margin driver with a 17.72 gap against a 2.48 margin, which allows 'won it'."
           },
           {
             "index": 4,
             "supported": true,
-            "reason": "RANK.11620 states he ranked 4 of 43 among started WRs this week."
+            "reason": "This is a reaction with no factual claim."
           }
         ],
-        "passed": false,
+        "passed": true,
         "sentences": [
-          "Rome Odunze dropped 29.9 on a 12.18 projection for The Dart Side.",
-          "Last place beat The Mean Machine by 2.48 in an upset over the 11th-place side.",
-          "Without Odunze, that is a loss.",
-          "He won it outright, beating his projection by far more than the final margin.",
-          "His day ranked 4th of 43 started WRs this week."
+          "Rome Odunze turned a 12.18 projection into 29.9 for The Dart Side and took the Game Changer.",
+          "He went for 129 yards against the Jaguars and finished 4th among started WRs this week.",
+          "The Mean Machine fell 102.9 to 100.42 in an upset.",
+          "Without Odunze, that is a loss, and his 17.72 over projection won it on its own.",
+          "Some week to show up."
         ],
-        "jev": {
-          "model": "jev-1.14.0",
-          "answers": [
-            {
-              "index": 0,
-              "yes": 0.94
-            },
-            {
-              "index": 1,
-              "yes": 0.42
-            },
-            {
-              "index": 2,
-              "yes": 0.91
-            },
-            {
-              "index": 3,
-              "yes": 0.81
-            },
-            {
-              "index": 4,
-              "yes": 0.98
-            }
-          ],
-          "input_tokens": 3151,
-          "error": null
-        }
+        "jev": null
       }
     ],
     "awards": [
@@ -609,74 +582,44 @@
           {
             "index": 0,
             "supported": true,
-            "reason": "NX.6v9.streak gives the 3-game win streak against Mitseeker5000, NX.6v9.table gives top of the table, and SW.6v9 gives near 99% either way for both."
+            "reason": "NX.1v5.cut puts Skol Daddy at the cut, and NX.1v5.revenge gives the 2.78 week 3 loss to puurdygood and the rematch."
           },
           {
             "index": 1,
             "supported": true,
-            "reason": "NX.4v8.streak gives the 6-game losing streak against Hock Tua 💦, and SW.4v8 says The Mean Machine is out either way."
+            "reason": "S.1 makes puurdygood the leader, and SW.1v5 gives puurdygood in either way and Skol Daddy's odds of 99% with a win and 47% with a loss."
           },
           {
             "index": 2,
             "supported": true,
-            "reason": "SW.4v8 gives Hock Tua 💦 near 99% either way, and NX.bye.8.8130 plus its cover fact give the McBride bye with no bench fill."
+            "reason": "NX.3v10.revenge gives the revenge angle, and NX.3v10.cut puts both teams near the cut."
           },
           {
             "index": 3,
             "supported": true,
-            "reason": "NX.2v11.streak gives the 4-game losing streak, and S.9 and S.10 show both teams at 5-8 and below the cut."
+            "reason": "SW.3v10 gives BobBuckstein 53% with a win and 1% with a loss; Davlionman stays at 91% or higher either way, so 'holds' fits."
           },
           {
             "index": 4,
             "supported": true,
-            "reason": "S.8 and S.11 give the records and place both teams below the cut; 'showdown of the awful' is opinion."
+            "reason": "S.9 and S.10 show both teams at 5-8 and 2 games below the cut, and NX.2v11 gives the matchup."
           },
           {
             "index": 5,
             "supported": true,
-            "reason": "A reaction with no factual claim."
+            "reason": "NX.bye.7.6786 puts Lamb on bye, and S.8 and S.11 give the 6-7 and 4-9 records with both teams below the cut."
           }
         ],
         "passed": true,
         "sentences": [
-          "kaiedmonds puts a 3-game win streak on the line against Mitseeker5000 at the top of the table, and both sides hold near 99% playoff odds either way.",
-          "The Mean Machine drags a 6-game losing streak into its date with Hock Tua 💦 and is out of the playoffs either way.",
-          "Their opponent holds near 99% playoff odds regardless, even with Trey McBride on bye and no bench player to fill his slot.",
-          "Breece Mode brings a 4-game losing streak into a below-the-cut meeting with VarsityBlue2, both sides sitting at 5-8.",
-          "Bo Girds (6-7) and The Dart Side (4-9) are both below the cut, a showdown of the awful.",
-          "Someone has to win it."
+          "Skol Daddy sits right at the cut and gets a rematch with puurdygood, a 2.78 loss from week 3 still waiting to be avenged.",
+          "The leader is in either way, but a win puts this side's playoff odds at 99% and a loss drops them to 47%.",
+          "BobBuckstein wants revenge on Davlionman, and both sides sit near the cut.",
+          "A win puts the challenger's playoff odds at 53% and a loss at 1%, while the other side holds.",
+          "VarsityBlue2 and Breece Mode, both 5-8, meet in a showdown below the cut.",
+          "Bo Girds plays The Dart Side without CeeDee Lamb, who is on bye, and both sides sit below the cut at 6-7 and 4-9."
         ],
-        "jev": {
-          "model": "jev-1.14.0",
-          "answers": [
-            {
-              "index": 0,
-              "yes": 0.97
-            },
-            {
-              "index": 1,
-              "yes": 0.94
-            },
-            {
-              "index": 2,
-              "yes": 0.83
-            },
-            {
-              "index": 3,
-              "yes": 0.93
-            },
-            {
-              "index": 4,
-              "yes": 0.94
-            },
-            {
-              "index": 5,
-              "yes": 0.77
-            }
-          ],
-          "input_tokens": 6721,
-          "error": null
-        }
+        "jev": null
       }
     ],
     "rankings": [
@@ -687,107 +630,107 @@
           {
             "index": 0,
             "supported": true,
-            "reason": "PR.9 and PR.9.why give 1st place, up 2, after a 65-point win."
+            "reason": "PR.9 and PR.9.why give 1st place, a 65-point win and scoring at 1st."
           },
           {
             "index": 1,
             "supported": true,
-            "reason": "PR.9.why says scoring rose from 4th to 1st."
+            "reason": "H.9.streak gives 3 straight wins and H.9.trend gives 155.03 per week over the last 3 weeks."
           },
           {
             "index": 2,
             "supported": true,
-            "reason": "H.9.streak gives 3 straight wins; the December line is opinion."
+            "reason": "PR.1 and PR.1.why give 2nd place, a 23-point win and schedule played rising from 12th (last) to 7th."
           },
           {
             "index": 3,
             "supported": true,
-            "reason": "PR.1 and PR.1.why give up 3 places after a 23-point win."
+            "reason": "ODDS.1 states puurdygood has clinched a playoff spot."
           },
           {
             "index": 4,
             "supported": true,
-            "reason": "ODDS.1 says puurdygood has clinched a playoff spot."
+            "reason": "PR.8 and PR.8.why give 3rd place after a 6-point win."
           },
           {
             "index": 5,
             "supported": true,
-            "reason": "H.1.trend gives 110.77, down from 123.24; ODDS.1 confirms the clinch."
+            "reason": "PR.8 gives 1-2 head-to-head over the last 3 weeks; 'despite' is framing."
           },
           {
             "index": 6,
             "supported": true,
-            "reason": "PR.8 and PR.8.why give up 4 places after a 6-point win."
+            "reason": "ODDS.8 gives bye odds of 51% and ODDS.8.why gives the 2nd easiest remaining schedule."
           },
           {
             "index": 7,
             "supported": true,
-            "reason": "PR.8 gives 1-2 head-to-head over the last 3 weeks."
+            "reason": "PR.5 and PR.5.why give 4th place, up 2, after a 9-point win."
           },
           {
             "index": 8,
             "supported": true,
-            "reason": "PR.5 and PR.5.why give up 2 places after a 9-point win."
+            "reason": "PR.5.why gives results over the last 3 weeks rising to 2nd."
           },
           {
             "index": 9,
             "supported": true,
-            "reason": "S.6 gives the last playoff spot and ODDS.5 gives about 76%."
+            "reason": "S.6 gives a 7-6 record in the last playoff spot and ODDS.5 gives about 76%."
           },
           {
             "index": 10,
             "supported": true,
-            "reason": "PR.6 and PR.6.why give down 4 places after a 60-point loss."
+            "reason": "PR.6 and PR.6.why give 5th place, down 4, after a 60-point loss."
           },
           {
             "index": 11,
             "supported": true,
-            "reason": "PR.6.why calls VarsityBlue2 the 10th-place team."
+            "reason": "A reaction with no factual claim."
           },
           {
             "index": 12,
             "supported": true,
-            "reason": "PR.10 and PR.10.why give down 2 places after a 6-point loss."
+            "reason": "PR.6.why names VarsityBlue2 as the 10th-place team."
           },
           {
             "index": 13,
             "supported": true,
-            "reason": "PR.10.why says standing fell from 3rd to 5th."
+            "reason": "PR.10 and PR.10.why give 6th place, down 2, after a 6-point loss."
           },
           {
             "index": 14,
             "supported": true,
-            "reason": "H.10.trend gives 129.95 over the last 3 weeks, up from 123.14."
+            "reason": "PR.10.why gives standing falling to 5th and H.10.trend gives 129.95 per week over the last 3 weeks."
           },
           {
             "index": 15,
             "supported": true,
-            "reason": "PR.2 and PR.2.why give up 2 places after a 60-point win."
+            "reason": "PR.2 and PR.2.why give 7th place after a 60-point win."
           },
           {
             "index": 16,
             "supported": true,
-            "reason": "PR.2.why calls the opponent the 1st-place team; ODDS.2 says out of the race."
+            "reason": "ODDS.2 states VarsityBlue2 is out of the playoff race; 'changes nothing' is opinion."
           },
           {
             "index": 17,
             "supported": true,
-            "reason": "PR.3 and PR.3.why give down 6 places after a 65-point loss."
+            "reason": "PR.3 and PR.3.why give 8th place, down 6, after a 65-point loss."
           },
           {
             "index": 18,
             "supported": true,
-            "reason": "PR.3.why says results over the last 3 weeks fell from 1st to 9th."
+            "reason": "PR.3.why gives results over the last 3 weeks falling from 1st to 9th."
           },
           {
             "index": 19,
             "supported": true,
-            "reason": "ODDS.3 gives about 28%; the rest is opinion."
+            "reason": "ODDS.3 gives about 28% and S.7 gives 1 spot outside the playoff spots."
           },
           {
             "index": 20,
             "supported": true,
-            "reason": "PR.7 gives 9th, down 1, after a loss and H.7.streak gives 2 straight losses."
+            "reason": "PR.7 gives 9th, down 1, and H.7.streak gives 2 straight losses."
           },
           {
             "index": 21,
@@ -797,194 +740,72 @@
           {
             "index": 22,
             "supported": true,
-            "reason": "PR.12 and PR.12.why give up 1 to 10th after a 2-point win."
+            "reason": "PR.12 and PR.12.why give 10th place, up 1, after a 2-point win."
           },
           {
             "index": 23,
             "supported": true,
-            "reason": "ODDS.12 says out of the playoff race."
+            "reason": "ODDS.12 states The Dart Side is out of the playoff race."
           },
           {
             "index": 24,
             "supported": true,
-            "reason": "PR.11 gives 11th and H.11.streak gives 4 straight losses."
+            "reason": "PR.11 gives 11th, down 1, and H.11.streak gives 4 straight losses."
           },
           {
             "index": 25,
             "supported": true,
-            "reason": "ODDS.11 says out of the race; the offseason line is a joke."
+            "reason": "PR.11 gives 0-3 head-to-head over the last 3 weeks and ODDS.11 states out of the race."
           },
           {
             "index": 26,
             "supported": true,
-            "reason": "PR.4 gives 12th held and H.4.streak gives 6 straight losses."
+            "reason": "PR.4 gives 12th in standing, results over the last 3 weeks and schedule played."
           },
           {
             "index": 27,
             "supported": true,
-            "reason": "S.12 gives a 3-10 record; the rest is a joke."
+            "reason": "H.4.streak gives 6 straight losses and ODDS.4.why gives the hardest remaining schedule."
           },
           {
             "index": 28,
             "supported": true,
-            "reason": "A reaction with no factual claim."
+            "reason": "S.12 gives 3-10 and 4 games below the cut; ODDS.4 states out of the race."
           }
         ],
         "passed": true,
         "sentences": [
-          "kaiedmonds takes the top spot, up 2 places after a 65-point win.",
-          "Their scoring rank rose from 4th to 1st.",
-          "They have won 3 straight and look like the team nobody wants in December.",
-          "puurdygood climbs 3 places after a 23-point win.",
-          "They have already clinched a playoff spot.",
-          "The scoring has dipped to 110.77 a week lately, not that a clinched team cares.",
-          "Hock Tua 💦 jumps 4 places on the strength of a 6-point win.",
-          "The climb comes with a 1-2 head-to-head record over the last 3 weeks.",
-          "Skol Daddy moves up 2 places after a 9-point win.",
-          "They hold the last playoff spot with playoff odds of about 76%.",
-          "Mitseeker5000 falls 4 places after a 60-point loss.",
-          "The team that did it sits 10th.",
-          "Davlionman slides 2 places after a 6-point loss.",
-          "Their standing fell from 3rd to 5th.",
-          "The scoring is trending up, at least.",
-          "VarsityBlue2 rises 2 places after a 60-point win.",
-          "They beat the 1st-place team and are still out of the playoff race.",
-          "BobBuckstein crashes 6 places after a 65-point loss.",
-          "Their results rank fell from 1st to 9th.",
-          "Playoff odds sit at about 28%, alive but barely.",
-          "Bo Girds slips to 9th on 2 straight losses.",
+          "kaiedmonds climbs to the top after a 65-point beatdown, with their scoring now 1st in the league.",
+          "They've won 3 straight and are averaging 155.03 over that stretch.",
+          "puurdygood moves up to 2nd after a 23-point win, and their schedule played no longer ranks dead last.",
+          "They've already clinched a playoff spot.",
+          "Hock Tua 💦 rises to 3rd on a 6-point squeaker.",
+          "That climb comes despite going 1-2 head-to-head over the last 3 weeks.",
+          "Their bye odds sit at 51%, with the 2nd easiest remaining schedule ahead.",
+          "Skol Daddy vaults to 4th on a 9-point win.",
+          "Their results over the last 3 weeks now rank 2nd.",
+          "At 7-6 in the last playoff spot, they hold playoff odds of about 76%.",
+          "Mitseeker5000 tumbles to 5th after eating a 60-point loss.",
+          "Brutal.",
+          "The side that did it sits 10th in the standings.",
+          "Davlionman slides to 6th after a 6-point loss.",
+          "Their standing fell to 5th, despite scoring 129.95 a week over the recent stretch.",
+          "VarsityBlue2 rises to 7th behind that 60-point demolition.",
+          "It changes nothing, as they are already out of the playoff race.",
+          "BobBuckstein crashes to 8th after absorbing a 65-point loss.",
+          "Their results over the last 3 weeks fell to 9th.",
+          "Playoff odds sit at about 28% from 1 spot outside the playoff spots.",
+          "Bo Girds slips to 9th with 2 straight losses.",
           "They have the easiest remaining schedule and playoff odds of about 1%.",
-          "The Dart Side nudges up to 10th on a 2-point win.",
-          "They are out of the playoff race anyway.",
-          "Breece Mode drops to 11th with 4 straight losses.",
-          "They are out of the playoff race, and the mode is now offseason.",
-          "The Mean Machine holds 12th with 6 straight losses.",
-          "At 3-10, the machine is not very mean.",
-          "Grim stuff."
+          "The Dart Side ticks up to 10th on a 2-point escape.",
+          "They are also out of the playoff race.",
+          "Breece Mode sinks to 11th on a 4-game losing streak.",
+          "They went 0-3 head-to-head over the last 3 weeks and are out of the playoff race.",
+          "The Mean Machine holds 12th, last in standing, results over the last 3 weeks, and schedule played.",
+          "They've lost 6 straight, and the hardest remaining schedule is still ahead.",
+          "At 3-10 they sit 4 games below the cut and out of the playoff race."
         ],
-        "jev": {
-          "model": "jev-1.14.0",
-          "answers": [
-            {
-              "index": 0,
-              "yes": 0.96
-            },
-            {
-              "index": 1,
-              "yes": 0.91
-            },
-            {
-              "index": 2,
-              "yes": 0.82
-            },
-            {
-              "index": 3,
-              "yes": 0.97
-            },
-            {
-              "index": 4,
-              "yes": 0.89
-            },
-            {
-              "index": 5,
-              "yes": 0.89
-            },
-            {
-              "index": 6,
-              "yes": 0.95
-            },
-            {
-              "index": 7,
-              "yes": 0.82
-            },
-            {
-              "index": 8,
-              "yes": 0.98
-            },
-            {
-              "index": 9,
-              "yes": 0.95
-            },
-            {
-              "index": 10,
-              "yes": 0.96
-            },
-            {
-              "index": 11,
-              "yes": 0.8
-            },
-            {
-              "index": 12,
-              "yes": 0.95
-            },
-            {
-              "index": 13,
-              "yes": 0.92
-            },
-            {
-              "index": 14,
-              "yes": 0.79
-            },
-            {
-              "index": 15,
-              "yes": 0.94
-            },
-            {
-              "index": 16,
-              "yes": 0.35
-            },
-            {
-              "index": 17,
-              "yes": 0.94
-            },
-            {
-              "index": 18,
-              "yes": 0.9
-            },
-            {
-              "index": 19,
-              "yes": 0.73
-            },
-            {
-              "index": 20,
-              "yes": 0.83
-            },
-            {
-              "index": 21,
-              "yes": 0.91
-            },
-            {
-              "index": 22,
-              "yes": 0.93
-            },
-            {
-              "index": 23,
-              "yes": 0.82
-            },
-            {
-              "index": 24,
-              "yes": 0.87
-            },
-            {
-              "index": 25,
-              "yes": 0.23
-            },
-            {
-              "index": 26,
-              "yes": 0.98
-            },
-            {
-              "index": 27,
-              "yes": 0.96
-            },
-            {
-              "index": 28,
-              "yes": 0.96
-            }
-          ],
-          "input_tokens": 10149,
-          "error": null
-        }
+        "jev": null
       }
     ]
   }

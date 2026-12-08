@@ -59,15 +59,46 @@
     "chapter": "game_changer",
     "sentences": [
       {
-        "text": "Game Changer: Rome Odunze (WR, CHI), The Dart Side. Rome Odunze scored 29.9 on a 12.18 projection, 17.72 over, in a 2.48-point win.",
+        "text": "Rome Odunze turned a 12.18 projection into 29.9 for The Dart Side and took the Game Changer.",
         "fact_ids": [
-          "AW.game_changer"
+          "AW.game_changer",
+          "M4.starter.12.11620"
         ],
+        "roster_id": null
+      },
+      {
+        "text": "He went for 129 yards against the Jaguars and finished 4th among started WRs this week.",
+        "fact_ids": [
+          "AW.game_changer.news",
+          "RANK.11620"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The Mean Machine fell 102.9 to 100.42 in an upset.",
+        "fact_ids": [
+          "M4.result",
+          "M4.upset"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Without Odunze, that is a loss, and his 17.72 over projection won it on its own.",
+        "fact_ids": [
+          "M4.swing.11620",
+          "M4.driver.11620",
+          "M4.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Some week to show up.",
+        "fact_ids": [],
         "roster_id": null
       }
     ],
-    "attempt": 0,
-    "fallback": true
+    "attempt": 2,
+    "fallback": false
   },
   "awards": {
     "chapter": "awards",
@@ -347,55 +378,54 @@
     "chapter": "next_week",
     "sentences": [
       {
-        "text": "kaiedmonds puts a 3-game win streak on the line against Mitseeker5000 at the top of the table, and both sides hold near 99% playoff odds either way.",
+        "text": "Skol Daddy sits right at the cut and gets a rematch with puurdygood, a 2.78 loss from week 3 still waiting to be avenged.",
         "fact_ids": [
-          "NX.6v9",
-          "NX.6v9.streak",
-          "NX.6v9.table",
-          "SW.6v9"
+          "NX.1v5",
+          "NX.1v5.cut",
+          "NX.1v5.revenge"
         ],
         "roster_id": null
       },
       {
-        "text": "The Mean Machine drags a 6-game losing streak into its date with Hock Tua 💦 and is out of the playoffs either way.",
+        "text": "The leader is in either way, but a win puts this side's playoff odds at 99% and a loss drops them to 47%.",
         "fact_ids": [
-          "NX.4v8",
-          "NX.4v8.streak",
-          "SW.4v8"
+          "SW.1v5"
         ],
         "roster_id": null
       },
       {
-        "text": "Their opponent holds near 99% playoff odds regardless, even with Trey McBride on bye and no bench player to fill his slot.",
+        "text": "BobBuckstein wants revenge on Davlionman, and both sides sit near the cut.",
         "fact_ids": [
-          "SW.4v8",
-          "NX.bye.8.8130",
-          "NX.bye.8.8130.cover"
+          "NX.3v10",
+          "NX.3v10.revenge",
+          "NX.3v10.cut"
         ],
         "roster_id": null
       },
       {
-        "text": "Breece Mode brings a 4-game losing streak into a below-the-cut meeting with VarsityBlue2, both sides sitting at 5-8.",
+        "text": "A win puts the challenger's playoff odds at 53% and a loss at 1%, while the other side holds.",
+        "fact_ids": [
+          "SW.3v10"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "VarsityBlue2 and Breece Mode, both 5-8, meet in a showdown below the cut.",
         "fact_ids": [
           "NX.2v11",
-          "NX.2v11.streak",
           "S.9",
           "S.10"
         ],
         "roster_id": null
       },
       {
-        "text": "Bo Girds (6-7) and The Dart Side (4-9) are both below the cut, a showdown of the awful.",
+        "text": "Bo Girds plays The Dart Side without CeeDee Lamb, who is on bye, and both sides sit below the cut at 6-7 and 4-9.",
         "fact_ids": [
           "NX.7v12",
+          "NX.bye.7.6786",
           "S.8",
           "S.11"
         ],
-        "roster_id": null
-      },
-      {
-        "text": "Someone has to win it.",
-        "fact_ids": [],
         "roster_id": null
       }
     ],
@@ -406,7 +436,7 @@
     "chapter": "rankings",
     "sentences": [
       {
-        "text": "kaiedmonds takes the top spot, up 2 places after a 65-point win.",
+        "text": "kaiedmonds climbs to the top after a 65-point beatdown, with their scoring now 1st in the league.",
         "fact_ids": [
           "PR.9",
           "PR.9.why"
@@ -414,21 +444,15 @@
         "roster_id": 9
       },
       {
-        "text": "Their scoring rank rose from 4th to 1st.",
+        "text": "They've won 3 straight and are averaging 155.03 over that stretch.",
         "fact_ids": [
-          "PR.9.why"
+          "H.9.streak",
+          "H.9.trend"
         ],
         "roster_id": 9
       },
       {
-        "text": "They have won 3 straight and look like the team nobody wants in December.",
-        "fact_ids": [
-          "H.9.streak"
-        ],
-        "roster_id": 9
-      },
-      {
-        "text": "puurdygood climbs 3 places after a 23-point win.",
+        "text": "puurdygood moves up to 2nd after a 23-point win, and their schedule played no longer ranks dead last.",
         "fact_ids": [
           "PR.1",
           "PR.1.why"
@@ -436,22 +460,14 @@
         "roster_id": 1
       },
       {
-        "text": "They have already clinched a playoff spot.",
+        "text": "They've already clinched a playoff spot.",
         "fact_ids": [
           "ODDS.1"
         ],
         "roster_id": 1
       },
       {
-        "text": "The scoring has dipped to 110.77 a week lately, not that a clinched team cares.",
-        "fact_ids": [
-          "H.1.trend",
-          "ODDS.1"
-        ],
-        "roster_id": 1
-      },
-      {
-        "text": "Hock Tua 💦 jumps 4 places on the strength of a 6-point win.",
+        "text": "Hock Tua 💦 rises to 3rd on a 6-point squeaker.",
         "fact_ids": [
           "PR.8",
           "PR.8.why"
@@ -459,14 +475,22 @@
         "roster_id": 8
       },
       {
-        "text": "The climb comes with a 1-2 head-to-head record over the last 3 weeks.",
+        "text": "That climb comes despite going 1-2 head-to-head over the last 3 weeks.",
         "fact_ids": [
           "PR.8"
         ],
         "roster_id": 8
       },
       {
-        "text": "Skol Daddy moves up 2 places after a 9-point win.",
+        "text": "Their bye odds sit at 51%, with the 2nd easiest remaining schedule ahead.",
+        "fact_ids": [
+          "ODDS.8",
+          "ODDS.8.why"
+        ],
+        "roster_id": 8
+      },
+      {
+        "text": "Skol Daddy vaults to 4th on a 9-point win.",
         "fact_ids": [
           "PR.5",
           "PR.5.why"
@@ -474,7 +498,14 @@
         "roster_id": 5
       },
       {
-        "text": "They hold the last playoff spot with playoff odds of about 76%.",
+        "text": "Their results over the last 3 weeks now rank 2nd.",
+        "fact_ids": [
+          "PR.5.why"
+        ],
+        "roster_id": 5
+      },
+      {
+        "text": "At 7-6 in the last playoff spot, they hold playoff odds of about 76%.",
         "fact_ids": [
           "S.6",
           "ODDS.5"
@@ -482,7 +513,7 @@
         "roster_id": 5
       },
       {
-        "text": "Mitseeker5000 falls 4 places after a 60-point loss.",
+        "text": "Mitseeker5000 tumbles to 5th after eating a 60-point loss.",
         "fact_ids": [
           "PR.6",
           "PR.6.why"
@@ -490,14 +521,19 @@
         "roster_id": 6
       },
       {
-        "text": "The team that did it sits 10th.",
+        "text": "Brutal.",
+        "fact_ids": [],
+        "roster_id": 6
+      },
+      {
+        "text": "The side that did it sits 10th in the standings.",
         "fact_ids": [
           "PR.6.why"
         ],
         "roster_id": 6
       },
       {
-        "text": "Davlionman slides 2 places after a 6-point loss.",
+        "text": "Davlionman slides to 6th after a 6-point loss.",
         "fact_ids": [
           "PR.10",
           "PR.10.why"
@@ -505,21 +541,15 @@
         "roster_id": 10
       },
       {
-        "text": "Their standing fell from 3rd to 5th.",
+        "text": "Their standing fell to 5th, despite scoring 129.95 a week over the recent stretch.",
         "fact_ids": [
-          "PR.10.why"
-        ],
-        "roster_id": 10
-      },
-      {
-        "text": "The scoring is trending up, at least.",
-        "fact_ids": [
+          "PR.10.why",
           "H.10.trend"
         ],
         "roster_id": 10
       },
       {
-        "text": "VarsityBlue2 rises 2 places after a 60-point win.",
+        "text": "VarsityBlue2 rises to 7th behind that 60-point demolition.",
         "fact_ids": [
           "PR.2",
           "PR.2.why"
@@ -527,15 +557,14 @@
         "roster_id": 2
       },
       {
-        "text": "They beat the 1st-place team and are still out of the playoff race.",
+        "text": "It changes nothing, as they are already out of the playoff race.",
         "fact_ids": [
-          "PR.2.why",
           "ODDS.2"
         ],
         "roster_id": 2
       },
       {
-        "text": "BobBuckstein crashes 6 places after a 65-point loss.",
+        "text": "BobBuckstein crashes to 8th after absorbing a 65-point loss.",
         "fact_ids": [
           "PR.3",
           "PR.3.why"
@@ -543,21 +572,22 @@
         "roster_id": 3
       },
       {
-        "text": "Their results rank fell from 1st to 9th.",
+        "text": "Their results over the last 3 weeks fell to 9th.",
         "fact_ids": [
           "PR.3.why"
         ],
         "roster_id": 3
       },
       {
-        "text": "Playoff odds sit at about 28%, alive but barely.",
+        "text": "Playoff odds sit at about 28% from 1 spot outside the playoff spots.",
         "fact_ids": [
-          "ODDS.3"
+          "ODDS.3",
+          "S.7"
         ],
         "roster_id": 3
       },
       {
-        "text": "Bo Girds slips to 9th on 2 straight losses.",
+        "text": "Bo Girds slips to 9th with 2 straight losses.",
         "fact_ids": [
           "PR.7",
           "H.7.streak"
@@ -573,7 +603,7 @@
         "roster_id": 7
       },
       {
-        "text": "The Dart Side nudges up to 10th on a 2-point win.",
+        "text": "The Dart Side ticks up to 10th on a 2-point escape.",
         "fact_ids": [
           "PR.12",
           "PR.12.why"
@@ -581,14 +611,14 @@
         "roster_id": 12
       },
       {
-        "text": "They are out of the playoff race anyway.",
+        "text": "They are also out of the playoff race.",
         "fact_ids": [
           "ODDS.12"
         ],
         "roster_id": 12
       },
       {
-        "text": "Breece Mode drops to 11th with 4 straight losses.",
+        "text": "Breece Mode sinks to 11th on a 4-game losing streak.",
         "fact_ids": [
           "PR.11",
           "H.11.streak"
@@ -596,30 +626,34 @@
         "roster_id": 11
       },
       {
-        "text": "They are out of the playoff race, and the mode is now offseason.",
+        "text": "They went 0-3 head-to-head over the last 3 weeks and are out of the playoff race.",
         "fact_ids": [
+          "PR.11",
           "ODDS.11"
         ],
         "roster_id": 11
       },
       {
-        "text": "The Mean Machine holds 12th with 6 straight losses.",
+        "text": "The Mean Machine holds 12th, last in standing, results over the last 3 weeks, and schedule played.",
         "fact_ids": [
-          "PR.4",
-          "H.4.streak"
+          "PR.4"
         ],
         "roster_id": 4
       },
       {
-        "text": "At 3-10, the machine is not very mean.",
+        "text": "They've lost 6 straight, and the hardest remaining schedule is still ahead.",
         "fact_ids": [
-          "S.12"
+          "H.4.streak",
+          "ODDS.4.why"
         ],
         "roster_id": 4
       },
       {
-        "text": "Grim stuff.",
-        "fact_ids": [],
+        "text": "At 3-10 they sit 4 games below the cut and out of the playoff race.",
+        "fact_ids": [
+          "S.12",
+          "ODDS.4"
+        ],
         "roster_id": 4
       }
     ],
