@@ -1,0 +1,358 @@
+{
+  "pr": {
+    "commits": [
+      {
+        "committedDate": "2026-12-05T19:49:48Z",
+        "messageHeadline": "ui-sdk-everywhere: map, decision tickets, ADR 0039, glossary"
+      },
+      {
+        "committedDate": "2026-12-05T20:00:43Z",
+        "messageHeadline": "ui-sdk-everywhere: clear decision 01, beta.24 changes"
+      },
+      {
+        "committedDate": "2026-12-05T20:12:35Z",
+        "messageHeadline": "ui-sdk-everywhere: clear decision 02, the part inventory"
+      },
+      {
+        "committedDate": "2026-12-06T01:53:57Z",
+        "messageHeadline": "ui-sdk-everywhere: clear decision 03, agent-ready wrappers"
+      },
+      {
+        "committedDate": "2026-12-06T02:01:05Z",
+        "messageHeadline": "ui-sdk-everywhere: clear decision 06, the part choices"
+      },
+      {
+        "committedDate": "2026-12-06T17:47:32Z",
+        "messageHeadline": "ui-sdk-everywhere: clear decision 04, the pixel diff"
+      },
+      {
+        "committedDate": "2026-12-07T02:12:05Z",
+        "messageHeadline": "Merge branch 'main' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T03:04:01Z",
+        "messageHeadline": "ui-sdk-everywhere: the spec, PRD.md"
+      },
+      {
+        "committedDate": "2026-12-07T03:10:14Z",
+        "messageHeadline": "ui-sdk-everywhere: the acceptance tests, ACCEPTANCE.md"
+      },
+      {
+        "committedDate": "2026-12-07T03:14:49Z",
+        "messageHeadline": "ui-sdk-everywhere: the tickets, 01 to 12"
+      },
+      {
+        "committedDate": "2026-12-07T03:32:51Z",
+        "messageHeadline": "ui-sdk-everywhere-01: the pixel diff harness"
+      },
+      {
+        "committedDate": "2026-12-07T03:35:44Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 01 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T03:46:48Z",
+        "messageHeadline": "ui-sdk-everywhere-02: the bump to beta.24"
+      },
+      {
+        "committedDate": "2026-12-07T03:49:26Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 02 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T04:00:43Z",
+        "messageHeadline": "ui-sdk-everywhere: the pixel diff waits for lazy images"
+      },
+      {
+        "committedDate": "2026-12-07T04:14:29Z",
+        "messageHeadline": "ui-sdk-everywhere-06: Button on ui-sdk with a pending prop"
+      },
+      {
+        "committedDate": "2026-12-07T04:18:27Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 06 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T04:21:53Z",
+        "messageHeadline": "ui-sdk-everywhere-03: the small Wrappers"
+      },
+      {
+        "committedDate": "2026-12-07T04:22:44Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-03' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T04:25:41Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 03 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T04:28:29Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 05 blocked"
+      },
+      {
+        "committedDate": "2026-12-07T04:28:48Z",
+        "messageHeadline": "ui-sdk-everywhere-11: the Open card on Collapsible"
+      },
+      {
+        "committedDate": "2026-12-07T04:30:04Z",
+        "messageHeadline": "ui-sdk-everywhere-04: the popover on ui-sdk"
+      },
+      {
+        "committedDate": "2026-12-07T04:33:42Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-04' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T04:33:50Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere' into ui-sdk-everywhere-11"
+      },
+      {
+        "committedDate": "2026-12-07T04:35:01Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 04 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T04:40:19Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-11' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T04:41:37Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 11 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T04:44:45Z",
+        "messageHeadline": "ui-sdk-everywhere-07: the toggles on ui-sdk"
+      },
+      {
+        "committedDate": "2026-12-07T04:47:12Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-07' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T04:50:25Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 07 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T04:52:14Z",
+        "messageHeadline": "ui-sdk-everywhere-09: the forms"
+      },
+      {
+        "committedDate": "2026-12-07T04:54:34Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-09' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T04:57:27Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 09 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T05:00:24Z",
+        "messageHeadline": "ui-sdk-everywhere-10: the disclosures"
+      },
+      {
+        "committedDate": "2026-12-07T05:02:22Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-10' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T05:05:06Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 10 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T05:15:08Z",
+        "messageHeadline": "ui-sdk-everywhere-08: the tabs on ui-sdk"
+      },
+      {
+        "committedDate": "2026-12-07T05:17:11Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-08' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T05:19:44Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 08 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T05:22:21Z",
+        "messageHeadline": "ui-sdk-everywhere: the pixel diff holds each abort until hydration"
+      },
+      {
+        "committedDate": "2026-12-07T05:24:11Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-fix-pd2' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T14:39:22Z",
+        "messageHeadline": "ui-sdk-everywhere: revise AT-7 and AT-2 after the build"
+      },
+      {
+        "committedDate": "2026-12-07T14:40:43Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 05 ready-for-agent"
+      },
+      {
+        "committedDate": "2026-12-07T14:48:32Z",
+        "messageHeadline": "ui-sdk-everywhere: the avatars and the share bar come from ui-sdk"
+      },
+      {
+        "committedDate": "2026-12-07T14:50:07Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-05' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T14:51:23Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 05 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T14:56:21Z",
+        "messageHeadline": "ui-sdk-everywhere: C1 pin the browser clock of the pixel diff to BUIL\u2026"
+      },
+      {
+        "committedDate": "2026-12-07T15:01:02Z",
+        "messageHeadline": "ui-sdk-everywhere: C2 place the flipped grade popover as main does"
+      },
+      {
+        "committedDate": "2026-12-07T15:08:51Z",
+        "messageHeadline": "ui-sdk-everywhere-12: Base UI leaves and the lint grows"
+      },
+      {
+        "committedDate": "2026-12-07T15:09:05Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-fix-clock' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T15:11:20Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-12' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T15:12:42Z",
+        "messageHeadline": "Mark ui-sdk-everywhere 12 in-review"
+      },
+      {
+        "committedDate": "2026-12-07T15:17:00Z",
+        "messageHeadline": "ui-sdk-everywhere: ticket 05 needs no pixel Revision"
+      },
+      {
+        "committedDate": "2026-12-07T15:25:51Z",
+        "messageHeadline": "STD-S2: comments say what the code does, with no earlier version"
+      },
+      {
+        "committedDate": "2026-12-07T15:27:17Z",
+        "messageHeadline": "ui-sdk-everywhere fix SPEC-S3: the render prop test uses a span"
+      },
+      {
+        "committedDate": "2026-12-07T15:29:59Z",
+        "messageHeadline": "SPEC-S4: the collapsible comment is true for both panels"
+      },
+      {
+        "committedDate": "2026-12-07T15:32:40Z",
+        "messageHeadline": "STD-S3: the ui README names the avatar, the meter, and the tabs"
+      },
+      {
+        "committedDate": "2026-12-07T15:35:46Z",
+        "messageHeadline": "ui-sdk-everywhere fix STD-S1: tests find parts by role, name, and state"
+      },
+      {
+        "committedDate": "2026-12-07T15:39:11Z",
+        "messageHeadline": "SPEC-S2: globals.css picks each tab with no role=\"tab\" selector"
+      },
+      {
+        "committedDate": "2026-12-07T15:45:35Z",
+        "messageHeadline": "STD-P2: Picture owns the size logic of the avatar and the headshot"
+      },
+      {
+        "committedDate": "2026-12-07T15:47:09Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-fix-b' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T15:48:39Z",
+        "messageHeadline": "ui-sdk-everywhere: STD-S2 evergreen comment in top10"
+      },
+      {
+        "committedDate": "2026-12-07T16:10:11Z",
+        "messageHeadline": "ui-sdk-everywhere fix D1: passphrase spec finds the form by its name \u2026"
+      },
+      {
+        "committedDate": "2026-12-07T16:16:45Z",
+        "messageHeadline": "ui-sdk-everywhere fix D2: tour look spec measures the avatar image of\u2026"
+      },
+      {
+        "committedDate": "2026-12-07T17:25:13Z",
+        "messageHeadline": "Record the evidence of ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T17:31:32Z",
+        "messageHeadline": "Record the Test verdicts of the Judge"
+      },
+      {
+        "committedDate": "2026-12-07T17:34:16Z",
+        "messageHeadline": "ui-sdk-everywhere fix D3: reduced motion spec reads Past weeks when i\u2026"
+      },
+      {
+        "committedDate": "2026-12-07T17:35:39Z",
+        "messageHeadline": "Merge branch 'ui-sdk-everywhere-fix-d' into ui-sdk-everywhere"
+      },
+      {
+        "committedDate": "2026-12-07T17:57:38Z",
+        "messageHeadline": "ui-sdk-everywhere: revise AT-5 for the league link to design"
+      },
+      {
+        "committedDate": "2026-12-07T17:59:23Z",
+        "messageHeadline": "Record the Test verdicts of the Judge"
+      },
+      {
+        "committedDate": "2026-12-07T18:03:21Z",
+        "messageHeadline": "ui-sdk-everywhere: AT-5 Then line allows the league link to design"
+      },
+      {
+        "committedDate": "2026-12-07T18:08:07Z",
+        "messageHeadline": "Record the Test verdicts of the Judge"
+      },
+      {
+        "committedDate": "2026-12-07T18:40:18Z",
+        "messageHeadline": "Record the evidence of ui-sdk-everywhere again"
+      },
+      {
+        "committedDate": "2026-12-07T18:44:46Z",
+        "messageHeadline": "Record the evidence of ui-sdk-everywhere again"
+      },
+      {
+        "committedDate": "2026-12-07T18:48:53Z",
+        "messageHeadline": "Record the Test verdicts of the Judge"
+      },
+      {
+        "committedDate": "2026-12-07T18:50:25Z",
+        "messageHeadline": "Close the ui-sdk-everywhere tickets"
+      }
+    ],
+    "headRefName": "ui-sdk-everywhere",
+    "headRefOid": "755ed47e88d6f69cc9ac15164b109bcc5dcd2446",
+    "mergeCommit": {
+      "oid": "a401e38baae7d5cf1a37a999b28a9af27964410b"
+    },
+    "mergedAt": "2026-12-07T19:08:59Z",
+    "number": 106,
+    "url": "https://github.com/bkwon94/4thandgoal/pull/106"
+  },
+  "ref": "a401e38baae7d5cf1a37a999b28a9af27964410b",
+  "record": [
+    ".scratch/ui-sdk-everywhere/PRD.md",
+    ".scratch/ui-sdk-everywhere/EVIDENCE.md",
+    ".scratch/ui-sdk-everywhere/VERDICTS.md"
+  ],
+  "runs": [
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-07T18:52:08Z",
+      "databaseId": 47895682907,
+      "name": "Verdict",
+      "updatedAt": "2026-12-07T18:52:23Z"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-07T18:52:08Z",
+      "databaseId": 47895682701,
+      "name": "Rerun",
+      "updatedAt": "2026-12-07T18:53:09Z"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-07T18:52:08Z",
+      "databaseId": 47895682924,
+      "name": "Rebuild",
+      "updatedAt": "2026-12-07T18:54:43Z"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-07T18:52:08Z",
+      "databaseId": 47895682695,
+      "name": "Check",
+      "updatedAt": "2026-12-07T19:04:00Z"
+    }
+  ]
+}

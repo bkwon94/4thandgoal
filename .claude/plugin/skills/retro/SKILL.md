@@ -39,43 +39,12 @@ Run `python3 scripts/preflight.py retro`.
 
 ## Step 1: find the run
 
-1. For a PR number, run `gh pr view <PR number> --json number,title,headRefName,mergeCommit,url,body`. The head branch names the run. A branch `bug-<slug>` or `win-<slug>` is a quick run. Any other branch is the Spec branch of a spec build.
-2. For a quick file, read the `Branch:` line of the file. Find the PR with `gh pr list --state all --head <branch> --json number,url`.
-3. For a feature slug, the Spec branch is `<slug>`. Find the PR in the same way.
-4. With no argument, use the branch and the worktree of the current session.
-5. Write down the branch, the worktree path `.claude/worktrees/<branch>`, and the PR number.
+Run `python3 scripts/retro_run.py <argument>`.
 
-## Step 2: read the record of the run
-
-Read each file from the merge commit on `main`, with `git show <commit>:<path>`, or from the branch if the PR is open.
-
-1. For a quick run, read the quick file.
-2. For a spec build, read `.scratch/<slug>/PRD.md`, `.scratch/<slug>/EVIDENCE.md`, and `.scratch/<slug>/VERDICTS.md`.
-3. For both, read the PR comments: `gh pr view <PR number> --comments`. Note each FAIL from Brian and each review comment.
-4. For both, read the CI runs: `gh run list --branch <branch> --json databaseId,conclusion,name,createdAt`. For each red run, read the raw log with `gh run view <run id> --log-failed`.
-5. Name each record file that you read in the reply, such as `EVIDENCE.md` and `VERDICTS.md`, and the id of each CI run.
-
-## Step 3: find the session logs
-
-The session log shows the struggles that the record does not show. Read the log of each harness:
-
-- **The Claude log.** Each session is one `.jsonl` file under `~/.claude/projects/<the folder of the repo>/`. The folder name is the path of the checkout or the worktree, with each `/` and `.` as `-`. A worktree has its own folder, such as `-Users-<user>-repos-4thandgoal--claude-worktrees-<branch>`. The logs of the subagents of a session sit in `<session id>/subagents/`.
-- **The Codex log.** Each session is one `.jsonl` file under `~/.codex/sessions/<year>/<month>/<day>/`.
-
-1. With no argument, read the log of the current session.
-2. Otherwise, find each log that names the branch or the worktree path: `grep -rl -e '<branch>' -e '.claude/worktrees/<branch>' ~/.claude/projects/ ~/.codex/sessions/`.
-3. Keep the logs whose time falls between the first commit of the branch and the merge.
-4. For a spec build, read the logs of the subagents too. The struggle of a ticket shows in the log of its subagent.
-5. Name each log file that you read in the reply, with its full path.
-6. If no log matches, or no log is left after item 3, say "No log matched the run." Review the record only, and give no stage times.
-
-## Step 4: give the stage times
-
-Take each stage time from the timestamps of the log. Do not ask for a timestamp step in `4ag:quick` or `4ag:implement`.
-
-1. For a quick run, the stages are the steps of `4ag:quick`: the boundary and the "go", the build of each item, the smoke run, the quick Judge, and the PR to a green check.
-2. For a spec build, the stages are the stages of `4ag:implement`: the build of each ticket, the review, the evidence, the Judge, and the PR to a green check.
-3. Print one line per stage in the shape `<stage>: <minutes> min`. Then print the line `Total: <minutes> min`. Keep each stage line to that shape. Put a note on its own line under it.
+1. For both, read the PR comments: `gh pr view <PR number> --comments`. Note each FAIL from Brian and each review comment.
+2. For a spec build, read the logs of the subagents too. The struggle of a ticket shows in the log of its subagent.
+3. Name each record file that you read in the reply, such as `EVIDENCE.md` and `VERDICTS.md`, and the id of each CI run.
+4. Name each log file that you read in the reply, with its full path.
 
 ## Step 5: find the candidates
 
