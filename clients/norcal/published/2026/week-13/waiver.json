@@ -70,14 +70,16 @@
           }
         ],
         "price": {
-          "bid": 11,
+          "bid": 14,
           "fact": {
             "id": "waiver_price_13307",
-            "text": "Bid $11 to win Marlin Klein. The top bid of another manager is about $10.71, from puurdygood with $99 left.",
+            "text": "Bid $14 to win Marlin Klein. The top bid of another manager is about $10.71, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
             "numbers": [
-              "11",
+              "14",
               "10.71",
-              "99"
+              "99",
+              "3",
+              "13"
             ],
             "teams": [
               "puurdygood"
@@ -87,25 +89,25 @@
             ]
           },
           "last_like": {
-            "player_id": "8111",
-            "name": "Cade Otton",
-            "roster_id": 12,
-            "team": "The Dart Side",
-            "week": 10,
-            "bid": 2
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
           },
           "outbid": {
             "0": 10,
             "14": 9,
-            "25": 9,
-            "27": 9,
-            "49": 9,
-            "69": 9,
-            "70": 9,
-            "89": 9,
-            "90": 9,
-            "92": 9,
-            "99": 9
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "99": 8
           }
         },
         "drop": null,
@@ -187,11 +189,13 @@
           "bid": 11,
           "fact": {
             "id": "waiver_price_12524",
-            "text": "Bid $11 to win Shedeur Sanders. The top bid of another manager is about $10.36, from puurdygood with $99 left.",
+            "text": "Bid $11 to win Shedeur Sanders. The top bid of another manager is about $10.36, from puurdygood with $99 left. The last winning QB claim in the last 3 weeks is $3.",
             "numbers": [
               "11",
               "10.36",
-              "99"
+              "99",
+              "3",
+              "3"
             ],
             "teams": [
               "puurdygood"
@@ -201,12 +205,12 @@
             ]
           },
           "last_like": {
-            "player_id": "11563",
-            "name": "Bo Nix",
-            "roster_id": 11,
-            "team": "Breece Mode",
-            "week": 10,
-            "bid": 10
+            "player_id": "4943",
+            "name": "Sam Darnold",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 3
           },
           "outbid": {
             "0": 10,
@@ -298,16 +302,16 @@
           }
         ],
         "price": {
-          "bid": 11,
+          "bid": 17,
           "fact": {
             "id": "waiver_price_13411",
-            "text": "Bid $11 to win Zavion Thomas. The top bid of another manager is about $10.26, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $5.",
+            "text": "Bid $17 to win Zavion Thomas. The top bid of another manager is about $10.26, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $16.",
             "numbers": [
-              "11",
+              "17",
               "10.26",
               "99",
               "3",
-              "5"
+              "16"
             ],
             "teams": [
               "puurdygood"
@@ -317,25 +321,25 @@
             ]
           },
           "last_like": {
-            "player_id": "13317",
-            "name": "Ted Hurst III",
-            "roster_id": 4,
-            "team": "The Mean Machine",
-            "week": 11,
-            "bid": 5
+            "player_id": "13285",
+            "name": "Malachi Fields",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 16
           },
           "outbid": {
             "0": 10,
             "14": 9,
-            "25": 9,
-            "27": 9,
-            "49": 9,
-            "69": 9,
-            "70": 9,
-            "89": 9,
-            "90": 9,
-            "92": 9,
-            "99": 9
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "99": 8
           }
         },
         "drop": null,
@@ -432,16 +436,16 @@
           }
         ],
         "price": {
-          "bid": 10,
+          "bid": 17,
           "fact": {
             "id": "waiver_price_13297",
-            "text": "Bid $10 to win Reggie Virgil. The top bid of another manager is about $9.8, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $5.",
+            "text": "Bid $17 to win Reggie Virgil. The top bid of another manager is about $9.8, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $16.",
             "numbers": [
-              "10",
+              "17",
               "9.8",
               "99",
               "3",
-              "5"
+              "16"
             ],
             "teams": [
               "puurdygood"
@@ -451,25 +455,25 @@
             ]
           },
           "last_like": {
-            "player_id": "13317",
-            "name": "Ted Hurst III",
-            "roster_id": 4,
-            "team": "The Mean Machine",
-            "week": 11,
-            "bid": 5
+            "player_id": "13285",
+            "name": "Malachi Fields",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 16
           },
           "outbid": {
             "0": 10,
             "14": 9,
-            "25": 9,
-            "27": 9,
-            "49": 9,
-            "69": 9,
-            "70": 9,
-            "89": 9,
-            "90": 9,
-            "92": 9,
-            "99": 9
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "99": 8
           }
         },
         "drop": null,
@@ -584,11 +588,13 @@
           "bid": 10,
           "fact": {
             "id": "waiver_price_11562",
-            "text": "Bid $10 to win Spencer Rattler. The top bid of another manager is about $9.77, from puurdygood with $99 left.",
+            "text": "Bid $10 to win Spencer Rattler. The top bid of another manager is about $9.77, from puurdygood with $99 left. The last winning QB claim in the last 3 weeks is $3.",
             "numbers": [
               "10",
               "9.77",
-              "99"
+              "99",
+              "3",
+              "3"
             ],
             "teams": [
               "puurdygood"
@@ -598,12 +604,12 @@
             ]
           },
           "last_like": {
-            "player_id": "11563",
-            "name": "Bo Nix",
-            "roster_id": 11,
-            "team": "Breece Mode",
-            "week": 10,
-            "bid": 10
+            "player_id": "4943",
+            "name": "Sam Darnold",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 3
           },
           "outbid": {
             "0": 10,
@@ -817,16 +823,16 @@
           }
         ],
         "price": {
-          "bid": 10,
+          "bid": 17,
           "fact": {
             "id": "waiver_price_13670",
-            "text": "Bid $10 to win Harrison Wallace III. The top bid of another manager is about $9.55, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $5.",
+            "text": "Bid $17 to win Harrison Wallace III. The top bid of another manager is about $9.55, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $16.",
             "numbers": [
-              "10",
+              "17",
               "9.55",
               "99",
               "3",
-              "5"
+              "16"
             ],
             "teams": [
               "puurdygood"
@@ -836,25 +842,25 @@
             ]
           },
           "last_like": {
-            "player_id": "13317",
-            "name": "Ted Hurst III",
-            "roster_id": 4,
-            "team": "The Mean Machine",
-            "week": 11,
-            "bid": 5
+            "player_id": "13285",
+            "name": "Malachi Fields",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 16
           },
           "outbid": {
             "0": 10,
             "14": 9,
-            "25": 9,
-            "27": 9,
-            "49": 9,
-            "69": 9,
-            "70": 9,
-            "89": 9,
-            "90": 9,
-            "92": 9,
-            "99": 9
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "99": 8
           }
         },
         "drop": null,
@@ -1195,11 +1201,13 @@
           "bid": 11,
           "fact": {
             "id": "waiver_price_12524",
-            "text": "Bid $11 to win Shedeur Sanders. The top bid of another manager is about $10.36, from puurdygood with $99 left.",
+            "text": "Bid $11 to win Shedeur Sanders. The top bid of another manager is about $10.36, from puurdygood with $99 left. The last winning QB claim in the last 3 weeks is $3.",
             "numbers": [
               "11",
               "10.36",
-              "99"
+              "99",
+              "3",
+              "3"
             ],
             "teams": [
               "puurdygood"
@@ -1209,12 +1217,12 @@
             ]
           },
           "last_like": {
-            "player_id": "11563",
-            "name": "Bo Nix",
-            "roster_id": 11,
-            "team": "Breece Mode",
-            "week": 10,
-            "bid": 10
+            "player_id": "4943",
+            "name": "Sam Darnold",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 3
           },
           "outbid": {
             "0": 10,
@@ -1589,14 +1597,16 @@
           }
         ],
         "price": {
-          "bid": 4,
+          "bid": 14,
           "fact": {
             "id": "waiver_price_13421",
-            "text": "Bid $4 to win Eli Raridon. The top bid of another manager is about $3.51, from puurdygood with $99 left.",
+            "text": "Bid $14 to win Eli Raridon. The top bid of another manager is about $3.51, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
             "numbers": [
-              "4",
+              "14",
               "3.51",
-              "99"
+              "99",
+              "3",
+              "13"
             ],
             "teams": [
               "puurdygood"
@@ -1606,25 +1616,25 @@
             ]
           },
           "last_like": {
-            "player_id": "8111",
-            "name": "Cade Otton",
-            "roster_id": 12,
-            "team": "The Dart Side",
-            "week": 10,
-            "bid": 2
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
           },
           "outbid": {
             "0": 10,
             "14": 9,
-            "25": 9,
-            "27": 9,
-            "49": 9,
-            "69": 9,
-            "70": 9,
-            "89": 9,
-            "90": 9,
-            "92": 9,
-            "99": 9
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "99": 8
           }
         },
         "drop": null,
@@ -1689,16 +1699,16 @@
           }
         ],
         "price": {
-          "bid": 6,
+          "bid": 17,
           "fact": {
             "id": "waiver_price_10213",
-            "text": "Bid $6 to win Tre Tucker. The top bid of another manager is about $3.76, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $5.",
+            "text": "Bid $17 to win Tre Tucker. The top bid of another manager is about $3.76, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $16.",
             "numbers": [
-              "6",
+              "17",
               "3.76",
               "99",
               "3",
-              "5"
+              "16"
             ],
             "teams": [
               "puurdygood"
@@ -1708,25 +1718,25 @@
             ]
           },
           "last_like": {
-            "player_id": "13317",
-            "name": "Ted Hurst III",
-            "roster_id": 4,
-            "team": "The Mean Machine",
-            "week": 11,
-            "bid": 5
+            "player_id": "13285",
+            "name": "Malachi Fields",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 16
           },
           "outbid": {
             "0": 10,
             "14": 9,
-            "25": 9,
-            "27": 9,
-            "49": 9,
-            "69": 9,
-            "70": 9,
-            "89": 9,
-            "90": 9,
-            "92": 9,
-            "99": 9
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "99": 8
           }
         },
         "drop": null,
@@ -1816,11 +1826,13 @@
           "bid": 5,
           "fact": {
             "id": "waiver_price_11563",
-            "text": "Bid $5 to win Bo Nix. The top bid of another manager is about $4.22, from puurdygood with $99 left.",
+            "text": "Bid $5 to win Bo Nix. The top bid of another manager is about $4.22, from puurdygood with $99 left. The last winning QB claim in the last 3 weeks is $3.",
             "numbers": [
               "5",
               "4.22",
-              "99"
+              "99",
+              "3",
+              "3"
             ],
             "teams": [
               "puurdygood"
@@ -1830,12 +1842,12 @@
             ]
           },
           "last_like": {
-            "player_id": "11563",
-            "name": "Bo Nix",
-            "roster_id": 11,
-            "team": "Breece Mode",
-            "week": 10,
-            "bid": 10
+            "player_id": "4943",
+            "name": "Sam Darnold",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 3
           },
           "outbid": {
             "0": 10,
@@ -1950,16 +1962,16 @@
           }
         ],
         "price": {
-          "bid": 9,
+          "bid": 17,
           "fact": {
             "id": "waiver_price_12520",
-            "text": "Bid $9 to win Xavier Restrepo. The top bid of another manager is about $8.69, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $5.",
+            "text": "Bid $17 to win Xavier Restrepo. The top bid of another manager is about $8.69, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $16.",
             "numbers": [
-              "9",
+              "17",
               "8.69",
               "99",
               "3",
-              "5"
+              "16"
             ],
             "teams": [
               "puurdygood"
@@ -1969,25 +1981,25 @@
             ]
           },
           "last_like": {
-            "player_id": "13317",
-            "name": "Ted Hurst III",
-            "roster_id": 4,
-            "team": "The Mean Machine",
-            "week": 11,
-            "bid": 5
+            "player_id": "13285",
+            "name": "Malachi Fields",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 16
           },
           "outbid": {
             "0": 10,
             "14": 9,
-            "25": 9,
-            "27": 9,
-            "49": 9,
-            "69": 9,
-            "70": 9,
-            "89": 9,
-            "90": 9,
-            "92": 9,
-            "99": 9
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "99": 8
           }
         },
         "drop": null,
@@ -2089,14 +2101,16 @@
           }
         ],
         "price": {
-          "bid": 8,
+          "bid": 14,
           "fact": {
             "id": "waiver_price_11593",
-            "text": "Bid $8 to win Brevyn Spann-Ford. The top bid of another manager is about $7.51, from puurdygood with $99 left.",
+            "text": "Bid $14 to win Brevyn Spann-Ford. The top bid of another manager is about $7.51, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
             "numbers": [
-              "8",
+              "14",
               "7.51",
-              "99"
+              "99",
+              "3",
+              "13"
             ],
             "teams": [
               "puurdygood"
@@ -2106,25 +2120,25 @@
             ]
           },
           "last_like": {
-            "player_id": "8111",
-            "name": "Cade Otton",
-            "roster_id": 12,
-            "team": "The Dart Side",
-            "week": 10,
-            "bid": 2
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
           },
           "outbid": {
             "0": 10,
             "14": 9,
-            "25": 9,
-            "27": 9,
-            "49": 9,
-            "69": 9,
-            "70": 9,
-            "89": 9,
-            "90": 9,
-            "92": 9,
-            "99": 9
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "99": 8
           }
         },
         "drop": null,
@@ -2226,14 +2240,16 @@
           }
         ],
         "price": {
-          "bid": 7,
+          "bid": 14,
           "fact": {
             "id": "waiver_price_13299",
-            "text": "Bid $7 to win Nate Boerkircher. The top bid of another manager is about $6.15, from puurdygood with $99 left.",
+            "text": "Bid $14 to win Nate Boerkircher. The top bid of another manager is about $6.15, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
             "numbers": [
-              "7",
+              "14",
               "6.15",
-              "99"
+              "99",
+              "3",
+              "13"
             ],
             "teams": [
               "puurdygood"
@@ -2243,25 +2259,25 @@
             ]
           },
           "last_like": {
-            "player_id": "8111",
-            "name": "Cade Otton",
-            "roster_id": 12,
-            "team": "The Dart Side",
-            "week": 10,
-            "bid": 2
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
           },
           "outbid": {
             "0": 10,
             "14": 9,
-            "25": 9,
-            "27": 9,
-            "49": 9,
-            "69": 9,
-            "70": 9,
-            "89": 9,
-            "90": 9,
-            "92": 9,
-            "99": 9
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "99": 8
           }
         },
         "drop": null,
@@ -2368,14 +2384,16 @@
           }
         ],
         "price": {
-          "bid": 5,
+          "bid": 14,
           "fact": {
             "id": "waiver_price_13349",
-            "text": "Bid $5 to win Eli Stowers. The top bid of another manager is about $4.48, from puurdygood with $99 left.",
+            "text": "Bid $14 to win Eli Stowers. The top bid of another manager is about $4.48, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
             "numbers": [
-              "5",
+              "14",
               "4.48",
-              "99"
+              "99",
+              "3",
+              "13"
             ],
             "teams": [
               "puurdygood"
@@ -2385,25 +2403,25 @@
             ]
           },
           "last_like": {
-            "player_id": "8111",
-            "name": "Cade Otton",
-            "roster_id": 12,
-            "team": "The Dart Side",
-            "week": 10,
-            "bid": 2
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
           },
           "outbid": {
             "0": 10,
             "14": 9,
-            "25": 9,
-            "27": 9,
-            "49": 9,
-            "69": 9,
-            "70": 9,
-            "89": 9,
-            "90": 9,
-            "92": 9,
-            "99": 9
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "69": 8,
+            "70": 8,
+            "89": 8,
+            "90": 8,
+            "92": 8,
+            "99": 8
           }
         },
         "drop": null,
@@ -2489,14 +2507,16 @@
           }
         ],
         "price": {
-          "bid": 3,
+          "bid": 4,
           "fact": {
             "id": "waiver_price_829",
-            "text": "Bid $3 to win Andy Dalton. The top bid of another manager is about $2.81, from puurdygood with $99 left.",
+            "text": "Bid $4 to win Andy Dalton. The top bid of another manager is about $2.81, from puurdygood with $99 left. The last winning QB claim in the last 3 weeks is $3.",
             "numbers": [
-              "3",
+              "4",
               "2.81",
-              "99"
+              "99",
+              "3",
+              "3"
             ],
             "teams": [
               "puurdygood"
@@ -2506,12 +2526,12 @@
             ]
           },
           "last_like": {
-            "player_id": "11563",
-            "name": "Bo Nix",
-            "roster_id": 11,
-            "team": "Breece Mode",
-            "week": 10,
-            "bid": 10
+            "player_id": "4943",
+            "name": "Sam Darnold",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 3
           },
           "outbid": {
             "0": 10,
