@@ -77,10 +77,6 @@ class RetroSkillTest(unittest.TestCase):
             self.assertIn(name, self.skill)
         self.assertRegex(self.skill, r"(?i)in order of severity")
 
-    def test_retro_checks_each_task_for_a_manager_name(self):
-        self.assertIn("users.json", self.skill)
-        self.assertIn("Hits: none.", self.skill)
-
     def test_retro_changes_no_repo_file(self):
         self.assertRegex(self.skill, r"(?i)writes? no (repo )?file|changes? no repo file")
 

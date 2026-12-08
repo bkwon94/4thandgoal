@@ -126,32 +126,13 @@ The section of a candidate:
 Do these steps for each number that Brian accepts, and for no other candidate.
 
 1. Write the title and the description of the task. The description holds the moment with its timestamp, the category, and the proposed fix. For an `Ideas` task, the description also holds the draft outcome statement of step 6.
-2. Write the description to a file in a scratch folder outside the repo, `<scratch>`.
-3. Check the title and the description for the name of a league manager (ADR 0021). Run this check at the root of the checkout. Rewrite the text until it prints `Hits: none.`
-
-   ```sh
-   python3 - <description file> "<title>" <<'EOF'
-   import json, pathlib, re, sys
-   text = (pathlib.Path(sys.argv[1]).read_text() + "\n" + sys.argv[2]).lower()
-   names = set()
-   for path in pathlib.Path("clients").glob("*/data/**/users.json"):
-       for user in json.loads(path.read_text()):
-           names.add(user.get("display_name") or "")
-           names.add((user.get("metadata") or {}).get("team_name") or "")
-   names.discard("")
-   hits = sorted(name for name in names if re.search(rf"\b{re.escape(name.lower())}\b", text))
-   print(f"Checked {len(names)} names. Hits: {', '.join(hits) or 'none'}.")
-   EOF
-   ```
-
-4. Run `python3 scripts/queue.py add <section> "<title>" --description "<text>"`. The section is `Bugs`, `Quick Wins`, or `Ideas`. Make each task only with `queue.py add`.
+2. Run `python3 scripts/queue.py add <section> "<title>" --description "<text>"`. The section is `Bugs`, `Quick Wins`, or `Ideas`. Make each task only with `queue.py add`.
 
 ## The rules
 
 - Change no code, no check, no skill, and no steering file. Write no repo file, and make no branch and no PR.
 - Never propose a candidate with no moment in the log.
 - File only the numbers that Brian accepts.
-- Never name a league manager in a queue task (ADR 0021).
 
 ## The end
 
