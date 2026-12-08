@@ -16,18 +16,17 @@ The Retro only proposes and files. It changes no code, no check, and no steering
 
 Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed call in the final report.
 
-Start with the merge sweep: `python3 scripts/queue.py sweep`.
-
 Step 7 holds the other calls.
 
 ## Before you start
 
 Write no repo file and make no branch before these checks pass.
 
+Run `python3 scripts/preflight.py retro`.
+
 1. Check that the global skill `writing-for-agents` is in the available skill list. The `4ag` skills ship with this skill, so do not check them.
 2. If it is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
-3. Run `gh auth status`. If it fails, stop. Tell Brian to run `gh auth login`.
-4. Read ADR 0033 in `docs/adr/` and the Workflow section of `GLOSSARY.md`.
+3. Read ADR 0033 in `docs/adr/` and the Workflow section of `GLOSSARY.md`.
 
 ## Invocation
 

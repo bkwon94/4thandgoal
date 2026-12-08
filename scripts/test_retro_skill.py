@@ -23,10 +23,6 @@ class RetroSkillTest(unittest.TestCase):
     def setUp(self):
         self.skill = RETRO.read_text()
 
-    def test_retro_starts_with_the_merge_sweep(self):
-        queue = section(self.skill, "The queue")
-        self.assertIn("python3 scripts/queue.py sweep", queue)
-
     def test_retro_checks_for_writing_for_agents(self):
         self.assertIn("`writing-for-agents`", section(self.skill, "Before you start"))
 

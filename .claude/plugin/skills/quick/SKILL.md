@@ -14,21 +14,17 @@ The agent never gives a Test verdict, because the agent built the work. A featur
 
 Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
 
-Start with the merge sweep: `python3 scripts/queue.py sweep`.
-
 The steps below hold the other calls.
 
 ## Before you start
 
 Write no file and make no branch before these checks pass.
 
+Run `python3 scripts/preflight.py quick`.
+
 1. Check that these global skills are in the available skill list: `diagnosing-bugs` and `tdd`. The table "The harness words" in `AGENTS.md` gives the name of `diagnosing-bugs` in each harness. The `4ag` skills ship with this skill, so do not check them.
 2. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps. In Codex, the install step of `diagnosing-bugs` is step 6 of `docs/agents/codex.md`.
-3. Check that the sandbox allows a write to `.git` and a call of `gh`. Run these two commands in the main checkout:
-   - `test -w "$(git rev-parse --git-common-dir)"`
-   - `gh api repos/{owner}/{repo} --jq .name`
-4. If one fails, stop. Tell Brian that the session needs the permission profile of the harness. Quote the error.
-5. Read `docs/agents/issue-tracker.md`, ADR 0033 in `docs/adr/`, and the Workflow section of `GLOSSARY.md`.
+3. Read `docs/agents/issue-tracker.md`, ADR 0033 in `docs/adr/`, and the Workflow section of `GLOSSARY.md`.
 
 ## Invocation
 
