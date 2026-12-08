@@ -112,8 +112,8 @@ Then reply with only the new line AT-<n>: ... of each test above, in the order o
 
 The Judge of such a round does not read the old lines of `VERDICTS.md`, so an old FAIL reason does not steer it. It writes its own lines and the two SHA lines into the file. The orchestrator changes no line of it:
 
-1. Run `git diff -U0 .scratch/<slug>/VERDICTS.md`. Only the two SHA lines and the lines of the named tests may change.
-2. If another line changed, run `git checkout -- .scratch/<slug>/VERDICTS.md`. Then start a fresh Judge on the named tests.
+1. Run `python3 scripts/judge_diff.py .scratch/<slug>/VERDICTS.md AT-<n> AT-<m>`.
+2. On an Offense, run `git checkout -- .scratch/<slug>/VERDICTS.md`. Then start a fresh Judge on the named tests.
 3. Check and commit the round, as above.
 
 ### After a fix

@@ -146,7 +146,7 @@ The `<client>` is a client slug, the `<file>` is a file of the build, and the `<
 
 ## The Test verdict line
 
-Only the quick Judge gives a Test verdict. The orchestrator copies each line of its reply word for word. See [`judge.md`](judge.md).
+Only the quick Judge gives a Test verdict. See [`judge.md`](judge.md).
 
 ```markdown
 Test verdict: PASS
