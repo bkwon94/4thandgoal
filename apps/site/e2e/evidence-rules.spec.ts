@@ -1,13 +1,23 @@
 /**
  * Proves the evidence runner in Chromium: the shot names, themes, scroll pass, 404 page, verbs, narrowing, clients, and bad step lists.
- * Each test writes a real step list under a temp scratch folder and runs the round.
+ * Each of those tests writes a real step list under a temp scratch folder and runs the round.
+ * One test calls takeShot on a tall page in WebKit and in Chromium.
  */
 import { BOOT_SCRIPT, DARK_CLASS } from "@cpc/design/lib/theme";
-import { expect, test } from "@playwright/test";
+import {
+  chromium,
+  devices,
+  expect,
+  test,
+  webkit,
+  type Browser,
+  type BrowserContextOptions,
+} from "@playwright/test";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildEnv, runRound } from "./evidence";
+import { inflateSync } from "node:zlib";
+import { buildEnv, runRound, takeShot } from "./evidence";
 import { serveDir } from "./serve";
 
 // The runner turns motion on, so the scroll pass, not reduced motion, is what shows a section that reveals on scroll.
@@ -527,4 +537,183 @@ test("an expect that holds takes its shot, and an expect that fails stops the ro
     /AT-2 .*step 2 \{"expect":"text=Week 99"\}: the expect failed: "text=Week 99" is not visible/,
   );
   expect(readdirSync(bad.folder("AT-2"))).toEqual(["steps.json"]);
+});
+
+/* WebKit refuses a screenshot whose bitmap is over this many px on one side. */
+const SHOT_LIMIT = 32767;
+
+/* The top band is red. The bottom band is blue. Both ends of the shot must keep that color. */
+const BAND = 100;
+const TOP = [255, 0, 0];
+const BOTTOM = [0, 0, 255];
+
+/* A page of cssHeight px. The top band is red and the bottom band is blue. */
+function tallPage(cssHeight: number): string {
+  const middle = cssHeight - BAND * 2;
+  return `<!doctype html><html><head><style>html,body{margin:0;padding:0}</style></head><body>
+    <div style="height:${BAND}px;background:#ff0000"></div>
+    <div style="height:${middle}px;background:#ffffff"></div>
+    <div style="height:${BAND}px;background:#0000ff"></div>
+  </body></html>`;
+}
+
+const PNG_CHANNELS: Record<number, number> = { 2: 3, 6: 4 };
+
+function paeth(left: number, up: number, upLeft: number): number {
+  const estimate = left + up - upLeft;
+  const leftDelta = Math.abs(estimate - left);
+  const upDelta = Math.abs(estimate - up);
+  const upLeftDelta = Math.abs(estimate - upLeft);
+  if (leftDelta <= upDelta && leftDelta <= upLeftDelta) return left;
+  if (upDelta <= upLeftDelta) return up;
+  return upLeft;
+}
+
+/* Rebuilds one PNG row. The bytes of row change in place. prior is the row above, or zeros. */
+function unfilter(filter: number, row: Buffer, prior: Buffer, channels: number): void {
+  if (filter === 0) return;
+  for (let index = 0; index < row.length; index += 1) {
+    const left = index >= channels ? row[index - channels] : 0;
+    const up = prior[index];
+    const upLeft = index >= channels ? prior[index - channels] : 0;
+    let predict = 0;
+    if (filter === 1) predict = left;
+    else if (filter === 2) predict = up;
+    else if (filter === 3) predict = (left + up) >> 1;
+    else if (filter === 4) predict = paeth(left, up, upLeft);
+    else throw new Error(`png filter ${filter}`);
+    row[index] = (row[index] + predict) & 255;
+  }
+}
+
+type Raster = { width: number; height: number; data: Buffer };
+
+/* The pixels of one PNG. Playwright shots are 8-bit RGB or RGBA, with no interlace. */
+function rasterOf(file: string): Raster {
+  const buf = readFileSync(file);
+  if (buf.toString("ascii", 12, 16) !== "IHDR") throw new Error(`${file} is not a png`);
+  const width = buf.readUInt32BE(16);
+  const height = buf.readUInt32BE(20);
+  const depth = buf[24];
+  const color = buf[25];
+  const channels = PNG_CHANNELS[color];
+  if (depth !== 8 || buf[28] !== 0 || channels === undefined) {
+    throw new Error(`${file}: depth ${depth} color ${color} interlace ${buf[28]}`);
+  }
+  const parts: Buffer[] = [];
+  let offset = 8;
+  while (offset + 12 <= buf.length) {
+    const length = buf.readUInt32BE(offset);
+    const type = buf.toString("ascii", offset + 4, offset + 8);
+    const start = offset + 8;
+    if (type === "IDAT") parts.push(buf.subarray(start, start + length));
+    offset = start + length + 4;
+    if (type === "IEND") break;
+  }
+  const raw = inflateSync(Buffer.concat(parts));
+  const stride = width * channels;
+  if (raw.length < height * (stride + 1)) throw new Error(`${file}: short png data`);
+  const data = Buffer.alloc(width * height * 4);
+  const prior = Buffer.alloc(stride);
+  let pos = 0;
+  for (let y = 0; y < height; y += 1) {
+    const filter = raw[pos];
+    pos += 1;
+    const row = Buffer.from(raw.subarray(pos, pos + stride));
+    pos += stride;
+    unfilter(filter, row, prior, channels);
+    prior.set(row);
+    for (let x = 0; x < width; x += 1) {
+      const source = x * channels;
+      const dest = (y * width + x) * 4;
+      data[dest] = row[source];
+      data[dest + 1] = row[source + 1];
+      data[dest + 2] = row[source + 2];
+      data[dest + 3] = channels === 4 ? row[source + 3] : 255;
+    }
+  }
+  return { width, height, data };
+}
+
+function rgbAt(raster: Raster, x: number, y: number): number[] {
+  const index = (y * raster.width + x) * 4;
+  return [raster.data[index], raster.data[index + 1], raster.data[index + 2]];
+}
+
+const { defaultBrowserType: _phoneBrowser, ...phone } = devices["iPhone 15"];
+
+/*
+ * Opens one tall page, calls takeShot, and checks the one image.
+ * above: the CSS height is over the WebKit limit. below: the CSS height is under it, and the bitmap is over it.
+ */
+async function expectFullPageShot(
+  browser: Browser,
+  url: string,
+  context: BrowserContextOptions,
+  dir: string,
+  cssHeight: number,
+  range: "above" | "below",
+): Promise<void> {
+  mkdirSync(dir);
+  const opened = await browser.newContext(context);
+  try {
+    const page = await opened.newPage();
+    await page.goto(url);
+    const size = await page.evaluate(() => ({
+      cssHeight: Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0),
+      dpr: window.devicePixelRatio,
+    }));
+    expect(size.cssHeight).toBe(cssHeight);
+    if (range === "above") expect(size.cssHeight).toBeGreaterThan(SHOT_LIMIT);
+    else expect(size.cssHeight).toBeLessThan(SHOT_LIMIT);
+    expect(size.cssHeight * size.dpr).toBeGreaterThan(SHOT_LIMIT);
+    const path = join(dir, "shot.png");
+    await takeShot(page, path);
+    expect(readdirSync(dir)).toEqual(["shot.png"]);
+    const raster = rasterOf(path);
+    expect(raster.height).toBeGreaterThanOrEqual(size.cssHeight * size.dpr - 2);
+    expect(raster.height).toBeGreaterThan(SHOT_LIMIT);
+    expect(rgbAt(raster, 4, 0)).toEqual(TOP);
+    expect(rgbAt(raster, 4, raster.height - 1)).toEqual(BOTTOM);
+  } finally {
+    await opened.close();
+  }
+}
+
+test("takeShot writes one image for a WebKit page taller than 32767 px and Chromium still writes one full-page image", async () => {
+  test.setTimeout(120_000);
+  const root = mkdtempSync(join(tmpdir(), "evidence-tall-"));
+  roots.push(root);
+  const site = join(root, "site");
+  mkdirSync(join(site, "phone"), { recursive: true });
+  writeFileSync(join(site, "index.html"), tallPage(40_000));
+  writeFileSync(join(site, "phone", "index.html"), tallPage(12_000));
+  const server = await serveDir(site);
+  const desktop = { viewport: { width: 480, height: 800 }, deviceScaleFactor: 1 };
+  const handset = { ...phone, viewport: { width: 390, height: 660 } };
+  const chrome = await chromium.launch();
+  const web = await webkit.launch();
+  try {
+    await expectFullPageShot(
+      chrome,
+      `${server.url}/`,
+      desktop,
+      join(root, "chromium"),
+      40_000,
+      "above",
+    );
+    await expectFullPageShot(web, `${server.url}/`, desktop, join(root, "webkit"), 40_000, "above");
+    await expectFullPageShot(
+      web,
+      `${server.url}/phone/`,
+      handset,
+      join(root, "webkit-phone"),
+      12_000,
+      "below",
+    );
+  } finally {
+    await web.close();
+    await chrome.close();
+    await server.close();
+  }
 });
