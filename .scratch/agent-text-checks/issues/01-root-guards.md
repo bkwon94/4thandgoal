@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-1 to AT-8 and AT-
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The guard of `main` is a second entry of the prek hook config. It reads only the branch and the staged paths, and it uses the path list of the rule `publish/scope`.
 - [x] The guard passes AT-1 to AT-5, and no variable or flag of the guard opens it.
