@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-21 to AT-28.
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [x] Each Rule test lives in the root scripts and reads the tracked files only.
 - [x] Each rule applies to the new shape of a feature only. Each old feature passes in its old shape.
@@ -20,3 +20,8 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-21 to AT-28.
 ## Comments
 
 - 2026-12-09: Brian decided on a split into three Rule tests with one shared reader: the tracker refs (AT-21 to AT-23), the map format (AT-24 to AT-26), and the tracker formats (AT-27 and AT-28). The table of AT-52 counts the shared reader.
+
+- 2026-12-09: The merge: the branch `agent-text-checks-04` merged into `agent-text-checks` on 2026-12-09, with the commits `85d0a102`.
+  The proof: `make check-fast BASE=main` passed at the merge, and the scripts lane ran 384 tests at the head `6431b0d4`.
+  Read at least 4 files: AGENTS.md, .scratch/agent-text-checks/PRD.md, .scratch/agent-text-checks/ACCEPTANCE.md, .scratch/agent-text-checks/issues/04-tracker-formats.md.
+  Closes with the squash merge of the spec PR.

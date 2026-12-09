@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-37 to AT-39.
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [x] A new worktree passes the hook on its first commit, as AT-37 asks.
 - [x] A green merge sets the ticket to `in-review`, as AT-38 asks.
@@ -18,3 +18,8 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-37 to AT-39.
 - [x] `make check-fast` passes.
 
 ## Comments
+
+- 2026-12-09: The merge: the branch `agent-text-checks-08` merged into `agent-text-checks` on 2026-12-08, with the commits `3123feb2`.
+  The proof: `make check-fast BASE=main` passed at the merge, and the scripts lane ran 384 tests at the head `6431b0d4`.
+  Read at least 4 files: AGENTS.md, .scratch/agent-text-checks/PRD.md, .scratch/agent-text-checks/ACCEPTANCE.md, .scratch/agent-text-checks/issues/08-worktree-and-merge.md.
+  Closes with the squash merge of the spec PR.

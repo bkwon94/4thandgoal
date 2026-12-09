@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-29 to AT-31.
 
 **Blocked by:** 02, 04
 
-**Status:** in-review
+**Status:** done
 
 - [x] The Rule tests print the Offenses of AT-29 and AT-30.
 - [x] The Rule test of the quick file runs in `make check-fast`, because it reads only tracked files.
@@ -17,3 +17,8 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-29 to AT-31.
 - [x] `make check-fast` passes.
 
 ## Comments
+
+- 2026-12-09: The merge: the branch `agent-text-checks-05` merged into `agent-text-checks` on 2026-12-09, with the commits `fd994ddc`.
+  The proof: `make check-fast BASE=main` passed at the merge, and the scripts lane ran 384 tests at the head `6431b0d4`.
+  Read at least 4 files: AGENTS.md, .scratch/agent-text-checks/PRD.md, .scratch/agent-text-checks/ACCEPTANCE.md, .scratch/agent-text-checks/issues/05-file-shapes.md.
+  Closes with the squash merge of the spec PR.

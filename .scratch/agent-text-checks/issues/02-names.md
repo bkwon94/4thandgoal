@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-9 to AT-12.
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [x] The name check reads the names from the data files of each client, and its output never prints a name.
 - [x] A name in a PR title or body is an offense of the verdict script, as AT-9 asks. A clean PR passes, as AT-10 asks.
@@ -18,3 +18,8 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-9 to AT-12.
 - [x] `make check-fast` passes.
 
 ## Comments
+
+- 2026-12-09: The merge: the branch `agent-text-checks-02` merged into `agent-text-checks` on 2026-12-08, with the commits `c6768d06`.
+  The proof: `make check-fast BASE=main` passed at the merge, and the scripts lane ran 384 tests at the head `6431b0d4`.
+  Read at least 4 files: AGENTS.md, .scratch/agent-text-checks/PRD.md, .scratch/agent-text-checks/ACCEPTANCE.md, .scratch/agent-text-checks/issues/02-names.md.
+  Closes with the squash merge of the spec PR.

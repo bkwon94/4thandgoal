@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-42 to AT-45.
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [x] The command passes and fails as AT-42 to AT-44 ask.
 - [x] The Judge text of `4ag:quick` gives the quick Judge the path, and no step tells the orchestrator to write a verdict line, as AT-45 asks.
@@ -17,3 +17,8 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-42 to AT-45.
 - [x] `make check-fast` passes.
 
 ## Comments
+
+- 2026-12-09: The merge: the branch `agent-text-checks-10` merged into `agent-text-checks` on 2026-12-08, with the commits `8f1470b4`.
+  The proof: `make check-fast BASE=main` passed at the merge, and the scripts lane ran 384 tests at the head `6431b0d4`.
+  Read at least 4 files: AGENTS.md, .scratch/agent-text-checks/PRD.md, .scratch/agent-text-checks/ACCEPTANCE.md, .scratch/agent-text-checks/issues/10-judge-diff-check.md.
+  Closes with the squash merge of the spec PR.
