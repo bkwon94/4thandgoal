@@ -10,10 +10,10 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-29 to AT-31.
 
 **Status:** ready-for-agent
 
-- [ ] The Rule tests print the Offenses of AT-29 and AT-30.
-- [ ] The Rule test of the quick file runs in `make check-fast`, because it reads only tracked files.
-- [ ] The real tracker has no Offense, as AT-31 asks. An old file that breaks a rule gets a fix of the file, or the rule gets a cut by shape. No file gets an exemption by name.
-- [ ] The format rules are gone from the two skills. A judgment call, such as how to word a done condition, stays.
-- [ ] `make check-fast` passes.
+- [x] The Rule tests print the Offenses of AT-29 and AT-30.
+- [x] The Rule test of the quick file runs in `make check-fast`, because it reads only tracked files.
+- [x] The real tracker has no Offense, as AT-31 asks. An old file that breaks a rule gets a fix of the file, or the rule gets a cut by shape. No file gets an exemption by name.
+- [x] The format rules are gone from the two skills. A judgment call, such as how to word a done condition, stays.
+- [x] `make check-fast` passes.
 
 ## Comments
