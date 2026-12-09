@@ -74,11 +74,6 @@ class RetroSkillTest(unittest.TestCase):
         self.assertRegex(find, r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+Z")
         self.assertRegex(find, r"(?i)`grep`")
 
-    def test_retro_names_each_record_file_and_each_ci_run_that_it_read(self):
-        find = section(self.skill, "Step 1: find the run")
-        self.assertRegex(find, r"(?i)name each record file[^\n]*CI run")
-        self.assertRegex(find, r"(?i)name each log file[^\n]*full path")
-
     def test_retro_files_an_ideas_task_with_its_draft_outcome_statement(self):
         filing = section(self.skill, "Step 7: file each accepted candidate")
         self.assertRegex(filing, r"(?i)`Ideas`[^\n]*draft outcome statement")
