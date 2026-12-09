@@ -42,6 +42,7 @@ jobs:
           sparse-checkout: |
             scripts/verdict.py
             scripts/names.py
+            scripts/pr_record.py
             clients/*/data/**/users.json
           sparse-checkout-cone-mode: false
 
