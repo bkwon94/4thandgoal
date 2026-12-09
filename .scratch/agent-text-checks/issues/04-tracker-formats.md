@@ -10,12 +10,12 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-21 to AT-28.
 
 **Status:** ready-for-agent
 
-- [ ] Each Rule test lives in the root scripts and reads the tracked files only.
-- [ ] Each rule applies to the new shape of a feature only. Each old feature passes in its old shape.
-- [ ] The Rule tests print the Offenses of AT-21 to AT-28.
-- [ ] Each test file runs in 1 second or less.
-- [ ] The prose of each rule is gone from the issue tracker page, the state page, and the three skills. A skill that still needs a shape names the Rule test command.
-- [ ] `make check-fast` passes on the real tracker.
+- [x] Each Rule test lives in the root scripts and reads the tracked files only.
+- [x] Each rule applies to the new shape of a feature only. Each old feature passes in its old shape.
+- [x] The Rule tests print the Offenses of AT-21 to AT-28.
+- [x] Each test file runs in 1 second or less.
+- [x] The prose of each rule is gone from the issue tracker page, the state page, and the three skills. A skill that still needs a shape names the Rule test command.
+- [x] `make check-fast` passes on the real tracker.
 
 ## Comments
 

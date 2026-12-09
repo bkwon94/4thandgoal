@@ -32,18 +32,7 @@ Run `python3 scripts/preflight.py to-spec`.
 
 ## The header
 
-Copy this shape from `.scratch/trusted-green/PRD.md`:
-
-```markdown
-# <Feature title>
-
-Status: ready-for-agent
-Date: <today, YYYY-MM-DD>
-Apps: site, pipeline, or both. Name what each app does.
-Spec branch: `<slug>`.
-Source: the map `.scratch/<slug>/MAP.md` and decision tickets <NN> to <NN>, or the session of <date>. ADRs, if any.
-Tickets: none yet. `4ag:to-tickets` writes them.
-```
+Run `python3 scripts/tracker_formats_rule.py` after you write the spec. It names each missing header line.
 
 The Spec branch is the feature slug. A ticket branch of the spec is `<slug>-<NN>` (ADR 0019).
 
