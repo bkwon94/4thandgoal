@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-42 to AT-45.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The command passes and fails as AT-42 to AT-44 ask.
 - [x] The Judge text of `4ag:quick` gives the quick Judge the path, and no step tells the orchestrator to write a verdict line, as AT-45 asks.
