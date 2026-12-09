@@ -91,6 +91,9 @@ def check(path: str, ids: list[str]) -> list[tuple[int, str, str]]:
 
 
 def main(argv: list[str]) -> int:
+    if argv[:1] in (["-h"], ["--help"]):
+        print(__doc__.strip())
+        return 0
     path, ids = argv[0], argv[1:]
     offenses = check(path, ids)
     for line_no, rule_id, what in offenses:

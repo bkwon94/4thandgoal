@@ -123,5 +123,10 @@ class TheJudgeDiffCheck(unittest.TestCase):
         self.assertIn("item AT-1", result.stdout)
 
 
+    def test_help_prints_the_usage_and_exits_0_with_the_standard_library_only(self):
+        run = subprocess.run([sys.executable, "-S", str(SCRIPT), "--help"], capture_output=True, text=True, env=GIT_ENV)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("judge_diff.py", run.stdout)
+
 if __name__ == "__main__":
     unittest.main()

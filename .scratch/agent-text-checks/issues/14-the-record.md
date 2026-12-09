@@ -12,10 +12,10 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-20, AT-50 to AT-5
 
 - [ ] The verdict script of the Spec branch prints no new offense on the Spec branch, as AT-20 asks.
 - [ ] Each Step script runs with the standard library only, and each skill calls it with one line, as AT-50 and AT-51 ask.
-- [ ] Each new script has 120 lines of code or fewer, or its ticket holds a dated approval of Brian, as AT-52 asks.
-- [ ] The size table gives the start, the end, and the change of each of the 29 files, as AT-53 asks.
-- [ ] The median of three runs of the scripts lane is under 30 seconds, as AT-54 asks.
-- [ ] No test asserts a deleted prose line, as AT-55 asks.
+- [x] Each new script has 120 lines of code or fewer, or its ticket holds a dated approval of Brian, as AT-52 asks.
+- [x] The size table gives the start, the end, and the change of each of the 29 files, as AT-53 asks.
+- [x] The median of three runs of the scripts lane is under 30 seconds, as AT-54 asks.
+- [x] No test asserts a deleted prose line, as AT-55 asks.
 - [ ] The text diff, the fix groups, the ruleset, and the work of `fast-loop` are as AT-57 to AT-60 ask.
 
 ## Comments
