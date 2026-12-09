@@ -10,13 +10,13 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-1 to AT-8 and AT-
 
 **Status:** ready-for-agent
 
-- [ ] The guard of `main` is a second entry of the prek hook config. It reads only the branch and the staged paths, and it uses the path list of the rule `publish/scope`.
-- [ ] The guard passes AT-1 to AT-5, and no variable or flag of the guard opens it.
-- [ ] `make check-fast` exits before a lane starts when Node is older than 24, as AT-6 asks. The engines line of the site names Node 24.
-- [ ] The Rule test of the lock files prints the Offense of AT-7 in the report shape of ADR 0016.
-- [ ] The Rule test of the limit of 1 second prints the Offense of AT-8. Each present slow test file sits in a list inside the Rule test, with its time. A new entry in the list is an Offense.
-- [ ] ADR 0040 exists, the ADR index lists it, and ADRs 0016, 0019, and 0033 each name it, as AT-56 asks.
-- [ ] The prose of each rule is gone from the root `AGENTS.md`, and the comment on the guard of `main` in the Codex config is true.
+- [x] The guard of `main` is a second entry of the prek hook config. It reads only the branch and the staged paths, and it uses the path list of the rule `publish/scope`.
+- [x] The guard passes AT-1 to AT-5, and no variable or flag of the guard opens it.
+- [x] `make check-fast` exits before a lane starts when Node is older than 24, as AT-6 asks. The engines line of the site names Node 24.
+- [x] The Rule test of the lock files prints the Offense of AT-7 in the report shape of ADR 0016.
+- [x] The Rule test of the limit of 1 second prints the Offense of AT-8. Each present slow test file sits in a list inside the Rule test, with its time. A new entry in the list is an Offense.
+- [x] ADR 0040 exists, the ADR index lists it, and ADRs 0016, 0019, and 0033 each name it, as AT-56 asks.
+- [x] The prose of each rule is gone from the root `AGENTS.md`, and the comment on the guard of `main` in the Codex config is true.
 - [ ] `make check-fast` passes.
 
 ## Comments
