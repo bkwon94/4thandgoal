@@ -45,4 +45,10 @@ allowBuilds:
 
 Test verdict: none
 
+## Smoke
+
+Smoke: flows `Front door`, `Passphrase`, `Week report`, `Managers index`, `Manager page`, `Analyzer`, `Power rankings`, `Midseason report`. "Smoke run: 8 flows, 0 passed, 8 failed". Shots in `.scratch/quick-wins/pnpm-12/smoke/`.
+
 ## Comments
+
+The smoke run is red on each WebKit size. The console line says the viewport key `interactive-widget` is not recognized and is ignored. Each Chromium size passed. `apps/site/src/app/viewport.ts` has no diff. This is not a break from pnpm 12. The floor half of `make check` passed on WebKit.
