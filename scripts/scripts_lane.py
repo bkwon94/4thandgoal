@@ -17,9 +17,11 @@ from pathlib import Path
 LIMIT = 1.0
 SLOW = {
     "test_changed_apps.py": 0.99,
+    "test_parallel.py": 0.17,
     "test_queue.py": 4.14,
     "test_readme_paths.py": 5.96,
     "test_rerun.py": 2.07,
+    "test_scope.py": 0.47,
 }
 RULE = (
     "Rule: each test file of the scripts lane uses 1 second of CPU time or less, so the hook stays under 30 seconds "
