@@ -75,7 +75,7 @@ def github_results(repo: str):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     parser.add_argument("--home", type=Path, default=Path.home())
-    parser.add_argument("--repo", default="bkwon94/4thandgoal")
+    parser.add_argument("--repo", default="{owner}/{repo}")
     parser.add_argument("--skip-rulesets", action="store_true")
     args = parser.parse_args()
     results = [link_result(args.home, name, step) for name, step in SKILL_STEPS.items()]

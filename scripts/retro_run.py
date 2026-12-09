@@ -92,10 +92,10 @@ def build_commits(pr: dict) -> list[dict]:
 def find_logs(branch: str, roots: list[str], start: datetime, end: datetime) -> dict[str, list[datetime]]:
     recent = [str(path) for root in roots for path in Path(root).expanduser().rglob("*.jsonl")
               if path.stat().st_mtime >= start.timestamp()]
-    named = subprocess.run(["grep", "-lF", "-e", branch, *recent], capture_output=True, text=True).stdout.split() if recent else []
     logs = {}
-    for path in sorted(named):
-        times = sorted(moment(t) for t in TIMESTAMP.findall(Path(path).read_text(errors="replace")))
+    for path in sorted(recent):
+        text = Path(path).read_text(errors="replace")
+        times = sorted(moment(t) for t in TIMESTAMP.findall(text)) if branch in text else []
         if times and times[0] <= end and times[-1] >= start:
             logs[path] = times
     return logs

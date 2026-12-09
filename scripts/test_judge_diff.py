@@ -128,5 +128,11 @@ class TheJudgeDiffCheck(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertIn("judge_diff.py", run.stdout)
 
+    def test_no_argument_prints_a_usage_line_and_exits_2(self):
+        run = subprocess.run([sys.executable, str(SCRIPT)], capture_output=True, text=True, env=GIT_ENV)
+        self.assertEqual(run.returncode, 2)
+        self.assertIn("usage:", run.stderr)
+        self.assertNotIn("Traceback", run.stderr)
+
 if __name__ == "__main__":
     unittest.main()

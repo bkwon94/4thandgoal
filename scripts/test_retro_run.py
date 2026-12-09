@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 from retro_run import main
 
@@ -62,6 +63,13 @@ class TheRetroRun(unittest.TestCase):
         self.assertIn("No log matched the run.\n", out)
         self.assertNotIn("Log: ", out)
         self.assertNotRegex(out, r"(?m) min$")
+
+    def test_it_finds_logs_without_a_grep_argument_list(self):
+        log = write_log(self.root / "a" / "s.jsonl", ["2026-12-08T02:42:16.140Z", "2026-12-08T03:10:00.000Z"])
+        with patch("retro_run.subprocess.run", side_effect=OSError("Argument list too long")):
+            code, out = self.retro()
+        self.assertEqual(code, 0)
+        self.assertIn(f"Log: {log}\n", out)
 
     def test_with_no_log_folder_it_reads_the_claude_log_and_the_codex_log_of_home(self):
         claude = write_log(self.root / ".claude" / "projects" / "-Users-me-repos-4thandgoal" / "s.jsonl",
