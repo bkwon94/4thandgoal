@@ -60,12 +60,12 @@ Red: at `b93a6445`, `pnpm --dir apps/site exec playwright test --project=rules e
     [rules] › e2e/evidence-rules.spec.ts:683:5 › takeShot writes one image for a WebKit page taller than 32767 px and Chromium still writes one full-page image
 ```
 
-Green: at `bba5ce71`, `pnpm --dir apps/site exec playwright test --project=rules e2e/evidence-rules.spec.ts -g "takeShot writes one image for a WebKit page taller than 32767 px and Chromium still writes one full-page image"`
+Green: at `76741b3b`, `pnpm --dir apps/site exec playwright test --project=rules e2e/evidence-rules.spec.ts -g "takeShot writes one image for a WebKit page taller than 32767 px and Chromium still writes one full-page image"`
 
 ```text
-  ✓  1 [rules] › e2e/evidence-rules.spec.ts:684:5 › takeShot writes one image for a WebKit page taller than 32767 px and Chromium still writes one full-page image (21.3s)
+  ✓  1 [rules] › e2e/evidence-rules.spec.ts:684:5 › takeShot writes one image for a WebKit page taller than 32767 px and Chromium still writes one full-page image (23.2s)
 
-  1 passed (21.8s)
+  1 passed (24.0s)
 ```
 
 Test verdict: FAIL Question 3 is no: the smoke log shows Front door, Passphrase, Week report, Managers index, Manager page, Analyzer, Power rankings, and Midseason report passed, and the shots show those ordinary pages with no WebKit page taller than 32767 px.
