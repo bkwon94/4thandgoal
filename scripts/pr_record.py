@@ -106,9 +106,12 @@ def open_flags(flags: Path) -> list[Finding]:
 
 
 def _git(repo: Path, *args: str) -> str | None:
-    """The output of the git command, or None if it fails, such as a show of a file that the commit does not hold."""
+    """The output of the git command. A failed show, of a file that the commit does not hold, gives None. Any other
+    failed read stops the script with the command and the words of git."""
     run = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
-    return run.stdout if run.returncode == 0 else None
+    if run.returncode and args[0] != "show":
+        raise SystemExit(f"verdict.py: git {' '.join(args)} failed in {repo}: {run.stderr.strip()}")
+    return None if run.returncode else run.stdout
 
 
 def judge_commits(repo: Path, base: str, head: str) -> list[Finding]:
@@ -120,8 +123,7 @@ def judge_commits(repo: Path, base: str, head: str) -> list[Finding]:
         if verdicts not in paths:
             continue
         rounds.append(sha)
-        others = [path for path in paths if path != verdicts]
-        if others:
+        if others := [path for path in paths if path != verdicts]:
             found.append(Finding(verdicts, 0, "judge/shared-commit", f"Commit {sha} changes VERDICTS.md and {others[0]}.",
                                  "commit VERDICTS.md alone, one commit per Judge round.",
                                  "each Judge round is one commit that changes only VERDICTS.md"))
@@ -142,8 +144,7 @@ def acceptance_revisions(repo: Path, base: str, head: str) -> list[Finding]:
     new = _git(repo, "show", f"{head}:{path}")
     if old is None or new is None:
         return []
-    test_start = re.compile(r"^AT-(\d+):")
-    before, after = _blocks(old, test_start, True), _blocks(new, test_start, True)
+    before, after = (_blocks(text, re.compile(r"^AT-(\d+):"), True) for text in (old, new))
     changed = [test for test in {**before, **after}
                if [line for _, line in before.get(test, [])] != [line for _, line in after.get(test, [])]]
     revisions = lambda text: {line for line in text.partition("## Revisions")[2].splitlines() if DATED.search(line)}

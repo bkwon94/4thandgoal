@@ -107,6 +107,20 @@ class TheCommitsOfThePr(unittest.TestCase):
         self.judge_round("round 1")
         self.assertEqual(rule_ids(self.check()[1]), ["acceptance/no-revision"])
 
+    def test_a_base_that_the_clone_does_not_hold_stops_with_the_failed_git_read(self):
+        self.base = "0" * 40
+        with self.assertRaises(SystemExit) as stop:
+            self.check()
+        self.assertIn(f"git log --reverse --format=%x00%h --name-only {self.base}..HEAD failed", str(stop.exception.code))
+
+    def test_a_feature_outside_a_repo_stops_with_the_failed_git_read(self):
+        outside = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, outside)
+        with self.assertRaises(SystemExit) as stop:
+            run(str(self.feature / "ACCEPTANCE.md"), "--verdicts", str(self.feature / "VERDICTS.md"),
+                "--feature", str(outside), "--commits", f"{self.base}..HEAD")
+        self.assertIn(f"git rev-parse --show-prefix failed in {outside}", str(stop.exception.code))
+
 
 if __name__ == "__main__":
     unittest.main()

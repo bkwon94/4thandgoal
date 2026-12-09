@@ -34,7 +34,7 @@ class Offense(NamedTuple):
 
 def tracked(root: Path) -> dict[str, str]:
     """The text of each tracked file under .scratch and of the state file, by its path from the root."""
-    env = {key: value for key, value in os.environ.items() if key not in {"GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"}}
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     paths = subprocess.run(["git", "ls-files", ".scratch", "docs/agents/state.md"], cwd=root, check=True,
                            capture_output=True, text=True, env=env).stdout.splitlines()
     return {path: (root / path).read_text() for path in paths if READ.match(path) and (root / path).is_file()}

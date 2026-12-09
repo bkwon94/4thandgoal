@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GIT_ENV = {key: value for key, value in os.environ.items() if key not in {"GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"}}
+GIT_ENV = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
 
 MAP = """# Odds: map
 

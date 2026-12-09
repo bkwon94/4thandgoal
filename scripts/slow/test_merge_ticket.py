@@ -123,6 +123,25 @@ class MergeTicketTest(unittest.TestCase):
         self.assertEqual(resumed.returncode, 0, resumed.stdout + resumed.stderr)
         self.assertEqual(self.status(), "**Status:** in-review")
 
+    def test_an_uncommitted_edit_stops_before_the_merge_and_stays(self) -> None:
+        self.ticket_branch("demo-01", "Makefile", "check-fast:\n\t@true\n")
+        (self.spec / "Makefile").write_text("my edit\n")
+        before = git(self.spec, "rev-parse", "HEAD")
+        run = self.merge("demo-01")
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("The Spec worktree has uncommitted changes", run.stdout)
+        self.assertEqual((self.spec / "Makefile").read_text(), "my edit\n")
+        self.assertEqual(git(self.spec, "rev-parse", "HEAD"), before)
+
+    def test_a_failed_merge_with_no_merge_head_stops_with_no_reset(self) -> None:
+        self.ticket_branch("demo-01", "new.txt", "ticket\n")
+        (self.spec / "new.txt").write_text("my file\n")
+        run = self.merge("demo-01")
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("The merge failed, and the Spec branch is unchanged.", run.stdout)
+        self.assertNotIn("is back at", run.stdout)
+        self.assertEqual((self.spec / "new.txt").read_text(), "my file\n")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3,7 +3,8 @@ Merges one Ticket branch into its Spec branch, in a fixed order: the merge, the 
 queue push, and the remove of the ticket worktree and branch. Run it in the Spec worktree. See 4ag:implement build.md.
 
 A red check never stays on the Spec branch, so a failed check resets the branch to its head from before the merge. The
-reset comes before the send-back, and the ticket keeps its status, worktree, and branch for the fix.
+reset comes before the send-back, and the ticket keeps its status, worktree, and branch for the fix. An uncommitted
+change in the Spec worktree stops the script before the merge, and a merge that git refuses stops it with no reset.
 
 A Ticket branch is <slug>-<NN>. A green merge sets its ticket to in-review, commits the status line, and pushes the
 ticket to the queue. Any other branch, such as a fix branch <slug>-fix-<letter>, merges with no status change.
@@ -71,6 +72,9 @@ def main(argv: list[str]) -> int:
 
     slug = git("branch", "--show-current").stdout.strip()
     head = args.head or git("rev-parse", "HEAD").stdout.strip()
+    if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
+        print("The Spec worktree has uncommitted changes. Commit them or put them back, then run the script again.")
+        return 1
     merge = git("merge", "--no-edit", args.branch, check=False)
     print(merge.stdout + merge.stderr, end="")
     if merge.returncode != 0:
@@ -78,7 +82,8 @@ def main(argv: list[str]) -> int:
             print(f"Conflict. Resolve it with the skill resolving-merge-conflicts, and commit the merge. Then run: "
                   f"python3 scripts/merge_ticket.py {args.branch} --head {head}")
             return 1
-        return reset(head, "The merge failed.")
+        print("The merge failed, and the Spec branch is unchanged. Fix the cause in the output above, and run it again.")
+        return 1
 
     check = subprocess.run(CHECK, capture_output=True, text=True)
     print(check.stdout + check.stderr, end="")
