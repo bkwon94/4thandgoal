@@ -94,6 +94,9 @@ def main(argv: list[str]) -> int:
     if argv[:1] in (["-h"], ["--help"]):
         print(__doc__.strip())
         return 0
+    if not argv:
+        print("usage: python3 scripts/judge_diff.py <file> [<item id> ...]", file=sys.stderr)
+        return 2
     path, ids = argv[0], argv[1:]
     offenses = check(path, ids)
     for line_no, rule_id, what in offenses:
