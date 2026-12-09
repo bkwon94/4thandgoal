@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-20, AT-50 to AT-5
 
 **Blocked by:** 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [ ] The verdict script of the Spec branch prints no new offense on the Spec branch, as AT-20 asks.
 - [ ] Each Step script runs with the standard library only, and each skill calls it with one line, as AT-50 and AT-51 ask.
