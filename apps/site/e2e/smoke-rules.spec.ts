@@ -238,6 +238,38 @@ test("a page error, a console error, and an API response of 4xx each fail the ru
   }
 });
 
+/*
+ * The page has the viewport meta that Next writes for SITE_VIEWPORT. WebKit logs the key interactive-widget.
+ * That one message must not fail the flow. A different console error must still fail the flow.
+ */
+const VIEWPORT_PAGE = `<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+</head><body style="margin:0;background:#fff;color:#111">
+  <h1 style="margin:16px;font-size:32px">Week 10</h1>
+</body></html>`;
+
+test("a WebKit flow with only the viewport key console message passes and another console error fails the flow", async () => {
+  const pages = {
+    viewport: VIEWPORT_PAGE,
+    fault: `<html><body><h1>Week 10</h1><script>console.error("other fault")</script></body></html>`,
+  };
+  const flows: Flow[] = [
+    { ...week([]), name: "Viewport key", route: "/viewport/" },
+    { ...week([]), name: "Other fault", route: "/fault/" },
+  ];
+  const { dir, out } = site(pages);
+  const server = await serveDir(dir);
+  try {
+    const { failures } = await runSmoke({ flows, url: server.url, out, log: () => {} });
+    expect(failures).toEqual([
+      "FAIL Other fault 390x660 webkit: console error: other fault",
+      "FAIL Other fault 1280x800 chromium: console error: other fault",
+    ]);
+  } finally {
+    await server.close();
+  }
+});
+
 /* A stand-in API on a free port. It answers each path with a 200 and allows each origin, so only the guard can fail a call. */
 async function standInApi(): Promise<{ url: string; close: () => Promise<void> }> {
   const server = createServer((request, response) => {
