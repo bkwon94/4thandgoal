@@ -1,8 +1,8 @@
 """
 Tests scripts/preflight.py from its command line on a temp tracker (AT-35, AT-36).
 Each run has a PATH with no `gh` and a QUEUE_TD_BIN with no `td`, so each `gh` gap and each failed `td` call is real.
+The test that runs git sits in scripts/slow/test_preflight_git.py.
 """
-import os
 import subprocess
 import sys
 import tempfile
@@ -25,12 +25,6 @@ class PreflightTest(unittest.TestCase):
                              capture_output=True, text=True, env=env, timeout=10)
         return run.returncode, run.stdout + run.stderr
 
-    def git(self, *args: str) -> None:
-        # The commit hook sets GIT_DIR and GIT_INDEX_FILE, and a git call with them would write to the repo itself.
-        env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=self.root, check=True,
-                       capture_output=True, env=env)
-
     def test_implement_names_the_missing_acceptance_file_and_its_skill(self):
         (self.feature / "PRD.md").write_text("# Demo\n")
         (self.feature / "issues").mkdir()
@@ -41,19 +35,6 @@ class PreflightTest(unittest.TestCase):
                       out.splitlines())
         self.assertEqual(len([line for line in out.splitlines() if "ACCEPTANCE.md" in line]), 1, out)
         self.assertLess(out.index("Merge sweep:"), out.index("preflight/file"))
-
-    def test_a_spec_file_on_main_counts(self):
-        (self.feature / "PRD.md").write_text("# Demo\n")
-        (self.feature / "ACCEPTANCE.md").write_text("AT-1\n")
-        self.git("init", "-q", "-b", "main")
-        self.git("add", ".")
-        self.git("commit", "-q", "-m", "spec")
-        self.git("switch", "-q", "-c", "other")
-        self.git("rm", "-q", "-r", ".scratch")
-        self.git("commit", "-q", "-m", "drop")
-        code, out = self.run_preflight("to-tickets", "demo")
-        self.assertEqual(code, 0, out)
-        self.assertIn("0 gaps.", out)
 
     def test_a_skill_with_files_needs_the_slug_and_a_skill_that_calls_github_needs_gh(self):
         code, out = self.run_preflight("implement")

@@ -65,6 +65,14 @@ class TheScriptsLane(unittest.TestCase):
         result = self.lane()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_the_lane_does_not_run_the_folder_for_slow_tests(self):
+        self.write("test_one.py", PASS)
+        (self.folder / "slow").mkdir()
+        self.write("slow/test_busy.py", SLOW)
+        result = self.lane()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Ran 1 test", result.stderr)
+
     def test_a_failed_test_fails_the_lane(self):
         self.write("test_one.py", FAIL)
         result = self.lane()

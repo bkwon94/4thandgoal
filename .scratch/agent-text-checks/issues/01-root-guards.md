@@ -17,7 +17,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-1 to AT-8 and AT-
 - [x] The Rule test of the limit of 1 second prints the Offense of AT-8. Each present slow test file sits in a list inside the Rule test, with its time. A new entry in the list is an Offense.
 - [x] ADR 0040 exists, the ADR index lists it, and ADRs 0016, 0019, and 0033 each name it, as AT-56 asks.
 - [x] The prose of each rule is gone from the root `AGENTS.md`, and the comment on the guard of `main` in the Codex config is true.
-- [ ] `make check-fast` passes.
+- [x] `make check-fast` passes.
 
 ## Comments
 

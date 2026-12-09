@@ -33,7 +33,8 @@ text in place.
   with its CPU time.
 - **The folder for slow tests.** A test of a Step script that uses more than 1 second of CPU time moves to
   `scripts/slow/`. The full check of the root scripts runs it, and the hook does not. The fast tests of the same script
-  stay in the lane.
+  stay in the lane. A test that runs git child processes is the usual case. The folder has an `__init__.py`, so
+  `unittest discover` in the full check reaches it, and the scripts lane reads only `scripts/test_*.py`.
 
 ## The guard of `main` (amends ADR 0019)
 

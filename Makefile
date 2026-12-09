@@ -28,7 +28,8 @@ package-check = $(if $(wildcard packages/$(1)/python),make -C packages/$(1)/pyth
 
 # The root scripts have their own tests, such as the Test verdict rule of scripts/verdict.py. They use only the
 # Python standard library and take under a second, so both targets run them first, with or without BASE.
-# The -B flag writes no __pycache__, so a run leaves the tree clean.
+# The -B flag writes no __pycache__, so a run leaves the tree clean. unittest discover enters only a folder with an
+# __init__.py, so scripts/slow/__init__.py lets the full check run the slow tests, which the scripts lane leaves out.
 scripts-check = python3 -B -m unittest discover -s scripts -p 'test_*.py'
 
 # With BASE set, only the apps and the packages that a change since the merge base selects run: each changed member,
