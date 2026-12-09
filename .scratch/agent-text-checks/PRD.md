@@ -39,7 +39,7 @@ After the spec, an agent reads only judgment calls in the workflow text. The spe
 8. As Brian, I want no switch on the guard of `main`, so that an agent cannot open it.
 9. As an agent, I want `make check-fast` to stop with a fix line when Node is older than 24, so that I do not read a confusing failure.
 10. As Brian, I want a Rule test to fail on a second lock file, so that each workspace keeps one.
-11. As Brian, I want a Rule test to fail a test file of the scripts lane that takes more than 1 second, so that the hook stays under 30 seconds.
+11. As Brian, I want a Rule test to fail a test file of the scripts lane that uses more than 1 second of CPU time, so that the hook stays under 30 seconds.
 12. As Brian, I want a PR to fail the status `verdict` when its title or body names a league manager or a team, so that the public repo holds no name.
 13. As an agent, I want the name check to run before the PR opens, so that a name never reaches GitHub.
 14. As Brian, I want `queue.py add` to refuse text that names a manager, so that each caller gets the same guard.
@@ -104,8 +104,8 @@ After the spec, an agent reads only judgment calls in the workflow text. The spe
 - The workflow reads the verdict script from `main`, so a new offense starts to count after this spec merges.
 - The guard of `main` is the one Rule test that needs the commit. It is a second entry of the prek hook config.
 - The hook stays equal to `make check-fast STAGED=1`, plus the guard of `main`.
-- The limit of the hook stays at 30 seconds. Each new test file of the scripts lane runs in 1 second or less, and a Rule test holds that limit.
-- A test of a Step script that takes more than 1 second moves to a folder that only the full check of the root scripts runs.
+- The limit of the hook stays at 30 seconds. Each new test file of the scripts lane uses 1 second of CPU time or less, and a Rule test holds that limit.
+- A test of a Step script that uses more than 1 second of CPU time moves to a folder that only the full check of the root scripts runs.
 - Each new Rule test that reads `.scratch/` lives in the root scripts. The two tracker rule tests of the apps stay as they are.
 
 ### The guard of main
@@ -136,7 +136,7 @@ After the spec, an agent reads only judgment calls in the workflow text. The spe
 
 ### Decision ticket 07: the ADRs
 
-- One new ADR, number 0040, amends ADR 0016. It records the Step script, the full delete of prose, the cap of 120 lines, the limit of 1 second per test file, and the folder for slow tests.
+- One new ADR, number 0040, amends ADR 0016. It records the Step script, the full delete of prose, the cap of 120 lines, the limit of 1 second of CPU time per test file, and the folder for slow tests.
 - The same ADR amends ADR 0033 in one section: the quick Judge reads and writes the quick file, and reads no other file except the images that ADR 0033 already allows.
 - The same ADR amends ADR 0019 in one line: the guard of `main` stops each local commit, from an agent or from Brian.
 - The ticket of the root guards writes the ADR, because it lands the first Rule test of the spec. The ADR index and its Rule test change in the same ticket.

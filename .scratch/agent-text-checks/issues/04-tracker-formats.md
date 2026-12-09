@@ -18,3 +18,5 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-21 to AT-28.
 - [ ] `make check-fast` passes on the real tracker.
 
 ## Comments
+
+- 2026-12-09: Brian decided on a split into three Rule tests with one shared reader: the tracker refs (AT-21 to AT-23), the map format (AT-24 to AT-26), and the tracker formats (AT-27 and AT-28). The table of AT-52 counts the shared reader.
