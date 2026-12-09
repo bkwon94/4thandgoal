@@ -80,7 +80,7 @@ The items:
 
 ## Check and commit the round
 
-1. Run `python3 scripts/judge_diff.py <path of the quick file> <n>...`, with the item numbers of the brief.
+1. Run `python3 scripts/judge_diff.py <path of the quick file> <the item numbers of the brief>`.
 2. On an Offense, run `git checkout -- <path of the quick file>`. Then start a fresh quick Judge with the same brief.
 3. Commit the file alone, with the message `Record the Test verdicts of the quick Judge`. The hook must pass.
 

@@ -118,8 +118,6 @@ ticket, Blocked by, and Hold. App is `site`, `pipeline`, or `both`.
 - A shared feature gets one row for each subfolder with an open ticket. The App of the row names the subfolder.
 - A feature with no subfolder gets one row.
 
-Run `python3 scripts/tracker_refs_rule.py` to check each row of the file.
-
 ## The close comment
 
 A ticket closes with one comment under `## Comments`. Each line is one sentence.

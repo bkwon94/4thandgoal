@@ -36,8 +36,6 @@ Run `python3 scripts/preflight.py to-tickets <slug>`.
 
 ## The ticket
 
-Run `python3 scripts/tracker_formats_rule.py` after you write the tickets. It names each missing header line.
-
 Name no source path and no code in a ticket, because they change fast. A published file, such as `page.json` or `managers.json`, is a name and may stay.
 
 ## The state row

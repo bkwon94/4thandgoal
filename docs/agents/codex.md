@@ -1,9 +1,9 @@
 # Codex
 
 This runbook sets up Codex to run the 4ag flow in this repo.
-Brian does each step by hand, once. Each step gives the reason, the exact values, and a check.
+Brian does each step by hand, once.
 
-Do the steps in order. Run the check of each step before the next one. If a check fails, stop.
+Do the steps in order. If a check fails, stop.
 
 ## 1. Trust the project in Codex
 
