@@ -3,13 +3,14 @@ Tests the guard of main in scripts/main_guard.py on real git repos in a temp fol
 """
 import ast
 import os
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from main_guard import offenses
+from main_guard import PUBLISH_FOLDER, offenses
 
 ROOT = Path(__file__).resolve().parent.parent
 GUARD = ROOT / "scripts" / "main_guard.py"
@@ -33,6 +34,12 @@ def publish_folders() -> list[str]:
 class TheStagedPathsOnMain(unittest.TestCase):
     def test_a_commit_of_only_the_publish_folders_passes(self):
         self.assertEqual(offenses("main", [folder + "week-13/page.json" for folder in publish_folders()]), [])
+
+    def test_the_guard_permits_exactly_the_three_folders_of_the_publish_rule(self):
+        names = {folder.split("/")[2] for folder in publish_folders()}
+        guarded = set(re.search(r"\(([^)]*)\)", PUBLISH_FOLDER.pattern).group(1).split("|"))
+        self.assertEqual(len(names), 3, names)
+        self.assertEqual(guarded, names)
 
     def test_a_mixed_commit_names_only_the_path_outside(self):
         found = offenses("main", ["clients/cpc/published/2026/week-13/page.json", "AGENTS.md"])
