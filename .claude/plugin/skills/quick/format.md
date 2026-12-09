@@ -6,8 +6,6 @@ A run of Bugs writes `.scratch/bugs/<slug>.md`. A run of Quick wins writes `.scr
 
 ## The shape
 
-Run `python3 scripts/quick_file_rule.py` after you write the quick file. It names a Kind that is not one kind, more than five items, and a bad Test verdict value.
-
 ## The first write
 
 Step 4 of the skill writes the file before the build. Fill it this way:

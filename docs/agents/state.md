@@ -1,7 +1,5 @@
 # Where the work sits
 
-Run `python3 scripts/tracker_refs_rule.py` to check each row of this file.
-
 The App column is `site`, `pipeline`, or `both`. A shared feature has a `site/` and a `pipeline/` subfolder.
 It gets one row for each subfolder with an open ticket. The App of that row names the subfolder, and the
 number in Next ticket is a ticket in `.scratch/<feature>/<app>/issues/`. So the row `waiver`, `pipeline`, 09

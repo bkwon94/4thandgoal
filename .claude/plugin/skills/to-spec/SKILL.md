@@ -32,8 +32,6 @@ Run `python3 scripts/preflight.py to-spec`.
 
 ## The header
 
-Run `python3 scripts/tracker_formats_rule.py` after you write the spec. It names each missing header line.
-
 The Spec branch is the feature slug. A ticket branch of the spec is `<slug>-<NN>` (ADR 0019).
 
 ## The end
