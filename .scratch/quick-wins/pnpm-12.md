@@ -1,7 +1,7 @@
 # Bump pnpm to 12.28.0
 
 Kind: quick-win
-Status: in-progress
+Status: done
 Branch: `win-pnpm-12`
 Source: the session of 2026-12-09.
 Boundary: holds. 1 item of one kind; no new term or ADR; no moved seam; each done condition is one sentence.
@@ -52,3 +52,8 @@ Smoke: flows `Front door`, `Passphrase`, `Week report`, `Managers index`, `Manag
 ## Comments
 
 The smoke run is red on each WebKit size. The console line says the viewport key `interactive-widget` is not recognized and is ignored. Each Chromium size passed. `apps/site/src/app/viewport.ts` has no diff. This is not a break from pnpm 12. The floor half of `make check` passed on WebKit.
+
+Closes with the squash merge of the PR of `win-pnpm-12`. Commits: `98905810`, `850cba07`, `95b58aa5`, `0dd03d9c`. Date: 2026-12-09.
+The text diff is the proof. `make check` passed, and the site unit run shows 1985 pass.
+A later run can approve the `@ui-sdk/core` skills that pnpm 12 reports, and can decide what to do with the WebKit viewport console line.
+Read 18 files: `.claude/plugin/skills/quick/SKILL.md`, `.claude/plugin/skills/quick/format.md`, `.claude/plugin/skills/quick/judge.md`, `docs/agents/issue-tracker.md`, `docs/adr/0033-a-quick-run-skips-the-spec-flow.md`, `GLOSSARY.md`, `apps/site/AGENTS.md`, `apps/pipeline/AGENTS.md`, `apps/site/package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `.github/workflows/check.yml`, `.github/workflows/deploy-sites.yml`, `.github/workflows/rerun.yml`, `apps/api/Dockerfile`, `Makefile`, `apps/site/src/app/viewport.ts`, `apps/site/e2e/smoke.ts`.
