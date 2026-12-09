@@ -69,9 +69,9 @@ Evidence: the command, its output, and its exit code.
 AT-8: A slow test file of the scripts lane is an Offense
 App: root
 Stories: 11
-Given: a temp copy of the scripts lane with one more test file that sleeps for 1.5 seconds.
-When: the agent runs the Rule test of the limit of 1 second.
-Then: it prints one Offense with the path of that test file, its time, the rule, and the fix.
+Given: a temp copy of the scripts lane with one more test file that uses 1.5 seconds of CPU time.
+When: the agent runs the Rule test of the limit of 1 second of CPU time.
+Then: it prints one Offense with the path of that test file, its CPU time, the rule, and the fix.
 Evidence: the command, its output, and its exit code.
 
 AT-9: A manager name in a PR body fails the verdict script
@@ -548,4 +548,4 @@ Out of scope "The ablation eval of the agent text": no test. Reason: it runs aft
 
 ## Revisions
 
-None yet.
+- 2026-12-09: AT-8. The limit counts CPU time, not clock time, because clock time fails at random under load. The fixture uses 1.5 seconds of CPU time, not a sleep. Brian approved it.

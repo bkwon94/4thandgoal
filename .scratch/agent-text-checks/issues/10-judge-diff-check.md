@@ -8,12 +8,12 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-42 to AT-45.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
-- [ ] The command passes and fails as AT-42 to AT-44 ask.
-- [ ] The Judge text of `4ag:quick` gives the quick Judge the path, and no step tells the orchestrator to write a verdict line, as AT-45 asks.
-- [ ] On an Offense, the skill tells the orchestrator to restore the file and to start a fresh quick Judge.
-- [ ] The diff rules are gone from the Judge text of both skills, and each keeps one command line.
-- [ ] `make check-fast` passes.
+- [x] The command passes and fails as AT-42 to AT-44 ask.
+- [x] The Judge text of `4ag:quick` gives the quick Judge the path, and no step tells the orchestrator to write a verdict line, as AT-45 asks.
+- [x] On an Offense, the skill tells the orchestrator to restore the file and to start a fresh quick Judge.
+- [x] The diff rules are gone from the Judge text of both skills, and each keeps one command line.
+- [x] `make check-fast` passes.
 
 ## Comments

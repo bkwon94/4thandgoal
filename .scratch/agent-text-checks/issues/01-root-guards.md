@@ -20,3 +20,5 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-1 to AT-8 and AT-
 - [ ] `make check-fast` passes.
 
 ## Comments
+
+- 2026-12-09: Brian decided that the limit of 1 second counts CPU time, because clock time fails at random under load. He approved the Revision of AT-8.

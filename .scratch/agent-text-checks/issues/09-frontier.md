@@ -8,12 +8,12 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-40 and AT-41.
 
 **Blocked by:** 08
 
-**Status:** ready-for-agent
+**Status:** in-review
 
-- [ ] The command prints the eight tickets of AT-40 for `fast-loop`.
-- [ ] The command prints decision ticket 02 for AT-41.
-- [ ] No script builds the fix groups of a review. That prose stays.
-- [ ] Each skill keeps one command line, and the prose of the frontier is gone.
-- [ ] `make check-fast` passes.
+- [x] The command prints the eight tickets of AT-40 for `fast-loop`.
+- [x] The command prints decision ticket 02 for AT-41.
+- [x] No script builds the fix groups of a review. That prose stays.
+- [x] Each skill keeps one command line, and the prose of the frontier is gone.
+- [x] `make check-fast` passes.
 
 ## Comments

@@ -1,8 +1,6 @@
 # Where the work sits
 
-One row for each feature under `.scratch/` with an open ticket. The next ticket is the lowest open
-number. The close comment of a ticket updates this file in the same commit. Two rule tests keep it true:
-`apps/site/src/tracker-rule.test.ts` and `apps/pipeline/tests/test_rule_tracker.py`.
+Run `python3 scripts/tracker_refs_rule.py` to check each row of this file.
 
 The App column is `site`, `pipeline`, or `both`. A shared feature has a `site/` and a `pipeline/` subfolder.
 It gets one row for each subfolder with an open ticket. The App of that row names the subfolder, and the

@@ -8,13 +8,13 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-9 to AT-12.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
-- [ ] The name check reads the names from the data files of each client, and its output never prints a name.
-- [ ] A name in a PR title or body is an offense of the verdict script, as AT-9 asks. A clean PR passes, as AT-10 asks.
-- [ ] Each of the two skills holds one command line for the name check before its `gh pr create` line, as AT-11 asks.
-- [ ] `queue.py add` prints no `td` command and exits 1 on a name, as AT-12 asks.
-- [ ] The inline script and its prose are gone from the text of `4ag:quick` and `4ag:retro`.
-- [ ] `make check-fast` passes.
+- [x] The name check reads the names from the data files of each client, and its output never prints a name.
+- [x] A name in a PR title or body is an offense of the verdict script, as AT-9 asks. A clean PR passes, as AT-10 asks.
+- [x] Each of the two skills holds one command line for the name check before its `gh pr create` line, as AT-11 asks.
+- [x] `queue.py add` prints no `td` command and exits 1 on a name, as AT-12 asks.
+- [x] The inline script and its prose are gone from the text of `4ag:quick` and `4ag:retro`.
+- [x] `make check-fast` passes.
 
 ## Comments

@@ -8,13 +8,13 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-32 to AT-34.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
-- [ ] Each trap is one lint rule with one bad fixture and one good fixture.
-- [ ] The lint fails as AT-32 and AT-33 ask.
-- [ ] The site check runs the network leak check, as AT-34 asks.
-- [ ] The present site tests pass the new rules, with no suppression comment.
-- [ ] The prose of each trap is gone from the site `AGENTS.md`.
-- [ ] `make check-fast` passes.
+- [x] Each trap is one lint rule with one bad fixture and one good fixture.
+- [x] The lint fails as AT-32 and AT-33 ask.
+- [x] The site check runs the network leak check, as AT-34 asks.
+- [x] The present site tests pass the new rules, with no suppression comment.
+- [x] The prose of each trap is gone from the site `AGENTS.md`.
+- [x] `make check-fast` passes.
 
 ## Comments

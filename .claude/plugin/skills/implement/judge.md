@@ -69,7 +69,6 @@ Then reply with the full text of VERDICTS.md.
    ```
 
 2. Commit the file alone: `git add .scratch/<slug>/VERDICTS.md`, then `git commit -m "Record the Test verdicts of the Judge"`. The hook must pass.
-3. Run `git show --stat HEAD`. The commit must change only `VERDICTS.md`.
 
 Each round is one new commit, so each change to a Test verdict leaves a trace. Never amend a round. Never write a Test verdict by hand. In a round on some tests only, the Judge edits its own lines, as "Some tests only" shows.
 
@@ -82,7 +81,7 @@ The check reads each offense:
 
 ## The fix round
 
-A FAIL gets one fix round. There is never a second fix round.
+A FAIL gets one fix round.
 
 1. Read the reason of the Judge for each failed test.
 2. Fix the cause on the Spec branch, in its own commit. Use `tdd` when the fix changes behavior. The hook must pass.
@@ -112,8 +111,8 @@ Then reply with only the new line AT-<n>: ... of each test above, in the order o
 
 The Judge of such a round does not read the old lines of `VERDICTS.md`, so an old FAIL reason does not steer it. It writes its own lines and the two SHA lines into the file. The orchestrator changes no line of it:
 
-1. Run `git diff -U0 .scratch/<slug>/VERDICTS.md`. Only the two SHA lines and the lines of the named tests may change.
-2. If another line changed, run `git checkout -- .scratch/<slug>/VERDICTS.md`. Then start a fresh Judge on the named tests.
+1. Run `python3 scripts/judge_diff.py .scratch/<slug>/VERDICTS.md AT-<n> AT-<m>`.
+2. On an Offense, run `git checkout -- .scratch/<slug>/VERDICTS.md`. Then start a fresh Judge on the named tests.
 3. Check and commit the round, as above.
 
 ### After a fix
@@ -132,7 +131,7 @@ After the fix round, a test that does not have PASS stops stage 4. If the Judge 
 2. Open no PR.
 3. Tell Brian the test and the reason of the Judge, quoted from `VERDICTS.md`.
 
-Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with `4ag:to-acceptance` and Brian. After Brian approves a change of a test, load the skill `4ag:to-acceptance`. Change the Then line first. Then add the dated Revision line.
+Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with `4ag:to-acceptance` and Brian. After Brian approves a change of a test, load the skill `4ag:to-acceptance`.
 
 A test that `evidence.md` skipped, because its ticket is `blocked`, gets no fix round. Its FAIL stays until the ticket builds. Then [`pr.md`](pr.md#a-second-start) runs the Judge on it.
 

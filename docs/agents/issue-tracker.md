@@ -6,10 +6,8 @@ managers and the repo is public, so the tracker is not GitHub Issues (ADR 0021).
 ## The conventions
 
 - One feature per directory: `.scratch/<feature-slug>/`.
-- Issues are `issues/<NN>-<slug>.md`, numbered from `01`.
 - Triage state is a `Status:` line near the top of each file. `triage-labels.md` holds the role strings.
 - Comments append to the bottom of the file under a `## Comments` heading.
-- A ticket names its blockers as text, such as "Blocked by: 04". The number is a ticket of the same folder.
 
 ## The old shape
 
@@ -120,8 +118,7 @@ ticket, Blocked by, and Hold. App is `site`, `pipeline`, or `both`.
 - A shared feature gets one row for each subfolder with an open ticket. The App of the row names the subfolder.
 - A feature with no subfolder gets one row.
 
-The tracker rules keep the file true: `apps/site/src/tracker-rule.test.ts` and
-`apps/pipeline/tests/test_rule_tracker.py`. Both read the tracked files only, through `git ls-files .scratch`.
+Run `python3 scripts/tracker_refs_rule.py` to check each row of the file.
 
 ## The close comment
 

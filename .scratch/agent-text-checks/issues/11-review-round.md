@@ -8,12 +8,12 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-46.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
-- [ ] The command prints the round number and the threads of PR #109, as AT-46 asks.
-- [ ] The subcommands that write to GitHub have a `--dry-run` option, and the tests use it.
-- [ ] The script has 120 lines of code or fewer. Over the cap, stop and ask Brian.
-- [ ] The GitHub page of `4ag:review` shrinks to the command lines and the judgment calls.
-- [ ] `make check-fast` passes.
+- [x] The command prints the round number and the threads of PR #109, as AT-46 asks.
+- [x] The subcommands that write to GitHub have a `--dry-run` option, and the tests use it.
+- [x] The script has 120 lines of code or fewer. Over the cap, stop and ask Brian.
+- [x] The GitHub page of `4ag:review` shrinks to the command lines and the judgment calls.
+- [x] `make check-fast` passes.
 
 ## Comments

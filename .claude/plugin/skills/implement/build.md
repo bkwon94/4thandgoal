@@ -2,28 +2,19 @@
 
 Stages 1 and 2 of `4ag:implement`. The main checkout is the repo root on `main`. Run each `git worktree` command there.
 
-## The setup of a worktree
-
-A new worktree has no `node_modules` and no `.venv`, and the hook installs nothing. Run these two commands in each new worktree:
-
-1. `pnpm install --frozen-lockfile` at the root of the worktree.
-2. `uv sync --all-packages` at the root of the worktree.
-
 Put Node 24 or later first on PATH (see Commits in AGENTS.md). Your own merge commits and `make check-fast` runs need it too.
 
 ## Stage 1: the build
 
 ### The Spec branch
 
-1. If the branch `<slug>` exists, reuse it. Find its worktree with `git worktree list`. If it has no worktree, run `git worktree add .claude/worktrees/<slug> <slug>`.
-2. Otherwise run `git worktree add .claude/worktrees/<slug> -b <slug> main`.
-3. Do the setup of the worktree.
-4. If `main` has commits that the Spec branch does not have, run `git merge --no-edit main` in the Spec worktree. A conflict stops the build: tell Brian.
-5. Run `python3 scripts/queue.py pull <slug>` in the Spec worktree. Commit each changed `Status:` line.
+1. Run `python3 scripts/worktree.py <slug> main`.
+2. If `main` has commits that the Spec branch does not have, run `git merge --no-edit main` in the Spec worktree. A conflict stops the build: tell Brian.
+3. Run `python3 scripts/queue.py pull <slug>` in the Spec worktree. Commit each changed `Status:` line.
 
 ### The frontier
 
-The frontier is each ticket whose Status is not `done`, `in-review`, `blocked`, or `wontfix`, and whose blockers are each `done` or `in-review`. Read the lines with `grep -H '^\*\*' .scratch/<slug>/issues/*.md` in the Spec worktree.
+Run `python3 scripts/frontier.py <slug>` in the Spec worktree.
 
 If the frontier is empty and no ticket is `ready-for-agent`, go to stage 2.
 
@@ -31,9 +22,8 @@ If the frontier is empty and no ticket is `ready-for-agent`, go to stage 2.
 
 For each ticket `<NN>` of the frontier:
 
-1. Run `git worktree add .claude/worktrees/<slug>-<NN> -b <slug>-<NN> <slug>` in the main checkout.
-2. Do the setup of the worktree.
-3. Start a fresh subagent. Give it the brief below. Start the subagents of one frontier at the same time, within the limit of the harness.
+1. Run `python3 scripts/worktree.py <slug>-<NN> <slug>`.
+2. Start a fresh subagent. Give it the brief below. Start the subagents of one frontier at the same time, within the limit of the harness.
 
 The brief of the subagent:
 
@@ -65,15 +55,10 @@ Code, technical names, and quoted output are exempt. Refer to Brian by name.
 
 Merge one ticket at a time, in the Spec worktree. The other subagents continue meanwhile. This is the merge rule. Stage 2 uses it for each fix branch too.
 
-1. Write down the head of the Spec branch: `git rev-parse HEAD`. This is the head before the merge.
-2. Run `git merge --no-edit <slug>-<NN>`.
-3. If the merge has a conflict, resolve it yourself in the Spec worktree. Load the skill `resolving-merge-conflicts`. Start no subagent for the conflict: a send-back costs 10 to 40 minutes per ticket. Commit the merge with the hook. If the hook fails, go to step 5 with its output.
-4. Run `make check-fast BASE=main`. It takes about 1 minute. The full check runs in CI on the PR, so no ticket merge waits for it.
-5. If the check fails, run `git reset --hard <head before the merge>`. Only then send the failure to the subagent of the ticket, with the conflicted files and the red output. A red check never stays on the Spec branch.
-6. If the check passes, set the Status of the ticket to `in-review` in the Spec worktree. Commit it with the message `Mark <slug> <NN> in-review`. Then run `python3 scripts/queue.py push <path of the ticket>`.
-7. Remove the ticket worktree: `git worktree remove .claude/worktrees/<slug>-<NN>`.
-8. In the Spec worktree, delete the branch: `git branch -d <slug>-<NN>`. The `-d` checks the merge into the Spec branch there.
-9. Find the frontier again, and build each new ticket.
+1. Run `python3 scripts/merge_ticket.py <slug>-<NN>`.
+2. If the merge has a conflict, resolve it yourself in the Spec worktree. Load the skill `resolving-merge-conflicts`. Start no subagent for the conflict: a send-back costs 10 to 40 minutes per ticket. Commit the merge with the hook. If the hook fails, go to step 3 with its output.
+3. If the check fails, send the failure to the subagent of the ticket, with the conflicted files and the red output.
+4. Find the frontier again, and build each new ticket.
 
 ### A blocked ticket
 
@@ -92,9 +77,9 @@ If a subagent returns `STUCK`, or a ticket conflicts with the spec or an ADR:
 3. List the files that each finding to fix changes.
 4. Sort the findings into groups that share no file. Two findings that share a file go in the same group. Give each group a letter: `a`, `b`, and so on.
 5. Check that no two groups share a file. Write the table of the groups, with the findings and the files of each.
-6. For each group, run `git worktree add .claude/worktrees/<slug>-fix-<letter> -b <slug>-fix-<letter> <slug>` in the main checkout. Do the setup of the worktree.
+6. For each group, run `python3 scripts/worktree.py <slug>-fix-<letter> <slug>`.
 7. Start a fresh subagent per group. Start the subagents of all groups at the same time, within the limit of the harness. Give each one the brief below.
-8. Merge each fix branch into the Spec branch under the merge rule of stage 1, one at a time. Read `<slug>-fix-<letter>` for `<slug>-<NN>`. Skip steps 6 and 9, the Status and the frontier.
+8. Merge each fix branch into the Spec branch under the merge rule of stage 1, one at a time. Read `<slug>-fix-<letter>` for `<slug>-<NN>`. Skip step 4, the frontier.
 9. Run `make check-fast BASE=main` again. The CI check `Check` on the PR runs the full check.
 
 The brief of a fix subagent:
