@@ -20,7 +20,8 @@ Run `python3 scripts/preflight.py review`.
 
 1. Check that these global skills are in the available skill list: `tdd`, `agent-browser`. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
 2. Read the PR: `gh pr view <PR number> --json number,state,baseRefName,headRefName,headRefOid,url`. If it is not open, or its base is not `main`, stop and tell Brian.
-3. The head branch is the Spec branch `<slug>`. Find its worktree with `git worktree list`. If it has none, run `python3 scripts/worktree.py <slug> main`.
+3. The head branch is the Spec branch `<slug>`. Find its worktree with `git worktree list`. If it has none:
+   Run `python3 scripts/worktree.py <slug> main`.
 4. Run `git pull --ff-only` in the worktree. Read `.scratch/<slug>/PRD.md` and `.scratch/<slug>/ACCEPTANCE.md`.
 
 ## Steps

@@ -27,8 +27,11 @@ A comment of Brian with no FAIL and no BLOCKED gives no offense. Brian never nee
 
 Write each reply to a file.
 
-- A reply in a review thread: Run `python3 scripts/review_round.py reply <PR number> --thread <databaseId> --body-file <file>`.
-- A reply to a PR comment or a review body: Run `python3 scripts/review_round.py reply <PR number> --body-file <file>`. Quote the first line of the comment, so Brian sees which one it answers.
-- The round comment: Run `python3 scripts/review_round.py round <PR number> --body-file <file>`.
+- A reply in a review thread:
+  Run `python3 scripts/review_round.py reply <PR number> --thread <databaseId> --body-file <file>`.
+- A reply to a PR comment or a review body: Quote the first line of the comment, so Brian sees which one it answers.
+  Run `python3 scripts/review_round.py reply <PR number> --body-file <file>`.
+- The round comment:
+  Run `python3 scripts/review_round.py round <PR number> --body-file <file>`.
 
 An evidence link names the commit: `<repo url>/blob/<short sha>/.scratch/<slug>/evidence/AT-<n>/`.

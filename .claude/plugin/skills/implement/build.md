@@ -77,7 +77,8 @@ If a subagent returns `STUCK`, or a ticket conflicts with the spec or an ADR:
 3. List the files that each finding to fix changes.
 4. Sort the findings into groups that share no file. Two findings that share a file go in the same group. Give each group a letter: `a`, `b`, and so on.
 5. Check that no two groups share a file. Write the table of the groups, with the findings and the files of each.
-6. For each group, run `python3 scripts/worktree.py <slug>-fix-<letter> <slug>`.
+6. For each group:
+   Run `python3 scripts/worktree.py <slug>-fix-<letter> <slug>`.
 7. Start a fresh subagent per group. Start the subagents of all groups at the same time, within the limit of the harness. Give each one the brief below.
 8. Merge each fix branch into the Spec branch under the merge rule of stage 1, one at a time. Read `<slug>-fix-<letter>` for `<slug>-<NN>`. Skip step 4, the frontier.
 9. Run `make check-fast BASE=main` again. The CI check `Check` on the PR runs the full check.
