@@ -39,7 +39,7 @@ Green: at `a8f749bb`, `pnpm --dir apps/site exec playwright test --project=rules
   1 passed (9.6s)
 ```
 
-Test verdict: pending
+Test verdict: PASS
 
 ### 2. A tall page shot exceeds the WebKit limit
 
@@ -68,7 +68,7 @@ Green: at `bba5ce71`, `pnpm --dir apps/site exec playwright test --project=rules
   1 passed (21.8s)
 ```
 
-Test verdict: pending
+Test verdict: FAIL Question 3 is no: the smoke log shows Front door, Passphrase, Week report, Managers index, Manager page, Analyzer, Power rankings, and Midseason report passed, and the shots show those ordinary pages with no WebKit page taller than 32767 px.
 
 ## Smoke
 
