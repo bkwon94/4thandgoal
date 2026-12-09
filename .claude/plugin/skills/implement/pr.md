@@ -17,6 +17,7 @@ Do this before the push. The squash merge of the PR then puts `done` on `main`. 
 3. If no ticket of the feature is open now, remove its row from `docs/agents/state.md`. If a ticket is still open, set Next ticket to the lowest open number.
 4. Run the tracker rule tests: `apps/pipeline/tests/test_rule_tracker.py` and `apps/site/src/tracker-rule.test.ts`.
 5. Commit with the message `Close the <slug> tickets`.
+   Run `python3 scripts/verdict.py .scratch/<slug>/ACCEPTANCE.md --verdicts .scratch/<slug>/VERDICTS.md --feature .scratch/<slug> --commits main..HEAD`.
 
 A `blocked` ticket stays open, so its feature keeps its row.
 

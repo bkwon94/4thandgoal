@@ -10,10 +10,10 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-13 to AT-19.
 
 **Status:** ready-for-agent
 
-- [ ] Each of the six rules is one offense of the verdict script, with the rule and the fix in its output.
-- [ ] The tests of the verdict script cover AT-13 to AT-19, each with one clean case and one Offense case.
-- [ ] The evidence of each test is a local run on fixture data, because CI reads the verdict script from `main`.
-- [ ] The prose of each rule is gone from the text of `4ag:implement` and from the triage labels page.
-- [ ] `make check-fast` passes.
+- [x] Each of the six rules is one offense of the verdict script, with the rule and the fix in its output.
+- [x] The tests of the verdict script cover AT-13 to AT-19, each with one clean case and one Offense case.
+- [x] The evidence of each test is a local run on fixture data, because CI reads the verdict script from `main`.
+- [x] The prose of each rule is gone from the text of `4ag:implement` and from the triage labels page.
+- [x] `make check-fast` passes.
 
 ## Comments
