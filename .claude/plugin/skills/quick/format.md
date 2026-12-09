@@ -6,47 +6,15 @@ A run of Bugs writes `.scratch/bugs/<slug>.md`. A run of Quick wins writes `.scr
 
 ## The shape
 
-````markdown
-# <Title>
-
-Kind: bug or quick-win
-Status: in-progress
-Branch: `bug-<slug>` or `win-<slug>`.
-Source: the queue task `<name>`, a handoff file, or the session of <date>.
-Boundary: the call on the four rules, in one line.
-
-## Items
-
-### 1. <Item title>
-
-Done condition: <one sentence>
-Method: diagnosing-bugs, tdd, or text only.
-Cause: <for a Bug, the cause the loop found>
-Red: <the command, and its output>
-Green: <the same command at the fixed commit, and its output>
-Test verdict: PASS, FAIL, BLOCKED, or none for a text-only item.
-
-## Smoke
-
-Smoke: <the flows that ran, the result line of the log, and the smoke folder>
-
-## Rebuild
-
-Rebuild:
-- <client> <file> <JSON path>: <reason>
-
-## Comments
-````
+Run `python3 scripts/quick_file_rule.py` after you write the quick file. It names a Kind that is not one kind, more than five items, and a bad Test verdict value.
 
 ## The first write
 
 Step 4 of the skill writes the file before the build. Fill it this way:
 
-1. `Kind:` is `bug` or `quick-win`. One kind per file.
 2. `Status:` is `in-progress`.
 3. `Source:` names each queue task, such as ``the queue task `Pick owner: week_moves names the first owner of a traded pick`.`` For a handoff file, give its path. For the words of Brian, write `the session of <date>`.
 4. `Boundary:` holds the call on the four rules. See [the boundary line](#the-boundary-line).
-5. Each item gets a heading `### <n>. <title>`, from 1 to at most 5.
 6. `Done condition:` is one sentence.
 7. `Method:` is `diagnosing-bugs`, `tdd`, or `text only`.
 8. Write `Cause: pending`, `Red: pending`, `Green: pending`, and `Test verdict: pending`. A Quick win has no `Cause:` line.
