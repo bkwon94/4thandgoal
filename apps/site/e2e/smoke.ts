@@ -12,7 +12,14 @@ import {
 } from "@playwright/test";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkStep, LOCAL_API, runSteps, type EvidenceTest, type Step } from "./evidence";
+import {
+  checkStep,
+  LOCAL_API,
+  runSteps,
+  writePageShot,
+  type EvidenceTest,
+  type Step,
+} from "./evidence";
 import { openPage } from "./floor";
 
 /*
@@ -406,9 +413,9 @@ async function runFlow(
   }
   // A shot of the page as it failed, so the Judge and the agent see the cause.
   if (causes.length > 0)
-    await page
-      .screenshot({ path: join(folder, `fail-${size.width}-${THEME}.png`), fullPage: true })
-      .catch(() => undefined);
+    await writePageShot(page, join(folder, `fail-${size.width}-${THEME}.png`)).catch(
+      () => undefined,
+    );
   await context.close();
   return causes;
 }

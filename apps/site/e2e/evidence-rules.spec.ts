@@ -550,7 +550,7 @@ const BOTTOM = [0, 0, 255];
 /* A page of cssHeight px. The top band is red and the bottom band is blue. */
 function tallPage(cssHeight: number): string {
   const middle = cssHeight - BAND * 2;
-  return `<!doctype html><html><head><style>html,body{margin:0;padding:0}</style></head><body>
+  return `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;padding:0}</style></head><body>
     <div style="height:${BAND}px;background:#ff0000"></div>
     <div style="height:${middle}px;background:#ffffff"></div>
     <div style="height:${BAND}px;background:#0000ff"></div>
@@ -644,7 +644,8 @@ const { defaultBrowserType: _phoneBrowser, ...phone } = devices["iPhone 15"];
 
 /*
  * Opens one tall page, calls takeShot, and checks the one image.
- * above: the CSS height is over the WebKit limit. below: the CSS height is under it, and the bitmap is over it.
+ * above: the CSS height is over the WebKit limit. below: the CSS height is under it.
+ * scale is the device scale of the context. The bitmap side is the CSS size times scale.
  */
 async function expectFullPageShot(
   browser: Browser,
@@ -653,25 +654,25 @@ async function expectFullPageShot(
   dir: string,
   cssHeight: number,
   range: "above" | "below",
+  scale: number,
 ): Promise<void> {
   mkdirSync(dir);
   const opened = await browser.newContext(context);
   try {
     const page = await opened.newPage();
     await page.goto(url);
-    const size = await page.evaluate(() => ({
-      cssHeight: Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0),
-      dpr: window.devicePixelRatio,
-    }));
-    expect(size.cssHeight).toBe(cssHeight);
-    if (range === "above") expect(size.cssHeight).toBeGreaterThan(SHOT_LIMIT);
-    else expect(size.cssHeight).toBeLessThan(SHOT_LIMIT);
-    expect(size.cssHeight * size.dpr).toBeGreaterThan(SHOT_LIMIT);
+    const size = await page.evaluate(() =>
+      Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0),
+    );
+    expect(size).toBe(cssHeight);
+    if (range === "above") expect(size).toBeGreaterThan(SHOT_LIMIT);
+    else expect(size).toBeLessThan(SHOT_LIMIT);
+    expect(size * scale).toBeGreaterThan(SHOT_LIMIT);
     const path = join(dir, "shot.png");
     await takeShot(page, path);
     expect(readdirSync(dir)).toEqual(["shot.png"]);
     const raster = rasterOf(path);
-    expect(raster.height).toBeGreaterThanOrEqual(size.cssHeight * size.dpr - 2);
+    expect(raster.height).toBeGreaterThanOrEqual(Math.round(size * scale) - 2);
     expect(raster.height).toBeGreaterThan(SHOT_LIMIT);
     expect(rgbAt(raster, 4, 0)).toEqual(TOP);
     expect(rgbAt(raster, 4, raster.height - 1)).toEqual(BOTTOM);
@@ -691,6 +692,7 @@ test("takeShot writes one image for a WebKit page taller than 32767 px and Chrom
   const server = await serveDir(site);
   const desktop = { viewport: { width: 480, height: 800 }, deviceScaleFactor: 1 };
   const handset = { ...phone, viewport: { width: 390, height: 660 } };
+  expect(handset.deviceScaleFactor).toBe(3);
   const chrome = await chromium.launch();
   const web = await webkit.launch();
   try {
@@ -701,8 +703,17 @@ test("takeShot writes one image for a WebKit page taller than 32767 px and Chrom
       join(root, "chromium"),
       40_000,
       "above",
+      1,
     );
-    await expectFullPageShot(web, `${server.url}/`, desktop, join(root, "webkit"), 40_000, "above");
+    await expectFullPageShot(
+      web,
+      `${server.url}/`,
+      desktop,
+      join(root, "webkit"),
+      40_000,
+      "above",
+      1,
+    );
     await expectFullPageShot(
       web,
       `${server.url}/phone/`,
@@ -710,6 +721,7 @@ test("takeShot writes one image for a WebKit page taller than 32767 px and Chrom
       join(root, "webkit-phone"),
       12_000,
       "below",
+      handset.deviceScaleFactor,
     );
   } finally {
     await web.close();
