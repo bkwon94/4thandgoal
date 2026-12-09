@@ -372,7 +372,8 @@ async function runFlow(
   page.on("console", (message) => {
     if (
       message.type() !== "error" ||
-      isOtherHostLoad(message.text(), message.location().url, url, api)
+      isOtherHostLoad(message.text(), message.location().url, url, api) ||
+      isWebKitViewportKey(message.text())
     )
       return;
     causes.push(`console error: ${message.text()}`);
@@ -410,6 +411,17 @@ async function runFlow(
       .catch(() => undefined);
   await context.close();
   return causes;
+}
+
+/*
+ * WebKit logs this exact line for the viewport key interactive-widget. Chrome on Android uses that key, so the site
+ * keeps it. The log is no fault of the page. A different console error still fails the flow.
+ */
+const WEBKIT_VIEWPORT_KEY =
+  'Viewport argument key "interactive-widget" not recognized and ignored.';
+
+function isWebKitViewportKey(text: string): boolean {
+  return text === WEBKIT_VIEWPORT_KEY;
 }
 
 /*
