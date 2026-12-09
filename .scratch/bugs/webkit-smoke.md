@@ -45,9 +45,29 @@ Test verdict: pending
 
 Done condition: takeShot writes one image for a WebKit page taller than 32767 px, and Chromium still writes one full-page image.
 Method: diagnosing-bugs
-Cause: pending
-Red: pending
-Green: pending
+Cause: `takeShot` in `apps/site/e2e/evidence.ts` calls `page.screenshot({ fullPage: true })`, so WebKit throws when a bitmap side is over 32767 px.
+Red: at `b93a6445`, `pnpm --dir apps/site exec playwright test --project=rules e2e/evidence-rules.spec.ts -g "takeShot writes one image for a WebKit page taller than 32767 px and Chromium still writes one full-page image"`
+
+```text
+    Error: page.screenshot: Cannot take screenshot larger than 32767 pixels on any dimension
+
+      281 | export async function takeShot(page: Page, path: string): Promise<void> {
+      282 |   await scrollPass(page);
+    > 283 |   await page.screenshot({ path, fullPage: true });
+          |              ^
+
+  1 failed
+    [rules] › e2e/evidence-rules.spec.ts:683:5 › takeShot writes one image for a WebKit page taller than 32767 px and Chromium still writes one full-page image
+```
+
+Green: at `bba5ce71`, `pnpm --dir apps/site exec playwright test --project=rules e2e/evidence-rules.spec.ts -g "takeShot writes one image for a WebKit page taller than 32767 px and Chromium still writes one full-page image"`
+
+```text
+  ✓  1 [rules] › e2e/evidence-rules.spec.ts:684:5 › takeShot writes one image for a WebKit page taller than 32767 px and Chromium still writes one full-page image (21.3s)
+
+  1 passed (21.8s)
+```
+
 Test verdict: pending
 
 ## Smoke
