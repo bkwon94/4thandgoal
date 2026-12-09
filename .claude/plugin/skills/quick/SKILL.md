@@ -190,7 +190,7 @@ At step 3, no branch and no quick file exist, so skip part 1. Run `git status --
 
 - Run each `git worktree` command in the main checkout. Commit only in the worktree of the run, never on `main`.
 - Never use `--no-verify`. Never force-push. Never merge to `main`. Brian merges the PR.
-- Never write a Test verdict. Copy only the lines of the quick Judge. See [`judge.md`](judge.md).
+- Never write a Test verdict. See [`judge.md`](judge.md).
 - Only the merge puts `Status: done` on `main`. A quick file gets no row in `docs/agents/state.md`.
 
 ## A second start

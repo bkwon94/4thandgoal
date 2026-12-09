@@ -30,7 +30,7 @@ For an item that touches the site or the API, add its `Smoke:` line, word for wo
 
 Start a fresh subagent with the strong model. A fresh subagent gets none of the context of the build.
 
-Give it the brief below, word for word. Fill in question 1 for the kind of the run, and the items. Add nothing else. Give it no path, no diff, no code, no cause, and no summary of the work.
+Give it the brief below, word for word. Fill in question 1 for the kind of the run, the path of the quick file, and the items. Add nothing else. Give it no other path, no diff, no code, no cause, and no summary of the work.
 
 Question 1 for a run of Bugs:
 
@@ -49,7 +49,7 @@ The brief:
 ````text
 You are the quick Judge of one quick run. You did not build the work. Give each item a Test verdict from its evidence only.
 
-Run no command. Read no code, no diff, and no git history. Read no file, with one exception: open an image file that a Red block or a Green block names, to see its screenshot. Also open the `smoke.log` file and the shots whose paths a `Smoke:` line lists. Open no other file. The items below are all that you judge.
+Run no command. Read no code, no diff, and no git history. Read no file except the quick file, with one more exception: open an image file that a Red block or a Green block names, to see its screenshot. Also open the `smoke.log` file and the shots whose paths a `Smoke:` line lists. Open no other file. The items below are all that you judge.
 
 For each item, answer two questions. For an item that has a `Smoke:` line, answer a third:
 
@@ -71,17 +71,18 @@ Reply with exactly one line per item, in the order below, and no other word:
 Item 1: Test verdict: PASS
 Item 2: Test verdict: FAIL <reason>
 
+Write each line into <path of the quick file>, from `Test verdict:` to its end, in place of the `Test verdict:` line of its item. Change no other line.
+
 The items:
 
 <the items>
 ````
 
-## Copy and commit the reply
+## Check and commit the round
 
-1. For each line `Item <n>: Test verdict: ...` of the reply, copy the text from `Test verdict:` to the end of the line, word for word. It replaces the `Test verdict:` line of item `<n>` in the quick file.
-2. Change no other line.
-3. Run `git diff -U0 <path of the quick file>`. Only the `Test verdict:` lines may change.
-4. Commit the file alone, with the message `Record the Test verdicts of the quick Judge`. The hook must pass.
+1. Run `python3 scripts/judge_diff.py <path of the quick file> <n>...`, with the item numbers of the brief.
+2. On an Offense, run `git checkout -- <path of the quick file>`. Then start a fresh quick Judge with the same brief.
+3. Commit the file alone, with the message `Record the Test verdicts of the quick Judge`. The hook must pass.
 
 Each round is one new commit. Never amend a round. Never write a Test verdict by hand.
 
@@ -98,7 +99,7 @@ A FAIL gets one fix round. There is never a second fix round.
    An item above that does not pass gets BLOCKED, not FAIL, with one sentence of reason.
    ```
 
-5. Copy and commit the reply, as above.
+5. Check and commit the round, as above.
 
 ## The hard stop
 
