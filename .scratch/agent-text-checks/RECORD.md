@@ -3,8 +3,8 @@
 Spec: `.scratch/agent-text-checks/PRD.md`. Ticket 14. Acceptance tests AT-20, AT-50 to AT-55, and AT-57 to AT-60.
 
 This file records facts and gives no Test verdict. The Judge gives the Test verdicts in `VERDICTS.md`.
-The runs below are at `57ddb376`, the head of the Spec branch `agent-text-checks` after the review fixes, on 2026-12-09.
-A fix id such as P4, H3, or S5 names a review fix. `git log d6c54484..57ddb376` lists each one.
+The runs below are at `aaca3664`, the head of the Spec branch `agent-text-checks` after the review fixes and the close of the tickets, on 2026-12-09. The runs of AT-50, AT-52, AT-54, AT-55, and AT-58 are at `57ddb376`. No script and no test changed after it.
+A fix id such as P4, H3, or S5 names a review fix. `git log d6c54484..aaca3664` lists each one.
 
 ## AT-20: the verdict script of the Spec branch on the Spec branch
 
@@ -17,10 +17,19 @@ Command, at the root of the worktree:
 python3 scripts/verdict.py .scratch/agent-text-checks/ACCEPTANCE.md --verdicts .scratch/agent-text-checks/VERDICTS.md --evidence .scratch/agent-text-checks/EVIDENCE.md --pr <scratch>/pr.json --feature .scratch/agent-text-checks --commits main..HEAD --summary <scratch>/summary.txt
 ```
 
-Output, summed up: `15 offenses.` Exit code 1.
+Output: `1 offense.` Exit code 1.
 
-- 1 `verdict/no-verdicts`: no `VERDICTS.md` exists yet.
-- 14 `tickets/in-review`: tickets 01 to 14 have `Status: in-review`. This is the offense of AT-13.
+```text
+1 offense.
+
+.scratch/agent-text-checks/VERDICTS.md:0  verdict/no-verdicts
+  No VERDICTS.md of the Judge holds the line `Test verdicts`.
+  Rule: every acceptance test has a PASS Test verdict from the Judge and no FAIL from Brian (docs/adr/0026-the-judge-gives-the-test-verdicts.md).
+  Fix: run the Judge. It writes the line `Test verdicts`, then one line `AT-<n>: PASS|FAIL|BLOCKED` per test.
+```
+
+- The one offense is `verdict/no-verdicts`: no `VERDICTS.md` exists yet.
+- No ticket has `Status: in-review`, so the offense of AT-13 is gone. The commit "Close the agent-text-checks tickets" set each ticket to `done`.
 - No offense of AT-9 (`names/...`), AT-14 and AT-15 (evidence shape), AT-16 (open flag), AT-17 (VERDICTS commit), AT-18 (third round), or AT-19 (`acceptance/no-revision`).
 
 ## AT-50: each Step script runs with the standard library only
@@ -49,31 +58,31 @@ Command: `grep -rn 'scripts/' .claude/plugin/skills .claude/skills/verify docs/a
 | --- | --- |
 | `to-acceptance/SKILL.md:19` | plain |
 | `to-tickets/SKILL.md:19` | plain |
-| `to-spec/SKILL.md:17` | plain |
 | `quick/judge.md:83` | plain |
+| `to-spec/SKILL.md:17` | plain |
 | `plan/SKILL.md:23` | plain |
 | `plan/SKILL.md:59` | plain |
-| `quick/SKILL.md:23` | plain |
-| `quick/SKILL.md:72` | plain |
-| `quick/SKILL.md:171` | plain |
-| `retro/SKILL.md:25` | plain |
-| `retro/SKILL.md:42` | plain |
+| `review/SKILL.md:19` | plain |
+| `review/SKILL.md:24` | plain |
 | `review/github.md:7` | plain |
 | `review/github.md:14` | not plain: a command line in a code block |
 | `review/github.md:31` | plain |
 | `review/github.md:33` | plain |
 | `review/github.md:35` | plain |
+| `implement/judge.md:68` | not plain: a command line in a code block |
+| `implement/judge.md:114` | plain |
+| `quick/SKILL.md:23` | plain |
+| `quick/SKILL.md:72` | plain |
+| `quick/SKILL.md:171` | plain |
+| `implement/pr.md:20` | plain |
+| `implement/pr.md:29` | plain |
 | `implement/build.md:11` | plain |
-| `implement/build.md:17` | not plain: more words after the Run |
+| `implement/build.md:17` | plain |
 | `implement/build.md:25` | plain |
 | `implement/build.md:58` | plain |
 | `implement/build.md:81` | plain |
-| `implement/pr.md:20` | plain |
-| `implement/pr.md:29` | plain |
-| `implement/judge.md:68` | not plain: a command line in a code block |
-| `implement/judge.md:114` | plain |
-| `review/SKILL.md:19` | plain |
-| `review/SKILL.md:24` | plain |
+| `retro/SKILL.md:25` | plain |
+| `retro/SKILL.md:42` | plain |
 | `implement/SKILL.md:21` | plain |
 | `docs/agents/codex.md:94` | plain |
 
@@ -82,31 +91,31 @@ The full text of each hit:
 ```text
 to-acceptance/SKILL.md:19:Run `python3 scripts/preflight.py to-acceptance <slug>`.
 to-tickets/SKILL.md:19:Run `python3 scripts/preflight.py to-tickets <slug>`.
-to-spec/SKILL.md:17:Run `python3 scripts/preflight.py to-spec`.
 quick/judge.md:83:1. Run `python3 scripts/judge_diff.py <path of the quick file> <the item numbers of the brief>`.
+to-spec/SKILL.md:17:Run `python3 scripts/preflight.py to-spec`.
 plan/SKILL.md:23:Run `python3 scripts/preflight.py plan`.
 plan/SKILL.md:59:   Run `python3 scripts/frontier.py <slug> --decisions`.
-quick/SKILL.md:23:Run `python3 scripts/preflight.py quick`.
-quick/SKILL.md:72:2. Run `python3 scripts/worktree.py <branch> main`.
-quick/SKILL.md:171:4. Run `python3 scripts/names.py <file> "<prefix> <title>"`.
-retro/SKILL.md:25:Run `python3 scripts/preflight.py retro`.
-retro/SKILL.md:42:Run `python3 scripts/retro_run.py <argument>`.
+review/SKILL.md:19:Run `python3 scripts/preflight.py review`.
+review/SKILL.md:24:   Run `python3 scripts/worktree.py <slug> main`.
 review/github.md:7:Run `python3 scripts/review_round.py threads <PR number> --comments-out <scratch>/comments.json`.
 review/github.md:14:python3 scripts/verdict.py .scratch/<slug>/ACCEPTANCE.md --verdicts .scratch/<slug>/VERDICTS.md --evidence .scratch/<slug>/EVIDENCE.md --comments <scratch>/comments.json --owner "$(gh repo view --json owner --jq .owner.login)"
 review/github.md:31:  Run `python3 scripts/review_round.py reply <PR number> --thread <databaseId> --body-file <file>`.
 review/github.md:33:  Run `python3 scripts/review_round.py reply <PR number> --body-file <file>`.
 review/github.md:35:  Run `python3 scripts/review_round.py round <PR number> --body-file <file>`.
+implement/judge.md:68:   python3 scripts/verdict.py .scratch/<slug>/ACCEPTANCE.md --verdicts .scratch/<slug>/VERDICTS.md --evidence .scratch/<slug>/EVIDENCE.md
+implement/judge.md:114:1. Run `python3 scripts/judge_diff.py .scratch/<slug>/VERDICTS.md AT-<n> AT-<m>`.
+quick/SKILL.md:23:Run `python3 scripts/preflight.py quick`.
+quick/SKILL.md:72:2. Run `python3 scripts/worktree.py <branch> main`.
+quick/SKILL.md:171:4. Run `python3 scripts/names.py <file> "<prefix> <title>"`.
+implement/pr.md:20:   Run `python3 scripts/verdict.py .scratch/<slug>/ACCEPTANCE.md --verdicts .scratch/<slug>/VERDICTS.md --feature .scratch/<slug> --commits main..HEAD`.
+implement/pr.md:29:   Run `python3 scripts/names.py <file> "<the PRD title>"`.
 implement/build.md:11:1. Run `python3 scripts/worktree.py <slug> main`.
-implement/build.md:17:Run `python3 scripts/frontier.py <slug>` in the Spec worktree.
+implement/build.md:17:Run `python3 scripts/frontier.py <slug>`.
 implement/build.md:25:1. Run `python3 scripts/worktree.py <slug>-<NN> <slug>`.
 implement/build.md:58:1. Run `python3 scripts/merge_ticket.py <slug>-<NN>`.
 implement/build.md:81:   Run `python3 scripts/worktree.py <slug>-fix-<letter> <slug>`.
-implement/pr.md:20:   Run `python3 scripts/verdict.py .scratch/<slug>/ACCEPTANCE.md --verdicts .scratch/<slug>/VERDICTS.md --feature .scratch/<slug> --commits main..HEAD`.
-implement/pr.md:29:   Run `python3 scripts/names.py <file> "<the PRD title>"`.
-implement/judge.md:68:   python3 scripts/verdict.py .scratch/<slug>/ACCEPTANCE.md --verdicts .scratch/<slug>/VERDICTS.md --evidence .scratch/<slug>/EVIDENCE.md
-implement/judge.md:114:1. Run `python3 scripts/judge_diff.py .scratch/<slug>/VERDICTS.md AT-<n> AT-<m>`.
-review/SKILL.md:19:Run `python3 scripts/preflight.py review`.
-review/SKILL.md:24:   Run `python3 scripts/worktree.py <slug> main`.
+retro/SKILL.md:25:Run `python3 scripts/preflight.py retro`.
+retro/SKILL.md:42:Run `python3 scripts/retro_run.py <argument>`.
 implement/SKILL.md:21:Run `python3 scripts/preflight.py implement <slug>`.
 docs/agents/codex.md:94:Run `python3 scripts/codex_doctor.py`.
 ```
@@ -164,10 +173,10 @@ Command: `wc -c` on the 29 in-scope files at the head of the Spec branch. The st
 | `docs/agents/codex.md` | 5331 | 4399 | -932 |
 | `docs/agents/domain.md` | 1531 | 1531 | 0 |
 | `docs/agents/issue-tracker.md` | 7946 | 7589 | -357 |
-| `docs/agents/state.md` | 1265 | 1049 | -216 |
+| `docs/agents/state.md` | 1265 | 975 | -290 |
 | `docs/agents/triage-labels.md` | 2582 | 2498 | -84 |
 | `implement/SKILL.md` | 4660 | 3916 | -744 |
-| `implement/build.md` | 7963 | 6367 | -1596 |
+| `implement/build.md` | 7963 | 6346 | -1617 |
 | `implement/evidence.md` | 14000 | 13934 | -66 |
 | `implement/judge.md` | 7678 | 7460 | -218 |
 | `implement/pr.md` | 5071 | 5284 | 213 |
@@ -186,9 +195,9 @@ Command: `wc -c` on the 29 in-scope files at the head of the Spec branch. The st
 | `to-tickets/SKILL.md` | 3427 | 2747 | -680 |
 | `verify/SKILL.md` | 5603 | 5603 | 0 |
 | `verify/flows.json` | 6842 | 6842 | 0 |
-| **Total** | **158364** | **141670** | **-16694** |
+| **Total** | **158364** | **141575** | **-16789** |
 
-The end total is 141670 bytes. That is 16694 bytes, or 10.5 percent, less than the start.
+The end total is 141575 bytes. That is 16789 bytes, or 10.6 percent, less than the start.
 
 ## AT-54: the time of the scripts lane
 
@@ -221,7 +230,7 @@ The diff of `scripts/test_skill_smoke.py` and `scripts/test_retro_skill.py` agai
 
 ## AT-57: each added line of the text diff
 
-Command: `git diff -U0 main...HEAD` of the 29 in-scope files. The ticket or fix id of each line comes from `git blame` at the head. This list gives no verdict.
+Command: `git diff -U0 main...HEAD` at `aaca3664` of the 29 in-scope files. The ticket or fix id of each line comes from `git blame` at the head. This list gives no verdict.
 
 The kinds:
 
@@ -233,22 +242,22 @@ The kinds:
 - **cut**: a kept line with words removed and no word added. A comma or a colon can become a period.
 - **new words**: a line with words that the old text did not hold.
 - **blank**: an empty line after a Run line.
-- **tracker data**: a row of `docs/agents/state.md`.
+- **tracker data**: a row of `docs/agents/state.md`. The close of the tickets removed the one row of this spec, so no line has this kind now.
 
 No added line is a join of two kept lines.
 
 | Kind | Lines |
 | --- | ---: |
-| Run | 26 |
-| Run, with more words | 1 |
+| Run | 27 |
+| Run, with more words | 0 |
 | condition line | 5 |
 | renumber | 21 |
 | step reference | 2 |
 | cut | 26 |
 | new words | 8 |
 | blank | 9 |
-| tracker data | 1 |
-| **Total** | **99** |
+| tracker data | 0 |
+| **Total** | **98** |
 
 A line of two kinds, such as "step reference; renumber", counts under its first kind.
 
@@ -263,7 +272,6 @@ A line of two kinds, such as "step reference; renumber", counts under its first 
 | `docs/agents/codex.md:4` | H4 | cut | Brian does each step by hand, once. |
 | `docs/agents/codex.md:6` | H4 | cut | Do the steps in order. If a check fails, stop. |
 | `docs/agents/codex.md:94` | 13 | Run | Run `python3 scripts/codex_doctor.py`. |
-| `docs/agents/state.md:10` | to-tickets commit | tracker data (the state row of this spec, from the commit that wrote the tickets) | \| `agent-text-checks` \| both \| 01 The root guards and ADR 0040 \| none \| \| |
 | `docs/agents/triage-labels.md:12` | 03 | cut (tail of the cell) | \| none                       \| `in-review`          \| Merged into its spec branch \| |
 | `implement/SKILL.md:17` | 08 | step reference (step 5 becomes step 3) | Then pull the triage of Brian into the Spec worktree. See step 3 of [The Spec branch](build.md#the-spec-branch). |
 | `implement/SKILL.md:21` | 07 | Run | Run `python3 scripts/preflight.py implement <slug>`. |
@@ -272,7 +280,7 @@ A line of two kinds, such as "step reference; renumber", counts under its first 
 | `implement/build.md:11` | 08 | Run | 1. Run `python3 scripts/worktree.py <slug> main`. |
 | `implement/build.md:12` | 08 | renumber | 2. If `main` has commits that the Spec branch does not have, run `git merge --no-edit main` in the Spec worktree. A conflict stops the build ... |
 | `implement/build.md:13` | 08 | renumber | 3. Run `python3 scripts/queue.py pull <slug>` in the Spec worktree. Commit each changed `Status:` line. |
-| `implement/build.md:17` | 09 | Run, with more words ("in the Spec worktree") | Run `python3 scripts/frontier.py <slug>` in the Spec worktree. |
+| `implement/build.md:17` | P4 | Run | Run `python3 scripts/frontier.py <slug>`. |
 | `implement/build.md:25` | 08 | Run | 1. Run `python3 scripts/worktree.py <slug>-<NN> <slug>`. |
 | `implement/build.md:26` | 08 | renumber | 2. Start a fresh subagent. Give it the brief below. Start the subagents of one frontier at the same time, within the limit of the harness. |
 | `implement/build.md:58` | 08 | Run | 1. Run `python3 scripts/merge_ticket.py <slug>-<NN>`. |
