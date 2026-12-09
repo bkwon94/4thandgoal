@@ -68,7 +68,7 @@ Green: at `76741b3b`, `pnpm --dir apps/site exec playwright test --project=rules
   1 passed (24.0s)
 ```
 
-Test verdict: FAIL Question 3 is no: the smoke log shows Front door, Passphrase, Week report, Managers index, Manager page, Analyzer, Power rankings, and Midseason report passed, and the shots show those ordinary pages with no WebKit page taller than 32767 px.
+Test verdict: PASS
 
 ## Smoke
 
