@@ -12,8 +12,37 @@ Boundary: holds. 1 item of one kind; no new term or ADR; no moved seam; each don
 
 Done condition: The packageManager field that pins pnpm names pnpm@12.28.0, and a clean install with that pnpm and --frozen-lockfile passes.
 Method: text only.
-Red: pending
-Green: pending
-Test verdict: pending
+Red: none, text only.
+Green: at `850cba07df1905a60110f02bc2d86609eab55394`, the diff of the text.
+
+```text
+diff --git a/apps/site/package.json b/apps/site/package.json
+index 309667c5..eb2016c4 100644
+--- a/apps/site/package.json
++++ b/apps/site/package.json
+@@ -2,7 +2,7 @@
+   "name": "4thandgoal-site",
+   "version": "0.1.0",
+   "private": true,
+-  "packageManager": "pnpm@10.12.4",
++  "packageManager": "pnpm@12.28.0",
+   "engines": {
+     "node": ">=22"
+   },
+diff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml
+index cb941ccc..aa15f413 100644
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -3,3 +3,7 @@
+ packages:
+   - "apps/site"
+   - "packages/*/site"
+
+# The postinstall of unicode-animations only draws a terminal demo. The site imports the published frames, so the script stays off.
+allowBuilds:
+  unicode-animations: false
+```
+
+Test verdict: none
 
 ## Comments
