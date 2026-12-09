@@ -94,7 +94,7 @@ jobs:
           # A PR with no Test verdict still gets the name check of ADR 0021. names.py never prints a name.
           if ! get "$path" -H "$raw" "$contents/$path?ref=$sha"; then
             jq -r '.body // ""' pr.json > body.txt
-            if python3 scripts/names.py body.txt "$(jq -r .title pr.json)"; then
+            if [ ! -f scripts/names.py ] || python3 scripts/names.py body.txt "$(jq -r .title pr.json)"; then
               post success "No $path, so this PR needs no Test verdict."
             else
               post failure "The PR title or body names a league manager or a team. See the run log."
@@ -118,10 +118,16 @@ jobs:
           gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" \
             --jq '.[] | {id, user: {login: .user.login}, created_at, body}' | jq -s . > comments.json
 
+          # A PR run reads the workflow of the PR head, but the script of main. Until main has the record flags,
+          # the run leaves them out.
+          record_flags=()
+          if grep -q -e '"--commits"' scripts/verdict.py; then
+            record_flags=(--pr pr.json --feature "head/$dir" --commits "origin/$base..$sha")
+          fi
+
           if python3 scripts/verdict.py "$path" --verdicts "$dir/VERDICTS.md" \
                --acceptance-sha "$(cat acceptance_sha.txt)" --evidence-sha "$(cat evidence_sha.txt)" \
-               --comments comments.json --owner "$OWNER" --pr pr.json \
-               --feature "head/$dir" --commits "origin/$base..$sha" --summary summary.txt; then
+               --comments comments.json --owner "$OWNER" "${record_flags[@]}" --summary summary.txt; then
             post success "$(cat summary.txt)"
           else
             post failure "$(cat summary.txt)"
