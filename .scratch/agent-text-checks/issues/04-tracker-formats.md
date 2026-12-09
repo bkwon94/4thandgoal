@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-21 to AT-28.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] Each Rule test lives in the root scripts and reads the tracked files only.
 - [x] Each rule applies to the new shape of a feature only. Each old feature passes in its old shape.
