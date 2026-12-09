@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-29 to AT-31.
 
 **Blocked by:** 02, 04
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The Rule tests print the Offenses of AT-29 and AT-30.
 - [x] The Rule test of the quick file runs in `make check-fast`, because it reads only tracked files.
