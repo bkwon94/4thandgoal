@@ -8,7 +8,7 @@ Spec: `.scratch/agent-text-checks/PRD.md`. Acceptance tests AT-13 to AT-19.
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] Each of the six rules is one offense of the verdict script, with the rule and the fix in its output.
 - [x] The tests of the verdict script cover AT-13 to AT-19, each with one clean case and one Offense case.
