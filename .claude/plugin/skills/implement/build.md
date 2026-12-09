@@ -14,7 +14,7 @@ Put Node 24 or later first on PATH (see Commits in AGENTS.md). Your own merge co
 
 ### The frontier
 
-Run `python3 scripts/frontier.py <slug>` in the Spec worktree.
+Run `python3 scripts/frontier.py <slug>`.
 
 If the frontier is empty and no ticket is `ready-for-agent`, go to stage 2.
 
