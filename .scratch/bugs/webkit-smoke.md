@@ -72,6 +72,6 @@ Test verdict: pending
 
 ## Smoke
 
-Smoke: pending
+Smoke: flows `Front door`, `Passphrase`, `Week report`, `Managers index`, `Manager page`, `Analyzer`, `Power rankings`, `Midseason report`. "Smoke run: 8 flows, 8 passed, 0 failed". Shots in `.scratch/bugs/webkit-smoke/smoke/`.
 
 ## Comments
