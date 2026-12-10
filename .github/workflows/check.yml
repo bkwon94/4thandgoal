@@ -1,9 +1,10 @@
-# Runs the full check of each member of the repo on each push to main and on each pull request.
-# One job per member runs at the same time, and the gate job "check" needs them all, so the check name stays "check".
+# Runs the check of each member of the repo on each push to main and on each pull request. The first job "select" picks
+# the jobs: a pull request gets a diff run of the jobs that its paths select, and a push to main gets a full run.
+# The selected jobs run at the same time, and the gate job "check" needs them all, so the check name stays "check".
 # A branch with a PR runs once, because a push to a branch alone does not start it.
 # On a push to main, the build jobs of the deploys run beside the tests. Each deploy starts from the workflow_run event of
 # this workflow and uploads that build. A manual dispatch of a deploy calls this workflow for the ref it deploys.
-# workflow_run fires once, when every job ends, and its conclusion is success only if each job succeeded.
+# workflow_run fires once, when every job ends, and its conclusion is success only if each job succeeded or was skipped.
 name: Check
 
 on:
@@ -33,6 +34,55 @@ permissions:
 # Two "uv run --exact --package" runs of different members in one checkout break each other, so each job has its own
 # checkout and runs one member, or runs its members one after another.
 jobs:
+  # The first job runs the select rule and writes the jobs that the run selects. Each later job runs only when selected.
+  # A PR gets a diff run, a push to main gets a full run, and a push of only a weekly publish gets the select rule.
+  # See scripts/ci_select.py. The rule reads only the workspace files, so the checkout takes them and the scripts.
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      full: ${{ steps.select.outputs.full }}
+      site-unit: ${{ steps.select.outputs.site-unit }}
+      site-browser: ${{ steps.select.outputs.site-browser }}
+      pipeline-parallel: ${{ steps.select.outputs.pipeline-parallel }}
+      pipeline-serial: ${{ steps.select.outputs.pipeline-serial }}
+      api: ${{ steps.select.outputs.api }}
+      packages: ${{ steps.select.outputs.packages }}
+      site-unit-base: ${{ steps.select.outputs.site-unit-base }}
+      rule-tests: ${{ steps.select.outputs.rule-tests }}
+      python-tests: ${{ steps.select.outputs.python-tests }}
+      site-tests: ${{ steps.select.outputs.site-tests }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          # A PR needs the base commit HEAD^1 for the diff. A push fetches its before commit in the next step.
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
+          sparse-checkout: |
+            /scripts/
+            /pnpm-workspace.yaml
+            pyproject.toml
+            package.json
+          sparse-checkout-cone-mode: false
+
+      # The diff of a push needs only the trees of the before commit, so the fetch takes no file content. A before commit
+      # that git cannot fetch, such as the zero commit of a new branch, gives a full run.
+      - name: Select the jobs of the run
+        id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base="HEAD^1"
+          if [ "$EVENT" = "push" ]; then
+            base="$BEFORE"
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE" || true
+          fi
+          python3 -B scripts/ci_select.py "$EVENT" "$REF" "$base" | tee -a "$GITHUB_OUTPUT"
+
+  # The root scripts read the records and the code alike and run in seconds on python3 alone, so each run runs them.
   # The root scripts use only the Python standard library, so the python3 of the runner is enough.
   scripts:
     runs-on: ubuntu-latest
@@ -59,6 +109,8 @@ jobs:
   # with 1 shard and 34 s with 2, 3, or 4, because one test file takes 33 s alone. One more job costs about 42 s of setup,
   # so a second shard saves less than it costs. With 1 worker, the slowest shard takes 170 s with 1 shard and 97 s with 2.
   site-unit:
+    needs: select
+    if: needs.select.outputs.site-unit == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -71,9 +123,9 @@ jobs:
       BUN_TEST_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
       # On a PR, bun test runs only the test files that the diff since the base can reach. The checkout of a PR is the test
       # merge commit, and its first parent HEAD^1 is the tip of the base branch, so the diff is the change of the PR.
-      # A push, a dispatch, and a call from a deploy set no base, so each runs the full suite, also a push to main.
+      # The select job gives no base for a full run, or for a path that the whole suite reads, so the run takes the full suite.
       # A diff that names a file of FULL_SUITE_FILES in scripts/test-scope.mjs, such as the lock file, runs the full suite too.
-      BUN_TEST_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+      BUN_TEST_BASE: ${{ needs.select.outputs.site-unit-base }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -118,6 +170,8 @@ jobs:
   # it held the slow first file of each run. The reporter scripts/playwright-shard-reporter.mjs now splits the tests by the
   # time of each one in apps/site/playwright-timings.json, and the matrix has 7. Each job holds about 120 s of setup and builds. The serial projects keep one worker.
   site-browser:
+    needs: select
+    if: needs.select.outputs.site-browser == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -220,6 +274,8 @@ jobs:
   # of each shard. With 1 job the test step took 387 to 414 s, above the limit of 360 s. Shard 1 also runs lint and typecheck,
   # about 5 s, so no job runs them twice. "make check-pipeline-parallel" runs the whole half in one run.
   pipeline-parallel:
+    needs: select
+    if: needs.select.outputs.pipeline-parallel == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -255,6 +311,8 @@ jobs:
 
   # The serial tests measure wall time, so they run alone in their own job.
   pipeline-serial:
+    needs: select
+    if: needs.select.outputs.pipeline-serial == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -285,6 +343,8 @@ jobs:
   # The API tests run in a matrix of 2 shards, as the parallel pipeline tests do. With 1 job the API job took 280 to 370 s
   # and was the critical path of the full run. Shard 1 also runs lint and typecheck, so no job runs them twice.
   api:
+    needs: select
+    if: needs.select.outputs.api == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -320,6 +380,8 @@ jobs:
 
   # The check of the site covers the site side of each package, so this job runs only the Python side.
   packages:
+    needs: select
+    if: needs.select.outputs.packages == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -476,21 +538,88 @@ jobs:
           path: api-deploy/
           retention-days: 7
 
-  # The gate. It runs even if a job fails or is cancelled, and fails unless each job succeeded.
+  # The single tests of the selection that no selected job runs, such as the tracker rule tests of a records-only PR.
+  # The Python tests run in the pipeline env, and the site tests run from apps/site, so Bun reads the preload.
+  rule-tests:
+    needs: select
+    if: needs.select.outputs.rule-tests == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHON_TESTS: ${{ needs.select.outputs.python-tests }}
+      SITE_TESTS: ${{ needs.select.outputs.site-tests }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
+
+      - name: Set up uv
+        if: env.PYTHON_TESTS != ''
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      # The paths come from the repo root, and pytest runs from apps/pipeline, so each path loses that start.
+      - name: Run the Python tests of the selection
+        if: env.PYTHON_TESTS != ''
+        working-directory: apps/pipeline
+        run: uv run --locked --exact --package cornerstone pytest -q ${PYTHON_TESTS//apps\/pipeline\//}
+
+      - name: Set up pnpm
+        if: env.SITE_TESTS != ''
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/site/package.json
+
+      - name: Set up Node
+        if: env.SITE_TESTS != ''
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Set up Bun
+        if: env.SITE_TESTS != ''
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
+      - name: Install the site dependencies
+        if: env.SITE_TESTS != ''
+        run: pnpm install --frozen-lockfile
+
+      # The client build writes the generated files that the site tests import. Bun reads a path that starts with "../"
+      # as a path, not as a name filter.
+      - name: Run the site tests of the selection
+        if: env.SITE_TESTS != ''
+        working-directory: apps/site
+        run: |
+          CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs
+          bun test --isolate $(printf '../../%s ' $SITE_TESTS)
+
+  # The gate. It runs even if a job fails or is cancelled. It passes a job that succeeded or that the select job skipped,
+  # and fails on any other result, such as failure or cancelled. A failed select job skips each job and fails the gate.
   # A skipped gate counts as a pass on a PR, so "if: always()" keeps the gate from a skip.
   check:
     if: always()
-    needs: [scripts, site-unit, site-browser, pipeline-parallel, pipeline-serial, api, packages]
+    needs: [select, scripts, site-unit, site-browser, pipeline-parallel, pipeline-serial, api, packages, rule-tests]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Fail unless each job succeeded
+      - name: Fail unless each job succeeded or was skipped
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
           echo "The results of the jobs: $RESULTS"
           for result in $RESULTS; do
-            if [ "$result" != "success" ]; then
+            if [ "$result" != "success" ] && [ "$result" != "skipped" ]; then
               echo "A job has the result $result, so the check fails."
               exit 1
             fi
