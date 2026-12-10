@@ -85,7 +85,6 @@ jobs:
           python3 -B scripts/ci_select.py "$EVENT" "$REF" "$base" | tee -a "$GITHUB_OUTPUT"
 
   # The root scripts read the records and the code alike and run in seconds on python3 alone, so each run runs them.
-  # The root scripts use only the Python standard library, so the python3 of the runner is enough.
   scripts:
     runs-on: ubuntu-latest
     timeout-minutes: 15
