@@ -4,19 +4,17 @@ The format of the quick file of `4ag:quick`, its close, and its PR body. The sha
 
 A run of Bugs writes `.scratch/bugs/<slug>.md`. A run of Quick wins writes `.scratch/quick-wins/<slug>.md`. The file is not under `issues/`, so it is no ticket and gets no row in `docs/agents/state.md`.
 
-## The shape
-
 ## The first write
 
 Step 4 of the skill writes the file before the build. Fill it this way:
 
-2. `Status:` is `in-progress`.
-3. `Source:` names each queue task, such as ``the queue task `Pick owner: week_moves names the first owner of a traded pick`.`` For a handoff file, give its path. For the words of Brian, write `the session of <date>`.
-4. `Boundary:` holds the call on the four rules. See [the boundary line](#the-boundary-line).
-6. `Done condition:` is one sentence.
-7. `Method:` is `diagnosing-bugs`, `tdd`, or `text only`.
-8. Write `Cause: pending`, `Red: pending`, `Green: pending`, and `Test verdict: pending`. A Quick win has no `Cause:` line.
-9. `## Comments` is empty.
+1. `Status:` is `in-progress`.
+2. `Source:` names each queue task, such as ``the queue task `Pick owner: week_moves names the first owner of a traded pick`.`` For a handoff file, give its path. For the words of Brian, write `the session of <date>`.
+3. `Boundary:` holds the call on the four rules. See [the boundary line](#the-boundary-line).
+4. `Done condition:` is one sentence.
+5. `Method:` is `diagnosing-bugs`, `tdd`, or `text only`.
+6. Write `Cause: pending`, `Red: pending`, `Green: pending`, and `Test verdict: pending`. A Quick win has no `Cause:` line.
+7. `## Comments` is empty.
 
 ## The boundary line
 

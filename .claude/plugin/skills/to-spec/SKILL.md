@@ -27,7 +27,7 @@ Run `python3 scripts/preflight.py to-spec`.
 3. Use the words of `GLOSSARY.md`. Respect the ADRs in `docs/adr/` of the area that the spec changes.
 4. Record the choice of each open `spec` decision ticket under Implementation Decisions.
 5. Write the file to `.scratch/<slug>/PRD.md`, not to another tracker. Add no triage label.
-6. Start the file with the header below, then the sections of the `to-spec` template, as `##` headings in its order.
+6. Start the file with the header, then the sections of the `to-spec` template, as `##` headings in its order.
 7. Show Brian the spec. Do not change it after Brian approves it, except to fix what Brian asks for.
 
 ## The header
