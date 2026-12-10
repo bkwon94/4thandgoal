@@ -4,6 +4,7 @@ Each case reads the real workspace of the repo. The spec is .scratch/fast-loop/P
 """
 import os
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -82,18 +83,41 @@ class TheFullRun(unittest.TestCase):
 
 
 class TheCommand(unittest.TestCase):
+    """The command reads the diff of a temp repo, because the shallow clone of CI holds no commit of the history."""
+
+    ENV = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+    def setUp(self):
+        self.repo = Path(self.enterContext(tempfile.TemporaryDirectory()))
+
+    def git(self, *args: str) -> None:
+        subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgSign=false",
+                        "-c", "core.hooksPath=/dev/null", *args], cwd=self.repo, env=self.ENV, check=True,
+                       capture_output=True)
+
+    def commit(self, *paths: str) -> None:
+        for path in paths:
+            (self.repo / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.repo / path).write_text("{}\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "change")
+
     def run_select(self, *args: str) -> dict[str, str]:
-        env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-        output = subprocess.run(["python3", "-B", str(REPO / "scripts/ci_select.py"), *args], cwd=REPO, env=env,
-                                check=True, capture_output=True, text=True).stdout
+        output = subprocess.run(["python3", "-B", str(REPO / "scripts/ci_select.py"), *args], cwd=self.repo,
+                                env=self.ENV, check=True, capture_output=True, text=True).stdout
         return dict(line.split("=", 1) for line in output.splitlines())
 
-    def test_the_command_prints_one_output_line_per_name_for_the_real_publish_commit(self):
-        # AT-9: the push of 7c0c71ae "Week 11" changes only files under clients/.
-        found = self.run_select("push", MAIN, "7c0c71ae^", "7c0c71ae")
+    def test_the_command_prints_one_output_line_per_name_for_a_publish_commit(self):
+        # AT-9: the paths of the publish commit 7c0c71ae "Week 11", which change only files under clients/.
+        self.git("init", "-q", "--template=")
+        self.commit("README.md")
+        self.commit("clients/norcal/published/2026/week-11/sim.json", "clients/norcal/published/2026/week-11/topics.json")
+        found = self.run_select("push", MAIN, "HEAD^", "HEAD")
         self.assertEqual((found["full"], found["site-unit"], found["site-browser"]), ("false", "false", "true"))
 
     def test_a_base_that_git_does_not_know_gives_a_full_run(self):
+        self.git("init", "-q", "--template=")
+        self.commit("README.md")
         self.assertEqual(self.run_select("push", MAIN, "0" * 40)["full"], "true")
 
 
