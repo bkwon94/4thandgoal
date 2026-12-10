@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-9, AT-11, AT-14, AT-15, A
 
 **Blocked by:** 02, 04.
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] A first job writes the selected groups, and each later job runs only when selected.
 - [x] The gate job passes on a skipped job and fails on a failed or cancelled selected job, as AT-15 and AT-16 ask.
