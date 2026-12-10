@@ -34,9 +34,9 @@ scripts-check = python3 -B -m unittest discover -s scripts -p 'test_*.py'
 
 # With BASE set, only the apps and the packages that a change since the merge base selects run: each changed member,
 # and each member that needs it. A change outside apps/ and packages/, such as a root file, selects every one,
-# except a change under .scratch/ or docs/, which selects only the members whose tests read it.
+# except a record, such as a file under .scratch/ or GLOSSARY.md, which selects only the members whose tests read it.
 # The hook sets STAGED=1 to use the commit index. Without either option, run every member. The site runs first.
-# See scripts/changed_apps.py for the shared rules.
+# See scripts/select_rule.py for the rule.
 ALL_APPS = site pipeline api
 SELECTION = $(if $(filter 1,$(STAGED)),--staged,$(BASE))
 ifeq ($(STAGED),1)

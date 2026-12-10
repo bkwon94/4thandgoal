@@ -10,9 +10,9 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-2, AT-3, AT-6, AT-7, AT-8
 
 **Status:** ready-for-agent
 
-- [ ] The rule gives the groups of AT-2, AT-3, AT-6, AT-7, and AT-8 for a list of changed paths.
-- [ ] The root script tests cover each case of the select rule.
-- [ ] The scope of the evidence checks and the select rule give one answer for `GLOSSARY.md`.
-- [ ] `make check-fast` passes.
+- [x] The rule gives the groups of AT-2, AT-3, AT-6, AT-7, and AT-8 for a list of changed paths.
+- [x] The root script tests cover each case of the select rule.
+- [x] The scope of the evidence checks and the select rule give one answer for `GLOSSARY.md`.
+- [x] `make check-fast` passes.
 
 ## Comments

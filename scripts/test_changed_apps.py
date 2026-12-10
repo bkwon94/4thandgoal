@@ -12,10 +12,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from changed_apps import ROOT_FILES, select_apps, select_packages
+from changed_apps import select_apps, select_packages
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
+ROOT_FILES = ["pyproject.toml", "uv.lock", "pnpm-workspace.yaml", "pnpm-lock.yaml", "Makefile"]
 
 
 def write(root: Path, path: str, text: str) -> None:
@@ -33,6 +34,12 @@ def python_member(root: Path, folder: str, name: str, needs: list[str]) -> None:
 def site_member(root: Path, folder: str, name: str, needs: list[str]) -> None:
     write(root, f"{folder}/package.json",
           json.dumps({"name": name, "dependencies": {need: "workspace:*" for need in needs}}))
+
+
+def copy_selection(root: Path) -> None:
+    """Copy the scripts of the selection into a test repo: the command, the select rule, and the scope."""
+    for name in ("changed_apps.py", "select_rule.py", "scope.py"):
+        shutil.copyfile(HERE / name, root / "scripts" / name)
 
 
 def workspace(root: Path) -> None:
@@ -84,8 +91,11 @@ class TheAppSelection(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.select(path), ["site", "pipeline", "api"])
 
-    def test_a_file_outside_apps_and_packages_selects_every_app(self):
-        self.assertEqual(self.select("GLOSSARY.md"), ["site", "pipeline", "api"])
+    def test_a_file_of_code_outside_apps_and_packages_selects_every_app(self):
+        self.assertEqual(self.select("clients/cpc/brand.toml"), ["site", "pipeline", "api"])
+
+    def test_the_glossary_selects_no_app(self):
+        self.assertEqual(self.select("GLOSSARY.md"), [])
 
 
 class TheRootFolderSelection(unittest.TestCase):
@@ -234,7 +244,7 @@ class TheStagedCheck(unittest.TestCase):
             workspace(root)
             (root / "scripts").mkdir()
             shutil.copyfile(REPO / "Makefile", root / "Makefile")
-            shutil.copyfile(HERE / "changed_apps.py", root / "scripts/changed_apps.py")
+            copy_selection(root)
             write(root, "README.md", "Committed root file\n")
             git("init", "--quiet", "--template=")
             git("add", ".")
@@ -272,7 +282,7 @@ class TheSiteTestSelection(unittest.TestCase):
             workspace(root)
             (root / "scripts").mkdir()
             shutil.copyfile(REPO / "Makefile", root / "Makefile")
-            shutil.copyfile(HERE / "changed_apps.py", root / "scripts/changed_apps.py")
+            copy_selection(root)
             git("init", "--quiet", "--template=")
             git("add", ".")
             git("commit", "--quiet", "-m", "Create the test workspace")
@@ -312,7 +322,7 @@ class TheSiteTestSelection(unittest.TestCase):
             workspace(root)
             (root / "scripts").mkdir()
             shutil.copyfile(REPO / "Makefile", root / "Makefile")
-            shutil.copyfile(HERE / "changed_apps.py", root / "scripts/changed_apps.py")
+            copy_selection(root)
             git("init", "--quiet", "--template=")
             git("add", ".")
             git("commit", "--quiet", "-m", "Create the test workspace")
