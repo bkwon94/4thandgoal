@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance test AT-29.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] Each candidate has a measured saving, and only the candidates that save time stay.
 - [ ] A real run shows the build time per shard below the 59 s baseline.
