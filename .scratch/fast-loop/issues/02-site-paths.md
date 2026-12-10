@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-1, AT-4, AT-5, AT-9 and A
 
 **Blocked by:** 01.
 
-**Status:** in-review
+**Status:** done
 
 - [x] The rule gives the groups of AT-1, AT-4, AT-5, and AT-9.
 - [x] The rule test over the real tree is green, and it goes red on the throwaway commit of AT-10.
@@ -16,3 +16,5 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-1, AT-4, AT-5, AT-9 and A
 - [x] `make check-fast` passes.
 
 ## Comments
+
+2026-12-10: Closes with the squash merge of the spec PR.

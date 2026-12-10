@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-23 and AT-24.
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [x] The check reads the last full run on `main` from GitHub, and handles no run, a red run, a green run, and a run in progress.
 - [x] The check runs in the preflight Step script. No skill file changes.
@@ -19,3 +19,5 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-23 and AT-24.
 - [x] CI calls no `td` command.
 
 ## Comments
+
+2026-12-10: Closes with the squash merge of the spec PR.

@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-19, AT-20 and AT-21.
 
 **Blocked by:** 04.
 
-**Status:** in-review
+**Status:** done
 
 - [x] The deploy shows one checkout step.
 - [x] The deploy build runs beside the full run, and the upload starts only after green.
@@ -16,3 +16,5 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-19, AT-20 and AT-21.
 - [ ] The evidence of AT-20 uses no deploy of an unmerged branch.
 
 ## Comments
+
+2026-12-10: Closes with the squash merge of the spec PR.

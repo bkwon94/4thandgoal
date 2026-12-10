@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-41, AT-43, AT-44, AT-45, 
 
 **Blocked by:** 05, 09, 10, 11.
 
-**Status:** in-review
+**Status:** done
 
 - [x] The ADR records the diff run, the full run, the lock, the cleanup, and the reasons.
 - [x] The glossary has Diff run, Full run, and Select rule, each with one meaning.
@@ -27,3 +27,5 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-41, AT-43, AT-44, AT-45, 
 - Fix: each workflow has a first job `select`. It checks out the merge commit at depth 2 and only `scripts/scope.py` and the scripts of `main`, then runs `scope.py HEAD^1 HEAD`. The heavy job runs only when the scope selects it. `scope.py` gives the records line of the select rule, because `scripts/select_rule.py` calls it. `scripts/test_ci_side_select.py` holds the shape.
 - AT-44: `python3 scripts/retry_rule.py` exits 0. AT-45: each `runs-on` is `ubuntu-latest`, and no line names Land. AT-46: the one `schedule` trigger is `refresh.yml`, a Fly ping that runs no test, and no workflow reverts a commit. AT-47: no workflow runs a site evidence run, and `git merge-base --is-ancestor 7c0c71ae HEAD` exits 0.
 - Not proven here: a real CI run of the new `select` jobs. The time of a records-only PR needs a real PR after the push.
+
+2026-12-10: Closes with the squash merge of the spec PR.

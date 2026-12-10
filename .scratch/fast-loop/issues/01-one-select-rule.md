@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-2, AT-3, AT-6, AT-7, AT-8
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [x] The rule gives the groups of AT-2, AT-3, AT-6, AT-7, and AT-8 for a list of changed paths.
 - [x] The root script tests cover each case of the select rule.
@@ -16,3 +16,5 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-2, AT-3, AT-6, AT-7, AT-8
 - [x] `make check-fast` passes.
 
 ## Comments
+
+2026-12-10: Closes with the squash merge of the spec PR.

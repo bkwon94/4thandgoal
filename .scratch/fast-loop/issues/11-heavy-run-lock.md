@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-33 and AT-34.
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [x] The lock covers the hook, `check-fast`, an evidence run, and a smoke run.
 - [x] A third run waits, then runs, as AT-33 asks. It does not fail when the wait is long.
@@ -17,3 +17,5 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-33 and AT-34.
 - [x] The wait log holds one line for each wait, as AT-34 asks.
 
 ## Comments
+
+2026-12-10: Closes with the squash merge of the spec PR.

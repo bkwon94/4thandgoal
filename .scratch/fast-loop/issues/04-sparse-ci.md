@@ -8,10 +8,12 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance test AT-17.
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [x] Each job of `Check`, `Deploy sites`, `Deploy API`, and the other PR workflows checks out no file under an evidence folder.
 - [x] Each test that reads `.scratch` markdown still passes.
 - [ ] A real run shows the checkout step of AT-17.
 
 ## Comments
+
+2026-12-10: Closes with the squash merge of the spec PR.

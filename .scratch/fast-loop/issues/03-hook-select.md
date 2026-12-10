@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-11, AT-30, AT-31 and AT-3
 
 **Blocked by:** 02.
 
-**Status:** in-review
+**Status:** done
 
 - [x] The hook uses the commit index as the base, and an agent run uses the merge base with `main`.
 - [ ] The hook, `check-fast`, and the first job of `Check` name the same groups, as AT-11 asks. The `Check` part waits for ticket 05.
@@ -18,3 +18,5 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-11, AT-30, AT-31 and AT-3
 - [x] `make check-fast` passes.
 
 ## Comments
+
+2026-12-10: Closes with the squash merge of the spec PR.

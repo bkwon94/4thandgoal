@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-12, AT-13, AT-14 and AT-2
 
 **Blocked by:** 03, 05, 06, 07, 08, 09.
 
-**Status:** in-review
+**Status:** done
 
 - [x] Three runs of each PR kind of AT-12, AT-13, and AT-14 are in the evidence, with their medians.
 - [x] The sum of AT-20 is in the evidence.
@@ -18,3 +18,5 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-12, AT-13, AT-14 and AT-2
 ## Comments
 
 2026-12-10: The boxes are evidence only. The evidence of AT-12, AT-13, AT-14, and AT-20 in `EVIDENCE.md` covers them. Each entry names the last job before the gate. After the Revisions of 2026-12-10, no ceiling fails.
+
+2026-12-10: Closes with the squash merge of the spec PR.

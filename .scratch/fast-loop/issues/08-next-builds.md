@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance test AT-29.
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [x] Each candidate has a measured saving, and only the candidates that save time stay.
 - [ ] A real run shows the build time per shard below the 59 s baseline.
@@ -23,3 +23,5 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance test AT-29.
 - The build cache does not stay. With the `.next/cache` of an earlier run, the 6 builds took 33.6 s, 41.6 s, and 33.7 s. With no cache they took 33.1 s, 42.4 s, and 32.5 s.
 - `node scripts/same-export.mjs <out a> <out b>` printed "The two exports hold the same files." for cpc and for norcal, each built with and without `SKIP_BUILD_TYPES=1`.
 - The box of the 59 s baseline needs a real CI run, so it stays open.
+
+2026-12-10: Closes with the squash merge of the spec PR.

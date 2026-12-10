@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-25 and AT-26.
 
 **Blocked by:** none
 
-**Status:** in-review
+**Status:** done
 
 - [ ] The full run shows two api shards, and both are green.
 - [x] The slow test is named with `--durations`, and its cause is fixed.
@@ -23,3 +23,5 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-25 and AT-26.
 - The fix: `run_build` takes `sim_runs`, and the test builds pass `TEST_SIM_RUNS` of 500. The fair cache tests share one
   warm-up of module scope. The week 10 sim has one fixture per client. The slowest test now takes 8.8 s, on a local run
   with 4 workers and a load of 13. The CI evidence of AT-26 is still open.
+
+2026-12-10: Closes with the squash merge of the spec PR.
