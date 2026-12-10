@@ -100,9 +100,10 @@ check-fast: ## Run fast checks (BASE=<ref> selects changes since the merge base,
 check-scripts: ## Run the full check of the root scripts
 	@echo "==> scripts: check"; $(scripts-check) -v
 
-# A diff run of CI calls this target, so a PR with only records leaves out the slow tests of scripts/slow/.
+# A PR in CI calls this target, so a PR with only records leaves out the slow tests of scripts/slow/. The -v flag lists
+# each case, so the CI log names each test, such as the tracker rule tests of scripts/.
 check-scripts-lane: ## Run the scripts lane: the root script tests without scripts/slow/
-	@$(scripts-lane)
+	@$(scripts-lane) -v
 
 check-site: ## Run the full check of the site
 	@echo "==> site: check"; $(site-check)

@@ -58,32 +58,39 @@ class TheFirstJob(unittest.TestCase):
                                  text=True)
         self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)
 
-    def test_the_scripts_job_runs_the_slow_tests_only_in_a_full_run(self):
-        # Story 17: a records-only PR runs the scripts lane, which leaves out scripts/slow/.
+    def test_the_scripts_job_waits_for_no_job_and_runs_the_slow_tests_only_off_a_pull_request(self):
+        # AT-14: the job starts beside the select job. Story 17: a PR runs the scripts lane, which leaves out scripts/slow/.
         job = job_text("scripts")
-        self.assertRegex("\n" + job, r"\n    needs: select\n")
-        self.assertRegex(job, r"if: needs\.select\.outputs\.full == 'true'\n\s+run: make check-scripts\n")
-        self.assertRegex(job, r"if: needs\.select\.outputs\.full != 'true'\n\s+run: make check-scripts-lane\n")
+        self.assertNotIn("needs:", job)
+        self.assertRegex(job, r"if: github\.event_name != 'pull_request'\n\s+run: make check-scripts\n")
+        self.assertRegex(job, r"if: github\.event_name == 'pull_request'\n\s+run: make check-scripts-lane\n")
 
     def test_the_make_target_of_the_scripts_lane_runs_the_lane(self):
         target = re.search(r"^check-scripts-lane:.*\n\t(.*)", MAKEFILE, re.M)
         self.assertIsNotNone(target)
-        self.assertIn("$(scripts-lane)", target.group(1))
+        # AT-14: -v names each test, so the CI log names the tracker rule tests of scripts/.
+        self.assertIn("$(scripts-lane) -v", target.group(1))
         self.assertIn("python3 -B scripts/scripts_lane.py scripts", MAKEFILE)
 
     def test_the_site_unit_job_takes_its_base_from_the_select_job(self):
         self.assertIn("BUN_TEST_BASE: ${{ needs.select.outputs.site-unit-base }}", job_text("site-unit"))
 
-    def test_the_rule_tests_job_runs_the_python_tests_and_the_site_tests_of_the_selection(self):
-        job = job_text("rule-tests")
-        self.assertIn("${{ needs.select.outputs.python-tests }}", job)
-        self.assertIn("${{ needs.select.outputs.site-tests }}", job)
+    def test_the_rule_tests_job_runs_the_python_tests_of_the_selection(self):
+        self.assertIn("${{ needs.select.outputs.python-tests }}", job_text("rule-tests"))
+
+    def test_the_site_rule_tests_job_waits_for_no_job_and_runs_the_select_rule_itself(self):
+        # AT-14: the setup of Node, pnpm, and Bun takes about 12 s, so the job starts beside the select job.
+        job = job_text("rule-tests-site")
+        self.assertNotIn("needs:", job)
+        self.assertEqual(run_block("rule-tests-site"), run_block("select"))
+        self.assertIn("fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}", job)
+        self.assertIn("${{ steps.select.outputs.site-tests }}", job)
 
 
 class TheGate(unittest.TestCase):
     def test_the_gate_needs_the_select_job_and_each_job_that_it_can_select(self):
         needs = re.search(r"needs: \[(.*)\]", job_text("check")).group(1).split(", ")
-        self.assertEqual(sorted(needs), sorted(["select", "scripts", "rule-tests", *JOBS]))
+        self.assertEqual(sorted(needs), sorted(["select", "scripts", "rule-tests", "rule-tests-site", *JOBS]))
 
     def test_the_gate_passes_when_the_rule_skips_a_job(self):
         # AT-15.
