@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { REPO_ROOT } from "./client-build.mjs";
-import { stepsOfClient } from "./client-steps.mjs";
+import { buildTypesEnv, stepsOfClient } from "./client-steps.mjs";
 
 const clientsDir = join(REPO_ROOT, "clients");
 const slugs = readdirSync(clientsDir)
@@ -19,7 +19,7 @@ for (const slug of slugs) {
     console.log(`==> site ${script}: ${slug}`);
     const run = spawnSync("pnpm", [script], {
       stdio: "inherit",
-      env: { ...process.env, ...env, CLIENT: slug },
+      env: { ...process.env, ...buildTypesEnv(process.env), ...env, CLIENT: slug },
     });
     if (run.status !== 0) {
       console.error(`The site ${script} of the client ${slug} failed.`);
