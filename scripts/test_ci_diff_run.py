@@ -75,13 +75,20 @@ class TheFirstJob(unittest.TestCase):
     def test_the_site_unit_job_takes_its_base_from_the_select_job(self):
         self.assertIn("BUN_TEST_BASE: ${{ needs.select.outputs.site-unit-base }}", job_text("site-unit"))
 
-    def test_the_rule_tests_job_runs_the_python_tests_of_the_selection(self):
-        self.assertIn("${{ needs.select.outputs.python-tests }}", job_text("rule-tests"))
+    def test_the_rule_tests_job_runs_the_python_tests_and_off_a_pull_request_the_site_tests_of_the_selection(self):
+        # A push, such as a weekly publish, runs its site tests here, so a full run starts no rule-tests-site job.
+        job = job_text("rule-tests")
+        self.assertIn("${{ needs.select.outputs.python-tests }}", job)
+        self.assertIn("${{ needs.select.outputs.site-tests }}", job)
+        self.assertIn("if: github.event_name != 'pull_request' && env.SITE_TESTS != ''", job)
+        for name in ("rule-tests", "rule-tests-site"):
+            self.assertIn("bun test --isolate $(printf '../../%s ' $SITE_TESTS)", job_text(name))
 
     def test_the_site_rule_tests_job_waits_for_no_job_and_runs_the_select_rule_itself(self):
         # AT-14: the setup of Node, pnpm, and Bun takes about 12 s, so the job starts beside the select job.
         job = job_text("rule-tests-site")
         self.assertNotIn("needs:", job)
+        self.assertIn("\n    if: github.event_name == 'pull_request'\n", "\n" + job)
         self.assertEqual(run_block("rule-tests-site"), run_block("select"))
         self.assertIn("fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}", job)
         self.assertIn("${{ steps.select.outputs.site-tests }}", job)

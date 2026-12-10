@@ -364,8 +364,9 @@ jobs:
       - name: Run the serial half of the pipeline check
         run: make check-pipeline-serial
 
-  # The API tests run in a matrix of 2 shards, as the parallel pipeline tests do. With 1 job the API job took 280 to 370 s
-  # and was the critical path of the full run. Shard 1 also runs lint and typecheck, so no job runs them twice.
+  # The API tests run in a matrix of 3 shards, as the parallel pipeline tests do. With 1 job the API job took 280 to 370 s
+  # and was the critical path of the full run. With 2 shards the step of shard 1 took 146 to 163 s, so a pipeline PR
+  # passed the 180 s of AT-13. Shard 1 also runs lint and typecheck, so no job runs them twice.
   api:
     needs: select
     if: needs.select.outputs.api == 'true'
@@ -375,7 +376,7 @@ jobs:
       # Each shard runs to its end, so a red run shows the failures of every shard, not only of the first.
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3]
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -552,7 +553,9 @@ jobs:
           retention-days: 7
 
   # The single tests of the selection that no selected job runs, such as the tracker rule tests of a records-only PR.
-  # The Python tests run in the pipeline env. The site tests run in the job rule-tests-site.
+  # The Python tests run in the pipeline env. On a PR the site tests run in the job rule-tests-site. On a push, such as a
+  # weekly publish, they run here, so a full run starts no rule-tests-site job and stays at 20 jobs at the same time.
+  # Each site test runs from apps/site, so Bun reads the preload.
   rule-tests:
     needs: select
     if: needs.select.outputs.rule-tests == 'true'
@@ -560,6 +563,7 @@ jobs:
     timeout-minutes: 10
     env:
       PYTHON_TESTS: ${{ needs.select.outputs.python-tests }}
+      SITE_TESTS: ${{ needs.select.outputs.site-tests }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -588,12 +592,45 @@ jobs:
         working-directory: apps/pipeline
         run: uv run --locked --exact --package cornerstone pytest -q ${PYTHON_TESTS//apps\/pipeline\//}
 
-  # The site tests of the selection that no selected job runs. The setup of pnpm, Node, and Bun takes about 12 s, and a
-  # wait for the select job adds about 7 s, so a records-only PR would pass 30 s (AT-14). The job waits for no job and runs
-  # the select rule itself, with the same step as the select job. A manual dispatch and a call from a deploy give a full
-  # run, which selects no single test, so the job skips them. Each site test runs from apps/site, so Bun reads the preload.
+      - name: Set up pnpm
+        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/site/package.json
+
+      - name: Set up Node
+        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Set up Bun
+        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
+      - name: Install the site dependencies
+        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
+        run: pnpm install --frozen-lockfile
+
+      # The client build writes the generated files that the site tests import. Bun reads a path that starts with "../"
+      # as a path, not as a name filter.
+      - name: Run the site tests of the selection
+        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
+        working-directory: apps/site
+        run: |
+          CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs
+          bun test --isolate $(printf '../../%s ' $SITE_TESTS)
+
+  # The site tests of the selection of a PR that no selected job runs. The setup of pnpm, Node, and Bun takes about 12 s,
+  # and a wait for the select job adds about 7 s, so a records-only PR would pass 30 s (AT-14). The job waits for no job and
+  # runs the select rule itself, with the same step as the select job. Only a PR runs it: a push runs its site tests in the
+  # job rule-tests, so a full run starts no extra job. Each site test runs from apps/site, so Bun reads the preload.
   rule-tests-site:
-    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
