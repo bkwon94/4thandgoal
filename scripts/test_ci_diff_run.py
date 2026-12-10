@@ -13,6 +13,7 @@ from ci_select import JOBS, outputs
 
 REPO = Path(__file__).resolve().parent.parent
 WORKFLOW = (REPO / ".github/workflows/check.yml").read_text()
+MAKEFILE = (REPO / "Makefile").read_text()
 
 
 def job_text(name: str) -> str:
@@ -56,6 +57,19 @@ class TheFirstJob(unittest.TestCase):
             run = subprocess.run(["bash", "-e", "-c", run_block("select")], cwd=folder, env=env, capture_output=True,
                                  text=True)
         self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_the_scripts_job_runs_the_slow_tests_only_in_a_full_run(self):
+        # Story 17: a records-only PR runs the scripts lane, which leaves out scripts/slow/.
+        job = job_text("scripts")
+        self.assertRegex("\n" + job, r"\n    needs: select\n")
+        self.assertRegex(job, r"if: needs\.select\.outputs\.full == 'true'\n\s+run: make check-scripts\n")
+        self.assertRegex(job, r"if: needs\.select\.outputs\.full != 'true'\n\s+run: make check-scripts-lane\n")
+
+    def test_the_make_target_of_the_scripts_lane_runs_the_lane(self):
+        target = re.search(r"^check-scripts-lane:.*\n\t(.*)", MAKEFILE, re.M)
+        self.assertIsNotNone(target)
+        self.assertIn("$(scripts-lane)", target.group(1))
+        self.assertIn("python3 -B scripts/scripts_lane.py scripts", MAKEFILE)
 
     def test_the_site_unit_job_takes_its_base_from_the_select_job(self):
         self.assertIn("BUN_TEST_BASE: ${{ needs.select.outputs.site-unit-base }}", job_text("site-unit"))

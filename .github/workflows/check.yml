@@ -85,7 +85,9 @@ jobs:
           python3 -B scripts/ci_select.py "$EVENT" "$REF" "$base" | tee -a "$GITHUB_OUTPUT"
 
   # The root scripts read the records and the code alike and run in seconds on python3 alone, so each run runs them.
+  # A full run runs each test of the root scripts. A diff run runs the scripts lane, which leaves out scripts/slow/.
   scripts:
+    needs: select
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -99,7 +101,12 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Run the check of the root scripts
+        if: needs.select.outputs.full == 'true'
         run: make check-scripts
+
+      - name: Run the scripts lane
+        if: needs.select.outputs.full != 'true'
+        run: make check-scripts-lane
 
   # The site check runs as two jobs at the same time, because the browser half alone takes most of the time.
   # The unit half needs no browser. "make check-site" runs both halves in sequence.
