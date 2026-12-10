@@ -17,7 +17,7 @@ def pytest_lines(target: str) -> list[str]:
 
 class TheDurations(unittest.TestCase):
     def test_each_pytest_call_of_a_ci_target_prints_the_10_slowest_tests(self):
-        for target in ("check-parallel-1", "check-parallel-2", "check-serial"):
+        for target in ("check-parallel-1", "check-parallel-2", "check-parallel-3", "check-parallel-4", "check-serial"):
             with self.subTest(target=target):
                 lines = pytest_lines(target)
                 self.assertEqual(len(lines), 1, lines)
