@@ -1,8 +1,11 @@
 """
 Tests scripts/preflight.py from its command line on a temp tracker (AT-35, AT-36).
-Each run has a PATH with no `gh` and a QUEUE_TD_BIN with no `td`, so each `gh` gap and each failed `td` call is real.
+Each run has a PATH that holds only a link to `git`, and a QUEUE_TD_BIN with no `td`.
+So the `gh` gap and each failed `td` call are real on each machine, wherever it installs `gh`.
 The test that runs git sits in scripts/slow/test_preflight_git.py.
 """
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,11 +19,13 @@ class PreflightTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         self.no_td = tempfile.mkdtemp()
+        self.only_git = tempfile.mkdtemp()
+        os.symlink(shutil.which("git"), Path(self.only_git) / "git")
         self.feature = self.root / ".scratch" / "demo"
         self.feature.mkdir(parents=True)
 
     def run_preflight(self, *args: str) -> tuple[int, str]:
-        env = {"PATH": "/usr/bin:/bin", "QUEUE_TD_BIN": self.no_td, "HOME": self.no_td}
+        env = {"PATH": self.only_git, "QUEUE_TD_BIN": self.no_td, "HOME": self.no_td}
         run = subprocess.run([sys.executable, str(PREFLIGHT), *args, "--root", str(self.root)],
                              capture_output=True, text=True, env=env, timeout=10)
         return run.returncode, run.stdout + run.stderr
