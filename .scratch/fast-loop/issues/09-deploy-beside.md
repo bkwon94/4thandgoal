@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-19, AT-20 and AT-21.
 
 **Blocked by:** 04.
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The deploy shows one checkout step.
 - [x] The deploy build runs beside the full run, and the upload starts only after green.
