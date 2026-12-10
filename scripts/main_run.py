@@ -38,6 +38,7 @@ def gh(args: list[str], root: Path) -> str:
 def fetch(run: str | None, root: Path) -> tuple[dict | None, int | None]:
     if run and not run.isdigit():
         return json.loads(Path(run).read_text()), None
+    pending = None
     if not run:
         listed = json.loads(gh(["run", "list", "--branch", "main", "--event", "push", "--workflow", "Check",
                                 "--limit", "10", "--json", "databaseId,status"], root))

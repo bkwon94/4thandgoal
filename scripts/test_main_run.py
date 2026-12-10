@@ -66,6 +66,20 @@ class MainRunTest(unittest.TestCase):
                 self.assertIn(phrase, done.stdout)
                 self.assertIn("A newer run is in progress: run 7.", done.stdout)
 
+    def test_a_numeric_run_id_reads_that_run_through_gh(self):
+        for name, expected, phrase in (("red", 1, "main is red: run 48464378403"), ("green", 0, "main is green: run 48461878640")):
+            with self.subTest(name), tempfile.TemporaryDirectory() as bin_dir:
+                run = json.loads((FIXTURES / f"{name}.json").read_text())
+                (Path(bin_dir) / f"{run['databaseId']}.json").write_text(json.dumps(run))
+                fake = Path(bin_dir) / "gh"
+                fake.write_text("#!/bin/sh\ncat \"$FIXTURE_DIR/$3.json\"\n")
+                fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+                done = subprocess.run([sys.executable, "-B", str(HERE / "main_run.py"), "--run", str(run["databaseId"])],
+                                      capture_output=True, text=True,
+                                      env={"PATH": bin_dir + os.pathsep + os.environ["PATH"], "FIXTURE_DIR": bin_dir}, timeout=10)
+                self.assertEqual(done.returncode, expected, done.stdout)
+                self.assertIn(phrase, done.stdout)
+
     def test_ci_calls_no_td_command(self):
         for workflow in sorted((HERE.parent / ".github" / "workflows").glob("*.yml")):
             with self.subTest(workflow.name):
