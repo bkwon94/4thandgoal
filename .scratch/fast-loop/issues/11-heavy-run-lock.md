@@ -10,10 +10,10 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-33 and AT-34.
 
 **Status:** ready-for-agent
 
-- [ ] The lock covers the hook, `check-fast`, an evidence run, and a smoke run.
-- [ ] A third run waits, then runs, as AT-33 asks. It does not fail when the wait is long.
-- [ ] A run that dies leaves no slot held.
-- [ ] With 2 heavy runs at the same time, no test file of the scripts lane passes its limit of 1 second of CPU time.
-- [ ] The wait log holds one line for each wait, as AT-34 asks.
+- [x] The lock covers the hook, `check-fast`, an evidence run, and a smoke run.
+- [x] A third run waits, then runs, as AT-33 asks. It does not fail when the wait is long.
+- [x] A run that dies leaves no slot held.
+- [x] With 2 heavy runs at the same time, no test file of the scripts lane passes its limit of 1 second of CPU time.
+- [x] The wait log holds one line for each wait, as AT-34 asks.
 
 ## Comments

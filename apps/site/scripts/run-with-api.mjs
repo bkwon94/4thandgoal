@@ -5,6 +5,9 @@
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HEAVY_RUN = fileURLToPath(new URL("../../../scripts/heavy_run.py", import.meta.url));
 
 /* Kills the process group that apiOut/api.pid names, if the file is still there. The test removes it after a clean stop. */
 function stopApi(apiOut) {
@@ -22,7 +25,8 @@ function stopApi(apiOut) {
 
 /* Runs the project with the env, and exits with its status. The test of the project writes api.pid into apiOut. */
 export function runProject(project, env, apiOut) {
-  const run = spawn("pnpm", ["exec", "playwright", "test", `--project=${project}`], {
+  const command = ["pnpm", "exec", "playwright", "test", `--project=${project}`];
+  const run = spawn("python3", ["-B", HEAVY_RUN, project, "--", ...command], {
     env,
     stdio: "inherit",
   });
