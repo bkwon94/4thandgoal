@@ -3,3 +3,7 @@
 packages:
   - "apps/site"
   - "packages/*/site"
+
+# The postinstall of unicode-animations only draws a terminal demo. The site imports the published frames, so the script stays off.
+allowBuilds:
+  unicode-animations: false
