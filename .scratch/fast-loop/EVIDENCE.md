@@ -6,7 +6,7 @@ Round time: 1 min for 2 site tests.
 
 Smoke run: `Smoke run: 8 flows, 8 passed, 0 failed` (the last line of `evidence/smoke/smoke.log`, built from `e450b9e0`). Folder: `evidence/smoke/`. The command and its full output are in `evidence/smoke/output.txt`.
 
-AT-14, AT-18, AT-25 to AT-27, and AT-29 are from `eaa501b9`. AT-11 to AT-13, AT-15 to AT-17, AT-20, and AT-28 are from `5dc17ac8`. After `5dc17ac8`, the commits merge `main` (pnpm 12.28.0), add the PR job `rule-tests-python`, run the scripts lane of a PR in 4 processes, and change `apps/pipeline/tests/test_sim.py`. AT-19, AT-21, and the hook times (AT-30 to AT-32) are from `4cb34285`. The smoke run and AT-23, AT-24, AT-35 to AT-38, and AT-40 are from `e450b9e0`. Each other test is from `3c393301`. After `3c393301`, the commits change the select rule for site source (no browser group in a diff run), the shards and the checkouts of `check.yml`, test files, the Makefiles, `apps/site/playwright-timings.json`, the ports module of the site runs, and `scripts/main_run.py`.
+AT-14, AT-18, AT-25 to AT-27, and AT-29 are from `eaa501b9`. AT-11 to AT-13, AT-15 to AT-17, AT-20, and AT-28 are from `5dc17ac8`. After `5dc17ac8`, the commits merge `main` (pnpm 12.28.0), add the PR job `rule-tests-python`, run the scripts lane of a PR in 4 processes, and change `apps/pipeline/tests/test_sim.py`. AT-19 and AT-21 are from `4cb34285`. The hook times (AT-30 to AT-32) are from `701c4b94`. The smoke run and AT-23, AT-24, AT-35 to AT-38, and AT-40 are from `e450b9e0`. Each other test is from `3c393301`. After `3c393301`, the commits change the select rule for site source (no browser group in a diff run), the shards and the checkouts of `check.yml`, test files, the Makefiles, `apps/site/playwright-timings.json`, the ports module of the site runs, and `scripts/main_run.py`.
 
 ## AT-1: A site source file selects only the site tests that reach it
 
@@ -216,22 +216,21 @@ Observation: By the method of the 59 s baseline (the `next build` line to the ne
 App: root
 Then: The hook takes 30 s or less, in each of 2 runs.
 Files: `evidence/AT-30/output-1.txt`, `evidence/AT-30/output-2.txt`
-Observation: Two real commits of a one-line comment in `apps/site/src/lib/config.ts` ran the hook `make check-fast STAGED=1`, which passed both times. The real times are 15.56 s and 15.33 s, with a load before of 3.74 and 3.74, on commits 40fa0433
-Hook timing run AT-30-1 and 8c456d5a.
+Observation: In each file, `git diff --cached --name-only` prints `apps/site/src/lib/config.ts` before the timed commit, and `git show --stat` of the commit names the same file. Two real commits of a one-line comment in `apps/site/src/lib/config.ts` ran the hook `make check-fast STAGED=1`, which passed both times. The real times are 19.03 s and 17.13 s, with a load before of 7.56 and 3.92, on commits 89b90e06 and a8333ab7. The load of run 1 was above 4, because other sessions used the Mac; the commit of run 2 holds 2 comment lines of the same file.
 
 ## AT-31: The hook on a one-line pipeline change takes 30 s or less
 
 App: root
 Then: The hook takes 30 s or less, in each of 2 runs.
 Files: `evidence/AT-31/output-1.txt`, `evidence/AT-31/output-2.txt`
-Observation: Two real commits of a one-line comment in `apps/pipeline/src/cornerstone/cli.py` ran the hook `make check-fast STAGED=1`, which passed both times. The real times are 12.03 s and 11.86 s, with a load before of 3.81 and 3.85, on commits 2e64f887 and f517fd67.
+Observation: In each file, `git diff --cached --name-only` prints `apps/pipeline/src/cornerstone/cli.py` before the timed commit, and `git show --stat` of the commit names the same file. Two real commits of a one-line comment in `apps/pipeline/src/cornerstone/cli.py` ran the hook `make check-fast STAGED=1`, which passed both times. The real times are 13.36 s and 13.57 s, with a load before of 3.94 and 8.38, on commits 4cd684bc and 7393a17a. The load of run 2 was above 4.
 
 ## AT-32: The hook on a .scratch-only change takes 30 s or less
 
 App: root
 Then: The hook takes 30 s or less, in each of 2 runs.
 Files: `evidence/AT-32/output-1.txt`, `evidence/AT-32/output-2.txt`
-Observation: Two real commits of one line in `.scratch/fast-loop/MAP.md` ran the hook `make check-fast STAGED=1`, which passed both times. The real times are 12.33 s and 12.37 s, with a load before of 3.86 and 3.95, on commits 5fb02b59 and 80f42f0f.
+Observation: In each file, `git diff --cached --name-only` prints `.scratch/fast-loop/MAP.md` before the timed commit, and `git show --stat` of the commit names the same file. Two real commits of one line in `.scratch/fast-loop/MAP.md` ran the hook `make check-fast STAGED=1`, which passed both times. The real times are 14.49 s and 15.51 s, with a load before of 7.67 and 7.30, on commits 5787a8e1 and 11f4f16c. The load of each run was above 4.
 
 ## AT-33: A third heavy run waits for a free slot
 

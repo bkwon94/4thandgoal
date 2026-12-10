@@ -1,14 +1,21 @@
-$ cd /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-hook && /usr/bin/time -p git commit -m "Hook timing run AT-32-2"
+$ cd /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-hook && git diff --cached --name-only
+.scratch/fast-loop/MAP.md$ cd /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-hook && /usr/bin/time -p git commit -m "Hook timing run AT-32-2"
 make check-fast STAGED=1.................................................Passed
 the guard of main........................................................Passed
-[fast-loop-ev-hook 80f42f0f] Hook timing run AT-32-2
+[fast-loop-ev-hook 11f4f16c] Hook timing run AT-32-2
  1 file changed, 1 insertion(+)
-real 12.37
-user 9.57
-sys 4.12
+real 15.51
+user 10.70
+sys 5.42
 
-Load before (sysctl -n vm.loadavg): { 3.95 4.33 4.99 }
-Waited for load below 4: 90 s; quiet: true
+Load before (sysctl -n vm.loadavg): { 7.30 11.66 15.06 }
+Waited for load below 4: 0 s; quiet: false
 Other make check-fast: none
-Real time: 12.37 s
-Commit: 80f42f0f
+Real time: 15.51 s
+Commit: 11f4f16c
+
+$ git show --stat --format='%h %s' 11f4f16c
+11f4f16c Hook timing run AT-32-2
+
+ .scratch/fast-loop/MAP.md | 1 +
+ 1 file changed, 1 insertion(+)
