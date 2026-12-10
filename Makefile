@@ -6,14 +6,15 @@
 
 # The command of each app, per target. Each app owns its rules, so the root only calls them.
 site-check = pnpm --dir apps/site check
-# The site fast check runs every site test on `bun test`, with or without a selection.
+# With a selection, the site fast check runs the site tests that SITE_ENV names: the tests that Bun --changed reaches
+# from the base, the test files that read a changed path, or both. Without one, it runs every site test.
 # A git hook sets GIT_DIR and GIT_INDEX_FILE and no GIT_WORK_TREE, so git takes the folder of the command as the top of the
 # work tree. A site test that runs git from apps/site, such as the tracker rule test, would read apps/site as the top. The
 # env -u calls make git find the work tree from the folder, as it does outside a hook.
 # The hook caps the worker processes of `bun test` at HOOK_TEST_WORKERS. Two commits at the same time then leave each site
 # test enough CPU for its 5 s timeout. A run with no STAGED uses 3 workers, or one per CPU core when CI is set.
 HOOK_TEST_WORKERS = 3
-site-check-fast = $(if $(filter 1,$(STAGED)),BUN_TEST_WORKERS=$(HOOK_TEST_WORKERS) )LINT_FILES="$(LINT_FILES)" FMT_FILES="$(FMT_FILES)" env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_PREFIX -u GIT_WORK_TREE pnpm --dir apps/site check:fast
+site-check-fast = $(if $(filter 1,$(STAGED)),BUN_TEST_WORKERS=$(HOOK_TEST_WORKERS) )$(SITE_ENV) LINT_FILES="$(LINT_FILES)" FMT_FILES="$(FMT_FILES)" env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_PREFIX -u GIT_WORK_TREE pnpm --dir apps/site check:fast
 pipeline-check = make -C apps/pipeline check
 pipeline-check-fast = make -C apps/pipeline check-fast
 pipeline-check-parallel = make -C apps/pipeline check-parallel
@@ -29,7 +30,7 @@ api-check-fast = make -C apps/api check-fast
 package-check = $(if $(wildcard packages/$(1)/python),make -C packages/$(1)/python $(2); ,echo "The site check covers it."; )
 
 # The root scripts have their own tests, such as the Test verdict rule of scripts/verdict.py. They use only the
-# Python standard library and take under a second, so both targets run them first, with or without BASE.
+# Python standard library, and each test file uses 1 second of CPU time or less, so both targets run them first.
 # The -B flag writes no __pycache__, so a run leaves the tree clean. unittest discover enters only a folder with an
 # __init__.py, so scripts/slow/__init__.py lets the full check run the slow tests, which the scripts lane leaves out.
 scripts-check = python3 -B -m unittest discover -s scripts -p 'test_*.py'
@@ -37,19 +38,19 @@ scripts-check = python3 -B -m unittest discover -s scripts -p 'test_*.py'
 # With BASE set, only the apps and the packages that a change since the merge base selects run: each changed member,
 # and each member that needs it. A change outside apps/ and packages/, such as a root file, selects every one,
 # except a record, such as a file under .scratch/ or GLOSSARY.md, or a path of scripts/path_readers.py, such as a
-# published file under clients/, which select only the members whose tests read them.
+# published file under clients/, which select only the test files that read them.
 # The hook sets STAGED=1 to use the commit index. Without either option, run every member. The site runs first.
 # See scripts/select_rule.py for the rule.
 ALL_APPS = site pipeline api
 SELECTION = $(if $(filter 1,$(STAGED)),--staged,$(BASE))
-ifeq ($(STAGED),1)
-CHANGED := $(shell python3 -B scripts/changed_apps.py --staged || echo selection-failed)
-ifeq ($(CHANGED),selection-failed)
-$(error Cannot select staged checks)
-endif
-else
-CHANGED = $(if $(BASE),$(shell python3 -B scripts/changed_apps.py $(BASE)))
-endif
+# A test file that the rule names alone, such as the tracker rule test of a .scratch change, runs without a full check
+# of its member: SITE_ENV names the site files, and PIPELINE_TESTS names the pipeline files.
+# Each one runs on its first use only, so a target such as check-api-1 runs no selection.
+select = $(call checked,$(shell python3 -B scripts/changed_apps.py $(1) $(SELECTION) || echo selection-failed))
+checked = $(if $(findstring selection-failed,$(1)),$(error Cannot select the checks of $(SELECTION)),$(1))
+CHANGED = $(if $(SELECTION),$(eval CHANGED := $(call select,))$(CHANGED))
+SITE_ENV = $(if $(SELECTION),$(eval SITE_ENV := $(call select,--site-env))$(SITE_ENV))
+PIPELINE_TESTS = $(if $(SELECTION),$(eval PIPELINE_TESTS := $(call select,--pipeline-tests))$(PIPELINE_TESTS))
 APPS = $(if $(SELECTION),$(filter $(ALL_APPS),$(CHANGED)),$(ALL_APPS))
 PY_APPS = $(filter-out site,$(APPS))
 # The lanes of check-fast. Each lane is one shell command. The scripts lane fails a test file that uses over 1 second of CPU time.
@@ -57,7 +58,9 @@ scripts-lane = echo "==> scripts: check-fast"; python3 -B scripts/scripts_lane.p
 site-lane = echo "==> site: check-fast"; $(site-check-fast)
 # A heavy run takes one of the 2 slots of the Mac, and a third run waits. See scripts/heavy_run.py.
 heavy-run = python3 -B scripts/heavy_run.py
-python-lane = set -e; $(foreach app,$(PY_APPS),echo "==> $(app): check-fast"; $($(app)-check-fast); )$(foreach pkg,$(PACKAGES),echo "==> packages/$(pkg): check-fast"; $(call package-check,$(pkg),check-fast))
+# The check-fast of the pipeline runs each rule test, so the lane runs PIPELINE_TESTS only without it.
+PIPELINE_TESTS_RUN = $(if $(filter pipeline,$(PY_APPS)),,$(PIPELINE_TESTS))
+python-lane = set -e; $(foreach app,$(PY_APPS),echo "==> $(app): check-fast"; $($(app)-check-fast); )$(foreach pkg,$(PACKAGES),echo "==> packages/$(pkg): check-fast"; $(call package-check,$(pkg),check-fast))$(if $(PIPELINE_TESTS_RUN),echo "==> pipeline: the test files that read a changed path"; make -C apps/pipeline tests FILES="$(PIPELINE_TESTS_RUN)")
 # Quote one command as one shell word: wrap it in single quotes, and write each single quote in it as '\''.
 quote = '$(subst ','\'',$(1))'
 # Node 22.17 cannot read the .ts files of packages/design, so check-fast stops before a lane starts on a Node older than 24.
@@ -87,8 +90,9 @@ check: ## Run the full check of every app and package (BASE=<ref> runs only the 
 # Python members stay in one lane, one after another, because two "uv run --exact --package" runs in one checkout break
 # each other. Each lane prints its output as one block when it ends. The lanes sit on one line, so "make -n" shows the
 # whole plan and runs nothing.
+# The select line names the groups and the test files, so the hook, a BASE run, and the first job of Check compare.
 check-fast: ## Run fast checks (BASE=<ref> selects changes since the merge base, STAGED=1 selects the commit index)
-	@$(node-check); $(if $(strip $(APPS) $(PACKAGES)),,echo "$(if $(filter 1,$(STAGED)),No app or package has staged changes.,No app or package changed since $(BASE).) Nothing to run."; )$(heavy-run) check-fast -- python3 -B scripts/parallel.py scripts $(call quote,$(scripts-lane))$(if $(filter site,$(APPS)), site $(call quote,$(site-lane)))$(if $(strip $(PY_APPS) $(PACKAGES)), python $(call quote,$(python-lane)))
+	@$(node-check); $(if $(SELECTION),python3 -B scripts/changed_apps.py --groups $(SELECTION); )$(if $(strip $(APPS) $(PACKAGES) $(SITE_ENV) $(PIPELINE_TESTS_RUN)),,echo "$(if $(filter 1,$(STAGED)),No staged change selects a test.,No change since $(BASE) selects a test.) Only the scripts lane runs."; )$(heavy-run) check-fast -- python3 -B scripts/parallel.py scripts $(call quote,$(scripts-lane))$(if $(filter site,$(APPS))$(SITE_ENV), site $(call quote,$(site-lane)))$(if $(strip $(PY_APPS) $(PACKAGES) $(PIPELINE_TESTS_RUN)), python $(call quote,$(python-lane)))
 
 # One target per member, for the CI job of that member. Each one runs the full check of its member and ignores BASE,
 # because CI always runs every member. "make check" runs the same commands in sequence.

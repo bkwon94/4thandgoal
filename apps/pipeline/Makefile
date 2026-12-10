@@ -11,7 +11,7 @@ RUN = uv run --exact --package cornerstone
 
 .DEFAULT_GOAL := help
 
-.PHONY: need-week need-client need-main settings spares-list backtest help install test test-parallel test-serial golden lint typecheck rules check check-parallel check-parallel-1 check-parallel-2 check-serial check-fast build publish page-json facts rankings sim sim-fixtures midseason midseason-publish push
+.PHONY: need-week need-client need-main settings spares-list backtest help install test tests test-parallel test-serial golden lint typecheck rules check check-parallel check-parallel-1 check-parallel-2 check-serial check-fast build publish page-json facts rankings sim sim-fixtures midseason midseason-publish push
 
 help: ## List the targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-11s %s\n", $$1, $$2}'
@@ -57,6 +57,10 @@ check-parallel-1: lint typecheck ## Run lint, typecheck, and shard 1 of 2 of the
 
 check-parallel-2: ## Run shard 2 of 2 of the parallel tests
 	PYTEST_SHARD=2/2 $(RUN) pytest -q -n auto -m 'not live and not serial'
+
+# The root check-fast runs the test files that read a changed path, such as the tracker rule test of a .scratch change.
+tests: ## Run the test files of FILES, as paths from this folder
+	$(RUN) pytest -q $(FILES)
 
 # Name a rule test tests/test_rule_<topic>.py. This target finds each one with no edit.
 rules: ## Run the rule tests

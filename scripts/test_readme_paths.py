@@ -65,31 +65,44 @@ def tracked_files() -> list[str]:
     return _TRACKED
 
 
-def exists(token: str, readme: Path) -> bool:
+def candidates(token: str, readme: Path) -> list[Path]:
+    """The paths that a token can name: from the repo root, from the folder of the README, and from its package."""
     path = re.sub(r":\d+$", "", token).rstrip("/")
-    bases = (ROOT, readme.parent, package_root(readme))
-    if any((base / path).exists() for base in bases):
-        return True
-    # A build output such as out/ is ignored by git and absent until a build runs.
-    if any(subprocess.run(["git", "check-ignore", "-q", str((base / path).relative_to(ROOT))], cwd=ROOT).returncode == 0 for base in bases):
-        return True
-    # A README of a Python package names a file from its import root, such as league/jev_port.py. Match the tail of a tracked path.
+    return [base / path for base in (ROOT, readme.parent, package_root(readme))]
+
+
+def ignored(paths: list[Path]) -> set[Path]:
+    """The paths that git ignores, read in one call. A build output such as out/ is absent until a build runs."""
+    names = "\n".join(str(path.relative_to(ROOT)) for path in paths)
+    listed = subprocess.run(["git", "check-ignore", "--stdin"], cwd=ROOT, input=names, capture_output=True,
+                            text=True).stdout
+    return {ROOT / name for name in listed.splitlines()}
+
+
+def tail_of_a_tracked_path(token: str) -> bool:
+    """A README of a Python package names a file from its import root, such as league/jev_port.py."""
+    path = re.sub(r":\d+$", "", token).rstrip("/")
     return any(name.endswith("/" + path) or ("/" + path + "/") in name for name in tracked_files())
 
 
 def offenses() -> list[str]:
+    tokens = [(readme, number, token) for readme in readmes()
+              for number, line in enumerate(readme.read_text().splitlines(), start=1)
+              for token in TOKEN.findall(line) if looks_like_a_path(token)]
+    absent = [(readme, number, token) for readme, number, token in tokens
+              if not any(path.exists() for path in candidates(token, readme))]
+    skipped = ignored([path for readme, _, token in absent for path in candidates(token, readme)
+                       if path.resolve().is_relative_to(ROOT)])
     found = []
-    for readme in readmes():
+    for readme, number, token in absent:
         shown = readme.relative_to(ROOT)
-        for number, line in enumerate(readme.read_text().splitlines(), start=1):
-            for token in TOKEN.findall(line):
-                if looks_like_a_path(token) and not exists(token, readme):
-                    found.append(
-                        f"{shown}:{number}  readme/missing-path\n"
-                        f"  {shown} names {token}, which does not exist.\n"
-                        "  Rule: a README names only paths that exist (docs/adr/0016-the-rules-are-checks.md).\n"
-                        "  Fix: correct the path, or remove the line."
-                    )
+        if not skipped & set(candidates(token, readme)) and not tail_of_a_tracked_path(token):
+            found.append(
+                f"{shown}:{number}  readme/missing-path\n"
+                f"  {shown} names {token}, which does not exist.\n"
+                "  Rule: a README names only paths that exist (docs/adr/0016-the-rules-are-checks.md).\n"
+                "  Fix: correct the path, or remove the line."
+            )
     return found
 
 

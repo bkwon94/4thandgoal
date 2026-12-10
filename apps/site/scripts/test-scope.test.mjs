@@ -11,6 +11,7 @@ import {
   needsFullSuite,
   scopeArgs,
   shardArg,
+  testRuns,
   workerCount,
 } from "./test-scope.mjs";
 
@@ -150,5 +151,51 @@ describe("the changed files since a base", () => {
 
   it("is null for a base that git does not know, so the run takes the full suite", () => {
     expect(changedFilesSince("no-such-ref-of-the-repo")).toBeNull();
+  });
+});
+
+describe("the runs of bun test for a selection", () => {
+  const folders = ["./src", "./scripts"];
+
+  it("is one run of each folder with no base and no single file", () => {
+    expect(
+      testRuns({ base: undefined, changedFiles: [], files: [], onlyFiles: false, folders }),
+    ).toEqual([["./src", "./scripts"]]);
+  });
+
+  it("adds a run of the single files that read a changed path, which Bun --changed cannot see", () => {
+    const files = ["apps/site/src/readme-rule.test.ts", "packages/week/site/a.test.ts"];
+    expect(
+      testRuns({
+        base: "HEAD",
+        changedFiles: ["apps/site/src/lib/config.ts"],
+        files,
+        onlyFiles: false,
+        folders,
+      }),
+    ).toEqual([
+      ["--changed=HEAD", "./src", "./scripts"],
+      ["./src/readme-rule.test.ts", "../../packages/week/site/a.test.ts"],
+    ]);
+  });
+
+  it("drops the run of the single files when the full suite runs, because the full suite holds them", () => {
+    const files = ["apps/site/src/readme-rule.test.ts"];
+    expect(
+      testRuns({
+        base: "HEAD",
+        changedFiles: ["pnpm-lock.yaml"],
+        files,
+        onlyFiles: false,
+        folders,
+      }),
+    ).toEqual([["./src", "./scripts"]]);
+  });
+
+  it("is only the run of the single files for a change that no site code imports, such as a tracker note", () => {
+    const files = ["apps/site/src/tracker-rule.test.ts"];
+    expect(
+      testRuns({ base: undefined, changedFiles: [], files, onlyFiles: true, folders }),
+    ).toEqual([["./src/tracker-rule.test.ts"]]);
   });
 });
