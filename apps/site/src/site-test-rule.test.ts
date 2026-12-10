@@ -44,10 +44,13 @@ const RULES = [
   },
 ];
 
-/* Each Oxlint report starts with "x <rule>: <message>" and names its place on the next line as "[<path>:<line>:<column>]". */
+/*
+ * Each Oxlint report starts with "x <rule>: <message>" and names its place on the next line as "[<path>:<line>:<column>]".
+ * With CI set, Oxlint uses its graphical theme, and the mark is "×" in place of "x".
+ */
 function reportsOf(output: string): { rule: string; place: string; text: string }[] {
-  return output.split(/\n(?=\s+x )/).flatMap((text) => {
-    const head = text.match(/x (\S+\(\S+\)):/);
+  return output.split(/\n(?=\s+[x×] )/).flatMap((text) => {
+    const head = text.match(/[x×] (\S+\(\S+\)):/);
     const place = text.match(/\[packages\/design\/lint\/fixtures\/site-test\/(\S+?):\d+\]/);
     return head && place ? [{ rule: head[1], place: place[1], text }] : [];
   });
