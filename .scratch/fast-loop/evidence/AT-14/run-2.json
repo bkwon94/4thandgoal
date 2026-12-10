@@ -1,14 +1,2 @@
-$ gh api repos/bkwon94/4thandgoal/actions/runs/48490969924 --jq '{id,name,event,head_branch,head_sha,status,conclusion,created_at,run_started_at,updated_at,html_url}'
-{
-  "conclusion": "success",
-  "created_at": "2026-12-10T06:53:04Z",
-  "event": "pull_request",
-  "head_branch": "fast-loop-ev-records-2",
-  "head_sha": "14671fbfa2a7954c06d9d1b0663dc28988545938",
-  "html_url": "https://github.com/bkwon94/4thandgoal/actions/runs/48490969924",
-  "id": 48490969924,
-  "name": "Check",
-  "run_started_at": "2026-12-10T06:53:04Z",
-  "status": "completed",
-  "updated_at": "2026-12-10T06:53:53Z"
-}
+$ gh api repos/bkwon94/4thandgoal/actions/runs/48592770736 --jq '{id,name,event,head_branch,head_sha,status,conclusion,created_at,run_started_at,updated_at,html_url}'
+{"conclusion":"success","created_at":"2026-12-10T16:26:33Z","event":"pull_request","head_branch":"fast-loop-ev-rec-2","head_sha":"25aaaa8cc8614bfbd1b8e8f3e3d0ce3d12a3fb6d","html_url":"https://github.com/bkwon94/4thandgoal/actions/runs/48592770736","id":48592770736,"name":"Check","run_started_at":"2026-12-10T16:26:33Z","status":"completed","updated_at":"2026-12-10T16:27:15Z"}

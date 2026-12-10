@@ -1,0 +1,7 @@
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/149340499197/logs | grep -E "==> deploy|would run here|wrangler"   # the deploy job of run 48597910881
+2026-12-10T16:57:43.2377467Z [36;1m  echo "==> deploy: $slug"[0m
+2026-12-10T16:57:43.2378120Z [36;1m  echo "The upload of $slug would run here: npx --yes wrangler@4.157.0 deploy" || failed="$failed $slug"[0m
+2026-12-10T16:57:43.2505839Z ==> deploy: cpc
+2026-12-10T16:57:43.2506672Z The upload of cpc would run here: npx --yes wrangler@4.157.0 deploy
+2026-12-10T16:57:43.2530374Z ==> deploy: norcal
+2026-12-10T16:57:43.2531414Z The upload of norcal would run here: npx --yes wrangler@4.157.0 deploy

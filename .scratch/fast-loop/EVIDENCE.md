@@ -1,12 +1,12 @@
 # Fast loop: free CI as fast as it can be, and less load on the Mac: evidence
 
 Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests: `.scratch/fast-loop/ACCEPTANCE.md`.
-Built from: `4cb34285`, on 2026-12-10. The agent gives no Test verdict. The Judge gives one for each test in `VERDICTS.md`.
+Built from: `5dc17ac8`, on 2026-12-10. The agent gives no Test verdict. The Judge gives one for each test in `VERDICTS.md`.
 Round time: 1 min for 2 site tests.
 
 Smoke run: `Smoke run: 8 flows, 8 passed, 0 failed` (the last line of `evidence/smoke/smoke.log`, built from `e450b9e0`). Folder: `evidence/smoke/`. The command and its full output are in `evidence/smoke/output.txt`.
 
-The tests of the GitHub runs (AT-11 to AT-21, AT-25 to AT-29) and the hook times (AT-30 to AT-32) are from `4cb34285`. The smoke run and AT-23, AT-24, AT-35 to AT-38, and AT-40 are from `e450b9e0`. Each other test is from `3c393301`. The commits between them change only test files, `apps/pipeline/Makefile`, `apps/site/playwright-timings.json`, the ports module of the site runs, and `scripts/main_run.py`.
+AT-11 to AT-18, AT-20, and AT-25 to AT-29 are from `5dc17ac8`. AT-19, AT-21, and the hook times (AT-30 to AT-32) are from `4cb34285`. The smoke run and AT-23, AT-24, AT-35 to AT-38, and AT-40 are from `e450b9e0`. Each other test is from `3c393301`. After `3c393301`, the commits change the select rule for site source (no browser group in a diff run), the shards and the checkouts of `check.yml`, test files, the Makefiles, `apps/site/playwright-timings.json`, the ports module of the site runs, and `scripts/main_run.py`.
 
 ## AT-1: A site source file selects only the site tests that reach it
 
@@ -83,56 +83,56 @@ Observation: The Given asks for a scratch commit, but the hook stopped it: `outp
 App: root
 Then: The three selections name the same groups.
 Files: `evidence/AT-11/ci.txt`, `evidence/AT-11/local.txt`
-Observation: The first job of Check on PR #116 (ci.txt, run 48485915235) prints site-unit=true, site-browser=true, rule-tests=true with the 5 site tests component-rule, no-plate, readme-rule, suppression-rule, and no-push, and every other group false; the hook path `make check-fast STAGED=1` in local.txt prints "groups site-unit site-browser" with the same 5 tests. local.txt holds no `make check-fast BASE=main` run: its second run is `make check-fast BASE=fast-loop`, on base e450b9e0, and it prints the same groups and the same 5 tests.
+Observation: The first job of Check on PR #126 (ci.txt, run 48589002787) prints site-unit=true and rule-tests=true with the 5 site tests component-rule, no-plate, readme-rule, suppression-rule, and no-push, and every other group false, site-browser included. In local.txt, `make check-fast STAGED=1` and `make check-fast BASE=fast-loop` each print "groups site-unit" with the same 5 tests; local.txt holds no `BASE=main` run, because before the merge the diff against main holds the whole branch diff of fast-loop, so BASE=fast-loop stands in for it.
 
 ## AT-12: A PR of a one-line site fix turns green in 180 s or less
 
 App: root
 Then: The median wall time from the start of the run to the end of the gate job `check` is 180 s or less.
 Files: `evidence/AT-12/diff-1.txt`, `evidence/AT-12/diff-2.txt`, `evidence/AT-12/diff-3.txt`, `evidence/AT-12/jobs-1.json`, `evidence/AT-12/jobs-2.json`, `evidence/AT-12/jobs-3.json`, `evidence/AT-12/median.txt`, `evidence/AT-12/pr-1.txt`, `evidence/AT-12/pr-2.txt`, `evidence/AT-12/pr-3.txt`, `evidence/AT-12/run-1.json`, `evidence/AT-12/run-2.json`, `evidence/AT-12/run-3.json`
-Observation: The 3 PR runs 48485915235, 48486871035, and 48487782269 (PRs #116, #117, #118, each closed) are green, with wall times of 375, 378, and 375 s, so the median is 375 s, not 180 s or less (median.txt). The 7 site-browser shards are the critical path in each run: the last job before the gate is a site-browser shard each time.
+Observation: The 3 PR runs 48589002787, 48589484586, and 48589964684 (PRs #126, #127, #128, each closed) are green, with wall times of 78, 94, and 66 s, so the median is 78 s (median.txt). site-unit (1) is the critical path in each run.
 
 ## AT-13: A PR of a one-line pipeline fix turns green in 180 s or less
 
 App: root
 Then: The median wall time to the end of the gate job `check` is 180 s or less.
 Files: `evidence/AT-13/diff-1.txt`, `evidence/AT-13/diff-2.txt`, `evidence/AT-13/diff-3.txt`, `evidence/AT-13/jobs-1.json`, `evidence/AT-13/jobs-2.json`, `evidence/AT-13/jobs-3.json`, `evidence/AT-13/median.txt`, `evidence/AT-13/pr-1.txt`, `evidence/AT-13/pr-2.txt`, `evidence/AT-13/pr-3.txt`, `evidence/AT-13/run-1.json`, `evidence/AT-13/run-2.json`, `evidence/AT-13/run-3.json`
-Observation: The 3 PR runs 48488752879, 48489432402, and 48490130881 (PRs #119, #120, #121, each closed) are green, with wall times of 278, 259, and 240 s, so the median is 259 s, not 180 s or less (median.txt). The pipeline-parallel shards are the critical path in each run.
+Observation: The 3 PR runs 48590296235, 48590959861, and 48591733154 (PRs #129, #130, #131, each closed) are green, with wall times of 155, 181, and 169 s, so the median is 169 s (median.txt). The pipeline-parallel shards are the critical path in each run.
 
 ## AT-14: A PR with only records turns green in 30 s or less
 
 App: root
 Then: The median wall time to the end of the gate job `check` is 30 s or less, and the tracker rule test ran in each run.
-Files: `evidence/AT-14/diff-1.txt`, `evidence/AT-14/diff-2.txt`, `evidence/AT-14/diff-3.txt`, `evidence/AT-14/jobs-1.json`, `evidence/AT-14/jobs-2.json`, `evidence/AT-14/jobs-3.json`, `evidence/AT-14/logs-1.txt`, `evidence/AT-14/logs-2.txt`, `evidence/AT-14/logs-3.txt`, `evidence/AT-14/median.txt`, `evidence/AT-14/pr-1.txt`, `evidence/AT-14/pr-2.txt`, `evidence/AT-14/pr-3.txt`, `evidence/AT-14/run-1.json`, `evidence/AT-14/run-2.json`, `evidence/AT-14/run-3.json`, `evidence/AT-14/scripts-log-1.txt`, `evidence/AT-14/scripts-log-2.txt`, `evidence/AT-14/scripts-log-3.txt`, `evidence/AT-14/tracker-lines.txt`
-Observation: The 3 PR runs 48490742784, 48490969924, and 48491151064 (PRs #122, #123, #124, each closed) are green, with wall times of 62, 49, and 51 s, so the median is 51 s, not 30 s or less; the scripts job or rule-tests is the last job before the gate. The tracker rule tests show by name only in run 1 (.scratch change), where rule-tests ran `test_rule_tracker.py` and `tracker-rule.test.ts`; in runs 2 and 3 (docs changes) the select job gives rule-tests=false, and the scripts lane ran 432 tests with a log that names no test, so no log line shows a tracker rule test for those 2 runs (tracker-lines.txt).
+Files: `evidence/AT-14/diff-1.txt`, `evidence/AT-14/diff-2.txt`, `evidence/AT-14/diff-3.txt`, `evidence/AT-14/jobs-1.json`, `evidence/AT-14/jobs-2.json`, `evidence/AT-14/jobs-3.json`, `evidence/AT-14/logs-1.txt`, `evidence/AT-14/logs-2.txt`, `evidence/AT-14/logs-3.txt`, `evidence/AT-14/median.txt`, `evidence/AT-14/pr-1.txt`, `evidence/AT-14/pr-2.txt`, `evidence/AT-14/pr-3.txt`, `evidence/AT-14/run-1.json`, `evidence/AT-14/run-2.json`, `evidence/AT-14/run-3.json`, `evidence/AT-14/tracker-lines.txt`
+Observation: The 3 PR runs 48592506126, 48592770736, and 48593031981 (PRs #132, #133, #134, each closed) are green, with wall times of 41, 42, and 25 s, so the median is 41 s, not 30 s or less (median.txt); rule-tests is the last job before the gate in run 1, and scripts in runs 2 and 3. In each run the scripts job ran the root tracker rule tests by name (23 tracker lines, 8 of them test_tracker_refs_rule, each "ok"); only run 1 (.scratch change) also ran the selected rule tests tracker-rule.test.ts (rule-tests-site) and test_rule_tracker.py (rule-tests, "22 passed"), and runs 2 and 3 (docs changes) select rule-tests=false (tracker-lines.txt).
 
 ## AT-15: The gate passes when the rule skips a job
 
 App: root
 Then: The gate job `check` is green, and the jobs that the rule did not select show as skipped.
 Files: `evidence/AT-15/output-2.txt`, `evidence/AT-15/output.txt`
-Observation: In run 48490742784 (AT-14 run 1) the gate job check is success, and site-unit, site-browser, pipeline-parallel, pipeline-serial, api, packages, deploy-sites-build, and deploy-api-build show as skipped (output.txt). Run 48490969924 (AT-14 run 2) shows the same, with rule-tests skipped as well (output-2.txt).
+Observation: In run 48592506126 (AT-14 run 1) the gate job check is success, and site-unit, site-browser, pipeline-parallel, pipeline-serial, api, packages, deploy-sites-build, and deploy-api-build show as skipped (output.txt). Run 48592770736 (AT-14 run 2) shows the same, with rule-tests skipped as well (output-2.txt).
 
 ## AT-16: The gate fails when a selected job fails
 
 App: root
 Then: The site unit job is red, and the gate job `check` is red.
 Files: `evidence/AT-16/diff.txt`, `evidence/AT-16/failed-run.txt`, `evidence/AT-16/jobs.json`, `evidence/AT-16/output.txt`, `evidence/AT-16/pr.txt`, `evidence/AT-16/run.json`
-Observation: Run 48491428701 on PR #125 (closed, not merged, pr.txt) has site-unit (1) failure, with the test "fails on purpose in CI for the fast-loop evidence of AT-16" in the log, and the gate job check failure (output.txt, failed-run.txt). The 7 site-browser shards, scripts, and rule-tests are success, and the other jobs are skipped.
+Observation: Run 48593239431 on PR #135 (closed, not merged, pr.txt) has site-unit (1) failure, with "(fail) fails on purpose in CI for the fast-loop evidence of AT-16" in the log, and the gate job check failure (output.txt, failed-run.txt). select, scripts, rule-tests, and rule-tests-site are success, and the other jobs are skipped.
 
 ## AT-17: A CI job checks out no evidence file
 
 App: root
 Then: The job has no file under `.scratch/*/evidence/`, and its checkout step takes at least 30 s less than the median of 61 to 100 s before.
-Files: `evidence/AT-17/find-in-log.txt`, `evidence/AT-17/site-unit-checkout-log.txt`, `evidence/AT-17/step-times.txt`
-Observation: The site-unit (1) job of the AT-12 run 1 (run 48485915235) has the sparse pattern `!/.scratch/*/evidence/` in its checkout log, and its checkout step took 21 s. No `find` output exists: no step runs `find .scratch -path "*/evidence/*" | wc -l`, so the log holds no file count (the grep count is 0); the same step on the last 6 push runs on main took 32 to 40 s, median 38 s, not 61 to 100 s, so the step is 17 s faster than that median, not 30 s (step-times.txt).
+Files: `evidence/AT-17/find-in-log.txt`, `evidence/AT-17/site-unit-log.txt`, `evidence/AT-17/step-times.txt`
+Observation: The site-unit (1) job of AT-12 run 1 (run 48589002787) has the sparse pattern `!/.scratch/*/evidence/` in its checkout log, and its checkout step took 21 s. No step runs `find .scratch -path "*/evidence/*" | wc -l`, so the log holds no file count (the grep count is 0); the same step on the last 6 push runs on main took 32 to 40 s, median 38 s, not 61 to 100 s, so the step is 17 s faster than that median, not 30 s (step-times.txt).
 
 ## AT-18: A push to main runs every group
 
 App: root
 Then: No job is skipped. The evidence records the wall time.
 Files: `evidence/AT-18/if-lines.txt`, `evidence/AT-18/jobs.json`, `evidence/AT-18/output.txt`, `evidence/AT-18/run.json`, `evidence/AT-18/times.txt`
-Observation: Run 48492402485 (gh workflow run on fast-loop, event workflow_dispatch, select prints full=true) is green in 367 s, and every test job ran with success. Three jobs show as skipped: rule-tests (the full run selects no single tests), and deploy-sites-build and deploy-api-build (their `if:` needs a push to main or an input `deploy`, which the dispatch did not give), so the run is not free of skipped jobs.
+Observation: Run 48593547494 (gh workflow run on fast-loop, head 5dc17ac8, event workflow_dispatch, select prints full=true) is green in 408 s, and every test job ran with success; site-browser (4) is the critical path. Four jobs show as skipped: rule-tests (the full run selects no single tests), rule-tests-site (its `if:` needs a pull_request), and deploy-sites-build and deploy-api-build (their `if:` needs a push to main or an input `deploy`, which the dispatch did not give), so the run is not free of skipped jobs.
 
 ## AT-19: A red full run uploads nothing
 
@@ -145,8 +145,8 @@ Observation: The red push run 48464378403 on main (69e557d9, one of 7 red runs i
 
 App: root
 Then: The deploy build ends before the full run ends. The full run time plus the median upload step time of the last 5 deploys is 5 min or less.
-Files: `evidence/AT-20/times.txt`, `evidence/AT-20/upload-steps.json`
-Observation: In run 48494262526 the deploy build ended at 07:18:16Z, 268 s before the gate ended at 07:22:44Z. The full run took 365 s, plus a median upload of 14 s from the last 5 deploys, for 379 s, above the 300 s ceiling; the site-browser shards are the critical path (the last, site-browser (4), ended at 07:22:40Z), and the API image build did not run, because it needs the Fly secret and Brian did not approve it yet.
+Files: `evidence/AT-20/deploy-echo.txt`, `evidence/AT-20/jobs.json`, `evidence/AT-20/run.json`, `evidence/AT-20/throwaway-diff.txt`, `evidence/AT-20/times.txt`, `evidence/AT-20/upload-steps.json`
+Observation: In run 48597910881 (throwaway branch fast-loop-ev-deploy-green, uploads replaced by echo, no secret) the deploy build ended at 16:52:52Z, 284 s before the gate ended at 16:57:36Z. The full run took 389 s, plus a median upload of 14 s from the last 5 deploys, for 403 s, above the 300 s ceiling; the site-browser shards are the critical path (the last, site-browser (2), ended at 16:57:29Z), and the API image build did not run, because it needs the Fly secret and Brian did not approve it yet.
 
 ## AT-21: The deploy makes one checkout
 
@@ -181,35 +181,35 @@ Observation: `run.txt` shows that run 48461878640 is a successful `Check` push o
 App: api
 Then: `Check` shows `api (1)` and `api (2)`, both green, and the slower shard ends at least 100 s before the old api job time of 280 to 370 s.
 Files: `evidence/AT-25/times.txt`
-Observation: In the full run 48492402485, api (1) and api (2) are both success, with job times of 187 s and 129 s. The slower shard, 187 s, is 93 s below 280 s and 183 s below 370 s, so it is not 100 s below the low end of the old range.
+Observation: The full run 48593547494 shows 3 api shards, api (1), api (2), and api (3), not 2, each success, with job times of 120, 107, and 104 s. The slowest shard, 120 s, is 160 s below 280 s and 250 s below 370 s.
 
 ## AT-26: No pipeline test takes about 100 s
 
 App: pipeline
 Then: No test takes 20 s or more.
 Files: `evidence/AT-26/ci-log.txt`
-Observation: The 3 pipeline pytest calls of the full run 48492402485 each print `--durations=10`. The slowest lines are 19.44 s (setup, test_sim.py ladder of bo_girds, shard 2), 14.89 s (shard 1), and 0.89 s (serial), so no line is 20 s or more.
+Observation: The 5 pipeline pytest calls of the full run 48593547494 each print `--durations=10`. The slowest line is 22.98 s (setup, tests/test_sim.py::test_the_week_file_of_the_latest_week_is_50_kb_gzip_or_less, shard 1), so one test takes 20 s or more; the next slowest are 15.25 s and 15.24 s.
 
 ## AT-27: The browser shards end close together
 
 App: site
 Then: On the shards of a normal runner, the slowest browser step is at most 30 s longer than the fastest.
 Files: `evidence/AT-27/browser-steps.txt`
-Observation: The browser step of the 7 shards of the full run 48492402485 took 196 to 288 s, so the slowest is 92 s longer than the fastest, not 30 s or less. No log line marks a runner as slow; shard 2, the slowest at 288 s, is the only shard on runner version 20261207.648 and image 20261207.23.1.
+Observation: The browser step of the 7 shards of the full run 48593547494 took 204 to 296 s, so the slowest (shard 4) is 92 s longer than the fastest (shard 5), not 30 s or less. No shard shows a slow runner: each install step took 21 to 31 s; shards 3 and 5 ran on image 20261207.23.1 and the others on 20261129.15.1.
 
 ## AT-28: The 3 slow rules browser tests are fast
 
 App: site
 Then: Each of the 3 tests takes 15 s or less.
 Files: `evidence/AT-28/playwright-lines.txt`
-Observation: The Playwright lines of the full run 48492402485 show "two tests with two clients" at 9.4 s, "a test with two clients" at 4.2 s, "each verb runs" at 12.6 s, and "a click on a missing element" at 9.6 s, all 15 s or less. Each test passed (a check mark).
+Observation: The Playwright lines of the full run 48593547494 show "two tests with two clients" at 9.8 s, "a test with two clients" at 4.0 s, "each verb runs" at 13.1 s, and "a click on a missing element" at 11.6 s, all 15 s or less. Each test has a check mark.
 
 ## AT-29: The Next builds of a browser shard cost less
 
 App: site
 Then: The build time of each shard is less than the 59 s baseline, and each kept candidate has its own saving in the evidence.
 Files: `evidence/AT-29/build-lines.txt`, `evidence/AT-29/candidates.txt`
-Observation: By the method of the 59 s baseline (`> next build` to the next `Running N tests`), the 6 Next builds of each shard took 71.7, 84.2, 50.9, 50.6, 78.3, 51.3, and 78.7 s on shards 1 to 7, so 3 shards are below 59 s and 4 are above. The kept candidate, the skip of the type check, shows in the log ("Skipping validation of types" on shards 2 to 7 and on the second builds of shard 1), and its savings in candidates.txt come from local runs of ticket 08, not from CI.
+Observation: By the method of the 59 s baseline (`> next build` to the next `Running N tests`), the Next builds of each shard took 86.4, 87.4, 64.6, 87.5, 54.6, 81.4, and 87.1 s on shards 1 to 7, so only shard 5 is below 59 s. The kept candidate, the skip of the type check, shows in the log ("Skipping validation of types" 6 times on each of shards 2 to 7, and 2 times on shard 1), and its savings in candidates.txt come from local runs of ticket 08, not from CI.
 
 ## AT-30: The hook on a one-line site change takes 30 s or less
 

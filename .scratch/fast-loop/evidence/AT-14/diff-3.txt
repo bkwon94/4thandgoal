@@ -1,7 +1,7 @@
-$ git show --stat --patch f7302821c85262eb97894e63e09d2d09f37a02f1
-commit f7302821c85262eb97894e63e09d2d09f37a02f1
+$ git show --stat --patch c35765986b11a624499ef265c5b69a472bfec6aa
+commit c35765986b11a624499ef265c5b69a472bfec6aa
 Author: brianbuoy <brian.kwon@buoyhealth.com>
-Date:   Thu Dec 10 01:54:05 2026 -0500
+Date:   Thu Dec 10 11:27:28 2026 -0500
 
     Add a line to docs/adr/README.md (fast-loop evidence, AT-14 run 3)
     

@@ -1,5 +1,5 @@
-$ gh pr close 116 --repo bkwon94/4thandgoal --delete-branch
-✓ Closed pull request bkwon94/4thandgoal#116 (fast-loop evidence: one-line site fix, run 1)
+$ gh pr close 126 --repo bkwon94/4thandgoal --delete-branch
+✓ Closed pull request bkwon94/4thandgoal#126 (fast-loop evidence: one-line site fix, run 1)
 ✓ Deleted branch fast-loop-ev-site-1
-$ gh pr view 116 --repo bkwon94/4thandgoal --json number,title,state,baseRefName,headRefName,headRefOid,url
-{"baseRefName":"fast-loop","headRefName":"fast-loop-ev-site-1","headRefOid":"bcbc2c1d0bffffa97ea2667c73cb718f6ee4db9c","number":116,"state":"CLOSED","title":"fast-loop evidence: one-line site fix, run 1","url":"https://github.com/bkwon94/4thandgoal/pull/116"}
+$ gh pr view 126 --repo bkwon94/4thandgoal --json number,title,state,baseRefName,headRefName,headRefOid,url
+{"baseRefName":"fast-loop","headRefName":"fast-loop-ev-site-1","headRefOid":"add4f4e8f79a91c8cd058394342af4540836ab65","number":126,"state":"CLOSED","title":"fast-loop evidence: one-line site fix, run 1","url":"https://github.com/bkwon94/4thandgoal/pull/126"}

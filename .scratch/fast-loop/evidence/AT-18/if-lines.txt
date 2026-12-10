@@ -1,24 +1,29 @@
-$ grep -n "^  [a-z-]*:$\|^    if:" .github/workflows/check.yml   # read before the dispatch; with no input, inputs.deploy is empty, so both deploy build jobs skip
+$ grep -n "^  [a-z-]*:$\|^    if:" .github/workflows/check.yml   # read before the dispatch, at fast-loop 5dc17ac8; a dispatch with no input has inputs.deploy empty, so deploy-sites-build and deploy-api-build skip, and rule-tests-site runs only on a pull_request
 11:  push:
-40:  select:
-89:  scripts:
-119:  site-unit:
-121:    if: needs.select.outputs.site-unit == 'true'
-179:  site-browser:
-181:    if: needs.select.outputs.site-browser == 'true'
-283:  pipeline-parallel:
-285:    if: needs.select.outputs.pipeline-parallel == 'true'
-320:  pipeline-serial:
-322:    if: needs.select.outputs.pipeline-serial == 'true'
-352:  api:
-354:    if: needs.select.outputs.api == 'true'
-389:  packages:
-391:    if: needs.select.outputs.packages == 'true'
-423:  deploy-sites-build:
-424:    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'sites'
-481:  deploy-api-build:
-482:    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'api'
-537:  rule-tests:
-539:    if: needs.select.outputs.rule-tests == 'true'
-605:  check:
-606:    if: always()
+41:  select:
+94:  scripts:
+128:  site-unit:
+130:    if: needs.select.outputs.site-unit == 'true'
+188:  site-browser:
+190:    if: needs.select.outputs.site-browser == 'true'
+296:  pipeline-parallel:
+298:    if: needs.select.outputs.pipeline-parallel == 'true'
+335:  pipeline-serial:
+337:    if: needs.select.outputs.pipeline-serial == 'true'
+370:  api:
+372:    if: needs.select.outputs.api == 'true'
+409:  packages:
+411:    if: needs.select.outputs.packages == 'true'
+443:  deploy-sites-build:
+444:    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'sites'
+501:  deploy-api-build:
+502:    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'api'
+559:  rule-tests:
+561:    if: needs.select.outputs.rule-tests == 'true'
+632:  rule-tests-site:
+633:    if: github.event_name == 'pull_request'
+707:  check:
+708:    if: always()
+$ grep -n "FLY_API_TOKEN\|CLOUDFLARE" .github/workflows/check.yml   # the only reads of a deploy secret are in deploy-api-build, which this dispatch skips
+27:      FLY_API_TOKEN:
+543:          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

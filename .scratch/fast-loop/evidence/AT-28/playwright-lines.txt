@@ -1,10 +1,5 @@
-Source: the raw job logs of the browser shards of the full run 48492402485 of AT-18.
-
-$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339811/logs | grep -n -E "two clients|each verb|a click on a missing element"   # site-browser (2)
-1446:2026-12-10T07:04:55.0514644Z   ✓  4 [rules] › e2e/evidence-rules.spec.ts:404:5 › two tests with two clients serve each client one time and put the client first in each file name (9.4s)
-$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339813/logs | grep -n -E "two clients|each verb|a click on a missing element"   # site-browser (4)
-1517:2026-12-10T07:05:22.2503693Z   ✓   7 [rules] › e2e/smoke-rules.spec.ts:163:5 › a click on a missing element fails the run and names the step (9.6s)
-$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339981/logs | grep -n -E "two clients|each verb|a click on a missing element"   # site-browser (5)
-1493:2026-12-10T07:04:54.7886515Z   ✓  3 [rules] › e2e/evidence-rules.spec.ts:505:5 › a test with two clients puts the client first in a named shot and in the url file (4.2s)
-$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966340026/logs | grep -n -E "two clients|each verb|a click on a missing element"   # site-browser (7)
-1498:2026-12-10T07:05:01.5872777Z   ✓  1 [rules] › e2e/evidence-rules.spec.ts:285:5 › each verb runs: a click, a fill, a scroll to a selector and to the end, and a wait on a selector, the URL, and a time (12.6s)
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/<id>/logs | grep -n -E "two clients|each verb|a click on a missing element"   # the 7 site-browser shards of the full run 48593547494 (AT-18); job ids site-browser (1)=149319901818, site-browser (2)=149319902002, site-browser (3)=149319901891, site-browser (4)=149319901737, site-browser (5)=149319901785, site-browser (6)=149319901802, site-browser (7)=149319901983
+site-browser__2_.log:1499:2026-12-10T16:31:56.3173798Z   ✓  4 [rules] › e2e/evidence-rules.spec.ts:404:5 › two tests with two clients serve each client one time and put the client first in each file name (9.8s)
+site-browser__4_.log:1506:2026-12-10T16:32:13.0260726Z   ✓   7 [rules] › e2e/smoke-rules.spec.ts:163:5 › a click on a missing element fails the run and names the step (11.6s)
+site-browser__7_.log:1502:2026-12-10T16:32:16.5195283Z   ✓  4 [rules] › e2e/evidence-rules.spec.ts:285:5 › each verb runs: a click, a fill, a scroll to a selector and to the end, and a wait on a selector, the URL, and a time (13.1s)
+site-browser__5_.log:1440:2026-12-10T16:31:39.7705371Z   ✓  3 [rules] › e2e/evidence-rules.spec.ts:505:5 › a test with two clients puts the client first in a named shot and in the url file (4.0s)

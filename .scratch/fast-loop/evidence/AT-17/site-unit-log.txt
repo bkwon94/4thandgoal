@@ -1,0 +1,424 @@
+$ gh run view --repo bkwon94/4thandgoal --job 149303452413 --log   # site-unit (1), run 48589002787
+site-unit (1)	Set up job	﻿2026-12-10T16:08:55.4188962Z Current runner version: '2.338.2'
+site-unit (1)	Set up job	2026-12-10T16:08:55.4220167Z ##[group]Runner Image Provisioner
+site-unit (1)	Set up job	2026-12-10T16:08:55.4221442Z Hosted Compute Agent
+site-unit (1)	Set up job	2026-12-10T16:08:55.4222257Z Version: 20261111.635
+site-unit (1)	Set up job	2026-12-10T16:08:55.4223057Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+site-unit (1)	Set up job	2026-12-10T16:08:55.4224066Z Build Date: 2026-11-11T01:49:01Z
+site-unit (1)	Set up job	2026-12-10T16:08:55.4224907Z Worker ID: {3c9f5839-dcf8-4411-af90-a98029555c20}
+site-unit (1)	Set up job	2026-12-10T16:08:55.4225720Z Region: eastus
+site-unit (1)	Set up job	2026-12-10T16:08:55.4226417Z Cloud: Azure
+site-unit (1)	Set up job	2026-12-10T16:08:55.4227044Z ##[endgroup]
+site-unit (1)	Set up job	2026-12-10T16:08:55.4228887Z ##[group]Operating System
+site-unit (1)	Set up job	2026-12-10T16:08:55.4229695Z Ubuntu
+site-unit (1)	Set up job	2026-12-10T16:08:55.4230436Z 26.04.1
+site-unit (1)	Set up job	2026-12-10T16:08:55.4231259Z LTS
+site-unit (1)	Set up job	2026-12-10T16:08:55.4231948Z ##[endgroup]
+site-unit (1)	Set up job	2026-12-10T16:08:55.4232653Z ##[group]Runner Image
+site-unit (1)	Set up job	2026-12-10T16:08:55.4233448Z Image: ubuntu-26.04
+site-unit (1)	Set up job	2026-12-10T16:08:55.4234155Z Version: 20261129.15.1
+site-unit (1)	Set up job	2026-12-10T16:08:55.4235642Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+site-unit (1)	Set up job	2026-12-10T16:08:55.4238209Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+site-unit (1)	Set up job	2026-12-10T16:08:55.4239487Z ##[endgroup]
+site-unit (1)	Set up job	2026-12-10T16:08:55.4241068Z ##[group]GITHUB_TOKEN Permissions
+site-unit (1)	Set up job	2026-12-10T16:08:55.4243301Z Contents: read
+site-unit (1)	Set up job	2026-12-10T16:08:55.4244079Z Metadata: read
+site-unit (1)	Set up job	2026-12-10T16:08:55.4244821Z ##[endgroup]
+site-unit (1)	Set up job	2026-12-10T16:08:55.4247761Z Secret source: Actions
+site-unit (1)	Set up job	2026-12-10T16:08:55.4248894Z Cache mode: write
+site-unit (1)	Set up job	2026-12-10T16:08:55.4249997Z Prepare workflow directory
+site-unit (1)	Set up job	2026-12-10T16:08:55.4840210Z Prepare all required actions
+site-unit (1)	Set up job	2026-12-10T16:08:55.4897907Z Getting action download info
+site-unit (1)	Set up job	2026-12-10T16:08:55.7909928Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+site-unit (1)	Set up job	2026-12-10T16:08:55.8818652Z Download action repository 'pnpm/action-setup@v6' (SHA:73e46992e05b19abd31f2f3c20e0e7370d762115)
+site-unit (1)	Set up job	2026-12-10T16:08:56.1366386Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+site-unit (1)	Set up job	2026-12-10T16:08:56.3732675Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+site-unit (1)	Set up job	2026-12-10T16:08:56.6120913Z Complete job name: site-unit (1)
+site-unit (1)	Check out the repository	﻿2026-12-10T16:08:56.6827022Z ##[group]Run actions/checkout@v7
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6827761Z with:
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6828114Z   fetch-depth: 2
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6828514Z   sparse-checkout: /*
+site-unit (1)	Check out the repository	!/.scratch/*/evidence/
+site-unit (1)	Check out the repository	
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6829022Z   sparse-checkout-cone-mode: false
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6829468Z   repository: bkwon94/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6833008Z   token: ***
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6833380Z   ssh-strict: true
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6833739Z   ssh-user: git
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6834105Z   persist-credentials: true
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6834507Z   clean: true
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6834853Z   fetch-tags: false
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6835218Z   show-progress: true
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6835593Z   lfs: false
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6835929Z   submodules: false
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6836304Z   set-safe-directory: true
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6836762Z   allow-unsafe-pr-checkout: false
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6837363Z env:
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6837696Z   BUN_TEST_SHARD: 1/1
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6838066Z   BUN_TEST_BASE: HEAD^1
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.6838466Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9222450Z Syncing repository: bkwon94/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9225531Z ##[group]Getting Git version info
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9226896Z Working directory is '/home/runner/work/4thandgoal/4thandgoal'
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9228815Z [command]/usr/bin/git version
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9233715Z git version 2.56.1
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9250924Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9260479Z Temporarily overriding HOME='/home/runner/work/_temp/ca0d3ede-7f39-453b-9abf-f30a3eb63c91' before making global git config changes
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9263508Z Adding repository directory to the temporary git global config as a safe directory
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9265947Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4thandgoal/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9330042Z Deleting the contents of '/home/runner/work/4thandgoal/4thandgoal'
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9333107Z ##[group]Determining repository object format
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9335338Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9337368Z ##[group]Initializing the repository
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9339449Z [command]/usr/bin/git init /home/runner/work/4thandgoal/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9428087Z hint: Using 'master' as the name for the initial branch. This default branch name
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9430948Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9433547Z hint: to use in all of your new repositories, which will suppress this warning,
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9435477Z hint: call:
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9436646Z hint:
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9438062Z hint: 	git config --global init.defaultBranch <name>
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9439745Z hint:
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9441509Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9444127Z hint: 'development'. The just-created branch can be renamed via this command:
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9446309Z hint:
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9447474Z hint: 	git branch -m <name>
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9448889Z hint:
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9450609Z hint: Disable this message with "git config set advice.defaultBranchName false"
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9453768Z Initialized empty Git repository in /home/runner/work/4thandgoal/4thandgoal/.git/
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9458744Z [command]/usr/bin/git remote add origin https://github.com/bkwon94/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9508947Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9511165Z ##[group]Disabling automatic garbage collection
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9512485Z [command]/usr/bin/git config --local gc.auto 0
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9555656Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9557729Z ##[group]Setting up auth
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9558924Z Removing SSH command configuration
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9562035Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+site-unit (1)	Check out the repository	2026-12-10T16:08:56.9604661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0019143Z Removing HTTP extra header
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0024980Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0062518Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0302175Z Removing includeIf entries pointing to credentials config files
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0306606Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0337638Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0579097Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-88852fac-d958-4a8d-8fd0-557f103eddc9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0613349Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path /home/runner/work/_temp/git-credentials-88852fac-d958-4a8d-8fd0-557f103eddc9.config
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0640734Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-88852fac-d958-4a8d-8fd0-557f103eddc9.config
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0673896Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-88852fac-d958-4a8d-8fd0-557f103eddc9.config
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0702605Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-88852fac-d958-4a8d-8fd0-557f103eddc9.config
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0728171Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0729559Z ##[group]Fetching the repository
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.0734126Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin +024fbb2a157b484635bbbf23e1ccce0ffdb9a6ad:refs/remotes/pull/126/merge
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3311884Z From https://github.com/bkwon94/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3315147Z  * [new ref]         024fbb2a157b484635bbbf23e1ccce0ffdb9a6ad -> pull/126/merge
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3319627Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3321366Z ##[group]Determining the checkout info
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3323062Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3324512Z ##[group]Setting up sparse checkout
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3325939Z [command]/usr/bin/git config core.sparseCheckout true
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3354387Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3376563Z .git/info/sparse-checkout
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3384945Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3386922Z ##[group]Checking out the ref
+site-unit (1)	Check out the repository	2026-12-10T16:08:57.3389204Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/126/merge
+site-unit (1)	Check out the repository	2026-12-10T16:09:15.4023053Z Updating files:   0% (1/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:15.4054350Z Updating files:   1% (50/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:15.4231801Z Updating files:   2% (100/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:15.6614226Z Updating files:   3% (150/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:15.7778836Z Updating files:   4% (200/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:15.9305578Z Updating files:   5% (250/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.0803708Z Updating files:   6% (300/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.0827951Z Updating files:   7% (350/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.0857471Z Updating files:   8% (399/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.0883898Z Updating files:   9% (449/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.0905428Z Updating files:  10% (499/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.0931863Z Updating files:  11% (549/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.0961634Z Updating files:  12% (599/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.0986309Z Updating files:  13% (649/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.1003747Z Updating files:  14% (699/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.1028017Z Updating files:  15% (749/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.1051944Z Updating files:  16% (798/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.1075656Z Updating files:  17% (848/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.1097829Z Updating files:  18% (898/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.1117123Z Updating files:  19% (948/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.1137004Z Updating files:  20% (998/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.1162157Z Updating files:  21% (1048/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.1431745Z Updating files:  22% (1098/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.2578393Z Updating files:  23% (1148/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.2603226Z Updating files:  24% (1197/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.2626496Z Updating files:  25% (1247/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.2830693Z Updating files:  26% (1297/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.2951457Z Updating files:  27% (1347/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.3091293Z Updating files:  28% (1397/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.3258369Z Updating files:  29% (1447/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.3471493Z Updating files:  30% (1497/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.3630547Z Updating files:  31% (1546/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.3663198Z Updating files:  31% (1584/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.3875638Z Updating files:  32% (1596/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.3984676Z Updating files:  33% (1646/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4151858Z Updating files:  34% (1696/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4176852Z Updating files:  35% (1746/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4198397Z Updating files:  36% (1796/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4221696Z Updating files:  37% (1846/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4249711Z Updating files:  38% (1896/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4357454Z Updating files:  39% (1945/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4403761Z Updating files:  40% (1995/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4605704Z Updating files:  41% (2045/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4758254Z Updating files:  42% (2095/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4815098Z Updating files:  43% (2145/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4848327Z Updating files:  44% (2195/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4882400Z Updating files:  45% (2245/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4904098Z Updating files:  46% (2295/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4926881Z Updating files:  47% (2344/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4952638Z Updating files:  48% (2394/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.4978933Z Updating files:  49% (2444/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.5002662Z Updating files:  50% (2494/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.5089591Z Updating files:  51% (2544/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.5131064Z Updating files:  52% (2594/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.5178978Z Updating files:  53% (2644/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.5217396Z Updating files:  54% (2693/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.5258319Z Updating files:  55% (2743/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.5304690Z Updating files:  56% (2793/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.5348500Z Updating files:  57% (2843/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.5407645Z Updating files:  58% (2893/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.5546101Z Updating files:  59% (2943/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.7563718Z Updating files:  60% (2993/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.7913964Z Updating files:  61% (3043/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.8787699Z Updating files:  62% (3092/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.9270483Z Updating files:  63% (3142/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.9322835Z Updating files:  64% (3192/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.9361873Z Updating files:  65% (3242/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.9403061Z Updating files:  66% (3292/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.9445872Z Updating files:  67% (3342/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.9497325Z Updating files:  68% (3392/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.9553783Z Updating files:  69% (3442/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.9610222Z Updating files:  70% (3491/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.9673035Z Updating files:  71% (3541/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.9738349Z Updating files:  72% (3591/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:16.9892474Z Updating files:  73% (3641/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.0154439Z Updating files:  74% (3691/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.0987233Z Updating files:  75% (3741/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.1504870Z Updating files:  76% (3791/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.1874084Z Updating files:  77% (3840/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.1919334Z Updating files:  78% (3890/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.1979058Z Updating files:  79% (3940/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2029754Z Updating files:  80% (3990/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2059103Z Updating files:  81% (4040/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2089022Z Updating files:  82% (4090/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2120563Z Updating files:  83% (4140/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2138961Z Updating files:  84% (4190/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2158962Z Updating files:  85% (4239/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2180203Z Updating files:  86% (4289/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2201301Z Updating files:  87% (4339/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2226444Z Updating files:  88% (4389/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2251550Z Updating files:  89% (4439/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2274912Z Updating files:  90% (4489/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2298703Z Updating files:  91% (4539/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2323568Z Updating files:  92% (4589/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2402829Z Updating files:  93% (4638/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2426745Z Updating files:  94% (4688/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2450218Z Updating files:  95% (4738/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2473990Z Updating files:  96% (4788/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2499984Z Updating files:  97% (4838/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2522241Z Updating files:  98% (4888/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2549594Z Updating files:  99% (4938/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2550222Z Updating files: 100% (4987/4987)
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2550567Z Updating files: 100% (4987/4987), done.
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2652306Z Note: switching to 'refs/remotes/pull/126/merge'.
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2652659Z 
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2652889Z You are in 'detached HEAD' state. You can look around, make experimental
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2653269Z changes and commit them, and you can discard any commits you make in this
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2653651Z state without impacting any branches by switching back to a branch.
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2653861Z 
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2654014Z If you want to create a new branch to retain commits you create, you may
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2654492Z do so (now or later) by using -c with the switch command. Example:
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2654816Z 
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2655258Z   git switch -c <new-branch-name>
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2655477Z 
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2655592Z Or undo this operation with:
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2655795Z 
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2655896Z   git switch -
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2656069Z 
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2656330Z Turn off this advice by setting config variable advice.detachedHead to false
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2656716Z 
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2657120Z HEAD is now at 024fbb2 Merge add4f4e8f79a91c8cd058394342af4540836ab65 into 5dc17ac8d139c673b7675f36f14682d437ca1b1f
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2757403Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2803342Z [command]/usr/bin/git log -1 --format=%H
+site-unit (1)	Check out the repository	2026-12-10T16:09:17.2826000Z 024fbb2a157b484635bbbf23e1ccce0ffdb9a6ad
+site-unit (1)	Set up pnpm	﻿2026-12-10T16:09:17.3030514Z ##[group]Run pnpm/action-setup@v6
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.3030746Z with:
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.3031187Z   package_json_file: apps/site/package.json
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.3031433Z   dest: ~/setup-pnpm
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.3031626Z   run_install: null
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.3031794Z   cache: false
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.3031995Z   cache_dependency_path: pnpm-lock.yaml
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.3032216Z   standalone: false
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.3032382Z env:
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.3032534Z   BUN_TEST_SHARD: 1/1
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.3032710Z   BUN_TEST_BASE: HEAD^1
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.3032890Z ##[endgroup]
+site-unit (1)	Set up pnpm	2026-12-10T16:09:17.4259534Z ##[group]Running self-installer...
+site-unit (1)	Set up pnpm	2026-12-10T16:09:19.7384190Z 
+site-unit (1)	Set up pnpm	2026-12-10T16:09:19.7384698Z added 1 package, and audited 2 packages in 2s
+site-unit (1)	Set up pnpm	2026-12-10T16:09:19.7385002Z 
+site-unit (1)	Set up pnpm	2026-12-10T16:09:19.7385105Z 1 package is looking for funding
+site-unit (1)	Set up pnpm	2026-12-10T16:09:19.7385454Z   run `npm fund` for details
+site-unit (1)	Set up pnpm	2026-12-10T16:09:19.7392389Z 
+site-unit (1)	Set up pnpm	2026-12-10T16:09:19.7392534Z found 0 vulnerabilities
+site-unit (1)	Set up pnpm	2026-12-10T16:09:20.3447193Z Checking for updates...
+site-unit (1)	Set up pnpm	2026-12-10T16:09:20.6505644Z Switching pnpm from v11.28.10 to v10.12.4...
+site-unit (1)	Set up pnpm	2026-12-10T16:09:21.1813236Z .../v11/90a-1a260b76394-673942cb38a6eaf3 | Progress: resolved 1, reused 0, downloaded 0, added 0
+site-unit (1)	Set up pnpm	2026-12-10T16:09:21.1830367Z .../v11/90a-1a260b76394-673942cb38a6eaf3 |   +1 +
+site-unit (1)	Set up pnpm	2026-12-10T16:09:21.4330665Z .../v11/90a-1a260b76394-673942cb38a6eaf3 | Progress: resolved 1, reused 0, downloaded 1, added 1, done
+site-unit (1)	Set up pnpm	2026-12-10T16:09:21.7760397Z [WARN] Detected a pnpm v10 installation layout at PNPM_HOME. The pnpm shims at PNPM_HOME have been refreshed so the new version is active, but pnpm v11 expects bins in PNPM_HOME/bin. Run "pnpm setup" to migrate your PATH to the v11 layout.
+site-unit (1)	Set up pnpm	2026-12-10T16:09:21.7798713Z Successfully updated pnpm to v10.12.4
+site-unit (1)	Set up pnpm	2026-12-10T16:09:21.8131489Z ##[endgroup]
+site-unit (1)	Set up pnpm	2026-12-10T16:09:21.8131812Z Installation Completed!
+site-unit (1)	Set up Node	﻿2026-12-10T16:09:21.8282297Z ##[group]Run actions/setup-node@v7
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8282529Z with:
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8282693Z   node-version: 22
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8282864Z   cache: pnpm
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8283050Z   cache-dependency-path: pnpm-lock.yaml
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8283268Z   check-latest: false
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8283441Z   allow-alpha: false
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8285491Z   token: ***
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8285703Z   package-manager-cache: true
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8285914Z env:
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8286071Z   BUN_TEST_SHARD: 1/1
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8286255Z   BUN_TEST_BASE: HEAD^1
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8286470Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+site-unit (1)	Set up Node	2026-12-10T16:09:21.8286717Z ##[endgroup]
+site-unit (1)	Set up Node	2026-12-10T16:09:21.9383165Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+site-unit (1)	Set up Node	2026-12-10T16:09:22.0225425Z ##[group]Environment details
+site-unit (1)	Set up Node	2026-12-10T16:09:22.3299018Z node: v22.23.5
+site-unit (1)	Set up Node	2026-12-10T16:09:22.3299368Z npm: 10.9.9
+site-unit (1)	Set up Node	2026-12-10T16:09:22.3299593Z yarn: 1.22.22
+site-unit (1)	Set up Node	2026-12-10T16:09:22.3300756Z ##[endgroup]
+site-unit (1)	Set up Node	2026-12-10T16:09:22.3313904Z [command]/home/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+site-unit (1)	Set up Node	2026-12-10T16:09:22.6234893Z /home/runner/setup-pnpm/node_modules/.bin/store/v10
+site-unit (1)	Set up Node	2026-12-10T16:09:22.7075995Z Cache hit for: node-cache-Linux-x64-pnpm-c42d92ead3475374ec5144f5185326472959858c163a8bafa6c38384ee9ae751
+site-unit (1)	Set up Node	2026-12-10T16:09:23.5539024Z Received 205943139 of 205943139 (100.0%), 244.0 MBs/sec
+site-unit (1)	Set up Node	2026-12-10T16:09:23.5540216Z Cache Size: ~196 MB (205943139 B)
+site-unit (1)	Set up Node	2026-12-10T16:09:23.5565126Z [command]/usr/bin/tar -xf /home/runner/work/_temp/63f460cd-23be-4241-9aa8-64afe34e7dd7/cache.tzst -P -C /home/runner/work/4thandgoal/4thandgoal --use-compress-program unzstd
+site-unit (1)	Set up Node	2026-12-10T16:09:25.2114759Z Cache restored successfully
+site-unit (1)	Set up Node	2026-12-10T16:09:25.2197779Z Cache restored from key: node-cache-Linux-x64-pnpm-c42d92ead3475374ec5144f5185326472959858c163a8bafa6c38384ee9ae751
+site-unit (1)	Set up Bun	﻿2026-12-10T16:09:25.2573511Z ##[group]Run oven-sh/setup-bun@v2
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.2573764Z with:
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.2573942Z   bun-version-file: .bun-version
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.2574170Z   no-cache: false
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.2576211Z   token: ***
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.2576386Z env:
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.2576555Z   BUN_TEST_SHARD: 1/1
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.2576742Z   BUN_TEST_BASE: HEAD^1
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.2576971Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.2577234Z ##[endgroup]
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.3889317Z Obtained version 1.4.5 from .bun-version
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.4682529Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.8871529Z Received 49962223 of 49962223 (100.0%), 134.6 MBs/sec
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.8890483Z Cache Size: ~48 MB (49962223 B)
+site-unit (1)	Set up Bun	2026-12-10T16:09:25.8910937Z [command]/usr/bin/tar -xf /home/runner/work/_temp/add264ec-2846-44a5-9c62-f011c1d6112e/cache.tzst -P -C /home/runner/work/4thandgoal/4thandgoal --use-compress-program unzstd
+site-unit (1)	Set up Bun	2026-12-10T16:09:26.0373015Z Cache restored successfully
+site-unit (1)	Set up Bun	2026-12-10T16:09:26.0399095Z [command]/home/runner/.bun/bin/bun --revision
+site-unit (1)	Set up Bun	2026-12-10T16:09:26.0472872Z 1.4.5+a7733435c
+site-unit (1)	Set up Bun	2026-12-10T16:09:26.0481162Z Using a cached version of Bun: 1.4.5+a7733435c
+site-unit (1)	Install the site dependencies	﻿2026-12-10T16:09:26.1310150Z ##[group]Run pnpm install --frozen-lockfile
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.1310543Z [36;1mpnpm install --frozen-lockfile[0m
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.1348375Z shell: /usr/bin/bash -e {0}
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.1348623Z env:
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.1348807Z   BUN_TEST_SHARD: 1/1
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.1349008Z   BUN_TEST_BASE: HEAD^1
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.1349283Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.1349557Z ##[endgroup]
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.3658823Z apps/site                                |  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.3770719Z Scope: all 10 workspace projects
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.4128884Z Lockfile is up to date, resolution step is skipped
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.4465876Z Progress: resolved 1, reused 0, downloaded 0, added 0
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.4889104Z Packages: +392
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:26.4890057Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:27.3537208Z Progress: resolved 392, reused 392, downloaded 0, added 392, done
+site-unit (1)	Install the site dependencies	2026-12-10T16:09:27.6646404Z Done in 1.4s using pnpm v10.12.4
+site-unit (1)	Run the unit half of the site check	﻿2026-12-10T16:09:27.6933300Z ##[group]Run make check-site-unit
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.6933605Z [36;1mmake check-site-unit[0m
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.6963700Z shell: /usr/bin/bash -e {0}
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.6963946Z env:
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.6964123Z   BUN_TEST_SHARD: 1/1
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.6964324Z   BUN_TEST_BASE: HEAD^1
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.6964571Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.6964847Z ##[endgroup]
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.7768234Z ==> site: check:fast
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.9862260Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.9881549Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.9882003Z > 4thandgoal-site@0.1.0 check:fast /home/runner/work/4thandgoal/4thandgoal/apps/site
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.9883043Z > CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs && python3 -B ../../scripts/parallel.py lint 'pnpm lint' fmt 'pnpm fmt:check' typecheck 'pnpm typecheck' test 'node scripts/network-leak-check.mjs'
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:27.9883663Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:28.2379388Z (node:2475) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/4thandgoal/4thandgoal/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:28.2380624Z Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:28.2381855Z To eliminate this warning, add "type": "module" to /home/runner/work/4thandgoal/4thandgoal/apps/site/package.json.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:28.2382811Z (Use `node --trace-warnings ...` to show where the warning was created)
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:28.9738371Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:28.9739301Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:28.9739911Z > 4thandgoal-site@0.1.0 fmt:check /home/runner/work/4thandgoal/4thandgoal/apps/site
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:28.9742071Z > cd ../.. && bun fmt --no-script --check --no-error-on-unmatched-pattern --ignore-pattern apps/site/next-env.d.ts ${FMT_FILES:-'apps/site/**/*.{ts,tsx,mjs,mts,css}' 'packages/*/site/**/*.{ts,tsx,css}' packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:28.9743550Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:28.9743910Z All 664 files are formatted.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:28.9744409Z ==> fmt: ok (0.7 s)
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:29.8462781Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:29.8463776Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:29.8464523Z > 4thandgoal-site@0.1.0 lint /home/runner/work/4thandgoal/4thandgoal/apps/site
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:29.8466212Z > cd ../.. && apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern ${LINT_FILES:-apps/site packages/*/site packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:29.8467365Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:29.8467686Z Found 0 warnings and 0 errors.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:29.8471916Z Finished in 1.0s on 662 files with 10 rules using 4 threads.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:29.8472509Z ==> lint: ok (1.6 s)
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:31.1126454Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:31.1148382Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:31.1161863Z > 4thandgoal-site@0.1.0 typecheck /home/runner/work/4thandgoal/4thandgoal/apps/site
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:31.1191509Z > next typegen && bun check --no-script
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:31.1221058Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:31.1221862Z Generating route types...
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:31.1251704Z ✓ Types generated successfully
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:31.1252181Z ✓ No type errors in 620 files [1.79s]
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:31.1252562Z ==> typecheck: ok (2.8 s)
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:52.4135990Z  436 pass
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:52.4136358Z  0 fail
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:52.4136708Z Ran 436 tests across 35 files. [23.39s]
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:52.4137137Z bun test exit code: 0
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:52.4137935Z PASS: no output line shows a request to the live API, a Fly address, Cross-Origin Request Blocked, ECONNREFUSED, ECANCELED.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:09:52.4138614Z ==> test: ok (24.2 s)
+site-unit (1)	Post Set up Bun	﻿2026-12-10T16:09:52.4356505Z Post job cleanup.
+site-unit (1)	Post Set up Node	﻿2026-12-10T16:09:52.5743718Z Post job cleanup.
+site-unit (1)	Post Set up Node	2026-12-10T16:09:52.6801451Z Cache hit occurred on the primary key node-cache-Linux-x64-pnpm-c42d92ead3475374ec5144f5185326472959858c163a8bafa6c38384ee9ae751, not saving cache.
+site-unit (1)	Post Set up pnpm	﻿2026-12-10T16:09:52.6922852Z Post job cleanup.
+site-unit (1)	Post Set up pnpm	2026-12-10T16:09:52.8162610Z Pruning is unnecessary.
+site-unit (1)	Post Check out the repository	﻿2026-12-10T16:09:52.8321340Z Post job cleanup.
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9118984Z [command]/usr/bin/git version
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9161501Z git version 2.56.1
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9190737Z Temporarily overriding HOME='/home/runner/work/_temp/413d3221-204e-4094-93ad-35eff593a45c' before making global git config changes
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9192103Z Adding repository directory to the temporary git global config as a safe directory
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9194369Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4thandgoal/4thandgoal
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9226189Z Removing SSH command configuration
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9231247Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9264046Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9558307Z Removing HTTP extra header
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9563295Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9611628Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9894933Z Removing includeIf entries pointing to credentials config files
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9902956Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9927737Z includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9928843Z includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9929828Z includeif.gitdir:/github/workspace/.git.path
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9930660Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9934834Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9956320Z /home/runner/work/_temp/git-credentials-88852fac-d958-4a8d-8fd0-557f103eddc9.config
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:52.9964927Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-88852fac\-d958\-4a8d\-8fd0\-557f103eddc9\.config
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:53.0006907Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:53.0030585Z /home/runner/work/_temp/git-credentials-88852fac-d958-4a8d-8fd0-557f103eddc9.config
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:53.0037172Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-88852fac\-d958\-4a8d\-8fd0\-557f103eddc9\.config
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:53.0071011Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:53.0094239Z /github/runner_temp/git-credentials-88852fac-d958-4a8d-8fd0-557f103eddc9.config
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:53.0101498Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-88852fac\-d958\-4a8d\-8fd0\-557f103eddc9\.config
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:53.0135115Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:53.0158158Z /github/runner_temp/git-credentials-88852fac-d958-4a8d-8fd0-557f103eddc9.config
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:53.0163922Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-88852fac\-d958\-4a8d\-8fd0\-557f103eddc9\.config
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:53.0195553Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+site-unit (1)	Post Check out the repository	2026-12-10T16:09:53.0454707Z Removing credentials config '/home/runner/work/_temp/git-credentials-88852fac-d958-4a8d-8fd0-557f103eddc9.config'
+site-unit (1)	Complete job	﻿2026-12-10T16:09:53.0599326Z Cleaning up orphan processes

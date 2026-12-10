@@ -1,4 +1,5 @@
-$ gh run view --repo bkwon94/4thandgoal --job 148944685277 --log | grep -n -E 'find \.scratch|evidence'
-40:site-unit (1)	Check out the repository	!/.scratch/*/evidence/
-$ gh run view --repo bkwon94/4thandgoal --job 148944685277 --log | grep -c -E 'find \.scratch|evidence/\*'
+$ grep -n -E "find \.scratch|evidence/" evidence/AT-17/site-unit-log.txt
+41:site-unit (1)	Check out the repository	!/.scratch/*/evidence/
+[grep exit 0]
+$ grep -c "find .scratch -path" evidence/AT-17/site-unit-log.txt
 0

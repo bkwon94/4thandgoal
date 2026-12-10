@@ -1,102 +1,102 @@
-$ gh run view 48491428701 --repo bkwon94/4thandgoal --log-failed
-site-unit (1)	Run the unit half of the site check	﻿2026-12-10T06:57:11.2374107Z ##[group]Run make check-site-unit
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.2374587Z [36;1mmake check-site-unit[0m
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.2397681Z shell: /usr/bin/bash -e {0}
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.2398117Z env:
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.2398414Z   BUN_TEST_SHARD: 1/1
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.2398818Z   BUN_TEST_BASE: HEAD^1
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.2399236Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.2399658Z ##[endgroup]
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.2485568Z ==> site: check:fast
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.4999373Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.5024201Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.5024778Z > 4thandgoal-site@0.1.0 check:fast /home/runner/work/4thandgoal/4thandgoal/apps/site
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.5026187Z > CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs && python3 -B ../../scripts/parallel.py lint 'pnpm lint' fmt 'pnpm fmt:check' typecheck 'pnpm typecheck' test 'node scripts/network-leak-check.mjs'
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.5026981Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.7909523Z (node:2601) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/4thandgoal/4thandgoal/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.7911062Z Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.7912520Z To eliminate this warning, add "type": "module" to /home/runner/work/4thandgoal/4thandgoal/apps/site/package.json.
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:11.7913656Z (Use `node --trace-warnings ...` to show where the warning was created)
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:12.7980648Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:12.8036801Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:12.8038239Z > 4thandgoal-site@0.1.0 fmt:check /home/runner/work/4thandgoal/4thandgoal/apps/site
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:12.8068981Z > cd ../.. && bun fmt --no-script --check --no-error-on-unmatched-pattern --ignore-pattern apps/site/next-env.d.ts ${FMT_FILES:-'apps/site/**/*.{ts,tsx,mjs,mts,css}' 'packages/*/site/**/*.{ts,tsx,css}' packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:12.8096597Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:12.8127281Z All 665 files are formatted.
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:12.8157259Z ==> fmt: ok (1.0 s)
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:13.7328810Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:13.7366802Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:13.7397546Z > 4thandgoal-site@0.1.0 lint /home/runner/work/4thandgoal/4thandgoal/apps/site
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:13.7433790Z > cd ../.. && apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern ${LINT_FILES:-apps/site packages/*/site packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:13.7467752Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:13.7556917Z Found 0 warnings and 0 errors.
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:13.7587147Z Finished in 1.3s on 663 files with 10 rules using 4 threads.
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:13.7646832Z ==> lint: ok (1.9 s)
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0614657Z  0 pass
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0637224Z  1 fail
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0666988Z bun test exit code: 1
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0697515Z bun test --isolate --parallel=4 --shard=1/1 --timings=bun-test-timings.json --changed=HEAD^1
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0727245Z The run takes only the tests that the diff since HEAD^1 can reach.
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0756954Z bun test v1.4.5 (a7733435c) 4x PARALLEL
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0776725Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0787077Z --changed: 1 changed file, running 1/221 test files
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0817201Z --shard=1/1: running 1/1 test file
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0846396Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0877807Z ##[group]src/lib/fast-loop-evidence.test.ts:
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0906928Z 1 | import { expect, test } from "bun:test";
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0936760Z 2 | 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0967437Z 3 | test("fails on purpose in CI for the fast-loop evidence of AT-16", () => {
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.0996906Z 4 |   expect(process.env.CI).toBeUndefined();
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1020299Z                              ^
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1026806Z error: expect(received).toBeUndefined()
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1029961Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1046256Z Received: "true"
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1046919Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1057324Z       at <anonymous> (/home/runner/work/4thandgoal/4thandgoal/apps/site/src/lib/fast-loop-evidence.test.ts:4:26)
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1065297Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1187294Z ##[error]Received: "true"
+$ gh run view 48593239431 --repo bkwon94/4thandgoal --log-failed
+site-unit (1)	Run the unit half of the site check	﻿2026-12-10T16:29:43.5065906Z ##[group]Run make check-site-unit
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.5066326Z [36;1mmake check-site-unit[0m
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.5086230Z shell: /usr/bin/bash -e {0}
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.5086633Z env:
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.5086899Z   BUN_TEST_SHARD: 1/1
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.5087214Z   BUN_TEST_BASE: HEAD^1
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.5087577Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.5087911Z ##[endgroup]
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.5308791Z ==> site: check:fast
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.7392871Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.7412577Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.7412984Z > 4thandgoal-site@0.1.0 check:fast /home/runner/work/4thandgoal/4thandgoal/apps/site
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.7414135Z > CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs && python3 -B ../../scripts/parallel.py lint 'pnpm lint' fmt 'pnpm fmt:check' typecheck 'pnpm typecheck' test 'node scripts/network-leak-check.mjs'
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:43.7414873Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:44.0983932Z (node:2398) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/4thandgoal/4thandgoal/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:44.0985371Z Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:44.0986549Z To eliminate this warning, add "type": "module" to /home/runner/work/4thandgoal/4thandgoal/apps/site/package.json.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:44.0987462Z (Use `node --trace-warnings ...` to show where the warning was created)
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:44.8470493Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:44.8498240Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:44.8538516Z > 4thandgoal-site@0.1.0 fmt:check /home/runner/work/4thandgoal/4thandgoal/apps/site
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:44.8570355Z > cd ../.. && bun fmt --no-script --check --no-error-on-unmatched-pattern --ignore-pattern apps/site/next-env.d.ts ${FMT_FILES:-'apps/site/**/*.{ts,tsx,mjs,mts,css}' 'packages/*/site/**/*.{ts,tsx,css}' packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:44.8599940Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:44.8656179Z All 665 files are formatted.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:44.8657058Z ==> fmt: ok (0.7 s)
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:45.6787697Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:45.6816094Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:45.6876447Z > 4thandgoal-site@0.1.0 lint /home/runner/work/4thandgoal/4thandgoal/apps/site
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:45.6917189Z > cd ../.. && apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern ${LINT_FILES:-apps/site packages/*/site packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:45.6945463Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:45.6945927Z Found 0 warnings and 0 errors.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:45.6946716Z Finished in 1.0s on 663 files with 10 rules using 4 threads.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:45.6947410Z ==> lint: ok (1.6 s)
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.0613290Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.0614240Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.0614805Z > 4thandgoal-site@0.1.0 typecheck /home/runner/work/4thandgoal/4thandgoal/apps/site
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.0617390Z > next typegen && bun check --no-script
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.0617822Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.0618077Z Generating route types...
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.0618686Z ✓ Types generated successfully
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.0619389Z ✓ No type errors in 621 files [1080.16ms]
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.0619927Z ==> typecheck: ok (1.9 s)
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8520744Z  0 pass
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8521342Z  1 fail
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8522023Z bun test exit code: 1
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8523217Z bun test --isolate --parallel=4 --shard=1/1 --timings=bun-test-timings.json --changed=HEAD^1
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8524681Z The run takes only the tests that the diff since HEAD^1 can reach.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8525580Z bun test v1.4.5 (a7733435c) 4x PARALLEL
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8526264Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8526595Z --changed: 1 changed file, running 1/221 test files
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8527230Z --shard=1/1: running 1/1 test file
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8527470Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8528165Z ##[group]src/lib/fast-loop-evidence.test.ts:
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8528726Z 1 | import { expect, test } from "bun:test";
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8529268Z 2 | 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8529853Z 3 | test("fails on purpose in CI for the fast-loop evidence of AT-16", () => {
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8530830Z 4 |   expect(process.env.CI).toBeUndefined();
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8531407Z                              ^
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8531939Z error: expect(received).toBeUndefined()
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8532268Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8532514Z Received: "true"
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8532755Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8533368Z       at <anonymous> (/home/runner/work/4thandgoal/4thandgoal/apps/site/src/lib/fast-loop-evidence.test.ts:4:26)
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8534109Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8562198Z ##[error]Received: "true"
 site-unit (1)	Run the unit half of the site check	
 site-unit (1)	Run the unit half of the site check	      at <anonymous> (/home/runner/work/4thandgoal/4thandgoal/apps/site/src/lib/fast-loop-evidence.test.ts:4:26)
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1198642Z (fail) fails on purpose in CI for the fast-loop evidence of AT-16 [0.62ms]
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1199198Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1199818Z ##[endgroup]
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1200145Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1200400Z  0 pass
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1200987Z  1 fail
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1201472Z  1 expect() calls
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1202086Z Ran 1 test across 1 file. [1.54s]
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1202417Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1202871Z FAIL: bun test did not pass, so this check counts nothing.
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1204154Z ==> test: FAILED with exit code 1 (2.2 s)
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1962183Z  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1962853Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1963294Z > 4thandgoal-site@0.1.0 typecheck /home/runner/work/4thandgoal/4thandgoal/apps/site
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1963966Z > next typegen && bun check --no-script
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1964230Z 
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1964398Z Generating route types...
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1964859Z ✓ Types generated successfully
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1965315Z ✓ No type errors in 621 files [1230.27ms]
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.1965781Z ==> typecheck: ok (2.4 s)
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.2160229Z  ELIFECYCLE  Command failed with exit code 1.
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.2334838Z make: *** [Makefile:113: check-site-unit] Error 1
-site-unit (1)	Run the unit half of the site check	2026-12-10T06:57:14.2342255Z ##[error]Process completed with exit code 2.
-check	Fail unless each job succeeded or was skipped	﻿2026-12-10T07:02:26.8578507Z ##[group]Run echo "The results of the jobs: $RESULTS"
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.8579176Z [36;1mecho "The results of the jobs: $RESULTS"[0m
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.8579686Z [36;1mif [ -z "$FULL" ]; then[0m
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.8580348Z [36;1m  echo "The select job gave no selection, so the check fails."[0m
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.8580898Z [36;1m  exit 1[0m
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.8581258Z [36;1mfi[0m
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.8581614Z [36;1mfor result in $RESULTS; do[0m
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.8582146Z [36;1m  if [ "$result" != "success" ] && [ "$result" != "skipped" ]; then[0m
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.8582822Z [36;1m    echo "A job has the result $result, so the check fails."[0m
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.8583367Z [36;1m    exit 1[0m
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.8583724Z [36;1m  fi[0m
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.8584295Z [36;1mdone[0m
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.9215563Z shell: /usr/bin/bash -e {0}
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.9216292Z env:
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.9216854Z   RESULTS: success success failure success skipped skipped skipped skipped success
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.9217557Z   FULL: false
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.9217903Z ##[endgroup]
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.9404693Z The results of the jobs: success success failure success skipped skipped skipped skipped success
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.9405994Z A job has the result failure, so the check fails.
-check	Fail unless each job succeeded or was skipped	2026-12-10T07:02:26.9426055Z ##[error]Process completed with exit code 1.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8572764Z (fail) fails on purpose in CI for the fast-loop evidence of AT-16 [0.29ms]
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8573298Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8573861Z ##[endgroup]
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8574140Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8574392Z  0 pass
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8574708Z  1 fail
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8575248Z  1 expect() calls
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8575729Z Ran 1 test across 1 file. [970.00ms]
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8576018Z 
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8576354Z FAIL: bun test did not pass, so this check counts nothing.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8576889Z ==> test: FAILED with exit code 1 (2.7 s)
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8741753Z  ELIFECYCLE  Command failed with exit code 1.
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8887192Z make: *** [Makefile:117: check-site-unit] Error 1
+site-unit (1)	Run the unit half of the site check	2026-12-10T16:29:46.8893549Z ##[error]Process completed with exit code 2.
+check	Fail unless each job succeeded or was skipped	﻿2026-12-10T16:29:52.2303668Z ##[group]Run echo "The results of the jobs: $RESULTS"
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2304243Z [36;1mecho "The results of the jobs: $RESULTS"[0m
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2304634Z [36;1mif [ -z "$FULL" ]; then[0m
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2305149Z [36;1m  echo "The select job gave no selection, so the check fails."[0m
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2305562Z [36;1m  exit 1[0m
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2305855Z [36;1mfi[0m
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2306144Z [36;1mfor result in $RESULTS; do[0m
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2306544Z [36;1m  if [ "$result" != "success" ] && [ "$result" != "skipped" ]; then[0m
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2307026Z [36;1m    echo "A job has the result $result, so the check fails."[0m
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2307417Z [36;1m    exit 1[0m
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2307704Z [36;1m  fi[0m
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2307957Z [36;1mdone[0m
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2621900Z shell: /usr/bin/bash -e {0}
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2622678Z env:
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2623139Z   RESULTS: success success failure skipped skipped skipped skipped skipped success success
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2623694Z   FULL: false
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2623952Z ##[endgroup]
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2778898Z The results of the jobs: success success failure skipped skipped skipped skipped skipped success success
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2779712Z A job has the result failure, so the check fails.
+check	Fail unless each job succeeded or was skipped	2026-12-10T16:29:52.2795322Z ##[error]Process completed with exit code 1.
