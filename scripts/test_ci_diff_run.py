@@ -5,6 +5,7 @@ real script of the gate in bash. The spec is .scratch/fast-loop/PRD.md, AT-15, A
 """
 import re
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from ci_select import JOBS, outputs
 
 REPO = Path(__file__).resolve().parent.parent
 WORKFLOW = (REPO / ".github/workflows/check.yml").read_text()
+MAKEFILE = (REPO / "Makefile").read_text()
 
 
 def job_text(name: str) -> str:
@@ -20,12 +22,15 @@ def job_text(name: str) -> str:
     return match.group(1)
 
 
-def gate(results: str) -> subprocess.CompletedProcess:
-    """Runs the run block of the gate step with the results of the jobs that it needs."""
-    block = re.search(r"^        run: \|\n((?:^          .*\n|^\n)+)", job_text("check"), re.M).group(1)
-    script = "\n".join(line[10:] for line in block.splitlines())
-    return subprocess.run(["bash", "-e", "-c", script], env={"RESULTS": results, "PATH": "/usr/bin:/bin"},
-                          capture_output=True, text=True)
+def run_block(job: str) -> str:
+    block = re.search(r"^        run: \|\n((?:^          .*\n|^\n)+)", job_text(job), re.M).group(1)
+    return "\n".join(line[10:] for line in block.splitlines())
+
+
+def gate(results: str, full: str = "false") -> subprocess.CompletedProcess:
+    """Runs the run block of the gate step with the results of the jobs that it needs and the full output of select."""
+    return subprocess.run(["bash", "-e", "-c", run_block("check")],
+                          env={"RESULTS": results, "FULL": full, "PATH": "/usr/bin:/bin"}, capture_output=True, text=True)
 
 
 class TheFirstJob(unittest.TestCase):
@@ -42,6 +47,29 @@ class TheFirstJob(unittest.TestCase):
                 job = job_text(name)
                 self.assertRegex("\n" + job, r"\n    needs: select\n")
                 self.assertIn(f"\n    if: needs.select.outputs.{name} == 'true'\n", "\n" + job)
+
+    def test_the_select_step_fails_when_the_rule_crashes(self):
+        # The runner starts a run block with "bash -e", so a pipe into tee must not hide the exit code of the rule.
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "scripts").mkdir()
+            (Path(folder) / "scripts/ci_select.py").write_text("raise SystemExit(1)\n")
+            env = {"EVENT": "pull_request", "GITHUB_OUTPUT": str(Path(folder) / "output"), "PATH": "/usr/bin:/bin"}
+            run = subprocess.run(["bash", "-e", "-c", run_block("select")], cwd=folder, env=env, capture_output=True,
+                                 text=True)
+        self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_the_scripts_job_runs_the_slow_tests_only_in_a_full_run(self):
+        # Story 17: a records-only PR runs the scripts lane, which leaves out scripts/slow/.
+        job = job_text("scripts")
+        self.assertRegex("\n" + job, r"\n    needs: select\n")
+        self.assertRegex(job, r"if: needs\.select\.outputs\.full == 'true'\n\s+run: make check-scripts\n")
+        self.assertRegex(job, r"if: needs\.select\.outputs\.full != 'true'\n\s+run: make check-scripts-lane\n")
+
+    def test_the_make_target_of_the_scripts_lane_runs_the_lane(self):
+        target = re.search(r"^check-scripts-lane:.*\n\t(.*)", MAKEFILE, re.M)
+        self.assertIsNotNone(target)
+        self.assertIn("$(scripts-lane)", target.group(1))
+        self.assertIn("python3 -B scripts/scripts_lane.py scripts", MAKEFILE)
 
     def test_the_site_unit_job_takes_its_base_from_the_select_job(self):
         self.assertIn("BUN_TEST_BASE: ${{ needs.select.outputs.site-unit-base }}", job_text("site-unit"))
@@ -69,6 +97,14 @@ class TheGate(unittest.TestCase):
                 run = gate(f"success skipped {result}")
                 self.assertEqual(run.returncode, 1)
                 self.assertIn(result, run.stdout)
+
+    def test_the_gate_fails_when_the_select_job_gave_no_selection(self):
+        run = gate("success success skipped skipped success", full="")
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("no selection", run.stdout)
+
+    def test_the_gate_reads_the_full_output_of_the_select_job(self):
+        self.assertIn("FULL: ${{ needs.select.outputs.full }}", job_text("check"))
 
     def test_no_step_of_the_gate_reads_the_last_run_on_main(self):
         # AT-22: a PR can merge while main is red.

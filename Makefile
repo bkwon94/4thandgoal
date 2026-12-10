@@ -2,7 +2,7 @@
 # Run "make help" to list the targets.
 
 .DEFAULT_GOAL := help
-.PHONY: help check check-fast check-scripts check-site check-site-unit check-site-browser check-pipeline check-pipeline-parallel check-pipeline-parallel-1 check-pipeline-parallel-2 check-pipeline-serial check-api check-api-1 check-api-2 check-packages
+.PHONY: help check check-fast check-scripts check-scripts-lane check-site check-site-unit check-site-browser check-pipeline check-pipeline-parallel check-pipeline-parallel-1 check-pipeline-parallel-2 check-pipeline-serial check-api check-api-1 check-api-2 check-packages
 
 # The command of each app, per target. Each app owns its rules, so the root only calls them.
 site-check = pnpm --dir apps/site check
@@ -99,6 +99,10 @@ check-fast: ## Run fast checks (BASE=<ref> selects changes since the merge base,
 # The -v flag lists each case, so the CI log names each test of the root scripts.
 check-scripts: ## Run the full check of the root scripts
 	@echo "==> scripts: check"; $(scripts-check) -v
+
+# A diff run of CI calls this target, so a PR with only records leaves out the slow tests of scripts/slow/.
+check-scripts-lane: ## Run the scripts lane: the root script tests without scripts/slow/
+	@$(scripts-lane)
 
 check-site: ## Run the full check of the site
 	@echo "==> site: check"; $(site-check)

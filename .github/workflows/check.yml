@@ -68,6 +68,7 @@ jobs:
 
       # The diff of a push needs only the trees of the before commit, so the fetch takes no file content. A before commit
       # that git cannot fetch, such as the zero commit of a new branch, gives a full run.
+      # pipefail fails the step when the rule fails, because tee alone exits 0 and the run would select no job.
       - name: Select the jobs of the run
         id: select
         env:
@@ -75,6 +76,7 @@ jobs:
           REF: ${{ github.ref }}
           BEFORE: ${{ github.event.before }}
         run: |
+          set -o pipefail
           base="HEAD^1"
           if [ "$EVENT" = "push" ]; then
             base="$BEFORE"
@@ -83,8 +85,9 @@ jobs:
           python3 -B scripts/ci_select.py "$EVENT" "$REF" "$base" | tee -a "$GITHUB_OUTPUT"
 
   # The root scripts read the records and the code alike and run in seconds on python3 alone, so each run runs them.
-  # The root scripts use only the Python standard library, so the python3 of the runner is enough.
+  # A full run runs each test of the root scripts. A diff run runs the scripts lane, which leaves out scripts/slow/.
   scripts:
+    needs: select
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -98,7 +101,12 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Run the check of the root scripts
+        if: needs.select.outputs.full == 'true'
         run: make check-scripts
+
+      - name: Run the scripts lane
+        if: needs.select.outputs.full != 'true'
+        run: make check-scripts-lane
 
   # The site check runs as two jobs at the same time, because the browser half alone takes most of the time.
   # The unit half needs no browser. "make check-site" runs both halves in sequence.
@@ -164,11 +172,10 @@ jobs:
       - name: Run the unit half of the site check
         run: make check-site-unit
 
-  # Playwright runs in a matrix of shards. Each job runs the whole browser check, and each Playwright run in it takes only the
-  # tests of its shard, so each job builds each client again. Real CI times set the count: with 5 shards the jobs took 276 to
-  # 389 s on two runs, above the limit of 360 s. With 6 shards and the built-in split of Playwright, shard 1 took 363 s, because
-  # it held the slow first file of each run. The reporter scripts/playwright-shard-reporter.mjs now splits the tests by the
-  # time of each one in apps/site/playwright-timings.json, and the matrix has 7. Each job holds about 120 s of setup and builds. The serial projects keep one worker.
+  # Playwright runs in a matrix of 7 shards. Each job runs the whole browser check, and each Playwright run in it takes only
+  # the tests of its shard, so each job builds each client again. The reporter scripts/playwright-shard-reporter.mjs splits
+  # the tests by the time of each one in apps/site/playwright-timings.json. Each job holds about 120 s of setup and builds.
+  # The serial projects keep one worker.
   site-browser:
     needs: select
     if: needs.select.outputs.site-browser == 'true'
@@ -475,44 +482,31 @@ jobs:
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'api'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # The path gate reads the runs of Check with gh.
+    permissions:
+      contents: read
+      actions: read
     steps:
-      # The parent commit must be present for the diff, so the fetch takes two commits.
       - name: Check out the repository
         uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
-          fetch-depth: 2
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
           sparse-checkout-cone-mode: false
-      # A squash merge puts one commit on main, so the diff against the parent holds the whole change.
-      # The weekly publish pushes two commits, and the last one holds the published week. The image holds the sim file of
-      # the week, and the What-if reads the latest one, so a publish of a sim file deploys the API.
-      # The glob magic gives each pattern the meaning of a GitHub path filter: "*" stops at "/", and "**" does not.
+      # The base of the diff is the head commit of the last green push run of Check on main, because each green run starts
+      # the deploy. See scripts/api_change.py for the paths of the API. A failed gh call gives no base, so the job builds.
       - name: Find a change to a path of the API
         id: diff
         if: github.event_name == 'push'
         env:
           HEAD_SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet "${HEAD_SHA}^" "${HEAD_SHA}" -- \
-            ':(glob)apps/api/**' \
-            ':(glob)apps/pipeline/**' \
-            ':(glob)packages/league/python/**' \
-            ':(glob)packages/facts/python/**' \
-            ':(glob)packages/analyzer/python/**' \
-            ':(glob)clients/*/client.toml' \
-            ':(glob)clients/*/prompts/**' \
-            ':(glob)clients/*/published/*/week-*/sim.json' \
-            'pyproject.toml' \
-            'uv.lock' \
-            '.github/workflows/check.yml' \
-            '.github/workflows/deploy-api.yml'; then
-            echo "api=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "api=true" >> "$GITHUB_OUTPUT"
-          fi
+          base=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow Check --branch main --event push --status success \
+            --limit 1 --json headSha --jq '.[0].headSha // ""' || true)
+          python3 -B scripts/api_change.py "$base" "$HEAD_SHA" >> "$GITHUB_OUTPUT"
       - uses: superfly/flyctl-actions/setup-flyctl@v1
         if: github.event_name != 'push' || steps.diff.outputs.api == 'true'
       # The folder api-deploy holds the config and the name of the image. With no image file, the deploy uploads nothing.
@@ -606,7 +600,8 @@ jobs:
 
   # The gate. It runs even if a job fails or is cancelled. It passes a job that succeeded or that the select job skipped,
   # and fails on any other result, such as failure or cancelled. A failed select job skips each job and fails the gate.
-  # A skipped gate counts as a pass on a PR, so "if: always()" keeps the gate from a skip.
+  # A skipped gate counts as a pass on a PR, so "if: always()" keeps the gate from a skip. A select job with no output full
+  # selected nothing, so the gate fails on it too.
   check:
     if: always()
     needs: [select, scripts, site-unit, site-browser, pipeline-parallel, pipeline-serial, api, packages, rule-tests]
@@ -616,8 +611,13 @@ jobs:
       - name: Fail unless each job succeeded or was skipped
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
+          FULL: ${{ needs.select.outputs.full }}
         run: |
           echo "The results of the jobs: $RESULTS"
+          if [ -z "$FULL" ]; then
+            echo "The select job gave no selection, so the check fails."
+            exit 1
+          fi
           for result in $RESULTS; do
             if [ "$result" != "success" ] && [ "$result" != "skipped" ]; then
               echo "A job has the result $result, so the check fails."
