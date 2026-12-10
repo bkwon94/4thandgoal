@@ -47,11 +47,85 @@
     },
     {
       "files": [
+        "apps/site/**/*.test.*",
+        "packages/*/site/**/*.test.*",
+        "packages/design/lint/fixtures/site-test/**"
+      ],
+      "rules": {
+        "design/test-no-fake-timers-with-motion": "error",
+        "design/test-no-hand-restore": "error",
+        "design/test-no-module-spy": "error",
+        "design/test-no-storage-spy": "error"
+      }
+    },
+    {
+      "files": [
+        "apps/site/**/*.test.*",
+        "packages/design/lint/fixtures/site-test/global-write/**"
+      ],
+      "rules": {
+        "design/test-no-global-write": "error"
+      }
+    },
+    {
+      "files": [
+        "packages/*/site/**/*.test.*",
+        "packages/design/lint/fixtures/site-test/package-import/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@ui-sdk",
+                  "@ui-sdk/*"
+                ],
+                "message": "Only packages/design/site/ui/ imports @ui-sdk (ADR 0035). Import the wrapper in the ui folder of the design package."
+              },
+              {
+                "group": [
+                  "@/**",
+                  "**/apps/site/**",
+                  "!**/apps/site/src/fixtures/**"
+                ],
+                "message": "A package test imports nothing from the app. Use spyOn of bun:test in place of the stubs of apps/site/test/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
         "packages/design/site/ui/**/*.tsx",
         "packages/design/lint/fixtures/ui/**"
       ],
       "rules": {
         "no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/design/site/ui/**/*.test.*"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/**",
+                  "**/apps/site/**",
+                  "!**/apps/site/src/fixtures/**"
+                ],
+                "message": "A package test imports nothing from the app. Use spyOn of bun:test in place of the stubs of apps/site/test/."
+              }
+            ]
+          }
+        ]
       }
     }
   ]

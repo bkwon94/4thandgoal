@@ -1,0 +1,38 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: a temp repo whose PR range base..HEAD changes the Then line of AT-1 and leaves ## Revisions at "None yet." A second commit holds only VERDICTS.md. Run from the temp clone of the Spec branch.
+
+$ cd /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo19 && git log --oneline --name-only base..HEAD && git diff base..HEAD -- fx/ACCEPTANCE.md
+c8d0419 Judge round 1
+fx/VERDICTS.md
+4c2d2ff Change the Then line of AT-1
+fx/ACCEPTANCE.md
+diff --git a/fx/ACCEPTANCE.md b/fx/ACCEPTANCE.md
+index c3bad58..b4be451 100644
+--- a/fx/ACCEPTANCE.md
++++ b/fx/ACCEPTANCE.md
+@@ -7,7 +7,7 @@ App: root
+ Stories: 1
+ Given: a fixture.
+ When: the agent runs a command.
+-Then: it exits 0.
++Then: it exits 0 and prints one line.
+ Evidence: the command and its exit code.
+ 
+ AT-2: The second fixture test
+exit code: 0
+
+$ cd /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo19 && sed -n '/## Revisions/,$p' fx/ACCEPTANCE.md
+## Revisions
+
+None yet.
+exit code: 0
+
+# When:
+$ python3 -B scripts/verdict.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo19/fx/ACCEPTANCE.md --verdicts /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo19/fx/VERDICTS.md --evidence /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo19/fx/EVIDENCE.md --feature /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo19/fx --commits base..HEAD
+1 offense.
+
+fx/ACCEPTANCE.md:5  acceptance/no-revision
+  AT-1 changed, and `## Revisions` has no new dated line.
+  Rule: a test of ACCEPTANCE.md changes only with Brian, and each change adds a dated Revision line (docs/adr/0026-the-judge-gives-the-test-verdicts.md).
+  Fix: get the approval of Brian with `4ag:to-acceptance`, then add the line `- <date>: <the change>`.
+exit code: 1

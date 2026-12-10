@@ -1,9 +1,9 @@
 # Codex
 
 This runbook sets up Codex to run the 4ag flow in this repo.
-Brian does each step by hand, once. Each step gives the reason, the exact values, and a check.
+Brian does each step by hand, once.
 
-Do the steps in order. Run the check of each step before the next one. If a check fails, stop.
+Do the steps in order. If a check fails, stop.
 
 ## 1. Trust the project in Codex
 
@@ -46,8 +46,6 @@ The source is in the cache of the `mattpocock-skills` plugin. The path holds a v
 mkdir -p ~/.agents/skills && ln -s ~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/1.3.1/skills/engineering/research ~/.agents/skills/research
 ```
 
-Check: `test -f ~/.agents/skills/research/SKILL.md && echo ok` prints `ok`.
-
 ## 4. Add the GitHub ruleset on `main`
 
 Why: the ruleset stops a push to `main` from any agent, in Claude and in Codex. It needs the check `verdict`. The Repository admin role on the bypass list lets the weekly `publish` still push.
@@ -62,22 +60,6 @@ In the repo `bkwon94/4thandgoal`, open Settings, Rules, Rulesets, New branch rul
 - Bypass list: Repository admin, with the mode Always
 
 Click Create.
-
-Check 1: this command lists the ruleset with the enforcement `active`.
-
-```
-gh api repos/bkwon94/4thandgoal/rulesets --jq '.[] | [.name,.enforcement] | @tsv'
-```
-
-Expected output: `main	active`
-
-Check 2: replace `<id>` with the id of the ruleset. Get the id from `gh api repos/bkwon94/4thandgoal/rulesets --jq '.[].id'`.
-
-```
-gh api repos/bkwon94/4thandgoal/rulesets/<id> --jq '.rules, .bypass_actors, .conditions'
-```
-
-The output holds the rules `deletion`, `non_fast_forward`, `required_status_checks`, and `pull_request`, and names `verdict` in `required_status_checks`. It shows the admin role, `actor_id` 5, with `bypass_mode` `always`. It shows `~DEFAULT_BRANCH` in `conditions.ref_name.include`.
 
 ## 5. Turn off the cached 4ag plugin in Codex
 
@@ -109,4 +91,4 @@ The source is in the cache of the `mattpocock-skills` plugin. The path holds a v
 mkdir -p ~/.agents/skills && ln -s ~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/1.3.1/skills/engineering/diagnosing-bugs ~/.agents/skills/diagnosing-bugs
 ```
 
-Check: `test -f ~/.agents/skills/diagnosing-bugs/SKILL.md && echo ok` prints `ok`.
+Run `python3 scripts/codex_doctor.py`.

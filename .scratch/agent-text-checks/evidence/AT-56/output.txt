@@ -1,0 +1,22 @@
+$ git ls-files docs/adr | grep 0040
+docs/adr/0040-a-rule-lives-in-a-script-and-its-prose-goes.md
+exit code: 0
+
+$ grep -n "0040" docs/adr/README.md
+63:| 0040 | [A rule lives in a script, and its prose goes](0040-a-rule-lives-in-a-script-and-its-prose-goes.md) |
+exit code: 0
+
+$ grep -n "0040" docs/adr/0016-*.md docs/adr/0019-*.md docs/adr/0033-*.md
+docs/adr/0033-a-quick-run-skips-the-spec-flow.md:21:  evidence, and gives PASS, FAIL, or BLOCKED for each item. ADR 0040 amends this: the quick Judge reads and writes
+docs/adr/0016-the-rules-are-checks.md:3:ADR 0040 amends this ADR: a rule that a script holds loses its prose, and a Step script leaves one Run line in a skill.
+docs/adr/0019-main-is-the-record-branch.md:5:ADR 0040 adds the guard of `main`: the prek hook stops each local commit on `main`, from an agent or from Brian.
+exit code: 0
+
+$ python3 -B -m unittest discover -s scripts -p test_adr_index.py -v
+test_each_adr_file_is_linked_and_each_link_resolves (test_adr_index.TheAdrIndexRule.test_each_adr_file_is_linked_and_each_link_resolves) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK
+exit code: 0

@@ -1,0 +1,29 @@
+$ python3 scripts/tracker_formats_rule.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-27
+(run at the root of the Spec worktree /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks)
+.scratch/odds/ACCEPTANCE.md:13  tracker/test-ticket
+  No ticket names AT-2.
+  Rule: each acceptance test has a ticket whose Spec line names it (docs/adr/0016-the-rules-are-checks.md).
+  Fix: add AT-2 to the Spec line of the ticket that makes it pass.exit code: 1
+
+$ git -C /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-27 ls-files
+.scratch/odds/ACCEPTANCE.md
+.scratch/odds/MAP.md
+.scratch/odds/PRD.md
+.scratch/odds/decisions/01-grill-the-draw.md
+.scratch/odds/issues/01-the-draw.md
+.scratch/odds/issues/02-the-spread.md
+docs/agents/state.md
+$ cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-27/.scratch/odds/issues/02-the-spread.md
+# 02: A ticket
+
+Spec: `.scratch/odds/PRD.md`. Acceptance tests AT-1.
+
+**App:** both
+
+**What to build:** a thing.
+
+**Blocked by:** 01
+
+**Status:** ready-for-agent
+
+- [ ] A box.

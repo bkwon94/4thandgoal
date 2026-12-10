@@ -1,0 +1,18 @@
+(temp clone /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/lint of the Spec worktree at 49398ffb; node_modules and apps/site/node_modules are symlinks to those of the Spec worktree; the fixture file apps/site/src/at33-fake-timers.test.tsx is new and uncommitted in the clone)
+
+$ cat -n apps/site/src/at33-fake-timers.test.tsx
+     1	import { it, jest } from "bun:test";
+     2	import { motion } from "framer-motion";
+     3	
+     4	it("fakes the timers of a motion part", () => {
+     5	  jest.useFakeTimers();
+     6	  return <motion.div />;
+     7	});
+$ LINT_FILES=apps/site/src/at33-fake-timers.test.tsx pnpm --dir apps/site lint
+
+> 4thandgoal-site@0.1.0 lint /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/lint/apps/site
+> cd ../.. && apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern ${LINT_FILES:-apps/site packages/*/site packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+
+apps/site/src/at33-fake-timers.test.tsx:5:3: error design(test-no-fake-timers-with-motion): Fake timers drop each pending timer of framer-motion when they end. Use setSystemTime to fix Date, or wait on the real timers.
+ ELIFECYCLE  Command failed with exit code 1.
+exit code: 1

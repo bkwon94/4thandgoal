@@ -20,6 +20,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import NamedTuple
 
+import names
+import pr_record
+
 ADR = "docs/adr/0026-the-judge-gives-the-test-verdicts.md"
 RULE = "every acceptance test has a PASS Test verdict from the Judge and no FAIL from Brian"
 HEADING = "test verdicts"
@@ -46,12 +49,14 @@ class Offense:
     rule_id: str
     what: str
     fix: str
+    rule: str = RULE
+    adr: str = ADR
 
     def format(self) -> str:
         return "\n".join([
             f"{self.path}:{self.line}  {self.rule_id}",
             f"  {self.what}",
-            f"  Rule: {RULE} ({ADR}).",
+            f"  Rule: {self.rule} ({self.adr}).",
             f"  Fix: {self.fix}",
         ])
 
@@ -235,6 +240,29 @@ def latest_verdict_comment(comments: list[dict], owner: str) -> dict | None:
     return picked
 
 
+def name_offenses(pr: dict) -> list[Offense]:
+    """An offense for each line of the PR title or body that holds a manager name or a team name. See names.py."""
+    texts = {"the PR title": pr.get("title") or "", "the PR body": pr.get("body") or ""}
+    return [Offense(hit.where, hit.line, names.RULE_ID, names.WHAT, names.FIX, names.RULE, names.ADR)
+            for hit in names.find_hits(texts, names.load_names())]
+
+
+def record_offenses(feature: str | None, evidence: str | None, commits: str | None) -> list[Offense]:
+    """An offense for each break of a record rule of the PR head or its commits. See pr_record.py."""
+    findings = []
+    if feature:
+        findings += pr_record.tickets_in_review(Path(feature))
+        flags = Path(feature, "FLAGS.md")
+        findings += pr_record.open_flags(flags) if flags.is_file() else []
+    if _is_file(evidence):
+        findings += pr_record.evidence_shape(Path(evidence))
+    if commits:
+        base, _, head = commits.partition("..")
+        repo = Path(feature or ".")
+        findings += pr_record.judge_commits(repo, base, head) + pr_record.acceptance_revisions(repo, base, head)
+    return [Offense(*finding) for finding in findings]
+
+
 def _is_file(path: str | None) -> bool:
     """Whether the path is set and names a file."""
     return bool(path) and Path(path).is_file()
@@ -265,8 +293,13 @@ def main(argv: list[str]) -> int:
     source.add_argument("--comment", help="a file with the text of one comment of Brian")
     source.add_argument("--comments", help="a JSON file of the PR comments, as the GitHub API lists them")
     parser.add_argument("--owner", help="with --comments: the login whose comments count")
+    parser.add_argument("--pr", help="a JSON file of the PR, as the GitHub API gives it, with its title and body")
+    parser.add_argument("--feature", help="the folder of the feature at the PR head, with its tickets and FLAGS.md")
+    parser.add_argument("--commits", metavar="BASE..HEAD", help="the commits of the PR, read with git in --feature")
     parser.add_argument("--summary", help="write the one-line summary to this file")
     args = parser.parse_args(argv)
+    if args.feature and not args.evidence:
+        args.evidence = str(Path(args.feature, "EVIDENCE.md"))
 
     acceptance = Path(args.acceptance).read_text()
     verdicts = _read(args.verdicts)
@@ -286,6 +319,9 @@ def main(argv: list[str]) -> int:
             result.offenses.extend(brian_fails(picked["body"], f"comment {picked['id']}"))
     elif args.comment:
         result.offenses.extend(brian_fails(Path(args.comment).read_text(), args.comment))
+    if args.pr:
+        result.offenses.extend(name_offenses(json.loads(Path(args.pr).read_text())))
+    result.offenses.extend(record_offenses(args.feature, args.evidence, args.commits))
     print(result.report())
     if args.summary:
         Path(args.summary).write_text(result.summary() + "\n")

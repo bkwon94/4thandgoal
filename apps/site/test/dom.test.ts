@@ -45,12 +45,13 @@ describe("the DOM of bun test", () => {
   });
 
   it("keeps the frames running when a test replaces setTimeout with a fake", async () => {
+    const realSetTimeout = globalThis.setTimeout;
     const fake = spyOn(globalThis, "setTimeout").mockImplementation(
       (() => 0) as unknown as typeof setTimeout,
     );
     // A frame timer on the fake `setTimeout` would never fire, and the frame timer would stay set.
     requestAnimationFrame(() => {});
-    fake.mockRestore();
+    fake.mockImplementation(realSetTimeout);
     const frame = new Promise((resolve) => requestAnimationFrame(resolve));
     const timeout = new Promise((resolve) => setTimeout(() => resolve("stalled"), 200));
     expect(await Promise.race([frame, timeout])).not.toBe("stalled");
@@ -83,9 +84,8 @@ describe("the DOM of bun test", () => {
   it("lets a spy on the prototype of Storage act after the first call", () => {
     localStorage.setItem("key", "real");
     expect(localStorage.getItem("key")).toBe("real");
-    const spy = spyOn(Storage.prototype, "getItem").mockImplementation(() => "fake");
+    spyOn(Storage.prototype, "getItem").mockImplementationOnce(() => "fake");
     expect(localStorage.getItem("key")).toBe("fake");
-    spy.mockRestore();
     expect(localStorage.getItem("key")).toBe("real");
     localStorage.clear();
   });

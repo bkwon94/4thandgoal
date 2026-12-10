@@ -17,6 +17,8 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable
 
+import names
+
 PROJECT = "4thandgoal"
 REPO = "bkwon94/4thandgoal"
 GITHUB = f"https://github.com/{REPO}/blob/main"
@@ -830,11 +832,18 @@ def take(args: argparse.Namespace) -> tuple[str, list[list[str]]]:
 
 
 def add(args: argparse.Namespace) -> tuple[str, list[list[str]]]:
-    """Plan one new task in the section. A section outside Bugs, Quick Wins, and Ideas warns and plans nothing."""
+    """Plan one new task in the section. A section outside Bugs, Quick Wins, and Ideas warns and plans nothing.
+    A title or a description with a manager name or a team name prints the hits, plans nothing, and exits 1."""
     args.target = args.title
     if args.section not in ADD_SECTIONS:
         print(f"warning: {args.section!r} is not a section for a new task. Use {', '.join(ADD_SECTIONS)}. "
               "Nothing changed.")
+        return args.title, []
+    known = names.load_names(args.root)
+    hits = names.find_hits({"the title": args.title, "the description": args.description}, known)
+    if hits:
+        print(names.report(hits, len(known)))
+        args.refused = True
         return args.title, []
     return args.title, plan_add(args.section, args.title, args.description, read_queue())
 
@@ -932,6 +941,8 @@ def main(argv: list[str]) -> int:
 
     try:
         _, plan = args.plan(args)
+        if getattr(args, "refused", False):
+            return 1
         # A subcommand that writes files in place of `td` commands sets its own runner.
         getattr(args, "run", run_plan)(plan, args.dry_run)
     except QueueError as error:

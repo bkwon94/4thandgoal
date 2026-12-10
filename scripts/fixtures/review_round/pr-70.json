@@ -1,0 +1,30 @@
+{
+  "threads": [],
+  "reviews": [],
+  "comments": [
+    {
+      "id": 7015301311,
+      "user": {
+        "login": "bkwon94"
+      },
+      "created_at": "2026-11-19T16:31:06Z",
+      "body": "Change request: give each smoke run its own API and its own site server, each on a free port.\n\nToday the smoke run serves the site on the fixed port 4173 and calls whatever API answers on port 8080. If another session holds 8080, the smoke run drives that session's API and its branch code, so a green or red result can be for the wrong code. If another session holds 4173, the second run cannot start. A fixed port must not block other work.\n\nAfter the change, two sessions can run a smoke run at the same time. Each run starts and stops its own API and server, and its API calls reach only its own API.\n\nRecord new evidence for AT-5, AT-6, AT-7, AT-8, AT-9, AT-10, and AT-11, and run a fresh Judge on them.\n"
+    },
+    {
+      "id": 7017144909,
+      "user": {
+        "login": "bkwon94"
+      },
+      "created_at": "2026-11-19T17:43:42Z",
+      "body": "> Change request: give each smoke run its own API and its own site server, each on a free port.\n\nDone in `8e3baa6d`. The proof is in `7f1a6441`, the evidence in `c0d54eac`, and the Test verdicts of the Judge in `8da67266`.\n\n- Each smoke run and each evidence round serves `out/` on a free port. Then it starts `make -C apps/api api-evidence` on a free port, with only that site origin allowed. It builds against that API URL and stops both at the end, also on a failure.\n- The start waits for the Uvicorn line of its own port and a 200 from `/health`. If its API exits first, the start fails, even when another server answers on that port.\n- A page call to another local server fails the flow with `foreign local call: <method> <url>`.\n- `--no-api` runs with the API down (AT-7). Each smoke folder now holds `api.log`.\n- `api-evidence` uses its own env `.venv-api-evidence`, so it does not break the `.venv` of a check in the same checkout.\n\nTwo smoke runs ran at the same time in two worktrees. Both are green, on ports 61066/61067 and 61098/61099, and no process held a port after the runs: [free-ports](https://github.com/bkwon94/4thandgoal/blob/c0d54eac/.scratch/trusted-green/evidence/free-ports/). The AT-8 run also ran beside the AT-5 run, on its own ports.\n\nNew evidence: [AT-5](https://github.com/bkwon94/4thandgoal/blob/c0d54eac/.scratch/trusted-green/evidence/AT-5/) [AT-6](https://github.com/bkwon94/4thandgoal/blob/c0d54eac/.scratch/trusted-green/evidence/AT-6/) [AT-7](https://github.com/bkwon94/4thandgoal/blob/c0d54eac/.scratch/trusted-green/evidence/AT-7/) [AT-8](https://github.com/bkwon94/4thandgoal/blob/c0d54eac/.scratch/trusted-green/evidence/AT-8/) [AT-9](https://github.com/bkwon94/4thandgoal/blob/c0d54eac/.scratch/trusted-green/evidence/AT-9/) [AT-10](https://github.com/bkwon94/4thandgoal/blob/c0d54eac/.scratch/trusted-green/evidence/AT-10/) [AT-11](https://github.com/bkwon94/4thandgoal/blob/c0d54eac/.scratch/trusted-green/evidence/AT-11/)\n\nThe Judge now gives PASS to AT-5, AT-6, AT-7, AT-8, AT-9, AT-10, and AT-11.\n\n<!-- cpc:agent -->\n"
+    },
+    {
+      "id": 7017145566,
+      "user": {
+        "login": "bkwon94"
+      },
+      "created_at": "2026-11-19T17:43:43Z",
+      "body": "Feedback round 1\n\n- Change request (free ports for each smoke run): built in `8e3baa6d`, proved by two runs at the same time in `7f1a6441`.\n- New evidence for AT-5 to AT-11 in `c0d54eac`.\n- A fresh Judge on AT-5 to AT-11 in `8da67266`. The Judge now gives PASS to each of the seven.\n- The evidence runner gets the same free ports, because the same clash hit it on 2026-11-18 and AT-11 runs it.\n- Each worktree has its own grade cache, `data/cache/results/<client>/`. A saved grade there gave `claude_calls=0` in AT-10.\n\n<!-- cpc:agent -->\n"
+    }
+  ]
+}

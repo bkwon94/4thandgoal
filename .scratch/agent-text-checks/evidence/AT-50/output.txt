@@ -1,0 +1,58 @@
+$ git diff --name-only --diff-filter=A main...HEAD -- scripts/ | grep -v "/test_\|fixtures/\|/slow/"
+scripts/acceptance_rule.py
+scripts/codex_doctor.py
+scripts/frontier.py
+scripts/judge_diff.py
+scripts/lockfile_rule.py
+scripts/main_guard.py
+scripts/map_rule.py
+scripts/merge_ticket.py
+scripts/names.py
+scripts/pr_record.py
+scripts/preflight.py
+scripts/quick_file_rule.py
+scripts/retro_run.py
+scripts/review_round.py
+scripts/scripts_lane.py
+scripts/tracker_files.py
+scripts/tracker_fixture.py
+scripts/tracker_formats_rule.py
+scripts/tracker_refs_rule.py
+scripts/worktree.py
+exit code: 0
+
+$ python3 -S scripts/codex_doctor.py --help >/dev/null 2>&1; echo "scripts/codex_doctor.py exit $?"
+scripts/codex_doctor.py exit 0
+exit code: 0
+
+$ python3 -S scripts/frontier.py --help >/dev/null 2>&1; echo "scripts/frontier.py exit $?"
+scripts/frontier.py exit 0
+exit code: 0
+
+$ python3 -S scripts/judge_diff.py --help >/dev/null 2>&1; echo "scripts/judge_diff.py exit $?"
+scripts/judge_diff.py exit 0
+exit code: 0
+
+$ python3 -S scripts/merge_ticket.py --help >/dev/null 2>&1; echo "scripts/merge_ticket.py exit $?"
+scripts/merge_ticket.py exit 0
+exit code: 0
+
+$ python3 -S scripts/names.py --help >/dev/null 2>&1; echo "scripts/names.py exit $?"
+scripts/names.py exit 0
+exit code: 0
+
+$ python3 -S scripts/preflight.py --help >/dev/null 2>&1; echo "scripts/preflight.py exit $?"
+scripts/preflight.py exit 0
+exit code: 0
+
+$ python3 -S scripts/retro_run.py --help >/dev/null 2>&1; echo "scripts/retro_run.py exit $?"
+scripts/retro_run.py exit 0
+exit code: 0
+
+$ python3 -S scripts/review_round.py --help >/dev/null 2>&1; echo "scripts/review_round.py exit $?"
+scripts/review_round.py exit 0
+exit code: 0
+
+$ python3 -S scripts/worktree.py --help >/dev/null 2>&1; echo "scripts/worktree.py exit $?"
+scripts/worktree.py exit 0
+exit code: 0

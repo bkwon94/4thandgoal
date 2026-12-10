@@ -1,0 +1,34 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: the Spec worktree of agent-text-checks at 49398ffb, before the Judge commit (no VERDICTS.md exists yet), with main as the base. No PR exists yet, so pr.json holds a stand-in title and body, the same as in RECORD.md.
+
+$ git rev-parse --short HEAD; git rev-parse --short main; git branch --show-current; git log --oneline main..HEAD | wc -l; ls .scratch/agent-text-checks/; cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/at20/pr.json
+49398ffb
+5c94152c
+agent-text-checks
+      76
+ACCEPTANCE.md
+decisions
+evidence
+issues
+MAP.md
+PRD.md
+RECORD.md
+{
+ "title": "agent-text-checks: the rules of the workflow text become Rule tests and Step scripts",
+ "body": "Spec: .scratch/agent-text-checks/PRD.md"
+}
+exit code: 0
+
+# When:
+$ python3 -B scripts/verdict.py .scratch/agent-text-checks/ACCEPTANCE.md --verdicts .scratch/agent-text-checks/VERDICTS.md --evidence .scratch/agent-text-checks/EVIDENCE.md --pr /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/at20/pr.json --feature .scratch/agent-text-checks --commits main..HEAD --summary /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/at20/summary.txt
+1 offense.
+
+.scratch/agent-text-checks/VERDICTS.md:0  verdict/no-verdicts
+  No VERDICTS.md of the Judge holds the line `Test verdicts`.
+  Rule: every acceptance test has a PASS Test verdict from the Judge and no FAIL from Brian (docs/adr/0026-the-judge-gives-the-test-verdicts.md).
+  Fix: run the Judge. It writes the line `Test verdicts`, then one line `AT-<n>: PASS|FAIL|BLOCKED` per test.
+exit code: 1
+
+$ cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/at20/summary.txt
+1 offense. No VERDICTS.md of the Judge holds the line `Test verdicts`.
+exit code: 0

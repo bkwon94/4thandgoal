@@ -12,15 +12,14 @@ Break one spec into tickets at `.scratch/<slug>/issues/<NN>-<slug>.md`, and add 
 
 Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
 
-Start with the merge sweep: `python3 scripts/queue.py sweep`.
-
 Then complete the wait task of the tests: `python3 scripts/queue.py wait <slug> approve-acceptance --done`.
 
 ## Before you start
 
+Run `python3 scripts/preflight.py to-tickets <slug>`.
+
 1. Check that the skill `to-tickets` is in the available skill list. If it is missing, stop. Tell Brian its name. Do not guess its steps.
-2. Check that `.scratch/<slug>/PRD.md` and `.scratch/<slug>/ACCEPTANCE.md` exist. If one is missing, stop. Name the skill that writes it: `4ag:to-spec` or `4ag:to-acceptance`.
-3. Read both files, `docs/agents/issue-tracker.md`, and `docs/agents/state.md`.
+2. Read both files, `docs/agents/issue-tracker.md`, and `docs/agents/state.md`.
 
 ## Steps
 
@@ -36,25 +35,6 @@ Then complete the wait task of the tests: `python3 scripts/queue.py wait <slug> 
 10. After Brian approves the tickets, run `python3 scripts/queue.py push <path>` for each ticket. Then run `python3 scripts/queue.py wait <slug> approve-tickets --done`.
 
 ## The ticket
-
-Copy the shape of `.scratch/trusted-green/issues/*.md`:
-
-```markdown
-# <NN>: <Ticket title>
-
-Spec: `.scratch/<slug>/PRD.md`. Acceptance tests AT-<n> and AT-<n>.
-
-**App:** site, pipeline, or both.
-
-**What to build:** <the end-to-end behavior that this ticket makes work, from the reader's side>
-
-**Blocked by:** none, or the numbers of the tickets of this folder.
-
-**Status:** ready-for-agent
-
-- [ ] <A box that a check or a real run proves.>
-- [ ] <A box that a check or a real run proves.>
-```
 
 Name no source path and no code in a ticket, because they change fast. A published file, such as `page.json` or `managers.json`, is a name and may stay.
 

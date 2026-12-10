@@ -6,6 +6,7 @@ import { afterAll, describe, expect, it } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { resetModules } from "./reset-modules";
+import { stubEnv } from "./stubs";
 
 // A module that reads the env once, when it loads, as a module does that sets a constant from an env value at its top level.
 // The module is not in the folder of `os.tmpdir()`. On the first `import` of a path, the resolver of Bun reads each folder
@@ -23,14 +24,13 @@ afterAll(() => rmSync(folder, { recursive: true, force: true }));
 
 describe("resetModules", () => {
   it("loads a module again, so it reads the env as it is now", async () => {
-    process.env.RESET_MODULES_VALUE = "first";
+    stubEnv("RESET_MODULES_VALUE", "first");
     const first = await import(reader);
-    process.env.RESET_MODULES_VALUE = "second";
+    stubEnv("RESET_MODULES_VALUE", "second");
     expect((await import(reader)).seen).toBe("first");
 
     resetModules();
     const second = await import(reader);
-    delete process.env.RESET_MODULES_VALUE;
 
     expect(first.seen).toBe("first");
     expect(second.seen).toBe("second");

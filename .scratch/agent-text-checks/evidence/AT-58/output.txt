@@ -1,0 +1,123 @@
+$ command ls scripts
+__pycache__
+acceptance_rule.py
+apt_cache_rule.py
+changed_apps.py
+codex_doctor.py
+fixtures
+frontier.py
+judge_diff.py
+lockfile_rule.py
+main_guard.py
+map_rule.py
+merge_ticket.py
+names.py
+parallel.py
+pr_record.py
+preflight.py
+queue.py
+quick_file_rule.py
+rebuild.py
+rerun.py
+retro_run.py
+retry_rule.py
+review_round.py
+scope.py
+scripts_lane.py
+slow
+test_acceptance_rule.py
+test_adr_index.py
+test_apt_cache_rule.py
+test_changed_apps.py
+test_ci_pipeline_jobs.py
+test_ci_unit_shards.py
+test_codex_doctor.py
+test_deploy_api_gate.py
+test_frontier.py
+test_judge_diff.py
+test_lockfile_rule.py
+test_main_guard.py
+test_map_rule.py
+test_names.py
+test_parallel.py
+test_pr_record.py
+test_preflight.py
+test_queue.py
+test_quick_file_rule.py
+test_readme_paths.py
+test_rebuild.py
+test_rerun.py
+test_retro_run.py
+test_retro_skill.py
+test_retry_rule.py
+test_review_round.py
+test_scope.py
+test_scripts_lane.py
+test_skill_smoke.py
+test_tracker_formats_rule.py
+test_tracker_refs_rule.py
+test_verdict.py
+test_worktree.py
+tracker_files.py
+tracker_fixture.py
+tracker_formats_rule.py
+tracker_refs_rule.py
+verdict.py
+worktree.py
+exit code: 0
+
+$ git ls-files scripts | grep -v "/test_\|fixtures/"
+scripts/acceptance_rule.py
+scripts/apt_cache_rule.py
+scripts/changed_apps.py
+scripts/codex_doctor.py
+scripts/frontier.py
+scripts/judge_diff.py
+scripts/lockfile_rule.py
+scripts/main_guard.py
+scripts/map_rule.py
+scripts/merge_ticket.py
+scripts/names.py
+scripts/parallel.py
+scripts/pr_record.py
+scripts/preflight.py
+scripts/queue.py
+scripts/quick_file_rule.py
+scripts/rebuild.py
+scripts/rerun.py
+scripts/retro_run.py
+scripts/retry_rule.py
+scripts/review_round.py
+scripts/scope.py
+scripts/scripts_lane.py
+scripts/slow/__init__.py
+scripts/tracker_files.py
+scripts/tracker_fixture.py
+scripts/tracker_formats_rule.py
+scripts/tracker_refs_rule.py
+scripts/verdict.py
+scripts/worktree.py
+exit code: 0
+
+$ grep -rliE "fix group|fix-group|fix_group" scripts --include='*.py'
+scripts/test_pr_record.py
+scripts/pr_record.py
+exit code: 0
+
+$ grep -n -iE "group" .claude/plugin/skills/implement/build.md
+78:4. Sort the findings into groups that share no file. Two findings that share a file go in the same group. Give each group a letter: `a`, `b`, and so on.
+79:5. Check that no two groups share a file. Write the table of the groups, with the findings and the files of each.
+80:6. For each group:
+82:7. Start a fresh subagent per group. Start the subagents of all groups at the same time, within the limit of the harness. Give each one the brief below.
+89:Fix the review findings of group <letter> of the feature <slug> in the 4thandgoal repo.
+97:<the findings of the group>
+100:2. Change only the files of the group. If a fix needs another file, stop and report it.
+exit code: 0
+
+$ grep -niE "fix group|fix-group|fix_group" scripts/pr_record.py scripts/test_pr_record.py
+scripts/test_pr_record.py:114:        actions = ["recorded again", "fix group", "disagree: the row shows Bye 10"]
+scripts/pr_record.py:10:- No Evidence flag is open when the Judge runs. Each `Action:` of FLAGS.md is `recorded again`, `fix group`, or
+scripts/pr_record.py:25:ACTIONS = ("recorded again", "fix group", "disagree:")
+scripts/pr_record.py:95:    rule = "each Evidence flag has an Action before the Judge runs: recorded again, fix group, or disagree"
+scripts/pr_record.py:103:                                 "set the Action to `recorded again`, `fix group`, or `disagree: <why>`.", rule,
+exit code: 0

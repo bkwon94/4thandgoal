@@ -1,0 +1,12 @@
+(temp tracker /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/c35: a git clone of the Spec worktree at 49398ffb, with origin set to the GitHub remote, plus the feature demo with only PRD.md)
+Note: the When line has no --dry-run. The run adds --dry-run so the Merge sweep sends no command to the queue (the hard rule of this evidence run). The flag changes only the sweep, not the file check.
+
+$ find .scratch/demo | sort
+.scratch/demo
+.scratch/demo/PRD.md
+$ python3 scripts/preflight.py implement demo --dry-run
+Merge sweep: python3 scripts/queue.py sweep --dry-run
+0 commands planned, none sent.
+preflight/file: .scratch/demo/ACCEPTANCE.md is missing. Stop. Fix: run 4ag:to-acceptance demo first.
+preflight/file: .scratch/demo/issues is missing. Stop. Fix: run 4ag:to-tickets demo first.
+2 gaps.exit code: 1

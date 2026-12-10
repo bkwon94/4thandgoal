@@ -167,6 +167,26 @@ class TheJudgeRecord(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout)
         self.assertIn("AT-1 has FAIL", result.stdout)
 
+    def write_pr(self, body: str) -> Path:
+        folder = self.copy()
+        (folder / "pr.json").write_text(json.dumps({"title": "Agent text checks", "body": body}))
+        return folder
+
+    def test_at_9_a_manager_name_in_the_pr_body_is_one_offense_that_hides_the_name(self):
+        path = sorted((HERE.parent / "clients" / "cpc" / "data" / "2026").glob("**/users.json"))[0]
+        name = json.loads(path.read_text())[0]["display_name"]
+        folder = self.write_pr(f"## The spec\n\nThe card of {name} keeps its grade.\n")
+        result = self.run_check(folder, "--pr", str(folder / "pr.json"))
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertTrue(result.stdout.startswith("1 offense."), result.stdout)
+        self.assertIn("the PR body:3  names/manager-name", result.stdout)
+        self.assertNotIn(name.lower(), result.stdout.lower())
+
+    def test_at_10_a_clean_pr_body_adds_no_offense(self):
+        folder = self.write_pr("## The spec\n\nThe grade bar keeps its width.\n")
+        result = self.run_check(folder, "--pr", str(folder / "pr.json"))
+        self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_the_blob_sha_is_the_sha_of_git(self):
         data = (JUDGE / "EVIDENCE.md").read_bytes()
         git = subprocess.run(["git", "hash-object", "--stdin"], input=data, capture_output=True, check=True)

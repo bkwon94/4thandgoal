@@ -14,21 +14,17 @@ The agent never gives a Test verdict, because the agent built the work. A featur
 
 Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
 
-Start with the merge sweep: `python3 scripts/queue.py sweep`.
-
 The steps below hold the other calls.
 
 ## Before you start
 
 Write no file and make no branch before these checks pass.
 
+Run `python3 scripts/preflight.py quick`.
+
 1. Check that these global skills are in the available skill list: `diagnosing-bugs` and `tdd`. The table "The harness words" in `AGENTS.md` gives the name of `diagnosing-bugs` in each harness. The `4ag` skills ship with this skill, so do not check them.
 2. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps. In Codex, the install step of `diagnosing-bugs` is step 6 of `docs/agents/codex.md`.
-3. Check that the sandbox allows a write to `.git` and a call of `gh`. Run these two commands in the main checkout:
-   - `test -w "$(git rev-parse --git-common-dir)"`
-   - `gh api repos/{owner}/{repo} --jq .name`
-4. If one fails, stop. Tell Brian that the session needs the permission profile of the harness. Quote the error.
-5. Read `docs/agents/issue-tracker.md`, ADR 0033 in `docs/adr/`, and the Workflow section of `GLOSSARY.md`.
+3. Read `docs/agents/issue-tracker.md`, ADR 0033 in `docs/adr/`, and the Workflow section of `GLOSSARY.md`.
 
 ## Invocation
 
@@ -73,12 +69,11 @@ If a rule fails, do the boundary stop below. Make no branch, no quick file, and 
 ## Step 4: make the branch and the quick file
 
 1. Choose a slug of two to four lowercase words with hyphens. The branch is `bug-<slug>` for Bugs, or `win-<slug>` for Quick wins. Check that `git branch --list '<branch>'` prints nothing.
-2. Run this in the main checkout: `git worktree add .claude/worktrees/<branch> -b <branch> main`.
-3. Do the setup of the worktree in [`../implement/build.md`](../implement/build.md#the-setup-of-a-worktree).
-4. In the worktree, write the quick file in the shape of [`format.md`](format.md). The path is `.scratch/bugs/<slug>.md` for Bugs, or `.scratch/quick-wins/<slug>.md` for Quick wins.
-5. Commit the quick file with the message `Quick run: <title>`. The hook must pass.
-6. For each item from the queue, run `python3 scripts/queue.py take "<task name>" <path of the quick file>`. This puts the key line first in the task, so the next push finds the task and makes no duplicate.
-7. Run `python3 scripts/queue.py push <path of the quick file>`. The task gets the label `in-progress`.
+2. Run `python3 scripts/worktree.py <branch> main`.
+3. In the worktree, write the quick file in the shape of [`format.md`](format.md). The path is `.scratch/bugs/<slug>.md` for Bugs, or `.scratch/quick-wins/<slug>.md` for Quick wins.
+4. Commit the quick file with the message `Quick run: <title>`. The hook must pass.
+5. For each item from the queue, run `python3 scripts/queue.py take "<task name>" <path of the quick file>`. This puts the key line first in the task, so the next push finds the task and makes no duplicate.
+6. Run `python3 scripts/queue.py push <path of the quick file>`. The task gets the label `in-progress`.
 
 ## Step 5: stop once for "go"
 
@@ -173,7 +168,7 @@ Run the quick Judge once over each item whose method is not `text only`. See [`j
 1. Close the quick file, as [`format.md`](format.md#the-close) shows. Commit with the message `Close the quick run <slug>`. This is the last commit before the push.
 2. Push the branch: `git push -u origin <branch>`.
 3. Write the PR body of [`format.md`](format.md#the-pr) to a file in a scratch folder outside the repo, `<scratch>`.
-4. Check the body for the name of a league manager, as [`format.md`](format.md#no-manager-name) shows. Fix each hit.
+4. Run `python3 scripts/names.py <file> "<prefix> <title>"`.
 5. Run `gh pr create --base main --head <branch> --title "<prefix> <title>" --body-file <file>`. The prefix is `Bug:` for Bugs, or `Quick win:` for Quick wins.
 6. Run `python3 scripts/queue.py wait <folder> merge-pr <PR number>`. The folder is `bugs` or `quick-wins`. The wait task lands in `Bugs` or `Quick Wins`.
 7. Wait for the CI check: `gh pr checks <PR number> --watch`. If the check `Check` fails, read the log with `gh run view <run id> --log-failed`. Fix the cause in its own commit, then push.
@@ -195,8 +190,7 @@ At step 3, no branch and no quick file exist, so skip part 1. Run `git status --
 
 - Run each `git worktree` command in the main checkout. Commit only in the worktree of the run, never on `main`.
 - Never use `--no-verify`. Never force-push. Never merge to `main`. Brian merges the PR.
-- Never write a Test verdict. Copy only the lines of the quick Judge. See [`judge.md`](judge.md).
-- Never name a league manager in the PR title or body (ADR 0021).
+- Never write a Test verdict. See [`judge.md`](judge.md).
 - Only the merge puts `Status: done` on `main`. A quick file gets no row in `docs/agents/state.md`.
 
 ## A second start
