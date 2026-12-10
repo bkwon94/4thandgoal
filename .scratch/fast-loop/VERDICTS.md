@@ -1,5 +1,5 @@
 ACCEPTANCE.md: c7b51bf8d3c0c8a2896e0a401caa4793b9db5091
-EVIDENCE.md: 6ccd6955c4f93ffd8ef0bfa6d6961ff0b58d0627
+EVIDENCE.md: cff5e8cd865d878a8931473e9bab6480e282893c
 
 Test verdicts
 AT-1: PASS
@@ -31,9 +31,9 @@ AT-26: PASS
 AT-27: PASS
 AT-28: PASS
 AT-29: PASS
-AT-30: FAIL The Given line asks for the change of AT-1 staged, but output-1.txt and output-2.txt show only "1 file changed, 1 insertion(+)" and never name apps/site/src/lib/config.ts, so the files do not show that the timed commits held the site change that the Observation claims.
-AT-31: FAIL The Given line asks for the change of AT-2 staged, but output-1.txt and output-2.txt show only "1 file changed, 1 insertion(+)" and never name apps/pipeline/src/cornerstone/cli.py, so the files do not show that the timed commits held the pipeline change that the Observation claims.
-AT-32: FAIL The Given line asks for the change of AT-7 staged, but output-1.txt and output-2.txt show only "1 file changed, 1 insertion(+)" and never name .scratch/fast-loop/MAP.md, so the files do not show that the timed commits held the .scratch-only change that the Observation claims.
+AT-30: PASS
+AT-31: PASS
+AT-32: PASS
 AT-33: PASS
 AT-34: PASS
 AT-35: PASS
