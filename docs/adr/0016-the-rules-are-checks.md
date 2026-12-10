@@ -1,5 +1,7 @@
 # The rules are checks
 
+ADR 0040 amends this ADR: a rule that a script holds loses its prose, and a Step script leaves one Run line in a skill.
+
 A rule ran only when an agent chose to run it, and CI ran only on `main`. An agent follows the checks
 that run, so a rule with no check is no rule. We decided that one command holds every rule. `pnpm check`
 runs typecheck, test, build, and `check:export`. CI runs it on every push to any branch. A prek hook

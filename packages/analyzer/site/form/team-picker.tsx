@@ -6,13 +6,14 @@
 
 import { Button } from "@cpc/design/ui/button";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { Team } from "../lib/api";
 import { Avatar } from "@cpc/league/avatar";
 import { AVATAR_FALLBACK } from "@cpc/league/images";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { DURATION, EASE_OUT, INSTANT } from "@cpc/design/lib/motion";
 import { cn } from "@cpc/design/lib/utils";
+import { Radio, RadioGroup } from "@cpc/design/ui/radio";
 
 type TeamPickerProps = {
   // Also the name of the radio group, so two pickers on one page stay apart.
@@ -38,6 +39,7 @@ export function TeamPicker({
   const [open, setOpen] = useState(true);
   const off = useMotionOff();
   const fieldset = useRef<HTMLFieldSetElement>(null);
+  const legendId = useId();
   // The Change button leaves the page when the list opens, so focus moves to the chosen radio instead of the body.
   const focusAfterOpen = useRef(false);
   const collapsed = value !== null && !open;
@@ -46,7 +48,7 @@ export function TeamPicker({
   useEffect(() => {
     if (!open || !focusAfterOpen.current) return;
     focusAfterOpen.current = false;
-    fieldset.current?.querySelector<HTMLInputElement>("input:checked")?.focus();
+    fieldset.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus();
   }, [open]);
 
   function pick(rosterId: number) {
@@ -74,38 +76,31 @@ export function TeamPicker({
         <div className="pb-sp-1">
           <div
             className={cn(
-              "group min-h-touch rounded-card bg-card has-checked:bg-card-band has-checked:text-on-dark has-[input:focus-visible]:outline-accent flex items-center has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2",
+              "group min-h-touch rounded-card bg-card has-[[role=radio][data-checked]]:bg-card-band has-[[role=radio][data-checked]]:text-on-dark has-[[role=radio]:focus-visible]:outline-accent flex items-center has-[[role=radio]:focus-visible]:outline-2 has-[[role=radio]:focus-visible]:outline-offset-2",
               disabled && "opacity-40",
             )}
           >
-            <label
-              aria-disabled={disabled || undefined}
+            {/* The radio is the row: it holds the avatar and the names, so the whole row takes the tap and names the radio.
+                The ring of the focus sits on the card around it. */}
+            <Radio
+              value={String(team.roster_id)}
+              disabled={disabled}
               className={cn(
-                "min-h-touch gap-sp-3 px-sp-3 py-sp-1 flex min-w-0 flex-1 cursor-pointer items-center",
+                "min-h-touch gap-sp-3 px-sp-3 py-sp-1 flex min-w-0 flex-1 cursor-pointer items-center text-left outline-none",
                 disabled ? "cursor-not-allowed" : "press",
               )}
             >
-              {/* The input is visually hidden, and the row shows the choice. The input stays in the page for the keyboard and for screen readers. */}
-              <input
-                type="radio"
-                name={label}
-                value={team.roster_id}
-                checked={value === team.roster_id}
-                disabled={disabled}
-                onChange={() => pick(team.roster_id)}
-                className="sr-only"
-              />
               <Avatar
                 src={team.avatar ?? AVATAR_FALLBACK}
                 className="bg-page flex-none rounded-full object-cover"
               />
               <span className="flex min-w-0 flex-col">
                 <b className="text-row leading-tight font-extrabold">{team.team}</b>
-                <span className="text-meta text-mute group-has-checked:text-on-dark-muted">
+                <span className="text-meta text-mute group-has-[[role=radio][data-checked]]:text-on-dark-muted">
                   {team.manager}
                 </span>
               </span>
-            </label>
+            </Radio>
             {collapsed && (
               <Button
                 variant="plain"
@@ -126,13 +121,22 @@ export function TeamPicker({
 
   return (
     <fieldset ref={fieldset} className="m-0 min-w-0 border-0 p-0">
-      <legend className="mb-sp-2 text-meta text-accent-ink p-0 font-bold tracking-wide uppercase">
+      <legend
+        id={legendId}
+        className="mb-sp-2 text-meta text-accent-ink p-0 font-bold tracking-wide uppercase"
+      >
         {label}
       </legend>
-      <div className="flex flex-col">
+      <RadioGroup
+        aria-labelledby={legendId}
+        name={label}
+        value={value === null ? null : String(value)}
+        onValueChange={(next) => next !== null && pick(Number(next))}
+        className="flex flex-col"
+      >
         {/* With motion off, the rows switch at once, with no exit to wait for. initial={false}: the full list shows at once on load. */}
         {off ? rows : <AnimatePresence initial={false}>{rows}</AnimatePresence>}
-      </div>
+      </RadioGroup>
     </fieldset>
   );
 }

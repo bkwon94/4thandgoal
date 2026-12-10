@@ -1,0 +1,103 @@
+# cwd: <Spec worktree> at 8600fea2
+$ cd apps/site && bun test --isolate ../../packages/design/site/ui/pass-through.test.tsx
+bun test v1.4.5 (a7733435c)
+
+ 13 pass
+ 0 fail
+ 34 expect() calls
+Ran 13 tests across 1 file. [342.00ms]
+[exit 0]
+
+# The Wrapper files of the ui folder.
+# cwd: <Spec worktree> at 8600fea2
+$ ls packages/design/site/ui/*.tsx | grep -v '\.test\.tsx$'
+ packages/design/site/ui/avatar.tsx
+ packages/design/site/ui/bar-chart.tsx
+ packages/design/site/ui/button.tsx
+ packages/design/site/ui/checkbox.tsx
+ packages/design/site/ui/collapsible.tsx
+ packages/design/site/ui/field.tsx
+ packages/design/site/ui/input.tsx
+ packages/design/site/ui/label.tsx
+ packages/design/site/ui/meter.tsx
+ packages/design/site/ui/popover.tsx
+ packages/design/site/ui/radio.tsx
+ packages/design/site/ui/scroll-area.tsx
+ packages/design/site/ui/segmented-control.tsx
+ packages/design/site/ui/sheet.tsx
+ packages/design/site/ui/stop-card.tsx
+ packages/design/site/ui/tabs.tsx
+ packages/design/site/ui/toggle-group.tsx
+[exit 0]
+
+# The name of each test of the pass-through file.
+# cwd: <Spec worktree> at 8600fea2
+$ grep -nE "^\s*(it|test|describe)\(" packages/design/site/ui/pass-through.test.tsx
+32:describe("the pass-through of each Wrapper", () => {
+33:  it("label", () => {
+43:  it("input", () => {
+48:  it("radio", () => {
+58:  it("checkbox", () => {
+68:  it("field", () => {
+82:  it("collapsible", () => {
+94:  it("scroll-area", () => {
+105:  it("segmented-control", () => {
+115:  it("sheet", () => {
+127:  it("stop-card", async () => {
+138:  it("toggle-group", () => {
+150:  it("tabs", () => {
+166:  it("bar-chart", () => {
+[exit 0]
+
+# Each test file of the ui folder that renders a Wrapper with data-agent-test.
+# cwd: <Spec worktree> at 8600fea2
+$ grep -lE "data-agent-test" packages/design/site/ui/*.test.tsx; echo "---"; grep -nE "data-agent-test" packages/design/site/ui/*.test.tsx | grep -v pass-through
+packages/design/site/ui/button.test.tsx
+packages/design/site/ui/collapsible.test.tsx
+packages/design/site/ui/meter.test.tsx
+packages/design/site/ui/avatar.test.tsx
+packages/design/site/ui/pass-through.test.tsx
+packages/design/site/ui/popover.test.tsx
+---
+packages/design/site/ui/collapsible.test.tsx:12:      <CollapsibleTrigger aria-label="Show the fold" data-agent-test="fold">
+packages/design/site/ui/collapsible.test.tsx:23:  it("passes aria-label and data-agent-test through to the trigger", () => {
+packages/design/site/ui/collapsible.test.tsx:26:    expect(trigger.getAttribute("data-agent-test")).toBe("fold");
+packages/design/site/ui/avatar.test.tsx:11:    <Avatar aria-label="Team One" data-agent-test="face" role="img">
+packages/design/site/ui/avatar.test.tsx:21:  it("passes aria-label and data-agent-test to the element with the role", () => {
+packages/design/site/ui/avatar.test.tsx:24:    expect(face.getAttribute("data-agent-test")).toBe("face");
+packages/design/site/ui/button.test.tsx:18:    render(<Button variant="plain" aria-label="Close the sheet" data-agent-test="close" />);
+packages/design/site/ui/button.test.tsx:20:    expect(button.getAttribute("data-agent-test")).toBe("close");
+packages/design/site/ui/button.test.tsx:43:        render={<span data-agent-test="grade" />}
+packages/design/site/ui/button.test.tsx:53:    expect(button.getAttribute("data-agent-test")).toBe("grade");
+packages/design/site/ui/meter.test.tsx:12:  it("passes aria-label and data-agent-test to the element with the role", () => {
+packages/design/site/ui/meter.test.tsx:13:    render(<Meter value={62.5} aria-label="Share of the points" data-agent-test="share" />);
+packages/design/site/ui/meter.test.tsx:15:    expect(meter.getAttribute("data-agent-test")).toBe("share");
+packages/design/site/ui/popover.test.tsx:14:      <PopoverTrigger aria-label="Open the hint" data-agent-test="trigger">
+packages/design/site/ui/popover.test.tsx:17:      <PopoverContent aria-label="The hint" data-agent-test="content">
+packages/design/site/ui/popover.test.tsx:28:    expect(trigger.getAttribute("data-agent-test")).toBe("trigger");
+packages/design/site/ui/popover.test.tsx:35:    expect(dialog.getAttribute("data-agent-test")).toBe("content");
+[exit 0]
+
+# The 6 test files that hold a pass-through test, run together.
+# cwd: <Spec worktree> at 8600fea2
+$ cd apps/site && bun test --isolate ../../packages/design/site/ui/button.test.tsx ../../packages/design/site/ui/collapsible.test.tsx ../../packages/design/site/ui/meter.test.tsx ../../packages/design/site/ui/avatar.test.tsx ../../packages/design/site/ui/popover.test.tsx ../../packages/design/site/ui/pass-through.test.tsx
+bun test v1.4.5 (a7733435c)
+
+../../packages/design/site/ui/button.test.tsx:
+An update to Button inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ 33 pass
+ 0 fail
+ 79 expect() calls
+Ran 33 tests across 6 files. [1.91s]
+[exit 0]
+

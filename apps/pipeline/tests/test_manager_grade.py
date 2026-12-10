@@ -2,16 +2,15 @@
 Tests for the roster grade and the slot ranks of the managers file.
 They feed the score known parts, and they read the grade of each entry on the fixture snapshot of week 6.
 The grade reads the projections ahead, so some tests build projections that put a player above or below the line.
-Other tests change the saved points or the chart values of one roster and read its parts against the league.
+Other tests change the saved points of one roster and read its parts against the league.
 """
 import json
-from datetime import date
 
 import pytest
 from cpc import ROOT, cpc_client
 
 from league.history import load_history
-from league.models import ChartValues, History, PastWeek
+from league.models import History, PastWeek
 from league.parse import parse_week
 from league.paths import client_dir
 from league.provider.sleeper import load_raw
@@ -79,36 +78,33 @@ def test_each_band_at_its_edge(score, letter):
 
 
 def test_the_score_is_the_weighted_sum_of_the_parts():
-    assert grade_score(GradeParts(projection=1, production=1, trade_value=1, depth=1)) == 100
-    assert grade_score(GradeParts(projection=0, production=0, trade_value=0, depth=0)) == 0
-    assert grade_score(GradeParts(projection=1, production=0, trade_value=0, depth=0)) == GRADE_WEIGHTS["projection"]
-    assert grade_score(GradeParts(projection=0, production=0.5, trade_value=0, depth=0)) == (
-        GRADE_WEIGHTS["production"] / 2)
-    assert grade_score(GradeParts(projection=0, production=0, trade_value=1, depth=0)) == GRADE_WEIGHTS["trade_value"]
-    assert grade_score(GradeParts(projection=0, production=0, trade_value=0, depth=1)) == GRADE_WEIGHTS["depth"]
+    assert grade_score(GradeParts(projection=1, production=1, depth=1)) == 100
+    assert grade_score(GradeParts(projection=0, production=0, depth=0)) == 0
+    assert grade_score(GradeParts(projection=1, production=0, depth=0)) == GRADE_WEIGHTS["projection"]
+    assert grade_score(GradeParts(projection=0, production=0.5, depth=0)) == GRADE_WEIGHTS["production"] / 2
+    assert grade_score(GradeParts(projection=0, production=0, depth=1)) == GRADE_WEIGHTS["depth"]
 
 
-def test_the_score_reads_the_weights_45_30_10_15():
-    assert grade_score(GradeParts(projection=1, production=0, trade_value=0, depth=0)) == 45
-    assert grade_score(GradeParts(projection=0, production=1, trade_value=0, depth=0)) == 30
-    assert grade_score(GradeParts(projection=0, production=0, trade_value=1, depth=0)) == 10
-    assert grade_score(GradeParts(projection=0, production=0, trade_value=0, depth=1)) == 15
-    assert grade_score(GradeParts(projection=0.5, production=0.5, trade_value=0.5, depth=0.5)) == 50
+def test_the_score_reads_the_weights_50_33_17():
+    assert grade_score(GradeParts(projection=1, production=0, depth=0)) == 50
+    assert grade_score(GradeParts(projection=0, production=1, depth=0)) == 33
+    assert grade_score(GradeParts(projection=0, production=0, depth=1)) == 17
+    assert grade_score(GradeParts(projection=0.5, production=0.5, depth=0.5)) == 50
 
 
 @pytest.mark.parametrize("parts, letter", [
     # Every part in full gives 100, an A. There is no A+: a report card tops out at A.
-    (GradeParts(projection=1, production=1, trade_value=1, depth=1), "A"),
-    # Projection, trade value, and depth in full give 70, the edge of A.
-    (GradeParts(projection=1, production=0, trade_value=1, depth=1), "A"),
-    # Projection and trade value in full give 55, the edge of B.
-    (GradeParts(projection=1, production=0, trade_value=1, depth=0), "B"),
-    # Production, trade value, and depth in full give 55. Projection at 0 still reaches B.
-    (GradeParts(projection=0, production=1, trade_value=1, depth=1), "B"),
-    # Production and trade value in full give 40, the edge of C.
-    (GradeParts(projection=0, production=1, trade_value=1, depth=0), "C"),
-    # Production in full gives 30. Trade value a hair under full gives 39.99, under the edge of C.
-    (GradeParts(projection=0, production=1, trade_value=0.999, depth=0), "D"),
+    (GradeParts(projection=1, production=1, depth=1), "A"),
+    # Projection and production in full give 83, an A.
+    (GradeParts(projection=1, production=1, depth=0), "A"),
+    # Projection and depth in full give 67, a B.
+    (GradeParts(projection=1, production=0, depth=1), "B"),
+    # Projection in full gives 50, a C. A B needs 55.
+    (GradeParts(projection=1, production=0, depth=0), "C"),
+    # Production and depth in full give 50, a C.
+    (GradeParts(projection=0, production=1, depth=1), "C"),
+    # Production in full gives 33, under the edge of C.
+    (GradeParts(projection=0, production=1, depth=0), "D"),
 ])
 def test_a_score_at_a_band_edge_from_known_parts_reads_that_band(parts, letter):
     assert grade_letter(grade_score(parts)) == letter
@@ -153,7 +149,7 @@ def test_the_file_carries_the_letter_and_never_the_score(fixture_raw_dir, fixtur
 def test_each_entry_carries_the_part_ranks_in_the_order_of_the_weights(fixture_raw_dir, fixture_history_root):
     for entry in _entries(fixture_raw_dir, fixture_history_root):
         assert [part.key for part in entry.grade.parts] == list(GRADE_WEIGHTS)
-        assert list(GRADE_WEIGHTS) == ["projection", "production", "trade_value", "depth"]
+        assert list(GRADE_WEIGHTS) == ["projection", "production", "depth"]
 
 
 def test_the_part_ranks_place_each_roster_once_per_part(fixture_raw_dir, fixture_history_root):
@@ -166,12 +162,9 @@ def test_the_part_ranks_place_each_roster_once_per_part(fixture_raw_dir, fixture
 def test_a_roster_that_leads_a_part_ranks_1_on_it(fixture_raw_dir, fixture_history_root):
     snapshot = _snapshot(fixture_raw_dir, fixture_history_root)
     ahead, history = _ahead(load_raw(fixture_raw_dir)), _history(fixture_raw_dir, fixture_history_root)
-    # Roster 5 alone has chart value, so it leads the trade value part.
-    chart = ChartValues(week=6, date=date(2026, 10, 14), values={pid: 50.0 for pid in snapshot.rosters[5]})
-    inputs = SeasonInputs(snapshot=snapshot, projections_ahead=ahead, history=history, chart=chart)
+    inputs = SeasonInputs(snapshot=snapshot, projections_ahead=ahead, history=history)
     grades = roster_grades(inputs)
     parts = roster_parts(inputs)
-    assert {part.key: part.rank for part in grades[5].parts}["trade_value"] == 1
     for key in GRADE_WEIGHTS:
         leader = max(parts, key=lambda rid: (getattr(parts[rid], key), -rid))
         assert {part.key: part.rank for part in grades[leader].parts}[key] == 1, key
@@ -275,17 +268,6 @@ def test_a_roster_that_scored_a_lot_but_projects_low_ranks_higher(fixture_raw_di
     assert grade_score(after) > grade_score(before)
 
 
-def test_a_roster_with_high_chart_values_ranks_higher(fixture_raw_dir, fixture_history_root):
-    snapshot = _snapshot(fixture_raw_dir, fixture_history_root)
-    ahead, history = _ahead(load_raw(fixture_raw_dir)), _history(fixture_raw_dir, fixture_history_root)
-    chart = ChartValues(week=6, date=date(2026, 10, 14), values={pid: 50.0 for pid in snapshot.rosters[1]})
-    before = roster_parts(SeasonInputs(snapshot=snapshot, projections_ahead=ahead, history=history))
-    after = roster_parts(SeasonInputs(snapshot=snapshot, projections_ahead=ahead, history=history, chart=chart))
-    assert after[1].trade_value == 1.0
-    assert all(after[rid].trade_value == 0.0 for rid in after if rid != 1)
-    assert grade_score(after[1]) > grade_score(before[1])
-
-
 def _reads(raw_dir, root):
     snapshot = _snapshot(raw_dir, root)
     return _league_reads(SeasonInputs(snapshot=snapshot, projections_ahead=_ahead(load_raw(raw_dir)),
@@ -311,12 +293,6 @@ def test_the_places_read_puts_the_lowest_places_total_at_0_and_the_highest_at_1(
     assert all(places[rid] == 0.0 for rid in totals if totals[rid] == min(totals.values()))
     assert all(places[rid] == 1.0 for rid in totals if totals[rid] == max(totals.values()))
 
-
-def test_no_chart_gives_0_for_the_trade_value_part(fixture_raw_dir, fixture_history_root):
-    snapshot = _snapshot(fixture_raw_dir, fixture_history_root)
-    parts = roster_parts(SeasonInputs(snapshot=snapshot, projections_ahead=_ahead(load_raw(fixture_raw_dir)),
-                                      history=_history(fixture_raw_dir, fixture_history_root)))
-    assert all(part.trade_value == 0.0 for part in parts.values())
 
 
 def _slot(position, rank, depth="fine"):

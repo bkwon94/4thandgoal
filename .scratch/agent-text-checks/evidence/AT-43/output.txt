@@ -1,0 +1,22 @@
+(temp repo /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/judge, branch bug-two, the quick file committed at HEAD)
+
+$ git diff -U0 .scratch/bugs/two-bugs.md
+diff --git a/.scratch/bugs/two-bugs.md b/.scratch/bugs/two-bugs.md
+index 8e7450c..12acb49 100644
+--- a/.scratch/bugs/two-bugs.md
++++ b/.scratch/bugs/two-bugs.md
+@@ -13 +13 @@ Boundary: holds. 2 items of one kind; no new term or ADR; no moved seam; each do
+-Done condition: the draw prints level odds.
++Done condition: the draw prints any odds.
+@@ -18 +18 @@ Green: pending
+-Test verdict: pending
++Test verdict: PASS
+@@ -27 +27 @@ Green: pending
+-Test verdict: pending
++Test verdict: FAIL the spread prints two points
+$ python3 /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks/scripts/judge_diff.py .scratch/bugs/two-bugs.md 1 2
+.scratch/bugs/two-bugs.md:13  judge-diff/other-line
+  The line "Done condition: the draw prints level odds." changed. It is no verdict line.
+  Rule: a Judge changes only its own verdict lines, for the items of its brief (ADR 0033, ADR 0026).
+  Fix: run `git checkout -- .scratch/bugs/two-bugs.md`. Then start a fresh Judge on the items of the brief.
+1 offense.exit code: 1

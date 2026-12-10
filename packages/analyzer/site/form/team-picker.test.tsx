@@ -34,11 +34,11 @@ describe("TeamPicker avatar", () => {
     expect(renderPicker(null).getAttribute("src")).toBe(DEFAULT_SRC);
   });
 
-  it("swaps to the default avatar when a real avatar fails to load", () => {
+  it("shows the default avatar when a real avatar fails to load", () => {
     const img = renderPicker("https://cdn.test/a.png");
     expect(img.getAttribute("src")).toBe("https://cdn.test/a.png");
     fireEvent.error(img);
-    expect(img.getAttribute("src")).toBe(DEFAULT_SRC);
+    expect(img.parentElement!.querySelector(`img[src="${DEFAULT_SRC}"]`)).toBeTruthy();
   });
 });
 
@@ -55,6 +55,21 @@ function ControlledPicker() {
     />
   );
 }
+
+describe("TeamPicker radio group", () => {
+  it("is a ui-sdk radio group named by its label, and a press picks the team", () => {
+    render(<ControlledPicker />);
+    const group = screen.getByRole("radiogroup", { name: "My team" });
+    const radio = screen.getByRole("radio", { name: /Gridiron Ghosts/ });
+    expect(group.contains(radio)).toBe(true);
+    // A native radio has no aria-checked. The ui-sdk Radio is a button that carries it.
+    expect(radio.getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(radio);
+    expect(
+      screen.getByRole("radio", { name: /Gridiron Ghosts/ }).getAttribute("aria-checked"),
+    ).toBe("true");
+  });
+});
 
 describe("TeamPicker focus", () => {
   it("moves focus to the checked radio after a click on Change my team", () => {

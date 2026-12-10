@@ -169,7 +169,7 @@ describe("HomePage", () => {
     const teams = [
       { roster_id: 1, team: "Gridiron Ghosts", manager: "Ana", avatar: null, players: [] },
     ];
-    // A fresh Response for each call, because the egg board call of the shell reads its body first.
+    // A fresh Response for each call, because a Response body reads once.
     const fetchStub = mock().mockImplementation(() =>
       Promise.resolve(new Response(JSON.stringify({ teams }))),
     );
@@ -179,7 +179,6 @@ describe("HomePage", () => {
     // The list renders without a wait on the fetch.
     expect(screen.getByText("Week 6")).toBeTruthy();
     await waitFor(() => expect(sessionStorage.getItem("cpc.teams.2026")).not.toBeNull());
-    // The shell also asks for the egg board, so the check reads only the call to the teams route.
     const [teamsCall] = fetchStub.mock.calls.filter(([url]) => String(url).includes("/teams?"));
     expect(teamsCall[1].headers["X-League-Passphrase"]).toBe("localtest");
     expect(JSON.parse(sessionStorage.getItem("cpc.teams.2026")!).teams[0].team).toBe(
@@ -187,12 +186,13 @@ describe("HomePage", () => {
     );
   });
 
-  it("skips the fetch with no passphrase", () => {
+  it("sends no request to the API with no passphrase", async () => {
     const fetchStub = mock();
     stubGlobal("fetch", fetchStub);
     render(<HomePage />);
-    // The shell also asks for the egg board, so the check reads only the calls to the teams route.
-    expect(fetchStub.mock.calls.filter(([url]) => String(url).includes("/teams?"))).toEqual([]);
+    // The page effects of a part that calls the API on load run once the page has rendered.
+    await waitFor(() => expect(screen.getByText("Week 6")).toBeTruthy());
+    expect(fetchStub.mock.calls).toEqual([]);
   });
 });
 

@@ -1,0 +1,38 @@
+$ git ls-tree --name-only main scripts/ | grep -E "scripts/(queue|verdict|names)\.py$"   # scripts that main already holds
+scripts/queue.py
+scripts/verdict.py
+
+$ git diff --name-status main...HEAD -- scripts | grep "^A" | grep -v -E "test_|/slow/|_rule\.py|tracker_f"   # scripts that this spec adds, without tests and Rule tests
+A	scripts/codex_doctor.py
+A	scripts/fixtures/retro_run/pr-106.json
+A	scripts/fixtures/retro_run/pr-109.json
+A	scripts/fixtures/review_round/pr-109.json
+A	scripts/fixtures/review_round/pr-70.json
+A	scripts/fixtures/verdict/judge/evidence/AT-1/output.txt
+A	scripts/fixtures/verdict/judge/evidence/AT-2/rows.txt
+A	scripts/fixtures/verdict/judge/evidence/AT-3/rows.txt
+A	scripts/frontier.py
+A	scripts/judge_diff.py
+A	scripts/main_guard.py
+A	scripts/merge_ticket.py
+A	scripts/names.py
+A	scripts/pr_record.py
+A	scripts/preflight.py
+A	scripts/retro_run.py
+A	scripts/review_round.py
+A	scripts/scripts_lane.py
+A	scripts/worktree.py
+
+$ grep -n "Step script" .scratch/agent-text-checks/PRD.md | head -12
+1:# Agent text checks: the rules of the workflow text become Rule tests and Step scripts
+5:Apps: both. The site gets lint rules for its tests and a caller for the network leak check. The pipeline gets no code change. The root gets the Rule tests, the Step scripts, the guard of `main`, the new offenses of the verdict script, and the cuts in the `AGENTS.md` files, in `docs/agents/`, and in the `4ag` skills.
+22:Each rule that a script can hold moves into a Rule test or a Step script. The prose of that rule then goes in full.
+26:A Step script does one sequence of steps of a skill. The skill keeps one line for it: "Run `<command>`." The reason for each rule lives in the docstring of its script.
+67:36. As Brian, I want a Step script to check that the Judge changed only verdict lines, so that a Judge cannot edit an item.
+71:40. As an agent in Codex, I want each Step script to run the same way as in Claude Code, so that one skill text serves both.
+76:45. As Brian, I want one ADR to record the Step script and the full delete, so that a later reader knows why the text is short.
+85:- Groups 7 to 13 add Step scripts: the preflight, the worktree and the merge, the frontier, the Judge diff check, the review round, the Retro run, and the Codex doctor.
+89:- The ticket that adds a Rule test or a Step script also deletes the prose that it replaces, in the same merge into the Spec branch.
+90:- A Rule test leaves no line in the text. A Step script leaves one line: "Run `<command>`."
+108:- A test of a Step script that uses more than 1 second of CPU time moves to a folder that only the full check of the root scripts runs.
+120:- One script holds the manager names and the team names of each client. It has two callers: the Step script that opens a PR, and the workflow of the status `verdict`.

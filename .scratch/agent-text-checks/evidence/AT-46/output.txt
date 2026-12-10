@@ -1,0 +1,16 @@
+$ python3 scripts/review_round.py threads 109
+Round 1 of PR 109.
+No thread or comment of Brian is open.
+exit code: 0
+
+$ gh pr view 109 --comments
+GraphQL: Projects (classic) is being deprecated in favor of the new Projects experience, see: https://github.blog/changelog/2024-05-23-sunset-notice-projects-classic/. (repository.pullRequest.projectCards)
+exit code: 1
+
+$ gh pr view 109 --json comments,reviews --jq '{comments: [.comments[] | {author: .author.login, createdAt, body: (.body | split("\n")[0])}], reviews: [.reviews[] | {author: .author.login, state, body: (.body | split("\n")[0])}]}'
+{"comments":[],"reviews":[]}
+exit code: 0
+
+$ gh api repos/{owner}/{repo}/pulls/109/comments --jq 'length'
+0
+exit code: 0

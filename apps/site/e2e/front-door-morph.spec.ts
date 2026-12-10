@@ -49,7 +49,7 @@ async function openDoorWithChips(page: Page) {
   );
   await page.addInitScript(() => localStorage.setItem("cpc.passphrase", "test"));
   await page.goto(`${server.url}${DOOR}`);
-  await page.getByRole("dialog").getByRole("button").first().click();
+  await page.getByRole("dialog").getByRole("radio").first().click();
 }
 
 test.use({ viewport: { width: 375, height: 812 }, reducedMotion: "no-preference" });

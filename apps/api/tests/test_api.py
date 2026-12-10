@@ -52,7 +52,7 @@ from league.tunables import TEAMS_CACHE_SECONDS
 
 ET = ZoneInfo("America/New_York")
 # The client the builds and fetches of these tests read.
-# The models of the API, so the client holds the package values of eggs, as the real start reads them.
+# The models of the API, so the client holds the package values that the real start reads.
 CLIENT = cpc_client(models=VALUE_MODELS)
 FETCHED = datetime(2026, 10, 19, 9, 30, tzinfo=ET)
 # Monday night before the week 7 cutoff, so the trade week and the chart week are 6.
@@ -133,8 +133,7 @@ def with_week_9_chart(sources: Sources) -> Sources:
 
 @pytest.fixture
 def settings(repo):
-    return Settings(passphrases={"cpc": PASSPHRASE}, repo=repo, result_cache_dir=repo / "results",
-                    commissioner_keys={"cpc": "commissioner-test"})
+    return Settings(passphrases={"cpc": PASSPHRASE}, repo=repo, result_cache_dir=repo / "results")
 
 
 # The Case of the stub Advisor. It names no player and no number, so it passes the guards of any trade.
@@ -230,6 +229,21 @@ def test_health_needs_no_passphrase(settings, sources):
     response = _client(settings, sources).get("/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+@pytest.mark.parametrize("method, path", [("GET", "/clients/cpc/eggs/board"), ("POST", "/clients/cpc/eggs/check")])
+def test_an_eggs_path_answers_404_with_the_passphrase_and_without(settings, sources, method, path):
+    client = _client(settings, sources)
+    assert client.request(method, path, headers=HEADERS, json={}).status_code == 404
+    assert client.request(method, path, json={}).status_code == 404
+
+
+def test_the_settings_need_no_commissioner_key_and_no_eggs_folder(monkeypatch, tmp_path):
+    for name in ("CORNERSTONE_COMMISSIONER_KEY_CPC", "CORNERSTONE_EGGS_DIR"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("CORNERSTONE_PASSPHRASE_CPC", "secret")
+    monkeypatch.setenv("CORNERSTONE_REPO", str(tmp_path))
+    assert Settings.from_env(["cpc"]).passphrases == {"cpc": "secret"}
 
 
 def _team(body, roster_id):
@@ -2821,10 +2835,7 @@ SECOND_HEADERS = {"X-League-Passphrase": "norcal-test"}
 def _two_clients(settings, sources, analyzer=None):
     """An app that serves cpc and a second client on the same fixture league, each with its own sources."""
     cpc = _here(sources, settings)
-    # The second client takes no eggs, as norcal takes none, so it needs no commissioner key.
-    values = cpc.client.values.model_copy(
-        update={"packages": [name for name in cpc.client.values.packages if name != "eggs"]})
-    second = dataclasses.replace(cpc, client=cpc.client.model_copy(update={"slug": SECOND, "values": values}))
+    second = dataclasses.replace(cpc, client=cpc.client.model_copy(update={"slug": SECOND}))
     settings = dataclasses.replace(settings, passphrases={"cpc": PASSPHRASE, SECOND: SECOND_HEADERS["X-League-Passphrase"]})
     app = create_app(settings, [cpc.client, second.client], sources={"cpc": cpc, SECOND: second}, analyzer=analyzer)
     if analyzer is not None and not getattr(analyzer, "store", True):

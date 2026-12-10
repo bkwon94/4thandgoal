@@ -2,8 +2,9 @@
  * Tailwind entry, the design tokens, and the shadcn theme variables for the app routes. The brand of the client adds
  * the color roles. The fonts and the radii belong to the look, so they live here (ADR 0024). Pages in public/ do not load this file. Every other hex color and pixel size lives here.
  */
-/* The ui-sdk layer comes first, so the styles of the site win over the CSS that ui-sdk adds. */
-@layer ui-sdk;
+/* The ui-sdk layer comes first, so the styles of the site win over the CSS that ui-sdk adds. The layer file declares
+   the layer and holds the rules that the server HTML needs before hydration. */
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -13,7 +14,6 @@
    A glob over packages/ finds no file, so each package takes its own line. */
 @source "../../../../packages/analyzer/site";
 @source "../../../../packages/design/site";
-@source "../../../../packages/eggs/site";
 @source "../../../../packages/league/site";
 @source "../../../../packages/managers/site";
 @source "../../../../packages/midseason/site";
@@ -62,7 +62,7 @@
   --radius-card: 20px;
   --radius-tile: 18px;
   --radius-pill: 9999px;
-  /* A letter tile of the egg hunt: a square with a soft corner, as the squares of the logo. */
+  /* A letter tile: a square with a soft corner, as the squares of the logo. */
   --radius-letter: 4px;
   --radius-sm: var(--radius-pill);
   /* The midseason report keeps its corners small and draws no full pill (decision ticket 15): 8px on each card. */
@@ -112,17 +112,6 @@
   --spacing-ask: calc(var(--spacing-send) + 2 * var(--spacing-sp-1) + 2px);
   /* A row of the sheet of Your team: taller than a touch target, so twelve rows read as a calm list. */
   --spacing-row-touch: 52px;
-  /* The egg banner of the home page: one strip, edge to edge under the top band (ticket 07 of easter-eggs). */
-  --spacing-banner: 52px;
-  /* The letter tiles of the egg board. A long egg word, such as CORNERSTONE, takes the small tile, so its row fits a
-       phone. The feed tile leads a row of Latest claims, and the giant tile spells the egg word of a slide. Each giant
-       tile shrinks on a narrow phone, so the 11 letters of CORNERSTONE fit at 390px. */
-  --spacing-letter: 24px;
-  --spacing-letter-sm: 20px;
-  --spacing-feed-tile: 32px;
-  --spacing-giant-tile: 48px;
-  /* The glow of an egg still out on the grid of the egg board. */
-  --drop-shadow-egg: 0 0 4px var(--color-accent-text);
   /* The inner space of the hero: 28px on top and bottom, and 24px on the sides (ADR 0024). */
   --spacing-hero-y: 28px;
   --spacing-hero-x: var(--spacing-sp-6);
@@ -478,6 +467,25 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
+  /* A control on a touch screen. Two quick taps on a control, such as a step of the season sim, would zoom the page,
+     so manipulation keeps the pan and the pinch zoom and turns off only the double-tap zoom. It also lets the tap fire
+     at once. A long press on a button would select its label, and a label is a control, not content, so a button takes
+     no text selection. Body text keeps its selection, so a manager can still copy a name or a score.
+     A tab of the ui-sdk Tabs is the one element in a tablist with aria-selected, so that selector picks each tab. */
+  a[href],
+  button,
+  summary,
+  label,
+  [role="button"],
+  [role="tablist"] [aria-selected] {
+    touch-action: manipulation;
+  }
+  button,
+  [role="button"],
+  [role="tablist"] [aria-selected] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
 }
 
 /* The glow of the waiver page. A radial gradient cannot be a Tailwind class cleanly, so it lives here. */
@@ -511,23 +519,26 @@
   }
 }
 /* The Open card, after the method of the Showcase Card item (ADR 0028). The part sets --oc-dur and --oc-spring, the
-   curve from its spring sampler, and sets --oc-dur to 0s with reduced motion. A child selector of the open state and a
+   curve from its spring sampler, and the reduced-motion rule here sets --oc-dur to 0s. A child selector of the open state and a
    long linear() curve cannot be Tailwind classes cleanly, so they live here. */
 @layer components {
-  /* The height grows from 0fr to 1fr, the one height method of the site. The inner box clips the panel while it grows. */
+  /* The height grows from 0fr to 1fr, the one height method of the site. The inner box clips the panel while it grows.
+     The open state reads the data-open of the Collapsible panel, which drops it before the panel checks for a running
+     transition. So a close starts its transitions at once, and the panel stays shown until they end. */
   .oc-body {
     display: grid;
     grid-template-rows: 0fr;
     transition: grid-template-rows var(--oc-dur) var(--oc-spring);
   }
-  .open-card[data-open="true"] .oc-body {
+  .oc-body:has(> .oc-inner[data-open]) {
     grid-template-rows: 1fr;
   }
   .oc-inner {
     min-height: 0;
     overflow: hidden;
   }
-  /* The details come into focus from a 6px blur with a short rise, a beat behind the height, so no half-drawn text shows. */
+  /* The details come into focus from a 6px blur with a short rise, a beat behind the height, so no half-drawn text shows.
+     The panel finishes each transition that starts in the frame it opens, so the open starts from data-starting-style. */
   .oc-panel {
     opacity: 0;
     filter: blur(6px);
@@ -537,7 +548,7 @@
       filter calc(var(--oc-dur) * 0.9) ease,
       translate var(--oc-dur) var(--oc-spring);
   }
-  .open-card[data-open="true"] .oc-panel {
+  .oc-inner[data-open]:not([data-starting-style]) .oc-panel {
     opacity: 1;
     filter: blur(0);
     translate: 0 0;
@@ -571,6 +582,13 @@
     a:hover > .oc-roll > span,
     a:hover > .oc-roll::after {
       translate: 0 -100%;
+    }
+  }
+  /* Reduced motion ends each move of the card at once. The rule is CSS, so the server HTML and the first client render
+       hold the same inline value. The !important wins over the inline duration of the part. */
+  @media (prefers-reduced-motion: reduce) {
+    .open-card {
+      --oc-dur: 0s !important;
     }
   }
 }
@@ -635,13 +653,13 @@
     border-radius: var(--radius-hero);
   }
   .ix-layer[data-in] {
-    animation: ix-wipe 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: ix-wipe 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .ix-layer[data-in] > * {
-    animation: ix-zoom 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: ix-zoom 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .ix-layer[data-under] > * {
-    animation: ix-sink 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: ix-sink 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   /* Reduced motion drops the stagger delays too, so the roll and the rows reach the end state at once. */
   @media (prefers-reduced-motion: reduce) {
@@ -908,763 +926,6 @@
   }
 }
 
-/* The ground of the egg hunt: the grid and the glow sit only behind the art of an egg card, not behind its text.
-   An egg card has a two-line headline over the grid and the glow, and a box behind each line showed as a dark box over the line above
-   it. So an egg hero hides its full texture, and the art takes a soft oval of the texture.
-   The text then sits on the flat band color, its contrast is the contrast of its role pair, and axe can read it.
-   The ground comes first in its parent and the art after it is positioned, so the art paints over the ground. A negative
-   z-index would do the same, but axe then misreads the stack and cannot read the contrast of the art. Each use sets its
-   inset, so the box of the ground never reaches a line of text. */
-@layer components {
-  .egg-hero [data-hero-art="texture"] {
-    display: none;
-  }
-  .egg-art-ground {
-    position: absolute;
-    pointer-events: none;
-    mask-image: radial-gradient(closest-side, #000 45%, transparent);
-  }
-}
-
-/* The motion of the egg hunt (ADR 0024): the find, the crack, the claim sheet, and the hero card at the end of each path.
-   Each part takes the rise curve of the look. Keyframes with many steps cannot be Tailwind classes cleanly, so they live here. */
-@layer components {
-  /* The blur of the page under a find. */
-  .egg-scrim {
-    backdrop-filter: blur(6px);
-    animation: egg-fade 0.35s ease-out both;
-  }
-  /* The red ring that ripples out from the spot of the find, twice. */
-  .egg-ripple {
-    position: fixed;
-    width: 28px;
-    height: 28px;
-    margin: -14px 0 0 -14px;
-    border-radius: var(--radius-pill);
-    border: 2px solid var(--color-accent-text);
-    pointer-events: none;
-    animation: egg-ripple 1s var(--ease-rise) both;
-  }
-  .egg-ripple-late {
-    animation-delay: 0.18s;
-  }
-  /* A hero card rises in, and its four brackets close in from the corners. */
-  .egg-hero-in {
-    animation: egg-hero-in 0.6s var(--ease-rise) both;
-    box-shadow: 0 24px 80px rgb(0 0 0 / 0.6);
-  }
-  .egg-hero-in-late {
-    animation-delay: 0.4s;
-  }
-  .egg-hero-in [data-hero-art="bracket"] {
-    animation: 0.6s var(--ease-rise) 0.3s both;
-  }
-  .egg-hero-in [data-hero-art="bracket"]:nth-of-type(1) {
-    animation-name: egg-bracket-tl;
-  }
-  .egg-hero-in [data-hero-art="bracket"]:nth-of-type(2) {
-    animation-name: egg-bracket-tr;
-  }
-  .egg-hero-in [data-hero-art="bracket"]:nth-of-type(3) {
-    animation-name: egg-bracket-bl;
-  }
-  .egg-hero-in [data-hero-art="bracket"]:nth-of-type(4) {
-    animation-name: egg-bracket-br;
-  }
-  /* The egg bobs, and it wobbles once each bob. It turns on its base, as an egg on a table does. */
-  .egg-bob {
-    transform-origin: 50% 92%;
-    animation:
-      egg-bob 3.2s ease-in-out infinite,
-      egg-wobble 3.2s ease-in-out 1.2s infinite;
-  }
-  /* The red glow behind the egg breathes with the bob. */
-  .egg-halo {
-    position: absolute;
-    inset: -20px -30px;
-    border-radius: var(--radius-pill);
-    background: radial-gradient(closest-side, var(--color-accent-glow), transparent);
-    animation: egg-halo 3.2s ease-in-out infinite;
-  }
-  /* The crack of the egg, from the tap to the letter at 1.3 s (CRACK_MS of find-card.tsx). The tap squashes the egg
-       for 0.15 s, then it shakes harder while the lines draw and the light grows. At 0.56 s the shell bursts. */
-  .egg-shake {
-    transform-origin: 50% 92%;
-    /* The shake fills only forwards, so it leaves the squash alone until its own start. */
-    animation:
-      egg-squash 0.15s cubic-bezier(0.3, 0, 0.2, 1) both,
-      egg-tremble 0.41s linear 0.15s forwards;
-  }
-  /* Each half of the egg turns on its own middle as it flies off. A half stays hidden until the burst, and the whole
-       art shows in its place, so no seam of the two clips shows before the crack lines. */
-  .egg-half {
-    transform-box: fill-box;
-    transform-origin: 50% 50%;
-    visibility: hidden;
-  }
-  .egg-split-top {
-    animation:
-      egg-split-top 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) 0.56s both,
-      egg-half-in 0s linear 0.56s forwards;
-  }
-  .egg-split-bottom {
-    animation:
-      egg-split-bottom 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) 0.56s both,
-      egg-half-in 0s linear 0.56s forwards;
-  }
-  /* The whole art hides at the burst, as the halves show, so the halves fly apart alone. */
-  .egg-whole-out {
-    animation: egg-whole-out 0s linear 0.56s forwards;
-  }
-  /* Each glowing crack line draws out from the tap point over its own length, then fades as the shell bursts.
-       The part sets the length in --egg-line, the start after the squash in --egg-delay, and the time of the draw in --egg-draw. */
-  .egg-crack {
-    stroke-dasharray: var(--egg-line);
-    stroke-dashoffset: var(--egg-line);
-    filter: drop-shadow(0 0 2px var(--color-accent-text)) drop-shadow(0 0 7px var(--color-accent));
-    animation:
-      egg-draw var(--egg-draw) cubic-bezier(0.4, 0, 0.6, 1) var(--egg-delay) both,
-      egg-fade-out 0.15s ease-out 0.56s forwards;
-  }
-  /* The light inside the egg grows from the tap point while the lines draw, then fades as the shell bursts.
-       The part sets the start after the squash in --egg-delay, and the light is full at the burst. */
-  .egg-glow {
-    transform-box: fill-box;
-    transform-origin: 50% 50%;
-    animation:
-      egg-glow calc(0.56s - var(--egg-delay)) ease-in var(--egg-delay) both,
-      egg-fade-out 0.3s ease-out 0.56s forwards;
-  }
-  /* Each shard flies out from the tap point and turns as the shell bursts. The part sets --egg-dx, --egg-dy, and --egg-turn.
-       A shard stays hidden until the burst, so the squash and the lines show first. Its keyframes show it at the burst. */
-  .egg-shard {
-    transform-box: fill-box;
-    transform-origin: 50% 50%;
-    opacity: 0;
-    animation: egg-shard 0.7s cubic-bezier(0.15, 0.8, 0.3, 1) 0.56s forwards;
-  }
-  /* The flash that rings out from the tap point as the shell bursts. The part sets its left and top to the tap point. */
-  .egg-flash {
-    position: absolute;
-    width: 320px;
-    height: 320px;
-    margin: -160px 0 0 -160px;
-    border-radius: var(--radius-pill);
-    background: radial-gradient(
-      closest-side,
-      var(--color-on-dark),
-      var(--color-accent-glow) 40%,
-      transparent
-    );
-    pointer-events: none;
-    animation: egg-flash 0.6s ease-out 0.56s both;
-  }
-  /* The letter tile grows out of the tap point from a blur. The part sets its transform-origin to the tap point.
-       The curve overshoots, so the tile lands with a bounce. */
-  .egg-tile-rise {
-    animation: egg-tile-rise 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.64s both;
-  }
-  /* The red burst behind a tile as it lands. */
-  .egg-burst {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 120px;
-    height: 120px;
-    margin: -60px 0 0 -60px;
-    border-radius: var(--radius-pill);
-    background: radial-gradient(
-      closest-side,
-      var(--color-accent-text),
-      var(--color-accent-glow) 45%,
-      transparent
-    );
-    pointer-events: none;
-    animation: egg-burst 0.9s var(--ease-rise) 0.5s both;
-  }
-  .egg-burst-land {
-    animation-delay: 0.6s;
-  }
-  /* The claim sheet rises from the bottom edge. */
-  .egg-sheet-rise {
-    animation: egg-sheet-rise 0.5s var(--ease-rise) both;
-  }
-  /* The steps of the claim sheet rise in a stagger. */
-  .egg-up {
-    animation: egg-up 0.5s var(--ease-rise) both;
-  }
-  .egg-up-1 {
-    animation-delay: 0.08s;
-  }
-  .egg-up-2 {
-    animation-delay: 0.16s;
-  }
-  .egg-up-3 {
-    animation-delay: 0.24s;
-  }
-  .egg-up-4 {
-    animation-delay: 0.32s;
-  }
-  /* The picked team and a tile pop in. The curve overshoots a little. */
-  .egg-pop {
-    animation: egg-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
-  }
-  /* The ghost tile pulses where the letter lands. */
-  .egg-ghost {
-    animation: egg-ghost 1.6s ease-in-out infinite;
-  }
-  /* The red tile of the picked egg word beats. */
-  .egg-beat {
-    animation:
-      egg-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both,
-      egg-beat 1.6s ease-in-out 0.5s infinite;
-  }
-  /* The red tile drops into its slot on the hero card of a claim. */
-  .egg-land {
-    animation: egg-land 0.75s cubic-bezier(0.2, 1.4, 0.4, 1) 0.45s both;
-  }
-  /* The count of the egg word ticks up. */
-  .egg-tick {
-    animation: egg-tick 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.7s both;
-  }
-  /* The BLOCKED stamp lands on the tile of a block. */
-  .egg-stamp {
-    transform: rotate(-12deg);
-    animation: egg-stamp 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 0.6s both;
-  }
-  .egg-fade-in {
-    animation: egg-fade 0.4s ease-out both;
-  }
-  .egg-fade-in-late {
-    animation-delay: 0.9s;
-  }
-  /* A hole of the perforation of the claim ticket. It pops as the tear passes it, from the top down. */
-  .egg-hole {
-    transition:
-      transform 0.12s ease-out,
-      background-color 0.12s ease-out;
-  }
-  .egg-hole[data-popped="true"] {
-    transform: scale(2.2);
-    background-color: var(--color-page);
-    box-shadow: 0 0 0 1px var(--color-accent-text);
-  }
-  /* The stub of a ready ticket. Its arrow nudges to the right, so the stub reads as a thing to pull. */
-  .egg-stub-ready .egg-stub-arrow {
-    animation: egg-nudge 1.6s ease-in-out infinite;
-  }
-  /* A stub that a drag lets go of before a full tear springs back onto the ticket. */
-  .egg-stub-spring {
-    transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
-  }
-  /* A tap pulls the stub to its full tilt before it leaves. */
-  .egg-stub-pull {
-    transition: transform 0.35s ease-in;
-  }
-  /* The torn stub flutters off to the top right and fades. */
-  .egg-stub-flutter {
-    pointer-events: none;
-    animation: egg-flutter 0.9s cubic-bezier(0.3, 0.1, 0.6, 1) both;
-  }
-  /* A stub that comes back after a TAKEN or an error springs onto the ticket. */
-  .egg-stub-heal {
-    animation: egg-heal 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-  }
-  /* The light sweep across the ticket while the API answers. */
-  .egg-ticket-sweep {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      color-mix(in srgb, var(--color-accent-text) 18%, transparent),
-      transparent
-    );
-    background-size: 200% 100%;
-    animation: egg-sweep 0.9s linear infinite;
-  }
-  /* The stamp of the claim ticket sits at a tilt, with motion or without. */
-  .egg-ticket-stamp {
-    transform: rotate(-12deg);
-  }
-  .egg-ticket-stamp-in {
-    animation: egg-stamp 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both;
-  }
-}
-@keyframes egg-nudge {
-  0%,
-  60%,
-  100% {
-    transform: none;
-  }
-  30% {
-    transform: translateX(6px);
-  }
-}
-@keyframes egg-flutter {
-  0% {
-    transform: rotate(16deg) translate(20px, 6px);
-  }
-  30% {
-    transform: rotate(28deg) translate(70px, -30px);
-  }
-  100% {
-    transform: rotate(95deg) translate(380px, -80px);
-    opacity: 0;
-  }
-}
-@keyframes egg-heal {
-  0% {
-    transform: rotate(60deg) translate(160px, -40px);
-    opacity: 0;
-  }
-  60% {
-    opacity: 1;
-  }
-  100% {
-    transform: none;
-    opacity: 1;
-  }
-}
-@keyframes egg-sweep {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
-  }
-}
-@keyframes egg-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes egg-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes egg-ripple {
-  from {
-    transform: scale(0.4);
-    opacity: 1;
-  }
-  to {
-    transform: scale(5);
-    opacity: 0;
-  }
-}
-@keyframes egg-hero-in {
-  from {
-    transform: translateY(24px) scale(0.92);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-@keyframes egg-bracket-tl {
-  from {
-    transform: translate(-10px, -10px);
-    opacity: 0;
-  }
-}
-@keyframes egg-bracket-tr {
-  from {
-    transform: translate(10px, -10px);
-    opacity: 0;
-  }
-}
-@keyframes egg-bracket-bl {
-  from {
-    transform: translate(-10px, 10px);
-    opacity: 0;
-  }
-}
-@keyframes egg-bracket-br {
-  from {
-    transform: translate(10px, 10px);
-    opacity: 0;
-  }
-}
-@keyframes egg-bob {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -6px;
-  }
-}
-@keyframes egg-wobble {
-  0%,
-  72%,
-  100% {
-    rotate: 0deg;
-  }
-  77% {
-    rotate: -6deg;
-  }
-  82% {
-    rotate: 5deg;
-  }
-  87% {
-    rotate: -3deg;
-  }
-  92% {
-    rotate: 1deg;
-  }
-}
-@keyframes egg-halo {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(0.92);
-  }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.06);
-  }
-}
-/* The squash holds from 0.03 s to 0.11 s, so a frame at 0.05 s or 0.1 s shows it. A squash that only peaks passes
-   back through scale 1 by 0.1 s, and the eye and a frame both miss it. It springs back in the last 0.04 s. */
-@keyframes egg-squash {
-  0%,
-  100% {
-    transform: none;
-  }
-  20%,
-  72% {
-    transform: scale(1.07, 0.89);
-  }
-  88% {
-    transform: scale(0.98, 1.03);
-  }
-}
-@keyframes egg-tremble {
-  0% {
-    transform: none;
-  }
-  15% {
-    transform: translate(-1px, 0) rotate(-1deg);
-  }
-  30% {
-    transform: translate(2px, 0) rotate(1.5deg);
-  }
-  45% {
-    transform: translate(-2px, 1px) rotate(-2deg);
-  }
-  60% {
-    transform: translate(3px, 0) rotate(2.5deg);
-  }
-  75% {
-    transform: translate(-3px, 0) rotate(-3deg);
-  }
-  90% {
-    transform: scale(1.04);
-  }
-  100% {
-    transform: scale(1.06);
-  }
-}
-@keyframes egg-split-top {
-  to {
-    transform: translate(-30px, -120px) rotate(-32deg);
-    opacity: 0;
-  }
-}
-@keyframes egg-split-bottom {
-  to {
-    transform: translate(22px, 100px) rotate(18deg);
-    opacity: 0;
-  }
-}
-@keyframes egg-whole-out {
-  to {
-    visibility: hidden;
-  }
-}
-@keyframes egg-half-in {
-  to {
-    visibility: visible;
-  }
-}
-@keyframes egg-glow {
-  from {
-    opacity: 0;
-    transform: scale(0.2);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes egg-shard {
-  from {
-    opacity: 1;
-  }
-  to {
-    transform: translate(var(--egg-dx), var(--egg-dy)) rotate(var(--egg-turn));
-    opacity: 0;
-  }
-}
-@keyframes egg-flash {
-  0% {
-    opacity: 0;
-    transform: scale(0.1);
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.4);
-  }
-}
-@keyframes egg-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes egg-tile-rise {
-  0% {
-    transform: scale(0.15);
-    opacity: 0;
-    filter: blur(12px);
-  }
-  50% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  100% {
-    transform: none;
-    opacity: 1;
-    filter: none;
-  }
-}
-@keyframes egg-burst {
-  from {
-    transform: scale(0.2);
-    opacity: 1;
-  }
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-@keyframes egg-sheet-rise {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: none;
-  }
-}
-@keyframes egg-up {
-  from {
-    transform: translateY(8px);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-@keyframes egg-pop {
-  from {
-    transform: scale(0.3) rotate(-14deg);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-@keyframes egg-ghost {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-@keyframes egg-beat {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 var(--color-accent-glow);
-  }
-  50% {
-    box-shadow: 0 0 0 6px transparent;
-  }
-}
-@keyframes egg-land {
-  from {
-    transform: translateY(-90px) scale(1.7) rotate(-10deg);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-@keyframes egg-tick {
-  from {
-    transform: translateY(14px);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-@keyframes egg-stamp {
-  from {
-    transform: scale(2.4) rotate(-12deg);
-    opacity: 0;
-  }
-  to {
-    transform: rotate(-12deg);
-    opacity: 1;
-  }
-}
-/* Reduced motion shows each part of the hunt at rest, with no ring, no burst, and no pulse. The hunt also skips the crack. */
-@media (prefers-reduced-motion: reduce) {
-  .egg-scrim,
-  .egg-hero-in,
-  .egg-hero-in [data-hero-art="bracket"],
-  .egg-bob,
-  .egg-shake,
-  .egg-halo,
-  .egg-tile-rise,
-  .egg-sheet-rise,
-  .egg-up,
-  .egg-pop,
-  .egg-ghost,
-  .egg-beat,
-  .egg-land,
-  .egg-tick,
-  .egg-stamp,
-  .egg-fade-in,
-  .egg-stub-ready .egg-stub-arrow,
-  .egg-stub-heal,
-  .egg-ticket-stamp-in {
-    animation: none !important;
-  }
-  .egg-hole,
-  .egg-stub-pull,
-  .egg-stub-spring {
-    transition: none;
-  }
-  .egg-ripple,
-  .egg-burst,
-  .egg-crack,
-  .egg-glow,
-  .egg-shard,
-  .egg-flash,
-  .egg-ticket-sweep {
-    display: none;
-  }
-  /* The torn stub leaves with no flutter. */
-  .egg-stub-flutter {
-    animation: none !important;
-    visibility: hidden;
-  }
-}
-
-/* The egg word slider, after the method of the Stack Slider item (ADR 0028), turned to the side for a phone. The slider
-   sets --es-dur, --es-spring, and --es-on, which is 1 with motion and 0 with motion off. With motion off --es-dur is 0s
-   and every delay is 0, so each move is an instant change. The rest states of the slides and the letters live here,
-   because a state per data attribute and a long linear() curve cannot be Tailwind classes cleanly. */
-@layer components {
-  /* A move washes the frame into the red accent of a won slide, and back to the dark ground of an open slide. */
-  .egg-wash {
-    transition:
-      background-color var(--es-dur) ease,
-      border-color var(--es-dur) ease;
-  }
-  /* A neighbor slide rests to its side, small, tilted, blurred, and faded out. Its visibility turns off only when its
-       roll ends, so the roll stays in view, and a hidden slide never reaches axe or a tap. */
-  .egg-slide {
-    transition:
-      transform var(--es-dur) var(--es-spring),
-      filter calc(var(--es-dur) * 0.8) ease,
-      opacity calc(var(--es-dur) * 0.8) ease,
-      visibility 0s linear var(--es-dur);
-  }
-  .egg-slide[data-rel="-1"] {
-    transform: translateX(-70%) rotate(-4deg) scale(0.9);
-    filter: blur(6px);
-    opacity: 0;
-    visibility: hidden;
-  }
-  .egg-slide[data-rel="1"] {
-    transform: translateX(70%) rotate(4deg) scale(0.9);
-    filter: blur(6px);
-    opacity: 0;
-    visibility: hidden;
-  }
-  /* The shown slide turns visible at the start of its roll. */
-  .egg-slide[data-rel="0"] {
-    transform: none;
-    filter: none;
-    opacity: 1;
-    visibility: visible;
-    transition:
-      transform var(--es-dur) var(--es-spring),
-      filter calc(var(--es-dur) * 0.8) ease,
-      opacity calc(var(--es-dur) * 0.8) ease,
-      visibility 0s;
-  }
-  /* A slide that wraps from one side to the other moves behind the frame with no roll. */
-  .egg-slide[data-jump="true"] {
-    transition: none;
-  }
-  /* The giant word clips its letters, so a letter rolls in from under the word and out over it. The clip leaves room for
-       the red glow of a won letter. */
-  .egg-word {
-    clip-path: inset(-1.5rem -2rem);
-  }
-  /* The letters of the shown word roll in one after another, a beat behind the roll of the slide. */
-  .egg-letter {
-    transition: transform var(--es-dur) var(--es-spring);
-  }
-  .egg-word[data-roll="in"] .egg-letter {
-    transform: none;
-    transition-delay: calc((var(--k) * 30ms + 80ms) * var(--es-on));
-  }
-  /* The letters of the word that leaves roll out fast on an ease-in, in the same order. */
-  .egg-word[data-roll="out-up"] .egg-letter,
-  .egg-word[data-roll="out-down"] .egg-letter {
-    transition-duration: calc(var(--es-dur) * 0.6);
-    transition-timing-function: cubic-bezier(0.55, 0, 0.75, 0.2);
-    transition-delay: calc(var(--k) * 20ms * var(--es-on));
-  }
-  .egg-word[data-roll="out-up"] .egg-letter,
-  .egg-word[data-roll="wait-up"] .egg-letter {
-    transform: translateY(-200%);
-  }
-  .egg-word[data-roll="out-down"] .egg-letter,
-  .egg-word[data-roll="wait-down"] .egg-letter {
-    transform: translateY(200%);
-  }
-  /* A waiting word moves to its side at once, out of sight. */
-  .egg-word[data-roll="wait-up"] .egg-letter,
-  .egg-word[data-roll="wait-down"] .egg-letter {
-    transition: none;
-  }
-}
-/* Reduced motion makes each move of the slider instant from the first paint, before the slider reads the media query. */
-@media (prefers-reduced-motion: reduce) {
-  .egg-slider,
-  .egg-slider * {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-  }
-}
-
 /* The static HTML holds the start state of every reveal: no opacity and a small rise.
    With reduced motion or with no script, the content shows at rest from the first paint. */
 @media (prefers-reduced-motion: reduce), (scripting: none) {
@@ -1701,20 +962,6 @@ html:not([data-hydrated]) [data-draw] {
     animation-duration: 0ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* The egg hunt reads a long press on each element with a stable id, so iOS opens no callout there. A link and an
-   image keep the callout, so a long press on them still opens the menu of the browser. Text selection stays on, so
-   a manager can select a word of a blurb. The layout sets data-eggs on the root of a client that takes eggs, so
-   another client keeps the callout everywhere. */
-[data-eggs] [data-stable-id] {
-  -webkit-touch-callout: none;
-}
-[data-eggs] [data-stable-id] a,
-[data-eggs] [data-stable-id] img,
-[data-eggs] a[data-stable-id],
-[data-eggs] img[data-stable-id] {
-  -webkit-touch-callout: default;
 }
 
 /* The lift of the ask box and the sheen of a card of the front door. They read a variable, so the .dark block can
@@ -1778,20 +1025,30 @@ html:not([data-hydrated]) [data-draw] {
     }
   }
 }
-/* The weeks under "Past weeks" grow on the grid rows, as the accordion of transitions-dev, on --duration-fast and
-   --ease-smooth-out. The chevron flips with them. Under reduced motion both step. */
-@utility menu-past {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 250ms cubic-bezier(0.22, 1, 0.36, 1);
-  &[data-open] {
-    grid-template-rows: 1fr;
-  }
-}
+/* The weeks under "Past weeks" grow in the grow panel of ui/collapsible, as the accordion of transitions-dev, on
+   --duration-fast and --ease-smooth-out. The chevron flips with them. Under reduced motion both step. */
 @utility menu-chevron {
   transition: scale 250ms cubic-bezier(0.22, 1, 0.36, 1);
   &[data-open] {
     scale: 1 -1;
+  }
+}
+/* The check of the team sheet pick (transitions-dev, checkbox check). The path sets pathLength="1", so the dash of 1 is the
+   whole path. The check draws in on --duration-fast and --ease-smooth-out once its Radio indicator has data-checked.
+   Under reduced motion it shows at once. */
+@utility pick-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 250ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+    opacity 50ms linear 80ms;
+  [data-checked] > svg > & {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 /* The Send Halo: a ring and a glow of the accent that grow with --halo, from 0 for an empty field to 1 for a full one.
@@ -1846,6 +1103,19 @@ html:not([data-hydrated]) [data-draw] {
 @media (prefers-reduced-motion: reduce) {
   .stream-word {
     animation-name: stream-word-fade;
+    /* The catch-all rule at the end of the reduced-motion rules sets each animation to 0ms, so the fade keeps its time here. */
+    animation-duration: 350ms !important;
+  }
+}
+
+/* The shimmer of a line of work in flight: a band of the ink sweeps the muted text on a linear loop of 2 s. It is a CSS
+   animation, so the sweep holds its pace while the script streams the answer. Under reduced motion it holds still. */
+.shimmer-sweep {
+  animation: t-think-shimmer 2000ms linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-sweep {
+    animation: none;
   }
 }
 

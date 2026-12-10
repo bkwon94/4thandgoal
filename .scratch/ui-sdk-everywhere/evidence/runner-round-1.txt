@@ -1,0 +1,18 @@
+# Round 1 ran each test with a steps.json. It stopped by hand during AT-25: a click step found no element and waited with no time limit.
+# Its shots of AT-4, AT-7, and AT-24 are kept. Its shots of AT-19 (cpc) were deleted and taken again in round 3.
+# cwd: <Spec worktree> at 8600fea2, with ~/.secrets sourced in the same shell.
+$ BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm --dir apps/site evidence ui-sdk-everywhere 
+
+> 4thandgoal-site@0.1.0 evidence /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/apps/site
+> node scripts/evidence.mjs "ui-sdk-everywhere"
+
+
+Running 1 test using 1 worker
+
+site http://127.0.0.1:63199, API http://127.0.0.1:63200, API log /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/evidence-api-U2A6Vy/api.log
+build cpc: 4.7 s
+AT-4 /2026/managers/7/ cpc: 6 shots in 24.8 s
+AT-7 /rankings/ cpc: 4 shots in 14.5 s
+AT-19 /analyze/ cpc: 12 shots in 215.3 s
+AT-24 /midseason/2026/ cpc: 6 shots in 35.7 s
+ ELIFECYCLE  Command failed with exit code 1.

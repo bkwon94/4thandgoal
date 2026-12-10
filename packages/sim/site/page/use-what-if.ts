@@ -5,7 +5,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { BoardTeam, SetResult, SimPage, WeekCard, WhatIfAnswer } from "../schema/sim-types";
+import type {
+  BoardTeam,
+  SetResult,
+  SimPage,
+  WeekCard,
+  WeekSim,
+  WhatIfAnswer,
+} from "../schema/sim-types";
 import type { WhatIfApi } from "../lib/what-if-api";
 
 /* The stored runs of an answer, which each hold its set results, and their weights. The replay picks from them. */
@@ -71,8 +78,13 @@ export type WhatIf = {
   reset: () => void;
 };
 
-/* `file` is the page block of sim.json. Without `api`, a tap fails at once, as with the API down. */
-export function useWhatIf(file: SimPage, api: WhatIfApi | undefined): WhatIf {
+/* `sim` is the sim.json that the page shows, and `file` is its page block of Your team. Without `api`, a tap fails at
+   once, as with the API down. */
+export function useWhatIf(
+  sim: Pick<WeekSim, "season" | "week">,
+  file: SimPage,
+  api: WhatIfApi | undefined,
+): WhatIf {
   const [state, setState] = useState<State>(EMPTY);
   const call = useRef<AbortController | null>(null);
 
@@ -110,6 +122,12 @@ export function useWhatIf(file: SimPage, api: WhatIfApi | undefined): WhatIf {
       (answer) => {
         if (controller.signal.aborted) return;
         call.current = null;
+        // The API reads its own copy of the week files, which can be older than the page. Its games and odds are then of
+        // another week, so the answer counts as a failed call.
+        if (answer.season !== sim.season || answer.week !== sim.week) {
+          failed();
+          return;
+        }
         setState((was) => ({
           ...was,
           answer: {
@@ -148,7 +166,7 @@ export function useWhatIf(file: SimPage, api: WhatIfApi | undefined): WhatIf {
       start(set);
     },
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- start reads only refs, props, and setState
-    [api, file.you, shown, state],
+    [api, file.you, sim.season, sim.week, shown, state],
   );
 
   const chooseAll = useCallback(
@@ -162,7 +180,7 @@ export function useWhatIf(file: SimPage, api: WhatIfApi | undefined): WhatIf {
       start(sorted);
     },
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- start reads only refs, props, and setState
-    [api, file.you, shown, state],
+    [api, file.you, sim.season, sim.week, shown, state],
   );
 
   const reset = useCallback(() => {

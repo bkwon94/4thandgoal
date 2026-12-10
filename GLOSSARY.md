@@ -5,7 +5,7 @@ A term sits in the section of the app that owns it. The workflow terms hold for 
 
 ## Site language
 
-The public site of the Cornerstone Fantasy Football League. It renders the weekly report, the power rankings, and the trade analyzer that the pipeline publishes.
+The public site of each client league under `clients/`, such as `cpc` and `norcal`. It renders the weekly report, the power rankings, and the trade analyzer that the pipeline publishes.
 
 **Top band**:
 The band at the top of every page with the brand mark and the theme button. On a desktop it also holds the pill bar. Below the desktop tier it holds the menu button.
@@ -141,7 +141,7 @@ The one part that opens and closes a card with more detail: a head, then a panel
 _Avoid_: Accordion, expander, collapsible, drawer
 
 **Grade dial**:
-Four arcs, one for each part of the Roster grade, each lit by the rank of the team on that part. Each arc has one blade per team, and rank 1 lights every blade. Season So Far shows it large, and an open row of the Index list shows it small.
+Three arcs, one for each part of the Roster grade, each lit by the rank of the team on that part. Each arc has one blade per team, and rank 1 lights every blade. Season So Far shows it large, and an open row of the Index list shows it small.
 _Avoid_: Gauge, meter, health ring, radar
 
 **Trend tile**:
@@ -231,7 +231,7 @@ A React component that takes data and returns markup, shared across pages: the c
 _Avoid_: Widget, shared component, common component, block
 
 **Primitive**:
-A shadcn control under the parts: a button, a select, a dialog, a popover. A primitive knows nothing of the league.
+A ui-sdk wrapper under the parts, in `packages/design/site/ui/`: a button, a sheet, a popover, the tabs (ADR 0039). A primitive knows nothing of the league.
 _Avoid_: Base component, atom, ui element
 
 **Shell**:
@@ -257,6 +257,14 @@ _Avoid_: Semantic token, alias, design variable
 **Scale step**:
 A look token that names one size on a fixed scale, such as the third spacing step. It has no role, and a role token may point at it.
 _Avoid_: Primitive, base token, raw value
+
+**Wrapper**:
+The one file of the design package that owns one ui-sdk part, gives it the look, and is the only file that imports it.
+_Avoid_: Adapter, shim, component wrapper, ui-sdk component
+
+**Behavior**:
+A unit of interaction logic with no look, such as a focus trap, roving focus, a drag, or a dismiss, that a part composes.
+_Avoid_: Hook, mixin, headless component, primitive
 
 ## Pipeline language
 
@@ -352,7 +360,9 @@ the head-to-head game and the median game. The `ODDS.` fact also gives the bye o
 _Avoid_: playoff chances, chance, probability, projection (that is a player's projected points)
 
 **Must Watch**:
-One of the two next-week games with the highest storyline score. The page marks it and gives its reason.
+One of the two top next-week games. The games rank first by the sum, over both teams, of the change in playoff
+odds that a win or a loss makes. The storyline score breaks a tie. With no odds, the storyline score alone ranks
+the games. The page marks a Must Watch game and gives its reason.
 _Avoid_: game of the week (that is this week's matchup of the week), featured game
 
 **Storyline**:
@@ -1037,8 +1047,8 @@ A player taken off a roster and put in the waiver pool, in a week.
 _Avoid_: Cut, release, waive
 
 **Roster grade**:
-The letter, A to D, that says how good a roster is now, from a 0 to 100 score of four parts.
-The parts are the projection ahead, the season production, the trade value, and the depth and holes.
+The letter, A to D, that says how good a roster is now, from a 0 to 100 score of three parts.
+The parts are the projection ahead, the season production, and the depth and holes.
 The slot ranks read the current roster by the projections ahead, never by recent points or injury status.
 The file carries the rank of the roster on each part, from 1 to 12, and never the score.
 The read is the grade in words from the slot ranks: strong in the top quarter, soft in the bottom quarter, deep with a spare, thin at a hole.
@@ -1277,30 +1287,6 @@ _Avoid_: Flag, feature flag, setting, option
 One thing that we deploy, such as the site or the API. An app holds only the build config, the routes, and the code that wires the packages. It holds no rule of a domain.
 _Avoid_: Shell (that is the frame of a page), service, project
 
-**Egg**:
-One hidden spot on the site that holds one letter. The first manager who finds it and claims it gets the letter, and then the egg is gone. Only a client that takes the eggs package has eggs.
-_Avoid_: Easter egg (in the code), secret, prize, hidden spot
-
-**Egg kind**:
-The way to find one egg: a target, such as an avatar or a cell of a table, an action, such as a double-tap or a long press, and an optional condition, such as light mode.
-_Avoid_: Egg type, template, egg idea, trigger
-
-**Egg word**:
-One of the three words that a manager fills with letters: CORNERSTONE, LANSDALE, and EAGLES. A claimed letter counts toward one egg word only. The first manager to fill an egg word wins its prize.
-_Avoid_: Word (alone), target word, puzzle
-
-**Egg drop**:
-The batch of six eggs that goes live each Tuesday with the weekly publish. The API gives each egg of a drop its letter by a public rule.
-_Avoid_: Release, batch, spawn
-
-**Hunter**:
-The manager who claims one egg. Each egg has at most one hunter.
-_Avoid_: Finder (that is the trade code of the analyzer), winner, claimer
-
-**Egg board**:
-The page of the site that shows the letters of each manager in each egg word, the count of eggs left, and the winner of each egg word. It never shows where an egg hides.
-_Avoid_: Finders board, leaderboard, egg ledger, board (alone; that is the board score)
-
 **Deadline week**:
 The event of the trade deadline on the site of one client. It runs from its deploy until the Lock, then it turns off by itself. The value `deadline_week = true` under `[values.analyzer]` turns it on. A Lock alone does not.
 _Avoid_: Deadline event, trade week, promo
@@ -1321,16 +1307,8 @@ _Avoid_: Trades off, locked, offseason, close (alone)
 The live list of the trades that Sleeper accepts in the league during Deadline week, newest first, in a sheet that the Deadline banner opens.
 _Avoid_: Feed, ticker, transaction history (that is the list of the weekly build)
 
-**Egg banner**:
-The slim strip under the top band of the home page that shows the count of eggs of the last egg drop, its day, and the count of eggs left to find. It links to the egg board and names no spot.
-_Avoid_: Drop banner, alert, announcement, toast
-
-**Claim ticket**:
-The ticket at the foot of the claim sheet that shows the letter, the egg word or the block, and the team. A manager tears its stub to send the claim.
-_Avoid_: Claim button, receipt, coupon
-
 **Commissioner**:
-The person who places the eggs, cannot hunt, and can undo a claim. Site copy says "the commissioner" and never names the person.
+The person who runs the league of a client. Site copy says "the commissioner" and never names the person.
 _Avoid_: Admin, owner, a real name
 
 ## Workflow
@@ -1438,3 +1416,15 @@ _Avoid_: Feature map, test plan, scenario list
 **Retro**:
 One run of `4ag:retro` over one finished quick run or spec build. It proposes fixes to the environment of the agent, not to the code, and Brian accepts each one.
 _Avoid_: Debrief, postmortem, review
+
+**Rule test**:
+A test, a lint rule, or a hook step that fails when the repo breaks one rule. It prints each offense with the rule and the fix.
+_Avoid_: Check (alone), guard, validator
+
+**Offense**:
+One place where the repo breaks one rule, as a rule test prints it.
+_Avoid_: Violation, error, finding
+
+**Step script**:
+A script under `scripts/` that does one sequence of steps of a skill. The skill names its command, not its steps.
+_Avoid_: Helper, tool, automation

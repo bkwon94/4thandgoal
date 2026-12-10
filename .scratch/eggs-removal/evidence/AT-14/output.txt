@@ -1,0 +1,9 @@
+$ grep -n '^packages' /private/tmp/claude-503/s/672320222236/scratchpad/eggs-client/client.toml
+3:packages = ["week", "rankings", "managers", "analyzer", "midseason", "sim", "eggs"]
+
+$ uv run --exact --package cornerstone cornerstone check-client /private/tmp/claude-503/s/672320222236/scratchpad/eggs-client
+/private/tmp/claude-503/s/672320222236/scratchpad/eggs-client/client.toml breaks a rule:
+- packages.6: 'eggs' is not a value it accepts. Input should be 'week', 'rankings', 'managers', 'waiver', 'analyzer', 'sim' or 'midseason'
+[exit 2]
+[exit 2]
+

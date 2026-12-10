@@ -51,7 +51,7 @@ def _drop_sim_menu_item(folder: Path) -> None:
 
 def test_the_cpc_client_reads_the_values_of_the_spec():
     values = read_client_values(CPC, VALUE_MODELS)
-    assert values.packages == ["week", "rankings", "managers", "analyzer", "midseason", "sim", "eggs"]
+    assert values.packages == ["week", "rankings", "managers", "analyzer", "midseason", "sim"]
     assert values.timezone == "America/New_York"
     assert values.usage_code == "cpcfantasy"
     assert values.seasons[2026].provider == "sleeper"
@@ -144,8 +144,8 @@ def test_a_menu_item_for_an_omitted_package_fails_with_the_item_and_the_package(
 
 def test_a_client_with_midseason_and_no_sim_fails_and_names_sim(tmp_path):
     # AT-48: the report ends on the sim, so a client that takes midseason takes sim too.
-    folder = _copy(tmp_path, 'packages = ["week", "rankings", "managers", "analyzer", "midseason", "sim", "eggs"]',
-                   'packages = ["week", "rankings", "managers", "analyzer", "midseason", "eggs"]')
+    folder = _copy(tmp_path, 'packages = ["week", "rankings", "managers", "analyzer", "midseason", "sim"]',
+                   'packages = ["week", "rankings", "managers", "analyzer", "midseason"]')
     # The menu items for sim go too, so only the midseason rule fails.
     _drop_sim_menu_item(folder)
     with pytest.raises(ClientError) as err:
@@ -155,9 +155,27 @@ def test_a_client_with_midseason_and_no_sim_fails_and_names_sim(tmp_path):
 
 
 def test_a_client_with_midseason_and_sim_passes(tmp_path):
-    folder = _copy(tmp_path, 'packages = ["week", "rankings", "managers", "analyzer", "midseason", "sim", "eggs"]',
-                   'packages = ["week", "rankings", "managers", "analyzer", "sim", "midseason", "eggs"]')
-    assert read_client_values(folder, VALUE_MODELS).packages[-3:] == ["sim", "midseason", "eggs"]
+    folder = _copy(tmp_path, 'packages = ["week", "rankings", "managers", "analyzer", "midseason", "sim"]',
+                   'packages = ["week", "rankings", "managers", "analyzer", "sim", "midseason"]')
+    assert read_client_values(folder, VALUE_MODELS).packages[-2:] == ["sim", "midseason"]
+
+
+def test_a_client_with_the_eggs_package_fails_and_names_eggs(tmp_path):
+    # AT-14: the repo has no eggs package, so the client check does not accept it.
+    folder = _copy(tmp_path, '"midseason", "sim"]', '"midseason", "sim", "eggs"]')
+    with pytest.raises(ClientError) as err:
+        read_client_values(folder, VALUE_MODELS)
+    # The temp path holds the test name, so the check reads the line of the rule, not the whole message.
+    assert "- packages.6: 'eggs' is not a value it accepts. Input should be 'week', 'rankings', 'managers', " \
+        "'waiver', 'analyzer', 'sim' or 'midseason'" in str(err.value)
+    assert str(folder / "client.toml") in str(err.value)
+
+
+def test_the_client_schema_accepts_no_eggs_package():
+    # AT-14: the exported schema of the kernel keys lists each package that a client may take, and eggs is not one.
+    assert "eggs" not in get_args(PackageName)
+    assert '"eggs"' not in (ROOT / "packages" / "league" / "python" / "src" / "league" / "client.schema.json").read_text(
+        encoding="utf-8")
 
 
 def test_a_roast_outside_the_four_levels_fails_and_names_them(tmp_path):

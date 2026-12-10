@@ -1,0 +1,36 @@
+$ python3 scripts/acceptance_rule.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-29
+(run at the root of the Spec worktree /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks)
+.scratch/odds/ACCEPTANCE.md:13  acceptance/one-then
+  AT-2 has more than one Then line.
+  Rule: each test has one Then line, so a FAIL names one defect (docs/adr/0016-the-rules-are-checks.md).
+  Fix: split the test, or merge the Then lines.exit code: 1
+
+$ git -C /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-29 ls-files
+.scratch/odds/ACCEPTANCE.md
+.scratch/odds/MAP.md
+.scratch/odds/PRD.md
+.scratch/odds/decisions/01-grill-the-draw.md
+.scratch/odds/issues/01-the-draw.md
+.scratch/odds/issues/02-the-spread.md
+docs/agents/state.md
+$ cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-29/.scratch/odds/ACCEPTANCE.md
+# Odds: acceptance tests
+
+## Tests
+
+AT-1: The draw is level
+App: root
+Stories: 1
+Given: a thing.
+When: the agent runs it.
+Then: it holds.
+Evidence: the output.
+
+AT-2: The spread holds
+App: root
+Stories: 1
+Given: a thing.
+When: the agent runs it.
+Then: it holds.
+Then: it holds again.
+Evidence: the output.

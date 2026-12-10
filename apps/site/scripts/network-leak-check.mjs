@@ -33,7 +33,9 @@ console.log(
 console.log(`bun test exit code: ${run.status}`);
 // A suite that did not run sends no request and makes no folder, so a failed run must not print PASS.
 if (run.status !== 0) {
-  console.log("FAIL: bun test did not pass, so this check counts nothing.");
+  // process.exit drops the output that a pipe has not taken yet, so the exit waits for the write of the long output.
+  const text = `${lines.join("\n")}\nFAIL: bun test did not pass, so this check counts nothing.\n`;
+  await new Promise((resolve) => process.stdout.write(text, resolve));
   process.exit(1);
 }
 

@@ -4,7 +4,7 @@
  */
 "use client";
 
-import { Button } from "@cpc/design/ui/button";
+import { Toggle } from "@cpc/design/ui/toggle-group";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { shortName } from "@cpc/design/format/format";
@@ -79,12 +79,11 @@ function Orb({
             : INSTANT
         }
       >
-        <Button
-          variant="plain"
-          type="button"
+        {/* The orb of the sheet player is pressed. A press on any orb, the pressed one too, puts its player in the sheet. */}
+        <Toggle
           aria-label={price ? `${player.name}, ${price}` : player.name}
-          aria-pressed={open}
-          onClick={() => onOpen(player)}
+          pressed={open}
+          onPressedChange={() => onOpen(player)}
           className="press flex w-full cursor-pointer flex-col items-center border-0 bg-transparent p-0 text-inherit [-webkit-tap-highlight-color:transparent]"
         >
           <span className="relative block">
@@ -112,7 +111,7 @@ function Orb({
             {shortName(player.name)}
           </span>
           <span className="text-label text-on-dark-2 block leading-tight">{`${player.position} · ${player.team}`}</span>
-        </Button>
+        </Toggle>
       </motion.div>
     </motion.div>
   );

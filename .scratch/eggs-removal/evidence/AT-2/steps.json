@@ -1,0 +1,33 @@
+{
+  "route": "/",
+  "widths": [
+    375,
+    768
+  ],
+  "steps": [
+    {
+      "click": "role=dialog[name=\"Which team is yours?\"] >> button:has-text(\"Bo Girds\")"
+    },
+    {
+      "wait": "[data-tour-card]"
+    },
+    {
+      "click": "role=dialog[name=\"Suggestions\"] >> role=button[name=\"Skip\"]"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": "button[aria-label=\"Open the menu\"]"
+    },
+    {
+      "wait": "[data-menu-sheet]:not([data-slot='drawer-backdrop'])"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "shot": "menu"
+    }
+  ]
+}

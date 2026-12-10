@@ -49,6 +49,13 @@ function scaleOf(fill: HTMLElement): number {
 }
 
 describe("ShareBar", () => {
+  it("is a named meter that reads its share as a percent (AT-34)", () => {
+    render(<ShareBar share={62.5} tone="page" />);
+    const meter = screen.getByRole("meter", { name: "Share of the points" });
+    expect(meter.getAttribute("aria-valuenow")).toBe("62.5");
+    expect(meter.getAttribute("aria-valuetext")).toBe("62.5%");
+  });
+
   it("holds the full width and no scale in the static HTML, so a page with no script shows the bar at rest", () => {
     const html = renderToString(<ShareBar share={62.5} tone="page" />);
     expect(html).toContain("width:62.5%");

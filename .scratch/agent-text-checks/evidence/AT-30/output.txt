@@ -1,0 +1,82 @@
+$ python3 scripts/quick_file_rule.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-30
+(run at the root of the Spec worktree /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks)
+.scratch/bugs/six-bugs.md:1  quick/item-count
+  The quick file has 6 items, and the limit is 5.
+  Rule: a quick file has up to 5 items (docs/adr/0016-the-rules-are-checks.md).
+  Fix: move the last items to a second quick run.exit code: 1
+
+$ git -C /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-30 ls-files
+.scratch/bugs/six-bugs.md
+.scratch/odds/ACCEPTANCE.md
+.scratch/odds/MAP.md
+.scratch/odds/PRD.md
+.scratch/odds/decisions/01-grill-the-draw.md
+.scratch/odds/issues/01-the-draw.md
+.scratch/odds/issues/02-the-spread.md
+docs/agents/state.md
+$ cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-30/.scratch/bugs/six-bugs.md
+# Six bugs
+
+Kind: bug
+Status: in-progress
+Branch: `bug-six`.
+Source: the session of 2026-12-09.
+Boundary: holds.
+
+## Items
+
+### 1. Bug 1
+
+Done condition: bug 1 is gone.
+Method: tdd
+Cause: pending
+Red: pending
+Green: pending
+Test verdict: pending
+
+### 2. Bug 2
+
+Done condition: bug 2 is gone.
+Method: tdd
+Cause: pending
+Red: pending
+Green: pending
+Test verdict: pending
+
+### 3. Bug 3
+
+Done condition: bug 3 is gone.
+Method: tdd
+Cause: pending
+Red: pending
+Green: pending
+Test verdict: pending
+
+### 4. Bug 4
+
+Done condition: bug 4 is gone.
+Method: tdd
+Cause: pending
+Red: pending
+Green: pending
+Test verdict: pending
+
+### 5. Bug 5
+
+Done condition: bug 5 is gone.
+Method: tdd
+Cause: pending
+Red: pending
+Green: pending
+Test verdict: pending
+
+### 6. Bug 6
+
+Done condition: bug 6 is gone.
+Method: tdd
+Cause: pending
+Red: pending
+Green: pending
+Test verdict: pending
+
+## Comments

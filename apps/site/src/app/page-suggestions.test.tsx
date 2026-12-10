@@ -15,7 +15,7 @@ import {
   setDefaultTimeout,
   setSystemTime,
 } from "bun:test";
-import { stubGlobal } from "../../test/stubs";
+import { stubEnv, stubGlobal } from "../../test/stubs";
 import { readFixtureSite } from "@/fixtures/sites";
 import ideasStream from "./front-door/fixtures/trade-ideas-stream.json";
 import { TOPICS, dayOrder } from "./front-door/topics";
@@ -321,11 +321,6 @@ describe("Start or sit in the Suggestions", () => {
     facts: { ...THURSDAY.facts, start_sit: "Next kickoff Sun 1:00 PM" },
     kickoffs: { start_sit: KICKOFF },
   };
-  const zone = process.env.TZ;
-
-  afterEach(() => {
-    process.env.TZ = zone;
-  });
 
   it("leads Thursday to Sunday, sits third on Wednesday, and leaves Monday and Tuesday as they were (AT-13)", () => {
     for (const day of [4, 5, 6, 0]) expect(dayOrder(day)[0]).toBe("start_sit");
@@ -342,7 +337,7 @@ describe("Start or sit in the Suggestions", () => {
 
   it("shows the next kickoff in the time zone of the browser (AT-15)", async () => {
     // A browser in Los Angeles reads the 1:00 PM kickoff of New York as 10:00 AM.
-    process.env.TZ = "America/Los_Angeles";
+    stubEnv("TZ", "America/Los_Angeles");
     onThursday();
     fetchStub.mockImplementation(async (url: string) =>
       String(url).endsWith("/suggestions")

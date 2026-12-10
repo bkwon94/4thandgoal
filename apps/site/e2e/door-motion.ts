@@ -13,7 +13,7 @@ export async function openDoor(page: Page, href: string) {
   );
   await page.addInitScript(() => localStorage.setItem("cpc.passphrase", "test"));
   await page.goto(href);
-  await page.getByRole("dialog").getByRole("button").first().click();
+  await page.getByRole("dialog").getByRole("radio").first().click();
   await expect(page.getByRole("textbox", { name: "Ask a question" })).toBeVisible();
 }
 

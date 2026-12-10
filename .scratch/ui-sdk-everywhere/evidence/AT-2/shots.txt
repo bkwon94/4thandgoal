@@ -1,0 +1,35 @@
+Shots of the compare pass of one run of make pixel-diff (viewport | shot | result).
+The same run serves AT-1 and AT-2. Source: output.txt.
+
+390x660-webkit | open state menu-sheet | passed
+390x660-webkit | open state past-weeks | passed
+390x660-webkit | open state grade-popover | passed
+390x660-webkit | open state second-side-tab | passed
+390x660-webkit | open state disclosure | passed
+390x660-webkit | open state open-card | passed
+390x660-webkit | open state team-sheet | passed
+390x660-webkit | open state passphrase-sheet | passed
+810x980 | open state menu-sheet | passed
+810x980 | open state past-weeks | passed
+810x980 | open state grade-popover | passed
+810x980 | open state second-side-tab | passed
+810x980 | open state disclosure | passed
+810x980 | open state team-sheet | passed
+810x980 | open state open-card | passed
+810x980 | open state passphrase-sheet | passed
+1080x740 | open state menu-sheet | skipped
+1080x740 | open state past-weeks | skipped
+1080x740 | open state grade-popover | passed
+1080x740 | open state second-side-tab | passed
+1080x740 | open state disclosure | passed
+1080x740 | open state open-card | passed
+1080x740 | open state team-sheet | passed
+1080x740 | open state passphrase-sheet | passed
+1280x800 | open state menu-sheet | skipped
+1280x800 | open state past-weeks | skipped
+1280x800 | open state grade-popover | passed
+1280x800 | open state second-side-tab | passed
+1280x800 | open state disclosure | passed
+1280x800 | open state open-card | passed
+1280x800 | open state team-sheet | passed
+1280x800 | open state passphrase-sheet | passed

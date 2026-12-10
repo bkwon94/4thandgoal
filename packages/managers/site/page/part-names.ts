@@ -8,6 +8,5 @@ import type { GradePart } from "../schema/manager-types";
 export const PART_NAMES: Record<GradePart["key"], string> = {
   projection: "Projection Ahead",
   production: "Season Production",
-  trade_value: "Trade Value",
   depth: "Depth And Holes",
 };

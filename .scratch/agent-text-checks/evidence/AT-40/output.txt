@@ -1,0 +1,43 @@
+$ python3 /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks/scripts/frontier.py fast-loop
+(run at the root of a copy of the tracker at commit e3d46541: git archive e3d46541 .scratch/fast-loop | tar -x -C /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-40)
+.scratch/fast-loop/issues/01-one-select-rule.md
+.scratch/fast-loop/issues/04-sparse-ci.md
+.scratch/fast-loop/issues/06-python-shards.md
+.scratch/fast-loop/issues/07-browser-shards.md
+.scratch/fast-loop/issues/08-next-builds.md
+.scratch/fast-loop/issues/10-red-main-stop.md
+.scratch/fast-loop/issues/11-heavy-run-lock.md
+.scratch/fast-loop/issues/13-sparse-worktrees.mdexit code: 0
+
+$ the Status line of each file at e3d46541
+.scratch/fast-loop/issues/01-one-select-rule.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/02-site-paths.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/03-hook-select.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/04-sparse-ci.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/05-diff-run.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/06-python-shards.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/07-browser-shards.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/08-next-builds.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/09-deploy-beside.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/10-red-main-stop.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/11-heavy-run-lock.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/12-light-runs.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/13-sparse-worktrees.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/14-records.md  **Status:** ready-for-agent
+.scratch/fast-loop/issues/15-ceilings.md  **Status:** ready-for-agent
+$ grep -H -m1 '^**Blocked by:**' .scratch/fast-loop/issues/*.md
+.scratch/fast-loop/issues/02-site-paths.md:**Blocked by:** 01.
+.scratch/fast-loop/issues/03-hook-select.md:**Blocked by:** 02.
+.scratch/fast-loop/issues/01-one-select-rule.md:**Blocked by:** none
+.scratch/fast-loop/issues/04-sparse-ci.md:**Blocked by:** none
+.scratch/fast-loop/issues/06-python-shards.md:**Blocked by:** none
+.scratch/fast-loop/issues/08-next-builds.md:**Blocked by:** none
+.scratch/fast-loop/issues/05-diff-run.md:**Blocked by:** 02, 04.
+.scratch/fast-loop/issues/12-light-runs.md:**Blocked by:** 11.
+.scratch/fast-loop/issues/10-red-main-stop.md:**Blocked by:** none
+.scratch/fast-loop/issues/11-heavy-run-lock.md:**Blocked by:** none
+.scratch/fast-loop/issues/09-deploy-beside.md:**Blocked by:** 04.
+.scratch/fast-loop/issues/07-browser-shards.md:**Blocked by:** none
+.scratch/fast-loop/issues/13-sparse-worktrees.md:**Blocked by:** none
+.scratch/fast-loop/issues/14-records.md:**Blocked by:** 05, 09, 10, 11.
+.scratch/fast-loop/issues/15-ceilings.md:**Blocked by:** 03, 05, 06, 07, 08, 09.

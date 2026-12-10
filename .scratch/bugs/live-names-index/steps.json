@@ -1,0 +1,43 @@
+{
+  "Managers index": [
+    {
+      "expect": "role=list[name=\"Index List\"] >> li:has(.ix-name:has-text(\"Chili's Baby Back Gibbs\")) >> .ix-name"
+    },
+    {
+      "click": "role=list[name=\"Index List\"] >> li:has(.ix-name:has-text(\"Chili's Baby Back Gibbs\")) >> role=button"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "expect": "li[data-open=\"true\"]:has(.ix-name:has-text(\"Chili's Baby Back Gibbs\")) >> .ix-name"
+    },
+    {
+      "shot": "renamed-open"
+    },
+    {
+      "click": "role=group[name=\"Playoff Race\"] >> role=button[name=/^In/]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "expect": "role=list[name=\"Index List\"] >> li:has(.ix-name:has-text(\"Chili's Baby Back Gibbs\")) >> .ix-name"
+    },
+    {
+      "shot": "filter"
+    },
+    {
+      "click": "role=group[name=\"Playoff Race\"] >> role=button[name=/^All/]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "expect": "role=list[name=\"Index List\"] >> li:has(.ix-name:has-text(\"Chili's Baby Back Gibbs\")) >> .ix-name"
+    },
+    {
+      "shot": "filter-back"
+    }
+  ]
+}

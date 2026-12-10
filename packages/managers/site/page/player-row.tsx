@@ -32,7 +32,7 @@ export function PlayerRow({
   meta: string;
   points: number;
   under: string;
-  // The stable id of the row, from its chapter and its player, so the egg hunt can name it.
+  // The stable id of the row, from its chapter and its player.
   stable?: string;
 }) {
   return (

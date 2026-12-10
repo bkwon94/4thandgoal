@@ -61,7 +61,7 @@ function SeasonNumbers({ pointsFor, weeks }: { pointsFor: number; weeks: SeasonW
   );
 }
 
-/* The roster grade: the letter and the read on top, then the four arcs of the Grade dial in a 2x2 grid.
+/* The roster grade: the letter and the read on top, then the three arcs of the Grade dial in one row.
    The read comes from the pipeline, so the arcs show why the team has its letter. */
 function RosterGrade({ grade, teams }: { grade: ManagerGrade; teams: number }) {
   return (

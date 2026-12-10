@@ -6,7 +6,7 @@ This repo holds three apps. The site and the pipeline each have an AGENTS.md wit
 - `apps/pipeline/` is the Python pipeline. It builds each week and publishes it into `clients/<slug>/published/`.
 - `apps/api/` is the API of the trade analyzer. It imports the pipeline and deploys to Fly. Run `make help` in it.
 
-The root holds one uv workspace and one pnpm workspace, each with one lock file: `uv.lock` and `pnpm-lock.yaml`.
+The root holds one uv workspace and one pnpm workspace.
 Run `uv sync --all-packages` and `pnpm install` at the root. A member runs with `uv run --exact --package <name>`.
 
 ## Style
@@ -20,17 +20,15 @@ Write all output in Simplified Technical English. Rules: `~/.claude/rules/commun
 
 ## The flow
 
-ADRs 0018 to 0021 and ADR 0026 set the flow. ADR 0026 supersedes ADR 0020. The spec `.scratch/one/` builds it, so its own tickets still merge to `main` as before.
+ADRs 0018 to 0021 and ADR 0026 set the flow. ADR 0026 supersedes ADR 0020.
 
-1. `main` is the record branch. No agent commits on `main` or pushes to `main` (ADR 0019).
+1. `main` is the record branch.
 2. A spec branch is named `<slug>` and starts from `main`.
 3. A ticket branch is named `<slug>-<NN>`. It is local, starts from the spec branch, and has its own worktree.
 4. A ticket merges into its spec branch with `git merge --no-edit`, after the check passes.
 5. One pull request goes from the spec branch to `main`, as a squash merge.
 6. An agent records the evidence of each acceptance test `AT-<n>`. The agent gives no test verdict.
 7. A fresh subagent, the Judge, gives PASS, FAIL, or BLOCKED for each test in `VERDICTS.md`. A check blocks the merge until each test has PASS. A FAIL from Brian in a PR comment overrides the Judge (ADR 0026).
-
-The weekly `publish` is the one exception. It may push to `main`, and it may stage only `clients/<slug>/published/<season>/`, `clients/<slug>/data/<season>/`, and `clients/<slug>/build/<season>/`.
 
 The repo plugin `4ag` takes an idea to a merged spec. Run its skills in this order. Brian approves the output of each of steps 2 to 4.
 
@@ -59,7 +57,7 @@ The 4ag skills run in Claude Code and in Codex. The skill text uses neutral word
 | With the strong model | `model: opus`. | `model: "gpt-6-astra"` with `reasoning_effort: "high"`. |
 | The permission profile of the harness | The permission of the session itself. | The profile `4ag` in `.codex/config.toml`. The fix is in `docs/agents/codex.md`. |
 | The global skill `research` | `mattpocock-skills:research`. | `mattpocock-skills:research` in the skill list. It counts as present when `~/.agents/skills/research/SKILL.md` exists. |
-| The global skill `diagnosing-bugs` | `mattpocock-skills:diagnosing-bugs`. | `mattpocock-skills:diagnosing-bugs` in the skill list. It counts as present when `~/.agents/skills/diagnosing-bugs/SKILL.md` exists. Step 8 of `docs/agents/codex.md` installs it. |
+| The global skill `diagnosing-bugs` | `mattpocock-skills:diagnosing-bugs`. | `mattpocock-skills:diagnosing-bugs` in the skill list. It counts as present when `~/.agents/skills/diagnosing-bugs/SKILL.md` exists. Step 6 of `docs/agents/codex.md` installs it. |
 
 Each other global skill has the same name in both harnesses.
 
@@ -87,5 +85,4 @@ Set no retry in a config. `scripts/retry_rule.py` fails on a Playwright `retries
 
 The prek hook runs `make check-fast STAGED=1` before each commit.
 The root script tests always run, and staged paths select which workspace members to check.
-The prek hook needs Node 24 or later first on PATH, because Node 22.17 cannot read the `.ts` files of `packages/design`.
 Never commit with `--no-verify`.

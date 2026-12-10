@@ -1,0 +1,11 @@
+# cwd: apps/site of a detached worktree of e0f536a3. Export: CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm build
+$ CLIENT=cpc pnpm exec playwright test --retries=0 --project=floor e2e/manager-scene.spec.ts -g "AT-4"
+Running 3 tests using 2 workers
+
+cpc: title top 171.796875, scene top 334.1875, scene height 130
+  ✓  2 [floor] › e2e/manager-scene.spec.ts:148:7 › the scene of a manager page of cpc › puts the title above the scene, in a band of at most 140 px, at 375 px (AT-43) (378ms)
+  ✓  1 [floor] › e2e/manager-scene.spec.ts:189:9 › the scene of a manager page of cpc › opens the grade popover with no running animation under reduced motion, at 1280 px (AT-4) (442ms)
+  ✓  3 [floor] › e2e/manager-scene.spec.ts:189:9 › the scene of a manager page of cpc › opens the grade popover with no running animation under reduced motion, at 375 px (AT-4) (338ms)
+
+  3 passed (1.3s)
+EXIT 0

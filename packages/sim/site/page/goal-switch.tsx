@@ -20,7 +20,7 @@ import { type GoalKey, seedOf } from "./goals";
 const CHIP = cn(
   PRESS,
   "min-h-touch rounded-pill border-rule bg-card px-sp-2 text-row text-mute border font-bold tabular-nums",
-  "hover-fine:text-ink transition-[background-color,border-color,color] duration-150 ease-out",
+  "hover-fine:text-ink transition-[background-color,border-color,color,transform] duration-150 ease-out",
   "data-pressed:border-ink data-pressed:bg-ink data-pressed:text-page",
 );
 

@@ -106,6 +106,9 @@ describe("AllMatchups", () => {
       avatarSrc(week8.avatars, loser.team.roster_id),
     );
     expect(chips[2].querySelector("img")).toBeNull();
+    // No team name sits in a chip, so its avatar carries the name of its team (AT-33).
+    expect(within(chips[0]).getByRole("img", { name: winner.team.name })).toBeTruthy();
+    expect(within(chips[1]).getByRole("img", { name: loser.team.name })).toBeTruthy();
     // The margin line is gone, because the scores and the share bar show it.
     expect(within(panel).queryByText(/^Won by/)).toBeNull();
   });
@@ -114,7 +117,12 @@ describe("AllMatchups", () => {
     renderGames();
     const button = gameOf("All You Need Is Love");
     expect(button.textContent).toBe("All You Need Is Love116.83Unsolicited Dak Picks92.55");
-    expect(button.querySelectorAll("img")).toHaveLength(2);
+    // Each avatar holds its own image, and the default image waits beside it until the image loads.
+    const sides = week8.matchups.find((matchup) => matchup.id === 4)!.sides;
+    const srcs = [...button.querySelectorAll("img")].map((img) => img.getAttribute("src"));
+    expect(srcs.filter((src) => !src?.endsWith("avatar-default.svg"))).toEqual(
+      sides.map((side) => avatarSrc(week8.avatars, side.team.roster_id)),
+    );
     expect(within(button).getByRole("meter", { name: "Share of the points" })).toBeTruthy();
   });
 
@@ -132,7 +140,7 @@ describe("AllMatchups", () => {
     expect(links[0].textContent).toBe("Manager page of The Blue Tent");
     expect(links[0].getAttribute("href")).toBe(`/2026/managers/${pick.sides[0].team.roster_id}/`);
     // The open card takes the brand edge.
-    expect(button.closest("[data-open]")?.getAttribute("data-open")).toBe("true");
+    expect(button.closest(".open-card")?.getAttribute("data-open")).toBe("true");
   });
 
   it("closes the recap on a second tap", async () => {
@@ -142,7 +150,7 @@ describe("AllMatchups", () => {
     fireEvent.click(button);
     expect(button.getAttribute("aria-expanded")).toBe("false");
     await waitFor(() => expect(panelOf(button).getAttribute("hidden")).toBe("until-found"));
-    expect(button.closest("[data-open]")?.getAttribute("data-open")).toBe("false");
+    expect(button.closest(".open-card")?.getAttribute("data-open")).toBe("false");
   });
 
   it("shows no Manager page link when the season has no managers file", () => {

@@ -1,0 +1,26 @@
+{
+  "route": "/",
+  "steps": [
+    {
+      "wait": "role=dialog[name=\"Which team is yours?\"] >> button:has-text(\"Bo Girds\")"
+    },
+    {
+      "shot": "first-visit"
+    },
+    {
+      "click": "role=dialog[name=\"Which team is yours?\"] >> button:has-text(\"Bo Girds\")"
+    },
+    {
+      "wait": "[data-tour-card]"
+    },
+    {
+      "click": "role=dialog[name=\"Suggestions\"] >> role=button[name=\"Skip\"]"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "shot": "home"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ Do this before the push. The squash merge of the PR then puts `done` on `main`. 
 3. If no ticket of the feature is open now, remove its row from `docs/agents/state.md`. If a ticket is still open, set Next ticket to the lowest open number.
 4. Run the tracker rule tests: `apps/pipeline/tests/test_rule_tracker.py` and `apps/site/src/tracker-rule.test.ts`.
 5. Commit with the message `Close the <slug> tickets`.
+   Run `python3 scripts/verdict.py .scratch/<slug>/ACCEPTANCE.md --verdicts .scratch/<slug>/VERDICTS.md --feature .scratch/<slug> --commits main..HEAD`.
 
 A `blocked` ticket stays open, so its feature keeps its row.
 
@@ -25,6 +26,7 @@ A `blocked` ticket stays open, so its feature keeps its row.
 1. Push the Spec branch: `git push -u origin <slug>`.
 2. Get the base of the links: `gh repo view --json url --jq .url`, then `<url>/blob/<short sha>/.scratch/<slug>/`. The sha is the head after the last commit of stage 4.
 3. Write the body below to a file in a scratch folder outside the repo.
+   Run `python3 scripts/names.py <file> "<the PRD title>"`.
 4. Run `gh pr create --base main --head <slug> --title "<the PRD title>" --body-file <file>`. Add `--draft` if a ticket is `blocked`.
 5. Run `python3 scripts/queue.py wait <slug> merge-pr <PR number>`.
 

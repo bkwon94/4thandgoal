@@ -1,0 +1,14 @@
+{
+  "route": "/2026/week-12/",
+  "steps": [
+    {
+      "scroll": "[role=meter]"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "shot": "week-12"
+    }
+  ]
+}

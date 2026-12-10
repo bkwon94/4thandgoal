@@ -1,0 +1,12 @@
+# Given: the title and the body of the merged PR #109, read with gh. Run from the temp clone of the Spec branch.
+
+$ gh pr view 109 -R bkwon94/4thandgoal --json number,state,title,body > /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/at10/pr109.json; python3 -c "<write body.txt and title.txt from pr109.json, print number, state, title, body line count>"
+109 MERGED
+title: Quick win: Stale agent text and two doc checks
+body lines: 30
+exit code: 0
+
+# When:
+$ python3 -B scripts/names.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/at10/body.txt "$(cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/at10/title.txt)"
+Checked 51 names. Hits: none.
+exit code: 0

@@ -65,8 +65,7 @@
                 "waiver",
                 "analyzer",
                 "sim",
-                "midseason",
-                "eggs"
+                "midseason"
               ],
               "type": "string"
             },
@@ -127,8 +126,7 @@
           "waiver",
           "analyzer",
           "sim",
-          "midseason",
-          "eggs"
+          "midseason"
         ],
         "type": "string"
       },

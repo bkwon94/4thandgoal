@@ -1,0 +1,16 @@
+(temp repo /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/judge, branch bug-two, the quick file committed at HEAD)
+
+$ git diff -U0 .scratch/bugs/two-bugs.md
+diff --git a/.scratch/bugs/two-bugs.md b/.scratch/bugs/two-bugs.md
+index 8e7450c..0ee480a 100644
+--- a/.scratch/bugs/two-bugs.md
++++ b/.scratch/bugs/two-bugs.md
+@@ -27 +27 @@ Green: pending
+-Test verdict: pending
++Test verdict: PASS
+$ python3 /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks/scripts/judge_diff.py .scratch/bugs/two-bugs.md 1
+.scratch/bugs/two-bugs.md:27  judge-diff/outside-brief
+  The verdict line of item 2 changed. The brief holds only 1.
+  Rule: a Judge changes only its own verdict lines, for the items of its brief (ADR 0033, ADR 0026).
+  Fix: run `git checkout -- .scratch/bugs/two-bugs.md`. Then start a fresh Judge on the items of the brief.
+1 offense.exit code: 1

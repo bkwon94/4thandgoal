@@ -81,7 +81,7 @@ describe("position top 10", () => {
   it("gives each DEF row a frame of fixed size with the initials of the team, as the helper has no team logo", () => {
     renderReport();
     const chapter = chapterEl("top10");
-    fireEvent.click(chapter.getByRole("button", { name: "DEF" }));
+    fireEvent.click(chapter.getByRole("tab", { name: "DEF" }));
     const def = chapterOf("top10").facts.positions.find((board) => board.position === "DEF")!;
     const rows = [...chapter.getByRole("list", { name: "DEF top 10" }).children] as HTMLElement[];
     for (const [index, row] of rows.entries()) {

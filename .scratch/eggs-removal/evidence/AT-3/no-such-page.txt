@@ -1,0 +1,8 @@
+AT-3 /no-such-page/ status 404, h1 "Page not found"
+
+$ curl -s -o eggs.html -w "/eggs/ %{http_code} %{size_download} bytes\n" http://127.0.0.1:4790/eggs/; curl -s -o nsp.html -w "/no-such-page/ %{http_code} %{size_download} bytes\n" http://127.0.0.1:4790/no-such-page/; shasum -a 256 eggs.html nsp.html; cmp eggs.html nsp.html && echo "cmp: the two bodies are byte-identical"
+/eggs/ 404 31472 bytes
+/no-such-page/ 404 31472 bytes
+8533910d02889a0411030d27b4c5398615c97f8d5fe4732e1384864d7baf0b70  eggs.html
+8533910d02889a0411030d27b4c5398615c97f8d5fe4732e1384864d7baf0b70  nsp.html
+cmp: the two bodies are byte-identical

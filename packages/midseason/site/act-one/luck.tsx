@@ -35,7 +35,7 @@ const CELL = "px-sp-2 py-sp-2 font-mono text-body tabular-nums whitespace-nowrap
 
 /* The team column stays in place while a phone scrolls the luck table, so each row keeps its name. A long name wraps on a phone. */
 const LUCK_TEAM =
-  "sticky left-0 z-10 max-w-[9rem] bg-card md:max-w-none px-sp-2 py-sp-2 text-left text-body leading-tight font-semibold";
+  "sticky left-0 z-10 min-w-[8rem] max-w-[9rem] bg-card md:max-w-none px-sp-2 py-sp-2 text-left text-body leading-tight font-semibold";
 
 const closeText = (team: TeamLuck) =>
   fullRecord(team.close_wins, team.close_losses, team.close_ties);
@@ -123,7 +123,7 @@ function LuckTable({ teams }: { teams: TeamLuck[] }) {
               </th>
               <td className={cn(CELL, "text-right")}>{num(team.head_to_head_wins)}</td>
               <td className={cn(CELL, "text-right")}>{team.all_play_wins.toFixed(2)}</td>
-              {/* The stable id derives from the roster, so the egg listener can name the cell. Every row has one. */}
+              {/* The stable id derives from the roster. Every row has one. */}
               <td
                 data-luck
                 {...stableId("luck", team.roster_id)}

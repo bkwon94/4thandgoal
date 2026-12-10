@@ -167,8 +167,13 @@ describe("WeekPage order of week 8 (AT-16)", () => {
   it("shows one scroll with no tabs: the hero, the four numbers, every chapter, and the footer, in order", async () => {
     await renderWeek8();
     const main = screen.getByRole("main");
-    expect(within(main).queryByRole("tablist")).toBeNull();
-    expect(within(main).queryByRole("tab")).toBeNull();
+    // The chapters are one scroll, not tabs. The one tablist is the position switch inside Position leaders.
+    const leaders = screen.getByRole("region", { name: "Position leaders" });
+    expect(
+      within(main)
+        .getAllByRole("tablist")
+        .every((list) => leaders.contains(list)),
+    ).toBe(true);
     const parts = [
       screen.getByRole("region", { name: "Matchup of the Week" }),
       screen.getByRole("region", { name: "The week in numbers" }),

@@ -26,7 +26,7 @@ function hero() {
 }
 
 function chip(week: number) {
-  return within(screen.getByRole("group", { name: "Week" })).getByRole("button", {
+  return within(screen.getByRole("tablist", { name: "Week" })).getByRole("tab", {
     name: `Week ${week}`,
   });
 }
@@ -265,17 +265,17 @@ describe("An open card", () => {
 describe("The week chips", () => {
   it("shows one chip per week in the file, with the last week chosen on load", () => {
     render(<PowerRankings weeks={rankings.weeks} avatars={avatars} />);
-    const chips = within(screen.getByRole("group", { name: "Week" })).getAllByRole("button");
+    const chips = within(screen.getByRole("tablist", { name: "Week" })).getAllByRole("tab");
     expect(chips.map((button) => button.textContent)).toEqual(
       rankings.weeks.map((week) => String(week.week)),
     );
-    expect(chip(lastWeek.week).getAttribute("aria-pressed")).toBe("true");
-    expect(chip(firstWeek.week).getAttribute("aria-pressed")).toBe("false");
+    expect(chip(lastWeek.week).getAttribute("aria-selected")).toBe("true");
+    expect(chip(firstWeek.week).getAttribute("aria-selected")).toBe("false");
   });
 
   it("puts the chips after the hero and before the first card", () => {
     render(<PowerRankings weeks={rankings.weeks} avatars={avatars} />);
-    const group = screen.getByRole("group", { name: "Week" });
+    const group = screen.getByRole("tablist", { name: "Week" });
     const top = screen.getByRole("region", { name: "Rank 1" });
     expect(top.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(
@@ -286,8 +286,8 @@ describe("The week chips", () => {
   it("shows the cards of a week on a chip click, marks the chip, and sets the hash", () => {
     render(<PowerRankings weeks={rankings.weeks} avatars={avatars} />);
     fireEvent.click(chip(firstWeek.week));
-    expect(chip(firstWeek.week).getAttribute("aria-pressed")).toBe("true");
-    expect(chip(lastWeek.week).getAttribute("aria-pressed")).toBe("false");
+    expect(chip(firstWeek.week).getAttribute("aria-selected")).toBe("true");
+    expect(chip(lastWeek.week).getAttribute("aria-selected")).toBe("false");
     expect(cards().map((card) => card.textContent)).toEqual(
       firstWeek.rows.slice(1).map((row) => expect.stringContaining(row.name)),
     );
@@ -297,14 +297,14 @@ describe("The week chips", () => {
   it("picks the week that the hash names on load", () => {
     window.history.replaceState(null, "", `#week-${firstWeek.week}`);
     render(<PowerRankings weeks={rankings.weeks} avatars={avatars} />);
-    expect(chip(firstWeek.week).getAttribute("aria-pressed")).toBe("true");
+    expect(chip(firstWeek.week).getAttribute("aria-selected")).toBe("true");
     expect(hero().getByRole("heading", { name: firstWeek.rows[0].name })).toBeTruthy();
   });
 
   it("picks the last week when the hash names no week in the file", () => {
     window.history.replaceState(null, "", "#week-99");
     render(<PowerRankings weeks={rankings.weeks} avatars={avatars} />);
-    expect(chip(lastWeek.week).getAttribute("aria-pressed")).toBe("true");
+    expect(chip(lastWeek.week).getAttribute("aria-selected")).toBe("true");
   });
 });
 

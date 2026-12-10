@@ -1,0 +1,50 @@
+{
+  "route": "/analyze/",
+  "steps": [
+    {
+      "fill": {
+        "selector": "input[type=password]",
+        "value": "localtest"
+      }
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": "button[aria-label='Pick Your Team']"
+    },
+    {
+      "click": "[role=dialog] button:not([aria-label=Close]) >> nth=0"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": "button[aria-label='Pick Team Two']"
+    },
+    {
+      "click": "[role=dialog] button:not([aria-label=Close]):not(:has-text('In the trade')) >> nth=0"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": "button:has-text('Add a player Your Team gets')"
+    },
+    {
+      "wait": "[role=dialog] [role=group][aria-label^='Players of']"
+    },
+    {
+      "click": "[role=dialog] [role=checkbox] >> nth=0"
+    },
+    {
+      "wait": 400
+    },
+    {
+      "shot": "after-press"
+    }
+  ]
+}

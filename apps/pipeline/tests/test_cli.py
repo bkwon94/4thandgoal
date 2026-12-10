@@ -6,6 +6,7 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
 from cpc import cli_root, cpc_client
 from fakes import FakeJev
 
@@ -276,7 +277,7 @@ def test_the_check_client_command_names_sim_for_a_client_with_midseason_and_no_s
 
     cli_root(tmp_path)
     path = tmp_path / "clients" / "cpc" / "client.toml"
-    path.write_text(path.read_text(encoding="utf-8").replace('"midseason", "sim", "eggs"]', '"midseason", "eggs"]', 1))
+    path.write_text(path.read_text(encoding="utf-8").replace('"midseason", "sim"]', '"midseason"]', 1))
     # The menu items for sim go too, so only the midseason rule fails.
     path.write_text(path.read_text(encoding="utf-8").replace('  { package = "sim" },\n', ""))
     assert cli.main(["check-client", str(path.parent)]) == 2
@@ -323,33 +324,32 @@ def test_the_settings_command_prints_the_derived_sizes(tmp_path, monkeypatch, ca
     assert "star_rank_by_position: {'QB': 6, 'RB': 12, 'WR': 12, 'TE': 6}" in out
 
 
-BAD_EGG_FILE = '[[eggs]]\nweek = 8\ntarget = "t"\naction = "tap3"\nconfirmed = true\n'
+def test_the_cli_has_no_egg_command_and_publish_takes_no_egg_file(capsys):
+    # A parse of an unknown command or an unknown option exits with 2 and names it, through the public parser.
+    from cornerstone import cli
+
+    for command in ("egg-draft", "egg-drop"):
+        with pytest.raises(SystemExit) as stop:
+            cli.build_parser().parse_args([command])
+        assert stop.value.code == 2
+        assert f"invalid choice: '{command}'" in capsys.readouterr().err
+    publish = ["publish", "--client", "cpc", "--season", "2026", "--week", "8"]
+    with pytest.raises(SystemExit) as stop:
+        cli.build_parser().parse_args([*publish, "--eggs-file", "eggs.toml"])
+    assert stop.value.code == 2
+    assert "unrecognized arguments: --eggs-file" in capsys.readouterr().err
 
 
-def test_the_egg_drop_command_with_a_bad_egg_file_exits_non_zero_and_names_the_problem(tmp_path, monkeypatch, capsys):
-    from test_midseason import CPC_PROVIDER
-
+def test_the_last_step_of_the_publish_is_the_publish_itself(tmp_path, monkeypatch, capsys):
+    # The publish ends with the push of the week. No step follows it.
     from cornerstone import cli
 
     cli_root(tmp_path)
     monkeypatch.chdir(tmp_path)
-    egg_file = tmp_path / "2026.toml"
-    egg_file.write_text(BAD_EGG_FILE, encoding="utf-8")
-    args = ["egg-drop", "--client", "cpc", "--season", "2026", "--week", "8", "--eggs-file", str(egg_file)]
-    assert cli.main(args, provider=CPC_PROVIDER) == 2
-    out = capsys.readouterr().out
-    assert str(egg_file) in out and "no page in egg 1" in out
-
-
-def test_the_drop_after_the_publish_warns_on_a_bad_egg_file_with_the_same_message(tmp_path):
-    from cornerstone.egg_drop import drop_after_publish
-
-    egg_file = tmp_path / "2026.toml"
-    egg_file.write_text(BAD_EGG_FILE, encoding="utf-8")
-    line = drop_after_publish(cpc_client(root=tmp_path), 8, egg_file)
-    assert line.startswith("WARNING: the egg drop of week 8 failed:")
-    assert str(egg_file) in line and "no page in egg 1" in line
-    assert "make egg-drop CLIENT=cpc WEEK=8" in line
+    monkeypatch.setattr("builtins.input", lambda prompt: "y")
+    monkeypatch.setattr(cli, "run_publish", lambda *args: "PUBLISHED week 8")
+    assert cli.main(["publish", "--client", "cpc", "--season", "2026", "--week", "8"]) == 0
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "PUBLISHED week 8"
 
 
 def test_chart_reads_a_placed_png_once_and_prints_the_row_count(tmp_path, monkeypatch, capsys):

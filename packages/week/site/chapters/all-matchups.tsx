@@ -14,7 +14,7 @@ import { managerHrefOrNull } from "@cpc/league/hrefs";
 import { ShareBar, shareOf } from "../parts/share-bar";
 import { WeekChapter } from "../parts/week-chapter";
 import { gameId } from "./next-week";
-import { openId, stableId, textId } from "@cpc/design/lib/stable-id";
+import { stableId, textId } from "@cpc/design/lib/stable-id";
 
 /* One team of a card. The card is one button, so the name is plain text. A long name cuts at the end of its row. */
 function TeamRow({
@@ -49,12 +49,17 @@ function TeamRow({
   );
 }
 
-/* A chip of the best player of one side: the small avatar of its team, then "Best", the player, and the points. */
+/* A chip of the best player of one side: the small avatar of its team, then "Best", the player, and the points.
+   No team name sits in the chip, so the avatar carries it. */
 function BestChip({ side, avatars }: { side: MatchupSide; avatars: AvatarMap }) {
   if (side.top === null) return null;
   return (
     <>
-      <Avatar src={avatarSrc(avatars, side.team.roster_id)} size={CHIP_AVATAR} />
+      <Avatar
+        src={avatarSrc(avatars, side.team.roster_id)}
+        size={CHIP_AVATAR}
+        name={side.team.name}
+      />
       {`Best ${shortName(side.top.name)} ${num(side.top.points)}`}
     </>
   );
@@ -93,8 +98,7 @@ function GameCard({
         as="div"
         // The id names the game, so a check of the readability floor can open the recap of one game by its control.
         panelId={`recap-${matchup.id}`}
-        // The egg hunt names the toggle, the panel, and the recap text by ids from the data.
-        headMarks={openId("game", matchup.id)}
+        // The panel and the recap text take ids from the data.
         panelMarks={stableId("recap", matchup.id)}
         textMarks={matchup.recap === null ? undefined : textId("blurb", matchup.recap)}
         head={

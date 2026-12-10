@@ -142,7 +142,7 @@ describe("ManagersIndex", () => {
     expect(rows()).toHaveLength(12);
   });
 
-  it("opens The Blue Tent in place with A, the grade read, four arcs, and its link, then a tap on Lil Fridge swaps the open row", async () => {
+  it("opens The Blue Tent in place with A, the grade read, three arcs, and its link, then a tap on Lil Fridge swaps the open row", async () => {
     const { rows } = await indexOfClient("cpc");
     const blueTent = headOf(rows()[4]);
     const lilFridge = headOf(rows()[5]);
@@ -154,10 +154,9 @@ describe("ManagersIndex", () => {
     expect(panel.getByText("9-7 · Power #5 · 75% playoff")).toBeTruthy();
     const arcs = within(panel.getByRole("list", { name: "Grade Dial" })).getAllByRole("img");
     expect(arcs.map((arc) => arc.getAttribute("aria-label"))).toEqual([
-      "Projection Ahead: 4th of 12, 45% of the grade",
-      "Season Production: 6th of 12, 30% of the grade",
-      "Trade Value: 7th of 12, 10% of the grade",
-      "Depth And Holes: 7th of 12, 15% of the grade",
+      "Projection Ahead: 4th of 12, 50% of the grade",
+      "Season Production: 6th of 12, 33% of the grade",
+      "Depth And Holes: 7th of 12, 17% of the grade",
     ]);
     const link = panel.getByRole("link");
     expect(link.textContent).toBe("Manager page of The Blue Tent");
@@ -182,7 +181,7 @@ describe("ManagersIndex", () => {
     const arcs = within(
       within(slot("feature") as HTMLElement).getByRole("list", { name: "Grade Dial" }),
     ).getAllByRole("img");
-    expect(arcs).toHaveLength(4);
+    expect(arcs).toHaveLength(3);
     expect(within(slot("stats") as HTMLElement).getByText("A")).toBeTruthy();
     const link = within(slot("action") as HTMLElement).getByRole("link");
     expect(link.textContent).toBe("Manager page of The Blue Tent");

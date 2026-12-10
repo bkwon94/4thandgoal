@@ -4,7 +4,8 @@
  */
 "use client";
 
-import { Button } from "@cpc/design/ui/button";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@cpc/design/ui/tabs";
+import { Toggle } from "@cpc/design/ui/toggle-group";
 import { type ComponentType, useEffect, useState } from "react";
 import { useMarkHydrated } from "@cpc/design/hooks/use-mark-hydrated";
 import { avatarSrc, sleeperHeadshot } from "@cpc/league/images";
@@ -118,12 +119,11 @@ function RestList({
           const open = player.player_id === sheetId;
           return (
             <li key={player.player_id} className="border-rule-dark border-b">
-              {/* The whole row is the button, so the touch target is the row. 44px is the smallest comfortable touch target. */}
-              <Button
-                variant="plain"
-                type="button"
-                aria-pressed={open}
-                onClick={() => onOpen(player)}
+              {/* The whole row is the button, so the touch target is the row. 44px is the smallest comfortable touch target.
+                  A row picks the sheet player, as an orb of the drift field does, so it is the same ui-sdk Toggle as the orb. */}
+              <Toggle
+                pressed={open}
+                onPressedChange={() => onOpen(player)}
                 className={cn(
                   ROW_GRID,
                   "press min-h-touch py-sp-1 w-full cursor-pointer border-0 bg-transparent px-0 text-left text-inherit [-webkit-tap-highlight-color:transparent]",
@@ -149,7 +149,7 @@ function RestList({
                   </span>
                 </span>
                 <span className="text-right font-bold">{priceText(player)}</span>
-              </Button>
+              </Toggle>
             </li>
           );
         })}
@@ -219,29 +219,35 @@ export function WarChest({
         avatars={avatars}
         viewerId={viewer?.roster_id ?? null}
       />
-      <div role="group" aria-label="Buckets" className="mt-sp-4 gap-sp-1 flex">
-        {tabs.map((tab) => {
-          const on = tab.key === bucket;
-          return (
-            <Button
-              variant="plain"
-              key={tab.key}
-              type="button"
-              aria-pressed={on}
-              onClick={() => setBucket(tab.key)}
-              className={cn(
-                "press min-h-touch px-sp-2 text-label tracking-caps flex flex-1 cursor-pointer items-center justify-center rounded-full border-0 font-bold whitespace-nowrap uppercase",
-                on ? "bg-accent text-on-dark" : "bg-chip-dark text-on-dark-2",
-              )}
-            >
-              {tab.name}
-            </Button>
-          );
-        })}
-      </div>
-      <div className="mt-sp-3">
-        <DriftField bucket={bucket} players={players} openId={sheetId} onOpen={setSheetPlayer} />
-      </div>
+      {/* The bucket chips switch the drift field, so they are tabs: one Tab stop, and the arrow keys between the chips.
+          The root adds no box, so the chapter spaces the chips and the field as its own children. */}
+      <Tabs
+        value={bucket}
+        onValueChange={(next) => next !== null && setBucket(next)}
+        className="contents"
+      >
+        <TabsList aria-label="Buckets" className="mt-sp-4 gap-sp-1 flex">
+          {tabs.map((tab) => {
+            const on = tab.key === bucket;
+            return (
+              <TabsTab
+                key={tab.key}
+                value={tab.key}
+                className={cn(
+                  "press min-h-touch px-sp-2 text-label tracking-caps flex flex-1 cursor-pointer items-center justify-center rounded-full border-0 font-bold whitespace-nowrap uppercase",
+                  on ? "bg-accent text-on-dark" : "bg-chip-dark text-on-dark-2",
+                )}
+              >
+                {tab.name}
+              </TabsTab>
+            );
+          })}
+        </TabsList>
+        {/* One panel takes the value of the open bucket, so the field stays mounted and keeps its measured scale. */}
+        <TabsPanel value={bucket} className="mt-sp-3">
+          <DriftField bucket={bucket} players={players} openId={sheetId} onOpen={setSheetPlayer} />
+        </TabsPanel>
+      </Tabs>
       <PlayerSheet
         player={sheetPlayer}
         teams={teams}

@@ -26,7 +26,7 @@ export default function FrontPage() {
     <>
       {/* The intro names the season, so the top band holds no week line. */}
       <TopBand {...shellProps()} pageHref={homeHref()} />
-      {/* The strip of each package under the top band, edge to edge, such as the egg banner after an egg drop. */}
+      {/* The strip or the sheet of each package under the top band, such as the Announcement of the season sim. */}
       {homeBanners.map((Banner, index) => (
         <Banner key={index} />
       ))}

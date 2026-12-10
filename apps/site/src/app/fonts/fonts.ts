@@ -5,13 +5,16 @@
 import localFont from "next/font/local";
 import "./fallback.css";
 
-// One Latin variable woff2 file, cut by Google to weights 300 to 700. The default Arial fallback face of next/font has
-// close metrics for a grotesk, so it keeps the text in place when the file swaps in.
+// One Latin variable woff2 file, cut by Google to weights 300 to 700. The default Arial fallback face of next/font runs
+// about 4% wider than the text of the site, so lines wrap again at the swap. The fallback is a pair of Arial faces of
+// fallback.css, one for the light to medium weights and one for the bold weights, each sized to the width of the font.
 export const spaceGrotesk = localFont({
   src: "./space-grotesk/space-grotesk-latin-variable.woff2",
   weight: "300 700",
   display: "swap",
   preload: true,
+  adjustFontFallback: false,
+  fallback: ["Space Grotesk Fallback", "Arial", "sans-serif"],
   variable: "--font-space-grotesk",
 });
 

@@ -131,6 +131,9 @@ describe("the Finish list of the Your team card", () => {
     fireEvent.click(finishBar("4-2"));
     expect(finishBar("4-2").getAttribute("aria-expanded")).toBe("true");
     const panel = screen.getByRole("region", { name: "Paths at 4-2" });
+    // The Paths open as a shown panel, and the bar controls it.
+    expect(panel.hasAttribute("hidden")).toBe(false);
+    expect(finishBar("4-2").getAttribute("aria-controls")).toBe(panel.id);
     expect(panel.textContent).toContain(`4-2 · ends 15-13 · ${Math.round(four.chance)}% likely`);
     const paths = within(panel).getAllByRole("listitem");
     expect(paths).toHaveLength(four.paths.length);

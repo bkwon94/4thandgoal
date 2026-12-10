@@ -1,0 +1,17 @@
+- dialog "Which team is yours?":
+  - text: Cornerstone Fantasy Football League
+  - heading "Which team is yours?" [level=2]
+  - paragraph: Pick once. This page then answers for your team.
+  - radiogroup "Which team is yours?":
+    - radio "💿 🐑 15-9 · 4th"
+    - radio "Bengals Buddies 14-10 · 6th"
+    - radio "Bo Girds 11-13 · 8th"
+    - radio "Chili's Baby Back Gibbs 16-8 · 2nd"
+    - radio "Immaculate Concepcion 9-15 · 10th"
+    - radio "Lil Fridge 17-7 · 1st"
+    - radio "NFC Least 5-19 · 12th"
+    - radio "Nico Collinsizer 10-14 · 9th"
+    - radio "Omarion Himpton 12-12 · 7th"
+    - radio "Teez Nuts 15-9 · 3rd"
+    - radio "The Blue Tent 14-10 · 5th"
+    - radio "Unsolicited Dak Picks 6-18 · 11th"

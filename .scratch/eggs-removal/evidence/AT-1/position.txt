@@ -1,0 +1,15 @@
+# AT-1 of eggs-removal: the place of the first block of the home page /, client cpc, after a pick of the team "Bo Girds" and a Skip of the Tour.
+# Instrument: evidence/AT-1/position.cjs in Chromium, viewport <width> x 900. Each tree: make -C apps/api api-evidence on a local port, CLIENT=cpc pnpm build with NEXT_PUBLIC_API_URL set to that port, then the script serves apps/site/out.
+# spec = eggs-removal at 0cbbb476; main = main at cb20228f. y is in CSS px from the top of the viewport.
+spec 375 px light: <main> top edge y=61 px; first visible text "Late night ·" top edge y=298 px; lines of page text with "egg": 0
+spec 375 px dark: <main> top edge y=61 px; first visible text "Late night ·" top edge y=298 px; lines of page text with "egg": 0
+spec 768 px light: <main> top edge y=61 px; first visible text "Late night ·" top edge y=286 px; lines of page text with "egg": 0
+spec 768 px dark: <main> top edge y=61 px; first visible text "Late night ·" top edge y=286 px; lines of page text with "egg": 0
+spec 1280 px light: <main> top edge y=61 px; first visible text "Late night ·" top edge y=284 px; lines of page text with "egg": 0
+spec 1280 px dark: <main> top edge y=61 px; first visible text "Late night ·" top edge y=284 px; lines of page text with "egg": 0
+main 375 px light: <main> top edge y=61 px; first visible text "Late night ·" top edge y=298 px; lines of page text with "egg": 0
+main 375 px dark: <main> top edge y=61 px; first visible text "Late night ·" top edge y=298 px; lines of page text with "egg": 0
+main 768 px light: <main> top edge y=61 px; first visible text "Late night ·" top edge y=286 px; lines of page text with "egg": 0
+main 768 px dark: <main> top edge y=61 px; first visible text "Late night ·" top edge y=286 px; lines of page text with "egg": 0
+main 1280 px light: <main> top edge y=61 px; first visible text "Late night ·" top edge y=284 px; lines of page text with "egg": 0
+main 1280 px dark: <main> top edge y=61 px; first visible text "Late night ·" top edge y=284 px; lines of page text with "egg": 0

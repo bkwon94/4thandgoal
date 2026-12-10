@@ -1,0 +1,79 @@
+(run at the root of the Spec worktree /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks; HEAD 49398ffb, main 5c94152c)
+
+$ git diff main -- .claude/plugin/skills/quick/judge.md
+diff --git a/.claude/plugin/skills/quick/judge.md b/.claude/plugin/skills/quick/judge.md
+index 352c3f4f..a985efea 100644
+--- a/.claude/plugin/skills/quick/judge.md
++++ b/.claude/plugin/skills/quick/judge.md
+@@ -30,7 +30,7 @@ For an item that touches the site or the API, add its `Smoke:` line, word for wo
+ 
+ Start a fresh subagent with the strong model. A fresh subagent gets none of the context of the build.
+ 
+-Give it the brief below, word for word. Fill in question 1 for the kind of the run, and the items. Add nothing else. Give it no path, no diff, no code, no cause, and no summary of the work.
++Give it the brief below, word for word. Fill in question 1 for the kind of the run, the path of the quick file, and the items. Add nothing else. Give it no other path, no diff, no code, no cause, and no summary of the work.
+ 
+ Question 1 for a run of Bugs:
+ 
+@@ -49,7 +49,7 @@ The brief:
+ ````text
+ You are the quick Judge of one quick run. You did not build the work. Give each item a Test verdict from its evidence only.
+ 
+-Run no command. Read no code, no diff, and no git history. Read no file, with one exception: open an image file that a Red block or a Green block names, to see its screenshot. Also open the `smoke.log` file and the shots whose paths a `Smoke:` line lists. Open no other file. The items below are all that you judge.
++Run no command. Read no code, no diff, and no git history. Read no file except the quick file, with one more exception: open an image file that a Red block or a Green block names, to see its screenshot. Also open the `smoke.log` file and the shots whose paths a `Smoke:` line lists. Open no other file. The items below are all that you judge.
+ 
+ For each item, answer two questions. For an item that has a `Smoke:` line, answer a third:
+ 
+@@ -71,17 +71,18 @@ Reply with exactly one line per item, in the order below, and no other word:
+ Item 1: Test verdict: PASS
+ Item 2: Test verdict: FAIL <reason>
+ 
++Write each line into <path of the quick file>, from `Test verdict:` to its end, in place of the `Test verdict:` line of its item. Change no other line.
++
+ The items:
+ 
+ <the items>
+ ````
+ 
+-## Copy and commit the reply
++## Check and commit the round
+ 
+-1. For each line `Item <n>: Test verdict: ...` of the reply, copy the text from `Test verdict:` to the end of the line, word for word. It replaces the `Test verdict:` line of item `<n>` in the quick file.
+-2. Change no other line.
+-3. Run `git diff -U0 <path of the quick file>`. Only the `Test verdict:` lines may change.
+-4. Commit the file alone, with the message `Record the Test verdicts of the quick Judge`. The hook must pass.
++1. Run `python3 scripts/judge_diff.py <path of the quick file> <the item numbers of the brief>`.
++2. On an Offense, run `git checkout -- <path of the quick file>`. Then start a fresh quick Judge with the same brief.
++3. Commit the file alone, with the message `Record the Test verdicts of the quick Judge`. The hook must pass.
+ 
+ Each round is one new commit. Never amend a round. Never write a Test verdict by hand.
+ 
+@@ -98,7 +99,7 @@ A FAIL gets one fix round. There is never a second fix round.
+    An item above that does not pass gets BLOCKED, not FAIL, with one sentence of reason.
+    ```
+ 
+-5. Copy and commit the reply, as above.
++5. Check and commit the round, as above.
+ 
+ ## The hard stop
+$ grep -n -i "path of the quick file" .claude/plugin/skills/quick/judge.md
+33:Give it the brief below, word for word. Fill in question 1 for the kind of the run, the path of the quick file, and the items. Add nothing else. Give it no other path, no diff, no code, no cause, and no summary of the work.
+74:Write each line into <path of the quick file>, from `Test verdict:` to its end, in place of the `Test verdict:` line of its item. Change no other line.
+83:1. Run `python3 scripts/judge_diff.py <path of the quick file> <the item numbers of the brief>`.
+84:2. On an Offense, run `git checkout -- <path of the quick file>`. Then start a fresh quick Judge with the same brief.
+109:2. Run `python3 scripts/queue.py push <path of the quick file>`.
+$ grep -n "Test verdict" .claude/plugin/skills/quick/SKILL.md .claude/plugin/skills/quick/judge.md
+.claude/plugin/skills/quick/judge.md:3:Step 8 of `4ag:quick`. A fresh subagent, the quick Judge, gives the Test verdict of each item of a quick run (ADR 0033). It did not build the work. It sees only the done conditions and the Red and Green blocks, and the image files that they name.
+.claude/plugin/skills/quick/judge.md:10:2. Set `Test verdict: none` on each item with `Method: text only`. It gets no Judge.
+.claude/plugin/skills/quick/judge.md:27:For an item that touches the site or the API, add its `Smoke:` line, word for word, under its Green block. Under the `Smoke:` line, add the path of `smoke.log` and the path of each shot in the smoke folder, one path on each line. For an item whose quick file has a `Rebuild:` block, add the block, word for word, and the output of the rebuild run, word for word, under the `Smoke:` line. Copy nothing else. Leave out the output of the rebuild run for an item with no `Rebuild:` block. Leave out the `Method:`, `Cause:`, and `Test verdict:` lines, the `Boundary:` line, and the comments. Leave out each text-only item.
+.claude/plugin/skills/quick/judge.md:50:You are the quick Judge of one quick run. You did not build the work. Give each item a Test verdict from its evidence only.
+.claude/plugin/skills/quick/judge.md:71:Item 1: Test verdict: PASS
+.claude/plugin/skills/quick/judge.md:72:Item 2: Test verdict: FAIL <reason>
+.claude/plugin/skills/quick/judge.md:74:Write each line into <path of the quick file>, from `Test verdict:` to its end, in place of the `Test verdict:` line of its item. Change no other line.
+.claude/plugin/skills/quick/judge.md:85:3. Commit the file alone, with the message `Record the Test verdicts of the quick Judge`. The hook must pass.
+.claude/plugin/skills/quick/judge.md:87:Each round is one new commit. Never amend a round. Never write a Test verdict by hand.
+.claude/plugin/skills/quick/SKILL.md:9:A quick run takes up to five items of one kind to one open PR (ADR 0033). Each item is a Bug or a Quick win. A Bug shows red on a feedback loop before the fix, and green on the same loop after it. A fresh Judge, the quick Judge, gives each item its Test verdict. Brian stops the run once, at the start, and merges the PR.
+.claude/plugin/skills/quick/SKILL.md:11:The agent never gives a Test verdict, because the agent built the work. A feature does not belong here. Send it to `4ag:plan`.
+.claude/plugin/skills/quick/SKILL.md:128:9. Leave the Test verdict line as it is. Never write a Test verdict.
+.claude/plugin/skills/quick/SKILL.md:164:Run the quick Judge once over each item whose method is not `text only`. See [`judge.md`](judge.md). A text-only item gets `Test verdict: none` and no Judge.
+.claude/plugin/skills/quick/SKILL.md:193:- Never write a Test verdict. See [`judge.md`](judge.md).
+.claude/plugin/skills/quick/SKILL.md:202:Give Brian the PR address as a bare URL on one line, and the Test verdict of each item. Brian merges the PR. The merge sweep of the next `4ag` skill then completes the queue task and the wait task.

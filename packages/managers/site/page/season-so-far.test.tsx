@@ -149,7 +149,7 @@ describe("SeasonSoFar", () => {
     expect(stats().map(([label]) => label)).toEqual(["Points For", "High Week"]);
   });
 
-  it("shows the letter, the grade read, and the four arcs under the bench points", () => {
+  it("shows the letter, the grade read, and the three arcs under the bench points", () => {
     render(<SeasonSoFar teams={12} manager={managerOf(0)} />);
     const grade = screen.getByRole("group", { name: "Roster Grade" });
     const entry = fixture.managers[0];
@@ -159,7 +159,7 @@ describe("SeasonSoFar", () => {
       "img",
     );
     expect(arcs.map((arc) => arc.querySelectorAll('[data-blade][data-on="true"]').length)).toEqual([
-      12, 9, 6, 3,
+      12, 9, 3,
     ]);
   });
 

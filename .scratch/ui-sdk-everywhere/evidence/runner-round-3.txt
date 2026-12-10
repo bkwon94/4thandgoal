@@ -1,0 +1,23 @@
+# Round 3 took AT-19 again for both clients, and AT-35 again after a fix of its steps (round 2 showed no trade block).
+# cwd: <Spec worktree> at 8600fea2, with ~/.secrets sourced in the same shell.
+$ BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm --dir apps/site evidence ui-sdk-everywhere AT-19 AT-35
+
+> 4thandgoal-site@0.1.0 evidence /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/apps/site
+> node scripts/evidence.mjs "ui-sdk-everywhere" "AT-19" "AT-35"
+
+
+Running 1 test using 1 worker
+
+site http://127.0.0.1:64697, API http://127.0.0.1:64698, API log /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/evidence-api-SVThoq/api.log
+build cpc: 4.4 s
+AT-19 /analyze/ cpc: 12 shots in 216.1 s
+AT-35 /analyze/ cpc: 6 shots in 39.5 s
+build norcal: 4.6 s
+AT-19 /analyze/ norcal: 12 shots in 215.0 s
+Total: 2 tests of ui-sdk-everywhere in 479.6 s
+  ✓  1 [evidence] › e2e/evidence.spec.ts:34:5 › the evidence of ui-sdk-everywhere (8.0m)
+
+  Slow test file: [evidence] › e2e/evidence.spec.ts (8.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (8.0m)
+EXIT 0

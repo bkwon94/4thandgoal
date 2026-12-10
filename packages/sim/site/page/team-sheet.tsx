@@ -137,7 +137,7 @@ export function TeamSheet({
                   className={cn(
                     PRESS,
                     "min-h-touch rounded-report border-ink text-row text-ink hover-fine:bg-raised mx-sp-2 border font-bold",
-                    "transition-[background-color] duration-150 ease-out",
+                    "transition-[background-color,transform] duration-150 ease-out",
                   )}
                 >
                   Make this Your team

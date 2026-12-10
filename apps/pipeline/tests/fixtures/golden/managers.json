@@ -411,7 +411,7 @@
         "underperformer": 0
       },
       "grade": {
-        "letter": "B",
+        "letter": "A",
         "slots": [
           {
             "position": "QB",
@@ -442,10 +442,6 @@
           {
             "key": "production",
             "rank": 5
-          },
-          {
-            "key": "trade_value",
-            "rank": 1
           },
           {
             "key": "depth",
@@ -847,10 +843,6 @@
             "rank": 8
           },
           {
-            "key": "trade_value",
-            "rank": 2
-          },
-          {
             "key": "depth",
             "rank": 6
           }
@@ -1245,10 +1237,6 @@
           },
           {
             "key": "production",
-            "rank": 3
-          },
-          {
-            "key": "trade_value",
             "rank": 3
           },
           {
@@ -1885,10 +1873,6 @@
             "rank": 10
           },
           {
-            "key": "trade_value",
-            "rank": 4
-          },
-          {
             "key": "depth",
             "rank": 7
           }
@@ -2118,10 +2102,6 @@
           {
             "key": "production",
             "rank": 2
-          },
-          {
-            "key": "trade_value",
-            "rank": 5
           },
           {
             "key": "depth",
@@ -2811,10 +2791,6 @@
           {
             "key": "production",
             "rank": 1
-          },
-          {
-            "key": "trade_value",
-            "rank": 6
           },
           {
             "key": "depth",
@@ -3556,10 +3532,6 @@
             "rank": 12
           },
           {
-            "key": "trade_value",
-            "rank": 7
-          },
-          {
             "key": "depth",
             "rank": 12
           }
@@ -4137,10 +4109,6 @@
             "rank": 7
           },
           {
-            "key": "trade_value",
-            "rank": 8
-          },
-          {
             "key": "depth",
             "rank": 4
           }
@@ -4675,7 +4643,7 @@
         "underperformer": 0
       },
       "grade": {
-        "letter": "B",
+        "letter": "A",
         "slots": [
           {
             "position": "QB",
@@ -4706,10 +4674,6 @@
           {
             "key": "production",
             "rank": 4
-          },
-          {
-            "key": "trade_value",
-            "rank": 9
           },
           {
             "key": "depth",
@@ -5205,10 +5169,6 @@
           {
             "key": "production",
             "rank": 9
-          },
-          {
-            "key": "trade_value",
-            "rank": 10
           },
           {
             "key": "depth",
@@ -5716,10 +5676,6 @@
             "rank": 11
           },
           {
-            "key": "trade_value",
-            "rank": 11
-          },
-          {
             "key": "depth",
             "rank": 9
           }
@@ -6201,10 +6157,6 @@
           {
             "key": "production",
             "rank": 6
-          },
-          {
-            "key": "trade_value",
-            "rank": 12
           },
           {
             "key": "depth",

@@ -5,6 +5,11 @@
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from "@cpc/design/ui/segmented-control";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { Pause, Play, RotateCcw, SkipForward, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -46,9 +51,10 @@ const CONTROL = cn(
 );
 const QUIET = "border border-rule-dark text-on-dark hover-fine:bg-chip-dark";
 
-/* The tabs of the header: the screen or the part on the stage takes the red mark, which slides between them. A tab of a
-   screen that has played goes back to it. A tab of a screen not yet played stays off and looks off. Under reduced
-   motion, a tab fades from off to on, and the red mark fades in on its tab. */
+/* The step bar of the header, a segmented control with its own look: the screen or the part on the stage is the checked
+   step, and the red mark is the indicator, which slides under it. A step of a screen that has played goes back to it.
+   A step of a screen not yet played stays off and looks off. Under reduced motion, a step fades from off to on, and the
+   red mark moves to its step with no slide. */
 function Tabs({
   items,
   at,
@@ -66,43 +72,50 @@ function Tabs({
   onGo: (index: number) => void;
 }) {
   return (
-    <ol aria-label={label} className="gap-sp-1 m-0 flex min-w-0 list-none items-center p-0">
+    <SegmentedControl
+      look="bare"
+      aria-label={label}
+      value={items[at]?.id ?? null}
+      onValueChange={(next) => {
+        const index = items.findIndex((s) => s.id === next);
+        if (index >= 0) onGo(index);
+      }}
+      className="gap-sp-1 relative isolate flex min-w-0 items-center"
+    >
+      {/* The mark sits under the label of the checked step: the step padding in from each side, and that padding up from
+          the bottom. It slides as the tabs sliding recipe of transitions.dev, and its first placement does not slide. */}
+      <SegmentedControlIndicator
+        // oxlint-disable-next-line design/no-arbitrary-value -- the mark insets the measured box of the step by its padding
+        className="rounded-report bg-accent absolute top-[calc(var(--segmented-control-indicator-top)+var(--segmented-control-indicator-height)-var(--spacing-sp-2)-0.125rem)] left-[calc(var(--segmented-control-indicator-left)+var(--spacing-sp-2))] h-0.5 w-[calc(var(--segmented-control-indicator-width)-2*var(--spacing-sp-2))] transition-[left,width] duration-250 ease-(--ease-out) data-[activation-direction=none]:transition-none motion-reduce:transition-none"
+      />
       {items.map((s, i) => (
-        <li key={s.id}>
-          {/* The reduced-motion rule of the site stops the CSS transition of the opacity, so under reduced motion the
-              fade from off to on is an inline motion of its own. */}
-          <motion.button
-            type="button"
-            initial={false}
-            animate={off ? { opacity: open[i] ? 1 : 0.4 } : undefined}
-            transition={FADE_IN}
-            aria-current={i === at ? "step" : undefined}
-            disabled={!open[i]}
-            onClick={() => onGo(i)}
-            className={cn(
-              EYEBROW,
-              "h-touch px-sp-2 focus-visible:outline-on-dark relative flex items-center transition-[color,opacity] duration-300 outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] disabled:cursor-default disabled:opacity-40",
-              i === at
-                ? "text-on-dark"
-                : open[i]
-                  ? "text-on-dark-2 hover-fine:text-on-dark"
-                  : "text-on-dark-muted",
-            )}
-          >
-            {s.label}
-            {i === at && (
-              <motion.span
-                layoutId={off ? undefined : "stage-mark"}
-                initial={off ? { opacity: 0 } : undefined}
-                animate={off ? { opacity: 1 } : undefined}
-                transition={off ? FADE_IN : { type: "spring", bounce: 0, duration: 0.35 }}
-                className="inset-x-sp-2 bottom-sp-2 rounded-report bg-accent absolute h-0.5"
-              />
-            )}
-          </motion.button>
-        </li>
+        // The reduced-motion rule of the site stops the CSS transition of the opacity, so under reduced motion the
+        // fade from off to on is an inline motion of its own.
+        <SegmentedControlItem
+          key={s.id}
+          value={s.id}
+          render={
+            <motion.button
+              initial={false}
+              animate={off ? { opacity: open[i] ? 1 : 0.4 } : undefined}
+              transition={FADE_IN}
+            />
+          }
+          disabled={!open[i]}
+          className={cn(
+            EYEBROW,
+            "h-touch px-sp-2 focus-visible:outline-on-dark relative flex items-center transition-[color,opacity] duration-300 outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] disabled:cursor-default disabled:opacity-40",
+            i === at
+              ? "text-on-dark"
+              : open[i]
+                ? "text-on-dark-2 hover-fine:text-on-dark"
+                : "text-on-dark-muted",
+          )}
+        >
+          {s.label}
+        </SegmentedControlItem>
       ))}
-    </ol>
+    </SegmentedControl>
   );
 }
 
@@ -244,7 +257,7 @@ function Player({
     const moved = step.kind === "after" && settled;
     body = (
       <div className="gap-sp-2 flex h-full min-h-0 flex-col">
-        <span className="text-stat text-on-dark leading-tight font-bold">{`Week ${week.week}`}</span>
+        <span className="text-stat text-on-dark leading-tight font-bold tabular-nums">{`Week ${week.week}`}</span>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={part}

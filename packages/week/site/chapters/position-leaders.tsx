@@ -5,7 +5,7 @@
  */
 "use client";
 
-import { Button } from "@cpc/design/ui/button";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@cpc/design/ui/tabs";
 import { useState } from "react";
 import { num } from "@cpc/design/format/format";
 import { cn } from "@cpc/design/lib/utils";
@@ -14,7 +14,7 @@ import { PhotoFrame } from "@cpc/design/parts/photo-frame";
 import type { HeadshotMap, LeaderBoard, LeaderRow } from "../schema/week-types";
 import { photoOf } from "../parts/photo";
 import { WeekChapter } from "../parts/week-chapter";
-import { openId, stableId, textId } from "@cpc/design/lib/stable-id";
+import { stableId, textId } from "@cpc/design/lib/stable-id";
 
 /* One row: the rank, the round photo, the player over the fantasy team, and the points. A long name cuts at its end. */
 function Row({
@@ -72,41 +72,48 @@ export function PositionLeaders({
   const text = blurbFor(blurb, board);
   return (
     <WeekChapter id="leaders" title="Position leaders">
-      {/* Each chip is a 44px pill. The chosen chip is filled, and aria-pressed tells a screen reader which one. */}
-      <div className="gap-sp-2 flex">
-        {leaders.map(({ position }) => {
-          const on = position === board?.position;
-          return (
-            <Button
-              variant="plain"
-              key={position}
-              type="button"
-              aria-pressed={on}
-              {...openId("chip", position)}
-              onClick={() => setChosen(position)}
-              className={cn(
-                "press min-h-touch min-w-touch rounded-pill text-meta flex-1 cursor-pointer border font-mono font-bold",
-                on ? "border-ink bg-ink text-page" : "border-rule text-ink-2 bg-transparent",
+      {/* The chips switch the board, so they are tabs: one Tab stop, and the arrow keys between the chips.
+          Each chip is a 44px pill. The chosen chip is filled, and aria-selected tells a screen reader which one.
+          The root adds no box, so the chapter spaces the chips, the board, and the prose as its own children. */}
+      <Tabs
+        value={board?.position ?? null}
+        onValueChange={(next) => next !== null && setChosen(next)}
+        className="contents"
+      >
+        <TabsList aria-label="Position" className="gap-sp-2 flex">
+          {leaders.map(({ position }) => {
+            const on = position === board?.position;
+            return (
+              <TabsTab
+                key={position}
+                value={position}
+                className={cn(
+                  "press min-h-touch min-w-touch rounded-pill text-meta flex-1 cursor-pointer border font-mono font-bold",
+                  on ? "border-ink bg-ink text-page" : "border-rule text-ink-2 bg-transparent",
+                )}
+              >
+                {position}
+              </TabsTab>
+            );
+          })}
+        </TabsList>
+        {/* One panel takes the value of the chosen position and holds its board. */}
+        {board && (
+          <TabsPanel value={board.position}>
+            <Card className="py-sp-2">
+              {board.rows.length > 0 ? (
+                <ol aria-label={`${board.position} leaders`} className="m-0 p-0">
+                  {board.rows.map((row) => (
+                    <Row key={row.rank} row={row} position={board.position} headshots={headshots} />
+                  ))}
+                </ol>
+              ) : (
+                <div className="py-sp-2 text-meta text-mute">No starters this week</div>
               )}
-            >
-              {position}
-            </Button>
-          );
-        })}
-      </div>
-      {board && (
-        <Card className="py-sp-2">
-          {board.rows.length > 0 ? (
-            <ol aria-label={`${board.position} leaders`} className="m-0 p-0">
-              {board.rows.map((row) => (
-                <Row key={row.rank} row={row} position={board.position} headshots={headshots} />
-              ))}
-            </ol>
-          ) : (
-            <div className="py-sp-2 text-meta text-mute">No starters this week</div>
-          )}
-        </Card>
-      )}
+            </Card>
+          </TabsPanel>
+        )}
+      </Tabs>
       {text && (
         <p
           className="max-w-measure text-lead leading-body text-ink-2 m-0"

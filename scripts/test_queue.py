@@ -914,6 +914,16 @@ class AnAdd(unittest.TestCase):
             self.assertIn(name, warnings[0])
         self.assertNotIn("td ", out)
 
+    def test_an_add_with_a_manager_name_prints_no_td_command_and_exits_1(self):
+        path = sorted((HERE.parent / "clients" / "cpc" / "data" / "2026").glob("**/users.json"))[0]
+        name = json.loads(path.read_text())[0]["display_name"]
+        for title, description in ((f"The card of {name}", "A probe text."), ("A probe", f"A note on {name}.")):
+            with self.subTest(place="title" if name in title else "description"):
+                code, out = self.run_main("add", "Ideas", title, "--description", description, "--dry-run")
+                self.assertEqual(code, 1)
+                self.assertNotIn("td ", out)
+                self.assertNotIn(name.lower(), out.lower())
+
 
 class TheCommandLine(unittest.TestCase):
 

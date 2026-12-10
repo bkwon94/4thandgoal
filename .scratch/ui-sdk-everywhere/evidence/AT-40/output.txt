@@ -1,0 +1,213 @@
+# Imports of the 6 parts.
+# cwd: <Spec worktree> at 8600fea2
+$ grep -rnE "import .*\b(Tooltip|Toast|Progress|Separator|Timeline|PasswordInput)\b|ui/(tooltip|toast|progress|separator|timeline|password-input)" apps/site packages/*/site --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=out --exclude-dir=test-results; echo "[grep exit $?; 1 means no match]"
+[grep exit 1; 1 means no match]
+[exit 0]
+
+# Each title={ outside the tests.
+# cwd: <Spec worktree> at 8600fea2
+$ grep -rn "title={" apps/site/src packages/*/site --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=out --exclude-dir=test-results | grep -vE "\.test\.tsx:"
+apps/site/src/app/_routes/week/home.tsx:40:            <HomeChapter id="numbers" title={`Week ${page.week} in four numbers`}>
+apps/site/src/app/_routes/sim/week-tile.tsx:22:      <WeekChapter id={CHAPTER.id} title={CHAPTER.label} note={`After week ${sim.week}`}>
+apps/site/src/app/_routes/analyzer/closed-page.tsx:29:          title={CLOSED_LINE}
+apps/site/src/app/front-door/answer-block.tsx:265:                title={column}
+apps/site/src/app/front-door/answer-block.tsx:285:                  title={cell}
+apps/site/src/app/front-door/recap-card.tsx:89:            title={`${mark.name} ${num(mark.score)}`}
+apps/site/src/app/front-door/bye-grid.tsx:152:                    title={player.name}
+packages/analyzer/site/form/team-sheet.tsx:26:    <Sheet open={open} title={title} onClose={onClose}>
+packages/analyzer/site/form/trade-on-stage.tsx:75:      title={name}
+packages/analyzer/site/form/player-sheet.tsx:73:      title={`${title} gets`}
+packages/analyzer/site/form/trade-finder.tsx:188:      <Sheet open={open} title={label} onClose={() => setOpen(false)}>
+packages/analyzer/site/form/analyze-result.tsx:369:      title={
+packages/analyzer/site/form/trade-form.tsx:494:                title={SIDE_TITLES[index]}
+packages/analyzer/site/form/trade-form.tsx:538:        title={teamSheet?.title ?? ""}
+packages/analyzer/site/form/trade-form.tsx:551:        title={playerSide === null ? "" : SIDE_TITLES[playerSide]}
+packages/managers/site/page/index-stage.tsx:34:      title={<span className="[overflow-wrap:anywhere]">{row.name}</span>}
+packages/midseason/site/act-one/luck.tsx:232:    <ReportChapter id={chapter.key} title={chapter.title} blurb={chapter.blurb}>
+packages/midseason/site/act-one/state.tsx:27:    <ReportChapter id={chapter.key} title={chapter.title} blurb={chapter.blurb}>
+packages/managers/site/page/manager-hero.tsx:72:      title={manager.team.name}
+packages/midseason/site/home/takeover.tsx:23:      title={report.opener.title}
+packages/midseason/site/act-one/arcs.tsx:29:    <ReportChapter id={chapter.key} title={chapter.title} blurb={chapter.blurb}>
+packages/midseason/site/act-two/trades.tsx:125:      title={chapter.title}
+packages/midseason/site/act-one/top10.tsx:80:      title={chapter.title}
+packages/midseason/site/act-two/draft.tsx:90:      title={chapter.title}
+packages/midseason/site/act-two/quick-hits.tsx:12:    <ReportChapter id={chapter.key} title={chapter.title}>
+packages/midseason/site/act-two/injuries.tsx:14:      title={chapter.title}
+packages/midseason/site/report/chapter-part.tsx:47:      return <ReportChapter id={other.key} title={other.title} blurb={other.blurb} />;
+packages/midseason/site/act-two/records.tsx:134:    <ReportChapter id={chapter.key} title={chapter.title} blurb={chapter.blurb}>
+packages/midseason/site/act-two/lineup.tsx:42:      title={chapter.title}
+packages/midseason/site/report/act-title.tsx:28:      title={
+packages/midseason/site/act-two/waivers.tsx:125:      title={chapter.title}
+packages/midseason/site/report/opener.tsx:37:        title={opener.title}
+packages/midseason/site/report/act-section.tsx:29:      <ActTitle index={index} title={act.title} headingId={heading} />
+packages/rankings/site/chapters/power-rankings.tsx:139:      title={<span {...stableId("rank-hero", row.roster_id)}>{row.name}</span>}
+packages/midseason/site/act-three/look-ahead.tsx:69:    <ReportChapter id={chapter.key} title={chapter.title} note={note} blurb={chapter.blurb}>
+packages/week/site/chapters/home-matchup.tsx:48:        title={matchupTitle(pick)}
+packages/week/site/chapters/matchup-of-the-week.tsx:112:        title={matchupTitle(pick)}
+[exit 0]
+
+# The files, outside the tests, that import framer-motion, then their count.
+# cwd: <Spec worktree> at 8600fea2
+$ grep -rlE "from [\"']framer-motion[\"']" apps/site/src packages/*/site --include='*.ts' --include='*.tsx' --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=out --exclude-dir=test-results | grep -vE "\.test\.tsx?$" | sort > /tmp/fm.txt; cat /tmp/fm.txt; echo "count: $(wc -l < /tmp/fm.txt)"
+apps/site/src/app/front-door/answer-block.tsx
+apps/site/src/app/front-door/answer-card.tsx
+apps/site/src/app/front-door/bye-grid.tsx
+apps/site/src/app/front-door/comparison-block.tsx
+apps/site/src/app/front-door/dock.tsx
+apps/site/src/app/front-door/feed-block.tsx
+apps/site/src/app/front-door/free-answer.tsx
+apps/site/src/app/front-door/front-door.tsx
+apps/site/src/app/front-door/ledger-row.tsx
+apps/site/src/app/front-door/matchup-card.tsx
+apps/site/src/app/front-door/miss-card.tsx
+apps/site/src/app/front-door/motion.ts
+apps/site/src/app/front-door/nfl-game-card.tsx
+apps/site/src/app/front-door/personal-answer.tsx
+apps/site/src/app/front-door/rank-mover-list.tsx
+apps/site/src/app/front-door/recap-card.tsx
+apps/site/src/app/front-door/schedule-strip.tsx
+apps/site/src/app/front-door/site-answer.tsx
+apps/site/src/app/front-door/slot-rank-bars.tsx
+apps/site/src/app/front-door/standings-ladder.tsx
+apps/site/src/app/front-door/steps.tsx
+apps/site/src/app/front-door/suggestions.tsx
+apps/site/src/app/front-door/team-sheet.tsx
+apps/site/src/app/front-door/thread.tsx
+apps/site/src/app/front-door/tour.tsx
+apps/site/src/app/front-door/trade-answer.tsx
+apps/site/src/app/front-door/trade-block.tsx
+packages/analyzer/site/deadline/deadline-banner.tsx
+packages/analyzer/site/deadline/wire-sheet.tsx
+packages/analyzer/site/form/analyze-result.tsx
+packages/analyzer/site/form/get-card.tsx
+packages/analyzer/site/form/team-picker.tsx
+packages/analyzer/site/form/trade-block.tsx
+packages/analyzer/site/form/trade-finder.tsx
+packages/analyzer/site/form/trade-form.tsx
+packages/analyzer/site/form/trade-on-stage.tsx
+packages/design/site/hooks/use-motion-off.ts
+packages/design/site/lib/motion.ts
+packages/design/site/parts/announcement.tsx
+packages/design/site/parts/bar-fill.tsx
+packages/design/site/parts/reveal.tsx
+packages/managers/site/page/grade-dial.tsx
+packages/managers/site/page/odds-count.tsx
+packages/managers/site/page/points-line.tsx
+packages/sim/site/announcement/sim-preview.tsx
+packages/sim/site/page/goal-switch.tsx
+packages/sim/site/page/league-board.tsx
+packages/sim/site/page/parts.tsx
+packages/sim/site/page/sim-page.tsx
+packages/sim/site/page/week-card.tsx
+packages/sim/site/replay/bracket.tsx
+packages/sim/site/replay/champion-card.tsx
+packages/sim/site/replay/lower-third.tsx
+packages/sim/site/replay/pace.ts
+packages/sim/site/replay/sim-replay.tsx
+packages/sim/site/replay/standings.tsx
+packages/sim/site/stage/bracket.tsx
+packages/sim/site/stage/sim-stage.tsx
+packages/sim/site/stage/standings.tsx
+packages/waiver/site/drift-field.tsx
+packages/waiver/site/player-sheet.tsx
+count:       61
+[exit 0]
+
+# The 54 page-motion files of the table "Page motion: stays on framer-motion (54 files)" in .scratch/ui-sdk-everywhere/decisions/02-research-part-inventory.notes.md, each checked for an import of framer-motion.
+# cwd: <Spec worktree> at 8600fea2
+$ for f in $(cat /private/tmp/claude-503/s/840261493018/scratchpad/fm54.txt); do if grep -qE "from [\"']framer-motion[\"']" "$f" 2>/dev/null; then echo "imports framer-motion: $f"; else echo "NO IMPORT OR NO FILE: $f"; fi; done | sort | uniq -c | sort -rn | awk '{print}' ; echo "---"; for f in $(cat /private/tmp/claude-503/s/840261493018/scratchpad/fm54.txt); do grep -qE "from [\"']framer-motion[\"']" "$f" 2>/dev/null && echo yes || echo no; done | sort | uniq -c
+   1 imports framer-motion: packages/waiver/site/player-sheet.tsx
+   1 imports framer-motion: packages/waiver/site/drift-field.tsx
+   1 imports framer-motion: packages/sim/site/stage/standings.tsx
+   1 imports framer-motion: packages/sim/site/stage/bracket.tsx
+   1 imports framer-motion: packages/sim/site/replay/standings.tsx
+   1 imports framer-motion: packages/sim/site/replay/sim-replay.tsx
+   1 imports framer-motion: packages/sim/site/replay/lower-third.tsx
+   1 imports framer-motion: packages/sim/site/replay/champion-card.tsx
+   1 imports framer-motion: packages/sim/site/replay/bracket.tsx
+   1 imports framer-motion: packages/sim/site/page/week-card.tsx
+   1 imports framer-motion: packages/sim/site/page/sim-page.tsx
+   1 imports framer-motion: packages/sim/site/page/parts.tsx
+   1 imports framer-motion: packages/sim/site/page/league-board.tsx
+   1 imports framer-motion: packages/sim/site/page/goal-switch.tsx
+   1 imports framer-motion: packages/sim/site/announcement/sim-preview.tsx
+   1 imports framer-motion: packages/managers/site/page/points-line.tsx
+   1 imports framer-motion: packages/managers/site/page/odds-count.tsx
+   1 imports framer-motion: packages/managers/site/page/grade-dial.tsx
+   1 imports framer-motion: packages/design/site/parts/reveal.tsx
+   1 imports framer-motion: packages/design/site/parts/bar-fill.tsx
+   1 imports framer-motion: packages/design/site/parts/announcement.tsx
+   1 imports framer-motion: packages/analyzer/site/form/trade-on-stage.tsx
+   1 imports framer-motion: packages/analyzer/site/form/trade-form.tsx
+   1 imports framer-motion: packages/analyzer/site/form/trade-finder.tsx
+   1 imports framer-motion: packages/analyzer/site/form/trade-block.tsx
+   1 imports framer-motion: packages/analyzer/site/form/team-picker.tsx
+   1 imports framer-motion: packages/analyzer/site/form/get-card.tsx
+   1 imports framer-motion: packages/analyzer/site/form/analyze-result.tsx
+   1 imports framer-motion: packages/analyzer/site/deadline/wire-sheet.tsx
+   1 imports framer-motion: packages/analyzer/site/deadline/deadline-banner.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/trade-block.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/trade-answer.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/tour.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/thread.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/steps.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/standings-ladder.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/slot-rank-bars.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/site-answer.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/schedule-strip.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/recap-card.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/rank-mover-list.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/personal-answer.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/nfl-game-card.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/miss-card.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/matchup-card.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/ledger-row.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/front-door.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/free-answer.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/feed-block.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/dock.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/comparison-block.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/bye-grid.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/answer-card.tsx
+   1 imports framer-motion: apps/site/src/app/front-door/answer-block.tsx
+---
+  54 yes
+[exit 0]
+
+# The title={ lines of the 3 files with a native title attribute, with 2 lines before each, on main and on HEAD.
+# cwd: <Spec worktree> at 8600fea2
+$ for f in apps/site/src/app/front-door/answer-block.tsx apps/site/src/app/front-door/recap-card.tsx apps/site/src/app/front-door/bye-grid.tsx; do for ref in main HEAD; do echo "== $ref:$f"; git show $ref:$f | grep -n -B2 "title={" ; done; done
+== main:apps/site/src/app/front-door/answer-block.tsx
+263-                key={`${column}-${index}`}
+264-                scope="col"
+265:                title={column}
+--
+283-                <td
+284-                  key={index}
+285:                  title={cell}
+== HEAD:apps/site/src/app/front-door/answer-block.tsx
+263-                key={`${column}-${index}`}
+264-                scope="col"
+265:                title={column}
+--
+283-                <td
+284-                  key={index}
+285:                  title={cell}
+== main:apps/site/src/app/front-door/recap-card.tsx
+87-            aria-hidden
+88-            data-mark={mark.you ? "you" : "team"}
+89:            title={`${mark.name} ${num(mark.score)}`}
+== HEAD:apps/site/src/app/front-door/recap-card.tsx
+87-            aria-hidden
+88-            data-mark={mark.you ? "you" : "team"}
+89:            title={`${mark.name} ${num(mark.score)}`}
+== main:apps/site/src/app/front-door/bye-grid.tsx
+150-                  </span>
+151-                  <span
+152:                    title={player.name}
+== HEAD:apps/site/src/app/front-door/bye-grid.tsx
+150-                  </span>
+151-                  <span
+152:                    title={player.name}
+[exit 0]
+

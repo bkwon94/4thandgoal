@@ -1,0 +1,32 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: a fixture EVIDENCE.md whose block of AT-2 names evidence/AT-2/out.txt, and no such file. Run from the temp clone of the Spec branch.
+
+$ cat -n /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx15/EVIDENCE.md; ls /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx15/evidence/AT-2/; test -e /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx15/evidence/AT-2/out.txt; echo "out.txt exists: $?"
+     1	# Fixture: evidence
+     2	
+     3	## AT-1: The first fixture test
+     4	
+     5	App: root
+     6	Then: it exits 0.
+     7	Files: `evidence/AT-1/output.txt`
+     8	Observation: the output shows exit code 0.
+     9	
+    10	## AT-2: The second fixture test
+    11	
+    12	App: root
+    13	Then: it exits 0.
+    14	Files: `evidence/AT-2/out.txt`
+    15	Observation: the output shows exit code 0.
+output.txt
+out.txt exists: 1
+exit code: 0
+
+# When: the evidence check of the verdict script (--evidence)
+$ python3 -B scripts/verdict.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx15/ACCEPTANCE.md --verdicts /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx15/VERDICTS.md --evidence /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx15/EVIDENCE.md
+1 offense.
+
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx15/EVIDENCE.md:14  evidence/missing-file
+  AT-2 names `evidence/AT-2/out.txt`, and no such file exists.
+  Rule: EVIDENCE.md states what the instrument showed, in the shape of the evidence stage, and gives no Test verdict (docs/adr/0026-the-judge-gives-the-test-verdicts.md).
+  Fix: record AT-2 again, or name only files under `evidence/`.
+exit code: 1

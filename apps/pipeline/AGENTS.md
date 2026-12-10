@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This tool builds a weekly report page for the Cornerstone fantasy football league. It reads
+This tool builds a weekly report page for each client league under `clients/`. It reads
 league data from Sleeper. It writes the chapters of the report and writes the page data. The site in `apps/site` renders the pages.
 The root AGENTS.md holds the style, the flow, and the tracker. `GLOSSARY.md` names the chapter of prose a "Prose block".
 
@@ -32,7 +32,7 @@ ticket in the root tracker under `.scratch/`.
 
 ## Publish rule
 
-Nothing publishes without `cornerstone publish`. No other command or script pushes the site.
+Three commands push `main`: `cornerstone publish` for a week, `cornerstone midseason-publish` for the midseason report, and `make push`. No other command or script pushes the site.
 
 ## Tests
 
@@ -54,7 +54,7 @@ Local markdown under `.scratch/<feature>/` at the repo root. See `docs/agents/is
 
 ### Triage labels
 
-The five default names, unchanged. See `docs/agents/triage-labels.md`.
+Seven labels: the five default names, unchanged, plus `in-review` and `blocked`. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 

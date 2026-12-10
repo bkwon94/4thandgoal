@@ -10,7 +10,7 @@ import { textId } from "../lib/stable-id";
 
 /* A blurb under a grid of cards passes mt-sp-3 for the space above it. The measure caps the line, so prose stays readable on a wide column.
    A blurb is prose, so it takes the lead size: 16px or more at each tier.
-   A blurb of plain text carries a stable id from its text, so the egg hunt can name a word in it. */
+   A blurb of plain text carries a stable id from its text, so the smoke run finds it as a blurb. */
 export function Blurb({
   children,
   dark,
