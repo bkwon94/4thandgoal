@@ -367,7 +367,7 @@ App: root
 Stories: 35
 Given: the text of the skill `4ag:quick` on the Spec branch after the last ticket.
 When: the reader reads the Judge steps of the skill.
-Then: the brief gives the quick Judge the path of the quick file, and no step tells the orchestrator to write a `Test verdict:` line.
+Then: the brief gives the quick Judge the path of the quick file, and no step tells the orchestrator to copy a line of the Judge or to write PASS, FAIL, or BLOCKED.
 Evidence: the diff of the Judge text of the skill against `main`.
 
 AT-46: The review round command lists the threads of PR #109
@@ -463,7 +463,7 @@ App: root
 Stories: none
 Given: the diff of the 29 in-scope files from `main` to the head of the Spec branch.
 When: the reader reads each added line of the diff.
-Then: each added line is a "Run" line of a Step script or a join of two kept lines, and no judgment call has new words.
+Then: each added line is a "Run" line of a Step script, a kept line with words cut and none added, a kept line with a changed list number or step number, a condition line before a Run line, or a blank line. The 8 lines of new words that `RECORD.md` lists are the only other added lines.
 Evidence: `git diff main...agent-text-checks` of the in-scope files, with a list of each added line.
 
 AT-58: No script builds the fix groups
@@ -549,3 +549,5 @@ Out of scope "The ablation eval of the agent text": no test. Reason: it runs aft
 ## Revisions
 
 - 2026-12-09: AT-8. The limit counts CPU time, not clock time, because clock time fails at random under load. The fixture uses 1.5 seconds of CPU time, not a sleep. Brian approved it.
+- 2026-12-09: AT-45. The Then line bans a copy of a Judge line and a verdict word, not each `Test verdict:` line, because the orchestrator still sets `Test verdict: none` on a text-only item, as on `main`. Brian approved it.
+- 2026-12-09: AT-57. The Then line permits cut lines, changed list numbers and step numbers, condition lines, blank lines, and the 8 lines of new words that `RECORD.md` lists, because the diff of 98 added lines holds these kinds. Brian approved it.
