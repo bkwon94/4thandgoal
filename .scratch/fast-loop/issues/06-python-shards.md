@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-25 and AT-26.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [ ] The full run shows two api shards, and both are green.
 - [x] The slow test is named with `--durations`, and its cause is fixed.
