@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 from cpc import cpc_client
-from fakes import FakeJev, fixture_nflverse, no_claims, no_news
+from fakes import TEST_SIM_RUNS, FakeJev, fixture_nflverse, no_claims, no_news
 
 from cornerstone.pipeline import read_verify, run_build
 from cornerstone.sheet import read_bundle
@@ -39,7 +39,8 @@ def _call(system, user, model):
 @pytest.fixture
 def offline(tmp_path_factory):
     return {"news": no_news, "fetch_bytes": lambda url: None,
-            "nflverse": fixture_nflverse(tmp_path_factory.mktemp("nflverse")), "research": no_claims}
+            "nflverse": fixture_nflverse(tmp_path_factory.mktemp("nflverse")), "research": no_claims,
+            "sim_runs": TEST_SIM_RUNS}
 
 
 def _build(tmp_path, fixture_raw_dir, offline, jev, call=_call):
