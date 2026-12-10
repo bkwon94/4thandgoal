@@ -68,6 +68,7 @@ jobs:
 
       # The diff of a push needs only the trees of the before commit, so the fetch takes no file content. A before commit
       # that git cannot fetch, such as the zero commit of a new branch, gives a full run.
+      # pipefail fails the step when the rule fails, because tee alone exits 0 and the run would select no job.
       - name: Select the jobs of the run
         id: select
         env:
@@ -75,6 +76,7 @@ jobs:
           REF: ${{ github.ref }}
           BEFORE: ${{ github.event.before }}
         run: |
+          set -o pipefail
           base="HEAD^1"
           if [ "$EVENT" = "push" ]; then
             base="$BEFORE"
@@ -606,7 +608,8 @@ jobs:
 
   # The gate. It runs even if a job fails or is cancelled. It passes a job that succeeded or that the select job skipped,
   # and fails on any other result, such as failure or cancelled. A failed select job skips each job and fails the gate.
-  # A skipped gate counts as a pass on a PR, so "if: always()" keeps the gate from a skip.
+  # A skipped gate counts as a pass on a PR, so "if: always()" keeps the gate from a skip. A select job with no output full
+  # selected nothing, so the gate fails on it too.
   check:
     if: always()
     needs: [select, scripts, site-unit, site-browser, pipeline-parallel, pipeline-serial, api, packages, rule-tests]
@@ -616,8 +619,13 @@ jobs:
       - name: Fail unless each job succeeded or was skipped
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
+          FULL: ${{ needs.select.outputs.full }}
         run: |
           echo "The results of the jobs: $RESULTS"
+          if [ -z "$FULL" ]; then
+            echo "The select job gave no selection, so the check fails."
+            exit 1
+          fi
           for result in $RESULTS; do
             if [ "$result" != "success" ] && [ "$result" != "skipped" ]; then
               echo "A job has the result $result, so the check fails."
