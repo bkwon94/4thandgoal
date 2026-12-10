@@ -19,3 +19,4 @@ def remaining_schedule(season: int, week: int, *, client: Client) -> dict[int, l
     pairs = {week + 1: list(parsed.next_matchups)} if week < last else {}
     pairs.update({number: list(games) for number, games in parsed.schedule.items() if week < number <= last})
     return pairs
+# A one-line comment for the fast-loop evidence, AT-13 run 2.
