@@ -23,3 +23,4 @@ def render_week(
     page = write_week_page(bundle, blurbs, site_dir, fetch_bytes)
     render_waiver(bundle, site_dir)
     return page
+# A one-line comment for the fast-loop evidence, AT-13 run 3.
