@@ -18,6 +18,7 @@ FS_CALL = re.compile(r"\b(readFileSync|readdirSync|existsSync|statSync|cpSync|co
 QUOTED = re.compile(r"[\"'`]([^\"'`\n]+)[\"'`]")
 REASONS = {
     "apps/site/scripts/export-closed.test.mjs": "It reads only the temp file that it writes.",
+    "apps/site/scripts/run-with-api.test.mjs": "It reads only the temp files that its stand-in runs write.",
     "apps/site/scripts/network-leak-check.test.mjs": "It reads apps/site/package.json, which runs the full site suite.",
     "apps/site/scripts/typecheck.test.mjs": "It reads apps/site/package.json, which runs the full site suite, and "
                                             "a temp folder that it writes.",

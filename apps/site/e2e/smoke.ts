@@ -12,7 +12,14 @@ import {
 } from "@playwright/test";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkStep, LOCAL_API, runSteps, type EvidenceTest, type Step } from "./evidence";
+import {
+  checkStep,
+  LOCAL_API,
+  runSteps,
+  startBrowser,
+  type EvidenceTest,
+  type Step,
+} from "./evidence";
 import { openPage } from "./floor";
 
 /*
@@ -459,7 +466,10 @@ export async function runSmoke(options: SmokeOptions): Promise<{ failures: strin
     options.log(line);
   };
   const failures: string[] = [];
-  const browsers = { webkit: await webkit.launch(), chromium: await chromium.launch() };
+  const browsers = {
+    webkit: await startBrowser(webkit, log),
+    chromium: await startBrowser(chromium, log),
+  };
   let passed = 0;
   try {
     for (const flow of options.flows) {

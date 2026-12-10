@@ -90,6 +90,16 @@ test("a green flow passes with one light shot at 390 in WebKit and one at 1280, 
   expect(readFileSync(join(out, "smoke.log"), "utf8")).toBe(`${lines.join("\n")}\n`);
 });
 
+test("two flows start each browser one time, and the log says so", async () => {
+  const flows = [week([{ expect: "text=Week 10" }]), { ...week([]), name: "Week again" }];
+  const { result, lines } = await smoke({ week: WEEK_PAGE }, flows);
+  expect(result.failures).toEqual([]);
+  expect(lines.filter((line) => line.startsWith("browser "))).toEqual([
+    "browser webkit: start",
+    "browser chromium: start",
+  ]);
+});
+
 test("a layout flow adds the two iPad sizes, and a flow with no layout flag keeps the two smoke sizes", async () => {
   const flows = [
     { ...week([{ expect: "text=Week 10" }]), layout: true },
