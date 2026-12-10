@@ -61,7 +61,7 @@ App: root
 Stories: 17, 19
 Given: The Spec branch, with a change in `.scratch/fast-loop/MAP.md` only.
 When: The select rule runs on the path list, as a function and from the command line.
-Then: The output selects the tracker rule tests and the README rule tests, and no other test.
+Then: The output selects the tracker rule tests and the README rule tests, and no other site, pipeline, api, or package test. The scripts lane runs in full, as ADR 0040 sets.
 Evidence: The command and its output.
 
 AT-8: A GLOSSARY.md change selects no member test
@@ -246,7 +246,7 @@ Stories: 34, 35
 Given: A quiet Mac with a load below 4, and the change of AT-1 staged.
 When: `make check-fast STAGED=1` runs, through a real commit.
 Then: The hook takes 30 s or less, in each of 2 runs.
-Evidence: The commands, the times, the load, and the commit ids. Ticket 02 holds the method.
+Evidence: The commands, the times, the load, and the commit ids. Decision 02 (`decisions/02-research-local-baselines.md`) holds the method.
 
 AT-31: The hook on a one-line pipeline change takes 30 s or less
 App: root
@@ -446,3 +446,5 @@ Out of scope "An automatic revert and a hard block": AT-46
 ## Revisions
 
 - 2026-11-30: AT-19 also asks for a red run on the changed deploy. The first text proved only the rule of today. Brian agreed to the change.
+- 2026-12-09: AT-7 no longer says "no other test". The hook runs the scripts lane in full on each commit (ADR 0040). Brian agreed to the change.
+- 2026-12-09: AT-30 names Decision 02 as the file with the method. Ticket 02 holds no method. Brian agreed to the change.
