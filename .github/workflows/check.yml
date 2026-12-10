@@ -289,6 +289,8 @@ jobs:
   # The parallel pipeline tests run in a matrix of 2 shards, and PYTEST_SHARD of apps/pipeline/tests/shard.py picks the tests
   # of each shard. With 1 job the test step took 387 to 414 s, above the limit of 360 s. Shard 1 also runs lint and typecheck,
   # about 5 s, so no job runs them twice. "make check-pipeline-parallel" runs the whole half in one run.
+  # The pipeline and API jobs drop the images of the records from the checkout. No test of theirs reads them, and they
+  # hold about 275 MB of the 710 MB, so the checkout takes about 7 s, not about 21 s (AT-13).
   pipeline-parallel:
     needs: select
     if: needs.select.outputs.pipeline-parallel == 'true'
@@ -307,6 +309,8 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/**/*.png
+            !/.scratch/**/*.gif
           sparse-checkout-cone-mode: false
 
       # uv reads the Python version from the root .python-version, and the cache keys on the root lock file.
@@ -339,6 +343,8 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/**/*.png
+            !/.scratch/**/*.gif
           sparse-checkout-cone-mode: false
 
       # uv reads the Python version from the root .python-version, and the cache keys on the root lock file.
@@ -376,6 +382,8 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/**/*.png
+            !/.scratch/**/*.gif
           sparse-checkout-cone-mode: false
 
       # uv reads the Python version from the root .python-version, and the cache keys on the root lock file.

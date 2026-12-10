@@ -94,6 +94,16 @@ class TheLightCheckouts(unittest.TestCase):
                     self.assertIn(f"            {pattern}\n", block)
 
 
+class TheCheckoutsOfThePythonJobs(unittest.TestCase):
+    def test_the_pipeline_and_api_jobs_drop_the_images_of_the_records(self):
+        # AT-13: the images hold about 275 MB, and no pipeline or API test reads them.
+        for job in ("pipeline-parallel", "pipeline-serial", "api"):
+            block = checkout_of("check.yml", job)
+            for pattern in IMAGE_PATTERNS:
+                with self.subTest(job=job, pattern=pattern):
+                    self.assertIn(f"            {pattern}\n", block)
+
+
 class TheWorkflowsOfTheRepo(unittest.TestCase):
     def test_the_workflows_have_checkout_steps(self):
         steps = sum(len(CHECKOUT.findall(text)) for text in workflows().values())
