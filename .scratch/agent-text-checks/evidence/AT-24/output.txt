@@ -1,0 +1,32 @@
+$ python3 scripts/map_rule.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-24
+(run at the root of the Spec worktree /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks)
+.scratch/odds/MAP.md:1  plan/map
+  The map has no heading ## OUT OF SCOPE.
+  Rule: a map has the headings DESTINATION, DECISIONS SO FAR, NOT YET SPECIFIED, OUT OF SCOPE (docs/adr/0016-the-rules-are-checks.md).
+  Fix: add ## OUT OF SCOPE, with "None." if it has no item.exit code: 1
+
+$ git -C /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-24 ls-files
+.scratch/odds/ACCEPTANCE.md
+.scratch/odds/MAP.md
+.scratch/odds/PRD.md
+.scratch/odds/decisions/01-grill-the-draw.md
+.scratch/odds/issues/01-the-draw.md
+.scratch/odds/issues/02-the-spread.md
+docs/agents/state.md
+$ cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-24/.scratch/odds/MAP.md
+# Odds: map
+
+App: both.
+Spec branch: `odds`.
+
+## DESTINATION
+
+One spec.
+
+## DECISIONS SO FAR
+
+- The draw is level. `decisions/01-grill-the-draw.md`.
+
+## NOT YET SPECIFIED
+
+None.

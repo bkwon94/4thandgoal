@@ -1,0 +1,27 @@
+$ python3 scripts/retro_run.py 109
+Branch: win-stale-agent-text
+Kind: quick run
+Worktree: .claude/worktrees/win-stale-agent-text
+PR: 109 https://github.com/bkwon94/4thandgoal/pull/109
+Window: 2026-12-08T02:55:59+00:00 to 2026-12-08T03:52:52+00:00
+Record: git show a05e89c5:.scratch/quick-wins/stale-agent-text.md
+Comments: gh pr view 109 --comments
+CI run: 47980792429 Rebuild success
+CI run: 47980792364 Check success
+CI run: 47980792289 Verdict success
+CI run: 47980792281 Rerun success
+Log: /Users/brian.kwon/.claude/projects/-Users-brian-kwon-repos-4thandgoal/04d6552b-20a1-4919-8d5b-d713d4da1d04.jsonl
+Log: /Users/brian.kwon/.claude/projects/-Users-brian-kwon-repos-4thandgoal/04d6552b-20a1-4919-8d5b-d713d4da1d04/subagents/agent-a0e23577881df0f23.jsonl
+Log: /Users/brian.kwon/.claude/projects/-Users-brian-kwon-repos-4thandgoal/04d6552b-20a1-4919-8d5b-d713d4da1d04/subagents/agent-a45e4b812e89ce468.jsonl
+Log: /Users/brian.kwon/.claude/projects/-Users-brian-kwon-repos-4thandgoal/04d6552b-20a1-4919-8d5b-d713d4da1d04/subagents/agent-a906a7afca7a7c44d.jsonl
+Log: /Users/brian.kwon/.claude/projects/-Users-brian-kwon-repos-4thandgoal/04d6552b-20a1-4919-8d5b-d713d4da1d04/subagents/agent-ab273d44d3be03f72.jsonl
+boundary and go: 14 min
+item 1: 2 min
+item 2: 6 min
+item 3: 8 min
+item 4: 7 min
+smoke run: 5 min
+Judge: 15 min
+PR to a green check: 10 min
+Total: 66 min
+exit code: 0

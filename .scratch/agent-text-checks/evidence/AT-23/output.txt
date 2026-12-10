@@ -1,0 +1,22 @@
+$ python3 scripts/tracker_refs_rule.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-23
+(run at the root of the Spec worktree /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks)
+docs/agents/state.md:5  tracker/next-ticket
+  The row of odds names 03, and the lowest open ticket is 02.
+  Rule: the Next ticket of a row is the lowest open ticket of the feature (docs/adr/0016-the-rules-are-checks.md).
+  Fix: set the Next ticket to 02 and its title.exit code: 1
+
+$ git -C /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-23 ls-files
+.scratch/odds/ACCEPTANCE.md
+.scratch/odds/MAP.md
+.scratch/odds/PRD.md
+.scratch/odds/decisions/01-grill-the-draw.md
+.scratch/odds/issues/01-the-draw.md
+.scratch/odds/issues/02-the-spread.md
+.scratch/odds/issues/03-the-line.md
+docs/agents/state.md
+$ cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-23/docs/agents/state.md
+# State
+
+| Feature | App | Next ticket | Blocked by | Hold |
+| --- | --- | --- | --- | --- |
+| `odds` | both | 03 The line | none | |

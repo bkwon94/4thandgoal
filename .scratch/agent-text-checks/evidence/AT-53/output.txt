@@ -1,0 +1,99 @@
+$ wc -c AGENTS.md apps/site/AGENTS.md apps/pipeline/AGENTS.md .codex/config.toml docs/agents/codex.md docs/agents/domain.md docs/agents/issue-tracker.md docs/agents/state.md docs/agents/triage-labels.md .claude/plugin/skills/implement/SKILL.md .claude/plugin/skills/implement/build.md .claude/plugin/skills/implement/evidence.md .claude/plugin/skills/implement/judge.md .claude/plugin/skills/implement/pr.md .claude/plugin/skills/plan/SKILL.md .claude/plugin/skills/plan/build-out.md .claude/plugin/skills/plan/formats.md .claude/plugin/skills/quick/SKILL.md .claude/plugin/skills/quick/format.md .claude/plugin/skills/quick/judge.md .claude/plugin/skills/retro/SKILL.md .claude/plugin/skills/review/SKILL.md .claude/plugin/skills/review/github.md .claude/plugin/skills/to-acceptance/SKILL.md .claude/plugin/skills/to-acceptance/format.md .claude/plugin/skills/to-spec/SKILL.md .claude/plugin/skills/to-tickets/SKILL.md .claude/skills/verify/SKILL.md .claude/skills/verify/flows.json
+    6754 AGENTS.md
+    9408 apps/site/AGENTS.md
+    2720 apps/pipeline/AGENTS.md
+    1924 .codex/config.toml
+    4399 docs/agents/codex.md
+    1531 docs/agents/domain.md
+    7589 docs/agents/issue-tracker.md
+     975 docs/agents/state.md
+    2498 docs/agents/triage-labels.md
+    3916 .claude/plugin/skills/implement/SKILL.md
+    6346 .claude/plugin/skills/implement/build.md
+   13934 .claude/plugin/skills/implement/evidence.md
+    7460 .claude/plugin/skills/implement/judge.md
+    5284 .claude/plugin/skills/implement/pr.md
+    4897 .claude/plugin/skills/plan/SKILL.md
+    1203 .claude/plugin/skills/plan/build-out.md
+    1072 .claude/plugin/skills/plan/formats.md
+   13845 .claude/plugin/skills/quick/SKILL.md
+    6499 .claude/plugin/skills/quick/format.md
+    5806 .claude/plugin/skills/quick/judge.md
+    6575 .claude/plugin/skills/retro/SKILL.md
+    4944 .claude/plugin/skills/review/SKILL.md
+    1920 .claude/plugin/skills/review/github.md
+    2733 .claude/plugin/skills/to-acceptance/SKILL.md
+     103 .claude/plugin/skills/to-acceptance/format.md
+    2048 .claude/plugin/skills/to-spec/SKILL.md
+    2747 .claude/plugin/skills/to-tickets/SKILL.md
+    5603 .claude/skills/verify/SKILL.md
+    6842 .claude/skills/verify/flows.json
+  141575 total
+exit code: 0
+
+$ git ls-tree -r -l f850659e -- AGENTS.md apps/site/AGENTS.md apps/pipeline/AGENTS.md .codex/config.toml docs/agents/codex.md docs/agents/domain.md docs/agents/issue-tracker.md docs/agents/state.md docs/agents/triage-labels.md .claude/plugin/skills/implement/SKILL.md .claude/plugin/skills/implement/build.md .claude/plugin/skills/implement/evidence.md .claude/plugin/skills/implement/judge.md .claude/plugin/skills/implement/pr.md .claude/plugin/skills/plan/SKILL.md .claude/plugin/skills/plan/build-out.md .claude/plugin/skills/plan/formats.md .claude/plugin/skills/quick/SKILL.md .claude/plugin/skills/quick/format.md .claude/plugin/skills/quick/judge.md .claude/plugin/skills/retro/SKILL.md .claude/plugin/skills/review/SKILL.md .claude/plugin/skills/review/github.md .claude/plugin/skills/to-acceptance/SKILL.md .claude/plugin/skills/to-acceptance/format.md .claude/plugin/skills/to-spec/SKILL.md .claude/plugin/skills/to-tickets/SKILL.md .claude/skills/verify/SKILL.md .claude/skills/verify/flows.json
+100644 blob 0ce97834f1fd2012746472229b98eb787f19c18c    4660	.claude/plugin/skills/implement/SKILL.md
+100644 blob d0aeaed4af3a8177778ffd39be9813a34035db7d    7963	.claude/plugin/skills/implement/build.md
+100644 blob de85aa4770556ec403d95ee74fe2dc49d42bfa14   14000	.claude/plugin/skills/implement/evidence.md
+100644 blob b38e3edc4629d04b78f94fe8e707f1add638385e    7678	.claude/plugin/skills/implement/judge.md
+100644 blob 2bfef017808f97ef128032450b991465ab3e4c35    5071	.claude/plugin/skills/implement/pr.md
+100644 blob b777d5ab774f1ad20e268ee005cde8eeb89531fe    5062	.claude/plugin/skills/plan/SKILL.md
+100644 blob c672836088b30d89e694a5afe5b03857c9123685    1203	.claude/plugin/skills/plan/build-out.md
+100644 blob 43a21562720212e42e75442e8ca0954663278d95    1821	.claude/plugin/skills/plan/formats.md
+100644 blob 266a44e9e8932ee0effd91a7cf23d8c53897da81   14508	.claude/plugin/skills/quick/SKILL.md
+100644 blob 7b206df1c01932145c4f1ecc5c688df44175f76f    8202	.claude/plugin/skills/quick/format.md
+100644 blob 352c3f4f71651ea1fbf0e92c78b300a54e447d97    5696	.claude/plugin/skills/quick/judge.md
+100644 blob 93d0620efd2ac668d9d29b21b9f24725fad8a668   10448	.claude/plugin/skills/retro/SKILL.md
+100644 blob 57e13a281fa29ad89aa6193f7c3380a581051960    5750	.claude/plugin/skills/review/SKILL.md
+100644 blob 5de9a9e619fcb8eff6dcb723cf058fb97d6d8e78    3096	.claude/plugin/skills/review/github.md
+100644 blob 92432793cb5254d3ae023e580e43849316a85044    2898	.claude/plugin/skills/to-acceptance/SKILL.md
+100644 blob d21ce9ab1ab3a9e25c48ab7df391dbf73d062fcb    1297	.claude/plugin/skills/to-acceptance/format.md
+100644 blob ac195f7e8c836ca385ec1af62c6e27e8ca5bda11    2451	.claude/plugin/skills/to-spec/SKILL.md
+100644 blob 162871442301bbcbc1f6411746d3de74de20c9e0    3427	.claude/plugin/skills/to-tickets/SKILL.md
+100644 blob d633bed16f1c516e305fe97866e58ac29e00d5f7    5603	.claude/skills/verify/SKILL.md
+100644 blob 1e73fa94e02fe24f3d45b2fce5b669fe87e907ce    6842	.claude/skills/verify/flows.json
+100644 blob f8ffcde9d7eeb2216ab5fea3e63a16fa37d903f8    1945	.codex/config.toml
+100644 blob 2f2762d71d33cda704b3db537f0cbd8c28ca85ae    7189	AGENTS.md
+100644 blob 35c0a8297c9ebef3104a0648623a40619c3973d6    2720	apps/pipeline/AGENTS.md
+100644 blob cfcd351a7d55830a4ba19636be0efcb162a29118   10179	apps/site/AGENTS.md
+100644 blob 9182fd31ea6494a1e4d7aaf04b7b55633e12f121    5331	docs/agents/codex.md
+100644 blob d91f0a474c34759c557e62c7fb41c27cf998129a    1531	docs/agents/domain.md
+100644 blob aa5eec6eb47a78e957d6835eb924c82a4d1a4cac    7946	docs/agents/issue-tracker.md
+100644 blob 8447a3a8fb8b4f882a381db4c8f51b1e9a16222e    1265	docs/agents/state.md
+100644 blob b0bc2e3e158839d7cd6efe9a1976b4dcac1b6c82    2582	docs/agents/triage-labels.md
+exit code: 0
+
+$ for f in AGENTS.md apps/site/AGENTS.md apps/pipeline/AGENTS.md .codex/config.toml docs/agents/codex.md docs/agents/domain.md docs/agents/issue-tracker.md docs/agents/state.md docs/agents/triage-labels.md .claude/plugin/skills/implement/SKILL.md .claude/plugin/skills/implement/build.md .claude/plugin/skills/implement/evidence.md .claude/plugin/skills/implement/judge.md .claude/plugin/skills/implement/pr.md .claude/plugin/skills/plan/SKILL.md .claude/plugin/skills/plan/build-out.md .claude/plugin/skills/plan/formats.md .claude/plugin/skills/quick/SKILL.md .claude/plugin/skills/quick/format.md .claude/plugin/skills/quick/judge.md .claude/plugin/skills/retro/SKILL.md .claude/plugin/skills/review/SKILL.md .claude/plugin/skills/review/github.md .claude/plugin/skills/to-acceptance/SKILL.md .claude/plugin/skills/to-acceptance/format.md .claude/plugin/skills/to-spec/SKILL.md .claude/plugin/skills/to-tickets/SKILL.md .claude/skills/verify/SKILL.md .claude/skills/verify/flows.json; do s=$(git cat-file -s f850659e:"$f"); e=$(wc -c < "$f" | tr -d ' '); echo "| $f | $s | $e | $((e-s)) |"; done | awk 'BEGIN{print "| File | Start | End | Change |"; print "| --- | ---: | ---: | ---: |"} {print; split($0,a,"|"); s+=a[3]; e+=a[4]} END{print "| Total | " s " | " e " | " e-s " |"}'
+| File | Start | End | Change |
+| --- | ---: | ---: | ---: |
+| AGENTS.md | 7189 | 6754 | -435 |
+| apps/site/AGENTS.md | 10179 | 9408 | -771 |
+| apps/pipeline/AGENTS.md | 2720 | 2720 | 0 |
+| .codex/config.toml | 1945 | 1924 | -21 |
+| docs/agents/codex.md | 5331 | 4399 | -932 |
+| docs/agents/domain.md | 1531 | 1531 | 0 |
+| docs/agents/issue-tracker.md | 7946 | 7589 | -357 |
+| docs/agents/state.md | 1265 | 975 | -290 |
+| docs/agents/triage-labels.md | 2582 | 2498 | -84 |
+| .claude/plugin/skills/implement/SKILL.md | 4660 | 3916 | -744 |
+| .claude/plugin/skills/implement/build.md | 7963 | 6346 | -1617 |
+| .claude/plugin/skills/implement/evidence.md | 14000 | 13934 | -66 |
+| .claude/plugin/skills/implement/judge.md | 7678 | 7460 | -218 |
+| .claude/plugin/skills/implement/pr.md | 5071 | 5284 | 213 |
+| .claude/plugin/skills/plan/SKILL.md | 5062 | 4897 | -165 |
+| .claude/plugin/skills/plan/build-out.md | 1203 | 1203 | 0 |
+| .claude/plugin/skills/plan/formats.md | 1821 | 1072 | -749 |
+| .claude/plugin/skills/quick/SKILL.md | 14508 | 13845 | -663 |
+| .claude/plugin/skills/quick/format.md | 8202 | 6499 | -1703 |
+| .claude/plugin/skills/quick/judge.md | 5696 | 5806 | 110 |
+| .claude/plugin/skills/retro/SKILL.md | 10448 | 6575 | -3873 |
+| .claude/plugin/skills/review/SKILL.md | 5750 | 4944 | -806 |
+| .claude/plugin/skills/review/github.md | 3096 | 1920 | -1176 |
+| .claude/plugin/skills/to-acceptance/SKILL.md | 2898 | 2733 | -165 |
+| .claude/plugin/skills/to-acceptance/format.md | 1297 | 103 | -1194 |
+| .claude/plugin/skills/to-spec/SKILL.md | 2451 | 2048 | -403 |
+| .claude/plugin/skills/to-tickets/SKILL.md | 3427 | 2747 | -680 |
+| .claude/skills/verify/SKILL.md | 5603 | 5603 | 0 |
+| .claude/skills/verify/flows.json | 6842 | 6842 | 0 |
+| Total | 158364 | 141575 | -16789 |
+exit code: 0

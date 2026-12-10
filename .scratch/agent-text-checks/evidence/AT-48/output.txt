@@ -1,0 +1,6 @@
+$ python3 scripts/codex_doctor.py
+pass: skill link research
+pass: skill link diagnosing-bugs
+pass: ruleset main is active
+pass: ruleset main holds the rules, the bypass, and the target
+exit code: 0

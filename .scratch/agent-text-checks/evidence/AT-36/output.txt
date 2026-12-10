@@ -1,0 +1,6 @@
+$ python3 scripts/preflight.py plan agent-text-checks --dry-run
+(run at the root of the Spec worktree /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks, head 49398ffb)
+Merge sweep: python3 scripts/queue.py sweep --dry-run
+0 commands planned, none sent.
+0 gaps.
+exit code: 0

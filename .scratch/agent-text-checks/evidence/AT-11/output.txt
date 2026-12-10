@@ -1,0 +1,25 @@
+# Given: a body file that holds the first display_name of clients/cpc/data/2026/**/users.json (masked here as <name>). The command line is the one the PR steps give before gh pr create: `python3 scripts/names.py <file> "<prefix> <title>"`. Run from the temp clone of the Spec branch.
+
+$ cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/at11/body.txt
+Spec: .scratch/demo/PRD.md
+
+This body names <name>.
+exit code: 0
+
+# When:
+$ python3 -B scripts/names.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/at11/body.txt "Bug: fixture title"
+the body:3  names/manager-name
+  The line holds the name of a league manager or a team.
+  Rule: no PR and no queue task names a league manager or a team (docs/adr/0021-the-tracker-is-local-markdown.md).
+  Fix: write the line in terms of code and behavior, never a person. Then run the check again.
+
+Checked 51 names. Hits: 1.
+exit code: 1
+
+# The two skill lines at the Spec branch head 49398ffb, with their line numbers:
+$ grep -n 'scripts/names.py\|gh pr create --base' .claude/plugin/skills/implement/pr.md .claude/plugin/skills/quick/SKILL.md
+.claude/plugin/skills/implement/pr.md:29:   Run `python3 scripts/names.py <file> "<the PRD title>"`.
+.claude/plugin/skills/implement/pr.md:30:4. Run `gh pr create --base main --head <slug> --title "<the PRD title>" --body-file <file>`. Add `--draft` if a ticket is `blocked`.
+.claude/plugin/skills/quick/SKILL.md:171:4. Run `python3 scripts/names.py <file> "<prefix> <title>"`.
+.claude/plugin/skills/quick/SKILL.md:172:5. Run `gh pr create --base main --head <branch> --title "<prefix> <title>" --body-file <file>`. The prefix is `Bug:` for Bugs, or `Quick win:` for Quick wins.
+exit code: 0

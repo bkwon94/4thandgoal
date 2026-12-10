@@ -1,0 +1,27 @@
+$ python3 scripts/tracker_formats_rule.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-28
+(run at the root of the Spec worktree /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks)
+.scratch/odds/issues/02-the-spread.md:1  tracker/ticket-header
+  The ticket has no line that starts with **Blocked by:**.
+  Rule: each ticket starts with the lines Spec:, **App:**, **What to build:**, **Blocked by:**, **Status:** (docs/adr/0016-the-rules-are-checks.md).
+  Fix: add the line **Blocked by:**.exit code: 1
+
+$ git -C /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-28 ls-files
+.scratch/odds/ACCEPTANCE.md
+.scratch/odds/MAP.md
+.scratch/odds/PRD.md
+.scratch/odds/decisions/01-grill-the-draw.md
+.scratch/odds/issues/01-the-draw.md
+.scratch/odds/issues/02-the-spread.md
+docs/agents/state.md
+$ cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-28/.scratch/odds/issues/02-the-spread.md
+# 02: A ticket
+
+Spec: `.scratch/odds/PRD.md`. Acceptance tests AT-2.
+
+**App:** both
+
+**What to build:** a thing.
+
+**Status:** ready-for-agent
+
+- [ ] A box.

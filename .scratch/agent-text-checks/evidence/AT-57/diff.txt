@@ -1,0 +1,1071 @@
+$ git diff main...agent-text-checks -- AGENTS.md apps/site/AGENTS.md apps/pipeline/AGENTS.md .codex/config.toml docs/agents/codex.md docs/agents/domain.md docs/agents/issue-tracker.md docs/agents/state.md docs/agents/triage-labels.md .claude/plugin/skills/implement/SKILL.md .claude/plugin/skills/implement/build.md .claude/plugin/skills/implement/evidence.md .claude/plugin/skills/implement/judge.md .claude/plugin/skills/implement/pr.md .claude/plugin/skills/plan/SKILL.md .claude/plugin/skills/plan/build-out.md .claude/plugin/skills/plan/formats.md .claude/plugin/skills/quick/SKILL.md .claude/plugin/skills/quick/format.md .claude/plugin/skills/quick/judge.md .claude/plugin/skills/retro/SKILL.md .claude/plugin/skills/review/SKILL.md .claude/plugin/skills/review/github.md .claude/plugin/skills/to-acceptance/SKILL.md .claude/plugin/skills/to-acceptance/format.md .claude/plugin/skills/to-spec/SKILL.md .claude/plugin/skills/to-tickets/SKILL.md .claude/skills/verify/SKILL.md .claude/skills/verify/flows.json
+diff --git a/.claude/plugin/skills/implement/SKILL.md b/.claude/plugin/skills/implement/SKILL.md
+index 0ce97834..52569ab2 100644
+--- a/.claude/plugin/skills/implement/SKILL.md
++++ b/.claude/plugin/skills/implement/SKILL.md
+@@ -14,21 +14,15 @@ The agent records the evidence of each acceptance test. The agent never gives a
+ 
+ Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+ 
+-Start with the merge sweep: `python3 scripts/queue.py sweep`.
+-
+-Then pull the triage of Brian into the Spec worktree. See step 5 of [The Spec branch](build.md#the-spec-branch).
++Then pull the triage of Brian into the Spec worktree. See step 3 of [The Spec branch](build.md#the-spec-branch).
+ 
+ ## Before you start
+ 
++Run `python3 scripts/preflight.py implement <slug>`.
++
+ 1. Check that these global skills are in the available skill list: `tdd`, `code-review`, `resolving-merge-conflicts`, `agent-browser`. The `4ag` skills ship with this skill, so do not check them.
+ 2. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
+-3. Check that the sandbox allows a write to `.git` and a call of `gh`. Each probe is a read that changes nothing. Run these two commands in the main checkout:
+-   - `test -w "$(git rev-parse --git-common-dir)"`
+-   - `gh api repos/{owner}/{repo} --jq .name`
+-4. If one fails, stop. Tell Brian that the session needs the permission profile of the harness. Quote the error. Make no worktree and no branch.
+-5. Run `gh auth status`. If it fails, stop. Tell Brian to run `gh auth login`.
+-6. Check that `.scratch/<slug>/PRD.md`, `.scratch/<slug>/ACCEPTANCE.md`, and `.scratch/<slug>/issues/` exist on the Spec branch or on `main`. If one is missing, stop. Name the skill that writes it: `4ag:to-spec`, `4ag:to-acceptance`, or `4ag:to-tickets`.
+-7. Read the PRD, `ACCEPTANCE.md`, each ticket, `docs/agents/issue-tracker.md`, and the Workflow section of `GLOSSARY.md`.
++3. Read the PRD, `ACCEPTANCE.md`, each ticket, `docs/agents/issue-tracker.md`, and the Workflow section of `GLOSSARY.md`.
+ 
+ ## The stages
+ 
+diff --git a/.claude/plugin/skills/implement/build.md b/.claude/plugin/skills/implement/build.md
+index d0aeaed4..c6e2d35a 100644
+--- a/.claude/plugin/skills/implement/build.md
++++ b/.claude/plugin/skills/implement/build.md
+@@ -2,28 +2,19 @@
+ 
+ Stages 1 and 2 of `4ag:implement`. The main checkout is the repo root on `main`. Run each `git worktree` command there.
+ 
+-## The setup of a worktree
+-
+-A new worktree has no `node_modules` and no `.venv`, and the hook installs nothing. Run these two commands in each new worktree:
+-
+-1. `pnpm install --frozen-lockfile` at the root of the worktree.
+-2. `uv sync --all-packages` at the root of the worktree.
+-
+ Put Node 24 or later first on PATH (see Commits in AGENTS.md). Your own merge commits and `make check-fast` runs need it too.
+ 
+ ## Stage 1: the build
+ 
+ ### The Spec branch
+ 
+-1. If the branch `<slug>` exists, reuse it. Find its worktree with `git worktree list`. If it has no worktree, run `git worktree add .claude/worktrees/<slug> <slug>`.
+-2. Otherwise run `git worktree add .claude/worktrees/<slug> -b <slug> main`.
+-3. Do the setup of the worktree.
+-4. If `main` has commits that the Spec branch does not have, run `git merge --no-edit main` in the Spec worktree. A conflict stops the build: tell Brian.
+-5. Run `python3 scripts/queue.py pull <slug>` in the Spec worktree. Commit each changed `Status:` line.
++1. Run `python3 scripts/worktree.py <slug> main`.
++2. If `main` has commits that the Spec branch does not have, run `git merge --no-edit main` in the Spec worktree. A conflict stops the build: tell Brian.
++3. Run `python3 scripts/queue.py pull <slug>` in the Spec worktree. Commit each changed `Status:` line.
+ 
+ ### The frontier
+ 
+-The frontier is each ticket whose Status is not `done`, `in-review`, `blocked`, or `wontfix`, and whose blockers are each `done` or `in-review`. Read the lines with `grep -H '^\*\*' .scratch/<slug>/issues/*.md` in the Spec worktree.
++Run `python3 scripts/frontier.py <slug>`.
+ 
+ If the frontier is empty and no ticket is `ready-for-agent`, go to stage 2.
+ 
+@@ -31,9 +22,8 @@ If the frontier is empty and no ticket is `ready-for-agent`, go to stage 2.
+ 
+ For each ticket `<NN>` of the frontier:
+ 
+-1. Run `git worktree add .claude/worktrees/<slug>-<NN> -b <slug>-<NN> <slug>` in the main checkout.
+-2. Do the setup of the worktree.
+-3. Start a fresh subagent. Give it the brief below. Start the subagents of one frontier at the same time, within the limit of the harness.
++1. Run `python3 scripts/worktree.py <slug>-<NN> <slug>`.
++2. Start a fresh subagent. Give it the brief below. Start the subagents of one frontier at the same time, within the limit of the harness.
+ 
+ The brief of the subagent:
+ 
+@@ -65,15 +55,10 @@ Code, technical names, and quoted output are exempt. Refer to Brian by name.
+ 
+ Merge one ticket at a time, in the Spec worktree. The other subagents continue meanwhile. This is the merge rule. Stage 2 uses it for each fix branch too.
+ 
+-1. Write down the head of the Spec branch: `git rev-parse HEAD`. This is the head before the merge.
+-2. Run `git merge --no-edit <slug>-<NN>`.
+-3. If the merge has a conflict, resolve it yourself in the Spec worktree. Load the skill `resolving-merge-conflicts`. Start no subagent for the conflict: a send-back costs 10 to 40 minutes per ticket. Commit the merge with the hook. If the hook fails, go to step 5 with its output.
+-4. Run `make check-fast BASE=main`. It takes about 1 minute. The full check runs in CI on the PR, so no ticket merge waits for it.
+-5. If the check fails, run `git reset --hard <head before the merge>`. Only then send the failure to the subagent of the ticket, with the conflicted files and the red output. A red check never stays on the Spec branch.
+-6. If the check passes, set the Status of the ticket to `in-review` in the Spec worktree. Commit it with the message `Mark <slug> <NN> in-review`. Then run `python3 scripts/queue.py push <path of the ticket>`.
+-7. Remove the ticket worktree: `git worktree remove .claude/worktrees/<slug>-<NN>`.
+-8. In the Spec worktree, delete the branch: `git branch -d <slug>-<NN>`. The `-d` checks the merge into the Spec branch there.
+-9. Find the frontier again, and build each new ticket.
++1. Run `python3 scripts/merge_ticket.py <slug>-<NN>`.
++2. If the merge has a conflict, resolve it yourself in the Spec worktree. Load the skill `resolving-merge-conflicts`. Start no subagent for the conflict: a send-back costs 10 to 40 minutes per ticket. Commit the merge with the hook. If the hook fails, go to step 3 with its output.
++3. If the check fails, send the failure to the subagent of the ticket, with the conflicted files and the red output.
++4. Find the frontier again, and build each new ticket.
+ 
+ ### A blocked ticket
+ 
+@@ -92,9 +77,10 @@ If a subagent returns `STUCK`, or a ticket conflicts with the spec or an ADR:
+ 3. List the files that each finding to fix changes.
+ 4. Sort the findings into groups that share no file. Two findings that share a file go in the same group. Give each group a letter: `a`, `b`, and so on.
+ 5. Check that no two groups share a file. Write the table of the groups, with the findings and the files of each.
+-6. For each group, run `git worktree add .claude/worktrees/<slug>-fix-<letter> -b <slug>-fix-<letter> <slug>` in the main checkout. Do the setup of the worktree.
++6. For each group:
++   Run `python3 scripts/worktree.py <slug>-fix-<letter> <slug>`.
+ 7. Start a fresh subagent per group. Start the subagents of all groups at the same time, within the limit of the harness. Give each one the brief below.
+-8. Merge each fix branch into the Spec branch under the merge rule of stage 1, one at a time. Read `<slug>-fix-<letter>` for `<slug>-<NN>`. Skip steps 6 and 9, the Status and the frontier.
++8. Merge each fix branch into the Spec branch under the merge rule of stage 1, one at a time. Read `<slug>-fix-<letter>` for `<slug>-<NN>`. Skip step 4, the frontier.
+ 9. Run `make check-fast BASE=main` again. The CI check `Check` on the PR runs the full check.
+ 
+ The brief of a fix subagent:
+diff --git a/.claude/plugin/skills/implement/evidence.md b/.claude/plugin/skills/implement/evidence.md
+index de85aa47..aaac647f 100644
+--- a/.claude/plugin/skills/implement/evidence.md
++++ b/.claude/plugin/skills/implement/evidence.md
+@@ -2,7 +2,7 @@
+ 
+ Stage 3 of `4ag:implement`. Record the evidence of each acceptance test `AT-<n>` of `.scratch/<slug>/ACCEPTANCE.md`. The evidence uses real data and a real build, with no mock (ADR 0020).
+ 
+-The evidence states what the instrument showed. It holds no PASS, no FAIL, and no BLOCKED. Only the Judge gives a Test verdict, in stage 4 (ADR 0026).
++The evidence states what the instrument showed. Only the Judge gives a Test verdict, in stage 4 (ADR 0026).
+ 
+ ## Before the first test
+ 
+@@ -134,7 +134,7 @@ An Evidence flag is advice from Jev about a test. It is never a Test verdict, an
+ 3. The command writes `.scratch/<slug>/FLAGS.md`. Each entry has the heading `## AT-<n>, question (<key>)`, then `Question:`, `Probability:`, `Reason:`, and `Action: open`. With `--root`, it writes the file in the Spec worktree.
+ 4. The command logs `Evidence flags: <tests> tests, <flags> flags, <errors> errors, <tokens> input tokens`. A missing key or a Jev error gives no flag and exit 0. Go on.
+ 
+-Set the `Action` of each entry to one of three values. Set the action of each entry before the evidence commit. No entry stays `open`.
++Set the `Action` of each entry to one of three values. Set the action of each entry before the evidence commit.
+ 
+ - **An evidence gap.** The files do not show the Then line. Change `steps.json` or the command, record that test again, and set `Action: recorded again`.
+ - **A product defect.** The product is wrong. Hand it to the orchestrator as a fix group before the Judge runs. Record the test again after the fix merges. Set `Action: fix group`.
+diff --git a/.claude/plugin/skills/implement/judge.md b/.claude/plugin/skills/implement/judge.md
+index b38e3edc..15c618c2 100644
+--- a/.claude/plugin/skills/implement/judge.md
++++ b/.claude/plugin/skills/implement/judge.md
+@@ -69,7 +69,6 @@ Then reply with the full text of VERDICTS.md.
+    ```
+ 
+ 2. Commit the file alone: `git add .scratch/<slug>/VERDICTS.md`, then `git commit -m "Record the Test verdicts of the Judge"`. The hook must pass.
+-3. Run `git show --stat HEAD`. The commit must change only `VERDICTS.md`.
+ 
+ Each round is one new commit, so each change to a Test verdict leaves a trace. Never amend a round. Never write a Test verdict by hand. In a round on some tests only, the Judge edits its own lines, as "Some tests only" shows.
+ 
+@@ -82,7 +81,7 @@ The check reads each offense:
+ 
+ ## The fix round
+ 
+-A FAIL gets one fix round. There is never a second fix round.
++A FAIL gets one fix round.
+ 
+ 1. Read the reason of the Judge for each failed test.
+ 2. Fix the cause on the Spec branch, in its own commit. Use `tdd` when the fix changes behavior. The hook must pass.
+@@ -112,8 +111,8 @@ Then reply with only the new line AT-<n>: ... of each test above, in the order o
+ 
+ The Judge of such a round does not read the old lines of `VERDICTS.md`, so an old FAIL reason does not steer it. It writes its own lines and the two SHA lines into the file. The orchestrator changes no line of it:
+ 
+-1. Run `git diff -U0 .scratch/<slug>/VERDICTS.md`. Only the two SHA lines and the lines of the named tests may change.
+-2. If another line changed, run `git checkout -- .scratch/<slug>/VERDICTS.md`. Then start a fresh Judge on the named tests.
++1. Run `python3 scripts/judge_diff.py .scratch/<slug>/VERDICTS.md AT-<n> AT-<m>`.
++2. On an Offense, run `git checkout -- .scratch/<slug>/VERDICTS.md`. Then start a fresh Judge on the named tests.
+ 3. Check and commit the round, as above.
+ 
+ ### After a fix
+@@ -132,7 +131,7 @@ After the fix round, a test that does not have PASS stops stage 4. If the Judge
+ 2. Open no PR.
+ 3. Tell Brian the test and the reason of the Judge, quoted from `VERDICTS.md`.
+ 
+-Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with `4ag:to-acceptance` and Brian. After Brian approves a change of a test, load the skill `4ag:to-acceptance`. Change the Then line first. Then add the dated Revision line.
++Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with `4ag:to-acceptance` and Brian. After Brian approves a change of a test, load the skill `4ag:to-acceptance`.
+ 
+ A test that `evidence.md` skipped, because its ticket is `blocked`, gets no fix round. Its FAIL stays until the ticket builds. Then [`pr.md`](pr.md#a-second-start) runs the Judge on it.
+ 
+diff --git a/.claude/plugin/skills/implement/pr.md b/.claude/plugin/skills/implement/pr.md
+index 2bfef017..4db14b67 100644
+--- a/.claude/plugin/skills/implement/pr.md
++++ b/.claude/plugin/skills/implement/pr.md
+@@ -17,6 +17,7 @@ Do this before the push. The squash merge of the PR then puts `done` on `main`.
+ 3. If no ticket of the feature is open now, remove its row from `docs/agents/state.md`. If a ticket is still open, set Next ticket to the lowest open number.
+ 4. Run the tracker rule tests: `apps/pipeline/tests/test_rule_tracker.py` and `apps/site/src/tracker-rule.test.ts`.
+ 5. Commit with the message `Close the <slug> tickets`.
++   Run `python3 scripts/verdict.py .scratch/<slug>/ACCEPTANCE.md --verdicts .scratch/<slug>/VERDICTS.md --feature .scratch/<slug> --commits main..HEAD`.
+ 
+ A `blocked` ticket stays open, so its feature keeps its row.
+ 
+@@ -25,6 +26,7 @@ A `blocked` ticket stays open, so its feature keeps its row.
+ 1. Push the Spec branch: `git push -u origin <slug>`.
+ 2. Get the base of the links: `gh repo view --json url --jq .url`, then `<url>/blob/<short sha>/.scratch/<slug>/`. The sha is the head after the last commit of stage 4.
+ 3. Write the body below to a file in a scratch folder outside the repo.
++   Run `python3 scripts/names.py <file> "<the PRD title>"`.
+ 4. Run `gh pr create --base main --head <slug> --title "<the PRD title>" --body-file <file>`. Add `--draft` if a ticket is `blocked`.
+ 5. Run `python3 scripts/queue.py wait <slug> merge-pr <PR number>`.
+ 
+diff --git a/.claude/plugin/skills/plan/SKILL.md b/.claude/plugin/skills/plan/SKILL.md
+index b777d5ab..c274888d 100644
+--- a/.claude/plugin/skills/plan/SKILL.md
++++ b/.claude/plugin/skills/plan/SKILL.md
+@@ -16,12 +16,12 @@ A decision ticket records a choice. It writes no product code. If you want to bu
+ 
+ Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+ 
+-Start with the merge sweep: `python3 scripts/queue.py sweep`.
+-
+ The steps below hold the other calls.
+ 
+ ## Before you start
+ 
++Run `python3 scripts/preflight.py plan`.
++
+ 1. Check that these global skills are in the available skill list: `grilling`, `domain-modeling`, `research`, `prototype`. The `4ag` skills ship with this skill, so do not check them.
+ 2. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
+ 3. Read `docs/agents/issue-tracker.md` and the Workflow section of `GLOSSARY.md`.
+@@ -54,8 +54,9 @@ The outcome statement has two parts: what the feature does, and the goal that it
+ 
+ ## Stage 2: clear one decision ticket
+ 
+-1. Work in the worktree of the Spec branch `<slug>`. Run `python3 scripts/queue.py pull <slug>` there, and commit each changed `Status:` line. Read `.scratch/<slug>/MAP.md`. Read the Kind, Blocked by, and Status lines of each decision ticket: `grep -H '^\*\*' .scratch/<slug>/decisions/*.md`.
+-2. Choose the decision ticket that Brian names. Otherwise choose the lowest open number whose blockers are done. A `spec` ticket comes last.
++1. Work in the worktree of the Spec branch `<slug>`. Run `python3 scripts/queue.py pull <slug>` there, and commit each changed `Status:` line. Read `.scratch/<slug>/MAP.md`.
++2. Choose the decision ticket that Brian names. Otherwise:
++   Run `python3 scripts/frontier.py <slug> --decisions`.
+ 3. If no ticket is open except `spec` tickets, go to [`build-out.md`](build-out.md).
+ 4. Clear the ticket by its kind:
+    - `grill`: load the skill `grilling` and the skill `domain-modeling`.
+diff --git a/.claude/plugin/skills/plan/formats.md b/.claude/plugin/skills/plan/formats.md
+index 43a21562..f3f811e0 100644
+--- a/.claude/plugin/skills/plan/formats.md
++++ b/.claude/plugin/skills/plan/formats.md
+@@ -6,31 +6,6 @@ The formats that `4ag:plan` writes. `docs/agents/issue-tracker.md` holds the pat
+ 
+ `.scratch/<slug>/MAP.md`. The map is an index. Each decision lives on its decision ticket. The map gives one line for it and the path.
+ 
+-```markdown
+-# <Feature title>: map
+-
+-App: site, pipeline, or both.
+-Spec branch: `<slug>`.
+-
+-## DESTINATION
+-
+-The one spec this map ends in, in one or two sentences.
+-
+-## DECISIONS SO FAR
+-
+-- <The gist of the decision.> `decisions/<NN>-<kind>-<slug>.md`.
+-
+-## NOT YET SPECIFIED
+-
+-- <The fog item, as one question.> `decisions/<NN>-<kind>-<slug>.md`.
+-
+-## OUT OF SCOPE
+-
+-- <The work past the destination.> <The reason.>
+-```
+-
+-Write "None." under a heading with no item.
+-
+ ## The kind of a decision ticket
+ 
+ Choose the kind that clears the fog item at the lowest cost.
+@@ -44,24 +19,4 @@ Choose the kind that clears the fog item at the lowest cost.
+ 
+ `.scratch/<slug>/decisions/<NN>-<kind>-<slug>.md`. The slug names the question in two to five words.
+ 
+-```markdown
+-# <NN>: <The question, as a title>
+-
+-Map: `.scratch/<slug>/MAP.md`.
+-
+-**Kind:** grill
+-
+-**Blocked by:** none, or the numbers of other decision tickets.
+-
+-**Status:** open
+-
+-## Question
+-
+-The one choice that this ticket decides, and why the spec needs it.
+-
+-## Decision
+-
+-None yet.
+-```
+-
+ When the ticket clears, set Status to `done`. Replace "None yet." with the decision, the reason, and who decided it. For a research ticket, name the notes file.
+diff --git a/.claude/plugin/skills/quick/SKILL.md b/.claude/plugin/skills/quick/SKILL.md
+index 266a44e9..31a42123 100644
+--- a/.claude/plugin/skills/quick/SKILL.md
++++ b/.claude/plugin/skills/quick/SKILL.md
+@@ -14,21 +14,17 @@ The agent never gives a Test verdict, because the agent built the work. A featur
+ 
+ Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+ 
+-Start with the merge sweep: `python3 scripts/queue.py sweep`.
+-
+ The steps below hold the other calls.
+ 
+ ## Before you start
+ 
+ Write no file and make no branch before these checks pass.
+ 
++Run `python3 scripts/preflight.py quick`.
++
+ 1. Check that these global skills are in the available skill list: `diagnosing-bugs` and `tdd`. The table "The harness words" in `AGENTS.md` gives the name of `diagnosing-bugs` in each harness. The `4ag` skills ship with this skill, so do not check them.
+ 2. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps. In Codex, the install step of `diagnosing-bugs` is step 6 of `docs/agents/codex.md`.
+-3. Check that the sandbox allows a write to `.git` and a call of `gh`. Run these two commands in the main checkout:
+-   - `test -w "$(git rev-parse --git-common-dir)"`
+-   - `gh api repos/{owner}/{repo} --jq .name`
+-4. If one fails, stop. Tell Brian that the session needs the permission profile of the harness. Quote the error.
+-5. Read `docs/agents/issue-tracker.md`, ADR 0033 in `docs/adr/`, and the Workflow section of `GLOSSARY.md`.
++3. Read `docs/agents/issue-tracker.md`, ADR 0033 in `docs/adr/`, and the Workflow section of `GLOSSARY.md`.
+ 
+ ## Invocation
+ 
+@@ -73,12 +69,11 @@ If a rule fails, do the boundary stop below. Make no branch, no quick file, and
+ ## Step 4: make the branch and the quick file
+ 
+ 1. Choose a slug of two to four lowercase words with hyphens. The branch is `bug-<slug>` for Bugs, or `win-<slug>` for Quick wins. Check that `git branch --list '<branch>'` prints nothing.
+-2. Run this in the main checkout: `git worktree add .claude/worktrees/<branch> -b <branch> main`.
+-3. Do the setup of the worktree in [`../implement/build.md`](../implement/build.md#the-setup-of-a-worktree).
+-4. In the worktree, write the quick file in the shape of [`format.md`](format.md). The path is `.scratch/bugs/<slug>.md` for Bugs, or `.scratch/quick-wins/<slug>.md` for Quick wins.
+-5. Commit the quick file with the message `Quick run: <title>`. The hook must pass.
+-6. For each item from the queue, run `python3 scripts/queue.py take "<task name>" <path of the quick file>`. This puts the key line first in the task, so the next push finds the task and makes no duplicate.
+-7. Run `python3 scripts/queue.py push <path of the quick file>`. The task gets the label `in-progress`.
++2. Run `python3 scripts/worktree.py <branch> main`.
++3. In the worktree, write the quick file in the shape of [`format.md`](format.md). The path is `.scratch/bugs/<slug>.md` for Bugs, or `.scratch/quick-wins/<slug>.md` for Quick wins.
++4. Commit the quick file with the message `Quick run: <title>`. The hook must pass.
++5. For each item from the queue, run `python3 scripts/queue.py take "<task name>" <path of the quick file>`. This puts the key line first in the task, so the next push finds the task and makes no duplicate.
++6. Run `python3 scripts/queue.py push <path of the quick file>`. The task gets the label `in-progress`.
+ 
+ ## Step 5: stop once for "go"
+ 
+@@ -173,7 +168,7 @@ Run the quick Judge once over each item whose method is not `text only`. See [`j
+ 1. Close the quick file, as [`format.md`](format.md#the-close) shows. Commit with the message `Close the quick run <slug>`. This is the last commit before the push.
+ 2. Push the branch: `git push -u origin <branch>`.
+ 3. Write the PR body of [`format.md`](format.md#the-pr) to a file in a scratch folder outside the repo, `<scratch>`.
+-4. Check the body for the name of a league manager, as [`format.md`](format.md#no-manager-name) shows. Fix each hit.
++4. Run `python3 scripts/names.py <file> "<prefix> <title>"`.
+ 5. Run `gh pr create --base main --head <branch> --title "<prefix> <title>" --body-file <file>`. The prefix is `Bug:` for Bugs, or `Quick win:` for Quick wins.
+ 6. Run `python3 scripts/queue.py wait <folder> merge-pr <PR number>`. The folder is `bugs` or `quick-wins`. The wait task lands in `Bugs` or `Quick Wins`.
+ 7. Wait for the CI check: `gh pr checks <PR number> --watch`. If the check `Check` fails, read the log with `gh run view <run id> --log-failed`. Fix the cause in its own commit, then push.
+@@ -195,8 +190,7 @@ At step 3, no branch and no quick file exist, so skip part 1. Run `git status --
+ 
+ - Run each `git worktree` command in the main checkout. Commit only in the worktree of the run, never on `main`.
+ - Never use `--no-verify`. Never force-push. Never merge to `main`. Brian merges the PR.
+-- Never write a Test verdict. Copy only the lines of the quick Judge. See [`judge.md`](judge.md).
+-- Never name a league manager in the PR title or body (ADR 0021).
++- Never write a Test verdict. See [`judge.md`](judge.md).
+ - Only the merge puts `Status: done` on `main`. A quick file gets no row in `docs/agents/state.md`.
+ 
+ ## A second start
+diff --git a/.claude/plugin/skills/quick/format.md b/.claude/plugin/skills/quick/format.md
+index 7b206df1..080503f9 100644
+--- a/.claude/plugin/skills/quick/format.md
++++ b/.claude/plugin/skills/quick/format.md
+@@ -6,47 +6,13 @@ A run of Bugs writes `.scratch/bugs/<slug>.md`. A run of Quick wins writes `.scr
+ 
+ ## The shape
+ 
+-````markdown
+-# <Title>
+-
+-Kind: bug or quick-win
+-Status: in-progress
+-Branch: `bug-<slug>` or `win-<slug>`.
+-Source: the queue task `<name>`, a handoff file, or the session of <date>.
+-Boundary: the call on the four rules, in one line.
+-
+-## Items
+-
+-### 1. <Item title>
+-
+-Done condition: <one sentence>
+-Method: diagnosing-bugs, tdd, or text only.
+-Cause: <for a Bug, the cause the loop found>
+-Red: <the command, and its output>
+-Green: <the same command at the fixed commit, and its output>
+-Test verdict: PASS, FAIL, BLOCKED, or none for a text-only item.
+-
+-## Smoke
+-
+-Smoke: <the flows that ran, the result line of the log, and the smoke folder>
+-
+-## Rebuild
+-
+-Rebuild:
+-- <client> <file> <JSON path>: <reason>
+-
+-## Comments
+-````
+-
+ ## The first write
+ 
+ Step 4 of the skill writes the file before the build. Fill it this way:
+ 
+-1. `Kind:` is `bug` or `quick-win`. One kind per file.
+ 2. `Status:` is `in-progress`.
+ 3. `Source:` names each queue task, such as ``the queue task `Pick owner: week_moves names the first owner of a traded pick`.`` For a handoff file, give its path. For the words of Brian, write `the session of <date>`.
+ 4. `Boundary:` holds the call on the four rules. See [the boundary line](#the-boundary-line).
+-5. Each item gets a heading `### <n>. <title>`, from 1 to at most 5.
+ 6. `Done condition:` is one sentence.
+ 7. `Method:` is `diagnosing-bugs`, `tdd`, or `text only`.
+ 8. Write `Cause: pending`, `Red: pending`, `Green: pending`, and `Test verdict: pending`. A Quick win has no `Cause:` line.
+@@ -146,7 +112,7 @@ The `<client>` is a client slug, the `<file>` is a file of the build, and the `<
+ 
+ ## The Test verdict line
+ 
+-Only the quick Judge gives a Test verdict. The orchestrator copies each line of its reply word for word. See [`judge.md`](judge.md).
++Only the quick Judge gives a Test verdict. See [`judge.md`](judge.md).
+ 
+ ```markdown
+ Test verdict: PASS
+@@ -195,21 +161,4 @@ The quick Judge, a fresh subagent that did not build the work, gave each Test ve
+ 
+ ### No manager name
+ 
+-The repo is public, so the PR title and body name no league manager and no team (ADR 0021). Write each item in terms of code and behavior, never a person. The quick file may hold a name. The PR may not.
+-
+-Run this check at the worktree root, with the body file and the title. Rewrite the body until it prints `Hits: none.`
+-
+-```sh
+-python3 - <body file> "<title>" <<'EOF'
+-import json, pathlib, re, sys
+-text = (pathlib.Path(sys.argv[1]).read_text() + "\n" + sys.argv[2]).lower()
+-names = set()
+-for path in pathlib.Path("clients").glob("*/data/**/users.json"):
+-    for user in json.loads(path.read_text()):
+-        names.add(user.get("display_name") or "")
+-        names.add((user.get("metadata") or {}).get("team_name") or "")
+-names.discard("")
+-hits = sorted(name for name in names if re.search(rf"\b{re.escape(name.lower())}\b", text))
+-print(f"Checked {len(names)} names. Hits: {', '.join(hits) or 'none'}.")
+-EOF
+-```
++Write each item in terms of code and behavior, never a person. The quick file may hold a name. The PR may not.
+diff --git a/.claude/plugin/skills/quick/judge.md b/.claude/plugin/skills/quick/judge.md
+index 352c3f4f..a985efea 100644
+--- a/.claude/plugin/skills/quick/judge.md
++++ b/.claude/plugin/skills/quick/judge.md
+@@ -30,7 +30,7 @@ For an item that touches the site or the API, add its `Smoke:` line, word for wo
+ 
+ Start a fresh subagent with the strong model. A fresh subagent gets none of the context of the build.
+ 
+-Give it the brief below, word for word. Fill in question 1 for the kind of the run, and the items. Add nothing else. Give it no path, no diff, no code, no cause, and no summary of the work.
++Give it the brief below, word for word. Fill in question 1 for the kind of the run, the path of the quick file, and the items. Add nothing else. Give it no other path, no diff, no code, no cause, and no summary of the work.
+ 
+ Question 1 for a run of Bugs:
+ 
+@@ -49,7 +49,7 @@ The brief:
+ ````text
+ You are the quick Judge of one quick run. You did not build the work. Give each item a Test verdict from its evidence only.
+ 
+-Run no command. Read no code, no diff, and no git history. Read no file, with one exception: open an image file that a Red block or a Green block names, to see its screenshot. Also open the `smoke.log` file and the shots whose paths a `Smoke:` line lists. Open no other file. The items below are all that you judge.
++Run no command. Read no code, no diff, and no git history. Read no file except the quick file, with one more exception: open an image file that a Red block or a Green block names, to see its screenshot. Also open the `smoke.log` file and the shots whose paths a `Smoke:` line lists. Open no other file. The items below are all that you judge.
+ 
+ For each item, answer two questions. For an item that has a `Smoke:` line, answer a third:
+ 
+@@ -71,17 +71,18 @@ Reply with exactly one line per item, in the order below, and no other word:
+ Item 1: Test verdict: PASS
+ Item 2: Test verdict: FAIL <reason>
+ 
++Write each line into <path of the quick file>, from `Test verdict:` to its end, in place of the `Test verdict:` line of its item. Change no other line.
++
+ The items:
+ 
+ <the items>
+ ````
+ 
+-## Copy and commit the reply
++## Check and commit the round
+ 
+-1. For each line `Item <n>: Test verdict: ...` of the reply, copy the text from `Test verdict:` to the end of the line, word for word. It replaces the `Test verdict:` line of item `<n>` in the quick file.
+-2. Change no other line.
+-3. Run `git diff -U0 <path of the quick file>`. Only the `Test verdict:` lines may change.
+-4. Commit the file alone, with the message `Record the Test verdicts of the quick Judge`. The hook must pass.
++1. Run `python3 scripts/judge_diff.py <path of the quick file> <the item numbers of the brief>`.
++2. On an Offense, run `git checkout -- <path of the quick file>`. Then start a fresh quick Judge with the same brief.
++3. Commit the file alone, with the message `Record the Test verdicts of the quick Judge`. The hook must pass.
+ 
+ Each round is one new commit. Never amend a round. Never write a Test verdict by hand.
+ 
+@@ -98,7 +99,7 @@ A FAIL gets one fix round. There is never a second fix round.
+    An item above that does not pass gets BLOCKED, not FAIL, with one sentence of reason.
+    ```
+ 
+-5. Copy and commit the reply, as above.
++5. Check and commit the round, as above.
+ 
+ ## The hard stop
+ 
+diff --git a/.claude/plugin/skills/retro/SKILL.md b/.claude/plugin/skills/retro/SKILL.md
+index 93d0620e..265171a5 100644
+--- a/.claude/plugin/skills/retro/SKILL.md
++++ b/.claude/plugin/skills/retro/SKILL.md
+@@ -16,18 +16,17 @@ The Retro only proposes and files. It changes no code, no check, and no steering
+ 
+ Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed call in the final report.
+ 
+-Start with the merge sweep: `python3 scripts/queue.py sweep`.
+-
+ Step 7 holds the other calls.
+ 
+ ## Before you start
+ 
+ Write no repo file and make no branch before these checks pass.
+ 
++Run `python3 scripts/preflight.py retro`.
++
+ 1. Check that the global skill `writing-for-agents` is in the available skill list. The `4ag` skills ship with this skill, so do not check them.
+ 2. If it is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
+-3. Run `gh auth status`. If it fails, stop. Tell Brian to run `gh auth login`.
+-4. Read ADR 0033 in `docs/adr/` and the Workflow section of `GLOSSARY.md`.
++3. Read ADR 0033 in `docs/adr/` and the Workflow section of `GLOSSARY.md`.
+ 
+ ## Invocation
+ 
+@@ -40,43 +39,12 @@ Write no repo file and make no branch before these checks pass.
+ 
+ ## Step 1: find the run
+ 
+-1. For a PR number, run `gh pr view <PR number> --json number,title,headRefName,mergeCommit,url,body`. The head branch names the run. A branch `bug-<slug>` or `win-<slug>` is a quick run. Any other branch is the Spec branch of a spec build.
+-2. For a quick file, read the `Branch:` line of the file. Find the PR with `gh pr list --state all --head <branch> --json number,url`.
+-3. For a feature slug, the Spec branch is `<slug>`. Find the PR in the same way.
+-4. With no argument, use the branch and the worktree of the current session.
+-5. Write down the branch, the worktree path `.claude/worktrees/<branch>`, and the PR number.
+-
+-## Step 2: read the record of the run
+-
+-Read each file from the merge commit on `main`, with `git show <commit>:<path>`, or from the branch if the PR is open.
+-
+-1. For a quick run, read the quick file.
+-2. For a spec build, read `.scratch/<slug>/PRD.md`, `.scratch/<slug>/EVIDENCE.md`, and `.scratch/<slug>/VERDICTS.md`.
+-3. For both, read the PR comments: `gh pr view <PR number> --comments`. Note each FAIL from Brian and each review comment.
+-4. For both, read the CI runs: `gh run list --branch <branch> --json databaseId,conclusion,name,createdAt`. For each red run, read the raw log with `gh run view <run id> --log-failed`.
+-5. Name each record file that you read in the reply, such as `EVIDENCE.md` and `VERDICTS.md`, and the id of each CI run.
+-
+-## Step 3: find the session logs
+-
+-The session log shows the struggles that the record does not show. Read the log of each harness:
+-
+-- **The Claude log.** Each session is one `.jsonl` file under `~/.claude/projects/<the folder of the repo>/`. The folder name is the path of the checkout or the worktree, with each `/` and `.` as `-`. A worktree has its own folder, such as `-Users-<user>-repos-4thandgoal--claude-worktrees-<branch>`. The logs of the subagents of a session sit in `<session id>/subagents/`.
+-- **The Codex log.** Each session is one `.jsonl` file under `~/.codex/sessions/<year>/<month>/<day>/`.
+-
+-1. With no argument, read the log of the current session.
+-2. Otherwise, find each log that names the branch or the worktree path: `grep -rl -e '<branch>' -e '.claude/worktrees/<branch>' ~/.claude/projects/ ~/.codex/sessions/`.
+-3. Keep the logs whose time falls between the first commit of the branch and the merge.
+-4. For a spec build, read the logs of the subagents too. The struggle of a ticket shows in the log of its subagent.
+-5. Name each log file that you read in the reply, with its full path.
+-6. If no log matches, or no log is left after item 3, say "No log matched the run." Review the record only, and give no stage times.
+-
+-## Step 4: give the stage times
+-
+-Take each stage time from the timestamps of the log. Do not ask for a timestamp step in `4ag:quick` or `4ag:implement`.
++Run `python3 scripts/retro_run.py <argument>`.
+ 
+-1. For a quick run, the stages are the steps of `4ag:quick`: the boundary and the "go", the build of each item, the smoke run, the quick Judge, and the PR to a green check.
+-2. For a spec build, the stages are the stages of `4ag:implement`: the build of each ticket, the review, the evidence, the Judge, and the PR to a green check.
+-3. Print one line per stage in the shape `<stage>: <minutes> min`. Then print the line `Total: <minutes> min`. Keep each stage line to that shape. Put a note on its own line under it.
++1. For both, read the PR comments: `gh pr view <PR number> --comments`. Note each FAIL from Brian and each review comment.
++2. For a spec build, read the logs of the subagents too. The struggle of a ticket shows in the log of its subagent.
++3. Name each record file that you read in the reply, such as `EVIDENCE.md` and `VERDICTS.md`, and the id of each CI run.
++4. Name each log file that you read in the reply, with its full path.
+ 
+ ## Step 5: find the candidates
+ 
+@@ -126,32 +94,13 @@ The section of a candidate:
+ Do these steps for each number that Brian accepts, and for no other candidate.
+ 
+ 1. Write the title and the description of the task. The description holds the moment with its timestamp, the category, and the proposed fix. For an `Ideas` task, the description also holds the draft outcome statement of step 6.
+-2. Write the description to a file in a scratch folder outside the repo, `<scratch>`.
+-3. Check the title and the description for the name of a league manager (ADR 0021). Run this check at the root of the checkout. Rewrite the text until it prints `Hits: none.`
+-
+-   ```sh
+-   python3 - <description file> "<title>" <<'EOF'
+-   import json, pathlib, re, sys
+-   text = (pathlib.Path(sys.argv[1]).read_text() + "\n" + sys.argv[2]).lower()
+-   names = set()
+-   for path in pathlib.Path("clients").glob("*/data/**/users.json"):
+-       for user in json.loads(path.read_text()):
+-           names.add(user.get("display_name") or "")
+-           names.add((user.get("metadata") or {}).get("team_name") or "")
+-   names.discard("")
+-   hits = sorted(name for name in names if re.search(rf"\b{re.escape(name.lower())}\b", text))
+-   print(f"Checked {len(names)} names. Hits: {', '.join(hits) or 'none'}.")
+-   EOF
+-   ```
+-
+-4. Run `python3 scripts/queue.py add <section> "<title>" --description "<text>"`. The section is `Bugs`, `Quick Wins`, or `Ideas`. Make each task only with `queue.py add`.
++2. Run `python3 scripts/queue.py add <section> "<title>" --description "<text>"`. The section is `Bugs`, `Quick Wins`, or `Ideas`. Make each task only with `queue.py add`.
+ 
+ ## The rules
+ 
+ - Change no code, no check, no skill, and no steering file. Write no repo file, and make no branch and no PR.
+ - Never propose a candidate with no moment in the log.
+ - File only the numbers that Brian accepts.
+-- Never name a league manager in a queue task (ADR 0021).
+ 
+ ## The end
+ 
+diff --git a/.claude/plugin/skills/review/SKILL.md b/.claude/plugin/skills/review/SKILL.md
+index 57e13a28..8a9bf2aa 100644
+--- a/.claude/plugin/skills/review/SKILL.md
++++ b/.claude/plugin/skills/review/SKILL.md
+@@ -14,34 +14,32 @@ The agent never writes a Test verdict. The Judge, a fresh subagent, gives each T
+ 
+ Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+ 
+-Start with the merge sweep: `python3 scripts/queue.py sweep`.
+-
+ ## Before you start
+ 
++Run `python3 scripts/preflight.py review`.
++
+ 1. Check that these global skills are in the available skill list: `tdd`, `agent-browser`. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
+-2. Run `gh auth status`. If it fails, stop. Tell Brian to run `gh auth login`.
+-3. Read the PR: `gh pr view <PR number> --json number,state,baseRefName,headRefName,headRefOid,url`. If it is not open, or its base is not `main`, stop and tell Brian.
+-4. The head branch is the Spec branch `<slug>`. Find its worktree with `git worktree list`. If it has none, run `git worktree add .claude/worktrees/<slug> <slug>` in the main checkout. Do the setup of the worktree in [`../implement/build.md`](../implement/build.md#the-setup-of-a-worktree).
+-5. Run `git pull --ff-only` in the worktree. Read `.scratch/<slug>/PRD.md` and `.scratch/<slug>/ACCEPTANCE.md`.
++2. Read the PR: `gh pr view <PR number> --json number,state,baseRefName,headRefName,headRefOid,url`. If it is not open, or its base is not `main`, stop and tell Brian.
++3. The head branch is the Spec branch `<slug>`. Find its worktree with `git worktree list`. If it has none:
++   Run `python3 scripts/worktree.py <slug> main`.
++4. Run `git pull --ff-only` in the worktree. Read `.scratch/<slug>/PRD.md` and `.scratch/<slug>/ACCEPTANCE.md`.
+ 
+ ## Steps
+ 
+-1. Read the comments with the commands of [`github.md`](github.md). Find each comment that needs an action:
+-   - Each review thread that is not resolved, and whose last comment has no agent marker `<!-- cpc:agent -->`.
+-   - Each PR comment with no marker that is later than the last round comment of the agent. In the first round, each PR comment with no marker counts.
++1. Read the comments with the commands of [`github.md`](github.md). Find each comment that needs an action.
+ 2. Check `VERDICTS.md` and the latest Test verdicts comment of Brian with the verdict script, as [`github.md`](github.md#the-test-verdicts) shows. Each offense needs an action.
+ 3. Act on each item with the table below.
+ 4. Run `make check-fast BASE=main` in the worktree. If it fails, fix it before the push. If you cannot fix it, stop and tell Brian. The CI check `Check` on the PR runs the full check after the push.
+ 5. Push with a plain `git push`. Never force-push, never squash, and never use `--no-verify`.
+-6. Reply to each comment, as [`github.md`](github.md#replies) shows. End each reply with the agent marker.
+-7. Post one round comment: the line `Feedback round <n>`, then one line for each action, then the agent marker. Give Brian the same list in the session.
++6. Reply to each comment, as [`github.md`](github.md#replies) shows.
++7. Post one round comment: one line for each action. Give Brian the same list in the session.
+ 
+ | Item | Action |
+ | --- | --- |
+ | A change request | One correction commit, and a reply with the commit id. |
+ | A question | A reply with the answer. No change. |
+ | A conflict with the spec, an ADR, or an approved test | A reply that names the conflict. No change. |
+-| A FAIL from Brian | One finding. A correction commit, built with `tdd` when it changes behavior. Then new evidence for that test with [`../implement/evidence.md`](../implement/evidence.md), committed. Then a fresh Judge on that test, with the lines of "Some tests only" and "After a fix" of [`../implement/judge.md`](../implement/judge.md#some-tests-only). Copy its reply into `VERDICTS.md` as that section shows, and commit it. A reply with the commit ids, the new evidence link, and the new word of the Judge in a sentence, such as "The Judge now gives PASS to AT-2." |
++| A FAIL from Brian | One finding. A correction commit, built with `tdd` when it changes behavior. Then new evidence for that test with [`../implement/evidence.md`](../implement/evidence.md), committed. Then a fresh Judge on that test, with the lines of "Some tests only" and "After a fix" of [`../implement/judge.md`](../implement/judge.md#some-tests-only). A reply with the commit ids, the new evidence link, and the new word of the Judge in a sentence, such as "The Judge now gives PASS to AT-2." |
+ | A BLOCKED from Brian | A reply that names what the test needs. If the agent can supply it, such as a missing evidence file, supply it, run a fresh Judge on that test as for a FAIL, and reply with the link. |
+ | A FAIL or BLOCKED from the Judge | A reply in the round comment that names the test and the reason of the Judge. Tell Brian. The agent gives the test no third round. |
+ | A stale `VERDICTS.md` | A fresh Judge on each test, with [`../implement/judge.md`](../implement/judge.md), committed. |
+@@ -52,7 +50,7 @@ Start with the merge sweep: `python3 scripts/queue.py sweep`.
+ ## The rules
+ 
+ - Record new evidence only for the tests that get a fix, or that Brian names.
+-- Never write a Test verdict of your own in `VERDICTS.md`. Only a fresh Judge gives one. On some tests only, copy the reply lines of the Judge word for word, as [`../implement/judge.md`](../implement/judge.md#some-tests-only) shows. Each round is one commit `Record the Test verdicts of the Judge`.
++- Never write a Test verdict of your own in `VERDICTS.md`. Only a fresh Judge gives one. Each round is one commit `Record the Test verdicts of the Judge`.
+ - Run the Judge after the last commit that changes `EVIDENCE.md` in the round, so its SHAs match the head.
+ - Never write the line `Test verdicts`, and never write `AT-<n>: PASS`, `FAIL`, or `BLOCKED`, in a comment or a reply.
+ - Brian resolves each thread. The agent does not.
+diff --git a/.claude/plugin/skills/review/github.md b/.claude/plugin/skills/review/github.md
+index 5de9a9e6..79a058ad 100644
+--- a/.claude/plugin/skills/review/github.md
++++ b/.claude/plugin/skills/review/github.md
+@@ -1,41 +1,10 @@
+ # The GitHub commands of a round
+ 
+-Run each command in the worktree of the Spec branch. `gh api` fills `{owner}` and `{repo}` from the checkout. Write each file in a scratch folder outside the repo, `<scratch>`, not in the worktree.
++Run each command in the worktree of the Spec branch. Write each file in a scratch folder outside the repo, `<scratch>`, not in the worktree.
+ 
+ ## The review threads
+ 
+-```sh
+-gh api graphql -F owner='{owner}' -F name='{repo}' -F number=<PR number> -f query='
+-query($owner: String!, $name: String!, $number: Int!) {
+-  repository(owner: $owner, name: $name) {
+-    pullRequest(number: $number) {
+-      reviewThreads(first: 100) {
+-        nodes { isResolved path line
+-          comments(first: 50) { nodes { databaseId author { login } body createdAt } } }
+-      }
+-    }
+-  }
+-}'
+-```
+-
+-A thread needs an action when `isResolved` is false and its last comment has no agent marker. The `databaseId` of its first comment is the id for the reply.
+-
+-## The review bodies
+-
+-```sh
+-gh api "repos/{owner}/{repo}/pulls/<PR number>/reviews" --jq '.[] | select(.body != "") | {id, state, body, submitted_at}'
+-```
+-
+-A review body with no marker, later than the last round comment, needs an action.
+-
+-## The PR comments
+-
+-```sh
+-gh api --paginate "repos/{owner}/{repo}/issues/<PR number>/comments?per_page=100" \
+-  --jq '.[] | {id, user: {login: .user.login}, created_at, body}' | jq -s . > <scratch>/comments.json
+-```
+-
+-The last round comment is the latest comment that holds the agent marker and starts with `Feedback round`. Its number plus one is the number of this round. With none, this is round 1.
++Run `python3 scripts/review_round.py threads <PR number> --comments-out <scratch>/comments.json`.
+ 
+ ## The Test verdicts
+ 
+@@ -56,10 +25,13 @@ A comment of Brian with no FAIL and no BLOCKED gives no offense. Brian never nee
+ 
+ ## Replies
+ 
+-Write each reply to a file. End it with the agent marker `<!-- cpc:agent -->` on its own last line.
++Write each reply to a file.
+ 
+-- A reply in a review thread: `gh api "repos/{owner}/{repo}/pulls/<PR number>/comments/<databaseId>/replies" -F body=@<file>`.
+-- A reply to a PR comment or a review body: `gh pr comment <PR number> --body-file <file>`. Quote the first line of the comment, so Brian sees which one it answers.
+-- The round comment: `gh pr comment <PR number> --body-file <file>`.
++- A reply in a review thread:
++  Run `python3 scripts/review_round.py reply <PR number> --thread <databaseId> --body-file <file>`.
++- A reply to a PR comment or a review body: Quote the first line of the comment, so Brian sees which one it answers.
++  Run `python3 scripts/review_round.py reply <PR number> --body-file <file>`.
++- The round comment:
++  Run `python3 scripts/review_round.py round <PR number> --body-file <file>`.
+ 
+ An evidence link names the commit: `<repo url>/blob/<short sha>/.scratch/<slug>/evidence/AT-<n>/`.
+diff --git a/.claude/plugin/skills/to-acceptance/SKILL.md b/.claude/plugin/skills/to-acceptance/SKILL.md
+index 92432793..ea984982 100644
+--- a/.claude/plugin/skills/to-acceptance/SKILL.md
++++ b/.claude/plugin/skills/to-acceptance/SKILL.md
+@@ -12,15 +12,13 @@ Write the acceptance tests of one spec as `.scratch/<slug>/ACCEPTANCE.md`. An ac
+ 
+ Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+ 
+-Start with the merge sweep: `python3 scripts/queue.py sweep`.
+-
+ Then complete the wait task of the spec: `python3 scripts/queue.py wait <slug> approve-prd --done`.
+ 
+ ## Before you start
+ 
+-1. This skill calls no global skill. Check that `.scratch/<slug>/PRD.md` exists.
+-2. If the spec is missing, stop. Tell Brian to run `4ag:to-spec <slug>` first.
+-3. Read the spec. Read this conversation for the example values, the limits, and the failure cases that Brian named.
++Run `python3 scripts/preflight.py to-acceptance <slug>`.
++
++1. Read the spec. Read this conversation for the example values, the limits, and the failure cases that Brian named.
+ 
+ ## Steps
+ 
+diff --git a/.claude/plugin/skills/to-acceptance/format.md b/.claude/plugin/skills/to-acceptance/format.md
+index d21ce9ab..e945a6dc 100644
+--- a/.claude/plugin/skills/to-acceptance/format.md
++++ b/.claude/plugin/skills/to-acceptance/format.md
+@@ -1,41 +1,3 @@
+ # The acceptance file
+ 
+ `.scratch/<slug>/ACCEPTANCE.md`. Write labelled lines and flat lists, as below.
+-
+-```markdown
+-# <Feature title>: acceptance tests
+-
+-Spec: `.scratch/<slug>/PRD.md`.
+-
+-The Test verdict: the Judge gives one for each test in `VERDICTS.md`. The Judge is a fresh subagent that reads only this file and the evidence. The PR merges when every test has PASS and Brian gives no FAIL in a PR comment (ADR 0026). The agent that builds the work records the evidence and gives no Test verdict.
+-
+-## Tests
+-
+-AT-1: <The behavior, as a title>
+-App: site
+-Stories: 1, 2
+-Given: <the real week and the state>
+-When: <one action of the reader>
+-Then: <one result that the reader sees>
+-Evidence: screenshots of <the page> at 375, 768, and 1280 px, each in the light theme and the dark theme.
+-
+-AT-2: <The behavior, as a title>
+-App: pipeline
+-Stories: 3
+-Given: <the real week, such as 2026 week 8>
+-When: <the command, such as `make -C apps/pipeline page-json WEEK=8`>
+-Then: <the field and its value in page.json>
+-Evidence: the command output and the changed `page.json` fields.
+-
+-## Trace
+-
+-Story 1: AT-1
+-Story 4: no test. Reason: <why>
+-Out of scope "<item>": AT-<n>
+-
+-## Revisions
+-
+-None yet.
+-```
+-
+-Number the tests from `AT-1`, with no leading zero. A test of an Out of Scope item has the line `Stories: none`.
+diff --git a/.claude/plugin/skills/to-spec/SKILL.md b/.claude/plugin/skills/to-spec/SKILL.md
+index ac195f7e..97999346 100644
+--- a/.claude/plugin/skills/to-spec/SKILL.md
++++ b/.claude/plugin/skills/to-spec/SKILL.md
+@@ -12,10 +12,10 @@ Write the spec of one feature as `.scratch/<slug>/PRD.md`. Do not interview Bria
+ 
+ Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+ 
+-Start with the merge sweep: `python3 scripts/queue.py sweep`.
+-
+ ## Before you start
+ 
++Run `python3 scripts/preflight.py to-spec`.
++
+ 1. Check that the skill `to-spec` is in the available skill list. If it is missing, stop. Tell Brian its name. Do not guess its steps.
+ 2. Find the feature slug. If `.scratch/<slug>/MAP.md` exists, read it and every file in `decisions/`.
+ 3. If a decision ticket other than a `spec` ticket is still open, stop. Tell Brian to run `4ag:plan <slug>` first.
+@@ -32,19 +32,6 @@ Start with the merge sweep: `python3 scripts/queue.py sweep`.
+ 
+ ## The header
+ 
+-Copy this shape from `.scratch/trusted-green/PRD.md`:
+-
+-```markdown
+-# <Feature title>
+-
+-Status: ready-for-agent
+-Date: <today, YYYY-MM-DD>
+-Apps: site, pipeline, or both. Name what each app does.
+-Spec branch: `<slug>`.
+-Source: the map `.scratch/<slug>/MAP.md` and decision tickets <NN> to <NN>, or the session of <date>. ADRs, if any.
+-Tickets: none yet. `4ag:to-tickets` writes them.
+-```
+-
+ The Spec branch is the feature slug. A ticket branch of the spec is `<slug>-<NN>` (ADR 0019).
+ 
+ ## The end
+diff --git a/.claude/plugin/skills/to-tickets/SKILL.md b/.claude/plugin/skills/to-tickets/SKILL.md
+index 16287144..27d8d278 100644
+--- a/.claude/plugin/skills/to-tickets/SKILL.md
++++ b/.claude/plugin/skills/to-tickets/SKILL.md
+@@ -12,15 +12,14 @@ Break one spec into tickets at `.scratch/<slug>/issues/<NN>-<slug>.md`, and add
+ 
+ Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+ 
+-Start with the merge sweep: `python3 scripts/queue.py sweep`.
+-
+ Then complete the wait task of the tests: `python3 scripts/queue.py wait <slug> approve-acceptance --done`.
+ 
+ ## Before you start
+ 
++Run `python3 scripts/preflight.py to-tickets <slug>`.
++
+ 1. Check that the skill `to-tickets` is in the available skill list. If it is missing, stop. Tell Brian its name. Do not guess its steps.
+-2. Check that `.scratch/<slug>/PRD.md` and `.scratch/<slug>/ACCEPTANCE.md` exist. If one is missing, stop. Name the skill that writes it: `4ag:to-spec` or `4ag:to-acceptance`.
+-3. Read both files, `docs/agents/issue-tracker.md`, and `docs/agents/state.md`.
++2. Read both files, `docs/agents/issue-tracker.md`, and `docs/agents/state.md`.
+ 
+ ## Steps
+ 
+@@ -37,25 +36,6 @@ Then complete the wait task of the tests: `python3 scripts/queue.py wait <slug>
+ 
+ ## The ticket
+ 
+-Copy the shape of `.scratch/trusted-green/issues/*.md`:
+-
+-```markdown
+-# <NN>: <Ticket title>
+-
+-Spec: `.scratch/<slug>/PRD.md`. Acceptance tests AT-<n> and AT-<n>.
+-
+-**App:** site, pipeline, or both.
+-
+-**What to build:** <the end-to-end behavior that this ticket makes work, from the reader's side>
+-
+-**Blocked by:** none, or the numbers of the tickets of this folder.
+-
+-**Status:** ready-for-agent
+-
+-- [ ] <A box that a check or a real run proves.>
+-- [ ] <A box that a check or a real run proves.>
+-```
+-
+ Name no source path and no code in a ticket, because they change fast. A published file, such as `page.json` or `managers.json`, is a name and may stay.
+ 
+ ## The state row
+diff --git a/.codex/config.toml b/.codex/config.toml
+index f8ffcde9..f62aacc5 100644
+--- a/.codex/config.toml
++++ b/.codex/config.toml
+@@ -5,7 +5,7 @@
+ # Start Codex at the main checkout root, so each worktree under .claude/worktrees/ is inside the workspace.
+ # A session started in a linked worktree keeps the gitdir of that worktree read-only, so it cannot commit there.
+ # Codex loads this file only when the main checkout root is a trusted project in ~/.codex/config.toml.
+-# The GitHub ruleset on main and the skill text keep agents off main, not this sandbox (ADR 0019). No hook guards main.
++# The GitHub ruleset on main and the skill text keep agents off main, not this sandbox (ADR 0019).
+ 
+ default_permissions = "4ag"
+ # Why: the 4ag skills run unattended subagents, so no prompt can wait for approval. The GitHub ruleset on main is the guard.
+diff --git a/AGENTS.md b/AGENTS.md
+index 2f2762d7..18df0765 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -6,7 +6,7 @@ This repo holds three apps. The site and the pipeline each have an AGENTS.md wit
+ - `apps/pipeline/` is the Python pipeline. It builds each week and publishes it into `clients/<slug>/published/`.
+ - `apps/api/` is the API of the trade analyzer. It imports the pipeline and deploys to Fly. Run `make help` in it.
+ 
+-The root holds one uv workspace and one pnpm workspace, each with one lock file: `uv.lock` and `pnpm-lock.yaml`.
++The root holds one uv workspace and one pnpm workspace.
+ Run `uv sync --all-packages` and `pnpm install` at the root. A member runs with `uv run --exact --package <name>`.
+ 
+ ## Style
+@@ -22,7 +22,7 @@ Write all output in Simplified Technical English. Rules: `~/.claude/rules/commun
+ 
+ ADRs 0018 to 0021 and ADR 0026 set the flow. ADR 0026 supersedes ADR 0020.
+ 
+-1. `main` is the record branch. No agent commits on `main` or pushes to `main` (ADR 0019).
++1. `main` is the record branch.
+ 2. A spec branch is named `<slug>` and starts from `main`.
+ 3. A ticket branch is named `<slug>-<NN>`. It is local, starts from the spec branch, and has its own worktree.
+ 4. A ticket merges into its spec branch with `git merge --no-edit`, after the check passes.
+@@ -30,8 +30,6 @@ ADRs 0018 to 0021 and ADR 0026 set the flow. ADR 0026 supersedes ADR 0020.
+ 6. An agent records the evidence of each acceptance test `AT-<n>`. The agent gives no test verdict.
+ 7. A fresh subagent, the Judge, gives PASS, FAIL, or BLOCKED for each test in `VERDICTS.md`. A check blocks the merge until each test has PASS. A FAIL from Brian in a PR comment overrides the Judge (ADR 0026).
+ 
+-The weekly `publish` is the one exception. It may push to `main`, and it may stage only `clients/<slug>/published/<season>/`, `clients/<slug>/data/<season>/`, and `clients/<slug>/build/<season>/`.
+-
+ The repo plugin `4ag` takes an idea to a merged spec. Run its skills in this order. Brian approves the output of each of steps 2 to 4.
+ 
+ 1. `4ag:plan <outcome statement>` writes the map and the decision tickets. `4ag:plan <feature>` clears one decision ticket per session.
+@@ -87,5 +85,4 @@ Set no retry in a config. `scripts/retry_rule.py` fails on a Playwright `retries
+ 
+ The prek hook runs `make check-fast STAGED=1` before each commit.
+ The root script tests always run, and staged paths select which workspace members to check.
+-The prek hook needs Node 24 or later first on PATH, because Node 22.17 cannot read the `.ts` files of `packages/design`.
+ Never commit with `--no-verify`.
+diff --git a/apps/site/AGENTS.md b/apps/site/AGENTS.md
+index cfcd351a..6fc03b7a 100644
+--- a/apps/site/AGENTS.md
++++ b/apps/site/AGENTS.md
+@@ -34,25 +34,21 @@ Run these in `apps/site/`.
+ Each site test runs on `bun test` with happy-dom (ADR 0038). No test runs on Vitest. A test imports only from `bun:test`, and these rules replace the `vi` calls of Vitest.
+ 
+ 1. Use `mock` for a fake function, `spyOn` for a spy, and `mock.module` for a fake module.
+-2. In a test of the app, use `stubGlobal` and `stubEnv` of `apps/site/test/stubs.ts`.
+-3. In a test of a package, use `spyOn(globalThis, "x").mockImplementation(fake)`. A package imports nothing from the app.
+-4. Restore nothing by hand. The preload restores each spy and each stub after each test.
+-5. Put each spy and each stub in `beforeEach`. The restore after the first test removes a spy or a stub at the top level of a file.
+ 6. Use `resetModules()` of `apps/site/test/reset-modules.ts` for a module that reads an env value when it loads, such as `src/lib/config.ts`. Then import the module again. The readers of `src/lib/data/` read `process.cwd` on each call, so a spy on it needs no reset.
+ 7. Use `setSystemTime` to fix only `Date`. Use `setDefaultTimeout` to change the time limit of each test of a file.
+ 8. Run `pnpm test:bun` in full before the merge.
+ 
+ The preload unmounts each React Testing Library render after each test, so a file needs no `cleanup` of its own. The preload also marks the `finished` promise of a canceled animation as handled, as a browser does, so a Framer Motion part ends with no `AbortError`. happy-dom has a desktop-wide window, so a test of a page that opens the menu sheet calls `stubPhone` of `test/phone.ts` in `beforeEach`. If a test needs a real jsdom feature, the ticket names it for Brian.
+ 
+-The preload gives each test a `fetch` that rejects each call to a host other than `localhost` or `127.0.0.1`, as when the API is down. So no test sends a request to the live API. A test that needs an answer of the API stubs `fetch` in its own `beforeEach`. `node scripts/network-leak-check.mjs` runs the suite and fails if its output shows a request to the live API or a refused connection.
++The preload gives each test a `fetch` that rejects each call to a host other than `localhost` or `127.0.0.1`, as when the API is down. So no test sends a request to the live API. A test that needs an answer of the API stubs `fetch` in its own `beforeEach`.
+ 
+ The preload makes happy-dom act as a browser in five more ways. `test/dom.test.ts` proves each one.
+ 
+ - `TransformStream` and `WritableStream` are the web stream classes of Bun. happy-dom sets them to the Node classes `Stream.Transform` and `Stream.Writable`, so the native `pipeThrough` refused them, and each streamed Answer showed "The question did not go through".
+ - A failed expect prints a node as its markup. Bun prints each own property of an object, and a happy-dom node reaches the whole window. With no fix, each failed check of a `waitFor` on a node prints megabytes, and one test stalls for minutes.
+-- `requestAnimationFrame` runs about 60 frames each second. Each callback of one frame gets the same time. The frame timer keeps the real `setTimeout`. A test that fakes `setTimeout` leaves the frames running. Never use `jest.useFakeTimers` in a test that renders Framer Motion, because it drops each timer that is pending when it ends.
++- `requestAnimationFrame` runs about 60 frames each second. Each callback of one frame gets the same time. The frame timer keeps the real `setTimeout`. A test that fakes `setTimeout` leaves the frames running.
+ - The page URL is `http://localhost:3000/`, so a relative `img` src resolves and fires no `error`.
+-- A `spyOn(Storage.prototype, "getItem")` acts on `localStorage` and `sessionStorage`, also after the first call. Never spy on the storage object itself, because its Proxy keeps the spy as data.
++- A `spyOn(Storage.prototype, "getItem")` acts on `localStorage` and `sessionStorage`, also after the first call.
+ 
+ happy-dom differs from jsdom in these ways too. The preload does not change them, so each test that depends on them has its own fix.
+ 
+diff --git a/docs/agents/codex.md b/docs/agents/codex.md
+index 9182fd31..300e58ca 100644
+--- a/docs/agents/codex.md
++++ b/docs/agents/codex.md
+@@ -1,9 +1,9 @@
+ # Codex
+ 
+ This runbook sets up Codex to run the 4ag flow in this repo.
+-Brian does each step by hand, once. Each step gives the reason, the exact values, and a check.
++Brian does each step by hand, once.
+ 
+-Do the steps in order. Run the check of each step before the next one. If a check fails, stop.
++Do the steps in order. If a check fails, stop.
+ 
+ ## 1. Trust the project in Codex
+ 
+@@ -46,8 +46,6 @@ The source is in the cache of the `mattpocock-skills` plugin. The path holds a v
+ mkdir -p ~/.agents/skills && ln -s ~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/1.3.1/skills/engineering/research ~/.agents/skills/research
+ ```
+ 
+-Check: `test -f ~/.agents/skills/research/SKILL.md && echo ok` prints `ok`.
+-
+ ## 4. Add the GitHub ruleset on `main`
+ 
+ Why: the ruleset stops a push to `main` from any agent, in Claude and in Codex. It needs the check `verdict`. The Repository admin role on the bypass list lets the weekly `publish` still push.
+@@ -63,22 +61,6 @@ In the repo `bkwon94/4thandgoal`, open Settings, Rules, Rulesets, New branch rul
+ 
+ Click Create.
+ 
+-Check 1: this command lists the ruleset with the enforcement `active`.
+-
+-```
+-gh api repos/bkwon94/4thandgoal/rulesets --jq '.[] | [.name,.enforcement] | @tsv'
+-```
+-
+-Expected output: `main	active`
+-
+-Check 2: replace `<id>` with the id of the ruleset. Get the id from `gh api repos/bkwon94/4thandgoal/rulesets --jq '.[].id'`.
+-
+-```
+-gh api repos/bkwon94/4thandgoal/rulesets/<id> --jq '.rules, .bypass_actors, .conditions'
+-```
+-
+-The output holds the rules `deletion`, `non_fast_forward`, `required_status_checks`, and `pull_request`, and names `verdict` in `required_status_checks`. It shows the admin role, `actor_id` 5, with `bypass_mode` `always`. It shows `~DEFAULT_BRANCH` in `conditions.ref_name.include`.
+-
+ ## 5. Turn off the cached 4ag plugin in Codex
+ 
+ Why: a cached copy of the plugin lists each `4ag:` skill a second time. Codex then loads neither skill for a plain `$4ag:<name>`, and the cached copy goes stale after each change to a skill. The `.agents/skills/` links of the repo replace it.
+@@ -109,4 +91,4 @@ The source is in the cache of the `mattpocock-skills` plugin. The path holds a v
+ mkdir -p ~/.agents/skills && ln -s ~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/1.3.1/skills/engineering/diagnosing-bugs ~/.agents/skills/diagnosing-bugs
+ ```
+ 
+-Check: `test -f ~/.agents/skills/diagnosing-bugs/SKILL.md && echo ok` prints `ok`.
++Run `python3 scripts/codex_doctor.py`.
+diff --git a/docs/agents/issue-tracker.md b/docs/agents/issue-tracker.md
+index aa5eec6e..31cff950 100644
+--- a/docs/agents/issue-tracker.md
++++ b/docs/agents/issue-tracker.md
+@@ -6,10 +6,8 @@ managers and the repo is public, so the tracker is not GitHub Issues (ADR 0021).
+ ## The conventions
+ 
+ - One feature per directory: `.scratch/<feature-slug>/`.
+-- Issues are `issues/<NN>-<slug>.md`, numbered from `01`.
+ - Triage state is a `Status:` line near the top of each file. `triage-labels.md` holds the role strings.
+ - Comments append to the bottom of the file under a `## Comments` heading.
+-- A ticket names its blockers as text, such as "Blocked by: 04". The number is a ticket of the same folder.
+ 
+ ## The old shape
+ 
+@@ -120,9 +118,6 @@ ticket, Blocked by, and Hold. App is `site`, `pipeline`, or `both`.
+ - A shared feature gets one row for each subfolder with an open ticket. The App of the row names the subfolder.
+ - A feature with no subfolder gets one row.
+ 
+-The tracker rules keep the file true: `apps/site/src/tracker-rule.test.ts` and
+-`apps/pipeline/tests/test_rule_tracker.py`. Both read the tracked files only, through `git ls-files .scratch`.
+-
+ ## The close comment
+ 
+ A ticket closes with one comment under `## Comments`. Each line is one sentence.
+diff --git a/docs/agents/state.md b/docs/agents/state.md
+index 8447a3a8..a1a6a4a2 100644
+--- a/docs/agents/state.md
++++ b/docs/agents/state.md
+@@ -1,9 +1,5 @@
+ # Where the work sits
+ 
+-One row for each feature under `.scratch/` with an open ticket. The next ticket is the lowest open
+-number. The close comment of a ticket updates this file in the same commit. Two rule tests keep it true:
+-`apps/site/src/tracker-rule.test.ts` and `apps/pipeline/tests/test_rule_tracker.py`.
+-
+ The App column is `site`, `pipeline`, or `both`. A shared feature has a `site/` and a `pipeline/` subfolder.
+ It gets one row for each subfolder with an open ticket. The App of that row names the subfolder, and the
+ number in Next ticket is a ticket in `.scratch/<feature>/<app>/issues/`. So the row `waiver`, `pipeline`, 09
+diff --git a/docs/agents/triage-labels.md b/docs/agents/triage-labels.md
+index b0bc2e3e..10f3e853 100644
+--- a/docs/agents/triage-labels.md
++++ b/docs/agents/triage-labels.md
+@@ -9,7 +9,7 @@ The skills speak in terms of five canonical triage roles. This file maps those r
+ | `ready-for-agent`          | `ready-for-agent`    | Fully specified, ready for an AFK agent  |
+ | `ready-for-human`          | `ready-for-human`    | Requires human implementation            |
+ | `wontfix`                  | `wontfix`            | Will not be actioned                     |
+-| none                       | `in-review`          | Merged into its spec branch. It exists only on a spec branch: the last commit before the push sets it to `done` |
++| none                       | `in-review`          | Merged into its spec branch |
+ | none                       | `blocked`            | `4ag:implement` could not build it; the comment says why |
+ 
+ ## The queue labels
+exit code: 0

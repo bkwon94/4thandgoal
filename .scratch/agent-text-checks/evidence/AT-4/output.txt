@@ -1,0 +1,34 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: the temp clone on main, one-line change of AGENTS.md staged.
+
+$ git branch --show-current
+main
+exit code: 0
+
+$ git diff --cached --name-only
+AGENTS.md
+exit code: 0
+
+# When: with the variables
+$ ALLOW_MAIN=1 CI=1 python3 -B scripts/main_guard.py
+1 offense.
+
+AGENTS.md:1  main/guard
+  The guard of main stops this commit: AGENTS.md is outside the publish folders.
+  Rule: a commit on main stages only clients/<slug>/published/, data/, or build/ of a season (docs/adr/0019-main-is-the-record-branch.md).
+  Fix: make a branch, commit there, and open a PR.
+exit code: 1
+
+# The same guard with no variable set:
+$ python3 -B scripts/main_guard.py
+1 offense.
+
+AGENTS.md:1  main/guard
+  The guard of main stops this commit: AGENTS.md is outside the publish folders.
+  Rule: a commit on main stages only clients/<slug>/published/, data/, or build/ of a season (docs/adr/0019-main-is-the-record-branch.md).
+  Fix: make a branch, commit there, and open a PR.
+exit code: 1
+
+# Each read of the environment in the guard:
+$ grep -nE "environ|getenv|os\.env|ALLOW|CI\b|argv" scripts/main_guard.py
+exit code: 1

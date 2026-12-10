@@ -1,0 +1,33 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: a fixture feature whose head holds ticket 02 with Status in-review, ticket 01 done, and VERDICTS.md with PASS for each test. Run from the temp clone of the Spec branch.
+
+$ cd /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx13 && find . -type f | sort
+./ACCEPTANCE.md
+./EVIDENCE.md
+./evidence/AT-1/output.txt
+./evidence/AT-2/output.txt
+./issues/01-fixture.md
+./issues/02-review.md
+./VERDICTS.md
+exit code: 0
+
+$ grep -n "Status" /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx13/issues/*.md; cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx13/VERDICTS.md
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx13/issues/01-fixture.md:3:**Status:** done
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx13/issues/02-review.md:3:**Status:** in-review
+ACCEPTANCE.md: c3bad58a555944bc4a93c70bba3e935f784cdfd4
+EVIDENCE.md: a9247873705efe9af3a62d0a2d7e99a52bb29d1a
+
+Test verdicts
+AT-1: PASS
+AT-2: PASS
+exit code: 0
+
+# When:
+$ python3 -B scripts/verdict.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx13/ACCEPTANCE.md --verdicts /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx13/VERDICTS.md --evidence /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx13/EVIDENCE.md --feature /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx13
+1 offense.
+
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx13/issues/02-review.md:3  tickets/in-review
+  The ticket has Status in-review.
+  Rule: no ticket reaches main with Status in-review (docs/adr/0026-the-judge-gives-the-test-verdicts.md).
+  Fix: set the Status of each in-review ticket to done in the last commit before the push.
+exit code: 1

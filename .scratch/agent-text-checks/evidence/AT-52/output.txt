@@ -1,0 +1,63 @@
+$ git diff --name-only --diff-filter=A main...HEAD -- scripts/ packages/design/lint/rules/ | grep -v "/test_\|fixtures/\|/slow/\|\.test\." 
+packages/design/lint/rules/test-calls.mjs
+packages/design/lint/rules/test-no-fake-timers-with-motion.mjs
+packages/design/lint/rules/test-no-global-write.mjs
+packages/design/lint/rules/test-no-hand-restore.mjs
+packages/design/lint/rules/test-no-module-spy.mjs
+packages/design/lint/rules/test-no-storage-spy.mjs
+scripts/acceptance_rule.py
+scripts/codex_doctor.py
+scripts/frontier.py
+scripts/judge_diff.py
+scripts/lockfile_rule.py
+scripts/main_guard.py
+scripts/map_rule.py
+scripts/merge_ticket.py
+scripts/names.py
+scripts/pr_record.py
+scripts/preflight.py
+scripts/quick_file_rule.py
+scripts/retro_run.py
+scripts/review_round.py
+scripts/scripts_lane.py
+scripts/tracker_files.py
+scripts/tracker_fixture.py
+scripts/tracker_formats_rule.py
+scripts/tracker_refs_rule.py
+scripts/worktree.py
+exit code: 0
+
+$ python3 /private/tmp/claude-503/s/508444191939/scratchpad/ev-C/loc.py packages/design/lint/rules/test-calls.mjs packages/design/lint/rules/test-no-fake-timers-with-motion.mjs packages/design/lint/rules/test-no-global-write.mjs packages/design/lint/rules/test-no-hand-restore.mjs packages/design/lint/rules/test-no-module-spy.mjs packages/design/lint/rules/test-no-storage-spy.mjs scripts/acceptance_rule.py scripts/codex_doctor.py scripts/frontier.py scripts/judge_diff.py scripts/lockfile_rule.py scripts/main_guard.py scripts/map_rule.py scripts/merge_ticket.py scripts/names.py scripts/pr_record.py scripts/preflight.py scripts/quick_file_rule.py scripts/retro_run.py scripts/review_round.py scripts/scripts_lane.py scripts/tracker_files.py scripts/tracker_fixture.py scripts/tracker_formats_rule.py scripts/tracker_refs_rule.py scripts/worktree.py
+| File | Lines of code | Total lines (wc -l) |
+| --- | ---: | ---: |
+| packages/design/lint/rules/test-calls.mjs | 9 | 15 |
+| packages/design/lint/rules/test-no-fake-timers-with-motion.mjs | 23 | 29 |
+| packages/design/lint/rules/test-no-global-write.mjs | 39 | 49 |
+| packages/design/lint/rules/test-no-hand-restore.mjs | 25 | 33 |
+| packages/design/lint/rules/test-no-module-spy.mjs | 26 | 36 |
+| packages/design/lint/rules/test-no-storage-spy.mjs | 19 | 27 |
+| scripts/acceptance_rule.py | 41 | 53 |
+| scripts/codex_doctor.py | 66 | 90 |
+| scripts/frontier.py | 46 | 70 |
+| scripts/judge_diff.py | 83 | 110 |
+| scripts/lockfile_rule.py | 33 | 45 |
+| scripts/main_guard.py | 28 | 41 |
+| scripts/map_rule.py | 45 | 60 |
+| scripts/merge_ticket.py | 76 | 112 |
+| scripts/names.py | 52 | 80 |
+| scripts/pr_record.py | 119 | 157 |
+| scripts/preflight.py | 88 | 126 |
+| scripts/quick_file_rule.py | 33 | 45 |
+| scripts/retro_run.py | 116 | 164 |
+| scripts/review_round.py | 105 | 147 |
+| scripts/scripts_lane.py | 57 | 72 |
+| scripts/tracker_files.py | 48 | 78 |
+| scripts/tracker_fixture.py | 110 | 132 |
+| scripts/tracker_formats_rule.py | 31 | 44 |
+| scripts/tracker_refs_rule.py | 47 | 64 |
+| scripts/worktree.py | 51 | 76 |
+exit code: 0
+
+$ grep -rniE "approv" .scratch/agent-text-checks/issues/ | grep -iE "cap|120|lines of code|line count"
+.scratch/agent-text-checks/issues/14-the-record.md:15:- [x] Each new script has 120 lines of code or fewer, or its ticket holds a dated approval of Brian, as AT-52 asks.
+exit code: 0
