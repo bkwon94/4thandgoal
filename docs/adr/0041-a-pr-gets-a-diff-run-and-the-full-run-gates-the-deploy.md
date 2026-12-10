@@ -13,6 +13,12 @@ stacked heavy runs until tests failed their 5 s timeouts. Brian decided the rule
 - **The diff run.** `Check` on a PR runs only the jobs that the select rule picks from the changed paths. The gate job
   `check` passes a skipped job and fails a failed or cancelled one. `Rerun` and `Rebuild` read the scope of the diff
   in a first job of their own, so a PR of records only pays no full checkout there either.
+- **The browser tests.** In a diff run, only a path that the browser tests own selects `site-browser`: `apps/site/e2e/`,
+  the Playwright config, `playwright-timings.json`, `apps/site/package.json`, and the scripts of the browser runs. A path
+  of site source selects `site-unit` only. So a green diff run of a site source change proves the unit tests, the lint,
+  the format, and the types, and not the browser tests. The full run on `main` runs each browser shard and gates the
+  deploy on them. A weekly publish still selects `site-browser`, and each path that forces the full set still forces it.
+  Brian decided this on 2026-12-10.
 - **The full run.** Each push to `main` runs every test, except a weekly publish, which gets the select rule. A red full
   run blocks the deploy, so the live site stays on the last good version. The deploy build runs beside the full run,
   and only the upload waits for green.
@@ -32,6 +38,10 @@ The scripts hold each rule and its detail: `scripts/select_rule.py`, `scripts/ci
 
 - **A green PR proves less, and the full run covers the gap.** A diff run can miss a break that the select rule does
   not see. The full run on `main` catches it before the deploy, so the managers never see it.
+- **The browser shards set the floor of a site PR.** In 3 real runs, a PR of a one-line site fix took 375, 378, and 375 s,
+  against the ceiling of 180 s of AT-12. The last job before the gate was a shard of the 7 browser shards in each run
+  (`.scratch/fast-loop/evidence/AT-12/`). The full run on `main` still catches a break in the browser tests before
+  the deploy.
 - **A soft block keeps the work going.** A flaky full run must not stop each PR. The deploy waits instead, and one deploy
   then ships each merge since the last green run.
 - **The free limits set the floor.** Brian chose free runners only. Fewer jobs per run keep two runs under the limit of

@@ -61,12 +61,12 @@ class TheMembers(unittest.TestCase):
         self.assertEqual((selection.groups, selection.tests, selection.full), (PIPELINE + ["api"], [], False))
 
 
-    def test_a_site_file_selects_the_site_groups_only(self):
-        self.assertEqual(select(REPO, ["apps/site/src/lib/config.ts"]).groups, SITE)
+    def test_a_site_file_selects_the_site_unit_group_only(self):
+        self.assertEqual(select(REPO, ["apps/site/src/lib/config.ts"]).groups, ["site-unit"])
 
     def test_a_package_file_selects_both_languages_and_each_member_that_needs_it(self):
         selection = select(REPO, ["packages/waiver/python/src/waiver/board.py"])
-        self.assertEqual((selection.groups, selection.full), (SITE + PIPELINE + ["api", "packages/waiver"], False))
+        self.assertEqual((selection.groups, selection.full), (["site-unit"] + PIPELINE + ["api", "packages/waiver"], False))
 
     def test_a_test_file_of_the_pipeline_is_no_shared_helper(self):
         self.assertEqual(select(REPO, ["apps/pipeline/tests/test_sheet.py"]).groups, PIPELINE + ["api"])
@@ -111,11 +111,29 @@ class TheFullSet(unittest.TestCase):
 
 
 class TheSitePaths(unittest.TestCase):
-    def test_a_site_source_file_selects_the_site_unit_group_with_a_changed_base_and_no_other_member(self):
-        # AT-1.
+    def test_a_site_source_file_selects_the_site_unit_group_with_a_changed_base_and_no_other_group(self):
+        # AT-1. The full run on main runs the browser tests (ADR 0041).
         selection = select(REPO, ["apps/site/src/lib/config.ts"])
-        self.assertEqual((selection.groups, selection.site_unit, selection.full), (SITE, "changed", False))
+        self.assertEqual((selection.groups, selection.site_unit, selection.full), (["site-unit"], "changed", False))
         self.assertIn("apps/site/src/readme-rule.test.ts", selection.tests)
+
+    def test_site_code_that_only_the_unit_tests_and_the_build_read_selects_no_browser_group(self):
+        for path in ("packages/league/site/headshot.tsx", "apps/site/next.config.ts", "apps/site/scripts/client-build.mjs"):
+            with self.subTest(path=path):
+                self.assertNotIn("site-browser", select(REPO, [path]).groups)
+
+    def test_a_path_that_the_browser_tests_own_selects_the_site_browser_group(self):
+        for path in ("apps/site/e2e/smoke.spec.ts", "apps/site/playwright.config.ts", "apps/site/playwright-timings.json",
+                     "apps/site/scripts/playwright-shard.mjs", "apps/site/scripts/run-ports.mjs",
+                     "apps/site/scripts/check-floor.mjs", "apps/site/scripts/build-each-client.mjs",
+                     "apps/site/scripts/midseason-fixture.mjs", "apps/site/package.json"):
+            with self.subTest(path=path):
+                selection = select(REPO, [path])
+                self.assertFalse(selection.full)
+                self.assertEqual(selection.groups, SITE)
+
+    def test_the_flow_list_of_the_smoke_run_still_forces_the_full_set(self):
+        self.assertTrue(select(REPO, [".claude/skills/verify/flows.json"]).full)
 
     def test_a_fixture_that_a_site_test_reads_with_fs_selects_that_test(self):
         # AT-4.
@@ -148,7 +166,7 @@ class TheSitePaths(unittest.TestCase):
 
     def test_a_fixture_of_the_fixed_sites_runs_the_whole_site_unit_suite(self):
         selection = select(REPO, ["apps/site/src/fixtures/sites/cpc/public/2026/rankings.json"])
-        self.assertEqual((selection.groups, selection.site_unit), (SITE, "full"))
+        self.assertEqual((selection.groups, selection.site_unit), (["site-unit"], "full"))
 
     def test_a_file_of_the_api_tests_that_a_site_test_reads_selects_that_test(self):
         selection = select(REPO, ["apps/api/tests/fixtures/text-marks.json"])
@@ -172,7 +190,7 @@ class TheCommand(unittest.TestCase):
 
     def test_the_command_prints_the_changed_base_of_the_site_unit_group(self):
         lines = self.run_rule("--base", "main", "apps/site/src/lib/config.ts")
-        self.assertEqual(lines[1:4], ["full: no", "groups: site-unit site-browser", "site-unit: bun test --changed=main"])
+        self.assertEqual(lines[1:4], ["full: no", "groups: site-unit", "site-unit: bun test --changed=main"])
         self.assertIn("site-unit: bun test --changed=<base>", self.run_rule("apps/site/src/lib/config.ts"))
         self.assertEqual(self.run_rule("apps/pipeline/src/cornerstone/cli.py", "uv.lock")[:2],
                          ["change of code", "full: yes"])

@@ -15,6 +15,7 @@ import path_readers
 import scope
 
 # The groups of each app. A group has the name of its CI job. Each package is one group, such as packages/league.
+# Only a path that READERS of scripts/path_readers.py names selects the site browser group (ADR 0041).
 APP_GROUPS = {
     "apps/site": ("site-unit", "site-browser"),
     "apps/pipeline": ("pipeline-parallel", "pipeline-serial"),
@@ -115,7 +116,8 @@ def _readers(path: str) -> set[str]:
 
 def _groups_of(owners: set[str], named: set[str] = frozenset()) -> list[str]:
     """The groups of the member folders and the named groups, in the order of APP_GROUPS, then the packages by name."""
-    apps = [group for app, groups in APP_GROUPS.items() for group in groups if app in owners or group in named]
+    apps = [group for app, groups in APP_GROUPS.items() for group in groups
+            if (app in owners and group != path_readers.SITE_BROWSER) or group in named]
     return apps + sorted(found for found in owners if found.startswith("packages/"))
 
 
@@ -131,7 +133,7 @@ def select(root: Path, files: list[str]) -> Selection:
     members = {**python, **_site_members(root)}
     owner_of = {name: str(owner(f"{folder}/x")) for name, (folder, _) in members.items()}
     if any(_forces_full(path, set(owner_of.values())) for path in files):
-        return Selection(True, _groups_of(set(owner_of.values())), tests, "full")
+        return Selection(True, _groups_of(set(owner_of.values()), {path_readers.SITE_BROWSER}), tests, "full")
     changed = {owner(path) for path in files if not path.startswith(SHARED_FIXTURES)}
     selected = {name for name, found in owner_of.items() if found in changed}
     if any(path.startswith(SHARED_FIXTURES) for path in files):

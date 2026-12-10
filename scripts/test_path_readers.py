@@ -8,7 +8,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from path_readers import READERS, SITE_UNIT, pattern
+from path_readers import READERS, SITE_BROWSER, SITE_UNIT, pattern, readers
 from select_rule import RECORD_READERS, select
 
 REPO = Path(__file__).resolve().parent.parent
@@ -95,6 +95,17 @@ class TheRuleTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(select(REPO, [path]).site_unit, "full")
         self.assertIn(SITE_UNIT, select(REPO, ["packages/league/site/package.json"]).groups)
+
+    def test_each_script_of_the_browser_runs_selects_the_site_browser_group(self):
+        # ADR 0041: only a path that the browser tests own selects the group.
+        sources = [path for path in self.files if path.startswith("apps/site/e2e/")] + ["apps/site/playwright.config.ts"]
+        named_scripts = {name for path in sources for name in re.findall(r"scripts/([\w.-]+\.mjs)", (REPO / path).read_text())}
+        package = (REPO / "apps/site/package.json").read_text()
+        named_scripts |= set(re.findall(r"node scripts/([\w.-]+\.mjs)", package.split('"check:browser"')[1].split("\n")[0]))
+        self.assertIn("run-ports.mjs", named_scripts)
+        for name in sorted(named_scripts):
+            with self.subTest(script=name):
+                self.assertIn(SITE_BROWSER, readers(f"apps/site/scripts/{name}"))
 
 
 if __name__ == "__main__":

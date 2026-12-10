@@ -39,13 +39,22 @@ CLIENT_TOML = (f"{SRC}app/brand-tokens.test.ts", f"{SITE}scripts/brand-contrast.
                f"{SITE}scripts/client-build.test.mjs", f"{SRC}app/site-pages.test.tsx",
                f"{SITE}scripts/midseason-fixture.test.mjs")
 GRADE = (f"{SRC}grade-weights.test.ts", f"{SRC}grade-three-parts.test.tsx")
+# The scripts that the Playwright config and the specs import or name, and the scripts that `pnpm check:browser` runs.
+BROWSER_SCRIPTS = ("playwright-*", "run-ports.mjs", "evidence.mjs", "pixel-diff.mjs", "smoke.mjs", "check-floor.mjs",
+                   "check-export.mjs", "export-closed.mjs", "build-each-client.mjs", "client-steps.mjs",
+                   "midseason-fixture.mjs")
 
 # Each glob and what a path that it matches selects. "**" stands for any path, "*" for one name.
 READERS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (f"{SRC}**", TREE_RULES),
     ("packages/*/site/**", TREE_RULES[:3] + TREE_RULES[4:]),
     (f"{SITE}scripts/**", TREE_RULES[3:]),
-    (f"{SITE}e2e/**", (f"{SITE}scripts/spec-imports.test.mjs",)),
+    (f"{SITE}e2e/**", (SITE_BROWSER, f"{SITE}scripts/spec-imports.test.mjs")),
+    # The browser tests own these paths. The site browser group runs on no other path of the site (ADR 0041).
+    (f"{SITE}playwright.config.ts", (SITE_BROWSER,)),
+    (f"{SITE}playwright-timings.json", (SITE_BROWSER,)),
+    (f"{SITE}package.json", (SITE_BROWSER,)),
+    *((f"{SITE}scripts/{name}", (SITE_BROWSER,)) for name in BROWSER_SCRIPTS),
     (f"{SITE}next.config.ts", TREE_RULES[3:]),
     (f"{SITE}postcss.config.mjs", TREE_RULES[3:]),
     # The files of FULL_SUITE_FILES in apps/site/scripts/test-scope.mjs that sit in a member.

@@ -15,10 +15,10 @@ MAIN = "refs/heads/main"
 
 
 class ThePullRequest(unittest.TestCase):
-    def test_a_site_fix_selects_the_site_jobs_with_a_changed_base_and_no_python_job(self):
+    def test_a_site_fix_selects_the_site_unit_job_with_a_changed_base_and_no_python_job(self):
         found = outputs(REPO, "pull_request", "refs/pull/9/merge", ["apps/site/src/lib/config.ts"])
         self.assertEqual({job: found[job] for job in ("site-unit", "site-browser", "pipeline-parallel", "api")},
-                         {"site-unit": "true", "site-browser": "true", "pipeline-parallel": "false", "api": "false"})
+                         {"site-unit": "true", "site-browser": "false", "pipeline-parallel": "false", "api": "false"})
         self.assertEqual(found["site-unit-base"], "HEAD^1")
 
     def test_a_records_only_pr_selects_no_job_and_runs_the_tracker_rule_tests(self):
