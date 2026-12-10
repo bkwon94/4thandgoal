@@ -146,10 +146,10 @@ def test_the_sim_reads_the_schedule_at_the_one_cache_path_of_the_nflverse_reader
 
 
 @pytest.fixture(scope="module")
-def cpc_week_10(tmp_path_factory):
-    """The weekly build of CPC 2026 week 10 from the saved data, and the sim of the same week from its own load.
+def cpc_week_10_build(tmp_path_factory):
+    """The weekly build of CPC 2026 week 10 from the saved data, and its history.
 
-    The NFL schedule of the fixtures sits in the cache, so the sim calls no network.
+    The NFL schedule of the fixtures sits in the cache, so the build calls no network.
     """
     repo = saved_repo(tmp_path_factory.mktemp("repo"), 10)
     client = cpc_client(at=repo)
@@ -158,6 +158,14 @@ def cpc_week_10(tmp_path_factory):
     shutil.copy(GAMES, cache_path(cache, SCHEDULES_URL, 2026))
     bundle, _ = make_bundle(2026, 10, news=no_news, client=client)
     history = History(week=10, weeks=load_saved_weeks(history_root(client.folder, 2026), 10, client.settings.points_key))
+    return client, bundle, history
+
+
+# A sim at 10,000 runs costs seconds, so a test that reads only the build takes cpc_week_10_build and runs no sim here.
+@pytest.fixture(scope="module")
+def cpc_week_10(cpc_week_10_build):
+    """The weekly build of CPC 2026 week 10, and the sim of the same week from its own load."""
+    client, bundle, history = cpc_week_10_build
     sim = week_sim(2026, 10, history, client=client)
     assert sim is not None
     return client, bundle, history, sim
@@ -307,7 +315,7 @@ def _page(sim: dict, name: str) -> dict:
 
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
-def test_the_sim_step_writes_week_10_sim_json_with_a_page_for_each_team(cpc_week_10_file, cpc_week_10):
+def test_the_sim_step_writes_week_10_sim_json_with_a_page_for_each_team(cpc_week_10_file, cpc_week_10_build):
     # AT-1, and the odds of the file are the odds of the build (AT-2).
     sim = cpc_week_10_file
     counts = (sim["runs"], len(sim["teams"]), len(sim["sample"]), len(sim["sample_weights"]), len(sim["pages"]))
@@ -315,7 +323,7 @@ def test_the_sim_step_writes_week_10_sim_json_with_a_page_for_each_team(cpc_week
     assert counts == (10_000, 12, 200, 200, 12)
     assert (sim["season"], sim["week"], sim["effective_runs"]) == (2026, 10, 10_000)
     assert sim["weeks"] == list(range(11, 18)) and sim["parameters"]["median_game"] is True
-    _, bundle, _, _ = cpc_week_10
+    _, bundle, _ = cpc_week_10_build
     assert {int(rid): team["playoff"] for rid, team in sim["teams"].items()} == {
         rid: team.playoff for rid, team in bundle.odds.teams.items()}
     assert re.fullmatch(r"\d+ managers fight for the last (spot|\d+ spots)|The playoff field is all but set", sim["fact"])
@@ -508,11 +516,20 @@ def _gzip_size(sim: dict) -> int:
 
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
-def test_the_week_file_of_the_latest_week_is_50_kb_gzip_or_less(cpc_week_10_file, cpc_week_11_file):
-    # AT-19. The bar holds for the latest week, CPC week 11. Week 10 loads rarely, so its size is only recorded.
-    latest, past = _gzip_size(cpc_week_11_file), _gzip_size(cpc_week_10_file)
-    print(f"AT-19: cpc week 11 sim.json {latest} B gzip; cpc week 10 sim.json {past} B gzip")
+def test_the_week_file_of_the_latest_week_is_50_kb_gzip_or_less(cpc_week_11_file):
+    # AT-19. The bar holds for the latest week, CPC week 11.
+    latest = _gzip_size(cpc_week_11_file)
+    print(f"AT-19: cpc week 11 sim.json {latest} B gzip")
     assert latest <= 50_000
+
+
+# Each sim file costs one sim step, so the size of week 10 has its own test, and no setup builds both files.
+@pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
+def test_the_gzip_size_of_the_week_10_file_is_recorded(cpc_week_10_file):
+    # AT-19. Week 10 loads rarely, so its size is only recorded.
+    past = _gzip_size(cpc_week_10_file)
+    print(f"AT-19: cpc week 10 sim.json {past} B gzip")
+    assert past > 0
 
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
