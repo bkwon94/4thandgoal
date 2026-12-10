@@ -3,6 +3,8 @@ Tests scripts/main_run.py from its command line with real gh run view output of 
 Run 48464378403 is red and run 48461878640 is green. The fixtures are in scripts/fixtures/main_run/.
 """
 import json
+import os
+import stat
 import subprocess
 import sys
 import tempfile
@@ -46,6 +48,23 @@ class MainRunTest(unittest.TestCase):
                 self.assertEqual(code, 0, out)
                 self.assertIn(phrase, out)
                 self.assertIn("Go on.", out)
+
+    def test_the_newest_run_in_progress_reads_the_newest_completed_run(self):
+        runs = {"red": json.loads((FIXTURES / "red.json").read_text()), "green": json.loads((FIXTURES / "green.json").read_text())}
+        for newest, expected, phrase in (("red", 1, "main is red: run 48464378403"), ("green", 0, "main is green: run 48461878640")):
+            with self.subTest(newest), tempfile.TemporaryDirectory() as bin_dir:
+                listed = [{"databaseId": 7, "status": "in_progress", "conclusion": ""},
+                          {"databaseId": runs[newest]["databaseId"], "status": "completed", "conclusion": runs[newest]["conclusion"]}]
+                fake = Path(bin_dir) / "gh"
+                fake.write_text("#!/bin/sh\n[ \"$2\" = list ] && echo '" + json.dumps(listed) + "' && exit 0\ncat \"$FIXTURE_DIR/$3.json\"\n")
+                fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+                for name, run in runs.items():
+                    (Path(bin_dir) / f"{run['databaseId']}.json").write_text(json.dumps(run))
+                done = subprocess.run([sys.executable, "-B", str(HERE / "main_run.py")], capture_output=True, text=True,
+                                      env={"PATH": bin_dir + os.pathsep + os.environ["PATH"], "FIXTURE_DIR": bin_dir}, timeout=10)
+                self.assertEqual(done.returncode, expected, done.stdout)
+                self.assertIn(phrase, done.stdout)
+                self.assertIn("A newer run is in progress: run 7.", done.stdout)
 
     def test_ci_calls_no_td_command(self):
         for workflow in sorted((HERE.parent / ".github" / "workflows").glob("*.yml")):
