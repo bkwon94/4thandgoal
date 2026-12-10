@@ -137,6 +137,15 @@ class TheSitePaths(unittest.TestCase):
         self.assertEqual((selection.groups, selection.site_unit), (["site-browser"] + PIPELINE + ["api"], "none"))
         self.assertIn("apps/site/src/lib/data/published-files.test.ts", selection.tests)
 
+    def test_a_publish_that_writes_build_selects_the_pipeline_and_not_every_group(self):
+        # P1: a weekly publish commits files under clients/<slug>/build/ too.
+        selection = select(REPO, ["clients/cpc/build/2026/week-13/page.json"])
+        self.assertFalse(selection.full)
+        self.assertEqual(selection.groups, PIPELINE)
+
+    def test_a_path_of_a_client_outside_the_publish_folders_forces_the_full_set(self):
+        self.assertTrue(select(REPO, ["clients/cpc/prompts/recap.md"]).full)
+
     def test_a_fixture_of_the_fixed_sites_runs_the_whole_site_unit_suite(self):
         selection = select(REPO, ["apps/site/src/fixtures/sites/cpc/public/2026/rankings.json"])
         self.assertEqual((selection.groups, selection.site_unit), (SITE, "full"))

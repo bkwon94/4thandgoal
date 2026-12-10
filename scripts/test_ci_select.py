@@ -71,6 +71,11 @@ class TheFullRun(unittest.TestCase):
                                                                           "pipeline-serial", "api"])
         self.assertIn("apps/site/src/lib/data/published-files.test.ts", found["site-tests"].split())
 
+    def test_a_publish_that_writes_build_gets_the_select_rule(self):
+        found = outputs(REPO, "push", MAIN, ["clients/cpc/build/2026/week-13/page.json"])
+        self.assertEqual(found["full"], "false")
+        self.assertEqual([job for job in JOBS if found[job] == "true"], ["pipeline-parallel", "pipeline-serial"])
+
     def test_a_publish_with_one_more_path_gets_a_full_run(self):
         found = outputs(REPO, "push", MAIN, ["clients/norcal/published/2026/week-11/sim.json", "GLOSSARY.md"])
         self.assertEqual(found["full"], "true")

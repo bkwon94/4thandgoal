@@ -77,6 +77,8 @@ READERS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("clients/*/published/**", (SITE_BROWSER, *PIPELINE, API, f"{SRC}lib/data/published-files.test.ts",
                                 f"{SITE}scripts/midseason-fixture.test.mjs")),
     ("clients/*/data/**", (*PIPELINE, API)),
+    # The pipeline tests read the build folder of the real client.
+    ("clients/*/build/**", PIPELINE),
 )
 
 
