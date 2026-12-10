@@ -130,7 +130,7 @@ A test of both apps gets the pipeline files and the shots of its `steps.json`.
 An Evidence flag is advice from Jev about a test. It is never a Test verdict, and the Judge never sees it (ADR 0031). The command is `uv run --exact --package cornerstone cornerstone evidence-flags <slug> [AT-<n> ...]`.
 
 1. Run it on every site test after the runner round, once each test has its entry in `EVIDENCE.md`. Run it on each pipeline test after its `output.txt` is saved.
-2. Never run it in the Spec worktree while the background check is live. Run it in a detached worktree of the head commit: `git worktree add --detach <scratch>/<slug>-flags HEAD`. Run `uv sync --all-packages` there first. Add `--root <absolute path of the Spec worktree>`, so the command reads the evidence in place. Remove the detached worktree when you are done.
+2. Never run it in the Spec worktree while the background check is live. Run `python3 scripts/worktree.py <slug>-flags <slug> --detach`, and run the command in that worktree. Add `--root <absolute path of the Spec worktree>`, so the command reads the evidence in place. Then run `python3 scripts/worktree.py --remove <slug>-flags`.
 3. The command writes `.scratch/<slug>/FLAGS.md`. Each entry has the heading `## AT-<n>, question (<key>)`, then `Question:`, `Probability:`, `Reason:`, and `Action: open`. With `--root`, it writes the file in the Spec worktree.
 4. The command logs `Evidence flags: <tests> tests, <flags> flags, <errors> errors, <tokens> input tokens`. A missing key or a Jev error gives no flag and exit 0. Go on.
 

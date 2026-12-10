@@ -10,11 +10,11 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-38, AT-39 and AT-40.
 
 **Status:** ready-for-agent
 
-- [ ] The worktree Step script gives a new agent worktree of a feature no evidence of the other features.
+- [x] The worktree Step script gives a new agent worktree of a feature no evidence of the other features.
 - [ ] The evidence runner works in it, as AT-40 asks.
-- [ ] A Step script removes each worktree that a run of `4ag:implement` or `4ag:quick` made, with its `node_modules` and `.next`. The merge Step script already removes a ticket worktree after its merge. This ticket covers each other worktree.
-- [ ] A new Step script leaves one line in a skill, "Run `python3 scripts/<name>.py <arguments>`.". The same merge deletes each prose step that the script replaces.
-- [ ] Each changed script has 120 lines of code or fewer and uses only the standard library. A test file that uses over 1 second of CPU time goes in the folder for slow tests.
-- [ ] No skill step or test reads the evidence of another feature.
+- [x] A Step script removes each worktree that a run of `4ag:implement` or `4ag:quick` made, with its `node_modules` and `.next`. The merge Step script already removes a ticket worktree after its merge. This ticket covers each other worktree.
+- [x] A new Step script leaves one line in a skill, "Run `python3 scripts/<name>.py <arguments>`.". The same merge deletes each prose step that the script replaces.
+- [x] Each changed script has 120 lines of code or fewer and uses only the standard library. A test file that uses over 1 second of CPU time goes in the folder for slow tests.
+- [x] No skill step or test reads the evidence of another feature.
 
 ## Comments
