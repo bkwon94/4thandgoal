@@ -45,7 +45,7 @@ The outcome statement has two parts: what the feature does, and the goal that it
 1. Load the skill `grilling` and the skill `domain-modeling`. Settle the destination with Brian: the one spec this feature ends in.
 2. Grill again, breadth first. Ask which app the feature touches: `site`, `pipeline`, or both. Ask which seam moves. Ask which term conflicts with `GLOSSARY.md`.
 3. Choose a feature slug of two to four lowercase words with hyphens. Check that `.scratch/<slug>/` does not exist.
-4. Make the Spec branch `<slug>` from `main` in its own worktree. Run this in the main checkout: `git worktree add .claude/worktrees/<slug> -b <slug> main`. Write every file of the feature there.
+4. Run `python3 scripts/worktree.py <slug> main`. Write every file of the feature in that worktree.
 5. If no fog is left, skip the map. Ask Brian to confirm. Then go to [`build-out.md`](build-out.md).
 6. Write `.scratch/<slug>/MAP.md` in the format of [`formats.md`](formats.md).
 7. Write one decision ticket for each fog item at `.scratch/<slug>/decisions/<NN>-<kind>-<slug>.md`. Number from `01`. See [`formats.md`](formats.md) for the kind and the format.
