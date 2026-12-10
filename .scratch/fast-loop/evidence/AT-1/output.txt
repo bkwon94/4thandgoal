@@ -1,0 +1,5 @@
+$ git diff --stat && git diff --name-only
+ apps/site/src/lib/config.ts | 1 +
+ 1 file changed, 1 insertion(+)
+apps/site/src/lib/config.ts
+[exit 0]

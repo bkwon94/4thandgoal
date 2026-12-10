@@ -1,0 +1,49 @@
+$ gh run view 48492402485 --repo bkwon94/4thandgoal --log > full.log; grep -n "slowest" full.log   # the full run of AT-18
+555:pipeline-serial	Run the serial half of the pipeline check	2026-12-10T07:04:17.3665256Z ============================= slowest 10 durations =============================
+1270:scripts	Run the check of the root scripts	2026-12-10T07:04:09.7657352Z test_each_pytest_call_of_a_ci_target_prints_the_10_slowest_tests (slow.test_pipeline_durations.TheDurations.test_each_pytest_call_of_a_ci_target_prints_the_10_slowest_tests) ... ok
+2606:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9899135Z ============================= slowest 10 durations =============================
+3032:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2156549Z ============================= slowest 10 durations =============================
+# job pipeline-serial: the pytest command lines with --durations
+pipeline-serial	Run the serial half of the pipeline check	2026-12-10T07:04:08.0218964Z uv run --exact --package cornerstone pytest -q --durations=10 -p no:xdist -m 'serial and not live'
+
+# job pipeline-serial: the durations block (log lines 555 on)
+555:pipeline-serial	Run the serial half of the pipeline check	2026-12-10T07:04:17.3665256Z ============================= slowest 10 durations =============================
+556:pipeline-serial	Run the serial half of the pipeline check	2026-12-10T07:04:17.3666027Z 0.89s call     tests/test_trade_splits.py::test_the_splits_of_many_players_read_each_past_season_file_once
+557:pipeline-serial	Run the serial half of the pipeline check	2026-12-10T07:04:17.3667232Z 0.46s call     tests/test_nflverse.py::test_a_second_read_of_the_same_depth_chart_file_takes_no_time
+558:pipeline-serial	Run the serial half of the pipeline check	2026-12-10T07:04:17.3667743Z 
+559:pipeline-serial	Run the serial half of the pipeline check	2026-12-10T07:04:17.3667978Z (4 durations < 0.005s hidden.  Use -vv to show these durations.)
+560:pipeline-serial	Run the serial half of the pipeline check	2026-12-10T07:04:17.3668456Z 2 passed, 1820 deselected in 5.92s
+
+# job pipeline-parallel (1): the pytest command lines with --durations
+pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:04:22.6488533Z PYTEST_SHARD=1/2 uv run --exact --package cornerstone pytest -q --durations=10 -n auto -m 'not live and not serial'
+
+# job pipeline-parallel (1): the durations block (log lines 2606 on)
+2606:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9899135Z ============================= slowest 10 durations =============================
+2607:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9899884Z 14.89s call     tests/test_sim.py::test_the_root_for_rows_of_each_page_follow_the_rules_of_the_spec[cpc]
+2608:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9900412Z 12.32s setup    tests/test_fair_cache.py::test_the_warm_up_asks_each_fair_question_of_every_team_pair_once
+2609:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9900870Z 11.98s call     tests/test_pipeline.py::test_rebuild_keeps_the_first_fetch_time
+2610:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9901409Z 11.87s call     tests/test_fair_cache.py::test_a_new_chart_week_gives_new_keys_and_the_answers_of_the_old_week_leave_the_cache
+2611:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9901942Z 10.47s call     tests/test_pipeline.py::test_a_rewrite_puts_the_saved_odds_in_the_rankings_file
+2612:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9902425Z 9.79s setup    tests/test_sim.py::test_the_sim_step_writes_week_10_sim_json_with_a_page_for_each_team
+2613:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9902913Z 9.20s setup    tests/test_sim.py::test_the_week_file_of_the_latest_week_is_50_kb_gzip_or_less
+2614:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9903410Z 8.66s setup    tests/test_sim.py::test_the_weekly_build_takes_the_odds_and_the_swings_of_the_sim_at_10000_runs
+2615:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9903918Z 7.81s call     tests/test_pipeline.py::test_rankings_command_writes_the_file_for_a_saved_week
+2616:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9904438Z 7.28s call     tests/test_pipeline.py::test_rankings_command_lists_the_saved_odds_why_facts_in_an_older_saved_chapter
+2617:pipeline-parallel (1)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:10.9904845Z 905 passed in 165.91s (0:02:45)
+
+# job pipeline-parallel (2): the pytest command lines with --durations
+pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:04:10.8470845Z PYTEST_SHARD=2/2 uv run --exact --package cornerstone pytest -q --durations=10 -n auto -m 'not live and not serial'
+
+# job pipeline-parallel (2): the durations block (log lines 3032 on)
+3032:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2156549Z ============================= slowest 10 durations =============================
+3033:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2157396Z 19.44s setup    tests/test_sim.py::test_the_ladder_of_bo_girds_names_the_smallest_count_with_odds_of_90_or_more
+3034:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2159088Z 14.14s setup    tests/test_fair_cache.py::test_a_press_with_a_trade_block_after_the_warm_up_asks_no_fair_question
+3035:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2160005Z 12.22s call     tests/test_fair_cache.py::test_the_warm_up_sends_no_request_while_a_press_is_live
+3036:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2160733Z 11.47s call     tests/test_sim.py::test_a_set_loss_below_the_median_agrees_with_an_exact_rejection_reference
+3037:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2161417Z 10.71s call     tests/test_sim.py::test_the_root_for_rows_of_each_page_follow_the_rules_of_the_spec[norcal]
+3038:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2162070Z 10.48s setup    tests/test_sim.py::test_each_week_11_page_opens_on_the_best_goal_with_odds_of_5_or_more
+3039:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2162675Z 10.43s call     tests/test_pipeline.py::test_a_fallback_rankings_blurb_keeps_the_saved_blurbs
+3040:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2163342Z 9.84s setup    tests/test_sim.py::test_rankings_json_takes_the_week_10_odds_of_the_sim_and_keeps_the_odds_of_weeks_1_to_9
+3041:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2164074Z 8.74s call     tests/test_pipeline.py::test_rankings_command_adds_the_rank_why_facts_to_an_older_saved_chapter
+3042:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2164750Z 8.65s setup    tests/test_sim.py::test_the_build_writes_sim_json_with_200_runs_and_the_odds_of_10000_runs
+3043:pipeline-parallel (2)	Run one shard of the parallel half of the pipeline check	2026-12-10T07:07:56.2165209Z 905 passed in 222.10s (0:03:42)

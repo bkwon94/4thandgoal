@@ -1,0 +1,44 @@
+$ grep -n -E "rule-tests=|python-tests=|site-tests=|the tracker rule|test_rule_tracker|tracker-rule" evidence/AT-14/logs-1.txt | grep -v "PYTHON_TESTS:\|SITE_TESTS:"   # run 48490742784
+162:select	Select the jobs of the run	2026-12-10T06:51:28.8667137Z rule-tests=true
+163:select	Select the jobs of the run	2026-12-10T06:51:28.8668893Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+164:select	Select the jobs of the run	2026-12-10T06:51:28.8671933Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+672:rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0951838Z ##[group]src/tracker-rule.test.ts:
+673:rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1724433Z (pass) the tracker rule > finds the tracked tickets [9.73ms]
+674:rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1863462Z (pass) the tracker rule > finds one row in the state file for each feature with an open ticket, and no other row [13.89ms]
+675:rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1864562Z (pass) the tracker rule > reads a done, a wontfix, and a done with a note as closed, and a PRD as no ticket [0.10ms]
+676:rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1865791Z (pass) the tracker rule > reads a plain Status line and a capital Done as closed, the same as the pipeline rule [0.21ms]
+677:rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1866841Z (pass) the tracker rule > finds one offense at line 1 for a feature with an open ticket and no row [0.10ms]
+678:rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1868093Z (pass) the tracker rule > finds one offense at the line of a row with no open ticket [0.12ms]
+679:rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1868986Z (pass) the tracker rule > finds a ticket at backlog, names it, and passes a ticket with no Status line [0.09ms]
+680:rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1961386Z (pass) the tracker rule > gives each tracked ticket one of the nine statuses [9.16ms]
+681:rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.2040248Z (pass) the tracker rule > finds one offense in a tracker folder on disk with one open ticket and an empty state file [7.87ms]
+682:rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.2122517Z (pass) the tracker rule > counts a subfolder ticket for its feature and app, so a row of the other app does not cover it [8.21ms]
+$ grep -n -E "make check-scripts-lane|Ran [0-9]+ tests|OK$" evidence/AT-14/scripts-log-1.txt   # run 48490742784
+242:scripts	Run the scripts lane	﻿2026-12-10T06:51:58.3632030Z ##[group]Run make check-scripts-lane
+256:scripts	Run the scripts lane	2026-12-10T06:52:08.2679797Z Ran 432 tests in 9.821s
+
+$ grep -n -E "rule-tests=|python-tests=|site-tests=|the tracker rule|test_rule_tracker|tracker-rule" evidence/AT-14/logs-2.txt | grep -v "PYTHON_TESTS:\|SITE_TESTS:"   # run 48490969924
+162:select	Select the jobs of the run	2026-12-10T06:53:09.3879197Z rule-tests=false
+163:select	Select the jobs of the run	2026-12-10T06:53:09.3880139Z python-tests=
+164:select	Select the jobs of the run	2026-12-10T06:53:09.3881240Z site-tests=
+$ grep -n -E "make check-scripts-lane|Ran [0-9]+ tests|OK$" evidence/AT-14/scripts-log-2.txt   # run 48490969924
+242:scripts	Run the scripts lane	﻿2026-12-10T06:53:35.9095529Z ##[group]Run make check-scripts-lane
+256:scripts	Run the scripts lane	2026-12-10T06:53:46.6197662Z Ran 432 tests in 10.646s
+
+$ grep -n -E "rule-tests=|python-tests=|site-tests=|the tracker rule|test_rule_tracker|tracker-rule" evidence/AT-14/logs-3.txt | grep -v "PYTHON_TESTS:\|SITE_TESTS:"   # run 48491151064
+162:select	Select the jobs of the run	2026-12-10T06:54:29.4651760Z rule-tests=false
+163:select	Select the jobs of the run	2026-12-10T06:54:29.4653003Z python-tests=
+164:select	Select the jobs of the run	2026-12-10T06:54:29.4654370Z site-tests=
+$ grep -n -E "make check-scripts-lane|Ran [0-9]+ tests|OK$" evidence/AT-14/scripts-log-3.txt   # run 48491151064
+242:scripts	Run the scripts lane	﻿2026-12-10T06:54:57.2795015Z ##[group]Run make check-scripts-lane
+256:scripts	Run the scripts lane	2026-12-10T06:55:08.3188177Z Ran 432 tests in 10.905s
+
+$ git ls-files scripts | grep -i tracker   # the tracker rule tests of the root scripts, which the scripts lane runs
+scripts/test_tracker_formats_rule.py
+scripts/test_tracker_refs_rule.py
+scripts/tracker_files.py
+scripts/tracker_fixture.py
+scripts/tracker_formats_rule.py
+scripts/tracker_refs_rule.py
+$ grep -n "^scripts-lane" Makefile
+57:scripts-lane = echo "==> scripts: check-fast"; python3 -B scripts/scripts_lane.py scripts

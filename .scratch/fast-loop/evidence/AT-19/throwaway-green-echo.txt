@@ -1,0 +1,9 @@
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148975381969/logs | grep -n -E "would run here|==> deploy|##\[group\]Run" | grep -v "36;1m"   # job deploy of run 48494262526
+2:2026-12-10T07:22:47.9819841Z ##[group]Runner Image Provisioner
+16:2026-12-10T07:22:47.9830679Z ##[group]Runner Image
+34:2026-12-10T07:22:49.0781093Z ##[group]Run actions/download-artifact@v8
+57:2026-12-10T07:22:51.6777017Z ##[group]Run failed=""
+70:2026-12-10T07:22:51.6957904Z ==> deploy: cpc
+71:2026-12-10T07:22:51.6958564Z The upload of cpc would run here: npx --yes wrangler@4.157.0 deploy
+72:2026-12-10T07:22:51.6991327Z ==> deploy: norcal
+73:2026-12-10T07:22:51.6991939Z The upload of norcal would run here: npx --yes wrangler@4.157.0 deploy

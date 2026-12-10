@@ -1,0 +1,124 @@
+$ gh run list --repo bkwon94/4thandgoal --workflow 'Deploy sites' --branch main --status success --limit 15 --json databaseId,event,headSha,createdAt
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/<id>/jobs?per_page=100' --jq '[.jobs[]|select(.name|startswith("deploy"))|{name,conclusion,steps:[.steps[]|select(.name|startswith("Deploy the Worker"))|{name,conclusion,started_at,completed_at}]}]'
+[
+  {
+    "run": 48462915511,
+    "created": "2026-12-10T03:15:14Z",
+    "head": "39f886c95d47ff2bca2ae1dc674a7660fed4ad1f",
+    "steps": [
+      {
+        "job": "deploy (norcal)",
+        "completed_at": "2026-12-10T03:17:33Z",
+        "conclusion": "success",
+        "name": "Deploy the Worker of the client",
+        "started_at": "2026-12-10T03:17:23Z",
+        "sec": 10
+      },
+      {
+        "job": "deploy (cpc)",
+        "completed_at": "2026-12-10T03:17:22Z",
+        "conclusion": "success",
+        "name": "Deploy the Worker of the client",
+        "started_at": "2026-12-10T03:17:09Z",
+        "sec": 13
+      }
+    ],
+    "max": 13
+  },
+  {
+    "run": 48135975077,
+    "created": "2026-12-08T18:55:32Z",
+    "head": "5c94152c95e6696b10af91f273155505ddb759c2",
+    "steps": [
+      {
+        "job": "deploy (norcal)",
+        "completed_at": "2026-12-08T18:57:46Z",
+        "conclusion": "success",
+        "name": "Deploy the Worker of the client",
+        "started_at": "2026-12-08T18:57:32Z",
+        "sec": 14
+      },
+      {
+        "job": "deploy (cpc)",
+        "completed_at": "2026-12-08T18:57:31Z",
+        "conclusion": "success",
+        "name": "Deploy the Worker of the client",
+        "started_at": "2026-12-08T18:57:18Z",
+        "sec": 13
+      }
+    ],
+    "max": 14
+  },
+  {
+    "run": 48134722860,
+    "created": "2026-12-08T18:49:06Z",
+    "head": "5c94152c95e6696b10af91f273155505ddb759c2",
+    "steps": [
+      {
+        "job": "deploy (cpc)",
+        "completed_at": "2026-12-08T18:51:24Z",
+        "conclusion": "success",
+        "name": "Deploy the Worker of the client",
+        "started_at": "2026-12-08T18:51:10Z",
+        "sec": 14
+      },
+      {
+        "job": "deploy (norcal)",
+        "completed_at": "2026-12-08T18:51:38Z",
+        "conclusion": "success",
+        "name": "Deploy the Worker of the client",
+        "started_at": "2026-12-08T18:51:25Z",
+        "sec": 13
+      }
+    ],
+    "max": 14
+  },
+  {
+    "run": 48131426083,
+    "created": "2026-12-08T18:32:29Z",
+    "head": "deebca85a6c964d820ef8f13eb5eec5fb0f28ffe",
+    "steps": [
+      {
+        "job": "deploy (cpc)",
+        "completed_at": "2026-12-08T18:34:39Z",
+        "conclusion": "success",
+        "name": "Deploy the Worker of the client",
+        "started_at": "2026-12-08T18:34:26Z",
+        "sec": 13
+      },
+      {
+        "job": "deploy (norcal)",
+        "completed_at": "2026-12-08T18:34:44Z",
+        "conclusion": "success",
+        "name": "Deploy the Worker of the client",
+        "started_at": "2026-12-08T18:34:32Z",
+        "sec": 12
+      }
+    ],
+    "max": 13
+  },
+  {
+    "run": 48121028739,
+    "created": "2026-12-08T17:40:06Z",
+    "head": "e665f77eef504bb006d46f9ffacc96d0a36f12af",
+    "steps": [
+      {
+        "job": "deploy (cpc)",
+        "completed_at": "2026-12-08T17:42:16Z",
+        "conclusion": "success",
+        "name": "Deploy the Worker of the client",
+        "started_at": "2026-12-08T17:42:01Z",
+        "sec": 15
+      },
+      {
+        "job": "deploy (norcal)",
+        "completed_at": "2026-12-08T17:41:58Z",
+        "conclusion": "success",
+        "name": "Deploy the Worker of the client",
+        "started_at": "2026-12-08T17:41:47Z",
+        "sec": 11
+      }
+    ],
+    "max": 15
+  }
+]

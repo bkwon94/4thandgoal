@@ -1,0 +1,45 @@
+$ sed -n 478,520p .github/workflows/check.yml
+  # The path gate decides which push builds the API. A dispatch of the API deploy builds with no path gate.
+  # --remote-only builds the image on a Fly builder, so the runner needs no Docker. --build-only --push keeps the image in
+  # the registry of Fly, and the deploy starts it after green.
+  deploy-api-build:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'api'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The path gate reads the runs of Check with gh.
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
+      # The base of the diff is the head commit of the last green push run of Check on main, because each green run starts
+      # the deploy. See scripts/api_change.py for the paths of the API. A failed gh call gives no base, so the job builds.
+      - name: Find a change to a path of the API
+        id: diff
+        if: github.event_name == 'push'
+        env:
+          HEAD_SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow Check --branch main --event push --status success \
+            --limit 1 --json headSha --jq '.[0].headSha // ""' || true)
+          python3 -B scripts/api_change.py "$base" "$HEAD_SHA" >> "$GITHUB_OUTPUT"
+      - uses: superfly/flyctl-actions/setup-flyctl@v1
+        if: github.event_name != 'push' || steps.diff.outputs.api == 'true'
+      # The folder api-deploy holds the config and the name of the image. With no image file, the deploy uploads nothing.
+      - name: Build the image of the API
+        if: github.event_name != 'push' || steps.diff.outputs.api == 'true'
+        run: |
+          label="deploy-$(git rev-parse HEAD)"
+          flyctl deploy . --build-only --push --remote-only --image-label "$label" --config apps/api/fly.toml \
+            --dockerfile apps/api/Dockerfile --ignorefile apps/api/Dockerfile.dockerignore
+          app=$(sed -n -E 's/^app = "(.*)"/\1/p' apps/api/fly.toml)
+          mkdir -p api-deploy
+[exit 0]

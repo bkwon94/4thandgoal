@@ -1,0 +1,13 @@
+$ python3 scripts/ci_select.py push refs/heads/main 7c0c71ae^ 7c0c71ae
+full=false
+site-unit=false
+site-browser=true
+pipeline-parallel=true
+pipeline-serial=true
+api=true
+packages=false
+site-unit-base=
+rule-tests=true
+python-tests=
+site-tests=apps/site/scripts/midseason-fixture.test.mjs apps/site/src/lib/data/published-files.test.ts
+[exit 0]

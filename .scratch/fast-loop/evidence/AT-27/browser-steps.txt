@@ -1,0 +1,82 @@
+The step "Run the browser half of the site check" of each browser shard of the full run 48492402485 of AT-18. Step times from jobs.json of AT-18 (gh api repos/bkwon94/4thandgoal/actions/runs/48492402485/jobs). Runner lines from the raw job log of each shard.
+
+## site-browser (1) (job 148966339839)
+Run the browser half of the site check: 2026-12-10T07:04:55Z to 2026-12-10T07:08:45Z = 230 s
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339839/logs | grep -n -E "Version: 2|Region:|Image: " | head -4; ... | grep -n -E "using [0-9]+ workers?" | head -3
+4:2026-12-10T07:03:43.5368928Z Version: 20261111.635
+8:2026-12-10T07:03:43.5371048Z Region: westus2
+17:2026-12-10T07:03:43.5375026Z Image: ubuntu-26.04
+18:2026-12-10T07:03:43.5375462Z Version: 20261129.15.1
+1490:2026-12-10T07:04:56.4142530Z Running 7 tests using 4 workers, shard 1 of 7
+1528:2026-12-10T07:05:35.1273522Z   Collecting page data using 3 workers ...
+1529:2026-12-10T07:05:35.7192103Z   Generating static pages using 3 workers (0/28) ...
+
+## site-browser (2) (job 148966339811)
+Run the browser half of the site check: 2026-12-10T07:04:42Z to 2026-12-10T07:09:30Z = 288 s
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339811/logs | grep -n -E "Version: 2|Region:|Image: " | head -4; ... | grep -n -E "using [0-9]+ workers?" | head -3
+4:2026-12-10T07:03:43.2815203Z Version: 20261207.648
+8:2026-12-10T07:03:43.2820244Z Region: eastus
+17:2026-12-10T07:03:43.2831796Z Image: ubuntu-26.04
+18:2026-12-10T07:03:43.2832839Z Version: 20261207.23.1
+1437:2026-12-10T07:04:44.2297690Z Running 9 tests using 4 workers, shard 2 of 7
+1478:2026-12-10T07:05:19.6234040Z   Collecting page data using 3 workers ...
+1479:2026-12-10T07:05:21.3154287Z   Generating static pages using 3 workers (0/28) ...
+
+## site-browser (3) (job 148966339891)
+Run the browser half of the site check: 2026-12-10T07:04:59Z to 2026-12-10T07:08:15Z = 196 s
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339891/logs | grep -n -E "Version: 2|Region:|Image: " | head -4; ... | grep -n -E "using [0-9]+ workers?" | head -3
+4:2026-12-10T07:03:43.4143549Z Version: 20261111.635
+8:2026-12-10T07:03:43.4146383Z Region: us-east-1
+17:2026-12-10T07:03:43.4153124Z Image: ubuntu-26.04
+18:2026-12-10T07:03:43.4153712Z Version: 20261129.15.1
+1497:2026-12-10T07:05:00.4101545Z Running 10 tests using 4 workers, shard 3 of 7
+1540:2026-12-10T07:05:33.4049006Z   Collecting page data using 3 workers ...
+1541:2026-12-10T07:05:34.4529424Z   Generating static pages using 3 workers (0/28) ...
+
+## site-browser (4) (job 148966339813)
+Run the browser half of the site check: 2026-12-10T07:05:07Z to 2026-12-10T07:08:30Z = 203 s
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339813/logs | grep -n -E "Version: 2|Region:|Image: " | head -4; ... | grep -n -E "using [0-9]+ workers?" | head -3
+4:2026-12-10T07:03:44.2351164Z Version: 20261111.635
+8:2026-12-10T07:03:44.2353475Z Region: us-west-2
+17:2026-12-10T07:03:44.2357717Z Image: ubuntu-26.04
+18:2026-12-10T07:03:44.2358120Z Version: 20261129.15.1
+1505:2026-12-10T07:05:09.1036637Z Running 14 tests using 4 workers, shard 4 of 7
+1550:2026-12-10T07:05:37.0952507Z   Collecting page data using 3 workers ...
+1551:2026-12-10T07:05:38.0335308Z   Generating static pages using 3 workers (0/28) ...
+
+## site-browser (5) (job 148966339981)
+Run the browser half of the site check: 2026-12-10T07:04:47Z to 2026-12-10T07:09:23Z = 276 s
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339981/logs | grep -n -E "Version: 2|Region:|Image: " | head -4; ... | grep -n -E "using [0-9]+ workers?" | head -3
+4:2026-12-10T07:03:44.0155167Z Version: 20261111.635
+8:2026-12-10T07:03:44.0158280Z Region: westus3
+17:2026-12-10T07:03:44.0164568Z Image: ubuntu-26.04
+18:2026-12-10T07:03:44.0165177Z Version: 20261129.15.1
+1491:2026-12-10T07:04:49.1856684Z Running 5 tests using 4 workers, shard 5 of 7
+1527:2026-12-10T07:05:20.8026675Z   Collecting page data using 3 workers ...
+1528:2026-12-10T07:05:22.1798081Z   Generating static pages using 3 workers (0/28) ...
+
+## site-browser (6) (job 148966340019)
+Run the browser half of the site check: 2026-12-10T07:04:57Z to 2026-12-10T07:08:15Z = 198 s
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966340019/logs | grep -n -E "Version: 2|Region:|Image: " | head -4; ... | grep -n -E "using [0-9]+ workers?" | head -3
+4:2026-12-10T07:03:43.4445350Z Version: 20261111.635
+8:2026-12-10T07:03:43.4447976Z Region: us-east-1
+17:2026-12-10T07:03:43.4454865Z Image: ubuntu-26.04
+18:2026-12-10T07:03:43.4455418Z Version: 20261129.15.1
+1497:2026-12-10T07:04:58.5970848Z Running 8 tests using 4 workers, shard 6 of 7
+1536:2026-12-10T07:05:28.5489908Z   Collecting page data using 3 workers ...
+1537:2026-12-10T07:05:29.5900327Z   Generating static pages using 3 workers (0/28) ...
+
+## site-browser (7) (job 148966340026)
+Run the browser half of the site check: 2026-12-10T07:04:45Z to 2026-12-10T07:09:02Z = 257 s
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966340026/logs | grep -n -E "Version: 2|Region:|Image: " | head -4; ... | grep -n -E "using [0-9]+ workers?" | head -3
+4:2026-12-10T07:03:43.6838711Z Version: 20261111.635
+8:2026-12-10T07:03:43.6842072Z Region: northcentralus
+17:2026-12-10T07:03:43.6849638Z Image: ubuntu-26.04
+18:2026-12-10T07:03:43.6850309Z Version: 20261129.15.1
+1490:2026-12-10T07:04:47.5294496Z Running 8 tests using 4 workers, shard 7 of 7
+1530:2026-12-10T07:05:18.1082375Z   Collecting page data using 3 workers ...
+1531:2026-12-10T07:05:19.7306695Z   Generating static pages using 3 workers (0/28) ...
+
+Sorted step times: site-browser (3) 196 s, site-browser (6) 198 s, site-browser (4) 203 s, site-browser (1) 230 s, site-browser (7) 257 s, site-browser (5) 276 s, site-browser (2) 288 s.
+Slowest - fastest = 288 - 196 = 92 s.
+The slow runner note: no log line marks a runner as slow. Each shard runs Playwright with 4 workers. Shard 2 is the only shard on runner agent version 20261207.648 and image version 20261207.23.1; the other 6 ran on 20261111.635 and 20261129.15.1.

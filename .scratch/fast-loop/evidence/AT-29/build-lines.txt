@@ -1,0 +1,199 @@
+Method of the baseline (decisions/04-research-ci-levers.notes.md, "5 Next builds | 59 s | `> next build` to the next `Running N tests`"): for each build, the time from the "> next build" line to the next "Running N tests using" line of the same job. Source: the raw job log of each browser shard of the full run 48492402485 of AT-18, from "gh api repos/bkwon94/4thandgoal/actions/jobs/<job id>/logs". The line numbers are the lines of that raw log.
+
+## site-browser (1) (job 148966339839): 6 Next builds
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339839/logs
+1513:2026-12-10T07:05:19.7315706Z > next build
+1525:2026-12-10T07:05:30.7412142Z ✓ Compiled successfully in 10.7s
+1580:2026-12-10T07:05:40.5186445Z Running 55 tests using 4 workers, shard 1 of 7
+  = 20.8 s
+1751:2026-12-10T07:06:20.3320708Z > next build
+1757:2026-12-10T07:06:21.1752213Z ✓ Compiled successfully in 385ms
+1801:2026-12-10T07:06:24.8439473Z Running 11 tests using 4 workers, shard 1 of 7
+  = 4.5 s
+1863:2026-12-10T07:06:45.1876731Z > next build
+1869:2026-12-10T07:06:52.4935228Z ✓ Compiled successfully in 6.9s
+1907:2026-12-10T07:06:57.8653343Z Running 3 tests using 3 workers, shard 1 of 7
+  = 12.7 s
+1926:2026-12-10T07:07:00.6626985Z > next build
+1932:2026-12-10T07:07:12.3802790Z ✓ Compiled successfully in 11.3s
+1987:2026-12-10T07:07:17.6481813Z Running 55 tests using 4 workers, shard 1 of 7
+  = 17.0 s
+2167:2026-12-10T07:07:53.9752197Z > next build
+2173:2026-12-10T07:07:54.7353078Z ✓ Compiled successfully in 334ms
+2217:2026-12-10T07:07:57.7338904Z Running 11 tests using 4 workers, shard 1 of 7
+  = 3.8 s
+2279:2026-12-10T07:08:16.8204557Z > next build
+2285:2026-12-10T07:08:24.2412829Z ✓ Compiled successfully in 7.0s
+2340:2026-12-10T07:08:29.7711122Z Running 1 test using 1 worker, shard 1 of 7
+  = 13.0 s
+Sum for site-browser (1): 71.7 s (baseline 59 s)
+
+## site-browser (2) (job 148966339811): 6 Next builds
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339811/logs
+1463:2026-12-10T07:05:04.1183920Z > next build
+1475:2026-12-10T07:05:19.5984885Z ✓ Compiled successfully in 14.4s
+1530:2026-12-10T07:05:28.3507730Z Running 44 tests using 4 workers, shard 2 of 7
+  = 24.2 s
+1662:2026-12-10T07:06:30.2029401Z > next build
+1668:2026-12-10T07:06:31.2985142Z ✓ Compiled successfully in 487ms
+1712:2026-12-10T07:06:36.8477863Z Running 12 tests using 4 workers, shard 2 of 7
+  = 6.6 s
+1775:2026-12-10T07:07:04.2630786Z > next build
+1781:2026-12-10T07:07:12.7242014Z ✓ Compiled successfully in 7.9s
+1819:2026-12-10T07:07:17.6878417Z Running 4 tests using 4 workers, shard 2 of 7
+  = 13.4 s
+1839:2026-12-10T07:07:22.3225845Z > next build
+1845:2026-12-10T07:07:35.6237490Z ✓ Compiled successfully in 12.7s
+1900:2026-12-10T07:07:42.0564113Z Running 44 tests using 4 workers, shard 2 of 7
+  = 19.7 s
+2081:2026-12-10T07:08:27.4950060Z > next build
+2087:2026-12-10T07:08:28.5218731Z ✓ Compiled successfully in 451ms
+2131:2026-12-10T07:08:32.7542671Z Running 12 tests using 4 workers, shard 2 of 7
+  = 5.3 s
+2194:2026-12-10T07:08:58.5573990Z > next build
+2200:2026-12-10T07:09:06.7770823Z ✓ Compiled successfully in 7.7s
+2255:2026-12-10T07:09:13.4650374Z Running 1 test using 1 worker, shard 2 of 7
+  = 14.9 s
+Sum for site-browser (2): 84.2 s (baseline 59 s)
+
+## site-browser (3) (job 148966339891): 6 Next builds
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339891/logs
+1525:2026-12-10T07:05:24.5554130Z > next build
+1537:2026-12-10T07:05:33.3850557Z ✓ Compiled successfully in 8.5s
+1592:2026-12-10T07:05:38.9758950Z Running 44 tests using 4 workers, shard 3 of 7
+  = 14.4 s
+1896:2026-12-10T07:06:17.3945887Z > next build
+1902:2026-12-10T07:06:18.0996796Z ✓ Compiled successfully in 344ms
+1946:2026-12-10T07:06:21.6371576Z Running 12 tests using 4 workers, shard 3 of 7
+  = 4.2 s
+2001:2026-12-10T07:06:36.1238926Z > next build
+2007:2026-12-10T07:06:41.1665914Z ✓ Compiled successfully in 4.7s
+2045:2026-12-10T07:06:44.4460603Z Running 3 tests using 3 workers, shard 3 of 7
+  = 8.3 s
+2064:2026-12-10T07:06:46.6696876Z > next build
+2070:2026-12-10T07:06:53.7283479Z ✓ Compiled successfully in 6.7s
+2125:2026-12-10T07:06:57.8702953Z Running 44 tests using 4 workers, shard 3 of 7
+  = 11.2 s
+2323:2026-12-10T07:07:33.7822209Z > next build
+2329:2026-12-10T07:07:34.4622476Z ✓ Compiled successfully in 338ms
+2373:2026-12-10T07:07:37.3199448Z Running 12 tests using 4 workers, shard 3 of 7
+  = 3.5 s
+2428:2026-12-10T07:07:50.6623297Z > next build
+2434:2026-12-10T07:07:55.5098799Z ✓ Compiled successfully in 4.5s
+2489:2026-12-10T07:07:59.8467071Z Running 1 test using 1 worker, shard 3 of 7
+  = 9.2 s
+Sum for site-browser (3): 50.9 s (baseline 59 s)
+
+## site-browser (4) (job 148966339813): 6 Next builds
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339813/logs
+1535:2026-12-10T07:05:29.0370408Z > next build
+1547:2026-12-10T07:05:37.0785601Z ✓ Compiled successfully in 7.7s
+1602:2026-12-10T07:05:43.1705234Z Running 45 tests using 4 workers, shard 4 of 7
+  = 14.1 s
+1805:2026-12-10T07:06:28.8709575Z > next build
+1811:2026-12-10T07:06:29.5805548Z ✓ Compiled successfully in 358ms
+1855:2026-12-10T07:06:33.2535909Z Running 11 tests using 4 workers, shard 4 of 7
+  = 4.4 s
+1909:2026-12-10T07:06:52.5446631Z > next build
+1915:2026-12-10T07:06:57.7114014Z ✓ Compiled successfully in 4.8s
+1953:2026-12-10T07:07:00.8956882Z Running 4 tests using 4 workers, shard 4 of 7
+  = 8.4 s
+1973:2026-12-10T07:07:03.5884355Z > next build
+1979:2026-12-10T07:07:10.6743542Z ✓ Compiled successfully in 6.7s
+2034:2026-12-10T07:07:14.8167120Z Running 44 tests using 4 workers, shard 4 of 7
+  = 11.2 s
+2222:2026-12-10T07:07:54.4662652Z > next build
+2228:2026-12-10T07:07:55.1371209Z ✓ Compiled successfully in 325ms
+2272:2026-12-10T07:07:57.9466756Z Running 11 tests using 4 workers, shard 4 of 7
+  = 3.5 s
+2326:2026-12-10T07:08:15.6510193Z > next build
+2332:2026-12-10T07:08:20.4512461Z ✓ Compiled successfully in 4.5s
+2387:2026-12-10T07:08:24.6515195Z Running 6 tests using 3 workers, shard 4 of 7
+  = 9.0 s
+Sum for site-browser (4): 50.6 s (baseline 59 s)
+
+## site-browser (5) (job 148966339981): 6 Next builds
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966339981/logs
+1512:2026-12-10T07:05:08.0590619Z > next build
+1524:2026-12-10T07:05:20.7855992Z ✓ Compiled successfully in 12.2s
+1579:2026-12-10T07:05:29.1429736Z Running 45 tests using 4 workers, shard 5 of 7
+  = 21.1 s
+1736:2026-12-10T07:06:37.4284223Z > next build
+1742:2026-12-10T07:06:38.5073906Z ✓ Compiled successfully in 501ms
+1786:2026-12-10T07:06:43.7933507Z Running 15 tests using 4 workers, shard 5 of 7
+  = 6.4 s
+1857:2026-12-10T07:07:08.3322861Z > next build
+1863:2026-12-10T07:07:16.3855301Z ✓ Compiled successfully in 7.5s
+1901:2026-12-10T07:07:21.3851290Z Running 4 tests using 4 workers, shard 5 of 7
+  = 13.1 s
+1921:2026-12-10T07:07:25.7532369Z > next build
+1927:2026-12-10T07:07:37.7462102Z ✓ Compiled successfully in 11.5s
+1982:2026-12-10T07:07:43.9092275Z Running 45 tests using 4 workers, shard 5 of 7
+  = 18.2 s
+2110:2026-12-10T07:08:33.7036256Z > next build
+2116:2026-12-10T07:08:34.7528612Z ✓ Compiled successfully in 456ms
+2160:2026-12-10T07:08:39.0730237Z Running 15 tests using 4 workers, shard 5 of 7
+  = 5.4 s
+2231:2026-12-10T07:09:00.8252128Z > next build
+2237:2026-12-10T07:09:08.5841400Z ✓ Compiled successfully in 7.2s
+2292:2026-12-10T07:09:15.1167830Z Running 7 tests using 4 workers, shard 5 of 7
+  = 14.3 s
+Sum for site-browser (5): 78.3 s (baseline 59 s)
+
+## site-browser (6) (job 148966340019): 6 Next builds
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966340019/logs
+1521:2026-12-10T07:05:19.7070926Z > next build
+1533:2026-12-10T07:05:28.5392389Z ✓ Compiled successfully in 8.5s
+1588:2026-12-10T07:05:34.5579149Z Running 44 tests using 4 workers, shard 6 of 7
+  = 14.8 s
+1736:2026-12-10T07:06:19.2713450Z > next build
+1742:2026-12-10T07:06:19.9821174Z ✓ Compiled successfully in 365ms
+1786:2026-12-10T07:06:23.5617936Z Running 11 tests using 4 workers, shard 6 of 7
+  = 4.3 s
+1846:2026-12-10T07:06:40.1740082Z > next build
+1852:2026-12-10T07:06:45.1950273Z ✓ Compiled successfully in 4.7s
+1890:2026-12-10T07:06:48.4379710Z Running 4 tests using 4 workers, shard 6 of 7
+  = 8.3 s
+1910:2026-12-10T07:06:51.5871967Z > next build
+1916:2026-12-10T07:06:58.6357557Z ✓ Compiled successfully in 6.7s
+1971:2026-12-10T07:07:02.7498130Z Running 44 tests using 4 workers, shard 6 of 7
+  = 11.2 s
+2195:2026-12-10T07:07:40.3287878Z > next build
+2201:2026-12-10T07:07:41.0196843Z ✓ Compiled successfully in 340ms
+2245:2026-12-10T07:07:43.8691700Z Running 11 tests using 4 workers, shard 6 of 7
+  = 3.5 s
+2305:2026-12-10T07:07:59.3843315Z > next build
+2311:2026-12-10T07:08:04.2501199Z ✓ Compiled successfully in 4.5s
+2366:2026-12-10T07:08:08.5971019Z Running 6 tests using 3 workers, shard 6 of 7
+  = 9.2 s
+Sum for site-browser (6): 51.3 s (baseline 59 s)
+
+## site-browser (7) (job 148966340026): 6 Next builds
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148966340026/logs
+1515:2026-12-10T07:05:04.2009147Z > next build
+1527:2026-12-10T07:05:18.0748340Z ✓ Compiled successfully in 13.3s
+1582:2026-12-10T07:05:26.6379952Z Running 45 tests using 4 workers, shard 7 of 7
+  = 22.4 s
+1762:2026-12-10T07:06:21.6706825Z > next build
+1768:2026-12-10T07:06:22.8066879Z ✓ Compiled successfully in 510ms
+1812:2026-12-10T07:06:28.2471950Z Running 11 tests using 4 workers, shard 7 of 7
+  = 6.6 s
+1863:2026-12-10T07:06:52.7879113Z > next build
+1869:2026-12-10T07:07:00.5527626Z ✓ Compiled successfully in 7.2s
+1907:2026-12-10T07:07:05.4869017Z Running 3 tests using 3 workers, shard 7 of 7
+  = 12.7 s
+1926:2026-12-10T07:07:09.3442808Z > next build
+1932:2026-12-10T07:07:21.2137153Z ✓ Compiled successfully in 11.3s
+1987:2026-12-10T07:07:27.2673995Z Running 44 tests using 4 workers, shard 7 of 7
+  = 17.9 s
+2153:2026-12-10T07:08:10.6860462Z > next build
+2159:2026-12-10T07:08:11.7307194Z ✓ Compiled successfully in 455ms
+2203:2026-12-10T07:08:15.8932119Z Running 11 tests using 4 workers, shard 7 of 7
+  = 5.2 s
+2254:2026-12-10T07:08:37.5436055Z > next build
+2260:2026-12-10T07:08:44.9033554Z ✓ Compiled successfully in 6.8s
+2315:2026-12-10T07:08:51.3872377Z Running 11 tests using 4 workers, shard 7 of 7
+  = 13.8 s
+Sum for site-browser (7): 78.7 s (baseline 59 s)
+
+Sums: shard 1 71.7 s, shard 2 84.2 s, shard 3 50.9 s, shard 4 50.6 s, shard 5 78.3 s, shard 6 51.3 s, shard 7 78.7 s.

@@ -1,0 +1,17 @@
+$ awk 'NR>=176 && NR<=282' .github/workflows/check.yml | grep -n -i -E "site-browser|build|check-site-browser|name:"
+1:  # the tests of its shard, so each job builds each client again. The reporter scripts/playwright-shard-reporter.mjs splits
+2:  # the tests by the time of each one in apps/site/playwright-timings.json. Each job holds about 120 s of setup and builds.
+4:  site-browser:
+6:    if: needs.select.outputs.site-browser == 'true'
+18:      - name: Check out the repository
+28:      - name: Set up pnpm
+33:      - name: Set up Node
+41:      - name: Install the site dependencies
+45:      - name: Read the Playwright version
+57:      - name: Restore the Playwright browsers
+67:      - name: Restore the apt packages of Chromium and WebKit
+77:      - name: Install Chromium and WebKit and their system packages
+95:      - name: Save the apt packages of Chromium and WebKit
+102:      - name: Run the browser half of the site check
+103:        run: make check-site-browser
+[exit 0]

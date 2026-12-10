@@ -1,0 +1,13 @@
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48490969924/jobs?per_page=100' --jq '.jobs[]|[.name,.status,.conclusion]|@tsv'   # AT-14 run 2, PR #123, change only in docs/agents/issue-tracker.md
+select	completed	success
+deploy-api-build	completed	skipped
+deploy-sites-build	completed	skipped
+scripts	completed	success
+pipeline-parallel	completed	skipped
+site-browser	completed	skipped
+packages	completed	skipped
+pipeline-serial	completed	skipped
+rule-tests	completed	skipped
+api	completed	skipped
+site-unit	completed	skipped
+check	completed	success

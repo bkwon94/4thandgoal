@@ -1,0 +1,5 @@
+$ gh workflow run check.yml --repo bkwon94/4thandgoal --ref fast-loop
+(no output)
+
+$ gh run list --repo bkwon94/4thandgoal --workflow Check --branch fast-loop --event workflow_dispatch --limit 3 --json databaseId,createdAt,headSha,status
+[{"conclusion":"success","createdAt":"2026-12-10T07:03:30Z","databaseId":48492402485,"headSha":"4cb342858cb60fbd88bf9faa42669107329d262d","status":"completed"},{"conclusion":"success","createdAt":"2026-12-10T06:05:52Z","databaseId":48484595821,"headSha":"ae21f31c2834dee0eb828f41fadfe5f424fc8bbb","status":"completed"},{"conclusion":"failure","createdAt":"2026-12-10T05:26:25Z","databaseId":48479546915,"headSha":"3c3933014686f0ccd4d96b9d60b2f9c2853f5b29","status":"completed"}]

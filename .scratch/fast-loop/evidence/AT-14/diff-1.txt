@@ -1,0 +1,22 @@
+$ git show --stat --patch c2c120416896ee70490d51b9da72b60fe04d39cb
+commit c2c120416896ee70490d51b9da72b60fe04d39cb
+Author: brianbuoy <brian.kwon@buoyhealth.com>
+Date:   Thu Dec 10 01:51:06 2026 -0500
+
+    Add a line to .scratch/fast-loop/MAP.md (fast-loop evidence, AT-14 run 1)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .scratch/fast-loop/MAP.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/.scratch/fast-loop/MAP.md b/.scratch/fast-loop/MAP.md
+index bb0ce3f1..cdc0d770 100644
+--- a/.scratch/fast-loop/MAP.md
++++ b/.scratch/fast-loop/MAP.md
+@@ -32,3 +32,5 @@ None.
+ - A move of the evidence runs to a GitHub job. Each round would be slower, and its jobs would slow `Check`.
+ - Land: its merge flow breaks ADR 0019, its runners cost money, and Brian chose not to use its free Action for now. A later spec can try the Action when it is more mature.
+ - A move of tests to a nightly run. Brian chose a full run on each push to main instead.
++
++This line is a throwaway change for the fast-loop evidence, AT-14 run 1.

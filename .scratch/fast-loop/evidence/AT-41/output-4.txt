@@ -1,0 +1,3 @@
+$ git grep -n -i "select rule" -- AGENTS.md '**/AGENTS.md' '.claude/plugin/skills/**' '.claude/skills/**'
+
+[exit 1]

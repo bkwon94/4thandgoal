@@ -1,0 +1,4 @@
+$ gh run view --repo bkwon94/4thandgoal --job 148944685277 --log | grep -n -E 'find \.scratch|evidence'
+40:site-unit (1)	Check out the repository	!/.scratch/*/evidence/
+$ gh run view --repo bkwon94/4thandgoal --job 148944685277 --log | grep -c -E 'find \.scratch|evidence/\*'
+0

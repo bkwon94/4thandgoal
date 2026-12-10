@@ -1,0 +1,21 @@
+$ git show --stat --patch 037333d485f7746bb6ab876dc1eab086b1529378
+commit 037333d485f7746bb6ab876dc1eab086b1529378
+Author: brianbuoy <brian.kwon@buoyhealth.com>
+Date:   Thu Dec 10 01:41:28 2026 -0500
+
+    Add a one-line comment to the pipeline season_schedule.py (fast-loop evidence, AT-13 run 2)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ apps/pipeline/src/cornerstone/season_schedule.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/apps/pipeline/src/cornerstone/season_schedule.py b/apps/pipeline/src/cornerstone/season_schedule.py
+index f6a65cde..63b71c16 100644
+--- a/apps/pipeline/src/cornerstone/season_schedule.py
++++ b/apps/pipeline/src/cornerstone/season_schedule.py
+@@ -19,3 +19,4 @@ def remaining_schedule(season: int, week: int, *, client: Client) -> dict[int, l
+     pairs = {week + 1: list(parsed.next_matchups)} if week < last else {}
+     pairs.update({number: list(games) for number, games in parsed.schedule.items() if week < number <= last})
+     return pairs
++# A one-line comment for the fast-loop evidence, AT-13 run 2.

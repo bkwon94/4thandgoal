@@ -1,0 +1,6 @@
+$ python3 .claude/worktrees/fast-loop/scripts/worktree.py fast-loop-flags fast-loop --detach >/dev/null 2>&1; git -C .claude/worktrees/fast-loop-flags sparse-checkout list; git -C .claude/worktrees/fast-loop-flags rev-parse --short HEAD
+/*
+!/.scratch/*/evidence/
+/.scratch/fast-loop/evidence/
+3c393301
+[exit 0]

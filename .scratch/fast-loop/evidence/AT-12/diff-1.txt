@@ -1,0 +1,21 @@
+$ git show --stat --patch bcbc2c1d0bffffa97ea2667c73cb718f6ee4db9c
+commit bcbc2c1d0bffffa97ea2667c73cb718f6ee4db9c
+Author: brianbuoy <brian.kwon@buoyhealth.com>
+Date:   Thu Dec 10 01:15:18 2026 -0500
+
+    Add a one-line comment to the site config (fast-loop evidence, AT-1 and AT-12 run 1)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ apps/site/src/lib/config.ts | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/apps/site/src/lib/config.ts b/apps/site/src/lib/config.ts
+index ced0bd8e..58a723c7 100644
+--- a/apps/site/src/lib/config.ts
++++ b/apps/site/src/lib/config.ts
+@@ -32,3 +32,4 @@ export const finderOn = clientValues.finder;
+ 
+ // The GoatCounter site code, from usage_code of client.toml. The count script loads only when it is set.
+ export const usageCode = clientValues.usageCode;
++// The evidence change of AT-1.

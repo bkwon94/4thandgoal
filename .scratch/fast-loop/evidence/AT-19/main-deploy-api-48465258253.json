@@ -1,0 +1,24 @@
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48465258253/jobs?per_page=100' --jq '[.jobs[]|{name,conclusion,started_at,completed_at,steps:[.steps[]|{name,conclusion}]}]'
+[
+  {
+    "completed_at": "2026-12-10T03:33:22Z",
+    "conclusion": "skipped",
+    "name": "changes",
+    "started_at": "2026-12-10T03:33:22Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T03:33:22Z",
+    "conclusion": "skipped",
+    "name": "check",
+    "started_at": "2026-12-10T03:33:22Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T03:33:22Z",
+    "conclusion": "skipped",
+    "name": "deploy",
+    "started_at": "2026-12-10T03:33:29Z",
+    "steps": []
+  }
+]

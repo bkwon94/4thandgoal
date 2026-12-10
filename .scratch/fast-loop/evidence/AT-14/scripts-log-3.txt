@@ -1,0 +1,290 @@
+$ gh run view --repo bkwon94/4thandgoal --job 148962132873 --log   # job scripts of run 48491151064
+scripts	Set up job	﻿2026-12-10T06:54:34.6707370Z Current runner version: '2.338.2'
+scripts	Set up job	2026-12-10T06:54:34.6735015Z ##[group]Runner Image Provisioner
+scripts	Set up job	2026-12-10T06:54:34.6735921Z Hosted Compute Agent
+scripts	Set up job	2026-12-10T06:54:34.6736614Z Version: 20261111.635
+scripts	Set up job	2026-12-10T06:54:34.6737350Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+scripts	Set up job	2026-12-10T06:54:34.6738110Z Build Date: 2026-11-11T01:49:01Z
+scripts	Set up job	2026-12-10T06:54:34.6739142Z Worker ID: {a9e41f70-da57-408c-8c6f-a2293958b7da}
+scripts	Set up job	2026-12-10T06:54:34.6739972Z Region: northcentralus
+scripts	Set up job	2026-12-10T06:54:34.6740628Z Cloud: Azure
+scripts	Set up job	2026-12-10T06:54:34.6741242Z ##[endgroup]
+scripts	Set up job	2026-12-10T06:54:34.6742742Z ##[group]Operating System
+scripts	Set up job	2026-12-10T06:54:34.6743373Z Ubuntu
+scripts	Set up job	2026-12-10T06:54:34.6744020Z 26.04.1
+scripts	Set up job	2026-12-10T06:54:34.6744633Z LTS
+scripts	Set up job	2026-12-10T06:54:34.6745216Z ##[endgroup]
+scripts	Set up job	2026-12-10T06:54:34.6745823Z ##[group]Runner Image
+scripts	Set up job	2026-12-10T06:54:34.6746450Z Image: ubuntu-26.04
+scripts	Set up job	2026-12-10T06:54:34.6747098Z Version: 20261129.15.1
+scripts	Set up job	2026-12-10T06:54:34.6748232Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+scripts	Set up job	2026-12-10T06:54:34.6750252Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+scripts	Set up job	2026-12-10T06:54:34.6751279Z ##[endgroup]
+scripts	Set up job	2026-12-10T06:54:34.6752495Z ##[group]GITHUB_TOKEN Permissions
+scripts	Set up job	2026-12-10T06:54:34.6754402Z Contents: read
+scripts	Set up job	2026-12-10T06:54:34.6755130Z Metadata: read
+scripts	Set up job	2026-12-10T06:54:34.6755721Z ##[endgroup]
+scripts	Set up job	2026-12-10T06:54:34.6757854Z Secret source: Actions
+scripts	Set up job	2026-12-10T06:54:34.6759248Z Cache mode: write
+scripts	Set up job	2026-12-10T06:54:34.6760030Z Prepare workflow directory
+scripts	Set up job	2026-12-10T06:54:34.7950411Z Prepare all required actions
+scripts	Set up job	2026-12-10T06:54:34.8018468Z Getting action download info
+scripts	Set up job	2026-12-10T06:54:35.0818417Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+scripts	Set up job	2026-12-10T06:54:35.3358402Z Complete job name: scripts
+scripts	Check out the repository	﻿2026-12-10T06:54:35.7537746Z ##[group]Run actions/checkout@v7
+scripts	Check out the repository	2026-12-10T06:54:35.7538944Z with:
+scripts	Check out the repository	2026-12-10T06:54:35.7539521Z   sparse-checkout: /*
+scripts	Check out the repository	!/.scratch/*/evidence/
+scripts	Check out the repository	
+scripts	Check out the repository	2026-12-10T06:54:35.7540276Z   sparse-checkout-cone-mode: false
+scripts	Check out the repository	2026-12-10T06:54:35.7540912Z   repository: bkwon94/4thandgoal
+scripts	Check out the repository	2026-12-10T06:54:35.7545037Z   token: ***
+scripts	Check out the repository	2026-12-10T06:54:35.7545548Z   ssh-strict: true
+scripts	Check out the repository	2026-12-10T06:54:35.7546066Z   ssh-user: git
+scripts	Check out the repository	2026-12-10T06:54:35.7546580Z   persist-credentials: true
+scripts	Check out the repository	2026-12-10T06:54:35.7547137Z   clean: true
+scripts	Check out the repository	2026-12-10T06:54:35.7547618Z   fetch-depth: 1
+scripts	Check out the repository	2026-12-10T06:54:35.7548114Z   fetch-tags: false
+scripts	Check out the repository	2026-12-10T06:54:35.7548958Z   show-progress: true
+scripts	Check out the repository	2026-12-10T06:54:35.7549542Z   lfs: false
+scripts	Check out the repository	2026-12-10T06:54:35.7550026Z   submodules: false
+scripts	Check out the repository	2026-12-10T06:54:35.7550541Z   set-safe-directory: true
+scripts	Check out the repository	2026-12-10T06:54:35.7551124Z   allow-unsafe-pr-checkout: false
+scripts	Check out the repository	2026-12-10T06:54:35.7551985Z ##[endgroup]
+scripts	Check out the repository	2026-12-10T06:54:35.9681898Z Syncing repository: bkwon94/4thandgoal
+scripts	Check out the repository	2026-12-10T06:54:35.9684904Z ##[group]Getting Git version info
+scripts	Check out the repository	2026-12-10T06:54:35.9686019Z Working directory is '/home/runner/work/4thandgoal/4thandgoal'
+scripts	Check out the repository	2026-12-10T06:54:35.9687835Z [command]/usr/bin/git version
+scripts	Check out the repository	2026-12-10T06:54:35.9694624Z git version 2.56.1
+scripts	Check out the repository	2026-12-10T06:54:35.9716057Z ##[endgroup]
+scripts	Check out the repository	2026-12-10T06:54:35.9728826Z Temporarily overriding HOME='/home/runner/work/_temp/f12b848e-2411-44ff-aead-bcfc32f152e4' before making global git config changes
+scripts	Check out the repository	2026-12-10T06:54:35.9731658Z Adding repository directory to the temporary git global config as a safe directory
+scripts	Check out the repository	2026-12-10T06:54:35.9735984Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4thandgoal/4thandgoal
+scripts	Check out the repository	2026-12-10T06:54:35.9796941Z Deleting the contents of '/home/runner/work/4thandgoal/4thandgoal'
+scripts	Check out the repository	2026-12-10T06:54:35.9800664Z ##[group]Determining repository object format
+scripts	Check out the repository	2026-12-10T06:54:35.9802552Z ##[endgroup]
+scripts	Check out the repository	2026-12-10T06:54:35.9804163Z ##[group]Initializing the repository
+scripts	Check out the repository	2026-12-10T06:54:35.9807375Z [command]/usr/bin/git init /home/runner/work/4thandgoal/4thandgoal
+scripts	Check out the repository	2026-12-10T06:54:35.9885109Z hint: Using 'master' as the name for the initial branch. This default branch name
+scripts	Check out the repository	2026-12-10T06:54:35.9887116Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+scripts	Check out the repository	2026-12-10T06:54:35.9889589Z hint: to use in all of your new repositories, which will suppress this warning,
+scripts	Check out the repository	2026-12-10T06:54:35.9891214Z hint: call:
+scripts	Check out the repository	2026-12-10T06:54:35.9892143Z hint:
+scripts	Check out the repository	2026-12-10T06:54:35.9893219Z hint: 	git config --global init.defaultBranch <name>
+scripts	Check out the repository	2026-12-10T06:54:35.9894463Z hint:
+scripts	Check out the repository	2026-12-10T06:54:35.9895647Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+scripts	Check out the repository	2026-12-10T06:54:35.9897468Z hint: 'development'. The just-created branch can be renamed via this command:
+scripts	Check out the repository	2026-12-10T06:54:35.9899282Z hint:
+scripts	Check out the repository	2026-12-10T06:54:35.9900245Z hint: 	git branch -m <name>
+scripts	Check out the repository	2026-12-10T06:54:35.9901273Z hint:
+scripts	Check out the repository	2026-12-10T06:54:35.9902546Z hint: Disable this message with "git config set advice.defaultBranchName false"
+scripts	Check out the repository	2026-12-10T06:54:35.9904557Z Initialized empty Git repository in /home/runner/work/4thandgoal/4thandgoal/.git/
+scripts	Check out the repository	2026-12-10T06:54:35.9907880Z [command]/usr/bin/git remote add origin https://github.com/bkwon94/4thandgoal
+scripts	Check out the repository	2026-12-10T06:54:35.9957081Z ##[endgroup]
+scripts	Check out the repository	2026-12-10T06:54:35.9969666Z ##[group]Disabling automatic garbage collection
+scripts	Check out the repository	2026-12-10T06:54:35.9970544Z [command]/usr/bin/git config --local gc.auto 0
+scripts	Check out the repository	2026-12-10T06:54:36.0018243Z ##[endgroup]
+scripts	Check out the repository	2026-12-10T06:54:36.0020595Z ##[group]Setting up auth
+scripts	Check out the repository	2026-12-10T06:54:36.0021929Z Removing SSH command configuration
+scripts	Check out the repository	2026-12-10T06:54:36.0026338Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+scripts	Check out the repository	2026-12-10T06:54:36.0055448Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+scripts	Check out the repository	2026-12-10T06:54:36.1517784Z Removing HTTP extra header
+scripts	Check out the repository	2026-12-10T06:54:36.1523975Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+scripts	Check out the repository	2026-12-10T06:54:36.1559184Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+scripts	Check out the repository	2026-12-10T06:54:36.1846861Z Removing includeIf entries pointing to credentials config files
+scripts	Check out the repository	2026-12-10T06:54:36.1852240Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+scripts	Check out the repository	2026-12-10T06:54:36.1895829Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+scripts	Check out the repository	2026-12-10T06:54:36.2188046Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-0682c24a-0865-4b33-beda-417d3e26cf85.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+scripts	Check out the repository	2026-12-10T06:54:36.2229893Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path /home/runner/work/_temp/git-credentials-0682c24a-0865-4b33-beda-417d3e26cf85.config
+scripts	Check out the repository	2026-12-10T06:54:36.2264675Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0682c24a-0865-4b33-beda-417d3e26cf85.config
+scripts	Check out the repository	2026-12-10T06:54:36.2303018Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0682c24a-0865-4b33-beda-417d3e26cf85.config
+scripts	Check out the repository	2026-12-10T06:54:36.2337995Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0682c24a-0865-4b33-beda-417d3e26cf85.config
+scripts	Check out the repository	2026-12-10T06:54:36.2370560Z ##[endgroup]
+scripts	Check out the repository	2026-12-10T06:54:36.2371997Z ##[group]Fetching the repository
+scripts	Check out the repository	2026-12-10T06:54:36.2378769Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +a170e1ef3da9683eb541de2b862f470453a67396:refs/remotes/pull/124/merge
+scripts	Check out the repository	2026-12-10T06:54:36.6336935Z From https://github.com/bkwon94/4thandgoal
+scripts	Check out the repository	2026-12-10T06:54:36.6339018Z  * [new ref]         a170e1ef3da9683eb541de2b862f470453a67396 -> pull/124/merge
+scripts	Check out the repository	2026-12-10T06:54:36.6343590Z ##[endgroup]
+scripts	Check out the repository	2026-12-10T06:54:36.6345188Z ##[group]Determining the checkout info
+scripts	Check out the repository	2026-12-10T06:54:36.6346936Z ##[endgroup]
+scripts	Check out the repository	2026-12-10T06:54:36.6348446Z ##[group]Setting up sparse checkout
+scripts	Check out the repository	2026-12-10T06:54:36.6350263Z [command]/usr/bin/git config core.sparseCheckout true
+scripts	Check out the repository	2026-12-10T06:54:36.6391187Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+scripts	Check out the repository	2026-12-10T06:54:36.6416776Z .git/info/sparse-checkout
+scripts	Check out the repository	2026-12-10T06:54:36.6424766Z ##[endgroup]
+scripts	Check out the repository	2026-12-10T06:54:36.6426330Z ##[group]Checking out the ref
+scripts	Check out the repository	2026-12-10T06:54:36.6429036Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/124/merge
+scripts	Check out the repository	2026-12-10T06:54:54.7583125Z Updating files:   0% (1/4984)
+scripts	Check out the repository	2026-12-10T06:54:54.7622998Z Updating files:   1% (50/4984)
+scripts	Check out the repository	2026-12-10T06:54:54.7854161Z Updating files:   2% (100/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.0901226Z Updating files:   3% (150/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.2396544Z Updating files:   4% (200/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.4356369Z Updating files:   5% (250/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6267212Z Updating files:   6% (300/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6297372Z Updating files:   7% (349/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6333164Z Updating files:   8% (399/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6364833Z Updating files:   9% (449/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6392453Z Updating files:  10% (499/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6425137Z Updating files:  11% (549/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6456546Z Updating files:  12% (599/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6487080Z Updating files:  13% (648/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6508839Z Updating files:  14% (698/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6539902Z Updating files:  15% (748/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6573373Z Updating files:  16% (798/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6601164Z Updating files:  17% (848/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6629401Z Updating files:  18% (898/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6654220Z Updating files:  19% (947/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6679849Z Updating files:  20% (997/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6712167Z Updating files:  21% (1047/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.6723381Z Updating files:  22% (1097/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.7060899Z Updating files:  22% (1116/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.8492672Z Updating files:  23% (1147/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.8525127Z Updating files:  24% (1197/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.8559066Z Updating files:  25% (1246/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.8825099Z Updating files:  26% (1296/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.8975021Z Updating files:  27% (1346/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.9155780Z Updating files:  28% (1396/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.9367583Z Updating files:  29% (1446/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.9639269Z Updating files:  30% (1496/4984)
+scripts	Check out the repository	2026-12-10T06:54:55.9901212Z Updating files:  31% (1546/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.0169022Z Updating files:  32% (1595/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.0305089Z Updating files:  33% (1645/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.0512465Z Updating files:  34% (1695/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.0562541Z Updating files:  35% (1745/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.0573934Z Updating files:  36% (1795/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.0603952Z Updating files:  37% (1845/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.0641547Z Updating files:  38% (1894/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.0777772Z Updating files:  39% (1944/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.0835686Z Updating files:  40% (1994/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1091536Z Updating files:  41% (2044/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1285473Z Updating files:  42% (2094/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1359042Z Updating files:  43% (2144/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1401380Z Updating files:  44% (2193/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1444975Z Updating files:  45% (2243/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1473802Z Updating files:  46% (2293/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1502323Z Updating files:  47% (2343/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1535344Z Updating files:  48% (2393/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1568916Z Updating files:  49% (2443/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1599342Z Updating files:  50% (2492/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1709915Z Updating files:  51% (2542/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1749627Z Updating files:  52% (2592/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1808954Z Updating files:  53% (2642/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1858430Z Updating files:  54% (2692/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1913023Z Updating files:  55% (2742/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.1969485Z Updating files:  56% (2792/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.2025944Z Updating files:  57% (2841/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.2102766Z Updating files:  58% (2891/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.2270764Z Updating files:  59% (2941/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.4697505Z Updating files:  60% (2991/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.5151926Z Updating files:  61% (3041/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.6196437Z Updating files:  62% (3091/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.6739687Z Updating files:  63% (3140/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.6775269Z Updating files:  63% (3179/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.6857048Z Updating files:  64% (3190/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.6906710Z Updating files:  65% (3240/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.6958078Z Updating files:  66% (3290/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.7012486Z Updating files:  67% (3340/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.7076463Z Updating files:  68% (3390/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.7144326Z Updating files:  69% (3439/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.7219002Z Updating files:  70% (3489/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.7297474Z Updating files:  71% (3539/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.7376815Z Updating files:  72% (3589/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.7568004Z Updating files:  73% (3639/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.7890433Z Updating files:  74% (3689/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.8870220Z Updating files:  75% (3738/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.9463244Z Updating files:  76% (3788/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.9923990Z Updating files:  77% (3838/4984)
+scripts	Check out the repository	2026-12-10T06:54:56.9982290Z Updating files:  78% (3888/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0058440Z Updating files:  79% (3938/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0122953Z Updating files:  80% (3988/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0164854Z Updating files:  81% (4038/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0202031Z Updating files:  82% (4087/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0241030Z Updating files:  83% (4137/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0264554Z Updating files:  84% (4187/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0289141Z Updating files:  85% (4237/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0316005Z Updating files:  86% (4287/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0341739Z Updating files:  87% (4337/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0372870Z Updating files:  88% (4386/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0404336Z Updating files:  89% (4436/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0433069Z Updating files:  90% (4486/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0463988Z Updating files:  91% (4536/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0494831Z Updating files:  92% (4586/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0593729Z Updating files:  93% (4636/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0624079Z Updating files:  94% (4685/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0653696Z Updating files:  95% (4735/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0683173Z Updating files:  96% (4785/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0714499Z Updating files:  97% (4835/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0742357Z Updating files:  98% (4885/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0776624Z Updating files:  99% (4935/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0777429Z Updating files: 100% (4984/4984)
+scripts	Check out the repository	2026-12-10T06:54:57.0777885Z Updating files: 100% (4984/4984), done.
+scripts	Check out the repository	2026-12-10T06:54:57.0906738Z Note: switching to 'refs/remotes/pull/124/merge'.
+scripts	Check out the repository	2026-12-10T06:54:57.0907142Z 
+scripts	Check out the repository	2026-12-10T06:54:57.0907450Z You are in 'detached HEAD' state. You can look around, make experimental
+scripts	Check out the repository	2026-12-10T06:54:57.0907976Z changes and commit them, and you can discard any commits you make in this
+scripts	Check out the repository	2026-12-10T06:54:57.0908820Z state without impacting any branches by switching back to a branch.
+scripts	Check out the repository	2026-12-10T06:54:57.0909111Z 
+scripts	Check out the repository	2026-12-10T06:54:57.0909301Z If you want to create a new branch to retain commits you create, you may
+scripts	Check out the repository	2026-12-10T06:54:57.0909777Z do so (now or later) by using -c with the switch command. Example:
+scripts	Check out the repository	2026-12-10T06:54:57.0910032Z 
+scripts	Check out the repository	2026-12-10T06:54:57.0910151Z   git switch -c <new-branch-name>
+scripts	Check out the repository	2026-12-10T06:54:57.0910330Z 
+scripts	Check out the repository	2026-12-10T06:54:57.0910444Z Or undo this operation with:
+scripts	Check out the repository	2026-12-10T06:54:57.0910605Z 
+scripts	Check out the repository	2026-12-10T06:54:57.0910706Z   git switch -
+scripts	Check out the repository	2026-12-10T06:54:57.0910842Z 
+scripts	Check out the repository	2026-12-10T06:54:57.0911059Z Turn off this advice by setting config variable advice.detachedHead to false
+scripts	Check out the repository	2026-12-10T06:54:57.0911383Z 
+scripts	Check out the repository	2026-12-10T06:54:57.0911722Z HEAD is now at a170e1e Merge f7302821c85262eb97894e63e09d2d09f37a02f1 into 4cb342858cb60fbd88bf9faa42669107329d262d
+scripts	Check out the repository	2026-12-10T06:54:57.1034251Z ##[endgroup]
+scripts	Check out the repository	2026-12-10T06:54:57.1087418Z [command]/usr/bin/git log -1 --format=%H
+scripts	Check out the repository	2026-12-10T06:54:57.1117556Z a170e1ef3da9683eb541de2b862f470453a67396
+scripts	Run the scripts lane	﻿2026-12-10T06:54:57.2795015Z ##[group]Run make check-scripts-lane
+scripts	Run the scripts lane	2026-12-10T06:54:57.2795434Z [36;1mmake check-scripts-lane[0m
+scripts	Run the scripts lane	2026-12-10T06:54:57.2836843Z shell: /usr/bin/bash -e {0}
+scripts	Run the scripts lane	2026-12-10T06:54:57.2837137Z ##[endgroup]
+scripts	Run the scripts lane	2026-12-10T06:54:57.3239579Z ==> scripts: check-fast
+scripts	Run the scripts lane	2026-12-10T06:54:58.4464285Z .................................................................................................................................==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+scripts	Run the scripts lane	2026-12-10T06:54:58.7468387Z ==> four: waits for a free slot (2 heavy runs hold the 2 slots)
+scripts	Run the scripts lane	2026-12-10T06:54:59.0475093Z ==> three: got a slot after 0.6 s
+scripts	Run the scripts lane	2026-12-10T06:54:59.0476518Z ==> four: got a slot after 0.3 s
+scripts	Run the scripts lane	2026-12-10T06:54:59.0493527Z ..==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+scripts	Run the scripts lane	2026-12-10T06:54:59.6505531Z ==> three: got a slot after 0.6 s
+scripts	Run the scripts lane	2026-12-10T06:54:59.6515992Z .==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+scripts	Run the scripts lane	2026-12-10T06:55:00.2527846Z ==> three: got a slot after 0.6 s
+scripts	Run the scripts lane	2026-12-10T06:55:08.3187303Z ............................................................................................................................................................................................................................................................................................................
+scripts	Run the scripts lane	2026-12-10T06:55:08.3188177Z Ran 432 tests in 10.905s
+scripts	Run the scripts lane	2026-12-10T06:55:08.3188438Z OK
+scripts	Post Check out the repository	﻿2026-12-10T06:55:08.4382191Z Post job cleanup.
+scripts	Post Check out the repository	2026-12-10T06:55:08.5259221Z [command]/usr/bin/git version
+scripts	Post Check out the repository	2026-12-10T06:55:08.5317146Z git version 2.56.1
+scripts	Post Check out the repository	2026-12-10T06:55:08.5357148Z Temporarily overriding HOME='/home/runner/work/_temp/f6be179c-1ec5-4469-b99a-77be96a9c016' before making global git config changes
+scripts	Post Check out the repository	2026-12-10T06:55:08.5358096Z Adding repository directory to the temporary git global config as a safe directory
+scripts	Post Check out the repository	2026-12-10T06:55:08.5362770Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4thandgoal/4thandgoal
+scripts	Post Check out the repository	2026-12-10T06:55:08.5409854Z Removing SSH command configuration
+scripts	Post Check out the repository	2026-12-10T06:55:08.5410485Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+scripts	Post Check out the repository	2026-12-10T06:55:08.5460149Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+scripts	Post Check out the repository	2026-12-10T06:55:08.5989535Z Removing HTTP extra header
+scripts	Post Check out the repository	2026-12-10T06:55:08.6004347Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+scripts	Post Check out the repository	2026-12-10T06:55:08.6009613Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+scripts	Post Check out the repository	2026-12-10T06:55:08.6449002Z Removing includeIf entries pointing to credentials config files
+scripts	Post Check out the repository	2026-12-10T06:55:08.6450140Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+scripts	Post Check out the repository	2026-12-10T06:55:08.6469463Z includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path
+scripts	Post Check out the repository	2026-12-10T06:55:08.6480948Z includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path
+scripts	Post Check out the repository	2026-12-10T06:55:08.6493903Z includeif.gitdir:/github/workspace/.git.path
+scripts	Post Check out the repository	2026-12-10T06:55:08.6494804Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+scripts	Post Check out the repository	2026-12-10T06:55:08.6496483Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path
+scripts	Post Check out the repository	2026-12-10T06:55:08.6513720Z /home/runner/work/_temp/git-credentials-0682c24a-0865-4b33-beda-417d3e26cf85.config
+scripts	Post Check out the repository	2026-12-10T06:55:08.6539212Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-0682c24a\-0865\-4b33\-beda\-417d3e26cf85\.config
+scripts	Post Check out the repository	2026-12-10T06:55:08.6574036Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path
+scripts	Post Check out the repository	2026-12-10T06:55:08.6611972Z /home/runner/work/_temp/git-credentials-0682c24a-0865-4b33-beda-417d3e26cf85.config
+scripts	Post Check out the repository	2026-12-10T06:55:08.6623247Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-0682c24a\-0865\-4b33\-beda\-417d3e26cf85\.config
+scripts	Post Check out the repository	2026-12-10T06:55:08.6662981Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+scripts	Post Check out the repository	2026-12-10T06:55:08.6690999Z /github/runner_temp/git-credentials-0682c24a-0865-4b33-beda-417d3e26cf85.config
+scripts	Post Check out the repository	2026-12-10T06:55:08.6700803Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0682c24a\-0865\-4b33\-beda\-417d3e26cf85\.config
+scripts	Post Check out the repository	2026-12-10T06:55:08.6740153Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+scripts	Post Check out the repository	2026-12-10T06:55:08.6767299Z /github/runner_temp/git-credentials-0682c24a-0865-4b33-beda-417d3e26cf85.config
+scripts	Post Check out the repository	2026-12-10T06:55:08.6777109Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0682c24a\-0865\-4b33\-beda\-417d3e26cf85\.config
+scripts	Post Check out the repository	2026-12-10T06:55:08.6817685Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+scripts	Post Check out the repository	2026-12-10T06:55:08.7143776Z Removing credentials config '/home/runner/work/_temp/git-credentials-0682c24a-0865-4b33-beda-417d3e26cf85.config'
+scripts	Complete job	﻿2026-12-10T06:55:08.7308271Z Cleaning up orphan processes

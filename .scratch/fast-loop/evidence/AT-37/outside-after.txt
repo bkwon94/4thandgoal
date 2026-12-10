@@ -1,0 +1,7 @@
+outside process pid: 86762
+$ ps -p 86762 -o pid,ppid,pgid,etime,command
+  PID  PPID  PGID ELAPSED COMMAND
+86762 50002 86762   00:31 /Users/brian.kwon/.pyenv/versions/3.11.7/bin/python3 -m http.server 18937 --bind 127.0.0.1
+$ lsof -nP -iTCP:18937 -sTCP:LISTEN
+COMMAND     PID       USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+python3.1 86762 brian.kwon    3u  IPv4 0x4b0eabeec3c39ace      0t0  TCP 127.0.0.1:18937 (LISTEN)

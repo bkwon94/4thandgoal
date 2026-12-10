@@ -1,0 +1,24 @@
+$ pnpm --dir apps/site smoke --out /private/tmp/claude-503/s/192886394717/scratchpad/smoke-runs/at37 "Week report"
+> 4thandgoal-site@0.1.0 smoke /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop/apps/site
+> node scripts/smoke.mjs "--out" "/private/tmp/claude-503/s/192886394717/scratchpad/smoke-runs/at37" "Week report"
+
+
+Running 1 test using 1 worker
+
+site http://127.0.0.1:54418, API http://127.0.0.1:54419, API log /private/tmp/claude-503/s/192886394717/scratchpad/smoke-runs/at37/api.log
+build cpc: 6.1 s
+build cpc: Trades closed
+browser webkit: start
+browser chromium: start
+PASS Week report 390x660 webkit in 4.4 s shot 1170x20067
+PASS Week report 810x980 webkit in 3.3 s shot 1620x10694
+PASS Week report 1080x740 webkit in 3.6 s shot 2160x10794
+PASS Week report 1280x800 chromium in 3.6 s shot 1280x5531
+Smoke run: 1 flow, 1 passed, 0 failed
+  ✓  1 [smoke] › e2e/smoke.spec.ts:26:5 › the smoke run of cpc (23.7s)
+
+  1 passed (24.1s)
+cleanup: no process of the run is alive
+cleanup: port 54418 is free
+cleanup: port 54419 is free
+[exit 0]

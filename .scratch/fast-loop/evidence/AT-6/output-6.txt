@@ -1,0 +1,7 @@
+$ python3 scripts/select_rule.py packages/design/site/brand/brand.ts
+change of code
+full: yes
+groups: site-unit site-browser pipeline-parallel pipeline-serial api packages/analyzer packages/design packages/facts packages/league packages/managers packages/midseason packages/rankings packages/sim packages/waiver packages/week
+site-unit: full
+tests: apps/site/src/component-rule.test.ts apps/site/src/no-plate.test.ts apps/site/src/readme-rule.test.ts apps/site/test/no-push.test.ts
+[exit 0]

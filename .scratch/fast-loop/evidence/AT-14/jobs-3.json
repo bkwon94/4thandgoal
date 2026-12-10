@@ -1,0 +1,174 @@
+$ gh api repos/bkwon94/4thandgoal/actions/runs/48491151064/jobs?per_page=100 --jq '[.jobs[]|{name,conclusion,started_at,completed_at,steps:[.steps[]|{name,conclusion,started_at,completed_at}]}]'
+[
+  {
+    "completed_at": "2026-12-10T06:54:31Z",
+    "conclusion": "success",
+    "name": "select",
+    "started_at": "2026-12-10T06:54:26Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:54:27Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:54:27Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:54:29Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:54:27Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:54:29Z",
+        "conclusion": "success",
+        "name": "Select the jobs of the run",
+        "started_at": "2026-12-10T06:54:29Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:54:30Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:54:29Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:54:30Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:54:30Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:54:24Z",
+    "conclusion": "skipped",
+    "name": "deploy-api-build",
+    "started_at": "2026-12-10T06:54:24Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:54:24Z",
+    "conclusion": "skipped",
+    "name": "deploy-sites-build",
+    "started_at": "2026-12-10T06:54:24Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:55:10Z",
+    "conclusion": "success",
+    "name": "scripts",
+    "started_at": "2026-12-10T06:54:33Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:54:35Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:54:34Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:54:57Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:54:35Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:54:57Z",
+        "conclusion": "skipped",
+        "name": "Run the check of the root scripts",
+        "started_at": "2026-12-10T06:54:57Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:55:08Z",
+        "conclusion": "success",
+        "name": "Run the scripts lane",
+        "started_at": "2026-12-10T06:54:57Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:55:08Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:55:08Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:55:08Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:55:08Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:54:32Z",
+    "conclusion": "skipped",
+    "name": "api",
+    "started_at": "2026-12-10T06:54:32Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:54:32Z",
+    "conclusion": "skipped",
+    "name": "packages",
+    "started_at": "2026-12-10T06:54:32Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:54:32Z",
+    "conclusion": "skipped",
+    "name": "site-unit",
+    "started_at": "2026-12-10T06:54:32Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:54:32Z",
+    "conclusion": "skipped",
+    "name": "rule-tests",
+    "started_at": "2026-12-10T06:54:32Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:54:32Z",
+    "conclusion": "skipped",
+    "name": "pipeline-parallel",
+    "started_at": "2026-12-10T06:54:32Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:54:32Z",
+    "conclusion": "skipped",
+    "name": "pipeline-serial",
+    "started_at": "2026-12-10T06:54:32Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:54:32Z",
+    "conclusion": "skipped",
+    "name": "site-browser",
+    "started_at": "2026-12-10T06:54:32Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:55:14Z",
+    "conclusion": "success",
+    "name": "check",
+    "started_at": "2026-12-10T06:55:12Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:55:13Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:55:13Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:55:13Z",
+        "conclusion": "success",
+        "name": "Fail unless each job succeeded or was skipped",
+        "started_at": "2026-12-10T06:55:13Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:55:13Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:55:13Z"
+      }
+    ]
+  }
+]

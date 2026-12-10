@@ -1,0 +1,7 @@
+$ git grep -n -i "diff run" -- AGENTS.md '**/AGENTS.md' '.claude/plugin/skills/**' '.claude/skills/**'
+.claude/plugin/skills/implement/build.md:84:9. Run `make check-fast BASE=main` again. The CI check `Check` on the PR runs the diff run.
+.claude/plugin/skills/implement/pr.md:68:## The diff run
+.claude/plugin/skills/implement/pr.md:70:The CI check `Check` runs the diff run on the PR.
+.claude/plugin/skills/review/SKILL.md:32:4. Run `make check-fast BASE=main` in the worktree. If it fails, fix it before the push. If you cannot fix it, stop and tell Brian. The CI check `Check` on the PR runs the diff run after the push.
+apps/site/AGENTS.md:23:- Check all: `pnpm check`. It runs the fast check, the rules of the floor, then the build, `check:export`, and `check:floor` of each client under `clients/`. For a client with the finder on, it also builds it a second time against the local API URL and runs the grade-bar project on that export. Then it builds the fixture client of the midseason report and runs the floor of the report on it. CI runs the same two halves, `make check-site-unit` and `make check-site-browser`, in the full run, and in a diff run that selects them.
+[exit 0]

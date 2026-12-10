@@ -1,0 +1,19 @@
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48491428701/jobs?per_page=100' --jq '.jobs[]|[.name,.status,.conclusion]|@tsv'
+select	completed	success
+deploy-api-build	completed	skipped
+deploy-sites-build	completed	skipped
+rule-tests	completed	success
+scripts	completed	success
+site-unit (1)	completed	failure
+site-browser (2)	completed	success
+site-browser (1)	completed	success
+site-browser (7)	completed	success
+site-browser (6)	completed	success
+site-browser (5)	completed	success
+site-browser (3)	completed	success
+site-browser (4)	completed	success
+packages	completed	skipped
+pipeline-parallel	completed	skipped
+pipeline-serial	completed	skipped
+api	completed	skipped
+check	completed	failure

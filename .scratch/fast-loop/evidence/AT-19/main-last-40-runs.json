@@ -1,0 +1,285 @@
+$ gh run list --repo bkwon94/4thandgoal --workflow Check --branch main --limit 40 --json databaseId,event,headSha,conclusion,createdAt
+[
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-12-10T03:26:32Z",
+  "databaseId": 48464378403,
+  "event": "push",
+  "headSha": "69e557d9172250e44f350ca1a312f1dc6d78c66f"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-10T03:07:21Z",
+  "databaseId": 48461878640,
+  "event": "push",
+  "headSha": "39f886c95d47ff2bca2ae1dc674a7660fed4ad1f"
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-12-10T02:44:36Z",
+  "databaseId": 48458921317,
+  "event": "push",
+  "headSha": "cc9e602d30ca38b102f07a7c8944b482cecd5f53"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-08T18:48:42Z",
+  "databaseId": 48134646935,
+  "event": "push",
+  "headSha": "5c94152c95e6696b10af91f273155505ddb759c2"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-08T18:42:20Z",
+  "databaseId": 48133389058,
+  "event": "push",
+  "headSha": "98cf5cfcd1d8ab60c7191e1fd27db09227448f11"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-08T18:25:42Z",
+  "databaseId": 48130060782,
+  "event": "push",
+  "headSha": "deebca85a6c964d820ef8f13eb5eec5fb0f28ffe"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-08T17:32:28Z",
+  "databaseId": 48119503222,
+  "event": "push",
+  "headSha": "e665f77eef504bb006d46f9ffacc96d0a36f12af"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-08T17:25:28Z",
+  "databaseId": 48118106009,
+  "event": "push",
+  "headSha": "5748942865f871f6be4e7b8fd2599caf9e0df53d"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-08T03:52:54Z",
+  "databaseId": 47982237192,
+  "event": "push",
+  "headSha": "a05e89c5dd52eb605af655eb1cf89b8913be3ffd"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-07T21:58:49Z",
+  "databaseId": 47928936542,
+  "event": "push",
+  "headSha": "8d3145c3c5c7d2346907e75d0c67ebea2d25d477"
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-12-07T21:38:54Z",
+  "databaseId": 47925256061,
+  "event": "push",
+  "headSha": "48e5e4966644f32599c2535ba851599d8c6a9ce6"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-07T19:09:02Z",
+  "databaseId": 47898968704,
+  "event": "push",
+  "headSha": "a401e38baae7d5cf1a37a999b28a9af27964410b"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-06T13:42:03Z",
+  "databaseId": 47656502167,
+  "event": "push",
+  "headSha": "1db5f10b1a1d9c1f1b11854f56be9de1b1e31cdd"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-04T01:06:59Z",
+  "databaseId": 47240621681,
+  "event": "push",
+  "headSha": "cb20228fb5ba209c12de6e57ae3d1f07ffce53b1"
+ },
+ {
+  "conclusion": "cancelled",
+  "createdAt": "2026-12-04T01:05:21Z",
+  "databaseId": 47240470152,
+  "event": "workflow_dispatch",
+  "headSha": "cb20228fb5ba209c12de6e57ae3d1f07ffce53b1"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-01T18:54:00Z",
+  "databaseId": 46720095653,
+  "event": "push",
+  "headSha": "6790eb3fb2972481648767686061258c505ea7a5"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-01T17:41:05Z",
+  "databaseId": 46706012620,
+  "event": "push",
+  "headSha": "8bab70fe3f7f5f76676d9470cce380cb356e4d5f"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-01T17:38:10Z",
+  "databaseId": 46705449588,
+  "event": "push",
+  "headSha": "dcb77b8b7ef4a065f33eaa3a6e6f17e6f36b97af"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-30T20:43:16Z",
+  "databaseId": 46509115844,
+  "event": "push",
+  "headSha": "ab6f26ce1d032330d8e7e6bcb2ea0ea3c87b8a5c"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-30T20:43:08Z",
+  "databaseId": 46509093025,
+  "event": "push",
+  "headSha": "59c5df606ecc8b03ec0a0e16ad67c1874034973e"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-25T18:58:39Z",
+  "databaseId": 45680553344,
+  "event": "push",
+  "headSha": "7c0c71aecbd66232f56cdb55bfecde89caccc28d"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-25T18:56:22Z",
+  "databaseId": 45680187858,
+  "event": "push",
+  "headSha": "ee468cd8f316f7a1e62e8edb40b73ea1492cb45d"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-25T18:30:49Z",
+  "databaseId": 45675912936,
+  "event": "push",
+  "headSha": "3be8b9fa810cdf5983a9b1681508aa20a41a23d2"
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-11-25T17:13:50Z",
+  "databaseId": 45662518841,
+  "event": "push",
+  "headSha": "117118f36df5a5030391a6ef30337a27feba65a4"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-25T01:29:51Z",
+  "databaseId": 45526160369,
+  "event": "push",
+  "headSha": "3c3c63f4117f8943058475b53437a74d34c6c4c8"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-25T00:31:54Z",
+  "databaseId": 45518783904,
+  "event": "push",
+  "headSha": "85fc9b0aaff07450e552135cd7d353d1c0cc47db"
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-11-24T23:14:29Z",
+  "databaseId": 45508246818,
+  "event": "push",
+  "headSha": "f44541c61cef3f7d693d0734e2328771f20ab4ed"
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-11-24T23:00:11Z",
+  "databaseId": 45506075668,
+  "event": "push",
+  "headSha": "f44dc5b1217f7f2426e3ccf4d8748685780038ce"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-24T22:58:20Z",
+  "databaseId": 45505803224,
+  "event": "push",
+  "headSha": "0f8030b0c21f6bdb8d71eac3fa74f2664bdbea9d"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-24T19:20:23Z",
+  "databaseId": 45469155778,
+  "event": "push",
+  "headSha": "3646f2b0136b4a741cdd008527d1b7a18df03b00"
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-11-24T19:06:36Z",
+  "databaseId": 45466705748,
+  "event": "push",
+  "headSha": "839520ede15bee2380b4b7c36652602d920ba05e"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-23T21:43:28Z",
+  "databaseId": 45272553615,
+  "event": "push",
+  "headSha": "671e9f240b5aa536314fce33332deab2de5d3e92"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-21T19:44:09Z",
+  "databaseId": 44942514920,
+  "event": "push",
+  "headSha": "d2c4e9ed265d5a506fd783eea0df07f67056fb16"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-21T18:59:42Z",
+  "databaseId": 44938498978,
+  "event": "push",
+  "headSha": "631afbad4b76b55ec6c5b9282c8dc5d0a1d77e7d"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-21T18:38:00Z",
+  "databaseId": 44936591891,
+  "event": "push",
+  "headSha": "ae4933ccbe67c0f9816b40a0427d7a116fcbf671"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-21T17:58:29Z",
+  "databaseId": 44932931157,
+  "event": "push",
+  "headSha": "f49d5eaaed7ad3690069893ae0d432b42b3d47e1"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-21T05:23:18Z",
+  "databaseId": 44870653426,
+  "event": "push",
+  "headSha": "182ade52e720cddfc2d035bf770f1b6640bdf752"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-21T03:24:21Z",
+  "databaseId": 44860949058,
+  "event": "push",
+  "headSha": "05d7e8059be6ac59327d6ae733b65e38e3d56e75"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-20T01:48:31Z",
+  "databaseId": 44656282511,
+  "event": "push",
+  "headSha": "1fc0a06ec95dbd097960229193c4f1d0f738446a"
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-11-20T01:28:12Z",
+  "databaseId": 44653842000,
+  "event": "push",
+  "headSha": "8fbe04e47692e8556664b4fba17120d1f70614d3"
+ }
+]
+
+# Red runs in the list: 48464378403 push 69e557d9, 48458921317 push cc9e602d, 47925256061 push 48e5e496, 45662518841 push 117118f3, 45508246818 push f44541c6, 45506075668 push f44dc5b1, 45466705748 push 839520ed

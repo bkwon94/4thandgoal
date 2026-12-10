@@ -1,0 +1,30 @@
+$ gh run list --repo bkwon94/4thandgoal --branch fast-loop-ev-deploy-red --json databaseId,workflowName,event,headSha,conclusion --limit 10
+[{"conclusion":"failure","databaseId":48493323658,"event":"push","headSha":"d51612ed0aeadf0b47aada1bce4d069178a61faa","workflowName":"Deploy sites"}]
+
+$ gh run list --repo bkwon94/4thandgoal --branch fast-loop-ev-deploy-green --json databaseId,workflowName,event,headSha,conclusion --limit 10
+[{"conclusion":"success","databaseId":48494262526,"event":"push","headSha":"b35f20bd38f2f3a3c3e7b7e8893cadf56493eda8","workflowName":"Deploy sites"}]
+$ gh api repos/bkwon94/4thandgoal/actions/runs/48493323658 --jq '{id,name,event,head_branch,head_sha,conclusion,created_at,run_started_at,updated_at}'
+{
+  "conclusion": "failure",
+  "created_at": "2026-12-10T07:10:03Z",
+  "event": "push",
+  "head_branch": "fast-loop-ev-deploy-red",
+  "head_sha": "d51612ed0aeadf0b47aada1bce4d069178a61faa",
+  "id": 48493323658,
+  "name": "Deploy sites",
+  "run_started_at": "2026-12-10T07:10:03Z",
+  "updated_at": "2026-12-10T07:16:05Z"
+}
+
+$ gh api repos/bkwon94/4thandgoal/actions/runs/48494262526 --jq '{id,name,event,head_branch,head_sha,conclusion,created_at,run_started_at,updated_at}'
+{
+  "conclusion": "success",
+  "created_at": "2026-12-10T07:16:39Z",
+  "event": "push",
+  "head_branch": "fast-loop-ev-deploy-green",
+  "head_sha": "b35f20bd38f2f3a3c3e7b7e8893cadf56493eda8",
+  "id": 48494262526,
+  "name": "Deploy sites",
+  "run_started_at": "2026-12-10T07:16:39Z",
+  "updated_at": "2026-12-10T07:22:54Z"
+}

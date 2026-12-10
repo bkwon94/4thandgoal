@@ -1,0 +1,20 @@
+$ gh run view 48493323658 --repo bkwon94/4thandgoal --log-failed
+(no output: the command prints nothing for the jobs of the called workflow)
+
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148969409137/logs | grep -n -E "\(fail\)|fails on purpose| fail$|bun test exit code|##\[error\]"   # job check / site-unit (1)
+377:2026-12-10T07:12:02.3031471Z  1 fail
+379:2026-12-10T07:12:02.3032478Z bun test exit code: 1
+682:2026-12-10T07:12:02.3189657Z 3 | test("fails on purpose in CI for the fast-loop evidence of AT-19", () => {
+691:2026-12-10T07:12:02.3210988Z ##[error]Received: "true"
+694:2026-12-10T07:12:02.3218245Z (fail) fails on purpose in CI for the fast-loop evidence of AT-19 [0.37ms]
+6659:2026-12-10T07:12:02.5090759Z ##[error]
+7994:2026-12-10T07:12:02.5453557Z (fail) fails on purpose in CI for the fast-loop evidence of AT-19 [0.37ms]
+7997:2026-12-10T07:12:02.5454164Z  1 fail
+8004:2026-12-10T07:12:02.5459213Z ##[error]Process completed with exit code 2.
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148972180338/logs | grep -n -E "results of the jobs|has the result|##\[error\]"   # job check / check
+36:2026-12-10T07:16:02.9252607Z ##[group]Run echo "The results of the jobs: $RESULTS"
+37:2026-12-10T07:16:02.9253488Z [36;1mecho "The results of the jobs: $RESULTS"[0m
+44:2026-12-10T07:16:02.9257926Z [36;1m    echo "A job has the result $result, so the check fails."[0m
+53:2026-12-10T07:16:02.9829784Z The results of the jobs: success success failure success success success success success skipped
+54:2026-12-10T07:16:02.9830787Z A job has the result failure, so the check fails.
+55:2026-12-10T07:16:02.9849071Z ##[error]Process completed with exit code 1.

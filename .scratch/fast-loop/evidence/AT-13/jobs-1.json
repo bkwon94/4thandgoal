@@ -1,0 +1,433 @@
+$ gh api repos/bkwon94/4thandgoal/actions/runs/48488752879/jobs?per_page=100 --jq '[.jobs[]|{name,conclusion,started_at,completed_at,steps:[.steps[]|{name,conclusion,started_at,completed_at}]}]'
+[
+  {
+    "completed_at": "2026-12-10T06:36:50Z",
+    "conclusion": "success",
+    "name": "select",
+    "started_at": "2026-12-10T06:36:44Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:36:46Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:36:45Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:36:47Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:36:46Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:36:47Z",
+        "conclusion": "success",
+        "name": "Select the jobs of the run",
+        "started_at": "2026-12-10T06:36:47Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:36:48Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:36:47Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:36:48Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:36:48Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:36:42Z",
+    "conclusion": "skipped",
+    "name": "deploy-api-build",
+    "started_at": "2026-12-10T06:36:43Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:36:42Z",
+    "conclusion": "skipped",
+    "name": "deploy-sites-build",
+    "started_at": "2026-12-10T06:36:43Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:39:18Z",
+    "conclusion": "success",
+    "name": "api (2)",
+    "started_at": "2026-12-10T06:36:52Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:36:54Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:36:53Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:14Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:36:54Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:17Z",
+        "conclusion": "success",
+        "name": "Set up uv",
+        "started_at": "2026-12-10T06:37:14Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:19Z",
+        "conclusion": "success",
+        "name": "Install the Python dependencies",
+        "started_at": "2026-12-10T06:37:17Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:39:15Z",
+        "conclusion": "success",
+        "name": "Run one shard of the check of the API",
+        "started_at": "2026-12-10T06:37:19Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:39:15Z",
+        "conclusion": "success",
+        "name": "Post Set up uv",
+        "started_at": "2026-12-10T06:39:15Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:39:15Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:39:15Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:39:15Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:39:15Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:40:03Z",
+    "conclusion": "success",
+    "name": "api (1)",
+    "started_at": "2026-12-10T06:36:52Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:36:53Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:36:52Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:14Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:36:53Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:16Z",
+        "conclusion": "success",
+        "name": "Set up uv",
+        "started_at": "2026-12-10T06:37:14Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:18Z",
+        "conclusion": "success",
+        "name": "Install the Python dependencies",
+        "started_at": "2026-12-10T06:37:16Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:40:01Z",
+        "conclusion": "success",
+        "name": "Run one shard of the check of the API",
+        "started_at": "2026-12-10T06:37:18Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:40:01Z",
+        "conclusion": "success",
+        "name": "Post Set up uv",
+        "started_at": "2026-12-10T06:40:01Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:40:02Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:40:01Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:40:02Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:40:02Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:40:22Z",
+    "conclusion": "success",
+    "name": "pipeline-parallel (1)",
+    "started_at": "2026-12-10T06:36:52Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:36:54Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:36:53Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:18Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:36:54Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:21Z",
+        "conclusion": "success",
+        "name": "Set up uv",
+        "started_at": "2026-12-10T06:37:18Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:23Z",
+        "conclusion": "success",
+        "name": "Install the Python dependencies",
+        "started_at": "2026-12-10T06:37:21Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:40:18Z",
+        "conclusion": "success",
+        "name": "Run one shard of the parallel half of the pipeline check",
+        "started_at": "2026-12-10T06:37:23Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:40:18Z",
+        "conclusion": "success",
+        "name": "Post Set up uv",
+        "started_at": "2026-12-10T06:40:18Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:40:19Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:40:18Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:40:19Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:40:19Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:37:27Z",
+    "conclusion": "success",
+    "name": "scripts",
+    "started_at": "2026-12-10T06:36:52Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:36:54Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:36:53Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:14Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:36:54Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:14Z",
+        "conclusion": "skipped",
+        "name": "Run the check of the root scripts",
+        "started_at": "2026-12-10T06:37:14Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:25Z",
+        "conclusion": "success",
+        "name": "Run the scripts lane",
+        "started_at": "2026-12-10T06:37:14Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:26Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:37:25Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:26Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:37:26Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:37:34Z",
+    "conclusion": "success",
+    "name": "pipeline-serial",
+    "started_at": "2026-12-10T06:36:52Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:36:54Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:36:53Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:18Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:36:54Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:21Z",
+        "conclusion": "success",
+        "name": "Set up uv",
+        "started_at": "2026-12-10T06:37:18Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:22Z",
+        "conclusion": "success",
+        "name": "Install the Python dependencies",
+        "started_at": "2026-12-10T06:37:21Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:31Z",
+        "conclusion": "success",
+        "name": "Run the serial half of the pipeline check",
+        "started_at": "2026-12-10T06:37:22Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:31Z",
+        "conclusion": "success",
+        "name": "Post Set up uv",
+        "started_at": "2026-12-10T06:37:31Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:32Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:37:31Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:32Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:37:32Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:41:12Z",
+    "conclusion": "success",
+    "name": "pipeline-parallel (2)",
+    "started_at": "2026-12-10T06:36:52Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:36:53Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:36:52Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:14Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:36:53Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:15Z",
+        "conclusion": "success",
+        "name": "Set up uv",
+        "started_at": "2026-12-10T06:37:14Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:37:17Z",
+        "conclusion": "success",
+        "name": "Install the Python dependencies",
+        "started_at": "2026-12-10T06:37:15Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:41:10Z",
+        "conclusion": "success",
+        "name": "Run one shard of the parallel half of the pipeline check",
+        "started_at": "2026-12-10T06:37:17Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:41:10Z",
+        "conclusion": "success",
+        "name": "Post Set up uv",
+        "started_at": "2026-12-10T06:41:10Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:41:11Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:41:10Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:41:11Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:41:11Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:36:50Z",
+    "conclusion": "skipped",
+    "name": "site-unit",
+    "started_at": "2026-12-10T06:36:50Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:36:50Z",
+    "conclusion": "skipped",
+    "name": "rule-tests",
+    "started_at": "2026-12-10T06:36:50Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:36:50Z",
+    "conclusion": "skipped",
+    "name": "packages",
+    "started_at": "2026-12-10T06:36:50Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:36:50Z",
+    "conclusion": "skipped",
+    "name": "site-browser",
+    "started_at": "2026-12-10T06:36:50Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:41:20Z",
+    "conclusion": "success",
+    "name": "check",
+    "started_at": "2026-12-10T06:41:15Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:41:16Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:41:16Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:41:17Z",
+        "conclusion": "success",
+        "name": "Fail unless each job succeeded or was skipped",
+        "started_at": "2026-12-10T06:41:16Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:41:17Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:41:17Z"
+      }
+    ]
+  }
+]

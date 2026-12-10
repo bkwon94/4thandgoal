@@ -1,0 +1,731 @@
+$ gh run view --repo bkwon94/4thandgoal --job 148960728920 --log   # job select of run 48490742784
+select	Set up job	﻿2026-12-10T06:51:27.0299576Z Current runner version: '2.338.2'
+select	Set up job	2026-12-10T06:51:27.0322782Z ##[group]Runner Image Provisioner
+select	Set up job	2026-12-10T06:51:27.0323583Z Hosted Compute Agent
+select	Set up job	2026-12-10T06:51:27.0324125Z Version: 20261111.635
+select	Set up job	2026-12-10T06:51:27.0324660Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+select	Set up job	2026-12-10T06:51:27.0325303Z Build Date: 2026-11-11T01:49:01Z
+select	Set up job	2026-12-10T06:51:27.0325889Z Worker ID: {f217c456-c3f8-420b-bae6-53b1c1b82193}
+select	Set up job	2026-12-10T06:51:27.0326483Z Region: centralus
+select	Set up job	2026-12-10T06:51:27.0326961Z Cloud: Azure
+select	Set up job	2026-12-10T06:51:27.0327408Z ##[endgroup]
+select	Set up job	2026-12-10T06:51:27.0328531Z ##[group]Operating System
+select	Set up job	2026-12-10T06:51:27.0329074Z Ubuntu
+select	Set up job	2026-12-10T06:51:27.0329542Z 26.04.1
+select	Set up job	2026-12-10T06:51:27.0329979Z LTS
+select	Set up job	2026-12-10T06:51:27.0330658Z ##[endgroup]
+select	Set up job	2026-12-10T06:51:27.0331339Z ##[group]Runner Image
+select	Set up job	2026-12-10T06:51:27.0331886Z Image: ubuntu-26.04
+select	Set up job	2026-12-10T06:51:27.0332381Z Version: 20261129.15.1
+select	Set up job	2026-12-10T06:51:27.0333230Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+select	Set up job	2026-12-10T06:51:27.0334683Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+select	Set up job	2026-12-10T06:51:27.0335486Z ##[endgroup]
+select	Set up job	2026-12-10T06:51:27.0336416Z ##[group]GITHUB_TOKEN Permissions
+select	Set up job	2026-12-10T06:51:27.0338446Z Contents: read
+select	Set up job	2026-12-10T06:51:27.0339016Z Metadata: read
+select	Set up job	2026-12-10T06:51:27.0339520Z ##[endgroup]
+select	Set up job	2026-12-10T06:51:27.0341536Z Secret source: Actions
+select	Set up job	2026-12-10T06:51:27.0342411Z Cache mode: write
+select	Set up job	2026-12-10T06:51:27.0343306Z Prepare workflow directory
+select	Set up job	2026-12-10T06:51:27.0616503Z Prepare all required actions
+select	Set up job	2026-12-10T06:51:27.0677536Z Getting action download info
+select	Set up job	2026-12-10T06:51:27.3713014Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+select	Set up job	2026-12-10T06:51:27.5403584Z Complete job name: select
+select	Check out the repository	﻿2026-12-10T06:51:27.6155731Z ##[group]Run actions/checkout@v7
+select	Check out the repository	2026-12-10T06:51:27.6156470Z with:
+select	Check out the repository	2026-12-10T06:51:27.6156840Z   fetch-depth: 2
+select	Check out the repository	2026-12-10T06:51:27.6157395Z   sparse-checkout: /scripts/
+select	Check out the repository	/pnpm-workspace.yaml
+select	Check out the repository	pyproject.toml
+select	Check out the repository	package.json
+select	Check out the repository	
+select	Check out the repository	2026-12-10T06:51:27.6158070Z   sparse-checkout-cone-mode: false
+select	Check out the repository	2026-12-10T06:51:27.6158513Z   repository: bkwon94/4thandgoal
+select	Check out the repository	2026-12-10T06:51:27.6162127Z   token: ***
+select	Check out the repository	2026-12-10T06:51:27.6162494Z   ssh-strict: true
+select	Check out the repository	2026-12-10T06:51:27.6162856Z   ssh-user: git
+select	Check out the repository	2026-12-10T06:51:27.6163218Z   persist-credentials: true
+select	Check out the repository	2026-12-10T06:51:27.6163625Z   clean: true
+select	Check out the repository	2026-12-10T06:51:27.6163970Z   fetch-tags: false
+select	Check out the repository	2026-12-10T06:51:27.6164330Z   show-progress: true
+select	Check out the repository	2026-12-10T06:51:27.6164702Z   lfs: false
+select	Check out the repository	2026-12-10T06:51:27.6165043Z   submodules: false
+select	Check out the repository	2026-12-10T06:51:27.6165403Z   set-safe-directory: true
+select	Check out the repository	2026-12-10T06:51:27.6165812Z   allow-unsafe-pr-checkout: false
+select	Check out the repository	2026-12-10T06:51:27.6166428Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:51:27.8101088Z Syncing repository: bkwon94/4thandgoal
+select	Check out the repository	2026-12-10T06:51:27.8103386Z ##[group]Getting Git version info
+select	Check out the repository	2026-12-10T06:51:27.8104293Z Working directory is '/home/runner/work/4thandgoal/4thandgoal'
+select	Check out the repository	2026-12-10T06:51:27.8105238Z [command]/usr/bin/git version
+select	Check out the repository	2026-12-10T06:51:27.8113025Z git version 2.56.1
+select	Check out the repository	2026-12-10T06:51:27.8131489Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:51:27.8141325Z Temporarily overriding HOME='/home/runner/work/_temp/e9087774-3a35-4293-913f-bf45b60fae55' before making global git config changes
+select	Check out the repository	2026-12-10T06:51:27.8143330Z Adding repository directory to the temporary git global config as a safe directory
+select	Check out the repository	2026-12-10T06:51:27.8146543Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4thandgoal/4thandgoal
+select	Check out the repository	2026-12-10T06:51:27.8200812Z Deleting the contents of '/home/runner/work/4thandgoal/4thandgoal'
+select	Check out the repository	2026-12-10T06:51:27.8203649Z ##[group]Determining repository object format
+select	Check out the repository	2026-12-10T06:51:27.8204953Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:51:27.8206168Z ##[group]Initializing the repository
+select	Check out the repository	2026-12-10T06:51:27.8208726Z [command]/usr/bin/git init /home/runner/work/4thandgoal/4thandgoal
+select	Check out the repository	2026-12-10T06:51:27.8285330Z hint: Using 'master' as the name for the initial branch. This default branch name
+select	Check out the repository	2026-12-10T06:51:27.8287108Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+select	Check out the repository	2026-12-10T06:51:27.8288222Z hint: to use in all of your new repositories, which will suppress this warning,
+select	Check out the repository	2026-12-10T06:51:27.8289098Z hint: call:
+select	Check out the repository	2026-12-10T06:51:27.8289586Z hint:
+select	Check out the repository	2026-12-10T06:51:27.8290213Z hint: 	git config --global init.defaultBranch <name>
+select	Check out the repository	2026-12-10T06:51:27.8291107Z hint:
+select	Check out the repository	2026-12-10T06:51:27.8291819Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+select	Check out the repository	2026-12-10T06:51:27.8292934Z hint: 'development'. The just-created branch can be renamed via this command:
+select	Check out the repository	2026-12-10T06:51:27.8293833Z hint:
+select	Check out the repository	2026-12-10T06:51:27.8294335Z hint: 	git branch -m <name>
+select	Check out the repository	2026-12-10T06:51:27.8294906Z hint:
+select	Check out the repository	2026-12-10T06:51:27.8295663Z hint: Disable this message with "git config set advice.defaultBranchName false"
+select	Check out the repository	2026-12-10T06:51:27.8296972Z Initialized empty Git repository in /home/runner/work/4thandgoal/4thandgoal/.git/
+select	Check out the repository	2026-12-10T06:51:27.8300506Z [command]/usr/bin/git remote add origin https://github.com/bkwon94/4thandgoal
+select	Check out the repository	2026-12-10T06:51:27.8352153Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:51:27.8353550Z ##[group]Disabling automatic garbage collection
+select	Check out the repository	2026-12-10T06:51:27.8354883Z [command]/usr/bin/git config --local gc.auto 0
+select	Check out the repository	2026-12-10T06:51:27.8395521Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:51:27.8397033Z ##[group]Setting up auth
+select	Check out the repository	2026-12-10T06:51:27.8397860Z Removing SSH command configuration
+select	Check out the repository	2026-12-10T06:51:27.8401866Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+select	Check out the repository	2026-12-10T06:51:27.8435301Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+select	Check out the repository	2026-12-10T06:51:27.8847211Z Removing HTTP extra header
+select	Check out the repository	2026-12-10T06:51:27.8853135Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+select	Check out the repository	2026-12-10T06:51:27.8886819Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+select	Check out the repository	2026-12-10T06:51:27.9129298Z Removing includeIf entries pointing to credentials config files
+select	Check out the repository	2026-12-10T06:51:27.9133843Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+select	Check out the repository	2026-12-10T06:51:27.9173879Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+select	Check out the repository	2026-12-10T06:51:27.9422339Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b3380903-c293-4b27-ab76-d8b2512ae030.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+select	Check out the repository	2026-12-10T06:51:27.9529096Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path /home/runner/work/_temp/git-credentials-b3380903-c293-4b27-ab76-d8b2512ae030.config
+select	Check out the repository	2026-12-10T06:51:27.9533577Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b3380903-c293-4b27-ab76-d8b2512ae030.config
+select	Check out the repository	2026-12-10T06:51:27.9537293Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b3380903-c293-4b27-ab76-d8b2512ae030.config
+select	Check out the repository	2026-12-10T06:51:27.9564796Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b3380903-c293-4b27-ab76-d8b2512ae030.config
+select	Check out the repository	2026-12-10T06:51:27.9595073Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:51:27.9596216Z ##[group]Fetching the repository
+select	Check out the repository	2026-12-10T06:51:27.9601460Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin +b3dd05e47cb8ccbba3fb6ce111250a34233450e6:refs/remotes/pull/122/merge
+select	Check out the repository	2026-12-10T06:51:28.3816073Z From https://github.com/bkwon94/4thandgoal
+select	Check out the repository	2026-12-10T06:51:28.3817144Z  * [new ref]         b3dd05e47cb8ccbba3fb6ce111250a34233450e6 -> pull/122/merge
+select	Check out the repository	2026-12-10T06:51:28.3820752Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:51:28.3821730Z ##[group]Determining the checkout info
+select	Check out the repository	2026-12-10T06:51:28.3822752Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:51:28.3823632Z ##[group]Setting up sparse checkout
+select	Check out the repository	2026-12-10T06:51:28.3825858Z [command]/usr/bin/git config core.sparseCheckout true
+select	Check out the repository	2026-12-10T06:51:28.3860782Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+select	Check out the repository	2026-12-10T06:51:28.3883788Z .git/info/sparse-checkout
+select	Check out the repository	2026-12-10T06:51:28.3892137Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:51:28.3893723Z ##[group]Checking out the ref
+select	Check out the repository	2026-12-10T06:51:28.3896890Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/122/merge
+select	Check out the repository	2026-12-10T06:51:28.7758622Z Note: switching to 'refs/remotes/pull/122/merge'.
+select	Check out the repository	2026-12-10T06:51:28.7759795Z 
+select	Check out the repository	2026-12-10T06:51:28.7760631Z You are in 'detached HEAD' state. You can look around, make experimental
+select	Check out the repository	2026-12-10T06:51:28.7762123Z changes and commit them, and you can discard any commits you make in this
+select	Check out the repository	2026-12-10T06:51:28.7763649Z state without impacting any branches by switching back to a branch.
+select	Check out the repository	2026-12-10T06:51:28.7764921Z 
+select	Check out the repository	2026-12-10T06:51:28.7765796Z If you want to create a new branch to retain commits you create, you may
+select	Check out the repository	2026-12-10T06:51:28.7767759Z do so (now or later) by using -c with the switch command. Example:
+select	Check out the repository	2026-12-10T06:51:28.7768902Z 
+select	Check out the repository	2026-12-10T06:51:28.7769460Z   git switch -c <new-branch-name>
+select	Check out the repository	2026-12-10T06:51:28.7770309Z 
+select	Check out the repository	2026-12-10T06:51:28.7771073Z Or undo this operation with:
+select	Check out the repository	2026-12-10T06:51:28.7771877Z 
+select	Check out the repository	2026-12-10T06:51:28.7772343Z   git switch -
+select	Check out the repository	2026-12-10T06:51:28.7772923Z 
+select	Check out the repository	2026-12-10T06:51:28.7773923Z Turn off this advice by setting config variable advice.detachedHead to false
+select	Check out the repository	2026-12-10T06:51:28.7775427Z 
+select	Check out the repository	2026-12-10T06:51:28.7777217Z HEAD is now at b3dd05e Merge c2c120416896ee70490d51b9da72b60fe04d39cb into 4cb342858cb60fbd88bf9faa42669107329d262d
+select	Check out the repository	2026-12-10T06:51:28.7783123Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:51:28.7831148Z [command]/usr/bin/git log -1 --format=%H
+select	Check out the repository	2026-12-10T06:51:28.7859362Z b3dd05e47cb8ccbba3fb6ce111250a34233450e6
+select	Select the jobs of the run	﻿2026-12-10T06:51:28.8104206Z ##[group]Run set -o pipefail
+select	Select the jobs of the run	2026-12-10T06:51:28.8105326Z [36;1mset -o pipefail[0m
+select	Select the jobs of the run	2026-12-10T06:51:28.8106215Z [36;1mbase="HEAD^1"[0m
+select	Select the jobs of the run	2026-12-10T06:51:28.8107109Z [36;1mif [ "$EVENT" = "push" ]; then[0m
+select	Select the jobs of the run	2026-12-10T06:51:28.8108145Z [36;1m  base="$BEFORE"[0m
+select	Select the jobs of the run	2026-12-10T06:51:28.8109443Z [36;1m  git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE" || true[0m
+select	Select the jobs of the run	2026-12-10T06:51:28.8110979Z [36;1mfi[0m
+select	Select the jobs of the run	2026-12-10T06:51:28.8112217Z [36;1mpython3 -B scripts/ci_select.py "$EVENT" "$REF" "$base" | tee -a "$GITHUB_OUTPUT"[0m
+select	Select the jobs of the run	2026-12-10T06:51:28.8148943Z shell: /usr/bin/bash -e {0}
+select	Select the jobs of the run	2026-12-10T06:51:28.8149939Z env:
+select	Select the jobs of the run	2026-12-10T06:51:28.8150914Z   EVENT: pull_request
+select	Select the jobs of the run	2026-12-10T06:51:28.8151770Z   REF: refs/pull/122/merge
+select	Select the jobs of the run	2026-12-10T06:51:28.8152644Z   BEFORE: 
+select	Select the jobs of the run	2026-12-10T06:51:28.8153368Z ##[endgroup]
+select	Select the jobs of the run	2026-12-10T06:51:28.8658555Z full=false
+select	Select the jobs of the run	2026-12-10T06:51:28.8659750Z site-unit=false
+select	Select the jobs of the run	2026-12-10T06:51:28.8660957Z site-browser=false
+select	Select the jobs of the run	2026-12-10T06:51:28.8661981Z pipeline-parallel=false
+select	Select the jobs of the run	2026-12-10T06:51:28.8663253Z pipeline-serial=false
+select	Select the jobs of the run	2026-12-10T06:51:28.8664293Z api=false
+select	Select the jobs of the run	2026-12-10T06:51:28.8665175Z packages=false
+select	Select the jobs of the run	2026-12-10T06:51:28.8666111Z site-unit-base=HEAD^1
+select	Select the jobs of the run	2026-12-10T06:51:28.8667137Z rule-tests=true
+select	Select the jobs of the run	2026-12-10T06:51:28.8668893Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+select	Select the jobs of the run	2026-12-10T06:51:28.8671933Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+select	Post Check out the repository	﻿2026-12-10T06:51:28.9395780Z Post job cleanup.
+select	Post Check out the repository	2026-12-10T06:51:29.0198927Z [command]/usr/bin/git version
+select	Post Check out the repository	2026-12-10T06:51:29.0239394Z git version 2.56.1
+select	Post Check out the repository	2026-12-10T06:51:29.0272531Z Temporarily overriding HOME='/home/runner/work/_temp/206f0abf-43d0-48d4-9791-e5d262624723' before making global git config changes
+select	Post Check out the repository	2026-12-10T06:51:29.0276436Z Adding repository directory to the temporary git global config as a safe directory
+select	Post Check out the repository	2026-12-10T06:51:29.0279662Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4thandgoal/4thandgoal
+select	Post Check out the repository	2026-12-10T06:51:29.0315834Z Removing SSH command configuration
+select	Post Check out the repository	2026-12-10T06:51:29.0322450Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+select	Post Check out the repository	2026-12-10T06:51:29.0362024Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+select	Post Check out the repository	2026-12-10T06:51:29.0691022Z Removing HTTP extra header
+select	Post Check out the repository	2026-12-10T06:51:29.0695306Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+select	Post Check out the repository	2026-12-10T06:51:29.0735810Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+select	Post Check out the repository	2026-12-10T06:51:29.1034767Z Removing includeIf entries pointing to credentials config files
+select	Post Check out the repository	2026-12-10T06:51:29.1039280Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+select	Post Check out the repository	2026-12-10T06:51:29.1067256Z includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path
+select	Post Check out the repository	2026-12-10T06:51:29.1069722Z includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path
+select	Post Check out the repository	2026-12-10T06:51:29.1071972Z includeif.gitdir:/github/workspace/.git.path
+select	Post Check out the repository	2026-12-10T06:51:29.1073676Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+select	Post Check out the repository	2026-12-10T06:51:29.1077809Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path
+select	Post Check out the repository	2026-12-10T06:51:29.1105185Z /home/runner/work/_temp/git-credentials-b3380903-c293-4b27-ab76-d8b2512ae030.config
+select	Post Check out the repository	2026-12-10T06:51:29.1116265Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-b3380903\-c293\-4b27\-ab76\-d8b2512ae030\.config
+select	Post Check out the repository	2026-12-10T06:51:29.1152937Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path
+select	Post Check out the repository	2026-12-10T06:51:29.1176919Z /home/runner/work/_temp/git-credentials-b3380903-c293-4b27-ab76-d8b2512ae030.config
+select	Post Check out the repository	2026-12-10T06:51:29.1186967Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-b3380903\-c293\-4b27\-ab76\-d8b2512ae030\.config
+select	Post Check out the repository	2026-12-10T06:51:29.1219132Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+select	Post Check out the repository	2026-12-10T06:51:29.1242259Z /github/runner_temp/git-credentials-b3380903-c293-4b27-ab76-d8b2512ae030.config
+select	Post Check out the repository	2026-12-10T06:51:29.1250664Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-b3380903\-c293\-4b27\-ab76\-d8b2512ae030\.config
+select	Post Check out the repository	2026-12-10T06:51:29.1284398Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+select	Post Check out the repository	2026-12-10T06:51:29.1308595Z /github/runner_temp/git-credentials-b3380903-c293-4b27-ab76-d8b2512ae030.config
+select	Post Check out the repository	2026-12-10T06:51:29.1316754Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-b3380903\-c293\-4b27\-ab76\-d8b2512ae030\.config
+select	Post Check out the repository	2026-12-10T06:51:29.1350659Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+select	Post Check out the repository	2026-12-10T06:51:29.1615063Z Removing credentials config '/home/runner/work/_temp/git-credentials-b3380903-c293-4b27-ab76-d8b2512ae030.config'
+select	Complete job	﻿2026-12-10T06:51:29.1770970Z Evaluate and set job outputs
+select	Complete job	2026-12-10T06:51:29.1781457Z Set output 'full'
+select	Complete job	2026-12-10T06:51:29.1783660Z Set output 'site-unit'
+select	Complete job	2026-12-10T06:51:29.1784853Z Set output 'site-browser'
+select	Complete job	2026-12-10T06:51:29.1786018Z Set output 'pipeline-parallel'
+select	Complete job	2026-12-10T06:51:29.1787225Z Set output 'pipeline-serial'
+select	Complete job	2026-12-10T06:51:29.1788374Z Set output 'api'
+select	Complete job	2026-12-10T06:51:29.1789422Z Set output 'packages'
+select	Complete job	2026-12-10T06:51:29.1790653Z Set output 'site-unit-base'
+select	Complete job	2026-12-10T06:51:29.1792096Z Set output 'rule-tests'
+select	Complete job	2026-12-10T06:51:29.1793660Z Set output 'python-tests'
+select	Complete job	2026-12-10T06:51:29.1795101Z Set output 'site-tests'
+select	Complete job	2026-12-10T06:51:29.1796577Z Cleaning up orphan processes
+
+$ gh run view --repo bkwon94/4thandgoal --job 148960778892 --log   # job rule-tests of run 48490742784
+rule-tests	Set up job	﻿2026-12-10T06:51:34.1847952Z Current runner version: '2.338.2'
+rule-tests	Set up job	2026-12-10T06:51:34.1874975Z ##[group]Runner Image Provisioner
+rule-tests	Set up job	2026-12-10T06:51:34.1875971Z Hosted Compute Agent
+rule-tests	Set up job	2026-12-10T06:51:34.1876561Z Version: 20261111.635
+rule-tests	Set up job	2026-12-10T06:51:34.1877164Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+rule-tests	Set up job	2026-12-10T06:51:34.1878122Z Build Date: 2026-11-11T01:49:01Z
+rule-tests	Set up job	2026-12-10T06:51:34.1878792Z Worker ID: {bb670040-1e47-4bdb-940e-03013ba6f356}
+rule-tests	Set up job	2026-12-10T06:51:34.1879483Z Region: northcentralus
+rule-tests	Set up job	2026-12-10T06:51:34.1879998Z Cloud: Azure
+rule-tests	Set up job	2026-12-10T06:51:34.1880537Z ##[endgroup]
+rule-tests	Set up job	2026-12-10T06:51:34.1881809Z ##[group]Operating System
+rule-tests	Set up job	2026-12-10T06:51:34.1882468Z Ubuntu
+rule-tests	Set up job	2026-12-10T06:51:34.1882952Z 26.04.1
+rule-tests	Set up job	2026-12-10T06:51:34.1883410Z LTS
+rule-tests	Set up job	2026-12-10T06:51:34.1883921Z ##[endgroup]
+rule-tests	Set up job	2026-12-10T06:51:34.1884431Z ##[group]Runner Image
+rule-tests	Set up job	2026-12-10T06:51:34.1884981Z Image: ubuntu-26.04
+rule-tests	Set up job	2026-12-10T06:51:34.1885541Z Version: 20261129.15.1
+rule-tests	Set up job	2026-12-10T06:51:34.1886512Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+rule-tests	Set up job	2026-12-10T06:51:34.1888498Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+rule-tests	Set up job	2026-12-10T06:51:34.1889400Z ##[endgroup]
+rule-tests	Set up job	2026-12-10T06:51:34.1890471Z ##[group]GITHUB_TOKEN Permissions
+rule-tests	Set up job	2026-12-10T06:51:34.1892438Z Contents: read
+rule-tests	Set up job	2026-12-10T06:51:34.1892984Z Metadata: read
+rule-tests	Set up job	2026-12-10T06:51:34.1893509Z ##[endgroup]
+rule-tests	Set up job	2026-12-10T06:51:34.1895376Z Secret source: Actions
+rule-tests	Set up job	2026-12-10T06:51:34.1896199Z Cache mode: write
+rule-tests	Set up job	2026-12-10T06:51:34.1896858Z Prepare workflow directory
+rule-tests	Set up job	2026-12-10T06:51:34.2369019Z Prepare all required actions
+rule-tests	Set up job	2026-12-10T06:51:34.2437057Z Getting action download info
+rule-tests	Set up job	2026-12-10T06:51:34.5456616Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+rule-tests	Set up job	2026-12-10T06:51:34.6306517Z Download action repository 'astral-sh/setup-uv@v10.3.3' (SHA:68559e99cc807c1eb7e9238fd43a15bba460eec2)
+rule-tests	Set up job	2026-12-10T06:51:35.0027415Z Download action repository 'pnpm/action-setup@v6' (SHA:73e46992e05b19abd31f2f3c20e0e7370d762115)
+rule-tests	Set up job	2026-12-10T06:51:35.2166536Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+rule-tests	Set up job	2026-12-10T06:51:35.5676471Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+rule-tests	Set up job	2026-12-10T06:51:35.9211654Z Complete job name: rule-tests
+rule-tests	Check out the repository	﻿2026-12-10T06:51:36.0072969Z ##[group]Run actions/checkout@v7
+rule-tests	Check out the repository	2026-12-10T06:51:36.0074382Z with:
+rule-tests	Check out the repository	2026-12-10T06:51:36.0075488Z   sparse-checkout: /*
+rule-tests	Check out the repository	!/.scratch/*/evidence/
+rule-tests	Check out the repository	
+rule-tests	Check out the repository	2026-12-10T06:51:36.0076827Z   sparse-checkout-cone-mode: false
+rule-tests	Check out the repository	2026-12-10T06:51:36.0078288Z   repository: bkwon94/4thandgoal
+rule-tests	Check out the repository	2026-12-10T06:51:36.0086477Z   token: ***
+rule-tests	Check out the repository	2026-12-10T06:51:36.0087797Z   ssh-strict: true
+rule-tests	Check out the repository	2026-12-10T06:51:36.0089076Z   ssh-user: git
+rule-tests	Check out the repository	2026-12-10T06:51:36.0090310Z   persist-credentials: true
+rule-tests	Check out the repository	2026-12-10T06:51:36.0091652Z   clean: true
+rule-tests	Check out the repository	2026-12-10T06:51:36.0092592Z   fetch-depth: 1
+rule-tests	Check out the repository	2026-12-10T06:51:36.0093560Z   fetch-tags: false
+rule-tests	Check out the repository	2026-12-10T06:51:36.0094559Z   show-progress: true
+rule-tests	Check out the repository	2026-12-10T06:51:36.0095581Z   lfs: false
+rule-tests	Check out the repository	2026-12-10T06:51:36.0096494Z   submodules: false
+rule-tests	Check out the repository	2026-12-10T06:51:36.0097481Z   set-safe-directory: true
+rule-tests	Check out the repository	2026-12-10T06:51:36.0098907Z   allow-unsafe-pr-checkout: false
+rule-tests	Check out the repository	2026-12-10T06:51:36.0100481Z env:
+rule-tests	Check out the repository	2026-12-10T06:51:36.0102023Z   PYTHON_TESTS: apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+rule-tests	Check out the repository	2026-12-10T06:51:36.0104409Z   SITE_TESTS: apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+rule-tests	Check out the repository	2026-12-10T06:51:36.0106034Z ##[endgroup]
+rule-tests	Check out the repository	2026-12-10T06:51:36.2619646Z Syncing repository: bkwon94/4thandgoal
+rule-tests	Check out the repository	2026-12-10T06:51:36.2623217Z ##[group]Getting Git version info
+rule-tests	Check out the repository	2026-12-10T06:51:36.2625014Z Working directory is '/home/runner/work/4thandgoal/4thandgoal'
+rule-tests	Check out the repository	2026-12-10T06:51:36.2628362Z [command]/usr/bin/git version
+rule-tests	Check out the repository	2026-12-10T06:51:36.2640259Z git version 2.56.1
+rule-tests	Check out the repository	2026-12-10T06:51:36.2660892Z ##[endgroup]
+rule-tests	Check out the repository	2026-12-10T06:51:36.2671434Z Temporarily overriding HOME='/home/runner/work/_temp/8e815369-8f05-46c4-b525-65262da11658' before making global git config changes
+rule-tests	Check out the repository	2026-12-10T06:51:36.2676147Z Adding repository directory to the temporary git global config as a safe directory
+rule-tests	Check out the repository	2026-12-10T06:51:36.2680317Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4thandgoal/4thandgoal
+rule-tests	Check out the repository	2026-12-10T06:51:36.2734178Z Deleting the contents of '/home/runner/work/4thandgoal/4thandgoal'
+rule-tests	Check out the repository	2026-12-10T06:51:36.2737887Z ##[group]Determining repository object format
+rule-tests	Check out the repository	2026-12-10T06:51:36.2740881Z ##[endgroup]
+rule-tests	Check out the repository	2026-12-10T06:51:36.2743146Z ##[group]Initializing the repository
+rule-tests	Check out the repository	2026-12-10T06:51:36.2745421Z [command]/usr/bin/git init /home/runner/work/4thandgoal/4thandgoal
+rule-tests	Check out the repository	2026-12-10T06:51:36.2833436Z hint: Using 'master' as the name for the initial branch. This default branch name
+rule-tests	Check out the repository	2026-12-10T06:51:36.2836141Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+rule-tests	Check out the repository	2026-12-10T06:51:36.2838734Z hint: to use in all of your new repositories, which will suppress this warning,
+rule-tests	Check out the repository	2026-12-10T06:51:36.2840616Z hint: call:
+rule-tests	Check out the repository	2026-12-10T06:51:36.2842007Z hint:
+rule-tests	Check out the repository	2026-12-10T06:51:36.2843688Z hint: 	git config --global init.defaultBranch <name>
+rule-tests	Check out the repository	2026-12-10T06:51:36.2845344Z hint:
+rule-tests	Check out the repository	2026-12-10T06:51:36.2847104Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+rule-tests	Check out the repository	2026-12-10T06:51:36.2849705Z hint: 'development'. The just-created branch can be renamed via this command:
+rule-tests	Check out the repository	2026-12-10T06:51:36.2851586Z hint:
+rule-tests	Check out the repository	2026-12-10T06:51:36.2852982Z hint: 	git branch -m <name>
+rule-tests	Check out the repository	2026-12-10T06:51:36.2854335Z hint:
+rule-tests	Check out the repository	2026-12-10T06:51:36.2856241Z hint: Disable this message with "git config set advice.defaultBranchName false"
+rule-tests	Check out the repository	2026-12-10T06:51:36.2859496Z Initialized empty Git repository in /home/runner/work/4thandgoal/4thandgoal/.git/
+rule-tests	Check out the repository	2026-12-10T06:51:36.2867441Z [command]/usr/bin/git remote add origin https://github.com/bkwon94/4thandgoal
+rule-tests	Check out the repository	2026-12-10T06:51:36.2916141Z ##[endgroup]
+rule-tests	Check out the repository	2026-12-10T06:51:36.2920383Z ##[group]Disabling automatic garbage collection
+rule-tests	Check out the repository	2026-12-10T06:51:36.2922536Z [command]/usr/bin/git config --local gc.auto 0
+rule-tests	Check out the repository	2026-12-10T06:51:36.2958976Z ##[endgroup]
+rule-tests	Check out the repository	2026-12-10T06:51:36.2960959Z ##[group]Setting up auth
+rule-tests	Check out the repository	2026-12-10T06:51:36.2962334Z Removing SSH command configuration
+rule-tests	Check out the repository	2026-12-10T06:51:36.2977841Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+rule-tests	Check out the repository	2026-12-10T06:51:36.3005703Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+rule-tests	Check out the repository	2026-12-10T06:51:36.3432475Z Removing HTTP extra header
+rule-tests	Check out the repository	2026-12-10T06:51:36.3436000Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+rule-tests	Check out the repository	2026-12-10T06:51:36.3466035Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+rule-tests	Check out the repository	2026-12-10T06:51:36.3690563Z Removing includeIf entries pointing to credentials config files
+rule-tests	Check out the repository	2026-12-10T06:51:36.3696173Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+rule-tests	Check out the repository	2026-12-10T06:51:36.3727156Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+rule-tests	Check out the repository	2026-12-10T06:51:36.3937126Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f458744c-aa45-4a82-beb3-02955249c7ab.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+rule-tests	Check out the repository	2026-12-10T06:51:36.3968859Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path /home/runner/work/_temp/git-credentials-f458744c-aa45-4a82-beb3-02955249c7ab.config
+rule-tests	Check out the repository	2026-12-10T06:51:36.4003340Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f458744c-aa45-4a82-beb3-02955249c7ab.config
+rule-tests	Check out the repository	2026-12-10T06:51:36.4035638Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f458744c-aa45-4a82-beb3-02955249c7ab.config
+rule-tests	Check out the repository	2026-12-10T06:51:36.4069655Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f458744c-aa45-4a82-beb3-02955249c7ab.config
+rule-tests	Check out the repository	2026-12-10T06:51:36.4099513Z ##[endgroup]
+rule-tests	Check out the repository	2026-12-10T06:51:36.4101686Z ##[group]Fetching the repository
+rule-tests	Check out the repository	2026-12-10T06:51:36.4105647Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +b3dd05e47cb8ccbba3fb6ce111250a34233450e6:refs/remotes/pull/122/merge
+rule-tests	Check out the repository	2026-12-10T06:51:36.7994694Z From https://github.com/bkwon94/4thandgoal
+rule-tests	Check out the repository	2026-12-10T06:51:36.7998248Z  * [new ref]         b3dd05e47cb8ccbba3fb6ce111250a34233450e6 -> pull/122/merge
+rule-tests	Check out the repository	2026-12-10T06:51:36.8003284Z ##[endgroup]
+rule-tests	Check out the repository	2026-12-10T06:51:36.8005642Z ##[group]Determining the checkout info
+rule-tests	Check out the repository	2026-12-10T06:51:36.8008228Z ##[endgroup]
+rule-tests	Check out the repository	2026-12-10T06:51:36.8010097Z ##[group]Setting up sparse checkout
+rule-tests	Check out the repository	2026-12-10T06:51:36.8011862Z [command]/usr/bin/git config core.sparseCheckout true
+rule-tests	Check out the repository	2026-12-10T06:51:36.8040015Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+rule-tests	Check out the repository	2026-12-10T06:51:36.8063284Z .git/info/sparse-checkout
+rule-tests	Check out the repository	2026-12-10T06:51:36.8068463Z ##[endgroup]
+rule-tests	Check out the repository	2026-12-10T06:51:36.8071303Z ##[group]Checking out the ref
+rule-tests	Check out the repository	2026-12-10T06:51:36.8074608Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/122/merge
+rule-tests	Check out the repository	2026-12-10T06:51:56.6570332Z Updating files:   0% (1/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:56.6603994Z Updating files:   1% (50/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:56.6852079Z Updating files:   2% (100/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:56.8391784Z Updating files:   3% (150/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.0346023Z Updating files:   3% (167/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.2069214Z Updating files:   4% (200/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.4335441Z Updating files:   5% (250/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6546747Z Updating files:   6% (300/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6568949Z Updating files:   7% (349/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6596018Z Updating files:   8% (399/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6620277Z Updating files:   9% (449/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6640256Z Updating files:  10% (499/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6665291Z Updating files:  11% (549/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6687430Z Updating files:  12% (599/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6711086Z Updating files:  13% (648/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6738957Z Updating files:  14% (698/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6748624Z Updating files:  15% (748/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6772354Z Updating files:  16% (798/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6792275Z Updating files:  17% (848/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6812414Z Updating files:  18% (898/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6828580Z Updating files:  19% (947/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6846003Z Updating files:  20% (997/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.6870182Z Updating files:  21% (1047/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.7263188Z Updating files:  22% (1097/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.8334022Z Updating files:  23% (1147/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.8923415Z Updating files:  23% (1165/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.8946479Z Updating files:  24% (1197/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.8967849Z Updating files:  25% (1246/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.9267176Z Updating files:  26% (1296/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.9433079Z Updating files:  27% (1346/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.9631928Z Updating files:  28% (1396/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:57.9866096Z Updating files:  29% (1446/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.0172493Z Updating files:  30% (1496/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.0468727Z Updating files:  31% (1546/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.0760384Z Updating files:  32% (1595/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.0906393Z Updating files:  33% (1645/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.1136332Z Updating files:  34% (1695/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.1159892Z Updating files:  35% (1745/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.1180362Z Updating files:  36% (1795/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.1200747Z Updating files:  37% (1845/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.1229886Z Updating files:  38% (1894/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.1368568Z Updating files:  39% (1944/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.1432673Z Updating files:  40% (1994/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.1677072Z Updating files:  41% (2044/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.1873780Z Updating files:  42% (2094/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.1941903Z Updating files:  43% (2144/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.1975422Z Updating files:  44% (2193/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2011895Z Updating files:  45% (2243/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2032555Z Updating files:  46% (2293/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2052624Z Updating files:  47% (2343/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2077326Z Updating files:  48% (2393/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2103022Z Updating files:  49% (2443/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2125124Z Updating files:  50% (2492/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2224471Z Updating files:  51% (2542/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2257306Z Updating files:  52% (2592/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2311129Z Updating files:  53% (2642/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2355414Z Updating files:  54% (2692/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2405973Z Updating files:  55% (2742/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2458405Z Updating files:  56% (2792/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2510955Z Updating files:  57% (2841/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2580786Z Updating files:  58% (2891/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.2738210Z Updating files:  59% (2941/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.5182069Z Updating files:  60% (2991/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.5540642Z Updating files:  61% (3041/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.6536300Z Updating files:  62% (3091/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.7081491Z Updating files:  63% (3140/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.7144928Z Updating files:  64% (3190/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.7191016Z Updating files:  65% (3240/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.7238466Z Updating files:  66% (3290/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.7288694Z Updating files:  67% (3340/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.7351451Z Updating files:  68% (3390/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.7412333Z Updating files:  69% (3439/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.7481769Z Updating files:  70% (3489/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.7558857Z Updating files:  71% (3539/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.7638716Z Updating files:  72% (3589/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.7834131Z Updating files:  73% (3639/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.8142512Z Updating files:  74% (3689/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.8672506Z Updating files:  75% (3738/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.9107287Z Updating files:  75% (3764/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:58.9660361Z Updating files:  76% (3788/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0106222Z Updating files:  77% (3838/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0159465Z Updating files:  78% (3888/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0232682Z Updating files:  79% (3938/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0294873Z Updating files:  80% (3988/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0328345Z Updating files:  81% (4038/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0358227Z Updating files:  82% (4087/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0388992Z Updating files:  83% (4137/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0403647Z Updating files:  84% (4187/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0417856Z Updating files:  85% (4237/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0437484Z Updating files:  86% (4287/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0455454Z Updating files:  87% (4337/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0478706Z Updating files:  88% (4386/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0502477Z Updating files:  89% (4436/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0523393Z Updating files:  90% (4486/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0545411Z Updating files:  91% (4536/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0567390Z Updating files:  92% (4586/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0661864Z Updating files:  93% (4636/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0683905Z Updating files:  94% (4685/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0704591Z Updating files:  95% (4735/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0725707Z Updating files:  96% (4785/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0744869Z Updating files:  97% (4835/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0765309Z Updating files:  98% (4885/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0792439Z Updating files:  99% (4935/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0793263Z Updating files: 100% (4984/4984)
+rule-tests	Check out the repository	2026-12-10T06:51:59.0793670Z Updating files: 100% (4984/4984), done.
+rule-tests	Check out the repository	2026-12-10T06:51:59.0909975Z Note: switching to 'refs/remotes/pull/122/merge'.
+rule-tests	Check out the repository	2026-12-10T06:51:59.0910533Z 
+rule-tests	Check out the repository	2026-12-10T06:51:59.0910970Z You are in 'detached HEAD' state. You can look around, make experimental
+rule-tests	Check out the repository	2026-12-10T06:51:59.0911504Z changes and commit them, and you can discard any commits you make in this
+rule-tests	Check out the repository	2026-12-10T06:51:59.0912317Z state without impacting any branches by switching back to a branch.
+rule-tests	Check out the repository	2026-12-10T06:51:59.0912606Z 
+rule-tests	Check out the repository	2026-12-10T06:51:59.0912837Z If you want to create a new branch to retain commits you create, you may
+rule-tests	Check out the repository	2026-12-10T06:51:59.0913331Z do so (now or later) by using -c with the switch command. Example:
+rule-tests	Check out the repository	2026-12-10T06:51:59.0913633Z 
+rule-tests	Check out the repository	2026-12-10T06:51:59.0913788Z   git switch -c <new-branch-name>
+rule-tests	Check out the repository	2026-12-10T06:51:59.0914011Z 
+rule-tests	Check out the repository	2026-12-10T06:51:59.0914172Z Or undo this operation with:
+rule-tests	Check out the repository	2026-12-10T06:51:59.0914386Z 
+rule-tests	Check out the repository	2026-12-10T06:51:59.0914486Z   git switch -
+rule-tests	Check out the repository	2026-12-10T06:51:59.0914708Z 
+rule-tests	Check out the repository	2026-12-10T06:51:59.0914961Z Turn off this advice by setting config variable advice.detachedHead to false
+rule-tests	Check out the repository	2026-12-10T06:51:59.0915255Z 
+rule-tests	Check out the repository	2026-12-10T06:51:59.0915628Z HEAD is now at b3dd05e Merge c2c120416896ee70490d51b9da72b60fe04d39cb into 4cb342858cb60fbd88bf9faa42669107329d262d
+rule-tests	Check out the repository	2026-12-10T06:51:59.0975456Z ##[endgroup]
+rule-tests	Check out the repository	2026-12-10T06:51:59.1021339Z [command]/usr/bin/git log -1 --format=%H
+rule-tests	Check out the repository	2026-12-10T06:51:59.1043394Z b3dd05e47cb8ccbba3fb6ce111250a34233450e6
+rule-tests	Set up uv	﻿2026-12-10T06:51:59.1332853Z ##[group]Run astral-sh/setup-uv@v10.3.3
+rule-tests	Set up uv	2026-12-10T06:51:59.1333239Z with:
+rule-tests	Set up uv	2026-12-10T06:51:59.1333553Z   enable-cache: true
+rule-tests	Set up uv	2026-12-10T06:51:59.1333880Z   cache-dependency-glob: uv.lock
+rule-tests	Set up uv	2026-12-10T06:51:59.1334286Z   activate-environment: false
+rule-tests	Set up uv	2026-12-10T06:51:59.1334650Z   no-project: false
+rule-tests	Set up uv	2026-12-10T06:51:59.1335022Z   working-directory: /home/runner/work/4thandgoal/4thandgoal
+rule-tests	Set up uv	2026-12-10T06:51:59.1337717Z   github-token: ***
+rule-tests	Set up uv	2026-12-10T06:51:59.1338054Z   restore-cache: true
+rule-tests	Set up uv	2026-12-10T06:51:59.1338398Z   save-cache: auto
+rule-tests	Set up uv	2026-12-10T06:51:59.1338718Z   prune-cache: false
+rule-tests	Set up uv	2026-12-10T06:51:59.1339020Z   cache-python: false
+rule-tests	Set up uv	2026-12-10T06:51:59.1339346Z   ignore-nothing-to-cache: false
+rule-tests	Set up uv	2026-12-10T06:51:59.1339732Z   ignore-empty-workdir: false
+rule-tests	Set up uv	2026-12-10T06:51:59.1340076Z   download-from-astral-mirror: true
+rule-tests	Set up uv	2026-12-10T06:51:59.1340441Z   add-problem-matchers: true
+rule-tests	Set up uv	2026-12-10T06:51:59.1340757Z   quiet: false
+rule-tests	Set up uv	2026-12-10T06:51:59.1341059Z   resolution-strategy: highest
+rule-tests	Set up uv	2026-12-10T06:51:59.1341464Z env:
+rule-tests	Set up uv	2026-12-10T06:51:59.1341973Z   PYTHON_TESTS: apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+rule-tests	Set up uv	2026-12-10T06:51:59.1342705Z   SITE_TESTS: apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+rule-tests	Set up uv	2026-12-10T06:51:59.1343169Z ##[endgroup]
+rule-tests	Set up uv	2026-12-10T06:51:59.3121918Z Trying to find version for uv in: /home/runner/work/4thandgoal/4thandgoal/uv.toml
+rule-tests	Set up uv	2026-12-10T06:51:59.3122903Z Could not find file: /home/runner/work/4thandgoal/4thandgoal/uv.toml
+rule-tests	Set up uv	2026-12-10T06:51:59.3123871Z Trying to find version for uv in: /home/runner/work/4thandgoal/4thandgoal/pyproject.toml
+rule-tests	Set up uv	2026-12-10T06:51:59.3125114Z Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+rule-tests	Set up uv	2026-12-10T06:51:59.3133063Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+rule-tests	Set up uv	2026-12-10T06:51:59.3922071Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+rule-tests	Set up uv	2026-12-10T06:51:59.5245137Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/01cd35ec-04ec-450c-8dd1-219634e43b58 -f /home/runner/work/_temp/ab820db0-dba0-4bf8-93aa-d4c9c060abe4
+rule-tests	Set up uv	2026-12-10T06:51:59.8314119Z Added /home/runner/.local/bin to the path
+rule-tests	Set up uv	2026-12-10T06:51:59.8318056Z Added /opt/hostedtoolcache/uv/0.13.13/x86_64 to the path
+rule-tests	Set up uv	2026-12-10T06:51:59.8319599Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+rule-tests	Set up uv	2026-12-10T06:51:59.8320221Z Added /home/runner/work/_temp/uv-python-dir to the path
+rule-tests	Set up uv	2026-12-10T06:51:59.8346202Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+rule-tests	Set up uv	2026-12-10T06:51:59.8346600Z Successfully installed uv version 0.13.13
+rule-tests	Set up uv	2026-12-10T06:52:00.0546481Z Searching files using cache dependency glob: /home/runner/work/4thandgoal/4thandgoal/uv.lock
+rule-tests	Set up uv	2026-12-10T06:52:00.0596339Z /home/runner/work/4thandgoal/4thandgoal/uv.lock
+rule-tests	Set up uv	2026-12-10T06:52:00.0616165Z Found 1 files to hash.
+rule-tests	Set up uv	2026-12-10T06:52:00.0683385Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-unknown-3b07d35454b94689a1744f879ea2887c78472719d15b47fe5f5ff3ab1d725b0b
+rule-tests	Set up uv	2026-12-10T06:52:00.1809533Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-unknown-3b07d35454b94689a1744f879ea2887c78472719d15b47fe5f5ff3ab1d725b0b
+rule-tests	Set up uv	2026-12-10T06:52:00.7418350Z Received 30193594 of 30193594 (100.0%), 63.6 MBs/sec
+rule-tests	Set up uv	2026-12-10T06:52:00.7419075Z Cache Size: ~29 MB (30193594 B)
+rule-tests	Set up uv	2026-12-10T06:52:00.7444498Z [command]/usr/bin/tar -xf /home/runner/work/_temp/c359b499-2be0-4d7e-82de-60b16c685617/cache.tzst -P -C /home/runner/work/4thandgoal/4thandgoal --use-compress-program unzstd
+rule-tests	Set up uv	2026-12-10T06:52:01.0002984Z Cache restored successfully
+rule-tests	Set up uv	2026-12-10T06:52:01.0018290Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-unknown-3b07d35454b94689a1744f879ea2887c78472719d15b47fe5f5ff3ab1d725b0b
+rule-tests	Run the Python tests of the selection	﻿2026-12-10T06:52:01.1155279Z ##[group]Run uv run --locked --exact --package cornerstone pytest -q ${PYTHON_TESTS//apps\/pipeline\//}
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.1155992Z [36;1muv run --locked --exact --package cornerstone pytest -q ${PYTHON_TESTS//apps\/pipeline\//}[0m
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.1188276Z shell: /usr/bin/bash -e {0}
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.1188575Z env:
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.1188976Z   PYTHON_TESTS: apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.1189564Z   SITE_TESTS: apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.1190032Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.1190404Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.1190695Z ##[endgroup]
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.2090631Z Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.7284309Z  Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8559193Z Using CPython 3.11.18
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8559960Z Creating virtual environment at: /home/runner/work/4thandgoal/4thandgoal/.venv
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8622936Z    Building cpc-managers @ file:///home/runner/work/4thandgoal/4thandgoal/packages/managers/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8629693Z    Building cpc-midseason @ file:///home/runner/work/4thandgoal/4thandgoal/packages/midseason/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8630570Z    Building cornerstone @ file:///home/runner/work/4thandgoal/4thandgoal/apps/pipeline
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8631459Z    Building cpc-rankings @ file:///home/runner/work/4thandgoal/4thandgoal/packages/rankings/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8636668Z    Building cpc-sim @ file:///home/runner/work/4thandgoal/4thandgoal/packages/sim/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8637979Z    Building cpc-waiver @ file:///home/runner/work/4thandgoal/4thandgoal/packages/waiver/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8638967Z    Building cpc-analyzer @ file:///home/runner/work/4thandgoal/4thandgoal/packages/analyzer/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8639831Z    Building cpc-facts @ file:///home/runner/work/4thandgoal/4thandgoal/packages/facts/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8640702Z    Building cpc-league @ file:///home/runner/work/4thandgoal/4thandgoal/packages/league/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:01.8641558Z    Building cpc-week @ file:///home/runner/work/4thandgoal/4thandgoal/packages/week/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:02.1159437Z       Built cpc-waiver @ file:///home/runner/work/4thandgoal/4thandgoal/packages/waiver/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:02.1182843Z       Built cpc-week @ file:///home/runner/work/4thandgoal/4thandgoal/packages/week/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:02.1189947Z       Built cpc-managers @ file:///home/runner/work/4thandgoal/4thandgoal/packages/managers/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:02.1194169Z       Built cpc-sim @ file:///home/runner/work/4thandgoal/4thandgoal/packages/sim/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:02.1500563Z       Built cpc-rankings @ file:///home/runner/work/4thandgoal/4thandgoal/packages/rankings/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:02.1521194Z       Built cpc-analyzer @ file:///home/runner/work/4thandgoal/4thandgoal/packages/analyzer/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:02.1567217Z       Built cpc-league @ file:///home/runner/work/4thandgoal/4thandgoal/packages/league/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:02.1583305Z       Built cpc-midseason @ file:///home/runner/work/4thandgoal/4thandgoal/packages/midseason/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:02.1753155Z       Built cornerstone @ file:///home/runner/work/4thandgoal/4thandgoal/apps/pipeline
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:02.1758209Z       Built cpc-facts @ file:///home/runner/work/4thandgoal/4thandgoal/packages/facts/python
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:02.2350684Z Installed 45 packages in 58ms
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:05.2781098Z ......................                                                   [100%]
+rule-tests	Run the Python tests of the selection	2026-12-10T06:52:05.2781807Z 22 passed in 0.25s
+rule-tests	Set up pnpm	﻿2026-12-10T06:52:05.4678080Z ##[group]Run pnpm/action-setup@v6
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4678374Z with:
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4678604Z   package_json_file: apps/site/package.json
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4678883Z   dest: ~/setup-pnpm
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4679097Z   run_install: null
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4679320Z   cache: false
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4679546Z   cache_dependency_path: pnpm-lock.yaml
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4679811Z   standalone: false
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4680007Z env:
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4680371Z   PYTHON_TESTS: apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4680931Z   SITE_TESTS: apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4681379Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4681735Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+rule-tests	Set up pnpm	2026-12-10T06:52:05.4682020Z ##[endgroup]
+rule-tests	Set up pnpm	2026-12-10T06:52:05.6136234Z ##[group]Running self-installer...
+rule-tests	Set up pnpm	2026-12-10T06:52:06.8254752Z 
+rule-tests	Set up pnpm	2026-12-10T06:52:06.8255422Z added 1 package, and audited 2 packages in 937ms
+rule-tests	Set up pnpm	2026-12-10T06:52:06.8255940Z 
+rule-tests	Set up pnpm	2026-12-10T06:52:06.8256113Z 1 package is looking for funding
+rule-tests	Set up pnpm	2026-12-10T06:52:06.8256554Z   run `npm fund` for details
+rule-tests	Set up pnpm	2026-12-10T06:52:06.8264882Z 
+rule-tests	Set up pnpm	2026-12-10T06:52:06.8265348Z found 0 vulnerabilities
+rule-tests	Set up pnpm	2026-12-10T06:52:07.4776848Z Checking for updates...
+rule-tests	Set up pnpm	2026-12-10T06:52:07.7822082Z Switching pnpm from v11.28.10 to v10.12.4...
+rule-tests	Set up pnpm	2026-12-10T06:52:08.2505899Z .../v11/9f0-1a25eb93e04-edc1d81fd1c946b3 | Progress: resolved 1, reused 0, downloaded 0, added 0
+rule-tests	Set up pnpm	2026-12-10T06:52:08.2523704Z .../v11/9f0-1a25eb93e04-edc1d81fd1c946b3 |   +1 +
+rule-tests	Set up pnpm	2026-12-10T06:52:08.5002638Z .../v11/9f0-1a25eb93e04-edc1d81fd1c946b3 | Progress: resolved 1, reused 0, downloaded 1, added 1, done
+rule-tests	Set up pnpm	2026-12-10T06:52:08.8848670Z [WARN] Detected a pnpm v10 installation layout at PNPM_HOME. The pnpm shims at PNPM_HOME have been refreshed so the new version is active, but pnpm v11 expects bins in PNPM_HOME/bin. Run "pnpm setup" to migrate your PATH to the v11 layout.
+rule-tests	Set up pnpm	2026-12-10T06:52:08.8887007Z Successfully updated pnpm to v10.12.4
+rule-tests	Set up pnpm	2026-12-10T06:52:08.9141912Z ##[endgroup]
+rule-tests	Set up pnpm	2026-12-10T06:52:08.9142269Z Installation Completed!
+rule-tests	Set up Node	﻿2026-12-10T06:52:08.9278369Z ##[group]Run actions/setup-node@v7
+rule-tests	Set up Node	2026-12-10T06:52:08.9278668Z with:
+rule-tests	Set up Node	2026-12-10T06:52:08.9278884Z   node-version: 22
+rule-tests	Set up Node	2026-12-10T06:52:08.9279091Z   cache: pnpm
+rule-tests	Set up Node	2026-12-10T06:52:08.9279349Z   cache-dependency-path: pnpm-lock.yaml
+rule-tests	Set up Node	2026-12-10T06:52:08.9279639Z   check-latest: false
+rule-tests	Set up Node	2026-12-10T06:52:08.9279853Z   allow-alpha: false
+rule-tests	Set up Node	2026-12-10T06:52:08.9282077Z   token: ***
+rule-tests	Set up Node	2026-12-10T06:52:08.9282296Z   package-manager-cache: true
+rule-tests	Set up Node	2026-12-10T06:52:08.9282529Z env:
+rule-tests	Set up Node	2026-12-10T06:52:08.9282899Z   PYTHON_TESTS: apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+rule-tests	Set up Node	2026-12-10T06:52:08.9283462Z   SITE_TESTS: apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+rule-tests	Set up Node	2026-12-10T06:52:08.9283920Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+rule-tests	Set up Node	2026-12-10T06:52:08.9284279Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+rule-tests	Set up Node	2026-12-10T06:52:08.9284614Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+rule-tests	Set up Node	2026-12-10T06:52:08.9284898Z ##[endgroup]
+rule-tests	Set up Node	2026-12-10T06:52:09.0514069Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+rule-tests	Set up Node	2026-12-10T06:52:09.1411503Z ##[group]Environment details
+rule-tests	Set up Node	2026-12-10T06:52:09.4635539Z node: v22.23.5
+rule-tests	Set up Node	2026-12-10T06:52:09.4635948Z npm: 10.9.9
+rule-tests	Set up Node	2026-12-10T06:52:09.4636229Z yarn: 1.22.22
+rule-tests	Set up Node	2026-12-10T06:52:09.4637914Z ##[endgroup]
+rule-tests	Set up Node	2026-12-10T06:52:09.4660103Z [command]/home/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+rule-tests	Set up Node	2026-12-10T06:52:09.8023981Z /home/runner/setup-pnpm/node_modules/.bin/store/v10
+rule-tests	Set up Node	2026-12-10T06:52:09.9402521Z Cache hit for: node-cache-Linux-x64-pnpm-c42d92ead3475374ec5144f5185326472959858c163a8bafa6c38384ee9ae751
+rule-tests	Set up Node	2026-12-10T06:52:11.0467916Z Received 167772160 of 205943139 (81.5%), 160.0 MBs/sec
+rule-tests	Set up Node	2026-12-10T06:52:11.1853883Z Received 205943139 of 205943139 (100.0%), 172.6 MBs/sec
+rule-tests	Set up Node	2026-12-10T06:52:11.1854569Z Cache Size: ~196 MB (205943139 B)
+rule-tests	Set up Node	2026-12-10T06:52:11.1910448Z [command]/usr/bin/tar -xf /home/runner/work/_temp/466955ed-28e8-4cbf-8bed-f986b710c71d/cache.tzst -P -C /home/runner/work/4thandgoal/4thandgoal --use-compress-program unzstd
+rule-tests	Set up Node	2026-12-10T06:52:13.0505559Z Cache restored successfully
+rule-tests	Set up Node	2026-12-10T06:52:13.0581769Z Cache restored from key: node-cache-Linux-x64-pnpm-c42d92ead3475374ec5144f5185326472959858c163a8bafa6c38384ee9ae751
+rule-tests	Set up Bun	﻿2026-12-10T06:52:13.3575032Z ##[group]Run oven-sh/setup-bun@v2
+rule-tests	Set up Bun	2026-12-10T06:52:13.3575322Z with:
+rule-tests	Set up Bun	2026-12-10T06:52:13.3575542Z   bun-version-file: .bun-version
+rule-tests	Set up Bun	2026-12-10T06:52:13.3575802Z   no-cache: false
+rule-tests	Set up Bun	2026-12-10T06:52:13.3578088Z   token: ***
+rule-tests	Set up Bun	2026-12-10T06:52:13.3578302Z env:
+rule-tests	Set up Bun	2026-12-10T06:52:13.3578681Z   PYTHON_TESTS: apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+rule-tests	Set up Bun	2026-12-10T06:52:13.3579253Z   SITE_TESTS: apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+rule-tests	Set up Bun	2026-12-10T06:52:13.3579721Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+rule-tests	Set up Bun	2026-12-10T06:52:13.3580081Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+rule-tests	Set up Bun	2026-12-10T06:52:13.3580429Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+rule-tests	Set up Bun	2026-12-10T06:52:13.3580722Z ##[endgroup]
+rule-tests	Set up Bun	2026-12-10T06:52:13.5190599Z Obtained version 1.4.5 from .bun-version
+rule-tests	Set up Bun	2026-12-10T06:52:13.6598568Z Cache hit for: bun-bt+R5Jfb45wKToWjz8t3UoJqeBk=
+rule-tests	Set up Bun	2026-12-10T06:52:14.3882090Z Received 49962223 of 49962223 (100.0%), 82.2 MBs/sec
+rule-tests	Set up Bun	2026-12-10T06:52:14.3883002Z Cache Size: ~48 MB (49962223 B)
+rule-tests	Set up Bun	2026-12-10T06:52:14.4011124Z [command]/usr/bin/tar -xf /home/runner/work/_temp/f170fb35-e90a-4a14-9e1c-8833c1882f6a/cache.tzst -P -C /home/runner/work/4thandgoal/4thandgoal --use-compress-program unzstd
+rule-tests	Set up Bun	2026-12-10T06:52:14.5721990Z Cache restored successfully
+rule-tests	Set up Bun	2026-12-10T06:52:14.5747775Z [command]/home/runner/.bun/bin/bun --revision
+rule-tests	Set up Bun	2026-12-10T06:52:14.5784842Z 1.4.5+a7733435c
+rule-tests	Set up Bun	2026-12-10T06:52:14.5792568Z Using a cached version of Bun: 1.4.5+a7733435c
+rule-tests	Install the site dependencies	﻿2026-12-10T06:52:14.6188620Z ##[group]Run pnpm install --frozen-lockfile
+rule-tests	Install the site dependencies	2026-12-10T06:52:14.6189074Z [36;1mpnpm install --frozen-lockfile[0m
+rule-tests	Install the site dependencies	2026-12-10T06:52:14.6438121Z shell: /usr/bin/bash -e {0}
+rule-tests	Install the site dependencies	2026-12-10T06:52:14.6438432Z env:
+rule-tests	Install the site dependencies	2026-12-10T06:52:14.6438864Z   PYTHON_TESTS: apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+rule-tests	Install the site dependencies	2026-12-10T06:52:14.6439477Z   SITE_TESTS: apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+rule-tests	Install the site dependencies	2026-12-10T06:52:14.6439957Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+rule-tests	Install the site dependencies	2026-12-10T06:52:14.6440331Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+rule-tests	Install the site dependencies	2026-12-10T06:52:14.6440689Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+rule-tests	Install the site dependencies	2026-12-10T06:52:14.6440989Z ##[endgroup]
+rule-tests	Install the site dependencies	2026-12-10T06:52:14.9593301Z apps/site                                |  WARN  Unsupported engine: wanted: {"node":">=24"} (current: {"node":"v22.23.5","pnpm":"10.12.4"})
+rule-tests	Install the site dependencies	2026-12-10T06:52:14.9722756Z Scope: all 10 workspace projects
+rule-tests	Install the site dependencies	2026-12-10T06:52:15.0361503Z Lockfile is up to date, resolution step is skipped
+rule-tests	Install the site dependencies	2026-12-10T06:52:15.0712118Z Progress: resolved 1, reused 0, downloaded 0, added 0
+rule-tests	Install the site dependencies	2026-12-10T06:52:15.1294150Z Packages: +392
+rule-tests	Install the site dependencies	2026-12-10T06:52:15.1294913Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+rule-tests	Install the site dependencies	2026-12-10T06:52:16.0720857Z Progress: resolved 392, reused 392, downloaded 0, added 135
+rule-tests	Install the site dependencies	2026-12-10T06:52:16.2721009Z Progress: resolved 392, reused 392, downloaded 0, added 392, done
+rule-tests	Install the site dependencies	2026-12-10T06:52:16.5674357Z Done in 1.8s using pnpm v10.12.4
+rule-tests	Run the site tests of the selection	﻿2026-12-10T06:52:16.5809970Z ##[group]Run CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.5810578Z [36;1mCLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs[0m
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.5811061Z [36;1mbun test --isolate $(printf '../../%s ' $SITE_TESTS)[0m
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.5834555Z shell: /usr/bin/bash -e {0}
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.5834853Z env:
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.5835284Z   PYTHON_TESTS: apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.5835864Z   SITE_TESTS: apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.5836341Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.5836708Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.5837084Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.5837384Z ##[endgroup]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.8555697Z (node:2675) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/runner/work/4thandgoal/4thandgoal/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.8557929Z Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.8559180Z To eliminate this warning, add "type": "module" to /home/runner/work/4thandgoal/4thandgoal/apps/site/package.json.
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.8560223Z (Use `node --trace-warnings ...` to show where the warning was created)
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.8654249Z bun test v1.4.5 (a7733435c)
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.8673209Z 
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:16.8673976Z ##[group]src/readme-rule.test.ts:
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0825012Z (pass) the readme rule > finds the package folders [0.79ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0838374Z (pass) the readme rule > finds a README with the three headings and under 25 lines in each package folder [1.29ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0937068Z (pass) the readme rule > finds no tracked CLAUDE.md below the root [9.89ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0938342Z (pass) the readme rule > finds one offense in a README of 25 lines [0.19ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0939479Z (pass) the readme rule > finds one offense in a CLAUDE.md below the root [0.12ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0940413Z (pass) the readme rule > finds one offense in an AGENTS.md below the root [0.05ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0945078Z (pass) the readme rule > finds one offense in a folder on disk with one source file and no README [0.43ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0946828Z (pass) the readme rule > finds one offense in a README on disk with the headings out of order [0.23ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0947503Z 
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0948315Z ##[endgroup]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0951219Z 
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.0951838Z ##[group]src/tracker-rule.test.ts:
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1724433Z (pass) the tracker rule > finds the tracked tickets [9.73ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1863462Z (pass) the tracker rule > finds one row in the state file for each feature with an open ticket, and no other row [13.89ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1864562Z (pass) the tracker rule > reads a done, a wontfix, and a done with a note as closed, and a PRD as no ticket [0.10ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1865791Z (pass) the tracker rule > reads a plain Status line and a capital Done as closed, the same as the pipeline rule [0.21ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1866841Z (pass) the tracker rule > finds one offense at line 1 for a feature with an open ticket and no row [0.10ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1868093Z (pass) the tracker rule > finds one offense at the line of a row with no open ticket [0.12ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1868986Z (pass) the tracker rule > finds a ticket at backlog, names it, and passes a ticket with no Status line [0.09ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.1961386Z (pass) the tracker rule > gives each tracked ticket one of the nine statuses [9.16ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.2040248Z (pass) the tracker rule > finds one offense in a tracker folder on disk with one open ticket and an empty state file [7.87ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.2122517Z (pass) the tracker rule > counts a subfolder ticket for its feature and app, so a row of the other app does not cover it [8.21ms]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.2139142Z 
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.2139662Z ##[endgroup]
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.2139823Z 
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.2139992Z  18 pass
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.2140253Z  0 fail
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.2140535Z  19 expect() calls
+rule-tests	Run the site tests of the selection	2026-12-10T06:52:17.2140986Z Ran 18 tests across 2 files. [348.00ms]
+rule-tests	Post Set up Bun	﻿2026-12-10T06:52:17.2238246Z Post job cleanup.
+rule-tests	Post Set up Node	﻿2026-12-10T06:52:17.3812541Z Post job cleanup.
+rule-tests	Post Set up Node	2026-12-10T06:52:17.4918824Z Cache hit occurred on the primary key node-cache-Linux-x64-pnpm-c42d92ead3475374ec5144f5185326472959858c163a8bafa6c38384ee9ae751, not saving cache.
+rule-tests	Post Set up pnpm	﻿2026-12-10T06:52:17.5015537Z Post job cleanup.
+rule-tests	Post Set up pnpm	2026-12-10T06:52:17.6408239Z Pruning is unnecessary.
+rule-tests	Post Set up uv	﻿2026-12-10T06:52:17.6572762Z Post job cleanup.
+rule-tests	Post Set up uv	2026-12-10T06:52:17.7744097Z UV_CACHE_DIR is already set to /home/runner/work/_temp/setup-uv-cache
+rule-tests	Post Set up uv	2026-12-10T06:52:17.7745844Z UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+rule-tests	Post Set up uv	2026-12-10T06:52:17.7748783Z Cache hit occurred on key setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-unknown-3b07d35454b94689a1744f879ea2887c78472719d15b47fe5f5ff3ab1d725b0b, not saving cache.
+rule-tests	Post Check out the repository	﻿2026-12-10T06:52:17.8887296Z Post job cleanup.
+rule-tests	Post Check out the repository	2026-12-10T06:52:17.9756699Z [command]/usr/bin/git version
+rule-tests	Post Check out the repository	2026-12-10T06:52:17.9794214Z git version 2.56.1
+rule-tests	Post Check out the repository	2026-12-10T06:52:17.9825794Z Temporarily overriding HOME='/home/runner/work/_temp/fa8f13b3-06a9-4b82-8734-eeaf3978e054' before making global git config changes
+rule-tests	Post Check out the repository	2026-12-10T06:52:17.9827493Z Adding repository directory to the temporary git global config as a safe directory
+rule-tests	Post Check out the repository	2026-12-10T06:52:17.9840213Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4thandgoal/4thandgoal
+rule-tests	Post Check out the repository	2026-12-10T06:52:17.9871592Z Removing SSH command configuration
+rule-tests	Post Check out the repository	2026-12-10T06:52:17.9878079Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+rule-tests	Post Check out the repository	2026-12-10T06:52:17.9912320Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0228256Z Removing HTTP extra header
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0234817Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0279566Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0528609Z Removing includeIf entries pointing to credentials config files
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0552869Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0573850Z includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0574663Z includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0575232Z includeif.gitdir:/github/workspace/.git.path
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0575910Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0582988Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0603681Z /home/runner/work/_temp/git-credentials-f458744c-aa45-4a82-beb3-02955249c7ab.config
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.0630454Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-f458744c\-aa45\-4a82\-beb3\-02955249c7ab\.config
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.3723540Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.3748663Z /home/runner/work/_temp/git-credentials-f458744c-aa45-4a82-beb3-02955249c7ab.config
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.3759089Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-f458744c\-aa45\-4a82\-beb3\-02955249c7ab\.config
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.3796169Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.3816791Z /github/runner_temp/git-credentials-f458744c-aa45-4a82-beb3-02955249c7ab.config
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.3822958Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-f458744c\-aa45\-4a82\-beb3\-02955249c7ab\.config
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.3856121Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.3878184Z /github/runner_temp/git-credentials-f458744c-aa45-4a82-beb3-02955249c7ab.config
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.3887050Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-f458744c\-aa45\-4a82\-beb3\-02955249c7ab\.config
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.3922415Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+rule-tests	Post Check out the repository	2026-12-10T06:52:18.4184996Z Removing credentials config '/home/runner/work/_temp/git-credentials-f458744c-aa45-4a82-beb3-02955249c7ab.config'
+rule-tests	Complete job	﻿2026-12-10T06:52:18.4338332Z Cleaning up orphan processes

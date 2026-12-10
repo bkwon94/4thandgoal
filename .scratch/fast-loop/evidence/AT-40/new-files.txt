@@ -1,0 +1,3 @@
+$ find .scratch -newer /private/tmp/claude-503/s/192886394717/scratchpad/smoke-runs/at40.marker -type f
+.scratch/fast-loop/evidence/AT-40/1280-light.png
+[exit 0]

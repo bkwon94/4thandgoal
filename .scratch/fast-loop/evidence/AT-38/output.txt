@@ -1,0 +1,17 @@
+$ git worktree list; command ls -d .claude/worktrees/fast-loop-ev-38 .claude/worktrees/fast-loop-ev-38/node_modules .claude/worktrees/fast-loop-ev-38/apps/site/node_modules .claude/worktrees/fast-loop-ev-38/apps/site/.next; git -C .claude/worktrees/fast-loop-ev-38 log --oneline -1; git branch --no-merged fast-loop | grep fast-loop-ev-38
+/Users/brian.kwon/repos/4thandgoal                                          69e557d9 [main]
+/Users/brian.kwon/repos/4thandgoal-oracles                                  cb20228f [oracles-explore]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/bug-door-reduced-fade  36173d88 [bug-door-reduced-fade]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop              3c393301 [fast-loop]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-38        91fee9bb [fast-loop-ev-38]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-a         3c393301 [fast-loop-ev-a]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-b         3c393301 [fast-loop-ev-b]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-ci        ef10bc8c [fast-loop-ev-site-1]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-fix-d        3c393301 [fast-loop-fix-d]
+ls: .claude/worktrees/fast-loop-ev-38/apps/site/.next: No such file or directory
+.claude/worktrees/fast-loop-ev-38
+.claude/worktrees/fast-loop-ev-38/apps/site/node_modules
+.claude/worktrees/fast-loop-ev-38/node_modules
+91fee9bb Throwaway commit for AT-38
++ fast-loop-ev-38
+[exit 0]

@@ -1,0 +1,22 @@
+$ git show --stat --patch f7302821c85262eb97894e63e09d2d09f37a02f1
+commit f7302821c85262eb97894e63e09d2d09f37a02f1
+Author: brianbuoy <brian.kwon@buoyhealth.com>
+Date:   Thu Dec 10 01:54:05 2026 -0500
+
+    Add a line to docs/adr/README.md (fast-loop evidence, AT-14 run 3)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/adr/README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/docs/adr/README.md b/docs/adr/README.md
+index 2c86859f..7837466b 100644
+--- a/docs/adr/README.md
++++ b/docs/adr/README.md
+@@ -62,3 +62,5 @@ An ADR from 0022 on has one number, so it needs no map. Some numbers hold more t
+ | 0039 | [The whole site is built from ui-sdk](0039-the-whole-site-is-built-from-ui-sdk.md) |
+ | 0040 | [A rule lives in a script, and its prose goes](0040-a-rule-lives-in-a-script-and-its-prose-goes.md) |
+ | 0041 | [A PR gets a diff run, and the full run on main gates the deploy](0041-a-pr-gets-a-diff-run-and-the-full-run-gates-the-deploy.md) |
++
++This line is a throwaway change for the fast-loop evidence, AT-14 run 3.

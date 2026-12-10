@@ -1,0 +1,36 @@
+$ ps -axo pid,ppid,pgid,etime,command | grep -E 'fast-loop/apps/site|heavy_run|playwright|api-evidence|uvicorn|http.server|smoke' | grep -v grep
+86368 86257 86248       00:32 /bin/sh -c node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 24 ? 1 : 0)' 2>/dev/null || { echo "Node 24 or later must be first on PATH. Fix: put Node 24 first on PATH, such as with nvm use 24."; exit 1; }; python3 -B scripts/changed_apps.py --groups --staged; python3 -B scripts/heavy_run.py check-fast -- python3 -B scripts/parallel.py scripts 'echo "==> scripts: check-fast"; python3 -B scripts/scripts_lane.py scripts' site 'echo "==> site: check-fast"; BUN_TEST_WORKERS=3  LINT_FILES="" FMT_FILES="" env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_PREFIX -u GIT_WORK_TREE pnpm --dir apps/site check:fast' python 'set -e; echo "==> pipeline: check-fast"; make -C apps/pipeline check-fast;  echo "==> api: check-fast"; make -C apps/api check-fast; echo "==> packages/analyzer: check-fast"; make -C packages/analyzer/python check-fast;  echo "==> packages/design: check-fast"; echo "The site check covers it.";  echo "==> packages/facts: check-fast"; make -C packages/facts/python check-fast;  echo "==> packages/league: check-fast"; make -C packages/league/python check-fast;  echo "==> packages/managers: check-fast"; make -C packages/managers/python check-fast;  echo "==> packages/midseason: check-fast"; make -C packages/midseason/python check-fast;  echo "==> packages/rankings: check-fast"; make -C packages/rankings/python check-fast;  echo "==> packages/sim: check-fast"; make -C packages/sim/python check-fast;  echo "==> packages/waiver: check-fast"; make -C packages/waiver/python check-fast;  echo "==> packages/week: check-fast"; make -C packages/week/python check-fast; '
+86423 86368 86248       00:32 /Users/brian.kwon/.pyenv/versions/3.11.10/bin/python3 -B scripts/heavy_run.py check-fast -- python3 -B scripts/parallel.py scripts echo "==> scripts: check-fast"; python3 -B scripts/scripts_lane.py scripts site echo "==> site: check-fast"; BUN_TEST_WORKERS=3  LINT_FILES="" FMT_FILES="" env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_PREFIX -u GIT_WORK_TREE pnpm --dir apps/site check:fast python set -e; echo "==> pipeline: check-fast"; make -C apps/pipeline check-fast;  echo "==> api: check-fast"; make -C apps/api check-fast; echo "==> packages/analyzer: check-fast"; make -C packages/analyzer/python check-fast;  echo "==> packages/design: check-fast"; echo "The site check covers it.";  echo "==> packages/facts: check-fast"; make -C packages/facts/python check-fast;  echo "==> packages/league: check-fast"; make -C packages/league/python check-fast;  echo "==> packages/managers: check-fast"; make -C packages/managers/python check-fast;  echo "==> packages/midseason: check-fast"; make -C packages/midseason/python check-fast;  echo "==> packages/rankings: check-fast"; make -C packages/rankings/python check-fast;  echo "==> packages/sim: check-fast"; make -C packages/sim/python check-fast;  echo "==> packages/waiver: check-fast"; make -C packages/waiver/python check-fast;  echo "==> packages/week: check-fast"; make -C packages/week/python check-fast; 
+86762 50002 86762       00:30 /Users/brian.kwon/.pyenv/versions/3.11.7/bin/python3 -m http.server 18937 --bind 127.0.0.1
+$ lsof -nP -iTCP -sTCP:LISTEN -a -u brian.kwon
+COMMAND     PID       USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+rapportd    653 brian.kwon   19u  IPv6 0xf2c02ded97dcb265      0t0  TCP *:50838 (LISTEN)
+rapportd    653 brian.kwon   22u  IPv4 0x84374484171eb5ff      0t0  TCP *:50538 (LISTEN)
+rapportd    653 brian.kwon   23u  IPv6 0x9202da3ebcb60410      0t0  TCP *:50538 (LISTEN)
+rapportd    653 brian.kwon   25u  IPv6 0xcd87217c5e82b151      0t0  TCP *:50839 (LISTEN)
+ControlCe   665 brian.kwon    9u  IPv4 0xf77b5e99c92722c7      0t0  TCP *:7000 (LISTEN)
+ControlCe   665 brian.kwon   10u  IPv6 0xb39b1db006e65009      0t0  TCP *:7000 (LISTEN)
+ControlCe   665 brian.kwon   11u  IPv4 0xe0f9961e0e932719      0t0  TCP *:5000 (LISTEN)
+ControlCe   665 brian.kwon   12u  IPv6 0x2a5c076d9abf15ef      0t0  TCP *:5000 (LISTEN)
+ARDAgent    737 brian.kwon    9u  IPv6 0x84371968872703a2      0t0  TCP *:3283 (LISTEN)
+2.1.340    4235 brian.kwon   23u  IPv4 0x13f645c467a98a10      0t0  TCP 127.0.0.1:49991 (LISTEN)
+2.1.335   16532 brian.kwon   20u  IPv4 0xc8107e6dcc8ce16a      0t0  TCP 127.0.0.1:61192 (LISTEN)
+agent-bro 17698 brian.kwon    9u  IPv4 0xb6fce78e7877d2b1      0t0  TCP 127.0.0.1:58113 (LISTEN)
+Google    17699 brian.kwon   57u  IPv4 0x78dd97eb39e0c277      0t0  TCP 127.0.0.1:58114 (LISTEN)
+agent-bro 19346 brian.kwon    9u  IPv4 0x5dc6d78558c86e36      0t0  TCP 127.0.0.1:61417 (LISTEN)
+Google    19347 brian.kwon   53u  IPv4 0x2330009af3979287      0t0  TCP 127.0.0.1:61418 (LISTEN)
+2.1.335   24345 brian.kwon   22u  IPv4 0x3859468b6868f8fa      0t0  TCP 127.0.0.1:61681 (LISTEN)
+2.1.339   24942 brian.kwon   23u  IPv4 0xd8a6c89a73693627      0t0  TCP 127.0.0.1:50894 (LISTEN)
+agent-bro 26537 brian.kwon    9u  IPv4  0xde772d577111044      0t0  TCP 127.0.0.1:63597 (LISTEN)
+2.1.336   28891 brian.kwon   26u  IPv4 0xacd4040b647990da      0t0  TCP 127.0.0.1:54797 (LISTEN)
+2.1.339   30248 brian.kwon   22u  IPv4 0x7c220c23fc91e96b      0t0  TCP 127.0.0.1:65126 (LISTEN)
+2.1.337   35564 brian.kwon   23u  IPv4 0x51e2f51d7f8344df      0t0  TCP 127.0.0.1:52976 (LISTEN)
+2.1.339   50002 brian.kwon   25u  IPv4 0x5bfd2255c8afc6fa      0t0  TCP 127.0.0.1:58784 (LISTEN)
+2.1.341   60760 brian.kwon   28u  IPv4 0xce7344b0448492e0      0t0  TCP 127.0.0.1:55537 (LISTEN)
+2.1.336   74471 brian.kwon   30u  IPv4 0x84e048ec83aaabfd      0t0  TCP 127.0.0.1:53485 (LISTEN)
+agent-bro 76674 brian.kwon    9u  IPv4 0x4eb7bd16676d49db      0t0  TCP 127.0.0.1:53249 (LISTEN)
+2.1.339   79438 brian.kwon   21u  IPv4 0xab54023cdaeada2d      0t0  TCP 127.0.0.1:58737 (LISTEN)
+terminal- 81965 brian.kwon   34u  IPv4 0xb097c828ebc3dc7a      0t0  TCP 127.0.0.1:52069 (LISTEN)
+native-sc 82032 brian.kwon   34u  IPv4 0xb097c828ebc3dc7a      0t0  TCP 127.0.0.1:52069 (LISTEN)
+python3.1 86762 brian.kwon    3u  IPv4 0x4b0eabeec3c39ace      0t0  TCP 127.0.0.1:18937 (LISTEN)
+2.1.335   99541 brian.kwon   19u  IPv4  0x996cbbd48abe1b7      0t0  TCP 127.0.0.1:60786 (LISTEN)

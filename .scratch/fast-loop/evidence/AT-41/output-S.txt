@@ -1,0 +1,1234 @@
+$ git grep -n -i "e" -- AGENTS.md '*/AGENTS.md' '.claude/plugin/skills/**' '.claude/skills/**' 'apps/*/AGENTS.md'
+.claude/plugin/skills/implement/SKILL.md:2:name: implement
+.claude/plugin/skills/implement/SKILL.md:3:description: Build the tickets of one feature of this repo on its Spec branch, one Ticket branch and worktree per ticket, then review the change, record the evidence of each acceptance test, and open one PR to main. Use after 4ag:to-tickets, when Brian names a feature under .scratch/ with a PRD, an ACCEPTANCE.md, and tickets.
+.claude/plugin/skills/implement/SKILL.md:4:argument-hint: '<feature slug>'
+.claude/plugin/skills/implement/SKILL.md:7:# Implement
+.claude/plugin/skills/implement/SKILL.md:9:Build one spec and open its PR. The Spec branch `<slug>` holds the work. Each ticket builds on its own Ticket branch `<slug>-<NN>` and merges into the Spec branch. One PR goes from the Spec branch to `main`. Brian merges it when the check `verdict` is green (ADR 0019, ADR 0026).
+.claude/plugin/skills/implement/SKILL.md:11:The agent records the evidence of each acceptance test. The agent never gives a Test verdict, because the agent wrote the code. A fresh subagent, the Judge, gives each Test verdict.
+.claude/plugin/skills/implement/SKILL.md:13:## The queue
+.claude/plugin/skills/implement/SKILL.md:15:Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+.claude/plugin/skills/implement/SKILL.md:17:Then pull the triage of Brian into the Spec worktree. See step 3 of [The Spec branch](build.md#the-spec-branch).
+.claude/plugin/skills/implement/SKILL.md:19:## Before you start
+.claude/plugin/skills/implement/SKILL.md:21:Run `python3 scripts/preflight.py implement <slug>`.
+.claude/plugin/skills/implement/SKILL.md:23:1. Check that these global skills are in the available skill list: `tdd`, `code-review`, `resolving-merge-conflicts`, `agent-browser`. The `4ag` skills ship with this skill, so do not check them.
+.claude/plugin/skills/implement/SKILL.md:24:2. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
+.claude/plugin/skills/implement/SKILL.md:25:3. Read the PRD, `ACCEPTANCE.md`, each ticket, `docs/agents/issue-tracker.md`, and the Workflow section of `GLOSSARY.md`.
+.claude/plugin/skills/implement/SKILL.md:27:## The stages
+.claude/plugin/skills/implement/SKILL.md:29:Do the stages in order. Each stage has a stop rule. When a stop rule fires, do not go to the next stage.
+.claude/plugin/skills/implement/SKILL.md:31:1. **The build.** Make the worktrees, build each ticket with a subagent, and merge each ticket into the Spec branch. See [`build.md`](build.md).
+.claude/plugin/skills/implement/SKILL.md:32:2. **The review.** Run `code-review` on the Spec branch against `main`, and fix the findings. See [`build.md`](build.md#stage-2-the-review).
+.claude/plugin/skills/implement/SKILL.md:33:3. **The evidence.** Run the smoke run, record the evidence of each `AT-<n>`, and write `EVIDENCE.md`. See [`evidence.md`](evidence.md).
+.claude/plugin/skills/implement/SKILL.md:34:4. **The Judge.** Start a fresh Judge, commit its `VERDICTS.md`, and do one fix round after a FAIL. See [`judge.md`](judge.md).
+.claude/plugin/skills/implement/SKILL.md:35:5. **The PR.** Push the Spec branch and open one PR to `main`. See [`pr.md`](pr.md).
+.claude/plugin/skills/implement/SKILL.md:37:## The rules
+.claude/plugin/skills/implement/SKILL.md:39:- Run each `git worktree` command in the main checkout. Commit only in a worktree, never on `main`.
+.claude/plugin/skills/implement/SKILL.md:40:- Never use `--no-verify`. Never force-push. Never merge to `main`. Brian merges the PR.
+.claude/plugin/skills/implement/SKILL.md:41:- Set a ticket to `in-review` after its merge into the Spec branch. Before the push of stage 5, set each `in-review` ticket to `done` and remove the feature row from `docs/agents/state.md`, in one commit. A `blocked` ticket stays open. See [`pr.md`](pr.md#close-the-tickets).
+.claude/plugin/skills/implement/SKILL.md:42:- The squash merge puts `done` on `main`. A PR that never merges never puts `done` on `main`.
+.claude/plugin/skills/implement/SKILL.md:43:- Run the smoke run after the last ticket, before the Judge. A red smoke run stops the work before the Judge. See [`evidence.md`](evidence.md#the-smoke-run).
+.claude/plugin/skills/implement/SKILL.md:44:- Never write a Test verdict. Never change a line of `VERDICTS.md`: only the Judge writes it. See [`judge.md`](judge.md).
+.claude/plugin/skills/implement/SKILL.md:45:- Never write the line `Test verdicts` in a PR comment. See [`pr.md`](pr.md#the-agent-marker).
+.claude/plugin/skills/implement/SKILL.md:47:## A second start
+.claude/plugin/skills/implement/SKILL.md:49:If the Spec branch already has an open PR, read [`pr.md`](pr.md#a-second-start).
+.claude/plugin/skills/implement/SKILL.md:51:## The end
+.claude/plugin/skills/implement/SKILL.md:53:Run `python3 scripts/worktree.py --remove <slug>`.
+.claude/plugin/skills/implement/SKILL.md:55:Give Brian the PR address and the Test verdicts of the Judge. Brian needs to post no comment. He may check the work on the local dev server. A FAIL from Brian in a PR comment blocks the merge. Tell Brian to run `4ag:review <PR number>` for a FAIL or a review comment.
+.claude/plugin/skills/implement/SKILL.md:57:Brian can run `/4ag:retro <PR number>` to review the run. It is his choice.
+.claude/plugin/skills/implement/SKILL.md:59:If stage 4 ends with a BLOCKED test, no PR opens. Give Brian each BLOCKED test and the reason of the Judge.
+.claude/plugin/skills/implement/build.md:1:# The build and the review
+.claude/plugin/skills/implement/build.md:3:Stages 1 and 2 of `4ag:implement`. The main checkout is the repo root on `main`. Run each `git worktree` command there.
+.claude/plugin/skills/implement/build.md:5:Put Node 24 or later first on PATH. Your own merge commits and `make check-fast` runs need it too.
+.claude/plugin/skills/implement/build.md:7:## Stage 1: the build
+.claude/plugin/skills/implement/build.md:9:### The Spec branch
+.claude/plugin/skills/implement/build.md:11:1. Run `python3 scripts/worktree.py <slug> main`.
+.claude/plugin/skills/implement/build.md:12:2. If `main` has commits that the Spec branch does not have, run `git merge --no-edit main` in the Spec worktree. A conflict stops the build: tell Brian.
+.claude/plugin/skills/implement/build.md:13:3. Run `python3 scripts/queue.py pull <slug>` in the Spec worktree. Commit each changed `Status:` line.
+.claude/plugin/skills/implement/build.md:15:### The frontier
+.claude/plugin/skills/implement/build.md:17:Run `python3 scripts/frontier.py <slug>`.
+.claude/plugin/skills/implement/build.md:19:If the frontier is empty and no ticket is `ready-for-agent`, go to stage 2.
+.claude/plugin/skills/implement/build.md:21:### Build one ticket
+.claude/plugin/skills/implement/build.md:23:For each ticket `<NN>` of the frontier:
+.claude/plugin/skills/implement/build.md:25:1. Run `python3 scripts/worktree.py <slug>-<NN> <slug>`.
+.claude/plugin/skills/implement/build.md:26:2. Start a fresh subagent. Give it the brief below. Start the subagents of one frontier at the same time, within the limit of the harness.
+.claude/plugin/skills/implement/build.md:28:The brief of the subagent:
+.claude/plugin/skills/implement/build.md:30:```text
+.claude/plugin/skills/implement/build.md:31:Build ticket <NN> of the feature <slug> in the 4thandgoal repo.
+.claude/plugin/skills/implement/build.md:33:Work only in the worktree <absolute path of .claude/worktrees/<slug>-<NN>>, on the branch <slug>-<NN>.
+.claude/plugin/skills/implement/build.md:34:Read AGENTS.md, the AGENTS.md of each app you change, .scratch/<slug>/PRD.md, .scratch/<slug>/ACCEPTANCE.md,
+.claude/plugin/skills/implement/build.md:35:and .scratch/<slug>/issues/<NN>-*.md.
+.claude/plugin/skills/implement/build.md:37:Put Node 24 or later first on PATH.
+.claude/plugin/skills/implement/build.md:39:1. Load the skill `tdd`. Build the behavior of the ticket test-first, with real data and no mock.
+.claude/plugin/skills/implement/build.md:40:2. Tick each box of the ticket that a test or a real run proves. Leave the Status line as it is.
+.claude/plugin/skills/implement/build.md:41:3. Run `make check-fast BASE=<slug>` at the root of the worktree. It must pass.
+.claude/plugin/skills/implement/build.md:42:4. Commit with a plain `git commit`. The hook must pass. Never use --no-verify.
+.claude/plugin/skills/implement/build.md:43:5. Push nothing. Start no dev server: the evidence stage runs after the merge.
+.claude/plugin/skills/implement/build.md:44:6. Report the commit ids and the test count.
+.claude/plugin/skills/implement/build.md:46:If you cannot make the ticket true, put back each file that you changed, and return
+.claude/plugin/skills/implement/build.md:47:`STUCK: <what I tried / what failed / what I need>`.
+.claude/plugin/skills/implement/build.md:49:Write all output in Simplified Technical English. Rules: `~/.claude/rules/communication/simplified-technical-english.md`.
+.claude/plugin/skills/implement/build.md:50:Active voice, present tense, one instruction per sentence, 20 words or fewer, no `-ing` as a verb, plain words.
+.claude/plugin/skills/implement/build.md:51:Code, technical names, and quoted output are exempt. Refer to Brian by name.
+.claude/plugin/skills/implement/build.md:54:### Merge one ticket
+.claude/plugin/skills/implement/build.md:56:Merge one ticket at a time, in the Spec worktree. The other subagents continue meanwhile. This is the merge rule. Stage 2 uses it for each fix branch too.
+.claude/plugin/skills/implement/build.md:58:1. Run `python3 scripts/merge_ticket.py <slug>-<NN>`.
+.claude/plugin/skills/implement/build.md:59:2. If the merge has a conflict, resolve it yourself in the Spec worktree. Load the skill `resolving-merge-conflicts`. Start no subagent for the conflict: a send-back costs 10 to 40 minutes per ticket. Commit the merge with the hook. If the hook fails, go to step 3 with its output.
+.claude/plugin/skills/implement/build.md:60:3. If the check fails, send the failure to the subagent of the ticket, with the conflicted files and the red output.
+.claude/plugin/skills/implement/build.md:61:4. Find the frontier again, and build each new ticket.
+.claude/plugin/skills/implement/build.md:63:### A blocked ticket
+.claude/plugin/skills/implement/build.md:65:If a subagent returns `STUCK`, or a ticket conflicts with the spec or an ADR:
+.claude/plugin/skills/implement/build.md:67:1. Set the Status of the ticket to `blocked` in the Spec worktree. Add the reason as a comment under `## Comments`. Commit. Then run `python3 scripts/queue.py push <path of the ticket>`.
+.claude/plugin/skills/implement/build.md:68:2. Run `python3 scripts/worktree.py --remove <slug>-<NN> --force`.
+.claude/plugin/skills/implement/build.md:69:3. Continue with each ticket that the blocked ticket does not block.
+.claude/plugin/skills/implement/build.md:71:**Stop rule of stage 1.** Go to stage 2 when the frontier is empty and no subagent works. Each ticket is then `in-review`, `blocked`, or behind a `blocked` ticket. If no ticket is `in-review`, stop. Tell Brian which tickets are blocked and why.
+.claude/plugin/skills/implement/build.md:73:## Stage 2: the review
+.claude/plugin/skills/implement/build.md:75:1. In the Spec worktree, load the skill `code-review`. The fixed point is `main`. The spec is `.scratch/<slug>/PRD.md`.
+.claude/plugin/skills/implement/build.md:76:2. If you do not fix a finding, write down its id and the reason, such as a conflict with an ADR. The PR body lists it.
+.claude/plugin/skills/implement/build.md:77:3. List the files that each finding to fix changes.
+.claude/plugin/skills/implement/build.md:78:4. Sort the findings into groups that share no file. Two findings that share a file go in the same group. Give each group a letter: `a`, `b`, and so on.
+.claude/plugin/skills/implement/build.md:79:5. Check that no two groups share a file. Write the table of the groups, with the findings and the files of each.
+.claude/plugin/skills/implement/build.md:80:6. For each group:
+.claude/plugin/skills/implement/build.md:81:   Run `python3 scripts/worktree.py <slug>-fix-<letter> <slug>`.
+.claude/plugin/skills/implement/build.md:82:7. Start a fresh subagent per group. Start the subagents of all groups at the same time, within the limit of the harness. Give each one the brief below.
+.claude/plugin/skills/implement/build.md:83:8. Merge each fix branch into the Spec branch under the merge rule of stage 1, one at a time. Read `<slug>-fix-<letter>` for `<slug>-<NN>`. Skip step 4, the frontier.
+.claude/plugin/skills/implement/build.md:84:9. Run `make check-fast BASE=main` again. The CI check `Check` on the PR runs the diff run.
+.claude/plugin/skills/implement/build.md:86:The brief of a fix subagent:
+.claude/plugin/skills/implement/build.md:88:```text
+.claude/plugin/skills/implement/build.md:89:Fix the review findings of group <letter> of the feature <slug> in the 4thandgoal repo.
+.claude/plugin/skills/implement/build.md:91:Work only in the worktree <absolute path of .claude/worktrees/<slug>-fix-<letter>>, on the branch <slug>-fix-<letter>.
+.claude/plugin/skills/implement/build.md:92:Read AGENTS.md, the AGENTS.md of each app you change, and .scratch/<slug>/PRD.md.
+.claude/plugin/skills/implement/build.md:94:Put Node 24 or later first on PATH.
+.claude/plugin/skills/implement/build.md:96:The findings, each with its id, its text, and its files:
+.claude/plugin/skills/implement/build.md:97:<the findings of the group>
+.claude/plugin/skills/implement/build.md:99:1. Fix each finding in its own commit. Name the finding id in the commit message.
+.claude/plugin/skills/implement/build.md:100:2. Change only the files of the group. If a fix needs another file, stop and report it.
+.claude/plugin/skills/implement/build.md:101:3. Run `make check-fast BASE=<slug>` at the root of the worktree before each commit. It must pass.
+.claude/plugin/skills/implement/build.md:102:4. Commit with a plain `git commit`. The hook must pass. Never use --no-verify.
+.claude/plugin/skills/implement/build.md:103:5. Push nothing. Start no dev server.
+.claude/plugin/skills/implement/build.md:104:6. Report the commit id of each finding.
+.claude/plugin/skills/implement/build.md:106:If you cannot fix a finding, put back each file that it changed, and report
+.claude/plugin/skills/implement/build.md:107:`STUCK: <finding id> / <what I tried / what failed / what I need>`.
+.claude/plugin/skills/implement/build.md:109:Write all output in Simplified Technical English. Rules: `~/.claude/rules/communication/simplified-technical-english.md`.
+.claude/plugin/skills/implement/build.md:110:Active voice, present tense, one instruction per sentence, 20 words or fewer, no `-ing` as a verb, plain words.
+.claude/plugin/skills/implement/build.md:111:Code, technical names, and quoted output are exempt. Refer to Brian by name.
+.claude/plugin/skills/implement/build.md:114:**Stop rule of stage 2.** If the check fails after the fixes, stop. Tell Brian the failed rule and the commit that broke it.
+.claude/plugin/skills/implement/evidence.md:1:# The evidence
+.claude/plugin/skills/implement/evidence.md:3:Stage 3 of `4ag:implement`. Record the evidence of each acceptance test `AT-<n>` of `.scratch/<slug>/ACCEPTANCE.md`. The evidence uses real data and a real build, with no mock (ADR 0020).
+.claude/plugin/skills/implement/evidence.md:5:The evidence states what the instrument showed. Only the Judge gives a Test verdict, in stage 4 (ADR 0026).
+.claude/plugin/skills/implement/evidence.md:7:## Before the first test
+.claude/plugin/skills/implement/evidence.md:9:1. Start after the last commit of stage 2, so that each file shows the head commit. Write down `git rev-parse --short HEAD`.
+.claude/plugin/skills/implement/evidence.md:10:2. Skip a test whose ticket is `blocked`, or is behind a `blocked` ticket. Its entry in `EVIDENCE.md` names the ticket.
+.claude/plugin/skills/implement/evidence.md:11:3. Skip a test with the word `Retired` in its title.
+.claude/plugin/skills/implement/evidence.md:13:## The background check
+.claude/plugin/skills/implement/evidence.md:15:Run one `make check` for each spec (`.scratch/fast-cycle/decisions/05-grill-local-full-check.md`). It adds no wall time, because the evidence stage takes longer than the check.
+.claude/plugin/skills/implement/evidence.md:17:1. Start it first, before the first test. Run `make check` in the Spec worktree, and run it in the background. Write the output to a log file in a scratch folder outside the repo, such as `make check > <scratch>/<slug>-check.log 2>&1`. A log in the repo is an untracked file, so the first step of stage 4 fails and the log can get into an evidence commit.
+.claude/plugin/skills/implement/evidence.md:18:2. Write down the start time.
+.claude/plugin/skills/implement/evidence.md:19:3. Do not start the evidence of a test until the run is live.
+.claude/plugin/skills/implement/evidence.md:21:**One `uv run` for each checkout.** Run no other `uv run --exact --package` in the Spec worktree while the check is live. Two members share one `.venv` and break each other (`.scratch/fast-cycle/decisions/09-research-parallel-pytest.md`). If you do, a run fails at random with a broken environment.
+.claude/plugin/skills/implement/evidence.md:23:The site evidence runner does not use `uv run`, so it runs at the same time. A pipeline test that needs `uv run` has two choices. Run it in a detached worktree of its own, or wait for the background run to end. The command `evidence-flags` uses `uv run`, so it takes the same two choices.
+.claude/plugin/skills/implement/evidence.md:25:Before the push, read the result of the run.
+.claude/plugin/skills/implement/evidence.md:27:- A green run needs no more work. The push does not wait on a run that is already green.
+.claude/plugin/skills/implement/evidence.md:28:- Fix a red run before the push. Run again only the check of the failed member: `make -C apps/<app> check`. Do not run `make check` again.
+.claude/plugin/skills/implement/evidence.md:29:- If a test of the spec covers the background check, record the start time, the end time, and the last lines of the log in its evidence.
+.claude/plugin/skills/implement/evidence.md:31:## The smoke run
+.claude/plugin/skills/implement/evidence.md:33:Run one smoke run after the last ticket merge, before the first site test and before the Judge. Skip it only when the diff of the spec against `main` has no change to `apps/site/` or `apps/api/`. See the `verify` skill.
+.claude/plugin/skills/implement/evidence.md:35:1. Pick the flows: `pnpm --dir apps/site pick --base main`.
+.claude/plugin/skills/implement/evidence.md:36:2. Run the flows: `pnpm --dir apps/site smoke --out .scratch/<slug>/evidence/smoke <flow name> ...`. The run starts and stops its own local API.
+.claude/plugin/skills/implement/evidence.md:37:3. Put the last line of `smoke.log` at the top of `EVIDENCE.md`, with the path of the smoke folder `evidence/smoke/`.
+.claude/plugin/skills/implement/evidence.md:39:The folder `evidence/smoke/` holds `smoke.log`, `api.log`, and the shots of each flow.
+.claude/plugin/skills/implement/evidence.md:41:A red smoke run is a red check. Fix the cause with a fix group, and run the smoke run again once. If it is still red, stop before the Judge. Tell Brian the log. Start no Judge and open no PR.
+.claude/plugin/skills/implement/evidence.md:43:## The rebuild list
+.claude/plugin/skills/implement/evidence.md:45:Skip this part when the spec does not change the output of the pipeline on purpose.
+.claude/plugin/skills/implement/evidence.md:47:1. Write `.scratch/<slug>/REBUILD.md`. It lists each value that the spec changes on purpose.
+.claude/plugin/skills/implement/evidence.md:48:2. Write one value on each line, in this shape: `- <client> <file> <JSON path>: <reason>`. The check `scripts/rebuild.py` reads these lines.
+.claude/plugin/skills/implement/evidence.md:49:3. Run the rebuild after the last ticket merge. Save its output as `.scratch/<slug>/evidence/rebuild.log`.
+.claude/plugin/skills/implement/evidence.md:50:4. Name `REBUILD.md` and `evidence/rebuild.log` in `EVIDENCE.md`.
+.claude/plugin/skills/implement/evidence.md:52:The Judge reads the list and the rebuild output. It checks each reason against the test.
+.claude/plugin/skills/implement/evidence.md:54:## A site test
+.claude/plugin/skills/implement/evidence.md:56:The instrument is the evidence runner, a Playwright project of the site. One command takes every shot of every site test of the feature.
+.claude/plugin/skills/implement/evidence.md:58:1. Write `.scratch/<slug>/evidence/AT-<n>/steps.json` for each site test that asks for screenshots. See "The step list" below.
+.claude/plugin/skills/implement/evidence.md:59:2. Run the round from the Spec worktree: `pnpm --dir apps/site evidence <slug>`. Save the full output. It prints the ports, the path of `api.log`, the build of each client, the time of each test, and the total.
+.claude/plugin/skills/implement/evidence.md:60:3. Look at each shot. Write one or two sentences of what it shows about the Then line.
+.claude/plugin/skills/implement/evidence.md:62:Do not start an API first. The round starts its own local API, `make -C apps/api api-evidence` on a free port, and stops it at the end. It allows 600 requests a minute, so a test does not wait on the limit. It stays real, with real Sleeper data and real Claude calls. For a test that calls Claude, source `~/.secrets` in the same shell before the round.
+.claude/plugin/skills/implement/evidence.md:64:To take the shots of only some tests again, name them: `pnpm --dir apps/site evidence <slug> AT-3 AT-7`.
+.claude/plugin/skills/implement/evidence.md:66:The runner serves the export on a free port of `127.0.0.1`, and builds each client one time per round. The build calls the local API of the round, never the production API. A missing path gets the `404.html` of the site, as the Worker gives it. The runner opens each page with `cpc.theme` set to `light` or `dark`, and scrolls the page to the end and back before each full-page shot.
+.claude/plugin/skills/implement/evidence.md:68:### The step list
+.claude/plugin/skills/implement/evidence.md:70:`steps.json` holds one object with these keys:
+.claude/plugin/skills/implement/evidence.md:72:- `route`: the path under the site root, such as `/2026/week-08/`. It is the only key you must give.
+.claude/plugin/skills/implement/evidence.md:73:- `steps`: an optional list. Each step has one verb. See the table below.
+.claude/plugin/skills/implement/evidence.md:74:- `widths`: optional. The default is `[375, 768, 1280]`.
+.claude/plugin/skills/implement/evidence.md:75:- `themes`: optional. The default is `["light", "dark"]`.
+.claude/plugin/skills/implement/evidence.md:76:- `clients`: optional. The default is `["cpc"]`. Write `["cpc", "norcal"]` for a test of each client.
+.claude/plugin/skills/implement/evidence.md:78:Narrow `widths`, `themes`, and `clients` only to match the Evidence line of the test. Set `clients` to both only when the Evidence line says "each client" or "both", or when the acceptance file says every test covers both clients. Otherwise leave `clients` out, so the default `cpc` holds. Each extra client doubles the shots of a test.
+.claude/plugin/skills/implement/evidence.md:80:| Step | What it does |
+.claude/plugin/skills/implement/evidence.md:82:| `{"click": "<selector>"}` | Taps the first element that matches. |
+.claude/plugin/skills/implement/evidence.md:83:| `{"fill": {"selector": "<selector>", "value": "<text>"}}` | Types the text into the first field that matches. |
+.claude/plugin/skills/implement/evidence.md:84:| `{"scroll": "<selector>"}` or `{"scroll": "end"}` | Scrolls the element into view, or scrolls to the end of the page. |
+.claude/plugin/skills/implement/evidence.md:85:| `{"wait": "<selector>"}`, `{"wait": "url"}`, or `{"wait": <ms>}` | Waits for the element to show, for the URL to change after the last click, or for a time. |
+.claude/plugin/skills/implement/evidence.md:86:| `{"expect": "<selector>"}` | Checks that the element is visible. A missing element fails the run. |
+.claude/plugin/skills/implement/evidence.md:87:| `{"shot": "<name>"}` | Takes a full-page shot with the name, such as `before`. |
+.claude/plugin/skills/implement/evidence.md:88:| `{"url": true}` | Writes the URL of the page to a file. |
+.claude/plugin/skills/implement/evidence.md:90:A selector is a Playwright selector, such as `button[aria-label="Add a team"]`, `button:has-text("Done")`, or `text=Suggested Counters`. Find each selector on the real built page.
+.claude/plugin/skills/implement/evidence.md:92:With no `shot` step, the runner takes one shot after the last step. A step list with only `route` gives one shot for each width and theme. An unknown key or verb stops the run before the first shot. The error names the file and the step.
+.claude/plugin/skills/implement/evidence.md:94:An analyzer test fills the passphrase sheet first: `{"fill": {"selector": "input[type=password]", "value": "localtest"}}`, then `{"click": "button[type=submit]"}`. Before a shot of a result, `wait` for text that only the result shows.
+.claude/plugin/skills/implement/evidence.md:96:The runner writes these files beside `steps.json`:
+.claude/plugin/skills/implement/evidence.md:98:- A shot is `<width>-<theme>.png`. A named shot is `<name>-<width>-<theme>.png`.
+.claude/plugin/skills/implement/evidence.md:99:- The `url` step writes `url-<width>-<theme>.txt`.
+.claude/plugin/skills/implement/evidence.md:100:- A test of more than one client puts the client first, such as `norcal-before-1280-dark.png`.
+.claude/plugin/skills/implement/evidence.md:102:### A test that no verb covers
+.claude/plugin/skills/implement/evidence.md:104:Use the `agent-browser` CLI for a test whose step no verb covers, such as a test with scripts off. Run `agent-browser skills get core` one time to learn its commands.
+.claude/plugin/skills/implement/evidence.md:106:1. Build the site from the Spec worktree: `pnpm --dir apps/site build`. For an analyzer test, set `NEXT_PUBLIC_API_URL=http://127.0.0.1:<API port>`, or the site calls the production API.
+.claude/plugin/skills/implement/evidence.md:107:2. Serve `apps/site/out` on `http://127.0.0.1:<site port>` with a server that answers a missing path with `404.html` and the status 404, as the Worker does. Run it in the background. Check each port with `lsof -i :<port>` first, because another session can hold it.
+.claude/plugin/skills/implement/evidence.md:108:3. For an analyzer test, start the API in the background: `make -C apps/api api-evidence API_PORT=<API port> API_ORIGIN=http://127.0.0.1:<site port>`. The API allows only that origin.
+.claude/plugin/skills/implement/evidence.md:109:4. For each width and theme that the Evidence line names:
+.claude/plugin/skills/implement/evidence.md:110:   1. Set the viewport: `agent-browser set viewport <width> 900`.
+.claude/plugin/skills/implement/evidence.md:111:   2. Open the page that the When line names.
+.claude/plugin/skills/implement/evidence.md:112:   3. Set the theme. The site reads the key `cpc.theme` from local storage. Run `agent-browser eval "localStorage.setItem('cpc.theme','light')"` for light, or `setItem('cpc.theme','dark')` for dark.
+.claude/plugin/skills/implement/evidence.md:113:   4. Run `agent-browser reload`, then `agent-browser wait 1000`.
+.claude/plugin/skills/implement/evidence.md:114:   5. Scroll to the end and back to the top, so each section that reveals on scroll shows: `agent-browser eval "window.scrollTo(0, document.body.scrollHeight)"`, `agent-browser wait 1500`, then `agent-browser eval "window.scrollTo(0, 0)"`.
+.claude/plugin/skills/implement/evidence.md:115:   6. Take the screenshot: `agent-browser screenshot <absolute path of .scratch/<slug>/evidence/AT-<n>>/<width>-<theme>.png --full`. Put the path before `--full`. With `--full` first, the CLI ignores the path and saves the file under `~/.agent-browser/tmp/`.
+.claude/plugin/skills/implement/evidence.md:116:5. Write the steps you ran in `evidence/AT-<n>/steps.txt`, so a reader knows how each shot was made.
+.claude/plugin/skills/implement/evidence.md:117:6. Stop the server and the API, and close the browser, when the last such test is done.
+.claude/plugin/skills/implement/evidence.md:119:## A pipeline test
+.claude/plugin/skills/implement/evidence.md:121:1. Run the command of the When line in the Spec worktree, for the real week that the Given line names.
+.claude/plugin/skills/implement/evidence.md:122:2. Save the command and its full output as `.scratch/<slug>/evidence/AT-<n>/output.txt`. Put the command on the first line, after `$ `.
+.claude/plugin/skills/implement/evidence.md:123:3. If the Then line names `page.json` fields, save the changed fields as `.scratch/<slug>/evidence/AT-<n>/fields.diff`. Make it with `git diff -- <the page.json path>`, or with `jq` on the named fields.
+.claude/plugin/skills/implement/evidence.md:124:4. Put back each tracked file of the week output with `git restore`. Only `publish` commits the week output (ADR 0019).
+.claude/plugin/skills/implement/evidence.md:126:A test of both apps gets the pipeline files and the shots of its `steps.json`.
+.claude/plugin/skills/implement/evidence.md:128:## The Evidence flags
+.claude/plugin/skills/implement/evidence.md:130:An Evidence flag is advice from Jev about a test. It is never a Test verdict, and the Judge never sees it (ADR 0031). The command is `uv run --exact --package cornerstone cornerstone evidence-flags <slug> [AT-<n> ...]`.
+.claude/plugin/skills/implement/evidence.md:132:1. Run it on every site test after the runner round, once each test has its entry in `EVIDENCE.md`. Run it on each pipeline test after its `output.txt` is saved.
+.claude/plugin/skills/implement/evidence.md:133:2. Never run it in the Spec worktree while the background check is live. Run `python3 scripts/worktree.py <slug>-flags <slug> --detach`, and run the command in that worktree. Add `--root <absolute path of the Spec worktree>`, so the command reads the evidence in place. Then run `python3 scripts/worktree.py --remove <slug>-flags`.
+.claude/plugin/skills/implement/evidence.md:134:3. The command writes `.scratch/<slug>/FLAGS.md`. Each entry has the heading `## AT-<n>, question (<key>)`, then `Question:`, `Probability:`, `Reason:`, and `Action: open`. With `--root`, it writes the file in the Spec worktree.
+.claude/plugin/skills/implement/evidence.md:135:4. The command logs `Evidence flags: <tests> tests, <flags> flags, <errors> errors, <tokens> input tokens`. A missing key or a Jev error gives no flag and exit 0. Go on.
+.claude/plugin/skills/implement/evidence.md:137:Set the `Action` of each entry to one of three values. Set the action of each entry before the evidence commit.
+.claude/plugin/skills/implement/evidence.md:139:- **An evidence gap.** The files do not show the Then line. Change `steps.json` or the command, record that test again, and set `Action: recorded again`.
+.claude/plugin/skills/implement/evidence.md:140:- **A product defect.** The product is wrong. Hand it to the orchestrator as a fix group before the Judge runs. Record the test again after the fix merges. Set `Action: fix group`.
+.claude/plugin/skills/implement/evidence.md:141:- **A false flag.** The files do show the Then line. Set `Action: disagree: <one line of why>`.
+.claude/plugin/skills/implement/evidence.md:143:Never stop to ask Brian about a flag. A flag is advice, and the Judge is still the gate.
+.claude/plugin/skills/implement/evidence.md:145:Each test gets one loop. After one new recording, run the command once more on that test. If the flag stays, set `Action: disagree: <one line of why>` and go on. A product defect is outside the limit. The limit starts again after its fix merges.
+.claude/plugin/skills/implement/evidence.md:147:Put no flag and no disagreement line in `EVIDENCE.md` or in `evidence/`. The Judge reads those files.
+.claude/plugin/skills/implement/evidence.md:149:## EVIDENCE.md
+.claude/plugin/skills/implement/evidence.md:151:Write `.scratch/<slug>/EVIDENCE.md` in this shape:
+.claude/plugin/skills/implement/evidence.md:154:# <Feature title>: evidence
+.claude/plugin/skills/implement/evidence.md:156:Spec: `.scratch/<slug>/PRD.md`. Acceptance tests: `.scratch/<slug>/ACCEPTANCE.md`.
+.claude/plugin/skills/implement/evidence.md:157:Built from: `<short sha>`, on <date>. The agent gives no Test verdict. The Judge gives one for each test in `VERDICTS.md`.
+.claude/plugin/skills/implement/evidence.md:158:Round time: <N> min for <M> site tests.
+.claude/plugin/skills/implement/evidence.md:160:## AT-1: <title>
+.claude/plugin/skills/implement/evidence.md:162:App: site
+.claude/plugin/skills/implement/evidence.md:163:Then: <the Then line, copied>
+.claude/plugin/skills/implement/evidence.md:164:Files: `evidence/AT-1/steps.json`, `evidence/AT-1/375-light.png`, `evidence/AT-1/375-dark.png`, `evidence/AT-1/768-light.png`, `evidence/AT-1/768-dark.png`, `evidence/AT-1/1280-light.png`, `evidence/AT-1/1280-dark.png`
+.claude/plugin/skills/implement/evidence.md:165:Observation: <what the files show, in one or two sentences>
+.claude/plugin/skills/implement/evidence.md:167:## AT-2: <title>
+.claude/plugin/skills/implement/evidence.md:169:App: pipeline
+.claude/plugin/skills/implement/evidence.md:170:Then: <the Then line, copied>
+.claude/plugin/skills/implement/evidence.md:171:Files: `evidence/AT-2/output.txt`, `evidence/AT-2/fields.diff`
+.claude/plugin/skills/implement/evidence.md:172:Observation: <what the output shows>
+.claude/plugin/skills/implement/evidence.md:175:`Round time` is the total that the runner prints, in whole minutes, and the count of tests with a `steps.json`.
+.claude/plugin/skills/implement/evidence.md:177:A skipped test gets `Files: none` and the reason in its Observation line, such as "ticket 02 is blocked". A screenshot test that no verb covers names its reason too, such as "scripts off", and gets its shots from `agent-browser`.
+.claude/plugin/skills/implement/evidence.md:179:**Stop rule of stage 3.** Commit `EVIDENCE.md`, `FLAGS.md`, and `evidence/` on the Spec branch with the message `Record the evidence of <slug>`. The hook must pass. Then go to stage 4, [`judge.md`](judge.md). If a site build or a pipeline command fails, stop. Tell Brian the command and its error.
+.claude/plugin/skills/implement/judge.md:1:# The Judge
+.claude/plugin/skills/implement/judge.md:3:Stage 4 of `4ag:implement`. A fresh subagent, the Judge, gives the Test verdict of each acceptance test `AT-<n>`. It writes `.scratch/<slug>/VERDICTS.md`. The check `verdict` reads that file (ADR 0026).
+.claude/plugin/skills/implement/judge.md:5:The orchestrator built the work, so it never writes a Test verdict of its own in `VERDICTS.md`. It changes no line of the file. Only the Judge writes it. The Judge did not build the work. It reads only the acceptance tests and the evidence.
+.claude/plugin/skills/implement/judge.md:7:## Before the first round
+.claude/plugin/skills/implement/judge.md:9:1. Start after the evidence commit of stage 3. Run `git status --short .scratch/<slug>`. It must show no change.
+.claude/plugin/skills/implement/judge.md:10:2. Get the blob SHA of each file that the Judge reads:
+.claude/plugin/skills/implement/judge.md:11:   - `git hash-object .scratch/<slug>/ACCEPTANCE.md`
+.claude/plugin/skills/implement/judge.md:12:   - `git hash-object .scratch/<slug>/EVIDENCE.md`
+.claude/plugin/skills/implement/judge.md:13:3. Put the two SHAs in the brief below. The check `verdict` compares them with the files at the PR head.
+.claude/plugin/skills/implement/judge.md:15:## Start the Judge
+.claude/plugin/skills/implement/judge.md:17:Start a fresh subagent with the strong model. A fresh subagent gets none of the context of the build.
+.claude/plugin/skills/implement/judge.md:19:Give it the brief below, word for word, with the slug, the absolute path of the Spec worktree, and the two SHAs filled in. Add nothing to the brief. Give it no diff, no ticket, no PRD, no build note, and no summary of the work.
+.claude/plugin/skills/implement/judge.md:21:````text
+.claude/plugin/skills/implement/judge.md:22:You are the Judge of the acceptance tests of one spec. You did not build the work. Give each test a Test verdict from its evidence only.
+.claude/plugin/skills/implement/judge.md:24:Read only these paths:
+.claude/plugin/skills/implement/judge.md:26:- <worktree>/.scratch/<slug>/ACCEPTANCE.md
+.claude/plugin/skills/implement/judge.md:27:- <worktree>/.scratch/<slug>/EVIDENCE.md
+.claude/plugin/skills/implement/judge.md:28:- <worktree>/.scratch/<slug>/evidence/
+.claude/plugin/skills/implement/judge.md:29:- <worktree>/.scratch/<slug>/REBUILD.md, if the file exists
+.claude/plugin/skills/implement/judge.md:31:The folder evidence/smoke/ and its file smoke.log hold the shots and the log of the smoke run. Open them for any test, when the Then line asks for the flow that they show.
+.claude/plugin/skills/implement/judge.md:33:If REBUILD.md exists, read it and read evidence/rebuild.log. Check that each reason on its lines fits the Then line of the test that it serves. Give FAIL if a reason names a change that no test asks for.
+.claude/plugin/skills/implement/judge.md:35:Read no other file. Run no git command. Read no code, no diff, no ticket, and no PRD.
+.claude/plugin/skills/implement/judge.md:37:For each test AT-<n> of ACCEPTANCE.md:
+.claude/plugin/skills/implement/judge.md:39:1. Skip a test with the word Retired in its title. It gets no line.
+.claude/plugin/skills/implement/judge.md:40:2. Read its Then line in ACCEPTANCE.md.
+.claude/plugin/skills/implement/judge.md:41:3. Read its entry in EVIDENCE.md.
+.claude/plugin/skills/implement/judge.md:42:4. Open each file that the entry lists, under evidence/AT-<n>/. Look at each image. Read each text file.
+.claude/plugin/skills/implement/judge.md:43:5. Give PASS only if the files show that the Then line is true.
+.claude/plugin/skills/implement/judge.md:44:6. Give FAIL if a file is missing, if the files do not cover the Then line, or if the files show something else.
+.claude/plugin/skills/implement/judge.md:45:7. Give FAIL if the Observation says something that the files do not show. Trust the files, not the Observation.
+.claude/plugin/skills/implement/judge.md:47:A FAIL gets one sentence of reason. Name the line of the test and what the files show.
+.claude/plugin/skills/implement/judge.md:49:Write <worktree>/.scratch/<slug>/VERDICTS.md with exactly this shape, and nothing else:
+.claude/plugin/skills/implement/judge.md:51:ACCEPTANCE.md: <ACCEPTANCE.md SHA>
+.claude/plugin/skills/implement/judge.md:52:EVIDENCE.md: <EVIDENCE.md SHA>
+.claude/plugin/skills/implement/judge.md:54:Test verdicts
+.claude/plugin/skills/implement/judge.md:56:AT-2: FAIL <reason>
+.claude/plugin/skills/implement/judge.md:58:Write one line for each test that is not Retired, in the order of ACCEPTANCE.md. Copy the two SHA lines as they are. Write no other word, heading, or note.
+.claude/plugin/skills/implement/judge.md:60:Then reply with the full text of VERDICTS.md.
+.claude/plugin/skills/implement/judge.md:63:## Check and commit a round
+.claude/plugin/skills/implement/judge.md:65:1. Run the check of the file:
+.claude/plugin/skills/implement/judge.md:68:   python3 scripts/verdict.py .scratch/<slug>/ACCEPTANCE.md --verdicts .scratch/<slug>/VERDICTS.md --evidence .scratch/<slug>/EVIDENCE.md
+.claude/plugin/skills/implement/judge.md:71:2. Commit the file alone: `git add .scratch/<slug>/VERDICTS.md`, then `git commit -m "Record the Test verdicts of the Judge"`. The hook must pass.
+.claude/plugin/skills/implement/judge.md:73:Each round is one new commit, so each change to a Test verdict leaves a trace. Never amend a round. Never write a Test verdict by hand. In a round on some tests only, the Judge edits its own lines, as "Some tests only" shows.
+.claude/plugin/skills/implement/judge.md:75:The check reads each offense:
+.claude/plugin/skills/implement/judge.md:77:- `0 offenses.` Each test has PASS. Go to stage 5.
+.claude/plugin/skills/implement/judge.md:78:- `verdict/not-pass` names a test with FAIL. In the first round, do the fix round below. After the fix round, stop, as "The hard stop" shows.
+.claude/plugin/skills/implement/judge.md:79:- `verdict/missing`, `verdict/unknown`, `verdict/duplicate`, or `verdict/no-verdicts` means the Judge broke the shape. Start a fresh Judge on those tests, with the lines of "Some tests only". This is not a FAIL round.
+.claude/plugin/skills/implement/judge.md:80:- `verdict/stale-acceptance` or `verdict/stale-evidence` means a file changed after you got its SHA. Get the SHAs again, and start a fresh Judge on each test.
+.claude/plugin/skills/implement/judge.md:82:## The fix round
+.claude/plugin/skills/implement/judge.md:84:A FAIL gets one fix round.
+.claude/plugin/skills/implement/judge.md:86:1. Read the reason of the Judge for each failed test.
+.claude/plugin/skills/implement/judge.md:87:2. Fix the cause on the Spec branch, in its own commit. Use `tdd` when the fix changes behavior. The hook must pass.
+.claude/plugin/skills/implement/judge.md:88:3. Run `make check-fast BASE=main` in the Spec worktree.
+.claude/plugin/skills/implement/judge.md:89:4. Record the evidence of each failed test again with [`evidence.md`](evidence.md). Change only the entries of those tests in `EVIDENCE.md`.
+.claude/plugin/skills/implement/judge.md:90:5. Commit `EVIDENCE.md` and the changed files of `evidence/` with the message `Record the evidence of <slug> again`. The hook must pass.
+.claude/plugin/skills/implement/judge.md:91:6. Get the two SHAs again with `git hash-object`.
+.claude/plugin/skills/implement/judge.md:92:7. Start a fresh Judge. Never send the brief to the first Judge again. Give it the brief of the first round, with the new SHAs. Add the lines of "Some tests only" at its end, then the line of "After a fix".
+.claude/plugin/skills/implement/judge.md:93:8. The Judge edits `VERDICTS.md` itself. Check its edit, as "Some tests only" shows.
+.claude/plugin/skills/implement/judge.md:94:9. Check and commit the round, as above.
+.claude/plugin/skills/implement/judge.md:96:### Some tests only
+.claude/plugin/skills/implement/judge.md:98:Add these lines to the brief when the Judge checks only some tests:
+.claude/plugin/skills/implement/judge.md:100:````text
+.claude/plugin/skills/implement/judge.md:101:Judge only these tests: AT-<n>, AT-<m>. These lines replace the steps above where they differ.
+.claude/plugin/skills/implement/judge.md:103:VERDICTS.md exists. Edit <worktree>/.scratch/<slug>/VERDICTS.md this way:
+.claude/plugin/skills/implement/judge.md:105:1. Replace the line AT-<n>: ... of each test above with its new line. Do not read the old line, and use no word of it.
+.claude/plugin/skills/implement/judge.md:106:2. Set the two SHA lines to the SHAs above.
+.claude/plugin/skills/implement/judge.md:107:3. Change no other line.
+.claude/plugin/skills/implement/judge.md:109:Then reply with only the new line AT-<n>: ... of each test above, in the order of ACCEPTANCE.md. Write no other word.
+.claude/plugin/skills/implement/judge.md:112:The Judge of such a round does not read the old lines of `VERDICTS.md`, so an old FAIL reason does not steer it. It writes its own lines and the two SHA lines into the file. The orchestrator changes no line of it:
+.claude/plugin/skills/implement/judge.md:114:1. Run `python3 scripts/judge_diff.py .scratch/<slug>/VERDICTS.md AT-<n> AT-<m>`.
+.claude/plugin/skills/implement/judge.md:115:2. On an Offense, run `git checkout -- .scratch/<slug>/VERDICTS.md`. Then start a fresh Judge on the named tests.
+.claude/plugin/skills/implement/judge.md:116:3. Check and commit the round, as above.
+.claude/plugin/skills/implement/judge.md:118:### After a fix
+.claude/plugin/skills/implement/judge.md:120:Add this line too when the tests had a FAIL and got a fix. A second FAIL then shows as BLOCKED:
+.claude/plugin/skills/implement/judge.md:122:````text
+.claude/plugin/skills/implement/judge.md:123:A test above that does not pass gets BLOCKED, not FAIL, with one sentence of reason.
+.claude/plugin/skills/implement/judge.md:126:### The hard stop
+.claude/plugin/skills/implement/judge.md:128:After the fix round, a test that does not have PASS stops stage 4. If the Judge wrote FAIL, not BLOCKED, treat the test as BLOCKED all the same:
+.claude/plugin/skills/implement/judge.md:131:2. Open no PR.
+.claude/plugin/skills/implement/judge.md:132:3. Tell Brian the test and the reason of the Judge, quoted from `VERDICTS.md`.
+.claude/plugin/skills/implement/judge.md:134:Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with `4ag:to-acceptance` and Brian. After Brian approves a change of a test, load the skill `4ag:to-acceptance`.
+.claude/plugin/skills/implement/judge.md:136:A test that `evidence.md` skipped, because its ticket is `blocked`, gets no fix round. Its FAIL stays until the ticket builds. Then [`pr.md`](pr.md#a-second-start) runs the Judge on it.
+.claude/plugin/skills/implement/judge.md:138:**Stop rule of stage 4.** Go to stage 5 when each test has PASS, or when each FAIL names a test of a `blocked` ticket. If a test has no PASS after the fix round, stop, even if the Judge wrote FAIL. Push nothing and open no PR. Tell Brian each such test and the reason of the Judge, quoted from `VERDICTS.md`.
+.claude/plugin/skills/implement/pr.md:1:# The PR
+.claude/plugin/skills/implement/pr.md:3:Stage 5 of `4ag:implement`. One PR goes from the Spec branch `<slug>` to `main`. Brian merges it as a squash, when the check `verdict` is green. The check reads the Test verdicts of the Judge in `VERDICTS.md` (ADR 0026).
+.claude/plugin/skills/implement/pr.md:5:## The agent marker
+.claude/plugin/skills/implement/pr.md:7:The `gh` CLI of the agent and Brian share one GitHub account. So the marker `<!-- cpc:agent -->` is the only sign that an agent wrote a comment. End each PR comment that an agent writes with the marker on its own last line. The verdict check ignores each comment with the marker.
+.claude/plugin/skills/implement/pr.md:9:Never write the line `Test verdicts` in a comment. Never write `AT-<n>: PASS`, `FAIL`, or `BLOCKED` in a comment.
+.claude/plugin/skills/implement/pr.md:11:## Close the tickets
+.claude/plugin/skills/implement/pr.md:13:Do this before the push. The squash merge of the PR then puts `done` on `main`. Make no queue call here. The tasks stay `in-review` until the merge sweep.
+.claude/plugin/skills/implement/pr.md:15:1. Set the Status of each `in-review` ticket to `done`.
+.claude/plugin/skills/implement/pr.md:16:2. Add the close comment under `## Comments` of each ticket, per the close comment rule in `docs/agents/issue-tracker.md`. The text is "Closes with the squash merge of the spec PR."
+.claude/plugin/skills/implement/pr.md:17:3. If no ticket of the feature is open now, remove its row from `docs/agents/state.md`. If a ticket is still open, set Next ticket to the lowest open number.
+.claude/plugin/skills/implement/pr.md:18:4. Run the tracker rule tests: `apps/pipeline/tests/test_rule_tracker.py` and `apps/site/src/tracker-rule.test.ts`.
+.claude/plugin/skills/implement/pr.md:19:5. Commit with the message `Close the <slug> tickets`.
+.claude/plugin/skills/implement/pr.md:20:   Run `python3 scripts/verdict.py .scratch/<slug>/ACCEPTANCE.md --verdicts .scratch/<slug>/VERDICTS.md --feature .scratch/<slug> --commits main..HEAD`.
+.claude/plugin/skills/implement/pr.md:22:A `blocked` ticket stays open, so its feature keeps its row.
+.claude/plugin/skills/implement/pr.md:24:## Open the PR
+.claude/plugin/skills/implement/pr.md:26:1. Push the Spec branch: `git push -u origin <slug>`.
+.claude/plugin/skills/implement/pr.md:27:2. Get the base of the links: `gh repo view --json url --jq .url`, then `<url>/blob/<short sha>/.scratch/<slug>/`. The sha is the head after the last commit of stage 4.
+.claude/plugin/skills/implement/pr.md:28:3. Write the body below to a file in a scratch folder outside the repo.
+.claude/plugin/skills/implement/pr.md:29:   Run `python3 scripts/names.py <file> "<the PRD title>"`.
+.claude/plugin/skills/implement/pr.md:30:4. Run `gh pr create --base main --head <slug> --title "<the PRD title>" --body-file <file>`. Add `--draft` if a ticket is `blocked`.
+.claude/plugin/skills/implement/pr.md:31:5. Run `python3 scripts/queue.py wait <slug> merge-pr <PR number>`.
+.claude/plugin/skills/implement/pr.md:33:The body:
+.claude/plugin/skills/implement/pr.md:36:## The spec
+.claude/plugin/skills/implement/pr.md:38:<two or three sentences from the Problem Statement and the Solution of the PRD.>
+.claude/plugin/skills/implement/pr.md:40:Spec: `.scratch/<slug>/PRD.md`. Acceptance tests: `.scratch/<slug>/ACCEPTANCE.md`. Evidence: [EVIDENCE.md](<link base>EVIDENCE.md). Test verdicts of the Judge: [VERDICTS.md](<link base>VERDICTS.md).
+.claude/plugin/skills/implement/pr.md:42:## The Evidence flags
+.claude/plugin/skills/implement/pr.md:44:<one line of counts of the `evidence-flags` run, from `.scratch/<slug>/FLAGS.md`, such as "9 flags: 5 new recordings, 1 fix group, 3 disagreements". Write "0 flags." if the file has no entry or does not exist.>
+.claude/plugin/skills/implement/pr.md:46:## The tickets
+.claude/plugin/skills/implement/pr.md:48:| Ticket | Status | Commits | Tests |
+.claude/plugin/skills/implement/pr.md:50:| 01 <title> | done | `abc1234` | AT-1, AT-2 |
+.claude/plugin/skills/implement/pr.md:52:## The review
+.claude/plugin/skills/implement/pr.md:54:<"code-review found no finding.", or each finding that is not fixed: the id, the finding, and the reason.>
+.claude/plugin/skills/implement/pr.md:56:## The acceptance tests
+.claude/plugin/skills/implement/pr.md:58:- AT-1: <title>. Evidence: [AT-1](<link base>evidence/AT-1/)
+.claude/plugin/skills/implement/pr.md:59:- AT-2: <title>. Evidence: [AT-2](<link base>evidence/AT-2/)
+.claude/plugin/skills/implement/pr.md:61:## The Test verdicts
+.claude/plugin/skills/implement/pr.md:63:The Judge, a fresh subagent that did not build the work, gave each Test verdict in [VERDICTS.md](<link base>VERDICTS.md). The check `verdict` passes when each test has PASS. Brian needs to post no comment.
+.claude/plugin/skills/implement/pr.md:65:To block the merge, Brian posts one comment with the heading `Test verdicts` and a line `AT-<n>: FAIL <note>` for each failed test. Then run `4ag:review <PR number>`.
+.claude/plugin/skills/implement/pr.md:68:## The diff run
+.claude/plugin/skills/implement/pr.md:70:The CI check `Check` runs the diff run on the PR.
+.claude/plugin/skills/implement/pr.md:72:1. Wait for it: `gh pr checks <PR number> --watch`.
+.claude/plugin/skills/implement/pr.md:73:2. If it fails, read the log with `gh run view <run id> --log-failed`. Fix the cause on the Spec branch in its own commit, then push.
+.claude/plugin/skills/implement/pr.md:74:3. Wait for the check again.
+.claude/plugin/skills/implement/pr.md:76:**Stop rule of stage 5.** If the push or `gh pr create` fails, stop. Tell Brian the command and its error. If the check `Check` fails two times, stop. Tell Brian the failed test and the commit that broke it.
+.claude/plugin/skills/implement/pr.md:78:## A second start
+.claude/plugin/skills/implement/pr.md:80:The Spec branch has an open PR when `gh pr list --head <slug> --state open` lists one.
+.claude/plugin/skills/implement/pr.md:82:1. If no ticket is `blocked`, stop. Tell Brian to run `4ag:review <PR number>`.
+.claude/plugin/skills/implement/pr.md:83:2. Otherwise, read the PR comments for the decision of Brian on each blocked ticket. If a blocked ticket has no decision, stop and ask Brian.
+.claude/plugin/skills/implement/pr.md:84:3. Build each blocked ticket and each ticket behind it with stage 1. A ticket branch that exists gets its worktree with `python3 scripts/worktree.py <slug>-<NN> <slug>`, then a merge of `<slug>` into it.
+.claude/plugin/skills/implement/pr.md:85:4. Run stage 2 with the fixed point at the head of the previous push.
+.claude/plugin/skills/implement/pr.md:86:5. Run stage 3 for the tests of the new tickets only. Add their entries to `EVIDENCE.md`.
+.claude/plugin/skills/implement/pr.md:87:6. Run stage 4 for the tests of the new tickets only, with the lines of "Some tests only" of [`judge.md`](judge.md#some-tests-only). A FAIL gets its one fix round. If a test has BLOCKED, stop. Push nothing, and tell Brian the test and the reason of the Judge.
+.claude/plugin/skills/implement/pr.md:88:7. Close the new tickets with [Close the tickets](#close-the-tickets).
+.claude/plugin/skills/implement/pr.md:89:8. Push. Post one comment that lists the new commits and the new evidence links, with the agent marker.
+.claude/plugin/skills/implement/pr.md:90:9. If no ticket is `blocked` now, run `gh pr ready <PR number>`.
+.claude/plugin/skills/plan/SKILL.md:2:name: plan
+.claude/plugin/skills/plan/SKILL.md:3:description: Take an idea for this repo to a map, decision tickets, a spec, acceptance tests, and tickets in the local tracker. Use when Brian gives an outcome statement for a new feature, or names a feature under .scratch/ whose fog is not clear yet.
+.claude/plugin/skills/plan/SKILL.md:4:argument-hint: '<outcome statement> | <feature slug> [decision ticket number]'
+.claude/plugin/skills/plan/SKILL.md:9:An idea arrives with fog: parts of the feature that are not specified yet. This skill writes a map of the fog, turns each fog item into a decision ticket, and clears one decision ticket per session. When no fog is left, it hands off to `4ag:to-spec`, `4ag:to-acceptance`, and `4ag:to-tickets`.
+.claude/plugin/skills/plan/SKILL.md:11:A bug or a small change does not need a map. Send it to `4ag:quick`.
+.claude/plugin/skills/plan/SKILL.md:13:A decision ticket records a choice. It writes no product code. If you want to build something, you are at the edge of the map: that is the spec.
+.claude/plugin/skills/plan/SKILL.md:15:## The queue
+.claude/plugin/skills/plan/SKILL.md:17:Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+.claude/plugin/skills/plan/SKILL.md:19:The steps below hold the other calls.
+.claude/plugin/skills/plan/SKILL.md:21:## Before you start
+.claude/plugin/skills/plan/SKILL.md:23:Run `python3 scripts/preflight.py plan`.
+.claude/plugin/skills/plan/SKILL.md:25:1. Check that these global skills are in the available skill list: `grilling`, `domain-modeling`, `research`, `prototype`. The `4ag` skills ship with this skill, so do not check them.
+.claude/plugin/skills/plan/SKILL.md:26:2. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
+.claude/plugin/skills/plan/SKILL.md:27:3. Read `docs/agents/issue-tracker.md` and the Workflow section of `GLOSSARY.md`.
+.claude/plugin/skills/plan/SKILL.md:31:| Command | Stage |
+.claude/plugin/skills/plan/SKILL.md:33:| `/4ag:plan <outcome statement>` | Stage 1: write the map. |
+.claude/plugin/skills/plan/SKILL.md:34:| `/4ag:plan <feature slug>` | Stage 2: clear the next open decision ticket, or hand off. |
+.claude/plugin/skills/plan/SKILL.md:35:| `/4ag:plan <feature slug> <NN>` | Stage 2, for the decision ticket that Brian names. |
+.claude/plugin/skills/plan/SKILL.md:37:## The human side
+.claude/plugin/skills/plan/SKILL.md:39:Grill and prototype tickets need Brian. Never answer a question for Brian. Wait for the answer from Brian, then record it.
+.claude/plugin/skills/plan/SKILL.md:41:## Stage 1: write the map
+.claude/plugin/skills/plan/SKILL.md:43:The outcome statement has two parts: what the feature does, and the goal that it serves. If one part is missing, ask for it first.
+.claude/plugin/skills/plan/SKILL.md:45:1. Load the skill `grilling` and the skill `domain-modeling`. Settle the destination with Brian: the one spec this feature ends in.
+.claude/plugin/skills/plan/SKILL.md:46:2. Grill again, breadth first. Ask which app the feature touches: `site`, `pipeline`, or both. Ask which seam moves. Ask which term conflicts with `GLOSSARY.md`.
+.claude/plugin/skills/plan/SKILL.md:47:3. Choose a feature slug of two to four lowercase words with hyphens. Check that `.scratch/<slug>/` does not exist.
+.claude/plugin/skills/plan/SKILL.md:48:4. Run `python3 scripts/worktree.py <slug> main`. Write every file of the feature in that worktree.
+.claude/plugin/skills/plan/SKILL.md:49:5. If no fog is left, skip the map. Ask Brian to confirm. Then go to [`build-out.md`](build-out.md).
+.claude/plugin/skills/plan/SKILL.md:50:6. Write `.scratch/<slug>/MAP.md` in the format of [`formats.md`](formats.md).
+.claude/plugin/skills/plan/SKILL.md:51:7. Write one decision ticket for each fog item at `.scratch/<slug>/decisions/<NN>-<kind>-<slug>.md`. Number from `01`. See [`formats.md`](formats.md) for the kind and the format.
+.claude/plugin/skills/plan/SKILL.md:52:8. Do not add a row to `docs/agents/state.md`. The tracker rule fails a row for a feature with no open ticket. `4ag:to-tickets` adds the row.
+.claude/plugin/skills/plan/SKILL.md:53:9. Commit the map and the decision tickets on the Spec branch. Run `python3 scripts/queue.py push <path>` for each decision ticket. Then stop. Stage 1 clears no decision ticket.
+.claude/plugin/skills/plan/SKILL.md:55:## Stage 2: clear one decision ticket
+.claude/plugin/skills/plan/SKILL.md:57:1. Work in the worktree of the Spec branch `<slug>`. Run `python3 scripts/queue.py pull <slug>` there, and commit each changed `Status:` line. Read `.scratch/<slug>/MAP.md`.
+.claude/plugin/skills/plan/SKILL.md:58:2. Choose the decision ticket that Brian names. Otherwise:
+.claude/plugin/skills/plan/SKILL.md:59:   Run `python3 scripts/frontier.py <slug> --decisions`.
+.claude/plugin/skills/plan/SKILL.md:60:3. If no ticket is open except `spec` tickets, go to [`build-out.md`](build-out.md).
+.claude/plugin/skills/plan/SKILL.md:61:4. Clear the ticket by its kind:
+.claude/plugin/skills/plan/SKILL.md:62:   - `grill`: load the skill `grilling` and the skill `domain-modeling`.
+.claude/plugin/skills/plan/SKILL.md:63:   - `research`: load the skill `research`. Tell it to write its findings beside the ticket, at `.scratch/<slug>/decisions/<NN>-research-<slug>.notes.md`.
+.claude/plugin/skills/plan/SKILL.md:64:   - `prototype`: load the skill `prototype`. Record what the prototype answered, then delete the prototype code.
+.claude/plugin/skills/plan/SKILL.md:65:5. Write the decision under `## Decision` of the ticket. Set its Status to `done`.
+.claude/plugin/skills/plan/SKILL.md:66:6. Move the fog item from NOT YET SPECIFIED to DECISIONS SO FAR on the map, as one line with the gist and the ticket path.
+.claude/plugin/skills/plan/SKILL.md:67:7. If the decision shows new fog, add it to the map and add a decision ticket for it. If it shows work past the destination, add it to OUT OF SCOPE with the reason.
+.claude/plugin/skills/plan/SKILL.md:68:8. If a decision needs an ADR or a glossary term, write it with `domain-modeling` now.
+.claude/plugin/skills/plan/SKILL.md:69:9. Commit the ticket, the map, and any record on the Spec branch. Run `python3 scripts/queue.py push <path>` for the decision ticket. Then stop. Clear one decision ticket per session. A research ticket may run in the background while you clear the next one.
+.claude/plugin/skills/plan/build-out.md:1:# The build-out: from the decisions to the tickets
+.claude/plugin/skills/plan/build-out.md:3:`4ag:plan` runs these steps when no fog is left, or when Brian confirms that the feature has no fog. Stop for Brian at each of the three approvals. Work in the worktree of the Spec branch `<slug>`.
+.claude/plugin/skills/plan/build-out.md:5:## Approval 1: the spec
+.claude/plugin/skills/plan/build-out.md:7:1. Load the skill `4ag:to-spec`. Give it the feature slug.
+.claude/plugin/skills/plan/build-out.md:8:2. It reads the map, the decision tickets, and this conversation. It records the choice of each `spec` decision ticket in the spec.
+.claude/plugin/skills/plan/build-out.md:9:3. Show Brian the spec. Wait for the approval of Brian.
+.claude/plugin/skills/plan/build-out.md:10:4. After the approval, set each `spec` decision ticket to `done` and move its line to DECISIONS SO FAR. Commit.
+.claude/plugin/skills/plan/build-out.md:12:## Approval 2: the acceptance tests
+.claude/plugin/skills/plan/build-out.md:14:1. Load the skill `4ag:to-acceptance`. Give it the feature slug.
+.claude/plugin/skills/plan/build-out.md:15:2. Show Brian the list of tests. Wait for the approval of Brian.
+.claude/plugin/skills/plan/build-out.md:16:3. After the approval, commit.
+.claude/plugin/skills/plan/build-out.md:18:## Approval 3: the tickets
+.claude/plugin/skills/plan/build-out.md:20:1. Load the skill `4ag:to-tickets`. Give it the feature slug.
+.claude/plugin/skills/plan/build-out.md:21:2. Show Brian the breakdown. Wait for the approval of Brian.
+.claude/plugin/skills/plan/build-out.md:22:3. After the approval, it writes the tickets and the `state.md` row. Run `make check-fast` at the root. Commit.
+.claude/plugin/skills/plan/build-out.md:24:## The end
+.claude/plugin/skills/plan/build-out.md:26:Tell Brian that the plan of the feature is done. Name the Spec branch and the first ticket.
+.claude/plugin/skills/plan/formats.md:1:# The map and the decision ticket
+.claude/plugin/skills/plan/formats.md:3:The formats that `4ag:plan` writes. `docs/agents/issue-tracker.md` holds the paths. `GLOSSARY.md` holds the words.
+.claude/plugin/skills/plan/formats.md:5:## The map
+.claude/plugin/skills/plan/formats.md:7:`.scratch/<slug>/MAP.md`. The map is an index. Each decision lives on its decision ticket. The map gives one line for it and the path.
+.claude/plugin/skills/plan/formats.md:9:## The kind of a decision ticket
+.claude/plugin/skills/plan/formats.md:11:Choose the kind that clears the fog item at the lowest cost.
+.claude/plugin/skills/plan/formats.md:13:- `grill`: Brian decides it in a conversation. This is the default kind.
+.claude/plugin/skills/plan/formats.md:14:- `research`: a fact outside the repo decides it, such as an API, a library, or the Sleeper data.
+.claude/plugin/skills/plan/formats.md:15:- `prototype`: Brian must see it or run it before the decision, such as a layout or a state model.
+.claude/plugin/skills/plan/formats.md:16:- `spec`: the choice is small. The spec records it when `4ag:to-spec` writes the spec. It needs no session of its own.
+.claude/plugin/skills/plan/formats.md:18:## The decision ticket
+.claude/plugin/skills/plan/formats.md:20:`.scratch/<slug>/decisions/<NN>-<kind>-<slug>.md`. The slug names the question in two to five words.
+.claude/plugin/skills/plan/formats.md:22:When the ticket clears, set Status to `done`. Replace "None yet." with the decision, the reason, and who decided it. For a research ticket, name the notes file.
+.claude/plugin/skills/quick/SKILL.md:2:name: quick
+.claude/plugin/skills/quick/SKILL.md:3:description: Take a bug or a small change of this repo to an open PR in one quick run, with no spec. Use when Brian describes a bug or a small change, names a handoff file, or names a task in the queue sections Bugs or Quick Wins.
+.claude/plugin/skills/quick/SKILL.md:4:argument-hint: '<description> | <handoff file> | <queue task name> [<queue task name> ...]'
+.claude/plugin/skills/quick/SKILL.md:9:A quick run takes up to five items of one kind to one open PR (ADR 0033). Each item is a Bug or a Quick win. A Bug shows red on a feedback loop before the fix, and green on the same loop after it. A fresh Judge, the quick Judge, gives each item its Test verdict. Brian stops the run once, at the start, and merges the PR.
+.claude/plugin/skills/quick/SKILL.md:11:The agent never gives a Test verdict, because the agent built the work. A feature does not belong here. Send it to `4ag:plan`.
+.claude/plugin/skills/quick/SKILL.md:13:## The queue
+.claude/plugin/skills/quick/SKILL.md:15:Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+.claude/plugin/skills/quick/SKILL.md:17:The steps below hold the other calls.
+.claude/plugin/skills/quick/SKILL.md:19:## Before you start
+.claude/plugin/skills/quick/SKILL.md:21:Write no file and make no branch before these checks pass.
+.claude/plugin/skills/quick/SKILL.md:23:Run `python3 scripts/preflight.py quick`.
+.claude/plugin/skills/quick/SKILL.md:25:1. Check that these global skills are in the available skill list: `diagnosing-bugs` and `tdd`. The table "The harness words" in `AGENTS.md` gives the name of `diagnosing-bugs` in each harness. The `4ag` skills ship with this skill, so do not check them.
+.claude/plugin/skills/quick/SKILL.md:26:2. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps. In Codex, the install step of `diagnosing-bugs` is step 6 of `docs/agents/codex.md`.
+.claude/plugin/skills/quick/SKILL.md:27:3. Read `docs/agents/issue-tracker.md`, ADR 0033 in `docs/adr/`, and the Workflow section of `GLOSSARY.md`.
+.claude/plugin/skills/quick/SKILL.md:33:| `/4ag:quick <description>` | The words of Brian. |
+.claude/plugin/skills/quick/SKILL.md:34:| `/4ag:quick <handoff file>` | A path to a file that lists the items. |
+.claude/plugin/skills/quick/SKILL.md:35:| `/4ag:quick <task name> [<task name> ...]` | One or more open tasks in the queue sections `Bugs` or `Quick Wins`. |
+.claude/plugin/skills/quick/SKILL.md:37:## Step 1: read the input
+.claude/plugin/skills/quick/SKILL.md:39:1. If the input is a path to a file, read the file.
+.claude/plugin/skills/quick/SKILL.md:40:2. Otherwise, try each name as a queue task. Run `python3 scripts/queue.py take "<name>" .scratch/bugs/probe.md --dry-run`. The dry run sends nothing to Todoist. It prints the title and the description of the task, then the planned `td` command.
+.claude/plugin/skills/quick/SKILL.md:41:3. If the call prints the warning "the queue has no open task", the input is not a task name. Read it as the words of Brian.
+.claude/plugin/skills/quick/SKILL.md:42:4. Write down each item: a title and what is wrong or what changes. Write down the task name of each item from the queue.
+.claude/plugin/skills/quick/SKILL.md:44:## Step 2: sort the items
+.claude/plugin/skills/quick/SKILL.md:46:1. Give each item one kind, with the terms of `GLOSSARY.md`:
+.claude/plugin/skills/quick/SKILL.md:47:   - A Bug: the code does not do what it should.
+.claude/plugin/skills/quick/SKILL.md:48:   - A Quick win: a change of behavior or text on purpose, where no bug exists.
+.claude/plugin/skills/quick/SKILL.md:49:2. Give each item one method:
+.claude/plugin/skills/quick/SKILL.md:50:   - `diagnosing-bugs` for each Bug.
+.claude/plugin/skills/quick/SKILL.md:51:   - `tdd` for a Quick win that changes behavior.
+.claude/plugin/skills/quick/SKILL.md:52:   - `text only` for a Quick win whose only change is text or config, which no test can show. The orchestrator edits it itself.
+.claude/plugin/skills/quick/SKILL.md:53:3. Write one done condition of one sentence for each item. It says when the item is done, in terms that a reader can check.
+.claude/plugin/skills/quick/SKILL.md:54:4. One kind goes in one run. If the input holds both kinds, make two runs: one of the Bugs, one of the Quick wins. Do steps 3 to 5 for each run. Ask Brian for "go" on both runs in one reply.
+.claude/plugin/skills/quick/SKILL.md:56:## Step 3: check the boundary
+.claude/plugin/skills/quick/SKILL.md:58:Check the four rules of ADR 0033 for each run, before you make a branch or a file:
+.claude/plugin/skills/quick/SKILL.md:60:1. **Up to five items of one kind.** The run fits on one branch and one PR. Six items or more fail this rule.
+.claude/plugin/skills/quick/SKILL.md:61:2. **No new term and no ADR.** The run adds no term to `GLOSSARY.md` and needs no ADR.
+.claude/plugin/skills/quick/SKILL.md:62:3. **No moved seam.** The run adds no port, no page, and no new shape of a data file, such as a new field in `page.json`.
+.claude/plugin/skills/quick/SKILL.md:63:4. **One sentence per done condition.** Each item has a done condition of one sentence.
+.claude/plugin/skills/quick/SKILL.md:65:State the call in one line, in the shape of the `Boundary:` line of [`format.md`](format.md#the-boundary-line). Brian can override the call.
+.claude/plugin/skills/quick/SKILL.md:67:If a rule fails, do the boundary stop below. Make no branch, no quick file, and no queue call.
+.claude/plugin/skills/quick/SKILL.md:69:## Step 4: make the branch and the quick file
+.claude/plugin/skills/quick/SKILL.md:71:1. Choose a slug of two to four lowercase words with hyphens. The branch is `bug-<slug>` for Bugs, or `win-<slug>` for Quick wins. Check that `git branch --list '<branch>'` prints nothing.
+.claude/plugin/skills/quick/SKILL.md:72:2. Run `python3 scripts/worktree.py <branch> main`.
+.claude/plugin/skills/quick/SKILL.md:73:3. In the worktree, write the quick file in the shape of [`format.md`](format.md). The path is `.scratch/bugs/<slug>.md` for Bugs, or `.scratch/quick-wins/<slug>.md` for Quick wins.
+.claude/plugin/skills/quick/SKILL.md:74:4. Commit the quick file with the message `Quick run: <title>`. The hook must pass.
+.claude/plugin/skills/quick/SKILL.md:75:5. For each item from the queue, run `python3 scripts/queue.py take "<task name>" <path of the quick file>`. This puts the key line first in the task, so the next push finds the task and makes no duplicate.
+.claude/plugin/skills/quick/SKILL.md:76:6. Run `python3 scripts/queue.py push <path of the quick file>`. The task gets the label `in-progress`.
+.claude/plugin/skills/quick/SKILL.md:78:## Step 5: stop once for "go"
+.claude/plugin/skills/quick/SKILL.md:80:Show Brian each run: the branch, the path of the quick file, the `Boundary:` line, and for each item its title, kind, method, and done condition. Ask Brian to reply "go" or a fix to a done condition. Then stop and wait.
+.claude/plugin/skills/quick/SKILL.md:82:- **"go".** Go to step 6. Do not stop again, except for a `STUCK`, a boundary stop, or a phone screenshot.
+.claude/plugin/skills/quick/SKILL.md:83:- **A fix.** Change the quick file. Commit it. Show the run again and wait.
+.claude/plugin/skills/quick/SKILL.md:84:- **"stop".** Run `python3 scripts/worktree.py --remove <branch> --force`. Then run `git branch -D <branch>`. Tell Brian that the queue task keeps its key line.
+.claude/plugin/skills/quick/SKILL.md:86:## Step 6: build each item
+.claude/plugin/skills/quick/SKILL.md:88:Build the items in sequence, in the worktree of the run, one fresh subagent per item. The order is the order of the quick file.
+.claude/plugin/skills/quick/SKILL.md:90:1. For a Bug, start a fresh subagent with the strong model. Give it the brief of a Bug below.
+.claude/plugin/skills/quick/SKILL.md:91:2. For a Quick win with `Method: tdd`, start a fresh subagent with the default model. Give it the brief of a Quick win below.
+.claude/plugin/skills/quick/SKILL.md:92:3. For a `text only` item, make the change yourself. Commit it. Fill the item as [`format.md`](format.md#a-text-only-item) shows.
+.claude/plugin/skills/quick/SKILL.md:93:4. After each subagent, read the item in the quick file. Check that it has a `Red:` block, a `Green:` block, and for a Bug a `Cause:` line. Check that `git status --short` shows no change.
+.claude/plugin/skills/quick/SKILL.md:94:5. Run `make check-fast BASE=main` in the worktree after the last item. It must pass.
+.claude/plugin/skills/quick/SKILL.md:96:Each subagent may reply in one of four ways:
+.claude/plugin/skills/quick/SKILL.md:98:- **A report.** Go to the next item.
+.claude/plugin/skills/quick/SKILL.md:99:- **`STUCK: <reason>`.** Set `Status: blocked` in the quick file. Add the reason under `## Comments`. Commit. Run `python3 scripts/queue.py push <path>`. Stop, and tell Brian the item and the reason. Open no PR.
+.claude/plugin/skills/quick/SKILL.md:100:- **`NEEDS SCREENSHOT: <what>`.** The bug shows only on the phone of Brian. Ask Brian for one screenshot of a LAN probe page. Give him the bare URL and what to capture. Give the screenshot path to a fresh subagent of the same item, with the same brief.
+.claude/plugin/skills/quick/SKILL.md:101:- **`BOUNDARY: <finding>`.** Check the four rules again with the finding. If a rule fails, do the boundary stop below. If no rule fails, start a fresh subagent of the same item.
+.claude/plugin/skills/quick/SKILL.md:103:Brian can also tell the run that a fix needs more, such as a new field in `page.json`. Check the four rules again in the same way.
+.claude/plugin/skills/quick/SKILL.md:105:The brief of a Bug:
+.claude/plugin/skills/quick/SKILL.md:107:```text
+.claude/plugin/skills/quick/SKILL.md:108:Fix item <n> of the quick run <branch> in the 4thandgoal repo.
+.claude/plugin/skills/quick/SKILL.md:110:Work only in the worktree <absolute path of .claude/worktrees/<branch>>, on the branch <branch>.
+.claude/plugin/skills/quick/SKILL.md:111:Read AGENTS.md, the AGENTS.md of each app you change, and the quick file <path of the quick file>.
+.claude/plugin/skills/quick/SKILL.md:112:Read .claude/plugin/skills/quick/format.md for the shape of the Cause line and the Red and Green blocks.
+.claude/plugin/skills/quick/SKILL.md:114:Put Node 24 or later first on PATH.
+.claude/plugin/skills/quick/SKILL.md:116:The item: <title>.
+.claude/plugin/skills/quick/SKILL.md:117:Done condition: <done condition>
+.claude/plugin/skills/quick/SKILL.md:119:1. Load the skill `diagnosing-bugs`. Follow each of its phases.
+.claude/plugin/skills/quick/SKILL.md:120:2. Build the feedback loop of Phase 1 as one command that fails on the bug of the done condition.
+.claude/plugin/skills/quick/SKILL.md:121:3. Use real data or the one fake of a port (ADR 0015). Never add a mock: no `mock`, `MagicMock`, `patch(`, or `monkeypatch`.
+.claude/plugin/skills/quick/SKILL.md:122:4. Run the command. Its output must show the bug of the done condition. An import error, a typo, or another failure is not the bug.
+.claude/plugin/skills/quick/SKILL.md:123:5. Commit the loop alone, with no fix. This is the red commit. The hook must pass.
+.claude/plugin/skills/quick/SKILL.md:124:   If the hook runs the loop and rejects the red commit, follow "When the hook runs the loop" in format.md.
+.claude/plugin/skills/quick/SKILL.md:125:6. Fix the cause. Run the same command, character for character. It must pass.
+.claude/plugin/skills/quick/SKILL.md:126:7. Commit the fix. Run `make check-fast BASE=main` at the root of the worktree. It must pass.
+.claude/plugin/skills/quick/SKILL.md:127:8. Write the Cause line, the Red block, and the Green block of the item into the quick file. Commit it.
+.claude/plugin/skills/quick/SKILL.md:128:9. Leave the Test verdict line as it is. Never write a Test verdict.
+.claude/plugin/skills/quick/SKILL.md:129:10. Push nothing. Start no dev server.
+.claude/plugin/skills/quick/SKILL.md:130:11. Report the red commit, the fix commit, the command, and the test count.
+.claude/plugin/skills/quick/SKILL.md:132:If the bug shows only on the phone of Brian, stop. Return `NEEDS SCREENSHOT: <the page and what to capture>`.
+.claude/plugin/skills/quick/SKILL.md:133:If the fix needs a new glossary term, an ADR, a new port, a new page, or a new shape of a data file, stop.
+.claude/plugin/skills/quick/SKILL.md:134:Commit the loop if you have one. Return `BOUNDARY: <what the fix needs, and why>`.
+.claude/plugin/skills/quick/SKILL.md:135:If no loop goes red on the bug, put back each file that you changed, and return
+.claude/plugin/skills/quick/SKILL.md:136:`STUCK: <what I tried / what failed / what I need>`.
+.claude/plugin/skills/quick/SKILL.md:138:Write all output in Simplified Technical English. Rules: `~/.claude/rules/communication/simplified-technical-english.md`.
+.claude/plugin/skills/quick/SKILL.md:139:Active voice, present tense, one instruction per sentence, 20 words or fewer, no `-ing` as a verb, plain words.
+.claude/plugin/skills/quick/SKILL.md:140:Code, technical names, and quoted output are exempt. Refer to Brian by name.
+.claude/plugin/skills/quick/SKILL.md:143:The brief of a Quick win is the brief of a Bug, with these changes:
+.claude/plugin/skills/quick/SKILL.md:145:- Step 1 reads: "Load the skill `tdd`. Build the change test-first."
+.claude/plugin/skills/quick/SKILL.md:146:- Step 2 reads: "Write one test as one command that fails on the old behavior that the done condition names."
+.claude/plugin/skills/quick/SKILL.md:147:- Step 4 reads: "Its output must show the old behavior. An import error, a typo, or another failure is not the old behavior."
+.claude/plugin/skills/quick/SKILL.md:148:- Step 6 reads: "Change the code. Run the same command, character for character. It must pass."
+.claude/plugin/skills/quick/SKILL.md:149:- Step 8 has no Cause line.
+.claude/plugin/skills/quick/SKILL.md:150:- The `NEEDS SCREENSHOT` line goes away.
+.claude/plugin/skills/quick/SKILL.md:152:## Step 7: the smoke run
+.claude/plugin/skills/quick/SKILL.md:154:Run one smoke run after the last item, before the quick Judge. Skip it for a run with no change to `apps/site/` or `apps/api/`, and write `Smoke: none, no site or API change.` in the quick file. See the `verify` skill and [`format.md`](format.md#the-smoke-block).
+.claude/plugin/skills/quick/SKILL.md:156:1. Pick the flows: `pnpm --dir apps/site pick --base main`.
+.claude/plugin/skills/quick/SKILL.md:157:2. Run the flows: `pnpm --dir apps/site smoke --out .scratch/<folder>/<slug>/smoke <flow name> ...`. The run starts and stops its own local API.
+.claude/plugin/skills/quick/SKILL.md:158:3. Write the `Smoke:` block of the quick file. Commit it with the shots.
+.claude/plugin/skills/quick/SKILL.md:160:**Stop rule of step 7.** A red smoke run is a red check. Give it one fix round. If it is still red, stop before the Judge. Tell Brian the log. Open no PR.
+.claude/plugin/skills/quick/SKILL.md:162:## Step 8: the quick Judge
+.claude/plugin/skills/quick/SKILL.md:164:Run the quick Judge once over each item whose method is not `text only`. See [`judge.md`](judge.md). A text-only item gets `Test verdict: none` and no Judge.
+.claude/plugin/skills/quick/SKILL.md:166:## Step 9: close and open the PR
+.claude/plugin/skills/quick/SKILL.md:168:1. Close the quick file, as [`format.md`](format.md#the-close) shows. Commit with the message `Close the quick run <slug>`. This is the last commit before the push.
+.claude/plugin/skills/quick/SKILL.md:169:2. Push the branch: `git push -u origin <branch>`.
+.claude/plugin/skills/quick/SKILL.md:170:3. Write the PR body of [`format.md`](format.md#the-pr) to a file in a scratch folder outside the repo, `<scratch>`.
+.claude/plugin/skills/quick/SKILL.md:171:4. Run `python3 scripts/names.py <file> "<prefix> <title>"`.
+.claude/plugin/skills/quick/SKILL.md:172:5. Run `gh pr create --base main --head <branch> --title "<prefix> <title>" --body-file <file>`. The prefix is `Bug:` for Bugs, or `Quick win:` for Quick wins.
+.claude/plugin/skills/quick/SKILL.md:173:6. Run `python3 scripts/queue.py wait <folder> merge-pr <PR number>`. The folder is `bugs` or `quick-wins`. The wait task lands in `Bugs` or `Quick Wins`.
+.claude/plugin/skills/quick/SKILL.md:174:7. Wait for the CI check: `gh pr checks <PR number> --watch`. If the check `Check` fails, read the log with `gh run view <run id> --log-failed`. Fix the cause in its own commit, then push.
+.claude/plugin/skills/quick/SKILL.md:176:**Stop rule of step 9.** If the push or `gh pr create` fails, stop. Tell Brian the command and its error. If the check `Check` fails two times, stop. Tell Brian the failed test.
+.claude/plugin/skills/quick/SKILL.md:178:## The boundary stop
+.claude/plugin/skills/quick/SKILL.md:180:A boundary rule fails at step 3, or later in the run. Hand off to `4ag:plan`.
+.claude/plugin/skills/quick/SKILL.md:182:1. If a branch exists, write the finding into the quick file. Set the `Boundary:` line to name the rule that fails. Set `Status: blocked`. Add one comment under `## Comments` with the finding and the commits so far. Commit on the branch. Run `python3 scripts/queue.py push <path>`.
+.claude/plugin/skills/quick/SKILL.md:183:2. Push nothing. Open no PR.
+.claude/plugin/skills/quick/SKILL.md:184:3. Tell Brian which rule fails, by its name in step 3, and why.
+.claude/plugin/skills/quick/SKILL.md:185:4. Give Brian a draft outcome statement for `4ag:plan`, as one line he can run: `4ag:plan <what the feature does>, so that <the goal it serves>`. Put in it what the run found.
+.claude/plugin/skills/quick/SKILL.md:187:At step 3, no branch and no quick file exist, so skip part 1. Run `git status --short` and `git branch --list 'bug-*' 'win-*'` before the reply, to show that nothing changed.
+.claude/plugin/skills/quick/SKILL.md:189:## The rules
+.claude/plugin/skills/quick/SKILL.md:191:- Run each `git worktree` command in the main checkout. Commit only in the worktree of the run, never on `main`.
+.claude/plugin/skills/quick/SKILL.md:192:- Never use `--no-verify`. Never force-push. Never merge to `main`. Brian merges the PR.
+.claude/plugin/skills/quick/SKILL.md:193:- Never write a Test verdict. See [`judge.md`](judge.md).
+.claude/plugin/skills/quick/SKILL.md:194:- Only the merge puts `Status: done` on `main`. A quick file gets no row in `docs/agents/state.md`.
+.claude/plugin/skills/quick/SKILL.md:196:## A second start
+.claude/plugin/skills/quick/SKILL.md:198:If the branch of the run exists, find its worktree with `git worktree list`. Read the quick file. Continue at the first item with no `Green:` block, or at the first step that is not done.
+.claude/plugin/skills/quick/SKILL.md:200:## The end
+.claude/plugin/skills/quick/SKILL.md:202:Run `python3 scripts/worktree.py --remove <branch>`.
+.claude/plugin/skills/quick/SKILL.md:204:Give Brian the PR address as a bare URL on one line, and the Test verdict of each item. Brian merges the PR. The merge sweep of the next `4ag` skill then completes the queue task and the wait task.
+.claude/plugin/skills/quick/SKILL.md:206:Brian can run `/4ag:retro <PR number>` to review the run. It is his choice.
+.claude/plugin/skills/quick/format.md:1:# The quick file
+.claude/plugin/skills/quick/format.md:3:The format of the quick file of `4ag:quick`, its close, and its PR body. The shape is the same as "The quick file" in `docs/agents/issue-tracker.md`.
+.claude/plugin/skills/quick/format.md:5:A run of Bugs writes `.scratch/bugs/<slug>.md`. A run of Quick wins writes `.scratch/quick-wins/<slug>.md`. The file is not under `issues/`, so it is no ticket and gets no row in `docs/agents/state.md`.
+.claude/plugin/skills/quick/format.md:7:## The first write
+.claude/plugin/skills/quick/format.md:9:Step 4 of the skill writes the file before the build. Fill it this way:
+.claude/plugin/skills/quick/format.md:11:1. `Status:` is `in-progress`.
+.claude/plugin/skills/quick/format.md:12:2. `Source:` names each queue task, such as ``the queue task `Pick owner: week_moves names the first owner of a traded pick`.`` For a handoff file, give its path. For the words of Brian, write `the session of <date>`.
+.claude/plugin/skills/quick/format.md:13:3. `Boundary:` holds the call on the four rules. See [the boundary line](#the-boundary-line).
+.claude/plugin/skills/quick/format.md:14:4. `Done condition:` is one sentence.
+.claude/plugin/skills/quick/format.md:15:5. `Method:` is `diagnosing-bugs`, `tdd`, or `text only`.
+.claude/plugin/skills/quick/format.md:16:6. Write `Cause: pending`, `Red: pending`, `Green: pending`, and `Test verdict: pending`. A Quick win has no `Cause:` line.
+.claude/plugin/skills/quick/format.md:17:7. `## Comments` is empty.
+.claude/plugin/skills/quick/format.md:19:## The boundary line
+.claude/plugin/skills/quick/format.md:21:One line, with the call and a reason for each rule:
+.claude/plugin/skills/quick/format.md:24:Boundary: holds. 1 item of one kind; no new term or ADR; no moved seam; each done condition is one sentence.
+.claude/plugin/skills/quick/format.md:27:At a boundary stop, name the rule that fails:
+.claude/plugin/skills/quick/format.md:30:Boundary: fails rule 3, no moved seam. The fix needs a new field in `page.json`.
+.claude/plugin/skills/quick/format.md:33:## The Cause line
+.claude/plugin/skills/quick/format.md:35:A Bug gets one line: the cause that the loop of `diagnosing-bugs` found, with the file and the function.
+.claude/plugin/skills/quick/format.md:38:Cause: `<function>` in `<file>` reads <what it reads>, so <what goes wrong>.
+.claude/plugin/skills/quick/format.md:41:## The Red and Green blocks
+.claude/plugin/skills/quick/format.md:43:Each block names the commit, the command, and the output. The output is cut to the lines that show the failure or the pass.
+.claude/plugin/skills/quick/format.md:46:Red: at `<red commit>`, `<command>`
+.claude/plugin/skills/quick/format.md:48:```text
+.claude/plugin/skills/quick/format.md:49:<the output, with the failed assertion and the wrong value>
+.claude/plugin/skills/quick/format.md:52:Green: at `<fix commit>`, `<command>`
+.claude/plugin/skills/quick/format.md:54:```text
+.claude/plugin/skills/quick/format.md:55:<the output, with the pass>
+.claude/plugin/skills/quick/format.md:59:The rules:
+.claude/plugin/skills/quick/format.md:61:1. The red commit holds the loop and no fix. The fix commit holds the fix.
+.claude/plugin/skills/quick/format.md:62:2. The command of Green is the command of Red, character for character.
+.claude/plugin/skills/quick/format.md:63:3. The output of Red shows the bug of the done condition. For a Quick win, it shows the old behavior that the done condition names. An import error, a syntax error, a missing file, or a typo is not the bug.
+.claude/plugin/skills/quick/format.md:64:4. The output of Green shows the pass.
+.claude/plugin/skills/quick/format.md:65:5. A loop uses real data or the one fake of a port (ADR 0015). It adds no mock.
+.claude/plugin/skills/quick/format.md:67:### When the hook runs the loop
+.claude/plugin/skills/quick/format.md:69:The prek hook runs `make check-fast`. For the site, that runs the unit tests, so a red test fails the hook. Never use `--no-verify`. Do this instead:
+.claude/plugin/skills/quick/format.md:71:1. Commit the loop and the fix together. This is the fix commit.
+.claude/plugin/skills/quick/format.md:72:2. Get the red output on the parent of the fix commit, with the loop file of the fix commit. Run `git checkout <fix commit> -- <loop file>` on a detached checkout of the parent in a scratch worktree, then the command.
+.claude/plugin/skills/quick/format.md:73:3. Write the Red line as: ``Red: at `<parent commit>` with `<loop file>` of `<fix commit>`, `<command>` ``.
+.claude/plugin/skills/quick/format.md:74:4. Remove the scratch worktree.
+.claude/plugin/skills/quick/format.md:76:### A phone-only bug
+.claude/plugin/skills/quick/format.md:78:A bug that shows only on the phone of Brian gets its red output from one screenshot of a LAN probe page. Put the screenshot under `.scratch/bugs/<slug>/`. The Red block names the page, the commit it served, and the path of the screenshot. The Green block names a second screenshot of the same page at the fix commit.
+.claude/plugin/skills/quick/format.md:80:### A text-only item
+.claude/plugin/skills/quick/format.md:82:A text-only item changes only text or config, which no test can show. The orchestrator edits it and fills it this way:
+.claude/plugin/skills/quick/format.md:85:Red: none, text only.
+.claude/plugin/skills/quick/format.md:86:Green: at `<commit>`, the diff of the text.
+.claude/plugin/skills/quick/format.md:87:Test verdict: none
+.claude/plugin/skills/quick/format.md:90:## The Smoke block
+.claude/plugin/skills/quick/format.md:92:Step 7 of the skill writes one `Smoke:` block for the run. It names the flows that ran, the last line of `smoke.log`, and the smoke folder `.scratch/<bugs or quick-wins>/<slug>/smoke/`.
+.claude/plugin/skills/quick/format.md:95:Smoke: flows `Week report`, `Analyzer`. "Smoke run: 2 flows, 2 passed, 0 failed". Shots in `.scratch/bugs/<slug>/smoke/`.
+.claude/plugin/skills/quick/format.md:98:A run with no change to the site or the API writes `Smoke: none, no site or API change.` A red smoke run stops the run before the Judge.
+.claude/plugin/skills/quick/format.md:100:## The Rebuild block
+.claude/plugin/skills/quick/format.md:102:A run that changes the output of the pipeline on purpose lists each changed value in a `Rebuild:` block. One list line holds one value:
+.claude/plugin/skills/quick/format.md:105:Rebuild:
+.claude/plugin/skills/quick/format.md:106:- <client> <file> <JSON path>: <reason>
+.claude/plugin/skills/quick/format.md:109:The `<client>` is a client slug, the `<file>` is a file of the build, and the `<JSON path>` starts with `$`. The reason is one sentence. Backticks around a part are allowed. A run with no change of output writes no block. The check of the rebuild reads these lines.
+.claude/plugin/skills/quick/format.md:111:## The Test verdict line
+.claude/plugin/skills/quick/format.md:113:Only the quick Judge gives a Test verdict. See [`judge.md`](judge.md).
+.claude/plugin/skills/quick/format.md:116:Test verdict: PASS
+.claude/plugin/skills/quick/format.md:117:Test verdict: FAIL <one sentence of reason>
+.claude/plugin/skills/quick/format.md:118:Test verdict: BLOCKED <one sentence of reason>
+.claude/plugin/skills/quick/format.md:119:Test verdict: none
+.claude/plugin/skills/quick/format.md:122:## The close
+.claude/plugin/skills/quick/format.md:124:The last commit before the push closes the file. Only the merge puts `done` on `main`.
+.claude/plugin/skills/quick/format.md:126:1. Set `Status: done`.
+.claude/plugin/skills/quick/format.md:127:2. Check that each Bug has a `Cause:` line and each item has a `Test verdict:` line.
+.claude/plugin/skills/quick/format.md:128:3. Add one close comment under `## Comments`, in the shape of "The close comment" in `docs/agents/issue-tracker.md`. Each line is one sentence:
+.claude/plugin/skills/quick/format.md:129:   1. The merge: "Closes with the squash merge of the PR of `<branch>`. Commits: `<sha>`, `<sha>`. Date: <date>."
+.claude/plugin/skills/quick/format.md:130:   2. The proof: the test count, and that the loop of each item went red, then green.
+.claude/plugin/skills/quick/format.md:131:   3. The notes for a later run, if any.
+.claude/plugin/skills/quick/format.md:132:   4. The files read: "Read N files: path, path, path."
+.claude/plugin/skills/quick/format.md:133:4. Do not touch `docs/agents/state.md`.
+.claude/plugin/skills/quick/format.md:135:## The PR
+.claude/plugin/skills/quick/format.md:137:The title is `Bug: <title>` for a run of Bugs, or `Quick win: <title>` for a run of Quick wins.
+.claude/plugin/skills/quick/format.md:139:The body:
+.claude/plugin/skills/quick/format.md:142:## The quick run
+.claude/plugin/skills/quick/format.md:144:<one or two sentences: what was wrong or what changes, in terms of code and behavior.>
+.claude/plugin/skills/quick/format.md:146:Quick file: `<path of the quick file>`. Branch: `<branch>`. No spec and no `ACCEPTANCE.md` exist, so the check `verdict` does not apply (ADR 0033).
+.claude/plugin/skills/quick/format.md:148:## The items
+.claude/plugin/skills/quick/format.md:150:1. **<item title>**
+.claude/plugin/skills/quick/format.md:151:   - Done condition: <done condition>
+.claude/plugin/skills/quick/format.md:152:   - Method: <method>
+.claude/plugin/skills/quick/format.md:153:   - Test verdict: <the Test verdict line of the item, word for word>
+.claude/plugin/skills/quick/format.md:155:## The Test verdicts
+.claude/plugin/skills/quick/format.md:157:The quick Judge, a fresh subagent that did not build the work, gave each Test verdict from the done condition and the red and green evidence only. A text-only item has no Test verdict. Brian merges.
+.claude/plugin/skills/quick/format.md:160:### No manager name
+.claude/plugin/skills/quick/format.md:162:Write each item in terms of code and behavior, never a person. The quick file may hold a name. The PR may not.
+.claude/plugin/skills/quick/judge.md:1:# The quick Judge
+.claude/plugin/skills/quick/judge.md:3:Step 8 of `4ag:quick`. A fresh subagent, the quick Judge, gives the Test verdict of each item of a quick run (ADR 0033). It did not build the work. It sees only the done conditions and the Red and Green blocks, and the image files that they name.
+.claude/plugin/skills/quick/judge.md:5:The common miss of an agent bug fix is a loop that does not match the bug. The loop fails for some other cause, then it passes, and the real bug stays. The builder wrote both halves, so it cannot see this. The quick Judge asks two questions per item to catch it. It asks a third question for an item that touches the site or the API.
+.claude/plugin/skills/quick/judge.md:7:## Which items
+.claude/plugin/skills/quick/judge.md:9:1. Read the `Method:` line of each item in the quick file.
+.claude/plugin/skills/quick/judge.md:10:2. Set `Test verdict: none` on each item with `Method: text only`. It gets no Judge.
+.claude/plugin/skills/quick/judge.md:11:3. Each other item goes to the Judge. If no item is left, skip the Judge and go to step 9 of the skill.
+.claude/plugin/skills/quick/judge.md:13:## The items of the brief
+.claude/plugin/skills/quick/judge.md:15:For each item that goes to the Judge, copy these lines from the quick file, word for word:
+.claude/plugin/skills/quick/judge.md:17:````text
+.claude/plugin/skills/quick/judge.md:18:### Item <n>: <item title>
+.claude/plugin/skills/quick/judge.md:20:Done condition: <the line, word for word>
+.claude/plugin/skills/quick/judge.md:22:Red: <the Red block, word for word, with its output>
+.claude/plugin/skills/quick/judge.md:24:Green: <the Green block, word for word, with its output>
+.claude/plugin/skills/quick/judge.md:27:For an item that touches the site or the API, add its `Smoke:` line, word for word, under its Green block. Under the `Smoke:` line, add the path of `smoke.log` and the path of each shot in the smoke folder, one path on each line. For an item whose quick file has a `Rebuild:` block, add the block, word for word, and the output of the rebuild run, word for word, under the `Smoke:` line. Copy nothing else. Leave out the output of the rebuild run for an item with no `Rebuild:` block. Leave out the `Method:`, `Cause:`, and `Test verdict:` lines, the `Boundary:` line, and the comments. Leave out each text-only item.
+.claude/plugin/skills/quick/judge.md:29:## Start the Judge
+.claude/plugin/skills/quick/judge.md:31:Start a fresh subagent with the strong model. A fresh subagent gets none of the context of the build.
+.claude/plugin/skills/quick/judge.md:33:Give it the brief below, word for word. Fill in question 1 for the kind of the run, the path of the quick file, and the items. Add nothing else. Give it no other path, no diff, no code, no cause, and no summary of the work.
+.claude/plugin/skills/quick/judge.md:35:Question 1 for a run of Bugs:
+.claude/plugin/skills/quick/judge.md:37:```text
+.claude/plugin/skills/quick/judge.md:38:Does the red evidence show the bug of the done condition, and not some other failure?
+.claude/plugin/skills/quick/judge.md:41:Question 1 for a run of Quick wins:
+.claude/plugin/skills/quick/judge.md:43:```text
+.claude/plugin/skills/quick/judge.md:44:Does the red evidence show the old behavior that the done condition names, and not some other failure?
+.claude/plugin/skills/quick/judge.md:47:The brief:
+.claude/plugin/skills/quick/judge.md:49:````text
+.claude/plugin/skills/quick/judge.md:50:You are the quick Judge of one quick run. You did not build the work. Give each item a Test verdict from its evidence only.
+.claude/plugin/skills/quick/judge.md:52:Run no command. Read no code, no diff, and no git history. Read no file except the quick file, with one more exception: open an image file that a Red block or a Green block names, to see its screenshot. Also open the `smoke.log` file and the shots whose paths a `Smoke:` line lists. Open no other file. The items below are all that you judge.
+.claude/plugin/skills/quick/judge.md:54:For each item, answer two questions. For an item that has a `Smoke:` line, answer a third:
+.claude/plugin/skills/quick/judge.md:56:1. <question 1>
+.claude/plugin/skills/quick/judge.md:57:   A failure of another cause is a no: an import error, a syntax error, a missing file, a missing fixture, a typo, or a failed assertion on some other value.
+.claude/plugin/skills/quick/judge.md:58:2. Does the green evidence come from the same loop, at the fixed commit?
+.claude/plugin/skills/quick/judge.md:59:   The command of Green must match the command of Red, character for character.
+.claude/plugin/skills/quick/judge.md:60:   Green must name a commit other than the commit of Red.
+.claude/plugin/skills/quick/judge.md:61:   The output of Green must show a pass.
+.claude/plugin/skills/quick/judge.md:62:3. Does the smoke run show the changed flow at work?
+.claude/plugin/skills/quick/judge.md:63:   The `Smoke:` line names the flows that ran, and the log shows each one passed.
+.claude/plugin/skills/quick/judge.md:64:   One of those flows must be the flow that the done condition changes.
+.claude/plugin/skills/quick/judge.md:66:Give PASS only if each answer is yes.
+.claude/plugin/skills/quick/judge.md:67:Give FAIL if one answer is no. Give one sentence of reason. Name the question, and say what the evidence shows.
+.claude/plugin/skills/quick/judge.md:69:Reply with exactly one line per item, in the order below, and no other word:
+.claude/plugin/skills/quick/judge.md:71:Item 1: Test verdict: PASS
+.claude/plugin/skills/quick/judge.md:72:Item 2: Test verdict: FAIL <reason>
+.claude/plugin/skills/quick/judge.md:74:Write each line into <path of the quick file>, from `Test verdict:` to its end, in place of the `Test verdict:` line of its item. Change no other line.
+.claude/plugin/skills/quick/judge.md:76:The items:
+.claude/plugin/skills/quick/judge.md:78:<the items>
+.claude/plugin/skills/quick/judge.md:81:## Check and commit the round
+.claude/plugin/skills/quick/judge.md:83:1. Run `python3 scripts/judge_diff.py <path of the quick file> <the item numbers of the brief>`.
+.claude/plugin/skills/quick/judge.md:84:2. On an Offense, run `git checkout -- <path of the quick file>`. Then start a fresh quick Judge with the same brief.
+.claude/plugin/skills/quick/judge.md:85:3. Commit the file alone, with the message `Record the Test verdicts of the quick Judge`. The hook must pass.
+.claude/plugin/skills/quick/judge.md:87:Each round is one new commit. Never amend a round. Never write a Test verdict by hand.
+.claude/plugin/skills/quick/judge.md:89:## The fix round
+.claude/plugin/skills/quick/judge.md:91:A FAIL gets one fix round. There is never a second fix round.
+.claude/plugin/skills/quick/judge.md:93:1. Read the reason of the Judge for each failed item.
+.claude/plugin/skills/quick/judge.md:94:2. Start a fresh subagent of the item, with the brief of its kind in the skill. Add the reason of the Judge at the end of the brief.
+.claude/plugin/skills/quick/judge.md:95:3. The subagent writes a new Red and Green block. Check them as step 6 of the skill does.
+.claude/plugin/skills/quick/judge.md:96:4. Start a fresh quick Judge. Never send the brief to the first Judge again. Give it the brief with only the failed items. Add this line at the end of the brief:
+.claude/plugin/skills/quick/judge.md:98:   ```text
+.claude/plugin/skills/quick/judge.md:99:   An item above that does not pass gets BLOCKED, not FAIL, with one sentence of reason.
+.claude/plugin/skills/quick/judge.md:102:5. Check and commit the round, as above.
+.claude/plugin/skills/quick/judge.md:104:## The hard stop
+.claude/plugin/skills/quick/judge.md:106:After the fix round, an item that does not have PASS stops the run. If the Judge wrote FAIL, not BLOCKED, treat the item as BLOCKED all the same.
+.claude/plugin/skills/quick/judge.md:108:1. Set `Status: blocked` in the quick file. Add one comment under `## Comments` with the item and the reason of the Judge. Commit.
+.claude/plugin/skills/quick/judge.md:109:2. Run `python3 scripts/queue.py push <path of the quick file>`.
+.claude/plugin/skills/quick/judge.md:110:3. Push nothing. Open no PR.
+.claude/plugin/skills/quick/judge.md:111:4. Tell Brian the item and the reason of the Judge, quoted from the quick file.
+.claude/plugin/skills/quick/judge.md:113:Never change a done condition to make an item pass. A done condition changes only with Brian.
+.claude/plugin/skills/retro/SKILL.md:2:name: retro
+.claude/plugin/skills/retro/SKILL.md:3:description: Review one finished quick run or spec build of this repo, and propose fixes to the environment of the agent, not to the code. Read the record of the run and its session log, give the stage times, list the candidates in order of severity, and file each one that Brian accepts in the queue. Use only when Brian runs /4ag:retro.
+.claude/plugin/skills/retro/SKILL.md:4:argument-hint: '[<PR number> | <quick file> | <feature slug>]'
+.claude/plugin/skills/retro/SKILL.md:7:# Retro
+.claude/plugin/skills/retro/SKILL.md:9:A Retro looks back on one finished run: a quick run of `4ag:quick` or a spec build of `4ag:implement`. It finds the moments where the agent struggled. For each moment, it proposes a fix to the environment of the agent, so that the next run avoids the problem. Brian accepts each fix by its number.
+.claude/plugin/skills/retro/SKILL.md:11:Brian starts each Retro. No other skill starts it, because a smooth run teaches little.
+.claude/plugin/skills/retro/SKILL.md:13:The Retro only proposes and files. It changes no code, no check, and no steering file, and it writes no repo file. A quick run or a spec builds each accepted fix later, with its own check.
+.claude/plugin/skills/retro/SKILL.md:15:## The queue
+.claude/plugin/skills/retro/SKILL.md:17:Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed call in the final report.
+.claude/plugin/skills/retro/SKILL.md:19:Step 7 holds the other calls.
+.claude/plugin/skills/retro/SKILL.md:21:## Before you start
+.claude/plugin/skills/retro/SKILL.md:23:Write no repo file and make no branch before these checks pass.
+.claude/plugin/skills/retro/SKILL.md:25:Run `python3 scripts/preflight.py retro`.
+.claude/plugin/skills/retro/SKILL.md:27:1. Check that the global skill `writing-for-agents` is in the available skill list. The `4ag` skills ship with this skill, so do not check them.
+.claude/plugin/skills/retro/SKILL.md:28:2. If it is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
+.claude/plugin/skills/retro/SKILL.md:29:3. Read ADR 0033 in `docs/adr/` and the Workflow section of `GLOSSARY.md`.
+.claude/plugin/skills/retro/SKILL.md:33:| Command | The run |
+.claude/plugin/skills/retro/SKILL.md:35:| `/4ag:retro` | With no argument, the run of the current session. |
+.claude/plugin/skills/retro/SKILL.md:36:| `/4ag:retro <PR number>` | The quick run or the spec build of that PR. |
+.claude/plugin/skills/retro/SKILL.md:37:| `/4ag:retro <quick file>` | The quick run of a file under `.scratch/bugs/` or `.scratch/quick-wins/`. |
+.claude/plugin/skills/retro/SKILL.md:38:| `/4ag:retro <feature slug>` | The spec build of the feature `.scratch/<feature slug>/`. |
+.claude/plugin/skills/retro/SKILL.md:40:## Step 1: find the run
+.claude/plugin/skills/retro/SKILL.md:42:Run `python3 scripts/retro_run.py <argument>`.
+.claude/plugin/skills/retro/SKILL.md:44:1. For a quick run and for a spec build, read the PR comments: `gh pr view <PR number> --comments`. Note each FAIL from Brian and each review comment.
+.claude/plugin/skills/retro/SKILL.md:45:2. For a spec build, read the logs of the subagents too. The struggle of a ticket shows in the log of its subagent.
+.claude/plugin/skills/retro/SKILL.md:46:3. Name each record file that you read in the reply, such as `EVIDENCE.md` and `VERDICTS.md`, and the id of each CI run.
+.claude/plugin/skills/retro/SKILL.md:47:4. Name each log file that you read in the reply, with its full path.
+.claude/plugin/skills/retro/SKILL.md:49:## Step 5: find the candidates
+.claude/plugin/skills/retro/SKILL.md:51:1. Load the skill `writing-for-agents`. Use it for the text of each proposed change to a skill or a steering file.
+.claude/plugin/skills/retro/SKILL.md:52:2. Read the logs from start to end. Look for each moment where the agent struggled: a red check, a retry, a long search, a wrong guess, a question to Brian, a `STUCK`, or a fix round.
+.claude/plugin/skills/retro/SKILL.md:53:3. Give each moment one category from the table below. The category sets the place of the fix.
+.claude/plugin/skills/retro/SKILL.md:54:4. Copy the timestamp of each moment in full from the `timestamp` field of its log line, such as `2026-11-21T19:28:19.766Z`. A `grep` of that text finds the line. The log writes UTC, so never label the time as a local time.
+.claude/plugin/skills/retro/SKILL.md:55:5. Drop each candidate with no moment in the log. A candidate with no moment is generic advice.
+.claude/plugin/skills/retro/SKILL.md:56:6. Before you propose a check, read `Makefile`, `scripts/`, the rule tests, and `.github/workflows/`. A check that exists is the finding, not a reason to build a second check.
+.claude/plugin/skills/retro/SKILL.md:58:## The categories
+.claude/plugin/skills/retro/SKILL.md:60:| What went wrong | The fix |
+.claude/plugin/skills/retro/SKILL.md:62:| A mechanical mistake | A check: a rule test, a script in `scripts/`, a lint rule, or a hook. A check that exists but is not connected gets connected. |
+.claude/plugin/skills/retro/SKILL.md:63:| A judgement mistake that `code-review` missed | A rule in the root `CODING_STANDARDS.md`. |
+.claude/plugin/skills/retro/SKILL.md:64:| A slow search for a file or a fact | A pointer from a file that the agent already reads, such as a README or an `AGENTS.md`. |
+.claude/plugin/skills/retro/SKILL.md:65:| A gap or an error in a `4ag` skill text | A change to that skill. |
+.claude/plugin/skills/retro/SKILL.md:66:| A costly tool call | A cheaper tool or a change to the call. |
+.claude/plugin/skills/retro/SKILL.md:67:| A line in a steering file that changes nothing | A delete. |
+.claude/plugin/skills/retro/SKILL.md:68:| Information that the agent could not reach | Wider access, such as a log file or a read-only token. |
+.claude/plugin/skills/retro/SKILL.md:70:- A mistake with a fixed pattern is mechanical. It gets a check, because a check fails and a sentence does not.
+.claude/plugin/skills/retro/SKILL.md:71:- A judgement rule goes to `CODING_STANDARDS.md`, because `code-review` reads it at review time.
+.claude/plugin/skills/retro/SKILL.md:72:- If no such file exists, the candidate of the first judgement rule proposes `CODING_STANDARDS.md` at the repo root, with that rule.
+.claude/plugin/skills/retro/SKILL.md:73:- Never propose a rule in an `AGENTS.md` or a `CLAUDE.md`. Each session loads them. They hold pointers only.
+.claude/plugin/skills/retro/SKILL.md:74:- A gap in a `4ag` skill gets a change to that skill, never a memory note.
+.claude/plugin/skills/retro/SKILL.md:76:## Step 6: show the candidates
+.claude/plugin/skills/retro/SKILL.md:78:Show the candidates as one numbered list, in order of severity. Put the most costly problem first. Each item has:
+.claude/plugin/skills/retro/SKILL.md:80:1. The category, from the table.
+.claude/plugin/skills/retro/SKILL.md:81:2. The moment: the timestamp, the log file, and one line of what happened.
+.claude/plugin/skills/retro/SKILL.md:82:3. The proposed fix and its place in the repo.
+.claude/plugin/skills/retro/SKILL.md:83:4. The queue section: `Bugs`, `Quick Wins`, or `Ideas`.
+.claude/plugin/skills/retro/SKILL.md:85:Ask Brian to reply with the numbers that he accepts. Then stop and wait. A candidate that Brian does not accept goes nowhere.
+.claude/plugin/skills/retro/SKILL.md:87:The section of a candidate:
+.claude/plugin/skills/retro/SKILL.md:89:- A candidate that passes the four rules of ADR 0033 goes to `Bugs` when it fixes a mistake, or to `Quick Wins` when it changes text or behavior on purpose.
+.claude/plugin/skills/retro/SKILL.md:90:- A larger candidate goes to `Ideas`. Its description holds a draft outcome statement: `4ag:plan <what the feature does>, so that <the goal it serves>`.
+.claude/plugin/skills/retro/SKILL.md:92:## Step 7: file each accepted candidate
+.claude/plugin/skills/retro/SKILL.md:94:Do these steps for each number that Brian accepts, and for no other candidate.
+.claude/plugin/skills/retro/SKILL.md:96:1. Write the title and the description of the task. The description holds the moment with its timestamp, the category, and the proposed fix. For an `Ideas` task, the description also holds the draft outcome statement of step 6.
+.claude/plugin/skills/retro/SKILL.md:97:2. Run `python3 scripts/queue.py add <section> "<title>" --description "<text>"`. The section is `Bugs`, `Quick Wins`, or `Ideas`. Make each task only with `queue.py add`.
+.claude/plugin/skills/retro/SKILL.md:99:## The rules
+.claude/plugin/skills/retro/SKILL.md:101:- Change no code, no check, no skill, and no steering file. Write no repo file, and make no branch and no PR.
+.claude/plugin/skills/retro/SKILL.md:102:- Never propose a candidate with no moment in the log.
+.claude/plugin/skills/retro/SKILL.md:103:- File only the numbers that Brian accepts.
+.claude/plugin/skills/retro/SKILL.md:105:## The end
+.claude/plugin/skills/retro/SKILL.md:107:Give Brian the stage times, the number of candidates, and each task that `queue.py add` made, with its section. Name each failed call. Brian builds a task in `Bugs` or `Quick Wins` with `4ag:quick`, and a task in `Ideas` with `4ag:plan`.
+.claude/plugin/skills/review/SKILL.md:2:name: review
+.claude/plugin/skills/review/SKILL.md:3:description: Do one round of feedback on a spec PR of this repo. Read the open review comments, the Test verdicts of the Judge, and the latest Test verdicts comment of Brian, then make a correction commit or a reply for each, push, and post a summary. Use when Brian finishes a round of comments on a PR that 4ag:implement opened.
+.claude/plugin/skills/review/SKILL.md:4:argument-hint: '<PR number>'
+.claude/plugin/skills/review/SKILL.md:7:# Review
+.claude/plugin/skills/review/SKILL.md:9:Do one round of feedback on one spec PR. One run is one round. Brian starts the next round when he finishes his next comments.
+.claude/plugin/skills/review/SKILL.md:11:The agent never writes a Test verdict. The Judge, a fresh subagent, gives each Test verdict in `VERDICTS.md`. A FAIL from Brian in a PR comment overrides the Judge (ADR 0026).
+.claude/plugin/skills/review/SKILL.md:13:## The queue
+.claude/plugin/skills/review/SKILL.md:15:Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+.claude/plugin/skills/review/SKILL.md:17:## Before you start
+.claude/plugin/skills/review/SKILL.md:19:Run `python3 scripts/preflight.py review`.
+.claude/plugin/skills/review/SKILL.md:21:1. Check that these global skills are in the available skill list: `tdd`, `agent-browser`. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
+.claude/plugin/skills/review/SKILL.md:22:2. Read the PR: `gh pr view <PR number> --json number,state,baseRefName,headRefName,headRefOid,url`. If it is not open, or its base is not `main`, stop and tell Brian.
+.claude/plugin/skills/review/SKILL.md:23:3. The head branch is the Spec branch `<slug>`. Find its worktree with `git worktree list`. If it has none:
+.claude/plugin/skills/review/SKILL.md:24:   Run `python3 scripts/worktree.py <slug> main`.
+.claude/plugin/skills/review/SKILL.md:25:4. Run `git pull --ff-only` in the worktree. Read `.scratch/<slug>/PRD.md` and `.scratch/<slug>/ACCEPTANCE.md`.
+.claude/plugin/skills/review/SKILL.md:27:## Steps
+.claude/plugin/skills/review/SKILL.md:29:1. Read the comments with the commands of [`github.md`](github.md). Find each comment that needs an action.
+.claude/plugin/skills/review/SKILL.md:30:2. Check `VERDICTS.md` and the latest Test verdicts comment of Brian with the verdict script, as [`github.md`](github.md#the-test-verdicts) shows. Each offense needs an action.
+.claude/plugin/skills/review/SKILL.md:31:3. Act on each item with the table below.
+.claude/plugin/skills/review/SKILL.md:32:4. Run `make check-fast BASE=main` in the worktree. If it fails, fix it before the push. If you cannot fix it, stop and tell Brian. The CI check `Check` on the PR runs the diff run after the push.
+.claude/plugin/skills/review/SKILL.md:33:5. Push with a plain `git push`. Never force-push, never squash, and never use `--no-verify`.
+.claude/plugin/skills/review/SKILL.md:34:6. Reply to each comment, as [`github.md`](github.md#replies) shows.
+.claude/plugin/skills/review/SKILL.md:35:7. Post one round comment: one line for each action. Give Brian the same list in the session.
+.claude/plugin/skills/review/SKILL.md:37:| Item | Action |
+.claude/plugin/skills/review/SKILL.md:39:| A change request | One correction commit, and a reply with the commit id. |
+.claude/plugin/skills/review/SKILL.md:40:| A question | A reply with the answer. No change. |
+.claude/plugin/skills/review/SKILL.md:41:| A conflict with the spec, an ADR, or an approved test | A reply that names the conflict. No change. |
+.claude/plugin/skills/review/SKILL.md:42:| A FAIL from Brian | One finding. A correction commit, built with `tdd` when it changes behavior. Then new evidence for that test with [`../implement/evidence.md`](../implement/evidence.md), committed. Then a fresh Judge on that test, with the lines of "Some tests only" and "After a fix" of [`../implement/judge.md`](../implement/judge.md#some-tests-only). A reply with the commit ids, the new evidence link, and the new word of the Judge in a sentence, such as "The Judge now gives PASS to AT-2." |
+.claude/plugin/skills/review/SKILL.md:43:| A BLOCKED from Brian | A reply that names what the test needs. If the agent can supply it, such as a missing evidence file, supply it, run a fresh Judge on that test as for a FAIL, and reply with the link. |
+.claude/plugin/skills/review/SKILL.md:44:| A FAIL or BLOCKED from the Judge | A reply in the round comment that names the test and the reason of the Judge. Tell Brian. The agent gives the test no third round. |
+.claude/plugin/skills/review/SKILL.md:45:| A stale `VERDICTS.md` | A fresh Judge on each test, with [`../implement/judge.md`](../implement/judge.md), committed. |
+.claude/plugin/skills/review/SKILL.md:46:| A test with PASS | No action. A PASS stays valid after a correction commit. |
+.claude/plugin/skills/review/SKILL.md:47:| A change to an approved acceptance test | A reply that tells Brian to change the test with `4ag:to-acceptance`. No change. |
+.claude/plugin/skills/review/SKILL.md:48:| A decision for a blocked ticket | A reply that tells Brian to run `4ag:implement <slug>`. This skill builds no ticket. |
+.claude/plugin/skills/review/SKILL.md:50:## The rules
+.claude/plugin/skills/review/SKILL.md:52:- Record new evidence only for the tests that get a fix, or that Brian names.
+.claude/plugin/skills/review/SKILL.md:53:- Never write a Test verdict of your own in `VERDICTS.md`. Only a fresh Judge gives one. Each round is one commit `Record the Test verdicts of the Judge`.
+.claude/plugin/skills/review/SKILL.md:54:- Run the Judge after the last commit that changes `EVIDENCE.md` in the round, so its SHAs match the head.
+.claude/plugin/skills/review/SKILL.md:55:- Never write the line `Test verdicts`, and never write `AT-<n>: PASS`, `FAIL`, or `BLOCKED`, in a comment or a reply.
+.claude/plugin/skills/review/SKILL.md:56:- Brian resolves each thread. The agent does not.
+.claude/plugin/skills/review/SKILL.md:57:- Leave the tracker as it is. Set no ticket to `done`.
+.claude/plugin/skills/review/SKILL.md:58:- If a round changes the Status of a ticket, run `python3 scripts/queue.py push <path of the ticket>` for it.
+.claude/plugin/skills/review/SKILL.md:60:## The end
+.claude/plugin/skills/review/SKILL.md:62:The round is done when each item of steps 1 and 2 has a reply, and the round comment is on the PR. Tell Brian the new Test verdict of the Judge for each test that changed. A FAIL from Brian still blocks the merge until he posts a newer Test verdicts comment with no FAIL for that test.
+.claude/plugin/skills/review/github.md:1:# The GitHub commands of a round
+.claude/plugin/skills/review/github.md:3:Run each command in the worktree of the Spec branch. Write each file in a scratch folder outside the repo, `<scratch>`, not in the worktree.
+.claude/plugin/skills/review/github.md:5:## The review threads
+.claude/plugin/skills/review/github.md:7:Run `python3 scripts/review_round.py threads <PR number> --comments-out <scratch>/comments.json`.
+.claude/plugin/skills/review/github.md:9:## The Test verdicts
+.claude/plugin/skills/review/github.md:11:The verdict check reads `VERDICTS.md` of the Judge and the same comments, so use its script:
+.claude/plugin/skills/review/github.md:14:python3 scripts/verdict.py .scratch/<slug>/ACCEPTANCE.md --verdicts .scratch/<slug>/VERDICTS.md --evidence .scratch/<slug>/EVIDENCE.md --comments <scratch>/comments.json --owner "$(gh repo view --json owner --jq .owner.login)"
+.claude/plugin/skills/review/github.md:17:Each offense names its rule:
+.claude/plugin/skills/review/github.md:19:- `verdict/brian-fail` names a test with FAIL or BLOCKED from Brian. Its line in his latest Test verdicts comment holds his note. It needs an action.
+.claude/plugin/skills/review/github.md:20:- `verdict/not-pass` names a test with FAIL or BLOCKED from the Judge. Its line in `VERDICTS.md` holds the reason of the Judge.
+.claude/plugin/skills/review/github.md:21:- `verdict/stale-acceptance` or `verdict/stale-evidence` means the file changed after the Judge read it. Run a fresh Judge.
+.claude/plugin/skills/review/github.md:22:- `verdict/missing`, `verdict/unknown`, `verdict/duplicate`, or `verdict/no-verdicts` means `VERDICTS.md` does not match `ACCEPTANCE.md`. Run a fresh Judge on those tests.
+.claude/plugin/skills/review/github.md:24:A comment of Brian with no FAIL and no BLOCKED gives no offense. Brian never needs to post PASS.
+.claude/plugin/skills/review/github.md:26:## Replies
+.claude/plugin/skills/review/github.md:28:Write each reply to a file.
+.claude/plugin/skills/review/github.md:30:- A reply in a review thread:
+.claude/plugin/skills/review/github.md:31:  Run `python3 scripts/review_round.py reply <PR number> --thread <databaseId> --body-file <file>`.
+.claude/plugin/skills/review/github.md:32:- A reply to a PR comment or a review body: Quote the first line of the comment, so Brian sees which one it answers.
+.claude/plugin/skills/review/github.md:33:  Run `python3 scripts/review_round.py reply <PR number> --body-file <file>`.
+.claude/plugin/skills/review/github.md:34:- The round comment:
+.claude/plugin/skills/review/github.md:35:  Run `python3 scripts/review_round.py round <PR number> --body-file <file>`.
+.claude/plugin/skills/review/github.md:37:An evidence link names the commit: `<repo url>/blob/<short sha>/.scratch/<slug>/evidence/AT-<n>/`.
+.claude/plugin/skills/to-acceptance/SKILL.md:2:name: to-acceptance
+.claude/plugin/skills/to-acceptance/SKILL.md:3:description: Write the acceptance tests AT-1, AT-2, and so on of one feature of this repo as .scratch/<feature>/ACCEPTANCE.md, each with its app and its evidence. Use after 4ag:to-spec, before 4ag:to-tickets.
+.claude/plugin/skills/to-acceptance/SKILL.md:4:argument-hint: '<feature slug>'
+.claude/plugin/skills/to-acceptance/SKILL.md:7:# To acceptance
+.claude/plugin/skills/to-acceptance/SKILL.md:9:Write the acceptance tests of one spec as `.scratch/<slug>/ACCEPTANCE.md`. An acceptance test is a behavior that a reader checks on the finished work, with evidence. Another agent with none of this conversation records the evidence. Only the Judge, a fresh subagent that reads only this file and the evidence, gives a Test verdict. A FAIL from Brian overrides it (ADR 0026).
+.claude/plugin/skills/to-acceptance/SKILL.md:11:## The queue
+.claude/plugin/skills/to-acceptance/SKILL.md:13:Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+.claude/plugin/skills/to-acceptance/SKILL.md:15:Then complete the wait task of the spec: `python3 scripts/queue.py wait <slug> approve-prd --done`.
+.claude/plugin/skills/to-acceptance/SKILL.md:17:## Before you start
+.claude/plugin/skills/to-acceptance/SKILL.md:19:Run `python3 scripts/preflight.py to-acceptance <slug>`.
+.claude/plugin/skills/to-acceptance/SKILL.md:21:1. Read the spec. Read this conversation for the example values, the limits, and the failure cases that Brian named.
+.claude/plugin/skills/to-acceptance/SKILL.md:23:## Steps
+.claude/plugin/skills/to-acceptance/SKILL.md:25:1. Draft the tests in the format of [`format.md`](format.md). Use the words of `GLOSSARY.md`.
+.claude/plugin/skills/to-acceptance/SKILL.md:26:2. Give every user story a test, or a reason for no test.
+.claude/plugin/skills/to-acceptance/SKILL.md:27:3. Show Brian a short list: the id, the title, the app, and the Then line of each test. Add each story with no test, and each expected result that the spec does not give.
+.claude/plugin/skills/to-acceptance/SKILL.md:28:4. Change the tests until Brian approves them.
+.claude/plugin/skills/to-acceptance/SKILL.md:29:5. Write the file.
+.claude/plugin/skills/to-acceptance/SKILL.md:31:## The rules of a test
+.claude/plugin/skills/to-acceptance/SKILL.md:33:- **One behavior.** One When and one Then, so a FAIL names one defect.
+.claude/plugin/skills/to-acceptance/SKILL.md:34:- **Real data.** Name a real week, such as `2026` week 8. Use no mock.
+.claude/plugin/skills/to-acceptance/SKILL.md:35:- **Concrete values.** Name the manager, the player, or the number, so two readers see the same result.
+.claude/plugin/skills/to-acceptance/SKILL.md:36:- **Site evidence.** Screenshots at 375, 768, and 1280 px, each in the light theme and the dark theme, the defaults of `apps/site/e2e/evidence.ts`.
+.claude/plugin/skills/to-acceptance/SKILL.md:37:- **Pipeline evidence.** The command and its output, or the `page.json` fields that change, for a real week.
+.claude/plugin/skills/to-acceptance/SKILL.md:38:- **Both apps.** A test of both apps names the pipeline evidence and the site evidence.
+.claude/plugin/skills/to-acceptance/SKILL.md:39:- **Out of scope.** Add a test for an Out of Scope item that an agent can build by mistake. Its Then says it does not happen.
+.claude/plugin/skills/to-acceptance/SKILL.md:41:The ids are permanent, because the tickets and the Test verdict cite them. A test that no longer applies keeps its id with the word `Retired` and the reason.
+.claude/plugin/skills/to-acceptance/SKILL.md:43:## A revision
+.claude/plugin/skills/to-acceptance/SKILL.md:45:Only Brian changes an approved test. Show Brian each changed test. After Brian approves, change the file and add a dated line under `## Revisions`.
+.claude/plugin/skills/to-acceptance/SKILL.md:47:## The end
+.claude/plugin/skills/to-acceptance/SKILL.md:49:Run `python3 scripts/queue.py wait <slug> approve-acceptance`. Then tell Brian that `4ag:to-tickets <slug>` is next.
+.claude/plugin/skills/to-acceptance/format.md:1:# The acceptance file
+.claude/plugin/skills/to-acceptance/format.md:3:`.scratch/<slug>/ACCEPTANCE.md`. Write labelled lines and flat lists.
+.claude/plugin/skills/to-spec/SKILL.md:2:name: to-spec
+.claude/plugin/skills/to-spec/SKILL.md:3:description: Write the spec of one feature of this repo as .scratch/<feature>/PRD.md, in our header format, from the map, the decision tickets, and the conversation. Use after 4ag:plan clears the fog, or when Brian asks for a spec of a feature with no fog.
+.claude/plugin/skills/to-spec/SKILL.md:4:argument-hint: '<feature slug>'
+.claude/plugin/skills/to-spec/SKILL.md:7:# To spec
+.claude/plugin/skills/to-spec/SKILL.md:9:Write the spec of one feature as `.scratch/<slug>/PRD.md`. Do not interview Brian. Use what the map, the decision tickets, and this conversation already hold.
+.claude/plugin/skills/to-spec/SKILL.md:11:## The queue
+.claude/plugin/skills/to-spec/SKILL.md:13:Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+.claude/plugin/skills/to-spec/SKILL.md:15:## Before you start
+.claude/plugin/skills/to-spec/SKILL.md:17:Run `python3 scripts/preflight.py to-spec`.
+.claude/plugin/skills/to-spec/SKILL.md:19:1. Check that the skill `to-spec` is in the available skill list. If it is missing, stop. Tell Brian its name. Do not guess its steps.
+.claude/plugin/skills/to-spec/SKILL.md:20:2. Find the feature slug. If `.scratch/<slug>/MAP.md` exists, read it and every file in `decisions/`.
+.claude/plugin/skills/to-spec/SKILL.md:21:3. If a decision ticket other than a `spec` ticket is still open, stop. Tell Brian to run `4ag:plan <slug>` first.
+.claude/plugin/skills/to-spec/SKILL.md:23:## Steps
+.claude/plugin/skills/to-spec/SKILL.md:25:1. Load the skill `to-spec`. Do its steps 1 to 3, with the changes below.
+.claude/plugin/skills/to-spec/SKILL.md:26:2. Its step 2 asks Brian to check the test seams. Do not stop for it. Name the seams under Testing Decisions, and Brian checks them with the spec.
+.claude/plugin/skills/to-spec/SKILL.md:27:3. Use the words of `GLOSSARY.md`. Respect the ADRs in `docs/adr/` of the area that the spec changes.
+.claude/plugin/skills/to-spec/SKILL.md:28:4. Record the choice of each open `spec` decision ticket under Implementation Decisions.
+.claude/plugin/skills/to-spec/SKILL.md:29:5. Write the file to `.scratch/<slug>/PRD.md`, not to another tracker. Add no triage label.
+.claude/plugin/skills/to-spec/SKILL.md:30:6. Start the file with the header, then the sections of the `to-spec` template, as `##` headings in its order.
+.claude/plugin/skills/to-spec/SKILL.md:31:7. Show Brian the spec. Do not change it after Brian approves it, except to fix what Brian asks for.
+.claude/plugin/skills/to-spec/SKILL.md:33:## The header
+.claude/plugin/skills/to-spec/SKILL.md:35:The Spec branch is the feature slug. A ticket branch of the spec is `<slug>-<NN>` (ADR 0019).
+.claude/plugin/skills/to-spec/SKILL.md:37:## The end
+.claude/plugin/skills/to-spec/SKILL.md:39:Run `python3 scripts/queue.py wait <slug> approve-prd`. Then tell Brian that `4ag:to-acceptance <slug>` is next.
+.claude/plugin/skills/to-tickets/SKILL.md:2:name: to-tickets
+.claude/plugin/skills/to-tickets/SKILL.md:3:description: Break the spec of one feature of this repo into tracer-bullet tickets at .scratch/<feature>/issues/<NN>-<slug>.md, and add its row to docs/agents/state.md. Use after 4ag:to-acceptance.
+.claude/plugin/skills/to-tickets/SKILL.md:4:argument-hint: '<feature slug>'
+.claude/plugin/skills/to-tickets/SKILL.md:7:# To tickets
+.claude/plugin/skills/to-tickets/SKILL.md:9:Break one spec into tickets at `.scratch/<slug>/issues/<NN>-<slug>.md`, and add the feature row to `docs/agents/state.md`. Each ticket builds on a Ticket branch `<slug>-<NN>` that merges into the Spec branch `<slug>`.
+.claude/plugin/skills/to-tickets/SKILL.md:11:## The queue
+.claude/plugin/skills/to-tickets/SKILL.md:13:Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+.claude/plugin/skills/to-tickets/SKILL.md:15:Then complete the wait task of the tests: `python3 scripts/queue.py wait <slug> approve-acceptance --done`.
+.claude/plugin/skills/to-tickets/SKILL.md:17:## Before you start
+.claude/plugin/skills/to-tickets/SKILL.md:19:Run `python3 scripts/preflight.py to-tickets <slug>`.
+.claude/plugin/skills/to-tickets/SKILL.md:21:1. Check that the skill `to-tickets` is in the available skill list. If it is missing, stop. Tell Brian its name. Do not guess its steps.
+.claude/plugin/skills/to-tickets/SKILL.md:22:2. Read both files, `docs/agents/issue-tracker.md`, and `docs/agents/state.md`.
+.claude/plugin/skills/to-tickets/SKILL.md:24:## Steps
+.claude/plugin/skills/to-tickets/SKILL.md:26:1. Load the skill `to-tickets`. Do its steps 1 to 4, with the changes below.
+.claude/plugin/skills/to-tickets/SKILL.md:27:2. In the breakdown that Brian approves, show the app of each ticket and the acceptance tests that it makes pass.
+.claude/plugin/skills/to-tickets/SKILL.md:28:3. After Brian approves, write one file for each ticket. Number from `01`, blockers first. Do not use the template of `to-tickets`.
+.claude/plugin/skills/to-tickets/SKILL.md:29:4. Give each acceptance test at least one ticket that makes it pass.
+.claude/plugin/skills/to-tickets/SKILL.md:30:5. Add one row to `docs/agents/state.md`, as below.
+.claude/plugin/skills/to-tickets/SKILL.md:31:6. Change the Tickets line of the PRD header to the ticket numbers, such as "Tickets: 01 to 04, in `issues/`."
+.claude/plugin/skills/to-tickets/SKILL.md:32:7. Stage the new files with `git add`. The tracker rules read only the tracked files.
+.claude/plugin/skills/to-tickets/SKILL.md:33:8. Run `make check-fast` at the root. It must pass before the commit.
+.claude/plugin/skills/to-tickets/SKILL.md:34:9. Present the written tickets to Brian for approval. Then run `python3 scripts/queue.py wait <slug> approve-tickets`.
+.claude/plugin/skills/to-tickets/SKILL.md:35:10. After Brian approves the tickets, run `python3 scripts/queue.py push <path>` for each ticket. Then run `python3 scripts/queue.py wait <slug> approve-tickets --done`.
+.claude/plugin/skills/to-tickets/SKILL.md:37:## The ticket
+.claude/plugin/skills/to-tickets/SKILL.md:39:Name no source path and no code in a ticket, because they change fast. A published file, such as `page.json` or `managers.json`, is a name and may stay.
+.claude/plugin/skills/to-tickets/SKILL.md:41:## The state row
+.claude/plugin/skills/to-tickets/SKILL.md:43:Add one row for the feature to the table of `docs/agents/state.md`:
+.claude/plugin/skills/to-tickets/SKILL.md:46:| `<slug>` | <site, pipeline, or both> | 01 <the title of ticket 01> | none | |
+.claude/plugin/skills/to-tickets/SKILL.md:49:The App is `both` when the tickets touch both apps. The Next ticket is the lowest open number. The tracker rule fails a row for a feature with no open ticket, and fails an open ticket with no row.
+.claude/plugin/skills/to-tickets/SKILL.md:51:## The end
+.claude/plugin/skills/to-tickets/SKILL.md:53:Tell Brian that the plan of the spec is done. Name the Spec branch and ticket 01.
+.claude/skills/verify/SKILL.md:2:name: verify
+.claude/skills/verify/SKILL.md:3:description: Boot the site and its own local API of this repo, and drive each flow of the flow list in a smoke run, the way a person uses the app. Use before the Judge of a spec or a quick run, or when Brian asks to see that a change works in the running app.
+.claude/skills/verify/SKILL.md:4:argument-hint: '[<flow name> ...]'
+.claude/skills/verify/SKILL.md:7:# Verify
+.claude/skills/verify/SKILL.md:9:A smoke run drives the flows of the site through the evidence runner, in WebKit at 390x660 and in Chromium at 1280x800, in the light theme. A layout flow adds the iPad sizes 810x980 and 1080x740 in WebKit. A flow that calls Claude runs once, in WebKit at 390x660, so a smoke run costs a few cents. It calls the real local API. A green run shows that the change works in the running app. A red run is a red check: one fix round, then a stop.
+.claude/skills/verify/SKILL.md:11:The flow list is `flows.json` beside this file. Each flow has a name, the globs of the code it covers, a route, its steps in the step-list shape of the evidence runner, its expected results, the flag `claude` for a flow that calls Claude, and the flag `layout` for a flow whose layout changes with the width. The route `{latest-week}` opens the latest published week of the client. In a route, `{season}` gives the season of that week.
+.claude/skills/verify/SKILL.md:13:The flow list holds eight flows: Front door, Passphrase, Week report, Managers index, Manager page, Analyzer, Power rankings, and Midseason report.
+.claude/skills/verify/SKILL.md:15:## Pick the flows
+.claude/skills/verify/SKILL.md:17:The globs of the diff since the merge base pick the flows. Do not pick the flows by hand.
+.claude/skills/verify/SKILL.md:19:1. Run `pnpm --dir apps/site pick --base main`. Use the spec branch as the base for a ticket branch.
+.claude/skills/verify/SKILL.md:20:2. Read the output. It lists one flow name per line, or it says why it picks no flow.
+.claude/skills/verify/SKILL.md:22:A change to a shared part picks each flow. The shared parts are the design package, the league package, the shell and the lib of the site, the client build, the package files, the smoke run, and this skill. `SHARED_GLOBS` in `apps/site/scripts/flow-pick.mjs` lists them. A diff that matches no glob picks no flow. A diff of the pipeline only picks no flow, because the base and head rebuild covers it. To try the pick on some files with no diff, name the files after the options.
+.claude/skills/verify/SKILL.md:24:## Site
+.claude/skills/verify/SKILL.md:26:Run each command at the root of the worktree. Put Node 24 or later first on PATH.
+.claude/skills/verify/SKILL.md:28:1. Run the smoke run of the picked flows: `pnpm --dir apps/site smoke --out <smoke folder> <flow name> ...`.
+.claude/skills/verify/SKILL.md:29:2. Read the last line of the log. "Smoke run: N flows, N passed, 0 failed" is a green run.
+.claude/skills/verify/SKILL.md:31:Do not start an API first. The smoke run starts its own site server and its own local API, each on a free port. The API is `make -C apps/api api-evidence` with that port, and it allows only the origin of that site server. The run builds the export of the client against that API, and runs each flow at each size. It stops the API and the server at the end, also after a failure. With no flow name, it runs each flow of the list. Add `--client <slug>` for a client other than `cpc`.
+.claude/skills/verify/SKILL.md:33:Two sessions in two worktrees can run a smoke run at the same time. A call of a page to a local server that is not the site or the API of its run fails the flow, with the cause `foreign local call`. One checkout runs one smoke run at a time, because each run builds into the one `apps/site/out/` and `apps/site/.next/` of that checkout.
+.claude/skills/verify/SKILL.md:35:The API runs in its own env, `.venv-api-evidence/` at the root, so its `uv run --exact` does not change the shared `.venv` under a check. The first run of a checkout installs that env, which takes a few more seconds.
+.claude/skills/verify/SKILL.md:37:To test the site with the local API stopped, add `--no-api`. The run then starts no API. Its build calls a free port that ends each connection at once.
+.claude/skills/verify/SKILL.md:39:The smoke folder gets `smoke.log`, `api.log`, the output of the API of the run, and one folder of shots per flow. A shot is `<width>-light.png`, or `<shot name>-<width>-light.png` for a `shot` step. A failed flow also gets `fail-<width>-light.png`, a shot of the page as it failed.
+.claude/skills/verify/SKILL.md:41:A step of a flow that calls Claude waits up to 120 s for its element, because one answer of Claude takes up to a minute. The local API needs `ANTHROPIC_API_KEY` and `TYPESAFE_API_KEY` in its env for these flows. The API of the run gets the env of the smoke run, so source `~/.secrets` in the same shell before `pnpm smoke`. Never print a key.
+.claude/skills/verify/SKILL.md:43:A flow fails on each of these causes. Each line of the log names the flow, the size, and the cause:
+.claude/skills/verify/SKILL.md:45:- A step that finds no element in 10 s.
+.claude/skills/verify/SKILL.md:46:- An `expect` step whose element is not visible in 5 s.
+.claude/skills/verify/SKILL.md:47:- A page error or a console error. The load log of a failed file of another host, such as a headshot of the CDN of Sleeper, does not count, because the site swaps the image for its default. The exact WebKit line `Viewport argument key "interactive-widget" not recognized and ignored.` does not count, because Chrome on Android uses that viewport key. A different console error still counts.
+.claude/skills/verify/SKILL.md:48:- An API response of 4xx or 5xx, or a failed request to the API.
+.claude/skills/verify/SKILL.md:49:- An overlap of two visible texts. The log names the two elements. A screen-reader text and the leading of one paragraph do not count.
+.claude/skills/verify/SKILL.md:51:### Add steps for the change
+.claude/skills/verify/SKILL.md:53:Do not drop a picked flow. To cover the change, add steps to a flow with `--steps <file>`. The file maps a flow name to the steps that go after the steps of the flow:
+.claude/skills/verify/SKILL.md:56:{ "Week report": [{ "click": "a[href='#standings']" }, { "expect": "text=Standings" }] }
+.claude/skills/verify/SKILL.md:59:The verbs are `click`, `fill`, `scroll`, `wait`, `expect`, `shot`, and `url`, as in the evidence runner. `expect` takes a Playwright selector. For a text, write `text=<text>`.
+.claude/skills/verify/SKILL.md:63:The smoke run does not test the API alone. A flow that calls the API fails on each API response of 4xx or 5xx, so the flows of the site cover the routes of the API that the site calls.
+.claude/skills/verify/SKILL.md:65:## Pipeline
+.claude/skills/verify/SKILL.md:67:A diff of the pipeline only needs no smoke run. The base and head rebuild covers it.
+.claude/skills/verify/flows.json:3:    "name": "Front door",
+.claude/skills/verify/flows.json:4:    "globs": ["apps/site/src/app/page.tsx", "apps/site/src/app/front-page.tsx", "apps/site/src/app/home-*.tsx", "apps/site/src/app/front-door/**", "apps/site/src/app/_routes/ask/**", "apps/api/**"],
+.claude/skills/verify/flows.json:5:    "route": "/",
+.claude/skills/verify/flows.json:6:    "expected": "The team pick, then the first-visit Tour at Stop 1, which the reader skips, then the h1 \"Ask about <team>\" and the topic chips. The question \"who has the best roster\" gets one free answer of Claude, marked Checked.",
+.claude/skills/verify/flows.json:7:    "claude": true,
+.claude/skills/verify/flows.json:8:    "layout": true,
+.claude/skills/verify/flows.json:9:    "steps": [
+.claude/skills/verify/flows.json:10:      { "click": "role=dialog[name=\"Which team is yours?\"] >> role=radio" },
+.claude/skills/verify/flows.json:11:      { "click": "role=dialog[name=\"Suggestions\"] >> role=button[name=\"Skip\"]" },
+.claude/skills/verify/flows.json:12:      { "expect": "h1 >> text=/^Ask about /" },
+.claude/skills/verify/flows.json:13:      { "expect": "role=group[name=\"Suggestions\"]" },
+.claude/skills/verify/flows.json:14:      { "click": "role=button[name=\"who has the best roster\"]" },
+.claude/skills/verify/flows.json:15:      { "fill": { "selector": "role=textbox[name=\"League passphrase\"]", "value": "localtest" } },
+.claude/skills/verify/flows.json:16:      { "click": "role=button[name=\"Use this passphrase\"]" },
+.claude/skills/verify/flows.json:17:      { "wait": "role=article[name=\"who has the best roster\"] >> role=status >> text=Checked" },
+.claude/skills/verify/flows.json:18:      { "expect": "role=article[name=\"who has the best roster\"] >> role=status >> text=Checked" }
+.claude/skills/verify/flows.json:22:    "name": "Passphrase",
+.claude/skills/verify/flows.json:23:    "globs": ["apps/site/src/app/front-door/passphrase-sheet.tsx", "apps/site/src/app/front-door/keyboard-tap.ts", "apps/site/src/app/front-door/ask-box.tsx"],
+.claude/skills/verify/flows.json:24:    "route": "/",
+.claude/skills/verify/flows.json:25:    "expected": "After the team pick and a Skip of the first-visit Tour, a question with no kept passphrase opens the sheet, and the field \"League passphrase\" has the focus, above the keyboard.",
+.claude/skills/verify/flows.json:26:    "claude": false,
+.claude/skills/verify/flows.json:27:    "layout": false,
+.claude/skills/verify/flows.json:28:    "steps": [
+.claude/skills/verify/flows.json:29:      { "click": "role=dialog[name=\"Which team is yours?\"] >> role=radio" },
+.claude/skills/verify/flows.json:30:      { "click": "role=dialog[name=\"Suggestions\"] >> role=button[name=\"Skip\"]" },
+.claude/skills/verify/flows.json:31:      { "click": "role=button[name=\"who has the best roster\"]" },
+.claude/skills/verify/flows.json:32:      { "expect": "role=dialog[name=\"What is the league passphrase?\"]" },
+.claude/skills/verify/flows.json:33:      { "expect": "input[aria-label=\"League passphrase\"]:focus" }
+.claude/skills/verify/flows.json:37:    "name": "Week report",
+.claude/skills/verify/flows.json:38:    "globs": ["apps/site/src/app/_routes/week/**", "packages/week/site/**"],
+.claude/skills/verify/flows.json:39:    "route": "{latest-week}",
+.claude/skills/verify/flows.json:40:    "expected": "The title \"Week N\" and the chapters. The chapter rail shows from the rail tier, 1152 px, so the 1280 shot holds it.",
+.claude/skills/verify/flows.json:41:    "claude": false,
+.claude/skills/verify/flows.json:42:    "layout": true,
+.claude/skills/verify/flows.json:43:    "steps": [{ "expect": "[data-hero-slot=eyebrow] >> text=/Week \\d+/" }, { "expect": "#motw" }, { "expect": "#standings" }]
+.claude/skills/verify/flows.json:46:    "name": "Managers index",
+.claude/skills/verify/flows.json:47:    "globs": ["apps/site/src/app/_routes/managers/**", "packages/managers/site/**"],
+.claude/skills/verify/flows.json:48:    "route": "/{season}/managers/",
+.claude/skills/verify/flows.json:49:    "expected": "The managers index: the title Managers and the Index list with one row per team. The \"index\" shot shows the closed rows. A tap on the first row opens its card, and the \"open\" shot shows it. A renamed team shows its Live name in its row.",
+.claude/skills/verify/flows.json:50:    "claude": false,
+.claude/skills/verify/flows.json:51:    "layout": true,
+.claude/skills/verify/flows.json:52:    "steps": [
+.claude/skills/verify/flows.json:53:      { "expect": "h1 >> text=Managers" },
+.claude/skills/verify/flows.json:54:      { "expect": "role=list[name=\"Index List\"] >> .ix-name" },
+.claude/skills/verify/flows.json:55:      { "shot": "index" },
+.claude/skills/verify/flows.json:56:      { "click": "role=list[name=\"Index List\"] >> role=button" },
+.claude/skills/verify/flows.json:57:      { "expect": "role=list[name=\"Index List\"] >> role=link[name=/Manager page of /] >> visible=true" },
+.claude/skills/verify/flows.json:58:      { "shot": "open" }
+.claude/skills/verify/flows.json:62:    "name": "Manager page",
+.claude/skills/verify/flows.json:63:    "globs": ["apps/site/src/app/_routes/managers/**", "packages/managers/site/**"],
+.claude/skills/verify/flows.json:64:    "route": "/{season}/managers/",
+.claude/skills/verify/flows.json:65:    "expected": "The managers index, then one manager page with the team name and the Season So Far dial.",
+.claude/skills/verify/flows.json:66:    "claude": false,
+.claude/skills/verify/flows.json:67:    "layout": true,
+.claude/skills/verify/flows.json:68:    "steps": [
+.claude/skills/verify/flows.json:69:      { "expect": "h1 >> text=Managers" },
+.claude/skills/verify/flows.json:70:      { "click": "role=list[name=\"Index List\"] >> role=button" },
+.claude/skills/verify/flows.json:71:      { "click": "role=link[name=/Manager page of /] >> visible=true" },
+.claude/skills/verify/flows.json:73:      { "expect": "[data-hero-slot=title]" },
+.claude/skills/verify/flows.json:74:      { "expect": "role=heading[name=\"Season So Far\"]" }
+.claude/skills/verify/flows.json:78:    "name": "Analyzer",
+.claude/skills/verify/flows.json:79:    "globs": ["apps/site/src/app/_routes/analyzer/**", "packages/analyzer/site/**", "apps/api/**"],
+.claude/skills/verify/flows.json:80:    "route": "/analyze/",
+.claude/skills/verify/flows.json:81:    "expected": "A two-team trade of one player each side, then \"Grade the Trade\": the status \"Grading the trade\", then a Lean word on its scale and a Case. A build with Trades closed shows the closed page instead: the line \"The trade deadline has passed. Trades open again next season.\" and one Home link.",
+.claude/skills/verify/flows.json:82:    "claude": true,
+.claude/skills/verify/flows.json:83:    "layout": true,
+.claude/skills/verify/flows.json:84:    "steps": [
+.claude/skills/verify/flows.json:85:      { "fill": { "selector": "role=dialog[name=\"League Passphrase\"] >> role=textbox[name=\"Passphrase\"]", "value": "localtest" } },
+.claude/skills/verify/flows.json:86:      { "click": "role=button[name=\"Continue\"]" },
+.claude/skills/verify/flows.json:88:      { "click": "role=button[name=\"Pick Your Team\"]" },
+.claude/skills/verify/flows.json:90:      { "click": "role=dialog[name=\"Pick Your Team\"] >> role=list[name=\"Teams\"] >> button:enabled" },
+.claude/skills/verify/flows.json:91:      { "click": "role=button[name=\"Pick Team Two\"]" },
+.claude/skills/verify/flows.json:93:      { "click": "role=dialog[name=\"Pick Team Two\"] >> role=list[name=\"Teams\"] >> button:enabled" },
+.claude/skills/verify/flows.json:94:      { "click": "role=button[name=\"Add a player Your Team gets\"]" },
+.claude/skills/verify/flows.json:96:      { "click": "role=dialog >> role=checkbox" },
+.claude/skills/verify/flows.json:97:      { "click": "role=dialog >> role=button[name=/^Done/]" },
+.claude/skills/verify/flows.json:98:      { "click": "role=button[name=\"Add a player Team Two gets\"]" },
+.claude/skills/verify/flows.json:100:      { "click": "role=dialog >> role=checkbox" },
+.claude/skills/verify/flows.json:101:      { "click": "role=dialog >> role=button[name=/^Done/]" },
+.claude/skills/verify/flows.json:102:      { "click": "role=button[name=\"Grade the Trade\"]" },
+.claude/skills/verify/flows.json:103:      { "expect": "role=status >> text=Grading the trade" },
+.claude/skills/verify/flows.json:104:      { "wait": "[data-stable-id=lean-word]" },
+.claude/skills/verify/flows.json:105:      { "expect": "role=list[name=\"The Lean scale\"]" },
+.claude/skills/verify/flows.json:106:      { "expect": "[data-stable-id^=blurb]" }
+.claude/skills/verify/flows.json:108:    "closedSteps": [
+.claude/skills/verify/flows.json:109:      { "expect": "text=The trade deadline has passed. Trades open again next season." },
+.claude/skills/verify/flows.json:110:      { "expect": "main >> role=link[name=\"Home\"]" },
+.claude/skills/verify/flows.json:111:      { "shot": "closed" }
+.claude/skills/verify/flows.json:115:    "name": "Power rankings",
+.claude/skills/verify/flows.json:116:    "globs": ["apps/site/src/app/_routes/rankings/**", "packages/rankings/site/**"],
+.claude/skills/verify/flows.json:117:    "route": "/rankings/",
+.claude/skills/verify/flows.json:118:    "expected": "The eyebrow \"Week N // Power Rankings\" and the Ladder.",
+.claude/skills/verify/flows.json:119:    "claude": false,
+.claude/skills/verify/flows.json:120:    "layout": false,
+.claude/skills/verify/flows.json:121:    "steps": [{ "expect": "[data-hero-slot=eyebrow] >> text=/Power Rankings/i" }, { "expect": "role=heading[name=\"The Ladder\"]" }]
+.claude/skills/verify/flows.json:124:    "name": "Midseason report",
+.claude/skills/verify/flows.json:125:    "globs": ["apps/site/src/app/_routes/midseason/**", "packages/midseason/site/**"],
+.claude/skills/verify/flows.json:126:    "route": "/midseason/{season}/",
+.claude/skills/verify/flows.json:127:    "expected": "The eyebrow \"<season> Midseason Report // Week N\" and the title of the report.",
+.claude/skills/verify/flows.json:128:    "claude": false,
+.claude/skills/verify/flows.json:129:    "layout": false,
+.claude/skills/verify/flows.json:130:    "steps": [{ "expect": "[data-hero-slot=eyebrow] >> text=/Midseason Report/" }, { "expect": "h1" }]
+AGENTS.md:3:This repo holds three apps. The site and the pipeline each have an AGENTS.md with its own commands and rules. Read the one for the app you change.
+AGENTS.md:5:- `apps/site/` is the Next.js site. Its build copies `clients/<slug>/published/` of one client into `public/` and renders each `page.json` and its images.
+AGENTS.md:6:- `apps/pipeline/` is the Python pipeline. It builds each week and publishes it into `clients/<slug>/published/`.
+AGENTS.md:7:- `apps/api/` is the API of the trade analyzer. It imports the pipeline and deploys to Fly. Run `make help` in it.
+AGENTS.md:9:The root holds one uv workspace and one pnpm workspace.
+AGENTS.md:10:Run `uv sync --all-packages` and `pnpm install` at the root. A member runs with `uv run --exact --package <name>`.
+AGENTS.md:12:## Style
+AGENTS.md:14:Write all output in Simplified Technical English. Rules: `~/.claude/rules/communication/simplified-technical-english.md`. Active voice, present tense, one instruction per sentence, 20 words or fewer, no `-ing` as a verb, plain words. Code, technical names, and quoted output are exempt.
+AGENTS.md:16:## Records
+AGENTS.md:18:- `GLOSSARY.md` holds the terms of both apps, one section per app, and the workflow terms. Each term has one meaning.
+AGENTS.md:19:- `docs/adr/` holds one ADR series for both apps. `docs/adr/README.md` maps each old app number to its new number.
+AGENTS.md:21:## The flow
+AGENTS.md:23:ADRs 0018 to 0021 and ADR 0026 set the flow. ADR 0026 supersedes ADR 0020.
+AGENTS.md:25:1. `main` is the record branch.
+AGENTS.md:26:2. A spec branch is named `<slug>` and starts from `main`.
+AGENTS.md:27:3. A ticket branch is named `<slug>-<NN>`. It is local, starts from the spec branch, and has its own worktree.
+AGENTS.md:28:4. A ticket merges into its spec branch with `git merge --no-edit`, after the check passes.
+AGENTS.md:29:5. One pull request goes from the spec branch to `main`, as a squash merge.
+AGENTS.md:30:6. An agent records the evidence of each acceptance test `AT-<n>`. The agent gives no test verdict.
+AGENTS.md:31:7. A fresh subagent, the Judge, gives PASS, FAIL, or BLOCKED for each test in `VERDICTS.md`. A check blocks the merge until each test has PASS. A FAIL from Brian in a PR comment overrides the Judge (ADR 0026).
+AGENTS.md:33:The repo plugin `4ag` takes an idea to a merged spec. Run its skills in this order. Brian approves the output of each of steps 2 to 4.
+AGENTS.md:35:1. `4ag:plan <outcome statement>` writes the map and the decision tickets. `4ag:plan <feature>` clears one decision ticket per session.
+AGENTS.md:36:2. `4ag:to-spec <feature>` writes `PRD.md`.
+AGENTS.md:37:3. `4ag:to-acceptance <feature>` writes `ACCEPTANCE.md`.
+AGENTS.md:38:4. `4ag:to-tickets <feature>` writes the tickets and the `state.md` row.
+AGENTS.md:39:5. `4ag:implement <feature>` builds each ticket on its ticket branch, merges it into the spec branch, records the evidence in `EVIDENCE.md`, has the Judge write `VERDICTS.md`, and opens one PR to `main`.
+AGENTS.md:40:6. Brian posts no comment unless he gives a FAIL. `4ag:review <PR number>` does one round of feedback per run. The check `verdict` passes when each test has PASS from the Judge and no FAIL from Brian, and Brian merges.
+AGENTS.md:42:A bug or a small change skips the spec flow. Run `4ag:quick <description or queue task>` instead. It writes a quick file of up to five items of one kind. It builds each item with `diagnosing-bugs` or `tdd`, has a fresh Judge give each Test verdict, and opens one PR. ADR 0033 sets the rules.
+AGENTS.md:44:## The harness words
+AGENTS.md:46:The 4ag skills run in Claude Code and in Codex. The skill text uses neutral words. This table maps each one to the tool of each harness.
+AGENTS.md:48:| The skill says | Claude Code | Codex |
+AGENTS.md:50:| The skill `<name>` is in the available skill list | The skill list of the session names it. | The skill list names it, or `~/.agents/skills/<name>/SKILL.md` exists. Codex hides a skill whose `agents/openai.yaml` sets `allow_implicit_invocation: false`, such as `to-spec`. |
+AGENTS.md:51:| Load the skill `<name>` | The Skill tool. | A `$<name>` mention, or a read of the `SKILL.md` of the skill. |
+AGENTS.md:52:| Start a fresh subagent | The Agent tool with `subagent_type: general-purpose`. Never use `fork`, because a fork gets the context of the session. | `spawn_agent` with `fork_turns: "none"`. Keep at most 6 open at a time. Close each finished one with `close_agent`. |
+AGENTS.md:53:| Start the subagents at the same time, within the limit of the harness | Several Agent tool calls in one message, so they run in parallel. | `spawn_agent` for at most 6 at a time. Close each finished one with `close_agent` before you start the next. |
+AGENTS.md:54:| Run it in the background | The Bash tool with `run_in_background`. | A background shell command. |
+AGENTS.md:55:| A scratch folder outside the repo, `<scratch>` | The scratchpad of the session. | `$TMPDIR`. |
+AGENTS.md:56:| With the default model | `model: sonnet`. | Set no `model`. The subagent uses the default model of the session. |
+AGENTS.md:57:| With the strong model | `model: opus`. | `model: "gpt-6-astra"` with `reasoning_effort: "high"`. |
+AGENTS.md:58:| The permission profile of the harness | The permission of the session itself. | The profile `4ag` in `.codex/config.toml`. The fix is in `docs/agents/codex.md`. |
+AGENTS.md:59:| The global skill `research` | `mattpocock-skills:research`. | `mattpocock-skills:research` in the skill list. It counts as present when `~/.agents/skills/research/SKILL.md` exists. |
+AGENTS.md:60:| The global skill `diagnosing-bugs` | `mattpocock-skills:diagnosing-bugs`. | `mattpocock-skills:diagnosing-bugs` in the skill list. It counts as present when `~/.agents/skills/diagnosing-bugs/SKILL.md` exists. Step 6 of `docs/agents/codex.md` installs it. |
+AGENTS.md:62:Each other global skill has the same name in both harnesses.
+AGENTS.md:64:In Codex, start the session at the main checkout root, never in a worktree. Codex in a linked worktree cannot write its own gitdir.
+AGENTS.md:66:## Tracker
+AGENTS.md:68:The tracker is local markdown, because the notes name league managers and the repo is public (ADR 0021).
+AGENTS.md:70:- The tracker is `.scratch/<feature>/` at the root, for both apps. See `docs/agents/issue-tracker.md`.
+AGENTS.md:71:- A feature that both old trackers held keeps a `site/` and a `pipeline/` subfolder, each with its own PRD and `issues/`.
+AGENTS.md:72:- A new feature has an optional `MAP.md`, `decisions/`, `PRD.md`, `ACCEPTANCE.md`, and `issues/`. Old features keep their shape.
+AGENTS.md:74:## Where the work sits
+AGENTS.md:76:`docs/agents/state.md` lists each open feature, its next ticket, and its blocker. An agent new to the repo reads it
+AGENTS.md:77:after this file, then reads one ticket in the tracker.
+AGENTS.md:79:## Flaky tests
+AGENTS.md:81:A flaky test gets a fix of its cause, or a delete with the reason in the commit. A second run is never the fix.
+AGENTS.md:82:Set no retry in a config. `scripts/retry_rule.py` fails on a Playwright `retries` above 0, on a Bun retry in `bunfig.toml`, in a `--retry` flag, or in a per-test `retry` option, and on `pytest-rerunfailures`.
+AGENTS.md:86:The prek hook runs `make check-fast STAGED=1` before each commit.
+AGENTS.md:87:The root script tests always run, and staged paths select which workspace members to check.
+AGENTS.md:88:Never commit with `--no-verify`.
+apps/pipeline/AGENTS.md:1:# Cornerstone Weekly
+apps/pipeline/AGENTS.md:3:## Purpose
+apps/pipeline/AGENTS.md:5:This tool builds a weekly report page for each client league under `clients/`. It reads
+apps/pipeline/AGENTS.md:6:league data from Sleeper. It writes the chapters of the report and writes the page data. The site in `apps/site` renders the pages.
+apps/pipeline/AGENTS.md:7:The root AGENTS.md holds the style, the flow, and the tracker. `GLOSSARY.md` names the chapter of prose a "Prose block".
+apps/pipeline/AGENTS.md:11:Run these in `apps/pipeline/`. Run `make help` for the full list.
+apps/pipeline/AGENTS.md:13:- Install: `make install`. The root `uv.lock` holds the locked versions of the whole uv workspace.
+apps/pipeline/AGENTS.md:14:- Check: `make check`. The hook runs `make check-fast`.
+apps/pipeline/AGENTS.md:15:- Build a week: `make build CLIENT=cpc WEEK=<W>`. Each league target needs the client slug.
+apps/pipeline/AGENTS.md:16:- Publish a week: `make publish CLIENT=cpc WEEK=<W>`. It commits `clients/<slug>/build/<season>/`, `clients/<slug>/data/<season>/`, and `clients/<slug>/published/<season>/`, then pushes `main`.
+apps/pipeline/AGENTS.md:17:- Local API on port 8080: `make -C ../api api`. The API is its own app in `apps/api/`.
+apps/pipeline/AGENTS.md:19:## Pipeline
+apps/pipeline/AGENTS.md:21:1. Fetch the raw league data from Sleeper.
+apps/pipeline/AGENTS.md:22:2. Save the raw data under `clients/<slug>/data/` and cache the shared NFL data under `data/nfl/cache/`, both at the repo root.
+apps/pipeline/AGENTS.md:23:3. Compute the stats for each chapter.
+apps/pipeline/AGENTS.md:24:4. Write the chapter text with the Anthropic API.
+apps/pipeline/AGENTS.md:25:5. Write `page.json` and the images into the build folder `clients/<slug>/build/`.
+apps/pipeline/AGENTS.md:26:6. Publish the week folder to `clients/<slug>/published/` of this repo.
+apps/pipeline/AGENTS.md:28:## Where the work sits
+apps/pipeline/AGENTS.md:30:`docs/agents/state.md` at the repo root lists each open feature of both apps, its next ticket, and its hold. Read it, then the
+apps/pipeline/AGENTS.md:31:ticket in the root tracker under `.scratch/`.
+apps/pipeline/AGENTS.md:33:## Publish rule
+apps/pipeline/AGENTS.md:35:Three commands push `main`: `cornerstone publish` for a week, `cornerstone midseason-publish` for the midseason report, and `make push`. No other command or script pushes the site.
+apps/pipeline/AGENTS.md:37:## Tests
+apps/pipeline/AGENTS.md:39:- Run `uv run pytest` for the default suite. It skips tests marked `live`.
+apps/pipeline/AGENTS.md:40:- A test marked `live` calls a real external API. Run it on purpose with `uv run pytest -m live`.
+apps/pipeline/AGENTS.md:41:- Run `make check` before a merge. The prek hook runs `make check-fast` on each commit.
+apps/pipeline/AGENTS.md:42:- Name a rule test `tests/test_rule_<topic>.py`. `make rules` finds each one with no edit.
+apps/pipeline/AGENTS.md:44:## House style
+apps/pipeline/AGENTS.md:46:Prose follows Simplified Technical English. The rules are in
+apps/pipeline/AGENTS.md:47:`~/.claude/rules/communication/simplified-technical-english.md`.
+apps/pipeline/AGENTS.md:49:## Agent skills
+apps/pipeline/AGENTS.md:51:### Issue tracker
+apps/pipeline/AGENTS.md:53:Local markdown under `.scratch/<feature>/` at the repo root. See `docs/agents/issue-tracker.md`.
+apps/pipeline/AGENTS.md:55:### Triage labels
+apps/pipeline/AGENTS.md:57:Seven labels: the five default names, unchanged, plus `in-review` and `blocked`. See `docs/agents/triage-labels.md`.
+apps/pipeline/AGENTS.md:61:Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root, shared with the site. See `docs/agents/domain.md`.
+apps/site/AGENTS.md:1:# 4thandgoal site
+apps/site/AGENTS.md:3:The Next.js site. It builds one client, named by the env value `CLIENT`. The build copies `clients/$CLIENT/published/`
+apps/site/AGENTS.md:4:into `public/`, and the site renders each `public/<season>/week-NN/page.json` and its images.
+apps/site/AGENTS.md:5:The root AGENTS.md holds the style, the flow, and the tracker.
+apps/site/AGENTS.md:9:Run these in `apps/site/`.
+apps/site/AGENTS.md:12:- Dev server: `CLIENT=cpc pnpm dev`
+apps/site/AGENTS.md:13:- Build the static export: `CLIENT=cpc pnpm build`. The `prebuild` step checks `client.toml` and writes the generated files.
+apps/site/AGENTS.md:14:- Test: `pnpm test`. It runs `pnpm test:bun`. The tests read the generated files, so run `pnpm check:fast` or a build first.
+apps/site/AGENTS.md:15:- Test on Bun: `pnpm test:bun [<bun test flag> ...]`. `scripts/bun-test.mjs` runs `bun test --isolate` from `apps/site` on `src/`, `scripts/`, `test/`, and the `site/` folder of each package. With `--isolate`, each file has its own global, module registry, and window, in the same worker process. The preload `test/preload.ts` gives happy-dom, and `bunfig.toml` of `apps/site` loads it. `bunfig.toml` does not read `isolate`, so a direct `bun test` call needs the flag.
+apps/site/AGENTS.md:16:- Run one shard of the unit suite: set `BUN_TEST_SHARD=<i>/<n>`, such as `BUN_TEST_SHARD=2/3 pnpm test:bun`. The split uses the time of each file in `bun-test-timings.json`. Refresh that file with `pnpm test:bun --timings=bun-test-timings.json --update-timings`.
+apps/site/AGENTS.md:17:- Run only the tests that a diff can reach: set `BUN_TEST_BASE=<ref>`, such as `BUN_TEST_BASE=main pnpm test:bun`. It adds `bun test --changed=<ref>`. A diff that names a file of `FULL_SUITE_FILES` in `scripts/test-scope.mjs`, such as the lock file or the preload, runs the full suite. CI sets it on a PR only.
+apps/site/AGENTS.md:18:- Check the export: `CLIENT=cpc pnpm check:export`. Run it after `pnpm build`, with the same `CLIENT`.
+apps/site/AGENTS.md:19:- Check the readability floor: `CLIENT=cpc pnpm check:floor`. Run it after `pnpm build`, with the same `CLIENT`. Add `-g <route>` to check one page. It runs the parallel pass, then the tests tagged `@timing` alone with one worker.
+apps/site/AGENTS.md:20:- Test the rules of the floor, the evidence runner, and the smoke run: `pnpm test:floor`. It needs Chromium and WebKit once: `pnpm exec playwright install chromium webkit`.
+apps/site/AGENTS.md:21:- Flow pick: `pnpm pick [--base <ref>] [<file> ...]`. It prints the flows that the diff since the merge base picks. The default base is `main`.
+apps/site/AGENTS.md:22:- Smoke run: `pnpm smoke --out <dir> [<flow name> ...]`. It drives the flows of `.claude/skills/verify/flows.json` at 390x660 WebKit and 1280x800. A layout flow adds 810x980 and 1080x740. A flow that calls Claude runs once, at 390x660. It starts its own site server, its own local API, and one browser of each type, and stops each one at the end. Then the wrapper stops each process left in the process group of the run, and logs each port of the run as free or still held. An evidence run does the same with one Chromium. Add `--no-api` for a run with the local API stopped. The `verify` skill says how.
+apps/site/AGENTS.md:23:- Check all: `pnpm check`. It runs the fast check, the rules of the floor, then the build, `check:export`, and `check:floor` of each client under `clients/`. For a client with the finder on, it also builds it a second time against the local API URL and runs the grade-bar project on that export. Then it builds the fixture client of the midseason report and runs the floor of the report on it. CI runs the same two halves, `make check-site-unit` and `make check-site-browser`, in the full run, and in a diff run that selects them.
+apps/site/AGENTS.md:24:- Type check: `pnpm typecheck`. It runs `next typegen`, then `bun check --no-script`. The flag stops `bun check` from running the script `check` of this app. It needs Bun 1.4.5 or later.
+apps/site/AGENTS.md:25:- Run one shard of each Playwright run: set `PLAYWRIGHT_SHARD=<i>/<n>`, such as `PLAYWRIGHT_SHARD=2/7 CLIENT=cpc pnpm check:floor`. CI runs the browser check in a matrix of 7 shards. The reporter `scripts/playwright-shard-reporter.mjs` splits the tests by the time of each one in `playwright-timings.json`. Refresh that file with `node scripts/playwright-timings.mjs <run id> ...`, with the ids of green `Check` runs. The project `floor-timing` keeps one worker.
+apps/site/AGENTS.md:26:- Lint: `pnpm lint`. Oxlint runs the config `.oxlintrc.json` of the repo root on all site code. Set `LINT_FILES` to paths from the repo root to lint only those files.
+apps/site/AGENTS.md:27:- Format: `pnpm fmt`. `bun fmt` rewrites all site code and package code. The config is `bunfig.toml` at the repo root. It sorts the Tailwind classes. Set `FMT_FILES` to paths from the repo root to format only those files.
+apps/site/AGENTS.md:28:- Format check: `pnpm fmt:check`. It exits 1 and names each file that is out of format. It takes `FMT_FILES` as well. The hook and CI run it.
+apps/site/AGENTS.md:29:- Bun version: `.bun-version` at the repo root pins it, and CI installs that version. `bun check` and `bun fmt` need 1.4.5 or later.
+apps/site/AGENTS.md:30:- Fast check: `pnpm check:fast`. It runs the client build of `cpc`. Then the lint, the format check, typecheck, and `pnpm test:bun` run at the same time through `scripts/parallel.py` of the root. `pnpm test:bun` runs the files in 3 worker processes on a local run, and in one worker process per CPU core when `CI` is set. Set `BUN_TEST_WORKERS=<n>` to change the count. The hook sets 3. The hook runs it and lints and checks the format of only the staged site files. With a selection, the root `make check-fast` sets `BUN_TEST_BASE`, `BUN_TEST_FILES`, and `BUN_TEST_ONLY_FILES` from `scripts/changed_apps.py` of the root.
+apps/site/AGENTS.md:32:## Write a test for `bun test`
+apps/site/AGENTS.md:34:Each site test runs on `bun test` with happy-dom (ADR 0038). No test runs on Vitest. A test imports only from `bun:test`, and these rules replace the `vi` calls of Vitest.
+apps/site/AGENTS.md:36:1. Use `mock` for a fake function, `spyOn` for a spy, and `mock.module` for a fake module.
+apps/site/AGENTS.md:37:6. Use `resetModules()` of `apps/site/test/reset-modules.ts` for a module that reads an env value when it loads, such as `src/lib/config.ts`. Then import the module again. The readers of `src/lib/data/` read `process.cwd` on each call, so a spy on it needs no reset.
+apps/site/AGENTS.md:38:7. Use `setSystemTime` to fix only `Date`. Use `setDefaultTimeout` to change the time limit of each test of a file.
+apps/site/AGENTS.md:39:8. Run `pnpm test:bun` in full before the merge.
+apps/site/AGENTS.md:41:The preload unmounts each React Testing Library render after each test, so a file needs no `cleanup` of its own. The preload also marks the `finished` promise of a canceled animation as handled, as a browser does, so a Framer Motion part ends with no `AbortError`. happy-dom has a desktop-wide window, so a test of a page that opens the menu sheet calls `stubPhone` of `test/phone.ts` in `beforeEach`. If a test needs a real jsdom feature, the ticket names it for Brian.
+apps/site/AGENTS.md:43:The preload gives each test a `fetch` that rejects each call to a host other than `localhost` or `127.0.0.1`, as when the API is down. So no test sends a request to the live API. A test that needs an answer of the API stubs `fetch` in its own `beforeEach`.
+apps/site/AGENTS.md:45:The preload makes happy-dom act as a browser in five more ways. `test/dom.test.ts` proves each one.
+apps/site/AGENTS.md:47:- `TransformStream` and `WritableStream` are the web stream classes of Bun. happy-dom sets them to the Node classes `Stream.Transform` and `Stream.Writable`, so the native `pipeThrough` refused them, and each streamed Answer showed "The question did not go through".
+apps/site/AGENTS.md:48:- A failed expect prints a node as its markup. Bun prints each own property of an object, and a happy-dom node reaches the whole window. With no fix, each failed check of a `waitFor` on a node prints megabytes, and one test stalls for minutes.
+apps/site/AGENTS.md:49:- `requestAnimationFrame` runs about 60 frames each second. Each callback of one frame gets the same time. The frame timer keeps the real `setTimeout`. A test that fakes `setTimeout` leaves the frames running.
+apps/site/AGENTS.md:50:- The page URL is `http://localhost:3000/`, so a relative `img` src resolves and fires no `error`.
+apps/site/AGENTS.md:51:- A `spyOn(Storage.prototype, "getItem")` acts on `localStorage` and `sessionStorage`, also after the first call.
+apps/site/AGENTS.md:53:happy-dom differs from jsdom in these ways too. The preload does not change them, so each test that depends on them has its own fix.
+apps/site/AGENTS.md:55:- The window is 1024 pixels wide, and `matchMedia` answers each width query. jsdom has no `matchMedia`, so a test there saw the phone tier. For the phone tier, spy on `matchMedia` in `beforeEach` with a stub that matches no query.
+apps/site/AGENTS.md:56:- `IntersectionObserver` exists, but it never reports an entry. A part that waits on `inView` of Framer Motion never starts. jsdom has none, so the part ran its fallback.
+apps/site/AGENTS.md:57:- `Element.prototype.animate` exists, so Framer Motion runs `opacity`, `transform`, `filter`, `clipPath`, and `backgroundColor` as a Web Animation. The inline style then holds no middle value. In jsdom, Framer Motion wrote each frame to the inline style.
+apps/site/AGENTS.md:58:- `bun test --isolate` gives each file its own global, its own module registry, and its own window, and it runs the preload again for each file. Framer Motion reads `(prefers-reduced-motion)` once per file, and it decides once per file if it uses `Element.prototype.animate`. So the first render of a file sets reduced motion for each later test of that file, and a spy on `matchMedia` after it has no effect. A direct `bun test` call with no `--isolate` shares one registry and one window across the files, so a file can pass alone and fail in that run.
+apps/site/AGENTS.md:60:## Rules
+apps/site/AGENTS.md:62:- The hook does not run `pnpm install`. In a new worktree with no `node_modules`, run `pnpm install` first.
+apps/site/AGENTS.md:63:- The pipeline owns the shape of each published file. Change the schema in `packages/<package>/site/schema/` and the pipeline writer together (ADR 0013).
+apps/site/AGENTS.md:64:- Never edit a file with a `GENERATED` first line. Change `client.toml` or `scripts/client-build.mjs`, and build again.
+apps/site/AGENTS.md:65:- A component takes data and returns markup. It reads no file, no env, and no config (ADR 0012).
+apps/site/AGENTS.md:66:- Each package folder holds a README with the headings Knows, Ports, and Does not do (ADR 0016).
+[exit 0]

@@ -1,0 +1,3 @@
+$ gh run view 48464378403 --json conclusion,event,headBranch,workflowName,url
+{"conclusion":"failure","event":"push","headBranch":"main","url":"https://github.com/bkwon94/4thandgoal/actions/runs/48464378403","workflowName":"Check"}
+[exit 0]

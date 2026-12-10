@@ -1,0 +1,22 @@
+$ git show --stat --patch 14671fbfa2a7954c06d9d1b0663dc28988545938
+commit 14671fbfa2a7954c06d9d1b0663dc28988545938
+Author: brianbuoy <brian.kwon@buoyhealth.com>
+Date:   Thu Dec 10 01:52:46 2026 -0500
+
+    Add a line to docs/agents/issue-tracker.md (fast-loop evidence, AT-14 run 2)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/agents/issue-tracker.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/docs/agents/issue-tracker.md b/docs/agents/issue-tracker.md
+index 31cff950..8a878d04 100644
+--- a/docs/agents/issue-tracker.md
++++ b/docs/agents/issue-tracker.md
+@@ -143,3 +143,5 @@ Create a new file under `.scratch/<feature-slug>/`. Create the directory if it d
+ ## When a skill says "fetch the relevant ticket"
+ 
+ Read the file at the referenced path. The user normally passes the path or the issue number directly.
++
++This line is a throwaway change for the fast-loop evidence, AT-14 run 2.

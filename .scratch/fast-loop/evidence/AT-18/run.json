@@ -1,0 +1,14 @@
+$ gh api repos/bkwon94/4thandgoal/actions/runs/48492402485 --jq '{id,name,event,head_branch,head_sha,status,conclusion,created_at,run_started_at,updated_at,html_url}'
+{
+  "conclusion": "success",
+  "created_at": "2026-12-10T07:03:30Z",
+  "event": "workflow_dispatch",
+  "head_branch": "fast-loop",
+  "head_sha": "4cb342858cb60fbd88bf9faa42669107329d262d",
+  "html_url": "https://github.com/bkwon94/4thandgoal/actions/runs/48492402485",
+  "id": 48492402485,
+  "name": "Check",
+  "run_started_at": "2026-12-10T07:03:30Z",
+  "status": "completed",
+  "updated_at": "2026-12-10T07:09:37Z"
+}

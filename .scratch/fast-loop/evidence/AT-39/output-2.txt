@@ -1,0 +1,6 @@
+$ pwd; find .scratch -path "*/evidence/*" -type f | wc -l; find .scratch -path "*/evidence/*" -type f -not -path ".scratch/fast-loop/*" | wc -l; find .scratch -path "*/evidence/*" -type f | cut -d/ -f2 | sort | uniq -c; du -sh .scratch
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-flags
+       0
+       0
+272M	.scratch
+[exit 0]

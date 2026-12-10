@@ -1,0 +1,7 @@
+Wall time of each run = completed_at of the gate job "check" minus run_started_at of the run (from run-<k>.json and jobs-<k>.json).
+
+Run 1: id 48485915235, conclusion success, run_started_at 2026-12-10T06:15:39Z, check completed_at 2026-12-10T06:21:54Z (check success). 2026-12-10T06:21:54Z - 2026-12-10T06:15:39Z = 375 s. Last job before the gate: site-browser (4) ended 2026-12-10T06:21:50Z.
+Run 2: id 48486871035, conclusion success, run_started_at 2026-12-10T06:22:50Z, check completed_at 2026-12-10T06:29:08Z (check success). 2026-12-10T06:29:08Z - 2026-12-10T06:22:50Z = 378 s. Last job before the gate: site-browser (6) ended 2026-12-10T06:29:02Z.
+Run 3: id 48487782269, conclusion success, run_started_at 2026-12-10T06:29:39Z, check completed_at 2026-12-10T06:35:54Z (check success). 2026-12-10T06:35:54Z - 2026-12-10T06:29:39Z = 375 s. Last job before the gate: site-browser (1) ended 2026-12-10T06:35:50Z.
+
+Sorted: 375, 375, 378 s. Median of 3 = the middle value = 375 s. Ceiling of the Then line: 180 s.

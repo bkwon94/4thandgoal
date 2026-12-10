@@ -1,0 +1,209 @@
+$ gh run view --repo bkwon94/4thandgoal --job 148961472788 --log   # job select of run 48490969924
+select	Set up job	﻿2026-12-10T06:53:07.5179281Z Current runner version: '2.338.2'
+select	Set up job	2026-12-10T06:53:07.5219122Z ##[group]Runner Image Provisioner
+select	Set up job	2026-12-10T06:53:07.5220752Z Hosted Compute Agent
+select	Set up job	2026-12-10T06:53:07.5221768Z Version: 20261207.648
+select	Set up job	2026-12-10T06:53:07.5222979Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+select	Set up job	2026-12-10T06:53:07.5224287Z Build Date: 2026-12-07T12:11:09Z
+select	Set up job	2026-12-10T06:53:07.5225624Z Worker ID: {fe28d0fa-81f8-4a72-89a0-e3514012da6a}
+select	Set up job	2026-12-10T06:53:07.5226867Z Region: eastus
+select	Set up job	2026-12-10T06:53:07.5227907Z Cloud: Azure
+select	Set up job	2026-12-10T06:53:07.5228850Z ##[endgroup]
+select	Set up job	2026-12-10T06:53:07.5232058Z ##[group]Operating System
+select	Set up job	2026-12-10T06:53:07.5233217Z Ubuntu
+select	Set up job	2026-12-10T06:53:07.5234125Z 26.04.1
+select	Set up job	2026-12-10T06:53:07.5235199Z LTS
+select	Set up job	2026-12-10T06:53:07.5236076Z ##[endgroup]
+select	Set up job	2026-12-10T06:53:07.5237168Z ##[group]Runner Image
+select	Set up job	2026-12-10T06:53:07.5238256Z Image: ubuntu-26.04
+select	Set up job	2026-12-10T06:53:07.5239311Z Version: 20261207.23.1
+select	Set up job	2026-12-10T06:53:07.5241464Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261207.23/images/ubuntu/Ubuntu2604-Readme.md
+select	Set up job	2026-12-10T06:53:07.5244583Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261207.23
+select	Set up job	2026-12-10T06:53:07.5246373Z ##[endgroup]
+select	Set up job	2026-12-10T06:53:07.5248304Z ##[group]GITHUB_TOKEN Permissions
+select	Set up job	2026-12-10T06:53:07.5251413Z Contents: read
+select	Set up job	2026-12-10T06:53:07.5252476Z Metadata: read
+select	Set up job	2026-12-10T06:53:07.5253600Z ##[endgroup]
+select	Set up job	2026-12-10T06:53:07.5256805Z Secret source: Actions
+select	Set up job	2026-12-10T06:53:07.5258419Z Cache mode: write
+select	Set up job	2026-12-10T06:53:07.5259970Z Prepare workflow directory
+select	Set up job	2026-12-10T06:53:07.5778826Z Prepare all required actions
+select	Set up job	2026-12-10T06:53:07.5889219Z Getting action download info
+select	Set up job	2026-12-10T06:53:07.8326689Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+select	Set up job	2026-12-10T06:53:08.0809277Z Complete job name: select
+select	Check out the repository	﻿2026-12-10T06:53:08.1848091Z ##[group]Run actions/checkout@v7
+select	Check out the repository	2026-12-10T06:53:08.1849046Z with:
+select	Check out the repository	2026-12-10T06:53:08.1849500Z   fetch-depth: 2
+select	Check out the repository	2026-12-10T06:53:08.1850312Z   sparse-checkout: /scripts/
+select	Check out the repository	/pnpm-workspace.yaml
+select	Check out the repository	pyproject.toml
+select	Check out the repository	package.json
+select	Check out the repository	
+select	Check out the repository	2026-12-10T06:53:08.1851345Z   sparse-checkout-cone-mode: false
+select	Check out the repository	2026-12-10T06:53:08.1851903Z   repository: bkwon94/4thandgoal
+select	Check out the repository	2026-12-10T06:53:08.1855938Z   token: ***
+select	Check out the repository	2026-12-10T06:53:08.1856406Z   ssh-strict: true
+select	Check out the repository	2026-12-10T06:53:08.1856845Z   ssh-user: git
+select	Check out the repository	2026-12-10T06:53:08.1857297Z   persist-credentials: true
+select	Check out the repository	2026-12-10T06:53:08.1857789Z   clean: true
+select	Check out the repository	2026-12-10T06:53:08.1858207Z   fetch-tags: false
+select	Check out the repository	2026-12-10T06:53:08.1858652Z   show-progress: true
+select	Check out the repository	2026-12-10T06:53:08.1859107Z   lfs: false
+select	Check out the repository	2026-12-10T06:53:08.1859524Z   submodules: false
+select	Check out the repository	2026-12-10T06:53:08.1859969Z   set-safe-directory: true
+select	Check out the repository	2026-12-10T06:53:08.1860596Z   allow-unsafe-pr-checkout: false
+select	Check out the repository	2026-12-10T06:53:08.1861463Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:53:08.5086981Z Syncing repository: bkwon94/4thandgoal
+select	Check out the repository	2026-12-10T06:53:08.5091467Z ##[group]Getting Git version info
+select	Check out the repository	2026-12-10T06:53:08.5093277Z Working directory is '/home/runner/work/4thandgoal/4thandgoal'
+select	Check out the repository	2026-12-10T06:53:08.5095789Z [command]/usr/bin/git version
+select	Check out the repository	2026-12-10T06:53:08.5171563Z git version 2.56.1
+select	Check out the repository	2026-12-10T06:53:08.5232628Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:53:08.5243235Z Temporarily overriding HOME='/home/runner/work/_temp/3df24ffc-1837-4b25-8e83-3140571f4878' before making global git config changes
+select	Check out the repository	2026-12-10T06:53:08.5248430Z Adding repository directory to the temporary git global config as a safe directory
+select	Check out the repository	2026-12-10T06:53:08.5254752Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4thandgoal/4thandgoal
+select	Check out the repository	2026-12-10T06:53:08.5354931Z Deleting the contents of '/home/runner/work/4thandgoal/4thandgoal'
+select	Check out the repository	2026-12-10T06:53:08.5368175Z ##[group]Determining repository object format
+select	Check out the repository	2026-12-10T06:53:08.5370745Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:53:08.5372571Z ##[group]Initializing the repository
+select	Check out the repository	2026-12-10T06:53:08.5374201Z [command]/usr/bin/git init /home/runner/work/4thandgoal/4thandgoal
+select	Check out the repository	2026-12-10T06:53:08.5537647Z hint: Using 'master' as the name for the initial branch. This default branch name
+select	Check out the repository	2026-12-10T06:53:08.5541101Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+select	Check out the repository	2026-12-10T06:53:08.5543429Z hint: to use in all of your new repositories, which will suppress this warning,
+select	Check out the repository	2026-12-10T06:53:08.5544998Z hint: call:
+select	Check out the repository	2026-12-10T06:53:08.5545874Z hint:
+select	Check out the repository	2026-12-10T06:53:08.5546981Z hint: 	git config --global init.defaultBranch <name>
+select	Check out the repository	2026-12-10T06:53:08.5548162Z hint:
+select	Check out the repository	2026-12-10T06:53:08.5549357Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+select	Check out the repository	2026-12-10T06:53:08.5551495Z hint: 'development'. The just-created branch can be renamed via this command:
+select	Check out the repository	2026-12-10T06:53:08.5553044Z hint:
+select	Check out the repository	2026-12-10T06:53:08.5553856Z hint: 	git branch -m <name>
+select	Check out the repository	2026-12-10T06:53:08.5554829Z hint:
+select	Check out the repository	2026-12-10T06:53:08.5556129Z hint: Disable this message with "git config set advice.defaultBranchName false"
+select	Check out the repository	2026-12-10T06:53:08.5575243Z Initialized empty Git repository in /home/runner/work/4thandgoal/4thandgoal/.git/
+select	Check out the repository	2026-12-10T06:53:08.5614339Z [command]/usr/bin/git remote add origin https://github.com/bkwon94/4thandgoal
+select	Check out the repository	2026-12-10T06:53:08.5693728Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:53:08.5696810Z ##[group]Disabling automatic garbage collection
+select	Check out the repository	2026-12-10T06:53:08.5707483Z [command]/usr/bin/git config --local gc.auto 0
+select	Check out the repository	2026-12-10T06:53:08.5788633Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:53:08.5791249Z ##[group]Setting up auth
+select	Check out the repository	2026-12-10T06:53:08.5792858Z Removing SSH command configuration
+select	Check out the repository	2026-12-10T06:53:08.5797195Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+select	Check out the repository	2026-12-10T06:53:08.5903618Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+select	Check out the repository	2026-12-10T06:53:08.6478339Z Removing HTTP extra header
+select	Check out the repository	2026-12-10T06:53:08.6485051Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+select	Check out the repository	2026-12-10T06:53:08.6524740Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+select	Check out the repository	2026-12-10T06:53:08.6813571Z Removing includeIf entries pointing to credentials config files
+select	Check out the repository	2026-12-10T06:53:08.6818500Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+select	Check out the repository	2026-12-10T06:53:08.6866419Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+select	Check out the repository	2026-12-10T06:53:08.7161456Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4e3afea3-ab17-46ca-ad4d-c31e1df49cb1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+select	Check out the repository	2026-12-10T06:53:08.7207710Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path /home/runner/work/_temp/git-credentials-4e3afea3-ab17-46ca-ad4d-c31e1df49cb1.config
+select	Check out the repository	2026-12-10T06:53:08.7246965Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4e3afea3-ab17-46ca-ad4d-c31e1df49cb1.config
+select	Check out the repository	2026-12-10T06:53:08.7289008Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4e3afea3-ab17-46ca-ad4d-c31e1df49cb1.config
+select	Check out the repository	2026-12-10T06:53:08.7329191Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4e3afea3-ab17-46ca-ad4d-c31e1df49cb1.config
+select	Check out the repository	2026-12-10T06:53:08.7366352Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:53:08.7367317Z ##[group]Fetching the repository
+select	Check out the repository	2026-12-10T06:53:08.7374563Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin +7cca2bbbea76215c4196ee06381f2612bf6cde22:refs/remotes/pull/123/merge
+select	Check out the repository	2026-12-10T06:53:08.9964106Z From https://github.com/bkwon94/4thandgoal
+select	Check out the repository	2026-12-10T06:53:08.9966599Z  * [new ref]         7cca2bbbea76215c4196ee06381f2612bf6cde22 -> pull/123/merge
+select	Check out the repository	2026-12-10T06:53:08.9972884Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:53:08.9974971Z ##[group]Determining the checkout info
+select	Check out the repository	2026-12-10T06:53:08.9979255Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:53:08.9983176Z ##[group]Setting up sparse checkout
+select	Check out the repository	2026-12-10T06:53:08.9984427Z [command]/usr/bin/git config core.sparseCheckout true
+select	Check out the repository	2026-12-10T06:53:09.0018622Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+select	Check out the repository	2026-12-10T06:53:09.0045943Z .git/info/sparse-checkout
+select	Check out the repository	2026-12-10T06:53:09.0056472Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:53:09.0062201Z ##[group]Checking out the ref
+select	Check out the repository	2026-12-10T06:53:09.0063702Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/123/merge
+select	Check out the repository	2026-12-10T06:53:09.2772618Z Note: switching to 'refs/remotes/pull/123/merge'.
+select	Check out the repository	2026-12-10T06:53:09.2774199Z 
+select	Check out the repository	2026-12-10T06:53:09.2775399Z You are in 'detached HEAD' state. You can look around, make experimental
+select	Check out the repository	2026-12-10T06:53:09.2778001Z changes and commit them, and you can discard any commits you make in this
+select	Check out the repository	2026-12-10T06:53:09.2780198Z state without impacting any branches by switching back to a branch.
+select	Check out the repository	2026-12-10T06:53:09.2782146Z 
+select	Check out the repository	2026-12-10T06:53:09.2783073Z If you want to create a new branch to retain commits you create, you may
+select	Check out the repository	2026-12-10T06:53:09.2785539Z do so (now or later) by using -c with the switch command. Example:
+select	Check out the repository	2026-12-10T06:53:09.2787003Z 
+select	Check out the repository	2026-12-10T06:53:09.2787639Z   git switch -c <new-branch-name>
+select	Check out the repository	2026-12-10T06:53:09.2788535Z 
+select	Check out the repository	2026-12-10T06:53:09.2789146Z Or undo this operation with:
+select	Check out the repository	2026-12-10T06:53:09.2789969Z 
+select	Check out the repository	2026-12-10T06:53:09.2790717Z   git switch -
+select	Check out the repository	2026-12-10T06:53:09.2791438Z 
+select	Check out the repository	2026-12-10T06:53:09.2792489Z Turn off this advice by setting config variable advice.detachedHead to false
+select	Check out the repository	2026-12-10T06:53:09.2794064Z 
+select	Check out the repository	2026-12-10T06:53:09.2795783Z HEAD is now at 7cca2bb Merge 14671fbfa2a7954c06d9d1b0663dc28988545938 into 4cb342858cb60fbd88bf9faa42669107329d262d
+select	Check out the repository	2026-12-10T06:53:09.2801984Z ##[endgroup]
+select	Check out the repository	2026-12-10T06:53:09.2849834Z [command]/usr/bin/git log -1 --format=%H
+select	Check out the repository	2026-12-10T06:53:09.2883300Z 7cca2bbbea76215c4196ee06381f2612bf6cde22
+select	Select the jobs of the run	﻿2026-12-10T06:53:09.3178813Z ##[group]Run set -o pipefail
+select	Select the jobs of the run	2026-12-10T06:53:09.3180221Z [36;1mset -o pipefail[0m
+select	Select the jobs of the run	2026-12-10T06:53:09.3181556Z [36;1mbase="HEAD^1"[0m
+select	Select the jobs of the run	2026-12-10T06:53:09.3182728Z [36;1mif [ "$EVENT" = "push" ]; then[0m
+select	Select the jobs of the run	2026-12-10T06:53:09.3184064Z [36;1m  base="$BEFORE"[0m
+select	Select the jobs of the run	2026-12-10T06:53:09.3185800Z [36;1m  git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE" || true[0m
+select	Select the jobs of the run	2026-12-10T06:53:09.3187696Z [36;1mfi[0m
+select	Select the jobs of the run	2026-12-10T06:53:09.3189340Z [36;1mpython3 -B scripts/ci_select.py "$EVENT" "$REF" "$base" | tee -a "$GITHUB_OUTPUT"[0m
+select	Select the jobs of the run	2026-12-10T06:53:09.3235984Z shell: /usr/bin/bash -e {0}
+select	Select the jobs of the run	2026-12-10T06:53:09.3237202Z env:
+select	Select the jobs of the run	2026-12-10T06:53:09.3238130Z   EVENT: pull_request
+select	Select the jobs of the run	2026-12-10T06:53:09.3239210Z   REF: refs/pull/123/merge
+select	Select the jobs of the run	2026-12-10T06:53:09.3240313Z   BEFORE: 
+select	Select the jobs of the run	2026-12-10T06:53:09.3241405Z ##[endgroup]
+select	Select the jobs of the run	2026-12-10T06:53:09.3869105Z full=false
+select	Select the jobs of the run	2026-12-10T06:53:09.3870690Z site-unit=false
+select	Select the jobs of the run	2026-12-10T06:53:09.3871885Z site-browser=false
+select	Select the jobs of the run	2026-12-10T06:53:09.3873140Z pipeline-parallel=false
+select	Select the jobs of the run	2026-12-10T06:53:09.3874608Z pipeline-serial=false
+select	Select the jobs of the run	2026-12-10T06:53:09.3875833Z api=false
+select	Select the jobs of the run	2026-12-10T06:53:09.3876896Z packages=false
+select	Select the jobs of the run	2026-12-10T06:53:09.3878039Z site-unit-base=HEAD^1
+select	Select the jobs of the run	2026-12-10T06:53:09.3879197Z rule-tests=false
+select	Select the jobs of the run	2026-12-10T06:53:09.3880139Z python-tests=
+select	Select the jobs of the run	2026-12-10T06:53:09.3881240Z site-tests=
+select	Post Check out the repository	﻿2026-12-10T06:53:09.4325523Z Post job cleanup.
+select	Post Check out the repository	2026-12-10T06:53:09.5308382Z [command]/usr/bin/git version
+select	Post Check out the repository	2026-12-10T06:53:09.5358440Z git version 2.56.1
+select	Post Check out the repository	2026-12-10T06:53:09.5399202Z Temporarily overriding HOME='/home/runner/work/_temp/69195801-cb35-48bf-ab4c-7e9dbb212ff9' before making global git config changes
+select	Post Check out the repository	2026-12-10T06:53:09.5404609Z Adding repository directory to the temporary git global config as a safe directory
+select	Post Check out the repository	2026-12-10T06:53:09.5408828Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4thandgoal/4thandgoal
+select	Post Check out the repository	2026-12-10T06:53:09.5446688Z Removing SSH command configuration
+select	Post Check out the repository	2026-12-10T06:53:09.5453848Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+select	Post Check out the repository	2026-12-10T06:53:09.5501820Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+select	Post Check out the repository	2026-12-10T06:53:09.5897321Z Removing HTTP extra header
+select	Post Check out the repository	2026-12-10T06:53:09.5905004Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+select	Post Check out the repository	2026-12-10T06:53:09.5949902Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+select	Post Check out the repository	2026-12-10T06:53:09.6341026Z Removing includeIf entries pointing to credentials config files
+select	Post Check out the repository	2026-12-10T06:53:09.6348055Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+select	Post Check out the repository	2026-12-10T06:53:09.6381862Z includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path
+select	Post Check out the repository	2026-12-10T06:53:09.6384161Z includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path
+select	Post Check out the repository	2026-12-10T06:53:09.6386732Z includeif.gitdir:/github/workspace/.git.path
+select	Post Check out the repository	2026-12-10T06:53:09.6388296Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+select	Post Check out the repository	2026-12-10T06:53:09.6393401Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path
+select	Post Check out the repository	2026-12-10T06:53:09.6419770Z /home/runner/work/_temp/git-credentials-4e3afea3-ab17-46ca-ad4d-c31e1df49cb1.config
+select	Post Check out the repository	2026-12-10T06:53:09.6435822Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-4e3afea3\-ab17\-46ca\-ad4d\-c31e1df49cb1\.config
+select	Post Check out the repository	2026-12-10T06:53:09.6480605Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path
+select	Post Check out the repository	2026-12-10T06:53:09.6516330Z /home/runner/work/_temp/git-credentials-4e3afea3-ab17-46ca-ad4d-c31e1df49cb1.config
+select	Post Check out the repository	2026-12-10T06:53:09.6530645Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-4e3afea3\-ab17\-46ca\-ad4d\-c31e1df49cb1\.config
+select	Post Check out the repository	2026-12-10T06:53:09.6569726Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+select	Post Check out the repository	2026-12-10T06:53:09.6599997Z /github/runner_temp/git-credentials-4e3afea3-ab17-46ca-ad4d-c31e1df49cb1.config
+select	Post Check out the repository	2026-12-10T06:53:09.6610164Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-4e3afea3\-ab17\-46ca\-ad4d\-c31e1df49cb1\.config
+select	Post Check out the repository	2026-12-10T06:53:09.6649055Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+select	Post Check out the repository	2026-12-10T06:53:09.6676592Z /github/runner_temp/git-credentials-4e3afea3-ab17-46ca-ad4d-c31e1df49cb1.config
+select	Post Check out the repository	2026-12-10T06:53:09.6694933Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-4e3afea3\-ab17\-46ca\-ad4d\-c31e1df49cb1\.config
+select	Post Check out the repository	2026-12-10T06:53:09.6734434Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+select	Post Check out the repository	2026-12-10T06:53:09.7064894Z Removing credentials config '/home/runner/work/_temp/git-credentials-4e3afea3-ab17-46ca-ad4d-c31e1df49cb1.config'
+select	Complete job	﻿2026-12-10T06:53:09.7258459Z Evaluate and set job outputs
+select	Complete job	2026-12-10T06:53:09.7273018Z Set output 'full'
+select	Complete job	2026-12-10T06:53:09.7275898Z Set output 'site-unit'
+select	Complete job	2026-12-10T06:53:09.7278019Z Set output 'site-browser'
+select	Complete job	2026-12-10T06:53:09.7279518Z Set output 'pipeline-parallel'
+select	Complete job	2026-12-10T06:53:09.7281277Z Set output 'pipeline-serial'
+select	Complete job	2026-12-10T06:53:09.7282705Z Set output 'api'
+select	Complete job	2026-12-10T06:53:09.7284007Z Set output 'packages'
+select	Complete job	2026-12-10T06:53:09.7285382Z Set output 'site-unit-base'
+select	Complete job	2026-12-10T06:53:09.7286810Z Set output 'rule-tests'
+select	Complete job	2026-12-10T06:53:09.7289046Z Cleaning up orphan processes
+
+$ gh run view --repo bkwon94/4thandgoal --job 148961527787 --log   # job rule-tests of run 48490969924

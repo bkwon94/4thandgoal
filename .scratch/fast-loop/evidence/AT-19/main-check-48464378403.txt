@@ -1,0 +1,33 @@
+$ gh api repos/bkwon94/4thandgoal/actions/runs/48464378403 --jq '{id,name,event,head_branch,head_sha,conclusion,created_at,html_url}'
+{
+  "conclusion": "failure",
+  "created_at": "2026-12-10T03:26:32Z",
+  "event": "push",
+  "head_branch": "main",
+  "head_sha": "69e557d9172250e44f350ca1a312f1dc6d78c66f",
+  "html_url": "https://github.com/bkwon94/4thandgoal/actions/runs/48464378403",
+  "id": 48464378403,
+  "name": "Check"
+}
+
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48464378403/jobs?per_page=100' --jq '.jobs[]|[.name,.conclusion]|@tsv'
+pipeline-serial	success
+scripts	success
+pipeline-parallel (1)	success
+site-unit (1)	success
+api	success
+site-browser (7)	success
+pipeline-parallel (2)	success
+packages	success
+site-browser (2)	success
+site-browser (1)	success
+site-browser (4)	failure
+site-browser (6)	success
+site-browser (5)	success
+site-browser (3)	success
+check	failure
+
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs?head_sha=69e557d9172250e44f350ca1a312f1dc6d78c66f&per_page=20' --jq '.workflow_runs[]|{id,name,event,head_branch,conclusion,created_at}'
+{"conclusion":"skipped","created_at":"2026-12-10T03:33:21Z","event":"workflow_run","head_branch":"main","id":48465257373,"name":"Deploy sites"}
+{"conclusion":"skipped","created_at":"2026-12-10T03:33:21Z","event":"workflow_run","head_branch":"main","id":48465258253,"name":"Deploy API"}
+{"conclusion":"failure","created_at":"2026-12-10T03:26:32Z","event":"push","head_branch":"main","id":48464378403,"name":"Check"}

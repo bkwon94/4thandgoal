@@ -1,0 +1,43 @@
+$ pwd; find .scratch -path "*/evidence/*" -type f | wc -l; find .scratch -path "*/evidence/*" -type f -not -path ".scratch/fast-loop/*" | wc -l; find .scratch -path "*/evidence/*" -type f | cut -d/ -f2 | sort | uniq -c; du -sh .scratch
+/Users/brian.kwon/repos/4thandgoal
+    7845
+    7845
+ 101 agent-text-checks
+ 442 analyzer-stage
+ 227 card-polish
+ 180 clients
+  26 codex-flow
+ 607 deadline-week
+ 129 design-checks-speed
+ 392 easter-eggs
+ 322 egg-polish
+ 154 eggs-removal
+  34 evidence-flags
+  58 fast-cycle
+  51 faster-evidence
+ 722 front-door
+ 302 front-door-lineup
+ 193 front-door-tour
+  85 grade-clarity
+ 177 hero-slots
+  28 jev
+ 231 manager-brain
+  15 matchup-impact
+ 276 midseason-report
+ 712 playoff-paths
+  61 quick-runs
+  20 rebrand
+  22 retro
+ 599 season-sim
+ 151 site-answer
+ 358 site-redesign
+  40 todoist-queue
+ 284 trade-block
+ 257 trades-closed
+   7 transaction-history
+ 158 trusted-green
+ 239 ui-sdk-everywhere
+ 145 ui-sdk-sheet
+  40 uneven-trade
+1.5G	.scratch
+[exit 0]

@@ -1,0 +1,7 @@
+Wall time of each run = completed_at of the gate job "check" minus run_started_at of the run (from run-<k>.json and jobs-<k>.json).
+
+Run 1: id 48488752879, conclusion success, run_started_at 2026-12-10T06:36:42Z, check completed_at 2026-12-10T06:41:20Z (check success). 2026-12-10T06:41:20Z - 2026-12-10T06:36:42Z = 278 s. Last job before the gate: pipeline-parallel (2) ended 2026-12-10T06:41:12Z.
+Run 2: id 48489432402, conclusion success, run_started_at 2026-12-10T06:41:46Z, check completed_at 2026-12-10T06:46:05Z (check success). 2026-12-10T06:46:05Z - 2026-12-10T06:41:46Z = 259 s. Last job before the gate: pipeline-parallel (1) ended 2026-12-10T06:46:01Z.
+Run 3: id 48490130881, conclusion success, run_started_at 2026-12-10T06:46:50Z, check completed_at 2026-12-10T06:50:50Z (check success). 2026-12-10T06:50:50Z - 2026-12-10T06:46:50Z = 240 s. Last job before the gate: pipeline-parallel (2) ended 2026-12-10T06:50:45Z.
+
+Sorted: 240, 259, 278 s. Median of 3 = the middle value = 259 s. Ceiling of the Then line: 180 s.

@@ -1,0 +1,5 @@
+$ git grep -n -E "schedule|revert" .github/workflows/
+.github/workflows/refresh.yml:2:# A stopped Fly machine cannot run a scheduler, so this ping starts it and runs the refresh. It never deploys.
+.github/workflows/refresh.yml:6:  schedule:
+.github/workflows/refresh.yml:10:    # GitHub can start a scheduled run some minutes late.
+[exit 0]

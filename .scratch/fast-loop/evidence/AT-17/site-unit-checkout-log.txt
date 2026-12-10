@@ -1,0 +1,211 @@
+$ gh run view --repo bkwon94/4thandgoal --job 148944685277 --log | awk -F'\t' '$2=="Check out the repository"'   # job site-unit (1) of run 48485915235, AT-12 run 1
+site-unit (1)	Check out the repository	﻿2026-12-10T06:15:53.6985076Z ##[group]Run actions/checkout@v7
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6985377Z with:
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6985499Z   fetch-depth: 2
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6985646Z   sparse-checkout: /*
+site-unit (1)	Check out the repository	!/.scratch/*/evidence/
+site-unit (1)	Check out the repository	
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6985842Z   sparse-checkout-cone-mode: false
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6986004Z   repository: bkwon94/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6987494Z   token: ***
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6987613Z   ssh-strict: true
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6987734Z   ssh-user: git
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6987864Z   persist-credentials: true
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6988010Z   clean: true
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6988133Z   fetch-tags: false
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6988265Z   show-progress: true
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6988393Z   lfs: false
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6988504Z   submodules: false
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6988628Z   set-safe-directory: true
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6988793Z   allow-unsafe-pr-checkout: false
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6989006Z env:
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6989115Z   BUN_TEST_SHARD: 1/1
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6989242Z   BUN_TEST_BASE: HEAD^1
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.6989406Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9296901Z Syncing repository: bkwon94/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9298127Z ##[group]Getting Git version info
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9298455Z Working directory is '/home/runner/work/4thandgoal/4thandgoal'
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9298974Z [command]/usr/bin/git version
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9321790Z git version 2.56.1
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9334879Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9343207Z Temporarily overriding HOME='/home/runner/work/_temp/cb5b2751-b11b-4963-97dd-f659e1d9a0e8' before making global git config changes
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9346481Z Adding repository directory to the temporary git global config as a safe directory
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9347435Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/4thandgoal/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9406067Z Deleting the contents of '/home/runner/work/4thandgoal/4thandgoal'
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9408239Z ##[group]Determining repository object format
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9409501Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9409893Z ##[group]Initializing the repository
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9412808Z [command]/usr/bin/git init /home/runner/work/4thandgoal/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9509655Z hint: Using 'master' as the name for the initial branch. This default branch name
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9510171Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9510790Z hint: to use in all of your new repositories, which will suppress this warning,
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9511306Z hint: call:
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9511469Z hint:
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9511686Z hint: 	git config --global init.defaultBranch <name>
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9511904Z hint:
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9512082Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9512389Z hint: 'development'. The just-created branch can be renamed via this command:
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9512660Z hint:
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9512791Z hint: 	git branch -m <name>
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9512938Z hint:
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9513127Z hint: Disable this message with "git config set advice.defaultBranchName false"
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9519075Z Initialized empty Git repository in /home/runner/work/4thandgoal/4thandgoal/.git/
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9536621Z [command]/usr/bin/git remote add origin https://github.com/bkwon94/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9591409Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9591965Z ##[group]Disabling automatic garbage collection
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9592504Z [command]/usr/bin/git config --local gc.auto 0
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9623516Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9624272Z ##[group]Setting up auth
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9624750Z Removing SSH command configuration
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9634410Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+site-unit (1)	Check out the repository	2026-12-10T06:15:53.9667134Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0069380Z Removing HTTP extra header
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0074597Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0101592Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0312694Z Removing includeIf entries pointing to credentials config files
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0316744Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0343353Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0552009Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-38a9e719-3528-4bef-be27-211554bfca37.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0580818Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git.path /home/runner/work/_temp/git-credentials-38a9e719-3528-4bef-be27-211554bfca37.config
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0606267Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/4thandgoal/4thandgoal/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-38a9e719-3528-4bef-be27-211554bfca37.config
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0634614Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-38a9e719-3528-4bef-be27-211554bfca37.config
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0659828Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-38a9e719-3528-4bef-be27-211554bfca37.config
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0687920Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0688161Z ##[group]Fetching the repository
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.0688612Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin +ee60b29a4586c674cef1e57effdf8302499d08ec:refs/remotes/pull/116/merge
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6446313Z From https://github.com/bkwon94/4thandgoal
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6446744Z  * [new ref]         ee60b29a4586c674cef1e57effdf8302499d08ec -> pull/116/merge
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6450366Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6450591Z ##[group]Determining the checkout info
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6450959Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6451300Z ##[group]Setting up sparse checkout
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6454978Z [command]/usr/bin/git config core.sparseCheckout true
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6484958Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6504095Z .git/info/sparse-checkout
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6510071Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6510325Z ##[group]Checking out the ref
+site-unit (1)	Check out the repository	2026-12-10T06:15:54.6513540Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/116/merge
+site-unit (1)	Check out the repository	2026-12-10T06:16:12.8012549Z Updating files:   0% (1/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:12.8039776Z Updating files:   1% (50/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:12.8191297Z Updating files:   2% (100/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.0226253Z Updating files:   3% (150/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.1234110Z Updating files:   4% (200/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.2564439Z Updating files:   5% (250/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.3869013Z Updating files:   6% (300/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.3889192Z Updating files:   7% (349/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.3914335Z Updating files:   8% (399/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.3937154Z Updating files:   9% (449/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.3956399Z Updating files:  10% (499/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.3979710Z Updating files:  11% (549/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.4002350Z Updating files:  12% (599/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.4024962Z Updating files:  13% (648/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.4040622Z Updating files:  14% (698/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.4063480Z Updating files:  15% (748/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.4088361Z Updating files:  16% (798/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.4108439Z Updating files:  17% (848/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.4128521Z Updating files:  18% (898/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.4146436Z Updating files:  19% (947/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.4165043Z Updating files:  20% (997/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.4188518Z Updating files:  21% (1047/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.4436294Z Updating files:  22% (1097/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.5403987Z Updating files:  23% (1147/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.5429437Z Updating files:  24% (1197/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.5450281Z Updating files:  25% (1246/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.5626967Z Updating files:  26% (1296/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.5725040Z Updating files:  27% (1346/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.5845357Z Updating files:  28% (1396/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.5986005Z Updating files:  29% (1446/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6167465Z Updating files:  30% (1496/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6340391Z Updating files:  31% (1546/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6513854Z Updating files:  32% (1595/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6607074Z Updating files:  33% (1645/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6710420Z Updating files:  34% (1695/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6746223Z Updating files:  34% (1712/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6769301Z Updating files:  35% (1745/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6789352Z Updating files:  36% (1795/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6810663Z Updating files:  37% (1845/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6837759Z Updating files:  38% (1894/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6934474Z Updating files:  39% (1944/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.6975954Z Updating files:  40% (1994/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7150195Z Updating files:  41% (2044/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7288522Z Updating files:  42% (2094/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7340491Z Updating files:  43% (2144/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7371365Z Updating files:  44% (2193/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7402277Z Updating files:  45% (2243/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7422819Z Updating files:  46% (2293/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7443267Z Updating files:  47% (2343/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7466100Z Updating files:  48% (2393/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7489869Z Updating files:  49% (2443/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7511459Z Updating files:  50% (2492/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7589172Z Updating files:  51% (2542/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7617780Z Updating files:  52% (2592/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7656832Z Updating files:  53% (2642/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7690211Z Updating files:  54% (2692/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7726872Z Updating files:  55% (2742/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7764875Z Updating files:  56% (2792/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7802413Z Updating files:  57% (2841/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7854100Z Updating files:  58% (2891/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.7975847Z Updating files:  59% (2941/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:13.9735911Z Updating files:  60% (2991/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.0044575Z Updating files:  61% (3041/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.0876748Z Updating files:  62% (3091/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.1376145Z Updating files:  63% (3140/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.1420243Z Updating files:  64% (3190/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.1453590Z Updating files:  65% (3240/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.1488241Z Updating files:  66% (3290/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.1524145Z Updating files:  67% (3340/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.1567909Z Updating files:  68% (3390/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.1617613Z Updating files:  69% (3439/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.1666060Z Updating files:  70% (3489/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.1719516Z Updating files:  71% (3539/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.1774101Z Updating files:  72% (3589/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.1918725Z Updating files:  73% (3639/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.2161855Z Updating files:  74% (3689/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.2933716Z Updating files:  75% (3738/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.3391799Z Updating files:  76% (3788/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.3714582Z Updating files:  77% (3838/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.3753898Z Updating files:  78% (3888/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.3806668Z Updating files:  79% (3938/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.3851205Z Updating files:  80% (3988/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.3877262Z Updating files:  81% (4038/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.3904108Z Updating files:  82% (4087/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.3936336Z Updating files:  83% (4137/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.3953951Z Updating files:  84% (4187/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.3972214Z Updating files:  85% (4237/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.3991674Z Updating files:  86% (4287/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4010393Z Updating files:  87% (4337/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4033081Z Updating files:  88% (4386/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4056171Z Updating files:  89% (4436/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4076953Z Updating files:  90% (4486/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4098636Z Updating files:  91% (4536/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4121375Z Updating files:  92% (4586/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4192803Z Updating files:  93% (4636/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4214527Z Updating files:  94% (4685/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4235724Z Updating files:  95% (4735/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4256770Z Updating files:  96% (4785/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4280107Z Updating files:  97% (4835/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4300414Z Updating files:  98% (4885/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4325270Z Updating files:  99% (4935/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4325825Z Updating files: 100% (4984/4984)
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4326044Z Updating files: 100% (4984/4984), done.
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4405650Z Note: switching to 'refs/remotes/pull/116/merge'.
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4405873Z 
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4406026Z You are in 'detached HEAD' state. You can look around, make experimental
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4406386Z changes and commit them, and you can discard any commits you make in this
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4406685Z state without impacting any branches by switching back to a branch.
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4406841Z 
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4406943Z If you want to create a new branch to retain commits you create, you may
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4407192Z do so (now or later) by using -c with the switch command. Example:
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4407337Z 
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4407551Z   git switch -c <new-branch-name>
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4407655Z 
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4407722Z Or undo this operation with:
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4407811Z 
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4407868Z   git switch -
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4407946Z 
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4408069Z Turn off this advice by setting config variable advice.detachedHead to false
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4408233Z 
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4408428Z HEAD is now at ee60b29 Merge bcbc2c1d0bffffa97ea2667c73cb718f6ee4db9c into 4cb342858cb60fbd88bf9faa42669107329d262d
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4515779Z ##[endgroup]
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4563287Z [command]/usr/bin/git log -1 --format=%H
+site-unit (1)	Check out the repository	2026-12-10T06:16:14.4587178Z ee60b29a4586c674cef1e57effdf8302499d08ec

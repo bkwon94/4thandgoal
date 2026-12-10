@@ -1,0 +1,3 @@
+$ git grep -n -i "full run" -- AGENTS.md '**/AGENTS.md' '.claude/plugin/skills/**' '.claude/skills/**'
+apps/site/AGENTS.md:23:- Check all: `pnpm check`. It runs the fast check, the rules of the floor, then the build, `check:export`, and `check:floor` of each client under `clients/`. For a client with the finder on, it also builds it a second time against the local API URL and runs the grade-bar project on that export. Then it builds the fixture client of the midseason report and runs the floor of the report on it. CI runs the same two halves, `make check-site-unit` and `make check-site-browser`, in the full run, and in a diff run that selects them.
+[exit 0]

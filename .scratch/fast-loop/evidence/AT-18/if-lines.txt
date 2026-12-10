@@ -1,0 +1,24 @@
+$ grep -n "^  [a-z-]*:$\|^    if:" .github/workflows/check.yml   # read before the dispatch; with no input, inputs.deploy is empty, so both deploy build jobs skip
+11:  push:
+40:  select:
+89:  scripts:
+119:  site-unit:
+121:    if: needs.select.outputs.site-unit == 'true'
+179:  site-browser:
+181:    if: needs.select.outputs.site-browser == 'true'
+283:  pipeline-parallel:
+285:    if: needs.select.outputs.pipeline-parallel == 'true'
+320:  pipeline-serial:
+322:    if: needs.select.outputs.pipeline-serial == 'true'
+352:  api:
+354:    if: needs.select.outputs.api == 'true'
+389:  packages:
+391:    if: needs.select.outputs.packages == 'true'
+423:  deploy-sites-build:
+424:    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'sites'
+481:  deploy-api-build:
+482:    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'api'
+537:  rule-tests:
+539:    if: needs.select.outputs.rule-tests == 'true'
+605:  check:
+606:    if: always()

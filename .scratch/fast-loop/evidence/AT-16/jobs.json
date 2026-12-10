@@ -1,0 +1,1053 @@
+$ gh api repos/bkwon94/4thandgoal/actions/runs/48491428701/jobs?per_page=100 --jq '[.jobs[]|{name,conclusion,started_at,completed_at,steps:[.steps[]|{name,conclusion,started_at,completed_at}]}]'
+[
+  {
+    "completed_at": "2026-12-10T06:56:35Z",
+    "conclusion": "success",
+    "name": "select",
+    "started_at": "2026-12-10T06:56:29Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:56:31Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:56:30Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:56:32Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:56:31Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:56:32Z",
+        "conclusion": "success",
+        "name": "Select the jobs of the run",
+        "started_at": "2026-12-10T06:56:32Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:56:32Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:56:32Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:56:32Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:56:32Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:56:27Z",
+    "conclusion": "skipped",
+    "name": "deploy-api-build",
+    "started_at": "2026-12-10T06:56:28Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:56:27Z",
+    "conclusion": "skipped",
+    "name": "deploy-sites-build",
+    "started_at": "2026-12-10T06:56:28Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:57:13Z",
+    "conclusion": "success",
+    "name": "rule-tests",
+    "started_at": "2026-12-10T06:56:36Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:56:38Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:56:37Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:00Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:56:38Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:00Z",
+        "conclusion": "skipped",
+        "name": "Set up uv",
+        "started_at": "2026-12-10T06:57:00Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:00Z",
+        "conclusion": "skipped",
+        "name": "Run the Python tests of the selection",
+        "started_at": "2026-12-10T06:57:00Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:04Z",
+        "conclusion": "success",
+        "name": "Set up pnpm",
+        "started_at": "2026-12-10T06:57:00Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:08Z",
+        "conclusion": "success",
+        "name": "Set up Node",
+        "started_at": "2026-12-10T06:57:04Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:09Z",
+        "conclusion": "success",
+        "name": "Set up Bun",
+        "started_at": "2026-12-10T06:57:08Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:10Z",
+        "conclusion": "success",
+        "name": "Install the site dependencies",
+        "started_at": "2026-12-10T06:57:09Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:11Z",
+        "conclusion": "success",
+        "name": "Run the site tests of the selection",
+        "started_at": "2026-12-10T06:57:10Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:11Z",
+        "conclusion": "success",
+        "name": "Post Set up Bun",
+        "started_at": "2026-12-10T06:57:11Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:12Z",
+        "conclusion": "success",
+        "name": "Post Set up Node",
+        "started_at": "2026-12-10T06:57:11Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:12Z",
+        "conclusion": "success",
+        "name": "Post Set up pnpm",
+        "started_at": "2026-12-10T06:57:12Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:12Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:57:12Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:12Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:57:12Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:57:11Z",
+    "conclusion": "success",
+    "name": "scripts",
+    "started_at": "2026-12-10T06:56:37Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:56:38Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:56:37Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:56:59Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:56:38Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:56:59Z",
+        "conclusion": "skipped",
+        "name": "Run the check of the root scripts",
+        "started_at": "2026-12-10T06:56:59Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:09Z",
+        "conclusion": "success",
+        "name": "Run the scripts lane",
+        "started_at": "2026-12-10T06:56:59Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:10Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:57:10Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:10Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:57:10Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:57:15Z",
+    "conclusion": "failure",
+    "name": "site-unit (1)",
+    "started_at": "2026-12-10T06:56:36Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:56:38Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:56:37Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:01Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:56:38Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:04Z",
+        "conclusion": "success",
+        "name": "Set up pnpm",
+        "started_at": "2026-12-10T06:57:01Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:08Z",
+        "conclusion": "success",
+        "name": "Set up Node",
+        "started_at": "2026-12-10T06:57:04Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:09Z",
+        "conclusion": "success",
+        "name": "Set up Bun",
+        "started_at": "2026-12-10T06:57:08Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:11Z",
+        "conclusion": "success",
+        "name": "Install the site dependencies",
+        "started_at": "2026-12-10T06:57:09Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:14Z",
+        "conclusion": "failure",
+        "name": "Run the unit half of the site check",
+        "started_at": "2026-12-10T06:57:11Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:14Z",
+        "conclusion": "skipped",
+        "name": "Post Set up Bun",
+        "started_at": "2026-12-10T06:57:14Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:14Z",
+        "conclusion": "skipped",
+        "name": "Post Set up Node",
+        "started_at": "2026-12-10T06:57:14Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:14Z",
+        "conclusion": "success",
+        "name": "Post Set up pnpm",
+        "started_at": "2026-12-10T06:57:14Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:14Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T06:57:14Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:14Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T06:57:14Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T07:02:12Z",
+    "conclusion": "success",
+    "name": "site-browser (2)",
+    "started_at": "2026-12-10T06:56:36Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:56:38Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:56:37Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:00Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:56:38Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:05Z",
+        "conclusion": "success",
+        "name": "Set up pnpm",
+        "started_at": "2026-12-10T06:57:00Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:09Z",
+        "conclusion": "success",
+        "name": "Set up Node",
+        "started_at": "2026-12-10T06:57:05Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:11Z",
+        "conclusion": "success",
+        "name": "Install the site dependencies",
+        "started_at": "2026-12-10T06:57:09Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:12Z",
+        "conclusion": "success",
+        "name": "Read the Playwright version",
+        "started_at": "2026-12-10T06:57:11Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:15Z",
+        "conclusion": "success",
+        "name": "Restore the Playwright browsers",
+        "started_at": "2026-12-10T06:57:12Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:16Z",
+        "conclusion": "success",
+        "name": "Restore the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:15Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:45Z",
+        "conclusion": "success",
+        "name": "Install Chromium and WebKit and their system packages",
+        "started_at": "2026-12-10T06:57:16Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:45Z",
+        "conclusion": "skipped",
+        "name": "Save the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:45Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:09Z",
+        "conclusion": "success",
+        "name": "Run the browser half of the site check",
+        "started_at": "2026-12-10T06:57:45Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:09Z",
+        "conclusion": "success",
+        "name": "Post Restore the Playwright browsers",
+        "started_at": "2026-12-10T07:02:09Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:10Z",
+        "conclusion": "success",
+        "name": "Post Set up Node",
+        "started_at": "2026-12-10T07:02:09Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:10Z",
+        "conclusion": "success",
+        "name": "Post Set up pnpm",
+        "started_at": "2026-12-10T07:02:10Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:10Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T07:02:10Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:10Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T07:02:10Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T07:02:10Z",
+    "conclusion": "success",
+    "name": "site-browser (1)",
+    "started_at": "2026-12-10T06:56:37Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:56:39Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:56:38Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:04Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:56:39Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:12Z",
+        "conclusion": "success",
+        "name": "Set up pnpm",
+        "started_at": "2026-12-10T06:57:04Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:17Z",
+        "conclusion": "success",
+        "name": "Set up Node",
+        "started_at": "2026-12-10T06:57:12Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:19Z",
+        "conclusion": "success",
+        "name": "Install the site dependencies",
+        "started_at": "2026-12-10T06:57:17Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:19Z",
+        "conclusion": "success",
+        "name": "Read the Playwright version",
+        "started_at": "2026-12-10T06:57:19Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:25Z",
+        "conclusion": "success",
+        "name": "Restore the Playwright browsers",
+        "started_at": "2026-12-10T06:57:19Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:29Z",
+        "conclusion": "success",
+        "name": "Restore the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:25Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:53Z",
+        "conclusion": "success",
+        "name": "Install Chromium and WebKit and their system packages",
+        "started_at": "2026-12-10T06:57:29Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:53Z",
+        "conclusion": "skipped",
+        "name": "Save the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:53Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:06Z",
+        "conclusion": "success",
+        "name": "Run the browser half of the site check",
+        "started_at": "2026-12-10T06:57:53Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:06Z",
+        "conclusion": "success",
+        "name": "Post Restore the Playwright browsers",
+        "started_at": "2026-12-10T07:02:06Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:06Z",
+        "conclusion": "success",
+        "name": "Post Set up Node",
+        "started_at": "2026-12-10T07:02:06Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:07Z",
+        "conclusion": "success",
+        "name": "Post Set up pnpm",
+        "started_at": "2026-12-10T07:02:06Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:07Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T07:02:07Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:07Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T07:02:07Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T07:01:23Z",
+    "conclusion": "success",
+    "name": "site-browser (7)",
+    "started_at": "2026-12-10T06:56:37Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:56:41Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:56:38Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:56:59Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:56:41Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:02Z",
+        "conclusion": "success",
+        "name": "Set up pnpm",
+        "started_at": "2026-12-10T06:56:59Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:07Z",
+        "conclusion": "success",
+        "name": "Set up Node",
+        "started_at": "2026-12-10T06:57:02Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:08Z",
+        "conclusion": "success",
+        "name": "Install the site dependencies",
+        "started_at": "2026-12-10T06:57:07Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:09Z",
+        "conclusion": "success",
+        "name": "Read the Playwright version",
+        "started_at": "2026-12-10T06:57:08Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:14Z",
+        "conclusion": "success",
+        "name": "Restore the Playwright browsers",
+        "started_at": "2026-12-10T06:57:09Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:16Z",
+        "conclusion": "success",
+        "name": "Restore the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:14Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:41Z",
+        "conclusion": "success",
+        "name": "Install Chromium and WebKit and their system packages",
+        "started_at": "2026-12-10T06:57:16Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:41Z",
+        "conclusion": "skipped",
+        "name": "Save the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:41Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:19Z",
+        "conclusion": "success",
+        "name": "Run the browser half of the site check",
+        "started_at": "2026-12-10T06:57:41Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:19Z",
+        "conclusion": "success",
+        "name": "Post Restore the Playwright browsers",
+        "started_at": "2026-12-10T07:01:19Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:19Z",
+        "conclusion": "success",
+        "name": "Post Set up Node",
+        "started_at": "2026-12-10T07:01:19Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:19Z",
+        "conclusion": "success",
+        "name": "Post Set up pnpm",
+        "started_at": "2026-12-10T07:01:19Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:19Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T07:01:19Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:19Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T07:01:19Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T07:02:12Z",
+    "conclusion": "success",
+    "name": "site-browser (6)",
+    "started_at": "2026-12-10T06:56:37Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:56:39Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:56:38Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:07Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:56:39Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:11Z",
+        "conclusion": "success",
+        "name": "Set up pnpm",
+        "started_at": "2026-12-10T06:57:07Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:16Z",
+        "conclusion": "success",
+        "name": "Set up Node",
+        "started_at": "2026-12-10T06:57:11Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:19Z",
+        "conclusion": "success",
+        "name": "Install the site dependencies",
+        "started_at": "2026-12-10T06:57:16Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:19Z",
+        "conclusion": "success",
+        "name": "Read the Playwright version",
+        "started_at": "2026-12-10T06:57:19Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:24Z",
+        "conclusion": "success",
+        "name": "Restore the Playwright browsers",
+        "started_at": "2026-12-10T06:57:19Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:27Z",
+        "conclusion": "success",
+        "name": "Restore the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:24Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:53Z",
+        "conclusion": "success",
+        "name": "Install Chromium and WebKit and their system packages",
+        "started_at": "2026-12-10T06:57:27Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:53Z",
+        "conclusion": "skipped",
+        "name": "Save the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:53Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:07Z",
+        "conclusion": "success",
+        "name": "Run the browser half of the site check",
+        "started_at": "2026-12-10T06:57:53Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:07Z",
+        "conclusion": "success",
+        "name": "Post Restore the Playwright browsers",
+        "started_at": "2026-12-10T07:02:07Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:07Z",
+        "conclusion": "success",
+        "name": "Post Set up Node",
+        "started_at": "2026-12-10T07:02:07Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:08Z",
+        "conclusion": "success",
+        "name": "Post Set up pnpm",
+        "started_at": "2026-12-10T07:02:07Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:08Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T07:02:08Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:08Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T07:02:08Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T07:02:18Z",
+    "conclusion": "success",
+    "name": "site-browser (5)",
+    "started_at": "2026-12-10T06:56:37Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:56:39Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:56:38Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:01Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:56:39Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:05Z",
+        "conclusion": "success",
+        "name": "Set up pnpm",
+        "started_at": "2026-12-10T06:57:01Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:10Z",
+        "conclusion": "success",
+        "name": "Set up Node",
+        "started_at": "2026-12-10T06:57:05Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:12Z",
+        "conclusion": "success",
+        "name": "Install the site dependencies",
+        "started_at": "2026-12-10T06:57:10Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:12Z",
+        "conclusion": "success",
+        "name": "Read the Playwright version",
+        "started_at": "2026-12-10T06:57:12Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:17Z",
+        "conclusion": "success",
+        "name": "Restore the Playwright browsers",
+        "started_at": "2026-12-10T06:57:12Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:20Z",
+        "conclusion": "success",
+        "name": "Restore the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:17Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:47Z",
+        "conclusion": "success",
+        "name": "Install Chromium and WebKit and their system packages",
+        "started_at": "2026-12-10T06:57:20Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:47Z",
+        "conclusion": "skipped",
+        "name": "Save the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:47Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:13Z",
+        "conclusion": "success",
+        "name": "Run the browser half of the site check",
+        "started_at": "2026-12-10T06:57:47Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:13Z",
+        "conclusion": "success",
+        "name": "Post Restore the Playwright browsers",
+        "started_at": "2026-12-10T07:02:13Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:13Z",
+        "conclusion": "success",
+        "name": "Post Set up Node",
+        "started_at": "2026-12-10T07:02:13Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:14Z",
+        "conclusion": "success",
+        "name": "Post Set up pnpm",
+        "started_at": "2026-12-10T07:02:13Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:14Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T07:02:14Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:14Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T07:02:14Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T07:02:23Z",
+    "conclusion": "success",
+    "name": "site-browser (3)",
+    "started_at": "2026-12-10T06:56:37Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:56:39Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:56:37Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:56:59Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:56:39Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:06Z",
+        "conclusion": "success",
+        "name": "Set up pnpm",
+        "started_at": "2026-12-10T06:56:59Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:10Z",
+        "conclusion": "success",
+        "name": "Set up Node",
+        "started_at": "2026-12-10T06:57:06Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:12Z",
+        "conclusion": "success",
+        "name": "Install the site dependencies",
+        "started_at": "2026-12-10T06:57:10Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:12Z",
+        "conclusion": "success",
+        "name": "Read the Playwright version",
+        "started_at": "2026-12-10T06:57:12Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:16Z",
+        "conclusion": "success",
+        "name": "Restore the Playwright browsers",
+        "started_at": "2026-12-10T06:57:12Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:17Z",
+        "conclusion": "success",
+        "name": "Restore the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:16Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:47Z",
+        "conclusion": "success",
+        "name": "Install Chromium and WebKit and their system packages",
+        "started_at": "2026-12-10T06:57:17Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:47Z",
+        "conclusion": "skipped",
+        "name": "Save the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:47Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:21Z",
+        "conclusion": "success",
+        "name": "Run the browser half of the site check",
+        "started_at": "2026-12-10T06:57:47Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:21Z",
+        "conclusion": "success",
+        "name": "Post Restore the Playwright browsers",
+        "started_at": "2026-12-10T07:02:21Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:21Z",
+        "conclusion": "success",
+        "name": "Post Set up Node",
+        "started_at": "2026-12-10T07:02:21Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:21Z",
+        "conclusion": "success",
+        "name": "Post Set up pnpm",
+        "started_at": "2026-12-10T07:02:21Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:22Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T07:02:21Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:22Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T07:02:22Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T07:01:47Z",
+    "conclusion": "success",
+    "name": "site-browser (4)",
+    "started_at": "2026-12-10T06:56:36Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T06:56:38Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T06:56:37Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:56:59Z",
+        "conclusion": "success",
+        "name": "Check out the repository",
+        "started_at": "2026-12-10T06:56:38Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:02Z",
+        "conclusion": "success",
+        "name": "Set up pnpm",
+        "started_at": "2026-12-10T06:56:59Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:06Z",
+        "conclusion": "success",
+        "name": "Set up Node",
+        "started_at": "2026-12-10T06:57:02Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:08Z",
+        "conclusion": "success",
+        "name": "Install the site dependencies",
+        "started_at": "2026-12-10T06:57:06Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:08Z",
+        "conclusion": "success",
+        "name": "Read the Playwright version",
+        "started_at": "2026-12-10T06:57:08Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:11Z",
+        "conclusion": "success",
+        "name": "Restore the Playwright browsers",
+        "started_at": "2026-12-10T06:57:08Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:12Z",
+        "conclusion": "success",
+        "name": "Restore the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:11Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:44Z",
+        "conclusion": "success",
+        "name": "Install Chromium and WebKit and their system packages",
+        "started_at": "2026-12-10T06:57:12Z"
+      },
+      {
+        "completed_at": "2026-12-10T06:57:44Z",
+        "conclusion": "skipped",
+        "name": "Save the apt packages of Chromium and WebKit",
+        "started_at": "2026-12-10T06:57:44Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:45Z",
+        "conclusion": "success",
+        "name": "Run the browser half of the site check",
+        "started_at": "2026-12-10T06:57:44Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:45Z",
+        "conclusion": "success",
+        "name": "Post Restore the Playwright browsers",
+        "started_at": "2026-12-10T07:01:45Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:45Z",
+        "conclusion": "success",
+        "name": "Post Set up Node",
+        "started_at": "2026-12-10T07:01:45Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:45Z",
+        "conclusion": "success",
+        "name": "Post Set up pnpm",
+        "started_at": "2026-12-10T07:01:45Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:46Z",
+        "conclusion": "success",
+        "name": "Post Check out the repository",
+        "started_at": "2026-12-10T07:01:45Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:01:46Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T07:01:46Z"
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-10T06:56:35Z",
+    "conclusion": "skipped",
+    "name": "packages",
+    "started_at": "2026-12-10T06:56:35Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:56:35Z",
+    "conclusion": "skipped",
+    "name": "pipeline-parallel",
+    "started_at": "2026-12-10T06:56:35Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:56:35Z",
+    "conclusion": "skipped",
+    "name": "pipeline-serial",
+    "started_at": "2026-12-10T06:56:35Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T06:56:35Z",
+    "conclusion": "skipped",
+    "name": "api",
+    "started_at": "2026-12-10T06:56:35Z",
+    "steps": []
+  },
+  {
+    "completed_at": "2026-12-10T07:02:29Z",
+    "conclusion": "failure",
+    "name": "check",
+    "started_at": "2026-12-10T07:02:25Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-10T07:02:26Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "started_at": "2026-12-10T07:02:26Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:26Z",
+        "conclusion": "failure",
+        "name": "Fail unless each job succeeded or was skipped",
+        "started_at": "2026-12-10T07:02:26Z"
+      },
+      {
+        "completed_at": "2026-12-10T07:02:26Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "started_at": "2026-12-10T07:02:26Z"
+      }
+    ]
+  }
+]

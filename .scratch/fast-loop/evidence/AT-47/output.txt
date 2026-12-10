@@ -1,0 +1,19 @@
+$ git grep -n -E "evidence" .github/workflows/; git grep -n -E "pnpm( --dir apps/site)? evidence|run evidence|evidence-runner|playwright.*evidence" .github/workflows/
+.github/workflows/check.yml:100:            !/.scratch/*/evidence/
+.github/workflows/check.yml:146:            !/.scratch/*/evidence/
+.github/workflows/check.yml:199:            !/.scratch/*/evidence/
+.github/workflows/check.yml:300:            !/.scratch/*/evidence/
+.github/workflows/check.yml:332:            !/.scratch/*/evidence/
+.github/workflows/check.yml:369:            !/.scratch/*/evidence/
+.github/workflows/check.yml:401:            !/.scratch/*/evidence/
+.github/workflows/check.yml:437:            !/.scratch/*/evidence/
+.github/workflows/check.yml:496:            !/.scratch/*/evidence/
+.github/workflows/check.yml:552:            !/.scratch/*/evidence/
+.github/workflows/deploy-sites.yml:13:  # A spec branch can deploy before its merge, so the evidence of a live acceptance test comes from the live host.
+.github/workflows/rebuild.yml:85:            !/.scratch/*/evidence/
+.github/workflows/rebuild.yml:97:            !/.scratch/*/evidence/
+.github/workflows/rerun.yml:85:            !/.scratch/*/evidence/
+.github/workflows/verdict.yml:108:          get evidence_sha.txt "$contents/$dir/EVIDENCE.md?ref=$sha" --jq .sha || : > evidence_sha.txt
+.github/workflows/verdict.yml:112:          # The record rules read the tickets, FLAGS.md, the evidence files, and the commits of the PR. A partial clone
+.github/workflows/verdict.yml:129:               --acceptance-sha "$(cat acceptance_sha.txt)" --evidence-sha "$(cat evidence_sha.txt)" \
+[exit 1]

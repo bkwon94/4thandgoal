@@ -1,0 +1,23 @@
+browser webkit: start
+browser chromium: start
+PASS Front door 390x660 webkit in 15.9 s shot 1170x1980
+PASS Passphrase 390x660 webkit in 4.9 s shot 1170x1980
+PASS Passphrase 1280x800 chromium in 5.0 s shot 1280x800
+PASS Week report 390x660 webkit in 3.9 s shot 1170x20067
+PASS Week report 810x980 webkit in 3.2 s shot 1620x10694
+PASS Week report 1080x740 webkit in 3.5 s shot 2160x10794
+PASS Week report 1280x800 chromium in 3.4 s shot 1280x5531
+PASS Managers index 390x660 webkit in 4.3 s shot 1170x2334 1170x3249
+PASS Managers index 810x980 webkit in 4.2 s shot 1620x1960 1620x2154
+PASS Managers index 1080x740 webkit in 4.4 s shot 2160x1574 2160x2170
+PASS Managers index 1280x800 chromium in 4.0 s shot 1280x800 1280x1085
+PASS Manager page 390x660 webkit in 4.0 s shot 1170x16056
+PASS Manager page 810x980 webkit in 3.6 s shot 1620x10998
+PASS Manager page 1080x740 webkit in 3.9 s shot 2160x11408
+PASS Manager page 1280x800 chromium in 3.5 s shot 1280x5703
+PASS Analyzer 390x660 webkit in 2.5 s shot 1170x1980
+PASS Power rankings 390x660 webkit in 3.0 s shot 1170x10137
+PASS Power rankings 1280x800 chromium in 2.8 s shot 1280x3381
+PASS Midseason report 390x660 webkit in 5.5 s shot 1170x48267
+PASS Midseason report 1280x800 chromium in 4.5 s shot 1280x13257
+Smoke run: 8 flows, 8 passed, 0 failed

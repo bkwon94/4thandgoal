@@ -1,0 +1,6 @@
+$ grep -n -E "main_run|gh run|branch main|refs/heads/main|github.ref" .github/workflows/check.yml
+76:          REF: ${{ github.ref }}
+424:    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'sites'
+482:    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'api'
+507:          base=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow Check --branch main --event push --status success \
+[exit 0]

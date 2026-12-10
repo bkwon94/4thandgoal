@@ -1,0 +1,13 @@
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48490742784/jobs?per_page=100' --jq '.jobs[]|[.name,.status,.conclusion]|@tsv'   # AT-14 run 1, PR #122, change only in .scratch/fast-loop/MAP.md
+select	completed	success
+deploy-sites-build	completed	skipped
+deploy-api-build	completed	skipped
+scripts	completed	success
+rule-tests	completed	success
+pipeline-parallel	completed	skipped
+api	completed	skipped
+site-unit	completed	skipped
+packages	completed	skipped
+pipeline-serial	completed	skipped
+site-browser	completed	skipped
+check	completed	success

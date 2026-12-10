@@ -1,0 +1,21 @@
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48494262526/jobs?per_page=100' --jq '.jobs[]|select(.name=="check / deploy-sites-build" or .name=="deploy")|{name,conclusion,steps}'   # run 48494262526, the deploy build of AT-20
+## check / deploy-sites-build (job 148972497629), success
+Set up job	success	2026-12-10T07:16:42Z	2026-12-10T07:16:44Z
+Check out the repository	success	2026-12-10T07:16:44Z	2026-12-10T07:17:06Z
+Set up pnpm	success	2026-12-10T07:17:06Z	2026-12-10T07:17:17Z
+Set up Node	success	2026-12-10T07:17:17Z	2026-12-10T07:17:25Z
+Install dependencies	success	2026-12-10T07:17:25Z	2026-12-10T07:17:27Z
+Build and check the export of each client	success	2026-12-10T07:17:27Z	2026-12-10T07:18:10Z
+Keep the exports for the deploy	success	2026-12-10T07:18:10Z	2026-12-10T07:18:13Z
+Post Set up Node	success	2026-12-10T07:18:13Z	2026-12-10T07:18:13Z
+Post Set up pnpm	success	2026-12-10T07:18:13Z	2026-12-10T07:18:13Z
+Post Check out the repository	success	2026-12-10T07:18:13Z	2026-12-10T07:18:13Z
+Complete job	success	2026-12-10T07:18:13Z	2026-12-10T07:18:13Z
+
+## deploy (job 148975381969), success
+Set up job	success	2026-12-10T07:22:47Z	2026-12-10T07:22:49Z
+Get the export of each client	success	2026-12-10T07:22:49Z	2026-12-10T07:22:51Z
+Deploy the Worker of each client	success	2026-12-10T07:22:51Z	2026-12-10T07:22:51Z
+Complete job	success	2026-12-10T07:22:51Z	2026-12-10T07:22:51Z
+
+The job list of the run: evidence/AT-19/throwaway-green-run-48494262526.json

@@ -1,0 +1,7 @@
+$ python3 scripts/select_rule.py --base HEAD $(git diff --name-only)
+change of code
+full: no
+groups: pipeline-parallel pipeline-serial api
+site-unit: none
+tests: none
+[exit 0]
