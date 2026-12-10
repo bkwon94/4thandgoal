@@ -41,7 +41,7 @@ Run `python3 scripts/preflight.py retro`.
 
 Run `python3 scripts/retro_run.py <argument>`.
 
-1. For both, read the PR comments: `gh pr view <PR number> --comments`. Note each FAIL from Brian and each review comment.
+1. For a quick run and for a spec build, read the PR comments: `gh pr view <PR number> --comments`. Note each FAIL from Brian and each review comment.
 2. For a spec build, read the logs of the subagents too. The struggle of a ticket shows in the log of its subagent.
 3. Name each record file that you read in the reply, such as `EVIDENCE.md` and `VERDICTS.md`, and the id of each CI run.
 4. Name each log file that you read in the reply, with its full path.
