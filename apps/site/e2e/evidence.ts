@@ -89,6 +89,8 @@ export type RoundOptions = {
   // Serves the site of one client and gives its url. The real run builds the client first.
   serve: (client: string) => Promise<{ url: string; close: () => Promise<void> }>;
   log: (line: string) => void;
+  // The count of pages that take shots at the same time. The default is 1, so a real round shoots each page alone.
+  pages?: number;
 };
 
 /* The number of a test id, so AT-10 sorts after AT-9. */
@@ -366,31 +368,44 @@ const shotCount = (test: EvidenceTest) =>
   test.themes.length *
   Math.max(1, test.steps.filter((step) => "shot" in step).length);
 
-/* Takes the shots of one test for one client: its steps run once for each width and theme, each in a fresh page. */
+/* Takes the shots of one test for one client at one width in one theme: its steps run once in a fresh page. */
 async function takeShots(
   browser: Browser,
   url: string,
   test: EvidenceTest,
   client: string,
+  width: number,
+  theme: Theme,
 ): Promise<void> {
-  for (const width of test.widths) {
-    for (const theme of test.themes) {
-      // A fresh page per width and theme, because openPage adds an init script that sets the theme, and a page keeps each one.
-      const page = await browser.newPage({
-        viewport: { width, height: HEIGHT },
-        reducedMotion: "no-preference",
-      });
-      try {
-        await openPage(page, `${url}${test.route}`, theme);
-        await page.waitForLoadState("networkidle");
-        await runSteps(page, test, client, width, theme);
-      } catch (error) {
-        throw new Error(`${test.id} ${client} ${width} ${theme}: ${(error as Error).message}`);
-      } finally {
-        await page.close();
-      }
-    }
+  // A fresh page per width and theme, because openPage adds an init script that sets the theme, and a page keeps each one.
+  const page = await browser.newPage({
+    viewport: { width, height: HEIGHT },
+    reducedMotion: "no-preference",
+  });
+  try {
+    await openPage(page, `${url}${test.route}`, theme);
+    await page.waitForLoadState("networkidle");
+    await runSteps(page, test, client, width, theme);
+  } catch (error) {
+    throw new Error(`${test.id} ${client} ${width} ${theme}: ${(error as Error).message}`);
+  } finally {
+    await page.close();
   }
+}
+
+/*
+ * Runs the jobs in order, at most `count` at the same time. After a failed job no job starts. The first error comes out
+ * after each running job ends, so no page is open when the caller closes the server.
+ */
+async function runJobs(jobs: (() => Promise<void>)[], count: number): Promise<void> {
+  const left = [...jobs];
+  const errors: unknown[] = [];
+  const lane = async () => {
+    for (let job = left.shift(); job && errors.length === 0; job = left.shift())
+      await job().catch((error) => errors.push(error));
+  };
+  await Promise.all(Array.from({ length: count }, lane));
+  if (errors.length > 0) throw errors[0];
 }
 
 const seconds = (start: number) => `${((Date.now() - start) / 1000).toFixed(1)} s`;
@@ -407,14 +422,26 @@ export async function runRound(options: RoundOptions): Promise<void> {
   for (const client of clients) {
     const server = await options.serve(client);
     try {
-      for (const test of tests.filter((each) => each.clients.includes(client))) {
-        const begin = Date.now();
-        await takeShots(options.browser, server.url, test, client);
-        const count = shotCount(test);
-        options.log(
-          `${test.id} ${test.route} ${client}: ${count} ${count === 1 ? "shot" : "shots"} in ${seconds(begin)}`,
-        );
-      }
+      const jobs = tests
+        .filter((each) => each.clients.includes(client))
+        .flatMap((test) => {
+          const pages = test.widths.flatMap((width) =>
+            test.themes.map((theme) => ({ width, theme })),
+          );
+          let begin = 0;
+          let left = pages.length;
+          return pages.map(({ width, theme }) => async () => {
+            begin ||= Date.now();
+            await takeShots(options.browser, server.url, test, client, width, theme);
+            left -= 1;
+            if (left > 0) return;
+            const count = shotCount(test);
+            options.log(
+              `${test.id} ${test.route} ${client}: ${count} ${count === 1 ? "shot" : "shots"} in ${seconds(begin)}`,
+            );
+          });
+        });
+      await runJobs(jobs, options.pages ?? 1);
     } finally {
       await server.close();
     }
