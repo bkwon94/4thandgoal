@@ -65,7 +65,7 @@ Merge one ticket at a time, in the Spec worktree. The other subagents continue m
 If a subagent returns `STUCK`, or a ticket conflicts with the spec or an ADR:
 
 1. Set the Status of the ticket to `blocked` in the Spec worktree. Add the reason as a comment under `## Comments`. Commit. Then run `python3 scripts/queue.py push <path of the ticket>`.
-2. Remove the ticket worktree with `git worktree remove --force`. Keep the branch for a second start.
+2. Run `python3 scripts/worktree.py --remove <slug>-<NN> --force`.
 3. Continue with each ticket that the blocked ticket does not block.
 
 **Stop rule of stage 1.** Go to stage 2 when the frontier is empty and no subagent works. Each ticket is then `in-review`, `blocked`, or behind a `blocked` ticket. If no ticket is `in-review`, stop. Tell Brian which tickets are blocked and why.
@@ -81,7 +81,7 @@ If a subagent returns `STUCK`, or a ticket conflicts with the spec or an ADR:
    Run `python3 scripts/worktree.py <slug>-fix-<letter> <slug>`.
 7. Start a fresh subagent per group. Start the subagents of all groups at the same time, within the limit of the harness. Give each one the brief below.
 8. Merge each fix branch into the Spec branch under the merge rule of stage 1, one at a time. Read `<slug>-fix-<letter>` for `<slug>-<NN>`. Skip step 4, the frontier.
-9. Run `make check-fast BASE=main` again. The CI check `Check` on the PR runs the full check.
+9. Run `make check-fast BASE=main` again. The CI check `Check` on the PR runs the diff run.
 
 The brief of a fix subagent:
 

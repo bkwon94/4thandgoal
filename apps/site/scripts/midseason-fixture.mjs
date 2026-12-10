@@ -18,6 +18,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, stringify } from "smol-toml";
 import { REPO_ROOT, SCHEMA_FILE, valuesSchemaFile } from "./client-build.mjs";
+import { buildTypesEnv } from "./client-steps.mjs";
 
 /* The client that the fixture copies. The fixtures hold the real CPC week 8 data, so the names match its weeks. */
 const SLUG = "cpc";
@@ -85,7 +86,8 @@ function main() {
   const root = fixtureRoot();
   const season = String(JSON.parse(readFileSync(FIXTURES["midseason.json"], "utf8")).season);
   // process.exit skips a finally block, so the temp root goes first and the exit comes after.
-  const status = runSteps({ ...process.env, CLIENT: SLUG, CLIENT_ROOT: root }, season);
+  const env = { ...process.env, ...buildTypesEnv(process.env), CLIENT: SLUG, CLIENT_ROOT: root };
+  const status = runSteps(env, season);
   rmSync(root, { recursive: true, force: true });
   process.exit(status);
 }

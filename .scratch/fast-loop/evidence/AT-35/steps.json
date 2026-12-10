@@ -1,0 +1,11 @@
+{
+  "route": "/",
+  "widths": [
+    375,
+    1280
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ]
+}

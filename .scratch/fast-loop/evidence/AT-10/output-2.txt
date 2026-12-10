@@ -1,0 +1,38 @@
+$ git branch --show-current; git log --oneline -1; git status --short; cd scripts && python3 -B -m unittest -v test_path_readers
+fast-loop-ev-b
+3c393301 Merge branch 'fast-loop-fix-a' into fast-loop
+A  apps/site/src/app/zz-evidence-data.txt
+A  apps/site/src/app/zz-evidence-reader.test.ts
+test_a_new_site_test_that_reads_a_new_file_names_the_test_and_the_path (test_path_readers.TheRuleTest.test_a_new_site_test_that_reads_a_new_file_names_the_test_and_the_path) ... ok
+test_each_full_suite_file_of_the_site_runs_the_whole_site_unit_suite (test_path_readers.TheRuleTest.test_each_full_suite_file_of_the_site_runs_the_whole_site_unit_suite) ... ok
+test_each_glob_of_the_site_matches_a_tracked_file (test_path_readers.TheRuleTest.test_each_glob_of_the_site_matches_a_tracked_file) ... ok
+test_each_site_test_that_reads_files_with_fs_has_a_glob_or_a_reason (test_path_readers.TheRuleTest.test_each_site_test_that_reads_files_with_fs_has_a_glob_or_a_reason) ... FAIL
+test_each_test_file_of_an_entry_and_of_a_reason_exists (test_path_readers.TheRuleTest.test_each_test_file_of_an_entry_and_of_a_reason_exists) ... ok
+
+======================================================================
+FAIL: test_each_site_test_that_reads_files_with_fs_has_a_glob_or_a_reason (test_path_readers.TheRuleTest.test_each_site_test_that_reads_files_with_fs_has_a_glob_or_a_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-b/scripts/test_path_readers.py", line 65, in test_each_site_test_that_reads_files_with_fs_has_a_glob_or_a_reason
+    self.assertEqual(offenses(sources), [])
+AssertionError: Lists differ: ['apps/site/src/app/zz-evidence-reader.tes[417 chars]py.'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'apps/site/src/app/zz-evidence-reader.test.ts:6  site/path-readers\n  The test reads utf8, zz-evidence-data.txt with fs, and no glob selects it.\n  Rule: each site test that reads files with fs has an entry in READERS of scripts/path_readers.py, because Bun --changed cannot see the read (.scratch/fast-loop/PRD.md, the select rule).\n  Fix: add a glob of the path it reads with this test file to READERS, or a reason to REASONS of scripts/test_path_readers.py.'
+
++ []
+- ['apps/site/src/app/zz-evidence-reader.test.ts:6  site/path-readers\n'
+-  '  The test reads utf8, zz-evidence-data.txt with fs, and no glob selects '
+-  'it.\n'
+-  '  Rule: each site test that reads files with fs has an entry in READERS of '
+-  'scripts/path_readers.py, because Bun --changed cannot see the read '
+-  '(.scratch/fast-loop/PRD.md, the select rule).\n'
+-  '  Fix: add a glob of the path it reads with this test file to READERS, or a '
+-  'reason to REASONS of scripts/test_path_readers.py.']
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.111s
+
+FAILED (failures=1)
+[exit 1]

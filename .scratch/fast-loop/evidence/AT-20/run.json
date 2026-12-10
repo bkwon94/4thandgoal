@@ -1,0 +1,2 @@
+$ gh api repos/bkwon94/4thandgoal/actions/runs/48597910881 --jq '{id,name,event,head_branch,head_sha,status,conclusion,created_at,run_started_at,updated_at,html_url}'
+{"conclusion":"success","created_at":"2026-12-10T16:51:07Z","event":"push","head_branch":"fast-loop-ev-deploy-green","head_sha":"f81ccc09e72fa86818cc2311f69eabae665835da","html_url":"https://github.com/bkwon94/4thandgoal/actions/runs/48597910881","id":48597910881,"name":"Deploy sites","run_started_at":"2026-12-10T16:51:07Z","status":"completed","updated_at":"2026-12-10T16:57:46Z"}

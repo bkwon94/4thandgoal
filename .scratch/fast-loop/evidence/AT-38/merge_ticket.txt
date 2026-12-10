@@ -1,0 +1,12 @@
+$ grep -n -E "worktree_of|worktree\", \"remove|branch\", \"-d" scripts/merge_ticket.py; sed -n 95,100p scripts/merge_ticket.py
+34:def worktree_of(branch: str) -> str | None:
+96:    tree = worktree_of(args.branch)
+98:        git("worktree", "remove", tree)
+99:    git("branch", "-d", args.branch)
+        mark_in_review(slug, number, args.dry_run)
+    tree = worktree_of(args.branch)
+    if tree:
+        git("worktree", "remove", tree)
+    git("branch", "-d", args.branch)
+    print(f"Merged {args.branch} into {slug}.")
+[exit 0]

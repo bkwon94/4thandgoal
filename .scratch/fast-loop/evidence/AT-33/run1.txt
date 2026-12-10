@@ -1,0 +1,21 @@
+$ uptime
+ 0:23  up 8 days,  8:58, 25 users, load averages: 13.36 9.13 8.48
+$ echo "start $(date +%H:%M:%S)"; python3 -B scripts/heavy_run.py at33-run1 -- make check-fast BASE=fast-loop; code=$?; echo "end $(date +%H:%M:%S) exit $code"
+start 00:23:14
+==> select: groups none; tests none
+No change since fast-loop selects a test. Only the scripts lane runs.
+==> scripts: check-fast
+..................................................................................................................................==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> four: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+==> four: got a slot after 0.3 s
+..==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+.==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+...........................................................................................................................................................................................................................................................................................................
+Ran 432 tests in 11.988s
+OK
+==> scripts: ok (12.0 s)
+end 00:23:27 exit 0
+[exit 0]

@@ -1,0 +1,5 @@
+$ git diff --stat && git diff --name-only
+ clients/cpc/brand.toml | 1 +
+ 1 file changed, 1 insertion(+)
+clients/cpc/brand.toml
+[exit 0]

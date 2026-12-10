@@ -1,0 +1,60 @@
+$ git diff --name-only; uptime; time make check-fast BASE=fast-loop
+apps/site/src/lib/config.ts
+ 0:18  up 8 days,  8:53, 25 users, load averages: 7.56 7.17 7.87
+==> select: groups site-unit site-browser; tests apps/site/src/component-rule.test.ts apps/site/src/no-plate.test.ts apps/site/src/readme-rule.test.ts apps/site/src/suppression-rule.test.ts apps/site/test/no-push.test.ts
+==> scripts: check-fast
+..................................................................................................................................==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> four: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+==> four: got a slot after 0.3 s
+..==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+.==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+...........................................................................................................................................................................................................................................................................................................
+Ran 432 tests in 17.457s
+OK
+==> scripts: ok (17.5 s)
+==> site: check-fast
+
+> 4thandgoal-site@0.1.0 check:fast /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-a/apps/site
+> CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs && python3 -B ../../scripts/parallel.py lint 'pnpm lint' fmt 'pnpm fmt:check' typecheck 'pnpm typecheck' test 'node scripts/network-leak-check.mjs'
+
+(node:35631) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-a/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-a/apps/site/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> 4thandgoal-site@0.1.0 fmt:check /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-a/apps/site
+> cd ../.. && bun fmt --no-script --check --no-error-on-unmatched-pattern --ignore-pattern apps/site/next-env.d.ts ${FMT_FILES:-'apps/site/**/*.{ts,tsx,mjs,mts,css}' 'packages/*/site/**/*.{ts,tsx,css}' packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+
+All 661 files are formatted.
+==> fmt: ok (0.9 s)
+
+> 4thandgoal-site@0.1.0 lint /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-a/apps/site
+> cd ../.. && apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern ${LINT_FILES:-apps/site packages/*/site packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+
+==> lint: ok (1.1 s)
+
+> 4thandgoal-site@0.1.0 typecheck /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-a/apps/site
+> next typegen && bun check --no-script
+
+Generating route types...
+✓ Types generated successfully
+✓ No type errors in 620 files [469.47ms]
+==> typecheck: ok (1.6 s)
+ 436 pass
+ 0 fail
+Ran 436 tests across 35 files. [19.00s]
+ 22 pass
+ 0 fail
+Ran 22 tests across 5 files. [301.00ms]
+bun test exit code: 0
+PASS: no output line shows a request to the live API, a Fly address, Cross-Origin Request Blocked, ECONNREFUSED, ECANCELED.
+==> test: ok (19.5 s)
+==> site: ok (20.0 s)
+
+real	0m21.488s
+user	0m48.082s
+sys	0m10.171s
+[exit 0]

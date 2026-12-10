@@ -1,4 +1,5 @@
-# Builds the static export of each client under clients/ and deploys it to the Cloudflare Worker of that client.
+# Uploads the static export of each client under clients/ to the Cloudflare Worker of that client.
+# The job deploy-sites-build of check.yml builds each export beside the full run, so only the upload waits for green.
 # It runs after a green check of a push to main, and on a manual dispatch for a ref, such as a spec branch.
 # The check workflow runs once for each push to main, and this workflow starts from its workflow_run event.
 name: Deploy sites
@@ -19,24 +20,21 @@ on:
         required: true
         default: main
 
-# Each job only reads the repo, so the token gets no write scope.
+# The token reads the repo, and reads the artifact of the check run.
 permissions:
   contents: read
-
-env:
-  # A workflow_run deploys the commit that the check saw. A dispatch deploys the ref of its input.
-  DEPLOY_REF: ${{ github.event.workflow_run.head_sha || inputs.ref }}
+  actions: read
 
 jobs:
-  # A dispatch deploys a ref that no check saw, so it runs the check first. A workflow_run already has a green check.
+  # A dispatch deploys a ref that no check saw, so it runs the check and the build first. A workflow_run already has both.
   check:
     if: github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/check.yml
     with:
       ref: ${{ inputs.ref }}
+      deploy: sites
 
-  # One slug for each folder under clients/ with a client.toml, so a second client adds no workflow code.
-  clients:
+  deploy:
     needs: check
     # A workflow_run skips the job check, so !cancelled() lets this job run, and the rest picks the gate of each event.
     # A green check is the approval. A workflow_run deploys only for a green check of a push.
@@ -48,74 +46,37 @@ jobs:
             && github.event.workflow_run.event == 'push')
       )
     runs-on: ubuntu-latest
-    outputs:
-      slugs: ${{ steps.list.outputs.slugs }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ env.DEPLOY_REF }}
-      - name: List the clients
-        id: list
-        run: |
-          slugs=$(for file in clients/*/client.toml; do basename "$(dirname "$file")"; done | jq -R . | jq -cs .)
-          echo "slugs=${slugs}" >> "$GITHUB_OUTPUT"
-
-  deploy:
-    needs: clients
-    # A skipped job check would skip this job too, so the condition names only the result of the job clients.
-    if: ${{ !cancelled() && needs.clients.result == 'success' }}
-    runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      # A failed client does not stop the deploy of another client.
-      fail-fast: false
-      matrix:
-        slug: ${{ fromJSON(needs.clients.outputs.slugs) }}
     # Two deploys of one Worker at once can conflict, so a second deploy waits for the first.
     # The group sits on the job and not on the workflow, so a run that deploys nothing never cancels a waiting deploy.
     concurrency:
-      group: site-deploy-${{ matrix.slug }}
+      group: site-deploy
       cancel-in-progress: false
-    # The site app lives in apps/site, so each run step starts there.
-    defaults:
-      run:
-        working-directory: apps/site
-    env:
-      CLIENT: ${{ matrix.slug }}
     steps:
-      - name: Check out the repository
-        uses: actions/checkout@v7
+      # A workflow_run reads the build of the check run that started it. A dispatch reads the build of its own run.
+      - name: Get the export of each client
+        uses: actions/download-artifact@v8
         with:
-          ref: ${{ env.DEPLOY_REF }}
-
-      # The pnpm version comes from the packageManager field of the site package.json.
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          package_json_file: apps/site/package.json
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      # The prebuild step writes wrangler.jsonc for CLIENT: the Worker name is the slug, and the assets are out/.
-      - name: Build and check the export of the client
-        run: pnpm build && pnpm check:export
+          name: site-deploy
+          path: site-deploy
+          run-id: ${{ github.event.workflow_run.id || github.run_id }}
+          github-token: ${{ github.token }}
 
       # The config declares no route. Brian adds the Custom Domain <slug>.4thandgoal.app in the Cloudflare dashboard.
-      - name: Deploy the Worker of the client
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: apps/site
-          packageManager: pnpm
-          # The version of the dry run in the runbook. Change both together.
-          wranglerVersion: "4.157.0"
-          command: deploy
+      # The version of the dry run in the runbook. Change both together.
+      # A failed client does not stop the upload of another client, and the step fails at the end.
+      - name: Deploy the Worker of each client
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          failed=""
+          for dir in site-deploy/*/; do
+            slug=$(basename "$dir")
+            echo "==> deploy: $slug"
+            (cd "$dir" && npx --yes wrangler@4.157.0 deploy) || failed="$failed $slug"
+          done
+          if [ -n "$failed" ]; then
+            echo "The deploy failed for:$failed"
+            exit 1
+          fi

@@ -1,0 +1,5 @@
+$ gh pr close 137 --repo bkwon94/4thandgoal --delete-branch
+✓ Closed pull request bkwon94/4thandgoal#137 (fast-loop evidence: records-only change, run 2)
+✓ Deleted branch fast-loop-ev-rec-2
+$ gh pr view 137 --repo bkwon94/4thandgoal --json number,title,state,baseRefName,headRefName,headRefOid,url
+{"baseRefName":"fast-loop","headRefName":"fast-loop-ev-rec-2","headRefOid":"a90eadb32696955630fd1f22a8e17e1d3b7b3f28","number":137,"state":"CLOSED","title":"fast-loop evidence: records-only change, run 2","url":"https://github.com/bkwon94/4thandgoal/pull/137"}

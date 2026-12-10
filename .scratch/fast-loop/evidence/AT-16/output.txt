@@ -1,0 +1,14 @@
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48593239431/jobs?per_page=100' --jq '.jobs[]|[.name,.status,.conclusion]|@tsv'   # PR #135, branch fast-loop-ev-fail
+select	completed	success
+rule-tests-site	completed	success
+scripts	completed	success
+deploy-api-build	completed	skipped
+deploy-sites-build	completed	skipped
+site-unit (1)	completed	failure
+rule-tests	completed	success
+packages	completed	skipped
+pipeline-serial	completed	skipped
+api	completed	skipped
+pipeline-parallel	completed	skipped
+site-browser	completed	skipped
+check	completed	failure

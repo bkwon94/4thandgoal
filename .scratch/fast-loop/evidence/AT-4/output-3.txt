@@ -1,0 +1,7 @@
+$ python3 scripts/select_rule.py --base HEAD $(git diff --name-only)
+change of code
+full: no
+groups: site-unit site-browser
+site-unit: bun test --changed=HEAD
+tests: apps/site/src/app/front-door/answer-block.test.ts apps/site/src/app/front-door/feed-block.test.tsx apps/site/src/app/front-door/nfl-game-card.test.tsx apps/site/src/app/page-free.test.tsx apps/site/src/component-rule.test.ts apps/site/src/no-plate.test.ts apps/site/src/readme-rule.test.ts apps/site/src/reduced-motion-blocks.test.tsx apps/site/src/suppression-rule.test.ts apps/site/test/no-push.test.ts
+[exit 0]

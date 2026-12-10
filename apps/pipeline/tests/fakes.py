@@ -41,6 +41,8 @@ FIXTURE_FETCHED = datetime(2026, 10, 21, 9, 30, tzinfo=ZoneInfo("America/New_Yor
 # before the trade deadline of 2026.
 NEWS_FIXTURES = Path(__file__).parent / "fixtures" / "news"
 NEWS_RECORDED = datetime(2026, 11, 9, 22, 45, tzinfo=ZoneInfo("UTC"))
+# The count of runs of the week sim in a test build. The full count of the real build costs about 10 s per build.
+TEST_SIM_RUNS = 500
 
 
 def no_news(player_id):

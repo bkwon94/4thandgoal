@@ -1,0 +1,21 @@
+$ git show --stat --patch eed91bc4c1a308f074f1cff97abb3cbfb73696b6
+commit eed91bc4c1a308f074f1cff97abb3cbfb73696b6
+Author: brianbuoy <brian.kwon@buoyhealth.com>
+Date:   Thu Dec 10 11:14:29 2026 -0500
+
+    Add a one-line comment to the pipeline cli.py (fast-loop evidence, AT-13 run 1)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ apps/pipeline/src/cornerstone/cli.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/apps/pipeline/src/cornerstone/cli.py b/apps/pipeline/src/cornerstone/cli.py
+index 00bba7db..972d8409 100644
+--- a/apps/pipeline/src/cornerstone/cli.py
++++ b/apps/pipeline/src/cornerstone/cli.py
+@@ -489,3 +489,4 @@ def main(
+         print(f"Missing file{name}. {hint}")
+         return 2
+     return 0
++# A one-line comment for the fast-loop evidence, AT-13 run 1.

@@ -1,0 +1,28 @@
+$ grep -n -i -E "^#|^\*\*(diff run|full run|select rule)|^- \*\*(diff run|full run|select rule)|^(diff run|full run|select rule)" GLOSSARY.md | head -40; grep -n -i -E "diff run|full run|select rule" GLOSSARY.md
+1:# Cornerstone
+6:## Site language
+227:### The code
+269:## Pipeline language
+274:### The fact sheet
+348:### The season
+438:### The page
+449:### Power rankings
+521:### Trades
+542:### The analyzer
+815:### Start or sit
+839:### Player data from nflverse
+889:### The waiver page
+1058:### The platform
+1072:### The midseason report
+1214:## Client language
+1314:## Workflow
+1400:**Diff run**:
+1404:**Full run**:
+1408:**Select rule**:
+1400:**Diff run**:
+1401:The run of the `Check` workflow on a pull request, with only the tests that the select rule picks from its changed paths. Its gate job blocks the merge.
+1404:**Full run**:
+1405:The run of every test, on each push to the record branch except a weekly publish. A red full run blocks the deploy.
+1408:**Select rule**:
+1409:The code that maps a set of changed paths to the tests that must run. The diff run, the commit hook, and the agent runs use the same rule.
+[exit 0]

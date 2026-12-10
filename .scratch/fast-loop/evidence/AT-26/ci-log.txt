@@ -1,0 +1,60 @@
+The pytest --durations=10 lines of the full run 48639870021 (head eaa501b9). Job ids: pipeline-parallel__2_=149486260137, pipeline-parallel__1_=149486260162, pipeline-parallel__4_=149486260170, pipeline-parallel__3_=149486260178, pipeline-serial=149486260527.
+
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/<id>/logs | grep -E 'pytest -q --durations|slowest|^[0-9T:.-]+Z +[0-9.]+s (call|setup|teardown)|durations < '   # pipeline-parallel__2_.log
+2026-12-10T20:26:28.6298055Z PYTEST_SHARD=2/4 uv run --exact --package cornerstone pytest -q --durations=10 -n auto -m 'not live and not serial'
+2026-12-10T20:28:32.4251965Z ============================= slowest 10 durations =============================
+2026-12-10T20:28:32.4252715Z 14.38s setup    tests/test_fair_cache.py::test_a_warm_up_after_a_load_asks_only_the_keys_the_file_did_not_hold
+2026-12-10T20:28:32.4253532Z 12.41s setup    tests/test_sim.py::test_the_sim_step_writes_week_10_sim_json_with_a_page_for_each_team
+2026-12-10T20:28:32.4254279Z 11.97s setup    tests/test_sim.py::test_the_gzip_size_of_the_week_10_file_is_recorded
+2026-12-10T20:28:32.4254967Z 10.28s call     tests/test_pipeline.py::test_a_fallback_rankings_blurb_keeps_the_saved_blurbs
+2026-12-10T20:28:32.4255819Z 9.67s setup    tests/test_sim.py::test_rankings_json_takes_the_week_10_odds_of_the_sim_and_keeps_the_odds_of_weeks_1_to_9
+2026-12-10T20:28:32.4257030Z 8.57s setup    tests/test_sim.py::test_each_week_11_page_opens_on_the_best_goal_with_odds_of_5_or_more
+2026-12-10T20:28:32.4257689Z 8.47s call     tests/test_cli.py::test_the_midseason_command_writes_the_report_to_the_build_folder
+2026-12-10T20:28:32.4258377Z 8.28s call     tests/test_fair_cache.py::test_a_warm_up_after_a_load_asks_only_the_keys_the_file_did_not_hold
+2026-12-10T20:28:32.4259336Z 8.06s call     tests/test_pipeline.py::test_a_rankings_rewrite_reaches_the_season_file
+2026-12-10T20:28:32.4259976Z 7.93s call     tests/test_pipeline.py::test_a_client_with_no_managers_package_gets_no_managers_file
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/<id>/logs | grep -E 'pytest -q --durations|slowest|^[0-9T:.-]+Z +[0-9.]+s (call|setup|teardown)|durations < '   # pipeline-parallel__1_.log
+2026-12-10T20:26:29.8739405Z PYTEST_SHARD=1/4 uv run --exact --package cornerstone pytest -q --durations=10 -n auto -m 'not live and not serial'
+2026-12-10T20:28:03.7453966Z ============================= slowest 10 durations =============================
+2026-12-10T20:28:03.7454398Z 13.22s setup    tests/test_sim.py::test_the_root_for_rows_of_bo_girds_lift_the_odds
+2026-12-10T20:28:03.7456507Z 11.34s call     tests/test_fair_cache.py::test_a_new_chart_week_gives_new_keys_and_the_answers_of_the_old_week_leave_the_cache
+2026-12-10T20:28:03.7457078Z 10.93s call     tests/test_pipeline.py::test_rebuild_keeps_the_first_fetch_time
+2026-12-10T20:28:03.7457622Z 10.51s setup    tests/test_fair_cache.py::test_a_new_chart_week_gives_new_keys_and_the_answers_of_the_old_week_leave_the_cache
+2026-12-10T20:28:03.7458605Z 7.87s setup    tests/test_sim.py::test_week_11_sim_json_holds_the_goals_of_each_team_and_the_board
+2026-12-10T20:28:03.7459275Z 6.91s call     tests/test_pipeline.py::test_build_writes_the_managers_file_after_the_rankings_file
+2026-12-10T20:28:03.7459758Z 6.87s call     tests/test_sim.py::test_two_builds_give_the_same_sim_json_byte_for_byte
+2026-12-10T20:28:03.7460301Z 6.83s call     tests/test_pipeline.py::test_rankings_command_lists_the_saved_odds_why_facts_in_an_older_saved_chapter
+2026-12-10T20:28:03.7460870Z 6.69s setup    tests/test_sim.py::test_the_playoff_fixtures_hold_no_finish_list_no_path_and_no_board
+2026-12-10T20:28:03.7461349Z 6.69s setup    tests/test_sim.py::test_two_builds_give_the_same_sim_json_byte_for_byte
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/<id>/logs | grep -E 'pytest -q --durations|slowest|^[0-9T:.-]+Z +[0-9.]+s (call|setup|teardown)|durations < '   # pipeline-parallel__4_.log
+2026-12-10T20:26:24.5077823Z PYTEST_SHARD=4/4 uv run --exact --package cornerstone pytest -q --durations=10 -n auto -m 'not live and not serial'
+2026-12-10T20:28:03.6317239Z ============================= slowest 10 durations =============================
+2026-12-10T20:28:03.6317749Z 12.08s setup    tests/test_fair_cache.py::test_a_press_with_a_trade_block_after_the_warm_up_asks_no_fair_question
+2026-12-10T20:28:03.6318280Z 9.67s call     tests/test_fair_cache.py::test_the_warm_up_sends_no_request_while_a_press_is_live
+2026-12-10T20:28:03.6318788Z 9.14s setup    tests/test_sim.py::test_the_week_10_sim_file_of_the_api_tests_equals_a_fresh_sim_step
+2026-12-10T20:28:03.6319615Z 8.83s call     tests/test_sim.py::test_a_set_loss_below_the_median_agrees_with_an_exact_rejection_reference
+2026-12-10T20:28:03.6320155Z 8.11s setup    tests/test_sim.py::test_the_weekly_build_takes_the_odds_and_the_swings_of_the_sim_at_10000_runs
+2026-12-10T20:28:03.6320649Z 7.49s call     tests/test_pipeline.py::test_rankings_command_writes_twelve_blurbs_with_one_call
+2026-12-10T20:28:03.6321518Z 7.24s call     tests/test_pipeline.py::test_rankings_command_adds_the_rank_why_facts_to_an_older_saved_chapter
+2026-12-10T20:28:03.6322069Z 7.02s call     tests/test_fair_cache.py::test_a_moved_player_gives_new_keys_only_for_the_offers_that_hold_him
+2026-12-10T20:28:03.6322538Z 6.98s call     tests/test_pipeline.py::test_build_writes_the_rankings_file_after_the_page
+2026-12-10T20:28:03.6323007Z 6.85s setup    tests/test_sim.py::test_the_build_writes_sim_json_with_200_runs_and_the_odds_of_10000_runs
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/<id>/logs | grep -E 'pytest -q --durations|slowest|^[0-9T:.-]+Z +[0-9.]+s (call|setup|teardown)|durations < '   # pipeline-parallel__3_.log
+2026-12-10T20:26:29.5663403Z PYTEST_SHARD=3/4 uv run --exact --package cornerstone pytest -q --durations=10 -n auto -m 'not live and not serial'
+2026-12-10T20:27:50.4197533Z ============================= slowest 10 durations =============================
+2026-12-10T20:27:50.4198111Z 13.01s setup    tests/test_sim.py::test_the_ladder_of_bo_girds_names_the_smallest_count_with_odds_of_90_or_more
+2026-12-10T20:27:50.4198753Z 10.74s setup    tests/test_fair_cache.py::test_the_warm_up_asks_each_fair_question_of_every_team_pair_once
+2026-12-10T20:27:50.4199662Z 8.08s call     tests/test_pipeline.py::test_a_rewrite_puts_the_saved_odds_in_the_rankings_file
+2026-12-10T20:27:50.4200546Z 7.99s call     tests/test_sim.py::test_no_page_of_the_week_file_holds_the_week_switch_data[cpc_week_11_file]
+2026-12-10T20:27:50.4201121Z 7.25s setup    tests/test_sim.py::test_each_odds_fact_of_the_week_quotes_the_number_of_the_sim
+2026-12-10T20:27:50.4201681Z 6.82s call     tests/test_pipeline.py::test_rankings_command_writes_the_file_for_a_saved_week
+2026-12-10T20:27:50.4202246Z 6.37s setup    tests/test_sim.py::test_the_build_leaves_the_published_rankings_unchanged
+2026-12-10T20:27:50.4202824Z 5.96s call     tests/test_midseason.py::test_the_writer_of_each_block_hears_the_voice_of_the_roast_setting[hot]
+2026-12-10T20:27:50.4203397Z 5.80s call     tests/test_pipeline.py::test_build_writes_the_rankings_blurb_into_the_file
+2026-12-10T20:27:50.4203947Z 5.79s setup    tests/test_golden.py::test_the_build_matches_the_golden_file[page.json]
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/<id>/logs | grep -E 'pytest -q --durations|slowest|^[0-9T:.-]+Z +[0-9.]+s (call|setup|teardown)|durations < '   # pipeline-serial.log
+2026-12-10T20:26:24.3681852Z uv run --exact --package cornerstone pytest -q --durations=10 -p no:xdist -m 'serial and not live'
+2026-12-10T20:26:31.6976007Z ============================= slowest 10 durations =============================
+2026-12-10T20:26:31.6976742Z 0.65s call     tests/test_trade_splits.py::test_the_splits_of_many_players_read_each_past_season_file_once
+2026-12-10T20:26:31.6977268Z 0.30s call     tests/test_nflverse.py::test_a_second_read_of_the_same_depth_chart_file_takes_no_time
+2026-12-10T20:26:31.6977717Z (4 durations < 0.005s hidden.  Use -vv to show these durations.)

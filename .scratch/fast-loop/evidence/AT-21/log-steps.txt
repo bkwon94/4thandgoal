@@ -1,0 +1,18 @@
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148972497629/logs | grep -n -E "##\[group\]Run |Post job cleanup"   # check / deploy-sites-build of run 48494262526
+41:2026-12-10T07:16:44.3857473Z ##[group]Run actions/checkout@v7
+237:2026-12-10T07:17:06.4413242Z ##[group]Run pnpm/action-setup@v6
+263:2026-12-10T07:17:17.5265688Z ##[group]Run actions/setup-node@v7
+290:2026-12-10T07:17:25.4140728Z ##[group]Run pnpm install --frozen-lockfile
+354:2026-12-10T07:17:27.1570961Z ##[group]Run for file in ../../clients/*/client.toml; do
+501:2026-12-10T07:18:10.4839270Z ##[group]Run actions/upload-artifact@v7
+528:2026-12-10T07:18:13.3044354Z Post job cleanup.
+530:2026-12-10T07:18:13.4279600Z Post job cleanup.
+532:2026-12-10T07:18:13.6040802Z Post job cleanup.
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148972497629/logs | grep -c "Run actions/checkout"
+1
+
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148975381969/logs | grep -n -E "##\[group\]Run " | grep -v "36;1m"   # deploy of run 48494262526
+34:2026-12-10T07:22:49.0781093Z ##[group]Run actions/download-artifact@v8
+57:2026-12-10T07:22:51.6777017Z ##[group]Run failed=""
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/148975381969/logs | grep -c "Run actions/checkout"
+0

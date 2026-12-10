@@ -1,0 +1,82 @@
+$ for f in $(git ls-files .github/workflows); do echo "== $f"; awk '/^on:/{p=1} p&&/^[a-z]/&&!/^on:/{exit} p' $f; done
+== .github/workflows/check.yml
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      # A deploy by hand passes the ref it deploys, so the check runs on the same commit. Empty means the ref of the run.
+      ref:
+        type: string
+        default: ""
+      # A deploy by hand passes what it deploys, sites or api, so the run builds it. Empty means no build of a deploy.
+      deploy:
+        type: string
+        default: ""
+    secrets:
+      # The build of the API image on a Fly builder needs it. Only the API deploy by hand passes it.
+      FLY_API_TOKEN:
+        required: false
+
+== .github/workflows/deploy-api.yml
+on:
+  workflow_run:
+    # The name of check.yml.
+    workflows: [Check]
+    types: [completed]
+    branches: [main]
+  # Example: gh workflow run deploy-api.yml --repo bkwon94/4thandgoal --ref main
+  workflow_dispatch:
+
+# The token reads the repo, and reads the artifact of the check run.
+== .github/workflows/deploy-sites.yml
+on:
+  workflow_run:
+    # The name of check.yml.
+    workflows: [Check]
+    types: [completed]
+    branches: [main]
+  # A spec branch can deploy before its merge, so the evidence of a live acceptance test comes from the live host.
+  # Example: gh workflow run deploy-sites.yml --ref clients -f ref=clients
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "The branch, tag, or commit to deploy"
+        type: string
+        required: true
+        default: main
+
+# The token reads the repo, and reads the artifact of the check run.
+== .github/workflows/rebuild.yml
+on:
+  pull_request:
+    branches: [main]
+
+# The job reads two checkouts and writes nothing back.
+== .github/workflows/refresh.yml
+on:
+  schedule:
+    # 10:00 UTC is 06:00 EDT, from September to early November, and 05:00 EST after that.
+    # The refresh needs one run a day before the managers wake.
+    # One line that runs an hour early in winter is simpler than two lines that run twice on some days.
+    # GitHub can start a scheduled run some minutes late.
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+== .github/workflows/rerun.yml
+on:
+  pull_request:
+    branches: [main]
+
+# The job reads the repository and runs the loops of the PR. It needs no other access, and it gets no secret.
+== .github/workflows/verdict.yml
+on:
+  pull_request:
+    branches: [main]
+  issue_comment:
+    types: [created, edited]
+
+# The job reads the PR, its comments, and three files, and writes one commit status. It needs no other access.
+[exit 0]

@@ -4,7 +4,9 @@
  */
 import { test } from "@playwright/test";
 import { execFileSync } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { PORTS_FILE } from "../scripts/run-ports.mjs";
 import { buildEnv } from "./evidence";
 import { holdPort, startApi } from "./local-api";
 import { serveDir } from "./serve";
@@ -48,6 +50,9 @@ test(`the smoke run of ${CLIENT}`, async () => {
   console.log(
     `site ${server.url}, API ${api.url}${NO_API ? " (no API)" : `, API log ${join(OUT, "api.log")}`}`,
   );
+  // The wrapper checks after the run that each port of the run is free.
+  mkdirSync(OUT, { recursive: true });
+  writeFileSync(join(OUT, PORTS_FILE), `${server.url}\n${api.url}\n`);
   try {
     const start = Date.now();
     // pnpm build runs the prebuild step too, which copies the published weeks of the client into public/.

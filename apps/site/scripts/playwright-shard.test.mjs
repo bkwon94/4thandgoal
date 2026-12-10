@@ -6,7 +6,9 @@ import { describe, expect, it } from "bun:test";
 import { resetModules } from "../test/reset-modules";
 import { stubEnv } from "../test/stubs";
 import { shardOfEnv } from "./playwright-shard.mjs";
-import { inShard } from "./playwright-shard-reporter.mjs";
+import { inShard, testTime, UNKNOWN_MS } from "./playwright-shard-reporter.mjs";
+import { timingsOf } from "./playwright-timings.mjs";
+import TIMINGS from "../playwright-timings.json";
 
 describe("the shard of a Playwright run", () => {
   it("is null when PLAYWRIGHT_SHARD is not set or empty, so a local run takes every test", () => {
@@ -73,5 +75,96 @@ describe("the reporter of the Playwright config", () => {
     const config = await configWithShard("1/4");
     expect(config.reporter[1]).toEqual(["./scripts/playwright-shard-reporter.mjs"]);
     expect(config.projects.filter((each) => each.fullyParallel === false)).toEqual([]);
+  });
+});
+
+describe("the split of the shard reporter by time", () => {
+  it("gives the slowest test a shard of its own, and the fast tests to the shard with the least time", () => {
+    const tests = ["fast1", "slow", "fast2", "fast3"];
+    const timeOf = (test) => (test === "slow" ? 30 : 10);
+    expect(inShard(tests, { current: 1, total: 2 }, { timeOf })).toEqual(["slow"]);
+    expect(inShard(tests, { current: 2, total: 2 }, { timeOf })).toEqual([
+      "fast1",
+      "fast2",
+      "fast3",
+    ]);
+  });
+});
+
+describe("the time of a test", () => {
+  const timings = {
+    version: 1,
+    tests: {
+      floor: { "floor.spec.ts": { "week 7: cpc": 900, "week 8: cpc": 300, "home: cpc": 2400 } },
+    },
+  };
+
+  it("is the time that the timings file holds for its project, file, and title", () => {
+    expect(testTime(timings, ["", "floor", "floor.spec.ts", "home: cpc"])).toBe(2400);
+  });
+
+  it("is the median time of its file when the title is new, such as the page of a later week", () => {
+    expect(testTime(timings, ["", "floor", "floor.spec.ts", "week 9: cpc"])).toBe(900);
+  });
+
+  it("is one fixed time when the file or the project is new", () => {
+    expect(testTime(timings, ["", "floor", "new.spec.ts", "one"])).toBe(UNKNOWN_MS);
+    expect(testTime(timings, ["", "rules", "floor.spec.ts", "home: cpc"])).toBe(UNKNOWN_MS);
+  });
+
+  it("joins a describe and the title as the list reporter prints them", () => {
+    const nested = {
+      version: 1,
+      tests: { floor: { "a.spec.ts": { "the wait › wait still": 15_500 } } },
+    };
+    expect(testTime(nested, ["", "floor", "a.spec.ts", "the wait", "wait still"])).toBe(15_500);
+  });
+});
+
+describe("the timings of the browser check", () => {
+  const log = [
+    "2026-12-10T03:09:15.2125753Z Running 9 tests using 4 workers, shard 1 of 7",
+    "2026-12-10T03:09:15.2125753Z   ✓  2 [rules] › e2e/floor-rules.spec.ts:32:5 › other text under 11px fails (219ms)",
+    "2026-12-10T03:09:28.8802862Z   ✓  1 [rules] › e2e/evidence-rules.spec.ts:173:5 › a section shows in the shot (13.9s)",
+    "2026-12-10T03:09:34.6693761Z   -  22 [floor] › e2e/floor.spec.ts:471:9 › midseason takeover: cpc / light 768px",
+    "2026-12-10T03:10:15.0657007Z   ✓   6 [floor-timing] › e2e/scene.spec.ts:332:5 › iPad › hero frame: cpc @timing (1.1m)",
+  ].join("\n");
+
+  it("come from the raw job logs, by project, file, and title, with no line number, so an edit above a test keeps its time", () => {
+    expect(timingsOf([log])).toEqual({
+      version: 1,
+      tests: {
+        floor: { "floor.spec.ts": { "midseason takeover: cpc / light 768px": 0 } },
+        "floor-timing": { "scene.spec.ts": { "iPad › hero frame: cpc @timing": 66_000 } },
+        rules: {
+          "evidence-rules.spec.ts": { "a section shows in the shot": 13_900 },
+          "floor-rules.spec.ts": { "other text under 11px fails": 219 },
+        },
+      },
+    });
+  });
+
+  it("hold the median of the logs, so one slow runner does not set a time", () => {
+    const logs = ["219ms", "900ms", "260ms"].map((time) => log.replace("219ms", time));
+    expect(timingsOf(logs).tests.rules["floor-rules.spec.ts"]).toEqual({
+      "other text under 11px fails": 260,
+    });
+  });
+});
+
+describe("the split of the real browser check", () => {
+  it("gives the 7 shards of CI a total test time within 10 s of each other", () => {
+    const totals = Array.from({ length: 7 }, () => 0);
+    for (const [project, files] of Object.entries(TIMINGS.tests)) {
+      const tests = Object.entries(files).flatMap(([file, times]) =>
+        Object.keys(times).map((title) => ["", project, file, title]),
+      );
+      const timeOf = (test) => testTime(TIMINGS, test);
+      for (const [index] of totals.entries()) {
+        const shard = inShard(tests, { current: index + 1, total: 7 }, { timeOf });
+        totals[index] += shard.reduce((sum, test) => sum + timeOf(test), 0);
+      }
+    }
+    expect(Math.max(...totals) - Math.min(...totals)).toBeLessThanOrEqual(10_000);
   });
 });

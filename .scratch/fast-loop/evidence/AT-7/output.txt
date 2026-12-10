@@ -1,0 +1,5 @@
+$ git diff --stat && git diff --name-only
+ .scratch/fast-loop/MAP.md | 1 +
+ 1 file changed, 1 insertion(+)
+.scratch/fast-loop/MAP.md
+[exit 0]

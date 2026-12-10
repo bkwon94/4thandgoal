@@ -1,0 +1,21 @@
+The full run with the deploy build beside it: run 48597910881 of "Deploy sites" on the throwaway branch fast-loop-ev-deploy-green (head f81ccc09e72fa86818cc2311f69eabae665835da, from fast-loop 5dc17ac8, upload replaced by echo, no secret; see throwaway-diff.txt). Jobs from jobs.json.
+
+run_started_at: 2026-12-10T16:51:07Z
+check / deploy-sites-build: 2026-12-10T16:51:10Z to 2026-12-10T16:52:52Z (102 s), success
+check / check (the gate): 2026-12-10T16:57:31Z to 2026-12-10T16:57:36Z, success
+The last test job before the gate: check / site-browser (2), ended 2026-12-10T16:57:29Z
+The deploy build ends 284 s before the gate ends: 2026-12-10T16:57:36Z - 2026-12-10T16:52:52Z.
+
+Full run time: 2026-12-10T16:57:36Z - 2026-12-10T16:51:07Z = 389 s.
+
+The upload step of the last 5 green deploys of Deploy sites on main (upload-steps.json). The upload time of a deploy is the slowest "Deploy the Worker" step of its jobs:
+run 48462915511 (2026-12-10T03:15:14Z): deploy (norcal) 2026-12-10T03:17:33Z - 2026-12-10T03:17:23Z = 10 s; deploy (cpc) 2026-12-10T03:17:22Z - 2026-12-10T03:17:09Z = 13 s; slower = 13 s
+run 48135975077 (2026-12-08T18:55:32Z): deploy (norcal) 2026-12-08T18:57:46Z - 2026-12-08T18:57:32Z = 14 s; deploy (cpc) 2026-12-08T18:57:31Z - 2026-12-08T18:57:18Z = 13 s; slower = 14 s
+run 48134722860 (2026-12-08T18:49:06Z): deploy (cpc) 2026-12-08T18:51:24Z - 2026-12-08T18:51:10Z = 14 s; deploy (norcal) 2026-12-08T18:51:38Z - 2026-12-08T18:51:25Z = 13 s; slower = 14 s
+run 48131426083 (2026-12-08T18:32:29Z): deploy (cpc) 2026-12-08T18:34:39Z - 2026-12-08T18:34:26Z = 13 s; deploy (norcal) 2026-12-08T18:34:44Z - 2026-12-08T18:34:32Z = 12 s; slower = 13 s
+run 48121028739 (2026-12-08T17:40:06Z): deploy (cpc) 2026-12-08T17:42:16Z - 2026-12-08T17:42:01Z = 15 s; deploy (norcal) 2026-12-08T17:41:58Z - 2026-12-08T17:41:47Z = 11 s; slower = 15 s
+Sorted: 13, 13, 14, 14, 15 s. Median of 5 = the middle value = 14 s.
+
+Full run time + median upload = 389 + 14 = 403 s. The ceiling of the Then line: 5 min = 300 s.
+
+The API image build did not run: the job check / deploy-api-build is skipped, because it needs the Fly secret and Brian did not approve it yet.

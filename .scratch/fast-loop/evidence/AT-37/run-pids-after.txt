@@ -1,0 +1,12 @@
+pids of the run in during.txt: the shell 87205 and its descendants: 87205 87207 87235 87244 87328 87330 87362 87401 87409 87411 87860 87865 87891 87893 87894 88194
+WebKit helper pids in during.txt (parent pid 1, started by the webkit browser of the run): 87897 87898 87899 87996 88095
+ports of the run (from output.txt): 54418 54419
+
+$ ps -p 87205,87207,87235,87244,87328,87330,87362,87401,87409,87411,87860,87865,87891,87893,87894,88194,87897,87898,87899,87996,88095 -o pid,ppid,pgid,command
+  PID  PPID  PGID COMMAND[exit 1]
+
+$ lsof -nP -iTCP:54418
+[exit 1]
+
+$ lsof -nP -iTCP:54419
+[exit 1]

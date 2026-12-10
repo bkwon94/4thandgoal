@@ -1,0 +1,61 @@
+$ sed -n 60,118p .github/workflows/check.yml
+          # A PR needs the base commit HEAD^1 for the diff. A push fetches its before commit in the next step.
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
+          sparse-checkout: |
+            /scripts/
+            /pnpm-workspace.yaml
+            pyproject.toml
+            package.json
+          sparse-checkout-cone-mode: false
+
+      # The diff of a push needs only the trees of the before commit, so the fetch takes no file content. A before commit
+      # that git cannot fetch, such as the zero commit of a new branch, gives a full run.
+      # pipefail fails the step when the rule fails, because tee alone exits 0 and the run would select no job.
+      - name: Select the jobs of the run
+        id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -o pipefail
+          base="HEAD^1"
+          if [ "$EVENT" = "push" ]; then
+            base="$BEFORE"
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE" || true
+          fi
+          python3 -B scripts/ci_select.py "$EVENT" "$REF" "$base" | tee -a "$GITHUB_OUTPUT"
+
+  # The root scripts read the records and the code alike and run in seconds on python3 alone, so each run runs them.
+  # A full run runs each test of the root scripts. A diff run runs the scripts lane, which leaves out scripts/slow/.
+  scripts:
+    needs: select
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
+
+      - name: Run the check of the root scripts
+        if: needs.select.outputs.full == 'true'
+        run: make check-scripts
+
+      - name: Run the scripts lane
+        if: needs.select.outputs.full != 'true'
+        run: make check-scripts-lane
+
+  # The site check runs as two jobs at the same time, because the browser half alone takes most of the time.
+  # The unit half needs no browser. "make check-site" runs both halves in sequence.
+  # The unit half runs in a matrix of shards, and each job runs bun test on the files of its shard only, split by the time
+  # of each file in apps/site/bun-test-timings.json. With --parallel, the timings also start the slowest files first. Each
+  # job also runs the lint, the format check, the client build, and typecheck. The measured times of ticket 15 of
+  # design-checks-speed set the count. With 4 workers, the count of an ubuntu-latest runner, the slowest shard takes 47 s
+  # with 1 shard and 34 s with 2, 3, or 4, because one test file takes 33 s alone. One more job costs about 42 s of setup,
+  # so a second shard saves less than it costs. With 1 worker, the slowest shard takes 170 s with 1 shard and 97 s with 2.
+[exit 0]

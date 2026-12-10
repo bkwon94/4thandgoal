@@ -80,6 +80,20 @@ export function scopeArgs({ base, changedFiles }) {
   return [`--changed=${base}`];
 }
 
+/* The paths of the folder runs and of the run of single files, each one list of `bun test` flags and paths. `files`
+   are test files that read a changed path with fs, as paths from the root of the repo, which Bun --changed cannot see.
+   The full suite holds them, so they get their own run only beside a run of the reachable tests. With `onlyFiles`, as
+   for a tracker note, no folder runs. */
+export function testRuns({ base, changedFiles, files, onlyFiles, folders }) {
+  const fromSite = files.map((file) =>
+    file.startsWith("apps/site/") ? `./${file.slice("apps/site/".length)}` : `../../${file}`,
+  );
+  const fileRuns = fromSite.length > 0 ? [fromSite] : [];
+  if (onlyFiles) return fileRuns;
+  const scope = scopeArgs({ base, changedFiles });
+  return scope.length === 0 ? [folders] : [[...scope, ...folders], ...fileRuns];
+}
+
 /* The files that differ between `base` and the work tree, as paths from the root of the repo, as `bun test --changed`
    compares them. On a PR, CI checks out the test merge commit, so the work tree is the merge result. It is null when git
    cannot list the diff, such as for a base that the checkout does not hold. */

@@ -1,0 +1,7 @@
+$ printf "<!-- evidence AT-42 -->\n" >> GLOSSARY.md && git add GLOSSARY.md && git commit -q -m "Throwaway commit for AT-42" && git diff --name-only fast-loop HEAD && python3 scripts/scope.py fast-loop HEAD
+make check-fast STAGED=1.................................................Passed
+the guard of main........................................................Passed
+GLOSSARY.md
+records only
+selects: none
+[exit 0]

@@ -5,6 +5,8 @@ Run `python3 scripts/preflight.py <skill> [<slug>] [--dry-run]` at the root of t
 
 - The Merge sweep runs first, through `scripts/queue.py sweep`. A failed sweep or a failed `td` call prints a warning
   and stops nothing, because the queue is a view of the tracker and never blocks the work.
+- A red last full run on `main`, from `scripts/main_run.py`, stops the skill and offers a `4ag:quick` Bug run. In
+  `4ag:quick` it only warns, because the Bug run that fixes `main` must start.
 - A spec file must exist in the checkout, on the Spec branch, or on `main`. Each gap names the skill that writes it.
 - A skill that calls GitHub needs `gh` and its login.
 - A skill that makes worktrees and opens a PR needs a sandbox that can write to `.git` and call `gh`. Each probe is a
@@ -22,6 +24,8 @@ import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+
+import main_run
 
 CALL_TIMEOUT = 10
 
@@ -62,6 +66,18 @@ def merge_sweep(root: Path, dry_run: bool) -> None:
     print((sweep.stdout + sweep.stderr).rstrip())
     if sweep.returncode != 0:
         print(f"warning: the Merge sweep exited {sweep.returncode}. It stops nothing. The queue is behind the tracker.")
+
+
+def red_main_gaps(root: Path, skill: str, run: str | None) -> list[str]:
+    code, text = main_run.check(run, root)
+    print(text)
+    if code == 0:
+        return []
+    if skill == "quick":
+        print("warning: main is red. 4ag:quick goes on, so its Bug run can fix main.")
+        return []
+    return ["preflight/red-main: main is red. Stop before the first step. "
+            "Fix: offer Brian a 4ag:quick Bug run that starts from the job log above."]
 
 
 def has_file(root: Path, path: str, slug: str) -> bool:
@@ -112,10 +128,11 @@ def main(argv: list[str]) -> int:
     parser.add_argument("slug", nargs="?")
     parser.add_argument("--dry-run", action="store_true", help="run the Merge sweep as a dry run")
     parser.add_argument("--root", type=Path, default=Path.cwd(), help="the root of the checkout or the worktree")
+    parser.add_argument("--main-run", help="a run id, or a file of gh run view --json output, to check in place of the last run on main")
     args = parser.parse_args(argv)
     merge_sweep(args.root, args.dry_run)
     needs = SKILLS[args.skill]
-    gaps = file_gaps(args.root, args.slug, needs, args.skill) + gh_gaps(args.root, needs)
+    gaps = red_main_gaps(args.root, args.skill, args.main_run) + file_gaps(args.root, args.slug, needs, args.skill) + gh_gaps(args.root, needs)
     for gap in gaps:
         print(gap)
     print(f"{len(gaps)} gap{'' if len(gaps) == 1 else 's'}.")

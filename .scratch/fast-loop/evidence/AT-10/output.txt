@@ -1,0 +1,83 @@
+$ git add apps/site/src/app/zz-evidence-reader.test.ts apps/site/src/app/zz-evidence-data.txt && git status --short && git commit -m "Add a site test that reads a new file with fs (AT-10 scratch)"
+A  apps/site/src/app/zz-evidence-data.txt
+A  apps/site/src/app/zz-evidence-reader.test.ts
+make check-fast STAGED=1.................................................Failed
+- hook id: check-fast
+- exit code: 2
+
+  ==> select: groups site-unit site-browser; tests apps/site/src/component-rule.test.ts apps/site/src/no-plate.test.ts apps/site/src/readme-rule.test.ts apps/site/src/suppression-rule.test.ts apps/site/test/no-push.test.ts
+  ==> site: check-fast
+
+  > 4thandgoal-site@0.1.0 check:fast /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-b/apps/site
+  > CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs && python3 -B ../../scripts/parallel.py lint 'pnpm lint' fmt 'pnpm fmt:check' typecheck 'pnpm typecheck' test 'node scripts/network-leak-check.mjs'
+
+  (node:43623) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-b/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+  Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+  To eliminate this warning, add "type": "module" to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-b/apps/site/package.json.
+  (Use `node --trace-warnings ...` to show where the warning was created)
+
+  > 4thandgoal-site@0.1.0 fmt:check /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-b/apps/site
+  > cd ../.. && bun fmt --no-script --check --no-error-on-unmatched-pattern --ignore-pattern apps/site/next-env.d.ts ${FMT_FILES:-'apps/site/**/*.{ts,tsx,mjs,mts,css}' 'packages/*/site/**/*.{ts,tsx,css}' packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+
+  1 file is formatted.
+  ==> fmt: ok (0.3 s)
+
+  > 4thandgoal-site@0.1.0 lint /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-b/apps/site
+  > cd ../.. && apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern ${LINT_FILES:-apps/site packages/*/site packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+
+  ==> lint: ok (0.4 s)
+   1 pass
+   0 fail
+   22 pass
+   0 fail
+  Ran 22 tests across 5 files. [294.00ms]
+  bun test exit code: 0
+  PASS: no output line shows a request to the live API, a Fly address, Cross-Origin Request Blocked, ECONNREFUSED, ECANCELED.
+  ==> test: ok (0.7 s)
+
+  > 4thandgoal-site@0.1.0 typecheck /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-b/apps/site
+  > next typegen && bun check --no-script
+
+  Generating route types...
+  ✓ Types generated successfully
+  ✓ No type errors in 621 files [289.33ms]
+  ==> typecheck: ok (0.9 s)
+  ==> site: ok (1.4 s)
+  ==> scripts: check-fast
+  ..................................................................................................................................==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+  ==> four: waits for a free slot (2 heavy runs hold the 2 slots)
+  ==> three: got a slot after 0.6 s
+  ==> four: got a slot after 0.3 s
+  ..==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+  ==> three: got a slot after 0.6 s
+  .==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+  ==> three: got a slot after 0.6 s
+  ................................................F..........................................................................................................................................................................................................................................................
+  ======================================================================
+  FAIL: test_each_site_test_that_reads_files_with_fs_has_a_glob_or_a_reason (test_path_readers.TheRuleTest.test_each_site_test_that_reads_files_with_fs_has_a_glob_or_a_reason)
+  ----------------------------------------------------------------------
+  Traceback (most recent call last):
+    File "/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-b/scripts/test_path_readers.py", line 65, in test_each_site_test_that_reads_files_with_fs_has_a_glob_or_a_reason
+      self.assertEqual(offenses(sources), [])
+  AssertionError: Lists differ: ['apps/site/src/app/zz-evidence-reader.tes[417 chars]py.'] != []
+
+  First list contains 1 additional elements.
+  First extra element 0:
+  'apps/site/src/app/zz-evidence-reader.test.ts:6  site/path-readers\n  The test reads utf8, zz-evidence-data.txt with fs, and no glob selects it.\n  Rule: each site test that reads files with fs has an entry in READERS of scripts/path_readers.py, because Bun --changed cannot see the read (.scratch/fast-loop/PRD.md, the select rule).\n  Fix: add a glob of the path it reads with this test file to READERS, or a reason to REASONS of scripts/test_path_readers.py.'
+
+  + []
+  - ['apps/site/src/app/zz-evidence-reader.test.ts:6  site/path-readers\n'
+  -  '  The test reads utf8, zz-evidence-data.txt with fs, and no glob selects '
+  -  'it.\n'
+  -  '  Rule: each site test that reads files with fs has an entry in READERS of '
+  -  'scripts/path_readers.py, because Bun --changed cannot see the read '
+  -  '(.scratch/fast-loop/PRD.md, the select rule).\n'
+  -  '  Fix: add a glob of the path it reads with this test file to READERS, or a '
+  -  'reason to REASONS of scripts/test_path_readers.py.']
+
+  Ran 432 tests in 11.705s
+  FAILED (failures=1, errors=0)
+  ==> scripts: FAILED with exit code 1 (11.7 s)
+  make: *** [check-fast] Error 1
+the guard of main........................................................Passed
+[exit 1]

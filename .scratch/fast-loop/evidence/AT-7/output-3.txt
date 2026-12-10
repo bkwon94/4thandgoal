@@ -1,0 +1,7 @@
+$ python3 scripts/select_rule.py --base HEAD $(git diff --name-only)
+records only
+full: no
+groups: none
+site-unit: none
+tests: apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+[exit 0]

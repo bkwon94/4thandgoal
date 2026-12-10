@@ -18,6 +18,7 @@ import {
   spyOn,
 } from "bun:test";
 import { stubGlobal } from "../../test/stubs";
+import { useFakeClock } from "../../test/fake-clock";
 import { fixturePublished, readFixtureSite } from "@/fixtures/sites";
 import { clientValues } from "@/generated/client-values";
 import { loadFrontDoor } from "@/lib/data/front-door-data";
@@ -34,6 +35,8 @@ afterEach(() => {
 /* The path to "Checked" holds "Checking" for HOLD_MS after the stream, and a loaded CPU can take seconds for the
    renders before it. So each wait for an Answer gets 8 s, inside a test limit of 15 s. */
 setDefaultTimeout(15_000);
+
+useFakeClock();
 
 /* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
    sets the folder, and the preload puts the real one back after each test. */

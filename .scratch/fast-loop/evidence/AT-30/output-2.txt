@@ -1,0 +1,21 @@
+$ cd /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-hook && git diff --cached --name-only
+apps/site/src/lib/config.ts
+$ cd /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-hook && /usr/bin/time -p git commit -m "Hook timing run AT-30-2"
+make check-fast STAGED=1.................................................Passed
+the guard of main........................................................Passed
+[fast-loop-ev-hook a8333ab7] Hook timing run AT-30-2
+ 1 file changed, 2 insertions(+)
+real 17.13
+user 40.30
+sys 8.29
+Load before (sysctl -n vm.loadavg): { 3.92 4.65 4.86 }
+Waited for load below 4: 195 s; quiet: true
+Other make check-fast: none
+Real time: 17.13 s
+Commit: a8333ab7
+
+$ git show --stat --format='%h %s' a8333ab7
+a8333ab7 Hook timing run AT-30-2
+
+ apps/site/src/lib/config.ts | 2 ++
+ 1 file changed, 2 insertions(+)

@@ -35,12 +35,11 @@ Do not edit it. For `CLIENT=cpc` it holds:
 - The workflow is `.github/workflows/deploy-sites.yml`.
 - A push to `main` runs the workflow `Check` once. Its `workflow_run` event starts the deploy, and only a green check
   of a push deploys.
-- The deploy builds the commit that the check saw, `github.event.workflow_run.head_sha`.
-- The job `clients` lists each folder under `clients/` with a `client.toml`. The job `deploy` runs once per slug.
-- Each deploy job builds with `CLIENT=<slug>`, runs `check:export`, and runs `wrangler deploy` with
-  `cloudflare/wrangler-action@v4`.
+- The job `deploy-sites-build` of `check.yml` runs beside the tests. For each folder under `clients/` with a
+  `client.toml`, it builds with `CLIENT=<slug>` and runs `check:export`. It keeps the exports as the artifact `site-deploy`.
+- The job `deploy` gets that artifact from the check run, and runs `wrangler deploy` for each client.
 - The job reads the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-- A second client adds no workflow code. Its folder under `clients/` adds one deploy job.
+- A second client adds no workflow code. Its folder under `clients/` adds one build and one upload.
 
 To deploy a branch before its merge, such as the spec branch `clients`, run this command. A dispatch runs the check on
 the ref first, and deploys only when the check passes.

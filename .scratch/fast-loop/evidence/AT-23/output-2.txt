@@ -1,0 +1,15 @@
+$ python3 scripts/preflight.py plan --dry-run --main-run 48464378403
+Merge sweep: python3 scripts/queue.py sweep --dry-run
+td task complete id:6j8MmQ2rMc784CjG
+td task complete id:6j8MqcP55rhCR42p
+2 commands planned, none sent.
+main is red: run 48464378403 (Merge pull request #114 from bkwon94/win-skill-text-pointers, 69e557d9).
+Failed jobs:
+- site-browser (4): https://github.com/bkwon94/4thandgoal/actions/runs/48464378403/job/148872521122
+- check: https://github.com/bkwon94/4thandgoal/actions/runs/48464378403/job/148875460055
+Job log: gh run view 48464378403 --log-failed
+Run: https://github.com/bkwon94/4thandgoal/actions/runs/48464378403
+Offer Brian a 4ag:quick Bug run that starts from this job log.
+preflight/red-main: main is red. Stop before the first step. Fix: offer Brian a 4ag:quick Bug run that starts from the job log above.
+1 gap.
+[exit 1]

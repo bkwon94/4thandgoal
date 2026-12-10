@@ -1,0 +1,46 @@
+Run 48639870021 of Check, started by "gh workflow run check.yml --repo bkwon94/4thandgoal --ref fast-loop" (event workflow_dispatch, head eaa501b9ff0fdc8fda0a401fd0fbab210c2f3270). From jobs.json:
+
+name	conclusion	started_at	completed_at	duration
+api (1)	success	2026-12-10T20:26:11Z	2026-12-10T20:27:50Z	99 s
+api (2)	success	2026-12-10T20:26:11Z	2026-12-10T20:28:09Z	118 s
+api (3)	success	2026-12-10T20:26:11Z	2026-12-10T20:27:49Z	98 s
+check	success	2026-12-10T20:32:11Z	2026-12-10T20:32:15Z	4 s
+deploy-api-build	skipped	2026-12-10T20:26:03Z	2026-12-10T20:26:02Z	0 s
+deploy-sites-build	skipped	2026-12-10T20:26:03Z	2026-12-10T20:26:02Z	0 s
+packages	success	2026-12-10T20:26:10Z	2026-12-10T20:27:54Z	104 s
+pipeline-parallel (1)	success	2026-12-10T20:26:11Z	2026-12-10T20:28:07Z	116 s
+pipeline-parallel (2)	success	2026-12-10T20:26:11Z	2026-12-10T20:28:36Z	145 s
+pipeline-parallel (3)	success	2026-12-10T20:26:11Z	2026-12-10T20:27:53Z	102 s
+pipeline-parallel (4)	success	2026-12-10T20:26:11Z	2026-12-10T20:28:06Z	115 s
+pipeline-serial	success	2026-12-10T20:26:11Z	2026-12-10T20:26:34Z	23 s
+rule-tests	skipped	2026-12-10T20:26:09Z	2026-12-10T20:26:09Z	0 s
+rule-tests-python	skipped	2026-12-10T20:26:03Z	2026-12-10T20:26:02Z	0 s
+rule-tests-site	skipped	2026-12-10T20:26:03Z	2026-12-10T20:26:02Z	0 s
+scripts	success	2026-12-10T20:26:04Z	2026-12-10T20:26:29Z	25 s
+select	success	2026-12-10T20:26:04Z	2026-12-10T20:26:08Z	4 s
+site-browser (1)	success	2026-12-10T20:26:11Z	2026-12-10T20:30:59Z	288 s
+site-browser (2)	success	2026-12-10T20:26:11Z	2026-12-10T20:32:08Z	357 s
+site-browser (3)	success	2026-12-10T20:26:10Z	2026-12-10T20:31:52Z	342 s
+site-browser (4)	success	2026-12-10T20:26:11Z	2026-12-10T20:30:42Z	271 s
+site-browser (5)	success	2026-12-10T20:26:11Z	2026-12-10T20:31:39Z	328 s
+site-browser (6)	success	2026-12-10T20:26:11Z	2026-12-10T20:31:34Z	323 s
+site-browser (7)	success	2026-12-10T20:26:10Z	2026-12-10T20:31:04Z	294 s
+site-unit (1)	success	2026-12-10T20:26:11Z	2026-12-10T20:28:12Z	121 s
+
+Wall time: completed_at of check 2026-12-10T20:32:15Z - run_started_at 2026-12-10T20:26:01Z = 374 s.
+The last test job before the gate: site-browser (2), ended 2026-12-10T20:32:08Z.
+The skipped jobs: deploy-api-build, deploy-sites-build, rule-tests, rule-tests-python, rule-tests-site.
+
+The select job output of the run:
+$ gh api repos/bkwon94/4thandgoal/actions/jobs/149486186480/logs | grep -E "EVENT:|full=|site-unit=|site-browser=|pipeline-|api=|packages=|rule-tests=" | grep -v "##\[group\]"
+2026-12-10T20:26:06.9122527Z   EVENT: workflow_dispatch
+2026-12-10T20:26:06.9661654Z full=true
+2026-12-10T20:26:06.9662785Z site-unit=true
+2026-12-10T20:26:06.9663795Z site-browser=true
+2026-12-10T20:26:06.9665094Z pipeline-parallel=true
+2026-12-10T20:26:06.9666234Z pipeline-serial=true
+2026-12-10T20:26:06.9667409Z api=true
+2026-12-10T20:26:06.9668496Z packages=true
+2026-12-10T20:26:06.9670757Z rule-tests=false
+2026-12-10T20:26:07.2239820Z Set output 'pipeline-parallel'
+2026-12-10T20:26:07.2241051Z Set output 'pipeline-serial'

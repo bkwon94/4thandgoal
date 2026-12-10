@@ -1,0 +1,5 @@
+$ git diff --stat && git diff --name-only
+ GLOSSARY.md | 1 +
+ 1 file changed, 1 insertion(+)
+GLOSSARY.md
+[exit 0]

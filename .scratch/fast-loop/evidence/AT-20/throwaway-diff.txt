@@ -1,0 +1,87 @@
+$ git show f81ccc09e72fa86818cc2311f69eabae665835da   (branch fast-loop-ev-deploy-green, parent fast-loop 5dc17ac8)
+commit f81ccc09e72fa86818cc2311f69eabae665835da
+Author: brianbuoy <brian.kwon@buoyhealth.com>
+Date:   Thu Dec 10 11:49:24 2026 -0500
+
+    Run the site deploy with an echo upload and no secret (fast-loop evidence AT-20)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/.github/workflows/deploy-sites.yml b/.github/workflows/deploy-sites.yml
+index 35f8906f..ee3d96da 100644
+--- a/.github/workflows/deploy-sites.yml
++++ b/.github/workflows/deploy-sites.yml
+@@ -5,20 +5,9 @@
+ name: Deploy sites
+ 
+ on:
+-  workflow_run:
+-    # The name of check.yml.
+-    workflows: [Check]
+-    types: [completed]
+-    branches: [main]
+-  # A spec branch can deploy before its merge, so the evidence of a live acceptance test comes from the live host.
+-  # Example: gh workflow run deploy-sites.yml --ref clients -f ref=clients
+-  workflow_dispatch:
+-    inputs:
+-      ref:
+-        description: "The branch, tag, or commit to deploy"
+-        type: string
+-        required: true
+-        default: main
++  # A throwaway run for the evidence of fast-loop AT-20. A push of this branch runs it, and nothing uploads.
++  push:
++    branches: ["fast-loop-ev-deploy-*"]
+ 
+ # The token reads the repo, and reads the artifact of the check run.
+ permissions:
+@@ -28,10 +17,8 @@ permissions:
+ jobs:
+   # A dispatch deploys a ref that no check saw, so it runs the check and the build first. A workflow_run already has both.
+   check:
+-    if: github.event_name == 'workflow_dispatch'
+     uses: ./.github/workflows/check.yml
+     with:
+-      ref: ${{ inputs.ref }}
+       deploy: sites
+ 
+   deploy:
+@@ -44,6 +31,7 @@ jobs:
+         || (github.event_name == 'workflow_run'
+             && github.event.workflow_run.conclusion == 'success'
+             && github.event.workflow_run.event == 'push')
++        || (github.event_name == 'push' && needs.check.result == 'success')
+       )
+     runs-on: ubuntu-latest
+     timeout-minutes: 20
+@@ -66,15 +54,12 @@ jobs:
+       # The version of the dry run in the runbook. Change both together.
+       # A failed client does not stop the upload of another client, and the step fails at the end.
+       - name: Deploy the Worker of each client
+-        env:
+-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+         run: |
+           failed=""
+           for dir in site-deploy/*/; do
+             slug=$(basename "$dir")
+             echo "==> deploy: $slug"
+-            (cd "$dir" && npx --yes wrangler@4.157.0 deploy) || failed="$failed $slug"
++            echo "The upload of $slug would run here: npx --yes wrangler@4.157.0 deploy" || failed="$failed $slug"
+           done
+           if [ -n "$failed" ]; then
+             echo "The deploy failed for:$failed"
+# Check 1 of the diff, before the push:
+$ git diff fast-loop HEAD | grep -n -i "secret\|wrangler\|flyctl\|CLOUDFLARE\|FLY_API"
+53:-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+54:-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+60:-            (cd "$dir" && npx --yes wrangler@4.157.0 deploy) || failed="$failed $slug"
+61:+            echo "The upload of $slug would run here: npx --yes wrangler@4.157.0 deploy" || failed="$failed $slug"
+grep exit 0
+# Check 2 of the diff, before the push:
+$ git diff --name-only fast-loop HEAD; actionlint .github/workflows/deploy-sites.yml; git show HEAD:.github/workflows/deploy-sites.yml | grep -n -i "secrets\.\|CLOUDFLARE_API\|wrangler"
+.github/workflows/deploy-sites.yml
+actionlint exit 0
+62:            echo "The upload of $slug would run here: npx --yes wrangler@4.157.0 deploy" || failed="$failed $slug"
+grep exit 0
+# check.yml is not changed. Its job deploy-api-build holds the line FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}; its if: needs a push to main or inputs.deploy == 'api', and the call passes deploy: sites and no secrets, so it skips.

@@ -1,0 +1,21 @@
+$ git show --stat --patch b5ffbc756f9f02983831f7749a23dbced42a7b93
+commit b5ffbc756f9f02983831f7749a23dbced42a7b93
+Author: brianbuoy <brian.kwon@buoyhealth.com>
+Date:   Thu Dec 10 11:10:30 2026 -0500
+
+    Add a one-line comment to the site routes (fast-loop evidence, AT-12 run 2)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ apps/site/src/lib/routes.ts | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/apps/site/src/lib/routes.ts b/apps/site/src/lib/routes.ts
+index 2ab424de..450e6d6c 100644
+--- a/apps/site/src/lib/routes.ts
++++ b/apps/site/src/lib/routes.ts
+@@ -25,3 +25,4 @@ export const managerHref = (season: string, rosterId: number) =>
+ export { managerHrefFrom, managerHrefOrNull };
+ /* The logo is a plain img on every page, and its src is a path from the root. A client with no logo gives null. */
+ export const logoSrc = (logo: string | null) => logo;
++// A one-line comment for the fast-loop evidence, AT-12 run 2.

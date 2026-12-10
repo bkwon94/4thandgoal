@@ -29,6 +29,9 @@ fixture_history_root = _pipeline.fixture_history_root
 fixture_nflverse_dir = _pipeline.fixture_nflverse_dir
 fixture_raw_dir = _pipeline.fixture_raw_dir
 strip_trend_numbers = _pipeline.strip_trend_numbers
+# CI runs the API tests in 2 shard jobs, and PYTEST_SHARD picks the tests of each shard, as in the pipeline.
+pytest_configure = _pipeline.pytest_configure
+pytest_collection_modifyitems = _pipeline.pytest_collection_modifyitems
 
 
 # Monday night of week 7, before the Lock of each real client, so a test of a trade route runs on an open client.

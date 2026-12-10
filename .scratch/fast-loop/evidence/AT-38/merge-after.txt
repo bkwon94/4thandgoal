@@ -1,0 +1,11 @@
+$ git worktree list
+/Users/brian.kwon/repos/4thandgoal                                          69e557d9 [main]
+/Users/brian.kwon/repos/4thandgoal-oracles                                  cb20228f [oracles-explore]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/bug-door-reduced-fade  36173d88 [bug-door-reduced-fade]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop              6c84a98e [fast-loop]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-ci        3c393301 [fast-loop-ev-deploy]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-fix-e        9dd76725 [fast-loop-fix-e]
+
+$ command ls -d /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-fix-d
+ls: /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-fix-d: No such file or directory
+exit=1

@@ -81,7 +81,7 @@ Show Brian each run: the branch, the path of the quick file, the `Boundary:` lin
 
 - **"go".** Go to step 6. Do not stop again, except for a `STUCK`, a boundary stop, or a phone screenshot.
 - **A fix.** Change the quick file. Commit it. Show the run again and wait.
-- **"stop".** Run `git worktree remove --force .claude/worktrees/<branch>` in the main checkout. Then run `git branch -D <branch>`. Tell Brian that the queue task keeps its key line.
+- **"stop".** Run `python3 scripts/worktree.py --remove <branch> --force`. Then run `git branch -D <branch>`. Tell Brian that the queue task keeps its key line.
 
 ## Step 6: build each item
 
@@ -198,6 +198,8 @@ At step 3, no branch and no quick file exist, so skip part 1. Run `git status --
 If the branch of the run exists, find its worktree with `git worktree list`. Read the quick file. Continue at the first item with no `Green:` block, or at the first step that is not done.
 
 ## The end
+
+Run `python3 scripts/worktree.py --remove <branch>`.
 
 Give Brian the PR address as a bare URL on one line, and the Test verdict of each item. Brian merges the PR. The merge sweep of the next `4ag` skill then completes the queue task and the wait task.
 

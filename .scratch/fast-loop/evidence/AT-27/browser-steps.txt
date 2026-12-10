@@ -1,0 +1,21 @@
+The steps of each site-browser shard of the full run 48639870021 (AT-18), from evidence/AT-18/jobs.json:
+site-browser (1) (runner GitHub Actions 1000004153): Install Chromium and WebKit and their system packages 2026-12-10T20:26:52Z to 2026-12-10T20:27:18Z = 26 s; Run the browser half of the site check 2026-12-10T20:27:18Z to 2026-12-10T20:30:56Z = 218 s
+site-browser (2) (runner GitHub Actions 1000004160): Install Chromium and WebKit and their system packages 2026-12-10T20:26:56Z to 2026-12-10T20:27:23Z = 27 s; Run the browser half of the site check 2026-12-10T20:27:23Z to 2026-12-10T20:32:06Z = 283 s
+site-browser (3) (runner GitHub Actions 1000004157): Install Chromium and WebKit and their system packages 2026-12-10T20:26:51Z to 2026-12-10T20:28:13Z = 82 s; Run the browser half of the site check 2026-12-10T20:28:13Z to 2026-12-10T20:31:50Z = 217 s
+site-browser (4) (runner GitHub Actions 1000004147): Install Chromium and WebKit and their system packages 2026-12-10T20:26:53Z to 2026-12-10T20:27:14Z = 21 s; Run the browser half of the site check 2026-12-10T20:27:14Z to 2026-12-10T20:30:38Z = 204 s
+site-browser (5) (runner GitHub Actions 1000004159): Install Chromium and WebKit and their system packages 2026-12-10T20:27:28Z to 2026-12-10T20:28:11Z = 43 s; Run the browser half of the site check 2026-12-10T20:28:11Z to 2026-12-10T20:31:34Z = 203 s
+site-browser (6) (runner GitHub Actions 1000004155): Install Chromium and WebKit and their system packages 2026-12-10T20:26:52Z to 2026-12-10T20:27:12Z = 20 s; Run the browser half of the site check 2026-12-10T20:27:12Z to 2026-12-10T20:31:32Z = 260 s
+site-browser (7) (runner GitHub Actions 1000004158): Install Chromium and WebKit and their system packages 2026-12-10T20:26:54Z to 2026-12-10T20:27:33Z = 39 s; Run the browser half of the site check 2026-12-10T20:27:33Z to 2026-12-10T20:31:01Z = 208 s
+
+The browser step "Run the browser half of the site check": slowest site-browser (2) 283 s, fastest site-browser (5) 203 s. 283 - 203 = 80 s.
+The install step of each shard took 20 to 82 s. In the runs before, it took 21 to 31 s on a normal runner. site-browser (3) took 82 s, so it may be on a slow runner. Without site-browser (3): slowest 283 s, fastest 203 s, 283 - 203 = 80 s.
+
+The runner image version and runner version of each shard:
+$ grep -m1 -A1 'Image: ubuntu' <shard log> | tail -1; grep -m1 'Current runner version' <shard log>
+site-browser (1): Version: 20261129.15.1 | Current runner version: '2.338.2'
+site-browser (2): Version: 20261207.23.1 | Current runner version: '2.338.2'
+site-browser (3): Version: 20261129.15.1 | Current runner version: '2.338.2'
+site-browser (4): Version: 20261207.23.1 | Current runner version: '2.338.2'
+site-browser (5): Version: 20261207.23.1 | Current runner version: '2.338.2'
+site-browser (6): Version: 20261207.23.1 | Current runner version: '2.338.2'
+site-browser (7): Version: 20261129.15.1 | Current runner version: '2.338.2'

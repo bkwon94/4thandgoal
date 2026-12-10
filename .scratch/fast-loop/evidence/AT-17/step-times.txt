@@ -1,0 +1,30 @@
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48589002787/jobs?per_page=100' --jq '.jobs[]|select(.name=="site-unit (1)")|.steps[]|[.name,.conclusion,.started_at,.completed_at]|@tsv'   # AT-12 run 1, PR #126 (same data as evidence/AT-12/jobs-1.json), duration added
+Set up job	success	2026-12-10T16:08:55Z	2026-12-10T16:08:56Z	1 s
+Check out the repository	success	2026-12-10T16:08:56Z	2026-12-10T16:09:17Z	21 s
+Set up pnpm	success	2026-12-10T16:09:17Z	2026-12-10T16:09:21Z	4 s
+Set up Node	success	2026-12-10T16:09:21Z	2026-12-10T16:09:25Z	4 s
+Set up Bun	success	2026-12-10T16:09:25Z	2026-12-10T16:09:26Z	1 s
+Install the site dependencies	success	2026-12-10T16:09:26Z	2026-12-10T16:09:27Z	1 s
+Run the unit half of the site check	success	2026-12-10T16:09:27Z	2026-12-10T16:09:52Z	25 s
+Post Set up Bun	success	2026-12-10T16:09:52Z	2026-12-10T16:09:52Z	0 s
+Post Set up Node	success	2026-12-10T16:09:52Z	2026-12-10T16:09:52Z	0 s
+Post Set up pnpm	success	2026-12-10T16:09:52Z	2026-12-10T16:09:52Z	0 s
+Post Check out the repository	success	2026-12-10T16:09:52Z	2026-12-10T16:09:53Z	1 s
+Complete job	success	2026-12-10T16:09:53Z	2026-12-10T16:09:53Z	0 s
+
+The checkout step of site-unit (1) in run 48589002787: 2026-12-10T16:09:17Z - 2026-12-10T16:08:56Z = 21 s.
+
+The "before" baseline: the same step of site-unit (1) in the last 6 push runs of Check on main (main does not hold the sparse checkout of fast-loop).
+$ gh run list --repo bkwon94/4thandgoal --workflow Check --branch main --event push --limit 6 --json databaseId,createdAt
+[{"createdAt":"2026-12-10T03:26:32Z","databaseId":48464378403},{"createdAt":"2026-12-10T03:07:21Z","databaseId":48461878640},{"createdAt":"2026-12-10T02:44:36Z","databaseId":48458921317},{"createdAt":"2026-12-08T18:48:42Z","databaseId":48134646935},{"createdAt":"2026-12-08T18:42:20Z","databaseId":48133389058},{"createdAt":"2026-12-08T18:25:42Z","databaseId":48130060782}]
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/<id>/jobs?per_page=100' --jq '.jobs[]|select(.name|startswith("site-unit"))|{name,steps:[.steps[]|select(.name=="Check out the repository")|{started_at,completed_at}]}'
+run 48464378403 (created 2026-12-10T03:26:32Z), site-unit (1), Check out the repository: 2026-12-10T03:27:13Z - 2026-12-10T03:26:35Z = 38 s
+run 48461878640 (created 2026-12-10T03:07:21Z), site-unit (1), Check out the repository: 2026-12-10T03:08:05Z - 2026-12-10T03:07:25Z = 40 s
+run 48458921317 (created 2026-12-10T02:44:36Z), site-unit (1), Check out the repository: 2026-12-10T02:45:14Z - 2026-12-10T02:44:42Z = 32 s
+run 48134646935 (created 2026-12-08T18:48:42Z), site-unit (1), Check out the repository: 2026-12-08T18:49:25Z - 2026-12-08T18:48:47Z = 38 s
+run 48133389058 (created 2026-12-08T18:42:20Z), site-unit (1), Check out the repository: 2026-12-08T18:43:03Z - 2026-12-08T18:42:25Z = 38 s
+run 48130060782 (created 2026-12-08T18:25:42Z), site-unit (1), Check out the repository: 2026-12-08T18:26:19Z - 2026-12-08T18:25:47Z = 32 s
+
+Sorted: 32, 32, 38, 38, 38, 40 s. Median of 6 = 38 s.
+Difference: 38 - 21 = 17 s.
+The Then line names a baseline median of 61 to 100 s. The 6 runs above give 38 s.

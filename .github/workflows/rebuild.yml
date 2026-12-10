@@ -1,4 +1,5 @@
-# Runs the base and head rebuild on each PR to main whose diff selects the rebuild in scripts/scope.py.
+# Runs the base and head rebuild on each PR to main whose diff selects the rebuild in scripts/scope.py. A first job reads
+# the scope, and the rebuild job runs only when the scope selects it.
 # It rebuilds the facts and the render of the latest week of each client with the code of main and of the PR.
 # It fails on a diff that the PR does not list as approved, and on a listed diff that does not change.
 #
@@ -19,31 +20,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  render-diff:
-    name: Diff the render of main and the PR
+  # The first job reads the scope of the diff from a checkout of the scripts only, so a records-only PR ends in seconds.
+  select:
+    name: Read the scope of the diff
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.scope.outputs.run }}
     steps:
-      # The run always reads its scripts from main. A PR that edits scripts/rebuild.py must not judge itself.
-      # The base checkout also holds the code of main, so the base render runs it.
-      - name: Check out main
+      # The merge commit of the PR has the base of the PR as its first parent, so two commits give the diff.
+      - name: Check out the merge commit of the PR
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            scripts/scope.py
+          sparse-checkout-cone-mode: false
+
+      # The run always reads its scripts from main. A PR that edits scripts/scope.py must not judge itself.
+      - name: Check out the scripts of main
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
           path: base
-
-      # The full history gives the merge base of the PR and main to the scope script.
-      - name: Check out the PR
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          path: head
-          fetch-depth: 0
+          sparse-checkout: |
+            scripts/scope.py
+            scripts/rebuild.py
+          sparse-checkout-cone-mode: false
 
       - name: Read the scope of the diff
         id: scope
-        env:
-          BASE_REF: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
           # A main with no rebuild script cannot run the job, so the job passes and says why.
@@ -54,16 +60,46 @@ jobs:
               exit 0
             fi
           done
-          selects=$(cd head && python3 -B ../base/scripts/scope.py "origin/$BASE_REF" HEAD | tee /dev/stderr | sed -n 2p)
+          selects=$(python3 -B base/scripts/scope.py HEAD^1 HEAD | tee /dev/stderr | sed -n 2p)
           case " $selects " in
             *" rebuild "*) echo "run=true" >> "$GITHUB_OUTPUT" ;;
             *) echo "The diff does not select the rebuild."; echo "run=false" >> "$GITHUB_OUTPUT" ;;
           esac
 
+  render-diff:
+    name: Diff the render of main and the PR
+    needs: select
+    if: needs.select.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The run always reads its scripts from main. A PR that edits scripts/rebuild.py must not judge itself.
+      # The base checkout also holds the code of main, so the base render runs it.
+      - name: Check out main
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: base
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
+
+      # The full history gives the merge base of the PR and main to the list of approved diffs.
+      - name: Check out the PR
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          fetch-depth: 0
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
+
       # uv reads the Python version from the root .python-version of each checkout.
       # setup-uv publishes no major tag from v8 on, so the step names the full release.
       - name: Set up uv
-        if: steps.scope.outputs.run == 'true'
         uses: astral-sh/setup-uv@v10.3.3
         with:
           enable-cache: true
@@ -73,7 +109,6 @@ jobs:
 
       # --locked fails the job if a uv.lock is out of date. Each checkout gets its own env of the pipeline.
       - name: Install the pipeline of main and of the PR
-        if: steps.scope.outputs.run == 'true'
         run: |
           (cd base && uv sync --locked --exact --package cornerstone)
           (cd head && uv sync --locked --exact --package cornerstone)
@@ -81,7 +116,6 @@ jobs:
       # The approved diffs are the lists that the PR adds or changes: REBUILD.md of a spec, or a quick file with a
       # Rebuild: block. An old list on main approves nothing, so a later PR cannot pass on the reason of another.
       - name: Diff the facts and the render of the latest week of each client
-        if: steps.scope.outputs.run == 'true'
         env:
           BASE_REF: ${{ github.event.repository.default_branch }}
         run: |

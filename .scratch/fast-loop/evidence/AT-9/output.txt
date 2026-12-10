@@ -1,0 +1,4 @@
+$ git diff --name-only 7c0c71ae^ 7c0c71ae
+clients/norcal/published/2026/week-11/sim.json
+clients/norcal/published/2026/week-11/topics.json
+[exit 0]

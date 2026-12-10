@@ -1,6 +1,8 @@
 """
 Tests scripts/rerun.py: the re-run of the Red and Green commands of a quick file. Each case builds a real git repo
 in a temp folder, with a red commit, a fix commit, and a commit that adds the quick file, and runs the script on it.
+The git child processes use more than 1 second of CPU time, so the file sits in scripts/slow/. The test of the workflow
+text is scripts/test_rerun_workflow.py.
 """
 import os
 import subprocess
@@ -8,7 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent.parent
 RERUN = HERE / "rerun.py"
 # A commit hook sets GIT_INDEX_FILE and GIT_DIR. The test repo drops them, so its commands never touch the real index.
 GIT_ENV = {**{k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
@@ -191,25 +193,4 @@ class TheRerun(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
-class TheWorkflow(unittest.TestCase):
-    """The workflow of the re-run job. The root scripts use only the standard library, so the test reads the text."""
 
-    TEXT = (HERE.parent / ".github" / "workflows" / "rerun.yml").read_text()
-
-    def test_the_script_comes_from_the_default_branch(self):
-        self.assertIn("ref: ${{ github.event.repository.default_branch }}\n"
-                      "          path: rerun-main\n"
-                      "          sparse-checkout: |\n"
-                      "            scripts/rerun.py\n"
-                      "            scripts/scope.py", self.TEXT)
-        self.assertIn("python3 -B rerun-main/scripts/rerun.py", self.TEXT)
-        self.assertNotIn("python3 -B scripts/rerun.py", self.TEXT)
-
-    def test_the_job_goes_on_only_when_the_scope_selects_the_rerun(self):
-        self.assertIn('python3 -B rerun-main/scripts/scope.py "origin/$BASE_REF" "$HEAD"', self.TEXT)
-        self.assertIn('*" rerun "*) ;;', self.TEXT)
-        self.assertIn("records only, so this run checks no loop and passes", self.TEXT)
-
-    def test_the_workflow_names_no_model_key_and_no_secret(self):
-        for word in ("ANTHROPIC_API_KEY", "TYPESAFE_API_KEY", "secrets."):
-            self.assertNotIn(word, self.TEXT)

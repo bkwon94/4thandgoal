@@ -65,9 +65,9 @@ The Judge, a fresh subagent that did not build the work, gave each Test verdict 
 To block the merge, Brian posts one comment with the heading `Test verdicts` and a line `AT-<n>: FAIL <note>` for each failed test. Then run `4ag:review <PR number>`.
 ````
 
-## The full check
+## The diff run
 
-The CI check `Check` runs `make check` on the PR. It is the one full check of the Spec branch.
+The CI check `Check` runs the diff run on the PR.
 
 1. Wait for it: `gh pr checks <PR number> --watch`.
 2. If it fails, read the log with `gh run view <run id> --log-failed`. Fix the cause on the Spec branch in its own commit, then push.
@@ -81,7 +81,7 @@ The Spec branch has an open PR when `gh pr list --head <slug> --state open` list
 
 1. If no ticket is `blocked`, stop. Tell Brian to run `4ag:review <PR number>`.
 2. Otherwise, read the PR comments for the decision of Brian on each blocked ticket. If a blocked ticket has no decision, stop and ask Brian.
-3. Build each blocked ticket and each ticket behind it with stage 1. A ticket branch that exists gets its worktree with `git worktree add .claude/worktrees/<slug>-<NN> <slug>-<NN>`, then a merge of `<slug>` into it.
+3. Build each blocked ticket and each ticket behind it with stage 1. A ticket branch that exists gets its worktree with `python3 scripts/worktree.py <slug>-<NN> <slug>`, then a merge of `<slug>` into it.
 4. Run stage 2 with the fixed point at the head of the previous push.
 5. Run stage 3 for the tests of the new tickets only. Add their entries to `EVIDENCE.md`.
 6. Run stage 4 for the tests of the new tickets only, with the lines of "Some tests only" of [`judge.md`](judge.md#some-tests-only). A FAIL gets its one fix round. If a test has BLOCKED, stop. Push nothing, and tell Brian the test and the reason of the Judge.

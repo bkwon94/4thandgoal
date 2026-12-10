@@ -3,7 +3,7 @@
  * A client with the finder on gets a second build against the local API, then the grade-bar project.
  */
 import { describe, expect, it } from "bun:test";
-import { BUILD_NOW, stepsOfClient } from "./client-steps.mjs";
+import { BUILD_NOW, buildTypesEnv, stepsOfClient } from "./client-steps.mjs";
 
 describe("the steps of a client", () => {
   it("runs the floor on the normal build, then the grade-bar project on a second build, for norcal", () => {
@@ -20,7 +20,11 @@ describe("the steps of a client", () => {
   it("builds norcal against the local API for the second build only", () => {
     const [firstBuild, , , secondBuild] = stepsOfClient("norcal");
     expect(firstBuild.env).toEqual({ BUILD_NOW });
-    expect(secondBuild.env).toEqual({ BUILD_NOW, NEXT_PUBLIC_API_URL: "http://localhost:8080" });
+    expect(secondBuild.env).toEqual({
+      BUILD_NOW,
+      NEXT_PUBLIC_API_URL: "http://localhost:8080",
+      SKIP_BUILD_TYPES: "1",
+    });
   });
 
   it("sets the build clock to a time before the CPC Lock on each build step", () => {
@@ -46,6 +50,32 @@ describe("the steps of a client", () => {
       "check:grade-bar-export",
       "check:trades-closed",
     ]);
-    expect(steps[3].env).toEqual({ BUILD_NOW, NEXT_PUBLIC_API_URL: "http://localhost:8080" });
+    expect(steps[3].env).toEqual({
+      BUILD_NOW,
+      NEXT_PUBLIC_API_URL: "http://localhost:8080",
+      SKIP_BUILD_TYPES: "1",
+    });
+  });
+});
+
+describe("the type check of the builds", () => {
+  it("skips only the second build of a client, which repeats the generated code of the first", () => {
+    for (const slug of ["cpc", "norcal"]) {
+      const skipped = stepsOfClient(slug).filter((step) => step.env?.SKIP_BUILD_TYPES === "1");
+      expect(skipped.map((step) => step.env.NEXT_PUBLIC_API_URL)).toEqual([
+        "http://localhost:8080",
+      ]);
+    }
+  });
+
+  it("runs in each build of the first shard, and in no build of a later shard", () => {
+    expect(buildTypesEnv({ PLAYWRIGHT_SHARD: "1/7" })).toEqual({});
+    expect(buildTypesEnv({ PLAYWRIGHT_SHARD: "2/7" })).toEqual({ SKIP_BUILD_TYPES: "1" });
+    expect(buildTypesEnv({ PLAYWRIGHT_SHARD: "7/7" })).toEqual({ SKIP_BUILD_TYPES: "1" });
+  });
+
+  it("runs in each build of a run with no shard", () => {
+    expect(buildTypesEnv({})).toEqual({});
+    expect(buildTypesEnv({ PLAYWRIGHT_SHARD: "" })).toEqual({});
   });
 });

@@ -1,0 +1,7 @@
+$ python3 scripts/select_rule.py $(git diff --name-only 7c0c71ae^ 7c0c71ae)
+change of code
+full: no
+groups: site-browser pipeline-parallel pipeline-serial api
+site-unit: none
+tests: apps/site/scripts/midseason-fixture.test.mjs apps/site/src/lib/data/published-files.test.ts
+[exit 0]

@@ -1,0 +1,14 @@
+$ git branch --show-current; git log --oneline -1; cd scripts && python3 -B -m unittest -v test_path_readers
+fast-loop
+3c393301 Merge branch 'fast-loop-fix-a' into fast-loop
+test_a_new_site_test_that_reads_a_new_file_names_the_test_and_the_path (test_path_readers.TheRuleTest.test_a_new_site_test_that_reads_a_new_file_names_the_test_and_the_path) ... ok
+test_each_full_suite_file_of_the_site_runs_the_whole_site_unit_suite (test_path_readers.TheRuleTest.test_each_full_suite_file_of_the_site_runs_the_whole_site_unit_suite) ... ok
+test_each_glob_of_the_site_matches_a_tracked_file (test_path_readers.TheRuleTest.test_each_glob_of_the_site_matches_a_tracked_file) ... ok
+test_each_site_test_that_reads_files_with_fs_has_a_glob_or_a_reason (test_path_readers.TheRuleTest.test_each_site_test_that_reads_files_with_fs_has_a_glob_or_a_reason) ... ok
+test_each_test_file_of_an_entry_and_of_a_reason_exists (test_path_readers.TheRuleTest.test_each_test_file_of_an_entry_and_of_a_reason_exists) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.150s
+
+OK
+[exit 0]

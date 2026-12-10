@@ -1,0 +1,23 @@
+$ git show --stat --patch 1a35b6b6cf4b4b7034f730e009daa4b8ee39a670
+commit 1a35b6b6cf4b4b7034f730e009daa4b8ee39a670
+Author: brianbuoy <brian.kwon@buoyhealth.com>
+Date:   Thu Dec 10 11:28:28 2026 -0500
+
+    Add a site unit test that fails on purpose in CI (fast-loop evidence, AT-16)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ apps/site/src/lib/fast-loop-evidence.test.ts | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/apps/site/src/lib/fast-loop-evidence.test.ts b/apps/site/src/lib/fast-loop-evidence.test.ts
+new file mode 100644
+index 00000000..308d4fd0
+--- /dev/null
++++ b/apps/site/src/lib/fast-loop-evidence.test.ts
+@@ -0,0 +1,5 @@
++import { expect, test } from "bun:test";
++
++test("fails on purpose in CI for the fast-loop evidence of AT-16", () => {
++  expect(process.env.CI).toBeUndefined();
++});

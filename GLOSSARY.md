@@ -1397,6 +1397,18 @@ _Avoid_: Smoke test, verify step, sanity check, manual test
 A test that passes and fails on the same commit with no change. It gets a fix of its cause, or a delete with the reason written down, never a retry.
 _Avoid_: Flake (alone), intermittent test, unstable test
 
+**Diff run**:
+The run of the `Check` workflow on a pull request, with only the tests that the select rule picks from its changed paths. Its gate job blocks the merge.
+_Avoid_: Fast check, PR check, partial run
+
+**Full run**:
+The run of every test, on each push to the record branch except a weekly publish. A red full run blocks the deploy.
+_Avoid_: Main check, nightly, full check
+
+**Select rule**:
+The code that maps a set of changed paths to the tests that must run. The diff run, the commit hook, and the agent runs use the same rule.
+_Avoid_: Test filter, scope, affected tests
+
 **Flow list**:
 The list of user flows that a smoke run can drive. Each flow names the code it covers, so a diff picks its flows.
 _Avoid_: Feature map, test plan, scenario list

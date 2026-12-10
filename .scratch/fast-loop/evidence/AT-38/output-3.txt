@@ -1,0 +1,18 @@
+$ git worktree list; command ls -d .claude/worktrees/fast-loop-ev-38; command ls .claude/worktrees
+/Users/brian.kwon/repos/4thandgoal                                          69e557d9 [main]
+/Users/brian.kwon/repos/4thandgoal-oracles                                  cb20228f [oracles-explore]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/bug-door-reduced-fade  36173d88 [bug-door-reduced-fade]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop              3c393301 [fast-loop]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-a         3c393301 [fast-loop-ev-a]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-b         3c393301 [fast-loop-ev-b]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-ev-ci        ef10bc8c [fast-loop-ev-site-1]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-fix-d        3c393301 [fast-loop-fix-d]
+ls: .claude/worktrees/fast-loop-ev-38: No such file or directory
+bug-door-reduced-fade
+c.log
+fast-loop
+fast-loop-ev-a
+fast-loop-ev-b
+fast-loop-ev-ci
+fast-loop-fix-d
+[exit 0]

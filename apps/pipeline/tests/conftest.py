@@ -3,6 +3,7 @@ Shared pytest fixtures for the Cornerstone Weekly tests.
 They give tests the path to the recorded Sleeper data and the saved week data.
 The `week_8` fixture builds the bundle of week 8 from them.
 """
+import copy
 import json
 import os
 import re
@@ -171,12 +172,26 @@ def fixture_history_root() -> Path:
     return Path(__file__).parent / "fixtures" / "2026" / "history"
 
 
+# Each week 6 bundle below takes about 1.3 s to build, and more than 100 tests take one. Each worker builds each bundle
+# once, and each test gets a deep copy, so no test sees a change that another test makes to its bundle.
+_WEEK_6_BUNDLES: dict[str, object] = {}
+
+
+def _own_copy(name: str, build):
+    if name not in _WEEK_6_BUNDLES:
+        _WEEK_6_BUNDLES[name] = build()
+    return copy.deepcopy(_WEEK_6_BUNDLES[name])
+
+
+def _history_bundle(raw_dir, history_root):
+    raw = load_raw(raw_dir)
+    return build_bundle(parse_week(raw), news=lambda pid: [], history=load_history(history_root, raw, week=6),
+                        snapshot=week_snapshot(raw, history_root, 6, client=CLIENT), client=CLIENT)
+
+
 @pytest.fixture
 def hbundle(fixture_raw_dir, fixture_history_root):
-    raw = load_raw(fixture_raw_dir)
-    return build_bundle(parse_week(raw), news=lambda pid: [],
-                        history=load_history(fixture_history_root, raw, week=6),
-                        snapshot=week_snapshot(raw, fixture_history_root, 6, client=CLIENT), client=CLIENT)
+    return _own_copy("hbundle", lambda: _history_bundle(fixture_raw_dir, fixture_history_root))
 
 
 def _window(raw, h):
@@ -195,7 +210,7 @@ def _trade_bundle(raw_dir, history_root, nfl=None):
 
 @pytest.fixture
 def tbundle(fixture_raw_dir, fixture_history_root):
-    return _trade_bundle(fixture_raw_dir, fixture_history_root)
+    return _own_copy("tbundle", lambda: _trade_bundle(fixture_raw_dir, fixture_history_root))
 
 
 @pytest.fixture
@@ -215,7 +230,7 @@ def chart_week9(fixture_raw_dir) -> ChartValues:
 
 @pytest.fixture
 def dbundle(fixture_raw_dir, fixture_history_root, nfl_week6):
-    return _trade_bundle(fixture_raw_dir, fixture_history_root, nfl=nfl_week6)
+    return _own_copy("dbundle", lambda: _trade_bundle(fixture_raw_dir, fixture_history_root, nfl=nfl_week6))
 
 
 @pytest.fixture

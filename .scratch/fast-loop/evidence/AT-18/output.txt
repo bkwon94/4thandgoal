@@ -1,0 +1,28 @@
+$ gh workflow run check.yml --ref fast-loop
+(no output, exit 0; the run was created at 2026-12-10T20:26:01Z)
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48639870021/jobs?per_page=100' --jq '.jobs[]|[.name,.status,.conclusion]|@tsv'
+select	completed	success
+scripts	completed	success
+deploy-sites-build	completed	skipped
+deploy-api-build	completed	skipped
+rule-tests-python	completed	skipped
+rule-tests-site	completed	skipped
+site-unit (1)	completed	success
+packages	completed	success
+pipeline-parallel (2)	completed	success
+pipeline-parallel (1)	completed	success
+api (1)	completed	success
+pipeline-parallel (4)	completed	success
+pipeline-parallel (3)	completed	success
+api (3)	completed	success
+api (2)	completed	success
+site-browser (4)	completed	success
+site-browser (3)	completed	success
+site-browser (2)	completed	success
+site-browser (1)	completed	success
+site-browser (7)	completed	success
+site-browser (5)	completed	success
+site-browser (6)	completed	success
+pipeline-serial	completed	success
+rule-tests	completed	skipped
+check	completed	success

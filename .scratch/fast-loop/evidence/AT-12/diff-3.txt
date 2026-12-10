@@ -1,0 +1,21 @@
+$ git show --stat --patch 5d7556c67f43db1f2b60f28224d3bdd46090a256
+commit 5d7556c67f43db1f2b60f28224d3bdd46090a256
+Author: brianbuoy <brian.kwon@buoyhealth.com>
+Date:   Thu Dec 10 11:12:55 2026 -0500
+
+    Add a one-line comment to the site waiver data (fast-loop evidence, AT-12 run 3)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ apps/site/src/lib/data/waiver-data.ts | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/apps/site/src/lib/data/waiver-data.ts b/apps/site/src/lib/data/waiver-data.ts
+index 94be7987..b4447b75 100644
+--- a/apps/site/src/lib/data/waiver-data.ts
++++ b/apps/site/src/lib/data/waiver-data.ts
+@@ -33,3 +33,4 @@ export function currentWaiverHref(): string | null {
+   const latest = listWaiverWeeks().at(-1);
+   return latest ? waiverHref(latest.season, latest.week) : null;
+ }
++// A one-line comment for the fast-loop evidence, AT-12 run 3.

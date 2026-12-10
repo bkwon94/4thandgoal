@@ -1,0 +1,19 @@
+$ pnpm --dir apps/site evidence fast-loop AT-35
+> 4thandgoal-site@0.1.0 evidence /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop/apps/site
+> node scripts/evidence.mjs "fast-loop" "AT-35"
+
+
+Running 1 test using 1 worker
+
+site http://127.0.0.1:53891, API http://127.0.0.1:53892, API log /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/evidence-api-f8veC3/api.log
+browser chromium: start
+build cpc: 3.9 s
+AT-35 / cpc: 4 shots in 9.4 s
+Total: 1 test of fast-loop in 13.3 s
+  ✓  1 [evidence] › e2e/evidence.spec.ts:35:5 › the evidence of fast-loop (14.9s)
+
+  1 passed (15.3s)
+cleanup: no process of the run is alive
+cleanup: port 53891 is free
+cleanup: port 53892 is free
+[exit 0]

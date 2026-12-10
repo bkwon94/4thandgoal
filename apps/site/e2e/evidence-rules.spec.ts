@@ -111,8 +111,17 @@ function fixture(lists: Record<string, unknown>): Fixture {
   return { root, scratch, folder, lines: [] };
 }
 
-async function run(browser: import("@playwright/test").Browser, fx: Fixture): Promise<void> {
+/* The pages of a round with many shots. Each shot waits on its settle, so the waits of 6 pages
+   pass at the same time. */
+const PAGES = 6;
+
+async function run(
+  browser: import("@playwright/test").Browser,
+  fx: Fixture,
+  pages?: number,
+): Promise<void> {
   await runRound({
+    pages,
     scratch: fx.scratch,
     slug: "demo",
     browser,
@@ -277,8 +286,6 @@ test("each verb runs: a click, a fill, a scroll to a selector and to the end, an
   browser,
   page,
 }) => {
-  // Eight step lists and 14 shots, each with the scroll pass and its 1200 ms settle, take more than the default 30 s.
-  test.setTimeout(120_000);
   // One width and one theme each, so the test stays fast. The narrowing has its own test.
   const one = { widths: [1280], themes: ["dark"] };
   const fx = fixture({
@@ -312,7 +319,7 @@ test("each verb runs: a click, a fill, a scroll to a selector and to the end, an
       ...one,
     },
   });
-  await run(browser, fx);
+  await run(browser, fx, PAGES);
   // AT-1 has shot steps, so the runner takes only the named shots, and no shot after the last step.
   const names = ["before", "after-tap"].flatMap((name) =>
     [375, 1280].flatMap((width) =>
@@ -398,8 +405,6 @@ test("two tests with two clients serve each client one time and put the client f
   browser,
   page,
 }) => {
-  // Two tests in two clients take 24 shots, each with its scroll pass, so the run needs more than the default 30 s.
-  test.setTimeout(120_000);
   const both = { route: "/", clients: ["cpc", "norcal"] };
   const fx = fixture({ "AT-1": both, "AT-2": both });
   const site = clientServe(fx, { cpc: "#0000ff", norcal: "#ffff00" });
@@ -409,6 +414,7 @@ test("two tests with two clients serve each client one time and put the client f
     browser,
     serve: site.serve,
     log: (line) => fx.lines.push(line),
+    pages: PAGES,
   });
   expect(site.served).toEqual(["cpc", "norcal"]);
   for (const id of ["AT-1", "AT-2"]) {
@@ -447,6 +453,7 @@ test("a test with no clients key shoots cpc with no prefix, and a test of one cl
     browser,
     serve: site.serve,
     log: (line) => fx.lines.push(line),
+    pages: PAGES,
   });
   expect(site.served).toEqual(["cpc", "norcal"]);
   expect(
@@ -477,6 +484,22 @@ test("a bad clients value stops the run before the first shot, with the file nam
     );
     expect(readdirSync(fx.folder("AT-1")).filter((file) => file.endsWith(".png"))).toEqual([]);
   }
+});
+
+test("with more pages at once, a failed step stops the round, and no page of it stays open", async ({
+  browser,
+}) => {
+  const good = { route: "/", widths: [1280], themes: ["dark"] };
+  const bad = { ...good, route: "/verbs/", steps: [{ expect: "text=Week 99" }] };
+  const late = Array.from({ length: 40 }, (_, index) => [`AT-${index + 2}`, good] as const);
+  const fx = fixture({ "AT-1": bad, ...Object.fromEntries(late) });
+  const open = browser.contexts().length;
+  await expect(run(browser, fx, PAGES)).rejects.toThrow(/^AT-1 cpc 1280 dark: step 1 /);
+  expect(browser.contexts()).toHaveLength(open);
+  // The expect of AT-1 fails after 5 s. The other pages shoot some of the tests before it, and none after it.
+  expect(readdirSync(fx.folder("AT-2"))).toContain("1280-dark.png");
+  expect(readdirSync(fx.folder("AT-41"))).toEqual(["steps.json"]);
+  expect(fx.lines.filter((line) => line.startsWith("Total"))).toEqual([]);
 });
 
 test("a test with two clients puts the client first in a named shot and in the url file", async ({

@@ -17,6 +17,7 @@ import {
   readFlows,
   routeOf,
   runSmoke,
+  stepMsOf,
   tradesClosedOf,
 } from "./smoke";
 
@@ -49,12 +50,18 @@ function site(pages: Record<string, string>): { dir: string; out: string } {
 }
 
 /* Runs the flows on the temp site, and gives the result and the lines of the log. */
-async function smoke(pages: Record<string, string>, flows: Flow[]) {
+async function smoke(pages: Record<string, string>, flows: Flow[], stepMs?: number) {
   const { dir, out } = site(pages);
   const server = await serveDir(dir);
   const lines: string[] = [];
   try {
-    const result = await runSmoke({ flows, url: server.url, out, log: (line) => lines.push(line) });
+    const result = await runSmoke({
+      flows,
+      url: server.url,
+      out,
+      stepMs,
+      log: (line) => lines.push(line),
+    });
     return { result, lines, out };
   } finally {
     await server.close();
@@ -84,6 +91,16 @@ test("a green flow passes with one light shot at 390 in WebKit and one at 1280, 
   }
   expect(lines.at(-1)).toBe("Smoke run: 1 flow, 1 passed, 0 failed");
   expect(readFileSync(join(out, "smoke.log"), "utf8")).toBe(`${lines.join("\n")}\n`);
+});
+
+test("two flows start each browser one time, and the log says so", async () => {
+  const flows = [week([{ expect: "text=Week 10" }]), { ...week([]), name: "Week again" }];
+  const { result, lines } = await smoke({ week: WEEK_PAGE }, flows);
+  expect(result.failures).toEqual([]);
+  expect(lines.filter((line) => line.startsWith("browser "))).toEqual([
+    "browser webkit: start",
+    "browser chromium: start",
+  ]);
 });
 
 test("a layout flow adds the two iPad sizes, and a flow with no layout flag keeps the two smoke sizes", async () => {
@@ -144,11 +161,14 @@ test("a failed expect of Week 99 fails the run, names the flow and the step, and
 });
 
 test("a click on a missing element fails the run and names the step", async () => {
-  const { result } = await smoke({ week: WEEK_PAGE }, [week([{ click: "text=Grade the Trade" }])]);
+  // A run waits 10 s for each step. The seeded failure waits 1 s, so the test does not sit out 10 s at each size.
+  expect(stepMsOf(week([]))).toBe(10_000);
+  const flows = [week([{ click: "text=Grade the Trade" }])];
+  const { result } = await smoke({ week: WEEK_PAGE }, flows, 1000);
   expect(result.failures).toHaveLength(2);
   for (const line of result.failures)
     expect(line).toMatch(
-      /^FAIL Week report \S+ \w+: step 1 \{"click":"text=Grade the Trade"\}: .*Timeout 10000ms/,
+      /^FAIL Week report \S+ \w+: step 1 \{"click":"text=Grade the Trade"\}: .*Timeout 1000ms/,
     );
 });
 

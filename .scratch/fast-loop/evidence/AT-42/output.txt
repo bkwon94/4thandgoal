@@ -1,0 +1,7 @@
+$ python3 scripts/select_rule.py GLOSSARY.md
+records only
+full: no
+groups: none
+site-unit: none
+tests: none
+[exit 0]

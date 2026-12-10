@@ -24,6 +24,7 @@ import {
   checkStep,
   LOCAL_API,
   runSteps,
+  startBrowser,
   writePageShot,
   type EvidenceTest,
   type Step,
@@ -121,6 +122,9 @@ const STEP_MS = 10_000;
 /* The time in ms that a step of a flow that calls Claude waits for its element, because one answer of Claude takes up to a minute. */
 const CLAUDE_STEP_MS = 120_000;
 
+/* The time in ms that each step of a flow waits for its element. */
+export const stepMsOf = (flow: Pick<Flow, "claude">) => (flow.claude ? CLAUDE_STEP_MS : STEP_MS);
+
 /* Two text boxes overlap when they share more than this many px on each axis. Less is the touch of two near lines. */
 const OVERLAP_PX = 2;
 
@@ -135,6 +139,8 @@ export type SmokeOptions = {
   // The smoke folder. Each flow gets a folder of its shots, and the run writes smoke.log here.
   out: string;
   log: (line: string) => void;
+  // The time in ms that each step waits for its element, in place of the time of stepMsOf. Only the rules of the run set it.
+  stepMs?: number;
 };
 
 /* The folder name of a flow: its name in lower case, with a hyphen for each run of other characters. */
@@ -366,6 +372,7 @@ async function runFlow(
   url: string,
   api: string,
   out: string,
+  stepMs: number,
 ): Promise<string[]> {
   const folder = join(out, flowSlug(flow.name));
   mkdirSync(folder, { recursive: true });
@@ -381,7 +388,7 @@ async function runFlow(
   };
   const context = await browser.newContext({ ...size.context, reducedMotion: "no-preference" });
   const page = await context.newPage();
-  page.setDefaultTimeout(flow.claude ? CLAUDE_STEP_MS : STEP_MS);
+  page.setDefaultTimeout(stepMs);
   const causes: string[] = [];
   page.on("pageerror", (error) => causes.push(`page error: ${error.message}`));
   page.on("console", (message) => {
@@ -508,7 +515,10 @@ export async function runSmoke(options: SmokeOptions): Promise<{ failures: strin
     options.log(line);
   };
   const failures: string[] = [];
-  const browsers = { webkit: await webkit.launch(), chromium: await chromium.launch() };
+  const browsers = {
+    webkit: await startBrowser(webkit, log),
+    chromium: await startBrowser(chromium, log),
+  };
   let passed = 0;
   try {
     for (const flow of options.flows) {
@@ -523,6 +533,7 @@ export async function runSmoke(options: SmokeOptions): Promise<{ failures: strin
           options.url,
           options.api ?? LOCAL_API,
           options.out,
+          options.stepMs ?? stepMsOf(flow),
         );
         const where = `${flow.name} ${size.name} ${size.browser}`;
         if (causes.length === 0) {

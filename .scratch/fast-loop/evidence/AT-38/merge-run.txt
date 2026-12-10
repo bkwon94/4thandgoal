@@ -1,0 +1,178 @@
+$ python3 scripts/merge_ticket.py fast-loop-fix-d
+Updating 3c393301..6c84a98e
+Fast-forward
+ apps/site/e2e/evidence.spec.ts          |  2 +-
+ apps/site/e2e/smoke.spec.ts             |  2 +-
+ apps/site/scripts/run-ports.d.mts       |  2 ++
+ apps/site/scripts/run-ports.mjs         |  3 ++
+ apps/site/scripts/run-with-api.d.mts    |  3 +-
+ apps/site/scripts/run-with-api.mjs      |  4 +--
+ apps/site/scripts/run-with-api.test.mjs |  3 +-
+ apps/site/scripts/spec-imports.test.mjs | 61 +++++++++++++++++++++++++++++++++
+ scripts/path_readers.py                 |  1 +
+ 9 files changed, 73 insertions(+), 8 deletions(-)
+ create mode 100644 apps/site/scripts/run-ports.d.mts
+ create mode 100644 apps/site/scripts/run-ports.mjs
+ create mode 100644 apps/site/scripts/spec-imports.test.mjs
+==> select: groups site-unit site-browser pipeline-parallel pipeline-serial api packages/analyzer packages/design packages/facts packages/league packages/managers packages/midseason packages/rankings packages/sim packages/waiver packages/week; tests apps/pipeline/tests/test_rule_harness.py apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py apps/site/scripts/spec-imports.test.mjs apps/site/scripts/test-scope.test.mjs apps/site/src/app/front-door/steps.test.tsx apps/site/src/component-rule.test.ts apps/site/src/no-plate.test.ts apps/site/src/readme-rule.test.ts apps/site/src/suppression-rule.test.ts apps/site/src/tracker-rule.test.ts apps/site/test/no-push.test.ts
+==> scripts: check-fast
+..................................................................................................................................==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> four: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+==> four: got a slot after 0.3 s
+..==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+.==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+...........................................................................................................................................................................................................................................................................................................
+Ran 432 tests in 14.440s
+OK
+==> scripts: ok (14.5 s)
+==> site: check-fast
+
+> 4thandgoal-site@0.1.0 check:fast /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop/apps/site
+> CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs && python3 -B ../../scripts/parallel.py lint 'pnpm lint' fmt 'pnpm fmt:check' typecheck 'pnpm typecheck' test 'node scripts/network-leak-check.mjs'
+
+(node:67151) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop/apps/site/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> 4thandgoal-site@0.1.0 fmt:check /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop/apps/site
+> cd ../.. && bun fmt --no-script --check --no-error-on-unmatched-pattern --ignore-pattern apps/site/next-env.d.ts ${FMT_FILES:-'apps/site/**/*.{ts,tsx,mjs,mts,css}' 'packages/*/site/**/*.{ts,tsx,css}' packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+
+All 664 files are formatted.
+==> fmt: ok (0.8 s)
+
+> 4thandgoal-site@0.1.0 lint /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop/apps/site
+> cd ../.. && apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern ${LINT_FILES:-apps/site packages/*/site packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+
+==> lint: ok (1.5 s)
+
+> 4thandgoal-site@0.1.0 typecheck /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop/apps/site
+> next typegen && bun check --no-script
+
+Generating route types...
+✓ Types generated successfully
+✓ No type errors in 620 files [448.09ms]
+==> typecheck: ok (1.5 s)
+ 2026 pass
+ 0 fail
+Ran 2026 tests across 220 files. [38.16s]
+bun test exit code: 0
+PASS: no output line shows a request to the live API, a Fly address, Cross-Origin Request Blocked, ECONNREFUSED, ECANCELED.
+==> test: ok (38.3 s)
+==> site: ok (38.9 s)
+==> pipeline: check-fast
+uv run --exact --package cornerstone ruff check src tests
+Installed 12 packages in 9ms
+All checks passed!
+uv run --exact --package cornerstone pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cornerstone pytest -q tests/test_layers.py tests/test_rule_client.py tests/test_rule_harness.py tests/test_rule_ports.py tests/test_rule_publish.py tests/test_rule_readmes.py tests/test_rule_suppressions.py tests/test_rule_tracker.py
+...............................................................          [100%]
+63 passed in 2.48s
+==> api: check-fast
+uv run --exact --package cpc-api ruff check src tests
+Uninstalled 3 packages in 1ms
+Installed 8 packages in 11ms
+All checks passed!
+uv run --exact --package cpc-api pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-api pytest -q tests/test_rule_api.py
+.....                                                                    [100%]
+5 passed in 0.18s
+==> packages/analyzer: check-fast
+uv run --exact --package cpc-analyzer ruff check src tests
+Uninstalled 14 packages in 68ms
+Installed 2 packages in 5ms
+All checks passed!
+uv run --exact --package cpc-analyzer pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-analyzer pytest -q
+..................................                                       [100%]
+34 passed in 1.60s
+==> packages/design: check-fast
+The site check covers it.
+==> packages/facts: check-fast
+uv run --exact --package cpc-facts ruff check src tests
+Uninstalled 6 packages in 27ms
+All checks passed!
+uv run --exact --package cpc-facts pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-facts pytest -q
+...............                                                          [100%]
+15 passed in 0.59s
+==> packages/league: check-fast
+uv run --exact --package cpc-league ruff check src tests
+Uninstalled 1 package in 0.74ms
+Installed 2 packages in 4ms
+All checks passed!
+uv run --exact --package cpc-league pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-league pytest -q
+...............                                                          [100%]
+15 passed in 0.60s
+==> packages/managers: check-fast
+uv run --exact --package cpc-managers ruff check src tests
+Installed 2 packages in 2ms
+All checks passed!
+uv run --exact --package cpc-managers pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-managers pytest -q
+...........                                                              [100%]
+11 passed in 1.16s
+==> packages/midseason: check-fast
+uv run --exact --package cpc-midseason ruff check src tests
+Uninstalled 3 packages in 12ms
+Installed 1 package in 2ms
+All checks passed!
+uv run --exact --package cpc-midseason pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-midseason pytest -q
+........................................................................ [ 54%]
+............................................................             [100%]
+132 passed in 0.79s
+==> packages/rankings: check-fast
+uv run --exact --package cpc-rankings ruff check src tests
+Uninstalled 1 package in 0.60ms
+Installed 1 package in 2ms
+All checks passed!
+uv run --exact --package cpc-rankings pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-rankings pytest -q
+........                                                                 [100%]
+8 passed in 0.09s
+==> packages/sim: check-fast
+uv run --exact --package cpc-sim ruff check src tests
+Uninstalled 1 package in 0.46ms
+Installed 1 package in 2ms
+All checks passed!
+uv run --exact --package cpc-sim pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-sim pytest -q
+........................................................................ [ 63%]
+.........................................                                [100%]
+113 passed in 33.14s
+==> packages/waiver: check-fast
+uv run --exact --package cpc-waiver ruff check src tests
+Uninstalled 1 package in 0.72ms
+Installed 1 package in 2ms
+All checks passed!
+uv run --exact --package cpc-waiver pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-waiver pytest -q
+...................................................................      [100%]
+67 passed, 1 deselected in 3.51s
+==> packages/week: check-fast
+uv run --exact --package cpc-week ruff check src tests
+Uninstalled 1 package in 0.52ms
+Installed 1 package in 2ms
+All checks passed!
+uv run --exact --package cpc-week pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-week pytest -q
+.......                                                                  [100%]
+7 passed in 0.67s
+==> python: ok (70.2 s)
+Merged fast-loop-fix-d into fast-loop.

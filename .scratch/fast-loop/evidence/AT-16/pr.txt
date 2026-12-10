@@ -1,0 +1,5 @@
+$ gh pr close 135 --repo bkwon94/4thandgoal --delete-branch
+✓ Closed pull request bkwon94/4thandgoal#135 (fast-loop evidence: a site unit test that fails on purpose)
+✓ Deleted branch fast-loop-ev-fail
+$ gh pr view 135 --repo bkwon94/4thandgoal --json number,title,state,baseRefName,headRefName,headRefOid,url
+{"baseRefName":"fast-loop","headRefName":"fast-loop-ev-fail","headRefOid":"1a35b6b6cf4b4b7034f730e009daa4b8ee39a670","number":135,"state":"CLOSED","title":"fast-loop evidence: a site unit test that fails on purpose","url":"https://github.com/bkwon94/4thandgoal/pull/135"}

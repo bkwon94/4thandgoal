@@ -1,0 +1,7 @@
+$ python3 scripts/select_rule.py uv.lock
+change of code
+full: yes
+groups: site-unit site-browser pipeline-parallel pipeline-serial api packages/analyzer packages/design packages/facts packages/league packages/managers packages/midseason packages/rankings packages/sim packages/waiver packages/week
+site-unit: full
+tests: none
+[exit 0]
