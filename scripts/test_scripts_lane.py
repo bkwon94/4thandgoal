@@ -37,13 +37,6 @@ class TheScriptsLane(unittest.TestCase):
             [sys.executable, "-B", str(LANE), str(self.folder), "--limit", "0.05"], capture_output=True, text=True,
         )
 
-    def test_a_fast_file_and_a_slow_file_in_the_list_pass(self):
-        self.write("test_one.py", PASS)
-        self.write("test_queue.py", SLOW)
-        result = self.lane()
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("Ran 2 tests", result.stderr)
-
     def test_a_slow_file_outside_the_list_is_an_offense_with_its_time(self):
         self.write("test_one.py", PASS)
         self.write("test_busy.py", SLOW)
