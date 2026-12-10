@@ -7,7 +7,7 @@ import shutil
 from pathlib import Path
 
 from cpc import ROOT, cpc_client
-from fakes import FakeJev, fixture_nflverse, no_claims, no_news
+from fakes import TEST_SIM_RUNS, FakeJev, fixture_nflverse, no_claims, no_news
 from test_pipeline import _fake, _no_bytes, _repo_with_history
 
 from cornerstone.pipeline import run_build, run_page_json
@@ -47,7 +47,7 @@ def test_the_build_writes_an_answer_of_each_league_topic_for_each_team(tmp_path,
     repo = _repo_with_history(tmp_path, fixture_raw_dir, fixture_history_root)
     run_build(repo, 2026, 6, _fake, fetch=False, news=no_news, fetch_bytes=_no_bytes,
               nflverse=fixture_nflverse(tmp_path_factory.mktemp("nflverse")), research=no_claims, jev=FakeJev(),
-              client=cpc_client(at=repo))
+              client=cpc_client(at=repo), sim_runs=TEST_SIM_RUNS)
     topics = _topics(repo / "build", 2026, 6)
     assert topics["schema_version"] == 2
     assert (topics["season"], topics["week"]) == (2026, 6)

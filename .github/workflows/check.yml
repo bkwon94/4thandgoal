@@ -254,9 +254,16 @@ jobs:
       - name: Run the serial half of the pipeline check
         run: make check-pipeline-serial
 
+  # The API tests run in a matrix of 2 shards, as the parallel pipeline tests do. With 1 job the API job took 280 to 370 s
+  # and was the critical path of the full run. Shard 1 also runs lint and typecheck, so no job runs them twice.
   api:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      # Each shard runs to its end, so a red run shows the failures of every shard, not only of the first.
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -275,8 +282,9 @@ jobs:
       - name: Install the Python dependencies
         run: uv sync --locked --exact --package cpc-api
 
-      - name: Run the check of the API
-        run: make check-api
+      # The Makefile names the shard count of each target, so the matrix list above and the targets must match.
+      - name: Run one shard of the check of the API
+        run: make check-api-${{ matrix.shard }}
 
   # The check of the site covers the site side of each package, so this job runs only the Python side.
   packages:

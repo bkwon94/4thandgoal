@@ -8,7 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from cpc import cpc_client
-from fakes import HISTORY_FIXTURES, FakeJev, FixtureProvider, fixture_nflverse, no_claims, no_news
+from fakes import HISTORY_FIXTURES, TEST_SIM_RUNS, FakeJev, FixtureProvider, fixture_nflverse, no_claims, no_news
 
 from cornerstone.pipeline import run_build
 from facts.writer import WriterError
@@ -68,7 +68,8 @@ def test_a_build_with_a_fetch_reads_the_league_id_and_the_timezone_from_the_conf
 
     run_build(tmp_path, 2026, 6, _no_claude, fetch=True, news=no_news, fetch_bytes=lambda url: None,
               nflverse=fixture_nflverse(tmp_path / "nflverse"), research=no_claims, jev=FakeJev(),
-              started=datetime(2026, 10, 21, 10, 0, tzinfo=CLIENT.tz), client=cpc_client(at=tmp_path), provider=provider)
+              started=datetime(2026, 10, 21, 10, 0, tzinfo=CLIENT.tz), client=cpc_client(at=tmp_path), provider=provider,
+              sim_runs=TEST_SIM_RUNS)
 
     assert provider.week_calls == [(CLIENT.league_id(2026), 2026, 6, CLIENT.tz)]
     assert (week_dir(tmp_path, 2026, 6) / "facts.json").exists()

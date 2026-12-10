@@ -470,6 +470,8 @@ def run_build(
     writer: Writer | None = None,
     # The Jev of the log-only Jev check of each blurb. None is the one TypeSafeJev of the process.
     jev: Jev | None = None,
+    # The count of runs of the week sim. A test passes fewer, because the full count costs seconds per build.
+    sim_runs: int = SIM_RUNS,
 ) -> Path:
     directory = week_dir(client.folder, season, week)
     raw_path = raw_dir(client.folder, season, week)
@@ -519,7 +521,8 @@ def run_build(
     # The sim step reads the saved history of the week, so it comes after the save of the season files. A week with
     # no odds gives the sim no inputs, so it writes no sim file.
     if bundle.odds is not None:
-        _write_week_sim_or_warn(season, week, {rid: team.name for rid, team in bundle.data.teams.items()}, client)
+        _write_week_sim_or_warn(season, week, {rid: team.name for rid, team in bundle.data.teams.items()}, client,
+                                sim_runs)
     # The Topic Answers read the page and both season files, so they come last.
     write_topics_or_warn(site_dir, season, week, _league_week(client, week, raw))
     return page
@@ -665,13 +668,13 @@ def run_sim_fixtures(season: int, week: int, out: Path, *, client: Client) -> li
     return lines
 
 
-def _write_week_sim_or_warn(season: int, week: int, names: dict[int, str], client: Client) -> None:
+def _write_week_sim_or_warn(season: int, week: int, names: dict[int, str], client: Client, sim_runs: int) -> None:
     """Write week-NN/sim.json for a client that takes the sim package. A failure only logs a warning, because the
     page is built by now and a sim file never blocks it."""
     if "sim" not in client.values.packages:
         return
     try:
-        if run_week_sim(season, week, client=client, names=names) is None:
+        if run_week_sim(season, week, client=client, names=names, sim_runs=sim_runs) is None:
             log.info("week %d gives the sim no inputs: no week sim.json", week)
     except (BuildStopped, OSError, ValueError, KeyError) as err:
         log.warning("week sim.json not written for week %d: %s", week, err)

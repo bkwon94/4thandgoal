@@ -2,7 +2,7 @@
 # Run "make help" to list the targets.
 
 .DEFAULT_GOAL := help
-.PHONY: help check check-fast check-scripts check-site check-site-unit check-site-browser check-pipeline check-pipeline-parallel check-pipeline-parallel-1 check-pipeline-parallel-2 check-pipeline-serial check-api check-packages
+.PHONY: help check check-fast check-scripts check-site check-site-unit check-site-browser check-pipeline check-pipeline-parallel check-pipeline-parallel-1 check-pipeline-parallel-2 check-pipeline-serial check-api check-api-1 check-api-2 check-packages
 
 # The command of each app, per target. Each app owns its rules, so the root only calls them.
 site-check = pnpm --dir apps/site check
@@ -21,6 +21,8 @@ pipeline-check-parallel-1 = make -C apps/pipeline check-parallel-1
 pipeline-check-parallel-2 = make -C apps/pipeline check-parallel-2
 pipeline-check-serial = make -C apps/pipeline check-serial
 api-check = make -C apps/api check
+api-check-1 = make -C apps/api check-1
+api-check-2 = make -C apps/api check-2
 api-check-fast = make -C apps/api check-fast
 # The check of a package runs its Python side. The check of the site app typechecks and tests the site side of each
 # package, and a change in a package always selects the site, because the site depends on each package.
@@ -121,6 +123,13 @@ check-pipeline-serial: ## Run the serial half of the pipeline check: the tests t
 
 check-api: ## Run the full check of the API
 	@echo "==> api: check"; $(api-check)
+
+# CI splits the check of the API into 2 shard jobs. Shard 1 also runs lint and typecheck. Together they run the check.
+check-api-1: ## Run lint, typecheck, and shard 1 of 2 of the API tests
+	@echo "==> api: check-1"; $(api-check-1)
+
+check-api-2: ## Run shard 2 of 2 of the API tests
+	@echo "==> api: check-2"; $(api-check-2)
 
 # The packages run one after another, because two "uv run --exact --package" runs in one checkout break each other.
 check-packages: ## Run the full check of each package
