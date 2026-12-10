@@ -6,6 +6,8 @@ import re
 import unittest
 from pathlib import Path
 
+from ci_select import outputs
+
 REPO = Path(__file__).resolve().parent.parent
 WORKFLOW = (REPO / ".github/workflows/check.yml").read_text()
 
@@ -30,11 +32,11 @@ class TheUnitShards(unittest.TestCase):
     def test_each_shard_takes_its_count_from_the_matrix(self):
         self.assertEqual(env_value("site-unit", "BUN_TEST_SHARD"), "${{ matrix.shard }}/${{ strategy.job-total }}")
 
-    def test_only_a_pull_request_sets_a_base_so_a_push_to_main_runs_the_full_suite(self):
-        self.assertEqual(
-            env_value("site-unit", "BUN_TEST_BASE"),
-            "${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}",
-        )
+    def test_the_base_comes_from_the_select_job_which_gives_a_base_only_to_a_pull_request(self):
+        self.assertEqual(env_value("site-unit", "BUN_TEST_BASE"), "${{ needs.select.outputs.site-unit-base }}")
+        self.assertEqual(outputs(REPO, "push", "refs/heads/main", ["apps/site/src/lib/config.ts"])["site-unit-base"], "")
+        self.assertEqual(outputs(REPO, "pull_request", "refs/pull/9/merge", ["apps/site/src/lib/config.ts"])["site-unit-base"],
+                         "HEAD^1")
 
     def test_a_pull_request_checks_out_the_base_commit_for_the_diff(self):
         self.assertIn(

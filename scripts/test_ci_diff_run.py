@@ -1,0 +1,80 @@
+"""
+Tests the diff run of Check: a first job writes the selected jobs, each later job runs only when selected, and the gate
+passes a skipped job and fails a failed or cancelled one. Each case reads the real workflow, and the gate cases run the
+real script of the gate in bash. The spec is .scratch/fast-loop/PRD.md, AT-15, AT-16, and AT-22.
+"""
+import re
+import subprocess
+import unittest
+from pathlib import Path
+
+from ci_select import JOBS, outputs
+
+REPO = Path(__file__).resolve().parent.parent
+WORKFLOW = (REPO / ".github/workflows/check.yml").read_text()
+
+
+def job_text(name: str) -> str:
+    match = re.search(rf"^  {re.escape(name)}:\n(.*?)(?=^  \S|\Z)", WORKFLOW, re.M | re.S)
+    assert match, f"The workflow has no job {name}"
+    return match.group(1)
+
+
+def gate(results: str) -> subprocess.CompletedProcess:
+    """Runs the run block of the gate step with the results of the jobs that it needs."""
+    block = re.search(r"^        run: \|\n((?:^          .*\n|^\n)+)", job_text("check"), re.M).group(1)
+    script = "\n".join(line[10:] for line in block.splitlines())
+    return subprocess.run(["bash", "-e", "-c", script], env={"RESULTS": results, "PATH": "/usr/bin:/bin"},
+                          capture_output=True, text=True)
+
+
+class TheFirstJob(unittest.TestCase):
+    def test_the_select_job_runs_the_rule_and_gives_each_of_its_lines_as_a_job_output(self):
+        job = job_text("select")
+        self.assertIn("python3 -B scripts/ci_select.py", job)
+        for name in outputs(REPO, "push", "refs/heads/main", None):
+            with self.subTest(name=name):
+                self.assertIn(f"      {name}: ${{{{ steps.select.outputs.{name} }}}}\n", job)
+
+    def test_each_selected_job_needs_the_select_job_and_runs_only_when_selected(self):
+        for name in JOBS + ("rule-tests",):
+            with self.subTest(job=name):
+                job = job_text(name)
+                self.assertRegex("\n" + job, r"\n    needs: select\n")
+                self.assertIn(f"\n    if: needs.select.outputs.{name} == 'true'\n", "\n" + job)
+
+    def test_the_site_unit_job_takes_its_base_from_the_select_job(self):
+        self.assertIn("BUN_TEST_BASE: ${{ needs.select.outputs.site-unit-base }}", job_text("site-unit"))
+
+    def test_the_rule_tests_job_runs_the_python_tests_and_the_site_tests_of_the_selection(self):
+        job = job_text("rule-tests")
+        self.assertIn("${{ needs.select.outputs.python-tests }}", job)
+        self.assertIn("${{ needs.select.outputs.site-tests }}", job)
+
+
+class TheGate(unittest.TestCase):
+    def test_the_gate_needs_the_select_job_and_each_job_that_it_can_select(self):
+        needs = re.search(r"needs: \[(.*)\]", job_text("check")).group(1).split(", ")
+        self.assertEqual(sorted(needs), sorted(["select", "scripts", "rule-tests", *JOBS]))
+
+    def test_the_gate_passes_when_the_rule_skips_a_job(self):
+        # AT-15.
+        run = gate("success success skipped skipped success")
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_the_gate_fails_when_a_selected_job_fails_or_is_cancelled(self):
+        # AT-16.
+        for result in ("failure", "cancelled"):
+            with self.subTest(result=result):
+                run = gate(f"success skipped {result}")
+                self.assertEqual(run.returncode, 1)
+                self.assertIn(result, run.stdout)
+
+    def test_no_step_of_the_gate_reads_the_last_run_on_main(self):
+        # AT-22: a PR can merge while main is red.
+        self.assertNotIn("gh ", job_text("check"))
+        self.assertNotIn("main_run", WORKFLOW)
+
+
+if __name__ == "__main__":
+    unittest.main()
