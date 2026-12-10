@@ -30,15 +30,18 @@ def size(job: str) -> int:
     return len(match[1].split(", ")) if match else 1
 
 
-def runs_in_a_full_run(job: str) -> bool:
-    """A full run is a push to main. A job runs unless its if names a select output that is false or asks for a PR."""
-    condition = re.search(r"^    if: (.*)$", job, re.M)
-    if condition is None:
-        return True
-    selected = re.fullmatch(r"needs\.select\.outputs\.([a-z-]+) == 'true'", condition[1])
+def holds_in_a_full_run(term: str) -> bool:
+    selected = re.fullmatch(r"needs\.select\.outputs\.([a-z-]+) == 'true'", term)
     if selected:
         return FULL[selected[1]] == "true"
-    return condition[1] != "github.event_name == 'pull_request'"
+    return term != "github.event_name == 'pull_request'"
+
+
+def runs_in_a_full_run(job: str) -> bool:
+    """A full run is a push to main. A job runs unless a term of its if names a select output that is false or asks for
+    a PR."""
+    condition = re.search(r"^    if: (.*)$", job, re.M)
+    return condition is None or all(map(holds_in_a_full_run, condition[1].split(" && ")))
 
 
 def most_at_once(graph: dict[str, tuple[set[str], int]]) -> int:
@@ -86,6 +89,11 @@ class TheFullRun(unittest.TestCase):
         self.assertLessEqual(count, LIMIT, f"A full run of Check can start {count} jobs at the same time. Rule: a full run "
                              f"starts {LIMIT} jobs or fewer (.scratch/fast-loop/PRD.md, story 31). Fix: cut a shard, or "
                              "make a job need another job or skip a full run.")
+
+    def test_a_job_with_a_term_that_asks_for_a_pr_or_a_false_output_skips_a_full_run(self):
+        self.assertFalse(runs_in_a_full_run("    if: github.event_name != 'pull_request' && github.event_name == 'pull_request'\n"))
+        self.assertFalse(runs_in_a_full_run("    if: github.event_name != 'pull_request' && needs.select.outputs.rule-tests == 'true'\n"))
+        self.assertTrue(runs_in_a_full_run("    if: github.event_name != 'pull_request' && needs.select.outputs.api == 'true'\n"))
 
     def test_the_count_sees_each_shard_of_the_browser_matrix(self):
         self.assertEqual(full_run_graph(WORKFLOW)["site-browser"][1], 7)

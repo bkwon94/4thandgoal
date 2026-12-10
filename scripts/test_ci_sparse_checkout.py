@@ -87,7 +87,7 @@ def checkout_of(workflow: str, job: str) -> str:
 
 class TheLightCheckouts(unittest.TestCase):
     def test_the_jobs_of_a_records_run_drop_the_images_of_the_records_and_the_large_client_data(self):
-        for job in ("scripts", "rule-tests", "rule-tests-site"):
+        for job in ("scripts", "rule-tests", "rule-tests-python", "rule-tests-site"):
             block = checkout_of("check.yml", job)
             for pattern in (*IMAGE_PATTERNS, *DATA_PATTERNS):
                 with self.subTest(job=job, pattern=pattern):

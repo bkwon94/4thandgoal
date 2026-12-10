@@ -87,8 +87,8 @@ jobs:
 
   # The root scripts read the records and the code alike and run in seconds on python3 alone, so each run runs them.
   # A run off a pull request runs each test of the root scripts. A PR runs the scripts lane, which leaves out scripts/slow/.
-  # The job waits for no job, so it starts beside the select job. It reads the event, not the select job, because the
-  # select job and the job after it cost about 7 s of the 30 s of a records-only PR (AT-14).
+  # The job waits for no job, so it starts beside the select job. It reads the event, not the select job, because a wait
+  # for the select job costs one more runner start, about 10 s of the 30 s of a records-only PR (AT-14).
   # The jobs of a records run drop the images of the records and the large client data files, which no test of theirs
   # reads. The checkout then fetches about 95 MB, not about 710 MB, and takes about 3 s, not about 21 s.
   scripts:
@@ -113,7 +113,10 @@ jobs:
         if: github.event_name != 'pull_request'
         run: make check-scripts
 
+      # The 4 CPUs of a runner each run one test file at a time, so the lane takes about 3 s, not about 10 s (AT-14).
       - name: Run the scripts lane
+        env:
+          SCRIPTS_LANE_JOBS: 4
         if: github.event_name == 'pull_request'
         run: make check-scripts-lane
 
@@ -552,13 +555,13 @@ jobs:
           path: api-deploy/
           retention-days: 7
 
-  # The single tests of the selection that no selected job runs, such as the tracker rule tests of a records-only PR.
-  # The Python tests run in the pipeline env. On a PR the site tests run in the job rule-tests-site. On a push, such as a
-  # weekly publish, they run here, so a full run starts no rule-tests-site job and stays at 20 jobs at the same time.
+  # The single tests of the selection that no selected job runs, such as the tracker rule tests of a push of only records.
+  # The Python tests run in the pipeline env. On a PR the jobs rule-tests-python and rule-tests-site run them instead. On a
+  # push, such as a weekly publish, they run here, so a full run starts no PR job and stays at 20 jobs at the same time.
   # Each site test runs from apps/site, so Bun reads the preload.
   rule-tests:
     needs: select
-    if: needs.select.outputs.rule-tests == 'true'
+    if: github.event_name != 'pull_request' && needs.select.outputs.rule-tests == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -593,13 +596,13 @@ jobs:
         run: uv run --locked --exact --package cornerstone pytest -q ${PYTHON_TESTS//apps\/pipeline\//}
 
       - name: Set up pnpm
-        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
+        if: env.SITE_TESTS != ''
         uses: pnpm/action-setup@v6
         with:
           package_json_file: apps/site/package.json
 
       - name: Set up Node
-        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
+        if: env.SITE_TESTS != ''
         uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -607,23 +610,77 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Set up Bun
-        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
+        if: env.SITE_TESTS != ''
         uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: .bun-version
 
       - name: Install the site dependencies
-        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
+        if: env.SITE_TESTS != ''
         run: pnpm install --frozen-lockfile
 
       # The client build writes the generated files that the site tests import. Bun reads a path that starts with "../"
       # as a path, not as a name filter.
       - name: Run the site tests of the selection
-        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
+        if: env.SITE_TESTS != ''
         working-directory: apps/site
         run: |
           CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs
           bun test --isolate $(printf '../../%s ' $SITE_TESTS)
+
+  # The Python tests of the selection of a PR that no selected job runs. A wait for the select job costs one more runner
+  # start, about 10 s, so a records-only PR would pass 30 s (AT-14). The job waits for no job and runs the select rule
+  # itself, with the same step as the select job. Only a PR runs it: a push runs its Python tests in the job rule-tests,
+  # so a full run starts no extra job.
+  rule-tests-python:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 2
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+            !/.scratch/**/*.png
+            !/.scratch/**/*.gif
+            !/clients/*/data/**/players.json
+            !/clients/*/data/**/projections.json
+            !/clients/*/data/**/stats.json
+          sparse-checkout-cone-mode: false
+
+      - name: Select the jobs of the run
+        id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -o pipefail
+          base="HEAD^1"
+          if [ "$EVENT" = "push" ]; then
+            base="$BEFORE"
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE" || true
+          fi
+          python3 -B scripts/ci_select.py "$EVENT" "$REF" "$base" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Set up uv
+        if: steps.select.outputs.python-tests != ''
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      # The paths come from the repo root, and pytest runs from apps/pipeline, so each path loses that start.
+      - name: Run the Python tests of the selection
+        if: steps.select.outputs.python-tests != ''
+        working-directory: apps/pipeline
+        env:
+          PYTHON_TESTS: ${{ steps.select.outputs.python-tests }}
+        run: uv run --locked --exact --package cornerstone pytest -q ${PYTHON_TESTS//apps\/pipeline\//}
 
   # The site tests of the selection of a PR that no selected job runs. The setup of pnpm, Node, and Bun takes about 12 s,
   # and a wait for the select job adds about 7 s, so a records-only PR would pass 30 s (AT-14). The job waits for no job and
@@ -706,7 +763,7 @@ jobs:
   # selected nothing, so the gate fails on it too.
   check:
     if: always()
-    needs: [select, scripts, site-unit, site-browser, pipeline-parallel, pipeline-serial, api, packages, rule-tests, rule-tests-site]
+    needs: [select, scripts, site-unit, site-browser, pipeline-parallel, pipeline-serial, api, packages, rule-tests, rule-tests-python, rule-tests-site]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

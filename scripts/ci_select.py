@@ -1,11 +1,11 @@
 """
-The first job of Check and the job rule-tests-site run it. It prints the jobs that the run selects, one `<name>=<value>` line each, for
+The first job of Check and the jobs rule-tests-python and rule-tests-site run it. It prints the jobs that the run selects, one `<name>=<value>` line each, for
 $GITHUB_OUTPUT. Each later job runs only when its line says true, and the gate passes a skipped job.
 A pull request gets a diff run: the select rule of scripts/select_rule.py maps its changed paths to the jobs.
 A push to main gets a full run, so a break that a diff run missed cannot deploy. A weekly publish is the one exception:
 a push of only the publish folders of scripts/main_guard.py gets the select rule, so a new week goes live in minutes.
 A manual dispatch and a call from a deploy get a full run. A diff that git cannot list gets a full run too.
-The single tests of the selection that no selected job runs go to the jobs rule-tests and rule-tests-site, such as the
+The single tests of the selection that no selected job runs go to the jobs rule-tests, rule-tests-python, and rule-tests-site, such as the
 tracker rule tests of a records-only PR. Run `python3 scripts/ci_select.py <event> <ref> <base> [<head>]`. The head is HEAD by default. See ADR 0016 and the spec
 .scratch/fast-loop/PRD.md.
 """

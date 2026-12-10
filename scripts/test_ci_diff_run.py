@@ -42,11 +42,17 @@ class TheFirstJob(unittest.TestCase):
                 self.assertIn(f"      {name}: ${{{{ steps.select.outputs.{name} }}}}\n", job)
 
     def test_each_selected_job_needs_the_select_job_and_runs_only_when_selected(self):
-        for name in JOBS + ("rule-tests",):
+        for name in JOBS:
             with self.subTest(job=name):
                 job = job_text(name)
                 self.assertRegex("\n" + job, r"\n    needs: select\n")
                 self.assertIn(f"\n    if: needs.select.outputs.{name} == 'true'\n", "\n" + job)
+
+    def test_the_rule_tests_job_needs_the_select_job_and_runs_only_off_a_pull_request(self):
+        # AT-14: on a PR, the jobs rule-tests-python and rule-tests-site run the tests, so no job waits for select.
+        job = "\n" + job_text("rule-tests")
+        self.assertIn("\n    needs: select\n", job)
+        self.assertIn("\n    if: github.event_name != 'pull_request' && needs.select.outputs.rule-tests == 'true'\n", job)
 
     def test_the_select_step_fails_when_the_rule_crashes(self):
         # The runner starts a run block with "bash -e", so a pipe into tee must not hide the exit code of the rule.
@@ -64,6 +70,7 @@ class TheFirstJob(unittest.TestCase):
         self.assertNotIn("needs:", job)
         self.assertRegex(job, r"if: github\.event_name != 'pull_request'\n\s+run: make check-scripts\n")
         self.assertRegex(job, r"if: github\.event_name == 'pull_request'\n\s+run: make check-scripts-lane\n")
+        self.assertRegex(job, r"SCRIPTS_LANE_JOBS: 4\n\s+if: github\.event_name == 'pull_request'\n")
 
     def test_the_make_target_of_the_scripts_lane_runs_the_lane(self):
         target = re.search(r"^check-scripts-lane:.*\n\t(.*)", MAKEFILE, re.M)
@@ -80,7 +87,7 @@ class TheFirstJob(unittest.TestCase):
         job = job_text("rule-tests")
         self.assertIn("${{ needs.select.outputs.python-tests }}", job)
         self.assertIn("${{ needs.select.outputs.site-tests }}", job)
-        self.assertIn("if: github.event_name != 'pull_request' && env.SITE_TESTS != ''", job)
+        self.assertIn("if: env.SITE_TESTS != ''", job)
         for name in ("rule-tests", "rule-tests-site"):
             self.assertIn("bun test --isolate $(printf '../../%s ' $SITE_TESTS)", job_text(name))
 
@@ -93,11 +100,21 @@ class TheFirstJob(unittest.TestCase):
         self.assertIn("fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}", job)
         self.assertIn("${{ steps.select.outputs.site-tests }}", job)
 
+    def test_the_python_rule_tests_job_waits_for_no_job_and_runs_the_select_rule_itself(self):
+        # AT-14: a wait for the select job costs one more runner start, about 10 s of the 30 s of a records-only PR.
+        job = job_text("rule-tests-python")
+        self.assertNotIn("needs:", job)
+        self.assertIn("\n    if: github.event_name == 'pull_request'\n", "\n" + job)
+        self.assertEqual(run_block("rule-tests-python"), run_block("select"))
+        self.assertIn("fetch-depth: 2", job)
+        self.assertIn("PYTHON_TESTS: ${{ steps.select.outputs.python-tests }}", job)
+        self.assertIn("pytest -q ${PYTHON_TESTS//apps\/pipeline\//}", job)
+
 
 class TheGate(unittest.TestCase):
     def test_the_gate_needs_the_select_job_and_each_job_that_it_can_select(self):
         needs = re.search(r"needs: \[(.*)\]", job_text("check")).group(1).split(", ")
-        self.assertEqual(sorted(needs), sorted(["select", "scripts", "rule-tests", "rule-tests-site", *JOBS]))
+        self.assertEqual(sorted(needs), sorted(["select", "scripts", "rule-tests", "rule-tests-python", "rule-tests-site", *JOBS]))
 
     def test_the_gate_passes_when_the_rule_skips_a_job(self):
         # AT-15.
