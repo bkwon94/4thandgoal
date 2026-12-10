@@ -38,7 +38,7 @@ def site_member(root: Path, folder: str, name: str, needs: list[str]) -> None:
 
 def copy_selection(root: Path) -> None:
     """Copy the scripts of the selection into a test repo: the command, the select rule, and the scope."""
-    for name in ("changed_apps.py", "select_rule.py", "scope.py"):
+    for name in ("changed_apps.py", "select_rule.py", "path_readers.py", "scope.py"):
         shutil.copyfile(HERE / name, root / "scripts" / name)
 
 
