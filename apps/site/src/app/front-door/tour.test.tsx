@@ -3,9 +3,10 @@
  * with Bo Girds as Your team, and reads what a league mate sees: the Stop card, its copy, its count, and the seen key.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it, jest, mock, spyOn } from "bun:test";
 import { stubPhone } from "../../../test/phone";
 import { stubGlobal } from "../../../test/stubs";
+import { useFakeClock } from "../../../test/fake-clock";
 import { readFixtureSite } from "@/fixtures/sites";
 import { StopCard, StopCardContent, StopCardTitle } from "@cpc/design/ui/stop-card";
 import HomePage from "./door-page";
@@ -68,6 +69,8 @@ const queryButton = (card: HTMLElement, name: string) =>
 
 /* The page of these tests has its trades open, whatever the day of the build. */
 pinTradesOpen();
+
+useFakeClock();
 
 describe("the Tour of the front door", () => {
   it("shows Stop 1 on load to a browser with Your team and no seen key, with no team sheet (AT-2)", async () => {
@@ -161,7 +164,7 @@ describe("the Tour of the front door", () => {
     localStorage.setItem("cpc.tour-seen", "1");
     render(<HomePage />);
     await screen.findByRole("group", { name: "Suggestions" });
-    await new Promise((done) => setTimeout(done, 1000));
+    act(() => void jest.advanceTimersByTime(1000));
     expect(queryCard()).toBeNull();
   });
 
@@ -173,7 +176,7 @@ describe("the Tour of the front door", () => {
     });
     render(<HomePage />);
     await screen.findByRole("group", { name: "Suggestions" });
-    await new Promise((done) => setTimeout(done, 1000));
+    act(() => void jest.advanceTimersByTime(1000));
     expect(queryCard()).toBeNull();
   });
 
@@ -307,7 +310,7 @@ describe("the start of the Tour", () => {
     localStorage.removeItem("cpc.your-team");
     render(<HomePage />);
     await screen.findByRole("dialog", { name: "Which team is yours?" });
-    await new Promise((done) => setTimeout(done, 1000));
+    act(() => void jest.advanceTimersByTime(1000));
     expect(queryCard()).toBeNull();
     expect(document.querySelector("[data-tour-hole]")).toBeNull();
     await pickBoGirds();
@@ -349,7 +352,7 @@ describe("the start of the Tour", () => {
     document.body.append(layer);
     render(<HomePage />);
     await screen.findByRole("group", { name: "Suggestions" });
-    await new Promise((done) => setTimeout(done, 1000));
+    act(() => void jest.advanceTimersByTime(1000));
     expect(queryCard()).toBeNull();
     expect(document.querySelector("[data-tour-hole]")).toBeNull();
     layer.remove();
