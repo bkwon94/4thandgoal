@@ -2,7 +2,7 @@
 Maps changed paths to the tests that must run: the test groups, and the single test files that read a record.
 The commit hook and make check-fast read it through scripts/changed_apps.py. A record, in the sense of the evidence
 checks in scripts/scope.py, selects only the test files that read it, so both give one answer for GLOSSARY.md.
-Run `python3 scripts/select_rule.py <path>...` with paths from the repo root.
+Run `python3 scripts/select_rule.py [--base <ref>] <path>...` with paths from the repo root.
 """
 import json
 import re
@@ -11,6 +11,7 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
+import path_readers
 import scope
 
 # The groups of each app. A group has the name of its CI job. Each package is one group, such as packages/league.
@@ -50,6 +51,8 @@ class Selection:
     groups: list[str]
     # Single test files, as paths from the repo root.
     tests: list[str]
+    # How the site unit group runs: "full", "changed" with a Bun `--changed` base, or "none".
+    site_unit: str
 
 
 def _python_members(root: Path) -> dict[str, tuple[Path, set[str]]]:
@@ -96,20 +99,23 @@ def _forces_full(path: str, members: set[str]) -> bool:
         return True
     if path.startswith(FULL_STARTS):
         return True
-    return owner(path) not in members and not scope.is_record(path)
+    readers = path_readers.readers(path)
+    return path_readers.EVERY_GROUP in readers or (owner(path) not in members and not scope.is_record(path)
+                                                   and not readers)
 
 
 def _readers(path: str) -> set[str]:
     """The single test files that read a path."""
-    tests = {test for start, readers in RECORD_READERS.items() if path.startswith(start) for test in readers}
+    tests = {item for item in path_readers.readers(path) if "/" in item}
+    tests |= {test for start, readers in RECORD_READERS.items() if path.startswith(start) for test in readers}
     if PurePosixPath(path).name in RULES_FILES:
         tests.update(README_TESTS + HARNESS_TESTS)
     return tests
 
 
-def _groups_of(owners: set[str]) -> list[str]:
-    """The groups of the member folders, in the order of APP_GROUPS, then the packages by name."""
-    apps = [group for app, groups in APP_GROUPS.items() if app in owners for group in groups]
+def _groups_of(owners: set[str], named: set[str] = frozenset()) -> list[str]:
+    """The groups of the member folders and the named groups, in the order of APP_GROUPS, then the packages by name."""
+    apps = [group for app, groups in APP_GROUPS.items() for group in groups if app in owners or group in named]
     return apps + sorted(found for found in owners if found.startswith("packages/"))
 
 
@@ -125,7 +131,7 @@ def select(root: Path, files: list[str]) -> Selection:
     members = {**python, **_site_members(root)}
     owner_of = {name: str(owner(f"{folder}/x")) for name, (folder, _) in members.items()}
     if any(_forces_full(path, set(owner_of.values())) for path in files):
-        return Selection(True, _groups_of(set(owner_of.values())), tests)
+        return Selection(True, _groups_of(set(owner_of.values())), tests, "full")
     changed = {owner(path) for path in files if not path.startswith(SHARED_FIXTURES)}
     selected = {name for name, found in owner_of.items() if found in changed}
     if any(path.startswith(SHARED_FIXTURES) for path in files):
@@ -133,15 +139,21 @@ def select(root: Path, files: list[str]) -> Selection:
     # Add each member that needs a selected member, until no member is left to add.
     while more := {name for name, (_, needs) in members.items() if needs & selected} - selected:
         selected |= more
-    return Selection(False, _groups_of({owner_of[name] for name in selected}), tests)
+    named = {item for path in files for item in path_readers.readers(path) if "/" not in item}
+    groups = _groups_of({owner_of[name] for name in selected}, named)
+    site_unit = "full" if path_readers.SITE_UNIT in named else "changed" if path_readers.SITE_UNIT in groups else "none"
+    return Selection(False, groups, tests, site_unit)
 
 
 def main() -> None:
     files = sys.argv[1:]
+    base = files[1] if files[:1] == ["--base"] else "<base>"
+    files = files[2:] if files[:1] == ["--base"] else files
     selection = select(Path(__file__).resolve().parent.parent, files)
     print(scope.select(files)[0])
     print(f"full: {'yes' if selection.full else 'no'}")
     print(f"groups: {' '.join(selection.groups) or 'none'}")
+    print(f"site-unit: {f'bun test --changed={base}' if selection.site_unit == 'changed' else selection.site_unit}")
     print(f"tests: {' '.join(selection.tests) or 'none'}")
 
 

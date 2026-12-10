@@ -110,6 +110,47 @@ class TheFullSet(unittest.TestCase):
 
 
 
+class TheSitePaths(unittest.TestCase):
+    def test_a_site_source_file_selects_the_site_unit_group_with_a_changed_base_and_no_other_member(self):
+        # AT-1.
+        selection = select(REPO, ["apps/site/src/lib/config.ts"])
+        self.assertEqual((selection.groups, selection.site_unit, selection.full), (SITE, "changed", False))
+        self.assertIn("apps/site/src/readme-rule.test.ts", selection.tests)
+
+    def test_a_fixture_that_a_site_test_reads_with_fs_selects_that_test(self):
+        # AT-4.
+        selection = select(REPO, ["apps/site/src/fixtures/free-answer/block-list.sse"])
+        self.assertIn("apps/site/src/app/front-door/answer-block.test.ts", selection.tests)
+        self.assertEqual(selection.site_unit, "changed")
+
+    def test_a_client_toml_file_selects_the_site_tests_that_read_it(self):
+        # AT-5. The pipeline and the api read client.toml too, and the client build writes it into the generated files.
+        selection = select(REPO, ["clients/cpc/brand.toml"])
+        self.assertIn("apps/site/src/app/brand-tokens.test.ts", selection.tests)
+        self.assertTrue(selection.full)
+
+    def test_a_weekly_publish_selects_the_client_data_tests_and_the_site_build_and_not_every_group(self):
+        # AT-9, with the paths of the publish commit 7c0c71ae "Week 11".
+        selection = select(REPO, ["clients/norcal/published/2026/week-11/sim.json",
+                                  "clients/norcal/published/2026/week-11/topics.json"])
+        self.assertFalse(selection.full)
+        self.assertEqual((selection.groups, selection.site_unit), (["site-browser"] + PIPELINE + ["api"], "none"))
+        self.assertIn("apps/site/src/lib/data/published-files.test.ts", selection.tests)
+
+    def test_a_fixture_of_the_fixed_sites_runs_the_whole_site_unit_suite(self):
+        selection = select(REPO, ["apps/site/src/fixtures/sites/cpc/public/2026/rankings.json"])
+        self.assertEqual((selection.groups, selection.site_unit), (SITE, "full"))
+
+    def test_a_file_of_the_api_tests_that_a_site_test_reads_selects_that_test(self):
+        selection = select(REPO, ["apps/api/tests/fixtures/text-marks.json"])
+        self.assertIn("apps/site/src/app/front-door/text-block.test.tsx", selection.tests)
+        self.assertNotIn("site-unit", selection.groups)
+
+    def test_a_python_file_that_a_site_test_reads_selects_that_test(self):
+        selection = select(REPO, ["packages/managers/python/src/managers/tunables.py"])
+        self.assertIn("apps/site/src/grade-weights.test.ts", selection.tests)
+
+
 class TheCommand(unittest.TestCase):
     def run_rule(self, *paths: str) -> list[str]:
         return subprocess.run(["python3", "-B", str(REPO / "scripts/select_rule.py"), *paths], check=True,
@@ -117,7 +158,13 @@ class TheCommand(unittest.TestCase):
 
     def test_the_command_prints_the_scope_and_the_selection_of_the_paths(self):
         self.assertEqual(self.run_rule("GLOSSARY.md", ".scratch/fast-loop/MAP.md"),
-                         ["records only", "full: no", "groups: none", "tests: " + " ".join(sorted(TRACKER + README))])
+                         ["records only", "full: no", "groups: none", "site-unit: none",
+                          "tests: " + " ".join(sorted(TRACKER + README))])
+
+    def test_the_command_prints_the_changed_base_of_the_site_unit_group(self):
+        lines = self.run_rule("--base", "main", "apps/site/src/lib/config.ts")
+        self.assertEqual(lines[1:4], ["full: no", "groups: site-unit site-browser", "site-unit: bun test --changed=main"])
+        self.assertIn("site-unit: bun test --changed=<base>", self.run_rule("apps/site/src/lib/config.ts"))
         self.assertEqual(self.run_rule("apps/pipeline/src/cornerstone/cli.py", "uv.lock")[:2],
                          ["change of code", "full: yes"])
 
