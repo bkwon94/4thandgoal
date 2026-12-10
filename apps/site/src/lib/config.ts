@@ -32,3 +32,4 @@ export const finderOn = clientValues.finder;
 
 // The GoatCounter site code, from usage_code of client.toml. The count script loads only when it is set.
 export const usageCode = clientValues.usageCode;
+// A one-line comment for the fast-loop evidence, run 1.
