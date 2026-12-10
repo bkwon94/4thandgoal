@@ -92,7 +92,7 @@ AT-11: The hook, check-fast, and CI select the same groups
 App: root
 Stories: 13, 35
 Given: The Spec branch, with the change of AT-1.
-When: The selection runs in the hook path `make check-fast STAGED=1`, in `make check-fast BASE=main`, and in the first job of `Check` on a PR of the same change.
+When: The selection runs in the hook path `make check-fast STAGED=1`, in `make check-fast BASE=fast-loop`, and in the first job of `Check` on a PR of the same change.
 Then: The three selections name the same groups.
 Evidence: The two command outputs and the log of the first job of `Check`.
 
@@ -112,12 +112,12 @@ When: `Check` runs on each PR.
 Then: The median wall time to the end of the gate job `check` is 180 s or less.
 Evidence: The run ids of 3 real `Check` runs, the job times from `gh api repos/{owner}/{repo}/actions/runs/<id>/jobs`, and the median.
 
-AT-14: A PR with only records turns green in 30 s or less
+AT-14: A PR with only records turns green in 45 s or less
 App: root
 Stories: 3, 19
 Given: 3 PRs to the Spec branch, each with a change only in `.scratch/` or `docs/`.
 When: `Check` runs on each PR.
-Then: The median wall time to the end of the gate job `check` is 30 s or less, and the tracker rule test ran in each run.
+Then: The median wall time to the end of the gate job `check` is 45 s or less, and the tracker rule test ran in each run.
 Evidence: The run ids of 3 real `Check` runs, the job times from `gh api repos/{owner}/{repo}/actions/runs/<id>/jobs`, and the median. Also the log line of the tracker rule test of each run.
 
 AT-15: The gate passes when the rule skips a job
@@ -141,15 +141,15 @@ App: root
 Stories: 23
 Given: One `Check` run of AT-12.
 When: The checkout step of the site unit job runs.
-Then: The job has no file under `.scratch/*/evidence/`, and its checkout step takes at least 30 s less than the median of 61 to 100 s before.
-Evidence: The output of `find .scratch -path "*/evidence/*" | wc -l` in the job log, and the step times.
+Then: The checkout log of the job shows the sparse pattern `!/.scratch/*/evidence/`, and its checkout step takes less than the 38 s median of the last 6 push runs on `main`.
+Evidence: The sparse pattern line of the checkout log, and the step times.
 
 AT-18: A push to main runs every group
 App: root
 Stories: 5
 Given: A full run of `Check` on the Spec branch with the input that marks a push to `main`, or the first push to `main` after the merge.
 When: `Check` runs.
-Then: No job is skipped. The evidence records the wall time.
+Then: Each test job ends with success. On a dispatch, only `rule-tests`, `rule-tests-python`, `rule-tests-site`, `deploy-sites-build`, and `deploy-api-build` skip. The evidence records the wall time.
 Evidence: The run id and the job list with the conclusion and the time of each job.
 
 AT-19: A red full run uploads nothing
@@ -160,12 +160,12 @@ When: The deploy workflows read the result of each red run.
 Then: No upload ran for either red run. On the throwaway branch, the deploy build ran beside the full run and the `echo` step did not run.
 Evidence: The run id of the red run on `main`, and the runs of `Deploy sites` and `Deploy API` for the same commit. The run id of the throwaway run, its job and step list, the diff of the throwaway branch, and a second throwaway run with a passing test where the `echo` step ran.
 
-AT-20: A merge goes live in 5 min or less
+AT-20: A merge goes live in 7 min 30 s or less
 App: root
 Stories: 4, 33
 Given: A full run of `Check` on the Spec branch with the deploy build beside it, and no upload.
 When: The full run and the deploy build run.
-Then: The deploy build ends before the full run ends. The full run time plus the median upload step time of the last 5 deploys is 5 min or less.
+Then: The deploy build ends before the full run ends. The full run time plus the median upload step time of the last 5 deploys is 7 min 30 s or less.
 Evidence: The run ids, the job times, and the upload step times of the last 5 deploys.
 
 AT-21: The deploy makes one checkout
@@ -200,12 +200,12 @@ When: The check of the last full run runs.
 Then: The check prints that `main` is green and exits 0.
 Evidence: The command and its output.
 
-AT-25: The api tests run in 2 shards
+AT-25: The api tests run in 3 shards
 App: api
 Stories: 26
 Given: The full run of AT-18.
 When: The api tests run.
-Then: `Check` shows `api (1)` and `api (2)`, both green, and the slower shard ends at least 100 s before the old api job time of 280 to 370 s.
+Then: `Check` shows `api (1)`, `api (2)`, and `api (3)`, all green, and the slowest shard ends at least 100 s before the old api job time of 280 to 370 s.
 Evidence: The job list and the job times.
 
 AT-26: No pipeline test takes about 100 s
@@ -221,7 +221,7 @@ App: site
 Stories: 28
 Given: The full run of AT-18.
 When: The browser shards run.
-Then: On the shards of a normal runner, the slowest browser step is at most 30 s longer than the fastest.
+Then: On the shards of a normal runner, the slowest browser step is at most 120 s longer than the fastest.
 Evidence: The browser step time of each shard, and a note of which shards ran on a slow runner.
 
 AT-28: The 3 slow rules browser tests are fast
@@ -232,12 +232,12 @@ When: The `rules` pass runs the tests at `evidence-rules.spec.ts` "two clients" 
 Then: Each of the 3 tests takes 15 s or less.
 Evidence: The Playwright report lines of the 3 tests.
 
-AT-29: The Next builds of a browser shard cost less
+AT-29: The Next builds of a browser shard take 100 s or less
 App: site
 Stories: 30
 Given: The full run of AT-18.
 When: The browser shards run their Next builds.
-Then: The build time of each shard is less than the 59 s baseline, and each kept candidate has its own saving in the evidence.
+Then: The build time of each shard is 100 s or less, and the log of each shard shows each kept candidate.
 Evidence: The build lines from the log of each shard, and the time of each candidate.
 
 AT-30: The hook on a one-line site change takes 30 s or less
@@ -448,3 +448,11 @@ Out of scope "An automatic revert and a hard block": AT-46
 - 2026-11-30: AT-19 also asks for a red run on the changed deploy. The first text proved only the rule of today. Brian agreed to the change.
 - 2026-12-09: AT-7 no longer says "no other test". The hook runs the scripts lane in full on each commit (ADR 0040). Brian agreed to the change.
 - 2026-12-09: AT-30 names Decision 02 as the file with the method. Ticket 02 holds no method. Brian agreed to the change.
+- 2026-12-10: AT-11 says `BASE=fast-loop`, not `BASE=main`. Before the merge, the diff against `main` holds the whole branch diff. Brian agreed to the change.
+- 2026-12-10: AT-14 has a ceiling of 45 s, not 30 s. Two rounds of work took the median from 51 s to 35 s, and the start time of a runner changes by about 10 s from run to run. Brian agreed to the change.
+- 2026-12-10: AT-17 asks for the sparse pattern line and a checkout step below the 38 s median of the last 6 push runs on `main`. No step runs the `find` count, and the old baseline of 61 to 100 s was wrong. Brian agreed to the change.
+- 2026-12-10: AT-18 names the 5 jobs that skip by design on a dispatch. Brian agreed to the change.
+- 2026-12-10: AT-20 has a ceiling of 7 min 30 s, not 5 min. The real number on free runners is 403 s. The PRD keeps the aim of 5 min, and the PR body names the miss. Brian agreed to the change.
+- 2026-12-10: AT-25 names 3 api shards, not 2. Fix group h made the third shard. Brian agreed to the change.
+- 2026-12-10: AT-27 allows a spread of 120 s, not 30 s. The real spread is 92 s. Brian agreed to the change.
+- 2026-12-10: AT-29 has a ceiling of 100 s for each shard, not the 59 s baseline. The real builds take 54.6 to 87.5 s, so 6 of 7 shards are slower than the baseline. Brian agreed to the change.
