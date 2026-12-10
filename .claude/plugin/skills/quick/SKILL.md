@@ -97,7 +97,7 @@ Each subagent may reply in one of four ways:
 
 - **A report.** Go to the next item.
 - **`STUCK: <reason>`.** Set `Status: blocked` in the quick file. Add the reason under `## Comments`. Commit. Run `python3 scripts/queue.py push <path>`. Stop, and tell Brian the item and the reason. Open no PR.
-- **`NEEDS SCREENSHOT: <what>`.** The bug shows only on the phone of Brian. Ask Brian for one screenshot of a LAN probe page, per the lesson of PR #40. Give him the bare URL and what to capture. Give the screenshot path to a fresh subagent of the same item, with the same brief.
+- **`NEEDS SCREENSHOT: <what>`.** The bug shows only on the phone of Brian. Ask Brian for one screenshot of a LAN probe page. Give him the bare URL and what to capture. Give the screenshot path to a fresh subagent of the same item, with the same brief.
 - **`BOUNDARY: <finding>`.** Check the four rules again with the finding. If a rule fails, do the boundary stop below. If no rule fails, start a fresh subagent of the same item.
 
 Brian can also tell the run that a fix needs more, such as a new field in `page.json`. Check the four rules again in the same way.
