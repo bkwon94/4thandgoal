@@ -1,9 +1,9 @@
 # Deploys the Cornerstone API to Fly.
-# It runs after a green check of a push to main that changes the API, the pipeline, a package it imports, the values of
-# a client, the sim file of a published week, the root uv files, or this workflow. A manual dispatch on main checks and
-# deploys with no path gate.
+# The job deploy-api-build of check.yml builds the image beside the full run, so only the start of the image waits for
+# green. It builds after a push to main that changes the API, the pipeline, a package it imports, the values of a client,
+# the sim file of a published week, the root uv files, or a workflow of the deploy. A manual dispatch on main checks,
+# builds, and deploys with no path gate.
 # The check workflow runs once for each push to main, and this workflow starts from its workflow_run event.
-# workflow_run has no path filter, so the job changes diffs the pushed commit against its parent.
 name: Deploy API
 
 on:
@@ -15,73 +15,33 @@ on:
   # Example: gh workflow run deploy-api.yml --repo bkwon94/4thandgoal --ref main
   workflow_dispatch:
 
-# Each job only reads the repo, so the token gets no write scope.
+# The token reads the repo, and reads the artifact of the check run.
 permissions:
   contents: read
+  actions: read
 
 jobs:
-  # A dispatch deploys a commit that no check saw, so it runs the check first. A workflow_run already has a green check.
+  # A dispatch deploys a commit that no check saw, so it runs the check and the build first. A workflow_run already has both.
   # The deploy runs from main only, so a dispatch from another branch runs nothing.
   check:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/check.yml
     with:
       ref: ${{ github.sha }}
-
-  # The path gate of a workflow_run. It runs only for a green check of a push, the old push trigger of this workflow.
-  changes:
-    if: >-
-      github.event_name == 'workflow_run'
-      && github.event.workflow_run.conclusion == 'success'
-      && github.event.workflow_run.event == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      api: ${{ steps.diff.outputs.api }}
-    steps:
-      # The parent commit must be present for the diff, so the fetch takes two commits.
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-          fetch-depth: 2
-          sparse-checkout: |
-            /*
-            !/.scratch/*/evidence/
-          sparse-checkout-cone-mode: false
-      # A squash merge puts one commit on main, so the diff against the parent holds the whole change.
-      # The weekly publish pushes two commits, and the last one holds the published week. The image holds the sim file of
-      # the week, and the What-if reads the latest one, so a publish of a sim file deploys the API.
-      # The glob magic gives each pattern the meaning of a GitHub path filter: "*" stops at "/", and "**" does not.
-      - name: Find a change to a path of the API
-        id: diff
-        env:
-          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-        run: |
-          if git diff --quiet "${HEAD_SHA}^" "${HEAD_SHA}" -- \
-            ':(glob)apps/api/**' \
-            ':(glob)apps/pipeline/**' \
-            ':(glob)packages/league/python/**' \
-            ':(glob)packages/facts/python/**' \
-            ':(glob)packages/analyzer/python/**' \
-            ':(glob)clients/*/client.toml' \
-            ':(glob)clients/*/prompts/**' \
-            ':(glob)clients/*/published/*/week-*/sim.json' \
-            'pyproject.toml' \
-            'uv.lock' \
-            '.github/workflows/deploy-api.yml'; then
-            echo "api=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "api=true" >> "$GITHUB_OUTPUT"
-          fi
+      deploy: api
+    secrets:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
 
   # A green check is the approval, so no environment gate holds the deploy.
   deploy:
-    needs: [check, changes]
-    # Each event skips one of the two jobs it needs, so !cancelled() lets this job run, and the rest picks the gate.
+    needs: check
+    # A workflow_run skips the job check, so !cancelled() lets this job run, and the rest picks the gate of each event.
     if: >-
       !cancelled() && (
         (github.event_name == 'workflow_dispatch' && needs.check.result == 'success')
-        || (github.event_name == 'workflow_run' && needs.changes.outputs.api == 'true')
+        || (github.event_name == 'workflow_run'
+            && github.event.workflow_run.conclusion == 'success'
+            && github.event.workflow_run.event == 'push')
       )
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -90,22 +50,20 @@ jobs:
     concurrency:
       group: fly-deploy
       cancel-in-progress: false
-    # fly.toml and the Dockerfile sit in apps/api. The build context is the repo root, because the API is a member
-    # of the root uv workspace, so the step runs at the root and passes each path as a flag.
     steps:
-      # A workflow_run starts on the latest commit of main, so the checkout names the commit that the check saw.
-      - uses: actions/checkout@v7
+      # A workflow_run reads the build of the check run that started it. A dispatch reads the build of its own run.
+      - name: Get the image name of the API
+        uses: actions/download-artifact@v8
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
-          sparse-checkout: |
-            /*
-            !/.scratch/*/evidence/
-          sparse-checkout-cone-mode: false
+          name: api-deploy
+          path: api-deploy
+          run-id: ${{ github.event.workflow_run.id || github.run_id }}
+          github-token: ${{ github.token }}
+      # The build writes no image file when the path gate finds no change of the API, so the job deploys nothing.
       - uses: superfly/flyctl-actions/setup-flyctl@v1
-      # --remote-only builds the image on a Fly builder, so the runner needs no Docker.
+        if: hashFiles('api-deploy/image') != ''
       - name: Deploy the API
-        run: >-
-          flyctl deploy . --remote-only --config apps/api/fly.toml --dockerfile apps/api/Dockerfile
-          --ignorefile apps/api/Dockerfile.dockerignore
+        if: hashFiles('api-deploy/image') != ''
+        run: flyctl deploy --config api-deploy/fly.toml --image "$(cat api-deploy/image)"
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

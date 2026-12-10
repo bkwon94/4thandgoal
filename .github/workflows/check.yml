@@ -1,8 +1,8 @@
 # Runs the full check of each member of the repo on each push to main and on each pull request.
 # One job per member runs at the same time, and the gate job "check" needs them all, so the check name stays "check".
 # A branch with a PR runs once, because a push to a branch alone does not start it.
-# The deploy workflows keep their own build steps. Each deploy starts from the workflow_run event of this workflow,
-# so a push to main runs the check once. A manual dispatch of a deploy calls this workflow for the ref it deploys.
+# On a push to main, the build jobs of the deploys run beside the tests. Each deploy starts from the workflow_run event of
+# this workflow and uploads that build. A manual dispatch of a deploy calls this workflow for the ref it deploys.
 # workflow_run fires once, when every job ends, and its conclusion is success only if each job succeeded.
 name: Check
 
@@ -17,6 +17,14 @@ on:
       ref:
         type: string
         default: ""
+      # A deploy by hand passes what it deploys, sites or api, so the run builds it. Empty means no build of a deploy.
+      deploy:
+        type: string
+        default: ""
+    secrets:
+      # The build of the API image on a Fly builder needs it. Only the API deploy by hand passes it.
+      FLY_API_TOKEN:
+        required: false
 
 permissions:
   contents: read
@@ -338,6 +346,135 @@ jobs:
 
       - name: Run the check of each package
         run: make check-packages
+
+  # The deploy builds beside the full run, so only the upload waits for green. Each build job needs no other job, and the
+  # gate does not wait for it. A failed build still makes the run red, and a red run starts no deploy. The deploy
+  # workflows start from the workflow_run event of this workflow and upload the artifact of the build job.
+  # A manual dispatch of a deploy calls this workflow with the input deploy, so it builds what it deploys.
+  deploy-sites-build:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'sites'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/site
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
+
+      # The pnpm version comes from the packageManager field of the site package.json.
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/site/package.json
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # One folder per client under clients/ with a client.toml, so a second client adds no workflow code.
+      # The prebuild step writes wrangler.jsonc for CLIENT: the Worker name is the slug, and the assets are out/.
+      # The next build replaces out/, so each export moves to deploy/<slug>/ with its wrangler.jsonc.
+      - name: Build and check the export of each client
+        run: |
+          for file in ../../clients/*/client.toml; do
+            slug=$(basename "$(dirname "$file")")
+            CLIENT="$slug" pnpm build
+            CLIENT="$slug" pnpm check:export
+            mkdir -p "deploy/$slug"
+            mv out "deploy/$slug/out"
+            cp wrangler.jsonc "deploy/$slug/"
+          done
+
+      - name: Keep the exports for the deploy
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-deploy
+          path: apps/site/deploy/
+          include-hidden-files: true
+          retention-days: 7
+
+  # The path gate decides which push builds the API. A dispatch of the API deploy builds with no path gate.
+  # --remote-only builds the image on a Fly builder, so the runner needs no Docker. --build-only --push keeps the image in
+  # the registry of Fly, and the deploy starts it after green.
+  deploy-api-build:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.deploy == 'api'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # The parent commit must be present for the diff, so the fetch takes two commits.
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 2
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+          sparse-checkout-cone-mode: false
+      # A squash merge puts one commit on main, so the diff against the parent holds the whole change.
+      # The weekly publish pushes two commits, and the last one holds the published week. The image holds the sim file of
+      # the week, and the What-if reads the latest one, so a publish of a sim file deploys the API.
+      # The glob magic gives each pattern the meaning of a GitHub path filter: "*" stops at "/", and "**" does not.
+      - name: Find a change to a path of the API
+        id: diff
+        if: github.event_name == 'push'
+        env:
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if git diff --quiet "${HEAD_SHA}^" "${HEAD_SHA}" -- \
+            ':(glob)apps/api/**' \
+            ':(glob)apps/pipeline/**' \
+            ':(glob)packages/league/python/**' \
+            ':(glob)packages/facts/python/**' \
+            ':(glob)packages/analyzer/python/**' \
+            ':(glob)clients/*/client.toml' \
+            ':(glob)clients/*/prompts/**' \
+            ':(glob)clients/*/published/*/week-*/sim.json' \
+            'pyproject.toml' \
+            'uv.lock' \
+            '.github/workflows/check.yml' \
+            '.github/workflows/deploy-api.yml'; then
+            echo "api=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "api=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: superfly/flyctl-actions/setup-flyctl@v1
+        if: github.event_name != 'push' || steps.diff.outputs.api == 'true'
+      # The folder api-deploy holds the config and the name of the image. With no image file, the deploy uploads nothing.
+      - name: Build the image of the API
+        if: github.event_name != 'push' || steps.diff.outputs.api == 'true'
+        run: |
+          label="deploy-$(git rev-parse HEAD)"
+          flyctl deploy . --build-only --push --remote-only --image-label "$label" --config apps/api/fly.toml \
+            --dockerfile apps/api/Dockerfile --ignorefile apps/api/Dockerfile.dockerignore
+          app=$(sed -n -E 's/^app = "(.*)"/\1/p' apps/api/fly.toml)
+          mkdir -p api-deploy
+          echo "registry.fly.io/$app:$label" > api-deploy/image
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      - name: Keep the config of the API for the deploy
+        run: |
+          mkdir -p api-deploy
+          cp apps/api/fly.toml api-deploy/
+      - name: Keep the image name for the deploy
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-deploy
+          path: api-deploy/
+          retention-days: 7
 
   # The gate. It runs even if a job fails or is cancelled, and fails unless each job succeeded.
   # A skipped gate counts as a pass on a PR, so "if: always()" keeps the gate from a skip.

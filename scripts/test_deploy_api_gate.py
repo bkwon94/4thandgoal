@@ -1,5 +1,5 @@
 """
-Tests the path gate of deploy-api.yml: which push to main deploys the API. Each case commits files to a real git repo in
+Tests the path gate of the job deploy-api-build of check.yml: which push to main builds and deploys the API. Each case commits files to a real git repo in
 a temp folder, and runs the script of the gate step of the real workflow on that commit.
 """
 import os
@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-WORKFLOW = (REPO / ".github/workflows/deploy-api.yml").read_text()
+WORKFLOW = (REPO / ".github/workflows/check.yml").read_text()
 # A real sim file of the last published week. The temp repo publishes it as a file that its parent commit does not hold.
 SIM_FILE = sorted(REPO.glob("clients/*/published/*/week-*/sim.json"))[-1]
 # A commit hook sets GIT_INDEX_FILE and GIT_DIR. The test repo drops them, so its commands never touch the real index.
