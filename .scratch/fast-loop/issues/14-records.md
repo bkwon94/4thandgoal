@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-41, AT-43, AT-44, AT-45, 
 
 **Blocked by:** 05, 09, 10, 11.
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The ADR records the diff run, the full run, the lock, the cleanup, and the reasons.
 - [x] The glossary has Diff run, Full run, and Select rule, each with one meaning.
