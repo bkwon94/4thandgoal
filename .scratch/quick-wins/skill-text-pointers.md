@@ -1,7 +1,7 @@
 # Skill text pointers
 
 Kind: quick-win
-Status: in-progress
+Status: done
 Branch: `win-skill-text-pointers`.
 Source: the session of 2026-12-09.
 Boundary: holds. 5 items of one kind; no new term or ADR; no moved seam; each done condition is one sentence.
@@ -53,3 +53,8 @@ Test verdict: none
 Smoke: none, no site or API change.
 
 ## Comments
+
+- Closes with the squash merge of the PR of `win-skill-text-pointers`. Commits: `0bf29cd7`, `c45a33ee`, `eb20efc2`, `ebf4447d`, `d6d4abfb`. Date: 2026-12-09.
+- `make check-fast BASE=main` passes, and each item is text only, so no loop ran.
+- Five flags of the prompt audit stay open for Brian: the format lines that only a Rule test holds (ADR 0040), the approval count of `plan/build-out.md`, the step numbers of the Retro, the skill name `prototype`, and the subagent per item of `4ag:quick`.
+- Read 23 files: the 18 files under .claude/plugin/skills/, AGENTS.md, docs/agents/issue-tracker.md, docs/adr/0033-a-quick-run-skips-the-spec-flow.md, GLOSSARY.md, .scratch/quick-wins/stale-agent-text.md.
