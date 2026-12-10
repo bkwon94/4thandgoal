@@ -33,3 +33,4 @@ export function currentWaiverHref(): string | null {
   const latest = listWaiverWeeks().at(-1);
   return latest ? waiverHref(latest.season, latest.week) : null;
 }
+// A one-line comment for the fast-loop evidence, AT-12 run 3.
