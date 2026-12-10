@@ -25,3 +25,4 @@ export const managerHref = (season: string, rosterId: number) =>
 export { managerHrefFrom, managerHrefOrNull };
 /* The logo is a plain img on every page, and its src is a path from the root. A client with no logo gives null. */
 export const logoSrc = (logo: string | null) => logo;
+// A one-line comment for the fast-loop evidence, AT-12 run 2.
