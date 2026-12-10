@@ -10,9 +10,24 @@ import {
   type BrowserContextOptions,
   type Page,
 } from "@playwright/test";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  closeSync,
+  mkdirSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+  readSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
-import { checkStep, LOCAL_API, runSteps, type EvidenceTest, type Step } from "./evidence";
+import {
+  checkStep,
+  LOCAL_API,
+  runSteps,
+  writePageShot,
+  type EvidenceTest,
+  type Step,
+} from "./evidence";
 import { openPage } from "./floor";
 
 /*
@@ -372,7 +387,8 @@ async function runFlow(
   page.on("console", (message) => {
     if (
       message.type() !== "error" ||
-      isOtherHostLoad(message.text(), message.location().url, url, api)
+      isOtherHostLoad(message.text(), message.location().url, url, api) ||
+      isWebKitViewportKey(message.text())
     )
       return;
     causes.push(`console error: ${message.text()}`);
@@ -405,11 +421,22 @@ async function runFlow(
   }
   // A shot of the page as it failed, so the Judge and the agent see the cause.
   if (causes.length > 0)
-    await page
-      .screenshot({ path: join(folder, `fail-${size.width}-${THEME}.png`), fullPage: true })
-      .catch(() => undefined);
+    await writePageShot(page, join(folder, `fail-${size.width}-${THEME}.png`)).catch(
+      () => undefined,
+    );
   await context.close();
   return causes;
+}
+
+/*
+ * WebKit logs this exact line for the viewport key interactive-widget. Chrome on Android uses that key, so the site
+ * keeps it. The log is no fault of the page. A different console error still fails the flow.
+ */
+const WEBKIT_VIEWPORT_KEY =
+  'Viewport argument key "interactive-widget" not recognized and ignored.';
+
+function isWebKitViewportKey(text: string): boolean {
+  return text === WEBKIT_VIEWPORT_KEY;
 }
 
 /*
@@ -441,9 +468,37 @@ function isForeignLocal(target: string, site: string, api: string): boolean {
 
 const seconds = (start: number) => `${((Date.now() - start) / 1000).toFixed(1)} s`;
 
+/* The pixel width and height of a PNG, from its header. The read stops at the header. */
+function pngSize(file: string): { width: number; height: number } {
+  const fd = openSync(file, "r");
+  try {
+    const header = Buffer.alloc(24);
+    if (readSync(fd, header, 0, 24, 0) < 24 || header.toString("ascii", 12, 16) !== "IHDR") {
+      throw new Error(`${file} is not a png`);
+    }
+    return { width: header.readUInt32BE(16), height: header.readUInt32BE(20) };
+  } finally {
+    closeSync(fd);
+  }
+}
+
+/* The pixel size of each shot of one passing size, as width x height. A fail shot stays out of this list. */
+function passShotSizes(folder: string, width: number): string {
+  const mark = new RegExp(`(?:^|-)${width}-${THEME}\\.png$`);
+  return readdirSync(folder)
+    .filter((name) => mark.test(name) && !name.startsWith("fail-"))
+    .sort()
+    .map((name) => {
+      const size = pngSize(join(folder, name));
+      return `${size.width}x${size.height}`;
+    })
+    .join(" ");
+}
+
 /*
  * Runs each flow at each size, and writes smoke.log into the smoke folder. Each flow runs at each size even after a
- * failure, so the log names each cause of one run. The result lists each failure as one line of the log.
+ * failure, so the log names each cause of one run. A pass line names the pixel size of each shot of that size.
+ * The result lists each failure as one line of the log.
  */
 export async function runSmoke(options: SmokeOptions): Promise<{ failures: string[] }> {
   mkdirSync(options.out, { recursive: true });
@@ -470,7 +525,10 @@ export async function runSmoke(options: SmokeOptions): Promise<{ failures: strin
           options.out,
         );
         const where = `${flow.name} ${size.name} ${size.browser}`;
-        if (causes.length === 0) log(`PASS ${where} in ${seconds(start)}`);
+        if (causes.length === 0) {
+          const shots = passShotSizes(join(options.out, flowSlug(flow.name)), size.width);
+          log(`PASS ${where} in ${seconds(start)}${shots === "" ? "" : ` shot ${shots}`}`);
+        }
         for (const cause of causes) {
           const line = `FAIL ${where}: ${cause}`;
           failures.push(line);
