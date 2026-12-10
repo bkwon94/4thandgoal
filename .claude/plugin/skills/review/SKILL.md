@@ -29,7 +29,7 @@ Run `python3 scripts/preflight.py review`.
 1. Read the comments with the commands of [`github.md`](github.md). Find each comment that needs an action.
 2. Check `VERDICTS.md` and the latest Test verdicts comment of Brian with the verdict script, as [`github.md`](github.md#the-test-verdicts) shows. Each offense needs an action.
 3. Act on each item with the table below.
-4. Run `make check-fast BASE=main` in the worktree. If it fails, fix it before the push. If you cannot fix it, stop and tell Brian. The CI check `Check` on the PR runs the full check after the push.
+4. Run `make check-fast BASE=main` in the worktree. If it fails, fix it before the push. If you cannot fix it, stop and tell Brian. The CI check `Check` on the PR runs the diff run after the push.
 5. Push with a plain `git push`. Never force-push, never squash, and never use `--no-verify`.
 6. Reply to each comment, as [`github.md`](github.md#replies) shows.
 7. Post one round comment: one line for each action. Give Brian the same list in the session.

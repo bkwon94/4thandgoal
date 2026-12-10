@@ -12,7 +12,7 @@ The evidence states what the instrument showed. Only the Judge gives a Test verd
 
 ## The background check
 
-Run one full check for each spec (`.scratch/fast-cycle/decisions/05-grill-local-full-check.md`). It adds no wall time, because the evidence stage takes longer than the check.
+Run one `make check` for each spec (`.scratch/fast-cycle/decisions/05-grill-local-full-check.md`). It adds no wall time, because the evidence stage takes longer than the check.
 
 1. Start it first, before the first test. Run `make check` in the Spec worktree, and run it in the background. Write the output to a log file in a scratch folder outside the repo, such as `make check > <scratch>/<slug>-check.log 2>&1`. A log in the repo is an untracked file, so the first step of stage 4 fails and the log can get into an evidence commit.
 2. Write down the start time.
@@ -25,7 +25,7 @@ The site evidence runner does not use `uv run`, so it runs at the same time. A p
 Before the push, read the result of the run.
 
 - A green run needs no more work. The push does not wait on a run that is already green.
-- Fix a red run before the push. Run again only the check of the failed member: `make -C apps/<app> check`. Do not run the full check again.
+- Fix a red run before the push. Run again only the check of the failed member: `make -C apps/<app> check`. Do not run `make check` again.
 - If a test of the spec covers the background check, record the start time, the end time, and the last lines of the log in its evidence.
 
 ## The smoke run

@@ -206,8 +206,8 @@ class TheWorkflow(unittest.TestCase):
         self.assertNotIn("python3 -B scripts/rerun.py", self.TEXT)
 
     def test_the_job_goes_on_only_when_the_scope_selects_the_rerun(self):
-        self.assertIn('python3 -B rerun-main/scripts/scope.py "origin/$BASE_REF" "$HEAD"', self.TEXT)
-        self.assertIn('*" rerun "*) ;;', self.TEXT)
+        self.assertIn("python3 -B rerun-main/scripts/scope.py HEAD^1 HEAD", self.TEXT)
+        self.assertIn('*" rerun "*) echo "run=true"', self.TEXT)
         self.assertIn("records only, so this run checks no loop and passes", self.TEXT)
 
     def test_the_workflow_names_no_model_key_and_no_secret(self):

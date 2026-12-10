@@ -189,7 +189,7 @@ class TheWorkflow(unittest.TestCase):
     def test_the_workflow_runs_the_scripts_of_the_default_branch(self):
         self.assertIn("ref: ${{ github.event.repository.default_branch }}\n          path: base", self.workflow)
         self.assertIn("python3 -B base/scripts/rebuild.py --base base --head head", self.workflow)
-        self.assertIn("../base/scripts/scope.py", self.workflow)
+        self.assertIn("python3 -B base/scripts/scope.py HEAD^1 HEAD", self.workflow)
 
     def test_the_workflow_passes_each_list_of_approved_diffs_that_the_pr_adds_or_changes(self):
         self.assertIn("'.scratch/*/REBUILD.md' '.scratch/bugs/*.md' '.scratch/quick-wins/*.md'", self.workflow)

@@ -65,9 +65,9 @@ The Judge, a fresh subagent that did not build the work, gave each Test verdict 
 To block the merge, Brian posts one comment with the heading `Test verdicts` and a line `AT-<n>: FAIL <note>` for each failed test. Then run `4ag:review <PR number>`.
 ````
 
-## The full check
+## The diff run
 
-The CI check `Check` runs `make check` on the PR. It is the one full check of the Spec branch.
+The CI check `Check` runs the diff run on the PR.
 
 1. Wait for it: `gh pr checks <PR number> --watch`.
 2. If it fails, read the log with `gh run view <run id> --log-failed`. Fix the cause on the Spec branch in its own commit, then push.

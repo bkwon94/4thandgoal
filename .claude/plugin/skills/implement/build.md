@@ -81,7 +81,7 @@ If a subagent returns `STUCK`, or a ticket conflicts with the spec or an ADR:
    Run `python3 scripts/worktree.py <slug>-fix-<letter> <slug>`.
 7. Start a fresh subagent per group. Start the subagents of all groups at the same time, within the limit of the harness. Give each one the brief below.
 8. Merge each fix branch into the Spec branch under the merge rule of stage 1, one at a time. Read `<slug>-fix-<letter>` for `<slug>-<NN>`. Skip step 4, the frontier.
-9. Run `make check-fast BASE=main` again. The CI check `Check` on the PR runs the full check.
+9. Run `make check-fast BASE=main` again. The CI check `Check` on the PR runs the diff run.
 
 The brief of a fix subagent:
 
