@@ -44,7 +44,6 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 2
-          # No job reads an evidence file, and the files weigh 158 MB. Non-cone mode lets the exclusion work.
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
@@ -98,7 +97,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
-          # No job reads an evidence file, and the files weigh 158 MB. Non-cone mode lets the exclusion work.
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
