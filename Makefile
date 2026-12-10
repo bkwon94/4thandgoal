@@ -52,6 +52,8 @@ PY_APPS = $(filter-out site,$(APPS))
 # The lanes of check-fast. Each lane is one shell command. The scripts lane fails a test file that uses over 1 second of CPU time.
 scripts-lane = echo "==> scripts: check-fast"; python3 -B scripts/scripts_lane.py scripts
 site-lane = echo "==> site: check-fast"; $(site-check-fast)
+# A heavy run takes one of the 2 slots of the Mac, and a third run waits. See scripts/heavy_run.py.
+heavy-run = python3 -B scripts/heavy_run.py
 python-lane = set -e; $(foreach app,$(PY_APPS),echo "==> $(app): check-fast"; $($(app)-check-fast); )$(foreach pkg,$(PACKAGES),echo "==> packages/$(pkg): check-fast"; $(call package-check,$(pkg),check-fast))
 # Quote one command as one shell word: wrap it in single quotes, and write each single quote in it as '\''.
 quote = '$(subst ','\'',$(1))'
@@ -83,7 +85,7 @@ check: ## Run the full check of every app and package (BASE=<ref> runs only the 
 # each other. Each lane prints its output as one block when it ends. The lanes sit on one line, so "make -n" shows the
 # whole plan and runs nothing.
 check-fast: ## Run fast checks (BASE=<ref> selects changes since the merge base, STAGED=1 selects the commit index)
-	@$(node-check); $(if $(strip $(APPS) $(PACKAGES)),,echo "$(if $(filter 1,$(STAGED)),No app or package has staged changes.,No app or package changed since $(BASE).) Nothing to run."; )python3 -B scripts/parallel.py scripts $(call quote,$(scripts-lane))$(if $(filter site,$(APPS)), site $(call quote,$(site-lane)))$(if $(strip $(PY_APPS) $(PACKAGES)), python $(call quote,$(python-lane)))
+	@$(node-check); $(if $(strip $(APPS) $(PACKAGES)),,echo "$(if $(filter 1,$(STAGED)),No app or package has staged changes.,No app or package changed since $(BASE).) Nothing to run."; )$(heavy-run) check-fast -- python3 -B scripts/parallel.py scripts $(call quote,$(scripts-lane))$(if $(filter site,$(APPS)), site $(call quote,$(site-lane)))$(if $(strip $(PY_APPS) $(PACKAGES)), python $(call quote,$(python-lane)))
 
 # One target per member, for the CI job of that member. Each one runs the full check of its member and ignores BASE,
 # because CI always runs every member. "make check" runs the same commands in sequence.
