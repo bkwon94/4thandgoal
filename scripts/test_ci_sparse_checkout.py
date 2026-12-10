@@ -4,6 +4,8 @@ No job reads an evidence file, and the evidence folders hold most of the bytes o
 A checkout step is sparse in non-cone mode. It either lists a few files, or keeps the whole tree with `/*` and drops
 the evidence folders with `!/.scratch/*/evidence/`. Non-cone mode is the mode of actions/checkout that reads a `!` pattern.
 The spec is .scratch/fast-loop/PRD.md, AT-17.
+The jobs of a records run also drop the images of the records and the large client data files, which no test of
+theirs reads, so each checkout fetches about 95 MB, not about 710 MB (AT-14).
 """
 import re
 import unittest
@@ -12,6 +14,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 EVIDENCE_PATTERN = "!/.scratch/*/evidence/"
 CHECKOUT = re.compile(r"uses: actions/checkout@\S+\n((?:[ ]{8,}\S.*\n)*)")
+IMAGE_PATTERNS = ("!/.scratch/**/*.png", "!/.scratch/**/*.gif")
+DATA_PATTERNS = ("!/clients/*/data/**/players.json", "!/clients/*/data/**/projections.json",
+                 "!/clients/*/data/**/stats.json")
 RULE = "each CI checkout step checks out no file under an evidence folder (.scratch/fast-loop/PRD.md, AT-17)"
 FIX = (
     "give the step a with block that sets sparse-checkout-cone-mode: false and a sparse-checkout list. "
@@ -70,6 +75,33 @@ class TheOffenseReport(unittest.TestCase):
             "            scripts/verdict.py\n          sparse-checkout-cone-mode: false\n"
         )
         self.assertEqual(offenses({"verdict.yml": workflow}), [])
+
+
+def checkout_of(workflow: str, job: str) -> str:
+    """The with block of the checkout step of a job of the workflow."""
+    text = (REPO / ".github/workflows" / workflow).read_text()
+    body = re.search(rf"^  {re.escape(job)}:\n(.*?)(?=^  \S|\Z)", text, re.M | re.S)
+    assert body, f"{workflow} has no job {job}"
+    return CHECKOUT.search(body.group(1)).group(1)
+
+
+class TheLightCheckouts(unittest.TestCase):
+    def test_the_jobs_of_a_records_run_drop_the_images_of_the_records_and_the_large_client_data(self):
+        for job in ("scripts", "rule-tests", "rule-tests-site"):
+            block = checkout_of("check.yml", job)
+            for pattern in (*IMAGE_PATTERNS, *DATA_PATTERNS):
+                with self.subTest(job=job, pattern=pattern):
+                    self.assertIn(f"            {pattern}\n", block)
+
+
+class TheCheckoutsOfThePythonJobs(unittest.TestCase):
+    def test_the_pipeline_and_api_jobs_drop_the_images_of_the_records(self):
+        # AT-13: the images hold about 275 MB, and no pipeline or API test reads them.
+        for job in ("pipeline-parallel", "pipeline-serial", "api"):
+            block = checkout_of("check.yml", job)
+            for pattern in IMAGE_PATTERNS:
+                with self.subTest(job=job, pattern=pattern):
+                    self.assertIn(f"            {pattern}\n", block)
 
 
 class TheWorkflowsOfTheRepo(unittest.TestCase):

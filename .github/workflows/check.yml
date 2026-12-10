@@ -34,7 +34,8 @@ permissions:
 # Two "uv run --exact --package" runs of different members in one checkout break each other, so each job has its own
 # checkout and runs one member, or runs its members one after another.
 jobs:
-  # The first job runs the select rule and writes the jobs that the run selects. Each later job runs only when selected.
+  # The first job runs the select rule and writes the jobs that the run selects. Each job that it can select runs only
+  # when selected. The scripts job and the job rule-tests-site do not wait for it.
   # A PR gets a diff run, a push to main gets a full run, and a push of only a weekly publish gets the select rule.
   # See scripts/ci_select.py. The rule reads only the workspace files, so the checkout takes them and the scripts.
   select:
@@ -85,9 +86,12 @@ jobs:
           python3 -B scripts/ci_select.py "$EVENT" "$REF" "$base" | tee -a "$GITHUB_OUTPUT"
 
   # The root scripts read the records and the code alike and run in seconds on python3 alone, so each run runs them.
-  # A full run runs each test of the root scripts. A diff run runs the scripts lane, which leaves out scripts/slow/.
+  # A run off a pull request runs each test of the root scripts. A PR runs the scripts lane, which leaves out scripts/slow/.
+  # The job waits for no job, so it starts beside the select job. It reads the event, not the select job, because the
+  # select job and the job after it cost about 7 s of the 30 s of a records-only PR (AT-14).
+  # The jobs of a records run drop the images of the records and the large client data files, which no test of theirs
+  # reads. The checkout then fetches about 95 MB, not about 710 MB, and takes about 3 s, not about 21 s.
   scripts:
-    needs: select
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -98,14 +102,19 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/**/*.png
+            !/.scratch/**/*.gif
+            !/clients/*/data/**/players.json
+            !/clients/*/data/**/projections.json
+            !/clients/*/data/**/stats.json
           sparse-checkout-cone-mode: false
 
       - name: Run the check of the root scripts
-        if: needs.select.outputs.full == 'true'
+        if: github.event_name != 'pull_request'
         run: make check-scripts
 
       - name: Run the scripts lane
-        if: needs.select.outputs.full != 'true'
+        if: github.event_name == 'pull_request'
         run: make check-scripts-lane
 
   # The site check runs as two jobs at the same time, because the browser half alone takes most of the time.
@@ -277,9 +286,13 @@ jobs:
       - name: Run the browser half of the site check
         run: make check-site-browser
 
-  # The parallel pipeline tests run in a matrix of 2 shards, and PYTEST_SHARD of apps/pipeline/tests/shard.py picks the tests
-  # of each shard. With 1 job the test step took 387 to 414 s, above the limit of 360 s. Shard 1 also runs lint and typecheck,
-  # about 5 s, so no job runs them twice. "make check-pipeline-parallel" runs the whole half in one run.
+  # The parallel pipeline tests run in a matrix of 4 shards, and PYTEST_SHARD of apps/pipeline/tests/shard.py picks the tests
+  # of each shard. With 1 job the test step took 387 to 414 s, above the limit of 360 s. With 2 shards the slowest shard took
+  # 188 to 233 s, and AT-13 asks for 180 s for the whole run. Each shard builds the same fixtures again, so a shard saves
+  # less than its share: on the Mac the slowest shard took 90 s with 2 shards and 64 s with 4. Shard 1 also runs lint and
+  # typecheck, about 5 s, so no job runs them twice. "make check-pipeline-parallel" runs the whole half in one run.
+  # The pipeline and API jobs drop the images of the records from the checkout. No test of theirs reads them, and they
+  # hold about 275 MB of the 710 MB, so the checkout takes about 7 s, not about 21 s (AT-13).
   pipeline-parallel:
     needs: select
     if: needs.select.outputs.pipeline-parallel == 'true'
@@ -289,7 +302,7 @@ jobs:
       # Each shard runs to its end, so a red run shows the failures of every shard, not only of the first.
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -298,6 +311,8 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/**/*.png
+            !/.scratch/**/*.gif
           sparse-checkout-cone-mode: false
 
       # uv reads the Python version from the root .python-version, and the cache keys on the root lock file.
@@ -330,6 +345,8 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/**/*.png
+            !/.scratch/**/*.gif
           sparse-checkout-cone-mode: false
 
       # uv reads the Python version from the root .python-version, and the cache keys on the root lock file.
@@ -347,8 +364,9 @@ jobs:
       - name: Run the serial half of the pipeline check
         run: make check-pipeline-serial
 
-  # The API tests run in a matrix of 2 shards, as the parallel pipeline tests do. With 1 job the API job took 280 to 370 s
-  # and was the critical path of the full run. Shard 1 also runs lint and typecheck, so no job runs them twice.
+  # The API tests run in a matrix of 3 shards, as the parallel pipeline tests do. With 1 job the API job took 280 to 370 s
+  # and was the critical path of the full run. With 2 shards the step of shard 1 took 146 to 163 s, so a pipeline PR
+  # passed the 180 s of AT-13. Shard 1 also runs lint and typecheck, so no job runs them twice.
   api:
     needs: select
     if: needs.select.outputs.api == 'true'
@@ -358,7 +376,7 @@ jobs:
       # Each shard runs to its end, so a red run shows the failures of every shard, not only of the first.
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3]
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
@@ -367,6 +385,8 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/**/*.png
+            !/.scratch/**/*.gif
           sparse-checkout-cone-mode: false
 
       # uv reads the Python version from the root .python-version, and the cache keys on the root lock file.
@@ -533,7 +553,9 @@ jobs:
           retention-days: 7
 
   # The single tests of the selection that no selected job runs, such as the tracker rule tests of a records-only PR.
-  # The Python tests run in the pipeline env, and the site tests run from apps/site, so Bun reads the preload.
+  # The Python tests run in the pipeline env. On a PR the site tests run in the job rule-tests-site. On a push, such as a
+  # weekly publish, they run here, so a full run starts no rule-tests-site job and stays at 20 jobs at the same time.
+  # Each site test runs from apps/site, so Bun reads the preload.
   rule-tests:
     needs: select
     if: needs.select.outputs.rule-tests == 'true'
@@ -550,6 +572,11 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/**/*.png
+            !/.scratch/**/*.gif
+            !/clients/*/data/**/players.json
+            !/clients/*/data/**/projections.json
+            !/clients/*/data/**/stats.json
           sparse-checkout-cone-mode: false
 
       - name: Set up uv
@@ -566,13 +593,13 @@ jobs:
         run: uv run --locked --exact --package cornerstone pytest -q ${PYTHON_TESTS//apps\/pipeline\//}
 
       - name: Set up pnpm
-        if: env.SITE_TESTS != ''
+        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
         uses: pnpm/action-setup@v6
         with:
           package_json_file: apps/site/package.json
 
       - name: Set up Node
-        if: env.SITE_TESTS != ''
+        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
         uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -580,20 +607,95 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Set up Bun
-        if: env.SITE_TESTS != ''
+        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
         uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: .bun-version
 
       - name: Install the site dependencies
-        if: env.SITE_TESTS != ''
+        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
         run: pnpm install --frozen-lockfile
 
       # The client build writes the generated files that the site tests import. Bun reads a path that starts with "../"
       # as a path, not as a name filter.
       - name: Run the site tests of the selection
-        if: env.SITE_TESTS != ''
+        if: github.event_name != 'pull_request' && env.SITE_TESTS != ''
         working-directory: apps/site
+        run: |
+          CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs
+          bun test --isolate $(printf '../../%s ' $SITE_TESTS)
+
+  # The site tests of the selection of a PR that no selected job runs. The setup of pnpm, Node, and Bun takes about 12 s,
+  # and a wait for the select job adds about 7 s, so a records-only PR would pass 30 s (AT-14). The job waits for no job and
+  # runs the select rule itself, with the same step as the select job. Only a PR runs it: a push runs its site tests in the
+  # job rule-tests, so a full run starts no extra job. Each site test runs from apps/site, so Bun reads the preload.
+  rule-tests-site:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          # A PR needs the base commit HEAD^1 for the diff. A push fetches its before commit in the next step.
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
+          sparse-checkout: |
+            /*
+            !/.scratch/*/evidence/
+            !/.scratch/**/*.png
+            !/.scratch/**/*.gif
+            !/clients/*/data/**/players.json
+            !/clients/*/data/**/projections.json
+            !/clients/*/data/**/stats.json
+          sparse-checkout-cone-mode: false
+
+      - name: Select the jobs of the run
+        id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -o pipefail
+          base="HEAD^1"
+          if [ "$EVENT" = "push" ]; then
+            base="$BEFORE"
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE" || true
+          fi
+          python3 -B scripts/ci_select.py "$EVENT" "$REF" "$base" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Set up pnpm
+        if: steps.select.outputs.site-tests != ''
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/site/package.json
+
+      - name: Set up Node
+        if: steps.select.outputs.site-tests != ''
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Set up Bun
+        if: steps.select.outputs.site-tests != ''
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
+      - name: Install the site dependencies
+        if: steps.select.outputs.site-tests != ''
+        run: pnpm install --frozen-lockfile
+
+      # The client build writes the generated files that the site tests import. Bun reads a path that starts with "../"
+      # as a path, not as a name filter.
+      - name: Run the site tests of the selection
+        if: steps.select.outputs.site-tests != ''
+        working-directory: apps/site
+        env:
+          SITE_TESTS: ${{ steps.select.outputs.site-tests }}
         run: |
           CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs
           bun test --isolate $(printf '../../%s ' $SITE_TESTS)
@@ -604,7 +706,7 @@ jobs:
   # selected nothing, so the gate fails on it too.
   check:
     if: always()
-    needs: [select, scripts, site-unit, site-browser, pipeline-parallel, pipeline-serial, api, packages, rule-tests]
+    needs: [select, scripts, site-unit, site-browser, pipeline-parallel, pipeline-serial, api, packages, rule-tests, rule-tests-site]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

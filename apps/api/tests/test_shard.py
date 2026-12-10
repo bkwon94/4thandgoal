@@ -1,5 +1,5 @@
 """
-Tests that PYTEST_SHARD splits the API tests, as it splits the pipeline tests. CI runs the API tests in 2 shard jobs.
+Tests that PYTEST_SHARD splits the API tests, as it splits the pipeline tests. CI runs the API tests in 3 shard jobs.
 """
 import os
 import subprocess
@@ -18,9 +18,9 @@ def collected(shard: str | None) -> set[str]:
     return {line for line in output.splitlines() if "::" in line}
 
 
-def test_the_two_shards_split_the_tests_with_no_overlap_and_no_gap():
-    whole, first, second = collected(None), collected("1/2"), collected("2/2")
-    assert len(whole) >= 2
-    assert first and second
-    assert first.isdisjoint(second)
-    assert first | second == whole
+def test_the_three_shards_split_the_tests_with_no_overlap_and_no_gap():
+    whole, shards = collected(None), [collected(f"{shard}/3") for shard in (1, 2, 3)]
+    assert len(whole) >= 3
+    assert all(shards)
+    assert sum(len(shard) for shard in shards) == len(whole)
+    assert set().union(*shards) == whole

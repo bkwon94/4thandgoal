@@ -2,7 +2,7 @@
 # Run "make help" to list the targets.
 
 .DEFAULT_GOAL := help
-.PHONY: need-main help install test lint typecheck rules check check-1 check-2 check-fast api api-evidence image deploy logs
+.PHONY: need-main help install test lint typecheck rules check check-1 check-2 check-3 check-fast api api-evidence image deploy logs
 
 # Each command runs in the env of this member only. --exact removes each package it does not list,
 # so an import of an unlisted package fails here as it fails in the deploy (decision 07).
@@ -34,13 +34,16 @@ rules: ## Run the rule tests
 # The CI job on every push runs this target. See docs/adr/0014-the-rules-are-checks.md.
 check: lint typecheck test ## Run lint, typecheck, and all the tests
 
-# CI runs the tests in 2 shard jobs, and PYTEST_SHARD picks the tests of each shard (tests/conftest.py). Shard 1 also
-# runs lint and typecheck, so no job runs them twice. Together the two targets run what "check" runs.
-check-1: lint typecheck ## Run lint, typecheck, and shard 1 of 2 of the tests
-	PYTEST_SHARD=1/2 $(RUN) pytest -q -n auto
+# CI runs the tests in 3 shard jobs, and PYTEST_SHARD picks the tests of each shard (tests/conftest.py). Shard 1 also
+# runs lint and typecheck, so no job runs them twice. Together the three targets run what "check" runs.
+check-1: lint typecheck ## Run lint, typecheck, and shard 1 of 3 of the tests
+	PYTEST_SHARD=1/3 $(RUN) pytest -q -n auto
 
-check-2: ## Run shard 2 of 2 of the tests
-	PYTEST_SHARD=2/2 $(RUN) pytest -q -n auto
+check-2: ## Run shard 2 of 3 of the tests
+	PYTEST_SHARD=2/3 $(RUN) pytest -q -n auto
+
+check-3: ## Run shard 3 of 3 of the tests
+	PYTEST_SHARD=3/3 $(RUN) pytest -q -n auto
 
 # The prek hook runs this target on each commit, so it must stay under 30 seconds.
 check-fast: lint typecheck rules ## Run lint, typecheck, and the rule tests
