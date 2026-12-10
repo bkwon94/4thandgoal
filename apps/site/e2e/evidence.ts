@@ -3,7 +3,7 @@
  * It checks every step list before the first shot, so a bad list stops the run with no shot written.
  */
 import type { Theme } from "@cpc/design/lib/theme";
-import type { Browser, Page } from "@playwright/test";
+import type { Browser, BrowserType, Page } from "@playwright/test";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { crc32, deflateSync, inflateSync } from "node:zlib";
@@ -93,6 +93,16 @@ export type RoundOptions = {
   // The count of pages that take shots at the same time. The default is 1, so a real round shoots each page alone.
   pages?: number;
 };
+
+/* Starts one browser and logs the start, so the log of a run shows each browser start. */
+export async function startBrowser(
+  type: BrowserType,
+  log: (line: string) => void,
+): Promise<Browser> {
+  const browser = await type.launch();
+  log(`browser ${type.name()}: start`);
+  return browser;
+}
 
 /* The number of a test id, so AT-10 sorts after AT-9. */
 const order = (id: string) => Number(id.slice(3));

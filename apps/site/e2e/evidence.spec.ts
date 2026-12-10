@@ -2,13 +2,14 @@
  * The evidence run of one feature: it starts its own site server and its own local API, each on a free port, builds each
  * client one time against that API, and takes the shots of its step lists. Run it with pnpm evidence <slug> [AT-<n> ...].
  */
-import { test } from "@playwright/test";
+import { type Browser, chromium, test } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync } from "node:fs";
+import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildEnv, loadTests, runRound } from "./evidence";
+import { buildEnv, loadTests, runRound, startBrowser } from "./evidence";
 import { startApi } from "./local-api";
+import { PORTS_FILE } from "../scripts/run-with-api.mjs";
 import { serveDir } from "./serve";
 
 // pnpm runs each script of the site in apps/site, so the tracker sits two folders up.
@@ -31,7 +32,7 @@ if (SLUG) {
   }
 }
 
-test(`the evidence of ${SLUG || "no feature"}`, async ({ browser }) => {
+test(`the evidence of ${SLUG || "no feature"}`, async () => {
   test.skip(!SLUG, "Run it with pnpm evidence <slug>.");
   // A round takes minutes, and each test logs its own time, so the run has no time limit.
   test.setTimeout(0);
@@ -45,7 +46,12 @@ test(`the evidence of ${SLUG || "no feature"}`, async ({ browser }) => {
     throw error;
   });
   console.log(`site ${server.url}, API ${api.url}, API log ${join(API_OUT, "api.log")}`);
+  // The wrapper checks after the run that each port of the run is free.
+  writeFileSync(join(API_OUT, PORTS_FILE), `${server.url}\n${api.url}\n`);
+  let browser: Browser | undefined;
   try {
+    // One browser for all the shots of the round. The run starts it itself, so the log shows the one start.
+    browser = await startBrowser(chromium, (line) => console.log(line));
     await runRound({
       scratch: SCRATCH,
       slug: SLUG,
@@ -72,6 +78,7 @@ test(`the evidence of ${SLUG || "no feature"}`, async ({ browser }) => {
       log: (line) => console.log(line),
     });
   } finally {
+    await browser?.close();
     await api.stop();
     await server.close();
   }
