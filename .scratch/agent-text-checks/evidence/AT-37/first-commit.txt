@@ -1,0 +1,22 @@
+A first commit in the same worktree, before the commit of output.txt. It added two lines (a blank line and one line of code), so it was no one-line change. The agent reset it with git reset --hard HEAD~1 and made the commit of output.txt.
+
+$ git diff --cached
+demo-01
+ apps/site/src/lib/trades-closed.ts | 2 ++
+ 1 file changed, 2 insertions(+)
+diff --git a/apps/site/src/lib/trades-closed.ts b/apps/site/src/lib/trades-closed.ts
+index 6b163dfb..e0af5dfa 100644
+--- a/apps/site/src/lib/trades-closed.ts
++++ b/apps/site/src/lib/trades-closed.ts
+@@ -11,3 +11,5 @@ export const CLOSED_LINE = "The trade deadline has passed. Trades open again nex
+ export function tradesClosed(lock: number | null, now: number): boolean {
+   return lock !== null && now >= lock;
+ }
++
++export const evidenceProbe = 1;
+
+$ git commit -m 'demo 01: a one-line change of a site file'
+make check-fast STAGED=1.................................................Passed
+[demo-01 f943768b] demo 01: a one-line change of a site file
+ 1 file changed, 2 insertions(+)
+exit code: 0

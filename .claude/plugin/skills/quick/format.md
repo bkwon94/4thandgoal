@@ -4,53 +4,17 @@ The format of the quick file of `4ag:quick`, its close, and its PR body. The sha
 
 A run of Bugs writes `.scratch/bugs/<slug>.md`. A run of Quick wins writes `.scratch/quick-wins/<slug>.md`. The file is not under `issues/`, so it is no ticket and gets no row in `docs/agents/state.md`.
 
-## The shape
-
-````markdown
-# <Title>
-
-Kind: bug or quick-win
-Status: in-progress
-Branch: `bug-<slug>` or `win-<slug>`.
-Source: the queue task `<name>`, a handoff file, or the session of <date>.
-Boundary: the call on the four rules, in one line.
-
-## Items
-
-### 1. <Item title>
-
-Done condition: <one sentence>
-Method: diagnosing-bugs, tdd, or text only.
-Cause: <for a Bug, the cause the loop found>
-Red: <the command, and its output>
-Green: <the same command at the fixed commit, and its output>
-Test verdict: PASS, FAIL, BLOCKED, or none for a text-only item.
-
-## Smoke
-
-Smoke: <the flows that ran, the result line of the log, and the smoke folder>
-
-## Rebuild
-
-Rebuild:
-- <client> <file> <JSON path>: <reason>
-
-## Comments
-````
-
 ## The first write
 
 Step 4 of the skill writes the file before the build. Fill it this way:
 
-1. `Kind:` is `bug` or `quick-win`. One kind per file.
-2. `Status:` is `in-progress`.
-3. `Source:` names each queue task, such as ``the queue task `Pick owner: week_moves names the first owner of a traded pick`.`` For a handoff file, give its path. For the words of Brian, write `the session of <date>`.
-4. `Boundary:` holds the call on the four rules. See [the boundary line](#the-boundary-line).
-5. Each item gets a heading `### <n>. <title>`, from 1 to at most 5.
-6. `Done condition:` is one sentence.
-7. `Method:` is `diagnosing-bugs`, `tdd`, or `text only`.
-8. Write `Cause: pending`, `Red: pending`, `Green: pending`, and `Test verdict: pending`. A Quick win has no `Cause:` line.
-9. `## Comments` is empty.
+1. `Status:` is `in-progress`.
+2. `Source:` names each queue task, such as ``the queue task `Pick owner: week_moves names the first owner of a traded pick`.`` For a handoff file, give its path. For the words of Brian, write `the session of <date>`.
+3. `Boundary:` holds the call on the four rules. See [the boundary line](#the-boundary-line).
+4. `Done condition:` is one sentence.
+5. `Method:` is `diagnosing-bugs`, `tdd`, or `text only`.
+6. Write `Cause: pending`, `Red: pending`, `Green: pending`, and `Test verdict: pending`. A Quick win has no `Cause:` line.
+7. `## Comments` is empty.
 
 ## The boundary line
 
@@ -146,7 +110,7 @@ The `<client>` is a client slug, the `<file>` is a file of the build, and the `<
 
 ## The Test verdict line
 
-Only the quick Judge gives a Test verdict. The orchestrator copies each line of its reply word for word. See [`judge.md`](judge.md).
+Only the quick Judge gives a Test verdict. See [`judge.md`](judge.md).
 
 ```markdown
 Test verdict: PASS
@@ -195,21 +159,4 @@ The quick Judge, a fresh subagent that did not build the work, gave each Test ve
 
 ### No manager name
 
-The repo is public, so the PR title and body name no league manager and no team (ADR 0021). Write each item in terms of code and behavior, never a person. The quick file may hold a name. The PR may not.
-
-Run this check at the worktree root, with the body file and the title. Rewrite the body until it prints `Hits: none.`
-
-```sh
-python3 - <body file> "<title>" <<'EOF'
-import json, pathlib, re, sys
-text = (pathlib.Path(sys.argv[1]).read_text() + "\n" + sys.argv[2]).lower()
-names = set()
-for path in pathlib.Path("clients").glob("*/data/**/users.json"):
-    for user in json.loads(path.read_text()):
-        names.add(user.get("display_name") or "")
-        names.add((user.get("metadata") or {}).get("team_name") or "")
-names.discard("")
-hits = sorted(name for name in names if re.search(rf"\b{re.escape(name.lower())}\b", text))
-print(f"Checked {len(names)} names. Hits: {', '.join(hits) or 'none'}.")
-EOF
-```
+Write each item in terms of code and behavior, never a person. The quick file may hold a name. The PR may not.

@@ -11,3 +11,9 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+      - id: main-guard
+        name: the guard of main
+        entry: python3 -B scripts/main_guard.py
+        language: system
+        pass_filenames: false
+        always_run: true

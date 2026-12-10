@@ -1,0 +1,2 @@
+$ make -C apps/pipeline page-json WEEK=8
+managers.json: 5 top performers, each with bye_week

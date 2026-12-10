@@ -16,18 +16,17 @@ The Retro only proposes and files. It changes no code, no check, and no steering
 
 Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed call in the final report.
 
-Start with the merge sweep: `python3 scripts/queue.py sweep`.
-
 Step 7 holds the other calls.
 
 ## Before you start
 
 Write no repo file and make no branch before these checks pass.
 
+Run `python3 scripts/preflight.py retro`.
+
 1. Check that the global skill `writing-for-agents` is in the available skill list. The `4ag` skills ship with this skill, so do not check them.
 2. If it is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
-3. Run `gh auth status`. If it fails, stop. Tell Brian to run `gh auth login`.
-4. Read ADR 0033 in `docs/adr/` and the Workflow section of `GLOSSARY.md`.
+3. Read ADR 0033 in `docs/adr/` and the Workflow section of `GLOSSARY.md`.
 
 ## Invocation
 
@@ -40,43 +39,12 @@ Write no repo file and make no branch before these checks pass.
 
 ## Step 1: find the run
 
-1. For a PR number, run `gh pr view <PR number> --json number,title,headRefName,mergeCommit,url,body`. The head branch names the run. A branch `bug-<slug>` or `win-<slug>` is a quick run. Any other branch is the Spec branch of a spec build.
-2. For a quick file, read the `Branch:` line of the file. Find the PR with `gh pr list --state all --head <branch> --json number,url`.
-3. For a feature slug, the Spec branch is `<slug>`. Find the PR in the same way.
-4. With no argument, use the branch and the worktree of the current session.
-5. Write down the branch, the worktree path `.claude/worktrees/<branch>`, and the PR number.
+Run `python3 scripts/retro_run.py <argument>`.
 
-## Step 2: read the record of the run
-
-Read each file from the merge commit on `main`, with `git show <commit>:<path>`, or from the branch if the PR is open.
-
-1. For a quick run, read the quick file.
-2. For a spec build, read `.scratch/<slug>/PRD.md`, `.scratch/<slug>/EVIDENCE.md`, and `.scratch/<slug>/VERDICTS.md`.
-3. For both, read the PR comments: `gh pr view <PR number> --comments`. Note each FAIL from Brian and each review comment.
-4. For both, read the CI runs: `gh run list --branch <branch> --json databaseId,conclusion,name,createdAt`. For each red run, read the raw log with `gh run view <run id> --log-failed`.
-5. Name each record file that you read in the reply, such as `EVIDENCE.md` and `VERDICTS.md`, and the id of each CI run.
-
-## Step 3: find the session logs
-
-The session log shows the struggles that the record does not show. Read the log of each harness:
-
-- **The Claude log.** Each session is one `.jsonl` file under `~/.claude/projects/<the folder of the repo>/`. The folder name is the path of the checkout or the worktree, with each `/` and `.` as `-`. A worktree has its own folder, such as `-Users-<user>-repos-4thandgoal--claude-worktrees-<branch>`. The logs of the subagents of a session sit in `<session id>/subagents/`.
-- **The Codex log.** Each session is one `.jsonl` file under `~/.codex/sessions/<year>/<month>/<day>/`.
-
-1. With no argument, read the log of the current session.
-2. Otherwise, find each log that names the branch or the worktree path: `grep -rl -e '<branch>' -e '.claude/worktrees/<branch>' ~/.claude/projects/ ~/.codex/sessions/`.
-3. Keep the logs whose time falls between the first commit of the branch and the merge.
-4. For a spec build, read the logs of the subagents too. The struggle of a ticket shows in the log of its subagent.
-5. Name each log file that you read in the reply, with its full path.
-6. If no log matches, or no log is left after item 3, say "No log matched the run." Review the record only, and give no stage times.
-
-## Step 4: give the stage times
-
-Take each stage time from the timestamps of the log. Do not ask for a timestamp step in `4ag:quick` or `4ag:implement`.
-
-1. For a quick run, the stages are the steps of `4ag:quick`: the boundary and the "go", the build of each item, the smoke run, the quick Judge, and the PR to a green check.
-2. For a spec build, the stages are the stages of `4ag:implement`: the build of each ticket, the review, the evidence, the Judge, and the PR to a green check.
-3. Print one line per stage in the shape `<stage>: <minutes> min`. Then print the line `Total: <minutes> min`. Keep each stage line to that shape. Put a note on its own line under it.
+1. For a quick run and for a spec build, read the PR comments: `gh pr view <PR number> --comments`. Note each FAIL from Brian and each review comment.
+2. For a spec build, read the logs of the subagents too. The struggle of a ticket shows in the log of its subagent.
+3. Name each record file that you read in the reply, such as `EVIDENCE.md` and `VERDICTS.md`, and the id of each CI run.
+4. Name each log file that you read in the reply, with its full path.
 
 ## Step 5: find the candidates
 
@@ -126,32 +94,13 @@ The section of a candidate:
 Do these steps for each number that Brian accepts, and for no other candidate.
 
 1. Write the title and the description of the task. The description holds the moment with its timestamp, the category, and the proposed fix. For an `Ideas` task, the description also holds the draft outcome statement of step 6.
-2. Write the description to a file in a scratch folder outside the repo, `<scratch>`.
-3. Check the title and the description for the name of a league manager (ADR 0021). Run this check at the root of the checkout. Rewrite the text until it prints `Hits: none.`
-
-   ```sh
-   python3 - <description file> "<title>" <<'EOF'
-   import json, pathlib, re, sys
-   text = (pathlib.Path(sys.argv[1]).read_text() + "\n" + sys.argv[2]).lower()
-   names = set()
-   for path in pathlib.Path("clients").glob("*/data/**/users.json"):
-       for user in json.loads(path.read_text()):
-           names.add(user.get("display_name") or "")
-           names.add((user.get("metadata") or {}).get("team_name") or "")
-   names.discard("")
-   hits = sorted(name for name in names if re.search(rf"\b{re.escape(name.lower())}\b", text))
-   print(f"Checked {len(names)} names. Hits: {', '.join(hits) or 'none'}.")
-   EOF
-   ```
-
-4. Run `python3 scripts/queue.py add <section> "<title>" --description "<text>"`. The section is `Bugs`, `Quick Wins`, or `Ideas`. Make each task only with `queue.py add`.
+2. Run `python3 scripts/queue.py add <section> "<title>" --description "<text>"`. The section is `Bugs`, `Quick Wins`, or `Ideas`. Make each task only with `queue.py add`.
 
 ## The rules
 
 - Change no code, no check, no skill, and no steering file. Write no repo file, and make no branch and no PR.
 - Never propose a candidate with no moment in the log.
 - File only the numbers that Brian accepts.
-- Never name a league manager in a queue task (ADR 0021).
 
 ## The end
 

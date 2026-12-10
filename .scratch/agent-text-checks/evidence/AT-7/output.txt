@@ -1,0 +1,19 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: a temp git tree with the two root lock files and a tracked apps/site/pnpm-lock.yaml. Run from the temp clone of the Spec branch.
+
+# In /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/at7:
+$ git ls-files
+apps/site/pnpm-lock.yaml
+pnpm-lock.yaml
+uv.lock
+exit code: 0
+
+# When:
+$ python3 -B scripts/lockfile_rule.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/at7
+1 offense.
+
+apps/site/pnpm-lock.yaml:1  lockfile/second
+  apps/site/pnpm-lock.yaml is a lock file outside the root.
+  Rule: each language has one workspace and one lock file at the root, uv.lock and pnpm-lock.yaml (docs/adr/0023-a-package-holds-one-domain-in-both-languages.md).
+  Fix: delete the file, and install from the root with uv sync --all-packages or pnpm install.
+exit code: 1

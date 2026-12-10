@@ -1,0 +1,25 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: fixture PR data with a clean title and a body whose line 3 holds the first display_name of clients/cpc/data/2026/**/users.json (masked here as <name>). The fixture folder also holds a clean ACCEPTANCE.md, EVIDENCE.md, and VERDICTS.md with PASS for each test. Run from the temp clone of the Spec branch.
+
+$ cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx9/pr.json
+{
+ "title": "Clean fixture title",
+ "body": "Spec: .scratch/demo/PRD.md\n\nThis line names <name>.\n"
+}
+exit code: 0
+
+# When:
+$ python3 -B scripts/verdict.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx9/ACCEPTANCE.md --verdicts /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx9/VERDICTS.md --evidence /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx9/EVIDENCE.md --pr /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx9/pr.json
+1 offense.
+
+the PR body:3  names/manager-name
+  The line holds the name of a league manager or a team.
+  Rule: no PR and no queue task names a league manager or a team (docs/adr/0021-the-tracker-is-local-markdown.md).
+  Fix: write the line in terms of code and behavior, never a person. Then run the check again.
+exit code: 1
+
+# The count of the name in the output:
+$ NM=$(python3 -c "<the first display_name of clients/cpc/data/2026/**/users.json>"); echo "name length: ${#NM}"; grep -ci "$NM" <the saved output of the verdict script>
+name length: 10
+0
+exit code: 1

@@ -16,11 +16,11 @@ A decision ticket records a choice. It writes no product code. If you want to bu
 
 Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
 
-Start with the merge sweep: `python3 scripts/queue.py sweep`.
-
 The steps below hold the other calls.
 
 ## Before you start
+
+Run `python3 scripts/preflight.py plan`.
 
 1. Check that these global skills are in the available skill list: `grilling`, `domain-modeling`, `research`, `prototype`. The `4ag` skills ship with this skill, so do not check them.
 2. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
@@ -54,8 +54,9 @@ The outcome statement has two parts: what the feature does, and the goal that it
 
 ## Stage 2: clear one decision ticket
 
-1. Work in the worktree of the Spec branch `<slug>`. Run `python3 scripts/queue.py pull <slug>` there, and commit each changed `Status:` line. Read `.scratch/<slug>/MAP.md`. Read the Kind, Blocked by, and Status lines of each decision ticket: `grep -H '^\*\*' .scratch/<slug>/decisions/*.md`.
-2. Choose the decision ticket that Brian names. Otherwise choose the lowest open number whose blockers are done. A `spec` ticket comes last.
+1. Work in the worktree of the Spec branch `<slug>`. Run `python3 scripts/queue.py pull <slug>` there, and commit each changed `Status:` line. Read `.scratch/<slug>/MAP.md`.
+2. Choose the decision ticket that Brian names. Otherwise:
+   Run `python3 scripts/frontier.py <slug> --decisions`.
 3. If no ticket is open except `spec` tickets, go to [`build-out.md`](build-out.md).
 4. Clear the ticket by its kind:
    - `grill`: load the skill `grilling` and the skill `domain-modeling`.

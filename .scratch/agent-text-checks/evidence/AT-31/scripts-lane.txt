@@ -1,0 +1,28 @@
+$ sed -n 1,5p output.txt   # the output of the scripts lane
+==> scripts: check-fast
+................................................................................................................................................................................................................................................................................................................................................................................................
+Ran 384 tests in 25.724s
+OK
+==> scripts: ok (25.8 s)
+
+$ python3 -B scripts/tracker_refs_rule.py
+exit code: 0
+
+$ python3 -B scripts/map_rule.py
+exit code: 0
+
+$ python3 -B scripts/tracker_formats_rule.py
+exit code: 0
+
+$ python3 -B scripts/acceptance_rule.py
+exit code: 0
+
+$ python3 -B scripts/quick_file_rule.py
+exit code: 0
+
+$ git ls-files scripts | grep -E "test_(tracker_refs_rule|map_rule|tracker_formats_rule|acceptance_rule|quick_file_rule).py"
+scripts/test_acceptance_rule.py
+scripts/test_map_rule.py
+scripts/test_quick_file_rule.py
+scripts/test_tracker_formats_rule.py
+scripts/test_tracker_refs_rule.py

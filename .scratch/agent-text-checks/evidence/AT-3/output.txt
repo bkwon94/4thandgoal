@@ -1,0 +1,21 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: the temp clone on main, one staged file under clients/cpc/published/2026/ and a one-line change of AGENTS.md staged.
+
+$ git branch --show-current
+main
+exit code: 0
+
+$ git diff --cached --name-only
+AGENTS.md
+clients/cpc/published/2026/ev-at2.txt
+exit code: 0
+
+# When:
+$ python3 -B scripts/main_guard.py
+1 offense.
+
+AGENTS.md:1  main/guard
+  The guard of main stops this commit: AGENTS.md is outside the publish folders.
+  Rule: a commit on main stages only clients/<slug>/published/, data/, or build/ of a season (docs/adr/0019-main-is-the-record-branch.md).
+  Fix: make a branch, commit there, and open a PR.
+exit code: 1

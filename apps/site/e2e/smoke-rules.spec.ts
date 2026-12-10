@@ -79,6 +79,9 @@ test("a green flow passes with one light shot at 390 in WebKit and one at 1280, 
   expect(readdirSync(join(out, "week-report")).sort()).toEqual(["1280-light.png", "390-light.png"]);
   expect(lines).toContainEqual(expect.stringMatching(/^PASS Week report 390x660 webkit/));
   expect(lines).toContainEqual(expect.stringMatching(/^PASS Week report 1280x800 chromium/));
+  for (const line of lines.filter((line) => line.startsWith("PASS"))) {
+    expect(line).toMatch(/ shot \d+x\d+/);
+  }
   expect(lines.at(-1)).toBe("Smoke run: 1 flow, 1 passed, 0 failed");
   expect(readFileSync(join(out, "smoke.log"), "utf8")).toBe(`${lines.join("\n")}\n`);
 });
@@ -238,6 +241,38 @@ test("a page error, a console error, and an API response of 4xx each fail the ru
   }
 });
 
+/*
+ * The page has the viewport meta that Next writes for SITE_VIEWPORT. WebKit logs the key interactive-widget.
+ * That one message must not fail the flow. A different console error must still fail the flow.
+ */
+const VIEWPORT_PAGE = `<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+</head><body style="margin:0;background:#fff;color:#111">
+  <h1 style="margin:16px;font-size:32px">Week 10</h1>
+</body></html>`;
+
+test("a WebKit flow with only the viewport key console message passes and another console error fails the flow", async () => {
+  const pages = {
+    viewport: VIEWPORT_PAGE,
+    fault: `<html><body><h1>Week 10</h1><script>console.error("other fault")</script></body></html>`,
+  };
+  const flows: Flow[] = [
+    { ...week([]), name: "Viewport key", route: "/viewport/" },
+    { ...week([]), name: "Other fault", route: "/fault/" },
+  ];
+  const { dir, out } = site(pages);
+  const server = await serveDir(dir);
+  try {
+    const { failures } = await runSmoke({ flows, url: server.url, out, log: () => {} });
+    expect(failures).toEqual([
+      "FAIL Other fault 390x660 webkit: console error: other fault",
+      "FAIL Other fault 1280x800 chromium: console error: other fault",
+    ]);
+  } finally {
+    await server.close();
+  }
+});
+
 /* A stand-in API on a free port. It answers each path with a 200 and allows each origin, so only the guard can fail a call. */
 async function standInApi(): Promise<{ url: string; close: () => Promise<void> }> {
   const server = createServer((request, response) => {
@@ -388,6 +423,41 @@ test("the build value of Trades closed comes from the generated client values, n
   expect(tradesClosedOf(file)).toBe(false);
   writeFileSync(file, "export const clientValues = {};\n");
   expect(() => tradesClosedOf(file)).toThrow(/no tradesClosed value/);
+});
+
+/*
+ * The phone size uses a scale of 3, so 12000 CSS px is a bitmap over 32767 px.
+ * The pass line must name that height, and the flow must pass.
+ */
+const TALL_PAGE = `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;padding:0}</style></head><body>
+  <h1 style="margin:16px;font-size:32px">Week 10</h1>
+  <div style="height:12000px"></div>
+</body></html>`;
+
+/* The pixel heights named after "shot" on one pass line. The viewport size sits before that word. */
+function shotHeights(line: string): number[] {
+  const at = line.indexOf(" shot ");
+  if (at < 0) return [];
+  return [...line.slice(at).matchAll(/(\d+)x(\d+)/g)].map((match) => Number(match[2]));
+}
+
+test("a tall WebKit page passes and the log names a shot taller than 32767 px", async () => {
+  test.setTimeout(180_000);
+  const { result, lines, out } = await smoke({ week: TALL_PAGE }, [
+    week([{ expect: "text=Week 10" }]),
+  ]);
+  expect(result.failures).toEqual([]);
+  const log = readFileSync(join(out, "smoke.log"), "utf8");
+  const logged = log.trim().split("\n");
+  expect(logged.at(-1)).toBe("Smoke run: 1 flow, 1 passed, 0 failed");
+  const webkit = logged.find((line) => line.startsWith("PASS Week report 390x660 webkit"));
+  const chromium = logged.find((line) => line.startsWith("PASS Week report 1280x800 chromium"));
+  expect(webkit).toBeTruthy();
+  expect(chromium).toBeTruthy();
+  const heights = shotHeights(String(webkit));
+  expect(Math.max(0, ...heights), String(webkit)).toBeGreaterThan(32767);
+  expect(shotHeights(String(chromium)).length).toBeGreaterThan(0);
+  expect(lines.at(-1)).toBe(logged.at(-1));
 });
 
 test("the Analyzer flow has closedSteps that expect the closed line and the Home link", () => {

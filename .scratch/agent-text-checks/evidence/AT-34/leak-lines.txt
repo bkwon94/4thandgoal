@@ -1,0 +1,5 @@
+$ grep -n -c "node scripts/network-leak-check.mjs" output.txt   # the command line of the check
+3:> CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs && python3 -B ../../scripts/parallel.py lint 'pnpm lint' fmt 'pnpm fmt:check' typecheck 'pnpm typecheck' test 'node scripts/network-leak-check.mjs'
+
+$ grep -n "PASS: no output line" output.txt
+32:PASS: no output line shows a request to the live API, a Fly address, Cross-Origin Request Blocked, ECONNREFUSED, ECANCELED.

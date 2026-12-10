@@ -1,0 +1,12 @@
+# Given: the temp clone of the Spec branch, a shell with Node 22 first on PATH.
+
+$ export PATH=/opt/homebrew/opt/node@22/bin:$PATH; which node; node --version
+/opt/homebrew/opt/node@22/bin/node
+v22.17.0
+exit code: 0
+
+# When:
+$ make check-fast
+Node 24 or later must be first on PATH. Fix: put Node 24 first on PATH, such as with nvm use 24.
+make: *** [check-fast] Error 1
+exit code: 2

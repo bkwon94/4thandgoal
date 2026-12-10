@@ -1,0 +1,16 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: the temp clone on main, one new staged file under each publish folder.
+
+$ git branch --show-current
+main
+exit code: 0
+
+$ git diff --cached --name-only
+clients/cpc/build/2026/ev-at2.txt
+clients/cpc/data/2026/ev-at2.txt
+clients/cpc/published/2026/ev-at2.txt
+exit code: 0
+
+# When:
+$ python3 -B scripts/main_guard.py
+exit code: 0

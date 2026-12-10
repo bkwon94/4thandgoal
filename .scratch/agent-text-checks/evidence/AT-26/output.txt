@@ -1,0 +1,37 @@
+$ python3 scripts/map_rule.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-26
+(run at the root of the Spec worktree /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks)
+.scratch/odds/decisions/02-grill-the-spread.md:1  plan/map-line
+  The decision ticket is done, and the map has no line for it.
+  Rule: the map lists each done decision ticket under ## DECISIONS SO FAR (docs/adr/0016-the-rules-are-checks.md).
+  Fix: move its line to ## DECISIONS SO FAR, with the path decisions/02-grill-the-spread.md.exit code: 1
+
+$ git -C /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-26 ls-files
+.scratch/odds/ACCEPTANCE.md
+.scratch/odds/MAP.md
+.scratch/odds/PRD.md
+.scratch/odds/decisions/01-grill-the-draw.md
+.scratch/odds/decisions/02-grill-the-spread.md
+.scratch/odds/issues/01-the-draw.md
+.scratch/odds/issues/02-the-spread.md
+docs/agents/state.md
+$ cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-26/.scratch/odds/MAP.md
+# Odds: map
+
+App: both.
+Spec branch: `odds`.
+
+## DESTINATION
+
+One spec.
+
+## DECISIONS SO FAR
+
+- The draw is level. `decisions/01-grill-the-draw.md`.
+
+## NOT YET SPECIFIED
+
+None.
+
+## OUT OF SCOPE
+
+None.

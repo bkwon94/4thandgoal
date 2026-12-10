@@ -2,6 +2,7 @@
 
 An agent that commits on `main` skips every gate that a branch gives. So `main` is the record
 branch: it holds only work that passed review. No agent commits on `main` or pushes to `main`.
+ADR 0040 adds the guard of `main`: the prek hook stops each local commit on `main`, from an agent or from Brian.
 
 Work lands in this order:
 

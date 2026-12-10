@@ -12,15 +12,13 @@ Write the acceptance tests of one spec as `.scratch/<slug>/ACCEPTANCE.md`. An ac
 
 Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
 
-Start with the merge sweep: `python3 scripts/queue.py sweep`.
-
 Then complete the wait task of the spec: `python3 scripts/queue.py wait <slug> approve-prd --done`.
 
 ## Before you start
 
-1. This skill calls no global skill. Check that `.scratch/<slug>/PRD.md` exists.
-2. If the spec is missing, stop. Tell Brian to run `4ag:to-spec <slug>` first.
-3. Read the spec. Read this conversation for the example values, the limits, and the failure cases that Brian named.
+Run `python3 scripts/preflight.py to-acceptance <slug>`.
+
+1. Read the spec. Read this conversation for the example values, the limits, and the failure cases that Brian named.
 
 ## Steps
 
