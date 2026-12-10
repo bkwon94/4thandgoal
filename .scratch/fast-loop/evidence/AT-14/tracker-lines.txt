@@ -1,86 +1,117 @@
-$ grep -n -E "rule-tests=|python-tests=|site-tests=|the tracker rule|test_rule_tracker|tracker-rule|Ran [0-9]+ tests" evidence/AT-14/logs-1.txt | grep -v "PYTHON_TESTS:\|SITE_TESTS:"   # run 48592506126
-162:select	Select the jobs of the run	2026-12-10T16:25:23.3780290Z rule-tests=true
-163:select	Select the jobs of the run	2026-12-10T16:25:23.3782135Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
-164:select	Select the jobs of the run	2026-12-10T16:25:23.3785114Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
-911:scripts	Run the scripts lane	2026-12-10T16:25:37.6225149Z Ran 443 tests in 11.185s
-1215:rule-tests-site	Select the jobs of the run	2026-12-10T16:25:28.8501147Z rule-tests=true
-1216:rule-tests-site	Select the jobs of the run	2026-12-10T16:25:28.8501393Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
-1217:rule-tests-site	Select the jobs of the run	2026-12-10T16:25:28.8501756Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
-1329:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:44.9410954Z ##[group]src/tracker-rule.test.ts:
-1330:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:45.0028897Z (pass) the tracker rule > finds the tracked tickets [10.76ms]
-1331:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:45.0172161Z (pass) the tracker rule > finds one row in the state file for each feature with an open ticket, and no other row [14.33ms]
-1332:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:45.0173087Z (pass) the tracker rule > reads a done, a wontfix, and a done with a note as closed, and a PRD as no ticket [0.10ms]
-1333:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:45.0173892Z (pass) the tracker rule > reads a plain Status line and a capital Done as closed, the same as the pipeline rule [0.16ms]
-1334:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:45.0174777Z (pass) the tracker rule > finds one offense at line 1 for a feature with an open ticket and no row [0.07ms]
-1335:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:45.0175514Z (pass) the tracker rule > finds one offense at the line of a row with no open ticket [0.10ms]
-1336:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:45.0176214Z (pass) the tracker rule > finds a ticket at backlog, names it, and passes a ticket with no Status line [0.06ms]
-1337:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:45.0280239Z (pass) the tracker rule > gives each tracked ticket one of the nine statuses [10.34ms]
-1338:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:45.0369679Z (pass) the tracker rule > finds one offense in a tracker folder on disk with one open ticket and an empty state file [8.93ms]
-1339:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:45.0458396Z (pass) the tracker rule > counts a subfolder ticket for its feature and app, so a row of the other app does not cover it [8.86ms]
-1346:rule-tests-site	Run the site tests of the selection	2026-12-10T16:25:45.0460708Z Ran 18 tests across 2 files. [271.00ms]
-$ grep -n -E "rule-tests=|python-tests=|site-tests=|the tracker rule|test_rule_tracker|tracker-rule|Ran [0-9]+ tests" evidence/AT-14/logs-2.txt | grep -v "PYTHON_TESTS:\|SITE_TESTS:"   # run 48592770736
-270:rule-tests-site	Select the jobs of the run	2026-12-10T16:26:48.4087146Z rule-tests=false
-271:rule-tests-site	Select the jobs of the run	2026-12-10T16:26:48.4087381Z python-tests=
-272:rule-tests-site	Select the jobs of the run	2026-12-10T16:26:48.4087587Z site-tests=
-466:select	Select the jobs of the run	2026-12-10T16:26:42.0416460Z rule-tests=false
-467:select	Select the jobs of the run	2026-12-10T16:26:42.0416640Z python-tests=
-468:select	Select the jobs of the run	2026-12-10T16:26:42.0416816Z site-tests=
-1212:scripts	Run the scripts lane	2026-12-10T16:26:52.7022184Z Ran 443 tests in 11.098s
-$ grep -n -E "rule-tests=|python-tests=|site-tests=|the tracker rule|test_rule_tracker|tracker-rule|Ran [0-9]+ tests" evidence/AT-14/logs-3.txt | grep -v "PYTHON_TESTS:\|SITE_TESTS:"   # run 48593031981
-162:select	Select the jobs of the run	2026-12-10T16:28:01.1029789Z rule-tests=false
-163:select	Select the jobs of the run	2026-12-10T16:28:01.1030007Z python-tests=
-164:select	Select the jobs of the run	2026-12-10T16:28:01.1030265Z site-tests=
-477:rule-tests-site	Select the jobs of the run	2026-12-10T16:27:57.8400548Z rule-tests=false
-478:rule-tests-site	Select the jobs of the run	2026-12-10T16:27:57.8400843Z python-tests=
-479:rule-tests-site	Select the jobs of the run	2026-12-10T16:27:57.8401146Z site-tests=
-1214:scripts	Run the scripts lane	2026-12-10T16:28:05.9526372Z Ran 443 tests in 8.154s
-
-The scripts job of each run runs the root tracker rule tests (scripts/test_tracker_formats_rule.py, scripts/test_tracker_refs_rule.py) in verbose mode:
-$ grep -n -E "^scripts\s.*tracker" evidence/AT-14/logs-1.txt | head -12; grep -c -E '^scripts\s.*tracker.* ok$' evidence/AT-14/logs-1.txt   # run 48592506126, the scripts job
-465:scripts	Run the scripts lane	2026-12-10T16:25:26.5001572Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_acceptance_rule.TheAcceptanceRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
-504:scripts	Run the scripts lane	2026-12-10T16:25:26.8904591Z test_a_tracker_note_checks_no_member_and_runs_the_tracker_and_readme_rule_tests (test_changed_apps.TheRootFolderSelection.test_a_tracker_note_checks_no_member_and_runs_the_tracker_and_readme_rule_tests) ... ok
-506:scripts	Run the scripts lane	2026-12-10T16:25:26.8991274Z test_the_state_file_runs_the_tracker_rule_tests (test_changed_apps.TheRootFolderSelection.test_the_state_file_runs_the_tracker_rule_tests) ... ok
-549:scripts	Run the scripts lane	2026-12-10T16:25:27.1534345Z test_a_records_only_pr_selects_no_job_and_runs_the_tracker_rule_tests (test_ci_select.ThePullRequest.test_a_records_only_pr_selects_no_job_and_runs_the_tracker_rule_tests) ... ok
-641:scripts	Run the scripts lane	2026-12-10T16:25:30.4649663Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_map_rule.TheMapRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
-677:scripts	Run the scripts lane	2026-12-10T16:25:33.6173217Z test_a_plain_status_line_and_a_capital_first_word_read_like_the_tracker_rules (test_queue.APullOfTheTriageOfBrian.test_a_plain_status_line_and_a_capital_first_word_read_like_the_tracker_rules) ... ok
-838:scripts	Run the scripts lane	2026-12-10T16:25:36.1757274Z test_a_scratch_file_selects_only_the_tracker_and_readme_rule_tests (test_select_rule.TheRecords.test_a_scratch_file_selects_only_the_tracker_and_readme_rule_tests) ... ok
-841:scripts	Run the scripts lane	2026-12-10T16:25:36.1895355Z test_the_state_file_selects_the_tracker_rule_tests (test_select_rule.TheRecords.test_the_state_file_selects_the_tracker_rule_tests) ... ok
-868:scripts	Run the scripts lane	2026-12-10T16:25:36.2954424Z test_a_clean_feature_passes (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_clean_feature_passes) ... ok
-869:scripts	Run the scripts lane	2026-12-10T16:25:36.2959318Z test_a_range_of_tests_on_a_spec_line_covers_each_test (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_range_of_tests_on_a_spec_line_covers_each_test) ... ok
-870:scripts	Run the scripts lane	2026-12-10T16:25:36.2963765Z test_a_spec_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_spec_with_a_missing_header_line_is_an_offense) ... ok
-871:scripts	Run the scripts lane	2026-12-10T16:25:36.2968375Z test_a_ticket_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_ticket_with_a_missing_header_line_is_an_offense) ... ok
-count: 23
-$ grep -n -E "^scripts\s.*tracker" evidence/AT-14/logs-2.txt | head -12; grep -c -E '^scripts\s.*tracker.* ok$' evidence/AT-14/logs-2.txt   # run 48592770736, the scripts job
-766:scripts	Run the scripts lane	2026-12-10T16:26:41.6642108Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_acceptance_rule.TheAcceptanceRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
-805:scripts	Run the scripts lane	2026-12-10T16:26:42.0307997Z test_a_tracker_note_checks_no_member_and_runs_the_tracker_and_readme_rule_tests (test_changed_apps.TheRootFolderSelection.test_a_tracker_note_checks_no_member_and_runs_the_tracker_and_readme_rule_tests) ... ok
-807:scripts	Run the scripts lane	2026-12-10T16:26:42.0394119Z test_the_state_file_runs_the_tracker_rule_tests (test_changed_apps.TheRootFolderSelection.test_the_state_file_runs_the_tracker_rule_tests) ... ok
-850:scripts	Run the scripts lane	2026-12-10T16:26:42.3093521Z test_a_records_only_pr_selects_no_job_and_runs_the_tracker_rule_tests (test_ci_select.ThePullRequest.test_a_records_only_pr_selects_no_job_and_runs_the_tracker_rule_tests) ... ok
-942:scripts	Run the scripts lane	2026-12-10T16:26:45.6183068Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_map_rule.TheMapRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
-978:scripts	Run the scripts lane	2026-12-10T16:26:48.7480603Z test_a_plain_status_line_and_a_capital_first_word_read_like_the_tracker_rules (test_queue.APullOfTheTriageOfBrian.test_a_plain_status_line_and_a_capital_first_word_read_like_the_tracker_rules) ... ok
-1139:scripts	Run the scripts lane	2026-12-10T16:26:51.2705406Z test_a_scratch_file_selects_only_the_tracker_and_readme_rule_tests (test_select_rule.TheRecords.test_a_scratch_file_selects_only_the_tracker_and_readme_rule_tests) ... ok
-1142:scripts	Run the scripts lane	2026-12-10T16:26:51.2852938Z test_the_state_file_selects_the_tracker_rule_tests (test_select_rule.TheRecords.test_the_state_file_selects_the_tracker_rule_tests) ... ok
-1169:scripts	Run the scripts lane	2026-12-10T16:26:51.4099711Z test_a_clean_feature_passes (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_clean_feature_passes) ... ok
-1170:scripts	Run the scripts lane	2026-12-10T16:26:51.4101482Z test_a_range_of_tests_on_a_spec_line_covers_each_test (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_range_of_tests_on_a_spec_line_covers_each_test) ... ok
-1171:scripts	Run the scripts lane	2026-12-10T16:26:51.4103522Z test_a_spec_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_spec_with_a_missing_header_line_is_an_offense) ... ok
-1172:scripts	Run the scripts lane	2026-12-10T16:26:51.4105811Z test_a_ticket_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_ticket_with_a_missing_header_line_is_an_offense) ... ok
-count: 23
-$ grep -n -E "^scripts\s.*tracker" evidence/AT-14/logs-3.txt | head -12; grep -c -E '^scripts\s.*tracker.* ok$' evidence/AT-14/logs-3.txt   # run 48593031981, the scripts job
-768:scripts	Run the scripts lane	2026-12-10T16:27:57.8361929Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_acceptance_rule.TheAcceptanceRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
-807:scripts	Run the scripts lane	2026-12-10T16:27:58.0223190Z test_a_tracker_note_checks_no_member_and_runs_the_tracker_and_readme_rule_tests (test_changed_apps.TheRootFolderSelection.test_a_tracker_note_checks_no_member_and_runs_the_tracker_and_readme_rule_tests) ... ok
-809:scripts	Run the scripts lane	2026-12-10T16:27:58.0261884Z test_the_state_file_runs_the_tracker_rule_tests (test_changed_apps.TheRootFolderSelection.test_the_state_file_runs_the_tracker_rule_tests) ... ok
-852:scripts	Run the scripts lane	2026-12-10T16:27:58.1879919Z test_a_records_only_pr_selects_no_job_and_runs_the_tracker_rule_tests (test_ci_select.ThePullRequest.test_a_records_only_pr_selects_no_job_and_runs_the_tracker_rule_tests) ... ok
-944:scripts	Run the scripts lane	2026-12-10T16:28:00.9629040Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_map_rule.TheMapRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
-980:scripts	Run the scripts lane	2026-12-10T16:28:03.4782384Z test_a_plain_status_line_and_a_capital_first_word_read_like_the_tracker_rules (test_queue.APullOfTheTriageOfBrian.test_a_plain_status_line_and_a_capital_first_word_read_like_the_tracker_rules) ... ok
-1141:scripts	Run the scripts lane	2026-12-10T16:28:05.1184941Z test_a_scratch_file_selects_only_the_tracker_and_readme_rule_tests (test_select_rule.TheRecords.test_a_scratch_file_selects_only_the_tracker_and_readme_rule_tests) ... ok
-1144:scripts	Run the scripts lane	2026-12-10T16:28:05.1248657Z test_the_state_file_selects_the_tracker_rule_tests (test_select_rule.TheRecords.test_the_state_file_selects_the_tracker_rule_tests) ... ok
-1171:scripts	Run the scripts lane	2026-12-10T16:28:05.1755870Z test_a_clean_feature_passes (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_clean_feature_passes) ... ok
-1172:scripts	Run the scripts lane	2026-12-10T16:28:05.1757990Z test_a_range_of_tests_on_a_spec_line_covers_each_test (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_range_of_tests_on_a_spec_line_covers_each_test) ... ok
-1173:scripts	Run the scripts lane	2026-12-10T16:28:05.1759934Z test_a_spec_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_spec_with_a_missing_header_line_is_an_offense) ... ok
-1174:scripts	Run the scripts lane	2026-12-10T16:28:05.1761851Z test_a_ticket_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_ticket_with_a_missing_header_line_is_an_offense) ... ok
-count: 23
-$ grep -c -E '^scripts\s.*test_tracker_refs_rule.* ok$' evidence/AT-14/logs-1.txt
-8
-$ grep -c -E '^scripts\s.*test_tracker_refs_rule.* ok$' evidence/AT-14/logs-2.txt
-8
-$ grep -c -E '^scripts\s.*test_tracker_refs_rule.* ok$' evidence/AT-14/logs-3.txt
-8
+$ grep -n -E "rule-tests=|python-tests=|site-tests=|the tracker rule|test_rule_tracker|tracker-rule|test_tracker|Ran [0-9]+ tests|[0-9]+ passed" evidence/AT-14/logs-1.txt | grep -v "PYTHON_TESTS:\|SITE_TESTS:"   # run 48641304371
+698:scripts	Run the scripts lane	2026-12-10T20:33:33.6259830Z test_a_clean_feature_passes (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_clean_feature_passes) ... ok
+699:scripts	Run the scripts lane	2026-12-10T20:33:33.6260509Z test_a_range_of_tests_on_a_spec_line_covers_each_test (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_range_of_tests_on_a_spec_line_covers_each_test) ... ok
+700:scripts	Run the scripts lane	2026-12-10T20:33:33.6261294Z test_a_spec_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_spec_with_a_missing_header_line_is_an_offense) ... ok
+701:scripts	Run the scripts lane	2026-12-10T20:33:33.6262092Z test_a_ticket_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_ticket_with_a_missing_header_line_is_an_offense) ... ok
+702:scripts	Run the scripts lane	2026-12-10T20:33:33.6262893Z test_an_acceptance_test_with_no_ticket_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_an_acceptance_test_with_no_ticket_is_an_offense) ... ok
+703:scripts	Run the scripts lane	2026-12-10T20:33:33.6263758Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_tracker_formats_rule.TheTrackerFormatsRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
+704:scripts	Run the scripts lane	2026-12-10T20:33:33.6264583Z test_the_tracked_files_of_this_repo_pass (test_tracker_formats_rule.TheTrackerFormatsRule.test_the_tracked_files_of_this_repo_pass) ... ok
+706:scripts	Run the scripts lane	2026-12-10T20:33:33.6265258Z test_a_bad_ticket_file_name_is_an_offense (test_tracker_refs_rule.TheTrackerRefsRule.test_a_bad_ticket_file_name_is_an_offense) ... ok
+707:scripts	Run the scripts lane	2026-12-10T20:33:33.6265969Z test_a_blocked_by_number_with_no_ticket_is_an_offense (test_tracker_refs_rule.TheTrackerRefsRule.test_a_blocked_by_number_with_no_ticket_is_an_offense) ... ok
+708:scripts	Run the scripts lane	2026-12-10T20:33:33.6266692Z test_a_clean_feature_passes (test_tracker_refs_rule.TheTrackerRefsRule.test_a_clean_feature_passes) ... ok
+709:scripts	Run the scripts lane	2026-12-10T20:33:33.6267404Z test_a_pr_number_and_a_date_on_the_blocked_by_line_are_no_ticket (test_tracker_refs_rule.TheTrackerRefsRule.test_a_pr_number_and_a_date_on_the_blocked_by_line_are_no_ticket) ... ok
+710:scripts	Run the scripts lane	2026-12-10T20:33:33.6268266Z test_a_state_row_that_skips_the_lowest_open_ticket_is_an_offense (test_tracker_refs_rule.TheTrackerRefsRule.test_a_state_row_that_skips_the_lowest_open_ticket_is_an_offense) ... ok
+711:scripts	Run the scripts lane	2026-12-10T20:33:33.6269127Z test_an_old_feature_and_a_closed_feature_pass_in_their_old_shape (test_tracker_refs_rule.TheTrackerRefsRule.test_an_old_feature_and_a_closed_feature_pass_in_their_old_shape) ... ok
+712:scripts	Run the scripts lane	2026-12-10T20:33:33.6269994Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_tracker_refs_rule.TheTrackerRefsRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
+713:scripts	Run the scripts lane	2026-12-10T20:33:33.6270755Z test_the_tracked_files_of_this_repo_pass (test_tracker_refs_rule.TheTrackerRefsRule.test_the_tracked_files_of_this_repo_pass) ... ok
+744:scripts	Run the scripts lane	2026-12-10T20:33:33.6287410Z Ran 448 tests in 3.958s
+1046:rule-tests-python	Select the jobs of the run	2026-12-10T20:33:28.9468154Z rule-tests=true
+1047:rule-tests-python	Select the jobs of the run	2026-12-10T20:33:28.9468459Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+1048:rule-tests-python	Select the jobs of the run	2026-12-10T20:33:28.9468853Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+1125:rule-tests-python	Run the Python tests of the selection	2026-12-10T20:33:35.8459201Z 22 passed in 0.25s
+1432:rule-tests-site	Select the jobs of the run	2026-12-10T20:33:28.4676183Z rule-tests=true
+1433:rule-tests-site	Select the jobs of the run	2026-12-10T20:33:28.4676529Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+1434:rule-tests-site	Select the jobs of the run	2026-12-10T20:33:28.4677049Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+1551:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.7663149Z ##[group]src/tracker-rule.test.ts:
+1552:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.8283274Z (pass) the tracker rule > finds the tracked tickets [14.28ms]
+1553:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.8436276Z (pass) the tracker rule > finds one row in the state file for each feature with an open ticket, and no other row [15.67ms]
+1554:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.8436934Z (pass) the tracker rule > reads a done, a wontfix, and a done with a note as closed, and a PRD as no ticket [0.08ms]
+1555:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.8437743Z (pass) the tracker rule > reads a plain Status line and a capital Done as closed, the same as the pipeline rule [0.14ms]
+1556:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.8438459Z (pass) the tracker rule > finds one offense at line 1 for a feature with an open ticket and no row [0.08ms]
+1557:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.8439114Z (pass) the tracker rule > finds one offense at the line of a row with no open ticket [0.08ms]
+1558:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.8439784Z (pass) the tracker rule > finds a ticket at backlog, names it, and passes a ticket with no Status line [0.05ms]
+1559:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.8635491Z (pass) the tracker rule > gives each tracked ticket one of the nine statuses [19.47ms]
+1560:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.8772229Z (pass) the tracker rule > finds one offense in a tracker folder on disk with one open ticket and an empty state file [13.71ms]
+1561:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.8875436Z (pass) the tracker rule > counts a subfolder ticket for its feature and app, so a row of the other app does not cover it [10.34ms]
+1568:rule-tests-site	Run the site tests of the selection	2026-12-10T20:33:38.8877362Z Ran 18 tests across 2 files. [291.00ms]
+1767:select	Select the jobs of the run	2026-12-10T20:33:28.3767586Z rule-tests=true
+1768:select	Select the jobs of the run	2026-12-10T20:33:28.3767917Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+1769:select	Select the jobs of the run	2026-12-10T20:33:28.3768407Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+$ grep -n -E "rule-tests=|python-tests=|site-tests=|the tracker rule|test_rule_tracker|tracker-rule|test_tracker|Ran [0-9]+ tests|[0-9]+ passed" evidence/AT-14/logs-2.txt | grep -v "PYTHON_TESTS:\|SITE_TESTS:"   # run 48641519631
+271:rule-tests-site	Select the jobs of the run	2026-12-10T20:34:38.5096702Z rule-tests=true
+272:rule-tests-site	Select the jobs of the run	2026-12-10T20:34:38.5097129Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+273:rule-tests-site	Select the jobs of the run	2026-12-10T20:34:38.5097772Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+392:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.0596913Z ##[group]src/tracker-rule.test.ts:
+393:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.1441957Z (pass) the tracker rule > finds the tracked tickets [14.65ms]
+394:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.1622565Z (pass) the tracker rule > finds one row in the state file for each feature with an open ticket, and no other row [18.05ms]
+395:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.1624114Z (pass) the tracker rule > reads a done, a wontfix, and a done with a note as closed, and a PRD as no ticket [0.11ms]
+396:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.1625686Z (pass) the tracker rule > reads a plain Status line and a capital Done as closed, the same as the pipeline rule [0.21ms]
+397:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.1627036Z (pass) the tracker rule > finds one offense at line 1 for a feature with an open ticket and no row [0.11ms]
+398:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.1628366Z (pass) the tracker rule > finds one offense at the line of a row with no open ticket [0.13ms]
+399:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.1629498Z (pass) the tracker rule > finds a ticket at backlog, names it, and passes a ticket with no Status line [0.08ms]
+400:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.1778127Z (pass) the tracker rule > gives each tracked ticket one of the nine statuses [14.89ms]
+401:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.1873951Z (pass) the tracker rule > finds one offense in a tracker folder on disk with one open ticket and an empty state file [9.60ms]
+402:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.1980097Z (pass) the tracker rule > counts a subfolder ticket for its feature and app, so a row of the other app does not cover it [10.56ms]
+409:rule-tests-site	Run the site tests of the selection	2026-12-10T20:34:53.1982450Z Ran 18 tests across 2 files. [395.00ms]
+608:select	Select the jobs of the run	2026-12-10T20:34:39.2578293Z rule-tests=true
+609:select	Select the jobs of the run	2026-12-10T20:34:39.2578688Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+610:select	Select the jobs of the run	2026-12-10T20:34:39.2579209Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+923:rule-tests-python	Select the jobs of the run	2026-12-10T20:34:37.7375088Z rule-tests=true
+924:rule-tests-python	Select the jobs of the run	2026-12-10T20:34:37.7375651Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+925:rule-tests-python	Select the jobs of the run	2026-12-10T20:34:37.7376415Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+1003:rule-tests-python	Run the Python tests of the selection	2026-12-10T20:34:46.3253913Z 22 passed in 0.35s
+1737:scripts	Run the scripts lane	2026-12-10T20:34:41.5040325Z test_a_clean_feature_passes (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_clean_feature_passes) ... ok
+1738:scripts	Run the scripts lane	2026-12-10T20:34:41.5041022Z test_a_range_of_tests_on_a_spec_line_covers_each_test (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_range_of_tests_on_a_spec_line_covers_each_test) ... ok
+1739:scripts	Run the scripts lane	2026-12-10T20:34:41.5041834Z test_a_spec_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_spec_with_a_missing_header_line_is_an_offense) ... ok
+1740:scripts	Run the scripts lane	2026-12-10T20:34:41.5042723Z test_a_ticket_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_ticket_with_a_missing_header_line_is_an_offense) ... ok
+1741:scripts	Run the scripts lane	2026-12-10T20:34:41.5043561Z test_an_acceptance_test_with_no_ticket_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_an_acceptance_test_with_no_ticket_is_an_offense) ... ok
+1742:scripts	Run the scripts lane	2026-12-10T20:34:41.5044440Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_tracker_formats_rule.TheTrackerFormatsRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
+1743:scripts	Run the scripts lane	2026-12-10T20:34:41.5045259Z test_the_tracked_files_of_this_repo_pass (test_tracker_formats_rule.TheTrackerFormatsRule.test_the_tracked_files_of_this_repo_pass) ... ok
+1745:scripts	Run the scripts lane	2026-12-10T20:34:41.5045958Z test_a_bad_ticket_file_name_is_an_offense (test_tracker_refs_rule.TheTrackerRefsRule.test_a_bad_ticket_file_name_is_an_offense) ... ok
+1746:scripts	Run the scripts lane	2026-12-10T20:34:41.5046685Z test_a_blocked_by_number_with_no_ticket_is_an_offense (test_tracker_refs_rule.TheTrackerRefsRule.test_a_blocked_by_number_with_no_ticket_is_an_offense) ... ok
+1747:scripts	Run the scripts lane	2026-12-10T20:34:41.5047350Z test_a_clean_feature_passes (test_tracker_refs_rule.TheTrackerRefsRule.test_a_clean_feature_passes) ... ok
+1748:scripts	Run the scripts lane	2026-12-10T20:34:41.5048056Z test_a_pr_number_and_a_date_on_the_blocked_by_line_are_no_ticket (test_tracker_refs_rule.TheTrackerRefsRule.test_a_pr_number_and_a_date_on_the_blocked_by_line_are_no_ticket) ... ok
+1749:scripts	Run the scripts lane	2026-12-10T20:34:41.5048935Z test_a_state_row_that_skips_the_lowest_open_ticket_is_an_offense (test_tracker_refs_rule.TheTrackerRefsRule.test_a_state_row_that_skips_the_lowest_open_ticket_is_an_offense) ... ok
+1750:scripts	Run the scripts lane	2026-12-10T20:34:41.5049814Z test_an_old_feature_and_a_closed_feature_pass_in_their_old_shape (test_tracker_refs_rule.TheTrackerRefsRule.test_an_old_feature_and_a_closed_feature_pass_in_their_old_shape) ... ok
+1751:scripts	Run the scripts lane	2026-12-10T20:34:41.5050705Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_tracker_refs_rule.TheTrackerRefsRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
+1752:scripts	Run the scripts lane	2026-12-10T20:34:41.5051482Z test_the_tracked_files_of_this_repo_pass (test_tracker_refs_rule.TheTrackerRefsRule.test_the_tracked_files_of_this_repo_pass) ... ok
+1783:scripts	Run the scripts lane	2026-12-10T20:34:41.5068664Z Ran 448 tests in 4.054s
+$ grep -n -E "rule-tests=|python-tests=|site-tests=|the tracker rule|test_rule_tracker|tracker-rule|test_tracker|Ran [0-9]+ tests|[0-9]+ passed" evidence/AT-14/logs-3.txt | grep -v "PYTHON_TESTS:\|SITE_TESTS:"   # run 48641742206
+162:select	Select the jobs of the run	2026-12-10T20:35:43.8725721Z rule-tests=true
+163:select	Select the jobs of the run	2026-12-10T20:35:43.8726269Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+164:select	Select the jobs of the run	2026-12-10T20:35:43.8726998Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+476:rule-tests-python	Select the jobs of the run	2026-12-10T20:35:48.9575122Z rule-tests=true
+477:rule-tests-python	Select the jobs of the run	2026-12-10T20:35:48.9575807Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+478:rule-tests-python	Select the jobs of the run	2026-12-10T20:35:48.9576903Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+555:rule-tests-python	Run the Python tests of the selection	2026-12-10T20:35:56.7421383Z 22 passed in 0.32s
+1289:scripts	Run the scripts lane	2026-12-10T20:35:51.8292146Z test_a_clean_feature_passes (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_clean_feature_passes) ... ok
+1290:scripts	Run the scripts lane	2026-12-10T20:35:51.8292919Z test_a_range_of_tests_on_a_spec_line_covers_each_test (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_range_of_tests_on_a_spec_line_covers_each_test) ... ok
+1291:scripts	Run the scripts lane	2026-12-10T20:35:51.8293733Z test_a_spec_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_spec_with_a_missing_header_line_is_an_offense) ... ok
+1292:scripts	Run the scripts lane	2026-12-10T20:35:51.8294533Z test_a_ticket_with_a_missing_header_line_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_a_ticket_with_a_missing_header_line_is_an_offense) ... ok
+1293:scripts	Run the scripts lane	2026-12-10T20:35:51.8295340Z test_an_acceptance_test_with_no_ticket_is_an_offense (test_tracker_formats_rule.TheTrackerFormatsRule.test_an_acceptance_test_with_no_ticket_is_an_offense) ... ok
+1294:scripts	Run the scripts lane	2026-12-10T20:35:51.8296190Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_tracker_formats_rule.TheTrackerFormatsRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
+1295:scripts	Run the scripts lane	2026-12-10T20:35:51.8296995Z test_the_tracked_files_of_this_repo_pass (test_tracker_formats_rule.TheTrackerFormatsRule.test_the_tracked_files_of_this_repo_pass) ... ok
+1297:scripts	Run the scripts lane	2026-12-10T20:35:51.8297677Z test_a_bad_ticket_file_name_is_an_offense (test_tracker_refs_rule.TheTrackerRefsRule.test_a_bad_ticket_file_name_is_an_offense) ... ok
+1298:scripts	Run the scripts lane	2026-12-10T20:35:51.8298385Z test_a_blocked_by_number_with_no_ticket_is_an_offense (test_tracker_refs_rule.TheTrackerRefsRule.test_a_blocked_by_number_with_no_ticket_is_an_offense) ... ok
+1299:scripts	Run the scripts lane	2026-12-10T20:35:51.8299039Z test_a_clean_feature_passes (test_tracker_refs_rule.TheTrackerRefsRule.test_a_clean_feature_passes) ... ok
+1300:scripts	Run the scripts lane	2026-12-10T20:35:51.8299724Z test_a_pr_number_and_a_date_on_the_blocked_by_line_are_no_ticket (test_tracker_refs_rule.TheTrackerRefsRule.test_a_pr_number_and_a_date_on_the_blocked_by_line_are_no_ticket) ... ok
+1301:scripts	Run the scripts lane	2026-12-10T20:35:51.8300576Z test_a_state_row_that_skips_the_lowest_open_ticket_is_an_offense (test_tracker_refs_rule.TheTrackerRefsRule.test_a_state_row_that_skips_the_lowest_open_ticket_is_an_offense) ... ok
+1302:scripts	Run the scripts lane	2026-12-10T20:35:51.8301429Z test_an_old_feature_and_a_closed_feature_pass_in_their_old_shape (test_tracker_refs_rule.TheTrackerRefsRule.test_an_old_feature_and_a_closed_feature_pass_in_their_old_shape) ... ok
+1303:scripts	Run the scripts lane	2026-12-10T20:35:51.8302291Z test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1 (test_tracker_refs_rule.TheTrackerRefsRule.test_the_command_prints_the_offense_of_a_temp_tracker_and_exits_1) ... ok
+1304:scripts	Run the scripts lane	2026-12-10T20:35:51.8303140Z test_the_tracked_files_of_this_repo_pass (test_tracker_refs_rule.TheTrackerRefsRule.test_the_tracked_files_of_this_repo_pass) ... ok
+1335:scripts	Run the scripts lane	2026-12-10T20:35:51.8319797Z Ran 448 tests in 3.883s
+1639:rule-tests-site	Select the jobs of the run	2026-12-10T20:35:49.1473878Z rule-tests=true
+1640:rule-tests-site	Select the jobs of the run	2026-12-10T20:35:49.1474490Z python-tests=apps/pipeline/tests/test_rule_readmes.py apps/pipeline/tests/test_rule_tracker.py
+1641:rule-tests-site	Select the jobs of the run	2026-12-10T20:35:49.1475761Z site-tests=apps/site/src/readme-rule.test.ts apps/site/src/tracker-rule.test.ts
+1760:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:03.9468276Z ##[group]src/tracker-rule.test.ts:
+1761:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:04.0328979Z (pass) the tracker rule > finds the tracked tickets [14.82ms]
+1762:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:04.0491125Z (pass) the tracker rule > finds one row in the state file for each feature with an open ticket, and no other row [16.63ms]
+1763:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:04.0493022Z (pass) the tracker rule > reads a done, a wontfix, and a done with a note as closed, and a PRD as no ticket [0.12ms]
+1764:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:04.0494914Z (pass) the tracker rule > reads a plain Status line and a capital Done as closed, the same as the pipeline rule [0.25ms]
+1765:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:04.0496871Z (pass) the tracker rule > finds one offense at line 1 for a feature with an open ticket and no row [0.12ms]
+1766:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:04.0498457Z (pass) the tracker rule > finds one offense at the line of a row with no open ticket [0.17ms]
+1767:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:04.0500099Z (pass) the tracker rule > finds a ticket at backlog, names it, and passes a ticket with no Status line [0.11ms]
+1768:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:04.0677296Z (pass) the tracker rule > gives each tracked ticket one of the nine statuses [17.37ms]
+1769:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:04.0779620Z (pass) the tracker rule > finds one offense in a tracker folder on disk with one open ticket and an empty state file [10.61ms]
+1770:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:04.0883838Z (pass) the tracker rule > counts a subfolder ticket for its feature and app, so a row of the other app does not cover it [10.41ms]
+1777:rule-tests-site	Run the site tests of the selection	2026-12-10T20:36:04.0887086Z Ran 18 tests across 2 files. [406.00ms]

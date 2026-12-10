@@ -9,4 +9,4 @@ $ sed -n '/## Comments/,$p' .scratch/fast-loop/issues/08-next-builds.md
 - The build cache does not stay. With the `.next/cache` of an earlier run, the 6 builds took 33.6 s, 41.6 s, and 33.7 s. With no cache they took 33.1 s, 42.4 s, and 32.5 s.
 - `node scripts/same-export.mjs <out a> <out b>` printed "The two exports hold the same files." for cpc and for norcal, each built with and without `SKIP_BUILD_TYPES=1`.
 - The box of the 59 s baseline needs a real CI run, so it stays open.
-The kept candidate in the CI log of the full run 48593547494: see the "Skipping validation of types" and "Running TypeScript" lines of each shard in evidence/AT-29/build-lines.txt.
+The kept candidate in the CI log of the full run 48639870021: see the "Skipping validation of types" and "Running TypeScript" lines of each shard in evidence/AT-29/build-lines.txt.

@@ -1,29 +1,28 @@
-$ gh workflow run check.yml --repo bkwon94/4thandgoal --ref fast-loop
-(no output, exit 0; dispatched at about 2026-12-10T16:30:16.364Z)
-$ gh run list --repo bkwon94/4thandgoal --workflow Check --branch fast-loop --event workflow_dispatch --limit 3 --json databaseId,createdAt,headSha,status
-[{"createdAt":"2026-12-10T16:30:17Z","databaseId":48593547494,"headSha":"5dc17ac8d139c673b7675f36f14682d437ca1b1f","status":"in_progress"},{"createdAt":"2026-12-10T15:46:17Z","databaseId":48584510701,"headSha":"5dc17ac8d139c673b7675f36f14682d437ca1b1f","status":"completed"},{"createdAt":"2026-12-10T07:03:30Z","databaseId":48492402485,"headSha":"4cb342858cb60fbd88bf9faa42669107329d262d","status":"completed"}]
-$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48593547494/jobs?per_page=100' --jq '.jobs[]|[.name,.status,.conclusion]|@tsv'
+$ gh workflow run check.yml --ref fast-loop
+(no output, exit 0; the run was created at 2026-12-10T20:26:01Z)
+$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48639870021/jobs?per_page=100' --jq '.jobs[]|[.name,.status,.conclusion]|@tsv'
 select	completed	success
 scripts	completed	success
-deploy-api-build	completed	skipped
-rule-tests-site	completed	skipped
 deploy-sites-build	completed	skipped
+deploy-api-build	completed	skipped
+rule-tests-python	completed	skipped
+rule-tests-site	completed	skipped
 site-unit (1)	completed	success
 packages	completed	success
-api (3)	completed	success
-pipeline-serial	completed	success
-pipeline-parallel (1)	completed	success
-pipeline-parallel (4)	completed	success
-api (1)	completed	success
-pipeline-parallel (3)	completed	success
-api (2)	completed	success
 pipeline-parallel (2)	completed	success
+pipeline-parallel (1)	completed	success
+api (1)	completed	success
+pipeline-parallel (4)	completed	success
+pipeline-parallel (3)	completed	success
+api (3)	completed	success
+api (2)	completed	success
 site-browser (4)	completed	success
+site-browser (3)	completed	success
+site-browser (2)	completed	success
+site-browser (1)	completed	success
+site-browser (7)	completed	success
 site-browser (5)	completed	success
 site-browser (6)	completed	success
-site-browser (1)	completed	success
-site-browser (3)	completed	success
-site-browser (7)	completed	success
-site-browser (2)	completed	success
+pipeline-serial	completed	success
 rule-tests	completed	skipped
 check	completed	success

@@ -1,9 +1,8 @@
-The api jobs of the full run 48593547494 (AT-18), from evidence/AT-18/jobs.json:
-$ gh api 'repos/bkwon94/4thandgoal/actions/runs/48593547494/jobs?per_page=100' --jq '.jobs[]|select(.name|startswith("api"))|[.name,.conclusion,.started_at,.completed_at]|@tsv'
-api (1)	success	2026-12-10T16:30:29Z	2026-12-10T16:32:29Z	120 s
-api (2)	success	2026-12-10T16:30:30Z	2026-12-10T16:32:17Z	107 s
-api (3)	success	2026-12-10T16:30:30Z	2026-12-10T16:32:14Z	104 s
+The api jobs of the full run 48639870021 (AT-18), from evidence/AT-18/jobs.json:
+api (1)	success	2026-12-10T20:26:11Z	2026-12-10T20:27:50Z	99 s
+api (2)	success	2026-12-10T20:26:11Z	2026-12-10T20:28:09Z	118 s
+api (3)	success	2026-12-10T20:26:11Z	2026-12-10T20:27:49Z	98 s
 
-The run has 3 api shards: api (1), api (2), api (3). The Then line names 2 shards, api (1) and api (2).
-The slower shard: 120 s. The old api job time: 280 to 370 s.
-280 - 120 = 160 s. 370 - 120 = 250 s.
+The run has 3 api shards: api (1), api (2), api (3).
+The slowest shard: 118 s. The old api job time: 280 to 370 s.
+280 - 118 = 162 s. 370 - 118 = 252 s.

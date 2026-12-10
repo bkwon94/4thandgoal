@@ -1,7 +1,7 @@
 Wall time of each run = completed_at of the gate job "check" minus run_started_at of the run (from run-<k>.json and jobs-<k>.json).
 
-Run 1: id 48592506126, PR #132, conclusion success, run_started_at 2026-12-10T16:25:17Z, check completed_at 2026-12-10T16:25:58Z (check success). 2026-12-10T16:25:58Z - 2026-12-10T16:25:17Z = 41 s. Last job before the gate: rule-tests ended 2026-12-10T16:25:53Z.
-Run 2: id 48592770736, PR #133, conclusion success, run_started_at 2026-12-10T16:26:33Z, check completed_at 2026-12-10T16:27:15Z (check success). 2026-12-10T16:27:15Z - 2026-12-10T16:26:33Z = 42 s. Last job before the gate: scripts ended 2026-12-10T16:27:09Z.
-Run 3: id 48593031981, PR #134, conclusion success, run_started_at 2026-12-10T16:27:49Z, check completed_at 2026-12-10T16:28:14Z (check success). 2026-12-10T16:28:14Z - 2026-12-10T16:27:49Z = 25 s. Last job before the gate: scripts ended 2026-12-10T16:28:08Z.
+Run 1: id 48641304371, PR #136, conclusion success, run_started_at 2026-12-10T20:33:20Z, check completed_at 2026-12-10T20:33:46Z (check success). 2026-12-10T20:33:46Z - 2026-12-10T20:33:20Z = 26 s. Last job before the gate: rule-tests-site ended 2026-12-10T20:33:41Z.
+Run 2: id 48641519631, PR #137, conclusion success, run_started_at 2026-12-10T20:34:28Z, check completed_at 2026-12-10T20:35:03Z (check success). 2026-12-10T20:35:03Z - 2026-12-10T20:34:28Z = 35 s. Last job before the gate: rule-tests-site ended 2026-12-10T20:34:56Z.
+Run 3: id 48641742206, PR #138, conclusion success, run_started_at 2026-12-10T20:35:38Z, check completed_at 2026-12-10T20:36:15Z (check success). 2026-12-10T20:36:15Z - 2026-12-10T20:35:38Z = 37 s. Last job before the gate: rule-tests-site ended 2026-12-10T20:36:09Z.
 
-Sorted: 25, 41, 42 s. Median of 3 = the middle value = 41 s. Ceiling of the Then line: 30 s.
+Sorted: 26, 35, 37 s. Median of 3 = the middle value = 35 s. Ceiling of the Then line: 30 s.
