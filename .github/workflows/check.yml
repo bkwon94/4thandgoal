@@ -286,9 +286,11 @@ jobs:
       - name: Run the browser half of the site check
         run: make check-site-browser
 
-  # The parallel pipeline tests run in a matrix of 2 shards, and PYTEST_SHARD of apps/pipeline/tests/shard.py picks the tests
-  # of each shard. With 1 job the test step took 387 to 414 s, above the limit of 360 s. Shard 1 also runs lint and typecheck,
-  # about 5 s, so no job runs them twice. "make check-pipeline-parallel" runs the whole half in one run.
+  # The parallel pipeline tests run in a matrix of 4 shards, and PYTEST_SHARD of apps/pipeline/tests/shard.py picks the tests
+  # of each shard. With 1 job the test step took 387 to 414 s, above the limit of 360 s. With 2 shards the slowest shard took
+  # 188 to 233 s, and AT-13 asks for 180 s for the whole run. Each shard builds the same fixtures again, so a shard saves
+  # less than its share: on the Mac the slowest shard took 90 s with 2 shards and 64 s with 4. Shard 1 also runs lint and
+  # typecheck, about 5 s, so no job runs them twice. "make check-pipeline-parallel" runs the whole half in one run.
   # The pipeline and API jobs drop the images of the records from the checkout. No test of theirs reads them, and they
   # hold about 275 MB of the 710 MB, so the checkout takes about 7 s, not about 21 s (AT-13).
   pipeline-parallel:
@@ -300,7 +302,7 @@ jobs:
       # Each shard runs to its end, so a red run shows the failures of every shard, not only of the first.
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7

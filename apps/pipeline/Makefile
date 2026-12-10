@@ -11,7 +11,7 @@ RUN = uv run --exact --package cornerstone
 
 .DEFAULT_GOAL := help
 
-.PHONY: need-week need-client need-main settings spares-list backtest help install test tests test-parallel test-serial golden lint typecheck rules check check-parallel check-parallel-1 check-parallel-2 check-serial check-fast build publish page-json facts rankings sim sim-fixtures midseason midseason-publish push
+.PHONY: need-week need-client need-main settings spares-list backtest help install test tests test-parallel test-serial golden lint typecheck rules check check-parallel check-parallel-1 check-parallel-2 check-parallel-3 check-parallel-4 check-serial check-fast build publish page-json facts rankings sim sim-fixtures midseason midseason-publish push
 
 help: ## List the targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-11s %s\n", $$1, $$2}'
@@ -51,14 +51,20 @@ check-parallel: lint typecheck test-parallel ## Run lint, typecheck, and the par
 
 check-serial: test-serial ## Run the serial tests
 
-# CI runs the parallel tests in 2 shard jobs, and PYTEST_SHARD picks the tests of each shard (tests/shard.py). Each test
-# lands in exactly one shard. Shard 1 also runs lint and typecheck, so no job runs them twice. Together the two targets
+# CI runs the parallel tests in 4 shard jobs, and PYTEST_SHARD picks the tests of each shard (tests/shard.py). Each test
+# lands in exactly one shard. Shard 1 also runs lint and typecheck, so no job runs them twice. Together the four targets
 # run what "check-parallel" runs.
-check-parallel-1: lint typecheck ## Run lint, typecheck, and shard 1 of 2 of the parallel tests
-	PYTEST_SHARD=1/2 $(RUN) pytest -q $(DURATIONS) -n auto -m 'not live and not serial'
+check-parallel-1: lint typecheck ## Run lint, typecheck, and shard 1 of 4 of the parallel tests
+	PYTEST_SHARD=1/4 $(RUN) pytest -q $(DURATIONS) -n auto -m 'not live and not serial'
 
-check-parallel-2: ## Run shard 2 of 2 of the parallel tests
-	PYTEST_SHARD=2/2 $(RUN) pytest -q $(DURATIONS) -n auto -m 'not live and not serial'
+check-parallel-2: ## Run shard 2 of 4 of the parallel tests
+	PYTEST_SHARD=2/4 $(RUN) pytest -q $(DURATIONS) -n auto -m 'not live and not serial'
+
+check-parallel-3: ## Run shard 3 of 4 of the parallel tests
+	PYTEST_SHARD=3/4 $(RUN) pytest -q $(DURATIONS) -n auto -m 'not live and not serial'
+
+check-parallel-4: ## Run shard 4 of 4 of the parallel tests
+	PYTEST_SHARD=4/4 $(RUN) pytest -q $(DURATIONS) -n auto -m 'not live and not serial'
 
 # The root check-fast runs the test files that read a changed path, such as the tracker rule test of a .scratch change.
 tests: ## Run the test files of FILES, as paths from this folder

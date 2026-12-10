@@ -1,5 +1,5 @@
 """
-Tests that CI runs the pipeline in two jobs, one for the parallel tests in 2 shards and one for the serial tests.
+Tests that CI runs the pipeline in two jobs, one for the parallel tests in 4 shards and one for the serial tests.
 Each case reads the real workflow and asks the real Makefile what each job runs.
 """
 import re
@@ -35,7 +35,7 @@ class ThePipelineJobs(unittest.TestCase):
     def test_the_parallel_job_runs_one_target_per_shard_of_its_matrix(self):
         job = job_text("pipeline-parallel")
         shards = re.search(r"shard: \[(.*)\]", job).group(1).split(", ")
-        self.assertEqual(shards, ["1", "2"])
+        self.assertEqual(shards, ["1", "2", "3", "4"])
         self.assertIn("make check-pipeline-parallel-${{ matrix.shard }}", job)
         for shard in shards:
             commands = dry_run(f"check-parallel-{shard}")
@@ -46,9 +46,10 @@ class ThePipelineJobs(unittest.TestCase):
             return [re.sub(r"PYTEST_SHARD=\S+ ", "", line) for line in dry_run(target).splitlines()]
 
         whole = unsharded("check-parallel")
-        first, second = unsharded("check-parallel-1"), unsharded("check-parallel-2")
-        self.assertEqual(first, whole)
-        self.assertEqual(second, [line for line in whole if "pytest" in line])
+        self.assertEqual(unsharded("check-parallel-1"), whole)
+        for shard in ("2", "3", "4"):
+            with self.subTest(shard=shard):
+                self.assertEqual(unsharded(f"check-parallel-{shard}"), [line for line in whole if "pytest" in line])
 
     def test_the_serial_job_runs_the_serial_tests_and_no_parallel_test(self):
         commands = dry_run("check-serial")

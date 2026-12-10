@@ -2,7 +2,7 @@
 # Run "make help" to list the targets.
 
 .DEFAULT_GOAL := help
-.PHONY: help check check-fast check-scripts check-scripts-lane check-site check-site-unit check-site-browser check-pipeline check-pipeline-parallel check-pipeline-parallel-1 check-pipeline-parallel-2 check-pipeline-serial check-api check-api-1 check-api-2 check-packages
+.PHONY: help check check-fast check-scripts check-scripts-lane check-site check-site-unit check-site-browser check-pipeline check-pipeline-parallel check-pipeline-parallel-1 check-pipeline-parallel-2 check-pipeline-parallel-3 check-pipeline-parallel-4 check-pipeline-serial check-api check-api-1 check-api-2 check-packages
 
 # The command of each app, per target. Each app owns its rules, so the root only calls them.
 site-check = pnpm --dir apps/site check
@@ -20,6 +20,8 @@ pipeline-check-fast = make -C apps/pipeline check-fast
 pipeline-check-parallel = make -C apps/pipeline check-parallel
 pipeline-check-parallel-1 = make -C apps/pipeline check-parallel-1
 pipeline-check-parallel-2 = make -C apps/pipeline check-parallel-2
+pipeline-check-parallel-3 = make -C apps/pipeline check-parallel-3
+pipeline-check-parallel-4 = make -C apps/pipeline check-parallel-4
 pipeline-check-serial = make -C apps/pipeline check-serial
 api-check = make -C apps/api check
 api-check-1 = make -C apps/api check-1
@@ -123,12 +125,18 @@ check-pipeline: ## Run the full check of the pipeline
 check-pipeline-parallel: ## Run the parallel half of the pipeline check: lint, typecheck, and the parallel tests
 	@echo "==> pipeline: check-parallel"; $(pipeline-check-parallel)
 
-# CI splits the parallel half again into 2 shard jobs. Shard 1 also runs lint and typecheck. Together they run the parallel half.
-check-pipeline-parallel-1: ## Run lint, typecheck, and shard 1 of 2 of the parallel pipeline tests
+# CI splits the parallel half again into 4 shard jobs. Shard 1 also runs lint and typecheck. Together they run the parallel half.
+check-pipeline-parallel-1: ## Run lint, typecheck, and shard 1 of 4 of the parallel pipeline tests
 	@echo "==> pipeline: check-parallel-1"; $(pipeline-check-parallel-1)
 
-check-pipeline-parallel-2: ## Run shard 2 of 2 of the parallel pipeline tests
+check-pipeline-parallel-2: ## Run shard 2 of 4 of the parallel pipeline tests
 	@echo "==> pipeline: check-parallel-2"; $(pipeline-check-parallel-2)
+
+check-pipeline-parallel-3: ## Run shard 3 of 4 of the parallel pipeline tests
+	@echo "==> pipeline: check-parallel-3"; $(pipeline-check-parallel-3)
+
+check-pipeline-parallel-4: ## Run shard 4 of 4 of the parallel pipeline tests
+	@echo "==> pipeline: check-parallel-4"; $(pipeline-check-parallel-4)
 
 check-pipeline-serial: ## Run the serial half of the pipeline check: the tests that measure wall time
 	@echo "==> pipeline: check-serial"; $(pipeline-check-serial)
