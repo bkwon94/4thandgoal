@@ -44,7 +44,7 @@ A flow fails on each of these causes. Each line of the log names the flow, the s
 
 - A step that finds no element in 10 s.
 - An `expect` step whose element is not visible in 5 s.
-- A page error or a console error. The load log of a failed file of another host, such as a headshot of the CDN of Sleeper, does not count, because the site swaps the image for its default.
+- A page error or a console error. The load log of a failed file of another host, such as a headshot of the CDN of Sleeper, does not count, because the site swaps the image for its default. The exact WebKit line `Viewport argument key "interactive-widget" not recognized and ignored.` does not count, because Chrome on Android uses that viewport key. A different console error still counts.
 - An API response of 4xx or 5xx, or a failed request to the API.
 - An overlap of two visible texts. The log names the two elements. A screen-reader text and the leading of one paragraph do not count.
 

@@ -2,7 +2,7 @@
 
 Stages 1 and 2 of `4ag:implement`. The main checkout is the repo root on `main`. Run each `git worktree` command there.
 
-Put Node 24 or later first on PATH (see Commits in AGENTS.md). Your own merge commits and `make check-fast` runs need it too.
+Put Node 24 or later first on PATH. Your own merge commits and `make check-fast` runs need it too.
 
 ## Stage 1: the build
 
@@ -34,7 +34,7 @@ Work only in the worktree <absolute path of .claude/worktrees/<slug>-<NN>>, on t
 Read AGENTS.md, the AGENTS.md of each app you change, .scratch/<slug>/PRD.md, .scratch/<slug>/ACCEPTANCE.md,
 and .scratch/<slug>/issues/<NN>-*.md.
 
-Put Node 24 or later first on PATH (see Commits in AGENTS.md).
+Put Node 24 or later first on PATH.
 
 1. Load the skill `tdd`. Build the behavior of the ticket test-first, with real data and no mock.
 2. Tick each box of the ticket that a test or a real run proves. Leave the Status line as it is.
@@ -91,7 +91,7 @@ Fix the review findings of group <letter> of the feature <slug> in the 4thandgoa
 Work only in the worktree <absolute path of .claude/worktrees/<slug>-fix-<letter>>, on the branch <slug>-fix-<letter>.
 Read AGENTS.md, the AGENTS.md of each app you change, and .scratch/<slug>/PRD.md.
 
-Put Node 24 or later first on PATH (see Commits in AGENTS.md).
+Put Node 24 or later first on PATH.
 
 The findings, each with its id, its text, and its files:
 <the findings of the group>
