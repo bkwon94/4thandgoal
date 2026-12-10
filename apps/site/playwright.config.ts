@@ -27,8 +27,8 @@ export default defineConfig({
   // CI runs the browser check in a matrix of shards, and each job sets PLAYWRIGHT_SHARD, such as "2/4". Each Playwright run of
   // the check then takes only its own part of the tests. A shard with no test of a project passes. No value runs every test.
   shard: shardOfEnv(process.env.PLAYWRIGHT_SHARD),
-  // The reporter in playwright-shard-reporter.mjs gives each shard each Nth test of the run, so each shard gets a part of
-  // each slow file. The built-in split gives a block of tests in a row, which put each slow first file in shard 1.
+  // The reporter in playwright-shard-reporter.mjs splits the tests by the time of each one in playwright-timings.json, so
+  // the shards end close together. The built-in split gives a block of tests in a row, which put each slow first file in shard 1.
   reporter: [["list"], ["./scripts/playwright-shard-reporter.mjs"]],
   use: {
     ...devices["Desktop Chrome"],

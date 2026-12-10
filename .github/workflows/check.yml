@@ -107,8 +107,8 @@ jobs:
   # Playwright runs in a matrix of shards. Each job runs the whole browser check, and each Playwright run in it takes only the
   # tests of its shard, so each job builds each client again. Real CI times set the count: with 5 shards the jobs took 276 to
   # 389 s on two runs, above the limit of 360 s. With 6 shards and the built-in split of Playwright, shard 1 took 363 s, because
-  # it held the slow first file of each run. The reporter scripts/playwright-shard-reporter.mjs now gives each shard each Nth
-  # test, and the matrix has 7. Each job holds about 120 s of setup and builds. The serial projects keep one worker.
+  # it held the slow first file of each run. The reporter scripts/playwright-shard-reporter.mjs now splits the tests by the
+  # time of each one in apps/site/playwright-timings.json, and the matrix has 7. Each job holds about 120 s of setup and builds. The serial projects keep one worker.
   site-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 25
