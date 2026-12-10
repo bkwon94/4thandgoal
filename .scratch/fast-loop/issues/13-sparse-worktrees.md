@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-38, AT-39 and AT-40.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The worktree Step script gives a new agent worktree of a feature no evidence of the other features.
 - [ ] The evidence runner works in it, as AT-40 asks.
