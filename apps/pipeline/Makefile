@@ -22,13 +22,15 @@ install: ## Install the dependencies
 # The tests share no files or data, so they run in parallel. A test that measures wall time is marked serial and runs alone. See .scratch/fast-cycle/decisions/09-research-parallel-pytest.md.
 # The serial pass runs each serial test with its full assertion, alone, so no check gets weaker.
 # Each -m replaces the -m of addopts in pyproject.toml, so each pass also leaves out live.
+# The CI log gives the time of each of the 10 slowest tests of each pass (.scratch/fast-loop/PRD.md, AT-26).
+DURATIONS = --durations=10
 test: test-parallel test-serial ## Run the tests
 
 test-parallel: ## Run the tests that can share the CPU
-	$(RUN) pytest -q -n auto -m 'not live and not serial'
+	$(RUN) pytest -q $(DURATIONS) -n auto -m 'not live and not serial'
 
 test-serial: ## Run the tests that measure wall time, alone
-	$(RUN) pytest -q -p no:xdist -m 'serial and not live'
+	$(RUN) pytest -q $(DURATIONS) -p no:xdist -m 'serial and not live'
 
 # A golden change must show in review, so commit the rewritten files with the code that changed them.
 golden: ## Rewrite the four golden files from the week 6 fixtures
@@ -53,10 +55,10 @@ check-serial: test-serial ## Run the serial tests
 # lands in exactly one shard. Shard 1 also runs lint and typecheck, so no job runs them twice. Together the two targets
 # run what "check-parallel" runs.
 check-parallel-1: lint typecheck ## Run lint, typecheck, and shard 1 of 2 of the parallel tests
-	PYTEST_SHARD=1/2 $(RUN) pytest -q -n auto -m 'not live and not serial'
+	PYTEST_SHARD=1/2 $(RUN) pytest -q $(DURATIONS) -n auto -m 'not live and not serial'
 
 check-parallel-2: ## Run shard 2 of 2 of the parallel tests
-	PYTEST_SHARD=2/2 $(RUN) pytest -q -n auto -m 'not live and not serial'
+	PYTEST_SHARD=2/2 $(RUN) pytest -q $(DURATIONS) -n auto -m 'not live and not serial'
 
 # The root check-fast runs the test files that read a changed path, such as the tracker rule test of a .scratch change.
 tests: ## Run the test files of FILES, as paths from this folder
