@@ -111,7 +111,7 @@ Work only in the worktree <absolute path of .claude/worktrees/<branch>>, on the 
 Read AGENTS.md, the AGENTS.md of each app you change, and the quick file <path of the quick file>.
 Read .claude/plugin/skills/quick/format.md for the shape of the Cause line and the Red and Green blocks.
 
-Put Node 24 or later first on PATH (see Commits in AGENTS.md).
+Put Node 24 or later first on PATH.
 
 The item: <title>.
 Done condition: <done condition>
