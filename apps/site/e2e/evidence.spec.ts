@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildEnv, loadTests, runRound, startBrowser } from "./evidence";
 import { startApi } from "./local-api";
-import { PORTS_FILE } from "../scripts/run-with-api.mjs";
+import { PORTS_FILE } from "../scripts/run-ports.mjs";
 import { serveDir } from "./serve";
 
 // pnpm runs each script of the site in apps/site, so the tracker sits two folders up.

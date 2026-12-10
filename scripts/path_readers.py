@@ -45,6 +45,7 @@ READERS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (f"{SRC}**", TREE_RULES),
     ("packages/*/site/**", TREE_RULES[:3] + TREE_RULES[4:]),
     (f"{SITE}scripts/**", TREE_RULES[3:]),
+    (f"{SITE}e2e/**", (f"{SITE}scripts/spec-imports.test.mjs",)),
     (f"{SITE}next.config.ts", TREE_RULES[3:]),
     (f"{SITE}postcss.config.mjs", TREE_RULES[3:]),
     # The files of FULL_SUITE_FILES in apps/site/scripts/test-scope.mjs that sit in a member.

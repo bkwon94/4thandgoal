@@ -6,7 +6,7 @@ import { test } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { PORTS_FILE } from "../scripts/run-with-api.mjs";
+import { PORTS_FILE } from "../scripts/run-ports.mjs";
 import { buildEnv } from "./evidence";
 import { holdPort, startApi } from "./local-api";
 import { serveDir } from "./serve";

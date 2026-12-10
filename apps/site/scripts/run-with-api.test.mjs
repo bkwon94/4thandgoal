@@ -8,7 +8,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { PORTS_FILE, runCommand } from "./run-with-api.mjs";
+import { PORTS_FILE } from "./run-ports.mjs";
+import { runCommand } from "./run-with-api.mjs";
 
 setDefaultTimeout(20_000);
 

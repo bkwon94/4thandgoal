@@ -1,5 +1,4 @@
-/* The types of the wrapper of a run, for the specs that name the ports of their run. */
-export const PORTS_FILE: string;
+/* The types of the wrapper of a run. */
 export function runCommand(
   name: string,
   command: string[],

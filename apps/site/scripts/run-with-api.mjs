@@ -9,11 +9,9 @@ import { existsSync, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PORTS_FILE } from "./run-ports.mjs";
 
 const HEAVY_RUN = fileURLToPath(new URL("../../../scripts/heavy_run.py", import.meta.url));
-
-/* The file in apiOut where the test of the run names the URL of each server that it started, one per line. */
-export const PORTS_FILE = "run.ports";
 
 /* Kills the process group that apiOut/api.pid names, if the file is still there. The test removes it after a clean stop. */
 function stopApi(apiOut) {
