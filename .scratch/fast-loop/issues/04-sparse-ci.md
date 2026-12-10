@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance test AT-17.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] Each job of `Check`, `Deploy sites`, `Deploy API`, and the other PR workflows checks out no file under an evidence folder.
 - [x] Each test that reads `.scratch` markdown still passes.
