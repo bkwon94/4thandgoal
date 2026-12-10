@@ -8,7 +8,7 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-27 and AT-28.
 
 **Blocked by:** none
 
-**Status:** ready-for-agent
+**Status:** in-review
 
 - [x] The browser shards split by time with the method that the site unit tests use.
 - [x] Each of the 3 slow `rules` tests takes 15 s or less, with no retry and no lower assertion.
