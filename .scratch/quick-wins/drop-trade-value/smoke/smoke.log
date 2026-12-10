@@ -1,0 +1,7 @@
+PASS Front door 390x660 webkit in 18.5 s
+PASS Manager page 390x660 webkit in 4.4 s
+PASS Manager page 810x980 webkit in 3.9 s
+PASS Manager page 1080x740 webkit in 4.2 s
+PASS Manager page 1280x800 chromium in 3.7 s
+PASS Analyzer 390x660 webkit in 2.8 s
+Smoke run: 3 flows, 3 passed, 0 failed

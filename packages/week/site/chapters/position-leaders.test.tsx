@@ -31,15 +31,17 @@ function names(chapter: HTMLElement) {
 
 /* The chip of a position. */
 const chip = (chapter: HTMLElement, position: string) =>
-  within(chapter).getByRole("button", { name: position });
+  within(chapter).getByRole("tab", { name: position });
 
 describe("PositionLeaders", () => {
   it("shows a chip for each position, with QB chosen first", () => {
     const chapter = renderLeaders();
     expect(chapter.id).toBe("leaders");
-    const chips = within(chapter).getAllByRole("button");
-    expect(chips.map((button) => button.textContent)).toEqual(["QB", "RB", "WR", "TE", "DEF"]);
-    expect(chips.map((button) => button.getAttribute("aria-pressed"))).toEqual([
+    const chips = within(within(chapter).getByRole("tablist", { name: "Position" })).getAllByRole(
+      "tab",
+    );
+    expect(chips.map((tab) => tab.textContent)).toEqual(["QB", "RB", "WR", "TE", "DEF"]);
+    expect(chips.map((tab) => tab.getAttribute("aria-selected"))).toEqual([
       "true",
       "false",
       "false",
@@ -52,9 +54,22 @@ describe("PositionLeaders", () => {
   it("shows the top three WR of week 8 after a tap on the chip WR (AT-18)", () => {
     const chapter = renderLeaders();
     fireEvent.click(chip(chapter, "WR"));
-    expect(chip(chapter, "WR").getAttribute("aria-pressed")).toBe("true");
-    expect(chip(chapter, "QB").getAttribute("aria-pressed")).toBe("false");
+    expect(chip(chapter, "WR").getAttribute("aria-selected")).toBe("true");
+    expect(chip(chapter, "QB").getAttribute("aria-selected")).toBe("false");
     expect(names(chapter)).toEqual(["Tee Higgins", "Ja'Marr Chase", "Michael Wilson"]);
+  });
+
+  it("is one Tab stop, and ArrowRight moves the focus and the board to the next chip", () => {
+    const chapter = renderLeaders();
+    expect(chip(chapter, "QB").getAttribute("tabindex")).toBe("0");
+    expect(chip(chapter, "RB").getAttribute("tabindex")).toBe("-1");
+    chip(chapter, "QB").focus();
+    fireEvent.keyDown(chip(chapter, "QB"), { key: "ArrowRight" });
+    expect(document.activeElement).toBe(chip(chapter, "RB"));
+    expect(chip(chapter, "RB").getAttribute("aria-selected")).toBe("true");
+    expect(within(chapter).getByRole("tabpanel").textContent).toContain(
+      within(chapter).getByRole("list", { name: "RB leaders" }).textContent!,
+    );
   });
 
   it("shows the rank, the fantasy team, and the points of each row", () => {

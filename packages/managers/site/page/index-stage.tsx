@@ -7,22 +7,26 @@
 import { useEffect, useRef, useState } from "react";
 import { Hero } from "@cpc/design/parts/hero";
 import { Tile } from "@cpc/design/parts/tile";
+import { useLiveName } from "@cpc/league/live-names";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { GradeDial } from "./grade-dial";
 import type { IndexRow } from "./index-list";
 import { RACE_WORDS } from "./race-group";
 
-/* The milliseconds of the wipe and the zoom, the duration of the item. An old layer drops a beat after the new layer lands. */
-const SWAP_MS = 1000;
+/* The milliseconds of the wipe and the zoom. A hover swaps the stage, and a reader hovers many rows, so the swap is
+   shorter than the 1 s of the item. An old layer drops a beat after the new layer lands. The CSS of .ix-layer matches it. */
+const SWAP_MS = 600;
 
 /* One layer of the stage. The key grows with each swap, so React mounts a new layer and its wipe plays once. */
 type Layer = { row: IndexRow; key: number };
 
-/* The hero of one row: the race word, the team name, the facts, the four arcs, the grade letter, and the manager link. */
+/* The hero of one row: the race word, the team name, the facts, the three arcs, the grade letter, and the manager link. */
 function StageHero({ row, teams }: { row: IndexRow; teams: number }) {
+  // The text swap of the Live name changes text only, so the label reads the Live name through the hook.
+  const name = useLiveName(row.id, row.name);
   return (
     <Hero
-      label={`Stage: ${row.name}`}
+      label={`Stage: ${name}`}
       level={2}
       eyebrow={row.group === null ? undefined : RACE_WORDS[row.group]}
       // The stage is narrower than a page hero, and a long one-word name, such as Mitseeker5000, would run under the meta.

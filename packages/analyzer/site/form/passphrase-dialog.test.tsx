@@ -25,7 +25,7 @@ describe("the passphrase dialog of the analyzer", () => {
     expect(
       screen.getByRole("dialog", { name: "League Passphrase" }).getAttribute("data-side"),
     ).toBe("bottom");
-    expect(document.querySelector('[data-slot="sheet-grip"]')).toBeNull();
+    expect(document.querySelector('[data-name="sheet-grip"]')).toBeNull();
   });
 
   it("leaves the lift above the keyboard to the Drawer, so the content keeps its height", () => {

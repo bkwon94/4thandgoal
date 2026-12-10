@@ -96,12 +96,17 @@ function expectNoMove(root: HTMLElement) {
 }
 
 /* Every part ends at full view: no part stays at opacity 0. The plain fade of a block starts after a delay and ends in
-   about one second. The happy-dom animation runs in real time, so the wait is longer than the default of one second. */
+   about one second. The happy-dom animation runs in real time, so the wait is longer than the default of one second.
+   The hidden native radio of a segmented control item is a form proxy that never shows, so the check skips it. */
 async function expectShown(root: HTMLElement) {
+  // happy-dom loads no image, and an avatar keeps its image out of sight until it loads, so each image loads here as in a browser.
+  root.querySelectorAll("img").forEach((img) => fireEvent.load(img));
   await waitFor(
     () => {
-      for (const part of [root, ...root.querySelectorAll<HTMLElement>("*")])
+      for (const part of [root, ...root.querySelectorAll<HTMLElement>("*")]) {
+        if (part.matches('input[type="radio"][aria-hidden="true"]')) continue;
         expect(part.style.opacity).not.toBe("0");
+      }
     },
     { timeout: 3000 },
   );
@@ -131,7 +136,7 @@ describe("Reduced motion on the blocks of an Answer (AT-39)", () => {
     const total = container.querySelector<HTMLElement>("[data-total]")!;
     const before = total.getAttribute("data-total");
     fireEvent.click(
-      Array.from(container.querySelectorAll<HTMLElement>("button[aria-pressed]")).find(
+      Array.from(container.querySelectorAll<HTMLElement>('[role="radio"]')).find(
         (button) => button.textContent === "By projection",
       )!,
     );
@@ -162,7 +167,8 @@ describe("Reduced motion on the blocks of an Answer (AT-39)", () => {
       // The detail shows in the same tap: no hidden panel, and an Open card waits on no timer.
       expect(detail.hasAttribute("hidden")).toBe(false);
       const card = detail.closest<HTMLElement>(".open-card");
-      if (card) expect(card.style.getPropertyValue("--oc-dur")).toBe("0s");
+      // The inline value matches the server HTML. The reduced-motion rule of globals.css sets --oc-dur to 0s.
+      if (card) expect(card.style.getPropertyValue("--oc-dur")).toBe("0.45s");
       expectNoMove(container);
       await expectShown(detail);
     },

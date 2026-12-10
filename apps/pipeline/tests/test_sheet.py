@@ -900,9 +900,9 @@ def test_every_storyline_of_week_6_has_a_fact_in_the_next_week_chapter(hbundle):
     assert f.text == ("Brock ‘N’ Roll sits at the playoff cut. Maye d'force B with U sits 1 game above the playoff "
                       "cut. The game is near the cut.")
     assert f.numbers == ["1"]
-    # The Must Watch line keeps the reason.
-    assert hbundle.sheet.facts["NX.3v8"].text.endswith(
-        "Must Watch: Return of T Mac puts a 3-game win streak on the line and sits near the cut.")
+    # The Must Watch line keeps the reason. 1v9 has the largest change in playoff odds, so it is Must Watch.
+    assert hbundle.sheet.facts["NX.1v9"].text.endswith("Must Watch: Both sit near the cut.")
+    assert "Must Watch" not in hbundle.sheet.facts["NX.3v8"].text
 
 
 _NAMES = {1: "Brock ‘N’ Roll", 3: "Lil Fridge", 4: "Pukancun on 3", 6: "Bo Girds", 8: "Return of T Mac"}

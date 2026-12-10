@@ -63,7 +63,7 @@ def repo(tmp_path, fixture_history_root, fixture_nflverse_dir):
 def _app(repo: Path, fetch_sleeper):
     """The app of the CPC client in `repo`, with `fetch_sleeper` as its one Sleeper fetch and no other network."""
     settings = Settings(passphrases={"cpc": PASSPHRASE}, repo=repo, result_cache_dir=repo / "results",
-                        commissioner_keys={"cpc": "key"}, eggs_dir=repo / "eggs", ask_dir=repo / "ask",
+                        ask_dir=repo / "ask",
                         rate_limit_per_minute=600)
     client = cpc_client(at=repo, models=VALUE_MODELS)
     sources = Sources(client, fetch_sleeper=fetch_sleeper, fetch_nflverse=_no_network,

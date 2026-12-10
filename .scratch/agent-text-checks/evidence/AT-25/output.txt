@@ -1,0 +1,33 @@
+$ python3 scripts/map_rule.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-25
+(run at the root of the Spec worktree /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks)
+.scratch/odds/decisions/01-grill-the-draw.md:15  plan/decision
+  The decision ticket is done, and its ## Decision holds no decision.
+  Rule: a done decision ticket holds the decision, the reason, and who decided it (docs/adr/0016-the-rules-are-checks.md).
+  Fix: replace "None yet." with the decision.exit code: 1
+
+$ git -C /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-25 ls-files
+.scratch/odds/ACCEPTANCE.md
+.scratch/odds/MAP.md
+.scratch/odds/PRD.md
+.scratch/odds/decisions/01-grill-the-draw.md
+.scratch/odds/issues/01-the-draw.md
+.scratch/odds/issues/02-the-spread.md
+docs/agents/state.md
+$ cat /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-25/.scratch/odds/decisions/01-grill-the-draw.md
+# 01: How does the draw work?
+
+Map: `.scratch/odds/MAP.md`.
+
+**Kind:** grill
+
+**Blocked by:** none
+
+**Status:** done
+
+## Question
+
+The draw.
+
+## Decision
+
+None yet.

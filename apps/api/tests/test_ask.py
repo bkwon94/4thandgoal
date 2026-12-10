@@ -114,7 +114,7 @@ def clock():
 @pytest.fixture
 def api(repo, jev, clock, fixture_raw_dir):
     settings = Settings(passphrases={"cpc": PASSPHRASE}, repo=repo, result_cache_dir=repo / "results",
-                        commissioner_keys={"cpc": "commissioner-test"}, ask_dir=repo / "ask",
+                        ask_dir=repo / "ask",
                         rate_limit_per_minute=600)
     client = cpc_client(at=repo, models=VALUE_MODELS)
     sources = Sources(client, fetch_sleeper=lambda league_id: (load_raw(fixture_raw_dir), NOW),
@@ -237,7 +237,7 @@ def test_a_failed_jev_request_is_a_503_and_never_a_miss(repo, fixture_raw_dir, c
     # A failed Jev call is an error, never a "no", so it writes no miss.
     jev = FakeJev(error=JevError("HTTPError: 500"))
     settings = Settings(passphrases={"cpc": PASSPHRASE}, repo=repo, result_cache_dir=repo / "results",
-                        commissioner_keys={"cpc": "commissioner-test"}, ask_dir=repo / "ask",
+                        ask_dir=repo / "ask",
                         rate_limit_per_minute=600)
     client = cpc_client(at=repo, models=VALUE_MODELS)
     sources = Sources(client, fetch_sleeper=lambda league_id: (load_raw(fixture_raw_dir), NOW),

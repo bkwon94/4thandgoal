@@ -1,0 +1,103 @@
+$ git worktree add --detach <scratch>/eggs-fresh2 eggs-removal   # head a6f7e197, a new worktree with no .venv and no node_modules
+".venv": No such file or directory (os error 2)
+"node_modules": No such file or directory (os error 2)
+$ uv sync --all-packages
+Using CPython 3.11.10 interpreter at: /Users/brian.kwon/.pyenv/versions/3.11.10/bin/python3.11
+Creating virtual environment at: .venv
+Resolved 57 packages in 6ms
+   Building cornerstone @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/apps/pipeline
+   Building cpc-analyzer @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/analyzer/python
+   Building cpc-api @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/apps/api
+   Building cpc-facts @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/facts/python
+   Building cpc-league @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/league/python
+   Building cpc-managers @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/managers/python
+   Building cpc-midseason @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/midseason/python
+   Building cpc-rankings @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/rankings/python
+   Building cpc-sim @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/sim/python
+   Building cpc-waiver @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/waiver/python
+   Building cpc-week @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/week/python
+      Built cpc-midseason @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/midseason/python
+      Built cpc-analyzer @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/analyzer/python
+      Built cornerstone @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/apps/pipeline
+      Built cpc-week @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/week/python
+      Built cpc-waiver @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/waiver/python
+      Built cpc-facts @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/facts/python
+      Built cpc-managers @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/managers/python
+      Built cpc-api @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/apps/api
+      Built cpc-rankings @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/rankings/python
+      Built cpc-league @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/league/python
+      Built cpc-sim @ file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/sim/python
+Prepared 11 packages in 15ms
+Installed 55 packages in 284ms
+ + annotated-doc==0.0.5
+ + annotated-types==0.8.0
+ + anthropic==1.15.0
+ + anyio==4.15.1
+ + certifi==2026.10.19
+ + click==8.5.0
+ + cornerstone==0.1.0 (from file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/apps/pipeline)
+ + cpc-analyzer==0.1.0 (from file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/analyzer/python)
+ + cpc-api==0.1.0 (from file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/apps/api)
+ + cpc-facts==0.1.0 (from file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/facts/python)
+ + cpc-league==0.1.0 (from file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/league/python)
+ + cpc-managers==0.1.0 (from file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/managers/python)
+ + cpc-midseason==0.1.0 (from file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/midseason/python)
+ + cpc-rankings==0.1.0 (from file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/rankings/python)
+ + cpc-sim==0.1.0 (from file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/sim/python)
+ + cpc-waiver==0.1.0 (from file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/waiver/python)
+ + cpc-week==0.1.0 (from file:///private/tmp/claude-503/s/672320222236/scratchpad/eggs-fresh2/packages/week/python)
+ + docstring-parser==0.18.0
+ + execnet==2.1.2
+ + fastapi==0.158.0
+ + genai-prices==0.2.2
+ + griffelib==2.4.1
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpcore2==2.15.1
+ + httpx==0.28.1
+ + httpx2==2.15.1
+ + hypothesis==6.170.15
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jiter==0.17.0
+ + logfire-api==5.5.0
+ + nodeenv==1.12.0
+ + opentelemetry-api==1.45.1
+ + packaging==26.3
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + pydantic==2.14.1
+ + pydantic-ai-slim==2.66.0
+ + pydantic-core==2.50.1
+ + pydantic-graph==2.66.0
+ + pygments==2.21.0
+ + pyright==1.1.414
+ + pytest==9.1.1
+ + pytest-xdist==3.8.0
+ + ruff==0.17.3
+ + sniffio==1.3.1
+ + sortedcontainers==2.4.0
+ + starlette==1.9.0
+ + tenacity==9.2.1
+ + truststore==0.10.5
+ + typesafe-sdk==0.7.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+ + uvicorn==0.54.0
+[exit 0]
+$ pnpm install --frozen-lockfile
+Scope: all 10 workspace projects
+(node:47954) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +393
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 393, reused 393, downloaded 0, added 275
+Progress: resolved 393, reused 393, downloaded 0, added 389
+Progress: resolved 393, reused 393, downloaded 0, added 392
+Progress: resolved 393, reused 393, downloaded 0, added 393, done
+Done in 3.4s
+[exit 0]
+$ git grep -n -e cpc-eggs -e @cpc/eggs -- uv.lock pnpm-lock.yaml
+[exit 1]

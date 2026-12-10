@@ -64,4 +64,24 @@ describe("SegmentedControl", () => {
       expect(item(name).className).toMatch(/\bflex-1\b/);
     }
   });
+
+  it("gives each part only the classes of its caller with the bare look, and keeps the behavior", () => {
+    render(
+      <SegmentedControl aria-label="Steps" look="bare" className="steps" defaultValue="one">
+        <SegmentedControlIndicator className="mark" />
+        <SegmentedControlItem value="one" className="step">
+          One
+        </SegmentedControlItem>
+        <SegmentedControlItem value="two" className="step">
+          Two
+        </SegmentedControlItem>
+      </SegmentedControl>,
+    );
+    const group = screen.getByRole("radiogroup", { name: "Steps" });
+    expect(group.className).toBe("steps");
+    expect(item("One").className).toBe("step");
+    expect(group.querySelector('[role="presentation"]')?.className).toBe("mark");
+    fireEvent.click(item("Two"));
+    expect(item("Two").getAttribute("aria-checked")).toBe("true");
+  });
 });

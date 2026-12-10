@@ -1,6 +1,7 @@
 # Deploys the Cornerstone API to Fly.
 # It runs after a green check of a push to main that changes the API, the pipeline, a package it imports, the values of
-# a client, the root uv files, or this workflow. A manual dispatch on main checks and deploys with no path gate.
+# a client, the sim file of a published week, the root uv files, or this workflow. A manual dispatch on main checks and
+# deploys with no path gate.
 # The check workflow runs once for each push to main, and this workflow starts from its workflow_run event.
 # workflow_run has no path filter, so the job changes diffs the pushed commit against its parent.
 name: Deploy API
@@ -49,7 +50,8 @@ jobs:
             !/.scratch/*/evidence/
           sparse-checkout-cone-mode: false
       # A squash merge puts one commit on main, so the diff against the parent holds the whole change.
-      # The weekly publish pushes two commits, and neither touches a path of this list.
+      # The weekly publish pushes two commits, and the last one holds the published week. The image holds the sim file of
+      # the week, and the What-if reads the latest one, so a publish of a sim file deploys the API.
       # The glob magic gives each pattern the meaning of a GitHub path filter: "*" stops at "/", and "**" does not.
       - name: Find a change to a path of the API
         id: diff
@@ -64,6 +66,7 @@ jobs:
             ':(glob)packages/analyzer/python/**' \
             ':(glob)clients/*/client.toml' \
             ':(glob)clients/*/prompts/**' \
+            ':(glob)clients/*/published/*/week-*/sim.json' \
             'pyproject.toml' \
             'uv.lock' \
             '.github/workflows/deploy-api.yml'; then

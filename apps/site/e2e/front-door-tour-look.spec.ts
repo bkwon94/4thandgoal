@@ -166,7 +166,16 @@ async function visualBox(page: Page, header: string): Promise<Rect> {
     }
     if (header === "Your team") {
       const button = document.querySelector('button[aria-label^="Your team:"]')!;
-      return union([...button.children].filter(visible).map((el) => el.getBoundingClientRect()));
+      /* The root of the avatar Picture has display: contents, so it has no box of its own, and checkVisibility is false
+         for it. Its image still draws in the row, so the check takes the children of each such root in its place. */
+      const boxes = (el: Element): Element[] =>
+        getComputedStyle(el).display === "contents" ? [...el.children].flatMap(boxes) : [el];
+      return union(
+        [...button.children]
+          .flatMap(boxes)
+          .filter(visible)
+          .map((el) => el.getBoundingClientRect()),
+      );
     }
     const menu = [...document.querySelectorAll('button[aria-label="Open the menu"]')].find(visible);
     if (menu)

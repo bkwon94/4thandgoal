@@ -46,7 +46,7 @@ describe("OpenCard", () => {
     expect(chevron.getAttribute("aria-expanded")).toBe("true");
     expect(chevron.getAttribute("aria-label")).toBe("Hide the details");
     expect(panel.hasAttribute("hidden")).toBe(false);
-    expect(head.closest("[data-open]")?.getAttribute("data-open")).toBe("true");
+    expect(head.closest(".open-card")?.getAttribute("data-open")).toBe("true");
     expect(
       within(panel)
         .getAllByRole("listitem")
@@ -62,7 +62,7 @@ describe("OpenCard", () => {
     fireEvent.click(head);
     fireEvent.click(chevron);
     expect(head.getAttribute("aria-expanded")).toBe("false");
-    expect(head.closest("[data-open]")?.getAttribute("data-open")).toBe("false");
+    expect(head.closest(".open-card")?.getAttribute("data-open")).toBe("false");
     await waitFor(() => expect(panel.getAttribute("hidden")).toBe("until-found"));
   });
 
@@ -73,7 +73,20 @@ describe("OpenCard", () => {
       panel.dispatchEvent(new Event("beforematch", { bubbles: true }));
     });
     expect(head.getAttribute("aria-expanded")).toBe("true");
+    expect(head.closest(".open-card")?.getAttribute("data-open")).toBe("true");
+    // After beforematch the browser itself drops the hidden attribute. happy-dom does not, so the open-card e2e spec checks it.
+  });
+
+  it("binds its two toggles and its panel to one open state", () => {
+    const { head, panel, chevron } = renderCard();
+    // Both toggles control the one panel, so a tap on either one opens it and sets the state of the other.
+    expect(head.getAttribute("aria-controls")).toBe(panel.id);
+    expect(chevron.getAttribute("aria-controls")).toBe(panel.id);
+    fireEvent.click(chevron);
+    expect(head.getAttribute("aria-expanded")).toBe("true");
     expect(panel.hasAttribute("hidden")).toBe(false);
+    fireEvent.click(head);
+    expect(chevron.getAttribute("aria-expanded")).toBe("false");
   });
 
   it("draws a row with no frame and no chevron, with the head as the one toggle and the extra panel content", () => {

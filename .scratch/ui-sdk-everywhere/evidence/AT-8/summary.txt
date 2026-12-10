@@ -1,0 +1,19 @@
+# The summary lines of output.txt (the AT-8 run at 8600fea2).
+# cwd: <Spec worktree> at 8600fea2
+$ grep -nE "^\s+[0-9]+ (passed|failed|skipped|flaky)|✘|retry|Retry|EXIT" .scratch/ui-sdk-everywhere/evidence/AT-8/output.txt; echo "--- count of test lines marked ✓ and ✘:"; grep -c "✓" .scratch/ui-sdk-everywhere/evidence/AT-8/output.txt; grep -c "✘" .scratch/ui-sdk-everywhere/evidence/AT-8/output.txt; echo "--- the spec files that ran:"; grep -oE "e2e/[a-z-]+\.spec\.ts" .scratch/ui-sdk-everywhere/evidence/AT-8/output.txt | sort | uniq -c
+618:  1 skipped
+619:  109 passed (1.8m)
+620:EXIT 0
+--- count of test lines marked ✓ and ✘:
+109
+0
+--- the spec files that ran:
+  59 e2e/deadline-banner.spec.ts
+   3 e2e/front-door-passphrase.spec.ts
+  14 e2e/front-door-tour-look.spec.ts
+   9 e2e/front-door-tour-motion.spec.ts
+   8 e2e/front-door-tour-replay.spec.ts
+  18 e2e/front-door-tour.spec.ts
+   6 e2e/menu-sheet.spec.ts
+[exit 0]
+

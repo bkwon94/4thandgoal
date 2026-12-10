@@ -240,10 +240,6 @@ const ROUTES = {
         hasFile(published, (path) => /(^|[\\/])week-\d{2}[\\/]sim\.json$/.test(path)),
     },
   ],
-  // The egg board renders in the browser from the API, so it needs no published file.
-  eggs: [
-    { path: "eggs/page.tsx", source: "@/app/_routes/eggs/page", exports: ["default", "metadata"] },
-  ],
   midseason: [
     {
       path: "midseason/[season]/page.tsx",
@@ -290,19 +286,10 @@ const ASK_ROUTE = {
   exports: ["default", "metadata"],
 };
 
-/* The part that a package mounts on every page, such as the egg hunt. The registry imports it only for a package of the
-   list, so the bundle of a client that omits the package holds none of its code. */
-const PAGE_PARTS = { eggs: "@/app/_routes/eggs/hunt" };
-
-/* The button that a package puts in the top band of every page, such as the egg button, just before the theme button.
-   The registry imports it only for a package of the list, so the top band of a client that omits the package holds none. */
-const BAND_PARTS = { eggs: "@/app/_routes/eggs/band" };
-
-/* The strip that a package puts under the top band of the home page, such as the egg banner, or the sheet that a
-   package opens on the home page, such as the Announcement of the season sim. The registry imports it only for a
-   package of the list, so the home page of a client that omits the package holds none. */
+/* The strip that a package puts under the top band of the home page, or the sheet that a package opens on the home
+   page, such as the Announcement of the season sim. The registry imports it only for a package of the list, so the
+   home page of a client that omits the package holds none. */
 const HOME_BANNERS = {
-  eggs: "@/app/_routes/eggs/home-banner",
   sim: "@/app/_routes/sim/home-banner",
 };
 
@@ -340,7 +327,7 @@ function routeText(slug, route) {
 const HOME_SECTIONS = ["midseason", "rankings", "week"];
 
 /* The packages whose menu file gives a site line, the blurb and the Tool mark of its page in the Site answer. The
-   other packages, such as the egg board, show no page there. */
+   other packages show no page there. */
 const SITE_LINES = ["week", "rankings", "managers", "analyzer", "midseason", "sim"];
 
 /* The registry of import lines. Only a package of the list gets an import line, so an omitted package is absent from
@@ -349,14 +336,12 @@ function registryText(slug, values, closed = []) {
   const open = values.packages.filter((name) => !closed.includes(name));
   const tools = Object.keys(HOME_TOOLS).filter((name) => open.includes(name));
   const home = HOME_SECTIONS.filter((name) => values.packages.includes(name));
-  const parts = Object.keys(PAGE_PARTS).filter((name) => values.packages.includes(name));
-  const band = Object.keys(BAND_PARTS).filter((name) => values.packages.includes(name));
   const banners = Object.keys(HOME_BANNERS).filter((name) => values.packages.includes(name));
   const weekTiles = Object.keys(WEEK_TILES).filter((name) => values.packages.includes(name));
   const lines = SITE_LINES.filter((name) => open.includes(name));
   return [
     headerLine(slug),
-    `import type { BandPart, HomeBanner, HomeSections, HomeTool, MenuLinks, PagePart, SiteLines, WeekTile } from "@/lib/client-values";`,
+    `import type { HomeBanner, HomeSections, HomeTool, MenuLinks, SiteLines, WeekTile } from "@/lib/client-values";`,
     ...open.map(
       (name) => `import { menuLink as ${name}MenuLink } from "@/app/_routes/${name}/menu";`,
     ),
@@ -367,8 +352,6 @@ function registryText(slug, values, closed = []) {
     ...home.map(
       (name) => `import { homeSection as ${name}HomeSection } from "@/app/_routes/${name}/home";`,
     ),
-    ...parts.map((name) => `import { PagePart as ${name}PagePart } from "${PAGE_PARTS[name]}";`),
-    ...band.map((name) => `import { BandPart as ${name}BandPart } from "${BAND_PARTS[name]}";`),
     ...banners.map(
       (name) => `import { HomeBanner as ${name}HomeBanner } from "${HOME_BANNERS[name]}";`,
     ),
@@ -393,12 +376,6 @@ function registryText(slug, values, closed = []) {
     "export const homeSections: HomeSections = [",
     ...home.map((name) => `  ${name}HomeSection,`),
     "];",
-    "",
-    "/* The part of each package of the client that every page mounts. */",
-    `export const pageParts: PagePart[] = [${parts.map((name) => `${name}PagePart`).join(", ")}];`,
-    "",
-    "/* The button of each package of the client in the top band, just before the theme button. */",
-    `export const bandParts: BandPart[] = [${band.map((name) => `${name}BandPart`).join(", ")}];`,
     "",
     "/* The strip of each package of the client under the top band of the home page. */",
     `export const homeBanners: HomeBanner[] = [${banners.map((name) => `${name}HomeBanner`).join(", ")}];`,

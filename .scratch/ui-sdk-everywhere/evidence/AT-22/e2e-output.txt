@@ -1,0 +1,19 @@
+# cwd: apps/site of a detached worktree of e0f536a3. Export: CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm build
+$ CLIENT=cpc pnpm exec playwright test --retries=0 --project=floor e2e/analyzer-stage.spec.ts -g "AT-22"
+Running 6 tests using 2 workers
+
+side tabs: cpc light 375px: the focus and aria-selected moved to "Teehee"
+side tabs: cpc dark 768px: the focus and aria-selected moved to "Teehee"
+  ✓  1 [floor] › e2e/analyzer-stage.spec.ts:1342:11 › the side tabs › side tabs: cpc ArrowRight moves the focus and aria-selected to the next side tab, light 375px (AT-22) (469ms)
+  ✓  2 [floor] › e2e/analyzer-stage.spec.ts:1342:11 › the side tabs › side tabs: cpc ArrowRight moves the focus and aria-selected to the next side tab, dark 768px (AT-22) (487ms)
+side tabs: cpc dark 375px: the focus and aria-selected moved to "Teehee"
+side tabs: cpc light 1280px: the focus and aria-selected moved to "Teehee"
+  ✓  3 [floor] › e2e/analyzer-stage.spec.ts:1342:11 › the side tabs › side tabs: cpc ArrowRight moves the focus and aria-selected to the next side tab, dark 375px (AT-22) (402ms)
+  ✓  4 [floor] › e2e/analyzer-stage.spec.ts:1342:11 › the side tabs › side tabs: cpc ArrowRight moves the focus and aria-selected to the next side tab, light 1280px (AT-22) (404ms)
+side tabs: cpc light 768px: the focus and aria-selected moved to "Teehee"
+side tabs: cpc dark 1280px: the focus and aria-selected moved to "Teehee"
+  ✓  5 [floor] › e2e/analyzer-stage.spec.ts:1342:11 › the side tabs › side tabs: cpc ArrowRight moves the focus and aria-selected to the next side tab, light 768px (AT-22) (520ms)
+  ✓  6 [floor] › e2e/analyzer-stage.spec.ts:1342:11 › the side tabs › side tabs: cpc ArrowRight moves the focus and aria-selected to the next side tab, dark 1280px (AT-22) (546ms)
+
+  6 passed (2.3s)
+EXIT 0

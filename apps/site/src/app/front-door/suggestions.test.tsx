@@ -83,9 +83,21 @@ describe("Suggestions", () => {
     expect(strip.textContent).toContain("Week recap");
     expect(strip.textContent).toContain("You scored 80.11, 12th of 12");
     expect(strip.textContent).toContain("Open →");
-    expect(chip.getAttribute("aria-controls")).toBe(strip.closest("[id]")!.id);
+    // The strip opens in the panel that the chip controls.
+    const panel = document.getElementById(chip.getAttribute("aria-controls")!)!;
+    expect(panel.contains(strip)).toBe(true);
+    expect(panel.hasAttribute("hidden")).toBe(false);
     fireEvent.click(chip);
     expect(onPick).toHaveBeenCalledWith("week_recap");
+  });
+
+  it("opens the More panel as a ui-sdk Collapsible that More controls", () => {
+    render(<Suggestions picks={["week_recap"]} {...props} facts={FACTS} moreOpen />);
+    const more = screen.getByRole("button", { name: "More" });
+    expect(more.getAttribute("aria-expanded")).toBe("true");
+    const panel = document.getElementById(more.getAttribute("aria-controls")!)!;
+    expect(panel.hasAttribute("hidden")).toBe(false);
+    expect(within(panel).getByRole("list", { name: "All Topics" })).toBeTruthy();
   });
 
   it("opens the Topic on a tap on the strip", () => {

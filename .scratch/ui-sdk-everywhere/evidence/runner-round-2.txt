@@ -1,0 +1,26 @@
+# cwd: <Spec worktree> at 8600fea2, with ~/.secrets sourced in the same shell.
+$ BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm --dir apps/site evidence ui-sdk-everywhere AT-22 AT-27 AT-29 AT-30 AT-33 AT-34 AT-35
+
+> 4thandgoal-site@0.1.0 evidence /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/ui-sdk-everywhere/apps/site
+> node scripts/evidence.mjs "ui-sdk-everywhere" "AT-22" "AT-27" "AT-29" "AT-30" "AT-33" "AT-34" "AT-35"
+
+
+Running 1 test using 1 worker
+
+site http://127.0.0.1:63883, API http://127.0.0.1:63884, API log /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/evidence-api-k1gWIZ/api.log
+build norcal: 4.8 s
+AT-22 /analyze/ norcal: 6 shots in 210.9 s
+build cpc: 4.7 s
+AT-27 /analyze/ cpc: 6 shots in 47.8 s
+AT-29 /rankings/ cpc: 4 shots in 17.4 s
+AT-30 /2026/managers/#:~:text=Strong%20at%20QB%20and%20WR cpc: 6 shots in 23.9 s
+AT-33 /2026/managers/ cpc: 6 shots in 14.3 s
+AT-34 /2026/week-12/ cpc: 6 shots in 23.2 s
+AT-35 /analyze/ cpc: 6 shots in 32.4 s
+Total: 7 tests of ui-sdk-everywhere in 379.4 s
+  ✓  1 [evidence] › e2e/evidence.spec.ts:34:5 › the evidence of ui-sdk-everywhere (6.4m)
+
+  Slow test file: [evidence] › e2e/evidence.spec.ts (6.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (6.4m)
+EXIT 0

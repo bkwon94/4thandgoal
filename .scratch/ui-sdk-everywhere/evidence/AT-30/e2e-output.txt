@@ -1,0 +1,9 @@
+# cwd: apps/site of a detached worktree of e0f536a3. Export: CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm build
+$ CLIENT=cpc pnpm exec playwright test --retries=0 --project=open-card e2e/open-card.spec.ts -g "AT-30"
+Running 1 test using 1 worker
+
+find: "Strong at QB and WR" opened index-row-5
+  ✓  1 [open-card] › e2e/open-card.spec.ts:57:5 › find-in-page opens a closed row of the Index list, a card that its list controls (AT-30) (344ms)
+
+  1 passed (785ms)
+EXIT 0

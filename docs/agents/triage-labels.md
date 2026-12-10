@@ -9,7 +9,7 @@ The skills speak in terms of five canonical triage roles. This file maps those r
 | `ready-for-agent`          | `ready-for-agent`    | Fully specified, ready for an AFK agent  |
 | `ready-for-human`          | `ready-for-human`    | Requires human implementation            |
 | `wontfix`                  | `wontfix`            | Will not be actioned                     |
-| none                       | `in-review`          | Merged into its spec branch. It exists only on a spec branch: the last commit before the push sets it to `done` |
+| none                       | `in-review`          | Merged into its spec branch |
 | none                       | `blocked`            | `4ag:implement` could not build it; the comment says why |
 
 ## The queue labels
@@ -33,5 +33,3 @@ line of the task description: `4ag: <path of the ticket file>`. See "The queue" 
 | `wontfix`            | `wontfix`         | Brian or a push    | complete   |
 
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
-
-Edit the right-hand column to match whatever vocabulary you actually use.

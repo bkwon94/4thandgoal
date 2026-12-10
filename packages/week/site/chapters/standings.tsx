@@ -31,7 +31,8 @@ function Row({ row, avatars, href }: { row: TableRow; avatars: AvatarMap; href: 
         {String(row.standing.rank).padStart(2, "0")}
       </span>
       <Avatar src={avatarSrc(avatars, row.team.roster_id)} />
-      <span className="text-body truncate leading-tight font-semibold">
+      {/* relative keeps the sr-only words inside the clip of the truncated name, so a long name adds no page width. */}
+      <span className="text-body relative truncate leading-tight font-semibold">
         {row.team.name}
         {playoff && <span className="sr-only">, playoff spot</span>}
       </span>

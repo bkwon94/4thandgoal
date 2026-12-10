@@ -1,5 +1,5 @@
 /**
- * The Grade dial: four equal arcs, one for each part of the roster grade, each lit by the rank of the team on that part.
+ * The Grade dial: three equal arcs, one for each part of the roster grade, each lit by the rank of the team on that part.
  * Each arc is a run of pill blades on a 210 degree arc, one blade per team, with the rank as text in the arc and the part and weight under it.
  */
 "use client";
@@ -91,7 +91,8 @@ function Arc({ part, teams, size, off, tone }: ArcProps) {
               data-blade
               data-on={on}
               // A lit blade stays dark while the dial waits for the view, then fills in a stagger from the left end.
-              // With motion off the blade has no delay, and the reduced-motion rule of globals.css drops the duration.
+              // With motion off the dial never waits, so no blade changes color and the delay never runs. The delay stays
+              // in the style, so the server HTML and the client render match. The reduced-motion rule of globals.css drops the duration.
               className={cn(
                 "rounded-pill absolute transition-[background-color] duration-240 ease-[cubic-bezier(0.4,0,0.2,1)]",
                 on ? cn("bg-accent", colors.wait) : colors.off,
@@ -104,7 +105,7 @@ function Arc({ part, teams, size, off, tone }: ArcProps) {
                 // The blade turns on the center of the arc, which sits RADIUS plus half a blade under the top of the blade.
                 transformOrigin: `50% ${((RADIUS + BLADE_H / 2) / BLADE_H) * 100}%`,
                 transform: `rotate(${-SWEEP / 2 + i * step}deg)`,
-                ...(off ? {} : { transitionDelay: `${i * BLADE_STAGGER_MS}ms` }),
+                transitionDelay: `${i * BLADE_STAGGER_MS}ms`,
               }}
             />
           );
@@ -138,11 +139,11 @@ function Arc({ part, teams, size, off, tone }: ArcProps) {
 }
 
 type GradeDialProps = {
-  // The four parts of the grade, in the order projection, production, trade value, depth.
+  // The three parts of the grade, in the order projection, production, depth.
   parts: GradePart[];
   // The count of teams in the league, which is the count of blades of each arc.
   teams: number;
-  // "large" is the 2x2 grid of Season So Far. "small" is one row of four, for a row of the Index list.
+  // "large" is the row of three arcs of Season So Far. "small" is the same row, smaller, for a row of the Index list.
   size?: "small" | "large";
   // "page" sits on a card or the page. "hero" sits on the band color of a hero, such as the stage of the Index list.
   tone?: Tone;
@@ -171,7 +172,7 @@ export function GradeDial({ parts, teams, size = "large", tone = "page" }: Grade
       aria-label="Grade Dial"
       className={cn(
         "group m-0 grid list-none p-0",
-        size === "large" ? "gap-x-sp-4 gap-y-sp-6 grid-cols-2" : "gap-sp-2 grid-cols-4",
+        size === "large" ? "gap-x-sp-4 gap-y-sp-6 grid-cols-3" : "gap-sp-2 grid-cols-3",
       )}
     >
       {parts.map((part) => (

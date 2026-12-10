@@ -28,7 +28,8 @@ package-check = $(if $(wildcard packages/$(1)/python),make -C packages/$(1)/pyth
 
 # The root scripts have their own tests, such as the Test verdict rule of scripts/verdict.py. They use only the
 # Python standard library and take under a second, so both targets run them first, with or without BASE.
-# The -B flag writes no __pycache__, so a run leaves the tree clean.
+# The -B flag writes no __pycache__, so a run leaves the tree clean. unittest discover enters only a folder with an
+# __init__.py, so scripts/slow/__init__.py lets the full check run the slow tests, which the scripts lane leaves out.
 scripts-check = python3 -B -m unittest discover -s scripts -p 'test_*.py'
 
 # With BASE set, only the apps and the packages that a change since the merge base selects run: each changed member,
@@ -48,16 +49,19 @@ CHANGED = $(if $(BASE),$(shell python3 -B scripts/changed_apps.py $(BASE)))
 endif
 APPS = $(if $(SELECTION),$(filter $(ALL_APPS),$(CHANGED)),$(ALL_APPS))
 PY_APPS = $(filter-out site,$(APPS))
-# The lanes of check-fast. Each lane is one shell command.
-scripts-lane = echo "==> scripts: check-fast"; $(scripts-check)
+# The lanes of check-fast. Each lane is one shell command. The scripts lane fails a test file that uses over 1 second of CPU time.
+scripts-lane = echo "==> scripts: check-fast"; python3 -B scripts/scripts_lane.py scripts
 site-lane = echo "==> site: check-fast"; $(site-check-fast)
 python-lane = set -e; $(foreach app,$(PY_APPS),echo "==> $(app): check-fast"; $($(app)-check-fast); )$(foreach pkg,$(PACKAGES),echo "==> packages/$(pkg): check-fast"; $(call package-check,$(pkg),check-fast))
 # Quote one command as one shell word: wrap it in single quotes, and write each single quote in it as '\''.
 quote = '$(subst ','\'',$(1))'
+# Node 22.17 cannot read the .ts files of packages/design, so check-fast stops before a lane starts on a Node older than 24.
+node-check = node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 24 ? 1 : 0)' 2>/dev/null || { echo "Node 24 or later must be first on PATH. Fix: put Node 24 first on PATH, such as with nvm use 24."; exit 1; }
 # The hook lints only the staged site files, as paths from the repo root. LINT_FILES is empty without STAGED=1, and the
 # lint script of the site then lints all site code. The paths leave out packages/design/lint/fixtures/, which break the
-# rules on purpose for the rule test.
-LINT_FILES = $(if $(filter 1,$(STAGED)),$(shell git diff --cached --name-only --diff-filter=d -- 'apps/site/*.ts' 'apps/site/*.tsx' 'apps/site/*.mjs' 'packages/*/site/*.ts' 'packages/*/site/*.tsx' packages/design/lint/plugin.mjs 'packages/design/lint/rules/*.mjs'))
+# rules on purpose for the rule test. A git pathspec * crosses a slash, so 'packages/*/site/*.tsx' matches a fixture
+# under a site/ui/ folder, and the exclude drops it.
+LINT_FILES = $(if $(filter 1,$(STAGED)),$(shell git diff --cached --name-only --diff-filter=d -- 'apps/site/*.ts' 'apps/site/*.tsx' 'apps/site/*.mjs' 'packages/*/site/*.ts' 'packages/*/site/*.tsx' packages/design/lint/plugin.mjs 'packages/design/lint/rules/*.mjs' ':(exclude)packages/design/lint/fixtures/*'))
 # The hook checks the format of the same staged files, plus the CSS files. FMT_FILES is empty without STAGED=1, and the
 # fmt scripts of the site then take all site code and package code.
 FMT_FILES = $(if $(filter 1,$(STAGED)),$(shell git diff --cached --name-only --diff-filter=d -- 'apps/site/*.ts' 'apps/site/*.tsx' 'apps/site/*.mjs' 'apps/site/*.mts' 'apps/site/*.css' 'packages/*/site/*.ts' 'packages/*/site/*.tsx' 'packages/*/site/*.css' packages/design/lint/plugin.mjs 'packages/design/lint/rules/*.mjs'))
@@ -79,7 +83,7 @@ check: ## Run the full check of every app and package (BASE=<ref> runs only the 
 # each other. Each lane prints its output as one block when it ends. The lanes sit on one line, so "make -n" shows the
 # whole plan and runs nothing.
 check-fast: ## Run fast checks (BASE=<ref> selects changes since the merge base, STAGED=1 selects the commit index)
-	@$(if $(strip $(APPS) $(PACKAGES)),,echo "$(if $(filter 1,$(STAGED)),No app or package has staged changes.,No app or package changed since $(BASE).) Nothing to run."; )python3 -B scripts/parallel.py scripts $(call quote,$(scripts-lane))$(if $(filter site,$(APPS)), site $(call quote,$(site-lane)))$(if $(strip $(PY_APPS) $(PACKAGES)), python $(call quote,$(python-lane)))
+	@$(node-check); $(if $(strip $(APPS) $(PACKAGES)),,echo "$(if $(filter 1,$(STAGED)),No app or package has staged changes.,No app or package changed since $(BASE).) Nothing to run."; )python3 -B scripts/parallel.py scripts $(call quote,$(scripts-lane))$(if $(filter site,$(APPS)), site $(call quote,$(site-lane)))$(if $(strip $(PY_APPS) $(PACKAGES)), python $(call quote,$(python-lane)))
 
 # One target per member, for the CI job of that member. Each one runs the full check of its member and ignores BASE,
 # because CI always runs every member. "make check" runs the same commands in sequence.

@@ -1,0 +1,21 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: a fixture feature with FLAGS.md that holds one flag, of AT-2, with `Action: open`. Run from the temp clone of the Spec branch.
+
+$ cat -n /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx16/FLAGS.md
+     1	# Fixture: Evidence flags
+     2	
+     3	## AT-2
+     4	
+     5	Flag: the output may not show the exit code.
+     6	Action: open
+exit code: 0
+
+# When:
+$ python3 -B scripts/verdict.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx16/ACCEPTANCE.md --verdicts /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx16/VERDICTS.md --evidence /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx16/EVIDENCE.md --feature /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx16
+1 offense.
+
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-A/fx16/FLAGS.md:6  flags/open
+  The flag of AT-2 has `Action: open`.
+  Rule: each Evidence flag has an Action before the Judge runs: recorded again, fix group, or disagree (docs/adr/0031-the-evidence-goes-to-typesafe-and-a-flag-is-not-a-verdict.md).
+  Fix: set the Action to `recorded again`, `fix group`, or `disagree: <why>`.
+exit code: 1

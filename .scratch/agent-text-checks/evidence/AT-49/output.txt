@@ -1,0 +1,14 @@
+$ rm -rf /private/tmp/claude-503/s/508444191939/scratchpad/ev-C/at49-home && mkdir -p /private/tmp/claude-503/s/508444191939/scratchpad/ev-C/at49-home/.agents/skills/research && printf 'name: research\n' > /private/tmp/claude-503/s/508444191939/scratchpad/ev-C/at49-home/.agents/skills/research/SKILL.md && find /private/tmp/claude-503/s/508444191939/scratchpad/ev-C/at49-home | sort
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-C/at49-home
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-C/at49-home/.agents
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-C/at49-home/.agents/skills
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-C/at49-home/.agents/skills/research
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-C/at49-home/.agents/skills/research/SKILL.md
+exit code: 0
+
+$ python3 scripts/codex_doctor.py --home /private/tmp/claude-503/s/508444191939/scratchpad/ev-C/at49-home
+pass: skill link research
+gap: skill link diagnosing-bugs: no file at /private/tmp/claude-503/s/508444191939/scratchpad/ev-C/at49-home/.agents/skills/diagnosing-bugs/SKILL.md. Fix: step 6 of docs/agents/codex.md.
+pass: ruleset main is active
+pass: ruleset main holds the rules, the bypass, and the target
+exit code: 1

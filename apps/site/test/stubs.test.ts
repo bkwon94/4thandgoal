@@ -32,7 +32,7 @@ describe("stubGlobal and stubEnv", () => {
 
 describe("the fetch of each test", () => {
   it("rejects a call to the live API with no request", async () => {
-    await expect(fetch("https://api.4thandgoal.app/clients/cpc/eggs/board")).rejects.toThrow(
+    await expect(fetch("https://api.4thandgoal.app/clients/cpc/teams")).rejects.toThrow(
       "the tests reach no other host",
     );
   });

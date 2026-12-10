@@ -1,0 +1,20 @@
+(temp clone /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/lint of the Spec worktree at 49398ffb; node_modules and apps/site/node_modules are symlinks to those of the Spec worktree; the fixture file apps/site/src/at32-module-spy.test.ts is new and uncommitted in the clone)
+
+$ cat -n apps/site/src/at32-module-spy.test.ts
+     1	import { describe, expect, it, spyOn } from "bun:test";
+     2	
+     3	spyOn(console, "error").mockImplementation(() => {});
+     4	
+     5	describe("a group", () => {
+     6	  it("runs", () => {
+     7	    expect(1).toBe(1);
+     8	  });
+     9	});
+$ LINT_FILES=apps/site/src/at32-module-spy.test.ts pnpm --dir apps/site lint
+
+> 4thandgoal-site@0.1.0 lint /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/lint/apps/site
+> cd ../.. && apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern ${LINT_FILES:-apps/site packages/*/site packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+
+apps/site/src/at32-module-spy.test.ts:3:1: error design(test-no-module-spy): The preload restores each spy and each stub after each test, so this one is gone after the first test. Put it in beforeEach.
+ ELIFECYCLE  Command failed with exit code 1.
+exit code: 1

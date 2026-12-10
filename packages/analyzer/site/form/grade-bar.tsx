@@ -5,7 +5,7 @@
  */
 "use client";
 
-import { PendingButton } from "@cpc/design/ui/pending-button";
+import { Button } from "@cpc/design/ui/button";
 
 type GradeBarProps = {
   // Each team gives and gets a player, so the trade can be graded.
@@ -46,7 +46,9 @@ export function GradeBar({ ready, grading, inEditSheet, level, onGrade }: GradeB
           starts has no press of this button to track, so the press does nothing while grading is true. */}
       {/* The label and the muted style of the off bar key off grading, not off the pending state of the press, for the
           same reason: a grade that the finder starts must show on the button too. */}
-      <PendingButton
+      <Button
+        variant="plain"
+        pending
         disabled={!ready}
         pendingAnnouncement="Grading the trade"
         onClick={() => (grading ? undefined : onGrade())}
@@ -57,7 +59,7 @@ export function GradeBar({ ready, grading, inEditSheet, level, onGrade }: GradeB
         }`}
       >
         {grading ? "Grading…" : inEditSheet ? "Regrade the Trade" : "Grade the Trade"}
-      </PendingButton>
+      </Button>
     </div>
   );
 

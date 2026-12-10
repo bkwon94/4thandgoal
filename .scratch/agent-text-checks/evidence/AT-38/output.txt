@@ -1,0 +1,36 @@
+(temp repo /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/merge2; branch demo checked out; the Ticket branch demo-01 has one commit; demo has one commit of its own after demo-01 starts; the Makefile target check-fast passes)
+
+$ cat Makefile
+check-fast:
+	@echo "check-fast: the check passes"
+$ git log --oneline --graph --all   (before)
+* 8aa3727 demo: a commit of the Spec branch after the Ticket branch starts
+| * 8552691 demo 01: the draw
+|/  
+* f7291bd main
+$ python3 /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks/scripts/merge_ticket.py demo-01 --dry-run
+Merge made by the 'ort' strategy.
+ draw.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 draw.txt
+check-fast: the check passes
+Queue: python3 scripts/queue.py push .scratch/demo/issues/01-the-draw.md
+Merged demo-01 into demo.exit code: 0
+
+$ git log --oneline -3 demo   (after)
+3915ef8 Mark demo 01 in-review
+8060e7b Merge branch 'demo-01' into demo
+8aa3727 demo: a commit of the Spec branch after the Ticket branch starts
+$ git log --oneline --graph demo   (after)
+* 3915ef8 Mark demo 01 in-review
+*   8060e7b Merge branch 'demo-01' into demo
+|\  
+| * 8552691 demo 01: the draw
+* | 8aa3727 demo: a commit of the Spec branch after the Ticket branch starts
+|/  
+* f7291bd main
+$ grep -n 'Status:' .scratch/demo/issues/01-the-draw.md
+11:**Status:** in-review
+$ git branch --list
+* demo
+  main

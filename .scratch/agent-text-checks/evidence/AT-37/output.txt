@@ -1,0 +1,139 @@
+(temp clone /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt of the Spec worktree at 49398ffb, used as the main checkout; local branch main from origin/main at 5c94152c; the Spec branch demo made from main for this test; the prek hook installed with `prek install`)
+
+$ python3 scripts/worktree.py demo-01 demo
+(run at the root of /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt; 16 s)
+Run: pnpm install --frozen-lockfile
+Scope: all 10 workspace projects
+(node:64731) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +386
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 386, reused 39, downloaded 0, added 0
+Progress: resolved 386, reused 162, downloaded 0, added 0
+Progress: resolved 386, reused 380, downloaded 0, added 11
+Progress: resolved 386, reused 383, downloaded 0, added 95
+Progress: resolved 386, reused 385, downloaded 0, added 383
+Progress: resolved 386, reused 386, downloaded 0, added 385
+Progress: resolved 386, reused 386, downloaded 0, added 386, done
+Done in 7.1s
+Run: uv sync --all-packages
+Using CPython 3.11.10 interpreter at: /Users/brian.kwon/.pyenv/versions/3.11.10/bin/python3.11
+Creating virtual environment at: .venv
+Resolved 57 packages in 23ms
+   Building cornerstone @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/apps/pipeline
+   Building cpc-facts @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/facts/python
+   Building cpc-api @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/apps/api
+   Building cpc-league @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/league/python
+   Building cpc-managers @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/managers/python
+   Building cpc-analyzer @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/analyzer/python
+   Building cpc-rankings @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/rankings/python
+   Building cpc-sim @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/sim/python
+   Building cpc-midseason @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/midseason/python
+   Building cpc-week @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/week/python
+   Building cpc-waiver @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/waiver/python
+      Built cpc-managers @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/managers/python
+      Built cpc-week @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/week/python
+      Built cpc-facts @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/facts/python
+      Built cpc-waiver @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/waiver/python
+      Built cpc-rankings @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/rankings/python
+      Built cpc-sim @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/sim/python
+      Built cornerstone @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/apps/pipeline
+      Built cpc-analyzer @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/analyzer/python
+      Built cpc-api @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/apps/api
+      Built cpc-league @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/league/python
+      Built cpc-midseason @ file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/midseason/python
+Prepared 11 packages in 22ms
+Installed 55 packages in 261ms
+ + annotated-doc==0.0.5
+ + annotated-types==0.8.0
+ + anthropic==1.15.0
+ + anyio==4.15.1
+ + certifi==2026.10.19
+ + click==8.5.0
+ + cornerstone==0.1.0 (from file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/apps/pipeline)
+ + cpc-analyzer==0.1.0 (from file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/analyzer/python)
+ + cpc-api==0.1.0 (from file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/apps/api)
+ + cpc-facts==0.1.0 (from file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/facts/python)
+ + cpc-league==0.1.0 (from file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/league/python)
+ + cpc-managers==0.1.0 (from file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/managers/python)
+ + cpc-midseason==0.1.0 (from file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/midseason/python)
+ + cpc-rankings==0.1.0 (from file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/rankings/python)
+ + cpc-sim==0.1.0 (from file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/sim/python)
+ + cpc-waiver==0.1.0 (from file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/waiver/python)
+ + cpc-week==0.1.0 (from file:///private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01/packages/week/python)
+ + docstring-parser==0.18.0
+ + execnet==2.1.2
+ + fastapi==0.158.0
+ + genai-prices==0.2.2
+ + griffelib==2.4.1
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpcore2==2.15.1
+ + httpx==0.28.1
+ + httpx2==2.15.1
+ + hypothesis==6.170.15
+ + idna==3.20
+ + iniconfig==2.3.1
+ + jiter==0.17.0
+ + logfire-api==5.5.0
+ + nodeenv==1.12.0
+ + opentelemetry-api==1.45.1
+ + packaging==26.3
+ + pillow==13.0.0
+ + pluggy==1.7.0
+ + pydantic==2.14.1
+ + pydantic-ai-slim==2.66.0
+ + pydantic-core==2.50.1
+ + pydantic-graph==2.66.0
+ + pygments==2.21.0
+ + pyright==1.1.414
+ + pytest==9.1.1
+ + pytest-xdist==3.8.0
+ + ruff==0.17.3
+ + sniffio==1.3.1
+ + sortedcontainers==2.4.0
+ + starlette==1.9.0
+ + tenacity==9.2.1
+ + truststore==0.10.5
+ + typesafe-sdk==0.7.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+ + uvicorn==0.54.0
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01
+exit code: 0
+
+$ git worktree list
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt                            49398ffb [agent-text-checks]
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt/.claude/worktrees/demo-01  f4d483b4 [demo-01]
+$ git -C .claude/worktrees/demo-01 branch --show-current
+demo-01
+$ git add apps/site/src/lib/trades-closed.ts && git diff --cached --stat && git diff --cached   (in .claude/worktrees/demo-01)
+ apps/site/src/lib/trades-closed.ts | 1 +
+ 1 file changed, 1 insertion(+)
+diff --git a/apps/site/src/lib/trades-closed.ts b/apps/site/src/lib/trades-closed.ts
+index 6b163dfb..f94afe67 100644
+--- a/apps/site/src/lib/trades-closed.ts
++++ b/apps/site/src/lib/trades-closed.ts
+@@ -11,3 +11,4 @@ export const CLOSED_LINE = "The trade deadline has passed. Trades open again nex
+ export function tradesClosed(lock: number | null, now: number): boolean {
+   return lock !== null && now >= lock;
+ }
++export const evidenceProbe = 1;
+
+$ git commit -m 'demo 01: a one-line change of a site file'   (in .claude/worktrees/demo-01; 77 s)
+make check-fast STAGED=1.................................................Passed
+[demo-01 f4d483b4] demo 01: a one-line change of a site file
+ 1 file changed, 1 insertion(+)
+exit code: 0
+
+$ git log --oneline -2   (in .claude/worktrees/demo-01)
+f4d483b4 demo 01: a one-line change of a site file
+5c94152c Week 13
+$ git worktree remove --force .claude/worktrees/demo-01 && git branch -D demo-01 && git branch -D demo && git worktree list && git branch --list
+Deleted branch demo-01 (was f4d483b4).
+Deleted branch demo (was 5c94152c).
+/private/tmp/claude-503/s/508444191939/scratchpad/ev-B/wt  49398ffb [agent-text-checks]
+* agent-text-checks
+  mainexit code: 0

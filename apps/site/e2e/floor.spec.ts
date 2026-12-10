@@ -241,8 +241,13 @@ for (const theme of THEMES) {
     await openPage(page, `${server.url}${MANAGERS_ROUTE}`, theme);
     const second = page.locator(`${INDEX_ROW}:nth-child(2)`);
     await second.hover();
-    const name = (await second.locator(".ix-name").textContent())!;
-    await expect(page.getByRole("region", { name: `Stage: ${name}` })).toBeVisible();
+    // The Live name can land between the read of the row and the read of the stage, so each pass reads both again.
+    await expect(async () => {
+      const name = (await second.locator(".ix-name").textContent())!;
+      await expect(page.getByRole("region", { name: `Stage: ${name}` })).toBeVisible({
+        timeout: 500,
+      });
+    }).toPass({ timeout: 5000 });
     const failures = await textFloor(page, label, started);
     failures.push(...(await scanTargets(page)).failures, ...(await scanContrast(page)));
     expect(failures, `${label} breaks the readability floor`).toEqual([]);
@@ -399,13 +404,13 @@ for (const width of [768, 1024, 1280]) {
 test(`the week chips of the Ladder of ${CLIENT} stay on one row at 375px`, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   await openPage(page, `${server.url}/rankings/`, "dark");
-  const group = page.getByRole("group", { name: "Week" });
+  const group = page.getByRole("tablist", { name: "Week" });
   const chips = await group
-    .getByRole("button")
+    .getByRole("tab")
     .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
   expect(chips.length).toBeGreaterThan(1);
   expect(new Set(chips).size).toBe(1);
-  const chosen = await group.locator('button[aria-pressed="true"]').boundingBox();
+  const chosen = await group.locator('[role="tab"][aria-selected="true"]').boundingBox();
   const box = await group.boundingBox();
   expect(chosen!.x).toBeGreaterThanOrEqual(box!.x);
   expect(chosen!.x + chosen!.width).toBeLessThanOrEqual(box!.x + box!.width);
@@ -533,9 +538,27 @@ test(`midseason top 10: ${CLIENT} ${MIDSEASON_ROUTE} opens on RB at 375px`, asyn
   await page.setViewportSize({ width: 375, height: 900 });
   await openPage(page, `${server.url}${MIDSEASON_ROUTE}`, "dark");
   const chapter = page.locator("#top10");
-  await expect(chapter.getByRole("button", { name: "RB" })).toHaveAttribute("aria-pressed", "true");
+  await expect(chapter.getByRole("tab", { name: "RB" })).toHaveAttribute("aria-selected", "true");
   await expect(chapter.getByRole("list")).toHaveCount(1);
   await expect(chapter.getByRole("list", { name: "RB top 10" })).toBeVisible();
+});
+
+/* AT-24: the Position top 10 switch switches a view, so it is a tablist, and a press on the second chip selects it. */
+test(`midseason top 10 tabs: ${CLIENT} ${MIDSEASON_ROUTE} the position switch is a tablist at 375px`, async ({
+  page,
+}) => {
+  test.skip(!hasReport, `${CLIENT} builds no midseason report`);
+  await page.setViewportSize({ width: 375, height: 900 });
+  await openPage(page, `${server.url}${MIDSEASON_ROUTE}`, "dark");
+  const list = page.locator("#top10").getByRole("tablist", { name: "Position" });
+  const tabs = list.getByRole("tab");
+  const names = await tabs.allTextContents();
+  console.log(`midseason top 10 tabs: ${CLIENT}: tablist "Position" with tabs ${names.join(", ")}`);
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(
+    page.locator("#top10").getByRole("list", { name: `${names[1]} top 10` }),
+  ).toBeVisible();
 });
 
 /* AT-33: the odds of all runs sit below the replay at every width, and the stage takes the full width of the column.
@@ -652,3 +675,23 @@ for (const width of [375, 1280]) {
     expect(trophy.y + trophy.height).toBeLessThanOrEqual(avatar.y + 1);
   });
 }
+
+/* Seam 1 of eggs-removal: the home page shows no egg banner, and the old egg board path /eggs/ shows the same 404 page as a
+   path that no page has. The menu check sits in menu-sheet.spec.ts. */
+test("the home page shows no egg banner", async ({ page }) => {
+  await openPage(page, `${server.url}/`, "dark");
+  await expect(page.getByRole("region", { name: "Egg drop" })).toHaveCount(0);
+  await expect(page.locator('a[href*="egg"]')).toHaveCount(0);
+});
+
+test("the old egg board path shows the same 404 page as a path that no page has", async ({
+  page,
+}) => {
+  const missing = await page.goto(`${server.url}/no-such-page/`);
+  expect(missing?.status()).toBe(404);
+  const missingText = await page.locator("body").innerText();
+  const response = await page.goto(`${server.url}/eggs/`);
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+  expect(await page.locator("body").innerText()).toBe(missingText);
+});

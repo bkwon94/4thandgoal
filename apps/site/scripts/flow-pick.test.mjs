@@ -10,6 +10,7 @@ const ALL = [
   "Front door",
   "Passphrase",
   "Week report",
+  "Managers index",
   "Manager page",
   "Analyzer",
   "Power rankings",
@@ -37,13 +38,13 @@ describe("the flow pick", () => {
     );
   });
 
-  it("picks all seven flows for a diff of the design package", () => {
+  it("picks all eight flows for a diff of the design package", () => {
     const pick = pickFlows(flows, ["packages/design/site/ui/button.tsx"]);
     expect(pick.flows).toEqual(ALL);
     expect(describePick(pick)).toBe(ALL.join("\n"));
   });
 
-  it("picks all seven flows for a diff of the shell of the site", () => {
+  it("picks all eight flows for a diff of the shell of the site", () => {
     expect(pickFlows(flows, ["apps/site/src/app/layout.tsx"]).flows).toEqual(ALL);
   });
 
@@ -62,10 +63,5 @@ describe("the flow pick", () => {
       "packages/week/site/hero.tsx",
     ];
     expect(pickFlows(flows, files).flows).toEqual(["Week report", "Power rankings"]);
-  });
-
-  it("names no route of the egg board in the flow list", () => {
-    for (const flow of flows) expect(flow.route).not.toMatch(/\/eggs\//);
-    expect(flows.flatMap((flow) => flow.globs).filter((glob) => glob.includes("eggs"))).toEqual([]);
   });
 });

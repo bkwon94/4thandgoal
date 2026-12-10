@@ -1,0 +1,34 @@
+# The scripts lane of `make check-fast` is the Makefile variable scripts-lane: python3 -B scripts/scripts_lane.py scripts
+$ grep -n "^scripts-lane" Makefile
+53:scripts-lane = echo "==> scripts: check-fast"; python3 -B scripts/scripts_lane.py scripts
+$ pgrep -fl 'make check' | grep -v pgrep; uptime
+(no other check runs)
+18:23  up 8 days,  2:58, 24 users, load averages: 5.73 5.50 6.85
+$ /usr/bin/time -p python3 -B scripts/scripts_lane.py scripts   # run 1
+................................................................................................................................................................................................................................................................................................................................................................................................
+Ran 384 tests in 19.369s
+OK
+real 19.53
+user 10.02
+sys 7.96
+exit code: 0$ pgrep -fl 'make check' | grep -v pgrep; uptime
+(no other check runs)
+18:23  up 8 days,  2:58, 24 users, load averages: 5.40 5.44 6.80
+$ /usr/bin/time -p python3 -B scripts/scripts_lane.py scripts   # run 2
+................................................................................................................................................................................................................................................................................................................................................................................................
+Ran 384 tests in 19.267s
+OK
+real 19.42
+user 10.01
+sys 7.94
+exit code: 0$ pgrep -fl 'make check' | grep -v pgrep; uptime
+(no other check runs)
+18:23  up 8 days,  2:58, 24 users, load averages: 5.66 5.49 6.78
+$ /usr/bin/time -p python3 -B scripts/scripts_lane.py scripts   # run 3
+................................................................................................................................................................................................................................................................................................................................................................................................
+Ran 384 tests in 19.251s
+OK
+real 19.41
+user 10.01
+sys 7.92
+exit code: 0

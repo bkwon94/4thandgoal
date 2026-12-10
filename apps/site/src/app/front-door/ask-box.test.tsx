@@ -11,6 +11,15 @@ afterEach(() => cleanup());
 const field = () => screen.getByRole("textbox", { name: "Ask a question" });
 const keyboardOpen = () => document.documentElement.hasAttribute("data-keyboard");
 
+describe("AskBox as a Field", () => {
+  it("ties the one field to the Ask form, so the field gets the id of the Field", () => {
+    render(<AskBox />);
+    const form = screen.getByRole("form", { name: "Ask" });
+    expect(form.contains(field())).toBe(true);
+    expect(field().id).not.toBe("");
+  });
+});
+
 describe("AskBox and the keyboard", () => {
   it("marks no keyboard while the ask box has no focus", () => {
     render(<AskBox />);

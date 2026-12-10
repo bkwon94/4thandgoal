@@ -52,7 +52,24 @@ pnpm test
 pnpm typecheck
 ```
 
-`pnpm check` runs typecheck, test, build, and `check:export`. CI runs it on every push. `pnpm check:fast` runs typecheck and test. The commit hook runs it. The hook does not run `pnpm install`. If the hook fails in a worktree with no `node_modules`, run `pnpm install`.
+`pnpm check` runs `check:fast`, then `check:browser`. `check:browser` runs the rules of the floor, then the build and the checks of each client. CI runs the two halves as `make check-site-unit` and `make check-site-browser`. `pnpm check:fast` runs the client build of `cpc`, the lint, the format check, typecheck, and test. The commit hook runs it. The hook does not run `pnpm install`. If the hook fails in a worktree with no `node_modules`, run `pnpm install`.
+
+## Pixel diff
+
+`make pixel-diff` proves that a change keeps the look of the site. Run it in `apps/site/` with Node 24 or later.
+
+1. It builds the static export of `main` and of the work tree, each with `CLIENT=cpc` and the same `BUILD_NOW`.
+2. It writes the base shots from the export of `main`, then compares the export of the work tree against them.
+3. It shoots 9 routes and 8 open states at 390x660 WebKit, 810x980, 1080x740, and 1280x800.
+
+The menu sheet and the Past weeks menu get no shot at 1080x740 and 1280x800, because the desktop tier hides them.
+The second side tab of the analyzer shows the recorded grade of trade T, so the run makes no live Claude call.
+The settings come from decision 04 of `ui-sdk-everywhere`: reduced motion, `threshold: 0.1`, and `maxDiffPixels: 0`.
+
+Each part ticket of `ui-sdk-everywhere` runs it before its merge into the Spec branch. The Judge reads its HTML report as evidence.
+The shots and the report go to a folder per worktree under the temp folder of the system, and the run prints its path.
+No shot is committed, and CI does not run the target, because its base is `main` at the time of the run.
+Set `PIXEL_BASE` to compare against another ref.
 
 ## Schema version
 
@@ -79,11 +96,10 @@ path, because each client serves at the root of its own host.
 
 A push to `main` runs the check, then deploys each client. The workflow is `.github/workflows/deploy-sites.yml`.
 It has one job per folder under `clients/`. Each job builds the export with `CLIENT=<slug>`, runs `check:export`,
-and deploys `out/` with `cloudflare/wrangler-action`. A failed step stops the deploy of that client.
+and deploys `out/` with the Cloudflare action `wrangler-action`. A failed step stops the deploy of that client.
 
 The prebuild step writes `wrangler.jsonc` for `CLIENT`. Git ignores the file. It declares no route, because Brian adds
-the Custom Domain in the Cloudflare dashboard. `docs/runbook-site-host.md` holds the deploy, the dry run, the
-dashboard steps, and the Redirect Rule of `cpcfantasy.com`.
+the Custom Domain in the Cloudflare dashboard.
 
 The Python publish in `apps/pipeline` writes the week folder, with `page.json` and the images, into `clients/cpc/published/` and pushes to
 `main`. That push starts the deploy.

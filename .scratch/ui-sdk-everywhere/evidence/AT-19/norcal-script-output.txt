@@ -1,0 +1,23 @@
+# cwd: apps/site of a detached worktree of 8600fea2. Export: CLIENT=norcal BUILD_NOW=2026-11-21T09:55:00-05:00 NEXT_PUBLIC_API_URL=http://127.0.0.1:8791 pnpm build
+# Local evidence API as in browser-checks-2-output.txt. NorCal has its Lock on 2026-12-15, so its grade route is open on the run date 2026-12-07.
+# Script: evidence/scripts/zz-evidence-3.spec.ts. It is not in the repo.
+$ ZZ_MATCH=zz-evidence-3.spec.ts ZZ_CLIENT=norcal CLIENT=norcal pnpm exec playwright test -c zz-evidence.config.ts --retries=0
+
+Running 1 test using 1 worker
+
+AT-19 Your Team: puurdygoodpuurdygood
+AT-19 Team Two: VarsityBlue2VarsityBlue2
+AT-19 Your Team gets: Jayden ReedWR GB
+AT-19 Team Two gets: Kirk CousinsQB MIN
+AT-19 before the press: {"text":"Grade the Trade","disabled":false,"ariaDisabled":null,"ariaBusy":null,"connected":true}
+AT-19 a second press 300 ms after the first, while pending: {"text":"Grading…","disabled":false,"ariaDisabled":"true","ariaBusy":"true","connected":true}
+AT-19 change: +307 ms {"text":"Grading…","disabled":false,"ariaDisabled":"true","ariaBusy":"true","connected":true,"gradeShown":false}
+AT-19 change: +3454 ms {"text":"Grading…","disabled":false,"ariaDisabled":"true","ariaBusy":"true","connected":false,"gradeShown":true}
+AT-19 the same button 1.5 s later: {"text":"Grading…","disabled":false,"ariaDisabled":"true","ariaBusy":"true","connected":false}
+AT-19 POST requests to /analyze after two presses: 1
+AT-19 visible buttons after the grade: ["Switch to light theme","Open the menu","Read the full case","Edit the trade","▼against Your QBs in the top 2","▼against Reed is out with no r","▼against You're 8-4, 2nd of 12","▼against Even before he went o","–even The best free agent QB i"]
+AT-19 the Grade button after a press on Edit: {"text":"Regrade the Trade","disabled":false,"ariaDisabled":null,"ariaBusy":null}
+AT-19 visible text of the page under the form: "THE READ FOR PUURDYGOOD\nPass\npuurdygood\nGETS\nVarsityBlue2\nGETS\nPASS\nLEAN NO\nGUT CALL\nLEAN YES\nSEND IT\n\nIf you want a starting QB in your lineup for this playoff push, this is a pass, because Cousins is the only QB you have. Reed is out with no return week on file, so you'd swap a guy who plays every"
+  ✓  1 e2e/zz-evidence-3.spec.ts:15:5 › AT-19 norcal: the Grade button shows the pending state and is disabled until the grade shows (9.6s)
+
+  1 passed (10.1s)

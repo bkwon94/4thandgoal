@@ -95,7 +95,7 @@ async function boxAndKeyboard(page: Page) {
     .getByRole("dialog")
     .getByLabel("League passphrase", { exact: true })
     .and(page.locator("input"));
-  const form = page.getByRole("dialog").getByRole("form", { name: "League passphrase" });
+  const form = page.getByRole("dialog").getByRole("form", { name: "Passphrase" });
   // The Drawer writes --keyboard-inset on the host of the sheet, and starts its keyboard slide in the same step.
   const inset = () =>
     form.evaluate((formEl) => {
@@ -171,7 +171,7 @@ async function askForPassphrase(page: Page) {
   await page.getByRole("button", { name: "Send" }).tap();
   await expect(page.getByRole("dialog", { name: "What is the league passphrase?" })).toBeVisible();
   await expect(
-    page.getByRole("region", { name: "Thread" }).getByRole("form", { name: "League passphrase" }),
+    page.getByRole("region", { name: "Thread" }).getByRole("form", { name: "Passphrase" }),
     "the Thread holds no passphrase box",
   ).toHaveCount(0);
 }
@@ -184,7 +184,7 @@ test.describe("the passphrase box of the passphrase modal with the iOS keyboard 
     await stallKeyboardSlide(page);
     await startClock(page);
     await page.goto(`${server.url}${DOOR}`);
-    await page.getByRole("dialog").getByRole("button").first().tap();
+    await page.getByRole("dialog").getByRole("radio").first().tap();
     await expect(
       page.getByRole("dialog"),
       "the pick of the team closes the sheet, and no modal opens on its own",

@@ -344,7 +344,7 @@ test("each flow of the front door skips the first-visit Tour right after the tea
   const flows = readFlows(
     join(process.cwd(), "..", "..", ".claude", "skills", "verify", "flows.json"),
   );
-  const pick = { click: 'role=dialog[name="Which team is yours?"] >> role=button' };
+  const pick = { click: 'role=dialog[name="Which team is yours?"] >> role=radio' };
   const skip = { click: 'role=dialog[name="Suggestions"] >> role=button[name="Skip"]' };
   const door = flows.filter((flow) =>
     flow.steps.some((step) => JSON.stringify(step) === JSON.stringify(pick)),

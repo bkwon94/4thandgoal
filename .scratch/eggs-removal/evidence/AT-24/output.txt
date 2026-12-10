@@ -1,0 +1,41 @@
+$ fly releases -a cpcfantasy-api | head -30   (the USER column is removed because the repo is public)
+ VERSION │ STATUS   │ DESCRIPTION │ DATE              
+ v75     │ complete │ Release     │ Dec 1 2026 19:05  
+ v74     │ complete │ Release     │ Dec 1 2026 18:25  
+ v73     │ complete │ Release     │ Nov 30 2026 20:56 
+ v72     │ complete │ Release     │ Nov 26 2026 12:06 
+ v71     │ complete │ Release     │ Nov 25 2026 01:39 
+ v70     │ complete │ Release     │ Nov 25 2026 00:41 
+ v69     │ complete │ Release     │ Nov 21 2026 18:46 
+ v68     │ complete │ Release     │ Nov 21 2026 18:05 
+ v67     │ complete │ Release     │ Nov 21 2026 05:42 
+ v66     │ complete │ Release     │ Nov 21 2026 03:39 
+ v65     │ complete │ Release     │ Nov 19 2026 17:30 
+ v64     │ complete │ Release     │ Nov 19 2026 17:28 
+ v63     │ complete │ Release     │ Nov 19 2026 14:53 
+ v62     │ complete │ Release     │ Nov 19 2026 02:35 
+ v61     │ complete │ Release     │ Nov 18 2026 23:57 
+ v60     │ complete │ Release     │ Nov 17 2026 23:11 
+ v59     │ complete │ Release     │ Nov 17 2026 18:45 
+ v58     │ complete │ Release     │ Nov 16 2026 16:38 
+ v57     │ complete │ Release     │ Nov 16 2026 02:53 
+ v56     │ complete │ Release     │ Nov 14 2026 19:01 
+ v55     │ complete │ Release     │ Nov 14 2026 04:01 
+ v54     │ complete │ Release     │ Nov 13 2026 21:18 
+ v53     │ complete │ Release     │ Nov 13 2026 20:28 
+ v52     │ complete │ Release     │ Nov 13 2026 19:36 
+ v51     │ complete │ Release     │ Nov 13 2026 14:50
+
+$ fly secrets list -a cpcfantasy-api   (the DIGEST column is removed)
+ NAME                             │ STATUS   
+ ANTHROPIC_API_KEY                │ Deployed 
+ CORNERSTONE_PASSPHRASE           │ Deployed 
+ CORNERSTONE_PASSPHRASE_CPC       │ Deployed 
+ CORNERSTONE_PASSPHRASE_NORCAL    │ Deployed 
+ CORNERSTONE_COMMISSIONER_KEY_CPC │ Deployed 
+ TYPESAFE_API_KEY                 │ Deployed
+
+$ git log --format="%h %ad %s" --date=iso main..eggs-removal | tail -2; git log -1 --format="%h %ad main" --date=iso main
+1c490382 2026-12-05 14:33:55 -0500 eggs-removal: the acceptance tests
+2557f0ab 2026-12-05 14:31:19 -0500 eggs-removal: the spec
+cb20228f 2026-12-03 19:55:17 -0500 main

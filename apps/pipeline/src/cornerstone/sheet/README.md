@@ -3,7 +3,7 @@
 ## Knows
 
 - The wire code of the week build: `build_bundle` passes the chapter source of each package that the client takes.
-- `CHAPTER_SOURCES` maps a package name to its source. Today it holds the rankings chapter only.
+- `CHAPTER_SOURCES` maps a package name to its source. It holds the rankings chapter and the odds of the sim package.
 
 ## Ports
 

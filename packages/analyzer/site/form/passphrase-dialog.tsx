@@ -7,6 +7,7 @@
 import { useState, type FormEvent } from "react";
 import { ErrorLine } from "@cpc/design/parts/error-line";
 import { Button } from "@cpc/design/ui/button";
+import { Field } from "@cpc/design/ui/field";
 import { Input } from "@cpc/design/ui/input";
 import { Label } from "@cpc/design/ui/label";
 import { useKeyboardField } from "@cpc/design/shell/keyboard";
@@ -61,7 +62,8 @@ export function PassphraseDialog({ open, error, onSubmit }: PassphraseDialogProp
             Ask a league member for it.
           </p>
         </div>
-        <form onSubmit={handleSubmit} className="gap-sp-3 flex flex-col">
+        {/* The form is the Field, so the Field ties the label and the password field to it. */}
+        <Field render={<form onSubmit={handleSubmit} />} className="gap-sp-3 flex flex-col">
           {error && <ErrorLine>{error}</ErrorLine>}
           <Label
             htmlFor="passphrase"
@@ -82,7 +84,7 @@ export function PassphraseDialog({ open, error, onSubmit }: PassphraseDialogProp
           <Button type="submit" className="press h-touch rounded-card text-lead font-bold">
             Continue
           </Button>
-        </form>
+        </Field>
       </SheetContent>
     </Sheet>
   );

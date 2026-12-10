@@ -54,7 +54,7 @@ export function Sheet({ open, title, onClose, children, footer }: SheetProps) {
           </SheetTitle>
           <SheetClose
             aria-label="Close"
-            className="press -mr-sp-2 size-touch rounded-pill text-mute hover:text-ink focus-visible:outline-accent grid flex-none cursor-pointer place-items-center focus-visible:outline-2"
+            className="press -mr-sp-2 size-touch rounded-pill text-mute hover-fine:text-ink focus-visible:outline-accent grid flex-none cursor-pointer place-items-center focus-visible:outline-2"
           >
             <XIcon aria-hidden="true" className="size-sp-5" />
           </SheetClose>

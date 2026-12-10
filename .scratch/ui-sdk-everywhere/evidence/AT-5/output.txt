@@ -1,0 +1,95 @@
+# cwd: <Spec worktree> at 8600fea2
+$ git diff main...HEAD -- package.json 'apps/*/package.json' 'packages/*/package.json' 'packages/*/site/package.json'
+diff --git a/apps/site/package.json b/apps/site/package.json
+index cfc02d13..309667c5 100644
+--- a/apps/site/package.json
++++ b/apps/site/package.json
+@@ -23,6 +23,7 @@
+     "evidence": "node scripts/evidence.mjs",
+     "smoke": "node scripts/smoke.mjs",
+     "pick": "node scripts/flow-pick.mjs",
++    "pixel-diff": "node scripts/pixel-diff.mjs",
+     "check:grade-bar": "CLIENT=norcal BUILD_NOW=2026-11-21T09:55:00-05:00 NEXT_PUBLIC_API_URL=http://localhost:8080 pnpm build && pnpm check:grade-bar-export",
+     "check:grade-bar-export": "playwright test --project=grade-bar",
+     "check:trades-closed": "CLIENT=cpc BUILD_NOW=2026-11-25T12:00:00-05:00 pnpm build && playwright test --project=trades-closed",
+@@ -34,7 +35,6 @@
+   },
+   "dependencies": {
+     "@ai-sdk/react": "4.0.163",
+-    "@base-ui/react": "^1.9.0",
+     "@cpc/analyzer": "workspace:*",
+     "@cpc/design": "workspace:*",
+     "@cpc/league": "workspace:*",
+diff --git a/packages/design/site/package.json b/packages/design/site/package.json
+index 03e48a5f..97de1ebf 100644
+--- a/packages/design/site/package.json
++++ b/packages/design/site/package.json
+@@ -5,9 +5,8 @@
+   "type": "module",
+   "description": "The design package: the primitives, the parts, the parts of the look, the shell, the theme, motion, format, and the usage count. It ships TSX source with no build step.",
+   "dependencies": {
+-    "@base-ui/react": "^1.9.0",
+-    "@ui-sdk/core": "0.1.0-beta.2",
+-    "@ui-sdk/react": "0.1.0-beta.2",
++    "@ui-sdk/core": "0.1.0-beta.24",
++    "@ui-sdk/react": "0.1.0-beta.24",
+     "class-variance-authority": "^0.7.1",
+     "cn": "^0.5.0",
+     "framer-motion": "^14.5.0",
+diff --git a/packages/league/site/package.json b/packages/league/site/package.json
+index d4b58b3d..e5e85297 100644
+--- a/packages/league/site/package.json
++++ b/packages/league/site/package.json
+@@ -10,6 +10,9 @@
+     "./images": "./images.ts",
+     "./live-names": "./live-names.tsx"
+   },
++  "dependencies": {
++    "@cpc/design": "workspace:*"
++  },
+   "peerDependencies": {
+     "react": "^19.3.1"
+   },
+[exit 0]
+
+# cwd: <Spec worktree> at 8600fea2
+$ git diff main...HEAD -- pnpm-lock.yaml | grep -nE '^[-+].*(@ui-sdk|@base-ui)' ; echo "---"
+9:-      '@base-ui/react':
+19:-      '@base-ui/react':
+29:-        version: 0.1.0-beta.2(@types/react@19.3.0)(@ui-sdk/core@0.1.0-beta.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+31:+        version: 0.1.0-beta.24(@types/react@19.3.0)(@ui-sdk/core@0.1.0-beta.24)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+50:-  '@base-ui/react@1.9.0':
+67:-  '@base-ui/utils@0.5.0':
+106:-  '@ui-sdk/core@0.1.0-beta.2':
+108:+  '@ui-sdk/core@0.1.0-beta.24':
+111:-  '@ui-sdk/react@0.1.0-beta.2':
+113:+  '@ui-sdk/react@0.1.0-beta.24':
+117:-      '@ui-sdk/core': ^0.1.0-beta.2
+118:+      '@ui-sdk/core': ^0.1.0-beta.24
+136:-  '@base-ui/react@1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+139:-      '@base-ui/utils': 0.5.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+148:-  '@base-ui/utils@0.5.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+190:-  '@ui-sdk/core@0.1.0-beta.2': {}
+191:+  '@ui-sdk/core@0.1.0-beta.24': {}
+193:-  '@ui-sdk/react@0.1.0-beta.2(@types/react@19.3.0)(@ui-sdk/core@0.1.0-beta.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+194:+  '@ui-sdk/react@0.1.0-beta.24(@types/react@19.3.0)(@ui-sdk/core@0.1.0-beta.24)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+196:-      '@ui-sdk/core': 0.1.0-beta.2
+197:+      '@ui-sdk/core': 0.1.0-beta.24
+---
+[exit 0]
+
+# cwd: <Spec worktree> at 8600fea2
+$ grep -rn --include=package.json -E '"@(ui-sdk|base-ui)/' apps packages --exclude-dir=node_modules
+packages/design/site/package.json:8:    "@ui-sdk/core": "0.1.0-beta.24",
+packages/design/site/package.json:9:    "@ui-sdk/react": "0.1.0-beta.24",
+[exit 0]
+
+# cwd: <Spec worktree> at 8600fea2
+$ grep -c '@base-ui' pnpm-lock.yaml; grep -nE "^  '?@ui-sdk/(react|core)@" pnpm-lock.yaml
+0
+1250:  '@ui-sdk/core@0.1.0-beta.24':
+1253:  '@ui-sdk/react@0.1.0-beta.24':
+3349:  '@ui-sdk/core@0.1.0-beta.24': {}
+3351:  '@ui-sdk/react@0.1.0-beta.24(@types/react@19.3.0)(@ui-sdk/core@0.1.0-beta.24)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+[exit 0]
+

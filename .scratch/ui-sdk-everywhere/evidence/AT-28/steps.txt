@@ -1,0 +1,5 @@
+The shots of AT-28 come from agent-browser, because the test needs a kept team and the seen keys before the first load.
+Site: the static export of CLIENT=cpc at 8600fea2, BUILD_NOW=2026-11-21T09:55:00-05:00, NEXT_PUBLIC_API_URL=http://127.0.0.1:9 (a port with no server), served on http://127.0.0.1:8793 by apps/site/e2e/serve.ts, which answers a missing path with 404.html.
+Each call to https://api.4thandgoal.app aborts.
+Script: evidence/scripts/agent-browser-shots-2.sh (block AT-28). Log: evidence/scripts/agent-browser-run-2.txt.
+For each width and theme: clear local storage, set cpc.theme, cpc.your-team=1, cpc.tour-seen, and cpc.announcement.the-race-2026, open /, press More in the row Suggestions, press the first button of the list "All Topics", take passphrase-sheet-<width>-<theme>.png (viewport).

@@ -5,7 +5,7 @@
  */
 "use client";
 
-import { Button } from "@cpc/design/ui/button";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@cpc/design/ui/tabs";
 import { useEffect, useRef, type ReactNode } from "react";
 import { Chapter } from "@cpc/design/parts/chapter";
 import { Hero } from "@cpc/design/parts/hero";
@@ -22,7 +22,7 @@ import { stagger } from "@cpc/design/lib/motion";
 import type { Components, Odds, RankingsRow, RankingsWeek } from "../schema/rankings-types";
 import { cn } from "@cpc/design/lib/utils";
 import { useWeekChoice } from "./week-choice";
-import { openId, stableId, stableKey, textId } from "@cpc/design/lib/stable-id";
+import { stableId, stableKey, textId } from "@cpc/design/lib/stable-id";
 
 /* The order and the names of the four part ranks. */
 const COMPONENTS: { key: keyof Components; name: string }[] = [
@@ -187,7 +187,7 @@ function TopHero({
 function chipsOf(row: RankingsRow): ReactNode[] {
   const odds = row.odds;
   return [
-    // The egg hunt names each part of the rank by the same id as the tile of the ladder before it.
+    // Each part of the rank takes the same id as the tile of the ladder before it.
     ...COMPONENTS.map(({ key, name }) => (
       <span {...stableId("ladder", row.roster_id, name)}>{`${name} ${row.components[key]}`}</span>
     )),
@@ -233,8 +233,7 @@ function LadderCard({
         as="div"
         // The id names the team, so a check can open the card of one team by its control.
         panelId={`ladder-${row.roster_id}`}
-        // The egg hunt names the toggle and the blurb by ids from the data.
-        headMarks={openId("card", row.roster_id)}
+        // The blurb takes an id from its text.
         textMarks={row.blurb.length > 0 ? textId("blurb", blurbText(row)) : undefined}
         // The head takes the inset of the panel, so the rank panel and the open panel line up, as in the shell of the item.
         headClassName="p-sp-2 pb-0"
@@ -294,25 +293,18 @@ function LadderCard({
 
 /* One chip per week in the file. The chosen chip paints ink on the page color, so it is black on white in the light theme and white on black in the dark theme.
    The off chip paints the grey, which re-points one step off the page in the dark theme.
-   aria-pressed names the chosen chip, so the fill is never the only sign.
+   aria-selected names the chosen chip, so the fill is never the only sign.
+   The chips switch the week, so they are tabs: one Tab stop, and the arrow keys between the chips.
    The chips keep one row. A season longer than the width scrolls inside the row, so the page never scrolls sideways.
    The 4px inset keeps the focus ring inside the row, because a box that scrolls clips what passes its edge. */
-function WeekChips({
-  weeks,
-  chosen,
-  choose,
-}: {
-  weeks: RankingsWeek[];
-  chosen: number;
-  choose: (week: number) => void;
-}) {
+function WeekChips({ weeks, chosen }: { weeks: RankingsWeek[]; chosen: number }) {
   const row = useRef<HTMLDivElement>(null);
 
   // The chosen week, the latest on load, can sit past the right edge of a phone. The row scrolls to show it in full.
   // Only the row scrolls, so the page keeps its place. The row is relative, so it is the offset parent of each chip.
   useEffect(() => {
     const box = row.current;
-    const chip = box?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    const chip = box?.querySelector<HTMLElement>('[aria-selected="true"]');
     if (!box || !chip) return;
     const end = chip.offsetLeft + chip.offsetWidth - box.clientWidth;
     if (end > box.scrollLeft) box.scrollLeft = end;
@@ -320,21 +312,16 @@ function WeekChips({
   }, [chosen]);
 
   return (
-    <div
+    <TabsList
       ref={row}
-      role="group"
       aria-label="Week"
       className="-m-sp-1 mb-sp-3 gap-sp-1 p-sp-1 relative flex overflow-x-auto"
     >
       {weeks.map(({ week }) => (
-        <Button
-          variant="plain"
+        <TabsTab
           key={week}
-          type="button"
-          aria-pressed={week === chosen}
+          value={String(week)}
           aria-label={`Week ${week}`}
-          {...openId("week", week)}
-          onClick={() => choose(week)}
           className={cn(
             "press min-h-touch min-w-touch rounded-card px-sp-3 text-row flex-none cursor-pointer border-0 font-extrabold tabular-nums",
             "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2",
@@ -342,9 +329,9 @@ function WeekChips({
           )}
         >
           {week}
-        </Button>
+        </TabsTab>
       ))}
-    </div>
+    </TabsList>
   );
 }
 
@@ -376,27 +363,42 @@ export function PowerRankings({
           </p>
         )}
       </div>
-      <Chapter>
-        <Reveal delay={stagger(0)}>
-          <div className="mb-sp-3 gap-sp-3 flex items-baseline justify-between">
-            <h2 className="text-meta text-accent-ink m-0 font-mono leading-tight font-bold tracking-wide uppercase">
-              The Ladder
-            </h2>
-            <span className="text-meta text-mute font-mono leading-tight uppercase">
-              Odds = playoff
-            </span>
-          </div>
-          <WeekChips weeks={weeks} chosen={week.week} choose={choose} />
-        </Reveal>
-        {/* The key starts each week with closed cards, so an open card of one week never carries into the next. */}
-        <ol key={week.week} className="gap-sp-2 m-0 flex list-none flex-col p-0">
-          {rest.map((row, index) => (
-            <li key={row.roster_id}>
-              <LadderCard row={row} avatars={avatars} index={index} managersHref={managersHref} />
-            </li>
-          ))}
-        </ol>
-      </Chapter>
+      {/* The root adds no box, so the chapter spaces the chips and the cards as its own children. */}
+      <Tabs
+        value={String(week.week)}
+        onValueChange={(next) => next !== null && choose(Number(next))}
+        className="contents"
+      >
+        <Chapter>
+          <Reveal delay={stagger(0)}>
+            <div className="mb-sp-3 gap-sp-3 flex items-baseline justify-between">
+              <h2 className="text-meta text-accent-ink m-0 font-mono leading-tight font-bold tracking-wide uppercase">
+                The Ladder
+              </h2>
+              <span className="text-meta text-mute font-mono leading-tight uppercase">
+                Odds = playoff
+              </span>
+            </div>
+            <WeekChips weeks={weeks} chosen={week.week} />
+          </Reveal>
+          {/* One panel takes the value of the chosen week and holds its cards.
+            The key starts each week with closed cards, so an open card of one week never carries into the next. */}
+          <TabsPanel value={String(week.week)}>
+            <ol key={week.week} className="gap-sp-2 m-0 flex list-none flex-col p-0">
+              {rest.map((row, index) => (
+                <li key={row.roster_id}>
+                  <LadderCard
+                    row={row}
+                    avatars={avatars}
+                    index={index}
+                    managersHref={managersHref}
+                  />
+                </li>
+              ))}
+            </ol>
+          </TabsPanel>
+        </Chapter>
+      </Tabs>
       <Chapter>
         <p className="max-w-measure text-lead leading-body text-ink-2 m-0">
           Each team gets a rank from 1 to 12 in four parts: standing, recent form, schedule played,

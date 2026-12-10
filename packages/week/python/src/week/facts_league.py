@@ -15,6 +15,7 @@ from league.models import (
     History,
     MatchupFacts,
     NextMatchup,
+    OddsResult,
     Pick,
     PlayerLine,
     PositionLeader,
@@ -240,19 +241,27 @@ def next_week(
     rank: Callable[[str], int | None] | None = None,
     *,
     client: Client,
+    odds: OddsResult | None = None,
 ) -> list[NextMatchup]:
-    """The next-week games in schedule order, each with its storylines. The top two by storyline score are Must Watch.
+    """The next-week games in schedule order, each with its storylines. The top two are Must Watch.
+
+    The games rank first by the swing: the sum, over both teams, of the gap in playoff odds between a win and a loss.
+    A reader cares most about a game that can change who makes the playoffs. The storyline score comes next. With no
+    `odds`, every swing is 0, so the storyline score alone ranks the games.
 
     `projected` is the best projected lineup of each roster by week, as `projected_totals` gives it.
     `bye_weeks` is the bye week of each NFL team. Each side of a game lists its players on bye next week.
     `rank` gives the position rank of a player, so the players on bye who are not key starters sort by it.
-    A tie in the score goes to the smaller gap in the standings, then to the schedule order.
+    A tie in the swing and the score goes to the smaller gap in the standings, then to the schedule order.
     """
     byes = _byes(week, history, bye_weeks, rank)
     by_roster = {s.roster_id: s for s in table}
     ahead = {rid: by_week[week.week + 1] for rid, by_week in (projected or {}).items() if week.week + 1 in by_week}
     # A tie in the total goes to the lower roster id, so the top four is the same on every build.
     top = set(sorted(ahead, key=lambda rid: (-ahead[rid], rid))[:SHOOTOUT_TOP])
+    swing = {
+        (s.a, s.b): abs(s.a_win - s.a_loss) + abs(s.b_win - s.b_loss) for s in (odds.swings if odds is not None else [])
+    }
     games = []
     for a_id, b_id in week.next_matchups:
         a, b = by_roster[a_id], by_roster[b_id]
@@ -260,10 +269,14 @@ def next_week(
         if a_id in top and b_id in top:
             stories.append(_story("shootout", totals=(one_decimal(ahead[a_id]), one_decimal(ahead[b_id]))))
         games.append((a, b, _sorted_storylines(stories)))
-    # sorted() is stable, so a tie in score and gap keeps the order of the schedule.
+    # sorted() is stable, so a tie in swing, score, and gap keeps the order of the schedule.
     ranked = sorted(
         range(len(games)),
-        key=lambda i: (-sum(s.weight for s in games[i][2]), abs(games[i][0].rank - games[i][1].rank)),
+        key=lambda i: (
+            -swing.get((games[i][0].roster_id, games[i][1].roster_id), 0),
+            -sum(s.weight for s in games[i][2]),
+            abs(games[i][0].rank - games[i][1].rank),
+        ),
     )
     top_two = set(ranked[:2])
     out = []

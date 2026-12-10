@@ -4,15 +4,18 @@ Spec: `.scratch/fast-loop/PRD.md`. Acceptance tests AT-23 and AT-24.
 
 **App:** both
 
-**What to build:** Each `4ag` skill checks the last full run on `main` at its start. On red, it stops and offers a `4ag:quick` Bug run with the job log.
+**What to build:** The preflight Step script checks the last full run on `main`. Each `4ag` skill already runs that script at its start, so no skill gets a new line (ADR 0040). On red, the script exits 1, and its output offers a `4ag:quick` Bug run with the job log.
 
 **Blocked by:** none
 
 **Status:** ready-for-agent
 
 - [ ] The check reads the last full run on `main` from GitHub, and handles no run, a red run, a green run, and a run in progress.
-- [ ] Each `4ag` skill runs the check at its start.
-- [ ] On red, the skill stops and offers a `4ag:quick` Bug run with the job log.
+- [ ] The check runs in the preflight Step script. No skill file changes.
+- [ ] On red, the script exits 1, offers a `4ag:quick` Bug run, and names the job log. On green, it prints that `main` is green and exits 0.
+- [ ] For `4ag:quick`, a red `main` prints the same output as a warning and exits 0, so the Bug run that fixes `main` can start.
+- [ ] The script has 120 lines of code or fewer and uses only the standard library. If the cap does not hold, the check goes in its own script that the preflight Step script calls.
+- [ ] Each test file of the check uses 1 second of CPU time or less. A slower test goes in the folder for slow tests.
 - [ ] CI calls no `td` command.
 
 ## Comments

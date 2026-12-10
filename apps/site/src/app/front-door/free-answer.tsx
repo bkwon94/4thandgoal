@@ -166,19 +166,15 @@ function StreamText({ text, live }: { text: string; live: boolean }) {
 }
 
 /* A line of work in flight. A band of the ink sweeps the mute text on a linear loop of 2 s, as the shimmer text of
-   transitions-dev. With motion off, the line holds still in the mute ink. */
+   transitions-dev. The sweep is the CSS shimmer-sweep, so it keeps its pace while the answer streams. With motion off,
+   the line holds still in the mute ink. */
 function Shimmer({ children }: { children: string }) {
   const off = useMotionOff();
   if (off) return <span className="text-mute">{children}</span>;
   return (
-    <motion.span
-      className="[background-image:linear-gradient(90deg,var(--color-mute)_0%,var(--color-mute)_40%,var(--color-ink)_50%,var(--color-mute)_60%,var(--color-mute)_100%)] [background-size:400%_100%] bg-clip-text text-transparent"
-      initial={{ backgroundPosition: "100% 0%" }}
-      animate={{ backgroundPosition: "0% 0%" }}
-      transition={{ duration: 2, ease: "linear", repeat: Infinity }}
-    >
+    <span className="shimmer-sweep [background-image:linear-gradient(90deg,var(--color-mute)_0%,var(--color-mute)_40%,var(--color-ink)_50%,var(--color-mute)_60%,var(--color-mute)_100%)] [background-size:400%_100%] bg-clip-text text-transparent">
       {children}
-    </motion.span>
+    </span>
   );
 }
 

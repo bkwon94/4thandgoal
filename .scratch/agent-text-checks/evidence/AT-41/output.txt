@@ -1,0 +1,24 @@
+$ python3 /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks/scripts/frontier.py agent-text-checks --decisions
+(run at the root of a copy of the tracker at commit da0d2332: git archive da0d2332 .scratch/agent-text-checks | tar -x -C /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/AT-41)
+.scratch/agent-text-checks/decisions/02-prototype-quick-judge-reply.mdexit code: 0
+
+$ the Status line of each file at da0d2332
+.scratch/agent-text-checks/decisions/01-grill-destination.md  **Status:** done
+.scratch/agent-text-checks/decisions/02-prototype-quick-judge-reply.md  **Status:** open
+.scratch/agent-text-checks/decisions/03-grill-main-commit-guard.md  **Status:** open
+.scratch/agent-text-checks/decisions/04-grill-where-each-rule-test-runs.md  **Status:** open
+.scratch/agent-text-checks/decisions/05-grill-order-with-fast-loop.md  **Status:** open
+.scratch/agent-text-checks/decisions/06-grill-final-candidate-list.md  **Status:** open
+.scratch/agent-text-checks/decisions/07-spec-adr-for-step-scripts.md  **Status:** open
+.scratch/agent-text-checks/decisions/08-spec-both-harnesses.md  **Status:** open
+.scratch/agent-text-checks/decisions/09-spec-byte-count-record.md  **Status:** open
+$ grep -H -m1 '^**Blocked by:**' .scratch/agent-text-checks/decisions/*.md
+.scratch/agent-text-checks/decisions/03-grill-main-commit-guard.md:**Blocked by:** none
+.scratch/agent-text-checks/decisions/04-grill-where-each-rule-test-runs.md:**Blocked by:** none
+.scratch/agent-text-checks/decisions/02-prototype-quick-judge-reply.md:**Blocked by:** none
+.scratch/agent-text-checks/decisions/01-grill-destination.md:**Blocked by:** none
+.scratch/agent-text-checks/decisions/06-grill-final-candidate-list.md:**Blocked by:** 02, 03, 04
+.scratch/agent-text-checks/decisions/08-spec-both-harnesses.md:**Blocked by:** 06
+.scratch/agent-text-checks/decisions/05-grill-order-with-fast-loop.md:**Blocked by:** none
+.scratch/agent-text-checks/decisions/07-spec-adr-for-step-scripts.md:**Blocked by:** 06
+.scratch/agent-text-checks/decisions/09-spec-byte-count-record.md:**Blocked by:** 06

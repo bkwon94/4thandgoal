@@ -25,15 +25,16 @@ const SETTLE_MS = 1200;
 const CLIENT = "cpc";
 
 /*
- * The local API of make -C apps/api api-evidence with its default port, for the egg hunt of eggs.spec.ts and for the
- * route stubs of the grade-bar project. A smoke run and an evidence round start their own API on a free port instead.
- * LOCAL_API_URL moves the egg hunt to a local API on another port, when a second API already holds port 8080.
+ * The local API of make -C apps/api api-evidence with its default port, for the route stubs of the grade-bar project.
+ * A smoke run and an evidence round start their own API on a free port instead.
+ * LOCAL_API_URL moves it to a local API on another port, when a second API already holds port 8080.
  */
 export const LOCAL_API = process.env.LOCAL_API_URL ?? "http://localhost:8080";
 
 /*
- * The default port of the egg hunt server. The API answers only the origins it allows, and make -C apps/api api-evidence
- * allows EVIDENCE_ORIGIN when the caller sets no API_ORIGIN. A smoke run and an evidence round serve on a free port.
+ * The default port of a site server for the local API. The API answers only the origins it allows, and
+ * make -C apps/api api-evidence allows EVIDENCE_ORIGIN when the caller sets no API_ORIGIN. A smoke run and an evidence
+ * round serve on a free port.
  */
 export const EVIDENCE_PORT = 4173;
 export const EVIDENCE_ORIGIN = `http://127.0.0.1:${EVIDENCE_PORT}`;

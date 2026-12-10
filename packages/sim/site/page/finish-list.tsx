@@ -5,11 +5,10 @@
  */
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import { Button } from "@cpc/design/ui/button";
-import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { cn } from "@cpc/design/lib/utils";
 import { BarChart, BarChartBar } from "@cpc/design/ui/bar-chart";
 import type { Finish, SetResult, WeekPlan, WeekSim } from "../schema/sim-types";
@@ -26,9 +25,6 @@ import { LABEL, PRESS, oddsText, recordText } from "./format";
 import { type GoalKey, goalName } from "./goals";
 import { type OpenPlan, WeekPlanSheet } from "./week-plan";
 
-/* --ease-smooth-out of transitions-dev. */
-const EASE = [0.22, 1, 0.36, 1] as const;
-
 /* The odds column is wider when a Finish reads "about 75%", so each row of one list keeps the same columns. */
 const GRID = "grid grid-cols-[5.5rem_1fr_3.25rem] items-center gap-x-sp-3";
 const GRID_ABOUT = "grid grid-cols-[5.5rem_1fr_5.75rem] items-center gap-x-sp-3";
@@ -36,7 +32,7 @@ const GRID_ABOUT = "grid grid-cols-[5.5rem_1fr_5.75rem] items-center gap-x-sp-3"
 const ROW = cn(
   PRESS,
   "min-h-touch rounded-report hover-fine:bg-raised aria-expanded:bg-raised px-sp-2 py-sp-2 w-full text-left",
-  "transition-[background-color] duration-150 ease-out",
+  "transition-[background-color,transform] duration-150 ease-out",
 );
 
 /* A bar that fills to its percent from the left. A Goal change or a What-if moves each bar with the stagger of 40 ms of
@@ -75,7 +71,6 @@ export function FinishList({
   mine: boolean;
   onTry?: (set: SetResult[]) => void;
 }) {
-  const off = useMotionOff();
   const [open, setOpen] = useState<string | null>(null);
   const [plan, setPlan] = useState<OpenPlan>(null);
   const name = goalName(goal);
@@ -98,14 +93,19 @@ export function FinishList({
           const key = finishName(finish, winsLeft);
           const expanded = open === key;
           return (
-            <Fragment key={key}>
-              <BarChartBar
-                value={key}
-                data-finish={key}
-                data-odds={finish.odds}
-                aria-expanded={expanded}
-                aria-label={`${key}, ends ${recordText(finish.record)}, ${Math.round(finish.chance)}% likely: ${oddsText(finish.odds, finish.about)} odds of ${name}`}
-                className={cn(ROW, grid)}
+            // The bar is the trigger of the Collapsible of its Paths. The press picks the bar, and the BarChart sets the
+            // open Finish, so the Collapsible only follows it.
+            <Collapsible key={key} open={expanded} onOpenChange={() => {}}>
+              <CollapsibleTrigger
+                render={
+                  <BarChartBar
+                    value={key}
+                    data-finish={key}
+                    data-odds={finish.odds}
+                    aria-label={`${key}, ends ${recordText(finish.record)}, ${Math.round(finish.chance)}% likely: ${oddsText(finish.odds, finish.about)} odds of ${name}`}
+                    className={cn(ROW, grid)}
+                  />
+                }
               >
                 <span className="flex min-w-0 flex-col">
                   <span className="text-lead font-mono leading-snug font-bold tabular-nums">
@@ -124,30 +124,22 @@ export function FinishList({
                 <span className="text-lead text-right font-mono font-bold whitespace-nowrap tabular-nums">
                   {oddsText(finish.odds, finish.about)}
                 </span>
-              </BarChartBar>
-              <AnimatePresence initial={false}>
-                {expanded && (
-                  <motion.section
-                    key="paths"
-                    aria-label={`Paths at ${key}`}
-                    initial={off ? { opacity: 0 } : { opacity: 0, y: -4, filter: "blur(2px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                    transition={off ? { duration: 0.15 } : { duration: 0.25, ease: EASE }}
-                    className="px-sp-2 pt-sp-1 pb-sp-3"
-                  >
-                    <Paths
-                      sim={sim}
-                      finish={finish}
-                      winsLeft={winsLeft}
-                      goal={goal}
-                      mine={mine}
-                      onPlan={(next) => setPlan({ finish, plan: next })}
-                    />
-                  </motion.section>
-                )}
-              </AnimatePresence>
-            </Fragment>
+              </CollapsibleTrigger>
+              {/* The Paths fade in and rise 4 px in the panel. Reduced motion shows them with no motion. */}
+              <CollapsiblePanel
+                render={<section aria-label={`Paths at ${key}`} />}
+                className="px-sp-2 pt-sp-1 pb-sp-3 motion-reduce:transition-none"
+              >
+                <Paths
+                  sim={sim}
+                  finish={finish}
+                  winsLeft={winsLeft}
+                  goal={goal}
+                  mine={mine}
+                  onPlan={(next) => setPlan({ finish, plan: next })}
+                />
+              </CollapsiblePanel>
+            </Collapsible>
           );
         })}
       </BarChart>
@@ -173,7 +165,7 @@ export function FinishList({
 const PATH_ROW = cn(
   PRESS,
   "-mx-sp-2 gap-sp-2 rounded-report px-sp-2 py-sp-2 hover-fine:bg-raised min-h-touch flex items-center text-left",
-  "transition-[background-color] duration-150 ease-out",
+  "transition-[background-color,transform] duration-150 ease-out",
 );
 
 /* The Paths of one Finish under its line, or the one sentence of its case. Each Path with a Week plan is a row that opens

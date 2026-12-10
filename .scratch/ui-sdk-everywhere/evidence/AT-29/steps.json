@@ -1,0 +1,30 @@
+{
+  "route": "/rankings/",
+  "widths": [
+    375,
+    768
+  ],
+  "steps": [
+    {
+      "click": "button[aria-label='Open the menu']"
+    },
+    {
+      "wait": "[role=dialog]"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": "button:has-text('Past weeks')"
+    },
+    {
+      "wait": "[aria-label='Past weeks'] a"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "shot": "past-weeks-open"
+    }
+  ]
+}

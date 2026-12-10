@@ -246,7 +246,7 @@ describe("ManagerPage", () => {
     ]);
   });
 
-  it("lists the four grade parts with their ranks under the slot tiles", async () => {
+  it("lists the three grade parts with their ranks under the slot tiles", async () => {
     await renderManager("9", { rankings: rankingsFixture });
     const parts = screen.getByRole("list", { name: "Grade Parts" });
     expect(
@@ -256,7 +256,6 @@ describe("ManagerPage", () => {
     ).toEqual([
       "Projection Ahead9th of 12",
       "Season Production12th of 12",
-      "Trade Value3rd of 12",
       "Depth And Holes6th of 12",
     ]);
   });
@@ -342,7 +341,7 @@ describe("The Grade dial in Season So Far", () => {
   const published = (name: string) =>
     JSON.parse(readFileSync(fixturePublished("cpc", "2026", name), "utf8"));
 
-  it("shows A, the grade read, and arcs 4th, 6th, 7th, and 7th for The Blue Tent of CPC week 8", async () => {
+  it("shows A, the grade read, and arcs 4th, 6th, and 7th for The Blue Tent of CPC week 8", async () => {
     await renderManager("1", {
       managers: published("managers.json"),
       rankings: published("rankings.json"),
@@ -353,16 +352,13 @@ describe("The Grade dial in Season So Far", () => {
     expect(grade.getByText("Strong at QB and TE. Soft at RB.")).toBeTruthy();
     const arcs = within(grade.getByRole("list", { name: "Grade Dial" })).getAllByRole("img");
     expect(arcs.map((arc) => arc.getAttribute("aria-label"))).toEqual([
-      "Projection Ahead: 4th of 12, 45% of the grade",
-      "Season Production: 6th of 12, 30% of the grade",
-      "Trade Value: 7th of 12, 10% of the grade",
-      "Depth And Holes: 7th of 12, 15% of the grade",
+      "Projection Ahead: 4th of 12, 50% of the grade",
+      "Season Production: 6th of 12, 33% of the grade",
+      "Depth And Holes: 7th of 12, 17% of the grade",
     ]);
-    expect(arcs.map((arc) => arc.querySelectorAll("[data-blade]").length)).toEqual([
-      12, 12, 12, 12,
-    ]);
+    expect(arcs.map((arc) => arc.querySelectorAll("[data-blade]").length)).toEqual([12, 12, 12]);
     expect(arcs.map((arc) => arc.querySelectorAll('[data-blade][data-on="true"]').length)).toEqual([
-      9, 7, 6, 6,
+      9, 7, 6,
     ]);
   });
 });

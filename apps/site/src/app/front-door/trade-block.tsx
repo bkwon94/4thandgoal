@@ -4,10 +4,10 @@
  */
 "use client";
 
-import { Button } from "@cpc/design/ui/button";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { useId, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { z } from "zod";
 import { BulletRows } from "@cpc/analyzer/form/bullet-rows";
 import { bulletSchema, leanSchema } from "@cpc/analyzer/lib/schemas/api";
@@ -208,26 +208,6 @@ function Tug({ sides, live }: { sides: CardSide[]; live: boolean }) {
   );
 }
 
-/* The detail under a row: it opens taller in place and comes into focus from a soft blur, on the one height method of
-   the site. A closed detail is inert and hidden from a screen reader. Reduced motion opens it at once. */
-function Detail({ id, open, children }: { id: string; open: boolean; children: ReactNode }) {
-  return (
-    <div
-      id={id}
-      aria-hidden={!open}
-      inert={!open}
-      data-open={open}
-      className="group/detail grid grid-rows-[0fr] transition-[grid-template-rows] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:grid-rows-[1fr] motion-reduce:transition-none"
-    >
-      <div className="min-h-0 overflow-hidden">
-        <div className="opacity-0 blur-[4px] transition-[opacity,filter] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[open=true]/detail:opacity-100 group-data-[open=true]/detail:blur-none motion-reduce:transition-none">
-          {children}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function Chevron({ open }: { open: boolean }) {
   return (
     <ChevronDown
@@ -237,32 +217,25 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-/* The Case and the top Bullets of a trade check, behind one row that opens in place. */
+/* The Case and the top Bullets of a trade check, behind one row that opens in place. The detail under the row opens
+   taller in place and comes into focus from a soft blur, in the grow panel. Reduced motion opens it at once. */
 function WhyRow({ offer }: { offer: TradeOffer }) {
   const [open, setOpen] = useState(false);
-  const id = useId();
   return (
-    <div className="border-rule flex flex-col border-t">
-      <Button
-        variant="plain"
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen(!open)}
-        className="press min-h-touch gap-sp-2 text-body text-ink focus-visible:outline-accent flex w-full items-center justify-between text-left leading-tight font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2"
-      >
+    <Collapsible open={open} onOpenChange={setOpen} className="border-rule flex flex-col border-t">
+      <CollapsibleTrigger className="press min-h-touch gap-sp-2 text-body text-ink focus-visible:outline-accent flex w-full items-center justify-between text-left leading-tight font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2">
         Why
         <Chevron open={open} />
-      </Button>
-      <Detail id={id} open={open}>
+      </CollapsibleTrigger>
+      <CollapsiblePanel grow>
         <div className="gap-sp-3 pb-sp-3 flex flex-col">
           {offer.case && <p className="text-body leading-body text-ink-2 m-0">{offer.case}</p>}
           {offer.bullets.length > 0 && (
             <BulletRows bullets={offer.bullets} idBase={`card-${offer.id}`} />
           )}
         </div>
-      </Detail>
-    </div>
+      </CollapsiblePanel>
+    </Collapsible>
   );
 }
 
@@ -334,16 +307,14 @@ function OfferRow({
   live: boolean;
   action?: ReactNode;
 }) {
-  const id = useId();
   return (
-    <li data-offer className="border-rule flex flex-col border-b last:border-b-0">
-      <Button
-        variant="plain"
-        type="button"
+    <Collapsible
+      open={open}
+      onOpenChange={onToggle}
+      render={<li data-offer className="border-rule flex flex-col border-b last:border-b-0" />}
+    >
+      <CollapsibleTrigger
         data-row
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={onToggle}
         className="press min-h-touch gap-sp-3 py-sp-3 focus-visible:outline-accent flex w-full items-start justify-between text-left focus-visible:outline-2 focus-visible:-outline-offset-2"
       >
         <span className="gap-sp-1 flex min-w-0 flex-col">
@@ -351,13 +322,13 @@ function OfferRow({
           <span className="text-body leading-body text-ink font-semibold">{offer.gist}</span>
         </span>
         <Chevron open={open} />
-      </Button>
-      <Detail id={id} open={open}>
+      </CollapsibleTrigger>
+      <CollapsiblePanel grow>
         <div className="pb-sp-4">
           <OfferBody offer={offer} live={live && open} action={action} standalone={false} />
         </div>
-      </Detail>
-    </li>
+      </CollapsiblePanel>
+    </Collapsible>
   );
 }
 

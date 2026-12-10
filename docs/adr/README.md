@@ -34,9 +34,30 @@ number. Use this table to find the new number.
 
 ## ADRs after the merge
 
-An ADR from 0022 on has one number, so it needs no map. These ADRs name the checks of a PR.
+An ADR from 0022 on has one number, so it needs no map. Some numbers hold more than one ADR, because two series met in the merge.
 
 | Number | Title |
 | --- | --- |
+| 0022 | [A client is one root folder that both apps read](0022-a-client-is-one-root-folder-that-both-apps-read.md) |
+| 0023 | [A package holds one domain in both languages](0023-a-package-holds-one-domain-in-both-languages.md) |
+| 0024 | [The look is shared, each brand paints it, and dark is the default](0024-the-look-is-shared-and-each-brand-paints-it.md) |
+| 0025 | [The readability floor is a check](0025-the-readability-floor-is-a-check.md) |
+| 0026 | [The Judge gives the test verdicts of a spec PR](0026-the-judge-gives-the-test-verdicts.md) |
+| 0027 | [The hero scene settles on a canvas](0027-the-hero-scene-settles-on-a-canvas.md) |
+| 0028 | [A part built from a Scrolltide item keeps its motion](0028-a-scrolltide-part-keeps-its-motion.md) |
+| 0029 | [TypeSafe Jev is the second model vendor, and its answer passes no check alone](0029-typesafe-jev-is-the-second-model-vendor.md) |
+| 0030 | [The Advisor judges, and code measures](0030-the-advisor-judges-and-code-measures.md) |
+| 0031 | [The evidence goes to TypeSafe, and an Evidence flag is not a Test verdict](0031-the-evidence-goes-to-typesafe-and-a-flag-is-not-a-verdict.md) |
+| 0031 | [The text that managers type goes to two vendors, and the miss log stays on Fly](0031-the-text-that-managers-type.md) |
+| 0032 | [The queue is a view, and the tracker stays the record](0032-the-queue-is-a-view-and-the-tracker-stays-the-record.md) |
+| 0033 | [A quick run skips the spec flow](0033-a-quick-run-skips-the-spec-flow.md) |
+| 0034 | [A sheet you can drag follows a spring](0034-a-sheet-you-can-drag-follows-a-spring.md) |
+| 0035 | [Each ui-sdk part has one wrapper](0035-each-ui-sdk-part-has-one-wrapper.md) |
+| 0036 | [Hero text has no plate](0036-hero-text-has-no-plate.md) |
+| 0037 | [A new interactive part starts from ui-sdk](0037-a-new-interactive-part-starts-from-ui-sdk.md) |
 | 0037 | [Each PR of code carries a smoke run, a re-run, and a base and head rebuild](0037-each-pr-of-code-carries-a-smoke-run-a-rerun-and-a-rebuild.md) |
+| 0037 | [The season sim is the one odds engine](0037-the-season-sim-is-the-one-odds-engine.md) |
 | 0038 | [The site checks run on Bun and Oxlint](0038-the-site-checks-run-on-bun-and-oxlint.md) |
+| 0038 | [The value screen is the one math cut of the Finder](0038-the-value-screen-is-the-one-math-cut-of-the-finder.md) |
+| 0039 | [The whole site is built from ui-sdk](0039-the-whole-site-is-built-from-ui-sdk.md) |
+| 0040 | [A rule lives in a script, and its prose goes](0040-a-rule-lives-in-a-script-and-its-prose-goes.md) |

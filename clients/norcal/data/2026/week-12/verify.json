@@ -1,0 +1,977 @@
+{
+  "build": {
+    "started": "2026-12-01T12:16:40.480699-05:00",
+    "sources": {
+      "history": true,
+      "nflverse_pbp": false,
+      "nflverse_ftn": false,
+      "nflverse_injuries": true,
+      "ffverse": true,
+      "nflverse_snaps": true,
+      "ffopportunity": false,
+      "nflverse_stats_player": true
+    },
+    "fetched": "2026-12-01T12:16:37.904328-05:00"
+  },
+  "chapters": {
+    "motw": [
+      {
+        "chapter": "motw",
+        "code_failures": [
+          "[2] fact ID M3.regret is not in this chapter",
+          "[2] number 0 is not in the cited facts I.6801.pregame, M3.regret",
+          "[2] number 12.2 is not in the cited facts I.6801.pregame, M3.regret"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "Down 5.78 heading into Monday, puurdygood flipped it when Tetairoa McMillan put up 13.7.",
+          "The Mean Machine got 32.9 from Jonathan Taylor and still found a way to lose by 7.92.",
+          "Tee Higgins, listed Questionable before his game, started and scored 0 while Mack Hollins sat on 12.2, a swap that would have flipped the result.",
+          "Higgins is now listed Out with a hamstring, Brenton Strange was hurt in this game and is now listed Out with a concussion, and Kyren Williams and Treylon Burks are now listed Questionable.",
+          "The new pickup, J.J. McCarthy, gave the losers 15.62.",
+          "The losers are now out of the playoff race after 5 straight losses, while the winners' playoff odds climbed to about 92% this week."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "motw",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "Taylor's 32.9 for The Mean Machine and the 7.92 loss to puurdygood both match M3.top.4 and M3.result."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M3.turn and M3.lead give the 5.78 lead after Sunday night, the Monday flip, and McMillan's 13.7 for puurdygood."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "I.6801.pregame gives Higgins as Questionable before the game; his 0 and the bench regret for Hollins at 12.2 match the cited facts."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "M3.move.11565 confirms McCarthy as a free agent add who scored 15.62, 1.4 under projection."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "The inj facts give the Out and Questionable statuses as stated, and M3.hurt.9480 confirms Strange was hurt in this game."
+          },
+          {
+            "index": 5,
+            "supported": true,
+            "reason": "M3.impact gives the 5 straight losses, The Mean Machine out of the playoff race, and puurdygood rising to 2nd."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Jonathan Taylor went for 32.9 and The Mean Machine still lost to puurdygood by 7.92.",
+          "They led by 5.78 after Sunday night before Monday flipped it, with Tetairoa McMillan putting up 13.7 for the other side.",
+          "Tee Higgins, listed Questionable before his game, started and scored 0 while Mack Hollins sat on the bench with 12.2, a swap that would have flipped the result.",
+          "J.J. McCarthy, the new pickup off free agency, gave them 15.62, 1.4 short of his projection.",
+          "Higgins is now listed Out, as is Brenton Strange after getting hurt in this game, and Kyren Williams and Treylon Burks are now listed Questionable.",
+          "That makes 5 straight losses and a team now out of the playoff race, while the winners climbed to 2nd this week."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.95
+            },
+            {
+              "index": 1,
+              "yes": 0.89
+            },
+            {
+              "index": 2,
+              "yes": 0.96
+            },
+            {
+              "index": 3,
+              "yes": 0.95
+            },
+            {
+              "index": 4,
+              "yes": 0.75
+            },
+            {
+              "index": 5,
+              "yes": 0.88
+            }
+          ],
+          "input_tokens": 6426,
+          "error": null
+        }
+      }
+    ],
+    "game_changer": [
+      {
+        "chapter": "game_changer",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "AW.game_changer and M1.starter.5.7525 give 43 points on a 14.13 projection for Skol Daddy."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "RANK.7525 ranks him 1 of 42 among started WRs this week, so no started receiver scored more."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M1.swing.7525 makes Smith a swing player, which permits the 'without X, that is a loss' phrasing; M1.result gives the 30.52 margin over Bo Girds."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "The sentence cites M1.upset, which states Skol Daddy was 8th and Bo Girds 5th before the week."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "The sentence cites M1.inj.7525, which gives Questionable (Back) as of the Tuesday after the games."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "DeVonta Smith put up 43 for Skol Daddy on a projection of just 14.13.",
+          "No started receiver in the league scored more this week.",
+          "Without Smith, that is a loss: his 43 outscored the 30.52 margin over Bo Girds on his own.",
+          "The win came in an upset, with his side sitting 8th before the week against a 5th-place opponent.",
+          "Smith is now listed Questionable with a back issue as of Tuesday."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.9
+            },
+            {
+              "index": 1,
+              "yes": 0.88
+            },
+            {
+              "index": 2,
+              "yes": 0.82
+            },
+            {
+              "index": 3,
+              "yes": 0.97
+            },
+            {
+              "index": 4,
+              "yes": 0.92
+            }
+          ],
+          "input_tokens": 3189,
+          "error": null
+        }
+      }
+    ],
+    "awards": [
+      {
+        "chapter": "awards",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "Both awards and the 43 on 14.13 line are stated in AW.game_changer and AW.overachiever."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "AW.underperformer names Chase on Skol Daddy with 2.5 on a 20.26 projection."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "AW.top_scorer and AW.mvb state Gibbs for Davlionman and Young on The Dart Side's bench."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "W.adds lists McCarthy as a free agent add for The Mean Machine who scored 15.62, 1.4 under projection."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Skol Daddy's DeVonta Smith took both Game Changer and Overachiever, putting up 43 on a 14.13 projection.",
+          "The same lineup also started the Underperformer, Ja'Marr Chase, who managed 2.5 on a 20.26 projection.",
+          "Davlionman's Jahmyr Gibbs was Top Scorer, while The Dart Side left the MVB, Bryce Young, sitting on the bench.",
+          "J.J. McCarthy, the new pickup for The Mean Machine, scored 15.62 and came in just under projection."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.97
+            },
+            {
+              "index": 1,
+              "yes": 0.96
+            },
+            {
+              "index": 2,
+              "yes": 0.88
+            },
+            {
+              "index": 3,
+              "yes": 0.95
+            }
+          ],
+          "input_tokens": 3905,
+          "error": null
+        }
+      }
+    ],
+    "position_leaders": [
+      {
+        "chapter": "position_leaders",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "LEAD.RB.1 gives Gibbs 48.2 for Davlionman, 1st of 38 started RBs."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "LEAD.RB.2 gives Hubbard 44 for kaiedmonds, 2nd of 38, and LEAD.RB.2.volume gives a 93 percent carry share."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "LEAD.WR.1 gives Smith 43 for Skol Daddy, 1st among started WRs, and the volume fact ranks his targets and air yards share 3rd."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "LEAD.TE.1 makes McBride 1st among started TEs for Hock Tua 💦, and the volume fact ranks him 1st in passing volume."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Jahmyr Gibbs topped every started running back with 48.2 for Davlionman.",
+          "Chuba Hubbard was close behind at 44 for kaiedmonds, handling 93 percent of his team's carries.",
+          "DeVonta Smith led the receivers with 43 for Skol Daddy, on the 3rd-biggest share of his team's targets and air yards among started WRs.",
+          "Trey McBride led the tight ends for Hock Tua 💦 and led them in passing volume too."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.98
+            },
+            {
+              "index": 1,
+              "yes": 0.9
+            },
+            {
+              "index": 2,
+              "yes": 0.96
+            },
+            {
+              "index": 3,
+              "yes": 0.74
+            }
+          ],
+          "input_tokens": 3600,
+          "error": null
+        }
+      }
+    ],
+    "recap_1": [
+      {
+        "chapter": "recap_1",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "The win, the upset, the climb from 8th to 7th, Smith's 43, and his swing-player status all match the cited facts."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "Bo Girds fell out of the playoff spots, and both Bech and Cameron are recent adds who scored 1.3 and 10.8."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "Bowers is listed Out, and Burrow and Smith are listed Questionable, all as the cited injury facts state."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Skol Daddy beat Bo Girds in an upset and climbed to 7th, with DeVonta Smith's 43 outscoring the margin on his own.",
+          "The losers fell out of the playoff spots, and the new pickups Jack Bech and Josh Cameron managed 1.3 and 10.8.",
+          "Brock Bowers is now listed Out, while Joe Burrow and DeVonta Smith are now listed Questionable."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.97
+            },
+            {
+              "index": 1,
+              "yes": 0.95
+            },
+            {
+              "index": 2,
+              "yes": 0.97
+            }
+          ],
+          "input_tokens": 4594,
+          "error": null
+        }
+      }
+    ],
+    "recap_2": [
+      {
+        "chapter": "recap_2",
+        "code_failures": [
+          "[2] 'sank' needs a cited .driver or .swing or .dropswing fact"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "Mitseeker5000 dropped a season-high 168 on Breece Mode, whose own Breece Hall chipped in 2.3.",
+          "The lead flipped after Thursday and never came back.",
+          "The losers' playoff odds sank from about 18% to 3% this week, while the winners stayed on top of the standings."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "recap_2",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M2.lead shows Mitseeker5000 leading after Thursday and through the final, with the lead changing only once, and M2.impact says it stayed 1st."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "Breece Mode lost per M2.result, Stevenson scored 42 and Hall scored 2.3; the name remark is wordplay, not a factual claim."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M2.impact and H.11.streak state 3 straight losses, and M2.impact gives playoff odds falling from about 18% to 3%."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Mitseeker5000 grabbed the lead after Thursday, never gave it back, and stays on top of the standings.",
+          "The losing side got 42 from Rhamondre Stevenson and 2.3 from Breece Hall, the actual Breece in Breece Mode.",
+          "They have now lost 3 straight, and their playoff odds slid to about 3% this week."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.94
+            },
+            {
+              "index": 1,
+              "yes": 0.87
+            },
+            {
+              "index": 2,
+              "yes": 0.93
+            }
+          ],
+          "input_tokens": 4284,
+          "error": null
+        }
+      }
+    ],
+    "recap_3": [
+      {
+        "chapter": "recap_3",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M3.turn gives the 5.78 deficit after Sunday night, the Monday comeback and McMillan's 13.7; M3.hurt.9480 and M3.inj.9480 back Strange being hurt and listed Out; M3.inj.8150 backs Williams listed Questionable."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "I.6801.pregame gives Questionable before the game; M3.inj.6801 gives Out now; M3.regret.4177 gives Higgins at 0, Hollins on the bench, and the swap flipping the result."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M3.move.11565 makes McCarthy a recent add with 15.62; H.4.streak gives 5 straight losses; M3.impact says they are out of the playoff race."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Down 5.78 after Sunday night, puurdygood took the win on Monday with Tetairoa McMillan scoring 13.7, even with Brenton Strange hurt in his game and now listed Out and Kyren Williams now listed Questionable.",
+          "The Mean Machine started Tee Higgins, listed Questionable before kickoff and now listed Out, for a goose egg while Mack Hollins sat on the bench, a swap that would have flipped the result.",
+          "New pickup J.J. McCarthy managed 15.62, the losing streak is now 5, and they are officially out of the playoff race."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.92
+            },
+            {
+              "index": 1,
+              "yes": 0.86
+            },
+            {
+              "index": 2,
+              "yes": 0.95
+            }
+          ],
+          "input_tokens": 5211,
+          "error": null
+        }
+      }
+    ],
+    "recap_4": [
+      {
+        "chapter": "recap_4",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M4.lead shows VarsityBlue2 led at every checkpoint through Sunday night; M4.turn gives Coker's 28.2 on Monday; M4.swing.11646 makes him a swing player who outscored the 23.7 margin."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M4.impact and S.6 place BobBuckstein in the last playoff spot and put VarsityBlue2 out of the race; M4.move.8408 supports Mason as a recent add with 13.5, and 'buying nothing' is commentary on a loss."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "The cited .inj. facts list Barkley, Skattebo and Williams as Questionable and Loveland as Out."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "VarsityBlue2 held the lead through Sunday night, then Jalen Coker dropped 28.2 on Monday for BobBuckstein and outscored the margin on his own.",
+          "The win slides them into the last playoff spot, while the losers are now out of the playoff race, with 13.5 from new pickup Jordan Mason buying nothing.",
+          "Saquon Barkley, Cam Skattebo and Antonio Williams are now listed Questionable, and Colston Loveland is now listed Out."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.94
+            },
+            {
+              "index": 1,
+              "yes": 0.73
+            },
+            {
+              "index": 2,
+              "yes": 0.98
+            }
+          ],
+          "input_tokens": 4934,
+          "error": null
+        }
+      }
+    ],
+    "recap_5": [
+      {
+        "chapter": "recap_5",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "Gibbs is a margin driver with 48.2, so 'won it' fits; M5.impact gives the climb from 4th to 3rd; M5.lead shows The Dart Side led after Wednesday, Thursday and Friday."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "H.12.high gives the season high of 128.42, M5.result gives the loss, M5.records gives 3-9, and M5.impact gives playoff odds falling to 0% this week."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M5.inj.12545 lists Shough as Questionable (Shoulder) as of Tuesday, and the starter fact confirms he is The Dart Side's QB; M5.impact says the team is out of the playoff race."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Jahmyr Gibbs won it with 48.2, and Davlionman climbed to 3rd after trailing through Friday.",
+          "The Dart Side posted a season high and still lost, and at 3-9 their playoff odds hit 0% this week.",
+          "Their quarterback Tyler Shough is now listed Questionable with a shoulder issue, though this side has nothing left to play for."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.94
+            },
+            {
+              "index": 1,
+              "yes": 0.98
+            },
+            {
+              "index": 2,
+              "yes": 0.82
+            }
+          ],
+          "input_tokens": 4529,
+          "error": null
+        }
+      }
+    ],
+    "recap_6": [
+      {
+        "chapter": "recap_6",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M6.driver.7594 makes Hubbard a margin driver, so 'won it' fits; M6.result gives the 44 and the 26.24 margin, and M6.upset is cited."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M6.impact says Hock Tua fell to 4th and kaiedmonds' playoff odds rose to about 84%."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "The hurt facts confirm Watson and Samuel were hurt in their games, and the .inj. facts give each listed Out or Questionable status as stated."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Chuba Hubbard won it for kaiedmonds, dropping 44 as they beat Hock Tua 💦 by 26.24 in an upset.",
+          "The losers slid to 4th, and the winners' playoff odds climbed to about 84% this week.",
+          "Christian Watson was hurt in this game and is now listed Out, while Deebo Samuel Sr., also hurt in this one, is now listed Questionable, as are Ollie Gordon II, Zach Charbonnet and Caleb Williams."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.95
+            },
+            {
+              "index": 1,
+              "yes": 0.97
+            },
+            {
+              "index": 2,
+              "yes": 0.84
+            }
+          ],
+          "input_tokens": 4939,
+          "error": null
+        }
+      }
+    ],
+    "next_week": [
+      {
+        "chapter": "next_week",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "NX.3v9.streak gives BobBuckstein's 3-game win streak on the line, and NX.3v9.cut says both sit at the playoff cut."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "SW.3v9 gives BobBuckstein, the streak side, 90% with a win and 42% with a loss."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "NX.8v10.table states the top-of-the-table game, and NX.8v10.shootout states the shootout with projections of 136.5 and 132.6."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "NX.8v10.shootout shows Hock Tua 💦 projecting 136.5 against 132.6 in the same fact, and SW.8v10 gives Hock Tua 💦 99% with a win and 78% with a loss."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "NX.4v12.streak gives the 5-game losing streak, and S.11 and S.12 give both teams 3-9 and below the cut; the closing quip is tone."
+          },
+          {
+            "index": 5,
+            "supported": true,
+            "reason": "NX.bye.5.11604 has Bowers on bye for Skol Daddy, and the cover fact says no bench player can fill his slot."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "BobBuckstein puts a 3-game win streak on the line against kaiedmonds, with both sides sitting right at the cut.",
+          "The streak side's playoff odds go to 90% with a win and 42% with a loss.",
+          "Hock Tua 💦 against Davlionman is a top-of-the-table shootout, with lineups projected at 136.5 and 132.6.",
+          "The side projecting higher lands at 99% playoff odds with a win and 78% with a loss.",
+          "The Mean Machine puts a 5-game losing streak on the line against The Dart Side, both 3-9 and below the cut, in a showdown of the awful.",
+          "Skol Daddy loses Brock Bowers to a bye, and nobody on that bench can fill his slot."
+        ],
+        "jev": null
+      }
+    ],
+    "rankings": [
+      {
+        "chapter": "rankings",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "PR.6 and PR.6.why give 1st place, up 3 places, after a 37-point win."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "PR.6 gives 1st in scoring, and S.1 gives 1st place at 8-4."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "ODDS.6 gives about 99%; the banner line is attitude, not a claim."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "PR.3 gives 2nd, up 1 place, and H.3.streak gives 3 straight wins; PR.3.why ties the climb to the latest of those wins."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "S.6 gives a 7-5 record in the last playoff spot."
+          },
+          {
+            "index": 5,
+            "supported": true,
+            "reason": "PR.9 and PR.9.why give 3rd after a 26-point win over Hock Tua 💦, the 2nd-place team."
+          },
+          {
+            "index": 6,
+            "supported": true,
+            "reason": "H.9.trend gives 145.25 per week over the last 3 weeks."
+          },
+          {
+            "index": 7,
+            "supported": true,
+            "reason": "ODDS.9 gives about 84%; 'comfortable' is opinion."
+          },
+          {
+            "index": 8,
+            "supported": true,
+            "reason": "PR.10.why gives a 15-point win over the 12th-place team, which is last; PR.10 gives 4th."
+          },
+          {
+            "index": 9,
+            "supported": true,
+            "reason": "PR.10.why says standing rose from 4th to 3rd after the win, and S.3 gives an 8-4 record."
+          },
+          {
+            "index": 10,
+            "supported": true,
+            "reason": "PR.10 gives 8th in scoring and 3rd in standing; 'mid-pack' and the rest are characterization."
+          },
+          {
+            "index": 11,
+            "supported": true,
+            "reason": "PR.1 gives 5th, and PR.1.why gives an 8-point win."
+          },
+          {
+            "index": 12,
+            "supported": true,
+            "reason": "PR.1 gives 2nd in standing and 12th of 12 in schedule played, which reads as last."
+          },
+          {
+            "index": 13,
+            "supported": true,
+            "reason": "PR.5 gives up 2 places, and PR.5.why gives a 31-point win."
+          },
+          {
+            "index": 14,
+            "supported": true,
+            "reason": "PR.5.why says scoring rose from 4th to 2nd."
+          },
+          {
+            "index": 15,
+            "supported": true,
+            "reason": "S.7 gives 6-6, 1 game below the cut."
+          },
+          {
+            "index": 16,
+            "supported": true,
+            "reason": "PR.8 and PR.8.why give down 5 places after a 26-point loss."
+          },
+          {
+            "index": 17,
+            "supported": true,
+            "reason": "H.8.streak gives 2 straight losses, and H.8.trend gives 148.48 per week over the last 3 weeks."
+          },
+          {
+            "index": 18,
+            "supported": true,
+            "reason": "Sarcastic aside with no new factual claim."
+          },
+          {
+            "index": 19,
+            "supported": true,
+            "reason": "PR.7 and PR.7.why give down 7 places after a 31-point loss."
+          },
+          {
+            "index": 20,
+            "supported": true,
+            "reason": "PR.7.why says results over the last 3 weeks fell from 1st to 7th."
+          },
+          {
+            "index": 21,
+            "supported": true,
+            "reason": "S.8 says out of the playoff spots."
+          },
+          {
+            "index": 22,
+            "supported": true,
+            "reason": "PR.2 gives held 9th, and S.10 gives a 4-8 record."
+          },
+          {
+            "index": 23,
+            "supported": true,
+            "reason": "ODDS.2 says out of the race, and ODDS.2.why gives the hardest remaining schedule."
+          },
+          {
+            "index": 24,
+            "supported": true,
+            "reason": "PR.11 gives held 10th, and H.11.streak gives 3 straight losses."
+          },
+          {
+            "index": 25,
+            "supported": true,
+            "reason": "ODDS.11 gives about 3%; 'hanging by a thread' is attitude."
+          },
+          {
+            "index": 26,
+            "supported": true,
+            "reason": "PR.12 gives 11th, S.12 gives 3-9, and ODDS.12 says out of the race."
+          },
+          {
+            "index": 27,
+            "supported": true,
+            "reason": "H.12.trend gives 114.33 over the last 3 weeks, up from a 102.08 season average."
+          },
+          {
+            "index": 28,
+            "supported": true,
+            "reason": "PR.4 gives 12th of 12, which reads as last, and H.4.streak gives 5 straight losses."
+          },
+          {
+            "index": 29,
+            "supported": true,
+            "reason": "H.4.trend gives 94.13 per week over the last 3 weeks."
+          },
+          {
+            "index": 30,
+            "supported": true,
+            "reason": "A joke with no factual claim."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Mitseeker5000 takes the top spot, up 3 places after a 37-point win.",
+          "They lead the league in scoring and sit 1st in the standings at 8-4.",
+          "Playoff odds of about 99% mean the banner can go to the printer.",
+          "BobBuckstein climbs to 2nd on the back of 3 straight wins.",
+          "That's a 7-5 record holding down the last playoff spot.",
+          "kaiedmonds rose to 3rd after a 26-point win over the league's runner-up.",
+          "The offense is humming at 145.25 a week over the last 3 weeks.",
+          "Playoff odds of about 84% look comfortable from here.",
+          "Davlionman moved up to 4th by beating the last-place team by 15.",
+          "That win lifted them to 3rd in the standings at 8-4.",
+          "Their scoring sits mid-pack, so the record is doing the talking.",
+          "puurdygood climbed to 5th off an 8-point squeaker.",
+          "They sit 2nd in the standings while ranking dead last in schedule played.",
+          "Skol Daddy jumped 2 spots on a 31-point beatdown.",
+          "Their scoring rank rose to 2nd in the league.",
+          "At 6-6, they still sit 1 game below the cut.",
+          "Hock Tua 💦 tumbled 5 spots after a 26-point loss.",
+          "They've dropped 2 straight while posting 148.48 a week lately.",
+          "Scoring that much and still losing takes real talent.",
+          "Bo Girds crashed 7 places after a 31-point loss.",
+          "Their results over the last 3 weeks slid all the way to 7th.",
+          "They now sit outside the playoff spots.",
+          "VarsityBlue2 holds at 9th with a 4-8 record.",
+          "They're out of the playoff race, and the hardest remaining schedule awaits anyway.",
+          "Breece Mode stays 10th and has now lost 3 straight.",
+          "Playoff odds of about 3% are hanging by a thread.",
+          "The Dart Side holds 11th at 3-9, already out of the playoff race.",
+          "At least their scoring is trending up lately.",
+          "The Mean Machine sits last in the power rankings on a 5-game losing streak.",
+          "This side has produced 94.13 a week over the last 3 weeks.",
+          "Not very mean."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.92
+            },
+            {
+              "index": 1,
+              "yes": 0.88
+            },
+            {
+              "index": 2,
+              "yes": 0.56
+            },
+            {
+              "index": 3,
+              "yes": 0.92
+            },
+            {
+              "index": 4,
+              "yes": 0.81
+            },
+            {
+              "index": 5,
+              "yes": 0.42
+            },
+            {
+              "index": 6,
+              "yes": 0.86
+            },
+            {
+              "index": 7,
+              "yes": 0.76
+            },
+            {
+              "index": 8,
+              "yes": 0.42
+            },
+            {
+              "index": 9,
+              "yes": 0.92
+            },
+            {
+              "index": 10,
+              "yes": 0.3
+            },
+            {
+              "index": 11,
+              "yes": 0.92
+            },
+            {
+              "index": 12,
+              "yes": 0.78
+            },
+            {
+              "index": 13,
+              "yes": 0.88
+            },
+            {
+              "index": 14,
+              "yes": 0.83
+            },
+            {
+              "index": 15,
+              "yes": 0.87
+            },
+            {
+              "index": 16,
+              "yes": 0.96
+            },
+            {
+              "index": 17,
+              "yes": 0.89
+            },
+            {
+              "index": 18,
+              "yes": 0.74
+            },
+            {
+              "index": 19,
+              "yes": 0.94
+            },
+            {
+              "index": 20,
+              "yes": 0.88
+            },
+            {
+              "index": 21,
+              "yes": 0.81
+            },
+            {
+              "index": 22,
+              "yes": 0.97
+            },
+            {
+              "index": 23,
+              "yes": 0.84
+            },
+            {
+              "index": 24,
+              "yes": 0.97
+            },
+            {
+              "index": 25,
+              "yes": 0.76
+            },
+            {
+              "index": 26,
+              "yes": 0.81
+            },
+            {
+              "index": 27,
+              "yes": 0.88
+            },
+            {
+              "index": 28,
+              "yes": 0.91
+            },
+            {
+              "index": 29,
+              "yes": 0.9
+            },
+            {
+              "index": 30,
+              "yes": 0.94
+            }
+          ],
+          "input_tokens": 10571,
+          "error": null
+        }
+      }
+    ]
+  }
+}

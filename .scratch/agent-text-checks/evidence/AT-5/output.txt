@@ -1,0 +1,14 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: the temp clone on a branch x, one-line change of AGENTS.md staged.
+
+$ git branch --show-current
+x
+exit code: 0
+
+$ git diff --cached --name-only
+AGENTS.md
+exit code: 0
+
+# When:
+$ python3 -B scripts/main_guard.py
+exit code: 0

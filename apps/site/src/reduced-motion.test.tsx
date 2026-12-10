@@ -29,6 +29,8 @@ import { TeamPicker } from "@cpc/analyzer/form/team-picker";
 import { week6, week8 } from "@cpc/week/fixtures/week-page";
 import { AllMatchups } from "@cpc/week/chapters/all-matchups";
 import { readFixtureSite } from "@/fixtures/sites";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 // The jsdom stand-ins that the Drawer of the team sheet needs.
 import "@cpc/design/ui/sheet-jsdom";
 
@@ -295,8 +297,9 @@ describe("Reduced motion on the power rankings", () => {
     const button = screen.getByRole("button", { name: /Lil Fridge/ });
     const card = button.closest<HTMLElement>(".open-card")!;
     const panel = document.getElementById(button.getAttribute("aria-controls") ?? "")!;
-    // Every duration of the height, the blur, the rise, and the chevron reads --oc-dur, so 0s ends each one at once.
-    expect(card.style.getPropertyValue("--oc-dur")).toBe("0s");
+    // Every duration of the height, the blur, the rise, and the chevron reads --oc-dur. The inline value matches the
+    // server HTML, and the reduced-motion rule of globals.css sets it to 0s, so each one ends at once.
+    expect(card.style.getPropertyValue("--oc-dur")).toBe("0.45s");
     fireEvent.click(button);
     expect(button.getAttribute("aria-expanded")).toBe("true");
     expect(panel.hasAttribute("hidden")).toBe(false);
@@ -324,8 +327,9 @@ describe("Reduced motion on the Open card", () => {
       )!;
     const card = button.closest<HTMLElement>(".open-card")!;
     const panel = document.getElementById(button.getAttribute("aria-controls") ?? "")!;
-    // Every duration of the height, the blur, the rise, and the chevron reads --oc-dur, so 0s ends each one at once.
-    expect(card.style.getPropertyValue("--oc-dur")).toBe("0s");
+    // Every duration of the height, the blur, the rise, and the chevron reads --oc-dur. The inline value matches the
+    // server HTML, and the reduced-motion rule of globals.css sets it to 0s, so each one ends at once.
+    expect(card.style.getPropertyValue("--oc-dur")).toBe("0.45s");
     fireEvent.click(button);
     expect(card.dataset.open).toBe("true");
     expect(panel.hasAttribute("hidden")).toBe(false);
@@ -357,8 +361,9 @@ describe("Reduced motion on the Index list", () => {
     const head = within(list.getAllByRole("listitem")[0]).getByRole("button");
     const row = head.closest<HTMLElement>(".open-card")!;
     const panel = document.getElementById(head.getAttribute("aria-controls") ?? "")!;
-    // The height, the blur, and the rise of the row read --oc-dur, so 0s ends each one at once.
-    expect(row.style.getPropertyValue("--oc-dur")).toBe("0s");
+    // The height, the blur, and the rise of the row read --oc-dur. The inline value matches the server HTML, and the
+    // reduced-motion rule of globals.css sets it to 0s, so each one ends at once.
+    expect(row.style.getPropertyValue("--oc-dur")).toBe("0.45s");
     fireEvent.click(head);
     expect(row.dataset.open).toBe("true");
     expect(panel.hasAttribute("hidden")).toBe(false);
@@ -489,7 +494,7 @@ describe("Reduced motion on the static pages", () => {
   it("fades the sheet of Your team in on the front door, with no move and no blur (AT-46 of front-door)", async () => {
     render(<HomePage />);
     const sheet = await screen.findByRole("dialog", { name: "Which team is yours?" });
-    const row = within(sheet).getAllByRole("button")[0];
+    const row = within(sheet).getAllByRole("radio")[0];
     for (let box: HTMLElement | null = row; box; box = box.parentElement) {
       expect(box.style.transform).not.toMatch(/translate/);
       expect(box.style.filter).not.toMatch(/blur/);
@@ -498,7 +503,7 @@ describe("Reduced motion on the static pages", () => {
     await waitFor(() => expect(row.parentElement!.style.opacity).toBe("1"));
   });
 
-  it("fades the strip of a Suggestion in and across to another fact, with no move and no blur (AT-43, AT-44)", async () => {
+  it("opens the strip of a Suggestion and moves it to another fact, with no move and no blur (AT-43, AT-44)", async () => {
     localStorage.setItem("cpc.your-team", "3");
     // A kept passphrase lets the first tap show the fact strip with no passphrase modal first.
     localStorage.setItem("cpc.passphrase", "cornerstone-test");
@@ -518,8 +523,16 @@ describe("Reduced motion on the static pages", () => {
         expect(part.style.filter).not.toMatch(/blur/);
         expect(part.style.height).not.toBe("0px");
       }
-      // The fade of the strip ends at full opacity.
-      await waitFor(() => expect(box.style.opacity).toBe("1"));
+      // The strip opens in the grow panel that the chip controls, which turns each of its transitions off. happy-dom
+      // loads no Tailwind CSS, so no computed style holds the motion here, and the test reads the classes. The menu-sheet
+      // e2e spec measures the reduced-motion open of the grow panel in a browser.
+      const panel = document.getElementById(chip.getAttribute("aria-controls")!)!;
+      expect(panel.contains(strip)).toBe(true);
+      expect(panel.hasAttribute("hidden")).toBe(false);
+      for (const part of [panel, ...panel.querySelectorAll<HTMLElement>("*")].filter((el) =>
+        /(^|\s)transition-\[(grid|opacity)/.test(el.className),
+      ))
+        expect(part.className).toContain("motion-reduce:transition-none");
     }
   });
 
@@ -641,14 +654,24 @@ describe("Reduced motion on the manager page", () => {
     const arcs = within(dial).getAllByRole("img");
     const lit = () =>
       arcs.map((arc) => arc.querySelectorAll('[data-blade][data-on="true"]').length);
-    // The fixture entry ranks 1st, 4th, 7th, and 10th on the four parts.
-    expect(lit()).toEqual([12, 9, 6, 3]);
-    // The dial never darkens the lit blades to wait for the view, and no blade carries a stagger delay.
+    // The fixture entry ranks 1st, 4th, and 10th on the three parts.
+    expect(lit()).toEqual([12, 9, 3]);
+    // The dial never darkens the lit blades to wait for the view. So no blade changes color, and its stagger delay
+    // never runs. The delay stays in the style, so the server HTML and the client render match.
     await new Promise((done) => setTimeout(done, 50));
     expect(dial.hasAttribute("data-wait")).toBe(false);
-    expect(lit()).toEqual([12, 9, 6, 3]);
-    dial
-      .querySelectorAll<HTMLElement>("[data-blade]")
-      .forEach((blade) => expect(blade.style.transitionDelay).toBe(""));
+    expect(lit()).toEqual([12, 9, 3]);
+  });
+});
+
+describe("Reduced motion in the CSS of the Open card", () => {
+  it("sets --oc-dur to 0s in a reduced-motion rule, so the server HTML and the client render match", () => {
+    const css = readFileSync(join(import.meta.dir, "app/globals.css"), "utf8").replace(
+      /\/\*[\s\S]*?\*\//g,
+      "",
+    );
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.open-card \{\s*--oc-dur: 0s !important;/,
+    );
   });
 });

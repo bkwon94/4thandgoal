@@ -1,0 +1,17 @@
+{
+  "route": "/2026/managers/7/",
+  "steps": [
+    {
+      "click": "button[aria-label*='how the grade reads']"
+    },
+    {
+      "wait": "[role=dialog]"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "shot": "popover"
+    }
+  ]
+}

@@ -366,7 +366,7 @@ def test_how_you_stack_up_shows_the_four_parts_of_the_roster_grade_with_their_ra
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     block = _block(_chunks(_ask(api, "stack_up")))
-    assert [row["label"] for row in block["rows"]] == ["Projection Ahead", "Season Production", "Trade Value",
+    assert [row["label"] for row in block["rows"]] == ["Projection Ahead", "Season Production",
                                                        "Depth And Holes"]
     assert all(row["value"].endswith(" of 12") for row in block["rows"])
     facts = _facts(writer.requests[0])
@@ -641,8 +641,7 @@ def week_9_raw():
 def _week_9_api(repo: Path, sources, jev: FakeJev, writer: Writer, raw=None) -> TestClient:
     """The app over the recorded week 9 data, in trade week 10. `raw` changes the Sleeper data, such as a roster."""
     week_9 = load_raw(WEEK_9_RAW) if raw is None else raw
-    settings = Settings(passphrases={"cpc": test_api.PASSPHRASE}, repo=repo, result_cache_dir=repo / "results",
-                        commissioner_keys={"cpc": "commissioner-test"})
+    settings = Settings(passphrases={"cpc": test_api.PASSPHRASE}, repo=repo, result_cache_dir=repo / "results")
     nine = dataclasses.replace(sources, fetch_sleeper=lambda league_id: (week_9, WEEK_9_FETCHED),
                                fetch_trending=_week_9_trending, clock=lambda: WEEK_10_NOW)
     return _api(settings, nine, jev, writer)

@@ -1,0 +1,27 @@
+$ CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm build  # apps/site, then: python3 -m http.server 4391 --bind 127.0.0.1 (in out/), then: node at24-press.mjs http://127.0.0.1:4391/midseason/2026/
+# Head commit: 2722db8e (detached worktree of that commit). BUILD_NOW=2026-11-21T09:55:00-05:00, CLIENT=cpc. Viewport 375 px wide.
+# Script: Playwright, in the scratch folder, not in the repo. It aborts each request to a host other than 127.0.0.1.
+tablist: role=tablist name=Position
+before tab 1: role=tab name="QB" aria-selected=false
+before tab 2: role=tab name="RB" aria-selected=true
+before tab 3: role=tab name="WR" aria-selected=false
+before tab 4: role=tab name="TE" aria-selected=false
+before tab 5: role=tab name="DEF" aria-selected=false
+press: tab 2
+after tab 1: role=tab name="QB" aria-selected=false
+after tab 2: role=tab name="RB" aria-selected=true
+after tab 3: role=tab name="WR" aria-selected=false
+after tab 4: role=tab name="TE" aria-selected=false
+after tab 5: role=tab name="DEF" aria-selected=false
+press: tab 1
+after tab 1: role=tab name="QB" aria-selected=true
+after tab 2: role=tab name="RB" aria-selected=false
+after tab 3: role=tab name="WR" aria-selected=false
+after tab 4: role=tab name="TE" aria-selected=false
+after tab 5: role=tab name="DEF" aria-selected=false
+press: tab 2
+after tab 1: role=tab name="QB" aria-selected=false
+after tab 2: role=tab name="RB" aria-selected=true
+after tab 3: role=tab name="WR" aria-selected=false
+after tab 4: role=tab name="TE" aria-selected=false
+after tab 5: role=tab name="DEF" aria-selected=false

@@ -120,11 +120,11 @@ describe("TopBand", () => {
         brand={BRAND}
         menu={MENU}
         pageHref="/"
-        actions={<a href="/eggs/">Egg board</a>}
+        actions={<button type="button">Replay the tour</button>}
       />,
     );
     const band = screen.getByRole("banner");
-    const action = within(band).getByRole("link", { name: "Egg board" });
+    const action = within(band).getByRole("button", { name: "Replay the tour" });
     const theme = within(band).getByRole("button", { name: /Switch to (light|dark) theme/ });
     expect(action.compareDocumentPosition(theme) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(action.parentElement).toBe(theme.parentElement);
@@ -339,6 +339,17 @@ describe("The menu sheet and the top band of the front door (AT-45, AT-47)", () 
       ["WK 07", "/2026/week-07/"],
       ["WK 06", "/2026/week-06/"],
     ]);
+  });
+
+  it("opens Past weeks as a ui-sdk Collapsible, with aria-expanded on its trigger (AT-29)", () => {
+    renderDoorBand("/");
+    fireEvent.click(menuButton());
+    const past = within(sheet()).getByRole("button", { name: "Past weeks" });
+    fireEvent.click(past);
+    expect(past.getAttribute("aria-expanded")).toBe("true");
+    const panel = document.getElementById(past.getAttribute("aria-controls") ?? "")!;
+    expect(panel.hasAttribute("hidden")).toBe(false);
+    expect(within(panel).getByRole("list", { name: "Past weeks" })).toBeTruthy();
   });
 
   it("shows no Past weeks when the newest week is the one published week", () => {

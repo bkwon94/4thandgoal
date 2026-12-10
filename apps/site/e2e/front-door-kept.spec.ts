@@ -74,7 +74,7 @@ async function openDoorWithWeakSpots(page: Page, { kept }: { kept: boolean }) {
   });
   await page.addInitScript(() => localStorage.setItem("cpc.passphrase", "test"));
   await page.goto(`${server.url}${DOOR}`);
-  await page.getByRole("dialog").getByRole("button").first().click();
+  await page.getByRole("dialog").getByRole("radio").first().click();
 }
 
 /* The chip of Weak spots in the row of Suggestions. */

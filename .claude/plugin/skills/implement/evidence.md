@@ -2,7 +2,7 @@
 
 Stage 3 of `4ag:implement`. Record the evidence of each acceptance test `AT-<n>` of `.scratch/<slug>/ACCEPTANCE.md`. The evidence uses real data and a real build, with no mock (ADR 0020).
 
-The evidence states what the instrument showed. It holds no PASS, no FAIL, and no BLOCKED. Only the Judge gives a Test verdict, in stage 4 (ADR 0026).
+The evidence states what the instrument showed. Only the Judge gives a Test verdict, in stage 4 (ADR 0026).
 
 ## Before the first test
 
@@ -83,6 +83,7 @@ Narrow `widths`, `themes`, and `clients` only to match the Evidence line of the 
 | `{"fill": {"selector": "<selector>", "value": "<text>"}}` | Types the text into the first field that matches. |
 | `{"scroll": "<selector>"}` or `{"scroll": "end"}` | Scrolls the element into view, or scrolls to the end of the page. |
 | `{"wait": "<selector>"}`, `{"wait": "url"}`, or `{"wait": <ms>}` | Waits for the element to show, for the URL to change after the last click, or for a time. |
+| `{"expect": "<selector>"}` | Checks that the element is visible. A missing element fails the run. |
 | `{"shot": "<name>"}` | Takes a full-page shot with the name, such as `before`. |
 | `{"url": true}` | Writes the URL of the page to a file. |
 
@@ -133,7 +134,7 @@ An Evidence flag is advice from Jev about a test. It is never a Test verdict, an
 3. The command writes `.scratch/<slug>/FLAGS.md`. Each entry has the heading `## AT-<n>, question (<key>)`, then `Question:`, `Probability:`, `Reason:`, and `Action: open`. With `--root`, it writes the file in the Spec worktree.
 4. The command logs `Evidence flags: <tests> tests, <flags> flags, <errors> errors, <tokens> input tokens`. A missing key or a Jev error gives no flag and exit 0. Go on.
 
-Set the `Action` of each entry to one of three values. Set the action of each entry before the evidence commit. No entry stays `open`.
+Set the `Action` of each entry to one of three values. Set the action of each entry before the evidence commit.
 
 - **An evidence gap.** The files do not show the Then line. Change `steps.json` or the command, record that test again, and set `Action: recorded again`.
 - **A product defect.** The product is wrong. Hand it to the orchestrator as a fix group before the Judge runs. Record the test again after the fix merges. Set `Action: fix group`.

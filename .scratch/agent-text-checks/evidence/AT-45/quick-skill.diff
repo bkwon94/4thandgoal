@@ -1,0 +1,205 @@
+$ git diff main -- .claude/plugin/skills/quick/
+diff --git a/.claude/plugin/skills/quick/SKILL.md b/.claude/plugin/skills/quick/SKILL.md
+index 266a44e9..31a42123 100644
+--- a/.claude/plugin/skills/quick/SKILL.md
++++ b/.claude/plugin/skills/quick/SKILL.md
+@@ -14,21 +14,17 @@ The agent never gives a Test verdict, because the agent built the work. A featur
+ 
+ Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
+ 
+-Start with the merge sweep: `python3 scripts/queue.py sweep`.
+-
+ The steps below hold the other calls.
+ 
+ ## Before you start
+ 
+ Write no file and make no branch before these checks pass.
+ 
++Run `python3 scripts/preflight.py quick`.
++
+ 1. Check that these global skills are in the available skill list: `diagnosing-bugs` and `tdd`. The table "The harness words" in `AGENTS.md` gives the name of `diagnosing-bugs` in each harness. The `4ag` skills ship with this skill, so do not check them.
+ 2. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps. In Codex, the install step of `diagnosing-bugs` is step 6 of `docs/agents/codex.md`.
+-3. Check that the sandbox allows a write to `.git` and a call of `gh`. Run these two commands in the main checkout:
+-   - `test -w "$(git rev-parse --git-common-dir)"`
+-   - `gh api repos/{owner}/{repo} --jq .name`
+-4. If one fails, stop. Tell Brian that the session needs the permission profile of the harness. Quote the error.
+-5. Read `docs/agents/issue-tracker.md`, ADR 0033 in `docs/adr/`, and the Workflow section of `GLOSSARY.md`.
++3. Read `docs/agents/issue-tracker.md`, ADR 0033 in `docs/adr/`, and the Workflow section of `GLOSSARY.md`.
+ 
+ ## Invocation
+ 
+@@ -73,12 +69,11 @@ If a rule fails, do the boundary stop below. Make no branch, no quick file, and
+ ## Step 4: make the branch and the quick file
+ 
+ 1. Choose a slug of two to four lowercase words with hyphens. The branch is `bug-<slug>` for Bugs, or `win-<slug>` for Quick wins. Check that `git branch --list '<branch>'` prints nothing.
+-2. Run this in the main checkout: `git worktree add .claude/worktrees/<branch> -b <branch> main`.
+-3. Do the setup of the worktree in [`../implement/build.md`](../implement/build.md#the-setup-of-a-worktree).
+-4. In the worktree, write the quick file in the shape of [`format.md`](format.md). The path is `.scratch/bugs/<slug>.md` for Bugs, or `.scratch/quick-wins/<slug>.md` for Quick wins.
+-5. Commit the quick file with the message `Quick run: <title>`. The hook must pass.
+-6. For each item from the queue, run `python3 scripts/queue.py take "<task name>" <path of the quick file>`. This puts the key line first in the task, so the next push finds the task and makes no duplicate.
+-7. Run `python3 scripts/queue.py push <path of the quick file>`. The task gets the label `in-progress`.
++2. Run `python3 scripts/worktree.py <branch> main`.
++3. In the worktree, write the quick file in the shape of [`format.md`](format.md). The path is `.scratch/bugs/<slug>.md` for Bugs, or `.scratch/quick-wins/<slug>.md` for Quick wins.
++4. Commit the quick file with the message `Quick run: <title>`. The hook must pass.
++5. For each item from the queue, run `python3 scripts/queue.py take "<task name>" <path of the quick file>`. This puts the key line first in the task, so the next push finds the task and makes no duplicate.
++6. Run `python3 scripts/queue.py push <path of the quick file>`. The task gets the label `in-progress`.
+ 
+ ## Step 5: stop once for "go"
+ 
+@@ -173,7 +168,7 @@ Run the quick Judge once over each item whose method is not `text only`. See [`j
+ 1. Close the quick file, as [`format.md`](format.md#the-close) shows. Commit with the message `Close the quick run <slug>`. This is the last commit before the push.
+ 2. Push the branch: `git push -u origin <branch>`.
+ 3. Write the PR body of [`format.md`](format.md#the-pr) to a file in a scratch folder outside the repo, `<scratch>`.
+-4. Check the body for the name of a league manager, as [`format.md`](format.md#no-manager-name) shows. Fix each hit.
++4. Run `python3 scripts/names.py <file> "<prefix> <title>"`.
+ 5. Run `gh pr create --base main --head <branch> --title "<prefix> <title>" --body-file <file>`. The prefix is `Bug:` for Bugs, or `Quick win:` for Quick wins.
+ 6. Run `python3 scripts/queue.py wait <folder> merge-pr <PR number>`. The folder is `bugs` or `quick-wins`. The wait task lands in `Bugs` or `Quick Wins`.
+ 7. Wait for the CI check: `gh pr checks <PR number> --watch`. If the check `Check` fails, read the log with `gh run view <run id> --log-failed`. Fix the cause in its own commit, then push.
+@@ -195,8 +190,7 @@ At step 3, no branch and no quick file exist, so skip part 1. Run `git status --
+ 
+ - Run each `git worktree` command in the main checkout. Commit only in the worktree of the run, never on `main`.
+ - Never use `--no-verify`. Never force-push. Never merge to `main`. Brian merges the PR.
+-- Never write a Test verdict. Copy only the lines of the quick Judge. See [`judge.md`](judge.md).
+-- Never name a league manager in the PR title or body (ADR 0021).
++- Never write a Test verdict. See [`judge.md`](judge.md).
+ - Only the merge puts `Status: done` on `main`. A quick file gets no row in `docs/agents/state.md`.
+ 
+ ## A second start
+diff --git a/.claude/plugin/skills/quick/format.md b/.claude/plugin/skills/quick/format.md
+index 7b206df1..080503f9 100644
+--- a/.claude/plugin/skills/quick/format.md
++++ b/.claude/plugin/skills/quick/format.md
+@@ -6,47 +6,13 @@ A run of Bugs writes `.scratch/bugs/<slug>.md`. A run of Quick wins writes `.scr
+ 
+ ## The shape
+ 
+-````markdown
+-# <Title>
+-
+-Kind: bug or quick-win
+-Status: in-progress
+-Branch: `bug-<slug>` or `win-<slug>`.
+-Source: the queue task `<name>`, a handoff file, or the session of <date>.
+-Boundary: the call on the four rules, in one line.
+-
+-## Items
+-
+-### 1. <Item title>
+-
+-Done condition: <one sentence>
+-Method: diagnosing-bugs, tdd, or text only.
+-Cause: <for a Bug, the cause the loop found>
+-Red: <the command, and its output>
+-Green: <the same command at the fixed commit, and its output>
+-Test verdict: PASS, FAIL, BLOCKED, or none for a text-only item.
+-
+-## Smoke
+-
+-Smoke: <the flows that ran, the result line of the log, and the smoke folder>
+-
+-## Rebuild
+-
+-Rebuild:
+-- <client> <file> <JSON path>: <reason>
+-
+-## Comments
+-````
+-
+ ## The first write
+ 
+ Step 4 of the skill writes the file before the build. Fill it this way:
+ 
+-1. `Kind:` is `bug` or `quick-win`. One kind per file.
+ 2. `Status:` is `in-progress`.
+ 3. `Source:` names each queue task, such as ``the queue task `Pick owner: week_moves names the first owner of a traded pick`.`` For a handoff file, give its path. For the words of Brian, write `the session of <date>`.
+ 4. `Boundary:` holds the call on the four rules. See [the boundary line](#the-boundary-line).
+-5. Each item gets a heading `### <n>. <title>`, from 1 to at most 5.
+ 6. `Done condition:` is one sentence.
+ 7. `Method:` is `diagnosing-bugs`, `tdd`, or `text only`.
+ 8. Write `Cause: pending`, `Red: pending`, `Green: pending`, and `Test verdict: pending`. A Quick win has no `Cause:` line.
+@@ -146,7 +112,7 @@ The `<client>` is a client slug, the `<file>` is a file of the build, and the `<
+ 
+ ## The Test verdict line
+ 
+-Only the quick Judge gives a Test verdict. The orchestrator copies each line of its reply word for word. See [`judge.md`](judge.md).
++Only the quick Judge gives a Test verdict. See [`judge.md`](judge.md).
+ 
+ ```markdown
+ Test verdict: PASS
+@@ -195,21 +161,4 @@ The quick Judge, a fresh subagent that did not build the work, gave each Test ve
+ 
+ ### No manager name
+ 
+-The repo is public, so the PR title and body name no league manager and no team (ADR 0021). Write each item in terms of code and behavior, never a person. The quick file may hold a name. The PR may not.
+-
+-Run this check at the worktree root, with the body file and the title. Rewrite the body until it prints `Hits: none.`
+-
+-```sh
+-python3 - <body file> "<title>" <<'EOF'
+-import json, pathlib, re, sys
+-text = (pathlib.Path(sys.argv[1]).read_text() + "\n" + sys.argv[2]).lower()
+-names = set()
+-for path in pathlib.Path("clients").glob("*/data/**/users.json"):
+-    for user in json.loads(path.read_text()):
+-        names.add(user.get("display_name") or "")
+-        names.add((user.get("metadata") or {}).get("team_name") or "")
+-names.discard("")
+-hits = sorted(name for name in names if re.search(rf"\b{re.escape(name.lower())}\b", text))
+-print(f"Checked {len(names)} names. Hits: {', '.join(hits) or 'none'}.")
+-EOF
+-```
++Write each item in terms of code and behavior, never a person. The quick file may hold a name. The PR may not.
+diff --git a/.claude/plugin/skills/quick/judge.md b/.claude/plugin/skills/quick/judge.md
+index 352c3f4f..a985efea 100644
+--- a/.claude/plugin/skills/quick/judge.md
++++ b/.claude/plugin/skills/quick/judge.md
+@@ -30,7 +30,7 @@ For an item that touches the site or the API, add its `Smoke:` line, word for wo
+ 
+ Start a fresh subagent with the strong model. A fresh subagent gets none of the context of the build.
+ 
+-Give it the brief below, word for word. Fill in question 1 for the kind of the run, and the items. Add nothing else. Give it no path, no diff, no code, no cause, and no summary of the work.
++Give it the brief below, word for word. Fill in question 1 for the kind of the run, the path of the quick file, and the items. Add nothing else. Give it no other path, no diff, no code, no cause, and no summary of the work.
+ 
+ Question 1 for a run of Bugs:
+ 
+@@ -49,7 +49,7 @@ The brief:
+ ````text
+ You are the quick Judge of one quick run. You did not build the work. Give each item a Test verdict from its evidence only.
+ 
+-Run no command. Read no code, no diff, and no git history. Read no file, with one exception: open an image file that a Red block or a Green block names, to see its screenshot. Also open the `smoke.log` file and the shots whose paths a `Smoke:` line lists. Open no other file. The items below are all that you judge.
++Run no command. Read no code, no diff, and no git history. Read no file except the quick file, with one more exception: open an image file that a Red block or a Green block names, to see its screenshot. Also open the `smoke.log` file and the shots whose paths a `Smoke:` line lists. Open no other file. The items below are all that you judge.
+ 
+ For each item, answer two questions. For an item that has a `Smoke:` line, answer a third:
+ 
+@@ -71,17 +71,18 @@ Reply with exactly one line per item, in the order below, and no other word:
+ Item 1: Test verdict: PASS
+ Item 2: Test verdict: FAIL <reason>
+ 
++Write each line into <path of the quick file>, from `Test verdict:` to its end, in place of the `Test verdict:` line of its item. Change no other line.
++
+ The items:
+ 
+ <the items>
+ ````
+ 
+-## Copy and commit the reply
++## Check and commit the round
+ 
+-1. For each line `Item <n>: Test verdict: ...` of the reply, copy the text from `Test verdict:` to the end of the line, word for word. It replaces the `Test verdict:` line of item `<n>` in the quick file.
+-2. Change no other line.
+-3. Run `git diff -U0 <path of the quick file>`. Only the `Test verdict:` lines may change.
+-4. Commit the file alone, with the message `Record the Test verdicts of the quick Judge`. The hook must pass.
++1. Run `python3 scripts/judge_diff.py <path of the quick file> <the item numbers of the brief>`.
++2. On an Offense, run `git checkout -- <path of the quick file>`. Then start a fresh quick Judge with the same brief.
++3. Commit the file alone, with the message `Record the Test verdicts of the quick Judge`. The hook must pass.
+ 
+ Each round is one new commit. Never amend a round. Never write a Test verdict by hand.
+ 
+@@ -98,7 +99,7 @@ A FAIL gets one fix round. There is never a second fix round.
+    An item above that does not pass gets BLOCKED, not FAIL, with one sentence of reason.
+    ```
+ 
+-5. Copy and commit the reply, as above.
++5. Check and commit the round, as above.
+ 
+ ## The hard stop

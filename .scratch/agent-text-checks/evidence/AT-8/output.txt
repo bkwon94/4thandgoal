@@ -1,0 +1,29 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: a temp clone of the Spec branch at 49398ffb, whose scripts folder holds one more test file that uses 1.5 seconds of CPU time.
+
+$ cat scripts/test_cpu_burn.py; git status --short
+import time
+import unittest
+
+
+class CpuBurn(unittest.TestCase):
+    def test_uses_one_and_a_half_seconds_of_cpu_time(self):
+        start = time.process_time()
+        while time.process_time() - start < 1.5:
+            pass
+        self.assertGreaterEqual(time.process_time() - start, 1.5)
+?? scripts/test_cpu_burn.py
+exit code: 0
+
+# When: the Rule test of the limit of 1 second of CPU time, as the scripts lane of make check-fast runs it
+$ python3 -B scripts/scripts_lane.py scripts
+.................................................................................................................................................................................................................................................................................................................................................................................................
+Ran 385 tests in 22.101s
+OK
+1 offense.
+
+scripts/test_cpu_burn.py:1  scripts/slow-test
+  test_cpu_burn.py uses 1.50 s of CPU time, over the limit of 1 s.
+  Rule: each test file of the scripts lane uses 1 second of CPU time or less, so the hook stays under 30 seconds (docs/adr/0040-a-rule-lives-in-a-script-and-its-prose-goes.md).
+  Fix: make the tests of the file faster, or move the slow tests to scripts/slow/, which the hook does not run.
+exit code: 1

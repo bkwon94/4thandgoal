@@ -5,6 +5,7 @@
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
+import { Collapsible, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { motion } from "framer-motion";
 import { PencilIcon } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -33,7 +34,7 @@ import { revealDrive } from "@cpc/design/parts/mesh-canvas";
 import { Headshot } from "@cpc/league/headshot";
 import { Label } from "@cpc/design/parts/label";
 import { cn } from "@cpc/design/lib/utils";
-import { stableId, textId, TRADE_ANSWER, TRADE_KEY } from "@cpc/design/lib/stable-id";
+import { stableId, textId, TRADE_KEY } from "@cpc/design/lib/stable-id";
 
 /* A trade side with the asker flag. The swap card and the fairness line need no more, so the finder cards reuse them with a side that has no read. */
 export type SwapSide = TradeSide & { mine: boolean };
@@ -229,15 +230,6 @@ const LEAN_COLOR: Record<Lean, string> = {
   Pass: "text-on-dark",
 };
 
-/* The egg hunt reads the answer of the result as yes, no, or not as is, so each Lean maps to one of the three. */
-const LEAN_ANSWER: Record<Lean, "yes" | "no" | "not_as_is"> = {
-  "Send it": "yes",
-  "Lean yes": "yes",
-  "Gut call": "not_as_is",
-  "Lean no": "no",
-  Pass: "no",
-};
-
 /* The five Leans from the no end to the yes end, so the lit step shows how strong the call is. */
 const SCALE: readonly Lean[] = ["Pass", "Lean no", "Gut call", "Lean yes", "Send it"];
 
@@ -295,8 +287,9 @@ function LeanScale({ lean, off }: { lean: Lean; off: boolean }) {
 function CaseText({ readCase }: { readCase: string }) {
   const [open, setOpen] = useState(false);
   const id = useId();
+  // The Case grows in place, so the Collapsible has no panel, and the button names the text it opens.
   return (
-    <div className="gap-sp-1 flex flex-col items-start">
+    <Collapsible open={open} onOpenChange={setOpen} className="gap-sp-1 flex flex-col items-start">
       <div className="max-w-measure">
         <p
           id={id}
@@ -310,18 +303,14 @@ function CaseText({ readCase }: { readCase: string }) {
         </p>
       </div>
       {!open && (
-        <Button
-          variant="plain"
-          type="button"
-          aria-expanded={false}
+        <CollapsibleTrigger
           aria-controls={id}
-          onClick={() => setOpen(true)}
           className="press min-h-touch text-meta text-accent-text focus-visible:outline-accent-text tablet:hidden cursor-pointer font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           Read the full case
-        </Button>
+        </CollapsibleTrigger>
       )}
-    </div>
+    </Collapsible>
   );
 }
 
@@ -418,7 +407,7 @@ const FAIRNESS_WORD = {
    screen, and "More" opens the rest. The button shows only when the text runs past the fold, so a short reason reads as
    plain prose. The page measures the fold again on a change of width, such as a phone that turns. The rest shows at
    once on the tap, as the Case does, so no part moves and motion off needs no other path. The text keeps the stable
-   id of a blurb, so the egg hunt can name a word in it. */
+   id of a blurb, so the smoke run finds it as a blurb. */
 function ReasonFold({ reason }: { reason: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const [long, setLong] = useState(false);
@@ -435,8 +424,9 @@ function ReasonFold({ reason }: { reason: string }) {
     observer.observe(el);
     return () => observer.disconnect();
   }, [reason, open]);
+  // The reason grows in place, so the Collapsible has no panel, and More names the text it opens.
   return (
-    <div className="flex flex-col items-start">
+    <Collapsible open={open} onOpenChange={setOpen} className="flex flex-col items-start">
       <p
         ref={ref}
         id={id}
@@ -446,18 +436,14 @@ function ReasonFold({ reason }: { reason: string }) {
         {reason}
       </p>
       {long && !open && (
-        <Button
-          variant="plain"
-          type="button"
-          aria-expanded={false}
+        <CollapsibleTrigger
           aria-controls={id}
-          onClick={() => setOpen(true)}
           className="press -my-sp-1 min-h-touch min-w-touch text-meta text-accent-ink focus-visible:outline-accent inline-flex cursor-pointer items-center font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           More
-        </Button>
+        </CollapsibleTrigger>
       )}
-    </div>
+    </Collapsible>
   );
 }
 
@@ -602,7 +588,7 @@ export function NoChartLine({ asOf }: { asOf: AsOf }) {
 }
 
 /* The key of a trade: each side by roster id, with the ids of the players it gives in order, as "3:4046,4881|12:6794".
-   One trade always gives one key, whatever the order of the form, so the egg hunt can match one exact trade. */
+   One trade always gives one key, whatever the order of the form, so a test can find the result of one exact trade. */
 export function tradeKey(doc: AnalyzeResponse): string {
   return [...doc.trade.sides]
     .sort((a, b) => a.roster_id - b.roster_id)
@@ -659,11 +645,11 @@ export default function AnalyzeResult({
   /* From the tablet tier a chapter is a card, and a one-line card looks odd. So the short parts join the chapter they belong to, and the result has four chapters.
      The result sits in one wrapper inside the main, so it sets the card gap between its own chapters. */
   return (
-    // The root carries the trade key and the answer of the Lean, so the egg hunt reads them as a condition. The attribute data-trade-answer keeps its name, because the eggs read it. The stable id is lean-word.
+    // The root carries the trade key, so a test finds the root of the result. The stable id of the Lean is lean-word, which the smoke run waits for.
     // With motion off, the reveal is one plain fade of the whole result, and no part moves.
     <motion.div
       className="tablet:flex tablet:flex-col tablet:gap-card-gap"
-      {...{ [TRADE_KEY]: tradeKey(doc), [TRADE_ANSWER]: LEAN_ANSWER[doc.lean] }}
+      {...{ [TRADE_KEY]: tradeKey(doc) }}
       initial={off ? { opacity: 0 } : false}
       animate={{ opacity: 1 }}
       transition={{ duration: DURATION.page, ease: "easeOut" }}

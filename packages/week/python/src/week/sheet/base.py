@@ -204,8 +204,9 @@ class Context:
         self.odds = next((odds for source in self.sources if (odds := source.odds(self)) is not None), None)
         # The saved odds of the week before, for the odds part of the impact fact. None leaves that part out.
         self.odds_before = odds_before
+        # The swing of the odds ranks the Must Watch games first, so the next week comes after the odds.
         self.next = next_week(week, self.table, history, self.projected, nfl.bye_weeks if nfl is not None else None,
-                              snapshot.position_rank if snapshot is not None else None, client=client)
+                              snapshot.position_rank if snapshot is not None else None, client=client, odds=self.odds)
         self.ranks = position_ranks(week)
         self.leaders = position_leaders(week, client.settings.positions)
         self.leader_positions = list(client.settings.positions)

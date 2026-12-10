@@ -1,0 +1,10 @@
+$ grep -in egg GLOSSARY.md; echo "grep exit $?"
+grep exit 1
+
+$ grep -n "Commissioner" GLOSSARY.md
+1300:**Commissioner**:
+
+$ sed -n 1300,1302p GLOSSARY.md
+**Commissioner**:
+The person who runs the league of a client. Site copy says "the commissioner" and never names the person.
+_Avoid_: Admin, owner, a real name

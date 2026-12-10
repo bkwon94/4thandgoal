@@ -1,0 +1,33 @@
+$ git worktree list
+/Users/brian.kwon/repos/4thandgoal                                          5c94152c [main]
+/Users/brian.kwon/repos/4thandgoal-oracles                                  cb20228f [oracles-explore]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks      49398ffb [agent-text-checks]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/bug-door-reduced-fade  36173d88 [bug-door-reduced-fade]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop              e3d46541 [fast-loop]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-01           e3d46541 [fast-loop-01]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-04           115cb6b2 [fast-loop-04]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-06           e3d46541 [fast-loop-06]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-07           e3d46541 [fast-loop-07]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-08           e3d46541 [fast-loop-08]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-10           e3d46541 [fast-loop-10]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-11           e3d46541 [fast-loop-11]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/fast-loop-13           e3d46541 [fast-loop-13]
+exit code: 0
+
+$ git log -1 fast-loop-04
+commit 115cb6b25388068d7b42c8dfdff3793cb445de7e
+Author: brianbuoy <brian.kwon@buoyhealth.com>
+Date:   Mon Nov 30 11:33:26 2026 -0500
+
+    fast-loop: each CI job checks out no evidence file
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+exit code: 0
+
+$ git log -1 --oneline fast-loop
+e3d46541 fast-loop: AT-19 asks for a red run on the changed deploy
+exit code: 0
+
+$ git worktree list | grep -c "\[fast-loop"
+9
+exit code: 0

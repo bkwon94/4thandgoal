@@ -1,0 +1,13 @@
+# Given: a title that holds the first display_name of clients/cpc/data/2026/**/users.json, masked here as <name>. Run from the temp clone of the Spec branch.
+
+# When:
+$ python3 -B scripts/queue.py add Ideas "Fixture idea about <name>" --dry-run
+the title:1  names/manager-name
+  The line holds the name of a league manager or a team.
+  Rule: no PR and no queue task names a league manager or a team (docs/adr/0021-the-tracker-is-local-markdown.md).
+  Fix: write the line in terms of code and behavior, never a person. Then run the check again.
+
+Checked 51 names. Hits: 1.
+exit code: 1
+
+# Check of the raw output before the save: the name occurs 0 times; a line with "td " occurs 0 times.

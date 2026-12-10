@@ -1,0 +1,24 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: a temp repo whose PR range base..HEAD has one commit that changes VERDICTS.md and EVIDENCE.md. Run from the temp clone of the Spec branch.
+
+$ cd /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo17 && git log --stat base..HEAD
+commit 908a401fdf0d81c8ceefac1b052041fed727e0ad
+Author: ev <ev@example.com>
+Date:   Wed Dec 9 18:16:14 2026 -0500
+
+    Judge round with a second file
+
+ fx/EVIDENCE.md | 2 +-
+ fx/VERDICTS.md | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+exit code: 0
+
+# When:
+$ python3 -B scripts/verdict.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo17/fx/ACCEPTANCE.md --verdicts /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo17/fx/VERDICTS.md --evidence /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo17/fx/EVIDENCE.md --feature /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo17/fx --commits base..HEAD
+1 offense.
+
+fx/VERDICTS.md:0  judge/shared-commit
+  Commit 908a401 changes VERDICTS.md and fx/EVIDENCE.md.
+  Rule: each Judge round is one commit that changes only VERDICTS.md (docs/adr/0026-the-judge-gives-the-test-verdicts.md).
+  Fix: commit VERDICTS.md alone, one commit per Judge round.
+exit code: 1

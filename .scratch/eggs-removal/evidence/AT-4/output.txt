@@ -1,0 +1,8 @@
+device: iPhone 13 descriptor of Playwright, viewport 390 x 660, browser webkit 27.2
+hold 1 target: the avatar img of the row Bo Girds in the dialog "Which team is yours?", box {"x":26,"y":342.171875,"width":28,"height":28}
+after hold 1: buttons named "Crack the egg": 0
+the Tour showed after the team pick, and the script tapped Skip
+hold 2 target: the avatar img of the button "Your team: Bo Girds. Change the team", box {"x":16,"y":461.390625,"width":20,"height":20}
+after hold 2: buttons named "Crack the egg": 0
+all requests of the page: 30
+requests whose path contains /eggs/: 0

@@ -12,9 +12,9 @@ Write the spec of one feature as `.scratch/<slug>/PRD.md`. Do not interview Bria
 
 Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
 
-Start with the merge sweep: `python3 scripts/queue.py sweep`.
-
 ## Before you start
+
+Run `python3 scripts/preflight.py to-spec`.
 
 1. Check that the skill `to-spec` is in the available skill list. If it is missing, stop. Tell Brian its name. Do not guess its steps.
 2. Find the feature slug. If `.scratch/<slug>/MAP.md` exists, read it and every file in `decisions/`.
@@ -31,19 +31,6 @@ Start with the merge sweep: `python3 scripts/queue.py sweep`.
 7. Show Brian the spec. Do not change it after Brian approves it, except to fix what Brian asks for.
 
 ## The header
-
-Copy this shape from `.scratch/one/PRD.md`:
-
-```markdown
-# <Feature title>
-
-Status: ready-for-agent
-Date: <today, YYYY-MM-DD>
-Apps: site, pipeline, or both. Name what each app does.
-Spec branch: `<slug>`.
-Source: the map `.scratch/<slug>/MAP.md` and decision tickets <NN> to <NN>, or the session of <date>. ADRs, if any.
-Tickets: none yet. `4ag:to-tickets` writes them.
-```
 
 The Spec branch is the feature slug. A ticket branch of the spec is `<slug>-<NN>` (ADR 0019).
 

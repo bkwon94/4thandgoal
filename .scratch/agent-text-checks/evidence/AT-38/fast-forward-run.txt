@@ -1,0 +1,32 @@
+A first run, in a temp repo whose Spec branch demo had no commit of its own after demo-01 started. Git made a fast-forward there, so no merge commit exists in this run.
+
+(temp repo /private/tmp/claude-503/s/508444191939/scratchpad/ev-B/merge; branch demo checked out; Ticket branch demo-01 has one commit; the Makefile target check-fast passes)
+
+$ cat Makefile
+check-fast:
+	@echo "check-fast: the check passes"
+$ git log --oneline -3 demo   (before)
+f1f8672 main
+* demo
+  demo-01
+  main
+f1f8672
+$ python3 /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/agent-text-checks/scripts/merge_ticket.py demo-01 --dry-run
+Updating f1f8672..253bfae
+Fast-forward
+ draw.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 draw.txt
+check-fast: the check passes
+Queue: python3 scripts/queue.py push .scratch/demo/issues/01-the-draw.md
+Merged demo-01 into demo.exit code: 0
+
+$ git log --oneline -3 demo   (after)
+31b2a7a Mark demo 01 in-review
+253bfae demo 01: the draw
+f1f8672 main
+$ grep -n 'Status:' .scratch/demo/issues/01-the-draw.md
+11:**Status:** in-review
+$ git branch --list
+* demo
+  main

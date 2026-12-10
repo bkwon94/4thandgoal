@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "season": 2026,
-  "through": 11,
+  "through": 13,
   "managers": [
     {
       "roster_id": 1,
@@ -10,17 +10,157 @@
         "owner": "tjhong0104",
         "avatar_url": "https://sleepercdn.com/uploads/090ef5a064db7159671f14ab9f134d5c.jpg"
       },
-      "wins": 13,
-      "losses": 9,
-      "points_for": 1180.43,
+      "wins": 16,
+      "losses": 10,
+      "points_for": 1391.27,
       "moves": {
-        "adds": 34,
-        "drops": 32,
+        "adds": 46,
+        "drops": 44,
         "trades": 4,
         "weeks": [
           {
+            "week": 13,
+            "adds": [
+              {
+                "player_id": "JAX",
+                "name": "Jacksonville Jaguars",
+                "position": "DEF",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "12492",
+                "name": "Pat Bryant",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "5001",
+                "name": "Dalton Schultz",
+                "position": "TE",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "13286",
+                "name": "Jadarian Price",
+                "position": "RB"
+              },
+              {
+                "player_id": "5022",
+                "name": "Dallas Goedert",
+                "position": "TE"
+              },
+              {
+                "player_id": "2505",
+                "name": "Darren Waller",
+                "position": "TE"
+              }
+            ],
+            "trades": []
+          },
+          {
+            "week": 12,
+            "adds": [
+              {
+                "player_id": "11557",
+                "name": "Joe Milton",
+                "position": "QB",
+                "kind": "waiver",
+                "bid": 3
+              },
+              {
+                "player_id": "2505",
+                "name": "Darren Waller",
+                "position": "TE",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "7527",
+                "name": "Mac Jones",
+                "position": "QB",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "1373",
+                "name": "Geno Smith",
+                "position": "QB",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "WAS",
+                "name": "Washington Commanders",
+                "position": "DEF",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "1373",
+                "name": "Geno Smith",
+                "position": "QB"
+              },
+              {
+                "player_id": "7527",
+                "name": "Mac Jones",
+                "position": "QB"
+              },
+              {
+                "player_id": "4663",
+                "name": "Austin Ekeler",
+                "position": "RB"
+              },
+              {
+                "player_id": "3271",
+                "name": "Tyler Higbee",
+                "position": "TE"
+              },
+              {
+                "player_id": "7571",
+                "name": "Rashod Bateman",
+                "position": "WR"
+              }
+            ],
+            "trades": []
+          },
+          {
             "week": 11,
             "adds": [
+              {
+                "player_id": "3271",
+                "name": "Tyler Higbee",
+                "position": "TE",
+                "kind": "waiver",
+                "bid": 1
+              },
+              {
+                "player_id": "4663",
+                "name": "Austin Ekeler",
+                "position": "RB",
+                "kind": "waiver",
+                "bid": 1
+              },
+              {
+                "player_id": "12718",
+                "name": "Konata Mumpfield",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 1
+              },
+              {
+                "player_id": "7571",
+                "name": "Rashod Bateman",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 0
+              },
               {
                 "player_id": "12498",
                 "name": "Mason Taylor",
@@ -65,6 +205,26 @@
               }
             ],
             "drops": [
+              {
+                "player_id": "PHI",
+                "name": "Philadelphia Eagles",
+                "position": "DEF"
+              },
+              {
+                "player_id": "9754",
+                "name": "Quentin Johnston",
+                "position": "WR"
+              },
+              {
+                "player_id": "12498",
+                "name": "Mason Taylor",
+                "position": "TE"
+              },
+              {
+                "player_id": "13293",
+                "name": "Ja'Kobi Lane",
+                "position": "WR"
+              },
               {
                 "player_id": "6819",
                 "name": "Michael Pittman Jr.",
@@ -612,27 +772,27 @@
           "name": "Dallas Goedert",
           "position": "TE",
           "week": 5,
-          "points": 40.2,
-          "projection": 50.8,
-          "games": 7
+          "points": 41.6,
+          "projection": 59.58,
+          "games": 8
         },
         {
           "player_id": "13286",
           "name": "Jadarian Price",
           "position": "RB",
           "week": 7,
-          "points": 25.4,
-          "projection": 21.82,
-          "games": 4
+          "points": 29.3,
+          "projection": 27.3,
+          "games": 5
         },
         {
-          "player_id": "CLE",
-          "name": "Cleveland Browns",
-          "position": "DEF",
-          "week": 4,
-          "points": 23.15,
-          "projection": 15.85,
-          "games": 2
+          "player_id": "12492",
+          "name": "Pat Bryant",
+          "position": "WR",
+          "week": 13,
+          "points": 27.5,
+          "projection": 7.22,
+          "games": 1
         }
       ],
       "top_performers": [
@@ -640,25 +800,25 @@
           "player_id": "8183",
           "name": "Brock Purdy",
           "position": "QB",
-          "points": 208.06,
-          "games": 9,
-          "per_game": 23.1
+          "points": 236.38,
+          "games": 10,
+          "per_game": 23.6
         },
         {
           "player_id": "8167",
           "name": "Christian Watson",
           "position": "WR",
-          "points": 157.6,
-          "games": 10,
-          "per_game": 15.8
+          "points": 190.4,
+          "games": 12,
+          "per_game": 15.9
         },
         {
           "player_id": "11584",
           "name": "Bucky Irving",
           "position": "RB",
-          "points": 129.0,
-          "games": 7,
-          "per_game": 18.4
+          "points": 176.0,
+          "games": 9,
+          "per_game": 19.6
         },
         {
           "player_id": "11604",
@@ -743,20 +903,32 @@
           "points": 80.75,
           "median": 92.71,
           "won": true
+        },
+        {
+          "week": 12,
+          "points": 112.92,
+          "median": 109.78,
+          "won": false
+        },
+        {
+          "week": 13,
+          "points": 97.92,
+          "median": 96.58,
+          "won": true
         }
       ],
       "bench": {
-        "total": 56.94,
+        "total": 91.79,
         "worst": {
-          "week": 2,
-          "points": 19.4,
-          "player_id": "2449",
-          "name": "Stefon Diggs"
+          "week": 13,
+          "points": 29.85,
+          "player_id": "12492",
+          "name": "Pat Bryant"
         }
       },
       "awards": {
         "top_scorer": 0,
-        "mvb": 0,
+        "mvb": 1,
         "game_changer": 0,
         "underperformer": 0
       },
@@ -765,44 +937,40 @@
         "slots": [
           {
             "position": "QB",
-            "rank": 7,
+            "rank": 6,
             "depth": "fine"
           },
           {
             "position": "RB",
-            "rank": 4,
+            "rank": 8,
             "depth": "fine"
           },
           {
             "position": "WR",
-            "rank": 11,
+            "rank": 7,
             "depth": "fine"
           },
           {
             "position": "TE",
-            "rank": 2,
+            "rank": 1,
             "depth": "fine"
           }
         ],
         "parts": [
           {
             "key": "projection",
-            "rank": 3
+            "rank": 6
           },
           {
             "key": "production",
-            "rank": 3
-          },
-          {
-            "key": "trade_value",
-            "rank": 3
+            "rank": 4
           },
           {
             "key": "depth",
-            "rank": 6
+            "rank": 1
           }
         ],
-        "read": "Strong at TE. Soft at WR."
+        "read": "Strong at TE."
       }
     },
     {
@@ -812,14 +980,52 @@
         "owner": "wsh5022",
         "avatar_url": "https://sleepercdn.com/uploads/e267fe364924cffdea12570f61c79c8d.jpg"
       },
-      "wins": 13,
-      "losses": 9,
-      "points_for": 1166.22,
+      "wins": 15,
+      "losses": 11,
+      "points_for": 1357.95,
       "moves": {
-        "adds": 19,
-        "drops": 20,
+        "adds": 21,
+        "drops": 22,
         "trades": 2,
         "weeks": [
+          {
+            "week": 13,
+            "adds": [],
+            "drops": [],
+            "trades": []
+          },
+          {
+            "week": 12,
+            "adds": [
+              {
+                "player_id": "13285",
+                "name": "Malachi Fields",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 10
+              },
+              {
+                "player_id": "13322",
+                "name": "Sam Roush",
+                "position": "TE",
+                "kind": "waiver",
+                "bid": 5
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "12499",
+                "name": "Elic Ayomanor",
+                "position": "WR"
+              },
+              {
+                "player_id": "10213",
+                "name": "Tre Tucker",
+                "position": "WR"
+              }
+            ],
+            "trades": []
+          },
           {
             "week": 11,
             "adds": [],
@@ -1192,27 +1398,27 @@
           "name": "Tre Tucker",
           "position": "WR",
           "week": 2,
-          "points": 76.1,
-          "projection": 69.78,
-          "games": 9
+          "points": 79.0,
+          "projection": 76.96,
+          "games": 10
         },
         {
           "player_id": "MIN",
           "name": "Minnesota Vikings",
           "position": "DEF",
           "week": 6,
-          "points": 42.65,
-          "projection": 34.27,
-          "games": 5
+          "points": 65.3,
+          "projection": 51.9,
+          "games": 7
         },
         {
-          "player_id": "5012",
-          "name": "Mark Andrews",
-          "position": "TE",
-          "week": 1,
-          "points": 32.7,
-          "projection": 42.85,
-          "games": 5
+          "player_id": "12469",
+          "name": "Dylan Sampson",
+          "position": "RB",
+          "week": 8,
+          "points": 36.1,
+          "projection": 34.42,
+          "games": 6
         }
       ],
       "top_performers": [
@@ -1220,17 +1426,17 @@
           "player_id": "6770",
           "name": "Joe Burrow",
           "position": "QB",
-          "points": 257.2,
-          "games": 10,
-          "per_game": 25.7
+          "points": 287.58,
+          "games": 12,
+          "per_game": 24.0
         },
         {
           "player_id": "7564",
           "name": "Ja'Marr Chase",
           "position": "WR",
-          "points": 166.4,
-          "games": 10,
-          "per_game": 16.6
+          "points": 191.6,
+          "games": 12,
+          "per_game": 16.0
         },
         {
           "player_id": "12527",
@@ -1244,17 +1450,17 @@
           "player_id": "8144",
           "name": "Chris Olave",
           "position": "WR",
-          "points": 132.6,
-          "games": 10,
-          "per_game": 13.3
+          "points": 150.4,
+          "games": 12,
+          "per_game": 12.5
         },
         {
           "player_id": "4199",
           "name": "Aaron Jones Sr.",
           "position": "RB",
-          "points": 76.1,
-          "games": 7,
-          "per_game": 10.9
+          "points": 104.4,
+          "games": 9,
+          "per_game": 11.6
         }
       ],
       "weeks": [
@@ -1323,34 +1529,46 @@
           "points": 92.2,
           "median": 92.71,
           "won": false
+        },
+        {
+          "week": 12,
+          "points": 96.49,
+          "median": 109.78,
+          "won": true
+        },
+        {
+          "week": 13,
+          "points": 95.24,
+          "median": 96.58,
+          "won": true
         }
       ],
       "bench": {
-        "total": 80.1,
+        "total": 106.1,
         "worst": {
-          "week": 8,
-          "points": 14.1,
-          "player_id": "12469",
-          "name": "Dylan Sampson"
+          "week": 12,
+          "points": 17.1,
+          "player_id": "12499",
+          "name": "Elic Ayomanor"
         }
       },
       "awards": {
         "top_scorer": 1,
         "mvb": 0,
-        "game_changer": 1,
-        "underperformer": 1
+        "game_changer": 2,
+        "underperformer": 2
       },
       "grade": {
-        "letter": "C",
+        "letter": "D",
         "slots": [
           {
             "position": "QB",
-            "rank": 3,
+            "rank": 5,
             "depth": "fine"
           },
           {
             "position": "RB",
-            "rank": 8,
+            "rank": 5,
             "depth": "fine"
           },
           {
@@ -1360,29 +1578,25 @@
           },
           {
             "position": "TE",
-            "rank": 3,
+            "rank": 10,
             "depth": "fine"
           }
         ],
         "parts": [
           {
             "key": "projection",
-            "rank": 8
+            "rank": 9
           },
           {
             "key": "production",
-            "rank": 9
-          },
-          {
-            "key": "trade_value",
-            "rank": 8
+            "rank": 10
           },
           {
             "key": "depth",
-            "rank": 9
+            "rank": 2
           }
         ],
-        "read": "Strong at QB and TE. Soft at WR."
+        "read": "Soft at WR and TE."
       }
     },
     {
@@ -1392,18 +1606,63 @@
         "owner": "TeamJu",
         "avatar_url": "https://sleepercdn.com/avatars/thumbs/7572250c2fb084c434fed0e82229e183"
       },
-      "wins": 15,
+      "wins": 19,
       "losses": 7,
-      "points_for": 1244.43,
+      "points_for": 1473.64,
       "moves": {
-        "adds": 18,
-        "drops": 16,
+        "adds": 20,
+        "drops": 19,
         "trades": 2,
         "weeks": [
           {
-            "week": 11,
+            "week": 13,
+            "adds": [
+              {
+                "player_id": "11834",
+                "name": "Devaughn Vele",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 0
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "5045",
+                "name": "Courtland Sutton",
+                "position": "WR"
+              },
+              {
+                "player_id": "5012",
+                "name": "Mark Andrews",
+                "position": "TE"
+              }
+            ],
+            "trades": []
+          },
+          {
+            "week": 12,
             "adds": [],
             "drops": [],
+            "trades": []
+          },
+          {
+            "week": 11,
+            "adds": [
+              {
+                "player_id": "11624",
+                "name": "Xavier Worthy",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 0
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "6806",
+                "name": "J.K. Dobbins",
+                "position": "RB"
+              }
+            ],
             "trades": []
           },
           {
@@ -1752,27 +2011,27 @@
           "name": "Bryce Young",
           "position": "QB",
           "week": 2,
-          "points": 121.12,
-          "projection": 144.23,
-          "games": 9
+          "points": 161.48,
+          "projection": 174.07,
+          "games": 11
         },
         {
           "player_id": "DEN",
           "name": "Denver Broncos",
           "position": "DEF",
           "week": 5,
-          "points": 60.65,
-          "projection": 47.33,
-          "games": 7
+          "points": 75.9,
+          "projection": 68.22,
+          "games": 9
         },
         {
           "player_id": "8134",
           "name": "Khalil Shakir",
           "position": "WR",
           "week": 6,
-          "points": 47.4,
-          "projection": 40.28,
-          "games": 6
+          "points": 69.7,
+          "projection": 54.75,
+          "games": 8
         }
       ],
       "top_performers": [
@@ -1780,41 +2039,41 @@
           "player_id": "9488",
           "name": "Jaxon Smith-Njigba",
           "position": "WR",
-          "points": 223.66,
-          "games": 10,
-          "per_game": 22.4
+          "points": 251.16,
+          "games": 12,
+          "per_game": 20.9
         },
         {
           "player_id": "4034",
           "name": "Christian McCaffrey",
           "position": "RB",
-          "points": 206.2,
-          "games": 10,
-          "per_game": 20.6
+          "points": 245.1,
+          "games": 12,
+          "per_game": 20.4
         },
         {
           "player_id": "1466",
           "name": "Travis Kelce",
           "position": "TE",
-          "points": 109.2,
-          "games": 10,
-          "per_game": 10.9
+          "points": 123.2,
+          "games": 12,
+          "per_game": 10.3
+        },
+        {
+          "player_id": "11560",
+          "name": "Caleb Williams",
+          "position": "QB",
+          "points": 122.54,
+          "games": 6,
+          "per_game": 20.4
         },
         {
           "player_id": "3198",
           "name": "Derrick Henry",
           "position": "RB",
-          "points": 97.48,
-          "games": 8,
-          "per_game": 12.2
-        },
-        {
-          "player_id": "9228",
-          "name": "Bryce Young",
-          "position": "QB",
-          "points": 82.82,
-          "games": 6,
-          "per_game": 13.8
+          "points": 106.58,
+          "games": 9,
+          "per_game": 11.8
         }
       ],
       "weeks": [
@@ -1883,10 +2142,22 @@
           "points": 112.44,
           "median": 92.71,
           "won": true
+        },
+        {
+          "week": 12,
+          "points": 113.3,
+          "median": 109.78,
+          "won": true
+        },
+        {
+          "week": 13,
+          "points": 115.91,
+          "median": 96.58,
+          "won": true
         }
       ],
       "bench": {
-        "total": 108.04,
+        "total": 128.14,
         "worst": {
           "week": 1,
           "points": 27.5,
@@ -1901,12 +2172,12 @@
         "underperformer": 0
       },
       "grade": {
-        "letter": "A",
+        "letter": "B",
         "slots": [
           {
             "position": "QB",
-            "rank": 5,
-            "depth": "fine"
+            "rank": 1,
+            "depth": "deep"
           },
           {
             "position": "RB",
@@ -1915,34 +2186,30 @@
           },
           {
             "position": "WR",
-            "rank": 1,
-            "depth": "fine"
+            "rank": 2,
+            "depth": "thin"
           },
           {
             "position": "TE",
-            "rank": 6,
+            "rank": 4,
             "depth": "fine"
           }
         ],
         "parts": [
           {
             "key": "projection",
-            "rank": 6
+            "rank": 4
           },
           {
             "key": "production",
-            "rank": 2
-          },
-          {
-            "key": "trade_value",
-            "rank": 7
+            "rank": 3
           },
           {
             "key": "depth",
-            "rank": 2
+            "rank": 10
           }
         ],
-        "read": "Strong at WR."
+        "read": "Strong at QB. Deep at QB. Thin at WR."
       }
     },
     {
@@ -1952,14 +2219,97 @@
         "owner": "justinjjoo",
         "avatar_url": "https://sleepercdn.com/avatars/thumbs/578c6b253dd7b4bab45382e1af102204"
       },
-      "wins": 5,
-      "losses": 17,
-      "points_for": 1001.11,
+      "wins": 6,
+      "losses": 20,
+      "points_for": 1220.1,
       "moves": {
-        "adds": 28,
-        "drops": 29,
+        "adds": 34,
+        "drops": 34,
         "trades": 12,
         "weeks": [
+          {
+            "week": 13,
+            "adds": [
+              {
+                "player_id": "CAR",
+                "name": "Carolina Panthers",
+                "position": "DEF",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "11603",
+                "name": "AJ Barner",
+                "position": "TE",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "NE",
+                "name": "New England Patriots",
+                "position": "DEF"
+              }
+            ],
+            "trades": []
+          },
+          {
+            "week": 12,
+            "adds": [
+              {
+                "player_id": "8122",
+                "name": "Zonovan Knight",
+                "position": "RB",
+                "kind": "waiver",
+                "bid": 0
+              },
+              {
+                "player_id": "NE",
+                "name": "New England Patriots",
+                "position": "DEF",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "4037",
+                "name": "Chris Godwin Jr.",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "5859",
+                "name": "A.J. Brown",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 12
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "13424",
+                "name": "Seth McGowan",
+                "position": "RB"
+              },
+              {
+                "player_id": "11625",
+                "name": "Adonai Mitchell",
+                "position": "WR"
+              },
+              {
+                "player_id": "11637",
+                "name": "Keon Coleman",
+                "position": "WR"
+              },
+              {
+                "player_id": "2505",
+                "name": "Darren Waller",
+                "position": "TE"
+              }
+            ],
+            "trades": []
+          },
           {
             "week": 11,
             "adds": [
@@ -2747,9 +3097,9 @@
           "name": "Kansas City Chiefs",
           "position": "DEF",
           "week": 5,
-          "points": 50.15,
-          "projection": 50.31,
-          "games": 7
+          "points": 64.1,
+          "projection": 63.22,
+          "games": 9
         },
         {
           "player_id": "9758",
@@ -2766,9 +3116,9 @@
           "player_id": "8148",
           "name": "Jameson Williams",
           "position": "WR",
-          "points": 116.0,
-          "games": 10,
-          "per_game": 11.6
+          "points": 118.9,
+          "games": 11,
+          "per_game": 10.8
         },
         {
           "player_id": "1166",
@@ -2795,12 +3145,12 @@
           "per_game": 16.0
         },
         {
-          "player_id": "7611",
-          "name": "Rhamondre Stevenson",
-          "position": "RB",
-          "points": 53.3,
+          "player_id": "12526",
+          "name": "Tetairoa McMillan",
+          "position": "WR",
+          "points": 64.3,
           "games": 5,
-          "per_game": 10.7
+          "per_game": 12.9
         }
       ],
       "weeks": [
@@ -2869,10 +3219,22 @@
           "points": 106.31,
           "median": 92.71,
           "won": true
+        },
+        {
+          "week": 12,
+          "points": 104.97,
+          "median": 109.78,
+          "won": false
+        },
+        {
+          "week": 13,
+          "points": 114.02,
+          "median": 96.58,
+          "won": false
         }
       ],
       "bench": {
-        "total": 150.9,
+        "total": 167.1,
         "worst": {
           "week": 2,
           "points": 28.4,
@@ -2887,48 +3249,44 @@
         "underperformer": 0
       },
       "grade": {
-        "letter": "C",
+        "letter": "B",
         "slots": [
           {
             "position": "QB",
-            "rank": 8,
+            "rank": 3,
             "depth": "fine"
           },
           {
             "position": "RB",
-            "rank": 10,
+            "rank": 11,
             "depth": "fine"
           },
           {
             "position": "WR",
-            "rank": 2,
+            "rank": 1,
             "depth": "fine"
           },
           {
             "position": "TE",
-            "rank": 11,
+            "rank": 8,
             "depth": "fine"
           }
         ],
         "parts": [
           {
             "key": "projection",
-            "rank": 7
+            "rank": 3
           },
           {
             "key": "production",
-            "rank": 10
-          },
-          {
-            "key": "trade_value",
-            "rank": 10
+            "rank": 8
           },
           {
             "key": "depth",
             "rank": 4
           }
         ],
-        "read": "Strong at WR. Soft at RB and TE."
+        "read": "Strong at QB and WR. Soft at RB."
       }
     },
     {
@@ -2938,17 +3296,43 @@
         "owner": "DumpsterFiresRUs",
         "avatar_url": "https://sleepercdn.com/uploads/87d88257eb426ca699881fbb9fe8758c.jpg"
       },
-      "wins": 13,
-      "losses": 9,
-      "points_for": 1248.15,
+      "wins": 16,
+      "losses": 10,
+      "points_for": 1443.57,
       "moves": {
-        "adds": 8,
-        "drops": 8,
+        "adds": 10,
+        "drops": 10,
         "trades": 3,
         "weeks": [
           {
+            "week": 13,
+            "adds": [],
+            "drops": [],
+            "trades": []
+          },
+          {
+            "week": 12,
+            "adds": [],
+            "drops": [],
+            "trades": []
+          },
+          {
             "week": 11,
             "adds": [
+              {
+                "player_id": "10219",
+                "name": "Chris Rodriguez Jr.",
+                "position": "RB",
+                "kind": "waiver",
+                "bid": 20
+              },
+              {
+                "player_id": "11635",
+                "name": "Ladd McConkey",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 37
+              },
               {
                 "player_id": "JAX",
                 "name": "Jacksonville Jaguars",
@@ -2964,6 +3348,11 @@
                 "position": "DEF"
               },
               {
+                "player_id": "7600",
+                "name": "Pat Freiermuth",
+                "position": "TE"
+              },
+              {
                 "player_id": "11581",
                 "name": "MarShawn Lloyd",
                 "position": "RB"
@@ -2971,6 +3360,11 @@
               {
                 "player_id": "9493",
                 "name": "Puka Nacua",
+                "position": "WR"
+              },
+              {
+                "player_id": "10218",
+                "name": "Xavier Hutchinson",
                 "position": "WR"
               },
               {
@@ -3235,26 +3629,26 @@
           "name": "Denzel Boston",
           "position": "WR",
           "week": 2,
-          "points": 75.9,
-          "projection": 79.5,
-          "games": 10
+          "points": 78.3,
+          "projection": 86.87,
+          "games": 12
         },
         {
           "player_id": "4993",
           "name": "Mike Gesicki",
           "position": "TE",
           "week": 4,
-          "points": 43.3,
-          "projection": 44.54,
-          "games": 7
+          "points": 46.6,
+          "projection": 58.24,
+          "games": 9
         },
         {
-          "player_id": "7600",
-          "name": "Pat Freiermuth",
-          "position": "TE",
-          "week": 9,
-          "points": 17.0,
-          "projection": 14.48,
+          "player_id": "10219",
+          "name": "Chris Rodriguez Jr.",
+          "position": "RB",
+          "week": 11,
+          "points": 24.5,
+          "projection": 27.49,
           "games": 2
         }
       ],
@@ -3263,9 +3657,9 @@
           "player_id": "7594",
           "name": "Chuba Hubbard",
           "position": "RB",
-          "points": 190.3,
-          "games": 10,
-          "per_game": 19.0
+          "points": 243.5,
+          "games": 12,
+          "per_game": 20.3
         },
         {
           "player_id": "8138",
@@ -3366,10 +3760,22 @@
           "points": 93.21,
           "median": 92.71,
           "won": false
+        },
+        {
+          "week": 12,
+          "points": 113.54,
+          "median": 109.78,
+          "won": true
+        },
+        {
+          "week": 13,
+          "points": 81.88,
+          "median": 96.58,
+          "won": true
         }
       ],
       "bench": {
-        "total": 125.1,
+        "total": 147.9,
         "worst": {
           "week": 2,
           "points": 27.54,
@@ -3380,20 +3786,20 @@
       "awards": {
         "top_scorer": 0,
         "mvb": 1,
-        "game_changer": 0,
+        "game_changer": 1,
         "underperformer": 1
       },
       "grade": {
-        "letter": "A",
+        "letter": "B",
         "slots": [
           {
             "position": "QB",
-            "rank": 1,
+            "rank": 2,
             "depth": "fine"
           },
           {
             "position": "RB",
-            "rank": 7,
+            "rank": 10,
             "depth": "fine"
           },
           {
@@ -3403,29 +3809,25 @@
           },
           {
             "position": "TE",
-            "rank": 5,
+            "rank": 3,
             "depth": "fine"
           }
         ],
         "parts": [
           {
             "key": "projection",
-            "rank": 4
+            "rank": 5
           },
           {
             "key": "production",
             "rank": 6
           },
           {
-            "key": "trade_value",
-            "rank": 1
-          },
-          {
             "key": "depth",
             "rank": 5
           }
         ],
-        "read": "Strong at QB."
+        "read": "Strong at QB and TE. Soft at RB."
       }
     },
     {
@@ -3435,17 +3837,107 @@
         "owner": "bkwon",
         "avatar_url": "https://sleepercdn.com/uploads/07bb6c8073ecdfa7326fe4f04bbf8983.jpg"
       },
-      "wins": 11,
-      "losses": 11,
-      "points_for": 1205.76,
+      "wins": 13,
+      "losses": 13,
+      "points_for": 1430.68,
       "moves": {
-        "adds": 55,
-        "drops": 51,
+        "adds": 62,
+        "drops": 58,
         "trades": 6,
         "weeks": [
           {
+            "week": 13,
+            "adds": [
+              {
+                "player_id": "12499",
+                "name": "Elic Ayomanor",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "8135",
+                "name": "Treylon Burks",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "6130",
+                "name": "Devin Singletary",
+                "position": "RB",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "8135",
+                "name": "Treylon Burks",
+                "position": "WR"
+              },
+              {
+                "player_id": "12540",
+                "name": "Chimere Dike",
+                "position": "WR"
+              },
+              {
+                "player_id": "13301",
+                "name": "Antonio Williams",
+                "position": "WR"
+              }
+            ],
+            "trades": []
+          },
+          {
+            "week": 12,
+            "adds": [
+              {
+                "player_id": "CHI",
+                "name": "Chicago Bears",
+                "position": "DEF",
+                "kind": "waiver",
+                "bid": 1
+              },
+              {
+                "player_id": "13394",
+                "name": "Josh Cameron",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "NYG",
+                "name": "New York Giants",
+                "position": "DEF"
+              },
+              {
+                "player_id": "8122",
+                "name": "Zonovan Knight",
+                "position": "RB"
+              }
+            ],
+            "trades": []
+          },
+          {
             "week": 11,
             "adds": [
+              {
+                "player_id": "GB",
+                "name": "Green Bay Packers",
+                "position": "DEF",
+                "kind": "waiver",
+                "bid": 0
+              },
+              {
+                "player_id": "NYG",
+                "name": "New York Giants",
+                "position": "DEF",
+                "kind": "waiver",
+                "bid": 5
+              },
               {
                 "player_id": "13075",
                 "name": "Myles Price",
@@ -3511,6 +4003,16 @@
               }
             ],
             "drops": [
+              {
+                "player_id": "LAC",
+                "name": "Los Angeles Chargers",
+                "position": "DEF"
+              },
+              {
+                "player_id": "13075",
+                "name": "Myles Price",
+                "position": "WR"
+              },
               {
                 "player_id": "12487",
                 "name": "Terrance Ferguson",
@@ -4375,12 +4877,12 @@
           "games": 4
         },
         {
-          "player_id": "13301",
-          "name": "Antonio Williams",
-          "position": "WR",
-          "week": 7,
-          "points": 39.8,
-          "projection": 27.92,
+          "player_id": "13269",
+          "name": "Fernando Mendoza",
+          "position": "QB",
+          "week": 9,
+          "points": 49.76,
+          "projection": 35.99,
           "games": 4
         }
       ],
@@ -4389,25 +4891,33 @@
           "player_id": "8151",
           "name": "Kenneth Walker III",
           "position": "RB",
-          "points": 183.4,
-          "games": 8,
-          "per_game": 22.9
+          "points": 200.9,
+          "games": 9,
+          "per_game": 22.3
         },
         {
           "player_id": "12501",
           "name": "Matthew Golden",
           "position": "WR",
-          "points": 146.9,
-          "games": 10,
-          "per_game": 14.7
+          "points": 173.9,
+          "games": 12,
+          "per_game": 14.5
         },
         {
           "player_id": "9997",
           "name": "Zay Flowers",
           "position": "WR",
-          "points": 126.8,
+          "points": 146.3,
+          "games": 11,
+          "per_game": 13.3
+        },
+        {
+          "player_id": "8130",
+          "name": "Trey McBride",
+          "position": "TE",
+          "points": 123.3,
           "games": 10,
-          "per_game": 12.7
+          "per_game": 12.3
         },
         {
           "player_id": "8150",
@@ -4416,14 +4926,6 @@
           "points": 97.8,
           "games": 7,
           "per_game": 14.0
-        },
-        {
-          "player_id": "8130",
-          "name": "Trey McBride",
-          "position": "TE",
-          "points": 95.7,
-          "games": 8,
-          "per_game": 12.0
         }
       ],
       "weeks": [
@@ -4492,10 +4994,22 @@
           "points": 76.75,
           "median": 92.71,
           "won": false
+        },
+        {
+          "week": 12,
+          "points": 102.89,
+          "median": 109.78,
+          "won": false
+        },
+        {
+          "week": 13,
+          "points": 122.03,
+          "median": 96.58,
+          "won": true
         }
       ],
       "bench": {
-        "total": 103.5,
+        "total": 109.82,
         "worst": {
           "week": 8,
           "points": 23.1,
@@ -4510,11 +5024,11 @@
         "underperformer": 1
       },
       "grade": {
-        "letter": "A",
+        "letter": "B",
         "slots": [
           {
             "position": "QB",
-            "rank": 11,
+            "rank": 10,
             "depth": "fine"
           },
           {
@@ -4524,34 +5038,30 @@
           },
           {
             "position": "WR",
-            "rank": 6,
+            "rank": 5,
             "depth": "fine"
           },
           {
             "position": "TE",
-            "rank": 9,
-            "depth": "fine"
+            "rank": 12,
+            "depth": "thin"
           }
         ],
         "parts": [
           {
             "key": "projection",
-            "rank": 5
+            "rank": 7
           },
           {
             "key": "production",
             "rank": 1
           },
           {
-            "key": "trade_value",
-            "rank": 5
-          },
-          {
             "key": "depth",
-            "rank": 7
+            "rank": 8
           }
         ],
-        "read": "Strong at RB. Soft at QB."
+        "read": "Strong at RB. Soft at QB. Thin at TE."
       }
     },
     {
@@ -4562,16 +5072,75 @@
         "avatar_url": "https://sleepercdn.com/uploads/801f44c6516ea12096de19ed69975d95.jpg"
       },
       "wins": 9,
-      "losses": 13,
-      "points_for": 1045.3,
+      "losses": 17,
+      "points_for": 1228.21,
       "moves": {
-        "adds": 39,
-        "drops": 44,
+        "adds": 43,
+        "drops": 48,
         "trades": 9,
         "weeks": [
           {
+            "week": 13,
+            "adds": [
+              {
+                "player_id": "9506",
+                "name": "Sean Tucker",
+                "position": "RB",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "DET",
+                "name": "Detroit Lions",
+                "position": "DEF",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "11610",
+                "name": "Malik Washington",
+                "position": "WR"
+              },
+              {
+                "player_id": "NYJ",
+                "name": "New York Jets",
+                "position": "DEF"
+              }
+            ],
+            "trades": []
+          },
+          {
+            "week": 12,
+            "adds": [
+              {
+                "player_id": "NYJ",
+                "name": "New York Jets",
+                "position": "DEF",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "DET",
+                "name": "Detroit Lions",
+                "position": "DEF"
+              }
+            ],
+            "trades": []
+          },
+          {
             "week": 11,
             "adds": [
+              {
+                "player_id": "9504",
+                "name": "Kayshon Boutte",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 0
+              },
               {
                 "player_id": "5001",
                 "name": "Dalton Schultz",
@@ -4588,6 +5157,11 @@
               }
             ],
             "drops": [
+              {
+                "player_id": "5001",
+                "name": "Dalton Schultz",
+                "position": "TE"
+              },
               {
                 "player_id": "11635",
                 "name": "Ladd McConkey",
@@ -5415,9 +5989,9 @@
           "name": "Ryan Flournoy",
           "position": "WR",
           "week": 6,
-          "points": 58.1,
-          "projection": 44.99,
-          "games": 6
+          "points": 63.4,
+          "projection": 58.25,
+          "games": 8
         },
         {
           "player_id": "11834",
@@ -5440,6 +6014,14 @@
       ],
       "top_performers": [
         {
+          "player_id": "4046",
+          "name": "Patrick Mahomes",
+          "position": "QB",
+          "points": 133.14,
+          "games": 7,
+          "per_game": 19.0
+        },
+        {
           "player_id": "9509",
           "name": "Bijan Robinson",
           "position": "RB",
@@ -5448,12 +6030,12 @@
           "per_game": 19.4
         },
         {
-          "player_id": "4046",
-          "name": "Patrick Mahomes",
-          "position": "QB",
-          "points": 112.78,
-          "games": 5,
-          "per_game": 22.6
+          "player_id": "7611",
+          "name": "Rhamondre Stevenson",
+          "position": "RB",
+          "points": 101.0,
+          "games": 7,
+          "per_game": 14.4
         },
         {
           "player_id": "4881",
@@ -5464,20 +6046,12 @@
           "per_game": 20.0
         },
         {
-          "player_id": "12506",
-          "name": "Harold Fannin Jr.",
-          "position": "TE",
-          "points": 54.6,
-          "games": 6,
-          "per_game": 9.1
-        },
-        {
-          "player_id": "7569",
-          "name": "Nico Collins",
+          "player_id": "13298",
+          "name": "KC Concepcion Jr.",
           "position": "WR",
-          "points": 53.1,
-          "games": 3,
-          "per_game": 17.7
+          "points": 77.0,
+          "games": 9,
+          "per_game": 8.6
         }
       ],
       "weeks": [
@@ -5546,10 +6120,22 @@
           "points": 89.76,
           "median": 92.71,
           "won": false
+        },
+        {
+          "week": 12,
+          "points": 95.06,
+          "median": 109.78,
+          "won": false
+        },
+        {
+          "week": 13,
+          "points": 87.85,
+          "median": 96.58,
+          "won": false
         }
       ],
       "bench": {
-        "total": 98.0,
+        "total": 104.1,
         "worst": {
           "week": 9,
           "points": 25.8,
@@ -5568,44 +6154,40 @@
         "slots": [
           {
             "position": "QB",
-            "rank": 10,
+            "rank": 4,
             "depth": "fine"
           },
           {
             "position": "RB",
-            "rank": 12,
-            "depth": "fine"
+            "rank": 6,
+            "depth": "thin"
           },
           {
             "position": "WR",
-            "rank": 5,
+            "rank": 11,
             "depth": "fine"
           },
           {
             "position": "TE",
-            "rank": 7,
+            "rank": 6,
             "depth": "fine"
           }
         ],
         "parts": [
           {
             "key": "projection",
-            "rank": 11
+            "rank": 10
           },
           {
             "key": "production",
-            "rank": 11
-          },
-          {
-            "key": "trade_value",
             "rank": 12
           },
           {
             "key": "depth",
-            "rank": 8
+            "rank": 7
           }
         ],
-        "read": "Soft at QB and RB."
+        "read": "Soft at WR. Thin at RB."
       }
     },
     {
@@ -5615,14 +6197,85 @@
         "owner": "jkwak03",
         "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp"
       },
-      "wins": 13,
+      "wins": 17,
       "losses": 9,
-      "points_for": 1151.51,
+      "points_for": 1429.74,
       "moves": {
-        "adds": 35,
-        "drops": 30,
+        "adds": 40,
+        "drops": 35,
         "trades": 6,
         "weeks": [
+          {
+            "week": 13,
+            "adds": [
+              {
+                "player_id": "2359",
+                "name": "Ameer Abdullah",
+                "position": "RB",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "8135",
+                "name": "Treylon Burks",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "8135",
+                "name": "Treylon Burks",
+                "position": "WR"
+              },
+              {
+                "player_id": "HOU",
+                "name": "Houston Texans",
+                "position": "DEF"
+              }
+            ],
+            "trades": []
+          },
+          {
+            "week": 12,
+            "adds": [
+              {
+                "player_id": "4943",
+                "name": "Sam Darnold",
+                "position": "QB",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "6803",
+                "name": "Brandon Aiyuk",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "11655",
+                "name": "Tyrone Tracy Jr.",
+                "position": "RB",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "12545",
+                "name": "Tyler Shough",
+                "position": "QB"
+              },
+              {
+                "player_id": "11729",
+                "name": "Sione Vaki",
+                "position": "RB"
+              }
+            ],
+            "trades": []
+          },
           {
             "week": 11,
             "adds": [
@@ -5642,6 +6295,11 @@
               }
             ],
             "drops": [
+              {
+                "player_id": "8142",
+                "name": "Alec Pierce",
+                "position": "WR"
+              },
               {
                 "player_id": "PIT",
                 "name": "Pittsburgh Steelers",
@@ -6332,9 +6990,9 @@
           "name": "Jordan Love",
           "position": "QB",
           "week": 2,
-          "points": 166.54,
-          "projection": 142.75,
-          "games": 9
+          "points": 201.92,
+          "projection": 180.73,
+          "games": 11
         },
         {
           "player_id": "3163",
@@ -6346,13 +7004,13 @@
           "games": 3
         },
         {
-          "player_id": "HOU",
-          "name": "Houston Texans",
-          "position": "DEF",
-          "week": 8,
-          "points": 41.3,
-          "projection": 25.59,
-          "games": 3
+          "player_id": "5844",
+          "name": "T.J. Hockenson",
+          "position": "TE",
+          "week": 6,
+          "points": 63.7,
+          "projection": 49.07,
+          "games": 7
         }
       ],
       "top_performers": [
@@ -6360,41 +7018,41 @@
           "player_id": "6804",
           "name": "Jordan Love",
           "position": "QB",
-          "points": 109.7,
-          "games": 5,
-          "per_game": 21.9
-        },
-        {
-          "player_id": "8228",
-          "name": "Jaylen Warren",
-          "position": "RB",
-          "points": 87.1,
-          "games": 6,
-          "per_game": 14.5
-        },
-        {
-          "player_id": "11632",
-          "name": "Malik Nabers",
-          "position": "WR",
-          "points": 81.9,
-          "games": 6,
-          "per_game": 13.7
-        },
-        {
-          "player_id": "9224",
-          "name": "Chase Brown",
-          "position": "RB",
-          "points": 72.9,
+          "points": 145.08,
           "games": 7,
-          "per_game": 10.4
+          "per_game": 20.7
         },
         {
           "player_id": "6786",
           "name": "CeeDee Lamb",
           "position": "WR",
-          "points": 69.9,
-          "games": 3,
-          "per_game": 23.3
+          "points": 105.2,
+          "games": 5,
+          "per_game": 21.0
+        },
+        {
+          "player_id": "8228",
+          "name": "Jaylen Warren",
+          "position": "RB",
+          "points": 102.4,
+          "games": 8,
+          "per_game": 12.8
+        },
+        {
+          "player_id": "9509",
+          "name": "Bijan Robinson",
+          "position": "RB",
+          "points": 97.2,
+          "games": 6,
+          "per_game": 16.2
+        },
+        {
+          "player_id": "13279",
+          "name": "Carnell Tate",
+          "position": "WR",
+          "points": 83.1,
+          "games": 6,
+          "per_game": 13.8
         }
       ],
       "weeks": [
@@ -6463,10 +7121,22 @@
           "points": 99.93,
           "median": 92.71,
           "won": true
+        },
+        {
+          "week": 12,
+          "points": 129.72,
+          "median": 109.78,
+          "won": true
+        },
+        {
+          "week": 13,
+          "points": 148.51,
+          "median": 96.58,
+          "won": true
         }
       ],
       "bench": {
-        "total": 95.5,
+        "total": 107.92,
         "worst": {
           "week": 1,
           "points": 18.6,
@@ -6490,60 +7160,242 @@
           },
           {
             "position": "RB",
-            "rank": 3,
+            "rank": 7,
             "depth": "fine"
           },
           {
             "position": "WR",
-            "rank": 8,
+            "rank": 6,
             "depth": "fine"
           },
           {
             "position": "TE",
-            "rank": 8,
-            "depth": "fine"
+            "rank": 7,
+            "depth": "deep"
           }
         ],
         "parts": [
           {
             "key": "projection",
-            "rank": 9
+            "rank": 8
           },
           {
             "key": "production",
-            "rank": 7
-          },
-          {
-            "key": "trade_value",
-            "rank": 6
+            "rank": 5
           },
           {
             "key": "depth",
-            "rank": 1
+            "rank": 3
           }
         ],
-        "read": "Strong at RB."
+        "read": "Deep at TE."
       }
     },
     {
       "roster_id": 9,
       "team": {
-        "name": "Maye d'force B with U",
+        "name": "Chili's Baby Back Gibbs",
         "owner": "dkim475",
         "avatar_url": "https://sleepercdn.com/avatars/thumbs/d22e52781a5d7a94bcbf2aa70e748382"
       },
-      "wins": 14,
-      "losses": 8,
-      "points_for": 1277.45,
+      "wins": 17,
+      "losses": 9,
+      "points_for": 1539.3,
       "moves": {
-        "adds": 40,
-        "drops": 39,
+        "adds": 54,
+        "drops": 53,
         "trades": 2,
         "weeks": [
           {
+            "week": 13,
+            "adds": [
+              {
+                "player_id": "11559",
+                "name": "Michael Penix Jr.",
+                "position": "QB",
+                "kind": "waiver",
+                "bid": 0
+              },
+              {
+                "player_id": "4892",
+                "name": "Baker Mayfield",
+                "position": "QB",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "11563",
+                "name": "Bo Nix",
+                "position": "QB",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "8205",
+                "name": "Isiah Pacheco",
+                "position": "RB",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "11559",
+                "name": "Michael Penix Jr.",
+                "position": "QB",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "10226",
+                "name": "Andrei Iosivas",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "6783",
+                "name": "Jerry Jeudy",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "4892",
+                "name": "Baker Mayfield",
+                "position": "QB"
+              },
+              {
+                "player_id": "11563",
+                "name": "Bo Nix",
+                "position": "QB"
+              },
+              {
+                "player_id": "11559",
+                "name": "Michael Penix Jr.",
+                "position": "QB"
+              },
+              {
+                "player_id": "11729",
+                "name": "Sione Vaki",
+                "position": "RB"
+              },
+              {
+                "player_id": "10226",
+                "name": "Andrei Iosivas",
+                "position": "WR"
+              },
+              {
+                "player_id": "6783",
+                "name": "Jerry Jeudy",
+                "position": "WR"
+              },
+              {
+                "player_id": "11834",
+                "name": "Devaughn Vele",
+                "position": "WR"
+              }
+            ],
+            "trades": []
+          },
+          {
+            "week": 12,
+            "adds": [
+              {
+                "player_id": "11834",
+                "name": "Devaughn Vele",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 0
+              },
+              {
+                "player_id": "11729",
+                "name": "Sione Vaki",
+                "position": "RB",
+                "kind": "waiver",
+                "bid": 5
+              },
+              {
+                "player_id": "4177",
+                "name": "Mack Hollins",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "3214",
+                "name": "Hunter Henry",
+                "position": "TE",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "11647",
+                "name": "Kimani Vidal",
+                "position": "RB",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "4177",
+                "name": "Mack Hollins",
+                "position": "WR"
+              },
+              {
+                "player_id": "4017",
+                "name": "Deshaun Watson",
+                "position": "QB"
+              },
+              {
+                "player_id": "3214",
+                "name": "Hunter Henry",
+                "position": "TE"
+              },
+              {
+                "player_id": "11647",
+                "name": "Kimani Vidal",
+                "position": "RB"
+              },
+              {
+                "player_id": "11630",
+                "name": "Roman Wilson",
+                "position": "WR"
+              }
+            ],
+            "trades": []
+          },
+          {
             "week": 11,
-            "adds": [],
-            "drops": [],
+            "adds": [
+              {
+                "player_id": "4017",
+                "name": "Deshaun Watson",
+                "position": "QB",
+                "kind": "waiver",
+                "bid": 5
+              },
+              {
+                "player_id": "11630",
+                "name": "Roman Wilson",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 1
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "12504",
+                "name": "Kaleb Johnson",
+                "position": "RB"
+              },
+              {
+                "player_id": "13294",
+                "name": "Makai Lemon",
+                "position": "WR"
+              }
+            ],
             "trades": [
               {
                 "with": [
@@ -7159,18 +8011,18 @@
           "name": "Emmett Johnson",
           "position": "RB",
           "week": 1,
-          "points": 107.2,
-          "projection": 65.92,
-          "games": 11
+          "points": 129.3,
+          "projection": 90.05,
+          "games": 13
         },
         {
           "player_id": "13345",
           "name": "Jonah Coleman",
           "position": "RB",
           "week": 2,
-          "points": 89.3,
-          "projection": 50.39,
-          "games": 10
+          "points": 116.3,
+          "projection": 83.33,
+          "games": 12
         },
         {
           "player_id": "4035",
@@ -7187,9 +8039,17 @@
           "player_id": "9221",
           "name": "Jahmyr Gibbs",
           "position": "RB",
-          "points": 258.7,
-          "games": 10,
-          "per_game": 25.9
+          "points": 325.4,
+          "games": 12,
+          "per_game": 27.1
+        },
+        {
+          "player_id": "6790",
+          "name": "D'Andre Swift",
+          "position": "RB",
+          "points": 181.9,
+          "games": 12,
+          "per_game": 15.2
         },
         {
           "player_id": "11564",
@@ -7200,28 +8060,20 @@
           "per_game": 19.9
         },
         {
-          "player_id": "6790",
-          "name": "D'Andre Swift",
-          "position": "RB",
-          "points": 152.7,
-          "games": 10,
-          "per_game": 15.3
-        },
-        {
           "player_id": "8131",
           "name": "Isaiah Likely",
           "position": "TE",
-          "points": 131.0,
-          "games": 10,
-          "per_game": 13.1
+          "points": 149.7,
+          "games": 12,
+          "per_game": 12.5
         },
         {
           "player_id": "6794",
           "name": "Justin Jefferson",
           "position": "WR",
-          "points": 100.8,
-          "games": 9,
-          "per_game": 11.2
+          "points": 146.6,
+          "games": 11,
+          "per_game": 13.3
         }
       ],
       "weeks": [
@@ -7290,20 +8142,32 @@
           "points": 150.02,
           "median": 92.71,
           "won": true
+        },
+        {
+          "week": 12,
+          "points": 160.5,
+          "median": 109.78,
+          "won": true
+        },
+        {
+          "week": 13,
+          "points": 101.35,
+          "median": 96.58,
+          "won": false
         }
       ],
       "bench": {
-        "total": 121.34,
+        "total": 186.96,
         "worst": {
-          "week": 10,
-          "points": 30.96,
-          "player_id": "4035",
-          "name": "Alvin Kamara"
+          "week": 13,
+          "points": 44.1,
+          "player_id": "12522",
+          "name": "Cam Ward"
         }
       },
       "awards": {
-        "top_scorer": 1,
-        "mvb": 0,
+        "top_scorer": 3,
+        "mvb": 1,
         "game_changer": 0,
         "underperformer": 2
       },
@@ -7318,16 +8182,16 @@
           {
             "position": "RB",
             "rank": 1,
-            "depth": "fine"
-          },
-          {
-            "position": "WR",
-            "rank": 7,
             "depth": "thin"
           },
           {
+            "position": "WR",
+            "rank": 9,
+            "depth": "fine"
+          },
+          {
             "position": "TE",
-            "rank": 4,
+            "rank": 5,
             "depth": "fine"
           }
         ],
@@ -7338,18 +8202,14 @@
           },
           {
             "key": "production",
-            "rank": 4
-          },
-          {
-            "key": "trade_value",
-            "rank": 4
+            "rank": 2
           },
           {
             "key": "depth",
-            "rank": 12
+            "rank": 9
           }
         ],
-        "read": "Strong at RB. Soft at QB. Thin at WR."
+        "read": "Soft at QB. Thin at RB."
       }
     },
     {
@@ -7360,17 +8220,124 @@
         "avatar_url": "https://sleepercdn.com/avatars/thumbs/a374de4475aa0061603956504bd345d3"
       },
       "wins": 10,
-      "losses": 12,
-      "points_for": 1078.3,
+      "losses": 16,
+      "points_for": 1233.8,
       "moves": {
-        "adds": 29,
-        "drops": 30,
+        "adds": 36,
+        "drops": 38,
         "trades": 4,
         "weeks": [
           {
+            "week": 13,
+            "adds": [
+              {
+                "player_id": "11435",
+                "name": "Emanuel Wilson",
+                "position": "RB",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "13276",
+                "name": "Omar Cooper Jr.",
+                "position": "WR"
+              }
+            ],
+            "trades": []
+          },
+          {
+            "week": 12,
+            "adds": [
+              {
+                "player_id": "PHI",
+                "name": "Philadelphia Eagles",
+                "position": "DEF",
+                "kind": "waiver",
+                "bid": 1
+              },
+              {
+                "player_id": "11577",
+                "name": "Will Shipley",
+                "position": "RB",
+                "kind": "waiver",
+                "bid": 11
+              },
+              {
+                "player_id": "11631",
+                "name": "Brian Thomas Jr.",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "JAX",
+                "name": "Jacksonville Jaguars",
+                "position": "DEF",
+                "kind": "waiver",
+                "bid": 0
+              },
+              {
+                "player_id": "8210",
+                "name": "Chig Okonkwo",
+                "position": "TE",
+                "kind": "waiver",
+                "bid": 3
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "12483",
+                "name": "Jack Bech",
+                "position": "WR"
+              },
+              {
+                "player_id": "JAX",
+                "name": "Jacksonville Jaguars",
+                "position": "DEF"
+              },
+              {
+                "player_id": "11631",
+                "name": "Brian Thomas Jr.",
+                "position": "WR"
+              },
+              {
+                "player_id": "4035",
+                "name": "Alvin Kamara",
+                "position": "RB"
+              },
+              {
+                "player_id": "CHI",
+                "name": "Chicago Bears",
+                "position": "DEF"
+              },
+              {
+                "player_id": "12492",
+                "name": "Pat Bryant",
+                "position": "WR"
+              }
+            ],
+            "trades": []
+          },
+          {
             "week": 11,
-            "adds": [],
-            "drops": [],
+            "adds": [
+              {
+                "player_id": "12483",
+                "name": "Jack Bech",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 4
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "8210",
+                "name": "Chig Okonkwo",
+                "position": "TE"
+              }
+            ],
             "trades": [
               {
                 "with": [
@@ -7923,6 +8890,15 @@
       },
       "best_adds": [
         {
+          "player_id": "13274",
+          "name": "Germie Bernard",
+          "position": "WR",
+          "week": 5,
+          "points": 45.0,
+          "projection": 49.73,
+          "games": 8
+        },
+        {
           "player_id": "1479",
           "name": "Keenan Allen",
           "position": "WR",
@@ -7930,15 +8906,6 @@
           "points": 40.2,
           "projection": 36.53,
           "games": 5
-        },
-        {
-          "player_id": "13274",
-          "name": "Germie Bernard",
-          "position": "WR",
-          "week": 5,
-          "points": 37.9,
-          "projection": 40.18,
-          "games": 6
         },
         {
           "player_id": "LAR",
@@ -7971,9 +8938,17 @@
           "player_id": "12512",
           "name": "Quinshon Judkins",
           "position": "RB",
-          "points": 95.7,
-          "games": 9,
-          "per_game": 10.6
+          "points": 112.7,
+          "games": 11,
+          "per_game": 10.2
+        },
+        {
+          "player_id": "7588",
+          "name": "Javonte Williams",
+          "position": "RB",
+          "points": 66.7,
+          "games": 4,
+          "per_game": 16.7
         },
         {
           "player_id": "12514",
@@ -7982,14 +8957,6 @@
           "points": 62.5,
           "games": 7,
           "per_game": 8.9
-        },
-        {
-          "player_id": "9493",
-          "name": "Puka Nacua",
-          "position": "WR",
-          "points": 47.5,
-          "games": 2,
-          "per_game": 23.8
         }
       ],
       "weeks": [
@@ -8058,10 +9025,22 @@
           "points": 99.36,
           "median": 92.71,
           "won": true
+        },
+        {
+          "week": 12,
+          "points": 99.9,
+          "median": 109.78,
+          "won": false
+        },
+        {
+          "week": 13,
+          "points": 55.6,
+          "median": 96.58,
+          "won": false
         }
       ],
       "bench": {
-        "total": 97.6,
+        "total": 121.2,
         "worst": {
           "week": 2,
           "points": 26.4,
@@ -8073,43 +9052,39 @@
         "top_scorer": 0,
         "mvb": 0,
         "game_changer": 2,
-        "underperformer": 0
+        "underperformer": 1
       },
       "grade": {
         "letter": "D",
         "slots": [
           {
             "position": "QB",
-            "rank": 4,
-            "depth": "fine"
-          },
-          {
-            "position": "RB",
             "rank": 11,
             "depth": "fine"
           },
           {
+            "position": "RB",
+            "rank": 12,
+            "depth": "thin"
+          },
+          {
             "position": "WR",
-            "rank": 3,
+            "rank": 8,
             "depth": "thin"
           },
           {
             "position": "TE",
-            "rank": 10,
+            "rank": 9,
             "depth": "fine"
           }
         ],
         "parts": [
           {
             "key": "projection",
-            "rank": 10
+            "rank": 11
           },
           {
             "key": "production",
-            "rank": 8
-          },
-          {
-            "key": "trade_value",
             "rank": 9
           },
           {
@@ -8117,7 +9092,7 @@
             "rank": 11
           }
         ],
-        "read": "Soft at RB and TE. Thin at WR."
+        "read": "Soft at QB. Thin at RB and WR."
       }
     },
     {
@@ -8128,21 +9103,65 @@
         "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp"
       },
       "wins": 6,
-      "losses": 16,
-      "points_for": 1055.83,
+      "losses": 20,
+      "points_for": 1233.94,
       "moves": {
-        "adds": 29,
-        "drops": 30,
+        "adds": 31,
+        "drops": 33,
         "trades": 1,
         "weeks": [
           {
-            "week": 11,
+            "week": 13,
             "adds": [],
+            "drops": [],
+            "trades": []
+          },
+          {
+            "week": 12,
+            "adds": [
+              {
+                "player_id": "3214",
+                "name": "Hunter Henry",
+                "position": "TE",
+                "kind": "waiver",
+                "bid": 0
+              }
+            ],
             "drops": [
+              {
+                "player_id": "4066",
+                "name": "Evan Engram",
+                "position": "TE"
+              }
+            ],
+            "trades": []
+          },
+          {
+            "week": 11,
+            "adds": [
+              {
+                "player_id": "4066",
+                "name": "Evan Engram",
+                "position": "TE",
+                "kind": "waiver",
+                "bid": 0
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "8136",
+                "name": "Rachaad White",
+                "position": "RB"
+              },
               {
                 "player_id": "5859",
                 "name": "A.J. Brown",
                 "position": "WR"
+              },
+              {
+                "player_id": "7002",
+                "name": "Juwan Johnson",
+                "position": "TE"
               }
             ],
             "trades": []
@@ -8613,18 +9632,18 @@
           "name": "C.J. Stroud",
           "position": "QB",
           "week": 6,
-          "points": 95.78,
-          "projection": 73.43,
-          "games": 5
+          "points": 132.14,
+          "projection": 111.98,
+          "games": 7
         },
         {
           "player_id": "12495",
           "name": "Ollie Gordon II",
           "position": "RB",
           "week": 3,
-          "points": 83.6,
-          "projection": 80.97,
-          "games": 8
+          "points": 103.0,
+          "projection": 101.45,
+          "games": 10
         },
         {
           "player_id": "7002",
@@ -8641,41 +9660,41 @@
           "player_id": "6813",
           "name": "Jonathan Taylor",
           "position": "RB",
-          "points": 155.6,
-          "games": 11,
-          "per_game": 14.1
+          "points": 187.0,
+          "games": 12,
+          "per_game": 15.6
         },
         {
           "player_id": "3294",
           "name": "Dak Prescott",
           "position": "QB",
-          "points": 149.16,
-          "games": 8,
-          "per_game": 18.6
+          "points": 175.7,
+          "games": 9,
+          "per_game": 19.5
         },
         {
           "player_id": "8137",
           "name": "George Pickens",
           "position": "WR",
-          "points": 143.1,
-          "games": 10,
-          "per_game": 14.3
+          "points": 156.1,
+          "games": 12,
+          "per_game": 13.0
         },
         {
           "player_id": "12495",
           "name": "Ollie Gordon II",
           "position": "RB",
-          "points": 83.6,
-          "games": 7,
-          "per_game": 11.9
+          "points": 103.0,
+          "games": 9,
+          "per_game": 11.4
         },
         {
-          "player_id": "8146",
-          "name": "Garrett Wilson",
-          "position": "WR",
-          "points": 70.9,
-          "games": 5,
-          "per_game": 14.2
+          "player_id": "9758",
+          "name": "C.J. Stroud",
+          "position": "QB",
+          "points": 72.24,
+          "games": 4,
+          "per_game": 18.1
         }
       ],
       "weeks": [
@@ -8744,10 +9763,22 @@
           "points": 80.61,
           "median": 92.71,
           "won": false
+        },
+        {
+          "week": 12,
+          "points": 106.64,
+          "median": 109.78,
+          "won": false
+        },
+        {
+          "week": 13,
+          "points": 71.47,
+          "median": 96.58,
+          "won": false
         }
       ],
       "bench": {
-        "total": 121.04,
+        "total": 127.64,
         "worst": {
           "week": 11,
           "points": 26.04,
@@ -8766,13 +9797,13 @@
         "slots": [
           {
             "position": "QB",
-            "rank": 6,
+            "rank": 7,
             "depth": "fine"
           },
           {
             "position": "RB",
-            "rank": 6,
-            "depth": "fine"
+            "rank": 3,
+            "depth": "thin"
           },
           {
             "position": "WR",
@@ -8781,7 +9812,7 @@
           },
           {
             "position": "TE",
-            "rank": 12,
+            "rank": 11,
             "depth": "fine"
           }
         ],
@@ -8792,18 +9823,14 @@
           },
           {
             "key": "production",
-            "rank": 12
-          },
-          {
-            "key": "trade_value",
             "rank": 11
           },
           {
             "key": "depth",
-            "rank": 10
+            "rank": 12
           }
         ],
-        "read": "Soft at TE. Thin at WR."
+        "read": "Soft at TE. Thin at RB and WR."
       }
     },
     {
@@ -8813,18 +9840,98 @@
         "owner": "pdurkim",
         "avatar_url": "https://sleepercdn.com/uploads/82f016b067c953a0114de9edf0f22849.jpg"
       },
-      "wins": 10,
-      "losses": 12,
-      "points_for": 1191.28,
+      "wins": 12,
+      "losses": 14,
+      "points_for": 1388.41,
       "moves": {
-        "adds": 10,
-        "drops": 12,
+        "adds": 16,
+        "drops": 16,
         "trades": 8,
         "weeks": [
           {
+            "week": 13,
+            "adds": [
+              {
+                "player_id": "6039",
+                "name": "Ty Johnson",
+                "position": "RB",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "7567",
+                "name": "Kenny Gainwell",
+                "position": "RB"
+              }
+            ],
+            "trades": []
+          },
+          {
+            "week": 12,
+            "adds": [
+              {
+                "player_id": "4039",
+                "name": "Cooper Kupp",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 5
+              },
+              {
+                "player_id": "13294",
+                "name": "Makai Lemon",
+                "position": "WR",
+                "kind": "waiver",
+                "bid": 12
+              },
+              {
+                "player_id": "13305",
+                "name": "Mike Washington Jr.",
+                "position": "RB",
+                "kind": "free_agent",
+                "bid": null
+              },
+              {
+                "player_id": "13317",
+                "name": "Ted Hurst III",
+                "position": "WR",
+                "kind": "free_agent",
+                "bid": null
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "13305",
+                "name": "Mike Washington Jr.",
+                "position": "RB"
+              },
+              {
+                "player_id": "13317",
+                "name": "Ted Hurst III",
+                "position": "WR"
+              }
+            ],
+            "trades": []
+          },
+          {
             "week": 11,
-            "adds": [],
-            "drops": [],
+            "adds": [
+              {
+                "player_id": "CLE",
+                "name": "Cleveland Browns",
+                "position": "DEF",
+                "kind": "waiver",
+                "bid": 3
+              }
+            ],
+            "drops": [
+              {
+                "player_id": "11563",
+                "name": "Bo Nix",
+                "position": "QB"
+              }
+            ],
             "trades": [
               {
                 "with": [
@@ -9301,13 +10408,13 @@
           "games": 4
         },
         {
-          "player_id": "NYJ",
-          "name": "New York Jets",
+          "player_id": "CLE",
+          "name": "Cleveland Browns",
           "position": "DEF",
-          "week": 5,
-          "points": 18.8,
-          "projection": 8.05,
-          "games": 1
+          "week": 11,
+          "points": 23.15,
+          "projection": 13.54,
+          "games": 2
         }
       ],
       "top_performers": [
@@ -9315,9 +10422,9 @@
           "player_id": "7523",
           "name": "Trevor Lawrence",
           "position": "QB",
-          "points": 189.7,
-          "games": 10,
-          "per_game": 19.0
+          "points": 217.68,
+          "games": 12,
+          "per_game": 18.1
         },
         {
           "player_id": "6801",
@@ -9331,9 +10438,17 @@
           "player_id": "7547",
           "name": "Amon-Ra St. Brown",
           "position": "WR",
-          "points": 96.8,
-          "games": 7,
+          "points": 124.0,
+          "games": 9,
           "per_game": 13.8
+        },
+        {
+          "player_id": "5967",
+          "name": "Tony Pollard",
+          "position": "RB",
+          "points": 96.4,
+          "games": 6,
+          "per_game": 16.1
         },
         {
           "player_id": "12490",
@@ -9342,14 +10457,6 @@
           "points": 86.1,
           "games": 5,
           "per_game": 17.2
-        },
-        {
-          "player_id": "10859",
-          "name": "Sam LaPorta",
-          "position": "TE",
-          "points": 85.4,
-          "games": 10,
-          "per_game": 8.5
         }
       ],
       "weeks": [
@@ -9418,10 +10525,22 @@
           "points": 69.24,
           "median": 92.71,
           "won": false
+        },
+        {
+          "week": 12,
+          "points": 122.87,
+          "median": 109.78,
+          "won": true
+        },
+        {
+          "week": 13,
+          "points": 74.26,
+          "median": 96.58,
+          "won": false
         }
       ],
       "bench": {
-        "total": 155.0,
+        "total": 166.55,
         "worst": {
           "week": 8,
           "points": 40.1,
@@ -9440,23 +10559,23 @@
         "slots": [
           {
             "position": "QB",
-            "rank": 2,
-            "depth": "deep"
+            "rank": 8,
+            "depth": "fine"
           },
           {
             "position": "RB",
-            "rank": 5,
+            "rank": 4,
             "depth": "fine"
           },
           {
             "position": "WR",
-            "rank": 9,
+            "rank": 3,
             "depth": "fine"
           },
           {
             "position": "TE",
-            "rank": 1,
-            "depth": "fine"
+            "rank": 2,
+            "depth": "deep"
           }
         ],
         "parts": [
@@ -9466,18 +10585,14 @@
           },
           {
             "key": "production",
-            "rank": 5
-          },
-          {
-            "key": "trade_value",
-            "rank": 2
+            "rank": 7
           },
           {
             "key": "depth",
-            "rank": 3
+            "rank": 6
           }
         ],
-        "read": "Strong at QB and TE. Deep at QB."
+        "read": "Strong at WR and TE. Deep at TE."
       }
     }
   ]

@@ -18,7 +18,8 @@ If one rule fails during the run, the run stops and hands off to `4ag:plan`.
 ## What a quick run keeps
 
 - The builder never gives the Test verdict. A fresh Judge reads only the done conditions and the
-  evidence, and gives PASS, FAIL, or BLOCKED for each item.
+  evidence, and gives PASS, FAIL, or BLOCKED for each item. ADR 0040 amends this: the quick Judge reads and writes
+  the quick file, and edits only the `Test verdict:` line of each item in its brief.
 - A Bug shows red evidence before the fix and green evidence from the same loop after the fix.
 - The record stays in the local tracker, at `.scratch/bugs/<slug>.md` or `.scratch/quick-wins/<slug>.md`,
   because the notes may name league managers (ADR 0021).

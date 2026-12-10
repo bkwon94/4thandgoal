@@ -19,4 +19,4 @@
 - It checks no blurb. `facts/verifier.py` does.
 - It holds no odds engine and no rankings chapter. The rankings source gives both through the chapter port.
 - It writes no page. `week/page.py` writes `page.json`.
-- It builds no fact sheet of a proposed trade. `cornerstone/trade_facts.py` does.
+- It builds no fact sheet of a proposed trade. `analyzer/trade_facts.py` does.

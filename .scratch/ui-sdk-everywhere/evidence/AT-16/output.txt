@@ -1,0 +1,7 @@
+# cwd: <Spec worktree> at 8600fea2
+$ apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern apps/site packages/*/site packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs; echo "[oxlint exit $?]"; echo "--- count of design(no-raw-element) in the output:"; apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern apps/site packages/*/site | grep -c "no-raw-element"
+[oxlint exit 0]
+--- count of design(no-raw-element) in the output:
+0
+[exit 1]
+

@@ -1,0 +1,21 @@
+# Each command ran with the prefix `env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX`.
+# Given: a temp repo whose PR range base..HEAD has three commits that each change only VERDICTS.md. Run from the temp clone of the Spec branch.
+
+$ cd /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo18 && git log --oneline --name-only base..HEAD
+8f36f74 Judge round 3
+fx/VERDICTS.md
+1e1d556 Judge round 2
+fx/VERDICTS.md
+d6ab866 Judge round 1
+fx/VERDICTS.md
+exit code: 0
+
+# When:
+$ python3 -B scripts/verdict.py /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo18/fx/ACCEPTANCE.md --verdicts /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo18/fx/VERDICTS.md --evidence /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo18/fx/EVIDENCE.md --feature /private/tmp/claude-503/s/508444191939/scratchpad/ev-A/repo18/fx --commits base..HEAD
+1 offense.
+
+fx/VERDICTS.md:0  judge/rounds
+  VERDICTS.md has 3 Judge rounds: d6ab866, 1e1d556, 8f36f74. The limit is 2.
+  Rule: a spec gets at most two Judge rounds: the first round and one fix round (docs/adr/0026-the-judge-gives-the-test-verdicts.md).
+  Fix: tell Brian each test with no PASS. He decides on the work.
+exit code: 1

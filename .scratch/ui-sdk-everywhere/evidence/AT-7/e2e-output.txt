@@ -1,0 +1,8 @@
+# cwd: apps/site of a detached worktree of e0f536a3. Export: CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm build
+$ CLIENT=cpc pnpm exec playwright test --retries=0 --project=floor e2e/menu-sheet.spec.ts -g "swipe"
+Running 1 test using 1 worker
+
+  ✓  1 [floor] › e2e/menu-sheet.spec.ts:166:5 › a swipe toward the band closes the menu sheet, and the menu button takes the focus back (2.5s)
+
+  1 passed (3.0s)
+EXIT 0

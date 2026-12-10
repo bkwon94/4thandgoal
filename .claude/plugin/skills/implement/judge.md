@@ -2,7 +2,7 @@
 
 Stage 4 of `4ag:implement`. A fresh subagent, the Judge, gives the Test verdict of each acceptance test `AT-<n>`. It writes `.scratch/<slug>/VERDICTS.md`. The check `verdict` reads that file (ADR 0026).
 
-The orchestrator built the work, so it never writes a Test verdict of its own in `VERDICTS.md`. It only copies the lines of the Judge. The Judge did not build the work. It reads only the acceptance tests and the evidence.
+The orchestrator built the work, so it never writes a Test verdict of its own in `VERDICTS.md`. It changes no line of the file. Only the Judge writes it. The Judge did not build the work. It reads only the acceptance tests and the evidence.
 
 ## Before the first round
 
@@ -69,9 +69,8 @@ Then reply with the full text of VERDICTS.md.
    ```
 
 2. Commit the file alone: `git add .scratch/<slug>/VERDICTS.md`, then `git commit -m "Record the Test verdicts of the Judge"`. The hook must pass.
-3. Run `git show --stat HEAD`. The commit must change only `VERDICTS.md`.
 
-Each round is one new commit, so each change to a Test verdict leaves a trace. Never amend a round. Never write a Test verdict by hand. In a round on some tests only, copy the lines of the Judge, as "Some tests only" shows.
+Each round is one new commit, so each change to a Test verdict leaves a trace. Never amend a round. Never write a Test verdict by hand. In a round on some tests only, the Judge edits its own lines, as "Some tests only" shows.
 
 The check reads each offense:
 
@@ -82,7 +81,7 @@ The check reads each offense:
 
 ## The fix round
 
-A FAIL gets one fix round. There is never a second fix round.
+A FAIL gets one fix round.
 
 1. Read the reason of the Judge for each failed test.
 2. Fix the cause on the Spec branch, in its own commit. Use `tdd` when the fix changes behavior. The hook must pass.
@@ -91,7 +90,7 @@ A FAIL gets one fix round. There is never a second fix round.
 5. Commit `EVIDENCE.md` and the changed files of `evidence/` with the message `Record the evidence of <slug> again`. The hook must pass.
 6. Get the two SHAs again with `git hash-object`.
 7. Start a fresh Judge. Never send the brief to the first Judge again. Give it the brief of the first round, with the new SHAs. Add the lines of "Some tests only" at its end, then the line of "After a fix".
-8. Copy the reply of the Judge into `VERDICTS.md`, as "Some tests only" shows.
+8. The Judge edits `VERDICTS.md` itself. Check its edit, as "Some tests only" shows.
 9. Check and commit the round, as above.
 
 ### Some tests only
@@ -101,15 +100,20 @@ Add these lines to the brief when the Judge checks only some tests:
 ````text
 Judge only these tests: AT-<n>, AT-<m>. These lines replace the steps above where they differ.
 
-Write no file. Reply with only the line AT-<n>: ... of each test above, in the order of ACCEPTANCE.md. Write no other word.
+VERDICTS.md exists. Edit <worktree>/.scratch/<slug>/VERDICTS.md this way:
+
+1. Replace the line AT-<n>: ... of each test above with its new line. Do not read the old line, and use no word of it.
+2. Set the two SHA lines to the SHAs above.
+3. Change no other line.
+
+Then reply with only the new line AT-<n>: ... of each test above, in the order of ACCEPTANCE.md. Write no other word.
 ````
 
-The Judge of such a round does not see the old lines of `VERDICTS.md`, so an old FAIL reason does not steer it. The orchestrator writes its reply into the file:
+The Judge of such a round does not read the old lines of `VERDICTS.md`, so an old FAIL reason does not steer it. It writes its own lines and the two SHA lines into the file. The orchestrator changes no line of it:
 
-1. Copy each line `AT-<n>: ...` of the reply word for word into `VERDICTS.md`. Replace the line of that test.
-2. Set the two SHA lines to the new SHAs.
-3. Change no other line.
-4. Run `git diff -U0 .scratch/<slug>/VERDICTS.md`. Only the two SHA lines and the lines of the named tests may change.
+1. Run `python3 scripts/judge_diff.py .scratch/<slug>/VERDICTS.md AT-<n> AT-<m>`.
+2. On an Offense, run `git checkout -- .scratch/<slug>/VERDICTS.md`. Then start a fresh Judge on the named tests.
+3. Check and commit the round, as above.
 
 ### After a fix
 
@@ -127,7 +131,7 @@ After the fix round, a test that does not have PASS stops stage 4. If the Judge 
 2. Open no PR.
 3. Tell Brian the test and the reason of the Judge, quoted from `VERDICTS.md`.
 
-Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with `4ag:to-acceptance` and Brian.
+Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with `4ag:to-acceptance` and Brian. After Brian approves a change of a test, load the skill `4ag:to-acceptance`.
 
 A test that `evidence.md` skipped, because its ticket is `blocked`, gets no fix round. Its FAIL stays until the ticket builds. Then [`pr.md`](pr.md#a-second-start) runs the Judge on it.
 
