@@ -14,7 +14,16 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from test_changed_apps import REPO, copy_selection, workspace, write  # noqa: E402
+from test_changed_apps import HERE, REPO, copy_selection, workspace, write  # noqa: E402
+
+
+class TheCommand(unittest.TestCase):
+    def test_the_command_prints_the_apps_on_one_line(self):
+        # HEAD against HEAD has no committed change, so only the files of the work tree count. Git reads each file of
+        # the work tree of a fresh clone, so the case sits here.
+        out = subprocess.run(["python3", "-B", str(HERE / "changed_apps.py"), "HEAD"], cwd=REPO,
+                             check=True, capture_output=True, text=True).stdout
+        self.assertEqual(len(out.splitlines()), 1 if out else 0)
 
 
 class TheStagedCheck(unittest.TestCase):

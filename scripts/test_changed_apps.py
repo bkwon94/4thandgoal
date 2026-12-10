@@ -1,11 +1,10 @@
 """
 Tests the selection of scripts/changed_apps.py: which apps and which packages a set of changed files checks.
 Each case writes a real workspace of pyproject.toml and package.json files into a temp folder.
-The dry runs of the Make command sit in scripts/slow/test_changed_apps_make.py.
+The dry runs of the Make command and the runs of the command in the repo sit in scripts/slow/test_changed_apps_make.py.
 """
 import json
 import shutil
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -258,12 +257,6 @@ class TheRepoWorkspace(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(select_apps(REPO, [path]), ["site", "pipeline", "api"])
                 self.assertEqual(select_packages(REPO, [path]), ["rankings"])
-
-    def test_the_command_prints_the_apps_on_one_line(self):
-        # HEAD against HEAD has no committed change, so only the files of the work tree count.
-        out = subprocess.run(["python3", "-B", str(HERE / "changed_apps.py"), "HEAD"], cwd=REPO,
-                             check=True, capture_output=True, text=True).stdout
-        self.assertEqual(len(out.splitlines()), 1 if out else 0)
 
 
 if __name__ == "__main__":
