@@ -44,7 +44,6 @@ jobs:
           sparse-checkout: |
             scripts/rerun.py
             scripts/scope.py
-            scripts/git_env.py
           sparse-checkout-cone-mode: false
 
       - name: Read the scope of the diff
@@ -95,7 +94,6 @@ jobs:
           path: rerun-main
           sparse-checkout: |
             scripts/rerun.py
-            scripts/git_env.py
           sparse-checkout-cone-mode: false
 
       - name: Find the members that the loops need

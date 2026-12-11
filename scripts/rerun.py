@@ -3,13 +3,12 @@ Runs the Red and Green commands of the quick file of a PR again: Red at the red 
 commit must pass, and the output of Red must hold each failure line that the Red block quotes (ADR 0037).
 """
 import argparse
+import os
 import re
 import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
-
-from git_env import clean_env
 
 # The folders of the quick files of 4ag:quick. See format.md of the skill.
 QUICK_FOLDERS = (".scratch/bugs", ".scratch/quick-wins")
@@ -78,6 +77,12 @@ class Item:
 def git(repo: Path, *args: str) -> str:
     return subprocess.run(["git", *args], cwd=repo, env=clean_env(), check=True, capture_output=True,
                           text=True).stdout
+
+
+def clean_env() -> dict[str, str]:
+    """The environment with no GIT_ variable. A git hook sets GIT_DIR and GIT_INDEX_FILE, which would point the git
+    calls and the loops at the index of the hook."""
+    return {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
 
 
 def quick_files(repo: Path, base: str, head: str) -> list[str]:
