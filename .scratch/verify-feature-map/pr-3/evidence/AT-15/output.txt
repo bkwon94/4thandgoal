@@ -1,0 +1,43 @@
+$ ls .claude/plugin/skills/verify
+ features
+ pick.json
+ SKILL.md
+exit code: 0
+
+$ rg -n '"steps"|closedSteps' .claude/plugin/skills/verify apps/site/scripts apps/site/e2e/smoke.ts
+exit code: 1
+
+$ bin/verify doctor
+fail: no instance is live
+next: bin/verify launch
+exit code: 2
+
+$ bin/verify smoke --out .scratch/verify-feature-map/pr-3/evidence/AT-15/analyzer Analyzer
+smoke: no instance is live, so the run launches its own instance of cpc
+launch cpc: site http://127.0.0.1:59520, API http://127.0.0.1:59521
+build cpc: 4.2 s
+build cpc: Trades closed
+ok: cpc is live in 4.4 s. Site http://127.0.0.1:59520, API http://127.0.0.1:59521
+browser webkit: start
+browser chromium: start
+ok: Analyzer 390x660 webkit: Open the analyzer
+ok: Analyzer 390x660 webkit: See the closed page (Trades closed)
+ok: Analyzer 390x660 webkit: Proof of the closed page (Trades closed)
+skipped: Analyzer 390x660 webkit: Give the passphrase (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Pick your team (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Pick team two (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Add a player to your side (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Add a player to team two (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Grade the trade (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Proof of the grade (Trades open): the build has Trades closed
+ok: Analyzer 390x660 webkit: Close
+PASS Analyzer 390x660 webkit in 1.3 s
+Smoke run: 1 feature, 1 passed, 0 failed
+stopped site: pid 77175
+stopped API: process group 74031
+port 59520 (site): free
+port 59521 (API): free
+ok: the instance of cpc is stopped, and each proof file stays
+ok: the smoke run of 1 feature is green. See .scratch/verify-feature-map/pr-3/evidence/AT-15/analyzer/smoke.log.
+exit code: 0
+

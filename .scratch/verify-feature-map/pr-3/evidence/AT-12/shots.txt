@@ -1,0 +1,4 @@
+$ find .scratch/verify-feature-map/pr-3/evidence/AT-12/smoke -name "*.png" | sort | xargs file
+.scratch/verify-feature-map/pr-3/evidence/AT-12/smoke/power-rankings/1280x800/ladder.png: PNG image data, 1280 x 800, 8-bit/color RGB, non-interlaced
+.scratch/verify-feature-map/pr-3/evidence/AT-12/smoke/power-rankings/390x660/ladder.png:  PNG image data, 390 x 660, 8-bit/color RGBA, non-interlaced
+exit code: 0

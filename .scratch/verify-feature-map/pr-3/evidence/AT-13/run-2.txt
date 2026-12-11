@@ -1,0 +1,27 @@
+$ bin/verify smoke --out .scratch/verify-feature-map/pr-3/evidence/AT-13/smoke-live "Power rankings"
+smoke: uses the live instance of cpc at http://127.0.0.1:59582: Doctor passes 8 of 8 checks
+browser webkit: start
+browser chromium: start
+ok: Power rankings 390x660 webkit: Open the ladder
+ok: Power rankings 390x660 webkit: See the latest week
+ok: Power rankings 390x660 webkit: Proof of the latest week
+ok: Power rankings 390x660 webkit: Switch the week
+ok: Power rankings 390x660 webkit: Open the details of a row
+ok: Power rankings 390x660 webkit: Proof of the past week
+ok: Power rankings 390x660 webkit: Menu entry (phone, tablet)
+skipped: Power rankings 390x660 webkit: Menu entry (tablet-wide, desktop): the size is phone
+ok: Power rankings 390x660 webkit: Close
+PASS Power rankings 390x660 webkit in 2.5 s
+ok: Power rankings 1280x800 chromium: Open the ladder
+ok: Power rankings 1280x800 chromium: See the latest week
+ok: Power rankings 1280x800 chromium: Proof of the latest week
+ok: Power rankings 1280x800 chromium: Switch the week
+ok: Power rankings 1280x800 chromium: Open the details of a row
+ok: Power rankings 1280x800 chromium: Proof of the past week
+skipped: Power rankings 1280x800 chromium: Menu entry (phone, tablet): the size is desktop
+ok: Power rankings 1280x800 chromium: Menu entry (tablet-wide, desktop)
+ok: Power rankings 1280x800 chromium: Close
+PASS Power rankings 1280x800 chromium in 1.3 s
+Smoke run: 1 feature, 1 passed, 0 failed
+ok: the smoke run of 1 feature is green. See .scratch/verify-feature-map/pr-3/evidence/AT-13/smoke-live/smoke.log.
+exit code: 0
