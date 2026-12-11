@@ -540,14 +540,14 @@ def position_ranks(week: Week) -> list[PositionRank]:
 
 
 def position_leaders(week: Week, positions: tuple[str, ...]) -> list[PositionLeader]:
-    """The top three started lines at each of `positions`, the positions of the League settings, in lineup order."""
+    """The top five started lines at each of `positions`, the positions of the League settings, in lineup order."""
     groups = _started_by_position(week)
     out = []
     for position in positions:
         ordered = groups[position]
         out.extend(
             PositionLeader(line=line, position=position, rank=i + 1, of=len(ordered), roster_id=rid)
-            for i, (line, rid) in enumerate(ordered[:3])
+            for i, (line, rid) in enumerate(ordered[:5])
         )
     return out
 

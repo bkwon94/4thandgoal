@@ -1,5 +1,5 @@
 /**
- * Position leaders: a chip for each position, and the top three started players of the chosen position,
+ * Position leaders: a chip for each position, and the top five started players of the chosen position,
  * then the sentences of the blurb on that position.
  * It is a client component, because the chosen chip is state.
  */
@@ -49,7 +49,7 @@ const SENTENCE_END = /(?<=[.!?])(?<!\b(?:Jr|Sr|St)\.)\s+/;
 
 /* The pipeline writes one blurb for the whole chapter, with no text per position.
    So the chapter shows only the sentences of the blurb that name the leader of the chosen board, in their order.
-   The leader, not any of the three, because a sentence on the top quarterback can name a receiver of the same roster.
+   The leader, not any of the five, because a sentence on the top quarterback can name a receiver of the same roster.
    A position whose leader no sentence names, such as DEF, shows no prose, so the text never describes another position. */
 function blurbFor(blurb: string | undefined, board: LeaderBoard | undefined): string | null {
   const leader = board?.rows[0]?.player;

@@ -599,6 +599,22 @@
           "nfl_team": "NE",
           "points": 23.8,
           "team": "Maye d'force B with U"
+        },
+        {
+          "rank": 4,
+          "player": "Jordan Love",
+          "player_id": "6804",
+          "nfl_team": "GB",
+          "points": 21.24,
+          "team": "Return of T Mac"
+        },
+        {
+          "rank": 5,
+          "player": "Bryce Young",
+          "player_id": "9228",
+          "nfl_team": "CAR",
+          "points": 19.84,
+          "team": "Lil Fridge"
         }
       ]
     },
@@ -628,6 +644,22 @@
           "nfl_team": "BUF",
           "points": 22.8,
           "team": "London Cooking"
+        },
+        {
+          "rank": 4,
+          "player": "Bhayshul Tuten",
+          "player_id": "12490",
+          "nfl_team": "JAX",
+          "points": 22.7,
+          "team": "Amon-Ra Dawg Your Team"
+        },
+        {
+          "rank": 5,
+          "player": "D'Andre Swift",
+          "player_id": "6790",
+          "nfl_team": "CHI",
+          "points": 21.0,
+          "team": "Maye d'force B with U"
         }
       ]
     },
@@ -657,6 +689,22 @@
           "nfl_team": "PIT",
           "points": 20.2,
           "team": "behold the lamb"
+        },
+        {
+          "rank": 4,
+          "player": "Jaxon Smith-Njigba",
+          "player_id": "9488",
+          "nfl_team": "SEA",
+          "points": 19.4,
+          "team": "Lil Fridge"
+        },
+        {
+          "rank": 5,
+          "player": "Matthew Golden",
+          "player_id": "12501",
+          "nfl_team": "GB",
+          "points": 19.4,
+          "team": "Bo Girds"
         }
       ]
     },
@@ -686,6 +734,22 @@
           "nfl_team": "SF",
           "points": 15.4,
           "team": "London Cooking"
+        },
+        {
+          "rank": 4,
+          "player": "Hunter Henry",
+          "player_id": "3214",
+          "nfl_team": "NE",
+          "points": 12.8,
+          "team": "Pukancun on 3"
+        },
+        {
+          "rank": 5,
+          "player": "Dallas Goedert",
+          "player_id": "5022",
+          "nfl_team": "PHI",
+          "points": 9.1,
+          "team": "Brock ‘N’ Roll"
         }
       ]
     },
@@ -715,6 +779,22 @@
           "nfl_team": "DEN",
           "points": 13.35,
           "team": "Lil Fridge"
+        },
+        {
+          "rank": 4,
+          "player": "Cleveland Browns",
+          "player_id": "CLE",
+          "nfl_team": "CLE",
+          "points": 9.75,
+          "team": "behold the lamb"
+        },
+        {
+          "rank": 5,
+          "player": "Tampa Bay Buccaneers",
+          "player_id": "TB",
+          "nfl_team": "TB",
+          "points": 9.65,
+          "team": "Brock ‘N’ Roll"
         }
       ]
     }
@@ -2094,16 +2174,26 @@
     "10213": "../../images/headshot-default.svg",
     "12545": "../../images/headshot-default.svg",
     "11564": "../../images/headshot-default.svg",
+    "6804": "../../images/headshot-default.svg",
+    "9228": "../../images/headshot-default.svg",
     "8151": "../../images/headshot-default.svg",
     "4034": "../../images/headshot-default.svg",
     "8138": "../../images/headshot-default.svg",
+    "12490": "../../images/headshot-default.svg",
+    "6790": "../../images/headshot-default.svg",
     "11632": "../../images/headshot-default.svg",
+    "9488": "../../images/headshot-default.svg",
+    "12501": "../../images/headshot-default.svg",
     "8131": "../../images/headshot-default.svg",
     "12517": "../../images/headshot-default.svg",
     "4217": "../../images/headshot-default.svg",
+    "3214": "../../images/headshot-default.svg",
+    "5022": "../../images/headshot-default.svg",
     "PIT": "../../images/headshot-default.svg",
     "KC": "../../images/headshot-default.svg",
     "DEN": "../../images/headshot-default.svg",
+    "CLE": "../../images/headshot-default.svg",
+    "TB": "../../images/headshot-default.svg",
     "12507": "../../images/headshot-default.svg",
     "12533": "../../images/headshot-default.svg",
     "5892": "../../images/headshot-default.svg",
@@ -2118,7 +2208,6 @@
     "4881": "../../images/headshot-default.svg",
     "8154": "../../images/headshot-default.svg",
     "11834": "../../images/headshot-default.svg",
-    "12490": "../../images/headshot-default.svg",
     "5850": "../../images/headshot-default.svg",
     "8146": "../../images/headshot-default.svg"
   },
