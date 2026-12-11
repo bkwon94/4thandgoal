@@ -223,7 +223,9 @@ describe("the main of the CLI", () => {
       home,
     );
     expect(result.code).toBe(1);
-    expect(result.last).toStartWith("fail:");
+    expect(result.last).toBe(
+      "fail: sh -c 'echo out; echo err >&2; exit 3' exited 3; wrote rec/output.txt",
+    );
     const text = readFileSync(join(home, "rec", "output.txt"), "utf8");
     expect(text).toBe(
       "$ sh -c 'echo out; echo err >&2; exit 3'\n--- stdout\nout\n--- stderr\nerr\nexit code: 3\n",
@@ -232,9 +234,10 @@ describe("the main of the CLI", () => {
 
   it("records a green command with exit 0", async () => {
     const home = tempHome();
-    const result = await cli(["run", "--out", "ok", "--", "echo", "page-json"], home);
+    const out = join(home, "ok");
+    const result = await cli(["run", "--out", out, "--", "echo", "page-json"], home);
     expect(result.code).toBe(0);
-    expect(result.last).toStartWith("ok:");
+    expect(result.last).toBe(`ok: echo page-json exited 0; wrote ${join(out, "output.txt")}`);
     expect(readFileSync(join(home, "ok", "output.txt"), "utf8")).toEndWith(
       "page-json\n--- stderr\nexit code: 0\n",
     );
