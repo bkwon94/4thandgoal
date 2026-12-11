@@ -1,0 +1,182 @@
+/**
+ * Proves the CLI verify on a real instance of cpc: the launch, Doctor, a browser session in WebKit and in Chromium, a
+ * failed action, a second launch, the count of builds, and the cleanup. The tests share one instance in a temp folder,
+ * so they run in order. bin/verify needs Node 24 and the API needs uv, so a runner without them skips the file.
+ */
+import { expect, test } from "@playwright/test";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createServer } from "node:net";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+
+const ROOT = join(process.cwd(), "..", "..");
+const VERIFY = join(ROOT, "bin", "verify");
+const HOME = mkdtempSync(join(tmpdir(), "verify-rules-"));
+const PROOF = join(HOME, "proof");
+const ENV = {
+  ...process.env,
+  VERIFY_HOME: HOME,
+  PATH: `${dirname(process.execPath)}:${process.env.PATH ?? ""}`,
+};
+const READY =
+  Number(process.versions.node.split(".")[0]) >= 24 && spawnSync("uv", ["--version"]).status === 0;
+
+type Run = { code: number | null; lines: string[]; last: string; ms: number };
+
+function verify(...args: string[]): Run {
+  const start = Date.now();
+  const result = spawnSync(VERIFY, args, {
+    env: ENV,
+    cwd: HOME,
+    encoding: "utf8",
+    timeout: 600_000,
+  });
+  const lines = `${result.stdout}${result.stderr}`.trim().split("\n");
+  return { code: result.status, lines, last: lines.at(-1) ?? "", ms: Date.now() - start };
+}
+
+type Instance = { site: { pid: number; port: number }; api: { pid: number; port: number } };
+type Session = { pid: number; port: number; browserPid: number };
+
+const instance = (): Instance => JSON.parse(readFileSync(join(HOME, "instance.json"), "utf8"));
+const session = (): Session => JSON.parse(readFileSync(join(HOME, "browser.json"), "utf8"));
+const builds = () =>
+  readFileSync(join(HOME, "launch.log"), "utf8").match(/^build cpc: [\d.]+ s$/gm)?.length ?? 0;
+
+function alive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function groupAlive(pid: number): boolean {
+  try {
+    process.kill(-pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function portFree(port: number): Promise<boolean> {
+  const server = createServer();
+  return new Promise((done) => {
+    server.once("error", () => done(false));
+    server.listen(port, "127.0.0.1", () => server.close(() => done(true)));
+  });
+}
+
+test.describe.configure({ mode: "serial", timeout: 600_000 });
+test.skip(!READY, "bin/verify needs Node 24, and the local API needs uv.");
+
+test.afterAll(() => {
+  if (existsSync(join(HOME, "instance.json")) || existsSync(join(HOME, "browser.json")))
+    verify("cleanup");
+  rmSync(HOME, { recursive: true, force: true });
+});
+
+test("a launch of cpc ends with ok: and the two URLs, and Doctor passes each check", () => {
+  const launch = verify("launch", "--client", "cpc");
+  expect(launch.code, launch.lines.join("\n")).toBe(0);
+  expect(launch.last).toMatch(
+    /^ok: cpc is live .* Site http:\/\/127\.0\.0\.1:\d+, API http:\/\/127\.0\.0\.1:\d+$/,
+  );
+  const doctor = verify("doctor");
+  expect(doctor.code, doctor.lines.join("\n")).toBe(0);
+  expect(doctor.lines.slice(0, -1).map((line) => line.split(":")[0])).toEqual([
+    "ok site process",
+    "ok API process",
+    "ok site port",
+    "ok API port",
+    "ok site page",
+    "ok API health",
+    "ok API URL in the served code",
+    "ok source of the build",
+  ]);
+  expect(doctor.last).toMatch(/^ok: 8 of 8 checks pass/);
+});
+
+test("a WebKit session at 390x660 keeps its page between calls through the passphrase sheet", () => {
+  const steps = [
+    ["browser", "open", "/", "--size", "phone"],
+    ["browser", "click", "--role", "radio"],
+    ["browser", "click", "--role", "button", "--name", "Skip"],
+    ["browser", "click", "--role", "button", "--name", "who has the best roster"],
+    ["browser", "expect", "--role", "dialog", "--name", "What is the league passphrase?"],
+    ["browser", "expect", "--role", "textbox", "--name", "League passphrase", "--focused"],
+  ];
+  for (const step of steps) {
+    const run = verify(...step);
+    expect(run.code, `${step.join(" ")}\n${run.lines.join("\n")}`).toBe(0);
+    expect(run.last).toMatch(/^ok:/);
+  }
+  expect(verify("browser", "open", "/").last).toBe("next: bin/verify browser close");
+});
+
+test("a failed action exits 1 in 5 s or less, with the ARIA snapshot and a fail: line", () => {
+  const run = verify("browser", "click", "--role", "button", "--name", "No such button");
+  expect(run.code).toBe(1);
+  expect(run.ms).toBeLessThanOrEqual(5000);
+  expect(run.lines.some((line) => line.includes('dialog "What is the league passphrase?"'))).toBe(
+    true,
+  );
+  expect(run.last).toMatch(/^fail: click role button/);
+});
+
+test("a closed session exits 2 and names the open", () => {
+  const close = verify("browser", "close");
+  expect(close.code).toBe(0);
+  const run = verify("browser", "expect", "--role", "dialog");
+  expect(run.code).toBe(2);
+  expect(run.last).toBe("next: bin/verify browser open <route>");
+});
+
+test("a Chromium session at the desktop size shows The Ladder and writes a shot 1280 px wide", () => {
+  expect(verify("browser", "open", "/rankings/", "--size", "desktop").last).toContain(
+    "in chromium at 1280x800",
+  );
+  expect(verify("browser", "expect", "--role", "heading", "--name", "The Ladder").code).toBe(0);
+  const shot = verify("browser", "screenshot", "--path", join(PROOF, "ladder.png"));
+  expect(shot.last).toMatch(/^ok: wrote a 1280x800 shot/);
+  expect(readFileSync(join(PROOF, "ladder.png")).readUInt32BE(16)).toBe(1280);
+  expect(verify("browser", "close").code).toBe(0);
+});
+
+test("a second launch exits 2, starts no build, and names the cleanup", () => {
+  const before = builds();
+  const run = verify("launch", "--client", "cpc");
+  expect(run.code).toBe(2);
+  expect(run.last).toBe("next: bin/verify cleanup");
+  expect(builds()).toBe(before);
+  expect(verify("doctor").code).toBe(0);
+});
+
+test("perf: three drives of one page on one instance take one build", () => {
+  for (let drive = 0; drive < 3; drive += 1) {
+    expect(verify("browser", "open", "/rankings/").code).toBe(0);
+    expect(verify("browser", "expect", "--role", "heading", "--name", "The Ladder").code).toBe(0);
+    expect(verify("browser", "close").code).toBe(0);
+  }
+  expect(builds()).toBeLessThanOrEqual(1);
+});
+
+test("the cleanup stops the site, the API, and the browser, frees each port, and keeps the proof", async () => {
+  expect(verify("browser", "open", "/rankings/").code).toBe(0);
+  const { site, api } = instance();
+  const browser = session();
+  const run = verify("cleanup");
+  expect(run.code, run.lines.join("\n")).toBe(0);
+  expect(run.lines.filter((line) => line.startsWith("stopped "))).toHaveLength(3);
+  expect(run.lines.filter((line) => line.endsWith(": free"))).toHaveLength(3);
+  for (const pid of [site.pid, browser.pid, browser.browserPid]) expect(alive(pid)).toBe(false);
+  expect(groupAlive(api.pid)).toBe(false);
+  for (const port of [site.port, api.port, browser.port]) expect(await portFree(port)).toBe(true);
+  expect(existsSync(join(PROOF, "ladder.png"))).toBe(true);
+  const doctor = verify("doctor");
+  expect(doctor.code).toBe(2);
+  expect(doctor.last).toBe("next: bin/verify launch");
+});

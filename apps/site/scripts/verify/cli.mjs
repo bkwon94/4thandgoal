@@ -1,0 +1,308 @@
+/**
+ * The commands of the CLI verify: the spec of each command, the argument parse, the help, and the main. Each command ends
+ * with a line that starts with ok: or fail:. A usage error or a missing precondition exits 2.
+ */
+import { homeOf } from "./instance.mjs";
+import { CliError, failLines, nearest } from "./output.mjs";
+
+const HANDLE = { role: "value", name: "value", text: "value", selector: "value" };
+const HANDLE_USAGE = "(--role <role> [--name <name>] | --text <text> | --selector <selector>)";
+export const SIZES = ["phone", "tablet", "tablet-wide", "desktop"];
+export const BROWSERS = ["webkit", "chromium"];
+
+const ACTIONS = {
+  open: {
+    usage:
+      "bin/verify browser open <route> [--size phone|tablet|tablet-wide|desktop] [--browser webkit|chromium]",
+    about:
+      "Opens one page of the instance in a browser session that stays open between calls. phone is 390x660 in WebKit, tablet is 810x980 and tablet-wide is 1080x740 in WebKit, desktop is 1280x800 in Chromium.",
+    example: "bin/verify browser open /rankings/ --size phone",
+    flags: { size: SIZES, browser: BROWSERS },
+    route: true,
+  },
+  click: {
+    usage: `bin/verify browser click ${HANDLE_USAGE}`,
+    about: "Clicks the first element of the handle. A handle is a role and an accessible name.",
+    example: 'bin/verify browser click --role tab --name "Week 12"',
+    flags: HANDLE,
+    handle: "required",
+  },
+  fill: {
+    usage: `bin/verify browser fill ${HANDLE_USAGE} --value <text>`,
+    about: "Types the value into the first field of the handle.",
+    example: 'bin/verify browser fill --role textbox --name "League passphrase" --value localtest',
+    flags: { ...HANDLE, value: "value" },
+    handle: "required",
+    required: ["value"],
+  },
+  press: {
+    usage: `bin/verify browser press --key <key> [${HANDLE_USAGE}]`,
+    about: "Presses one key, on the element of the handle or on the page.",
+    example: "bin/verify browser press --key Escape",
+    flags: { ...HANDLE, key: "value" },
+    handle: "optional",
+    required: ["key"],
+  },
+  scroll: {
+    usage: `bin/verify browser scroll (--to top|end | ${HANDLE_USAGE})`,
+    about: "Scrolls the element of the handle into view, or the page to its top or its end.",
+    example: 'bin/verify browser scroll --role heading --name "The Ladder"',
+    flags: { ...HANDLE, to: ["top", "end"] },
+    handle: "optional",
+  },
+  expect: {
+    usage: `bin/verify browser expect ${HANDLE_USAGE} [--focused]`,
+    about:
+      "Passes when the element of the handle is visible, and with --focused when it has the focus.",
+    example: 'bin/verify browser expect --role dialog --name "What is the league passphrase?"',
+    flags: { ...HANDLE, focused: "switch" },
+    handle: "required",
+  },
+  snapshot: {
+    usage: "bin/verify browser snapshot [--aria] [--path <file>]",
+    about:
+      "Gives the ARIA snapshot of the page: each role and name that a handle can use. --path writes it to a file.",
+    example: "bin/verify browser snapshot --aria --path ladder.aria.txt",
+    flags: { aria: "switch", path: "value" },
+  },
+  screenshot: {
+    usage: "bin/verify browser screenshot --path <file>",
+    about: "Writes a shot of the viewport of the page as a PNG.",
+    example: "bin/verify browser screenshot --path ladder.png",
+    flags: { path: "value" },
+    required: ["path"],
+  },
+  close: {
+    usage: "bin/verify browser close",
+    about: "Closes the browser session. The instance stays live.",
+    example: "bin/verify browser close",
+    flags: {},
+  },
+};
+
+export const COMMANDS = {
+  launch: {
+    usage: "bin/verify launch [--client <slug>]",
+    about:
+      "Builds one client against its own local API, and keeps a site server and the API alive on free ports. The default client is cpc.",
+    example: "bin/verify launch --client cpc",
+    flags: { client: "value" },
+  },
+  doctor: {
+    usage: "bin/verify doctor",
+    about: "Checks the live instance and changes nothing. Exit 1 when a check fails.",
+    example: "bin/verify doctor",
+    flags: {},
+  },
+  browser: {
+    usage: `bin/verify browser <action> [<option> ...], with the actions ${Object.keys(ACTIONS).join(", ")}`,
+    about:
+      "Sends one user action to the page of the browser session. A failed action exits 1 and prints the ARIA snapshot.",
+    example: "bin/verify browser open / --size phone",
+    actions: ACTIONS,
+  },
+  run: {
+    usage: "bin/verify run --out <folder> -- <command> [<arg> ...]",
+    about:
+      "Runs a terminal command in the current folder, and writes the command, its stdout, its stderr, and its exit code to <folder>/output.txt.",
+    example: "bin/verify run --out evidence/AT-6/help -- make -C apps/pipeline help",
+    flags: { out: "value" },
+    required: ["out"],
+    rest: true,
+  },
+  cleanup: {
+    usage: "bin/verify cleanup",
+    about:
+      "Stops the browser session, the site server, and the API of the instance, and checks each port. It keeps each proof file.",
+    example: "bin/verify cleanup",
+    flags: {},
+  },
+  help: {
+    usage: "bin/verify help [<command> [<action>]]",
+    about: "Prints the help of the CLI, of one command, or of one browser action.",
+    example: "bin/verify help browser click",
+    flags: {},
+  },
+};
+
+const TOP_USAGE = `Usage: bin/verify <command> [<option> ...], with the commands ${Object.keys(COMMANDS).join(", ")}`;
+
+const usageOf = (spec) => `Usage: ${spec.usage}`;
+
+function readFlags(words, spec) {
+  const flags = {};
+  const positionals = [];
+  const known = Object.keys(spec.flags);
+  for (let index = 0; index < words.length; index += 1) {
+    const word = words[index];
+    if (!word.startsWith("--")) {
+      positionals.push(word);
+      continue;
+    }
+    const [name, inline] = word.slice(2).split(/=(.*)/s);
+    const kind = spec.flags[name];
+    if (!kind) {
+      const message = known.length
+        ? `unknown flag "${word}". The nearest flag is "--${nearest(name, known)}".`
+        : `unknown flag "${word}". This command takes no flag.`;
+      throw new CliError(2, message, { usage: usageOf(spec) });
+    }
+    if (kind === "switch") {
+      flags[name] = true;
+      continue;
+    }
+    const value = inline ?? words[(index += 1)];
+    if (value === undefined || value === "")
+      throw new CliError(2, `the flag "--${name}" needs a value`, { usage: usageOf(spec) });
+    if (Array.isArray(kind) && !kind.includes(value)) {
+      const choices = `${kind.slice(0, -1).join(", ")}, or ${kind.at(-1)}`;
+      throw new CliError(
+        2,
+        `--${name} takes ${choices}, not "${value}". The nearest is "${nearest(value, kind)}".`,
+        {
+          usage: usageOf(spec),
+        },
+      );
+    }
+    flags[name] = value;
+  }
+  return { flags, positionals };
+}
+
+function checkHandle(flags, spec, label) {
+  const given = ["role", "text", "selector"].filter((key) => key in flags);
+  const stop = (message) => new CliError(2, message, { usage: usageOf(spec) });
+  if ("name" in flags && !("role" in flags)) throw stop("--name needs --role");
+  if (given.length > 1) throw stop(`${label} takes one of --role, --text, and --selector`);
+  if (spec.handle === "required" && given.length === 0)
+    throw stop(`${label} needs --role, --text, or --selector`);
+}
+
+/* The parse of one call: the command, the browser action, the flags, the positionals, the words after --, and --help. */
+export function parseCommand(argv) {
+  const dash = argv.indexOf("--");
+  const words = dash === -1 ? argv : argv.slice(0, dash);
+  const rest = dash === -1 ? [] : argv.slice(dash + 1);
+  const help = words.includes("--help") || words.includes("-h");
+  const plain = words.filter((word) => word !== "--help" && word !== "-h");
+  const [command, ...tail] = plain;
+  if (!command) {
+    if (help) return { command: "help", positionals: [], flags: {}, rest, help: false };
+    throw new CliError(2, "name a command", { usage: TOP_USAGE, next: "bin/verify help" });
+  }
+  const top = COMMANDS[command];
+  if (!top) {
+    const near = nearest(command, Object.keys(COMMANDS));
+    throw new CliError(2, `unknown command "${command}". The nearest command is "${near}".`, {
+      usage: TOP_USAGE,
+      next: `bin/verify ${near} --help`,
+    });
+  }
+  if (command === "help") return { command, positionals: tail, flags: {}, rest, help: false };
+  let spec = top;
+  let action;
+  let args = tail;
+  if (top.actions) {
+    [action, ...args] = tail;
+    if (!action) {
+      if (help) return { command, flags: {}, positionals: [], rest, help };
+      throw new CliError(2, "name a browser action", {
+        usage: usageOf(top),
+        next: "bin/verify browser --help",
+      });
+    }
+    spec = top.actions[action];
+    if (!spec) {
+      const near = nearest(action, Object.keys(top.actions));
+      throw new CliError(2, `unknown action "${action}". The nearest action is "${near}".`, {
+        usage: usageOf(top.actions[near]),
+        next: `bin/verify browser ${near} --help`,
+      });
+    }
+  }
+  if (help) return { command, action, flags: {}, positionals: [], rest, help };
+  const label = action ? `${command} ${action}` : command;
+  const { flags, positionals } = readFlags(args, spec);
+  const routes = spec.route ? 1 : 0;
+  if (spec.route && !positionals[0]?.startsWith("/"))
+    throw new CliError(2, `${label} needs a route that starts with /`, { usage: usageOf(spec) });
+  if (positionals.length > routes)
+    throw new CliError(2, `${label} takes no word "${positionals[routes]}"`, {
+      usage: usageOf(spec),
+    });
+  for (const name of spec.required ?? [])
+    if (!(name in flags))
+      throw new CliError(2, `${label} needs --${name}`, { usage: usageOf(spec) });
+  if (spec.handle) checkHandle(flags, spec, label);
+  if (spec.rest && rest.length === 0)
+    throw new CliError(2, `${label} needs a command after --`, { usage: usageOf(spec) });
+  if (!spec.rest && dash !== -1)
+    throw new CliError(2, `${label} takes no words after --`, { usage: usageOf(spec) });
+  return { command, action, flags, positionals, rest, help };
+}
+
+/* The help of the CLI, of one command, or of one browser action. Each help names one real example of this repo. */
+export function helpLines(command, action) {
+  if (!command) {
+    return [
+      TOP_USAGE,
+      "Drives a live instance of one client: one command per user action.",
+      ...Object.entries(COMMANDS).map(([name, spec]) => `  ${name.padEnd(8)} ${spec.about}`),
+      "Example: bin/verify launch --client cpc",
+      "Run bin/verify <command> --help for the help of one command.",
+      "ok: help of bin/verify",
+    ];
+  }
+  const top = COMMANDS[command];
+  if (!top) throw parseError([command]);
+  const spec = action ? top.actions?.[action] : top;
+  if (!spec) throw parseError([command, action]);
+  const lines = [usageOf(spec), spec.about];
+  if (spec.actions && !action)
+    lines.push(
+      ...Object.entries(spec.actions).map(([name, each]) => `  ${name.padEnd(10)} ${each.about}`),
+    );
+  return [
+    ...lines,
+    `Example: ${spec.example}`,
+    `ok: help of bin/verify ${[command, action].filter(Boolean).join(" ")}`,
+  ];
+}
+
+function parseError(argv) {
+  try {
+    parseCommand(argv);
+  } catch (error) {
+    return error;
+  }
+  return new CliError(2, `no help for ${argv.join(" ")}`, { next: "bin/verify help" });
+}
+
+const HANDLERS = {
+  launch: async () => (await import("./launch.mjs")).launchCommand,
+  doctor: async () => (await import("./doctor.mjs")).doctorCommand,
+  browser: async () => (await import("./browser.mjs")).browserCommand,
+  run: async () => (await import("./run.mjs")).runCommand,
+  cleanup: async () => (await import("./cleanup.mjs")).cleanupCommand,
+};
+
+/* Runs one call of the CLI, and gives its exit code. */
+export async function main(
+  argv,
+  { home = homeOf(), cwd = process.cwd(), write = (line) => console.log(line) } = {},
+) {
+  try {
+    const parsed = parseCommand(argv);
+    if (parsed.help || parsed.command === "help") {
+      const [command, action] = parsed.help ? [parsed.command, parsed.action] : parsed.positionals;
+      for (const line of helpLines(command, action)) write(line);
+      return 0;
+    }
+    const handler = await HANDLERS[parsed.command]();
+    return await handler(parsed, { home, cwd, write });
+  } catch (error) {
+    const stop = error instanceof CliError ? error : new CliError(1, error.message.split("\n")[0]);
+    for (const line of failLines(stop)) write(line);
+    return stop.code;
+  }
+}

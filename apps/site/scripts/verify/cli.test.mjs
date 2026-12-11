@@ -1,0 +1,223 @@
+/** Tests of the argument parse, the nearest-name message, the help, and the run command of the CLI verify. */
+import { afterAll, describe, expect, it } from "bun:test";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { COMMANDS, helpLines, main, parseCommand } from "./cli.mjs";
+import { writeInstance } from "./instance.mjs";
+import { editDistance, failLines, nearest, CliError } from "./output.mjs";
+
+const homes = [];
+afterAll(() => {
+  for (const home of homes) rmSync(home, { recursive: true, force: true });
+});
+
+function tempHome() {
+  const home = mkdtempSync(join(tmpdir(), "verify-cli-"));
+  homes.push(home);
+  return home;
+}
+
+function stopOf(argv) {
+  try {
+    parseCommand(argv);
+  } catch (error) {
+    return error;
+  }
+  throw new Error(`${argv.join(" ")} did not stop`);
+}
+
+/* Runs the CLI in a temp instance folder, and gives its exit code and its lines. */
+async function cli(argv, home = tempHome(), cwd = home) {
+  const lines = [];
+  const code = await main(argv, { home, cwd, write: (line) => lines.push(line) });
+  return { code, lines, last: lines.at(-1) };
+}
+
+describe("the argument parse", () => {
+  it("reads a flag with its value, in both forms", () => {
+    expect(parseCommand(["launch", "--client", "norcal"]).flags).toEqual({ client: "norcal" });
+    expect(parseCommand(["launch", "--client=norcal"]).flags).toEqual({ client: "norcal" });
+  });
+
+  it("reads a browser action, its route, and its flags", () => {
+    const parsed = parseCommand(["browser", "open", "/rankings/", "--size", "phone"]);
+    expect(parsed).toMatchObject({
+      command: "browser",
+      action: "open",
+      positionals: ["/rankings/"],
+    });
+    expect(parsed.flags).toEqual({ size: "phone" });
+  });
+
+  it("reads a switch with no value", () => {
+    const parsed = parseCommand([
+      "browser",
+      "expect",
+      "--role",
+      "textbox",
+      "--name",
+      "League passphrase",
+      "--focused",
+    ]);
+    expect(parsed.flags).toEqual({ role: "textbox", name: "League passphrase", focused: true });
+  });
+
+  it("keeps each word after -- of run as the command, flags too", () => {
+    const parsed = parseCommand([
+      "run",
+      "--out",
+      "evidence/help",
+      "--",
+      "make",
+      "-C",
+      "apps/pipeline",
+      "--help",
+    ]);
+    expect(parsed.flags).toEqual({ out: "evidence/help" });
+    expect(parsed.rest).toEqual(["make", "-C", "apps/pipeline", "--help"]);
+    expect(parsed.help).toBe(false);
+  });
+
+  it("sees --help before -- as a call for help", () => {
+    expect(parseCommand(["browser", "click", "--help"])).toMatchObject({
+      action: "click",
+      help: true,
+    });
+  });
+});
+
+describe("the nearest-name message", () => {
+  it("names the nearest command and the usage line for an unknown command, with exit 2", () => {
+    const error = stopOf(["brwser", "open", "/"]);
+    expect(error).toBeInstanceOf(CliError);
+    expect(error.code).toBe(2);
+    expect(error.message).toBe('unknown command "brwser". The nearest command is "browser".');
+    expect(error.usage).toStartWith("Usage: bin/verify <command>");
+    expect(error.next).toBe("bin/verify browser --help");
+  });
+
+  it("names the nearest action of browser", () => {
+    const error = stopOf(["browser", "clik", "--role", "tab"]);
+    expect(error.message).toBe('unknown action "clik". The nearest action is "click".');
+    expect(error.usage).toStartWith("Usage: bin/verify browser click");
+  });
+
+  it("names the nearest flag of the command for an unknown flag", () => {
+    const error = stopOf(["browser", "click", "--role", "button", "--nmae", "Skip"]);
+    expect(error.code).toBe(2);
+    expect(error.message).toBe('unknown flag "--nmae". The nearest flag is "--name".');
+  });
+
+  it("stops on a flag with no value, a missing route, a missing handle, and a name with no role", () => {
+    expect(stopOf(["launch", "--client"]).message).toBe('the flag "--client" needs a value');
+    expect(stopOf(["browser", "open"]).message).toBe(
+      "browser open needs a route that starts with /",
+    );
+    expect(stopOf(["browser", "click"]).message).toBe(
+      "browser click needs --role, --text, or --selector",
+    );
+    expect(stopOf(["browser", "click", "--name", "Skip"]).message).toBe("--name needs --role");
+    expect(stopOf(["browser", "open", "/", "--size", "watch"]).message).toBe(
+      '--size takes phone, tablet, tablet-wide, or desktop, not "watch". The nearest is "phone".',
+    );
+    expect(stopOf(["run", "--out", "x"]).message).toBe("run needs a command after --");
+  });
+
+  it("gives the edit distance and the nearest name", () => {
+    expect(editDistance("brwser", "browser")).toBe(1);
+    expect(nearest("doctr", Object.keys(COMMANDS))).toBe("doctor");
+  });
+
+  it("ends a stop of exit 2 with the next: line, and a failure of exit 1 with the fail: line", () => {
+    expect(
+      failLines(new CliError(2, "no instance is live", { next: "bin/verify launch" })),
+    ).toEqual(["fail: no instance is live", "next: bin/verify launch"]);
+    expect(failLines(new CliError(1, "3 checks fail", { next: "bin/verify cleanup" }))).toEqual([
+      "next: bin/verify cleanup",
+      "fail: 3 checks fail",
+    ]);
+  });
+});
+
+describe("the help", () => {
+  it("gives each command and each browser action a usage line and one real example", () => {
+    const topics = Object.entries(COMMANDS).flatMap(([command, spec]) => [
+      [command],
+      ...Object.keys(spec.actions ?? {}).map((action) => [command, action]),
+    ]);
+    expect(topics.length).toBeGreaterThan(10);
+    for (const topic of topics) {
+      const lines = helpLines(...topic);
+      expect(lines[0]).toStartWith(`Usage: bin/verify ${topic.join(" ")}`);
+      expect(lines.some((line) => /^Example: bin\/verify \S/.test(line))).toBe(true);
+      expect(lines.at(-1)).toStartWith("ok:");
+    }
+  });
+
+  it("answers --help with exit 0 and help with exit 0", async () => {
+    const flag = await cli(["browser", "click", "--help"]);
+    expect(flag.code).toBe(0);
+    expect(flag.lines[0]).toStartWith("Usage: bin/verify browser click");
+    expect((await cli(["help", "run"])).lines[0]).toStartWith("Usage: bin/verify run");
+  });
+});
+
+describe("the main of the CLI", () => {
+  it("exits 2 on a misspelled command, and names browser", async () => {
+    const result = await cli(["brwser", "open", "/"]);
+    expect(result.code).toBe(2);
+    expect(result.lines.join("\n")).toContain('The nearest command is "browser"');
+  });
+
+  it("exits 2 for doctor with no instance, and names the launch on the last line", async () => {
+    const result = await cli(["doctor"]);
+    expect(result.code).toBe(2);
+    expect(result.last).toBe("next: bin/verify launch");
+  });
+
+  it("exits 2 for a browser action with no session, and names the open on the last line", async () => {
+    const home = tempHome();
+    writeInstance(home, {
+      client: "cpc",
+      league: "Cornerstone Fantasy Football League",
+      launchedAt: "2026-12-11T14:00:00.000Z",
+      site: { url: "http://127.0.0.1:51001", port: 51001, pid: 4101 },
+      api: { url: "http://127.0.0.1:51002", port: 51002, pid: 4102 },
+    });
+    const result = await cli(["browser", "expect", "--role", "dialog"], home);
+    expect(result.code).toBe(2);
+    expect(result.last).toBe("next: bin/verify browser open <route>");
+  });
+
+  it("records a command with its stdout, its stderr, and its exit code", async () => {
+    const home = tempHome();
+    const result = await cli(
+      ["run", "--out", "rec", "--", "sh", "-c", "echo out; echo err >&2; exit 3"],
+      home,
+    );
+    expect(result.code).toBe(1);
+    expect(result.last).toStartWith("fail:");
+    const text = readFileSync(join(home, "rec", "output.txt"), "utf8");
+    expect(text).toBe(
+      "$ sh -c 'echo out; echo err >&2; exit 3'\n--- stdout\nout\n--- stderr\nerr\nexit code: 3\n",
+    );
+  });
+
+  it("records a green command with exit 0", async () => {
+    const home = tempHome();
+    const result = await cli(["run", "--out", "ok", "--", "echo", "page-json"], home);
+    expect(result.code).toBe(0);
+    expect(result.last).toStartWith("ok:");
+    expect(readFileSync(join(home, "ok", "output.txt"), "utf8")).toEndWith(
+      "page-json\n--- stderr\nexit code: 0\n",
+    );
+  });
+
+  it("records a command that cannot start as exit code 127", async () => {
+    const home = tempHome();
+    const result = await cli(["run", "--out", "gone", "--", "no-such-command-of-verify"], home);
+    expect(result.code).toBe(1);
+    expect(readFileSync(join(home, "gone", "output.txt"), "utf8")).toEndWith("exit code: 127\n");
+  });
+});

@@ -20,6 +20,8 @@ REASONS = {
     "apps/site/scripts/export-closed.test.mjs": "It reads only the temp file that it writes.",
     "apps/site/scripts/run-with-api.test.mjs": "It reads only the temp files that its stand-in runs write.",
     "apps/site/scripts/network-leak-check.test.mjs": "It reads apps/site/package.json, which runs the full site suite.",
+    "apps/site/scripts/verify/cli.test.mjs": "It reads only the temp files that its run commands write.",
+    "apps/site/scripts/verify/doctor.test.mjs": "It reads only the temp folders and the temp git repo that it writes.",
     "apps/site/scripts/typecheck.test.mjs": "It reads apps/site/package.json, which runs the full site suite, and "
                                             "a temp folder that it writes.",
 }
