@@ -40,10 +40,10 @@ class Needs:
 
 
 SKILLS = {
+    "babysit": Needs(gh_login=True, sandbox=True),
     "build": Needs(files=("PLAN.md",), gh_login=True, sandbox=True),
     "plan": Needs(),
     "quick": Needs(sandbox=True),
-    "review": Needs(gh_login=True),
 }
 
 
