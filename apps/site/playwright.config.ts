@@ -37,7 +37,7 @@ export default defineConfig({
   },
   projects: [
     // The project "rules" proves each scan of the floor, and each rule of the evidence runner, the smoke run, and the start of
-    // its local API, on small real pages.
+    // its local API, on small real pages. It also drives the CLI verify on a real instance of cpc.
     {
       name: "rules",
       testMatch: [
@@ -45,6 +45,7 @@ export default defineConfig({
         "evidence-rules.spec.ts",
         "smoke-rules.spec.ts",
         "local-api-rules.spec.ts",
+        "verify-rules.spec.ts",
       ],
     },
     // The project "floor" runs the floor on the static export in out/ of the current CLIENT, and checks the hero scene of

@@ -1,0 +1,34 @@
+$ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-1/evidence/AT-2/sheet.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - heading "Ask about 💿 🐑" [level=1]
+    - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+    - button "Clear"
+    - article "who has the best roster":
+      - paragraph: who has the best roster
+      - status:
+        - list "Steps":
+          - listitem: Reading the league…
+    - group "Suggestions":
+      - button "More"
+      - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+      - 'button "Playoff race: Clinched, seed 4"'
+      - 'button "Week recap: You scored 148.51, 1st of 12"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+- alert
+- dialog "What is the league passphrase?":
+  - text: Cornerstone Fantasy Football League
+  - heading "What is the league passphrase?" [level=2]
+  - paragraph: Type it once. This device keeps it.
+  - form "Passphrase":
+    - textbox "League passphrase"
+    - button "Use this passphrase" [disabled]
+  - button "Not now"

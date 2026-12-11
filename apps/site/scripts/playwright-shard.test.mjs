@@ -6,7 +6,7 @@ import { describe, expect, it } from "bun:test";
 import { resetModules } from "../test/reset-modules";
 import { stubEnv } from "../test/stubs";
 import { shardOfEnv } from "./playwright-shard.mjs";
-import { inShard, testTime, UNKNOWN_MS } from "./playwright-shard-reporter.mjs";
+import { inShard, serialUnitOf, testTime, UNKNOWN_MS } from "./playwright-shard-reporter.mjs";
 import { timingsOf } from "./playwright-timings.mjs";
 import TIMINGS from "../playwright-timings.json";
 
@@ -67,6 +67,28 @@ describe("the split of the shard reporter", () => {
       );
       expect(shards.flat().toSorted()).toEqual(tests.toSorted());
     }
+  });
+});
+
+describe("the split of a serial suite", () => {
+  const file = { _parallelMode: "serial", parent: { _parallelMode: "none" } };
+  const serial = ["s1", "s2", "s3", "s4"].map((title) => ({ title, parent: file }));
+  const loose = ["l1", "l2", "l3"].map((title) => ({ title, parent: { _parallelMode: "none" } }));
+
+  it("names the outermost serial suite as the unit of a test, and the test itself outside one", () => {
+    expect(serialUnitOf(serial[0])).toBe(file);
+    expect(serialUnitOf(loose[0])).toBe(loose[0]);
+  });
+
+  it("keeps each test of a serial suite in one shard, so a later test never runs without the first", () => {
+    const tests = [...serial, ...loose];
+    const shards = Array.from({ length: 7 }, (_, index) =>
+      inShard(tests, { current: index + 1, total: 7 }, { unitOf: serialUnitOf }),
+    );
+    expect(shards.filter((each) => each.some((test) => serial.includes(test)))).toEqual([
+      expect.arrayContaining(serial),
+    ]);
+    expect(shards.flat()).toHaveLength(tests.length);
   });
 });
 

@@ -220,12 +220,21 @@ jobs:
         with:
           package_json_file: apps/site/package.json
 
+      # bin/verify of the project "rules" needs Node 24 or later.
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
+
+      # The local API of bin/verify runs on uv, which reads the Python version from the root .python-version.
+      # setup-uv publishes no major tag from v8 on, so the step names the full release.
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
 
       # One install at the root fills the whole pnpm workspace from the root lock file.
       - name: Install the site dependencies

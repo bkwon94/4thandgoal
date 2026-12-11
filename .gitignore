@@ -18,6 +18,8 @@ apps/site/public/[0-9][0-9][0-9][0-9]/
 apps/site/public/brand/
 apps/site/public/_redirects
 apps/site/wrangler.jsonc
+# The CLI verify keeps its live instance here: the pids, the copy of the export, and the logs. bin/verify cleanup stops it.
+.verify/
 # Playwright writes the trace and the page snapshot of each failed floor test here.
 apps/site/test-results/
 # A local API store is a SQLite file in a folder under data/. A store can hold secrets, and the repo is public, so no
