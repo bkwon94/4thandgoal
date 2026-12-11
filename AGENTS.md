@@ -79,6 +79,7 @@ after this file, then reads one ticket in the tracker.
 ## Rules and their checks
 
 Each rule has a check that fails on a break. When Brian corrects an agent, add the rule and its check here in the same change.
+`/pstack:reflect` reviews one session. `/pstack:correct` holds a repeated mistake with a check and adds its row to this table.
 
 | Rule | Check |
 | --- | --- |

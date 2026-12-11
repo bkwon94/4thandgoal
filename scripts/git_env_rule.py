@@ -30,7 +30,6 @@ KEPT = {
     "scripts/judge_diff.py": "A Step script acts on the checkout of its caller, and no hook runs it.",
     "scripts/merge_ticket.py": "A Step script acts on the checkout of its caller, and no hook runs it.",
     "scripts/pr_record.py": "A Step script acts on the checkout of its caller, and no hook runs it.",
-    "scripts/retro_run.py": "A Step script acts on the checkout of its caller, and no hook runs it.",
     "scripts/scope.py": "A Step script acts on the checkout of its caller, and no hook runs it.",
     "scripts/worktree.py": "A Step script acts on the checkout of its caller, and no hook runs it.",
     "scripts/test_adr_index.py": "It lists the tracked files of the repo itself from the root, so a staged file counts.",

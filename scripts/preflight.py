@@ -43,7 +43,6 @@ SKILLS = {
     "implement": Needs(files=("PRD.md", "ACCEPTANCE.md", "issues"), gh_login=True, sandbox=True),
     "plan": Needs(),
     "quick": Needs(sandbox=True),
-    "retro": Needs(gh_login=True),
     "review": Needs(gh_login=True),
     "to-acceptance": Needs(files=("PRD.md",)),
     "to-spec": Needs(),
