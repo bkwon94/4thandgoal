@@ -1,0 +1,206 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 13":
+      - /url: /2026/week-13/
+    - link "Power Rankings":
+      - /url: /rankings/
+    - link "The Race":
+      - /url: /sim/2026/
+    - link "Managers":
+      - /url: /2026/managers/
+  - button "Switch to dark theme"
+- navigation "Chapters":
+  - list:
+    - listitem:
+      - link "Season So Far":
+        - /url: "#season"
+    - listitem:
+      - link "Roster":
+        - /url: "#roster"
+    - listitem:
+      - link "Best Adds":
+        - /url: "#best-adds"
+    - listitem:
+      - link "Top Performers":
+        - /url: "#top-performers"
+    - listitem:
+      - link "Moves":
+        - /url: "#moves"
+- main:
+  - link "← All Managers":
+    - /url: /2026/managers/
+  - region "Lil Fridge":
+    - text: 19-7 · 1st of 12
+    - heading "Lil Fridge" [level=1]
+    - text: TeamJu Grade after week 13
+    - button "Grade B, how the grade reads": B
+    - text: Strong at QB. Deep at QB. Thin at WR.
+    - list "Results By Week":
+      - listitem: W 1
+      - listitem: W 2
+      - listitem: W 3
+      - listitem: L 4
+      - listitem: W 5
+      - listitem: W 6
+      - listitem: L 7
+      - listitem: L 8
+      - listitem: W 9
+      - listitem: W 10
+      - listitem: W 11
+      - listitem: W 12
+      - listitem: W 13
+    - group "Hero Numbers": Playoff 45% no change Bye 98% Seed 1st
+  - heading "Season So Far" [level=2]
+  - img "Points per week against the league median"
+  - list "Legend":
+    - listitem: Points
+    - listitem: League Median
+    - listitem: Win
+    - listitem: Loss
+  - group "Season Numbers": Points For 1473.64 Vs Median 9-4 High Week 156.52 week 2
+  - text: Points Left On The Bench 128.14 points
+  - paragraph: "Your best lineup would have scored 128.14 more points this season. Worst in week 1: 27.5 points, Deebo Samuel Sr. sat."
+  - group "Roster Grade":
+    - text: Roster Grade B
+    - paragraph: Strong at QB. Deep at QB. Thin at WR.
+    - list "Grade Dial":
+      - listitem:
+        - 'img "Projection Ahead: 4th of 12, 50% of the grade"': 4th of 12 Projection Ahead 50% of the grade
+      - listitem:
+        - 'img "Season Production: 3rd of 12, 33% of the grade"': 3rd of 12 Season Production 33% of the grade
+      - listitem:
+        - 'img "Depth And Holes: 10th of 12, 17% of the grade"': 10th of 12 Depth And Holes 17% of the grade
+  - heading "Roster" [level=2]
+  - list "Slot Ranks":
+    - listitem: QB 1st of 12 · deep
+    - listitem: RB 9th of 12 · fine
+    - listitem: WR 2nd of 12 · thin
+    - listitem: TE 4th of 12 · fine
+  - list "Grade Parts":
+    - listitem: Projection Ahead 4th of 12
+    - listitem: Season Production 3rd of 12
+    - listitem: Depth And Holes 10th of 12
+  - heading "Best Adds" [level=2]
+  - list:
+    - listitem: Bryce Young QB · Added week 2 · 11 games 161.48 174.1 proj
+    - listitem: Denver Broncos DEF · Added week 5 · 9 games 75.9 68.2 proj
+    - listitem: Khalil Shakir WR · Added week 6 · 8 games 69.7 54.8 proj
+  - heading "Top Performers" [level=2]
+  - list:
+    - listitem: Jaxon Smith-Njigba WR · 12 starts 251.16 20.9 a game
+    - listitem: Christian McCaffrey RB · 12 starts 245.1 20.4 a game
+    - listitem: Travis Kelce TE · 12 starts 123.2 10.3 a game
+    - listitem: Caleb Williams QB · 6 starts 122.54 20.4 a game
+    - listitem: Derrick Henry RB · 9 starts 106.58 11.8 a game
+  - heading "Moves" [level=2]
+  - group "Move Totals":
+    - text: Adds 20
+    - 'img "The most adds in one week: 3, in week 1, week 4, and week 6."'
+    - text: Drops 19
+    - 'img "The most drops in one week: 3, in week 1."'
+    - text: Trades 2
+    - img "A trade in week 4."
+  - group "Week 13":
+    - text: Week 13
+    - list:
+      - listitem: Devaughn Vele WR · $0 bid
+      - listitem: Courtland Sutton WR · Dropped
+      - listitem: Mark Andrews TE · Dropped
+  - group "Week 12": Week 12 No moves.
+  - group "Week 11":
+    - text: Week 11
+    - list:
+      - listitem: Xavier Worthy WR · $0 bid
+      - listitem: J.K. Dobbins RB · Dropped
+  - group "Week 10":
+    - text: Week 10
+    - list:
+      - listitem: Mark Andrews TE · $5 bid
+      - listitem: Green Bay Packers DEF · Dropped
+  - group "Week 9":
+    - text: Week 9
+    - list:
+      - listitem: Green Bay Packers DEF · $2 bid
+      - listitem: Michael Mayer TE · Dropped
+  - group "Week 8":
+    - text: Week 8
+    - list:
+      - listitem: Tyler Allgeier RB · $30 bid
+      - listitem: Michael Mayer TE · Free agent
+      - listitem: George Holani RB · Dropped
+      - listitem: DeMario Douglas WR · Dropped
+  - group "Week 7":
+    - text: Week 7
+    - list:
+      - listitem: George Holani RB · Free agent
+      - listitem: Courtland Sutton WR · Free agent
+      - listitem: Jameis Winston QB · Dropped
+      - listitem: Tank Dell WR · Dropped
+  - group "Week 6":
+    - text: Week 6
+    - list:
+      - listitem: DeMario Douglas WR · $17 bid
+      - listitem: Tank Dell WR · $7 bid
+      - listitem: Khalil Shakir WR · Free agent
+      - listitem: Dontayvion Wicks WR · Dropped
+      - listitem: T.J. Hockenson TE · Dropped
+  - group "Week 5":
+    - text: Week 5
+    - list:
+      - listitem: Denver Broncos DEF · Free agent
+      - listitem: Green Bay Packers DEF · Dropped
+  - group "Week 4":
+    - text: Week 4
+    - list:
+      - listitem: Jameis Winston QB · $1 bid
+      - listitem: T.J. Hockenson TE · $2 bid
+      - listitem: Jauan Jennings WR · Free agent
+      - listitem: Tyjae Spears RB · Dropped
+      - listitem: Jauan Jennings WR · Dropped
+      - listitem:
+        - group "Trade With The Blue Tent":
+          - text: Trade With
+          - link "The Blue Tent":
+            - /url: /2026/managers/1/
+          - text: Gave
+          - list "Gave":
+            - listitem: Rashee Rice WR
+            - listitem: Bucky Irving RB
+            - listitem: Davante Adams WR
+          - text: Got
+          - list "Got":
+            - listitem: Stefon Diggs WR
+            - listitem: Derrick Henry RB
+      - listitem:
+        - group "Trade With NFC Least":
+          - text: Trade With
+          - link "NFC Least":
+            - /url: /2026/managers/4/
+          - text: Gave
+          - list "Gave":
+            - listitem: Deebo Samuel Sr. WR
+          - text: Got
+          - list "Got":
+            - listitem: J.K. Dobbins RB
+  - group "Week 3": Week 3 No moves.
+  - group "Week 2":
+    - text: Week 2
+    - list:
+      - listitem: Bryce Young QB · $15 bid
+      - listitem: Green Bay Packers DEF · Free agent
+      - listitem: Keenan Allen WR · Dropped
+      - listitem: Minnesota Vikings DEF · Dropped
+  - group "Week 1":
+    - text: Week 1
+    - list:
+      - listitem: Dontayvion Wicks WR · Free agent
+      - listitem: Minnesota Vikings DEF · Free agent
+      - listitem: Detroit Lions DEF · Free agent
+      - listitem: Isiah Pacheco RB · Dropped
+      - listitem: Tank Dell WR · Dropped
+      - listitem: Detroit Lions DEF · Dropped
+- alert
