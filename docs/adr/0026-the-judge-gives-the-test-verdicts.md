@@ -1,5 +1,7 @@
 # The Judge gives the test verdicts of a spec PR
 
+Superseded in part by ADR 0042: the Judge reads the live boxes of the plan file and their evidence, not `ACCEPTANCE.md` and `EVIDENCE.md`. The rest holds.
+
 ADR 0020 made Brian give a test verdict for each acceptance test in one PR comment. That comment
 is the slow step at the end of each spec, and Brian checks most work on the local dev server
 anyway. We decided that a subagent, the Judge, gives each test verdict. Brian still merges.

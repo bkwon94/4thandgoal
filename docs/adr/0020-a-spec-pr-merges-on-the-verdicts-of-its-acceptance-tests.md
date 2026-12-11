@@ -7,6 +7,8 @@ review of the diff.
 
 Superseded by ADR 0026: the Judge, a subagent that did not build the work, now gives each test verdict, and Brian no longer posts one.
 
+Superseded in part by ADR 0042: the live boxes of the plan file replace `ACCEPTANCE.md`, and the spec branch goes. A PR still merges on its Test verdicts.
+
 ## The steps
 
 1. An agent runs `code-review` on the spec branch and fixes the findings.
