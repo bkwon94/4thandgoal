@@ -86,7 +86,7 @@ class PartialJudgeTest(unittest.TestCase):
         brief = re.search(r"````text\n(.+?)````", self.some_tests_only(), re.S).group(1)
         self.assertNotIn("Write no file", brief)
         self.assertIn("VERDICTS.md", brief)
-        self.assertIn("two SHA lines", brief)
+        self.assertIn("each SHA line", brief)
         self.assertIn("Change no other line", brief)
         self.assertRegex(brief, r"(?i)do not read the old line")
 

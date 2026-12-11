@@ -55,7 +55,7 @@ Test verdicts
 AT-1: PASS
 AT-2: FAIL <reason>
 
-Write one line for each test that is not Retired, in the order of ACCEPTANCE.md. Copy the two SHA lines as they are. Write no other word, heading, or note.
+Write one line for each test that is not Retired, in the order of ACCEPTANCE.md. Copy each SHA line as it is. Write no other word, heading, or note.
 
 Then reply with the full text of VERDICTS.md.
 ````
@@ -103,13 +103,13 @@ Judge only these tests: AT-<n>, AT-<m>. These lines replace the steps above wher
 VERDICTS.md exists. Edit <worktree>/.scratch/<slug>/VERDICTS.md this way:
 
 1. Replace the line AT-<n>: ... of each test above with its new line. Do not read the old line, and use no word of it.
-2. Set the two SHA lines to the SHAs above.
+2. Set each SHA line to its SHA above.
 3. Change no other line.
 
 Then reply with only the new line AT-<n>: ... of each test above, in the order of ACCEPTANCE.md. Write no other word.
 ````
 
-The Judge of such a round does not read the old lines of `VERDICTS.md`, so an old FAIL reason does not steer it. It writes its own lines and the two SHA lines into the file. The orchestrator changes no line of it:
+The Judge of such a round does not read the old lines of `VERDICTS.md`, so an old FAIL reason does not steer it. It writes its own lines and each SHA line into the file. The orchestrator changes no line of it:
 
 1. Run `python3 scripts/judge_diff.py .scratch/<slug>/VERDICTS.md AT-<n> AT-<m>`.
 2. On an Offense, run `git checkout -- .scratch/<slug>/VERDICTS.md`. Then start a fresh Judge on the named tests.

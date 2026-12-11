@@ -28,7 +28,6 @@ KEPT = {
     "scripts/api_change.py": "Only CI runs it, and CI sets no GIT_* variable.",
     "scripts/ci_select.py": "It reads the repo of its caller. Its test passes the owner env to the process.",
     "scripts/judge_diff.py": "A Step script acts on the checkout of its caller, and no hook runs it.",
-    "scripts/merge_ticket.py": "A Step script acts on the checkout of its caller, and no hook runs it.",
     "scripts/pr_record.py": "A Step script acts on the checkout of its caller, and no hook runs it.",
     "scripts/scope.py": "A Step script acts on the checkout of its caller, and no hook runs it.",
     "scripts/worktree.py": "A Step script acts on the checkout of its caller, and no hook runs it.",

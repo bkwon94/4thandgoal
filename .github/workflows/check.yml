@@ -102,6 +102,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
             !/.scratch/**/*.png
             !/.scratch/**/*.gif
             !/clients/*/data/**/players.json
@@ -156,6 +157,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
           sparse-checkout-cone-mode: false
 
       # The pnpm version comes from the packageManager field of the site package.json.
@@ -209,6 +211,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
           sparse-checkout-cone-mode: false
 
       # The pnpm version comes from the packageManager field of the site package.json.
@@ -314,6 +317,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
             !/.scratch/**/*.png
             !/.scratch/**/*.gif
           sparse-checkout-cone-mode: false
@@ -348,6 +352,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
             !/.scratch/**/*.png
             !/.scratch/**/*.gif
           sparse-checkout-cone-mode: false
@@ -388,6 +393,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
             !/.scratch/**/*.png
             !/.scratch/**/*.gif
           sparse-checkout-cone-mode: false
@@ -422,6 +428,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
           sparse-checkout-cone-mode: false
 
       # uv reads the Python version from the root .python-version, and the cache keys on the root lock file.
@@ -458,6 +465,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
           sparse-checkout-cone-mode: false
 
       # The pnpm version comes from the packageManager field of the site package.json.
@@ -517,6 +525,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
           sparse-checkout-cone-mode: false
       # The base of the diff is the head commit of the last green push run of Check on main, because each green run starts
       # the deploy. See scripts/api_change.py for the paths of the API. A failed gh call gives no base, so the job builds.
@@ -575,6 +584,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
             !/.scratch/**/*.png
             !/.scratch/**/*.gif
             !/clients/*/data/**/players.json
@@ -645,6 +655,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
             !/.scratch/**/*.png
             !/.scratch/**/*.gif
             !/clients/*/data/**/players.json
@@ -700,6 +711,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
             !/.scratch/**/*.png
             !/.scratch/**/*.gif
             !/clients/*/data/**/players.json

@@ -83,6 +83,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
           sparse-checkout-cone-mode: false
 
       # The run always reads its script from main. A PR that edits scripts/rerun.py must not judge itself.

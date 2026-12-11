@@ -83,6 +83,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
           sparse-checkout-cone-mode: false
 
       # The full history gives the merge base of the PR and main to the list of approved diffs.
@@ -95,6 +96,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.scratch/*/evidence/
+            !/.scratch/*/pr-*/evidence/
           sparse-checkout-cone-mode: false
 
       # uv reads the Python version from the root .python-version of each checkout.
