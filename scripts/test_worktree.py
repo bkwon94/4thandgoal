@@ -1,5 +1,5 @@
 """
-Tests scripts/worktree.py: the add of the worktree of a Spec branch or a Ticket branch. Each case builds a real git repo
+Tests scripts/worktree.py: the add of the worktree of a branch. Each case builds a real git repo
 in a temp folder and runs the script in this process, from the main checkout or from a worktree.
 """
 import contextlib

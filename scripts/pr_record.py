@@ -152,6 +152,6 @@ def acceptance_revisions(repo: Path, base: str, head: str) -> list[Finding]:
         return []
     return [Finding(path, after.get(test, before.get(test))[0][0], "acceptance/no-revision",
                     f"{test} changed, and `## Revisions` has no new dated line.",
-                    "get the approval of Brian with `4ag:to-acceptance`, then add the line `- <date>: <the change>`.",
+                    "get the approval of Brian, then add the line `- <date>: <the change>`.",
                     "a test of ACCEPTANCE.md changes only with Brian, and each change adds a dated Revision line")
             for test in sorted(changed, key=lambda test: int(test[3:]))]

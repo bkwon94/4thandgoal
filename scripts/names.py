@@ -3,7 +3,7 @@ Checks a PR title and body, or the text of a queue task, for the name of a leagu
 
 The repo is public, so no PR and no queue task names a league manager or a team (ADR 0021). GitHub keeps the edit
 history of a PR body, so the PR steps of the 4ag skills run this check before `gh pr create`. The verdict workflow
-runs it again on each PR, and `queue.py add` runs it on each new task. The quick file may hold a name. The PR may not.
+runs it again on each PR, and `queue.py add` runs it on each new task. The tracker may hold a name. The PR may not.
 
 The names are the display name and the team name of each user in clients/*/data/**/users.json. A name matches as a
 whole word, in any case. The output names the place of each hit and never the name.

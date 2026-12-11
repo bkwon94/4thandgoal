@@ -10,8 +10,8 @@ Run `python3 scripts/preflight.py <skill> [<slug>] [--dry-run]` at the root of t
 - A plan file must exist in the checkout, on the branch of the feature, or on `main`. Each gap names the skill that writes it.
 - A skill that calls GitHub needs `gh` and its login.
 - A skill that makes worktrees and opens a PR needs a sandbox that can write to `.git` and call `gh`. Each probe is a
-  read that changes nothing. A failed probe means the session needs the permission profile of the harness.
-- The check of the global skills needs the skill list of the session, a harness tool, so it stays in each skill.
+  read that changes nothing. A failed probe means the session needs the permission to write .git and call gh.
+- The check of the global skills needs the skill list of the session, so it stays in each skill.
 
 Exit code 0 means no gap. Exit code 1 means one gap or more, and each gap line gives the fix.
 """
@@ -107,7 +107,7 @@ def gh_gaps(root: Path, needs: Needs) -> list[str]:
 
 
 def sandbox_gaps(root: Path) -> list[str]:
-    fix = "Stop. Fix: tell Brian that the session needs the permission profile of the harness. Quote this line."
+    fix = "Stop. Fix: tell Brian that the session needs the permission to write .git and call gh. Quote this line."
     gaps = []
     common = run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], root)
     if common.returncode != 0 or not os.access(common.stdout.strip(), os.W_OK):

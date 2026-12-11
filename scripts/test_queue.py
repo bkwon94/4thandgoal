@@ -24,7 +24,7 @@ _spec = importlib.util.spec_from_file_location("queue_script", HERE / "queue.py"
 queue_script = importlib.util.module_from_spec(_spec)
 sys.modules["queue_script"] = queue_script
 _spec.loader.exec_module(queue_script)
-Queue, load_ticket, plan_push = queue_script.Queue, queue_script.load_ticket, queue_script.plan_push
+Queue = queue_script.Queue
 
 FIXTURES = HERE / "fixtures" / "queue"
 ROOT = FIXTURES / "root"
@@ -62,36 +62,7 @@ def option(command: list[str], flag: str) -> str:
     return command[command.index(flag) + 1]
 
 
-class APushOfANewTicket(unittest.TestCase):
-
-    def test_a_new_ticket_makes_its_section_and_its_task(self):
-        ticket = load_ticket(ROOT, ROOT / ZZ / "issues/01-zz-ready.md")
-        self.assertEqual(plan_push(ticket, queue()), [
-            ["label", "create", "--name", "ready-for-agent"],
-            ["section", "create", "--name", "zz-queue-check", "--project", "id:6j222rQrr58wHx9G"],
-            ["task", "add", "01 ZZ ready", "--project", "id:6j222rQrr58wHx9G", "--section", "zz-queue-check",
-             "--labels", "ready-for-agent", "--description",
-             "4ag: .scratch/zz-queue-check/issues/01-zz-ready.md\n"
-             "On the spec branch zz-queue-check.\n"
-             "A throwaway ticket for the acceptance tests of the queue. It names no real work."],
-        ])
-
-    def test_a_grill_decision_ticket_waits_on_brian(self):
-        add = plan_push(load_ticket(ROOT, ROOT / ZZ / "decisions/01-grill-zz-question.md"), queue())[-1]
-        self.assertEqual(add[2], "Decision 01: Does the grill ZZ question need Brian?")
-        self.assertEqual(option(add, "--labels"), "ready-for-human,decision")
-
-    def test_a_research_decision_ticket_waits_on_an_agent(self):
-        add = plan_push(load_ticket(ROOT, ROOT / ZZ / "decisions/02-research-zz-question.md"), queue())[-1]
-        self.assertEqual(add[2], "Decision 02: What does the research ZZ question find?")
-        self.assertEqual(option(add, "--labels"), "ready-for-agent,decision")
-        self.assertIn("Blocked by: 01", option(add, "--description"))
-        self.assertIn("A throwaway research question", option(add, "--description"))
-
-
 PUSHED = {"tasks": "tasks-zz.json", "sections": "sections-zz.json", "labels": "labels-flow.json"}
-# Brian set 01 to ready-for-human, added his label phone, set p1, and dragged 02 out of its section.
-TRIAGED = {**PUSHED, "tasks": "tasks-zz-triaged.json"}
 TASK_01 = "id:6j2Gr4hP2xQ9c5Rw"
 TASK_02 = "id:6j2Gr4j3Vv8fMRgx"
 DECISION_01 = "id:6j2Gr4mFg7XCJqQ2"
@@ -150,7 +121,7 @@ class APullOfTheTriageOfBrian(unittest.TestCase):
                              ("**Status:** Ready-for-human,", "ready-for-human")):
             with self.subTest(line):
                 self.ticket.write_text(self.ticket.read_text().replace("**Status:** ready-for-agent", line))
-                self.assertEqual(load_ticket(self.root, self.ticket).status, status)
+                self.assertEqual(queue_script._status(self.ticket.read_text()), status)
                 self.ticket.write_text(self.ticket.read_text().replace(line, "**Status:** ready-for-agent"))
 
     def test_a_write_replaces_a_plain_status_line(self):
@@ -191,53 +162,6 @@ class APullOfTheTriageOfBrian(unittest.TestCase):
         self.assertEqual(self.ticket.read_text(), before)
         self.assertEqual(len(out.getvalue().splitlines()), 1)
         self.assertTrue(out.getvalue().startswith("warning: the queue pull of zz-queue-check failed: NO_TD"))
-
-
-class TheAppLabel(unittest.TestCase):
-
-    def test_a_shared_feature_takes_the_app_of_its_subfolder(self):
-        path = ".scratch/manager-pages/site/issues/11-the-bench-sentence-and-the-odds-change-words.md"
-        ticket = load_ticket(ROOT, ROOT / path)
-        add = plan_push(ticket, queue())[-1]
-        self.assertEqual(option(add, "--section"), "manager-pages")
-        self.assertEqual(option(add, "--labels"), "ready-for-human,site")
-        self.assertIn("\nApp: site\n", option(add, "--description"))
-
-    def test_both_in_the_state_row_gives_site_and_pipeline(self):
-        ticket = load_ticket(ROOT, ROOT / ".scratch/todoist-queue/issues/03-push-makes-one-task-match-one-ticket.md")
-        add = plan_push(ticket, queue())[-1]
-        self.assertEqual(option(add, "--labels"), "ready-for-agent,site,pipeline")
-        self.assertIn("\nApp: site, pipeline\n", option(add, "--description"))
-
-    def test_a_feature_with_no_state_row_reads_the_apps_line_of_its_prd(self):
-        ticket = load_ticket(ROOT, ROOT / ".scratch/front-door/issues/01-the-front-door-shell.md")
-        self.assertIn("\nApp: site, pipeline, api\n", ticket.description)
-
-    def test_a_feature_with_no_row_and_no_prd_gets_no_app(self):
-        add = plan_push(load_ticket(ROOT, ROOT / ZZ / "issues/01-zz-ready.md"), queue())[-1]
-        self.assertNotIn("App:", option(add, "--description"))
-
-
-class TheLink(unittest.TestCase):
-
-    def test_a_ticket_on_main_links_to_github(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "repo"
-            shutil.copytree(ROOT, root)
-            for args in (["init", "-q", "-b", "main"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t",
-                                                                          "commit", "-q", "-m", "fixture"]):
-                subprocess.run(["git", "-C", str(root), *args], check=True, env=clean_env())
-            ticket = load_ticket(root, root / ZZ / "issues/01-zz-ready.md")
-        self.assertEqual(ticket.description.splitlines()[1], "https://github.com/bkwon94/4thandgoal/blob/main/"
-                                                             ".scratch/zz-queue-check/issues/01-zz-ready.md")
-
-    def test_a_ticket_off_main_names_its_spec_branch(self):
-        ticket = load_ticket(ROOT, ROOT / ".scratch/todoist-queue/issues/03-push-makes-one-task-match-one-ticket.md")
-        lines = ticket.description.splitlines()
-        self.assertEqual(lines[:3], ["4ag: .scratch/todoist-queue/issues/03-push-makes-one-task-match-one-ticket.md",
-                                     "App: site, pipeline", "On the spec branch todoist-queue."])
-        self.assertNotIn("github.com", ticket.description)
-        self.assertTrue(lines[3].startswith("An agent runs one command"))
 
 
 class TheTdCall(unittest.TestCase):
@@ -357,72 +281,6 @@ class AQuickFile(unittest.TestCase):
         for args in (["init", "-q", "-b", "main"], ["add", "-A"],
                      ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "fixture"]):
             subprocess.run(["git", "-C", str(self.root), *args], check=True, env=clean_env())
-
-    def push(self, folder: str, slug: str, queue_: Queue) -> list[list[str]]:
-        file = self.quick_file(folder, slug)
-        return plan_push(load_ticket(self.root, file), queue_)
-
-    def test_a_bugs_file_goes_into_the_section_bugs_and_makes_no_section_bugs(self):
-        labels = queue().labels | set(queue_script.FLOW_LABELS)
-        existing = Queue("p1", {"Bugs": self.BUGS_SECTION}, [], labels)
-        plan = self.push("bugs", "fix-the-draw", existing)
-        self.assertEqual(option(plan[-1], "--section"), f"id:{self.BUGS_SECTION}")
-        self.assertNotIn(["section", "create"], [command[:2] for command in plan])
-
-    def test_a_bugs_file_makes_the_section_with_its_mapped_name(self):
-        plan = self.push("bugs", "fix-the-draw", queue())
-        self.assertIn(["section", "create", "--name", "Bugs", "--project", "id:6j222rQrr58wHx9G"], plan)
-        self.assertEqual(option(plan[-1], "--section"), "Bugs")
-
-    def test_two_quick_wins_files_make_the_section_quick_wins_once(self):
-        first = self.push("quick-wins", "one", queue())
-        # The first push makes the section. The queue read after it holds the section, so the second push does not.
-        after = Queue("p1", {"Quick Wins": "6j2Gq9xQuickWins1"}, [], queue().labels | set(queue_script.FLOW_LABELS))
-        second = self.push("quick-wins", "two", after)
-        self.assertEqual(sum(command[:2] == ["section", "create"] for command in first), 1)
-        self.assertEqual(sum(command[:2] == ["section", "create"] for command in second), 0)
-        self.assertEqual(option(first[-1], "--section"), "Quick Wins")
-        self.assertEqual(option(second[-1], "--section"), "id:6j2Gq9xQuickWins1")
-
-    def test_a_moved_quick_task_goes_to_its_mapped_section(self):
-        file = self.quick_file("quick-wins", "move-me")
-        task = {**self.TASK, "content": "Fix the move-me", "sectionId": "other",
-                "description": "4ag: .scratch/quick-wins/move-me.md"}
-        plan = plan_push(load_ticket(self.root, file), Queue("p1", {}, [task], queue().labels))
-        self.assertIn(["task", "move", f"id:{task['id']}", "--project", "id:p1", "--section", "Quick Wins"], plan)
-
-    def test_a_quick_file_has_no_number_and_its_title_is_its_h1_alone(self):
-        ticket = load_ticket(self.root, self.quick_file("bugs", "pick-owner"))
-        self.assertEqual(ticket.title, "Fix the pick-owner")
-
-    def test_a_push_after_a_take_keeps_the_title_and_the_text_of_brian(self):
-        file = self.quick_file("bugs", "pick-owner")
-        filed = {"id": "6j2Gr9TakeTask01", "content": "Pick owner is wrong", "labels": ["phone"],
-                 "sectionId": self.BUGS_SECTION, "description": "It shows the first owner.\nSee week 8."}
-        sections = {"Bugs": self.BUGS_SECTION}
-        _, take = queue_script.plan_take("Pick owner is wrong", ".scratch/bugs/pick-owner.md",
-                                         Queue("p1", sections, [filed], set()))
-        # The queue after the take holds the description that the take wrote.
-        taken = {**filed, "description": option(take[0], "--description")}
-        plan = plan_push(load_ticket(self.root, file), Queue("p1", sections, [taken], set(queue_script.FLOW_LABELS)))
-        self.assertEqual(plan, [["task", "update", "id:6j2Gr9TakeTask01", "--labels", "phone,in-progress"]])
-
-    def test_a_new_quick_task_names_the_branch_of_its_run(self):
-        for folder, branch in (("bugs", "bug-fix-the-draw"), ("quick-wins", "win-fix-the-draw")):
-            with self.subTest(folder):
-                ticket = load_ticket(self.root, self.quick_file(folder, "fix-the-draw"))
-                self.assertIn(f"\nOn the branch {branch}.", ticket.description)
-
-    def test_a_push_labels_every_task_that_a_take_claimed_for_the_quick_file(self):
-        file = self.quick_file("bugs", "two-items")
-        key = "4ag: .scratch/bugs/two-items.md"
-        first = {"id": "6j2Gr9TakeTask01", "content": "First bug", "labels": [], "sectionId": self.BUGS_SECTION,
-                 "description": f"{key}\nThe first note."}
-        second = {**first, "id": "6j2Gr9TakeTask02", "content": "Second bug", "description": f"{key}\nThe second."}
-        plan = plan_push(load_ticket(self.root, file),
-                         Queue("p1", {"Bugs": self.BUGS_SECTION}, [first, second], set(queue_script.FLOW_LABELS)))
-        self.assertEqual(plan, [["task", "update", "id:6j2Gr9TakeTask01", "--labels", "in-progress"],
-                                ["task", "update", "id:6j2Gr9TakeTask02", "--labels", "in-progress"]])
 
     def test_a_sweep_completes_the_done_quick_task_and_its_wait_task_and_never_archives_bugs(self):
         self.quick_file("bugs", "fix-the-draw", status="done")

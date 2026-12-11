@@ -1313,44 +1313,48 @@ _Avoid_: Admin, owner, a real name
 
 ## Workflow
 
+**Plan file**:
+The one file of a feature, `.scratch/<feature>/PLAN.md`, that `4ag:plan` writes and Brian gives one go on. It says what changes, has one section per PR with seven boxes, and ends with what stays unproven.
+_Avoid_: PRD, roadmap, design doc
+
+**Live box**:
+The box of a PR section of a plan file that holds its acceptance tests, each with the lines Flow, When, and Then.
+_Avoid_: Test plan, QA box, live test (alone)
+
+**Run folder**:
+The folder that holds the evidence and the `VERDICTS.md` of one section of a plan file: `.scratch/<feature>/` for a plan with one section, else `.scratch/<feature>/pr-<n>/`.
+_Avoid_: Output folder, evidence folder
+
+**Variation**:
+A `4ag` skill that copies a pstack playbook, names its version, and lists only the steps where it differs.
+_Avoid_: Fork, wrapper, override
+
 **Map**:
-The optional page that sets the destination of a feature, what is decided, what is not yet specified, and what is out of scope.
+The optional page of an old feature that sets its destination, what is decided, what is not yet specified, and what is out of scope. A plan feature has none. `scripts/map_rule.py` still checks the maps of old features.
 _Avoid_: Roadmap, overview, brief
 
-**Fog**:
-A part of a feature that is not yet specified. It stays on the map until a decision ticket clears it.
-_Avoid_: Unknowns, TBD, open questions
-
 **Decision ticket**:
-A note that records one choice of a feature and how it was reached, by a grill, a research, a prototype, or a spec.
+A note of an old feature that records one choice and how it was reached. A plan feature has none. `scripts/map_rule.py` still checks the decision tickets of old features.
 _Avoid_: ADR, decision log, design note
 
 **Spec**:
-The statement of one feature: what it does and how a reader proves it works.
-_Avoid_: PRD, requirements, design doc
-
-**Spec branch**:
-The branch that holds all the work of one spec. It merges into the record branch as one squashed pull request.
-_Avoid_: Feature branch, topic branch, epic branch
-
-**Ticket branch**:
-The short-lived local branch for one ticket of a spec. It merges into its spec branch.
-_Avoid_: Task branch, sub-branch, work branch
+The statement of one old feature in its `PRD.md`: what it does and how a reader proves it works. A plan feature has a plan file in its place. `scripts/tracker_formats_rule.py` still checks the header of each spec.
+_Avoid_: PRD (alone), requirements, design doc
 
 **Record branch**:
-The branch that holds only work that passed its acceptance tests. No agent commits on it, except to publish a week.
+The branch `main`. It takes work only through the squash merge of a PR by Brian. No agent commits on it, except to publish a week.
 _Avoid_: Trunk, master, default branch, release branch
 
 **Acceptance test**:
-A statement of behavior that a reader checks on the finished work, with evidence, to decide if the spec is met.
+A statement of behavior, `AT-<n>`, that a reader checks on the finished work, with evidence. A plan file holds it in a Live box. An old feature holds it in `ACCEPTANCE.md`, which `scripts/acceptance_rule.py` still checks.
 _Avoid_: Test case, QA step, check, criterion
 
 **Test verdict**:
-The word PASS, FAIL, or BLOCKED that the Judge gives to one acceptance test, or to one done condition of a quick run. Only a test verdict counts toward a merge. A FAIL from Brian overrides it.
+The word PASS, FAIL, or BLOCKED that the Judge gives to one acceptance test. Only a test verdict counts toward a merge. A FAIL from Brian overrides it.
 _Avoid_: Verdict (alone), lean (that is the advice of the analyzer), result, approval, sign-off, status
 
 **Judge**:
-The subagent that reads only the acceptance tests and their evidence, and gives each test its Test verdict. In a quick run, it reads only the done conditions and their evidence. It did not build the work.
+The fresh subagent that reads only the acceptance tests and their evidence, and gives each test its Test verdict. It did not build the work.
 _Avoid_: Grader, reviewer, checker, QA agent
 
 **Evidence**:
@@ -1358,35 +1362,31 @@ The files and the observation that show what the finished work does for one acce
 _Avoid_: Proof, result, QA output
 
 **Evidence flag**:
-A note from Jev that the evidence of one acceptance test may not show what the test asks. It holds a reason and is never a Test verdict.
+A note from Jev that the evidence of one acceptance test of an old feature may not show what the test asks. It holds a reason and is never a Test verdict. A plan feature has none. `scripts/pr_record.py` still checks the flags of old features.
 _Avoid_: Pre-check, screen, pre-verdict, lint
 
 **Queue**:
-The Todoist project `4thandgoal`, where Brian sees and orders the open work. It owns priority, order, triage, and ideas. The tracker in `.scratch/` owns the content and done-ness of each ticket.
+The Todoist project `4thandgoal`, where Brian files and orders new work. Its sections Bugs and Quick Wins are the intake of `4ag:fix`. The tracker in `.scratch/` owns the content and done-ness of the work.
 _Avoid_: Board, backlog, Todoist tracker, mirror
 
 **Wait task**:
-A task in the queue that marks one step that waits on Brian, such as a PRD to approve or a PR to merge.
+A task in the queue that marks one step that waits on Brian, such as a PR to merge.
 _Avoid_: Reminder, gate, approval task
 
 **Merge sweep**:
-The step at the start of each `4ag` skill that finds each merged spec PR and closes its tasks in the queue.
+The step at the start of each `4ag` skill that finds each merged PR of a wait task and closes its tasks in the queue.
 _Avoid_: Sync, cleanup, close job
 
-**Quick run**:
-One run of `4ag:quick`: one branch, one PR, and up to five items of one kind, each a Bug or each a Quick win. It has no spec, no `ACCEPTANCE.md`, and no `verdict` gate (ADR 0033).
-_Avoid_: Hotfix, patch, mini-spec, small spec
-
 **Bug**:
-An item of a quick run where the code does not do what it should. A feedback loop must show it red before the fix.
+A fault where the code does not do what it should. `4ag:fix` shows it red before the fix.
 _Avoid_: Defect, issue, problem
 
 **Quick win**:
-An item of a quick run that changes behavior or text on purpose, where no bug exists.
+A small change of behavior or text on purpose, where no bug exists. `4ag:fix` takes it, and shows its new test red, then green.
 _Avoid_: Tweak, chore, small change, improvement
 
 **Done condition**:
-The one sentence that says when one item of a quick run is done. The Judge reads it. It is not an acceptance test.
+The one sentence that says when the change of one `4ag:fix` run is done. It is not an acceptance test.
 _Avoid_: Acceptance test, criterion, definition of done
 
 **Smoke run**:

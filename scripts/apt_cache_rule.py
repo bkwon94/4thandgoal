@@ -119,7 +119,6 @@ if __name__ == "__main__":
     offenses = check_apt_cache(Path(sys.argv[1] if len(sys.argv) > 1 else "."))
     for offense in offenses:
         print(offense)
-    # The re-run check of a quick file looks for a failure mark such as FAILED in the quoted output.
     if offenses:
         print(f"FAILED: {len(offenses)} offenses of the apt rule.")
     sys.exit(1 if offenses else 0)
