@@ -6,7 +6,7 @@ The midseason report is one long page per season in three acts: How We Got Here,
 
 - `midseason-open` shows the eyebrow of the report and the Title Race.
 - `midseason-acts` jumps to an act from the table of contents.
-- `midseason-sim` replays the rest of the season with the button "Sim the season".
+- `midseason-sim` replays the rest of the season with the button "Sim the season", and ends on the champion of the run.
 
 ## How to get to it (user POV)
 
@@ -22,7 +22,8 @@ Preconditions:
 - **Open the report.** Open the report of 2026 on a phone. Run `bin/verify browser open /midseason/2026/ --size phone`, `bin/verify browser expect --text "2026 Midseason Report // Week 8"`, and `bin/verify browser expect --role heading --name "The Title Race"`. The eyebrow and the Title Race show.
 - **Proof of the top.** Capture the top of the report. Run `bin/verify browser snapshot --aria --path <proof>/report.aria.txt` and `bin/verify browser screenshot --path <proof>/report.png`. The snapshot holds the three acts.
 - **Jump to an act.** Choose the link "What Comes Next" of the table of contents. Run `bin/verify browser click --role link --name "What Comes Next"` and `bin/verify browser expect --role heading --name "The Look Ahead"`. The page moves to the third act.
-- **Sim the season.** Scroll to the sim, and choose "Sim the season". Run `bin/verify browser scroll --role heading --name "Sim the Rest of the Season"`, `bin/verify browser click --role button --name "Sim the season"`, and `bin/verify browser expect --selector 'role=region[name="The replay"] >> role=status >> text=/final/' --wait 30`. The replay ends with a status such as "Week 10 final".
+- **Sim the season.** Scroll to the sim, and choose "Sim the season". Run `bin/verify browser scroll --role heading --name "Sim the Rest of the Season"`, `bin/verify browser click --role button --name "Sim the season"`, and `bin/verify browser expect --selector 'role=region[name="The replay"] >> role=status >> text=/final/' --wait 30`. The replay starts with a status such as "Week 9 final".
+- **Wait for the end.** Wait until the replay names its champion. Run `bin/verify browser expect --selector 'role=region[name="The replay"] >> role=status >> text=/wins the title in this run/' --wait 60`. The status says that a team wins the title in this run, and the card "Champion of This Run" shows.
 - **Proof of the sim.** Capture the replay. Run `bin/verify browser screenshot --path <proof>/sim.png` and `bin/verify browser snapshot --aria --path <proof>/sim.aria.txt`. The snapshot holds `region "The replay"` with its status.
 - **Close.** End the session. Run `bin/verify browser close`. The instance stays live.
 
@@ -30,5 +31,6 @@ Preconditions:
 
 - The menu of `cpc` has no row for the report, so the route is the one entry point.
 - The report of 2026 is the report of week 8. A later week does not change it.
-- The status of the replay is empty before the first sim. Each sim draws again, so the last week of the status can differ.
+- The status of the replay is empty before the first sim. Each sim draws again, so the champion of the status can differ.
+- The replay runs about 21 s. A red PLAYOFFS band crosses the standings in the middle of it. Wait for the end before a proof, so the page is at rest.
 - The page is long. Scroll to a heading before a shot of a lower part.
