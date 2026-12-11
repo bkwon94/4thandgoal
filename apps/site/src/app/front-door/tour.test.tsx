@@ -10,7 +10,7 @@ import { useFakeClock } from "../../../test/fake-clock";
 import { readFixtureSite } from "@/fixtures/sites";
 import { StopCard, StopCardContent, StopCardTitle } from "@cpc/design/ui/stop-card";
 import HomePage from "./door-page";
-import { STOPS, dismissStep, stopsOf } from "./tour";
+import { START_DELAY_MS, STOPS, dismissStep, stopsOf } from "./tour";
 // The jsdom stand-ins of the browser APIs that the popover and the menu sheet need.
 import "@cpc/design/ui/sheet-jsdom";
 import { pinTradesOpen } from "../../../test/trades-open";
@@ -321,6 +321,19 @@ describe("the start of the Tour", () => {
       screen.getByRole("group", { name: "Suggestions" }).hasAttribute("data-tour-target"),
     ).toBe(true);
     expect(localStorage.getItem("cpc.your-team")).toBe(BO_GIRDS);
+  });
+
+  it("starts on the short delay after a pick that comes after the load beat of an Announcement", async () => {
+    localStorage.removeItem("cpc.your-team");
+    render(<HomePage />);
+    await screen.findByRole("dialog", { name: "Which team is yours?" });
+    act(() => void jest.advanceTimersByTime(1000));
+    await pickBoGirds();
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: "Which team is yours?" })).toBeNull(),
+    );
+    await act(async () => void jest.advanceTimersByTime(START_DELAY_MS + 100));
+    expect(queryCard()).not.toBeNull();
   });
 
   it("blurs a focused ask box before Stop 1 shows, so no text field has focus at Stop 1 (AT-32)", async () => {
