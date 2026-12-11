@@ -98,7 +98,7 @@ export async function browserCommand(parsed, context) {
       next: "bin/verify browser open <route>",
     });
   const flags = { ...parsed.flags };
-  if (flags.path) flags.path = resolve(cwd, flags.path);
+  if (flags.path) flags.file = resolve(cwd, flags.path);
   const reply = await send(session, { action: parsed.action, flags });
   for (const line of reply.lines) write(line);
   return reply.code;

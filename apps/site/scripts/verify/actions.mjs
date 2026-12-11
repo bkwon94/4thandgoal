@@ -83,12 +83,12 @@ async function run(page, action, flags) {
           ...snapshot.split("\n"),
           `ok: the ARIA snapshot of ${page.url()} has ${count} lines`,
         ];
-      writeFile(flags.path, `${snapshot}\n`);
+      writeFile(flags.file, `${snapshot}\n`);
       return [`ok: wrote the ARIA snapshot of ${page.url()} to ${flags.path} (${count} lines)`];
     }
     case "screenshot": {
-      mkdirSync(dirname(flags.path), { recursive: true });
-      const shot = await page.screenshot({ path: flags.path, scale: "css", timeout: SHOT_MS });
+      mkdirSync(dirname(flags.file), { recursive: true });
+      const shot = await page.screenshot({ path: flags.file, scale: "css", timeout: SHOT_MS });
       return [`ok: wrote a ${pngSize(shot)} shot of ${page.url()} to ${flags.path}`];
     }
     default:
