@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { stripVTControlCharacters } from "node:util";
 
 /** A stop of a command: the exit code, the cause, and the command that fixes it. */
 export class CliError extends Error {
@@ -19,6 +20,14 @@ export function failLines(error) {
   const fail = `fail: ${error.message}`;
   const next = error.next ? [`next: ${error.next}`] : [];
   return error.code === 2 ? [...lines, fail, ...next] : [...lines, ...next, fail];
+}
+
+/* The lines of a failed browser action: the error: line, then one log: line per line of the Playwright call log. */
+export function errorLines(error) {
+  const [first, ...rest] = stripVTControlCharacters(error.message).split("\n");
+  const start = rest.indexOf("Call log:");
+  const log = start < 0 ? [] : rest.slice(start + 1).filter((line) => line.trim());
+  return [`error: ${first}`, ...log.map((line) => `log: ${line}`)];
 }
 
 /* The distance of Levenshtein between two words: the count of one-letter edits from a to b. */

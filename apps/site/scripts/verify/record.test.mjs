@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkMap } from "./map.mjs";
-import { CliError } from "./output.mjs";
+import { CliError, errorLines } from "./output.mjs";
 import {
   addToRecord,
   addUnreachable,
@@ -79,6 +79,24 @@ describe("the session record", () => {
     writeFileSync(file, "$ bin/verify browser open /\n");
     addToRecord(file, { lines: ["ok: opened /"] });
     expect(lines(file)).toEqual(["$ bin/verify browser open /", "ok: opened /"]);
+  });
+
+  it("writes the call log of a failed action under its error: line", () => {
+    const folder = tempFolder();
+    const file = recordFileOf(folder);
+    const error = new Error(
+      "locator.click: Timeout 3000ms exceeded.\nCall log:\n\x1b[2m  - <div></div> intercepts pointer events\x1b[22m\n",
+    );
+    addToRecord(file, {
+      command: "bin/verify browser click --role button --name Skip",
+      lines: [...errorLines(error), 'fail: click role button "Skip" failed'],
+    });
+    expect(lines(file)).toEqual([
+      "$ bin/verify browser click --role button --name Skip",
+      "error: locator.click: Timeout 3000ms exceeded.",
+      "log:   - <div></div> intercepts pointer events",
+      'fail: click role button "Skip" failed',
+    ]);
   });
 
   it("adds the unreachable line after a failed command", () => {
