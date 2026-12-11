@@ -142,8 +142,8 @@
                 "reason": "The mesh tests prove that a canvas draws no frame or holds still over a span, and the wait-dips loop times the shots. The idle and the wait-still shots wait on time, not on a rest signal."
               },
               "apps/site/e2e/evidence.ts": {
-                "count": 3,
-                "reason": "The wait verb of the evidence runner takes a time in ms, and the scroll pass pauses so each reveal on scroll plays."
+                "count": 2,
+                "reason": "The scroll pass of the full-page shot pauses so each reveal on scroll plays, then waits for the longest reveal."
               },
               "apps/site/e2e/floor.ts": {
                 "count": 1,

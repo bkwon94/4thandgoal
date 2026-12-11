@@ -3,8 +3,9 @@
  * selector. A failed action returns in 5 s or less, with the ARIA snapshot of the page.
  */
 import { expect } from "@playwright/test";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { takeShot } from "../../e2e/evidence.ts";
 
 const ACTION_MS = 3000;
 const SNAPSHOT_MS = 1000;
@@ -90,6 +91,12 @@ async function run(page, action, flags) {
     }
     case "screenshot": {
       mkdirSync(dirname(flags.file), { recursive: true });
+      if (flags.full) {
+        await takeShot(page, flags.file);
+        return [
+          `ok: wrote a ${pngSize(readFileSync(flags.file))} shot of the whole page ${page.url()} to ${flags.path}`,
+        ];
+      }
       const shot = await page.screenshot({ path: flags.file, scale: "css", timeout: SHOT_MS });
       return [`ok: wrote a ${pngSize(shot)} shot of ${page.url()} to ${flags.path}`];
     }

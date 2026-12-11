@@ -1,6 +1,5 @@
 /**
- * Playwright config of the readability floor and the evidence run. The projects check the floor, prove its rules, and take shots.
- * Run the evidence project with pnpm evidence <slug>.
+ * Playwright config of the readability floor. The projects check the floor, and prove its rules and the rules of the CLI verify.
  */
 import { defineConfig, devices } from "@playwright/test";
 import { shardOfEnv } from "./scripts/playwright-shard.mjs";
@@ -36,8 +35,8 @@ export default defineConfig({
     reducedMotion: "reduce",
   },
   projects: [
-    // The project "rules" proves each scan of the floor, and each rule of the evidence runner, the smoke run, and the start of
-    // its local API, on small real pages. It also drives the CLI verify and the smoke run on a real instance of cpc.
+    // The project "rules" proves each scan of the floor, the full-page shot, the smoke run, and the start of its local API, on
+    // small real pages. It also drives the CLI verify, its recorded sessions, and the smoke run on a real instance of cpc.
     {
       name: "rules",
       testMatch: [
@@ -78,8 +77,6 @@ export default defineConfig({
     // The project "trades-closed" checks the closed analyzer page on the export of cpc built after the Lock. The script check:trades-closed
     // builds cpc with a BUILD_NOW after the Lock, because the other projects need the build before the Lock. CI runs it as the last step of cpc.
     { name: "trades-closed", testMatch: "trades-closed.spec.ts" },
-    // The evidence run shows the site as a reader sees it, with motion on. Its scroll pass shows each revealed section.
-    { name: "evidence", testMatch: "evidence.spec.ts", use: { reducedMotion: "no-preference" } },
     // The project "open-card" checks find-in-page and the frame rate of the Open card on the export of cpc, with motion on.
     // It records evidence for ADR 0028, so no check of CI runs it.
     { name: "open-card", testMatch: "open-card.spec.ts", use: { reducedMotion: "no-preference" } },

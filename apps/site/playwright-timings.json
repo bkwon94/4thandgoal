@@ -671,22 +671,10 @@
     },
     "rules": {
       "evidence-rules.spec.ts": {
-        "a bad clients value stops the run before the first shot, with the file named": 135,
-        "a bad verb, a bad key, and a bad value each stop the run before the first shot, with the file and the step named": 123,
-        "a missing path shows the 404.html of the folder in each shot": 12300,
-        "a route-only step list gives six shots named <width>-<theme>.png beside its steps.json": 14400,
         "a section that reveals on scroll shows in the full-page shot": 14200,
         "a shot after a scroll shows the page at its scroll position, not at the top": 13100,
-        "a test with no clients key shoots cpc with no prefix, and a test of one client gets no prefix": 4900,
-        "a test with two clients puts the client first in a named shot and in the url file": 4300,
-        "an expect that holds takes its shot, and an expect that fails stops the round and names the test and the step": 8600,
-        "each verb runs: a click, a fill, a scroll to a selector and to the end, and a wait on a selector, the URL, and a time": 11700,
         "takeShot writes one image for a WebKit page taller than 32767 px and Chromium still writes one full-page image": 25900,
-        "the evidence build calls the API of its run, even when the caller env names the production API": 12,
-        "the light shot is light and the dark shot is dark": 14500,
-        "two tests with two clients serve each client one time and put the client first in each file name": 8800,
-        "widths [768, 1280] writes no 375 file, and themes [light] writes no dark file": 16300,
-        "with more pages at once, a failed step stops the round, and no page of it stays open": 7800
+        "the evidence build calls the API of its run, even when the caller env names the production API": 12
       },
       "floor-rules.spec.ts": {
         "a band title cut by an ellipsis over a scrolled page passes, because its opaque band hides the page under it": 1200,

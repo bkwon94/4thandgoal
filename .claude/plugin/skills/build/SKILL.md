@@ -69,9 +69,16 @@ fails with exit 126, so run unset -f node first, or call pnpm exec node.
 5. Record the evidence of each test AT-<k> of the Live box in .scratch/<run>/evidence/AT-<k>/.
    Each text file starts with the line "$ <the command that made it>".
    The evidence shows each value of the Then line, with the command that printed it.
-   A site test: write steps.json, then run pnpm --dir apps/site evidence <run> AT-<k>.
-   Save the command and its output as command.txt beside the shots.
-   A test with Flow: none: run the command of its When line, and save the command and its output as output.txt.
+   Follow the section Evidence of .claude/plugin/skills/verify/SKILL.md. Run bin/verify launch --client <slug> one time.
+   Find each handle with bin/verify browser snapshot before you drive a page.
+   Drive each site test in one recorded session, at the size and in the feature of its test:
+   bin/verify browser open <route> --size <size> --record <evidence folder> --feature <sub-feature id> --entry "<entry point>".
+   Send one bin/verify browser command per user action. The CLI writes each command and the state after it to session.txt.
+   Write an ARIA snapshot and a shot for each value of the Then line, with --path in the evidence folder.
+   If the data cannot reach a path, run bin/verify browser note --unreachable "<unmet precondition>" after the failed command.
+   Never prove that path through a different path. End each session with bin/verify browser close.
+   A test with Flow: none: run each command of its When line with bin/verify run --out <evidence folder>/<step> -- <command>.
+   Each output.txt holds the command, the stdout, the stderr, and the exit code. Run bin/verify cleanup at the end.
 6. If the change alters the pipeline output on purpose, add one line per value to .scratch/<feature>/REBUILD.md,
    in the shape "- <client> <file> <JSON path>: <reason>", with the exact path, such as "- cpc page.json $.leaders[0].rows[3]: <reason>".
    A prose path matches nothing, and the check "Diff the render of main and the PR" goes red. Get the exact list
@@ -117,8 +124,11 @@ Read no code, no diff, and no other file. Run no git command.
 
 For each test AT-<k> of the Live box: skip a test with the word Retired in its title. Read its Then line. Open each file
 of evidence/AT-<k>/. Look at each image. The first line of each text file is the command that made it.
+A site test has session.txt, the record of the drive. Its first line is the open command, then the sub-feature id and the
+entry point. Each line that starts with "$ " is one command, and the lines under it are its result and the state of the page after it.
 Give PASS only if the files show that the Then line is true. Give FAIL if a file is missing or the files show something else.
-Give BLOCKED if the test cannot run as written. A FAIL or a BLOCKED gets one sentence of reason.
+Give BLOCKED if the test cannot run as written. Give BLOCKED to a test whose session.txt has an unreachable: line.
+A FAIL or a BLOCKED gets one sentence of reason.
 If REBUILD.md exists, give FAIL to a test whose reason in it fits no Then line.
 
 Write <worktree>/.scratch/<run>/VERDICTS.md with exactly this shape:

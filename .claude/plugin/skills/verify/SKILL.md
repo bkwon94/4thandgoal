@@ -44,7 +44,7 @@ page of the site, the health of the API, the API URL in the served code, and the
 Drive one feature with its recipe in `features/<feature>.md`. Run the commands of each bullet in order, as written, and
 replace `<proof>` with your proof folder. Each command ends with a line that starts with `ok:` or `fail:`.
 
-- `bin/verify browser open <route> --size phone` opens a page in a session that stays open between calls. `phone` is 390x660 in WebKit, `tablet` is 810x980 and `tablet-wide` is 1080x740 in WebKit, and `desktop` is 1280x800 in Chromium.
+- `bin/verify browser open <route> --size phone` opens a page in a session that stays open between calls. `phone` is 390x660 in WebKit, `tablet` is 810x980 and `tablet-wide` is 1080x740 in WebKit, and `desktop` is 1280x800 in Chromium. Add `--theme dark` for the dark theme. The default is light.
 - `bin/verify browser click`, `fill`, `press`, `scroll`, and `expect` take one handle: `--role <role> --name <name>`, `--text <text>`, or `--selector <Playwright selector>`. Prefer a role and an accessible name.
 - `bin/verify browser expect` waits 3 s. Add `--wait <seconds>` for an answer of Claude, such as `--wait 120`.
 - `bin/verify browser snapshot` prints the ARIA snapshot of the page: each role and name that a handle can use. Run it to find a handle that the map does not name.
@@ -63,15 +63,25 @@ those sizes. Otherwise it prints `skipped:` with the reason.
 ## Evidence
 
 The drive is the proof. Put each proof file in the folder that the task names, such as
-`.scratch/<run>/evidence/AT-<k>/`. Hold each proof to these standards:
+`.scratch/<run>/evidence/AT-<k>/`. A Judge with no build context reads only that folder.
+
+1. Launch one time, and run `bin/verify doctor`. Each test of the run uses that one instance, so the run does one build.
+2. Open one recorded session per site test: `bin/verify browser open <route> --size <size> --record <folder> --feature <sub-feature id> --entry "<entry point>"`. The sub-feature id is one id of `bin/verify features`. An unknown id exits 2 and lists the ids of its feature.
+3. Send one `bin/verify browser` command per user action. The session writes `session.txt` in the folder. Its first line is the open command, then the sub-feature id and the entry point. Each later command adds its `$` line, its result line, and the ARIA snapshot of the page after a click, a fill, a press, or a scroll. A failed command adds its error and the ARIA snapshot of the page.
+4. Write an ARIA snapshot, `bin/verify browser snapshot --aria --path <folder>/<name>.aria.txt`, and a shot, `bin/verify browser screenshot --path <folder>/<name>.png`, for each value that the proof shows. Add `--full` for the whole page. It scrolls the page first, so each section that reveals on scroll shows.
+5. If the data cannot reach a path, run `bin/verify browser note --unreachable "<unmet precondition>"` right after the failed command. It adds the line `unreachable: <unmet precondition>` to `session.txt`. A Judge gives BLOCKED to such a test.
+6. Close the session with `bin/verify browser close`. Record a terminal command with `bin/verify run --out <folder>/<step> -- <command>`.
+
+Hold each proof to these standards:
 
 - Drive the real user path from an entry point that the feature file lists. Never use an internal setter, a test-only route, or a mock.
-- Capture each action and the state after it, not only the last screen. A site proof has an ARIA snapshot, `bin/verify browser snapshot --aria --path <file>`, and a shot, `bin/verify browser screenshot --path <file>`. The shot shows the logo of the league in the banner, and the snapshot holds its name.
-- Capture a terminal command with `bin/verify run`. Its `output.txt` holds the command, the stdout, the stderr, and the exit code.
+- Capture each action and the state after it, not only the last screen. `session.txt` holds each command with the state after it.
+- A site proof has an ARIA snapshot and a shot. The shot shows the logo of the league in the banner, and the snapshot holds its name.
+- A terminal proof has the command, the stdout, the stderr, and the exit code. `bin/verify run` writes them to `output.txt`.
 - Check a side effect beside the screen: read back a written file with a second command.
-- Name the sub-feature id and the entry point with each proof file.
+- Name the sub-feature id and the entry point with each proof. `--feature` and `--entry` put them in `session.txt`.
 - A path that the data cannot reach gets a record with the tried command and the unmet precondition. Never report it as a pass through a different path, and never weaken the journey to make it pass.
-- Keep each key out of each proof file.
+- Keep each key out of each proof file. The cleanup never removes a proof file.
 
 ## The report
 

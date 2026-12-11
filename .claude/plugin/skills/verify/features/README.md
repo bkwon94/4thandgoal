@@ -25,13 +25,14 @@ This folder is the maintained source to prove each user-facing feature of the 4t
 
 ## Proof and skip reporting
 
-- Capture the user action and the state after it, not only the last screen.
+- Capture the user action and the state after it, not only the last screen. A recorded session, `bin/verify browser open <route> --record <folder> --feature <sub-feature id> --entry "<entry point>"`, writes each command and the state after it to `session.txt`.
 - A site proof has an ARIA snapshot and a shot. The shot shows the logo of the league in the banner. The snapshot holds the name of the league, the link "Cornerstone Fantasy Football League". A phone shows the logo with no text, so the snapshot carries the name.
 - A terminal proof has the command, the stdout, the stderr, and the exit code. `bin/verify run` writes them to `output.txt`.
 - A proof of a rewritten file has a second, read-only view of the stored value.
-- Record the sub-feature id and the entry point with each proof file.
-- Report a path that the data cannot reach with the tried command and the unmet precondition.
+- Record the sub-feature id and the entry point with each proof. `--feature` takes a sub-feature id of this map, and `--entry` names one entry point of `How to get to it (user POV)`.
+- Report a path that the data cannot reach with the tried command and the unmet precondition: run `bin/verify browser note --unreachable "<unmet precondition>"` after the failed command.
 - Do not report a skipped entry point as proven through a different path.
+- The cleanup never removes a proof file.
 
 ## Feature entry contract
 

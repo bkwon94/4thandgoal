@@ -10,7 +10,7 @@ import { sizesOf } from "../../e2e/smoke.ts";
 import { act } from "./actions.mjs";
 import { pathsOf, writeSession } from "./instance.mjs";
 
-const { home, url, size, browser: browserName } = JSON.parse(process.argv[2]);
+const { home, url, size, browser: browserName, theme, record } = JSON.parse(process.argv[2]);
 const SIZES = Object.fromEntries(
   ["phone", "tablet", "tablet-wide", "desktop"].map((name, index) => [
     name,
@@ -45,7 +45,7 @@ process.on("SIGINT", () => shutdown(0));
 browser.on("disconnected", () => shutdown(1));
 
 try {
-  await openPage(page, url, "light");
+  await openPage(page, url, theme);
   await page.waitForLoadState("networkidle", { timeout: LOAD_MS }).catch(() => undefined);
 } catch (error) {
   writeFileSync(paths.sessionError, `${error.message.split("\n")[0]}\n`);
@@ -78,6 +78,8 @@ writeSession(home, {
   browser: browserName,
   browserPid: server.process().pid,
   size,
+  theme,
+  record,
   viewport: `${width}x${height}`,
   url,
   title: await page.title(),

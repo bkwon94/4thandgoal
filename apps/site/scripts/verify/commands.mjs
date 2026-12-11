@@ -9,6 +9,7 @@ const HANDLE = { role: "value", name: "value", text: "value", selector: "value" 
 const HANDLE_USAGE = "(--role <role> [--name <name>] | --text <text> | --selector <selector>)";
 export const SIZES = ["phone", "tablet", "tablet-wide", "desktop"];
 export const BROWSERS = ["webkit", "chromium"];
+export const THEMES = ["light", "dark"];
 
 /* The proof folder of a command of a recipe. map drive and the smoke run put a real folder in its place. */
 export const PROOF = "<proof>";
@@ -39,11 +40,20 @@ export function splitWords(command) {
 const ACTIONS = {
   open: {
     usage:
-      "bin/verify browser open <route> [--size phone|tablet|tablet-wide|desktop] [--browser webkit|chromium]",
+      "bin/verify browser open <route> [--size phone|tablet|tablet-wide|desktop] [--browser webkit|chromium] [--theme light|dark] [--record <folder> --feature <sub-feature id> --entry <entry point>]",
     about:
-      "Opens one page of the instance in a browser session that stays open between calls. phone is 390x660 in WebKit, tablet is 810x980 and tablet-wide is 1080x740 in WebKit, desktop is 1280x800 in Chromium.",
-    example: "bin/verify browser open /rankings/ --size phone",
-    flags: { size: SIZES, browser: BROWSERS },
+      "Opens one page of the instance in a browser session that stays open between calls. phone is 390x660 in WebKit, tablet is 810x980 and tablet-wide is 1080x740 in WebKit, desktop is 1280x800 in Chromium. The theme is light by default. --record writes session.txt in the folder: each command of the session with its result and the state of the page after it. --feature names a sub-feature id of the feature map, and --entry the entry point of the user.",
+    example:
+      'bin/verify browser open /rankings/ --size phone --record evidence/AT-17 --feature ladder-week --entry "the route /rankings/"',
+    flags: {
+      size: SIZES,
+      browser: BROWSERS,
+      theme: THEMES,
+      record: "value",
+      feature: "value",
+      entry: "value",
+    },
+    together: ["record", "feature", "entry"],
     route: true,
   },
   click: {
@@ -92,11 +102,20 @@ const ACTIONS = {
     flags: { aria: "switch", path: "value" },
   },
   screenshot: {
-    usage: "bin/verify browser screenshot --path <file>",
-    about: "Writes a shot of the viewport of the page as a PNG.",
-    example: "bin/verify browser screenshot --path ladder.png",
-    flags: { path: "value" },
+    usage: "bin/verify browser screenshot --path <file> [--full]",
+    about:
+      "Writes a shot of the viewport of the page as a PNG. --full writes the whole page, after a scroll pass that shows each section that reveals on scroll.",
+    example: "bin/verify browser screenshot --full --path week-13.png",
+    flags: { path: "value", full: "switch" },
     required: ["path"],
+  },
+  note: {
+    usage: "bin/verify browser note --unreachable <unmet precondition>",
+    about:
+      "Adds one unreachable: line to the record of the session, after a failed command: the data cannot reach the path, and the line names the unmet precondition.",
+    example: 'bin/verify browser note --unreachable "Trades are closed in cpc"',
+    flags: { unreachable: "value" },
+    required: ["unreachable"],
   },
   close: {
     usage: "bin/verify browser close",
@@ -257,6 +276,18 @@ function checkHandle(flags, spec, label) {
     throw stop(`${label} needs --role, --text, or --selector`);
 }
 
+/* The flags of a group come all together or not at all, such as --record, --feature, and --entry of open. */
+function checkTogether(flags, spec, label) {
+  const missing = spec.together.filter((name) => !(name in flags));
+  if (missing.length === 0 || missing.length === spec.together.length) return;
+  const names = spec.together.map((name) => `--${name}`);
+  throw new CliError(
+    2,
+    `${label} takes ${names.slice(0, -1).join(", ")}, and ${names.at(-1)} together, and it has ${missing.map((name) => `no --${name}`).join(" and ")}`,
+    { usage: usageOf(spec) },
+  );
+}
+
 /* The parse of one call: the command, the browser action, the flags, the positionals, the words after --, and --help. */
 export function parseCommand(argv) {
   const dash = argv.indexOf("--");
@@ -315,6 +346,7 @@ export function parseCommand(argv) {
     if (!(name in flags))
       throw new CliError(2, `${label} needs --${name}`, { usage: usageOf(spec) });
   if (spec.handle) checkHandle(flags, spec, label);
+  if (spec.together) checkTogether(flags, spec, label);
   if (spec.rest && rest.length === 0)
     throw new CliError(2, `${label} needs a command after --`, { usage: usageOf(spec) });
   if (!spec.rest && dash !== -1)

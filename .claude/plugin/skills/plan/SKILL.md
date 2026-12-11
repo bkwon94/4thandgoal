@@ -37,7 +37,8 @@ Read the playbook and `<pstack>/docs/harness/claude-code.md` first. The steps be
 8. Give each section at least one test in its Live box. Number the tests `AT-1`, `AT-2`, and on, across the whole file.
 9. Write each test for a Judge with no build context. Name the client, the real week, the page or the command, and the exact value that the reader sees.
    A test can rebuild a saved week with `make -C apps/pipeline facts`, then `page-json`. Its When then says "Do not commit the output."
-10. A test of the site names its feature in its `Flow:` line, and a width, not a browser. The evidence runner drives Chromium only. The smoke run covers WebKit at 390x660.
+10. A test of the site names its feature in its `Flow:` line, and a size: `phone`, `tablet`, `tablet-wide`, or `desktop`, not a browser.
+    The builder drives it in a recorded session of `bin/verify browser` at that size. The smoke run covers the other sizes.
     A site test that reads pipeline output names the step that puts the rebuilt week in `clients/<slug>/published/`, and the restore after it.
     A test of the pipeline or a script says `Flow: none: <reason>`. Its When names the command, and its Then names the output.
 11. Write the Perf box with the metric, the probe, the baseline measured on `main` first, and the number that fails. Or write `n/a: <reason>`.
