@@ -10,8 +10,9 @@ Today the skill `verify` has a flow list and a smoke run. It has no feature map,
 Three parts change:
 
 1. **The CLI.** `bin/verify` is the one CLI of the skill. `verify launch` builds one client and keeps a site server and a local API alive. `verify doctor` checks that instance and changes nothing. `verify browser <action>` sends one user action to a page that stays open between calls. `verify run` records a terminal command. `verify cleanup` stops only what the CLI started.
-2. **The skill and the feature map.** The skill moves to `.claude/plugin/skills/verify/`, so its name is `4ag:verify`. It gets the sections Launch, Doctor, Drive, Evidence, Cleanup, and Helpers. The folder `features/` holds the feature map: `README.md` and one file per feature, in the exact shape of `<pstack>/skills/create-verification-skill/references/feature-map-example/`. `verify map check` fails on a break of that shape.
-3. **The flow.** `4ag:build` and `4ag:fix` call the smoke run, the flow pick, and the evidence run through the CLI. A run uses the live instance when Doctor is green, so it builds nothing.
+2. **The skill and the feature map.** The skill moves to `.claude/plugin/skills/verify/`, so its name is `4ag:verify`. It gets the sections Launch, Doctor, Drive, Evidence, Cleanup, and Helpers. The folder `features/` holds the feature map: `README.md` and one file per feature, in the exact shape of `<pstack>/skills/create-verification-skill/references/feature-map-example/`. `verify map check` fails on a break of that shape. `verify map drive <feature>` runs each command of a recipe in order, with no agent.
+3. **The smoke run.** The map becomes the one source of each journey. The smoke run drives the recipe of each feature that the diff picks, at each smoke size, with the failure causes that it has today. The flow list loses its steps and becomes the pick list `pick.json`: the name of each feature, its globs, and the flags `claude` and `layout`. The smoke run stays the automatic gate of `4ag:build` and `4ag:fix`, before each PR.
+4. **The flow.** `4ag:build` and `4ag:fix` call the smoke run, the pick, and the evidence run through the CLI. A run uses the live instance when Doctor is green, so it builds nothing. A PR that changes a feature changes its feature file in the same PR.
 
 The CLI makes each next step clear, in these ways:
 
@@ -26,7 +27,7 @@ The CLI makes each next step clear, in these ways:
 | --- | --- | --- | --- |
 | PR-1 | The CLI `verify` drives a live instance | none | Brian reads it: the CLI sets how each later proof runs |
 | PR-2 | The skill `4ag:verify` and its feature map | PR-1 | Brian reads it: the map is the source of each later proof |
-| PR-3 | The build and the fix run through the CLI | PR-2 | Brian reads it: it changes the steps of `4ag:build` and `4ag:fix` |
+| PR-3 | The smoke run drives the map, and the flow runs through the CLI | PR-2 | Brian reads it: it changes the gate of `4ag:build` and `4ag:fix` |
 
 ## Proven before this plan
 
@@ -57,7 +58,7 @@ When: in the PR worktree, run `bin/verify launch --client cpc`, then `bin/verify
 Then: the last line of the launch starts with `ok:` and names the site URL and the API URL. Doctor prints one line per check, for the site process, the API process, the owner of each port, a cpc page of the site, the health of the API, the API URL in the served code, and the source of the build. Each line starts with `ok`, and the exit code is 0.
 
 AT-2: One command per step drives the passphrase sheet of cpc on a phone
-Flow: Passphrase
+Flow: Front door
 When: with the instance of AT-1, run `bin/verify browser open / --size phone`. Then send each of the five steps of the flow "Passphrase" as one `bin/verify browser click` or `bin/verify browser expect` command, by role and name. Then run `bin/verify browser snapshot --aria --path <evidence>/sheet.aria.txt` and `bin/verify browser screenshot --path <evidence>/sheet.png`.
 Then: each command exits 0, and its last line starts with `ok:`. The snapshot file holds the dialog "What is the league passphrase?" and the textbox "League passphrase". The shot is 390 px wide and shows the sheet with that field.
 
@@ -86,10 +87,10 @@ Then: `<evidence>/help/output.txt` starts with the line `$ make -C apps/pipeline
 ## PR-2: The skill `4ag:verify` and its feature map
 
 - [ ] Depends on: PR-1
-- [ ] Files: `.claude/plugin/skills/verify/SKILL.md`, `.claude/plugin/skills/verify/flows.json`, `.claude/plugin/skills/verify/features/README.md` and one file per feature, `apps/site/scripts/verify/` for `map check` and `features`, each file that names the old path `.claude/skills/verify/` (`apps/site/e2e/smoke.spec.ts`, `apps/site/e2e/smoke-rules.spec.ts`, `apps/site/scripts/flow-pick.mjs` and its test, `scripts/plan_file_rule.py` and its test, `scripts/test_select_rule.py`, `.claude/plugin/skills/plan/SKILL.md`, `.claude/plugin/skills/build/SKILL.md`, `docs/agents/issue-tracker.md`, `apps/site/AGENTS.md`), `AGENTS.md`, `GLOSSARY.md`, `docs/adr/0043-*.md`. Delete `.claude/skills/verify/` and the link `.agents/skills/verify`.
-- [ ] Change: Write the skill with the sections Launch, Doctor, Drive, Evidence, Cleanup, and Helpers, each with the real commands of PR-1 and the proof standards of `create-verification-skill`. Seed the feature map with eight features: the front door, the week report, the managers, the analyzer, the power rankings, the midseason report, The Race, and the weekly build of the pipeline. Each file follows the feature entry contract exactly: the H1, one paragraph, then the four H2s `Sub-features`, `How to get to it (user POV)`, `Driving it with verify`, and `Gotchas`, in that order. The README has the sections `Baseline preconditions`, `Driving conventions`, `Proof and skip reporting`, `Feature entry contract`, and `Features`. Run each recipe on the live app before you write it down. A journey that the data cannot reach goes in `Gotchas` with its reason, and stays as written. Add `verify map check` and `verify features`. Add the rule and its check to the table of `AGENTS.md`. The skill names `/pstack:maintain-verification-skill` as its upkeep.
+- [ ] Files: `.claude/plugin/skills/verify/SKILL.md`, `.claude/plugin/skills/verify/flows.json`, `.claude/plugin/skills/verify/features/README.md` and one file per feature, `apps/site/scripts/verify/` for `map check`, `map drive`, and `features`, each file that names the old path `.claude/skills/verify/` (`apps/site/e2e/smoke.spec.ts`, `apps/site/e2e/smoke-rules.spec.ts`, `apps/site/scripts/flow-pick.mjs` and its test, `scripts/plan_file_rule.py` and its test, `scripts/test_select_rule.py`, `.claude/plugin/skills/plan/SKILL.md`, `.claude/plugin/skills/build/SKILL.md`, `docs/agents/issue-tracker.md`, `apps/site/AGENTS.md`), `AGENTS.md`, `GLOSSARY.md`, `docs/adr/0043-*.md`. Delete `.claude/skills/verify/` and the link `.agents/skills/verify`.
+- [ ] Change: Write the skill with the sections Launch, Doctor, Drive, Evidence, Cleanup, and Helpers, each with the real commands of PR-1 and the proof standards of `create-verification-skill`. Seed the feature map with eight features: the front door, the week report, the managers, the analyzer, the power rankings, the midseason report, The Race, and the weekly build of the pipeline. Each file follows the feature entry contract exactly: the H1, one paragraph, then the four H2s `Sub-features`, `How to get to it (user POV)`, `Driving it with verify`, and `Gotchas`, in that order. The README has the sections `Baseline preconditions`, `Driving conventions`, `Proof and skip reporting`, `Feature entry contract`, and `Features`. Run each recipe on the live app before you write it down. A journey that the data cannot reach goes in `Gotchas` with its reason, and stays as written. Add `verify map check`, `verify map drive`, and `verify features`. `map drive <feature>` reads each bullet of the recipe, runs its `bin/verify` commands in order on the live instance, and stops at the first failed command with the label of its bullet. A bullet is for a script and for an agent, so it holds no step that needs judgment. A label can end with one condition, `(Trades open)` or `(Trades closed)`. `map drive` skips a bullet whose condition differs from the build of the instance, and prints one `skipped:` line with the condition. `map check` rejects a bullet that `map drive` cannot run. Add the rule and its check to the table of `AGENTS.md`. The skill names `/pstack:maintain-verification-skill` as its upkeep.
 - [ ] Result: An agent that reads only `4ag:verify` and one feature file can launch the app, drive that feature from each entry point, and show the proof.
-- [ ] Unit: Bun tests of `map check` on fixture maps, one per offense: a missing H2, a wrong order of the H2s, an extra H2, no `Preconditions:`, a bullet with no `verify` command, a command or a flag that the CLI does not have, a README link to no file, a feature file with no README entry, and a flow of `flows.json` that no feature file names. One test runs `map check` on the real map. The tests of the flow pick and of `plan_file_rule.py` pass at the new path. `make check-fast` passes.
+- [ ] Unit: Bun tests of `map check` on fixture maps, one per offense: a missing H2, a wrong order of the H2s, an extra H2, no `Preconditions:`, a bullet with no `verify` command, a command or a flag that the CLI does not have, a README link to no file, a feature file with no README entry, and a flow of `flows.json` that no feature file names. Tests of `map drive` in the project `rules`, on a fixture map: a green recipe, a failed bullet, and a skipped bullet. One test runs `map check` on the real map. The tests of the flow pick and of `plan_file_rule.py` pass at the new path. `make check-fast` passes.
 - [ ] Live:
 
 AT-7: The check of the map passes on the real map and fails on a broken copy
@@ -102,14 +103,14 @@ Flow: Power rankings
 When: in the PR worktree, with no live instance, run `env -u ANTHROPIC_API_KEY claude -p --plugin-dir .claude/plugin "/4ag:verify Prove the feature power-rankings of cpc. Put the proof in <evidence>."` and save its output as `session.txt`. Then run `bin/verify doctor` and `ls -R <evidence>`.
 Then: `session.txt` shows a launch, a green Doctor, each bullet of the recipe of `features/power-rankings.md`, and a cleanup. The proof holds an ARIA snapshot with `heading "The Ladder"` and a tab `Week 13` that is selected, and a shot of that page at 390 px. After the session, Doctor exits 2 with `next: bin/verify launch`, and the proof files still exist.
 
-AT-9: The recipe of each site feature runs on cpc as written
+AT-9: A script runs the recipe of each site feature on cpc as written
 Flow: Front door
-When: source `~/.secrets`, print no key, and launch cpc. For each of the seven site features, run each command of its section `Driving it with verify` in order, and save the commands and their output as `<evidence>/<feature>/session.txt`, with the proof files of its last bullet.
-Then: each of the seven `session.txt` files has one `ok:` line per command, or a `fail:` line whose cause the `Gotchas` of that feature names. The analyzer of cpc shows "The trade deadline has passed. Trades open again next season.", and its `Gotchas` says that Trades are closed in cpc. The front door proof shows one answer marked Checked.
+When: source `~/.secrets`, print no key, and launch cpc. For each of the seven site features, run `bin/verify map drive <feature> --out <evidence>/<feature>`, and save its output as `<evidence>/<feature>/session.txt`.
+Then: each of the seven `session.txt` files has one `ok:` or `skipped:` line per bullet, no `fail:` line, and a last line that starts with `ok:`. The analyzer file shows `skipped:` lines with `Trades open`, and its proof shows "The trade deadline has passed. Trades open again next season.". The front door proof shows one answer marked Checked.
 
 AT-10: The recipe of the weekly build rebuilds the page data of cpc week 13
 Flow: none: the test runs commands of the pipeline, not a page of the site.
-When: run each command of `Driving it with verify` of `features/weekly-build.md`, which rebuild cpc week 13 with `bin/verify run -- make -C apps/pipeline facts CLIENT=cpc WEEK=13`, then `page-json`. Do not commit the output. Then run `git checkout -- clients/`.
+When: run `bin/verify map drive weekly-build --out <evidence>`. Its recipe rebuilds cpc week 13 with `bin/verify run -- make -C apps/pipeline facts CLIENT=cpc WEEK=13`, then `page-json`. Do not commit the output. Then run `git checkout -- clients/`.
 Then: each `output.txt` ends with `exit code: 0`, and the proof names `clients/cpc/build/2026/week-13/page.json` and its week number 13.
 
 AT-11: The plan rule and the flow pick read the flow list at its new path
@@ -119,29 +120,39 @@ Then: the rule prints nothing and exits 0. The pick prints `Power rankings`. `ls
 
 - [ ] Perf: n/a: the PR adds text and one check that reads nine markdown files and one JSON file.
 
-## PR-3: The build and the fix run through the CLI
+## PR-3: The smoke run drives the map, and the flow runs through the CLI
 
 - [ ] Depends on: PR-2
-- [ ] Files: `apps/site/scripts/verify.mjs` and `apps/site/scripts/verify/`, `apps/site/scripts/smoke.mjs`, `apps/site/scripts/evidence.mjs`, `apps/site/scripts/flow-pick.mjs`, `apps/site/e2e/smoke.spec.ts`, `apps/site/e2e/evidence.spec.ts`, `apps/site/package.json`, `.claude/plugin/skills/build/SKILL.md`, `.claude/plugin/skills/build/fix-round.md`, `.claude/plugin/skills/fix/SKILL.md`, `.claude/plugin/skills/verify/SKILL.md`, `scripts/test_skill_smoke.py`, `apps/site/AGENTS.md`.
-- [ ] Change: Add the commands `verify pick`, `verify smoke`, and `verify evidence`, with the options that the pnpm scripts `pick`, `smoke`, and `evidence` have, and remove those three pnpm scripts. A smoke run or an evidence run of one client uses the live instance when Doctor is green for that client. Otherwise it launches its own instance and stops it at the end. Change the builder brief of `4ag:build`: launch one time, find each handle with `bin/verify browser snapshot`, record a site test with `bin/verify evidence`, record a `Flow: none` test with `bin/verify run`, and run `bin/verify cleanup` at the end. Change the smoke steps of `4ag:build` and `4ag:fix` to the CLI.
-- [ ] Result: A build or a fix names only `bin/verify` for a proof, and a second run on a live instance starts no build.
-- [ ] Unit: Change `scripts/test_skill_smoke.py` to the new commands. Add a test that no skill file and no AGENTS.md names `pnpm --dir apps/site smoke`, `pick`, or `evidence`. Tests of the project `rules`: a run with a green instance starts no build, and a run with a red Doctor launches its own instance and leaves the red one alone. `make check-fast` passes.
+- [ ] Files: `apps/site/scripts/verify.mjs` and `apps/site/scripts/verify/`, `apps/site/scripts/smoke.mjs`, `apps/site/scripts/evidence.mjs`, `apps/site/scripts/flow-pick.mjs` and its test, `apps/site/e2e/smoke.ts`, `apps/site/e2e/smoke.spec.ts`, `apps/site/e2e/smoke-rules.spec.ts`, `apps/site/e2e/evidence.spec.ts`, `apps/site/package.json`, `.claude/plugin/skills/verify/pick.json` in place of `flows.json`, `.claude/plugin/skills/verify/SKILL.md`, each feature file that needs a bullet of a deleted step, `scripts/plan_file_rule.py` and its test, `.claude/plugin/skills/plan/SKILL.md`, `.claude/plugin/skills/build/SKILL.md`, `.claude/plugin/skills/build/fix-round.md`, `.claude/plugin/skills/fix/SKILL.md`, `scripts/test_skill_smoke.py`, `docs/agents/issue-tracker.md`, `GLOSSARY.md`, `apps/site/AGENTS.md`.
+- [ ] Change: Add the commands `verify pick`, `verify smoke`, and `verify evidence`, and remove the pnpm scripts `pick`, `smoke`, and `evidence`. The smoke run drives the recipe of each picked feature with the code of `map drive`, at each smoke size of today, and it keeps each failure cause of today: a console error, an API response of 4xx or 5xx, an overlap, and a foreign local call. Replace `flows.json` with `pick.json`, which holds no steps. Before you delete a step list, check that a bullet of the feature file covers each of its steps. Remove `--steps` and `closedSteps`: a change adds a bullet to the feature file, and a condition of a label replaces `closedSteps`. The `Flow:` line of a plan test names a feature of `pick.json`. The names "Front door", "Week report", and "Power rankings" stay, because tracked plan files name them. A smoke run or an evidence run uses the live instance when Doctor is green for its client. Otherwise it launches its own instance and stops it at the end. Change the builder brief of `4ag:build`: launch one time, find each handle with `bin/verify browser snapshot`, change the feature file of each feature that the section changes, record a site test with `bin/verify evidence`, record a `Flow: none` test with `bin/verify run`, and run `bin/verify cleanup` at the end. Change the smoke steps of `4ag:build` and `4ag:fix` to the CLI.
+- [ ] Result: The map is the one source of each journey. Each build and each fix drives the recipes of the features that its diff picks, with no agent, before the PR. A second run on a live instance starts no build.
+- [ ] Unit: Change the tests of `smoke-rules.spec.ts` to recipes: each failure cause, each size, a flow that calls Claude runs one time, and a skipped bullet. A test fails on a key `steps` in `pick.json`, and on a feature of `pick.json` with no feature file. Change `scripts/test_skill_smoke.py` and the tests of `plan_file_rule.py` and of the pick. Add a test that no skill file and no AGENTS.md names `pnpm --dir apps/site smoke`, `pick`, or `evidence`. Tests of the project `rules`: a run with a green instance starts no build, and a run with a red Doctor launches its own instance and leaves the red one alone. `make check-fast` passes.
 - [ ] Live:
 
-AT-12: The smoke run and the flow pick run through the CLI
+AT-12: The smoke run drives the recipe of the power rankings at each size
 Flow: Power rankings
 When: in the PR worktree, with no live instance, run `bin/verify pick apps/site/src/app/_routes/rankings/page.tsx`, then `bin/verify smoke --out <evidence>/smoke "Power rankings"`, then `bin/verify doctor`.
-Then: the pick prints `Power rankings`. The last line of `smoke.log` is `Smoke run: 1 flow, 1 passed, 0 failed`, and the folder holds the shots at 390 px and 1280 px. Doctor exits 2, because the run stopped its own instance.
+Then: the pick prints `Power rankings`. `smoke.log` has one line per bullet of `features/power-rankings.md` for WebKit at 390x660 and for Chromium at 1280x800, each with the label of the bullet. Its last line is `Smoke run: 1 feature, 1 passed, 0 failed`, and the folder holds the shots at 390 px and 1280 px. Doctor exits 2, because the run stopped its own instance.
 
 AT-13: A run on a live instance starts no build
 Flow: Power rankings
 When: run `bin/verify launch --client cpc`. Then run `bin/verify smoke --out <evidence>/smoke-live "Power rankings"` two times, and save the output of each run. Then run `bin/verify doctor` and `bin/verify cleanup`.
-Then: each output says that the run uses the live instance and holds no line `build cpc:`. Each run ends with `Smoke run: 1 flow, 1 passed, 0 failed`. Doctor is green after both runs.
+Then: each output says that the run uses the live instance and holds no line `build cpc:`. Each run ends with `Smoke run: 1 feature, 1 passed, 0 failed`. Doctor is green after both runs.
 
 AT-14: The skills of the flow name only the CLI
 Flow: none: the test reads skill text, not a page of the site.
 When: run `rg -n "pnpm (--dir apps/site )?(smoke|pick|evidence)" .claude apps/site/AGENTS.md AGENTS.md docs/agents`, then `python3 -m unittest scripts/test_skill_smoke.py` from the root, then `rg -n "bin/verify" .claude/plugin/skills/build/SKILL.md .claude/plugin/skills/fix/SKILL.md`.
 Then: the first search finds no line. The tests pass. The last search shows `bin/verify launch`, `bin/verify evidence`, `bin/verify run`, and `bin/verify cleanup` in the builder brief, and `bin/verify pick` and `bin/verify smoke` in both skills.
+
+AT-15: The map is the one source of the steps, and a condition skips a bullet
+Flow: none: the test reads the pick list and one log, and its smoke run has its own command.
+When: run `ls .claude/plugin/skills/verify`, then `rg -n '"steps"|closedSteps' .claude/plugin/skills/verify apps/site/scripts apps/site/e2e/smoke.ts`. Then run `bin/verify smoke --out <evidence>/analyzer Analyzer` on cpc, where Trades are closed.
+Then: the folder holds `pick.json` and no `flows.json`. The search finds no line. `smoke.log` has a `skipped:` line with `Trades open` for each bullet of the grade, an `ok:` line for the bullet that expects "The trade deadline has passed. Trades open again next season.", and the last line `Smoke run: 1 feature, 1 passed, 0 failed`.
+
+AT-16: A recipe that the app does not match makes the smoke run red
+Flow: none: the test runs the smoke run on a broken copy of the map.
+When: copy the skill folder to a temp folder. In `features/power-rankings.md` of the copy, change the name "The Ladder" to "The Stairs" in one command. Run `bin/verify smoke --map <copy>/features --out <evidence>/red "Power rankings"`.
+Then: the run exits 1. `smoke.log` names the feature, the label of the bullet, and the size, and holds the ARIA snapshot of the page with `heading "The Ladder"`. Its last line is `Smoke run: 1 feature, 0 passed, 1 failed`.
 
 - [ ] Perf: Metric: the count of builds of a smoke run of "Power rankings" on a green instance. Probe: a test of the project `rules` launches one instance, runs the smoke run, and counts the build lines of its output. Baseline on `main`: 1 build per run, 11.6 s of a run of 25.9 s. It fails above 0.
 
@@ -154,6 +165,8 @@ Then: the first search finds no line. The tests pass. The last search shows `bin
 5. The full weekly build with the live fetch and the writer. AT-10 rebuilds a saved week, with no call to Sleeper or to Claude.
 6. The API alone. The map covers each API route through the site feature that calls it.
 7. The first real `4ag:build` on the new builder brief. AT-14 checks the text, and the next plan feature gives the run.
-8. The names `bin/verify` and `4ag:verify`, and the eight features of the seed. Brian can change them at the go.
+8. The time of a full smoke run on recipes. A recipe has more commands than a step list of today. No run measured all features at all sizes.
+9. One recipe at four sizes. A bullet by role and name can differ between a phone and a desktop. The build finds each such bullet, and AT-12 covers one feature.
+10. The step lists of the evidence run. `bin/verify evidence` keeps its `steps.json` format, so a test of a plan still has its own steps.
 
 ## Comments
