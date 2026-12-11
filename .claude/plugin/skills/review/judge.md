@@ -1,6 +1,6 @@
 # The Judge
 
-Stage 4 of `4ag:implement`. A fresh subagent, the Judge, gives the Test verdict of each acceptance test `AT-<n>`. It writes `.scratch/<slug>/VERDICTS.md`. The check `verdict` reads that file (ADR 0026).
+The Judge stage of a spec PR of the old shape, for `4ag:review`. A fresh subagent, the Judge, gives the Test verdict of each acceptance test `AT-<n>`. It writes `.scratch/<slug>/VERDICTS.md`. The check `verdict` reads that file (ADR 0026).
 
 The orchestrator built the work, so it never writes a Test verdict of its own in `VERDICTS.md`. It changes no line of the file. Only the Judge writes it. The Judge did not build the work. It reads only the acceptance tests and the evidence.
 
@@ -131,8 +131,8 @@ After the fix round, a test that does not have PASS stops stage 4. If the Judge 
 2. Open no PR.
 3. Tell Brian the test and the reason of the Judge, quoted from `VERDICTS.md`.
 
-Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with `4ag:to-acceptance` and Brian. After Brian approves a change of a test, load the skill `4ag:to-acceptance`.
+Never change `ACCEPTANCE.md` to make a test pass. An acceptance test changes only with Brian.
 
-A test that `evidence.md` skipped, because its ticket is `blocked`, gets no fix round. Its FAIL stays until the ticket builds. Then [`pr.md`](pr.md#a-second-start) runs the Judge on it.
+A test that `evidence.md` skipped, because its ticket is `blocked`, gets no fix round. Its FAIL stays until the ticket builds.
 
 **Stop rule of stage 4.** Go to stage 5 when each test has PASS, or when each FAIL names a test of a `blocked` ticket. If a test has no PASS after the fix round, stop, even if the Judge wrote FAIL. Push nothing and open no PR. Tell Brian each such test and the reason of the Judge, quoted from `VERDICTS.md`.
