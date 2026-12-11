@@ -40,7 +40,7 @@ CLIENT_TOML = (f"{SRC}app/brand-tokens.test.ts", f"{SITE}scripts/brand-contrast.
                f"{SITE}scripts/midseason-fixture.test.mjs", f"{SITE}scripts/flow-pick.test.mjs")
 GRADE = (f"{SRC}grade-weights.test.ts", f"{SRC}grade-three-parts.test.tsx")
 # The scripts that the Playwright config and the specs import or name, and the scripts that `pnpm check:browser` runs.
-BROWSER_SCRIPTS = ("playwright-*", "run-ports.mjs", "evidence.mjs", "pixel-diff.mjs", "smoke.mjs", "check-floor.mjs",
+BROWSER_SCRIPTS = ("playwright-*", "run-ports.mjs", "evidence.mjs", "pixel-diff.mjs", "check-floor.mjs",
                    "check-export.mjs", "export-closed.mjs", "build-each-client.mjs", "client-steps.mjs",
                    "midseason-fixture.mjs")
 

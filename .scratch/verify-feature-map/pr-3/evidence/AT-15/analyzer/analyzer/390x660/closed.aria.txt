@@ -1,0 +1,12 @@
+$ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-3/evidence/AT-15/analyzer/analyzer/390x660/closed.aria.txt  (a command of the recipe, run by bin/verify smoke --out .scratch/verify-feature-map/pr-3/evidence/AT-15/analyzer Analyzer)
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Trades closed":
+    - heading "The trade deadline has passed. Trades open again next season." [level=1]
+    - link "Home":
+      - /url: /
+- alert

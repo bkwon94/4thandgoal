@@ -1,10 +1,10 @@
 /** Tests of the check of the feature map on fixture maps, one per offense, and on the real map of the skill verify. */
 import { afterAll, describe, expect, it } from "bun:test";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { main } from "./cli.mjs";
-import { checkMap, MAP, splitWords } from "./map.mjs";
+import { checkMap, conditionOf, featureOfTitle, MAP, splitWords } from "./map.mjs";
 
 const README = `# Fixture verification map
 
@@ -33,7 +33,7 @@ This map holds one feature for the tests of the check.
 
 const FEATURE = `# Power rankings
 
-The power rankings rank each team of the league, week by week. The smoke flow \`Power rankings\` drives it.
+The power rankings rank each team of the league, week by week. The smoke run drives this recipe as \`Power rankings\`.
 
 ## Sub-features
 
@@ -59,19 +59,19 @@ Preconditions:
 - The latest week changes with each publish.
 `;
 
-const FLOWS = [{ name: "Power rankings", globs: [], route: "/rankings/", steps: [] }];
+const PICK = [{ name: "Power rankings", globs: [], claude: false, layout: false }];
 const dirs = [];
 afterAll(() => {
   for (const dir of dirs) rmSync(dir, { recursive: true, force: true });
 });
 
-/* A fixture skill folder: features/README.md, features/power-rankings.md, and flows.json, with one change applied. */
-function fixture({ readme = README, feature = FEATURE, flows = FLOWS, extra = {} } = {}) {
+/* A fixture skill folder: features/README.md, features/power-rankings.md, and pick.json, with one change applied. */
+function fixture({ readme = README, feature = FEATURE, pick = PICK, extra = {} } = {}) {
   const skill = mkdtempSync(join(tmpdir(), "verify-map-"));
   dirs.push(skill);
   const features = join(skill, "features");
   mkdirSync(features);
-  writeFileSync(join(skill, "flows.json"), JSON.stringify(flows));
+  writeFileSync(join(skill, "pick.json"), JSON.stringify(pick));
   for (const [name, text] of Object.entries({
     "README.md": readme,
     "power-rankings.md": feature,
@@ -161,8 +161,25 @@ describe("the check of the map", () => {
   it("names a condition that map drive does not know", () => {
     const feature = FEATURE.replace("(Trades open)", "(Season over)");
     expect(messages(fixture({ feature }))).toContainEqual(
-      'power-rankings.md: the bullet "Grade a trade (Season over)" ends with the condition "Season over", and a condition is "Trades open" or "Trades closed"',
+      'power-rankings.md: the bullet "Grade a trade (Season over)" ends with the condition "Season over", and a condition is "Trades open", "Trades closed", or a list of the sizes phone, tablet, tablet-wide, desktop',
     );
+  });
+
+  it("reads a list of sizes as the sizes of a bullet, and a state of the build as its condition", () => {
+    expect(conditionOf("Menu entry (phone, tablet)")).toEqual({
+      condition: null,
+      sizes: ["phone", "tablet"],
+      known: true,
+    });
+    expect(conditionOf("Grade a trade (Trades open)")).toEqual({
+      condition: "Trades open",
+      sizes: null,
+      known: true,
+    });
+    expect(conditionOf("Open the ladder")).toEqual({ condition: null, sizes: null, known: true });
+    expect(conditionOf("Menu entry (phone, laptop)").known).toBe(false);
+    const feature = FEATURE.replace("(Trades open)", "(tablet-wide, desktop)");
+    expect(messages(fixture({ feature }))).toEqual([]);
   });
 
   it("names a README link to no file", () => {
@@ -186,15 +203,25 @@ describe("the check of the map", () => {
     );
   });
 
-  it("names a flow of flows.json that no feature file names", () => {
-    const flows = [...FLOWS, { name: "The Race", globs: [], route: "/sim/", steps: [] }];
-    expect(messages(fixture({ flows }))).toContainEqual(
-      'flows.json has the flow "The Race", and no feature file names it in backticks',
+  it("names a feature of pick.json with no feature file of that title", () => {
+    const pick = [...PICK, { name: "The Race", globs: [], claude: false, layout: true }];
+    expect(messages(fixture({ pick }))).toContainEqual(
+      'pick.json has the feature "The Race", and no feature file has the title "The Race"',
+    );
+  });
+
+  it("names a key steps in pick.json", () => {
+    const pick = [{ ...PICK[0], steps: [{ expect: "text=The Ladder" }] }];
+    expect(messages(fixture({ pick }))).toContainEqual(
+      expect.stringMatching(/^pick\.json: feature 1: unknown key .steps.\. The known keys are/),
     );
   });
 
   it("names a second paragraph before the first H2", () => {
-    const feature = FEATURE.replace("drives it.\n", "drives it.\n\nA second paragraph.\n");
+    const feature = FEATURE.replace(
+      "`Power rankings`.\n",
+      "`Power rankings`.\n\nA second paragraph.\n",
+    );
     expect(messages(fixture({ feature }))).toContainEqual(
       "power-rankings.md has 2 paragraphs between the H1 and the first H2, and the contract is one",
     );
@@ -250,9 +277,33 @@ describe("the real map of the skill verify", () => {
     expect(lines.at(-1)).toBe("ok: 8 features");
   });
 
-  it("keeps flows.json readable beside the features", () => {
-    expect(JSON.parse(readFileSync(join(MAP, "..", "flows.json"), "utf8")).length).toBeGreaterThan(
-      0,
+  it("has pick.json and no flows.json beside the features", () => {
+    expect(existsSync(join(MAP, "..", "pick.json"))).toBe(true);
+    expect(existsSync(join(MAP, "..", "flows.json"))).toBe(false);
+  });
+
+  it("skips the first-visit Tour right after the team pick in the recipe of the front door", () => {
+    // The Tour opens about 0.9 s after the team pick. A tap on a topic before the Skip loses the race to it.
+    const { bullets } = featureOfTitle(MAP, "Front door");
+    const at = bullets.findIndex((bullet) =>
+      bullet.commands.includes("bin/verify browser click --role radio"),
+    );
+    expect(bullets[at + 1].commands[0]).toBe(
+      'bin/verify browser click --role button --name "Skip"',
+    );
+  });
+
+  it("expects the closed line, the Home link, and a shot of the analyzer on a build with Trades closed", () => {
+    const closed = featureOfTitle(MAP, "Analyzer").bullets.filter(
+      (bullet) => bullet.condition === "Trades closed",
+    );
+    const commands = closed.flatMap((bullet) => bullet.commands);
+    expect(commands).toContain(
+      'bin/verify browser expect --role heading --name "The trade deadline has passed. Trades open again next season."',
+    );
+    expect(commands).toContain('bin/verify browser expect --role link --name "Home"');
+    expect(commands.some((command) => command.startsWith("bin/verify browser screenshot"))).toBe(
+      true,
     );
   });
 });

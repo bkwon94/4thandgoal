@@ -1,6 +1,6 @@
 # Bye week on the manager page: verdicts of the Judge
 
-PLAN.md: 3525a97ed32276a4681c5f7bc8c6c4c24abc8326
+PLAN.md: abe68db17cf76fad70de1e234e156c7acfc86ab4
 
 Test verdicts
 AT-1: PASS the row reads "Bye 10" on one line

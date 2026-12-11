@@ -7,6 +7,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+/* The time limit of the git call of a fingerprint. A call past it throws. */
+const GIT_MS = 30_000;
+
 export const sourcePaths = (client) => ["apps/site", "packages", `clients/${client}`];
 
 /* The env of a git call with no GIT_* value, so a git hook of the caller cannot point git at another repo. */
@@ -21,6 +24,7 @@ export function fingerprint(root, paths) {
       cwd: root,
       env: gitEnv(),
       encoding: "utf8",
+      timeout: GIT_MS,
       maxBuffer: 64 * 1024 * 1024,
     },
   );

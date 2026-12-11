@@ -1,12 +1,21 @@
 /**
  * Proves the CLI verify on a real instance of cpc: the launch, Doctor, a browser session in WebKit and in Chromium, a
- * failed action, a second launch, the count of builds, and the cleanup. The tests share one instance in a temp folder,
+ * failed action, a second launch, map drive, the smoke run on a green and on a red instance, the count of builds, and the
+ * cleanup. The tests share one instance in a temp folder,
  * so they run in order. bin/verify needs Node 24 and the API needs uv. A local runner without them skips the file, and a
  * CI runner without them fails it, so a broken runner of CI cannot hide the tests.
  */
 import { expect, test } from "@playwright/test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -32,9 +41,14 @@ if (process.env.CI && !READY) {
 type Run = { code: number | null; lines: string[]; last: string; ms: number };
 
 function verify(...args: string[]): Run {
+  return verifyAt(HOME, ...args);
+}
+
+/* Runs bin/verify with the instance folder home. */
+function verifyAt(home: string, ...args: string[]): Run {
   const start = Date.now();
   const result = spawnSync(VERIFY, args, {
-    env: ENV,
+    env: { ...ENV, VERIFY_HOME: home },
     cwd: HOME,
     encoding: "utf8",
     timeout: 600_000,
@@ -263,6 +277,22 @@ test("map drive skips a bullet whose condition differs from the build, and runs 
   expect(run.last).toBe("ok: drove power-rankings: 3 ok, 1 skipped");
 });
 
+test("map drive skips a bullet whose sizes do not hold the size of the session", () => {
+  const map = fixtureMap([
+    OPEN,
+    '- **Menu (phone, tablet).** Run `bin/verify browser expect --role button --name "Open the menu"`. The button shows.',
+    '- **Site menu (tablet-wide, desktop).** Run `bin/verify browser expect --role navigation --name "Site menu"`. The navigation shows.',
+    CLOSE,
+  ]);
+  const run = verify("map", "drive", "power-rankings", "--map", map, "--out", join(PROOF, "sizes"));
+  expect(run.code, run.lines.join("\n")).toBe(0);
+  expect(run.lines).toContain("ok: Menu (phone, tablet)");
+  expect(run.lines).toContain(
+    "skipped: Site menu (tablet-wide, desktop): the browser session has the size phone",
+  );
+  expect(run.last).toBe("ok: drove power-rankings: 3 ok, 1 skipped");
+});
+
 test("perf: three drives of one page on one instance take one build", () => {
   for (let drive = 0; drive < 3; drive += 1) {
     expect(verify("browser", "open", "/rankings/").code).toBe(0);
@@ -270,6 +300,56 @@ test("perf: three drives of one page on one instance take one build", () => {
     expect(verify("browser", "close").code).toBe(0);
   }
   expect(builds()).toBeLessThanOrEqual(1);
+});
+
+const BUILD_LINE = /^build cpc: [\d.]+ s$/;
+
+test("a smoke run on the green instance uses it, and drives each bullet of Power rankings at 390 and 1280", () => {
+  const out = join(PROOF, "smoke-green");
+  const run = verify("smoke", "--out", out, "Power rankings");
+  expect(run.code, run.lines.join("\n")).toBe(0);
+  expect(run.lines[0]).toMatch(
+    /^smoke: uses the live instance of cpc at http:\/\/127\.0\.0\.1:\d+: Doctor passes 8 of 8 checks$/,
+  );
+  const log = readFileSync(join(out, "smoke.log"), "utf8").trim().split("\n");
+  for (const size of ["390x660 webkit", "1280x800 chromium"])
+    expect(log).toContain(`ok: Power rankings ${size}: Open the ladder`);
+  expect(log.at(-1)).toBe("Smoke run: 1 feature, 1 passed, 0 failed");
+  expect(run.last).toBe(`ok: the smoke run of 1 feature is green. See ${join(out, "smoke.log")}.`);
+  expect(verify("doctor").code).toBe(0);
+});
+
+test("perf: a smoke run of Power rankings on a green instance starts 0 builds", () => {
+  const before = builds();
+  const run = verify("smoke", "--out", join(PROOF, "smoke-perf"), "Power rankings");
+  expect(run.code, run.lines.join("\n")).toBe(0);
+  expect(run.lines.filter((line) => BUILD_LINE.test(line))).toHaveLength(0);
+  expect(builds()).toBe(before);
+});
+
+test("a smoke run with a red Doctor launches its own instance, stops it, and leaves the red one alone", () => {
+  // The red instance names the live processes of the shared instance, with no export and no source of the build.
+  const red = mkdtempSync(join(tmpdir(), "verify-red-"));
+  try {
+    copyFileSync(join(HOME, "instance.json"), join(red, "instance.json"));
+    const before = readFileSync(join(red, "instance.json"), "utf8");
+    const run = verifyAt(red, "smoke", "--out", join(PROOF, "smoke-red"), "Power rankings");
+    expect(run.code, run.lines.join("\n")).toBe(0);
+    expect(run.lines).toContain(
+      "smoke: Doctor is red for cpc, so the run launches its own instance and leaves the live one alone",
+    );
+    expect(run.lines.filter((line) => BUILD_LINE.test(line))).toHaveLength(1);
+    expect(run.lines).toContainEqual(expect.stringMatching(/^ok: the instance of cpc is stopped/));
+    expect(run.last).toMatch(/^ok: the smoke run of 1 feature is green/);
+    expect(readFileSync(join(red, "instance.json"), "utf8")).toBe(before);
+    const { site, api } = instance();
+    expect(alive(site.pid)).toBe(true);
+    expect(groupAlive(api.pid)).toBe(true);
+    expect(verifyAt(red, "doctor").code).toBe(1);
+    expect(verify("doctor").code).toBe(0);
+  } finally {
+    rmSync(red, { recursive: true, force: true });
+  }
 });
 
 test("the cleanup stops the site, the API, and the browser, frees each port, and keeps the proof", async () => {

@@ -1,0 +1,16 @@
+$ bin/verify smoke --out .scratch/verify-feature-map/pr-3/evidence/AT-15/analyzer Analyzer
+browser webkit: start
+browser chromium: start
+ok: Analyzer 390x660 webkit: Open the analyzer
+ok: Analyzer 390x660 webkit: See the closed page (Trades closed)
+ok: Analyzer 390x660 webkit: Proof of the closed page (Trades closed)
+skipped: Analyzer 390x660 webkit: Give the passphrase (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Pick your team (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Pick team two (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Add a player to your side (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Add a player to team two (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Grade the trade (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Proof of the grade (Trades open): the build has Trades closed
+ok: Analyzer 390x660 webkit: Close
+PASS Analyzer 390x660 webkit in 1.2 s
+Smoke run: 1 feature, 1 passed, 0 failed

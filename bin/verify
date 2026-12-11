@@ -6,4 +6,10 @@ if ! node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 24 ? 1 
   echo "next: nvm use 24"
   exit 2
 fi
-exec node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import "$root/apps/site/scripts/verify/hook.mjs" "$root/apps/site/scripts/verify.mjs" "$@"
+command=$1
+set -- node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import "$root/apps/site/scripts/verify/hook.mjs" "$root/apps/site/scripts/verify.mjs" "$@"
+# A launch builds a client and a smoke run drives browsers, so each takes one slot of the heavy-run lock.
+case "$command" in
+  launch | smoke) exec python3 -B "$root/scripts/heavy_run.py" "$command" -- "$@" ;;
+esac
+exec "$@"

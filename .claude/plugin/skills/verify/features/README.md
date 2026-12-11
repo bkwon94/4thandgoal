@@ -19,6 +19,7 @@ This folder is the maintained source to prove each user-facing feature of the 4t
 - Run each browser action through `bin/verify browser`, and each terminal command through `bin/verify run --out <proof>/<step> -- <command>`.
 - Prefer a role and an accessible name. A `--selector` handle appears only where the name holds data that changes each week, such as a team name.
 - A label that ends with `(Trades open)` or `(Trades closed)` applies only to a build in that state. `map drive` skips it on the other build and prints a `skipped:` line.
+- A label that ends with a list of sizes, such as `(phone, tablet)`, applies only to a page of one of those sizes. The smoke run drives each recipe at each size of its feature. Write a bullet for each size where the page differs, such as the menu sheet of a phone and the site menu of a desktop.
 - Find the handles of a page with `bin/verify browser snapshot`. A failed action prints the same snapshot.
 - Restore each file that a recipe rewrites. Do not remove a proof file during the cleanup.
 
@@ -41,7 +42,7 @@ Each feature file starts with an H1 title and one paragraph about the behavior t
 3. `Driving it with verify` starts with `Preconditions:` and uses labeled bullets that pair each user action with an exact `bin/verify` command and an observable result.
 4. `Gotchas` lists the traps that can waste or spoil a proof.
 
-Keep the details of the code out of the map. Name only the user paths, the stable handles, the needed state, the commands, and the proof. A feature names each flow of `flows.json` that drives it, in backticks. `bin/verify map check` fails on a break of this contract.
+Keep the details of the code out of the map. Name only the user paths, the stable handles, the needed state, the commands, and the proof. Each feature of `pick.json` beside this folder has a feature file with its name as the H1 title. `bin/verify map check` fails on a break of this contract.
 
 ## Features
 

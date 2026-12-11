@@ -5,15 +5,10 @@ import { dirname, join, relative, resolve } from "node:path";
 import { liveSession } from "./browser.mjs";
 import { needInstance, ROOT } from "./instance.mjs";
 import { checkMap, featureFiles, MAP, PROOF, readFeature, splitWords } from "./map.mjs";
-import { CliError, nearest } from "./output.mjs";
+import { CliError, nearest, shownPath } from "./output.mjs";
 
 const VERIFY = join(ROOT, "bin", "verify");
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
-
-const shownPath = (cwd, path) => {
-  const shown = relative(cwd, path);
-  return shown === "" || shown.startsWith("..") ? path : shown;
-};
 
 const mapOf = ({ flags }, cwd) => (flags.map ? resolve(cwd, flags.map) : MAP);
 
@@ -45,7 +40,7 @@ function check(parsed, { cwd, write }) {
     return 0;
   }
   write(
-    `fail: ${count}. The contract is in the section "Feature entry contract" of ${shownPath(cwd, join(dir, "README.md"))}.`,
+    `fail: ${count}. The contract is in the section "Feature entry contract" of ${shownPath(parsed.flags.map ?? relative(ROOT, MAP), "README.md")}.`,
   );
   return 1;
 }
@@ -107,7 +102,7 @@ async function drive(parsed, context) {
   mkdirSync(out, { recursive: true });
   const build = instance ? `Trades ${instance.tradesClosed ? "closed" : "open"}` : null;
   write(
-    `drive ${name}: ${plural(feature.bullets.length, "bullet")}${instance ? `, on ${instance.client} with ${build}` : ""}, proof in ${shownPath(cwd, out)}`,
+    `drive ${name}: ${plural(feature.bullets.length, "bullet")}${instance ? `, on ${instance.client} with ${build}` : ""}, proof in ${shownPath(parsed.flags.out)}`,
   );
   let passed = 0;
   let skipped = 0;
@@ -116,6 +111,22 @@ async function drive(parsed, context) {
       write(`skipped: ${bullet.label}: the build of ${instance.client} has ${build}`);
       skipped += 1;
       continue;
+    }
+    if (bullet.sizes) {
+      const size = liveSession(home)?.size;
+      if (!size)
+        throw new CliError(
+          2,
+          `the bullet "${bullet.label}" names sizes, and no browser session is open`,
+          {
+            next: "bin/verify map check",
+          },
+        );
+      if (!bullet.sizes.includes(size)) {
+        write(`skipped: ${bullet.label}: the browser session has the size ${size}`);
+        skipped += 1;
+        continue;
+      }
     }
     for (const command of bullet.commands) {
       const argv = splitWords(command).map((word) => word.replaceAll(PROOF, out));

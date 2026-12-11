@@ -1,0 +1,3 @@
+$ rg -n "See the closed page" .claude/plugin/skills/verify/features/analyzer.md
+28:- **See the closed page (Trades closed).** Check the closed line and the Home link. Run `bin/verify browser expect --role heading --name "The trade deadline has passed. Trades open again next season."` and `bin/verify browser expect --role link --name "Home"`. The page shows the line and one Home link.
+exit code: 0

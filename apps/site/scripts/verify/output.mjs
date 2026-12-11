@@ -1,3 +1,5 @@
+import { join } from "node:path";
+
 /** A stop of a command: the exit code, the cause, and the command that fixes it. */
 export class CliError extends Error {
   constructor(code, message, { next = "", usage = "" } = {}) {
@@ -34,6 +36,14 @@ export function editDistance(a, b) {
 /* The name of the list that is nearest to the word. */
 export function nearest(word, names) {
   return [...names].sort((a, b) => editDistance(word, a) - editDistance(word, b))[0];
+}
+
+/**
+ * The path that a command prints: the form that the caller gave, so a relative flag prints relative and an absolute flag
+ * prints absolute. The CLI never compares a path with the working folder, because a link in the path makes two forms.
+ */
+export function shownPath(given, ...names) {
+  return join(given, ...names);
 }
 
 /* One argument as the shell reads it: a plain word stays, any other word gets single quotes. */

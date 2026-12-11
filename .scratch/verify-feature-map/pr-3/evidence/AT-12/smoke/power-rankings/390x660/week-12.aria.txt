@@ -1,0 +1,80 @@
+$ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-3/evidence/AT-12/smoke/power-rankings/390x660/week-12.aria.txt  (a command of the recipe, run by bin/verify smoke --out .scratch/verify-feature-map/pr-3/evidence/AT-12/smoke "Power rankings")
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Rank 1":
+    - text: WEEK 12 // POWER RANKINGS
+    - heading "Chili's Baby Back Gibbs" [level=1]
+    - text: 16-8 Up 1 Playoff 99% Bye 74% Seed 2
+    - link "Manager page":
+      - /url: /2026/managers/9/
+  - paragraph: Chili's Baby Back Gibbs takes the top spot this week, up 1 place. The climb came after a 54-point win over the 11th-place team. They have won 3 straight and scored 143.53 a week over that stretch.
+  - heading "The Ladder" [level=2]
+  - text: Odds = playoff
+  - tablist "Week":
+    - tab "Week 1": "1"
+    - tab "Week 2": "2"
+    - tab "Week 3": "3"
+    - tab "Week 4": "4"
+    - tab "Week 5": "5"
+    - tab "Week 6": "6"
+    - tab "Week 7": "7"
+    - tab "Week 8": "8"
+    - tab "Week 9": "9"
+    - tab "Week 10": "10"
+    - tab "Week 11": "11"
+    - tab "Week 12" [selected]: "12"
+    - tab "Week 13": "13"
+  - tabpanel "Week 12":
+    - list:
+      - listitem:
+        - button "02 Lil Fridge 17-7 Down 1 Playoff In" [expanded]
+        - paragraph: Rank 2 · 17-7 Down 1
+        - list:
+          - listitem: Stand 1
+          - listitem: Form 2
+          - listitem: Sched 6
+          - listitem: Pts 2
+          - listitem: Move Down 1
+          - listitem: Bye 85%
+          - listitem: Seed 1
+        - paragraph: Lil Fridge slides to 2nd despite sitting 1st in the standings. They dropped a place after only an 8-point win over the 12th-place team. Playoff spot clinched, with 4 straight wins on top.
+        - link "Manager page Manager page of Lil Fridge":
+          - /url: /2026/managers/3/
+        - button "Hide the details" [expanded]
+      - listitem:
+        - button "03 Teez Nuts 15-9 No change Playoff 98%"
+        - button "Show the details"
+      - listitem:
+        - button "04 💿 🐑 15-9 Up 1 Playoff 93%"
+        - button "Show the details"
+      - listitem:
+        - button "05 Omarion Himpton 12-12 Up 2 Playoff 49%"
+        - button "Show the details"
+      - listitem:
+        - button "06 The Blue Tent 14-10 Down 2 Playoff 86%"
+        - button "Show the details"
+      - listitem:
+        - button "07 Nico Collinsizer 10-14 Down 1 Playoff 1%"
+        - button "Show the details"
+      - listitem:
+        - button "08 Bengals Buddies 14-10 No change Playoff 64%"
+        - button "Show the details"
+      - listitem:
+        - button "09 NFC Least 5-19 Up 1 Playoff Out"
+        - button "Show the details"
+      - listitem:
+        - button "10 Immaculate Concepcion 9-15 Up 1 Playoff Out"
+        - button "Show the details"
+      - listitem:
+        - button "11 Bo Girds 11-13 Down 2 Playoff 10%"
+        - button "Show the details"
+      - listitem:
+        - button "12 Unsolicited Dak Picks 6-18 No change Playoff Out"
+        - button "Show the details"
+  - paragraph: "Each team gets a rank from 1 to 12 in four parts: standing, recent form, schedule played, and scoring. Form reads the last 3 weeks: the head-to-head record and streak, the median game at half the weight, and the all-play record, and it carries 60 percent of the score. Pts ranks scoring: points for and the all-play record."
+  - paragraph: Playoff odds from 5,000 simulated seasons.
+- alert

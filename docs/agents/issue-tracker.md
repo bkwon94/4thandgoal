@@ -49,8 +49,8 @@ Then: each position shows five leaders.
 - [ ] Perf: n/a: the cut adds no work.
 ```
 
-- The Flow line names a flow of `.claude/plugin/skills/verify/flows.json`.
-- A test with no site flow, such as a pipeline test, has the line `Flow: none: <reason>`.
+- The Flow line names a feature of `.claude/plugin/skills/verify/pick.json`.
+- A test with no site feature, such as a pipeline test, has the line `Flow: none: <reason>`.
 - A test id is unique in the plan file. A test whose title holds the word Retired needs no other line.
 - A box with no test says `n/a: <reason>`.
 

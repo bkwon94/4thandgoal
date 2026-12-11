@@ -1390,7 +1390,7 @@ The one sentence that says when the change of one `4ag:fix` run is done. It is n
 _Avoid_: Acceptance test, criterion, definition of done
 
 **Smoke run**:
-One run of the `4ag:verify` skill that boots the site and the API and drives the flow that a change touches, before the PR opens.
+One run of `bin/verify smoke` that drives the recipe of each feature that a change picks, at each smoke size, with no agent, before the PR opens. It uses the live instance when Doctor is green.
 _Avoid_: Smoke test, verify step, sanity check, manual test
 
 **Flaky test**:
@@ -1409,9 +1409,9 @@ _Avoid_: Main check, nightly, full check
 The code that maps a set of changed paths to the tests that must run. The diff run, the commit hook, and the agent runs use the same rule.
 _Avoid_: Test filter, scope, affected tests
 
-**Flow list**:
-The list of user flows that a smoke run can drive. Each flow names the code it covers, so a diff picks its flows.
-_Avoid_: Test plan, scenario list
+**Pick list**:
+The file `pick.json` of the `4ag:verify` skill: the name of each feature, the globs of the code it covers, and the flags `claude` and `layout`. A diff picks its features by the globs. It holds no steps: the recipe holds them.
+_Avoid_: Flow list, test plan, scenario list
 
 **Feature map**:
 The folder `features/` of the `4ag:verify` skill: a README and one file per user-facing feature. Each file says what the feature is, how a user reaches it, its recipe, and its gotchas. `bin/verify map check` holds it to the feature entry contract.

@@ -1,6 +1,6 @@
 # Analyzer
 
-The trade analyzer grades a trade between two or more teams. A reader gives the league passphrase, picks two teams, adds one player that each side gets, and chooses "Grade the Trade". The grade shows a Lean word on its scale and a Case. After the trade deadline, the page shows only the closed line and a Home link. The smoke flow `Analyzer` drives it.
+The trade analyzer grades a trade between two or more teams. A reader gives the league passphrase, picks two teams, adds one player that each side gets, and chooses "Grade the Trade". The grade shows a Lean word on its scale and a Case. After the trade deadline, the page shows only the closed line and a Home link. The smoke run drives this recipe as `Analyzer`.
 
 ## Sub-features
 
@@ -39,7 +39,7 @@ Preconditions:
 ## Gotchas
 
 - Trades are closed in `cpc`. The grade journey cannot run on this data: each bullet with `(Trades open)` stays as written, and `map drive` reports it as `skipped:`. A proof of the grade needs a client or a build with Trades open.
-- The bullets with `(Trades open)` come from the smoke flow `Analyzer`, which passed on a build with Trades open. No run of this map has driven them yet.
+- The bullets with `(Trades open)` hold the steps of the grade that passed in a smoke run on a build with Trades open. No run of this map has driven them yet.
 - The grade calls Claude and TypeSafe through the local API. With no key in the shell of the launch, the grade fails.
 - The menu of `cpc` has no row for the analyzer while Trades are closed, so the route is the entry point of the closed page.
 - The pickers load the teams from the API. The `--wait 10` of the dialog covers the load.

@@ -1,0 +1,52 @@
+$ bin/verify doctor
+fail: no instance is live
+next: bin/verify launch
+exit code: 2
+
+$ bin/verify pick apps/site/src/app/_routes/rankings/page.tsx
+Power rankings
+ok: 1 feature picked
+exit code: 0
+
+$ bin/verify smoke --out .scratch/verify-feature-map/pr-3/evidence/AT-12/smoke "Power rankings"
+smoke: no instance is live, so the run launches its own instance of cpc
+launch cpc: site http://127.0.0.1:61834, API http://127.0.0.1:61835
+build cpc: 3.7 s
+build cpc: Trades closed
+ok: cpc is live in 3.9 s. Site http://127.0.0.1:61834, API http://127.0.0.1:61835
+browser webkit: start
+browser chromium: start
+ok: Power rankings 390x660 webkit: Open the ladder
+ok: Power rankings 390x660 webkit: See the latest week
+ok: Power rankings 390x660 webkit: Proof of the latest week
+ok: Power rankings 390x660 webkit: Switch the week
+ok: Power rankings 390x660 webkit: Open the details of a row
+ok: Power rankings 390x660 webkit: Proof of the past week
+ok: Power rankings 390x660 webkit: Menu entry (phone, tablet)
+skipped: Power rankings 390x660 webkit: Menu entry (tablet-wide, desktop): the size is phone
+ok: Power rankings 390x660 webkit: Close
+PASS Power rankings 390x660 webkit in 2.8 s
+ok: Power rankings 1280x800 chromium: Open the ladder
+ok: Power rankings 1280x800 chromium: See the latest week
+ok: Power rankings 1280x800 chromium: Proof of the latest week
+ok: Power rankings 1280x800 chromium: Switch the week
+ok: Power rankings 1280x800 chromium: Open the details of a row
+ok: Power rankings 1280x800 chromium: Proof of the past week
+skipped: Power rankings 1280x800 chromium: Menu entry (phone, tablet): the size is desktop
+ok: Power rankings 1280x800 chromium: Menu entry (tablet-wide, desktop)
+ok: Power rankings 1280x800 chromium: Close
+PASS Power rankings 1280x800 chromium in 2.1 s
+Smoke run: 1 feature, 1 passed, 0 failed
+stopped site: pid 11372
+stopped API: process group 11301
+port 61834 (site): free
+port 61835 (API): free
+ok: the instance of cpc is stopped, and each proof file stays
+ok: the smoke run of 1 feature is green. See .scratch/verify-feature-map/pr-3/evidence/AT-12/smoke/smoke.log.
+exit code: 0
+
+$ bin/verify doctor
+fail: no instance is live
+next: bin/verify launch
+exit code: 2
+

@@ -1,0 +1,18 @@
+$ rg -n "pnpm (--dir apps/site )?(smoke|pick)\b" .claude apps/site/AGENTS.md AGENTS.md docs/agents
+exit code: 1
+
+$ python3 -m unittest scripts/test_skill_smoke.py
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.003s
+
+OK
+exit code: 0
+
+$ rg -n "bin/verify (pick|smoke)" .claude/plugin/skills/build/SKILL.md .claude/plugin/skills/fix/SKILL.md
+.claude/plugin/skills/fix/SKILL.md:71:1. Pick the features with `bin/verify pick --base main` in the worktree.
+.claude/plugin/skills/fix/SKILL.md:73:3. Run `bin/verify smoke --out <scratch>/smoke <feature> ...`. `<scratch>` is the scratchpad of the session. Keep `smoke.log` out of the repo.
+.claude/plugin/skills/build/SKILL.md:97:1. Pick the features with `bin/verify pick --base <base>` in the worktree. Add each feature that a test of the Live box names.
+.claude/plugin/skills/build/SKILL.md:99:3. Run `bin/verify smoke --out .scratch/<run>/evidence/smoke <feature> ...`. The folder gets `smoke.log` and the proof of each size.
+exit code: 0
+
