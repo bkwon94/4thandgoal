@@ -53,6 +53,28 @@ async function driveBullet(page, bullet, { url, proof, log }) {
   return null;
 }
 
+/* The longest time in ms that the overlap check waits for the running animations of the page, such as an exit. */
+const SETTLE_MS = 3000;
+
+/*
+ * The first overlap of two texts on the page, read from the top of the page after its animations end. A sticky bar covers
+ * the text that scrolls under it by design, and a closed layer fades out over the page, so the check reads the state that
+ * the recipe left, settled and scrolled to its top.
+ */
+async function overlapAtTop(page) {
+  await page.evaluate((cap) => {
+    window.scrollTo(0, 0);
+    const finite = document
+      .getAnimations()
+      .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime));
+    return Promise.race([
+      Promise.all(finite.map((animation) => animation.finished.catch(() => undefined))),
+      new Promise((done) => setTimeout(done, cap)),
+    ]).then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  }, SETTLE_MS);
+  return findOverlap(page);
+}
+
 /* Why a bullet does not apply to this size and build, or null when it applies. */
 function skipOf(bullet, size, build) {
   if (bullet.condition && bullet.condition !== build) return `the build has ${build}`;
@@ -86,7 +108,7 @@ async function driveSize(browser, size, feature, options) {
       }
       log(`ok: ${where}: ${bullet.label}`);
     }
-    const overlap = drove ? await findOverlap(page) : null;
+    const overlap = drove ? await overlapAtTop(page) : null;
     if (overlap) causes.push(`overlap: ${overlap}`);
   } catch (error) {
     causes.push(error.message.split("\n")[0]);

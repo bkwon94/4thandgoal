@@ -313,6 +313,30 @@ test("two lines of one paragraph with tight leading are no overlap, because each
   expect(result.failures).toEqual([]);
 });
 
+/* The week page with a sticky bar and a long page, so the text of the page scrolls under the bar. */
+const STICKY_PAGE = WEEK_PAGE.replace(
+  '<h1 style="margin:16px;font-size:32px">Week 10</h1>',
+  '<h1 style="position:sticky;top:0;margin:0;padding:16px;font-size:32px;background:#fff">Week 10</h1>',
+).replace("</body>", `${'<p style="margin:16px">A line of the report.</p>'.repeat(80)}</body>`);
+
+test("a sticky bar over the text that scrolls under it is no overlap, because the check reads the page from its top", async () => {
+  const end = bullet("Scroll to the end", ["bin/verify browser scroll --to end"]);
+  const { result } = await smoke({ week: STICKY_PAGE }, [week([SEE_WEEK, end])]);
+  expect(result.failures).toEqual([]);
+});
+
+/* The week page with a layer over the title that fades out, and then goes, as a closed replay does. */
+const FADE_PAGE = WEEK_PAGE.replace(
+  "</body>",
+  `<p id="layer" style="position:absolute;top:16px;left:16px;margin:0;font-size:32px">Checked</p>
+  <script>document.getElementById("layer").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1500, fill: "forwards" }).finished.then(() => document.getElementById("layer").remove())</script></body>`,
+);
+
+test("a layer that fades out is no overlap, because the check waits for the animations of the page to end", async () => {
+  const { result } = await smoke({ week: FADE_PAGE }, [week([SEE_WEEK])]);
+  expect(result.failures).toEqual([]);
+});
+
 test("a page error, a console error, and an API response of 4xx each fail the size", async () => {
   const pages = {
     thrown: `<html><body><h1>Week 10</h1><script>throw new Error("boom")</script></body></html>`,

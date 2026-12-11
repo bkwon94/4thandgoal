@@ -6,7 +6,7 @@ The Race shows the playoff path of one team: its odds of each seed by final reco
 
 - `race-pick` asks a reader with no kept team for a team.
 - `race-odds` shows the card "Your team" with the odds of the team.
-- `race-sim-week` sims the next week and shows its replay.
+- `race-sim-week` sims the next week, shows its replay, and closes it.
 
 ## How to get to it (user POV)
 
@@ -28,6 +28,7 @@ Preconditions:
 - **Proof of the odds.** Capture the card. Run `bin/verify browser snapshot --aria --path <proof>/odds.aria.txt` and `bin/verify browser screenshot --path <proof>/odds.png`. The snapshot holds `region "Your team"` and `region "League board"`.
 - **Sim the next week.** Choose the sim of week 14. Run `bin/verify browser click --role button --name "Sim week 14"` and `bin/verify browser expect --role region --name "Sim replay"`. The replay of week 14 shows.
 - **Proof of the sim.** Capture the replay. Run `bin/verify browser snapshot --aria --path <proof>/sim.aria.txt`. The snapshot holds `region "Sim replay"` with the status "Week 14 games".
+- **Close the replay.** Choose `Close the replay`. Run `bin/verify browser click --role button --name "Close the replay"` and `bin/verify browser expect --role region --name "Your team"`. The replay closes, and the card "Your team" shows again.
 - **Close.** End the session. Run `bin/verify browser close`. The instance stays live.
 
 ## Gotchas
