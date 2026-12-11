@@ -13,13 +13,12 @@ from pathlib import Path
 from unittest import mock
 
 import verdict
+from git_env import clean_env
 
 JUDGE = Path(__file__).resolve().parent / "fixtures" / "verdict" / "judge"
 TICKET = "# 01: The bye week\n\n**Blocked by:** none\n\n**Status:** {status}\n\n- [x] The row reads the week.\n"
 FLAG = "## AT-2, question (the-row)\n\nQuestion: Does the row show the week?\nProbability: 0.2\nAction: {action}\n"
-# A commit hook sets GIT_INDEX_FILE and GIT_DIR. Each test drops them, so its git commands never touch the real repo.
-GIT_ENV = {**{k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
-           "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+GIT_ENV = clean_env(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
 
 
 def run(*args: str) -> tuple[int, str]:

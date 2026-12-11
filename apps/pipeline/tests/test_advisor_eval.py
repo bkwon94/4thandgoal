@@ -17,6 +17,7 @@ import httpx
 import pytest
 from cpc import cli_root, cpc_client, four_week
 from fakes import FakeJev, FakeWriter, no_news, recorded_news
+from rule_report import clean_git_env
 from test_trade_news import NEWS_FACT, TAYLOR, feed, taylor_out
 
 from analyzer.advisor import AdvisorOut
@@ -504,7 +505,7 @@ def test_the_command_exits_with_one_when_a_trade_fails(
 def test_the_command_refuses_an_output_folder_in_the_repo_that_git_does_not_ignore(
         snap, tmp_path, fixture_raw_dir, fixture_history_root, monkeypatch, capsys):
     repo = _eval_repo(tmp_path, fixture_raw_dir, fixture_history_root, monkeypatch)
-    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True, env=clean_git_env())
     writer = FakeWriter()
 
     code = cli.main(_eval_args(snap, tmp_path, repo / "eval-out"), writer=writer, jev=FakeJev())
@@ -517,7 +518,7 @@ def test_the_command_refuses_an_output_folder_in_the_repo_that_git_does_not_igno
 def test_the_command_writes_to_an_output_folder_in_the_repo_that_git_ignores(
         snap, tmp_path, fixture_raw_dir, fixture_history_root, monkeypatch, capsys):
     repo = _eval_repo(tmp_path, fixture_raw_dir, fixture_history_root, monkeypatch)
-    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True, env=clean_git_env())
     (repo / ".gitignore").write_text("eval-out/\n")
     writer = FakeWriter([AdvisorOut.model_validate(good_out({})), AdvisorOut.model_validate(good_out({}))])
 

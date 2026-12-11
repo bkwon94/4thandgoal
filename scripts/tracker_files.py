@@ -5,12 +5,13 @@ It reads the tracked files only, through git ls-files, so the hook and CI read t
 A feature is in the new shape when it has a MAP.md or an ACCEPTANCE.md. An old feature keeps its old shape, and the
 rules skip it. A closed feature, whose tickets are each done or wontfix, is a record, so the rules skip it too.
 """
-import os
 import re
 import subprocess
 import sys
 from pathlib import Path, PurePosixPath
 from typing import Callable, NamedTuple
+
+from git_env import clean_env
 
 ADR = "docs/adr/0016-the-rules-are-checks.md"
 CLOSED = {"done", "wontfix"}
@@ -34,9 +35,8 @@ class Offense(NamedTuple):
 
 def tracked(root: Path) -> dict[str, str]:
     """The text of each tracked file under .scratch and of the state file, by its path from the root."""
-    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     paths = subprocess.run(["git", "ls-files", ".scratch", "docs/agents/state.md"], cwd=root, check=True,
-                           capture_output=True, text=True, env=env).stdout.splitlines()
+                           capture_output=True, text=True, env=clean_env()).stdout.splitlines()
     return {path: (root / path).read_text() for path in paths if READ.match(path) and (root / path).is_file()}
 
 

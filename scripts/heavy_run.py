@@ -19,6 +19,8 @@ import sys
 import time
 from pathlib import Path
 
+from git_env import clean_env
+
 SLOTS = 2
 POLL_SECS = 0.2
 
@@ -26,8 +28,7 @@ POLL_SECS = 0.2
 def lock_folder() -> Path:
     if folder := os.environ.get("HEAVY_RUN_FOLDER"):
         return Path(folder)
-    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-    common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], check=True, env=env,
+    common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], check=True, env=clean_env(),
                             cwd=Path(__file__).resolve().parent, capture_output=True, text=True).stdout.strip()
     return Path(common) / "heavy-run"
 

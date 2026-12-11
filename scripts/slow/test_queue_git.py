@@ -12,6 +12,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from git_env import clean_env  # noqa: E402
 from test_queue import (  # noqa: E402
     CLOSED,
     DECISION_01,
@@ -156,7 +157,7 @@ class TheMergeSweep(unittest.TestCase):
     def commit_main(self) -> None:
         for args in (["init", "-q", "-b", "main"], ["add", "-A"],
                      ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "fixture"]):
-            subprocess.run(["git", "-C", str(self.root), *args], check=True, env=queue_script._clean_git_env())
+            subprocess.run(["git", "-C", str(self.root), *args], check=True, env=clean_env())
 
     def sweep(self, states: dict[int, str]) -> list[list[str]]:
         return queue_script.plan_sweep(self.root, queue(**WAITS), states)
@@ -208,7 +209,7 @@ class TheMergeSweep(unittest.TestCase):
         self.assertEqual(queue_script.plan_sweep(self.root, blocked, {34: OPEN, 16: CLOSED, 13: OPEN}), [])
 
     def git(self, *args: str) -> None:
-        subprocess.run(["git", "-C", str(self.root), *args], check=True, env=queue_script._clean_git_env())
+        subprocess.run(["git", "-C", str(self.root), *args], check=True, env=clean_env())
 
     def commit(self) -> None:
         self.git("add", "-A")
@@ -263,7 +264,7 @@ class TheImport(unittest.TestCase):
         self.prs = {"codex-flow": gh_prs("list-codex-flow.json"), "midseason-report": gh_prs("list-midseason-report.json")}
 
     def git(self, *args: str) -> None:
-        subprocess.run(["git", "-C", str(self.root), *args], check=True, env=queue_script._clean_git_env())
+        subprocess.run(["git", "-C", str(self.root), *args], check=True, env=clean_env())
 
     def commit(self, message: str) -> None:
         self.git("add", "-A")

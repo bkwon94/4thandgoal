@@ -1,18 +1,18 @@
 """
 Tests the lock file rule of scripts/lockfile_rule.py on real git repos in a temp folder, and on the repo itself.
 """
-import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+from git_env import clean_env
 from lockfile_rule import offenses
 
 ROOT = Path(__file__).resolve().parent.parent
 RULE_SCRIPT = ROOT / "scripts" / "lockfile_rule.py"
-CLEAN_ENV = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+CLEAN_ENV = clean_env()
 
 
 class TheLockFileRule(unittest.TestCase):

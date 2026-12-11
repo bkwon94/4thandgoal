@@ -15,6 +15,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from git_env import clean_env
+
 HERE = Path(__file__).resolve().parent
 # The script is queue.py, and the standard library has a module named queue. A load by path under its own name keeps
 # the two apart.
@@ -224,7 +226,7 @@ class TheLink(unittest.TestCase):
             shutil.copytree(ROOT, root)
             for args in (["init", "-q", "-b", "main"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t",
                                                                           "commit", "-q", "-m", "fixture"]):
-                subprocess.run(["git", "-C", str(root), *args], check=True, env=queue_script._clean_git_env())
+                subprocess.run(["git", "-C", str(root), *args], check=True, env=clean_env())
             ticket = load_ticket(root, root / ZZ / "issues/01-zz-ready.md")
         self.assertEqual(ticket.description.splitlines()[1], "https://github.com/bkwon94/4thandgoal/blob/main/"
                                                              ".scratch/zz-queue-check/issues/01-zz-ready.md")
@@ -354,7 +356,7 @@ class AQuickFile(unittest.TestCase):
     def commit_main(self) -> None:
         for args in (["init", "-q", "-b", "main"], ["add", "-A"],
                      ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "fixture"]):
-            subprocess.run(["git", "-C", str(self.root), *args], check=True, env=queue_script._clean_git_env())
+            subprocess.run(["git", "-C", str(self.root), *args], check=True, env=clean_env())
 
     def push(self, folder: str, slug: str, queue_: Queue) -> list[list[str]]:
         file = self.quick_file(folder, slug)
@@ -436,7 +438,7 @@ class AQuickFile(unittest.TestCase):
         self.quick_file("bugs", "fix-the-draw", status="done")
         self.commit_main()
         subprocess.run(["git", "-C", str(self.root), "update-ref", "refs/remotes/origin/main", "HEAD"], check=True,
-                       env=queue_script._clean_git_env())
+                       env=clean_env())
         shutil.rmtree(self.root / ".scratch" / "bugs")
         both = Queue("p1", {"Bugs": self.BUGS_SECTION}, [self.TASK, self.WAIT], set())
         self.assertEqual(queue_script.plan_sweep(self.root, both, {50: "MERGED"}), [

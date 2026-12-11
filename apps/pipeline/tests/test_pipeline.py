@@ -18,6 +18,7 @@ import httpx
 import pytest
 from cpc import cli_root, cpc_client
 from fakes import TEST_SIM_RUNS, FakeJev, fixture_nflverse, no_claims, no_network, no_news
+from rule_report import clean_git_env
 
 from cornerstone.pipeline import (
     SAVED_INPUTS,
@@ -787,7 +788,7 @@ def test_rewrite_unknown_chapter_lists_valid_keys(tmp_path, fixture_raw_dir, off
 
 
 def _git(cwd, *args):
-    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True, env=clean_git_env()).stdout
 
 
 def _init(path):

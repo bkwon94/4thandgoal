@@ -5,10 +5,14 @@ evidence run, and a smoke run. Each test has its own lock folder, so it takes no
 import os
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from git_env import clean_env  # noqa: E402
 
 SCRIPTS = Path(__file__).resolve().parent.parent
 REPO = SCRIPTS.parent
@@ -22,7 +26,7 @@ class HeavyRunCase(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.folder = Path(temp.name)
-        self.env = {k: v for k, v in os.environ.items() if k not in SKIPPED and not k.startswith("GIT_")}
+        self.env = {k: v for k, v in clean_env().items() if k not in SKIPPED}
         self.env["HEAVY_RUN_FOLDER"] = str(self.folder / "lock")
 
     def start(self, command: list[str], cwd: Path | None = None) -> subprocess.Popen:

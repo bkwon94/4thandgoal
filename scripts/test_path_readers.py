@@ -2,12 +2,12 @@
 The rule test of scripts/path_readers.py over the real tree. Bun `--changed` follows imports and cannot see a read with
 fs, so each site test file that reads files with fs needs an entry in READERS, or a reason here why it needs none.
 """
-import os
 import re
 import subprocess
 import unittest
 from pathlib import Path
 
+from git_env import clean_env
 from path_readers import READERS, SITE_BROWSER, SITE_UNIT, pattern, readers
 from select_rule import RECORD_READERS, select
 
@@ -28,9 +28,8 @@ RULE = ("Rule: each site test that reads files with fs has an entry in READERS o
 
 
 def tracked() -> list[str]:
-    env = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
     return subprocess.run(["git", "ls-files", "apps/site", "packages"], cwd=REPO, check=True, capture_output=True,
-                          text=True, env=env).stdout.splitlines()
+                          text=True, env=clean_env()).stdout.splitlines()
 
 
 def named() -> set[str]:

@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Callable
 
 import names
+from git_env import clean_env
 
 PROJECT = "4thandgoal"
 REPO = "bkwon94/4thandgoal"
@@ -149,7 +150,7 @@ def _on_main(root: Path, key: str) -> bool:
 
 def _git(root: Path, *args: str, timeout: float | None = None) -> subprocess.CompletedProcess:
     """Run one git command in the repo at the root, with no GIT_ variable from a hook."""
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, env=_clean_git_env(),
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, env=clean_env(),
                           timeout=timeout)
 
 
@@ -157,12 +158,6 @@ def _is_repo_top(root: Path) -> bool:
     """Whether the root is the top of a git repo, and not a folder inside one."""
     top = _git(root, "rev-parse", "--show-toplevel")
     return top.returncode == 0 and Path(top.stdout.strip()).resolve() == root.resolve()
-
-
-def _clean_git_env() -> dict[str, str]:
-    """The environment with no GIT_ variable. A git hook sets GIT_DIR and GIT_INDEX_FILE, which would point the call at
-    the repo of the hook in place of the root."""
-    return {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
 
 
 def _summary(text: str) -> str | None:

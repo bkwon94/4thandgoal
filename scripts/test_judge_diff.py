@@ -2,16 +2,16 @@
 Tests scripts/judge_diff.py on a temp git repo with a real quick file and a real VERDICTS.md.
 Each case changes the file as a Judge does, runs the command, and reads its exit code and its output.
 """
-import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+from git_env import clean_env
+
 SCRIPT = Path(__file__).resolve().parent / "judge_diff.py"
-# A commit hook sets GIT_INDEX_FILE and GIT_DIR. The test repo drops them, so its commands never touch the real index.
-GIT_ENV = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
+GIT_ENV = clean_env()
 
 QUICK_FILE = """# Two fixes
 

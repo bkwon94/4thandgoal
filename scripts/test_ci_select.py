@@ -2,13 +2,13 @@
 Tests scripts/ci_select.py: the jobs that the first job of Check selects for an event and its changed paths.
 Each case reads the real workspace of the repo. The spec is .scratch/fast-loop/PRD.md, AT-9, AT-11, AT-14, and AT-18.
 """
-import os
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 from ci_select import JOBS, outputs
+from git_env import clean_env
 
 REPO = Path(__file__).resolve().parent.parent
 MAIN = "refs/heads/main"
@@ -85,7 +85,7 @@ class TheFullRun(unittest.TestCase):
 class TheCommand(unittest.TestCase):
     """The command reads the diff of a temp repo, because the shallow clone of CI holds no commit of the history."""
 
-    ENV = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    ENV = clean_env()
 
     def setUp(self):
         self.repo = Path(self.enterContext(tempfile.TemporaryDirectory()))
