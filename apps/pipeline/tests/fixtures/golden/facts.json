@@ -2390,6 +2390,44 @@
       },
       {
         "line": {
+          "player_id": "6804",
+          "name": "Jordan Love",
+          "position": "QB",
+          "nfl_team": "GB",
+          "points": 21.24,
+          "projection": 20.57,
+          "season_avg": null,
+          "started": true,
+          "slot": "QB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "QB",
+        "rank": 4,
+        "of": 11,
+        "roster_id": 8
+      },
+      {
+        "line": {
+          "player_id": "9228",
+          "name": "Bryce Young",
+          "position": "QB",
+          "nfl_team": "CAR",
+          "points": 19.84,
+          "projection": 16.99,
+          "season_avg": null,
+          "started": true,
+          "slot": "QB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "QB",
+        "rank": 5,
+        "of": 11,
+        "roster_id": 3
+      },
+      {
+        "line": {
           "player_id": "8151",
           "name": "Kenneth Walker",
           "position": "RB",
@@ -2444,6 +2482,44 @@
         "rank": 3,
         "of": 31,
         "roster_id": 5
+      },
+      {
+        "line": {
+          "player_id": "12490",
+          "name": "Bhayshul Tuten",
+          "position": "RB",
+          "nfl_team": "JAX",
+          "points": 22.7,
+          "projection": 12.16,
+          "season_avg": null,
+          "started": true,
+          "slot": "RB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "RB",
+        "rank": 4,
+        "of": 31,
+        "roster_id": 12
+      },
+      {
+        "line": {
+          "player_id": "6790",
+          "name": "D'Andre Swift",
+          "position": "RB",
+          "nfl_team": "CHI",
+          "points": 21.0,
+          "projection": 14.02,
+          "season_avg": null,
+          "started": true,
+          "slot": "RB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "RB",
+        "rank": 5,
+        "of": 31,
+        "roster_id": 9
       },
       {
         "line": {
@@ -2504,6 +2580,44 @@
       },
       {
         "line": {
+          "player_id": "9488",
+          "name": "Jaxon Smith-Njigba",
+          "position": "WR",
+          "nfl_team": "SEA",
+          "points": 19.4,
+          "projection": 19.15,
+          "season_avg": null,
+          "started": true,
+          "slot": "WR",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "WR",
+        "rank": 4,
+        "of": 38,
+        "roster_id": 3
+      },
+      {
+        "line": {
+          "player_id": "12501",
+          "name": "Matthew Golden",
+          "position": "WR",
+          "nfl_team": "GB",
+          "points": 19.4,
+          "projection": 13.14,
+          "season_avg": null,
+          "started": true,
+          "slot": "FLEX",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "WR",
+        "rank": 5,
+        "of": 38,
+        "roster_id": 6
+      },
+      {
+        "line": {
           "player_id": "8131",
           "name": "Isaiah Likely",
           "position": "TE",
@@ -2561,6 +2675,44 @@
       },
       {
         "line": {
+          "player_id": "3214",
+          "name": "Hunter Henry",
+          "position": "TE",
+          "nfl_team": "NE",
+          "points": 12.8,
+          "projection": 7.14,
+          "season_avg": null,
+          "started": true,
+          "slot": "TE",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "TE",
+        "rank": 4,
+        "of": 15,
+        "roster_id": 4
+      },
+      {
+        "line": {
+          "player_id": "5022",
+          "name": "Dallas Goedert",
+          "position": "TE",
+          "nfl_team": "PHI",
+          "points": 9.1,
+          "projection": 8.76,
+          "season_avg": null,
+          "started": true,
+          "slot": "FLEX",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "TE",
+        "rank": 5,
+        "of": 15,
+        "roster_id": 1
+      },
+      {
+        "line": {
           "player_id": "PIT",
           "name": "Pittsburgh Steelers",
           "position": "DEF",
@@ -2615,6 +2767,44 @@
         "rank": 3,
         "of": 10,
         "roster_id": 3
+      },
+      {
+        "line": {
+          "player_id": "CLE",
+          "name": "Cleveland Browns",
+          "position": "DEF",
+          "nfl_team": "CLE",
+          "points": 9.75,
+          "projection": 6.27,
+          "season_avg": null,
+          "started": true,
+          "slot": "DEF",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "DEF",
+        "rank": 4,
+        "of": 10,
+        "roster_id": 10
+      },
+      {
+        "line": {
+          "player_id": "TB",
+          "name": "Tampa Bay Buccaneers",
+          "position": "DEF",
+          "nfl_team": "TB",
+          "points": 9.65,
+          "projection": 7.22,
+          "season_avg": null,
+          "started": true,
+          "slot": "DEF",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "DEF",
+        "rank": 5,
+        "of": 10,
+        "roster_id": 1
       }
     ],
     "trades": [
@@ -8933,6 +9123,36 @@
           "Drake Maye"
         ]
       },
+      "LEAD.QB.4": {
+        "id": "LEAD.QB.4",
+        "text": "Jordan Love (QB, GB) scored 21.24 for Return of T Mac, 4th of 11 among started QBs this week.",
+        "numbers": [
+          "21.24",
+          "4",
+          "11"
+        ],
+        "teams": [
+          "Return of T Mac"
+        ],
+        "players": [
+          "Jordan Love"
+        ]
+      },
+      "LEAD.QB.5": {
+        "id": "LEAD.QB.5",
+        "text": "Bryce Young (QB, CAR) scored 19.84 for Lil Fridge, 5th of 11 among started QBs this week.",
+        "numbers": [
+          "19.84",
+          "5",
+          "11"
+        ],
+        "teams": [
+          "Lil Fridge"
+        ],
+        "players": [
+          "Bryce Young"
+        ]
+      },
       "LEAD.RB.1": {
         "id": "LEAD.RB.1",
         "text": "Kenneth Walker (RB, KC) scored 26.9 for Bo Girds, 1st of 31 among started RBs this week.",
@@ -8976,6 +9196,36 @@
         ],
         "players": [
           "James Cook"
+        ]
+      },
+      "LEAD.RB.4": {
+        "id": "LEAD.RB.4",
+        "text": "Bhayshul Tuten (RB, JAX) scored 22.7 for Amon-Ra Dawg Your Team, 4th of 31 among started RBs this week.",
+        "numbers": [
+          "22.7",
+          "4",
+          "31"
+        ],
+        "teams": [
+          "Amon-Ra Dawg Your Team"
+        ],
+        "players": [
+          "Bhayshul Tuten"
+        ]
+      },
+      "LEAD.RB.5": {
+        "id": "LEAD.RB.5",
+        "text": "D'Andre Swift (RB, CHI) scored 21 for Maye d'force B with U, 5th of 31 among started RBs this week.",
+        "numbers": [
+          "21",
+          "5",
+          "31"
+        ],
+        "teams": [
+          "Maye d'force B with U"
+        ],
+        "players": [
+          "D'Andre Swift"
         ]
       },
       "LEAD.WR.1": {
@@ -9023,6 +9273,50 @@
           "Germie Bernard"
         ]
       },
+      "LEAD.WR.4": {
+        "id": "LEAD.WR.4",
+        "text": "Jaxon Smith-Njigba (WR, SEA) scored 19.4 for Lil Fridge, 4th of 38 among started WRs this week.",
+        "numbers": [
+          "19.4",
+          "4",
+          "38"
+        ],
+        "teams": [
+          "Lil Fridge"
+        ],
+        "players": [
+          "Jaxon Smith-Njigba"
+        ]
+      },
+      "LEAD.WR.5": {
+        "id": "LEAD.WR.5",
+        "text": "Matthew Golden (WR, GB) scored 19.4 for Bo Girds, 5th of 38 among started WRs this week.",
+        "numbers": [
+          "19.4",
+          "5",
+          "38"
+        ],
+        "teams": [
+          "Bo Girds"
+        ],
+        "players": [
+          "Matthew Golden"
+        ]
+      },
+      "LEAD.WR.5.volume": {
+        "id": "LEAD.WR.5.volume",
+        "text": "Matthew Golden (WR, GB) had a WOPR of 85, 1st among started WRs this week.",
+        "numbers": [
+          "85",
+          "1"
+        ],
+        "teams": [
+          "Bo Girds"
+        ],
+        "players": [
+          "Matthew Golden"
+        ]
+      },
       "LEAD.TE.1": {
         "id": "LEAD.TE.1",
         "text": "Isaiah Likely (TE, NYG) scored 20.9 for Maye d'force B with U, 1st of 15 among started TEs this week.",
@@ -9068,6 +9362,36 @@
           "George Kittle"
         ]
       },
+      "LEAD.TE.4": {
+        "id": "LEAD.TE.4",
+        "text": "Hunter Henry (TE, NE) scored 12.8 for Pukancun on 3, 4th of 15 among started TEs this week.",
+        "numbers": [
+          "12.8",
+          "4",
+          "15"
+        ],
+        "teams": [
+          "Pukancun on 3"
+        ],
+        "players": [
+          "Hunter Henry"
+        ]
+      },
+      "LEAD.TE.5": {
+        "id": "LEAD.TE.5",
+        "text": "Dallas Goedert (TE, PHI) scored 9.1 for Brock ‘N’ Roll, 5th of 15 among started TEs this week.",
+        "numbers": [
+          "9.1",
+          "5",
+          "15"
+        ],
+        "teams": [
+          "Brock ‘N’ Roll"
+        ],
+        "players": [
+          "Dallas Goedert"
+        ]
+      },
       "LEAD.DEF.1": {
         "id": "LEAD.DEF.1",
         "text": "Pittsburgh Steelers (DEF, PIT) scored 15.35 for Return of T Mac, 1st of 10 among started DEFs this week.",
@@ -9111,6 +9435,36 @@
         ],
         "players": [
           "Denver Broncos"
+        ]
+      },
+      "LEAD.DEF.4": {
+        "id": "LEAD.DEF.4",
+        "text": "Cleveland Browns (DEF, CLE) scored 9.75 for behold the lamb, 4th of 10 among started DEFs this week.",
+        "numbers": [
+          "9.75",
+          "4",
+          "10"
+        ],
+        "teams": [
+          "behold the lamb"
+        ],
+        "players": [
+          "Cleveland Browns"
+        ]
+      },
+      "LEAD.DEF.5": {
+        "id": "LEAD.DEF.5",
+        "text": "Tampa Bay Buccaneers (DEF, TB) scored 9.65 for Brock ‘N’ Roll, 5th of 10 among started DEFs this week.",
+        "numbers": [
+          "9.65",
+          "5",
+          "10"
+        ],
+        "teams": [
+          "Brock ‘N’ Roll"
+        ],
+        "players": [
+          "Tampa Bay Buccaneers"
         ]
       },
       "SOS.3": {
@@ -12165,18 +12519,29 @@
           "LEAD.QB.1",
           "LEAD.QB.2",
           "LEAD.QB.3",
+          "LEAD.QB.4",
+          "LEAD.QB.5",
           "LEAD.RB.1",
           "LEAD.RB.2",
           "LEAD.RB.3",
+          "LEAD.RB.4",
+          "LEAD.RB.5",
           "LEAD.WR.1",
           "LEAD.WR.2",
           "LEAD.WR.3",
+          "LEAD.WR.4",
+          "LEAD.WR.5",
+          "LEAD.WR.5.volume",
           "LEAD.TE.1",
           "LEAD.TE.2",
           "LEAD.TE.3",
+          "LEAD.TE.4",
+          "LEAD.TE.5",
           "LEAD.DEF.1",
           "LEAD.DEF.2",
-          "LEAD.DEF.3"
+          "LEAD.DEF.3",
+          "LEAD.DEF.4",
+          "LEAD.DEF.5"
         ],
         "scope_teams": [
           "Brock ‘N’ Roll",
@@ -12196,18 +12561,28 @@
           "Trevor Lawrence",
           "Tyler Shough",
           "Drake Maye",
+          "Jordan Love",
+          "Bryce Young",
           "Kenneth Walker",
           "Christian McCaffrey",
           "James Cook",
+          "Bhayshul Tuten",
+          "D'Andre Swift",
           "Tre Tucker",
           "Malik Nabers",
           "Germie Bernard",
+          "Jaxon Smith-Njigba",
+          "Matthew Golden",
           "Isaiah Likely",
           "Colston Loveland",
           "George Kittle",
+          "Hunter Henry",
+          "Dallas Goedert",
           "Pittsburgh Steelers",
           "Kansas City Chiefs",
-          "Denver Broncos"
+          "Denver Broncos",
+          "Cleveland Browns",
+          "Tampa Bay Buccaneers"
         ],
         "min_sentences": 2,
         "max_sentences": 4,

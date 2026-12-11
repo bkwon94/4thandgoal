@@ -1,0 +1,26 @@
+$ jq -r '.leaders[] | .position as $p | .rows[] | "\($p) \(.rank) \(.player) \(.points) \(.team)"' clients/cpc/build/2026/week-13/page.json
+QB 1 Brock Purdy 28.32 The Blue Tent
+QB 2 Jordan Love 24.76 💿 🐑
+QB 3 Josh Allen 22.68 Teez Nuts
+QB 4 Kirk Cousins 22.68 Bo Girds
+QB 5 Caleb Williams 21.16 Lil Fridge
+RB 1 Zach Charbonnet 24.5 Bengals Buddies
+RB 2 Saquon Barkley 23.3 NFC Least
+RB 3 Christian McCaffrey 22.3 Lil Fridge
+RB 4 Jahmyr Gibbs 21.0 Chili's Baby Back Gibbs
+RB 5 Tyler Allgeier 20.3 Lil Fridge
+WR 1 Justin Jefferson 34.4 Chili's Baby Back Gibbs
+WR 2 Carnell Tate 27.7 💿 🐑
+WR 3 Rome Odunze 27.4 💿 🐑
+WR 4 Ja'Marr Chase 23.2 Bengals Buddies
+WR 5 Matthew Golden 22.6 Bo Girds
+TE 1 AJ Barner 16.1 NFC Least
+TE 2 Isaiah Likely 15.2 Chili's Baby Back Gibbs
+TE 3 George Kittle 13.3 Omarion Himpton
+TE 4 Trey McBride 11.9 Bo Girds
+TE 5 Hunter Henry 10.3 Unsolicited Dak Picks
+DEF 1 Green Bay Packers 14.25 Bo Girds
+DEF 2 Seattle Seahawks 11.5 Teez Nuts
+DEF 3 Detroit Lions 10.75 Immaculate Concepcion
+DEF 4 Philadelphia Eagles 9.6 Nico Collinsizer
+DEF 5 Tampa Bay Buccaneers 8.55 💿 🐑

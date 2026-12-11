@@ -1,0 +1,18 @@
+$ pnpm --dir apps/site evidence top-five-leaders AT-3
+> 4thandgoal-site@0.1.0 evidence /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/top-five-leaders/apps/site
+> node scripts/evidence.mjs "top-five-leaders" "AT-3"
+
+
+Running 1 test using 1 worker
+
+site http://127.0.0.1:55744, API http://127.0.0.1:55745, API log /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/evidence-api-FvnoZN/api.log
+browser chromium: start
+build cpc: 4.1 s
+AT-3 /2026/week-13/ cpc: 8 shots in 43.4 s
+Total: 1 test of top-five-leaders in 47.6 s
+  ✓  1 [evidence] › e2e/evidence.spec.ts:35:5 › the evidence of top-five-leaders (49.5s)
+
+  1 passed (49.8s)
+cleanup: no process of the run is alive
+cleanup: port 55744 is free
+cleanup: port 55745 is free

@@ -1,0 +1,7 @@
+browser webkit: start
+browser chromium: start
+PASS Week report 390x660 webkit in 4.4 s shot 1170x20067
+PASS Week report 810x980 webkit in 3.3 s shot 1620x10694
+PASS Week report 1080x740 webkit in 3.5 s shot 2160x10794
+PASS Week report 1280x800 chromium in 3.5 s shot 1280x5531
+Smoke run: 1 flow, 1 passed, 0 failed
