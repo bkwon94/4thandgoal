@@ -48,6 +48,36 @@ A feature after the One spec has this shape. Each part is a file or folder under
 
 A new feature uses one folder for both apps. It does not get `site/` and `pipeline/` subfolders.
 
+## The plan feature
+
+A feature with `.scratch/<feature-slug>/PLAN.md` is a plan feature (ADR 0042). The plan file replaces `MAP.md`,
+`decisions/`, `PRD.md`, `ACCEPTANCE.md`, and `issues/`. The folder also holds `evidence/AT-<n>/` and
+`VERDICTS.md`, and no `EVIDENCE.md`.
+
+The plan file has one section `## PR-<n>: <title>` per PR. Each section has seven boxes, one line each:
+`- [ ] <Box>: <text>`. The boxes are Depends on, Files, Change, Result, Unit, Live, and Perf.
+
+The Live box holds the tests of the PR. Each test is a block at the start of the line, after a blank line:
+
+```markdown
+- [ ] Live:
+
+AT-1: The power rankings show five leaders
+Flow: Power rankings
+When: the reader opens the power rankings page.
+Then: each position shows five leaders.
+
+- [ ] Perf: n/a: the cut adds no work.
+```
+
+- The Flow line names a flow of `.claude/skills/verify/flows.json`.
+- A test with no site flow, such as a pipeline test, has the line `Flow: none: <reason>`.
+- A test id is unique in the plan file. A test whose title holds the word Retired needs no other line.
+- A box with no test says `n/a: <reason>`.
+
+`scripts/plan_file_rule.py` checks the format. The check `verdict` reads the tests of `PLAN.md` when the
+folder has no `ACCEPTANCE.md`. Then `VERDICTS.md` names only the line `PLAN.md: <blob SHA>`.
+
 ## The queue
 
 The queue is the private Todoist project `4thandgoal`. It is a view and a triage tool. The tracker in

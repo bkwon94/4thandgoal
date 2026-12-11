@@ -1,11 +1,14 @@
 """
 Checks the VERDICTS.md of the Judge and the Test verdicts comments of Brian against ACCEPTANCE.md, and prints a rule report.
 The verdict workflow runs it on each spec PR. It uses only the Python standard library. See ADR 0026.
+A plan feature has PLAN.md and no ACCEPTANCE.md. The script reads the tests of its Live boxes in the same way (ADR 0042).
 
 VERDICTS.md names the git blob SHA of each file that the Judge read, then holds one line per test:
 
     ACCEPTANCE.md: <blob SHA>
     EVIDENCE.md: <blob SHA>
+
+A plan feature names only PLAN.md: <blob SHA>.
 
     Test verdicts
     AT-1: PASS
@@ -36,9 +39,11 @@ TEST_LINE = re.compile(r"^AT-(\d+):\s*(.*)$")
 # A verdict line may sit in a list: "- AT-1: PASS the note".
 VERDICT_LINE = re.compile(r"^\s*(?:[-*]\s+)?AT-(\d+)\s*:\s*(\S*)\s*(.*)$")
 # A SHA line of VERDICTS.md names one file that the Judge read: "EVIDENCE.md: <blob SHA>".
-SHA_LINE = re.compile(r"^\s*(?:[-*]\s+)?`?(ACCEPTANCE\.md|EVIDENCE\.md)`?\s*:\s*`?([0-9a-f]{40})`?\s*$")
+SHA_LINE = re.compile(r"^\s*(?:[-*]\s+)?`?(ACCEPTANCE\.md|EVIDENCE\.md|PLAN\.md)`?\s*:\s*`?([0-9a-f]{40})`?\s*$")
 # Each file that the Judge read, and the rule id of a stale copy.
 READ_FILES = {"ACCEPTANCE.md": "verdict/stale-acceptance", "EVIDENCE.md": "verdict/stale-evidence"}
+PLAN = "PLAN.md"
+PLAN_READ_FILES = {PLAN: "verdict/stale-plan"}
 
 
 @dataclass(frozen=True)
@@ -183,7 +188,8 @@ class NamedSha(NamedTuple):
     sha: str
 
 
-def stale_files(verdicts: str, head_shas: dict[str, str | None], verdicts_path: str = "VERDICTS.md") -> list[Offense]:
+def stale_files(verdicts: str, head_shas: dict[str, str | None], verdicts_path: str = "VERDICTS.md",
+                read_files: dict[str, str] = READ_FILES) -> list[Offense]:
     """An offense for each file whose blob SHA at the PR head is not the SHA that VERDICTS.md names.
 
     An old verdict must never cover new work, so a change to a file after the Judge read it fails the check.
@@ -195,7 +201,7 @@ def stale_files(verdicts: str, head_shas: dict[str, str | None], verdicts_path: 
             named.setdefault(match.group(1), NamedSha(number, match.group(2)))
     offenses = []
     fix = "record the evidence again, and run a fresh Judge on each test."
-    for name, rule_id in READ_FILES.items():
+    for name, rule_id in read_files.items():
         head = head_shas.get(name)
         if name not in named:
             offenses.append(Offense(verdicts_path, 0, rule_id, f"VERDICTS.md names no blob SHA of {name}.", fix))
@@ -282,12 +288,12 @@ def _head_sha(given: str | None, path: str | None) -> str | None:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Check VERDICTS.md and the comments of Brian against ACCEPTANCE.md.")
-    parser.add_argument("acceptance", help="the path of ACCEPTANCE.md")
+    parser.add_argument("acceptance", help="the path of ACCEPTANCE.md, or of PLAN.md for a plan feature")
     parser.add_argument("--verdicts", required=True, help="the path of VERDICTS.md, which the Judge writes")
     parser.add_argument("--evidence", help="the path of EVIDENCE.md")
     # verdict.yml gives the blob SHAs at the PR head from the contents API. Without them, the script computes the
     # SHA of each local file.
-    parser.add_argument("--acceptance-sha", help="the blob SHA of ACCEPTANCE.md at the PR head")
+    parser.add_argument("--acceptance-sha", help="the blob SHA of ACCEPTANCE.md or PLAN.md at the PR head")
     parser.add_argument("--evidence-sha", help="the blob SHA of EVIDENCE.md at the PR head, or empty if it has none")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--comment", help="a file with the text of one comment of Brian")
@@ -304,7 +310,10 @@ def main(argv: list[str]) -> int:
     acceptance = Path(args.acceptance).read_text()
     verdicts = _read(args.verdicts)
     result = check_verdicts(acceptance, verdicts, acceptance_path=args.acceptance, verdicts_path=args.verdicts)
-    if verdicts is not None:
+    if verdicts is not None and Path(args.acceptance).name == PLAN:
+        head_shas = {PLAN: _head_sha(args.acceptance_sha, args.acceptance)}
+        result.offenses.extend(stale_files(verdicts, head_shas, args.verdicts, PLAN_READ_FILES))
+    elif verdicts is not None:
         head_shas = {
             "ACCEPTANCE.md": _head_sha(args.acceptance_sha, args.acceptance),
             "EVIDENCE.md": _head_sha(args.evidence_sha, args.evidence),

@@ -16,7 +16,7 @@ from git_env import clean_env
 ADR = "docs/adr/0016-the-rules-are-checks.md"
 CLOSED = {"done", "wontfix"}
 STATUS = re.compile(r"^(?:\*\*)?Status:(?:\*\*)?[ \t]*(\S*)", re.MULTILINE)
-READ = re.compile(r"^\.scratch/[^/]+/(?:MAP|PRD|ACCEPTANCE)\.md$|^\.scratch/[^/]+/(?:issues|decisions)/[^/]+(?<!\.notes)\.md$"
+READ = re.compile(r"^\.scratch/[^/]+/(?:MAP|PRD|ACCEPTANCE|PLAN)\.md$|^\.scratch/[^/]+/(?:issues|decisions)/[^/]+(?<!\.notes)\.md$"
                   r"|^\.scratch/(?:bugs|quick-wins)/[^/]+\.md$|^docs/agents/state\.md$")
 
 
