@@ -52,7 +52,7 @@ Read the playbook and `<pstack>/docs/harness/claude-code.md` first. The steps be
 4. A comment that conflicts with the plan, an ADR, or a test gets a reply that names the conflict, and no change.
    Only Brian changes a test.
 5. Push the fix commits before the replies, so that each reply names its commit.
-6. Write each reply to a file in a scratch folder outside the repo. End it with the line `<!-- cpc:agent -->`.
+6. Write each reply to a file in the scratchpad of the session, `<scratch>`. End it with the line `<!-- cpc:agent -->`.
    Run `gh api --method POST "repos/{owner}/{repo}/pulls/<PR>/comments/<databaseId>/replies" -F body=@<file>`.
 
 ## Step 3: a FAIL comment of Brian

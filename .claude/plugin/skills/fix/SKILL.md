@@ -33,23 +33,25 @@ A change that needs a new term in `GLOSSARY.md`, an ADR, a new page, or a new sh
 
 ## Step 2: the builder
 
-Start a fresh subagent with `subagent_type: general-purpose`, `model: opus`, and `effort: medium`. Give it this brief:
+Start a fresh subagent with the Agent tool, with `subagent_type: general-purpose`, `model: opus`, and `effort: medium`. Give it this brief:
 
 ```text
 Read <pstack>/skills/poteto-mode/worker.md before anything else.
 
 Fix this in the 4thandgoal repo: <title>. Done condition: <done condition>.
 Work only in the worktree <absolute path>, on the branch <branch>. Read AGENTS.md and the AGENTS.md of each app you change.
-Put Node 24 or later first on PATH.
+Use Node 24 or later. node is a lazy zsh function on this Mac, and export PATH fails with exit 126,
+so run unset -f node first, or call pnpm exec node.
 
-1. Load the skill diagnosing-bugs for a bug, or tdd for a change with no bug.
+1. Load the skill diagnosing-bugs for a bug, or tdd for a change with no bug, with the Skill tool.
 2. Write one command that fails on the bug, or on the old behavior. Its failure must show the done condition, not an import error.
+   The test calls a function that exists, or you add an empty function first.
 3. Use real data or the one fake of a port (ADR 0015). Add no mock.
-4. Commit the failed test alone. This is the red commit. Save the command and its whole output.
+4. Run the command before the fix. Save the command and its whole failed output. The hook blocks a commit with a red test.
 5. Fix the root cause. Run the same command, character for character. It must pass. Save its whole output.
-6. Commit the fix. Run make check-fast BASE=main at the root of the worktree. It must pass. Run no full suite.
-7. Commit with a plain git commit. The hook must pass. Never use --no-verify. Push nothing.
-8. Report the root cause, the red commit, the fix commit, the command, and both outputs verbatim.
+6. Run make check-fast BASE=main at the root of the worktree. It must pass. Run no full suite.
+7. Commit the test and the fix together, with a plain git commit. The hook must pass. Never use --no-verify. Push nothing.
+8. Report the root cause, the commit, the command, and both outputs verbatim.
 
 If no command goes red on the bug, put back each changed file and return STUCK: <what I tried / what failed / what I need>.
 If the fix needs a new glossary term, an ADR, a new page, or a new shape of a data file, return TOO LARGE: <what it needs>.
@@ -67,15 +69,15 @@ A `STUCK` reply stops the run. Tell Brian the reason. A `TOO LARGE` reply stops 
 Skip this step when the diff has no change under `apps/site/` or `apps/api/`.
 
 1. Pick the flows with `pnpm --dir apps/site pick --base main`.
-2. Run `pnpm --dir apps/site smoke --out <scratch>/smoke <flow name> ...`. Keep `smoke.log` out of the repo.
+2. Run `pnpm --dir apps/site smoke --out <scratch>/smoke <flow name> ...`. `<scratch>` is the scratchpad of the session. Keep `smoke.log` out of the repo.
 3. A red smoke run gets one fix round from a fresh builder. A second red run stops the run. Tell Brian the log.
 
 ## Step 4: the PR
 
 1. Push the branch with `git push -u origin <branch>`.
 2. Write the body in `<scratch>`, per `opening-a-pr.md`. Put the root cause under `## Why`.
-3. Under `## Verification`, quote the failed output at the red commit before the fix, and the passed output after the fix, from the same command.
-   Name the command, and the SHA of each commit. Add the last line of `smoke.log` and the flows that ran, if step 3 ran.
+3. Under `## Verification`, quote the failed output before the fix, and the passed output after the fix, from the same command.
+   Name the command, and the SHA of the commit. Add the last line of `smoke.log` and the flows that ran, if step 3 ran.
 4. Run `python3 scripts/names.py <body file> "<title>"`. It must pass.
 5. Run `gh pr create --base main --head <branch> --title "<title>" --body-file <body file>`.
 6. Run `gh pr checks <PR number> --watch`. On a red check, read the raw job log first. Fix the cause in a new commit, then push.

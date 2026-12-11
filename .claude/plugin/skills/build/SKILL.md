@@ -50,25 +50,33 @@ finds the plan file and the section from the branch name. Never change `PLAN.md`
 
 ## Step 4: the builder
 
-Start a fresh subagent with `model: opus` and `effort: medium`. Give it this brief:
+Start a fresh subagent with the Agent tool, with `subagent_type: general-purpose`, `model: opus`, and `effort: medium`. Give it this brief:
 
 ```text
 Read <pstack>/skills/poteto-mode/worker.md before anything else.
 
 Build the section PR-<n> of .scratch/<feature>/PLAN.md in the 4thandgoal repo.
 Work only in the worktree <absolute path>, on the branch <branch>. Read AGENTS.md, the AGENTS.md of each app you change,
-and the section. Put Node 24 or later first on PATH.
+and the section. Use Node 24 or later. node is a lazy zsh function on this Mac, and export PATH
+fails with exit 126, so run unset -f node first, or call pnpm exec node.
 
 1. Name the data shape first. Build the Change box test-first with the skill tdd, with real data and no mock.
+   Build the test of the Perf box as a real test. Run each test file that the section changes: make check-fast selects only some.
 2. Run make check-fast BASE=<base> at the root of the worktree. It must pass. Run no full suite.
 3. Commit with a plain git commit. The hook must pass. Never use --no-verify. Push nothing. Never change PLAN.md.
 4. Record the evidence of each test AT-<k> of the Live box in .scratch/<run>/evidence/AT-<k>/.
    Each text file starts with the line "$ <the command that made it>".
+   The evidence shows each value of the Then line, with the command that printed it.
    A site test: write steps.json, then run pnpm --dir apps/site evidence <run> AT-<k>.
    Save the command and its output as command.txt beside the shots.
    A test with Flow: none: run the command of its When line, and save the command and its output as output.txt.
 5. If the change alters the pipeline output on purpose, add one line per value to .scratch/<feature>/REBUILD.md,
-   in the shape "- <client> <file> <JSON path>: <reason>".
+   in the shape "- <client> <file> <JSON path>: <reason>", with the exact path, such as "- cpc page.json $.leaders[0].rows[3]: <reason>".
+   A prose path matches nothing, and the check "Diff the render of main and the PR" goes red. Get the exact list
+   with a checkout of main in the scratchpad of your session, <scratchpad>:
+   git worktree add --detach <scratchpad>/base main
+   python3 scripts/rebuild.py --base <scratchpad>/base --head . --approved .scratch/<feature>/REBUILD.md
+   Turn each line "changed but not listed: <client> <file> <path>" into a list line with its reason. Then run git checkout -- clients/ and git worktree remove --force <scratchpad>/base.
 6. Commit the evidence. Give no Test verdict. Report the commits, the test count, and each evidence file.
 
 If you cannot make the section true, put back each changed file and return STUCK: <what I tried / what failed / what I need>.
@@ -94,7 +102,7 @@ A red smoke run gets one fix round. A red smoke run after the fix round stops th
 ## Step 6: the Judge
 
 1. Run `git hash-object .scratch/<feature>/PLAN.md` for the SHA.
-2. Start a fresh subagent with `subagent_type: general-purpose` and `model: opus`. Never use a fork. Give it this brief, and nothing else:
+2. Start a fresh subagent with the Agent tool, with `subagent_type: general-purpose` and `model: opus`. Never use a fork. Give it this brief, and nothing else:
 
 ````text
 You are the Judge of the tests of one section of a plan. You did not build the work. Give each test a Test verdict from its evidence only.
@@ -132,7 +140,7 @@ a section stacked on it. Give Brian each such test and the reason of the Judge, 
 ## Step 7: the PR
 
 1. Push the branch with `git push -u origin <branch>`.
-2. Write the body in a scratch folder outside the repo, per `opening-a-pr.md`, in STE. Link `VERDICTS.md` and `evidence/` at the head SHA.
+2. Write the body in the scratchpad of the session, per `opening-a-pr.md`, in STE. Link `VERDICTS.md` and `evidence/` at the head SHA.
 3. Run `python3 scripts/names.py <body file> "<title>"`. It must pass.
 4. Run `gh pr create --base <base> --head <branch> --title "<title>" --body-file <body file>`. The base is `main` for a section on `<feature>`.
 5. Run `gh pr checks <PR number> --watch`. On a red check, read the raw job log first. Fix the cause in a new commit, then push.
