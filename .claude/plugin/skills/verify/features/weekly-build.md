@@ -1,0 +1,35 @@
+# Weekly build
+
+The weekly build of the pipeline turns the saved inputs of one week into the facts and the page data that the site renders. A rebuild of a saved week reads no live source and calls no model. The flow `Week report` shows its output on the site.
+
+## Sub-features
+
+- `build-facts` rebuilds `facts.json` of a saved week from its saved inputs.
+- `build-page-json` writes `page.json` of a saved week.
+- `build-read` reads the week number back from the written `page.json`.
+
+## How to get to it (user POV)
+
+- Run `make -C apps/pipeline facts CLIENT=cpc WEEK=13` in a terminal.
+- Run `make -C apps/pipeline page-json CLIENT=cpc WEEK=13` in a terminal.
+- Run `make -C apps/pipeline help` for the list of the targets.
+
+## Driving it with verify
+
+Preconditions:
+
+- `uv` is on PATH, and `uv sync --all-packages` ran at the root.
+- `git status --short clients/` prints nothing, so the restore loses no change.
+- No instance is needed.
+
+- **Rebuild the facts.** Rebuild the facts of cpc week 13. Run `bin/verify run --out <proof>/facts -- make -C apps/pipeline facts CLIENT=cpc WEEK=13`. The output ends with `clients/cpc/data/2026/week-13/facts.json` and `exit code: 0`.
+- **Write the page data.** Write `page.json` of cpc week 13. Run `bin/verify run --out <proof>/page-json -- make -C apps/pipeline page-json CLIENT=cpc WEEK=13`. The output ends with `clients/cpc/build/2026/week-13/page.json` and `exit code: 0`.
+- **Read the week back.** Read the season and the week of the written file. Run `bin/verify run --out <proof>/read -- python3 -c "import json, sys; page = json.load(open(sys.argv[1])); print(sys.argv[1], {key: page[key] for key in sys.argv[2:]})" clients/cpc/build/2026/week-13/page.json season week`. The stdout reads `clients/cpc/build/2026/week-13/page.json {'season': 2026, 'week': 13}`.
+- **Restore the files.** Put back each file that the rebuild wrote. Run `bin/verify run --out <proof>/restore -- git checkout -- clients/cpc/data/2026/week-13 clients/cpc/build/2026/week-13`. The output ends with `exit code: 0`, and `git status --short clients/` prints nothing.
+
+## Gotchas
+
+- The rebuild rewrites `facts.json`, `page.json`, and `topics.json` of week 13. Never commit them. The last bullet restores them.
+- `uv run --exact` syncs the shared `.venv` to the pipeline. A test of another member that runs at the same time can lose a package.
+- The full weekly build fetches live data and calls the writer. This recipe does not prove that part.
+- A client folder with no saved inputs for the week fails the rebuild of the facts.

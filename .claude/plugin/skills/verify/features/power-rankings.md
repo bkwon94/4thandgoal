@@ -1,0 +1,38 @@
+# Power rankings
+
+The power rankings rank each team of the league for the latest week, with a hero card for the leader, a ladder of the other teams, and one tab for each past week. The smoke flow `Power rankings` drives it.
+
+## Sub-features
+
+- `ladder-open` shows the hero card of rank 1 and the ladder of the latest week.
+- `ladder-week` switches the ladder to a past week with its tab.
+- `ladder-details` opens the details of one row of the ladder.
+- `ladder-menu` opens the page from the menu of any page.
+
+## How to get to it (user POV)
+
+- Open the route `/rankings/`.
+- Choose `Open the menu`, then the link `Power Rankings The league, ranked`.
+
+## Driving it with verify
+
+Preconditions:
+
+- An instance of `cpc` is live, and `bin/verify doctor` passes each check.
+- No browser session is open.
+
+- **Open the ladder.** Open the page on a phone. Run `bin/verify browser open /rankings/ --size phone` and `bin/verify browser expect --role heading --name "The Ladder"`. The page "Power Rankings" opens, and the heading "The Ladder" shows.
+- **See the latest week.** Check the tab of the latest week. Run `bin/verify browser expect --role tabpanel --name "Week 13"`. The panel "Week 13" shows.
+- **Proof of the latest week.** Capture the ladder. Run `bin/verify browser snapshot --aria --path <proof>/ladder.aria.txt` and `bin/verify browser screenshot --path <proof>/ladder.png`. The snapshot holds `heading "The Ladder"` and `tab "Week 13" [selected]`, and the shot is 390 px wide with the name of the league.
+- **Switch the week.** Choose the tab "Week 12". Run `bin/verify browser click --role tab --name "Week 12"` and `bin/verify browser expect --role tabpanel --name "Week 12"`. The ladder of week 12 replaces week 13.
+- **Open the details of a row.** Choose `Show the details` on the first row. Run `bin/verify browser click --role button --name "Show the details"` and `bin/verify browser expect --role button --name "Hide the details"`. The row opens, and its button reads "Hide the details".
+- **Proof of the past week.** Capture week 12. Run `bin/verify browser snapshot --aria --path <proof>/week-12.aria.txt`. The snapshot holds `tab "Week 12" [selected]`.
+- **Menu entry.** Open the page from the menu. Run `bin/verify browser click --role button --name "Open the menu"`, `bin/verify browser click --role link --name "Power Rankings The league, ranked"`, and `bin/verify browser expect --role tabpanel --name "Week 13"`. The page opens again on the latest week.
+- **Close.** End the session. Run `bin/verify browser close`. The instance stays live.
+
+## Gotchas
+
+- The latest week is 13 in the data of `cpc`. A publish adds a tab and moves the selected tab.
+- The names of the rows hold team names and records, which change each week. Use the tab, the heading, and the details button as handles.
+- The hero card is rank 1, so the ladder list starts at rank 2.
+- The page has no theme flag. The shot is in the light theme.

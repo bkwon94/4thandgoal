@@ -383,7 +383,7 @@ test("a route names the latest week as {latest-week} and the latest season as {s
 
 test("the flow list of the verify skill reads clean, and the Week report opens the latest week", () => {
   const flows = readFlows(
-    join(process.cwd(), "..", "..", ".claude", "skills", "verify", "flows.json"),
+    join(process.cwd(), "..", "..", ".claude", "plugin", "skills", "verify", "flows.json"),
   );
   const report = flows.find((flow) => flow.name === "Week report");
   expect(report?.route).toBe("{latest-week}");
@@ -397,7 +397,7 @@ test("the flow list of the verify skill reads clean, and the Week report opens t
  */
 test("each flow of the front door skips the first-visit Tour right after the team pick", () => {
   const flows = readFlows(
-    join(process.cwd(), "..", "..", ".claude", "skills", "verify", "flows.json"),
+    join(process.cwd(), "..", "..", ".claude", "plugin", "skills", "verify", "flows.json"),
   );
   const pick = { click: 'role=dialog[name="Which team is yours?"] >> role=radio' };
   const skip = { click: 'role=dialog[name="Suggestions"] >> role=button[name="Skip"]' };
@@ -482,7 +482,7 @@ test("a tall WebKit page passes and the log names a shot taller than 32767 px", 
 
 test("the Analyzer flow has closedSteps that expect the closed line and the Home link", () => {
   const flows = readFlows(
-    join(process.cwd(), "..", "..", ".claude", "skills", "verify", "flows.json"),
+    join(process.cwd(), "..", "..", ".claude", "plugin", "skills", "verify", "flows.json"),
   );
   const closed = flows.find((flow) => flow.name === "Analyzer")?.closedSteps;
   expect(closed).toContainEqual({

@@ -1,0 +1,36 @@
+# The Race
+
+The Race shows the playoff path of one team: its odds of each seed by final record, the score to beat next week, the league board, and a sim of the next week. A reader with no kept team picks one first. The smoke flow `The Race` drives it.
+
+## Sub-features
+
+- `race-pick` asks a reader with no kept team for a team.
+- `race-odds` shows the card "Your team" with the odds of the team.
+- `race-sim-week` sims the next week and shows its replay.
+
+## How to get to it (user POV)
+
+- Choose `Open the menu`, then the link `The Race Your path to the playoffs`.
+- Open the route `/sim/2026/`.
+- Choose the link `Open The Race` in the chapter "The Race" of a week report.
+
+## Driving it with verify
+
+Preconditions:
+
+- An instance of `cpc` is live, and `bin/verify doctor` passes each check.
+- No browser session is open, so the browser has no kept team.
+
+- **Open the page.** Start on another page, and choose the menu link. Run `bin/verify browser open /rankings/ --size phone`, `bin/verify browser click --role button --name "Open the menu"`, `bin/verify browser click --role link --name "The Race Your path to the playoffs"`, and `bin/verify browser expect --role heading --name "Pick your team"`. The page asks for a team, with the list "Teams".
+- **Pick a team.** Choose the first team. Run `bin/verify browser click --selector 'role=list[name="Teams"] >> role=button'` and `bin/verify browser expect --role region --name "Your team"`. The card "Your team" shows the odds of that team.
+- **Proof of the odds.** Capture the card. Run `bin/verify browser snapshot --aria --path <proof>/odds.aria.txt` and `bin/verify browser screenshot --path <proof>/odds.png`. The snapshot holds `region "Your team"` and `region "League board"`.
+- **Sim the next week.** Choose the sim of week 14. Run `bin/verify browser click --role button --name "Sim week 14"` and `bin/verify browser expect --role region --name "Sim replay"`. The replay of week 14 shows.
+- **Proof of the sim.** Capture the replay. Run `bin/verify browser snapshot --aria --path <proof>/sim.aria.txt`. The snapshot holds `region "Sim replay"` with the status "Week 14 games".
+- **Close.** End the session. Run `bin/verify browser close`. The instance stays live.
+
+## Gotchas
+
+- A kept team skips the pick. Each fresh session has no kept team.
+- The buttons of the list "Teams" carry team names, so the handle is the list. The first team is the first name in alphabetic order.
+- The button of the sim names the next week, "Sim week 14" in the data of `cpc`. A publish changes it.
+- The seed buttons and the board rows name odds that change each week.

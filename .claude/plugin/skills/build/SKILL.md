@@ -15,7 +15,7 @@ This skill is a variation of the pstack playbooks `feature` and `autopilot-stack
 2. A fresh builder subagent builds each section. At most 3 subagents run at a time. The groups of step 2 are the throughput checkpoint of `feature`.
 3. Each builder runs `make check-fast` only. CI runs the full suite. No `arena`, swarm, or `interrogate` step runs.
 4. The builder records the evidence of each test. It gives no Test verdict, and it writes no `EVIDENCE.md`.
-5. The smoke run of the `verify` skill and a fresh Judge replace the swarm verification of `autopilot-full`.
+5. The smoke run of the `4ag:verify` skill and a fresh Judge replace the swarm verification of `autopilot-full`.
 6. Nobody merges, rebases a pushed branch, or pushes with force. Brian merges. No `/loop` audit runs.
 7. STE is the style. No `/deslop`, `control-ui`, or Bugbot step runs. A PR title and body never name a league manager or a team.
 
@@ -31,7 +31,7 @@ finds the plan file and the section from the branch name. Never change `PLAN.md`
 
 1. In the main checkout, run `git fetch origin main`, then `git merge --ff-only origin/main` on `main`.
 2. Run `python3 scripts/preflight.py build <feature>`.
-3. Read the plan file on the branch `<feature>`, and `.claude/skills/verify/SKILL.md`.
+3. Read the plan file on the branch `<feature>`, and `.claude/plugin/skills/verify/SKILL.md`.
 4. If a branch of a section has an open PR, skip that section. `gh pr list --head <branch> --state open` lists it.
 
 ## Step 2: the groups

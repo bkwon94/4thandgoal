@@ -14,7 +14,7 @@ import { addSteps, flowsOfBuild, readFlows, routeOf, runSmoke, tradesClosedOf } 
 
 // pnpm runs each script of the site in apps/site, so the repo root sits two folders up.
 const ROOT = join(process.cwd(), "..", "..");
-const FLOWS = join(ROOT, ".claude", "skills", "verify", "flows.json");
+const FLOWS = join(ROOT, ".claude", "plugin", "skills", "verify", "flows.json");
 // The wrapper scripts/smoke.mjs passes each option as an env value.
 const OUT = process.env.SMOKE_OUT ?? "";
 const STEPS = process.env.SMOKE_STEPS ?? "";
