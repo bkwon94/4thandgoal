@@ -15,6 +15,7 @@ PLAN = re.compile(r"^\.scratch/[^/]+/PLAN\.md$")
 PR_SECTION = re.compile(r"^## (PR-\d+):.*?(?=^## |\Z)", re.MULTILINE | re.DOTALL)
 BOX = re.compile(r"^- \[[ x]\] ([^:\n]+):[ \t]*(.*)$", re.MULTILINE)
 NOT_APPLICABLE = re.compile(r"^n/a: \S")
+NO_FLOW = re.compile(r"^none: \S")
 TEST_BLOCK = re.compile(r"^AT-.*?(?=\n\n|\Z)", re.MULTILINE | re.DOTALL)
 GOOD_ID = re.compile(r"^AT-([1-9]\d*): \S")
 FLOWS = Path(__file__).resolve().parent.parent / ".claude" / "skills" / "verify" / "flows.json"
@@ -39,10 +40,10 @@ def test_offenses(path: str, text: str, block: re.Match, flows: set[str]) -> lis
              for label in LABELS if not any(item.startswith(label) for item in lines)]
     for number, item in enumerate(lines, start=line):
         flow = item.removeprefix("Flow:").strip().strip("`").rstrip(".")
-        if item.startswith("Flow:") and flow not in flows:
+        if item.startswith("Flow:") and flow not in flows and not NO_FLOW.match(flow):
             found.append(Offense(path, number, "plan/flow", f"{name} names the flow {flow!r}, and flows.json has no such flow.",
-                                 "each test of a Live box names a flow of .claude/skills/verify/flows.json",
-                                 "write the name of a flow of flows.json, or add the flow with the verify skill."))
+                                 "each test of a Live box names a flow of .claude/skills/verify/flows.json, or none: <reason>",
+                                 "write the name of a flow of flows.json, or none: <reason> for a test with no site flow."))
     return found
 
 

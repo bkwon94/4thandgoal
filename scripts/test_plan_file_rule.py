@@ -92,6 +92,16 @@ class ThePlanFileRule(TrackerCase, unittest.TestCase):
         self.change("Flow: Power rankings", "Flow: The leaders page")
         self.assert_one_offense(f"{PATH}:13  plan/flow", "'The leaders page'", "flows.json")
 
+    def test_a_flow_of_none_with_a_reason_passes(self):
+        self.change("Flow: Power rankings", "Flow: none: the change is in the pipeline.")
+        self.assertEqual(self.report(), "")
+
+    def test_a_flow_of_none_with_no_reason_is_an_offense(self):
+        for bare in ("Flow: none", "Flow: none:", "Flow: none: "):
+            self.setUp()
+            self.change("Flow: Power rankings", bare)
+            self.assert_one_offense(f"{PATH}:13  plan/flow")
+
     def test_a_bad_or_repeated_test_id_is_an_offense(self):
         self.change("AT-1: The power", "AT-01: The power")
         self.assert_one_offense(f"{PATH}:12  plan/test-id")
