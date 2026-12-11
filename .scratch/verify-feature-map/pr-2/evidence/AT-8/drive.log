@@ -1,0 +1,57 @@
+$ bin/verify browser open /rankings/ --size phone
+ok: opened http://127.0.0.1:49877/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 18675
+exit 0
+$ bin/verify browser expect --role heading --name The Ladder
+ok: role heading "The Ladder" is visible
+exit 0
+$ bin/verify browser expect --role tabpanel --name Week 13
+ok: role tabpanel "Week 13" is visible
+exit 0
+$ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-2/evidence/AT-8/ladder.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:49877/rankings/ to .scratch/verify-feature-map/pr-2/evidence/AT-8/ladder.aria.txt (67 lines)
+exit 0
+$ bin/verify browser screenshot --path .scratch/verify-feature-map/pr-2/evidence/AT-8/ladder.png
+ok: wrote a 390x660 shot of http://127.0.0.1:49877/rankings/ to .scratch/verify-feature-map/pr-2/evidence/AT-8/ladder.png
+exit 0
+$ bin/verify browser click --role tab --name Week 12
+ok: clicked role tab "Week 12"
+exit 0
+$ bin/verify browser expect --role tabpanel --name Week 12
+ok: role tabpanel "Week 12" is visible
+exit 0
+$ bin/verify browser click --role button --name Show the details
+ok: clicked role button "Show the details"
+exit 0
+$ bin/verify browser expect --role button --name Hide the details
+ok: role button "Hide the details" is visible
+exit 0
+$ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-2/evidence/AT-8/week-12.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:49877/rankings/#week-12 to .scratch/verify-feature-map/pr-2/evidence/AT-8/week-12.aria.txt (79 lines)
+exit 0
+$ bin/verify browser screenshot --path .scratch/verify-feature-map/pr-2/evidence/AT-8/week-12.png
+ok: wrote a 390x660 shot of http://127.0.0.1:49877/rankings/#week-12 to .scratch/verify-feature-map/pr-2/evidence/AT-8/week-12.png
+exit 0
+$ bin/verify browser click --role button --name Open the menu
+ok: clicked role button "Open the menu"
+exit 0
+$ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-2/evidence/AT-8/menu.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:49877/rankings/#week-12 to .scratch/verify-feature-map/pr-2/evidence/AT-8/menu.aria.txt (99 lines)
+exit 0
+$ bin/verify browser screenshot --path .scratch/verify-feature-map/pr-2/evidence/AT-8/menu.png
+ok: wrote a 390x660 shot of http://127.0.0.1:49877/rankings/#week-12 to .scratch/verify-feature-map/pr-2/evidence/AT-8/menu.png
+exit 0
+$ bin/verify browser click --role link --name Power Rankings The league, ranked
+ok: clicked role link "Power Rankings The league, ranked"
+exit 0
+$ bin/verify browser expect --role tabpanel --name Week 13
+ok: role tabpanel "Week 13" is visible
+exit 0
+$ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-2/evidence/AT-8/menu-entry.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:49877/rankings/ to .scratch/verify-feature-map/pr-2/evidence/AT-8/menu-entry.aria.txt (67 lines)
+exit 0
+$ bin/verify browser screenshot --path .scratch/verify-feature-map/pr-2/evidence/AT-8/menu-entry.png
+ok: wrote a 390x660 shot of http://127.0.0.1:49877/rankings/ to .scratch/verify-feature-map/pr-2/evidence/AT-8/menu-entry.png
+exit 0
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:49877/rankings/
+exit 0

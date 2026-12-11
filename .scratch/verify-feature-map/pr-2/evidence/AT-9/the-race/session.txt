@@ -1,0 +1,33 @@
+$ bin/verify map drive the-race --out .scratch/verify-feature-map/pr-2/evidence/AT-9/the-race
+drive the-race: 6 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/the-race
+$ bin/verify browser open /rankings/ --size phone
+  ok: opened http://127.0.0.1:50048/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 23276
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser click --role link --name "The Race Your path to the playoffs"
+  ok: clicked role link "The Race Your path to the playoffs"
+$ bin/verify browser expect --role heading --name "Pick your team"
+  ok: role heading "Pick your team" is visible
+ok: Open the page
+$ bin/verify browser click --selector "role=list[name=\"Teams\"] >> role=button"
+  ok: clicked selector role=list[name="Teams"] >> role=button
+$ bin/verify browser expect --role region --name "Your team"
+  ok: role region "Your team" is visible
+ok: Pick a team
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/odds.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/sim/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/odds.aria.txt (73 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/odds.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/sim/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/odds.png
+ok: Proof of the odds
+$ bin/verify browser click --role button --name "Sim week 14"
+  ok: clicked role button "Sim week 14"
+$ bin/verify browser expect --role region --name "Sim replay"
+  ok: role region "Sim replay" is visible
+ok: Sim the next week
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/sim.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/sim/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/sim.aria.txt (92 lines)
+ok: Proof of the sim
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/sim/2026/
+ok: Close
+ok: drove the-race: 6 ok, 0 skipped

@@ -1,0 +1,4 @@
+$ git checkout -- clients/cpc/data/2026/week-13 clients/cpc/build/2026/week-13
+--- stdout
+--- stderr
+exit code: 0

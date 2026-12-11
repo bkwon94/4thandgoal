@@ -1,0 +1,5 @@
+$ python3 -c 'import json, sys; page = json.load(open(sys.argv[1])); print(sys.argv[1], {key: page[key] for key in sys.argv[2:]})' clients/cpc/build/2026/week-13/page.json season week
+--- stdout
+clients/cpc/build/2026/week-13/page.json {'season': 2026, 'week': 13}
+--- stderr
+exit code: 0

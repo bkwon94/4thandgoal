@@ -1,0 +1,31 @@
+$ bin/verify map drive weekly-build --out .scratch/verify-feature-map/pr-2/evidence/AT-10
+drive weekly-build: 4 bullets, proof in .scratch/verify-feature-map/pr-2/evidence/AT-10
+$ bin/verify run --out /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-10/facts -- make -C apps/pipeline facts CLIENT=cpc WEEK=13
+  uv run --exact --package cornerstone cornerstone facts --client cpc --season 2026 --week 13
+  Installed 12 packages in 8ms
+  INFO cornerstone.pipeline: facts-only rebuild of week 13 reads /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/clients/cpc/data/2026/week-13/raw/nflverse.json, /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/clients/cpc/data/2026/week-13/raw/slow_sources.json, /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/clients/cpc/data/2026/week-13/raw/news.json, the clock of verify.json, and the research of facts.json
+  /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/clients/cpc/data/2026/week-13/facts.json
+  ok: make -C apps/pipeline facts CLIENT=cpc WEEK=13 exited 0; wrote .scratch/verify-feature-map/pr-2/evidence/AT-10/facts/output.txt
+ok: Rebuild the facts
+$ bin/verify run --out /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-10/page-json -- make -C apps/pipeline page-json CLIENT=cpc WEEK=13
+  uv run --exact --package cornerstone cornerstone page-json --client cpc --season 2026 --week 13
+  /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/clients/cpc/build/2026/week-13/page.json
+  ok: make -C apps/pipeline page-json CLIENT=cpc WEEK=13 exited 0; wrote .scratch/verify-feature-map/pr-2/evidence/AT-10/page-json/output.txt
+ok: Write the page data
+$ bin/verify run --out /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-10/read -- python3 -c "import json, sys; page = json.load(open(sys.argv[1])); print(sys.argv[1], {key: page[key] for key in sys.argv[2:]})" clients/cpc/build/2026/week-13/page.json season week
+  clients/cpc/build/2026/week-13/page.json {'season': 2026, 'week': 13}
+  ok: python3 -c 'import json, sys; page = json.load(open(sys.argv[1])); print(sys.argv[1], {key: page[key] for key in sys.argv[2:]})' clients/cpc/build/2026/week-13/page.json season week exited 0; wrote .scratch/verify-feature-map/pr-2/evidence/AT-10/read/output.txt
+ok: Read the week back
+$ bin/verify run --out /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-10/restore -- git checkout -- clients/cpc/data/2026/week-13 clients/cpc/build/2026/week-13
+  ok: git checkout -- clients/cpc/data/2026/week-13 clients/cpc/build/2026/week-13 exited 0; wrote .scratch/verify-feature-map/pr-2/evidence/AT-10/restore/output.txt
+ok: Restore the files
+ok: drove weekly-build: 4 ok, 0 skipped
+exit code: 0
+
+$ git checkout -- clients/
+
+exit code: 0
+
+$ git status --short clients/
+
+exit code: 0
