@@ -1,0 +1,8 @@
+- cpc page.json leaders[].rows: each board holds five rows, not three.
+- cpc facts.json leaders: the list holds the top five started lines at each position.
+- cpc facts.json sheet.facts LEAD.<pos>.4 and LEAD.<pos>.5: the sheet adds a fact for ranks 4 and 5.
+- cpc topics.json answers[].leaders_trades.fact: a team with a rank 4 or 5 leader gets a leader fact, not the count of trades.
+- norcal page.json leaders[].rows: each board holds five rows, not three.
+- norcal facts.json leaders: the list holds the top five started lines at each position.
+- norcal facts.json sheet.facts LEAD.<pos>.4 and LEAD.<pos>.5: the sheet adds a fact for ranks 4 and 5.
+- norcal topics.json answers[].leaders_trades.fact: a team with a rank 4 or 5 leader gets a leader fact, not the count of trades.

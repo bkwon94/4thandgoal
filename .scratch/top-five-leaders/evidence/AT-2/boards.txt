@@ -1,0 +1,21 @@
+$ jq -r '.leaders[] | .position as $p | .rows[] | "\($p) \(.rank) \(.player) \(.points) \(.team)"' clients/norcal/build/2026/week-13/page.json
+QB 1 Brock Purdy 37.32 The Mean Machine
+QB 2 Jordan Love 30.76 Breece Mode
+QB 3 Caleb Williams 27.16 kaiedmonds
+QB 4 Josh Allen 26.68 BobBuckstein
+QB 5 Kirk Cousins 26.68 puurdygood
+RB 1 Zach Charbonnet 26.5 Hock Tua 💦
+RB 2 Christian McCaffrey 24.8 puurdygood
+RB 3 Saquon Barkley 23.8 VarsityBlue2
+RB 4 Jahmyr Gibbs 23.5 Davlionman
+RB 5 Tyler Allgeier 21.8 The Mean Machine
+WR 1 Justin Jefferson 40.9 kaiedmonds
+WR 2 Pat Bryant 31.5 Breece Mode
+WR 3 Carnell Tate 30.7 Mitseeker5000
+WR 4 Rome Odunze 29.9 The Dart Side
+WR 5 Ja'Marr Chase 29.2 Skol Daddy
+TE 1 Isaiah Likely 18.7 Bo Girds
+TE 2 George Kittle 14.8 kaiedmonds
+TE 3 Dalton Kincaid 14.1 VarsityBlue2
+TE 4 Trey McBride 13.4 Hock Tua 💦
+TE 5 Pat Freiermuth 12.8 Davlionman

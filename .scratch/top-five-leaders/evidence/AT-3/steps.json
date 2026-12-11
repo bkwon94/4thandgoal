@@ -1,0 +1,41 @@
+{
+  "route": "/2026/week-13/",
+  "widths": [
+    390,
+    810,
+    1080,
+    1280
+  ],
+  "steps": [
+    {
+      "scroll": "#leaders"
+    },
+    {
+      "click": "#leaders [role=tab]:text-is(\"WR\")"
+    },
+    {
+      "expect": "#leaders ol[aria-label=\"WR leaders\"]"
+    },
+    {
+      "expect": "#leaders >> text=Justin Jefferson"
+    },
+    {
+      "expect": "#leaders >> text=Carnell Tate"
+    },
+    {
+      "expect": "#leaders >> text=Rome Odunze"
+    },
+    {
+      "expect": "#leaders >> text=Ja'Marr Chase"
+    },
+    {
+      "expect": "#leaders >> text=Matthew Golden"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "shot": "wr-five-rows"
+    }
+  ]
+}
