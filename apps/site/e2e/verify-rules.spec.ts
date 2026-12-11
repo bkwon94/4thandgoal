@@ -129,6 +129,7 @@ test("a WebKit session at 390x660 keeps its page between calls through the passp
   const steps = [
     ["browser", "open", "/", "--size", "phone"],
     ["browser", "click", "--role", "radio"],
+    ["browser", "expect", "--role", "dialog", "--name", "Suggestions", "--wait", "10"],
     ["browser", "click", "--role", "button", "--name", "Skip"],
     ["browser", "click", "--role", "button", "--name", "who has the best roster"],
     ["browser", "expect", "--role", "dialog", "--name", "What is the league passphrase?"],

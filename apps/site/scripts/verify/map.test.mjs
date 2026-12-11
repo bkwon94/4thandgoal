@@ -293,6 +293,17 @@ describe("the real map of the skill verify", () => {
     );
   });
 
+  it("waits up to 10 s for the Tour dialog before each click on Skip in the recipe of the front door", () => {
+    const commands = featureOfTitle(MAP, "Front door").bullets.flatMap((bullet) => bullet.commands);
+    const skips = commands.flatMap((command, index) =>
+      command === 'bin/verify browser click --role button --name "Skip"' ? [index] : [],
+    );
+    expect(skips.length).toBeGreaterThan(0);
+    expect(skips.map((index) => commands[index - 1])).toEqual(
+      skips.map(() => 'bin/verify browser expect --role dialog --name "Suggestions" --wait 10'),
+    );
+  });
+
   it("expects the closed line, the Home link, and a shot of the analyzer on a build with Trades closed", () => {
     const closed = featureOfTitle(MAP, "Analyzer").bullets.filter(
       (bullet) => bullet.condition === "Trades closed",
