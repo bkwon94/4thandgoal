@@ -1,6 +1,6 @@
 """
-Tests the first job of the Rerun and Rebuild workflows. Both run on each PR to main, and gh pr checks --watch waits on
-them, so they set the time until a PR can merge. A first job reads the scope of the diff from a checkout of the scripts
+Tests the first job of the Rebuild workflow. It runs on each PR to main, and gh pr checks --watch waits on
+it, so it sets the time until a PR can merge. A first job reads the scope of the diff from a checkout of the scripts
 only, and the heavy job runs only when the scope selects it. So a records-only PR pays no full checkout.
 Each case reads the real workflow. The spec is .scratch/fast-loop/PRD.md, ticket 14.
 """
@@ -10,7 +10,7 @@ from pathlib import Path
 
 WORKFLOWS = Path(__file__).resolve().parent.parent / ".github" / "workflows"
 # Each workflow, its heavy job, the folder of its scripts from main, and the check of scripts/scope.py that it needs.
-SIDE_RUNS = {"rerun.yml": ("rerun", "rerun-main", "rerun"), "rebuild.yml": ("render-diff", "base", "rebuild")}
+SIDE_RUNS = {"rebuild.yml": ("render-diff", "base", "rebuild")}
 
 
 def job_text(workflow: str, name: str) -> str:

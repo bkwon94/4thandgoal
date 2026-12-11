@@ -13,7 +13,7 @@ Read the playbook and `<pstack>/docs/harness/claude-code.md` first. The steps be
 1. The plan file is `.scratch/<feature>/PLAN.md`, in the format of "The plan feature" in `docs/agents/issue-tracker.md`.
 2. Each test of a Live box names a flow of `.claude/skills/verify/flows.json`, or says `Flow: none: <reason>`.
 3. The plan settles each open question by a run. It writes no map and no decision ticket, and it has no grill.
-4. A small change goes to `4ag:quick`, not to a plan.
+4. A small change goes to `4ag:fix`, not to a plan.
 5. STE is the style. The plan has no `/deslop`, `control-ui`, or Bugbot step, and no step that merges.
 
 ## Before you start

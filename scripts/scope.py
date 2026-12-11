@@ -1,6 +1,6 @@
 """
 Prints the scope of a diff: "records only" or "change of code", and the heavy checks that the diff selects.
-The heavy checks are the smoke run, the rebuild, and the re-run of the loop (ADR 0037).
+The heavy checks are the smoke run and the rebuild (ADR 0037).
 """
 import subprocess
 import sys
@@ -9,7 +9,7 @@ from pathlib import PurePosixPath
 # A diff outside these paths changes code. A Markdown file in a folder of code is code, because a rule test may read it.
 RECORD_FOLDERS = (".scratch", "docs")
 # The order of the checks on the line.
-CHECK_ORDER = ["smoke", "rebuild", "rerun"]
+CHECK_ORDER = ["smoke", "rebuild"]
 
 
 def is_record(path: str) -> bool:
@@ -22,14 +22,14 @@ def _checks_of(path: str) -> set[str]:
     parts = PurePosixPath(path).parts
     if parts[0] == "apps" and len(parts) > 2:
         if parts[1] == "pipeline":
-            return {"rebuild", "rerun"}
-        return {"smoke", "rerun"}
+            return {"rebuild"}
+        return {"smoke"}
     if parts[0] == "packages" and len(parts) > 2:
         # A package holds Python for the pipeline and a site side for the pages.
         if parts[2] == "python":
-            return {"rebuild", "rerun"}
-        return {"smoke", "rerun"}
-    return {"smoke", "rebuild", "rerun"}
+            return {"rebuild"}
+        return {"smoke"}
+    return {"smoke", "rebuild"}
 
 
 def select(files: list[str]) -> tuple[str, list[str]]:

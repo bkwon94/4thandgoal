@@ -44,19 +44,19 @@ class TheScope(unittest.TestCase):
 
     def test_a_diff_of_the_pipeline_selects_the_rebuild(self):
         self.commit({"apps/pipeline/src/grade.py": "x = 1\n"})
-        self.assertEqual(self.scope(), ["change of code", "selects: rebuild rerun"])
+        self.assertEqual(self.scope(), ["change of code", "selects: rebuild"])
 
     def test_a_diff_of_the_site_selects_the_smoke_run(self):
         self.commit({"apps/site/src/page.tsx": "x\n"})
-        self.assertEqual(self.scope(), ["change of code", "selects: smoke rerun"])
+        self.assertEqual(self.scope(), ["change of code", "selects: smoke"])
 
     def test_a_diff_of_both_apps_selects_each_check(self):
         self.commit({"apps/site/src/page.tsx": "x\n", "apps/pipeline/src/grade.py": "x = 1\n"})
-        self.assertEqual(self.scope(), ["change of code", "selects: smoke rebuild rerun"])
+        self.assertEqual(self.scope(), ["change of code", "selects: smoke rebuild"])
 
     def test_a_root_file_of_code_selects_each_check(self):
         self.commit({"Makefile": "all:\n"})
-        self.assertEqual(self.scope(), ["change of code", "selects: smoke rebuild rerun"])
+        self.assertEqual(self.scope(), ["change of code", "selects: smoke rebuild"])
 
     def test_a_markdown_file_in_an_app_is_code(self):
         self.commit({"apps/site/README.md": "x\n"})

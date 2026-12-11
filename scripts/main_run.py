@@ -9,7 +9,7 @@ Run `python3 scripts/main_run.py [--run <id or file>]` at the root of the checko
   The run list of `gh` does not show it without one more call per run, so each completed push run counts as the last full run.
 - When the newest run is in progress, the newest completed run decides: red stops, green goes on. The output names the run in progress.
 - No run, a green run, and only a run in progress go on. A cancelled run is no proof of a break, so it goes on too.
-- A red run exits 1. The output names each failed job, the command for its job log, and a `4ag:quick` Bug run.
+- A red run exits 1. The output names each failed job, the command for its job log, and a `4ag:fix` run.
 - A failed `gh` call prints a warning and exits 0, because a broken check must not block the work.
 - `--run` takes a run id, or a file of `gh run view --json` output, in place of the newest run.
 
@@ -72,7 +72,7 @@ def judge(run: dict | None) -> tuple[int, str]:
         *(failed or ["- none named. Open the run."]),
         f"Job log: gh run view {run['databaseId']} --log-failed",
         f"Run: {run['url']}",
-        "Offer Brian a 4ag:quick Bug run that starts from this job log.",
+        "Offer Brian a 4ag:fix run that starts from this job log.",
     ])
 
 

@@ -1,6 +1,6 @@
 """
 Adds the worktree of a Spec branch or a Ticket branch at .claude/worktrees/<branch> of the main checkout, and installs
-its packages. Run it from the main checkout or from any worktree. See 4ag:build and 4ag:quick.
+its packages. Run it from the main checkout or from any worktree. See 4ag:build and 4ag:fix.
 
 The worktree is sparse: it drops the evidence of each other feature, about 1 GB of PNG files under .scratch/*/evidence/
 and .scratch/*/pr-*/evidence/.

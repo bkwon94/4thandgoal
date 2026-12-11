@@ -511,7 +511,8 @@ def _root_holds(root: Path, ref: str | None, feature: str) -> bool:
 def plan_sweep(root: Path, queue: Queue, states: dict[int, str]) -> list[list[str]]:
     """The `td` commands that close the tasks of each merged spec PR, given the state of the PR of each wait task.
 
-    For a merged PR, the task of each ticket that is `done` on main completes, then the wait task. A ticket still open
+    For a merged PR, the task whose key names the PR, `<folder>/pr/<n>` of a 4ag:fix run, and the task of each ticket
+    that is `done` on main complete, then the wait task. A ticket still open
     on main, such as a follow-up, keeps its task. A section is archived only after every task in it is complete,
     because an archive also archives the open tasks. A PR closed without a merge gives its wait task `blocked`. An open
     PR changes nothing. A feature that the root does not hold is skipped, so a sweep with a temp root never touches a
@@ -531,11 +532,13 @@ def plan_sweep(root: Path, queue: Queue, states: dict[int, str]) -> list[list[st
         feature = _wait_feature(wait)
         if feature is None or not _root_holds(root, ref, feature):
             continue
-        state = states.get(int(MERGE_PR_TITLE.match(wait["content"]).group(1)))
+        number = int(MERGE_PR_TITLE.match(wait["content"]).group(1))
+        state = states.get(number)
         if state == "MERGED":
             for task in queue.tasks:
                 key = _key(task) or ""
-                if key.startswith(f".scratch/{feature}/") and _done_on_main(root, ref, key):
+                fix_task = key == f"{feature}/pr/{number}"
+                if fix_task or (key.startswith(f".scratch/{feature}/") and _done_on_main(root, ref, key)):
                     complete(task)
             complete(wait)
             if feature not in swept:
@@ -919,7 +922,7 @@ def main(argv: list[str]) -> int:
     take_parser = subcommands.add_parser("take", parents=[shared],
                                          help="claim the open task of a name in Bugs or Quick Wins")
     take_parser.add_argument("name", help="the title of the task")
-    take_parser.add_argument("path", help="the path of the quick file, which becomes the key line of the task")
+    take_parser.add_argument("path", help="the key line of the task: a quick file, or <folder>/pr/<n> for a 4ag:fix PR")
     take_parser.set_defaults(plan=take)
     add_parser = subcommands.add_parser("add", parents=[shared],
                                         help="file one new task with the label needs-triage in Bugs, Quick Wins, or Ideas")
