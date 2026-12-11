@@ -4,17 +4,18 @@ in a temp folder, with a red commit, a fix commit, and a commit that adds the qu
 The git child processes use more than 1 second of CPU time, so the file sits in scripts/slow/. The test of the workflow
 text is scripts/test_rerun_workflow.py.
 """
-import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from git_env import clean_env  # noqa: E402
+
 HERE = Path(__file__).resolve().parent.parent
 RERUN = HERE / "rerun.py"
-# A commit hook sets GIT_INDEX_FILE and GIT_DIR. The test repo drops them, so its commands never touch the real index.
-GIT_ENV = {**{k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
-           "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+GIT_ENV = clean_env(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
 
 # The loop of the test repo. The red commit has the bug in calc.py, and the fix commit fixes it.
 LOOP = "from calc import add\nassert add(2, 2) == 4, f'add(2, 2) gave {add(2, 2)}'\nprint('loop passed')\n"

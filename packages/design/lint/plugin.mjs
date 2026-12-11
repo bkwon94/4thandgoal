@@ -3,6 +3,7 @@
  * Canary `bun lint` runs the same file, so the rules move to `bun lint` with no rewrite (ADR 0038).
  */
 
+import e2eNoFixedWait from "./rules/e2e-no-fixed-wait.mjs";
 import noArbitraryValue from "./rules/no-arbitrary-value.mjs";
 import noRawColor from "./rules/no-raw-color.mjs";
 import noRawElement from "./rules/no-raw-element.mjs";
@@ -16,6 +17,7 @@ import useLines from "./rules/use-lines.mjs";
 export default {
   meta: { name: "design" },
   rules: {
+    "e2e-no-fixed-wait": e2eNoFixedWait,
     "no-arbitrary-value": noArbitraryValue,
     "no-raw-color": noRawColor,
     "no-raw-element": noRawElement,

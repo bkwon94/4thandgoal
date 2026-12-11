@@ -127,6 +127,94 @@
           }
         ]
       }
+    },
+    {
+      "files": [
+        "apps/site/e2e/**"
+      ],
+      "rules": {
+        "design/e2e-no-fixed-wait": [
+          "error",
+          {
+            "known": {
+              "apps/site/e2e/analyzer-stage.spec.ts": {
+                "count": 15,
+                "reason": "The mesh tests prove that a canvas draws no frame or holds still over a span, and the wait-dips loop times the shots. The idle and the wait-still shots wait on time, not on a rest signal."
+              },
+              "apps/site/e2e/evidence.ts": {
+                "count": 3,
+                "reason": "The wait verb of the evidence runner takes a time in ms, and the scroll pass pauses so each reveal on scroll plays."
+              },
+              "apps/site/e2e/floor.ts": {
+                "count": 1,
+                "reason": "The timer caps the wait on the animations of the page, in a race with their finished promises."
+              },
+              "apps/site/e2e/front-door-kept.spec.ts": {
+                "count": 1,
+                "reason": "The route holds the kept Answer for STORE_MS, as a slow store does."
+              },
+              "apps/site/e2e/front-door-morph.spec.ts": {
+                "count": 2,
+                "reason": "The chips and the fact strip settle before the box of the chip is read. Replace with a wait on the rest of the chip."
+              },
+              "apps/site/e2e/front-door-reduced.spec.ts": {
+                "count": 1,
+                "reason": "The entrance of the empty Thread settles before the samples start. Replace with a wait on the rest of the Thread."
+              },
+              "apps/site/e2e/front-door-tour-look.spec.ts": {
+                "count": 3,
+                "reason": "Each shot waits for the cross-fade of the card copy. Replace with a wait on the end of the fade."
+              },
+              "apps/site/e2e/front-door-tour-motion.spec.ts": {
+                "count": 1,
+                "reason": "The test proves a timing: it scrolls, pauses for a set span, and scrolls back."
+              },
+              "apps/site/e2e/front-door-tour-replay.spec.ts": {
+                "count": 1,
+                "reason": "The test proves that no Tour starts, so it waits past the 600 ms start of the Tour."
+              },
+              "apps/site/e2e/front-door-tour.spec.ts": {
+                "count": 4,
+                "reason": "Each test proves that no Tour starts, so it waits past the 600 ms start of the Tour."
+              },
+              "apps/site/e2e/local-api.ts": {
+                "count": 1,
+                "reason": "The pause spaces the polls of a process and a port in a loop with its own time limit."
+              },
+              "apps/site/e2e/pixel-diff.spec.ts": {
+                "count": 1,
+                "reason": "The scroll pass pauses so each reveal on scroll plays before the shot."
+              },
+              "apps/site/e2e/scene.spec.ts": {
+                "count": 5,
+                "reason": "The scene tests prove that the canvas holds still and requests no frame over a span."
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/design/lint/fixtures/e2e-fixed-wait/**"
+      ],
+      "rules": {
+        "design/e2e-no-fixed-wait": [
+          "error",
+          {
+            "known": {
+              "packages/design/lint/fixtures/e2e-fixed-wait/known.spec.ts": {
+                "count": 1,
+                "reason": "The fixture of a file at its count."
+              },
+              "packages/design/lint/fixtures/e2e-fixed-wait/fewer.spec.ts": {
+                "count": 2,
+                "reason": "The fixture of a file under its count."
+              }
+            }
+          }
+        ]
+      }
     }
   ]
 }

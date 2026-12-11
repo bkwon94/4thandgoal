@@ -9,15 +9,12 @@ from pathlib import Path
 
 
 def clean_git_env() -> dict[str, str]:
-    """The environment with no GIT_DIR, GIT_INDEX_FILE, or GIT_WORK_TREE.
+    """The environment with no GIT_* variable. The copy of scripts/git_env.py for the pipeline tests.
 
-    Under the prek hook, git sets these. With GIT_DIR set and no GIT_WORK_TREE, git takes the current folder
-    as the top of the tree, so a git call from apps/pipeline would read the paths of the repo root.
+    Under the prek hook, git sets GIT_DIR, GIT_INDEX_FILE, and more. With GIT_DIR set and no GIT_WORK_TREE, git takes
+    the current folder as the top of the tree, so a git call from apps/pipeline would read the paths of the repo root.
     """
-    env = dict(os.environ)
-    for name in ("GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"):
-        env.pop(name, None)
-    return env
+    return {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
 
 
 def repo_root() -> Path:

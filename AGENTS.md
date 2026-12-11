@@ -76,6 +76,18 @@ The tracker is local markdown, because the notes name league managers and the re
 `docs/agents/state.md` lists each open feature, its next ticket, and its blocker. An agent new to the repo reads it
 after this file, then reads one ticket in the tracker.
 
+## Rules and their checks
+
+Each rule has a check that fails on a break. When Brian corrects an agent, add the rule and its check here in the same change.
+
+| Rule | Check |
+| --- | --- |
+| A git child process drops each `GIT_*` variable of the hook. | `scripts/git_env_rule.py` |
+| A browser test adds no fixed wait. | The lint rule `design/e2e-no-fixed-wait` |
+| A Python test reads no live file of a real client. | `scripts/live_data_rule.py` |
+| Each route folder that a client builds has a flow. | `apps/site/scripts/flow-pick.test.mjs` |
+| No config sets a retry. | `scripts/retry_rule.py` |
+
 ## Flaky tests
 
 A flaky test gets a fix of its cause, or a delete with the reason in the commit. A second run is never the fix.

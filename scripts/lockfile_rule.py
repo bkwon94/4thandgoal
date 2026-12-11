@@ -3,10 +3,11 @@ Fails on each tracked lock file other than the root uv.lock and pnpm-lock.yaml, 
 and one lock file at the root (ADR 0023). A second lock file pins a second set of versions that no install at the root reads.
 Run `python3 scripts/lockfile_rule.py [root]`. The exit code is 1 when a tracked file breaks the rule.
 """
-import os
 import subprocess
 import sys
 from pathlib import Path
+
+from git_env import clean_env
 
 ROOT_LOCKS = {"uv.lock", "pnpm-lock.yaml"}
 LOCK_NAMES = ROOT_LOCKS | {
@@ -20,9 +21,8 @@ FIX = "Fix: delete the file, and install from the root with uv sync --all-packag
 
 
 def tracked(root: Path) -> list[str]:
-    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     return subprocess.run(
-        ["git", "ls-files"], cwd=root, capture_output=True, text=True, check=True, env=env,
+        ["git", "ls-files"], cwd=root, capture_output=True, text=True, check=True, env=clean_env(),
     ).stdout.splitlines()
 
 

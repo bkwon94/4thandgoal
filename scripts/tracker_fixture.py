@@ -1,15 +1,16 @@
 """
 The shared fixture of the tracker Rule tests. Each case starts from one clean feature in the new shape and breaks one rule.
 """
-import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+from git_env import clean_env
+
 ROOT = Path(__file__).resolve().parent.parent
-GIT_ENV = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+GIT_ENV = clean_env()
 
 MAP = """# Odds: map
 

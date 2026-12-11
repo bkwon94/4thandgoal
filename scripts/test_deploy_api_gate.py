@@ -3,7 +3,6 @@ Tests the path gate of the job deploy-api-build of check.yml: which push to main
 commits files to a real git repo in a temp folder, and runs scripts/api_change.py on it, as the gate step does. The base
 is the head commit of the last green push run of Check on main. The spec is .scratch/fast-loop/PRD.md.
 """
-import os
 import re
 import subprocess
 import sys
@@ -11,14 +10,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from git_env import clean_env
+
 REPO = Path(__file__).resolve().parent.parent
 WORKFLOW = (REPO / ".github/workflows/check.yml").read_text()
 SCRIPT = REPO / "scripts/api_change.py"
 # A real sim file of the last published week. The temp repo publishes it as a file that its parent commit does not hold.
 SIM_FILE = sorted(REPO.glob("clients/*/published/*/week-*/sim.json"))[-1]
-# A commit hook sets GIT_INDEX_FILE and GIT_DIR. The test repo drops them, so its commands never touch the real index.
-GIT_ENV = {**{k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
-           "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+GIT_ENV = clean_env(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
 
 
 def job_text(name: str) -> str:

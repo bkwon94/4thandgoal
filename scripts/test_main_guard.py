@@ -2,7 +2,6 @@
 Tests the guard of main in scripts/main_guard.py on real git repos in a temp folder.
 """
 import ast
-import os
 import re
 import subprocess
 import sys
@@ -10,17 +9,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from git_env import clean_env
 from main_guard import PUBLISH_FOLDER, offenses
 
 ROOT = Path(__file__).resolve().parent.parent
 GUARD = ROOT / "scripts" / "main_guard.py"
 PUBLISH_RULE = ROOT / "apps" / "pipeline" / "tests" / "test_rule_publish.py"
-
-
-def clean_env(**extra: str) -> dict[str, str]:
-    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-    env.update(extra)
-    return env
 
 
 def publish_folders() -> list[str]:

@@ -2,17 +2,16 @@
 Tests scripts/scope.py: which heavy checks a diff selects. Each case builds a real git repo in a temp folder,
 commits files, and runs the script on the diff of one commit.
 """
-import os
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
+from git_env import clean_env
+
 HERE = Path(__file__).resolve().parent
 SCOPE = HERE / "scope.py"
-# A commit hook sets GIT_INDEX_FILE and GIT_DIR. The test repo drops them, so its commands never touch the real index.
-GIT_ENV = {**{k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
-           "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+GIT_ENV = clean_env(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
 
 
 class TheScope(unittest.TestCase):

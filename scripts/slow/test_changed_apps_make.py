@@ -3,7 +3,6 @@ Tests the plan of the Make command of the hook and of a BASE run: a dry run of c
 Each case runs git and make as child processes, so the file uses more than 1 second of CPU time and sits in scripts/slow/.
 The selection of scripts/changed_apps.py itself is tested in scripts/test_changed_apps.py.
 """
-import os
 import re
 import shlex
 import shutil
@@ -14,6 +13,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from git_env import clean_env  # noqa: E402
 from test_changed_apps import HERE, REPO, copy_selection, workspace, write  # noqa: E402
 
 
@@ -30,9 +30,7 @@ class TheStagedCheck(unittest.TestCase):
     def test_only_staged_paths_choose_the_member_checks(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
-            # Git exports its index location to hooks. Use the index of this test repository instead.
-            git_vars = subprocess.check_output(["git", "rev-parse", "--local-env-vars"], text=True).splitlines()
-            env = {key: value for key, value in os.environ.items() if key not in git_vars}
+            env = clean_env()
 
             def git(*args: str) -> None:
                 subprocess.run(["git", *args], cwd=root, env=env, check=True, capture_output=True)
@@ -69,7 +67,7 @@ class TheSiteTestSelection(unittest.TestCase):
         # A hook run of Make passes STAGED=1 to its children, in MAKEFLAGS and in the environment, and git sets its
         # GIT_* variables. This dry run sets its own options and uses its own repo.
         skipped = ["MAKEFLAGS", "MFLAGS", "MAKELEVEL", "STAGED", "BASE"]
-        cls.env = {key: value for key, value in os.environ.items() if key not in skipped and not key.startswith("GIT_")}
+        cls.env = {key: value for key, value in clean_env().items() if key not in skipped}
         workspace(cls.root)
         (cls.root / "scripts").mkdir()
         shutil.copyfile(REPO / "Makefile", cls.root / "Makefile")
@@ -130,8 +128,7 @@ class TheHookEnv(unittest.TestCase):
         """
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
-            skipped = subprocess.check_output(["git", "rev-parse", "--local-env-vars"], text=True).splitlines()
-            env = {key: value for key, value in os.environ.items() if key not in skipped}
+            env = clean_env()
 
             def git(*args: str) -> str:
                 return subprocess.check_output(["git", "-c", "user.name=Test", "-c", "user.email=test@example.com",

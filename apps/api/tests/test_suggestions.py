@@ -40,8 +40,8 @@ WEDNESDAY = ["waiver_targets", "weak_spots", "power_rankings", "week_recap", "pl
 # The order of Tuesday on the site: the recap leads.
 TUESDAY = ["week_recap", "last_matchup", "power_rankings", "playoff_race", "next_matchup", "your_season",
            "leaders_trades", "waiver_targets", "stack_up", "weak_spots", "sell_high", "trade_ideas", "trade_check"]
-# The real Topics file of the latest published week of cpc.
-PUBLISHED_TOPICS = Path(__file__).resolve().parents[3] / "clients" / "cpc" / "published" / "2026" / "week-08" / "topics.json"
+# A fixed copy of the Topics file of the published week 8 of cpc.
+PUBLISHED_TOPICS = Path(__file__).resolve().parent / "fixtures" / "suggestions" / "cpc-week-08-topics.json"
 
 
 def _publish_topics(settings) -> dict:
