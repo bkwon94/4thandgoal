@@ -2,7 +2,7 @@ $ bin/verify smoke --map /private/tmp/claude-503/s/614029053903/scratchpad/at16-
 browser webkit: start
 browser chromium: start
   error: locator.waitFor: Timeout 3000ms exceeded.
-  The ARIA snapshot of http://127.0.0.1:59539/rankings/:
+  The ARIA snapshot of http://127.0.0.1:61884/rankings/:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -73,7 +73,7 @@ browser chromium: start
   fail: expect role heading "The Stairs" failed
 FAIL Power rankings 390x660 webkit: Open the ladder: bin/verify browser expect --role heading --name "The Stairs" exited 1
   error: locator.waitFor: Timeout 3000ms exceeded.
-  The ARIA snapshot of http://127.0.0.1:59539/rankings/:
+  The ARIA snapshot of http://127.0.0.1:61884/rankings/:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /

@@ -10,10 +10,10 @@ exit code: 0
 
 $ bin/verify smoke --out .scratch/verify-feature-map/pr-3/evidence/AT-12/smoke "Power rankings"
 smoke: no instance is live, so the run launches its own instance of cpc
-launch cpc: site http://127.0.0.1:59480, API http://127.0.0.1:59481
-build cpc: 5.7 s
+launch cpc: site http://127.0.0.1:61834, API http://127.0.0.1:61835
+build cpc: 3.7 s
 build cpc: Trades closed
-ok: cpc is live in 6.0 s. Site http://127.0.0.1:59480, API http://127.0.0.1:59481
+ok: cpc is live in 3.9 s. Site http://127.0.0.1:61834, API http://127.0.0.1:61835
 browser webkit: start
 browser chromium: start
 ok: Power rankings 390x660 webkit: Open the ladder
@@ -25,7 +25,7 @@ ok: Power rankings 390x660 webkit: Proof of the past week
 ok: Power rankings 390x660 webkit: Menu entry (phone, tablet)
 skipped: Power rankings 390x660 webkit: Menu entry (tablet-wide, desktop): the size is phone
 ok: Power rankings 390x660 webkit: Close
-PASS Power rankings 390x660 webkit in 3.1 s
+PASS Power rankings 390x660 webkit in 2.8 s
 ok: Power rankings 1280x800 chromium: Open the ladder
 ok: Power rankings 1280x800 chromium: See the latest week
 ok: Power rankings 1280x800 chromium: Proof of the latest week
@@ -35,12 +35,12 @@ ok: Power rankings 1280x800 chromium: Proof of the past week
 skipped: Power rankings 1280x800 chromium: Menu entry (phone, tablet): the size is desktop
 ok: Power rankings 1280x800 chromium: Menu entry (tablet-wide, desktop)
 ok: Power rankings 1280x800 chromium: Close
-PASS Power rankings 1280x800 chromium in 1.3 s
+PASS Power rankings 1280x800 chromium in 2.1 s
 Smoke run: 1 feature, 1 passed, 0 failed
-stopped site: pid 68959
-stopped API: process group 68789
-port 59480 (site): free
-port 59481 (API): free
+stopped site: pid 11372
+stopped API: process group 11301
+port 61834 (site): free
+port 61835 (API): free
 ok: the instance of cpc is stopped, and each proof file stays
 ok: the smoke run of 1 feature is green. See .scratch/verify-feature-map/pr-3/evidence/AT-12/smoke/smoke.log.
 exit code: 0

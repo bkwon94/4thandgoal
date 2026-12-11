@@ -1,12 +1,12 @@
 $ bin/verify launch --client cpc
-launch cpc: site http://127.0.0.1:59582, API http://127.0.0.1:59583
-build cpc: 3.7 s
+launch cpc: site http://127.0.0.1:61919, API http://127.0.0.1:61920
+build cpc: 3.4 s
 build cpc: Trades closed
-ok: cpc is live in 3.9 s. Site http://127.0.0.1:59582, API http://127.0.0.1:59583
+ok: cpc is live in 3.6 s. Site http://127.0.0.1:61919, API http://127.0.0.1:61920
 exit code: 0
 
 $ bin/verify smoke --out .scratch/verify-feature-map/pr-3/evidence/AT-13/smoke-live "Power rankings"
-smoke: uses the live instance of cpc at http://127.0.0.1:59582: Doctor passes 8 of 8 checks
+smoke: uses the live instance of cpc at http://127.0.0.1:61919: Doctor passes 8 of 8 checks
 browser webkit: start
 browser chromium: start
 ok: Power rankings 390x660 webkit: Open the ladder
@@ -18,7 +18,7 @@ ok: Power rankings 390x660 webkit: Proof of the past week
 ok: Power rankings 390x660 webkit: Menu entry (phone, tablet)
 skipped: Power rankings 390x660 webkit: Menu entry (tablet-wide, desktop): the size is phone
 ok: Power rankings 390x660 webkit: Close
-PASS Power rankings 390x660 webkit in 2.5 s
+PASS Power rankings 390x660 webkit in 2.6 s
 ok: Power rankings 1280x800 chromium: Open the ladder
 ok: Power rankings 1280x800 chromium: See the latest week
 ok: Power rankings 1280x800 chromium: Proof of the latest week
@@ -28,13 +28,13 @@ ok: Power rankings 1280x800 chromium: Proof of the past week
 skipped: Power rankings 1280x800 chromium: Menu entry (phone, tablet): the size is desktop
 ok: Power rankings 1280x800 chromium: Menu entry (tablet-wide, desktop)
 ok: Power rankings 1280x800 chromium: Close
-PASS Power rankings 1280x800 chromium in 1.3 s
+PASS Power rankings 1280x800 chromium in 2.1 s
 Smoke run: 1 feature, 1 passed, 0 failed
 ok: the smoke run of 1 feature is green. See .scratch/verify-feature-map/pr-3/evidence/AT-13/smoke-live/smoke.log.
 exit code: 0
 
 $ bin/verify smoke --out .scratch/verify-feature-map/pr-3/evidence/AT-13/smoke-live "Power rankings"
-smoke: uses the live instance of cpc at http://127.0.0.1:59582: Doctor passes 8 of 8 checks
+smoke: uses the live instance of cpc at http://127.0.0.1:61919: Doctor passes 8 of 8 checks
 browser webkit: start
 browser chromium: start
 ok: Power rankings 390x660 webkit: Open the ladder
@@ -56,28 +56,28 @@ ok: Power rankings 1280x800 chromium: Proof of the past week
 skipped: Power rankings 1280x800 chromium: Menu entry (phone, tablet): the size is desktop
 ok: Power rankings 1280x800 chromium: Menu entry (tablet-wide, desktop)
 ok: Power rankings 1280x800 chromium: Close
-PASS Power rankings 1280x800 chromium in 1.3 s
+PASS Power rankings 1280x800 chromium in 2.1 s
 Smoke run: 1 feature, 1 passed, 0 failed
 ok: the smoke run of 1 feature is green. See .scratch/verify-feature-map/pr-3/evidence/AT-13/smoke-live/smoke.log.
 exit code: 0
 
 $ bin/verify doctor
-ok site process: pid 92419 is alive
-ok API process: process group 92343 is alive
-ok site port: port 59582 belongs to the site pid 92419
-ok API port: port 59583 belongs to the API group 92343
-ok site page: GET http://127.0.0.1:59582/ gave 200 and names "Cornerstone Fantasy Football League"
-ok API health: GET http://127.0.0.1:59583/health gave 200
-ok API URL in the served code: 1 of 24 scripts hold http://127.0.0.1:59583
+ok site process: pid 11752 is alive
+ok API process: process group 11684 is alive
+ok site port: port 61919 belongs to the site pid 11752
+ok API port: port 61920 belongs to the API group 11684
+ok site page: GET http://127.0.0.1:61919/ gave 200 and names "Cornerstone Fantasy Football League"
+ok API health: GET http://127.0.0.1:61920/health gave 200
+ok API URL in the served code: 1 of 24 scripts hold http://127.0.0.1:61920
 ok source of the build: each file matches the source at launch
-ok: 8 of 8 checks pass for cpc at http://127.0.0.1:59582
+ok: 8 of 8 checks pass for cpc at http://127.0.0.1:61919
 exit code: 0
 
 $ bin/verify cleanup
-stopped site: pid 92419
-stopped API: process group 92343
-port 59582 (site): free
-port 59583 (API): free
+stopped site: pid 11752
+stopped API: process group 11684
+port 61919 (site): free
+port 61920 (API): free
 ok: the instance of cpc is stopped, and each proof file stays
 exit code: 0
 

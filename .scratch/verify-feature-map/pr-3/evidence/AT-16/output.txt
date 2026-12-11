@@ -14,14 +14,14 @@ exit code: 0
 
 $ bin/verify smoke --map /private/tmp/claude-503/s/614029053903/scratchpad/at16-copy/verify/features --out .scratch/verify-feature-map/pr-3/evidence/AT-16/red "Power rankings"
 smoke: no instance is live, so the run launches its own instance of cpc
-launch cpc: site http://127.0.0.1:59539, API http://127.0.0.1:59540
-build cpc: 4.0 s
+launch cpc: site http://127.0.0.1:61884, API http://127.0.0.1:61885
+build cpc: 3.5 s
 build cpc: Trades closed
-ok: cpc is live in 4.2 s. Site http://127.0.0.1:59539, API http://127.0.0.1:59540
+ok: cpc is live in 3.7 s. Site http://127.0.0.1:61884, API http://127.0.0.1:61885
 browser webkit: start
 browser chromium: start
   error: locator.waitFor: Timeout 3000ms exceeded.
-  The ARIA snapshot of http://127.0.0.1:59539/rankings/:
+  The ARIA snapshot of http://127.0.0.1:61884/rankings/:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -92,7 +92,7 @@ browser chromium: start
   fail: expect role heading "The Stairs" failed
 FAIL Power rankings 390x660 webkit: Open the ladder: bin/verify browser expect --role heading --name "The Stairs" exited 1
   error: locator.waitFor: Timeout 3000ms exceeded.
-  The ARIA snapshot of http://127.0.0.1:59539/rankings/:
+  The ARIA snapshot of http://127.0.0.1:61884/rankings/:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -173,10 +173,10 @@ FAIL Power rankings 390x660 webkit: Open the ladder: bin/verify browser expect -
   fail: expect role heading "The Stairs" failed
 FAIL Power rankings 1280x800 chromium: Open the ladder: bin/verify browser expect --role heading --name "The Stairs" exited 1
 Smoke run: 1 feature, 0 passed, 1 failed
-stopped site: pid 92247
-stopped API: process group 90862
-port 59539 (site): free
-port 59540 (API): free
+stopped site: pid 11640
+stopped API: process group 11568
+port 61884 (site): free
+port 61885 (API): free
 ok: the instance of cpc is stopped, and each proof file stays
 fail: the smoke run is red: 2 failures. See .scratch/verify-feature-map/pr-3/evidence/AT-16/red/smoke.log.
 exit code: 1

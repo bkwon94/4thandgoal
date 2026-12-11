@@ -12,5 +12,5 @@ skipped: Analyzer 390x660 webkit: Add a player to team two (Trades open): the bu
 skipped: Analyzer 390x660 webkit: Grade the trade (Trades open): the build has Trades closed
 skipped: Analyzer 390x660 webkit: Proof of the grade (Trades open): the build has Trades closed
 ok: Analyzer 390x660 webkit: Close
-PASS Analyzer 390x660 webkit in 1.3 s
+PASS Analyzer 390x660 webkit in 1.2 s
 Smoke run: 1 feature, 1 passed, 0 failed
