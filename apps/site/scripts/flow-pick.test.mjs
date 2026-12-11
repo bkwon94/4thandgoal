@@ -3,6 +3,9 @@
  * A diff of one app folder picks its flow, a diff of the pipeline picks none, and a shared part picks each flow.
  */
 import { describe, expect, it } from "bun:test";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parse } from "smol-toml";
 import { describePick, FLOW_LIST, pickFlows, readFlowGlobs } from "./flow-pick.mjs";
 
 const flows = readFlowGlobs(FLOW_LIST);
@@ -15,7 +18,20 @@ const ALL = [
   "Analyzer",
   "Power rankings",
   "Midseason report",
+  "The Race",
 ];
+const CLIENTS = join(FLOW_LIST, "..", "..", "..", "..", "clients");
+
+/* Each package of a client builds the page of its folder of src/app/_routes/, and the flag front_door off builds the ask folder. */
+function builtFolders() {
+  const built = new Set();
+  for (const slug of readdirSync(CLIENTS)) {
+    const client = parse(readFileSync(join(CLIENTS, slug, "client.toml"), "utf8"));
+    for (const name of client.packages) built.add(name);
+    if (client.front_door !== true) built.add("ask");
+  }
+  return [...built];
+}
 
 describe("the flow pick", () => {
   it("picks only Analyzer for a diff of the analyzer site folder", () => {
@@ -38,13 +54,13 @@ describe("the flow pick", () => {
     );
   });
 
-  it("picks all eight flows for a diff of the design package", () => {
+  it("picks each flow for a diff of the design package", () => {
     const pick = pickFlows(flows, ["packages/design/site/ui/button.tsx"]);
     expect(pick.flows).toEqual(ALL);
     expect(describePick(pick)).toBe(ALL.join("\n"));
   });
 
-  it("picks all eight flows for a diff of the shell of the site", () => {
+  it("picks each flow for a diff of the shell of the site", () => {
     expect(pickFlows(flows, ["apps/site/src/app/layout.tsx"]).flows).toEqual(ALL);
   });
 
@@ -63,5 +79,13 @@ describe("the flow pick", () => {
       "packages/week/site/hero.tsx",
     ];
     expect(pickFlows(flows, files).flows).toEqual(["Week report", "Power rankings"]);
+  });
+
+  it("picks a flow for the page of each folder of src/app/_routes/ that a client builds", () => {
+    const unpicked = builtFolders().filter(
+      (folder) =>
+        pickFlows(flows, [`apps/site/src/app/_routes/${folder}/page.tsx`]).flows.length === 0,
+    );
+    expect(unpicked).toEqual([]);
   });
 });
