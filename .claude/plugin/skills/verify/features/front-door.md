@@ -1,6 +1,6 @@
 # Front door
 
-The front door is the home page of the site. A first-visit reader picks a team, skips or follows the Tour, and asks a question about the league, and Claude answers with a Checked mark. The smoke flows `Front door` and `Passphrase` drive it.
+The front door is the home page of the site. A first-visit reader picks a team, skips or follows the Tour, and asks a question about the league, and Claude answers with a Checked mark. The smoke run drives this recipe as `Front door`.
 
 ## Sub-features
 

@@ -37,7 +37,7 @@ export default defineConfig({
   },
   projects: [
     // The project "rules" proves each scan of the floor, and each rule of the evidence runner, the smoke run, and the start of
-    // its local API, on small real pages. It also drives the CLI verify on a real instance of cpc.
+    // its local API, on small real pages. It also drives the CLI verify and the smoke run on a real instance of cpc.
     {
       name: "rules",
       testMatch: [
@@ -80,9 +80,6 @@ export default defineConfig({
     { name: "trades-closed", testMatch: "trades-closed.spec.ts" },
     // The evidence run shows the site as a reader sees it, with motion on. Its scroll pass shows each revealed section.
     { name: "evidence", testMatch: "evidence.spec.ts", use: { reducedMotion: "no-preference" } },
-    // The smoke run of the verify skill drives each picked flow in WebKit and Chromium, with motion on, against its own
-    // local API on a free port. It launches its own two browsers. Run it with pnpm smoke --out <dir>.
-    { name: "smoke", testMatch: "smoke.spec.ts", use: { reducedMotion: "no-preference" } },
     // The project "open-card" checks find-in-page and the frame rate of the Open card on the export of cpc, with motion on.
     // It records evidence for ADR 0028, so no check of CI runs it.
     { name: "open-card", testMatch: "open-card.spec.ts", use: { reducedMotion: "no-preference" } },

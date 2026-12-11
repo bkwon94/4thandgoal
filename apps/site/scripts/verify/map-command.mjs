@@ -117,6 +117,22 @@ async function drive(parsed, context) {
       skipped += 1;
       continue;
     }
+    if (bullet.sizes) {
+      const size = liveSession(home)?.size;
+      if (!size)
+        throw new CliError(
+          2,
+          `the bullet "${bullet.label}" names sizes, and no browser session is open`,
+          {
+            next: "bin/verify map check",
+          },
+        );
+      if (!bullet.sizes.includes(size)) {
+        write(`skipped: ${bullet.label}: the browser session has the size ${size}`);
+        skipped += 1;
+        continue;
+      }
+    }
     for (const command of bullet.commands) {
       const argv = splitWords(command).map((word) => word.replaceAll(PROOF, out));
       write(`$ ${argv.map(quoted).join(" ")}`);

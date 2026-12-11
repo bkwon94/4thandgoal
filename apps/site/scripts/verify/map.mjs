@@ -4,7 +4,10 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import { parseCommand } from "./cli.mjs";
+import { readPick } from "../flow-pick.mjs";
+import { parseCommand, PROOF, SIZES, splitWords } from "./commands.mjs";
+
+export { PROOF, splitWords };
 import { ROOT } from "./instance.mjs";
 
 export const MAP = join(ROOT, ".claude", "plugin", "skills", "verify", "features");
@@ -23,7 +26,7 @@ export const FEATURE_H2S = [
   "Gotchas",
 ];
 export const CONDITIONS = ["Trades open", "Trades closed"];
-export const PROOF = "<proof>";
+export const PICK = "pick.json";
 const DRIVEN = ["browser", "run", "doctor"];
 const PROOF_FLAGS = ["path", "out"];
 
@@ -32,29 +35,6 @@ const COMMAND = /`(bin\/verify [^`]+)`/g;
 const SUB_FEATURE = /^- `([a-z0-9-]+)` \S/;
 const CONDITION = /^(.*) \(([^)]+)\)$/;
 const LINK = /\]\(\.\/([^)]+\.md)\)/g;
-
-/* The words of a command as the shell reads them: single and double quotes group a word, and the quotes go. */
-export function splitWords(command) {
-  const words = [];
-  let word = null;
-  let quote = null;
-  for (const char of command) {
-    if (quote) {
-      if (char === quote) quote = null;
-      else word += char;
-    } else if (char === '"' || char === "'") {
-      quote = char;
-      word ??= "";
-    } else if (/\s/.test(char)) {
-      if (word !== null) words.push(word);
-      word = null;
-    } else {
-      word = (word ?? "") + char;
-    }
-  }
-  if (word !== null) words.push(word);
-  return words;
-}
 
 /* The H2 sections of a markdown text: the heading, its line, and the lines under it. The lines before the first H2 come as head. */
 function sectionsOf(text) {
@@ -112,6 +92,20 @@ function commandOffenses(file, label, command) {
   );
 }
 
+/*
+ * The condition of a label: a state of the build, "(Trades open)" or "(Trades closed)", or the sizes where the bullet
+ * applies, such as "(phone, tablet)". A bullet with a list of sizes runs only on a page of one of them.
+ */
+export function conditionOf(label) {
+  const conditional = CONDITION.exec(label);
+  if (!conditional) return { condition: null, sizes: null, known: true };
+  const text = conditional[2];
+  if (CONDITIONS.includes(text)) return { condition: text, sizes: null, known: true };
+  const sizes = text.split(", ");
+  if (sizes.every((size) => SIZES.includes(size))) return { condition: null, sizes, known: true };
+  return { condition: null, sizes: null, known: false };
+}
+
 /* The recipe of one feature: its Preconditions: line, and each labeled bullet with its condition and its commands. */
 function recipeOf(file, lines) {
   const offenses = [];
@@ -129,17 +123,16 @@ function recipeOf(file, lines) {
       continue;
     }
     const label = labeled[1];
-    const conditional = CONDITION.exec(label);
-    const condition = conditional ? conditional[2] : null;
-    if (condition && !CONDITIONS.includes(condition))
+    const { condition, sizes, known } = conditionOf(label);
+    if (!known)
       offenses.push(
-        `${file}: the bullet "${label}" ends with the condition "${condition}", and a condition is "${CONDITIONS[0]}" or "${CONDITIONS[1]}"`,
+        `${file}: the bullet "${label}" ends with the condition "${CONDITION.exec(label)[2]}", and a condition is "${CONDITIONS[0]}", "${CONDITIONS[1]}", or a list of the sizes ${SIZES.join(", ")}`,
       );
     const commands = [...labeled[2].matchAll(COMMAND)].map((match) => match[1]);
     if (commands.length === 0)
       offenses.push(`${file}: the bullet "${label}" has no bin/verify command`);
     for (const command of commands) offenses.push(...commandOffenses(file, label, command));
-    bullets.push({ label, condition, commands, line: line.line });
+    bullets.push({ label, condition, sizes, commands, line: line.line });
   }
   return { bullets, offenses };
 }
@@ -177,7 +170,6 @@ export function readFeature(path) {
     file,
     title: title?.text.replace(/^# /, "").trim() ?? "",
     ids,
-    named: [...text.matchAll(/`([^`]+)`/g)].map((match) => match[1]),
     bullets: recipe.bullets,
     offenses: [...offenses, ...recipe.offenses],
   };
@@ -206,16 +198,33 @@ function readmeOffenses(dir, files) {
   return offenses;
 }
 
-/* The flows of flows.json beside the features folder that no feature file names in backticks. */
-function flowOffenses(dir, features) {
-  const path = join(dirname(dir), "flows.json");
+/* The pick list beside a features folder. */
+export const pickOf = (dir) => join(dirname(dir), PICK);
+
+/* The offenses of the pick list beside the features folder: a broken entry, or a name that no feature file has as its title. */
+function pickOffenses(dir, features) {
+  const path = pickOf(dir);
   if (!existsSync(path)) return [];
-  const named = new Set(features.flatMap((feature) => feature.named));
-  return JSON.parse(readFileSync(path, "utf8"))
-    .filter((flow) => !named.has(flow.name))
+  let pick;
+  try {
+    pick = readPick(path);
+  } catch (error) {
+    return [error.message.replace(path, PICK)];
+  }
+  const titles = new Set(features.map((feature) => feature.title));
+  return pick
+    .filter((entry) => !titles.has(entry.name))
     .map(
-      (flow) => `flows.json has the flow "${flow.name}", and no feature file names it in backticks`,
+      (entry) =>
+        `${PICK} has the feature "${entry.name}", and no feature file has the title "${entry.name}"`,
     );
+}
+
+/* The feature file of the map whose H1 title is the name, or undefined. */
+export function featureOfTitle(dir, name) {
+  return featureFiles(dir)
+    .map((file) => readFeature(join(dir, file)))
+    .find((feature) => feature.title === name);
 }
 
 export const featureFiles = (dir) =>
@@ -223,14 +232,14 @@ export const featureFiles = (dir) =>
     .filter((name) => name.endsWith(".md") && name !== "README.md")
     .sort();
 
-/* The whole map: each feature, and each offense of the README, the feature files, and the flows. */
+/* The whole map: each feature, and each offense of the README, the feature files, and the pick list. */
 export function checkMap(dir = MAP) {
   const files = featureFiles(dir);
   const features = files.map((file) => readFeature(join(dir, file)));
   const offenses = [
     ...readmeOffenses(dir, files),
     ...features.flatMap((feature) => feature.offenses),
-    ...flowOffenses(dir, features),
+    ...pickOffenses(dir, features),
   ].map((message) => ({ message }));
   return { features, offenses };
 }

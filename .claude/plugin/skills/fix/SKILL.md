@@ -68,16 +68,18 @@ A `STUCK` reply stops the run. Tell Brian the reason. A `TOO LARGE` reply stops 
 
 Skip this step when the diff has no change under `apps/site/` or `apps/api/`.
 
-1. Pick the flows with `pnpm --dir apps/site pick --base main`.
-2. Run `pnpm --dir apps/site smoke --out <scratch>/smoke <flow name> ...`. `<scratch>` is the scratchpad of the session. Keep `smoke.log` out of the repo.
-3. A red smoke run gets one fix round from a fresh builder. A second red run stops the run. Tell Brian the log.
+1. Pick the features with `bin/verify pick --base main` in the worktree.
+2. Source `~/.secrets` in the same shell for a feature that calls Claude. Never print a key.
+3. Run `bin/verify smoke --out <scratch>/smoke <feature> ...`. `<scratch>` is the scratchpad of the session. Keep `smoke.log` out of the repo.
+   The run uses the live instance when Doctor is green, so it builds nothing. Otherwise it launches its own instance and stops it.
+4. A red smoke run gets one fix round from a fresh builder. A second red run stops the run. Tell Brian the log.
 
 ## Step 4: the PR
 
 1. Push the branch with `git push -u origin <branch>`.
 2. Write the body in `<scratch>`, per `opening-a-pr.md`. Put the root cause under `## Why`.
 3. Under `## Verification`, quote the failed output before the fix, and the passed output after the fix, from the same command.
-   Name the command, and the SHA of the commit. Add the last line of `smoke.log` and the flows that ran, if step 3 ran.
+   Name the command, and the SHA of the commit. Add the last line of `smoke.log` and the features that ran, if step 3 ran.
 4. Run `python3 scripts/names.py <body file> "<title>"`. It must pass.
 5. Run `gh pr create --base main --head <branch> --title "<title>" --body-file <body file>`.
 6. Run `gh pr checks <PR number> --watch`. On a red check, read the raw job log first. Fix the cause in a new commit, then push.

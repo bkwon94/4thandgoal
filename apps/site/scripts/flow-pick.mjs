@@ -1,18 +1,22 @@
 /**
- * The flow pick of the verify skill: the globs of the diff since the merge base pick the flows of the flow list.
- * Run it with pnpm pick [--base <ref>] [<file> ...]. It prints one picked flow per line, or why it picks none.
+ * The pick of the verify skill: the globs of the diff since the merge base pick the features of the pick list pick.json.
+ * bin/verify pick prints one picked feature per line, or why it picks none. The smoke run drives the recipe of each one.
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gitEnv } from "./verify/source.mjs";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..", "..");
-export const FLOW_LIST = join(ROOT, ".claude", "plugin", "skills", "verify", "flows.json");
+export const PICK_LIST = join(ROOT, ".claude", "plugin", "skills", "verify", "pick.json");
+
+/* The keys of one feature of the pick list. Any other key, such as steps, is an error: the recipe holds the steps. */
+export const PICK_KEYS = ["name", "globs", "claude", "layout"];
 
 /*
- * The shared parts of the site. A change to one of them can break each page, so it picks each flow.
- * The smoke run and the flow list are shared too, because a change to them changes each flow.
+ * The shared parts of the site. A change to one of them can break each page, so it picks each feature.
+ * The smoke run and the skill verify are shared too, because a change to them changes each recipe.
  */
 export const SHARED_GLOBS = [
   "packages/design/site/**",
@@ -30,12 +34,12 @@ export const SHARED_GLOBS = [
   "apps/site/e2e/evidence.ts",
   "apps/site/e2e/floor.ts",
   "apps/site/e2e/smoke.ts",
-  "apps/site/e2e/smoke.spec.ts",
   "apps/site/e2e/local-api.ts",
+  "apps/site/scripts/verify/**",
   ".claude/plugin/skills/verify/**",
 ];
 
-/* The folders of the pipeline. A diff of these only picks no flow, because the base and head rebuild covers it. */
+/* The folders of the pipeline. A diff of these only picks no feature, because the base and head rebuild covers it. */
 const PIPELINE_GLOBS = ["apps/pipeline/**", "packages/*/python/**"];
 
 /* A glob as a RegExp: "**" matches any run of folders, "*" matches within one name, and each other character matches itself. */
@@ -59,40 +63,61 @@ function globRegExp(glob) {
 
 const matchesAny = (file, globs) => globs.some((glob) => globRegExp(glob).test(file));
 
-/* The name, the route, and the globs of each flow of the flow list. The smoke run checks the rest of each flow. */
-export function readFlowGlobs(file) {
-  return JSON.parse(readFileSync(file, "utf8")).map(({ name, route, globs }) => ({
-    name,
-    route,
-    globs,
-  }));
+/* Reads the pick list and checks each feature. The error names the file, the feature, and the key. */
+export function readPick(file) {
+  const list = JSON.parse(readFileSync(file, "utf8"));
+  if (!Array.isArray(list)) throw new Error(`${file}: the file must hold a list of features`);
+  const names = new Set();
+  return list.map((feature, index) => {
+    const at = `${file}: feature ${index + 1}`;
+    if (typeof feature !== "object" || feature === null || Array.isArray(feature))
+      throw new Error(`${at} must be an object`);
+    for (const key of Object.keys(feature))
+      if (!PICK_KEYS.includes(key))
+        throw new Error(
+          `${at}: unknown key "${key}". The known keys are ${PICK_KEYS.join(", ")}. The recipe of the feature file holds the steps.`,
+        );
+    const { name, globs, claude, layout } = feature;
+    if (typeof name !== "string" || name === "" || names.has(name))
+      throw new Error(`${at}: "name" must be a distinct name`);
+    names.add(name);
+    if (!Array.isArray(globs) || !globs.every((glob) => typeof glob === "string" && glob !== ""))
+      throw new Error(`${at} "${name}": "globs" must be a list of globs`);
+    if (typeof claude !== "boolean")
+      throw new Error(`${at} "${name}": "claude" must be true or false`);
+    if (typeof layout !== "boolean")
+      throw new Error(`${at} "${name}": "layout" must be true or false`);
+    return { name, globs, claude, layout };
+  });
 }
 
 /*
- * Picks the flows of a diff, in the order of the flow list. A file of a shared part picks each flow.
- * The result keeps whether the diff touches the pipeline only, so the output can say why it picks no flow.
+ * Picks the features of a diff, in the order of the pick list. A file of a shared part picks each feature.
+ * The result keeps whether the diff touches the pipeline only, so the output can say why it picks no feature.
  */
-export function pickFlows(flows, files) {
+export function pickFeatures(features, files) {
   const shared = files.some((file) => matchesAny(file, SHARED_GLOBS));
-  const picked = flows.filter(
-    (flow) => shared || files.some((file) => matchesAny(file, flow.globs)),
+  const picked = features.filter(
+    (feature) => shared || files.some((file) => matchesAny(file, feature.globs)),
   );
   const pipelineOnly = files.length > 0 && files.every((file) => matchesAny(file, PIPELINE_GLOBS));
-  return { flows: picked.map((flow) => flow.name), pipelineOnly };
+  return { features: picked.map((feature) => feature.name), pipelineOnly };
 }
 
-/* The output of the pick: one flow name per line, or one line that says why the pick is empty. */
+/* The output of the pick: one feature name per line, or one line that says why the pick is empty. */
 export function describePick(pick) {
-  if (pick.flows.length > 0) return pick.flows.join("\n");
+  if (pick.features.length > 0) return pick.features.join("\n");
   if (pick.pipelineOnly)
-    return "No flow: the diff touches the pipeline only, and the base and head rebuild covers it.";
-  return "No flow: no file of the diff matches a glob of the flow list.";
+    return "No feature: the diff touches the pipeline only, and the base and head rebuild covers it.";
+  return "No feature: no file of the diff matches a glob of the pick list.";
 }
 
 /* The files of the diff since the merge base of the ref and HEAD: the commits, the changes of the worktree, and the new files. */
 export function diffFiles(base) {
   const git = (...args) =>
-    execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
+    execFileSync("git", args, { cwd: ROOT, env: gitEnv(), encoding: "utf8" })
+      .split("\n")
+      .filter(Boolean);
   const [mergeBase] = git("merge-base", base, "HEAD");
   return [
     ...new Set([
@@ -100,19 +125,4 @@ export function diffFiles(base) {
       ...git("ls-files", "--others", "--exclude-standard"),
     ]),
   ];
-}
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2);
-  const at = args.indexOf("--base");
-  const base = at === -1 ? "main" : args[at + 1];
-  if (!base) {
-    console.error("Usage: pnpm pick [--base <ref>] [<file> ...]");
-    process.exit(2);
-  }
-  // Each file named after the options stands in for the diff, so a pick of one file needs no branch.
-  const named = args.filter((_, index) => at === -1 || (index !== at && index !== at + 1));
-  console.log(
-    describePick(pickFlows(readFlowGlobs(FLOW_LIST), named.length > 0 ? named : diffFiles(base))),
-  );
 }

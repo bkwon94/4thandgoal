@@ -1,6 +1,6 @@
 # Weekly build
 
-The weekly build of the pipeline turns the saved inputs of one week into the facts and the page data that the site renders. A rebuild of a saved week reads no live source and calls no model. The flow `Week report` shows its output on the site.
+The weekly build of the pipeline turns the saved inputs of one week into the facts and the page data that the site renders. A rebuild of a saved week reads no live source and calls no model. The feature `Week report` shows its output on the site.
 
 ## Sub-features
 

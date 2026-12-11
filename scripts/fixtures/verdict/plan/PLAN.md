@@ -10,7 +10,7 @@
 - [x] Live:
 
 AT-1: A top performer row shows a coming bye
-Flow: Manager page
+Flow: Managers
 When: the reader opens the manager page of The Blue Tent.
 Then: the row of a top performer reads "Bye <week>" on one line.
 

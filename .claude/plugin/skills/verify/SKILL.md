@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Launch the 4thandgoal site and its own local API, drive each user-facing feature of the feature map with one bin/verify command per user action, and capture the proof. Also covers the smoke run of the flow list. Use to prove that a change works in the running app, before the Judge of a plan or a fix, or when Brian asks to see a feature work.
+description: Launch the 4thandgoal site and its own local API, drive each user-facing feature of the feature map with one bin/verify command per user action, and capture the proof. Also covers the smoke run of the recipes of the features that a diff picks. Use to prove that a change works in the running app, before the Judge of a plan or a fix, or when Brian asks to see a feature work.
 argument-hint: '[<request>]'
 ---
 
@@ -55,7 +55,8 @@ replace `<proof>` with your proof folder. Each command ends with a line that sta
 `bin/verify map drive <feature> --out <proof folder>` runs each command of a recipe in order with no agent. It prints the
 output of each command, then one `ok:` or `skipped:` line per bullet. It stops at the first failed command with a
 `fail:` line that names the label of the bullet. A bullet with the condition `(Trades open)` or `(Trades closed)` runs
-only on a build in that state. On the other build it prints `skipped:` with the condition.
+only on a build in that state. A bullet with a list of sizes, such as `(phone, tablet)`, runs only on a session of one of
+those sizes. Otherwise it prints `skipped:` with the reason.
 
 `bin/verify features` lists each feature with its file and its sub-feature ids. `bin/verify map check` checks the map.
 
@@ -95,33 +96,37 @@ exits 2 with `next: bin/verify launch`.
 ## Helpers
 
 - `bin/verify` is the one helper. It is executable, and `bin/verify help` lists each command. The code is `apps/site/scripts/verify.mjs` and `apps/site/scripts/verify/`.
-- `flows.json` beside this file is the flow list of the smoke run below. Each flow names the code it covers, so a diff picks its flows. Each flow is named by a feature file of the map.
+- `pick.json` beside this file is the pick list of the smoke run below. Each feature names the code it covers, so a diff picks its features.
 
 ## The smoke run
 
-The smoke run drives the flows of `flows.json` through the evidence runner, in WebKit at 390x660 and in Chromium at
-1280x800, in the light theme. A layout flow adds the iPad sizes 810x980 and 1080x740 in WebKit. A flow that calls Claude
-runs once, in WebKit at 390x660. It is the automatic gate of `4ag:build` and `4ag:fix` before each PR. A red run is a
-red check: one fix round, then a stop.
+The smoke run drives the recipe of each picked feature with no agent, the way `map drive` does, at each smoke size: in
+WebKit at 390x660 and in Chromium at 1280x800, in the light theme. A layout feature adds the iPad sizes 810x980 and
+1080x740 in WebKit. A feature that calls Claude runs once, in WebKit at 390x660. Each size starts a fresh page, so it has
+no kept team and no kept passphrase. It is the automatic gate of `4ag:build` and `4ag:fix` before each PR. A red run is
+a red check: one fix round, then a stop.
 
-1. Run `pnpm --dir apps/site pick --base main`. Use the spec branch as the base for a ticket branch. It prints one flow name per line, or why it picks no flow.
-2. Source `~/.secrets` in the same shell for a flow that calls Claude.
-3. Run `pnpm --dir apps/site smoke --out <smoke folder> <flow name> ...`.
-4. Read the last line of `smoke.log`. "Smoke run: N flows, N passed, 0 failed" is a green run.
+1. Run `bin/verify pick --base main`. Use the branch of the parent section as the base of a stacked section. It prints one feature name per line, or why it picks no feature.
+2. Source `~/.secrets` in the same shell for a feature that calls Claude. Never print a key.
+3. Run `bin/verify smoke --out <smoke folder> <feature> ...`. A name is a name of `pick.json`. No name drives each feature.
+4. Read the last line of `smoke.log`. "Smoke run: N features, N passed, 0 failed" is a green run.
 
-The smoke run starts its own site server and its own local API, each on a free port, and stops them at the end. One
-checkout runs one smoke run at a time, because each run builds into `apps/site/out/`. Add
-`--client <slug>` for a client other than `cpc`, and `--no-api` for a run with the local API stopped.
+The smoke run uses the live instance when Doctor is green for its client, so a second run starts no build. Otherwise it
+launches its own instance in a temp folder, drives the recipes, and stops that instance at the end. It never stops or
+changes the live instance. Add `--client <slug>` for a client other than `cpc`, and `--map <features folder>` for a
+copy of the map.
 
-A change to a shared part picks each flow: `SHARED_GLOBS` in `apps/site/scripts/flow-pick.mjs` lists them. A diff of
-the pipeline only picks no flow, because the base and head rebuild covers it. To cover a change, add steps to a flow with
-`--steps <file>`, a JSON file that maps a flow name to the steps that go after the steps of the flow. The verbs are
-`click`, `fill`, `scroll`, `wait`, `expect`, `shot`, and `url`. A flow can have `closedSteps`, which a build with
-Trades closed runs in place of the steps.
+`pick.json` holds the name of each feature, its globs, and the flags `claude` and `layout`. The name is the H1 title of
+its feature file, and the `Flow:` line of a plan test names it. A change to a shared part picks each feature:
+`SHARED_GLOBS` in `apps/site/scripts/flow-pick.mjs` lists them. A diff of the pipeline only picks no feature, because the
+base and head rebuild covers it. To cover a change, add a bullet to the recipe of its feature file.
 
-A flow fails on a step that finds no element in 10 s, an `expect` that is not visible in 5 s, a page error or a console
-error, an API response of 4xx or 5xx, an overlap of two visible texts, and a call to a foreign local server. Each line
-of the log names the flow, the size, and the cause. A failed flow gets `fail-<width>-light.png`.
+`smoke.log` has one line per bullet and size: `ok:` for a pass, and `skipped:` with the reason for a bullet whose
+condition or sizes do not hold. A size fails on a failed command, a page error or a console error, an API response of 4xx
+or 5xx, an overlap of two visible texts, and a call to a foreign local server. A failed command logs its error and the
+ARIA snapshot of the page, and stops the recipe at that size. Each `FAIL` line names the feature, the size, and the
+cause, with the label of the bullet. A failed size gets `fail-<width>-light.png`. The proof files of each size go in
+`<smoke folder>/<feature>/<size>/`.
 
 ## Upkeep
 

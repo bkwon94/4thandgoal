@@ -1,6 +1,6 @@
 # Midseason report
 
-The midseason report is one long page per season in three acts: How We Got Here, The Moves, and What Comes Next. Its table of contents jumps to each act, and its season sim replays the rest of the season. The smoke flow `Midseason report` drives it.
+The midseason report is one long page per season in three acts: How We Got Here, The Moves, and What Comes Next. Its table of contents jumps to each act, and its season sim replays the rest of the season. The smoke run drives this recipe as `Midseason report`.
 
 ## Sub-features
 
