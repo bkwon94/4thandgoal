@@ -5,7 +5,28 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { COMMANDS, helpLines, main, parseCommand } from "./cli.mjs";
 import { writeInstance } from "./instance.mjs";
-import { editDistance, failLines, nearest, CliError } from "./output.mjs";
+import { editDistance, errorLines, failLines, nearest, CliError } from "./output.mjs";
+
+/* The message of a real Playwright timeout of a click on a covered button. */
+const CLICK_TIMEOUT = [
+  "locator.click: Timeout 3000ms exceeded.",
+  "Call log:",
+  "\x1b[2m  - waiting for getByRole('button', { name: 'Skip', exact: true }).first()\x1b[22m",
+  "\x1b[2m    - locator resolved to <button>Skip</button>\x1b[22m",
+  "\x1b[2m  - attempting click action\x1b[22m",
+  "\x1b[2m    2 × waiting for element to be visible, enabled and stable\x1b[22m",
+  "\x1b[2m      - <div></div> intercepts pointer events\x1b[22m",
+  "",
+].join("\n");
+
+const CLICK_LOG = [
+  "error: locator.click: Timeout 3000ms exceeded.",
+  "log:   - waiting for getByRole('button', { name: 'Skip', exact: true }).first()",
+  "log:     - locator resolved to <button>Skip</button>",
+  "log:   - attempting click action",
+  "log:     2 × waiting for element to be visible, enabled and stable",
+  "log:       - <div></div> intercepts pointer events",
+];
 
 const homes = [];
 afterAll(() => {
@@ -309,5 +330,15 @@ describe("the main of the CLI", () => {
     const result = await cli(["run", "--out", "gone", "--", "no-such-command-of-verify"], home);
     expect(result.code).toBe(1);
     expect(readFileSync(join(home, "gone", "output.txt"), "utf8")).toEndWith("exit code: 127\n");
+  });
+});
+
+describe("the error of a failed browser action", () => {
+  it("prints each line of the Playwright call log as a log: line with no color code", () => {
+    expect(errorLines(new Error(CLICK_TIMEOUT))).toEqual(CLICK_LOG);
+  });
+
+  it("prints only the error: line for an error with no call log", () => {
+    expect(errorLines(new Error("unknown action hover"))).toEqual(["error: unknown action hover"]);
   });
 });

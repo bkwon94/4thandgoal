@@ -48,7 +48,7 @@ replace `<proof>` with your proof folder. Each command ends with a line that sta
 - `bin/verify browser click`, `fill`, `press`, `scroll`, and `expect` take one handle: `--role <role> --name <name>`, `--text <text>`, or `--selector <Playwright selector>`. Prefer a role and an accessible name.
 - `bin/verify browser expect` waits 3 s. Add `--wait <seconds>` for an answer of Claude, such as `--wait 120`.
 - `bin/verify browser snapshot` prints the ARIA snapshot of the page: each role and name that a handle can use. Run it to find a handle that the map does not name.
-- A failed action exits 1 in 5 s or less, and prints the error and the ARIA snapshot. Read the snapshot, then fix the handle, not the journey.
+- A failed action exits 1 in 5 s or less. It prints the `error:` line, one `log:` line per line of the Playwright call log, and the ARIA snapshot. The `log:` lines say why the action did not finish, such as `<div> intercepts pointer events`. Read the snapshot, then fix the handle, not the journey.
 - `bin/verify browser close` ends the session. The instance stays live.
 - `bin/verify run --out <proof>/<step> -- <command>` runs a terminal command and records it.
 
@@ -67,7 +67,7 @@ The drive is the proof. Put each proof file in the folder that the task names, s
 
 1. Launch one time, and run `bin/verify doctor`. Each test of the run uses that one instance, so the run does one build.
 2. Open one recorded session per site test: `bin/verify browser open <route> --size <size> --record <folder> --feature <sub-feature id> --entry "<entry point>"`. The sub-feature id is one id of `bin/verify features`. An unknown id exits 2 and lists the ids of its feature.
-3. Send one `bin/verify browser` command per user action. The session writes `session.txt` in the folder. Its first line is the open command, then the sub-feature id and the entry point. Each later command adds its `$` line, its result line, and the ARIA snapshot of the page after a click, a fill, a press, or a scroll. A failed command adds its error and the ARIA snapshot of the page.
+3. Send one `bin/verify browser` command per user action. The session writes `session.txt` in the folder. Its first line is the open command, then the sub-feature id and the entry point. Each later command adds its `$` line, its result line, and the ARIA snapshot of the page after a click, a fill, a press, or a scroll. A failed command adds its error, its `log:` lines, and the ARIA snapshot of the page.
 4. Write an ARIA snapshot, `bin/verify browser snapshot --aria --path <folder>/<name>.aria.txt`, and a shot, `bin/verify browser screenshot --path <folder>/<name>.png`, for each value that the proof shows. Add `--full` for the whole page. It scrolls the page first, so each section that reveals on scroll shows.
 5. If the data cannot reach a path, run `bin/verify browser note --unreachable "<unmet precondition>"` right after the failed command. It adds the line `unreachable: <unmet precondition>` to `session.txt`. A Judge gives BLOCKED to such a test, unless its Then line asks for that line.
 6. Close the session with `bin/verify browser close`. Record a terminal command with `bin/verify run --out <folder>/<step> -- <command>`.
