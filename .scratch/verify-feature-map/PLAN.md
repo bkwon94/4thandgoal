@@ -13,6 +13,16 @@ Three parts change:
 2. **The skill and the feature map.** The skill moves to `.claude/plugin/skills/verify/`, so its name is `4ag:verify`. It gets the sections Launch, Doctor, Drive, Evidence, Cleanup, and Helpers. The folder `features/` holds the feature map: `README.md` and one file per feature, in the exact shape of `<pstack>/skills/create-verification-skill/references/feature-map-example/`. `verify map check` fails on a break of that shape. `verify map drive <feature>` runs each command of a recipe in order, with no agent.
 3. **The smoke run.** The map becomes the one source of each journey. The smoke run drives the recipe of each feature that the diff picks, at each smoke size, with the failure causes that it has today. The flow list loses its steps and becomes the pick list `pick.json`: the name of each feature, its globs, and the flags `claude` and `layout`. The smoke run stays the automatic gate of `4ag:build` and `4ag:fix`, before each PR.
 4. **The flow.** `4ag:build` and `4ag:fix` call the smoke run, the pick, and the evidence run through the CLI. A run uses the live instance when Doctor is green, so it builds nothing. A PR that changes a feature changes its feature file in the same PR.
+5. **The evidence.** The drive of the agent is the proof, as `create-verification-skill` says. The builder drives each site test with `bin/verify browser` commands, one per user action, and the CLI records the session. The record and its proof files are the evidence that the Judge reads. The evidence run with its `steps.json` files goes away.
+
+The evidence follows the proof standards of `create-verification-skill` and of its feature map example:
+
+- It shows the real user path, and each action with the state after it, not only the last screen.
+- A proof of the site has an ARIA snapshot and a shot that shows the name of the league.
+- A proof of a terminal command has the command, the stdout, the stderr, and the exit code.
+- Each record names the sub-feature id and the entry point that it used.
+- A path that the data cannot reach gets a record with the tried command and the unmet precondition. It is never a pass through a different path.
+- Cleanup never removes a proof file.
 
 The CLI makes each next step clear, in these ways:
 
@@ -27,7 +37,8 @@ The CLI makes each next step clear, in these ways:
 | --- | --- | --- | --- |
 | PR-1 | The CLI `verify` drives a live instance | none | Brian reads it: the CLI sets how each later proof runs |
 | PR-2 | The skill `4ag:verify` and its feature map | PR-1 | Brian reads it: the map is the source of each later proof |
-| PR-3 | The smoke run drives the map, and the flow runs through the CLI | PR-2 | Brian reads it: it changes the gate of `4ag:build` and `4ag:fix` |
+| PR-3 | The smoke run drives the map | PR-2 | Brian reads it: it changes the gate of `4ag:build` and `4ag:fix` |
+| PR-4 | The drive of the agent is the evidence | PR-3 | Brian reads it: it changes what the Judge reads |
 
 ## Proven before this plan
 
@@ -40,14 +51,15 @@ A throwaway prototype ran in the worktree, on the code of `main` at b79df4e4, wi
 5. Cleanup keeps the evidence. Run: cleanup took 0.75 s, both ports were free, both processes were gone, and each evidence file still existed.
 6. A plain Node 24 script can call the code of `apps/site/e2e/smoke.ts` and `evidence.ts` with a resolve hook of about 15 lines, loaded with `node --import`. With no hook, the import fails with `ERR_MODULE_NOT_FOUND` for `e2e/evidence`, because the imports have no file extension. The hook needs no change to a file of `e2e/`, and no new package.
 7. `ariaSnapshot` of Playwright works in WebKit and in Chromium. The snapshot of the power rankings page has 66 lines, with `heading "The Ladder" [level=2]` and `tab "Week 13" [selected]`.
-8. A page keeps its state between CLI calls. Run: a detached process held one WebKit page at 390x660 and took one action per call on a local port. The five steps of the flow "Passphrase" passed, one call per step, and the focus check of the last step passed. The same run passed in Chromium. A call takes 0.35 s to 0.56 s. A call with no open session exits 2.
-9. Three faults of the prototype that the CLI must not have: a failed action waited 10.4 s before it printed the snapshot, the browser process stayed alive after the cleanup of the instance, and the click on Skip of the Tour took 2.2 s.
+8. Baseline: one evidence run of one test on `main` takes 32.6 s, with one build of 13.7 s. Run: `pnpm --dir apps/site evidence <slug> AT-1` with one `expect` step on `/rankings/` at 375 px. Its log says `build cpc: 13.7 s` and `1 shot in 3.0 s`. The temp folder of the run is deleted.
+9. A page keeps its state between CLI calls. Run: a detached process held one WebKit page at 390x660 and took one action per call on a local port. The five steps of the flow "Passphrase" passed, one call per step, and the focus check of the last step passed. The same run passed in Chromium. A call takes 0.35 s to 0.56 s. A call with no open session exits 2.
+10. Three faults of the prototype that the CLI must not have: a failed action waited 10.4 s before it printed the snapshot, the browser process stayed alive after the cleanup of the instance, and the click on Skip of the Tour took 2.2 s.
 
 ## PR-1: The CLI `verify` drives a live instance
 
 - [ ] Depends on: none
 - [ ] Files: `bin/verify`, `apps/site/scripts/verify.mjs`, new files under `apps/site/scripts/verify/`, `apps/site/e2e/verify-rules.spec.ts`, `apps/site/playwright.config.ts`, `apps/site/AGENTS.md`, `.gitignore`.
-- [ ] Change: Add the CLI with the commands `launch`, `doctor`, `browser`, `run`, `cleanup`, and `help`. `browser` has the actions `open`, `click`, `fill`, `press`, `scroll`, `expect`, `snapshot`, `screenshot`, and `close`. The instance folder is `.verify/` at the root of the checkout, and git ignores it. The CLI reuses the code of `e2e/smoke.ts`, `e2e/evidence.ts`, `e2e/serve.ts`, and `e2e/local-api.ts`. It does not replace the smoke run or the evidence run.
+- [ ] Change: Add the CLI with the commands `launch`, `doctor`, `browser`, `run`, `cleanup`, and `help`. `browser` has the actions `open`, `click`, `fill`, `press`, `scroll`, `expect`, `snapshot`, `screenshot`, and `close`. The instance folder is `.verify/` at the root of the checkout, and git ignores it. The CLI reuses the code of `e2e/smoke.ts`, `e2e/evidence.ts`, `e2e/serve.ts`, and `e2e/local-api.ts`. `run` writes the command, the stdout, the stderr, and the exit code to `output.txt`. It does not replace the smoke run or the evidence run.
 - [ ] Result: An agent launches `cpc` one time, then sends one user action per command to a page that stays open, and each failed command says what to run next.
 - [ ] Unit: Bun tests of the argument parse, the nearest-name message, the instance file, and each Doctor check. Tests in the Playwright project `rules` of the launch, a browser session in WebKit and in Chromium, a failed action, a second launch, and the cleanup. `make check-fast` passes.
 - [ ] Live:
@@ -120,13 +132,13 @@ Then: the rule prints nothing and exits 0. The pick prints `Power rankings`. `ls
 
 - [ ] Perf: n/a: the PR adds text and one check that reads nine markdown files and one JSON file.
 
-## PR-3: The smoke run drives the map, and the flow runs through the CLI
+## PR-3: The smoke run drives the map
 
 - [ ] Depends on: PR-2
-- [ ] Files: `apps/site/scripts/verify.mjs` and `apps/site/scripts/verify/`, `apps/site/scripts/smoke.mjs`, `apps/site/scripts/evidence.mjs`, `apps/site/scripts/flow-pick.mjs` and its test, `apps/site/e2e/smoke.ts`, `apps/site/e2e/smoke.spec.ts`, `apps/site/e2e/smoke-rules.spec.ts`, `apps/site/e2e/evidence.spec.ts`, `apps/site/package.json`, `.claude/plugin/skills/verify/pick.json` in place of `flows.json`, `.claude/plugin/skills/verify/SKILL.md`, each feature file that needs a bullet of a deleted step, `scripts/plan_file_rule.py` and its test, `.claude/plugin/skills/plan/SKILL.md`, `.claude/plugin/skills/build/SKILL.md`, `.claude/plugin/skills/build/fix-round.md`, `.claude/plugin/skills/fix/SKILL.md`, `scripts/test_skill_smoke.py`, `docs/agents/issue-tracker.md`, `GLOSSARY.md`, `apps/site/AGENTS.md`.
-- [ ] Change: Add the commands `verify pick`, `verify smoke`, and `verify evidence`, and remove the pnpm scripts `pick`, `smoke`, and `evidence`. The smoke run drives the recipe of each picked feature with the code of `map drive`, at each smoke size of today, and it keeps each failure cause of today: a console error, an API response of 4xx or 5xx, an overlap, and a foreign local call. Replace `flows.json` with `pick.json`, which holds no steps. Before you delete a step list, check that a bullet of the feature file covers each of its steps. Remove `--steps` and `closedSteps`: a change adds a bullet to the feature file, and a condition of a label replaces `closedSteps`. The `Flow:` line of a plan test names a feature of `pick.json`. The names "Front door", "Week report", and "Power rankings" stay, because tracked plan files name them. A smoke run or an evidence run uses the live instance when Doctor is green for its client. Otherwise it launches its own instance and stops it at the end. Change the builder brief of `4ag:build`: launch one time, find each handle with `bin/verify browser snapshot`, change the feature file of each feature that the section changes, record a site test with `bin/verify evidence`, record a `Flow: none` test with `bin/verify run`, and run `bin/verify cleanup` at the end. Change the smoke steps of `4ag:build` and `4ag:fix` to the CLI.
+- [ ] Files: `apps/site/scripts/verify.mjs` and `apps/site/scripts/verify/`, `apps/site/scripts/smoke.mjs`, `apps/site/scripts/flow-pick.mjs` and its test, `apps/site/e2e/smoke.ts`, `apps/site/e2e/smoke.spec.ts`, `apps/site/e2e/smoke-rules.spec.ts`, `apps/site/package.json`, `.claude/plugin/skills/verify/pick.json` in place of `flows.json`, `.claude/plugin/skills/verify/SKILL.md`, each feature file that needs a bullet of a deleted step, `scripts/plan_file_rule.py` and its test, `.claude/plugin/skills/plan/SKILL.md`, `.claude/plugin/skills/build/SKILL.md`, `.claude/plugin/skills/build/fix-round.md`, `.claude/plugin/skills/fix/SKILL.md`, `scripts/test_skill_smoke.py`, `docs/agents/issue-tracker.md`, `GLOSSARY.md`, `apps/site/AGENTS.md`.
+- [ ] Change: Add the commands `verify pick` and `verify smoke`, and remove the pnpm scripts `pick` and `smoke`. The smoke run drives the recipe of each picked feature with the code of `map drive`, at each smoke size of today, and it keeps each failure cause of today: a console error, an API response of 4xx or 5xx, an overlap, and a foreign local call. Replace `flows.json` with `pick.json`, which holds no steps. Before you delete a step list, check that a bullet of the feature file covers each of its steps. Remove `--steps` and `closedSteps`: a change adds a bullet to the feature file, and a condition of a label replaces `closedSteps`. The `Flow:` line of a plan test names a feature of `pick.json`. The names "Front door", "Week report", and "Power rankings" stay, because tracked plan files name them. A smoke run uses the live instance when Doctor is green for its client. Otherwise it launches its own instance and stops it at the end. Add one step to the builder brief of `4ag:build`: change the feature file of each feature that the section changes. Change the smoke steps of `4ag:build` and `4ag:fix` to the CLI.
 - [ ] Result: The map is the one source of each journey. Each build and each fix drives the recipes of the features that its diff picks, with no agent, before the PR. A second run on a live instance starts no build.
-- [ ] Unit: Change the tests of `smoke-rules.spec.ts` to recipes: each failure cause, each size, a flow that calls Claude runs one time, and a skipped bullet. A test fails on a key `steps` in `pick.json`, and on a feature of `pick.json` with no feature file. Change `scripts/test_skill_smoke.py` and the tests of `plan_file_rule.py` and of the pick. Add a test that no skill file and no AGENTS.md names `pnpm --dir apps/site smoke`, `pick`, or `evidence`. Tests of the project `rules`: a run with a green instance starts no build, and a run with a red Doctor launches its own instance and leaves the red one alone. `make check-fast` passes.
+- [ ] Unit: Change the tests of `smoke-rules.spec.ts` to recipes: each failure cause, each size, a flow that calls Claude runs one time, and a skipped bullet. A test fails on a key `steps` in `pick.json`, and on a feature of `pick.json` with no feature file. Change `scripts/test_skill_smoke.py` and the tests of `plan_file_rule.py` and of the pick. Add a test that no skill file and no AGENTS.md names `pnpm --dir apps/site smoke` or `pick`. Tests of the project `rules`: a run with a green instance starts no build, and a run with a red Doctor launches its own instance and leaves the red one alone. `make check-fast` passes.
 - [ ] Live:
 
 AT-12: The smoke run drives the recipe of the power rankings at each size
@@ -139,10 +151,10 @@ Flow: Power rankings
 When: run `bin/verify launch --client cpc`. Then run `bin/verify smoke --out <evidence>/smoke-live "Power rankings"` two times, and save the output of each run. Then run `bin/verify doctor` and `bin/verify cleanup`.
 Then: each output says that the run uses the live instance and holds no line `build cpc:`. Each run ends with `Smoke run: 1 feature, 1 passed, 0 failed`. Doctor is green after both runs.
 
-AT-14: The skills of the flow name only the CLI
+AT-14: The smoke steps of the build and the fix name the CLI
 Flow: none: the test reads skill text, not a page of the site.
-When: run `rg -n "pnpm (--dir apps/site )?(smoke|pick|evidence)" .claude apps/site/AGENTS.md AGENTS.md docs/agents`, then `python3 -m unittest scripts/test_skill_smoke.py` from the root, then `rg -n "bin/verify" .claude/plugin/skills/build/SKILL.md .claude/plugin/skills/fix/SKILL.md`.
-Then: the first search finds no line. The tests pass. The last search shows `bin/verify launch`, `bin/verify evidence`, `bin/verify run`, and `bin/verify cleanup` in the builder brief, and `bin/verify pick` and `bin/verify smoke` in both skills.
+When: run `rg -n "pnpm (--dir apps/site )?(smoke|pick)\b" .claude apps/site/AGENTS.md AGENTS.md docs/agents`, then `python3 -m unittest scripts/test_skill_smoke.py` from the root, then `rg -n "bin/verify (pick|smoke)" .claude/plugin/skills/build/SKILL.md .claude/plugin/skills/fix/SKILL.md`.
+Then: the first search finds no line. The tests pass. The last search shows `bin/verify pick` and `bin/verify smoke` in both skills.
 
 AT-15: The map is the one source of the steps, and a condition skips a bullet
 Flow: none: the test reads the pick list and one log, and its smoke run has its own command.
@@ -156,6 +168,37 @@ Then: the run exits 1. `smoke.log` names the feature, the label of the bullet, a
 
 - [ ] Perf: Metric: the count of builds of a smoke run of "Power rankings" on a green instance. Probe: a test of the project `rules` launches one instance, runs the smoke run, and counts the build lines of its output. Baseline on `main`: 1 build per run, 11.6 s of a run of 25.9 s. It fails above 0.
 
+## PR-4: The drive of the agent is the evidence
+
+- [ ] Depends on: PR-3
+- [ ] Files: `apps/site/scripts/verify/`, `apps/site/e2e/verify-rules.spec.ts`, `apps/site/e2e/evidence.ts`, `apps/site/e2e/evidence-rules.spec.ts`, `apps/site/package.json`, `apps/site/playwright.config.ts`, `apps/site/scripts/flow-pick.mjs`, `.claude/plugin/skills/verify/SKILL.md`, `.claude/plugin/skills/verify/features/README.md`, `.claude/plugin/skills/build/SKILL.md`, `.claude/plugin/skills/build/fix-round.md`, `.claude/plugin/skills/babysit/SKILL.md`, `.claude/plugin/skills/plan/SKILL.md`, `scripts/test_skill_smoke.py`, `docs/agents/issue-tracker.md`, `GLOSSARY.md`, `apps/site/AGENTS.md`. Delete `apps/site/scripts/evidence.mjs` and `apps/site/e2e/evidence.spec.ts`.
+- [ ] Change: Add the options `--record <folder>`, `--feature <sub-feature id>`, `--entry <entry point>`, and `--theme` to `verify browser open`, and `--full` to `verify browser screenshot`. A recorded session writes `session.txt` in the folder. Its first line is the open command, then the sub-feature id and the entry point. Each later command adds its `$` line and its result line. A failed command adds the ARIA snapshot of the page. Add `verify browser note --unreachable <unmet precondition>`, which adds one `unreachable:` line after a failed command. `map check` gives the valid sub-feature ids. Remove the evidence run: the pnpm script `evidence`, its spec, and the code of `e2e/evidence.ts` that only a round used. Keep the shot code. Change the builder brief of `4ag:build` and the fix round: launch one time, find each handle with `bin/verify browser snapshot`, drive each site test with a recorded session, write an ARIA snapshot and a shot for each value of the Then line, record a `Flow: none` test with `bin/verify run`, and run `bin/verify cleanup` at the end. Change the Judge brief: it reads `session.txt` and the proof files, and it gives BLOCKED to a test whose record has an `unreachable:` line. Write the proof standards in the Evidence section of the skill and in `Proof and skip reporting` of the README of the map. Change the plan skill: a site test names a feature and a size.
+- [ ] Result: The Judge reads the commands that the agent ran, each with the state after it, in the form that the pstack skill sets. No test has a `steps.json` file.
+- [ ] Unit: Tests in the project `rules`: a recorded session writes each line of `session.txt`, a failed command writes the snapshot, the note writes the `unreachable:` line, an unknown sub-feature id exits 2 and lists the ids of the feature, and `--full` gives a shot of the whole page. Change `scripts/test_skill_smoke.py`: the builder brief names `--record`, the Judge brief names `session.txt` and the BLOCKED rule, and no skill names `steps.json`. `make check-fast` passes.
+- [ ] Live:
+
+AT-17: A recorded drive of the power rankings of cpc is a full proof
+Flow: Power rankings
+When: in the PR worktree, launch cpc. Run `bin/verify browser open /rankings/ --size phone --record <evidence> --feature <id> --entry "the route /rankings/"`, with a sub-feature id of `features/power-rankings.md`. Then click the tab "Week 12" by role and name, run an `expect` on the tab panel "Week 12", write `week-12.aria.txt` and `week-12.png`, and close the session.
+Then: the first line of `session.txt` starts with `$ bin/verify browser open /rankings/`. The file names the sub-feature id and the entry point. It has one `$` line per command, each with an `ok:` line after it. `week-12.aria.txt` holds `tab "Week 12" [selected]`. The shot is 390 px wide and shows "Cornerstone Fantasy Football League" and the ladder of week 12.
+
+AT-18: A session takes a full-page shot of the week 13 report of cpc at the desktop size in the dark theme
+Flow: Week report
+When: with the instance of AT-17, run `bin/verify browser open /2026/week-13/ --size desktop --theme dark --record <evidence> --feature <id> --entry "the route of the week"`, with a sub-feature id of the week report. Then run `bin/verify browser screenshot --full --path <evidence>/week-13.png`, and close the session.
+Then: `week-13.png` is 1280 px wide and more than 800 px tall. It shows the dark theme, the title "Week 13", and the Standings chapter.
+
+AT-19: A path that the data cannot reach gets an unreachable record, not a pass
+Flow: Analyzer
+When: with the instance of AT-17, where Trades are closed in cpc, open a recorded session on `/analyze/` with the sub-feature id of the grade. Run `bin/verify browser click --role button --name "Grade the Trade"`. Then run `bin/verify browser note --unreachable "Trades are closed in cpc"`, and close the session.
+Then: the click exits 1. `session.txt` holds the failed command, the ARIA snapshot with "The trade deadline has passed. Trades open again next season.", and the line `unreachable: Trades are closed in cpc`. The file has no `ok:` line for the click.
+
+AT-20: The evidence run is gone, and the skills name the recorded session
+Flow: none: the test reads skill text and file names, not a page of the site.
+When: run `ls apps/site/scripts/evidence.mjs apps/site/e2e/evidence.spec.ts`, then `rg -n "steps\.json|pnpm (--dir apps/site )?evidence" .claude/plugin apps/site/AGENTS.md AGENTS.md docs/agents/issue-tracker.md`, then `python3 -m unittest scripts/test_skill_smoke.py` from the root, then `rg -n "session.txt|--record|unreachable" .claude/plugin/skills/build/SKILL.md`.
+Then: `ls` says that neither file exists. The first search finds no line. The tests pass. The last search shows `--record` in the builder brief, and `session.txt` and the BLOCKED rule of `unreachable:` in the Judge brief.
+
+- [ ] Perf: Metric: the count of builds for the evidence of two site tests. Probe: a test of the project `rules` launches one instance, records two sessions, and counts the build lines of the launch log. Baseline on `main`: 2 builds, one per evidence run, each 13.7 s of a run of 32.6 s. It fails above 1.
+
 ## What stays unproven
 
 1. A full pass of `/pstack:maintain-verification-skill` on the map. AT-8 and AT-9 drive each site feature one time. The upkeep pass runs after the merge.
@@ -167,6 +210,8 @@ Then: the run exits 1. `smoke.log` names the feature, the label of the bullet, a
 7. The first real `4ag:build` on the new builder brief. AT-14 checks the text, and the next plan feature gives the run.
 8. The time of a full smoke run on recipes. A recipe has more commands than a step list of today. No run measured all features at all sizes.
 9. One recipe at four sizes. A bullet by role and name can differ between a phone and a desktop. The build finds each such bullet, and AT-12 covers one feature.
-10. The step lists of the evidence run. `bin/verify evidence` keeps its `steps.json` format, so a test of a plan still has its own steps.
+10. The first real Judge on a session record. AT-20 checks the text of the Judge brief. The next plan feature gives the run.
+11. The scroll pass of the evidence run of today, which shows each revealed section before a shot. `--full` must give the same shot. AT-18 covers one page.
+12. The old evidence folders under `.scratch/`. They keep their `steps.json` files as records, and no command reads them after PR-4.
 
 ## Comments
