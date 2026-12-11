@@ -1,13 +1,13 @@
 $ bin/verify launch --client cpc
-launch cpc: site http://127.0.0.1:49595, API http://127.0.0.1:49596
-build cpc: 9.6 s
+launch cpc: site http://127.0.0.1:53602, API http://127.0.0.1:53603
+build cpc: 3.8 s
 build cpc: Trades closed
-ok: cpc is live in 9.8 s. Site http://127.0.0.1:49595, API http://127.0.0.1:49596
+ok: cpc is live in 4.0 s. Site http://127.0.0.1:53602, API http://127.0.0.1:53603
 exit code: 0
 
 $ bin/verify browser open /rankings/ --size phone --record .scratch/verify-feature-map/pr-4/evidence/AT-17 --feature ladder-week --entry "the route /rankings/"
-recorded: /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-4/.scratch/verify-feature-map/pr-4/evidence/AT-17/session.txt
-ok: opened http://127.0.0.1:49595/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 60730
+recorded: .scratch/verify-feature-map/pr-4/evidence/AT-17/session.txt
+ok: opened http://127.0.0.1:53602/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 55529
 exit code: 0
 
 $ bin/verify browser click --role tab --name "Week 12"
@@ -19,13 +19,13 @@ ok: role tabpanel "Week 12" is visible
 exit code: 0
 
 $ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.aria.txt
-ok: wrote the ARIA snapshot of http://127.0.0.1:49595/rankings/#week-12 to .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.aria.txt (67 lines)
+ok: wrote the ARIA snapshot of http://127.0.0.1:53602/rankings/#week-12 to .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.aria.txt (67 lines)
 exit code: 0
 
 $ bin/verify browser screenshot --path .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.png
-ok: wrote a 390x660 shot of http://127.0.0.1:49595/rankings/#week-12 to .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.png
+ok: wrote a 390x660 shot of http://127.0.0.1:53602/rankings/#week-12 to .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.png
 exit code: 0
 
 $ bin/verify browser close
-ok: closed the webkit session at http://127.0.0.1:49595/rankings/#week-12
+ok: closed the webkit session at http://127.0.0.1:53602/rankings/#week-12
 exit code: 0

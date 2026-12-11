@@ -1,11 +1,11 @@
 $ bin/verify browser open /analyze/ --record .scratch/verify-feature-map/pr-4/evidence/AT-19 --feature analyzer-grade --entry "the route /analyze/"
-recorded: /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-4/.scratch/verify-feature-map/pr-4/evidence/AT-19/session.txt
-ok: opened http://127.0.0.1:49595/analyze/ ("Trade Analyzer · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 62185
+recorded: .scratch/verify-feature-map/pr-4/evidence/AT-19/session.txt
+ok: opened http://127.0.0.1:53602/analyze/ ("Trade Analyzer · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 55601
 exit code: 0
 
 $ bin/verify browser click --role button --name "Grade the Trade"
 error: locator.click: Timeout 3000ms exceeded.
-The ARIA snapshot of http://127.0.0.1:49595/analyze/:
+The ARIA snapshot of http://127.0.0.1:53602/analyze/:
 - banner:
   - link "Cornerstone Fantasy Football League":
     - /url: /
@@ -22,9 +22,9 @@ exit code: 1
 
 $ bin/verify browser note --unreachable "Trades are closed in cpc"
 unreachable: Trades are closed in cpc
-ok: recorded the unreachable path in /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-4/.scratch/verify-feature-map/pr-4/evidence/AT-19/session.txt
+ok: recorded the unreachable path in .scratch/verify-feature-map/pr-4/evidence/AT-19/session.txt
 exit code: 0
 
 $ bin/verify browser close
-ok: closed the webkit session at http://127.0.0.1:49595/analyze/
+ok: closed the webkit session at http://127.0.0.1:53602/analyze/
 exit code: 0
