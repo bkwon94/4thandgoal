@@ -180,7 +180,7 @@ Then: the run exits 1. `smoke.log` names the feature, the label of the bullet, a
 AT-17: A recorded drive of the power rankings of cpc is a full proof
 Flow: Power rankings
 When: in the PR worktree, launch cpc. Run `bin/verify browser open /rankings/ --size phone --record <evidence> --feature <id> --entry "the route /rankings/"`, with a sub-feature id of `features/power-rankings.md`. Then click the tab "Week 12" by role and name, run an `expect` on the tab panel "Week 12", write `week-12.aria.txt` and `week-12.png`, and close the session.
-Then: the first line of `session.txt` starts with `$ bin/verify browser open /rankings/`. The file names the sub-feature id and the entry point. It has one `$` line per command, each with an `ok:` line after it. `week-12.aria.txt` holds `tab "Week 12" [selected]`. The shot is 390 px wide and shows "Cornerstone Fantasy Football League" and the ladder of week 12.
+Then: the first line of `session.txt` starts with `$ bin/verify browser open /rankings/`. The file names the sub-feature id and the entry point. It has one `$` line per command, each with an `ok:` line after it. `week-12.aria.txt` holds `tab "Week 12" [selected]`. `week-12.aria.txt` holds the name "Cornerstone Fantasy Football League". The shot is at the phone size, 1170 pixels wide, and shows the logo of the league in the banner and the ladder of week 12.
 
 AT-18: A session takes a full-page shot of the week 13 report of cpc at the desktop size in the dark theme
 Flow: Week report
