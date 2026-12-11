@@ -360,6 +360,7 @@ export function helpLines(command, action) {
     return [
       TOP_USAGE,
       "Drives a live instance of one client: one command per user action.",
+      "A printed path keeps the form of its flag: a relative flag prints relative, an absolute flag prints absolute.",
       ...Object.entries(COMMANDS).map(([name, spec]) => `  ${name.padEnd(8)} ${spec.about}`),
       "Example: bin/verify launch --client cpc",
       "Run bin/verify <command> --help for the help of one command.",

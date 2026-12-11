@@ -5,14 +5,14 @@
  */
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { describePick, diffFiles, pickFeatures, readPick } from "../flow-pick.mjs";
 import { cleanupCommand } from "./cleanup.mjs";
 import { runChecks } from "./doctor.mjs";
 import { readInstance, ROOT } from "./instance.mjs";
 import { launchCommand } from "./launch.mjs";
 import { featureOfTitle, MAP, pickOf } from "./map.mjs";
-import { CliError, nearest } from "./output.mjs";
+import { CliError, nearest, shownPath } from "./output.mjs";
 import { runSmoke } from "./smoke.mjs";
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -128,9 +128,7 @@ export async function smokeCommand({ flags, positionals }, { home, cwd, write })
       await stopOwn(own, write);
     }
   }
-  const file = join(out, "smoke.log");
-  const shown = relative(cwd, file);
-  const log = shown.startsWith("..") ? file : shown;
+  const log = shownPath(flags.out, "smoke.log");
   if (failures.length > 0)
     throw new CliError(
       1,
