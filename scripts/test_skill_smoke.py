@@ -1,5 +1,5 @@
 """
-Tests the skill text of 4ag:build and 4ag:fix for the smoke run and the proof (AT-12, AT-13).
+Tests the skill text of 4ag:build and 4ag:fix for the smoke run and the proof (AT-12, AT-13), and of 4ag:verify for the report.
 Each case reads the real skill files and checks that they name the smoke run, its folder, the stop, and the blocks.
 """
 import re
@@ -10,6 +10,7 @@ SKILLS = Path(__file__).resolve().parent.parent / ".claude" / "plugin" / "skills
 BUILD = SKILLS / "build"
 FIX_ROUND = BUILD / "fix-round.md"
 FIX = SKILLS / "fix"
+VERIFY = SKILLS / "verify"
 
 
 def text(path: Path) -> str:
@@ -86,6 +87,22 @@ class PartialJudgeTest(unittest.TestCase):
         for body in (text(FIX_ROUND), text(BUILD / "SKILL.md")):
             self.assertNotRegex(body, r"(?i)\bcop(y|ies)\b[^\n]*\b(Judge|reply|VERDICTS)")
             self.assertNotRegex(body, r"(?i)orchestrator writes its reply")
+
+
+
+class VerifyReportTest(unittest.TestCase):
+    def report(self) -> str:
+        skill = text(VERIFY / "SKILL.md")
+        self.assertLess(skill.index("## Evidence"), skill.index("## The report"))
+        return skill.split("## The report", 1)[1].split("\n## ", 1)[0]
+
+    def test_the_report_lists_each_step_of_the_run_in_order(self):
+        report = self.report()
+        steps = ["bin/verify launch", "bin/verify doctor", "label", "proof file", "bin/verify cleanup"]
+        self.assertEqual([report.index(step) for step in steps], sorted(report.index(step) for step in steps))
+        for line in ("ok:", "fail:", "skipped:"):
+            self.assertIn(line, report)
+        self.assertRegex(report, r"(?i)no other context")
 
 
 if __name__ == "__main__":

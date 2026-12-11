@@ -72,6 +72,19 @@ The drive is the proof. Put each proof file in the folder that the task names, s
 - A path that the data cannot reach gets a record with the tried command and the unmet precondition. Never report it as a pass through a different path, and never weaken the journey to make it pass.
 - Keep each key out of each proof file.
 
+## The report
+
+The last message of the session is the report of the proof. A reader with no other context must see the whole run in
+it. List the run in order, and copy each line as the command printed it:
+
+1. The `bin/verify launch` command and its last line.
+2. The `bin/verify doctor` command and each of its check lines.
+3. Each bullet of the recipe by its label, each command that it ran, and the `ok:`, `fail:`, or `skipped:` line of that command.
+4. Each proof file with its path.
+5. The `bin/verify cleanup` command and each of its lines.
+
+A table of results or a count of commands does not replace these lines.
+
 ## Cleanup
 
 Run `bin/verify cleanup` after the last drive, and after each failed attempt. It stops the browser session, the site
