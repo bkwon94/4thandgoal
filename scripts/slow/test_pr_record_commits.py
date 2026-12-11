@@ -77,6 +77,28 @@ class TheCommitsOfThePr(unittest.TestCase):
         self.assertIn("VERDICTS.md has 3 Judge rounds", output)
         self.assertIn("The limit is 2.", output)
 
+    def change_a_test(self) -> None:
+        self.edit("ACCEPTANCE.md", "has a `bye_week` number", "has a `bye_week` number or none")
+        self.edit("ACCEPTANCE.md", "None yet.", "- 2026-12-08: AT-1 allows no bye week. Brian approved.")
+        self.commit("Change AT-1")
+
+    def test_a_change_of_a_test_starts_a_new_count_of_judge_rounds(self):
+        for note in ("round 1", "round 2"):
+            self.judge_round(note)
+        self.change_a_test()
+        self.judge_round("round 3")
+        code, output = self.check()
+        self.assertEqual(code, 0, output)
+
+    def test_a_third_judge_round_after_a_change_of_a_test_is_an_offense(self):
+        self.judge_round("round 1")
+        self.change_a_test()
+        for note in ("round 2", "round 3", "round 4"):
+            self.judge_round(note)
+        code, output = self.check()
+        self.assertEqual(rule_ids(output), ["judge/rounds"], output)
+        self.assertIn("VERDICTS.md has 3 Judge rounds", output)
+
     def test_at_19_a_changed_then_line_with_no_revision_is_an_offense(self):
         self.edit("ACCEPTANCE.md", "has a `bye_week` number", "has a `bye_week` number or none")
         self.commit("Change AT-1")
