@@ -1,8 +1,429 @@
-- cpc page.json leaders[].rows: each board holds five rows, not three.
-- cpc facts.json leaders: the list holds the top five started lines at each position.
-- cpc facts.json sheet.facts LEAD.<pos>.4 and LEAD.<pos>.5: the sheet adds a fact for ranks 4 and 5.
-- cpc topics.json answers[].leaders_trades.fact: a team with a rank 4 or 5 leader gets a leader fact, not the count of trades.
-- norcal page.json leaders[].rows: each board holds five rows, not three.
-- norcal facts.json leaders: the list holds the top five started lines at each position.
-- norcal facts.json sheet.facts LEAD.<pos>.4 and LEAD.<pos>.5: the sheet adds a fact for ranks 4 and 5.
-- norcal topics.json answers[].leaders_trades.fact: a team with a rank 4 or 5 leader gets a leader fact, not the count of trades.
+# Top five leaders: the approved diffs of the rebuild
+
+Each line names one changed value of week 13. Each change comes from the cut at five in `position_leaders`.
+
+- cpc facts.json $.data.leaders[3].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[3].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[3].line.position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[3].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[3].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[3].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[3].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[3].position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[3].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[3].of: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[3].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].line.position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].line.injury_status: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].line.injury_body_part: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].of: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[4].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[5].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[5].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[5].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[5].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[5].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[5].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[5].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[6].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[6].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[6].line.position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[6].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[6].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[6].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[6].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[6].position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[6].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[6].of: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[6].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[7].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[7].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[7].line.position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[7].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[7].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[7].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[7].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[7].position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[7].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[7].of: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[7].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].line.position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].line.injury_status: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].line.injury_body_part: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].of: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[8].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[9].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[9].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[9].line.position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[9].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[9].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[9].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[9].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[9].position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[9].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[9].of: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[9].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[10].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[10].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[10].line.position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[10].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[10].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[10].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[10].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[10].position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[10].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[10].of: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[11].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[11].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[11].line.position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[11].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[11].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[11].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[11].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[11].position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[11].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[11].of: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[11].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[12].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[12].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[12].line.position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[12].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[12].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[12].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[12].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[12].position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[12].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[12].of: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[12].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[13].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[13].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[13].line.position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[13].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[13].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[13].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[13].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[13].position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[13].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[13].of: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[13].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].line.name: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].line.position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].line.points: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].line.injury_status: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].line.injury_body_part: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].position: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].rank: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].of: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[14].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[15]: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[16]: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[17]: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[18]: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[19]: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[20]: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[21]: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[22]: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[23]: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.data.leaders[24]: the list holds the top five started lines at each position, so each later index moves.
+- cpc facts.json $.sheet.facts.LEAD.QB.4: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.QB.5: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.RB.4: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.RB.4.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.RB.5: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.RB.5.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.WR.4: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.WR.4.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.WR.5: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.WR.5.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.TE.4: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.TE.4.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.TE.5: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.TE.5.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.DEF.4: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.facts.LEAD.DEF.5: the sheet adds a fact for ranks 4 and 5 of each position.
+- cpc facts.json $.sheet.chapters[3].fact_ids[3]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[4]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[5]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[6]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[7]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[8]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[9]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[10]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[11]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[12]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[13]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[14]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[15]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[16]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[17]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[18]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[19]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[20]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[21]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[22]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[23]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[24]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[25]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[26]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[27]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[28]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[29]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[30]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[31]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[32]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[33]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[34]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[35]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[36]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[37]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[38]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].fact_ids[39]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[3]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[4]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[5]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[6]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[7]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[8]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[9]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[10]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[11]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[12]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[13]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[14]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[15]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[16]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[17]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[18]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[19]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[20]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[21]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[22]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[23]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc facts.json $.sheet.chapters[3].scope_players[24]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- cpc page.json $.leaders[0].rows[3]: each board holds five rows, not three.
+- cpc page.json $.leaders[0].rows[4]: each board holds five rows, not three.
+- cpc page.json $.leaders[1].rows[3]: each board holds five rows, not three.
+- cpc page.json $.leaders[1].rows[4]: each board holds five rows, not three.
+- cpc page.json $.leaders[2].rows[3]: each board holds five rows, not three.
+- cpc page.json $.leaders[2].rows[4]: each board holds five rows, not three.
+- cpc page.json $.leaders[3].rows[3]: each board holds five rows, not three.
+- cpc page.json $.leaders[3].rows[4]: each board holds five rows, not three.
+- cpc page.json $.leaders[4].rows[3]: each board holds five rows, not three.
+- cpc page.json $.leaders[4].rows[4]: each board holds five rows, not three.
+- cpc page.json $.headshots.1166: the page holds the headshot of each new leader.
+- cpc page.json $.headshots.11560: the page holds the headshot of each new leader.
+- cpc page.json $.headshots.9221: the page holds the headshot of each new leader.
+- cpc page.json $.headshots.8132: the page holds the headshot of each new leader.
+- cpc page.json $.headshots.7564: the page holds the headshot of each new leader.
+- cpc page.json $.headshots.12501: the page holds the headshot of each new leader.
+- cpc page.json $.headshots.8130: the page holds the headshot of each new leader.
+- cpc page.json $.headshots.3214: the page holds the headshot of each new leader.
+- cpc page.json $.headshots.PHI: the page holds the headshot of each new leader.
+- cpc page.json $.headshots.TB: the page holds the headshot of each new leader.
+- cpc topics.json $.teams.10[6].fact: a team with a rank 4 or 5 leader gets a leader fact, not the count of trades.
+- cpc topics.json $.teams.11[6].fact: a team with a rank 4 or 5 leader gets a leader fact, not the count of trades.
+- norcal facts.json $.data.leaders[3].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[3].line.name: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[3].line.position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[3].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[3].line.points: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[3].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[3].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[3].position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[3].rank: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[3].of: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[3].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[4].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[4].line.name: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[4].line.position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[4].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[4].line.points: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[4].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[4].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[4].position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[4].rank: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[4].of: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[5].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[5].line.name: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[5].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[5].line.points: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[5].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[5].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[5].rank: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[5].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[6].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[6].line.name: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[6].line.position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[6].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[6].line.points: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[6].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[6].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[6].position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[6].rank: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[6].of: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[6].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[7].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[7].line.name: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[7].line.position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[7].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[7].line.points: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[7].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[7].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[7].position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[7].rank: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[7].of: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[7].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].line.name: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].line.position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].line.points: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].line.injury_status: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].line.injury_body_part: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].rank: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].of: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[8].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[9].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[9].line.name: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[9].line.position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[9].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[9].line.points: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[9].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[9].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[9].position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[9].rank: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[9].of: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[9].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[10].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[10].line.name: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[10].line.position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[10].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[10].line.points: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[10].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[10].line.slot: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[10].position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[10].rank: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[10].of: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[11].line.player_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[11].line.name: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[11].line.position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[11].line.nfl_team: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[11].line.points: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[11].line.projection: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[11].position: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[11].rank: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[11].of: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[11].roster_id: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[12]: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[13]: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[14]: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[15]: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[16]: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[17]: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[18]: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.data.leaders[19]: the list holds the top five started lines at each position, so each later index moves.
+- norcal facts.json $.sheet.facts.LEAD.QB.4: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.QB.5: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.RB.4: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.RB.4.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.RB.5: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.RB.5.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.WR.4: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.WR.4.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.WR.5: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.WR.5.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.TE.4: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.TE.4.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.TE.5: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.facts.LEAD.TE.5.volume: the sheet adds a fact for ranks 4 and 5 of each position.
+- norcal facts.json $.sheet.chapters[3].fact_ids[3]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[4]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[5]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[6]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[7]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[8]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[9]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[10]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[11]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[12]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[13]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[14]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[15]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[16]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[17]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[18]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[19]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[20]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[21]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[22]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[23]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[24]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[25]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[26]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[27]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[28]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[29]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[30]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[31]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[32]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[33]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].fact_ids[34]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[3]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[4]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[5]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[6]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[7]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[8]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[9]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[10]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[11]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[12]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[13]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[14]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[15]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[16]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[17]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[18]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal facts.json $.sheet.chapters[3].scope_players[19]: the Position leaders chapter of the sheet names the facts and the players of ranks 4 and 5.
+- norcal page.json $.leaders[0].rows[3]: each board holds five rows, not three.
+- norcal page.json $.leaders[0].rows[4]: each board holds five rows, not three.
+- norcal page.json $.leaders[1].rows[3]: each board holds five rows, not three.
+- norcal page.json $.leaders[1].rows[4]: each board holds five rows, not three.
+- norcal page.json $.leaders[2].rows[3]: each board holds five rows, not three.
+- norcal page.json $.leaders[2].rows[4]: each board holds five rows, not three.
+- norcal page.json $.leaders[3].rows[3]: each board holds five rows, not three.
+- norcal page.json $.leaders[3].rows[4]: each board holds five rows, not three.
+- norcal page.json $.headshots.4984: the page holds the headshot of each new leader.
+- norcal page.json $.headshots.1166: the page holds the headshot of each new leader.
+- norcal page.json $.headshots.9221: the page holds the headshot of each new leader.
+- norcal page.json $.headshots.8132: the page holds the headshot of each new leader.
+- norcal page.json $.headshots.7564: the page holds the headshot of each new leader.
+- norcal page.json $.headshots.8130: the page holds the headshot of each new leader.
+- norcal page.json $.headshots.7600: the page holds the headshot of each new leader.
+- norcal topics.json $.teams.3[6].fact: a team with a rank 4 or 5 leader gets a leader fact, not the count of trades.
+- norcal topics.json $.teams.5[6].fact: a team with a rank 4 or 5 leader gets a leader fact, not the count of trades.
+- norcal topics.json $.teams.10[6].fact: a team with a rank 4 or 5 leader gets a leader fact, not the count of trades.
+- norcal topics.json $.teams.12[6].fact: a team with a rank 4 or 5 leader gets a leader fact, not the count of trades.
