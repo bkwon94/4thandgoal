@@ -24,7 +24,7 @@ Preconditions:
 - The passphrase of the local API is `localtest`.
 
 - **Open the front door.** Open the home page on a phone. Run `bin/verify browser open / --size phone` and `bin/verify browser expect --role dialog --name "Which team is yours?"`. The dialog "Which team is yours?" lists each team of the league.
-- **Pick a team.** Choose the first team. Run `bin/verify browser click --role radio` and `bin/verify browser expect --role dialog --name "Suggestions"`. The Tour opens at "1 of 4".
+- **Pick a team.** Choose the first team. Run `bin/verify browser click --role radio` and `bin/verify browser expect --role dialog --name "Suggestions" --wait 10`. The Tour opens at "1 of 4".
 - **Skip the Tour.** Choose `Skip`. Run `bin/verify browser click --role button --name "Skip"`, `bin/verify browser expect --text "Ask about"`, and `bin/verify browser expect --role group --name "Suggestions"`. The h1 reads "Ask about" and the team, and the topic chips show.
 - **Ask a question.** Choose the topic "who has the best roster". Run `bin/verify browser click --role button --name "who has the best roster"`, `bin/verify browser expect --role dialog --name "What is the league passphrase?"`, and `bin/verify browser expect --role textbox --name "League passphrase" --focused`. The passphrase sheet opens with the focus in its field.
 - **Send the passphrase.** Type the passphrase and send it. Run `bin/verify browser fill --role textbox --name "League passphrase" --value localtest`, `bin/verify browser click --role button --name "Use this passphrase"`, and `bin/verify browser expect --role article --name "who has the best roster"`. The question shows in the thread.
@@ -34,7 +34,7 @@ Preconditions:
 
 ## Gotchas
 
-- The Tour opens about 0.9 s after the team pick. A tap on a topic before the Skip loses the race, and the Tour opens over the answer later.
+- The Tour opens about 1.7 s after the team pick on the Mac, and later on a slow CI runner. The click on `Skip` has a limit of 3 s, so wait for the dialog "Suggestions" with `--wait 10` first. A tap on a topic before the Skip loses the race, and the Tour opens over the answer later.
 - The answer calls Claude through the local API. It costs a few cents, and it takes up to a minute. With no key in the shell of the launch, the answer fails.
 - A second session keeps no team and no passphrase, because each session starts a fresh browser context. A kept passphrase skips the sheet.
 - The names of the radios and of the h1 hold team names and records, which change each week. Use the first radio and the text "Ask about".
