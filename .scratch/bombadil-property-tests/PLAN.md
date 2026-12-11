@@ -1,33 +1,49 @@
 # Bombadil property tests
 
 Status: in-progress
-Outcome: Bombadil explores the local site with random actions and checks five properties, so that a UI bug that no fixed test covers shows before a merge.
+Outcome: Bombadil explores the local site with random actions and checks 16 properties, so that a UI bug that no fixed test covers shows before a merge.
 
 ## What changes
 
 The site gets one new command, `pnpm property-run`. It builds the export of one client and starts its own site server and its own local API, each on a free port, as the smoke run does.
 Then Bombadil 0.8.1 drives Chromium with random clicks, scrolls, and text for a time limit, and checks each property in each state.
-PR-1 adds the command with the four default properties of Bombadil. PR-2 adds the five properties of this repo.
+PR-1 adds the command with the four default properties of Bombadil. PR-2, PR-3, and PR-4 add the 16 properties of this repo.
 
 A property run adds to the smoke run. It does not replace it, because Bombadil drives Chromium only, and the smoke run tests WebKit at 390x660.
 A property run gates no PR. An agent runs it by hand, after the smoke run. An ADR records this.
 A property run calls no model. The command removes `ANTHROPIC_API_KEY` and `TYPESAFE_API_KEY` from the env of its API, so a run costs nothing.
 A violation becomes one fixed test or one check, with the trace as the evidence. Then the fix goes in, through `4ag:fix`.
 
-The five properties of PR-2, in plain words. Brian reads this list at the go, and can add, cut, or change a property.
+A property is a behavior that holds in each state of the site, after any order of actions. Brian chose these 16 on 2026-12-11.
+"Settles" means that a break must end within 3 seconds, so a part in motion does not count.
 
-| # | Property | Kind | What it reads |
+| # | Property | Kind | PR |
 | --- | --- | --- | --- |
-| 1 | No visible text holds `undefined`, `NaN`, or `null` as a whole word. The match is case-sensitive. | `always` | Each visible text node of the page |
-| 2 | No visible text holds "rival", "rivals", "rivalry", "Jev", "Advisor", "Finder", or "front door" as a whole word. The match ignores case. | `always` | Each visible text node of the page |
-| 3 | Two visible texts that overlap stop the overlap within 3 seconds. A text under the sticky header does not count. | `always` of `eventually` | The text boxes, as the overlap check of the smoke run reads them |
-| 4 | A busy part leaves its busy state within 30 seconds. | `always` of `eventually` | Each visible element with `aria-busy="true"` or `data-pending` |
-| 5 | A sheet closes within 3 seconds after a click on its close control. | `always` of `eventually` | A click on "Close", "Close the menu", "Close the replay", "Not now", or "Done" in a `role=dialog` |
+| 1 | No visible text holds `undefined`, `NaN`, or `null` as a whole word. The match is case-sensitive. | `always` | PR-2 |
+| 2 | No visible text holds "rival", "rivals", "rivalry", "Jev", "Advisor", "Finder", or "front door" as a whole word. The match ignores case. | `always` | PR-2 |
+| 3 | No two visible texts overlap. A text under the sticky header does not count. Settles. | `always` of `eventually` | PR-3 |
+| 4 | A busy part leaves its busy state within 30 seconds. It reads each visible element with `aria-busy="true"` or `data-pending`. | `always` of `eventually` | PR-4 |
+| 5 | A sheet closes within 3 seconds after a click on its close control: "Close", "Close the menu", "Close the replay", "Not now", or "Done" in a `role=dialog`. | `always` of `eventually` | PR-4 |
+| 6 | The page never scrolls sideways. Settles. | `always` of `eventually` | PR-3 |
+| 7 | No visible image is broken. Settles, because the site swaps a failed headshot for its default. | `always` of `eventually` | PR-3 |
+| 8 | No visible, enabled button in the viewport is fully covered. A pinned header and the page behind an open modal do not count. Settles. | `always` of `eventually` | PR-3 |
+| 9 | After the team pick, each page that shows the team of the reader shows the kept team. Settles. | `always` of `eventually` | PR-4 |
+| 10 | A reload shows the same URL and the same team. Settles. | `next` | PR-4 |
+| 11 | At most one `role=dialog` is open. Settles. | `always` of `eventually` | PR-4 |
+| 12 | Back, after a click on a link to another page, returns to the URL before. | `next` | PR-4 |
+| 13 | No record, score, or percent is negative, and no percent is above 100. | `always` | PR-2 |
+| 14 | Each page except `/` has exactly one visible `h1`, and it is not empty. Settles. | `always` of `eventually` | PR-2 |
+| 15 | On a `/<season>/week-NN/` page, the week of the page title matches the week of the URL. | `always` | PR-2 |
+| 16 | No visible text is raw error text: an error class name with a colon, `Traceback`, `{"detail"`, "Internal Server Error", "Service Unavailable", "Failed to fetch", "NetworkError", a status such as "HTTP 503", or a stack line. | `always` | PR-2 |
 
 | PR | Title | Depends on | Review gate |
 | --- | --- | --- | --- |
 | PR-1 | The property run command with the default properties | none | Brian reads it before the merge: it sets how later work runs, with a new tool, a new command, and an ADR |
-| PR-2 | The five properties of the site | PR-1 | Brian reads it before the merge: the properties are rules of the site, and Brian sets the rules |
+| PR-2 | The six text properties | PR-1 | Brian reads it before the merge: the properties are rules of the site, and Brian sets the rules |
+| PR-3 | The four layout properties | PR-2 | Brian reads it before the merge: the properties are rules of the site |
+| PR-4 | The six state properties | PR-3 | Brian reads it before the merge: the properties are rules of the site |
+
+PR-3 and PR-4 each add to the spec file and to the rules spec of the PR before, so the three stack.
 
 ## Proven before this plan
 
@@ -53,6 +69,15 @@ The spike ran Bombadil 0.8.1 on the clean tree at `b79df4e4`. Its specs, traces,
 18. Bombadil runs on the Chromium of Playwright. Run: `CHROME=<the Chrome for Testing binary of chromium-1248>` with `--headless` for 15 seconds on a one-page site gave exit 0.
 19. The binary of 0.8.1 has no `viewports` and no `hovers` generator. The manual names both. A run clicks, scrolls, types, goes back and forward, and reloads.
 20. The `@tanstack/oracles` trial in `~/repos/4thandgoal-oracles` tests laws of pure functions, such as the cut of a chat turn, in Vitest. A property run tests the built site in a browser. They share no file and no test.
+
+21. Properties 6 to 16 hold on the clean tree, but for property 14. Run: two runs of 3 minutes on cpc from `/` and one on norcal from `/analyze/`, with all candidates. The only violations were of the `h1` property.
+22. `/` has no `h1` while the team pick shows. Brian chose on 2026-12-11 that property 14 exempts `/`. The `h1` of the Managers page and of The Race is hidden for one state while it fades in, so property 14 settles.
+23. The kept team is the `localStorage` key `cpc.your-team`, in `packages/analyzer/site/lib/your-team.ts`. The front door chip and `section#race-you` of The Race show it.
+24. The site shows no negative number on purpose. A margin shows as `+10.41`.
+25. With no key, the site shows "The question did not go through. Ask again." after an ask, and "The API did not answer. Try again." after a grade. Neither matches property 16.
+26. A property function runs outside the page. It has no `URL` global, so it reads a URL with a regex.
+27. The 12 extra properties cost no measured speed. Run: the three runs of fact 21 gave 888 to 1278 states.
+28. A property cannot read each API response. Run: `performance.getEntriesByType("resource")` gave status 0 for the grade response of 500. Brian cut the API property on 2026-12-11.
 
 ## PR-1: The property run command with the default properties
 
@@ -85,41 +110,85 @@ Then: the command exits 0, and its output lists the test of the planted console 
 
 - [ ] Perf: Metric: the wall time of `make check-fast` at the root, because the new dependency and the new script test join it. Probe: `time make check-fast`, two runs each on `main` and on the branch, lower value of each. Baseline: measure it on `main` first and record it. It fails when the branch is more than 10 s above the baseline.
 
-## PR-2: The five properties of the site
+## PR-2: The six text properties
 
 - [ ] Depends on: PR-1
-- [ ] Files: `apps/site/properties/spec.ts`, `apps/site/properties/text.ts`, `apps/site/properties/overlap.ts`, `apps/site/properties/busy.ts`, `apps/site/properties/sheet.ts`, `apps/site/properties/grade.ts`, one `*.test.ts` beside each, `apps/site/e2e/property-run-rules.spec.ts`, `apps/site/scripts/property-run.mjs`, `apps/site/AGENTS.md`, `AGENTS.md`, `GLOSSARY.md`.
-- [ ] Change: Add the five properties of the table in "What changes" to the spec, each with the bound and the word list of its row. Each property keeps its DOM logic in one function that a Bun test can call. Property 3 reuses the overlap rule of `e2e/smoke.ts` and skips a text that `elementFromPoint` does not reach. Add the option `--grade`: its run adds one action that fills a two-team trade by the steps of the flow "Analyzer" and presses "Grade the Trade". Add two rows to the rule table of `AGENTS.md`: the copy never says "rival", and the copy never says an internal name, each with the property as its check.
-- [ ] Result: A property run checks nine properties in each state. A planted fault of each of the five gives exit 2 and names its property. The two copy rules have a check in the repo, not only a note in agent memory.
-- [ ] Unit: A Bun test of each function proves one page that holds the fault and one page that does not. `property-run-rules.spec.ts` gets one temp page per property with a planted fault: the text "Score NaN", the text "another rival", two texts at the same place, a button that keeps `aria-busy="true"`, and a dialog whose "Close" does nothing. Each gives exit 2 and the line `violation: <property>`. `make check-fast` passes.
+- [ ] Files: `apps/site/properties/spec.ts`, `apps/site/properties/text.ts`, `apps/site/properties/text.test.ts`, `apps/site/e2e/property-run-rules.spec.ts`, `apps/site/scripts/property-run.mjs`, `apps/site/AGENTS.md`, `AGENTS.md`, `GLOSSARY.md`.
+- [ ] Change: Add properties 1, 2, 13, 14, 15, and 16 of the table in "What changes" to the spec. Each one reads the visible text of the page through one function that a Bun test can call. `run.log` gets one line `properties:` with the name of each property of the run. Add two rows to the rule table of `AGENTS.md`: the copy never says "rival", and the copy never says an internal name, each with its property as the check.
+- [ ] Result: A property run checks ten properties in each state. A planted fault of each of the six gives exit 2 and names its property. The two copy rules have a check in the repo, not only a note in agent memory.
+- [ ] Unit: A Bun test of each function proves one page that holds the fault and one page that does not. `property-run-rules.spec.ts` gets one temp page per property with a planted fault: the text "Score NaN", the text "another rival", the text "-3 wins", a page with two `h1`, a page at `/2026/week-13/` with the title "Week 12", and the text "TypeError: x is not a function". Each gives exit 2 and the line `violation: <property>`. One more temp page at `/` with no `h1` gives exit 0. `make check-fast` passes.
 - [ ] Live:
 
-AT-5: Three property runs of cpc with nine properties are clean
+AT-5: Three property runs of cpc with ten properties are clean
 Flow: none: the test runs a command, and Bombadil picks each action at random, so no fixed flow drives it.
 When: in the PR worktree, run `pnpm --dir apps/site property-run --out <evidence folder>/run-1 --time 3m`. Run it two more times, with `run-2` and `run-3`. Run one at a time.
-Then: each command exits 0. The last line of each `run.log` is `Property run: <N> states, 0 violations`, with N of 400 or more. The first lines of each `run.log` name nine properties.
+Then: each command exits 0. The last line of each `run.log` is `Property run: <N> states, 0 violations`, with N of 400 or more. The line `properties:` of each `run.log` names ten properties.
 
-AT-6: A property run of norcal grades a trade, and the Grade button leaves its busy state
+AT-6: Each of the six text properties fires on its planted fault
+Flow: none: the test runs a spec of the Playwright project "rules" on temp pages, not pages of the site.
+When: in the PR worktree, run `pnpm --dir apps/site exec playwright test --project=rules property-run-rules`.
+Then: the command exits 0. Its output lists as passed one test for each planted fault: the "NaN" text, the "rival" text, the negative record, the two `h1`, the wrong week, and the raw error text. It also lists as passed the test of `/` with no `h1`.
+
+- [ ] Perf: Metric: the states of one 3 minute property run of cpc at 1024x768. Probe: the N of the last line of `run.log`. Baseline: measure three runs on the base branch of this PR first. The spike gave 760 to 1406. It fails when a run with ten properties gives under 400 states.
+
+## PR-3: The four layout properties
+
+- [ ] Depends on: PR-2
+- [ ] Files: `apps/site/properties/spec.ts`, `apps/site/properties/layout.ts`, `apps/site/properties/layout.test.ts`, `apps/site/e2e/property-run-rules.spec.ts`, `apps/site/e2e/smoke.ts`, `apps/site/AGENTS.md`.
+- [ ] Change: Add properties 3, 6, 7, and 8 to the spec, each in the settle form `always(eventually(...).within(3, "seconds"))`. Property 3 uses the overlap rule of `e2e/smoke.ts` and skips a text that `elementFromPoint` does not reach. Property 8 reads the center and four inset corners of each button.
+- [ ] Result: A property run checks 14 properties in each state. A planted layout fault that stays gives exit 2 and names its property. A fault that ends within 3 seconds gives no violation.
+- [ ] Unit: A Bun test proves the pure part of each function. `property-run-rules.spec.ts` gets one temp page per property with a planted fault: two texts at the same place, a page 2000 px wide, an `img` with a dead `src`, and a button under a fixed block. Each gives exit 2 and the line `violation: <property>`. One more temp page whose two texts overlap for 1 second, then part, gives exit 0. `make check-fast` passes.
+- [ ] Live:
+
+AT-7: Three property runs of cpc with 14 properties are clean
+Flow: none: the test runs a command, and Bombadil picks each action at random, so no fixed flow drives it.
+When: in the PR worktree, run `pnpm --dir apps/site property-run --out <evidence folder>/run-1 --time 3m`. Run it two more times, with `run-2` and `run-3`. Run one at a time.
+Then: each command exits 0. The last line of each `run.log` is `Property run: <N> states, 0 violations`, with N of 400 or more. The line `properties:` of each `run.log` names 14 properties.
+
+AT-8: Each of the four layout properties fires on its planted fault
+Flow: none: the test runs a spec of the Playwright project "rules" on temp pages, not pages of the site.
+When: in the PR worktree, run `pnpm --dir apps/site exec playwright test --project=rules property-run-rules`.
+Then: the command exits 0. Its output lists as passed one test for each planted fault: the overlap, the wide page, the broken image, and the covered button. It also lists as passed the test of the overlap that ends after 1 second.
+
+- [ ] Perf: Metric: the states of one 3 minute property run of cpc at 1024x768. Probe: the N of the last line of `run.log`. Baseline: measure three runs on the base branch of this PR first. The spike gave 760 to 1406. It fails when a run with 14 properties gives under 400 states.
+
+## PR-4: The six state properties
+
+- [ ] Depends on: PR-3
+- [ ] Files: `apps/site/properties/spec.ts`, `apps/site/properties/state.ts`, `apps/site/properties/state.test.ts`, `apps/site/properties/grade.ts`, `apps/site/e2e/property-run-rules.spec.ts`, `apps/site/scripts/property-run.mjs`, `apps/site/AGENTS.md`.
+- [ ] Change: Add properties 4, 5, 9, 10, 11, and 12 to the spec. Property 5 reads a close click through a capture `click` listener that an extractor adds to `document`. Property 9 reads the key `cpc.your-team`, the front door chip, and `section#race-you`. Add the option `--grade`: its run adds one action that fills a two-team trade by the steps of the flow "Analyzer" and presses "Grade the Trade".
+- [ ] Result: A property run checks 20 properties in each state. A planted state fault gives exit 2 and names its property. A run with `--grade` grades a trade, so property 4 sees the Grade button.
+- [ ] Unit: A Bun test proves the pure part of each function. `property-run-rules.spec.ts` gets one temp site per property with a planted fault: a button that keeps `aria-busy="true"`, a dialog whose "Close" does nothing, a page that shows a team other than the kept team, a page that drops the kept team on a reload, two open dialogs, and a link whose page replaces the history entry. Each gives exit 2 and the line `violation: <property>`. `make check-fast` passes.
+- [ ] Live:
+
+AT-9: Three property runs of cpc with 20 properties are clean
+Flow: none: the test runs a command, and Bombadil picks each action at random, so no fixed flow drives it.
+When: in the PR worktree, run `pnpm --dir apps/site property-run --out <evidence folder>/run-1 --time 3m`. Run it two more times, with `run-2` and `run-3`. Run one at a time.
+Then: each command exits 0. The last line of each `run.log` is `Property run: <N> states, 0 violations`, with N of 400 or more. The line `properties:` of each `run.log` names 20 properties.
+
+AT-10: A property run of norcal grades a trade, and the Grade button leaves its busy state
 Flow: none: the test runs a command. The action of `--grade` follows the steps of the flow "Analyzer", and the other actions are random.
 When: in the PR worktree, run `BUILD_NOW=2026-11-21T09:55:00-05:00 pnpm --dir apps/site property-run --out <evidence folder>/run-grade --time 3m --client norcal --start /analyze/ --grade`. Then run `grep -c "POST /clients/norcal/analyze" <evidence folder>/run-grade/api.log` and `grep -c "POST https://api.anthropic" <evidence folder>/run-grade/api.log`.
 Then: the command exits 0, and the last line of `run.log` is `Property run: <N> states, 0 violations`. The first count is 1 or more. The second count is 0.
 
-AT-7: Each of the five properties fires on its planted fault
+AT-11: Each of the six state properties fires on its planted fault
 Flow: none: the test runs a spec of the Playwright project "rules" on temp pages, not pages of the site.
 When: in the PR worktree, run `pnpm --dir apps/site exec playwright test --project=rules property-run-rules`.
-Then: the command exits 0. Its output lists five tests as passed, one for each of the planted faults: the "NaN" text, the "rival" text, the overlap, the busy button, and the sheet that stays open.
+Then: the command exits 0. Its output lists as passed one test for each planted fault: the busy button, the sheet that stays open, the wrong team, the team lost on a reload, the two dialogs, and the Back that does not return.
 
-- [ ] Perf: Metric: the states of one 3 minute property run of cpc at 1024x768. Probe: the N of the last line of `run.log`. Baseline on `main` plus PR-1: measure three runs first. The spike gave 1090 to 1406 with four properties, and 760 and 860 with nine. It fails when a run with nine properties gives under 400 states.
+- [ ] Perf: Metric: the states of one 3 minute property run of cpc at 1024x768. Probe: the N of the last line of `run.log`. Baseline: measure three runs on the base branch of this PR first. The spike gave 760 to 1406. It fails when a run with 20 properties gives under 400 states.
 
 ## What stays unproven
 
-1. A clean run each time, over many runs. The spike gave six clean runs of 3 minutes. That is too few to make a property run a PR gate. A later plan decides the gate, from the runs of real PRs.
+1. A clean run each time, over many runs. The spike gave nine runs of 3 minutes, each clean but for the `h1` property before its exemption. That is too few to make a property run a PR gate. A later plan decides the gate, from the runs of real PRs.
 2. A real UI bug that a property run finds. Each spike run of the clean tree was clean. Only planted faults fired.
 3. The Linux binary and the Chromium of Playwright in CI. Fact 18 ran on macOS. The first CI run of PR-1 shows it, because the project "rules" runs `property-run-rules.spec.ts`.
-4. An API response of 4xx or 5xx. No property of this plan reads it, and a run with no key gets 503 on each route that calls a model. A sixth property for the other routes needs a go from Brian.
+4. An API response of 4xx or 5xx. No property reads it. Brian cut that property, because Bombadil reads status 0 for some responses (fact 28). The smoke run fails on each such response of its flows.
 5. WebKit, touch, and a real phone. Bombadil drives Chromium with a mouse only. The 390x660 run of AT-2 sets a size, not a device.
 6. The answer states of the front door and of the grade. A run with no key sees only the wait state and the error state of each.
-7. norcal after its Lock of 2026-12-15. AT-6 sets `BUILD_NOW` before the Lock, as `check:grade-bar` does.
-8. The word lists of properties 1 and 2 on each old week. A run opens the pages that random clicks reach, not each page.
+7. norcal after its Lock of 2026-12-15. AT-10 sets `BUILD_NOW` before the Lock, as `check:grade-bar` does.
+8. The text properties on each old week. A run opens the pages that random clicks reach, not each page.
+9. A title for the team pick of the front door. Property 14 exempts `/`. A title there is a separate `4ag:fix`, if Brian wants it.
+10. Each planted fault of PR-4 in a temp site. The spike proved each state property only on the clean tree.
 
 ## Comments
