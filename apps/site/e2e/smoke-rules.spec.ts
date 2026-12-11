@@ -337,6 +337,75 @@ test("a layer that fades out is no overlap, because the check waits for the anim
   expect(result.failures).toEqual([]);
 });
 
+/*
+ * The week page with a text that glides by script, frame by frame, as a layout glide of Framer Motion does, so it runs no
+ * animation of the page. A tap on Ask starts the glide, after the answer of the API when api is set.
+ */
+const GLIDE_PAGE = ({
+  from,
+  to,
+  ms,
+  api = "",
+}: {
+  from: number;
+  to: number;
+  ms: number;
+  api?: string;
+}) =>
+  WEEK_PAGE.replace(
+    "</body>",
+    `<p id="mover" style="position:absolute;top:${from}px;left:16px;margin:0;font-size:32px">Next game</p>
+  <button id="ask" style="position:absolute;top:480px;left:16px">Ask</button>
+  <script>
+    const mover = document.getElementById("mover");
+    const glide = () => {
+      const start = performance.now();
+      const step = (now) => {
+        const done = Math.min(1, (now - start) / ${ms});
+        mover.style.top = ${from} + (${to} - ${from}) * done + "px";
+        if (done < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    document.getElementById("ask").onclick = () => ("${api}" ? fetch("${api}/slow").then(glide) : glide());
+  </script></body>`,
+  );
+const ASK = bullet("Ask", ['bin/verify browser click --role button --name "Ask"']);
+
+test("a text that glides off another text is no overlap, because the check reads the layout at rest", async () => {
+  const { result } = await smoke({ week: GLIDE_PAGE({ from: 16, to: 216, ms: 1500 }) }, [
+    week([SEE_WEEK, ASK]),
+  ]);
+  expect(result.failures).toEqual([]);
+});
+
+/* A stand-in API that answers each call after the given time, as a slow call to Claude does, and allows each origin. */
+async function slowApi(ms: number): Promise<{ url: string; close: () => Promise<void> }> {
+  const server = createServer((request, response) => {
+    response.setHeader("access-control-allow-origin", "*");
+    setTimeout(() => response.end("ok"), ms);
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  const { port } = server.address() as AddressInfo;
+  return {
+    url: `http://127.0.0.1:${port}`,
+    close: () => new Promise<void>((done) => server.close(() => done())),
+  };
+}
+
+test("a text that glides over another text after a late API answer and rests there fails the size", async () => {
+  const api = await slowApi(1500);
+  try {
+    const page = GLIDE_PAGE({ from: 216, to: 16, ms: 600, api: api.url });
+    const { result } = await smoke({ week: page }, [week([SEE_WEEK, ASK])], { api: () => api.url });
+    expect(result.failures).toHaveLength(2);
+    for (const line of result.failures)
+      expect(line).toMatch(/: overlap: <h1> "Week 10" and <p#mover> "Next game"$/);
+  } finally {
+    await api.close();
+  }
+});
+
 test("a page error, a console error, and an API response of 4xx each fail the size", async () => {
   const pages = {
     thrown: `<html><body><h1>Week 10</h1><script>throw new Error("boom")</script></body></html>`,

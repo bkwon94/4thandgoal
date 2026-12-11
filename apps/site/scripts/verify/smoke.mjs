@@ -53,25 +53,71 @@ async function driveBullet(page, bullet, { url, proof, log }) {
   return null;
 }
 
-/* The longest time in ms that the overlap check waits for the running animations of the page, such as an exit. */
-const SETTLE_MS = 3000;
+/* The longest time in ms that the overlap check waits for the layout of the page to rest. */
+const SETTLE_MS = 10_000;
 
 /*
- * The first overlap of two texts on the page, read from the top of the page after its animations end. A sticky bar covers
- * the text that scrolls under it by design, and a closed layer fades out over the page, so the check reads the state that
- * the recipe left, settled and scrolled to its top.
+ * The requests of the page with no answer yet. The set fills and empties while the page runs. A response ends a request,
+ * because a fetch whose page never reads the body fires no requestfinished.
  */
-async function overlapAtTop(page) {
-  await page.evaluate((cap) => {
-    window.scrollTo(0, 0);
-    const finite = document
-      .getAnimations()
-      .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime));
-    return Promise.race([
-      Promise.all(finite.map((animation) => animation.finished.catch(() => undefined))),
-      new Promise((done) => setTimeout(done, cap)),
-    ]).then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-  }, SETTLE_MS);
+function openRequests(page) {
+  const open = new Set();
+  page.on("request", (request) => open.add(request));
+  page.on("response", (response) => open.delete(response.request()));
+  page.on("requestfailed", (request) => open.delete(request));
+  return open;
+}
+
+/*
+ * Whether the layout of the page rests: the boxes of the visible texts are the same in two frames in a row, and no
+ * animation with an end runs. A glide by script, as a layout glide of Framer Motion, runs no animation of the page, so
+ * only the boxes show it.
+ */
+function isAtRest(page) {
+  return page.evaluate(() => {
+    const boxes = () => {
+      const lines = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const owner = node.parentElement;
+        if (!owner || !node.textContent?.trim()) continue;
+        if (!owner.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const box of range.getClientRects())
+          lines.push([box.left, box.top, box.width, box.height].map(Math.round).join(","));
+      }
+      return lines.join(" ");
+    };
+    const animates = () =>
+      document
+        .getAnimations()
+        .some(
+          (animation) =>
+            animation.playState === "running" &&
+            Number.isFinite(animation.effect?.getComputedTiming().endTime),
+        );
+    return new Promise((done) =>
+      requestAnimationFrame(() => {
+        const first = boxes();
+        requestAnimationFrame(() => done(!animates() && boxes() === first));
+      }),
+    );
+  });
+}
+
+/*
+ * The first overlap of two texts on the page, read from the top of the page when its layout rests. A sticky bar covers the
+ * text that scrolls under it by design, a closed layer fades out over the page, and a late answer of the API moves the
+ * chips of the front door, so the check reads the state that the recipe left: scrolled to its top, with no request open,
+ * and at rest. At the limit it reads the page as it is.
+ */
+async function overlapAtRest(page, requests) {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  for (const limit = Date.now() + SETTLE_MS; Date.now() < limit;) {
+    const quiet = requests.size === 0;
+    if ((await isAtRest(page)) && quiet && requests.size === 0) break;
+  }
   return findOverlap(page);
 }
 
@@ -92,6 +138,7 @@ async function driveSize(browser, size, feature, options) {
   const context = await browser.newContext({ ...size.context, reducedMotion: "no-preference" });
   const page = await context.newPage();
   const causes = watchPage(page, url, api);
+  const requests = openRequests(page);
   let drove = true;
   try {
     for (const bullet of feature.bullets) {
@@ -108,7 +155,7 @@ async function driveSize(browser, size, feature, options) {
       }
       log(`ok: ${where}: ${bullet.label}`);
     }
-    const overlap = drove ? await overlapAtTop(page) : null;
+    const overlap = drove ? await overlapAtRest(page, requests) : null;
     if (overlap) causes.push(`overlap: ${overlap}`);
   } catch (error) {
     causes.push(error.message.split("\n")[0]);
