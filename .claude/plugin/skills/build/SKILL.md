@@ -15,7 +15,7 @@ This skill is a variation of the pstack playbooks `feature` and `autopilot-stack
 2. A fresh builder subagent builds each section. At most 3 subagents run at a time. The groups of step 2 are the throughput checkpoint of `feature`.
 3. Each builder runs `make check-fast` only. CI runs the full suite. No `arena`, swarm, or `interrogate` step runs.
 4. The builder records the evidence of each test. It gives no Test verdict, and it writes no `EVIDENCE.md`.
-5. The smoke run of the `verify` skill and a fresh Judge replace the swarm verification of `autopilot-full`.
+5. The smoke run of the `4ag:verify` skill and a fresh Judge replace the swarm verification of `autopilot-full`.
 6. Nobody merges, rebases a pushed branch, or pushes with force. Brian merges. No `/loop` audit runs.
 7. STE is the style. No `/deslop`, `control-ui`, or Bugbot step runs. A PR title and body never name a league manager or a team.
 
@@ -31,7 +31,7 @@ finds the plan file and the section from the branch name. Never change `PLAN.md`
 
 1. In the main checkout, run `git fetch origin main`, then `git merge --ff-only origin/main` on `main`.
 2. Run `python3 scripts/preflight.py build <feature>`.
-3. Read the plan file on the branch `<feature>`, and `.claude/skills/verify/SKILL.md`.
+3. Read the plan file on the branch `<feature>`, and `.claude/plugin/skills/verify/SKILL.md`.
 4. If a branch of a section has an open PR, skip that section. `gh pr list --head <branch> --state open` lists it.
 
 ## Step 2: the groups
@@ -62,22 +62,31 @@ fails with exit 126, so run unset -f node first, or call pnpm exec node.
 
 1. Name the data shape first. Build the Change box test-first with the skill tdd, with real data and no mock.
    Build the test of the Perf box as a real test. Run each test file that the section changes: make check-fast selects only some.
-2. Run make check-fast BASE=<base> at the root of the worktree. It must pass. Run no full suite.
-3. Commit with a plain git commit. The hook must pass. Never use --no-verify. Push nothing. Never change PLAN.md.
-4. Record the evidence of each test AT-<k> of the Live box in .scratch/<run>/evidence/AT-<k>/.
+2. Change the feature file in .claude/plugin/skills/verify/features/ of each feature that the section changes.
+   Run its recipe on the live app with bin/verify map drive <feature>. Then run bin/verify map check. It must pass.
+3. Run make check-fast BASE=<base> at the root of the worktree. It must pass. Run no full suite.
+4. Commit with a plain git commit. The hook must pass. Never use --no-verify. Push nothing. Never change PLAN.md.
+5. Record the evidence of each test AT-<k> of the Live box in .scratch/<run>/evidence/AT-<k>/.
    Each text file starts with the line "$ <the command that made it>".
    The evidence shows each value of the Then line, with the command that printed it.
-   A site test: write steps.json, then run pnpm --dir apps/site evidence <run> AT-<k>.
-   Save the command and its output as command.txt beside the shots.
-   A test with Flow: none: run the command of its When line, and save the command and its output as output.txt.
-5. If the change alters the pipeline output on purpose, add one line per value to .scratch/<feature>/REBUILD.md,
+   Follow the section Evidence of .claude/plugin/skills/verify/SKILL.md. Run bin/verify launch --client <slug> one time.
+   Find each handle with bin/verify browser snapshot before you drive a page.
+   Drive each site test in one recorded session, at the size and in the feature of its test:
+   bin/verify browser open <route> --size <size> --record <evidence folder> --feature <sub-feature id> --entry "<entry point>".
+   Send one bin/verify browser command per user action. The CLI writes each command and the state after it to session.txt.
+   Write an ARIA snapshot and a shot for each value of the Then line, with --path in the evidence folder.
+   If the data cannot reach a path, run bin/verify browser note --unreachable "<unmet precondition>" after the failed command.
+   Never prove that path through a different path. End each session with bin/verify browser close.
+   A test with Flow: none: run each command of its When line with bin/verify run --out <evidence folder>/<step> -- <command>.
+   Each output.txt holds the command, the stdout, the stderr, and the exit code. Run bin/verify cleanup at the end.
+6. If the change alters the pipeline output on purpose, add one line per value to .scratch/<feature>/REBUILD.md,
    in the shape "- <client> <file> <JSON path>: <reason>", with the exact path, such as "- cpc page.json $.leaders[0].rows[3]: <reason>".
    A prose path matches nothing, and the check "Diff the render of main and the PR" goes red. Get the exact list
    with a checkout of main in the scratchpad of your session, <scratchpad>:
    git worktree add --detach <scratchpad>/base main
    python3 scripts/rebuild.py --base <scratchpad>/base --head . --approved .scratch/<feature>/REBUILD.md
    Turn each line "changed but not listed: <client> <file> <path>" into a list line with its reason. Then run git checkout -- clients/ and git worktree remove --force <scratchpad>/base.
-6. Commit the evidence. Give no Test verdict. Report the commits, the test count, and each evidence file.
+7. Commit the evidence. Give no Test verdict. Report the commits, the test count, and each evidence file.
 
 If you cannot make the section true, put back each changed file and return STUCK: <what I tried / what failed / what I need>.
 
@@ -92,9 +101,11 @@ A `STUCK` reply stops the section and each section stacked on it. Tell Brian the
 
 Run the smoke run of each section before its Judge. Run one smoke run at a time.
 
-1. Pick the flows with `pnpm --dir apps/site pick --base <base>`. Add each flow that a test of the Live box names.
-2. Run `pnpm --dir apps/site smoke --out .scratch/<run>/evidence/smoke <flow name> ...`. The folder gets `smoke.log` and the shots.
-3. Commit the smoke folder. A test with `Flow: none` gets no flow here. Its `output.txt` is its evidence.
+1. Pick the features with `bin/verify pick --base <base>` in the worktree. Add each feature that a test of the Live box names.
+2. Source `~/.secrets` in the same shell for a feature that calls Claude. Never print a key.
+3. Run `bin/verify smoke --out .scratch/<run>/evidence/smoke <feature> ...`. The folder gets `smoke.log` and the proof of each size.
+   The run uses the live instance when Doctor is green, so it builds nothing. Otherwise it launches its own instance and stops it.
+4. Commit the smoke folder. A test with `Flow: none` gets no feature here. Its `output.txt` is its evidence.
 
 Skip the smoke run when the diff has no change under `apps/site/` or `apps/api/` and each test says `Flow: none`.
 A red smoke run gets one fix round. A red smoke run after the fix round stops the section before the Judge. Tell Brian the log.
@@ -108,13 +119,16 @@ A red smoke run gets one fix round. A red smoke run after the fix round stops th
 You are the Judge of the tests of one section of a plan. You did not build the work. Give each test a Test verdict from its evidence only.
 
 Read only the Live box of the section PR-<n> of <worktree>/.scratch/<feature>/PLAN.md, the folder <worktree>/.scratch/<run>/evidence/,
-and <worktree>/.scratch/<feature>/REBUILD.md if it exists. The folder evidence/smoke/ holds smoke.log and the shots of the smoke run.
+and <worktree>/.scratch/<feature>/REBUILD.md if it exists. The folder evidence/smoke/ holds smoke.log and the proof files of the smoke run.
 Read no code, no diff, and no other file. Run no git command.
 
 For each test AT-<k> of the Live box: skip a test with the word Retired in its title. Read its Then line. Open each file
 of evidence/AT-<k>/. Look at each image. The first line of each text file is the command that made it.
+A site test has session.txt, the record of the drive. Its first line is the open command, then the sub-feature id and the
+entry point. Each line that starts with "$ " is one command, and the lines under it are its result and the state of the page after it.
 Give PASS only if the files show that the Then line is true. Give FAIL if a file is missing or the files show something else.
-Give BLOCKED if the test cannot run as written. A FAIL or a BLOCKED gets one sentence of reason.
+Give BLOCKED if the test cannot run as written. Give BLOCKED to a test whose session.txt has an unreachable: line, unless its Then line asks for that line.
+A FAIL or a BLOCKED gets one sentence of reason.
 If REBUILD.md exists, give FAIL to a test whose reason in it fits no Then line.
 
 Write <worktree>/.scratch/<run>/VERDICTS.md with exactly this shape:

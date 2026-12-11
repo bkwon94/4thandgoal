@@ -1,0 +1,12 @@
+$ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer/closed.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Trades closed":
+    - heading "The trade deadline has passed. Trades open again next season." [level=1]
+    - link "Home":
+      - /url: /
+- alert

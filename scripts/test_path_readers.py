@@ -20,6 +20,12 @@ REASONS = {
     "apps/site/scripts/export-closed.test.mjs": "It reads only the temp file that it writes.",
     "apps/site/scripts/run-with-api.test.mjs": "It reads only the temp files that its stand-in runs write.",
     "apps/site/scripts/network-leak-check.test.mjs": "It reads apps/site/package.json, which runs the full site suite.",
+    "apps/site/scripts/verify/cli.test.mjs": "It reads only the temp files that its run commands write.",
+    "apps/site/scripts/verify/map.test.mjs": "It reads the feature map of .claude/plugin/skills/verify/, and a path under "
+                                              ".claude/ runs the full set.",
+    "apps/site/scripts/verify/doctor.test.mjs": "It reads only the temp folders and the temp git repo that it writes.",
+    "apps/site/scripts/verify/record.test.mjs": "It reads the temp records that it writes, and the feature map of "
+                                                 ".claude/plugin/skills/verify/, and a path under .claude/ runs the full set.",
     "apps/site/scripts/typecheck.test.mjs": "It reads apps/site/package.json, which runs the full site suite, and "
                                             "a temp folder that it writes.",
 }
@@ -101,7 +107,7 @@ class TheRuleTest(unittest.TestCase):
         named_scripts = {name for path in sources for name in re.findall(r"scripts/([\w.-]+\.mjs)", (REPO / path).read_text())}
         package = (REPO / "apps/site/package.json").read_text()
         named_scripts |= set(re.findall(r"node scripts/([\w.-]+\.mjs)", package.split('"check:browser"')[1].split("\n")[0]))
-        self.assertIn("run-ports.mjs", named_scripts)
+        self.assertIn("playwright-shard.mjs", named_scripts)
         for name in sorted(named_scripts):
             with self.subTest(script=name):
                 self.assertIn(SITE_BROWSER, readers(f"apps/site/scripts/{name}"))

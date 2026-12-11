@@ -53,15 +53,17 @@ def package_root(readme: Path) -> Path:
     return ROOT
 
 
-_TRACKED: list[str] | None = None
+_TRACKED: str | None = None
 
 
-def tracked_files() -> list[str]:
+def tracked_files() -> str:
+    """Each tracked path, one per line, with a line end after the last path."""
     global _TRACKED
     if _TRACKED is None:
-        _TRACKED = subprocess.run(
+        names = subprocess.run(
             ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
         ).stdout.split()
+        _TRACKED = "\n".join(names) + "\n"
     return _TRACKED
 
 
@@ -82,7 +84,7 @@ def ignored(paths: list[Path]) -> set[Path]:
 def tail_of_a_tracked_path(token: str) -> bool:
     """A README of a Python package names a file from its import root, such as league/jev_port.py."""
     path = re.sub(r":\d+$", "", token).rstrip("/")
-    return any(name.endswith("/" + path) or ("/" + path + "/") in name for name in tracked_files())
+    return ("/" + path + "\n") in tracked_files() or ("/" + path + "/") in tracked_files()
 
 
 def offenses() -> list[str]:

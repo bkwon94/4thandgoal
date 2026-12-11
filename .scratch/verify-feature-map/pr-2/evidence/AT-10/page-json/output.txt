@@ -1,0 +1,6 @@
+$ make -C apps/pipeline page-json CLIENT=cpc WEEK=13
+--- stdout
+uv run --exact --package cornerstone cornerstone page-json --client cpc --season 2026 --week 13
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/clients/cpc/build/2026/week-13/page.json
+--- stderr
+exit code: 0

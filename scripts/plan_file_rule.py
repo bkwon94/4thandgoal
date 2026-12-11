@@ -1,5 +1,5 @@
 """
-Fails on a PR section of a plan file with a missing box, and on a test of a Live box with no flow of flows.json, no When, or no Then.
+Fails on a PR section of a plan file with a missing box, and on a test of a Live box with no feature of pick.json, no When, or no Then.
 Run `python3 scripts/plan_file_rule.py [root]`. The exit code is 1 when a tracked file breaks a rule. See ADR 0042.
 """
 import json
@@ -18,11 +18,11 @@ NOT_APPLICABLE = re.compile(r"^n/a: \S")
 NO_FLOW = re.compile(r"^none: \S")
 TEST_BLOCK = re.compile(r"^AT-.*?(?=\n\n|\Z)", re.MULTILINE | re.DOTALL)
 GOOD_ID = re.compile(r"^AT-([1-9]\d*): \S")
-FLOWS = Path(__file__).resolve().parent.parent / ".claude" / "skills" / "verify" / "flows.json"
+PICK = Path(__file__).resolve().parent.parent / ".claude" / "plugin" / "skills" / "verify" / "pick.json"
 
 
-def flow_names() -> set[str]:
-    return {flow["name"] for flow in json.loads(FLOWS.read_text())}
+def feature_names() -> set[str]:
+    return {feature["name"] for feature in json.loads(PICK.read_text())}
 
 
 def test_offenses(path: str, text: str, block: re.Match, flows: set[str]) -> list[Offense]:
@@ -41,9 +41,9 @@ def test_offenses(path: str, text: str, block: re.Match, flows: set[str]) -> lis
     for number, item in enumerate(lines, start=line):
         flow = item.removeprefix("Flow:").strip().strip("`").rstrip(".")
         if item.startswith("Flow:") and flow not in flows and not NO_FLOW.match(flow):
-            found.append(Offense(path, number, "plan/flow", f"{name} names the flow {flow!r}, and flows.json has no such flow.",
-                                 "each test of a Live box names a flow of .claude/skills/verify/flows.json, or none: <reason>",
-                                 "write the name of a flow of flows.json, or none: <reason> for a test with no site flow."))
+            found.append(Offense(path, number, "plan/flow", f"{name} names the feature {flow!r}, and pick.json has no such feature.",
+                                 "each test of a Live box names a feature of .claude/plugin/skills/verify/pick.json, or none: <reason>",
+                                 "write the name of a feature of pick.json, or none: <reason> for a test with no site feature."))
     return found
 
 
@@ -79,7 +79,7 @@ def plan_offenses(path: str, text: str, flows: set[str]) -> list[Offense]:
 
 def offenses(files: dict[str, str]) -> list[Offense]:
     plans = {path: text for path, text in files.items() if PLAN.match(path)}
-    flows = flow_names() if plans else set()
+    flows = feature_names() if plans else set()
     return [offense for path, text in plans.items() for offense in plan_offenses(path, text, flows)]
 
 

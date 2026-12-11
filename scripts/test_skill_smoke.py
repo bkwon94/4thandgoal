@@ -1,15 +1,17 @@
 """
-Tests the skill text of 4ag:build and 4ag:fix for the smoke run and the proof (AT-12, AT-13).
-Each case reads the real skill files and checks that they name the smoke run, its folder, the stop, and the blocks.
+Tests the skill text of 4ag:build and 4ag:fix for the smoke run and the proof, and of 4ag:verify for the report.
+Each case reads the real skill files and checks that they name the smoke run of the CLI, its folder, the stop, and the blocks.
 """
 import re
 import unittest
 from pathlib import Path
 
-SKILLS = Path(__file__).resolve().parent.parent / ".claude" / "plugin" / "skills"
+REPO = Path(__file__).resolve().parent.parent
+SKILLS = REPO / ".claude" / "plugin" / "skills"
 BUILD = SKILLS / "build"
 FIX_ROUND = BUILD / "fix-round.md"
 FIX = SKILLS / "fix"
+VERIFY = SKILLS / "verify"
 
 
 def text(path: Path) -> str:
@@ -25,7 +27,18 @@ class BuildSmokeTest(unittest.TestCase):
         skill = text(BUILD / "SKILL.md")
         self.assertIn("evidence/smoke/", skill)
         self.assertIn("smoke.log", skill)
-        self.assertIn("pnpm --dir apps/site smoke --out", skill)
+        self.assertIn("bin/verify smoke --out .scratch/<run>/evidence/smoke", skill)
+        self.assertIn("bin/verify pick --base <base>", skill)
+
+    def test_the_builder_changes_the_feature_file_of_each_feature_that_it_changes(self):
+        brief = re.search(r"```text\n(Read <pstack>.+?)```", text(BUILD / "SKILL.md"), re.S).group(1)
+        self.assertRegex(brief, r"Change the feature file in \.claude/plugin/skills/verify/features/ of each feature that the section changes\.")
+        self.assertIn("bin/verify map check", brief)
+
+    def test_the_fix_round_names_the_evidence_step_of_the_brief(self):
+        brief = re.search(r"```text\n(Read <pstack>.+?)```", text(BUILD / "SKILL.md"), re.S).group(1)
+        step = re.search(r"as step (\d+) of the builder brief", text(FIX_ROUND)).group(1)
+        self.assertRegex(brief, rf"\n{step}\. Record the evidence of each test")
 
     def test_a_red_run_stops_before_the_judge(self):
         self.assertRegex(text(BUILD / "SKILL.md"), r"(?i)red smoke run[^\n]*stop[^\n]*before the Judge")
@@ -48,6 +61,35 @@ class BuildSmokeTest(unittest.TestCase):
         self.assertNotIn("EVIDENCE.md", brief)
 
 
+class RecordedEvidenceTest(unittest.TestCase):
+    OLD = re.compile(r"steps\.json|pnpm (--dir apps/site )?evidence")
+
+    def builder(self) -> str:
+        return re.search(r"```text\n(Read <pstack>.+?)```", text(BUILD / "SKILL.md"), re.S).group(1)
+
+    def judge(self) -> str:
+        return re.search(r"````text\n(You are the Judge.+?)````", text(BUILD / "SKILL.md"), re.S).group(1)
+
+    def test_the_builder_drives_each_site_test_with_a_recorded_session(self):
+        brief = self.builder()
+        for words in ("bin/verify launch", "bin/verify browser snapshot", "--record", "--feature", "--entry",
+                      "bin/verify browser note --unreachable", "bin/verify run --out", "bin/verify cleanup"):
+            self.assertIn(words, brief)
+
+    def test_the_judge_reads_the_session_record_and_blocks_an_unreachable_path(self):
+        brief = self.judge()
+        self.assertIn("session.txt", brief)
+        self.assertIn("Give BLOCKED to a test whose session.txt has an unreachable: line, unless its Then line asks for that line.", brief)
+
+    def test_no_skill_names_the_step_list_or_the_old_evidence_run(self):
+        found = [f"{path.relative_to(REPO)}:{number}: {line}" for path in sorted(SKILLS.rglob("*.md"))
+                 for number, line in enumerate(path.read_text().splitlines(), start=1) if self.OLD.search(line)]
+        self.assertEqual(found, [])
+
+    def test_the_evidence_script_is_gone_from_the_site_package(self):
+        self.assertNotIn('"evidence":', (REPO / "apps" / "site" / "package.json").read_text())
+
+
 class FixSkillTest(unittest.TestCase):
     def test_skill_names_its_playbook_and_keeps_the_notice(self):
         skill = text(FIX / "SKILL.md")
@@ -60,13 +102,32 @@ class FixSkillTest(unittest.TestCase):
 
     def test_a_ui_change_gets_the_smoke_run_of_the_picked_flows(self):
         skill = text(FIX / "SKILL.md")
-        self.assertIn("pnpm --dir apps/site pick --base main", skill)
-        self.assertIn("pnpm --dir apps/site smoke --out", skill)
+        self.assertIn("bin/verify pick --base main", skill)
+        self.assertIn("bin/verify smoke --out", skill)
 
     def test_skill_checks_names_and_never_merges(self):
         skill = text(FIX / "SKILL.md")
         self.assertIn("python3 scripts/names.py", skill)
         self.assertNotIn("gh pr merge", skill)
+
+
+class OldSmokeCommandTest(unittest.TestCase):
+    OLD = re.compile(r"pnpm (--dir apps/site )?(smoke|pick)\b")
+
+    def files(self) -> list[Path]:
+        skills = sorted((REPO / ".claude").rglob("*.md"))
+        agents = sorted(REPO.glob("AGENTS.md")) + sorted((REPO / "apps").glob("*/AGENTS.md"))
+        return skills + agents + sorted((REPO / "docs" / "agents").rglob("*.md"))
+
+    def test_no_skill_file_and_no_agents_file_names_the_pnpm_smoke_or_pick(self):
+        found = [f"{path.relative_to(REPO)}:{number}: {line}" for path in self.files()
+                 for number, line in enumerate(path.read_text().splitlines(), start=1) if self.OLD.search(line)]
+        self.assertEqual(found, [])
+
+    def test_the_old_commands_are_gone_from_the_site_package(self):
+        scripts = (REPO / "apps" / "site" / "package.json").read_text()
+        self.assertNotIn('"smoke":', scripts)
+        self.assertNotIn('"pick":', scripts)
 
 
 class PartialJudgeTest(unittest.TestCase):
@@ -86,6 +147,22 @@ class PartialJudgeTest(unittest.TestCase):
         for body in (text(FIX_ROUND), text(BUILD / "SKILL.md")):
             self.assertNotRegex(body, r"(?i)\bcop(y|ies)\b[^\n]*\b(Judge|reply|VERDICTS)")
             self.assertNotRegex(body, r"(?i)orchestrator writes its reply")
+
+
+
+class VerifyReportTest(unittest.TestCase):
+    def report(self) -> str:
+        skill = text(VERIFY / "SKILL.md")
+        self.assertLess(skill.index("## Evidence"), skill.index("## The report"))
+        return skill.split("## The report", 1)[1].split("\n## ", 1)[0]
+
+    def test_the_report_lists_each_step_of_the_run_in_order(self):
+        report = self.report()
+        steps = ["bin/verify launch", "bin/verify doctor", "label", "proof file", "bin/verify cleanup"]
+        self.assertEqual([report.index(step) for step in steps], sorted(report.index(step) for step in steps))
+        for line in ("ok:", "fail:", "skipped:"):
+            self.assertIn(line, report)
+        self.assertRegex(report, r"(?i)no other context")
 
 
 if __name__ == "__main__":

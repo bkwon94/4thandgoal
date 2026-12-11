@@ -88,9 +88,15 @@ class ThePlanFileRule(TrackerCase, unittest.TestCase):
             self.change(line + "\n", "")
             self.assert_one_offense(f"{PATH}:12  plan/test-line", f"AT-1 has no line that starts with {label}")
 
-    def test_a_flow_that_flows_json_does_not_name_is_an_offense(self):
+    def test_a_flow_that_pick_json_does_not_name_is_an_offense(self):
         self.change("Flow: Power rankings", "Flow: The leaders page")
-        self.assert_one_offense(f"{PATH}:13  plan/flow", "'The leaders page'", "flows.json")
+        self.assert_one_offense(f"{PATH}:13  plan/flow", "'The leaders page'", "pick.json")
+
+    def test_a_feature_of_pick_json_passes(self):
+        for name in ("Front door", "Week report", "Analyzer", "Managers"):
+            self.setUp()
+            self.change("Flow: Power rankings", f"Flow: {name}")
+            self.assertEqual(self.report(), "")
 
     def test_a_flow_of_none_with_a_reason_passes(self):
         self.change("Flow: Power rankings", "Flow: none: the change is in the pipeline.")

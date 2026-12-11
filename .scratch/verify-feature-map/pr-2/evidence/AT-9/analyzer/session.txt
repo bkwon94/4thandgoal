@@ -1,0 +1,26 @@
+$ bin/verify map drive analyzer --out .scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer
+drive analyzer: 11 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer
+$ bin/verify browser open /analyze/ --size phone
+  ok: opened http://127.0.0.1:50048/analyze/ ("Trade Analyzer · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 22898
+ok: Open the analyzer
+$ bin/verify browser expect --role heading --name "The trade deadline has passed. Trades open again next season."
+  ok: role heading "The trade deadline has passed. Trades open again next season." is visible
+$ bin/verify browser expect --role link --name Home
+  ok: role link "Home" is visible
+ok: See the closed page (Trades closed)
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer/closed.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/analyze/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer/closed.aria.txt (11 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer/closed.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/analyze/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer/closed.png
+ok: Proof of the closed page (Trades closed)
+skipped: Give the passphrase (Trades open): the build of cpc has Trades closed
+skipped: Pick your team (Trades open): the build of cpc has Trades closed
+skipped: Pick team two (Trades open): the build of cpc has Trades closed
+skipped: Add a player to your side (Trades open): the build of cpc has Trades closed
+skipped: Add a player to team two (Trades open): the build of cpc has Trades closed
+skipped: Grade the trade (Trades open): the build of cpc has Trades closed
+skipped: Proof of the grade (Trades open): the build of cpc has Trades closed
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/analyze/
+ok: Close
+ok: drove analyzer: 4 ok, 7 skipped

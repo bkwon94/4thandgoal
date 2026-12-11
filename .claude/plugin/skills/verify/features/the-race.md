@@ -1,0 +1,40 @@
+# The Race
+
+The Race shows the playoff path of one team: its odds of each seed by final record, the score to beat next week, the league board, and a sim of the next week. A reader with no kept team picks one first. The smoke run drives this recipe as `The Race`.
+
+## Sub-features
+
+- `race-pick` asks a reader with no kept team for a team.
+- `race-odds` shows the card "Your team" with the odds of the team.
+- `race-sim-week` sims the next week, shows its replay, and closes it.
+
+## How to get to it (user POV)
+
+- Choose `Open the menu`, then the link `The Race Your path to the playoffs`.
+- Open the route `/sim/2026/`.
+- Choose the link `Open The Race` in the chapter "The Race" of a week report.
+
+## Driving it with verify
+
+Preconditions:
+
+- An instance of `cpc` is live, and `bin/verify doctor` passes each check.
+- No browser session is open, so the browser has no kept team.
+
+- **Start on another page.** Open the power rankings on a phone. Run `bin/verify browser open /rankings/ --size phone`. The page "Power Rankings" opens.
+- **Open the page (phone, tablet).** Choose the link of the menu sheet. Run `bin/verify browser click --role button --name "Open the menu"`, `bin/verify browser click --role link --name "The Race Your path to the playoffs"`, and `bin/verify browser expect --role heading --name "Pick your team"`. The page asks for a team, with the list "Teams".
+- **Open the page (tablet-wide, desktop).** Choose the link of the site menu of the banner. Run `bin/verify browser click --role link --name "The Race"` and `bin/verify browser expect --role heading --name "Pick your team"`. The page asks for a team, with the list "Teams".
+- **Pick a team.** Choose the first team. Run `bin/verify browser click --selector 'role=list[name="Teams"] >> role=button'` and `bin/verify browser expect --role region --name "Your team"`. The card "Your team" shows the odds of that team.
+- **Proof of the odds.** Capture the card. Run `bin/verify browser snapshot --aria --path <proof>/odds.aria.txt` and `bin/verify browser screenshot --path <proof>/odds.png`. The snapshot holds `region "Your team"` and `region "League board"`.
+- **Sim the next week.** Choose the sim of week 14. Run `bin/verify browser click --role button --name "Sim week 14"` and `bin/verify browser expect --role region --name "Sim replay"`. The replay of week 14 shows.
+- **Proof of the sim.** Capture the replay. Run `bin/verify browser snapshot --aria --path <proof>/sim.aria.txt`. The snapshot holds `region "Sim replay"` with the status "Week 14 games".
+- **Close the replay.** Choose `Close the replay`. Run `bin/verify browser click --role button --name "Close the replay"` and `bin/verify browser expect --role region --name "Your team"`. The replay closes, and the card "Your team" shows again.
+- **Close.** End the session. Run `bin/verify browser close`. The instance stays live.
+
+## Gotchas
+
+- A kept team skips the pick. Each fresh session has no kept team.
+- A phone and an upright tablet show the button "Open the menu". From 1080 px, the banner shows the navigation "Site menu" in its place, with the link "The Race".
+- The buttons of the list "Teams" carry team names, so the handle is the list. The first team is the first name in alphabetic order.
+- The button of the sim names the next week, "Sim week 14" in the data of `cpc`. A publish changes it.
+- The seed buttons and the board rows name odds that change each week.

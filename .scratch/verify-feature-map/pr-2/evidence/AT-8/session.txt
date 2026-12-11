@@ -1,0 +1,165 @@
+$ env -u ANTHROPIC_API_KEY claude -p --plugin-dir .claude/plugin "/4ag:verify Prove the feature power-rankings of cpc. Put the proof in .scratch/verify-feature-map/pr-2/evidence/AT-8." > .scratch/verify-feature-map/pr-2/evidence/AT-8/session.txt
+Warning: Code Mode (experimental) isn't available: claude -p and Agent SDK apps get it only when CLAUDE_CODE_EXPERIMENTAL_CODE_MODE is in the env block of --settings (the SDK's settings option). Starting with the ordinary tools.
+# Report: the feature power-rankings of cpc
+
+Each recipe command printed `ok:`. No command failed, and no bullet was skipped. This report gives no test verdict. The Judge gives it.
+
+`<proof>` is `.scratch/verify-feature-map/pr-2/evidence/AT-8`. Nothing is committed.
+
+## 1. Launch
+
+`bin/verify launch --client cpc`
+
+```
+build cpc: Trades closed
+ok: cpc is live in 4.8 s. Site http://127.0.0.1:52282, API http://127.0.0.1:52283
+```
+
+## 2. Doctor
+
+`bin/verify doctor`
+
+```
+ok site process: pid 59985 is alive
+ok API process: process group 59819 is alive
+ok site port: port 52282 belongs to the site pid 59985
+ok API port: port 52283 belongs to the API group 59819
+ok site page: GET http://127.0.0.1:52282/ gave 200 and names "Cornerstone Fantasy Football League"
+ok API health: GET http://127.0.0.1:52283/health gave 200
+ok API URL in the served code: 1 of 24 scripts hold http://127.0.0.1:52283
+ok source of the build: each file matches the source at launch
+ok: 8 of 8 checks pass for cpc at http://127.0.0.1:52282
+```
+
+## 3. The recipe, by bullet
+
+**Open the ladder.** (`ladder-open`, entry point: the route `/rankings/`)
+
+- `bin/verify browser open /rankings/ --size phone`
+  `ok: opened http://127.0.0.1:52282/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 60418`
+- `bin/verify browser expect --role heading --name "The Ladder"`
+  `ok: role heading "The Ladder" is visible`
+
+**See the latest week.** (`ladder-open`)
+
+- `bin/verify browser expect --role tabpanel --name "Week 13"`
+  `ok: role tabpanel "Week 13" is visible`
+
+**Proof of the latest week.** (`ladder-open`)
+
+- `bin/verify browser snapshot --aria --path <proof>/ladder.aria.txt`
+  `ok: wrote the ARIA snapshot of http://127.0.0.1:52282/rankings/ to .scratch/verify-feature-map/pr-2/evidence/AT-8/ladder.aria.txt (67 lines)`
+- `bin/verify browser screenshot --path <proof>/ladder.png`
+  `ok: wrote a 390x660 shot of http://127.0.0.1:52282/rankings/ to .scratch/verify-feature-map/pr-2/evidence/AT-8/ladder.png`
+- The snapshot holds `heading "The Ladder"`, `tab "Week 13" [selected]`, and the link "Cornerstone Fantasy Football League".
+- The shot is 390 px wide and shows the logo of the league in the banner.
+
+**Switch the week.** (`ladder-week`)
+
+- `bin/verify browser click --role tab --name "Week 12"`
+  `ok: clicked role tab "Week 12"`
+- `bin/verify browser expect --role tabpanel --name "Week 12"`
+  `ok: role tabpanel "Week 12" is visible`
+
+**Open the details of a row.** (`ladder-details`)
+
+- `bin/verify browser click --role button --name "Show the details"`
+  `ok: clicked role button "Show the details"`
+- `bin/verify browser expect --role button --name "Hide the details"`
+  `ok: role button "Hide the details" is visible`
+
+**Proof of the past week.** (`ladder-week`, `ladder-details`)
+
+- `bin/verify browser snapshot --aria --path <proof>/week-12.aria.txt`
+  `ok: wrote the ARIA snapshot of http://127.0.0.1:52282/rankings/#week-12 to .scratch/verify-feature-map/pr-2/evidence/AT-8/week-12.aria.txt (79 lines)`
+- Extra capture: `bin/verify browser screenshot --path <proof>/week-12.png`
+  `ok: wrote a 390x660 shot of http://127.0.0.1:52282/rankings/#week-12 to .scratch/verify-feature-map/pr-2/evidence/AT-8/week-12.png`
+- The snapshot holds `tab "Week 12" [selected]`, `tabpanel "Week 12"`, and `button "Hide the details" [expanded]`.
+
+**Menu entry.** (`ladder-menu`, entry point: `Open the menu`, then the link `Power Rankings The league, ranked`)
+
+- `bin/verify browser click --role button --name "Open the menu"`
+  `ok: clicked role button "Open the menu"`
+- Extra capture: `bin/verify browser snapshot --aria --path <proof>/menu.aria.txt`
+  `ok: wrote the ARIA snapshot of http://127.0.0.1:52282/rankings/#week-12 to .scratch/verify-feature-map/pr-2/evidence/AT-8/menu.aria.txt (99 lines)`
+- Extra capture: `bin/verify browser screenshot --path <proof>/menu.png`
+  `ok: wrote a 390x660 shot of http://127.0.0.1:52282/rankings/#week-12 to .scratch/verify-feature-map/pr-2/evidence/AT-8/menu.png`
+- `bin/verify browser click --role link --name "Power Rankings The league, ranked"`
+  `ok: clicked role link "Power Rankings The league, ranked"`
+- `bin/verify browser expect --role tabpanel --name "Week 13"`
+  `ok: role tabpanel "Week 13" is visible`
+- Extra capture: `bin/verify browser snapshot --aria --path <proof>/menu-entry.aria.txt`
+  `ok: wrote the ARIA snapshot of http://127.0.0.1:52282/rankings/ to .scratch/verify-feature-map/pr-2/evidence/AT-8/menu-entry.aria.txt (67 lines)`
+- Extra capture: `bin/verify browser screenshot --path <proof>/menu-entry.png`
+  `ok: wrote a 390x660 shot of http://127.0.0.1:52282/rankings/ to .scratch/verify-feature-map/pr-2/evidence/AT-8/menu-entry.png`
+- The menu entry started on `/rankings/#week-12`. The link moved the page to week 13, and the URL lost `#week-12`.
+
+**Close.**
+
+- `bin/verify browser close`
+  `ok: closed the webkit session at http://127.0.0.1:52282/rankings/`
+
+## 4. Extra check, outside the recipe
+
+`week-12.png` caught the open transition of the row, so the text of the details is blurred. I opened a second session to get a clear shot. It changed no recipe step.
+
+- `bin/verify browser open /rankings/ --size phone`
+  `ok: opened http://127.0.0.1:52282/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 61213`
+- `bin/verify browser click --role tab --name "Week 12"`
+  `ok: clicked role tab "Week 12"`
+- `bin/verify browser click --role button --name "Show the details"`
+  `ok: clicked role button "Show the details"`
+- `bin/verify browser expect --role button --name "Hide the details"`
+  `ok: role button "Hide the details" is visible`
+- `bin/verify browser expect --role link --name "Manager page" --wait 5`
+  `ok: role link "Manager page" is visible`
+- `bin/verify browser snapshot` printed the snapshot to the terminal. It wrote no file.
+- `bin/verify browser screenshot --path <proof>/week-12-details.png`
+  `ok: wrote a 390x660 shot of http://127.0.0.1:52282/rankings/#week-12 to .scratch/verify-feature-map/pr-2/evidence/AT-8/week-12-details.png`
+- `bin/verify browser close`
+  `ok: closed the webkit session at http://127.0.0.1:52282/rankings/#week-12`
+
+I did not open `week-12-details.png`. `menu.png` shows the same open row with clear text behind the menu.
+
+## 5. Proof files
+
+Each path is under `.scratch/verify-feature-map/pr-2/evidence/AT-8/`.
+
+| File | Sub-feature id | Entry point |
+| --- | --- | --- |
+| `README.md` | each id | both |
+| `drive.log` | each id | both |
+| `ladder.aria.txt` | `ladder-open` | route `/rankings/` |
+| `ladder.png` | `ladder-open` | route `/rankings/` |
+| `week-12.aria.txt` | `ladder-week`, `ladder-details` | route `/rankings/`, tab "Week 12" |
+| `week-12.png` | `ladder-week`, `ladder-details` | route `/rankings/`, tab "Week 12" |
+| `week-12-details.png` | `ladder-details` | route `/rankings/`, tab "Week 12" |
+| `menu.aria.txt` | `ladder-menu` | the menu |
+| `menu.png` | `ladder-menu` | the menu |
+| `menu-entry.aria.txt` | `ladder-menu` | the menu, then the link |
+| `menu-entry.png` | `ladder-menu` | the menu, then the link |
+| `session.txt` | each id | both |
+
+- The recipe has no terminal command, so the folder has no `output.txt`.
+- A search of the proof folder found no key.
+
+## 6. Cleanup
+
+`bin/verify cleanup`
+
+```
+stopped site: pid 59985
+stopped API: process group 59819
+port 52282 (site): free
+port 52283 (API): free
+ok: the instance of cpc is stopped, and each proof file stays
+```
+
+`bin/verify doctor` then exits 2:
+
+```
+fail: no instance is live
+next: bin/verify launch
+```
+
+Next action: give the folder AT-8 to the Judge.

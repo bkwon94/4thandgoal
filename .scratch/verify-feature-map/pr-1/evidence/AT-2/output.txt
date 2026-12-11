@@ -1,0 +1,31 @@
+$ bin/verify browser open / --size phone
+ok: opened http://127.0.0.1:61864/ ("Cornerstone Fantasy Football League") in webkit at 390x660; session pid 42181
+exit code: 0
+
+$ bin/verify browser click --role radio
+ok: clicked role radio
+exit code: 0
+
+$ bin/verify browser click --role button --name Skip
+ok: clicked role button "Skip"
+exit code: 0
+
+$ bin/verify browser click --role button --name "who has the best roster"
+ok: clicked role button "who has the best roster"
+exit code: 0
+
+$ bin/verify browser expect --role dialog --name "What is the league passphrase?"
+ok: role dialog "What is the league passphrase?" is visible
+exit code: 0
+
+$ bin/verify browser expect --role textbox --name "League passphrase" --focused
+ok: role textbox "League passphrase" has the focus
+exit code: 0
+
+$ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-1/evidence/AT-2/sheet.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:61864/ to .scratch/verify-feature-map/pr-1/evidence/AT-2/sheet.aria.txt (33 lines)
+exit code: 0
+
+$ bin/verify browser screenshot --path .scratch/verify-feature-map/pr-1/evidence/AT-2/sheet.png
+ok: wrote a 390x660 shot of http://127.0.0.1:61864/ to .scratch/verify-feature-map/pr-1/evidence/AT-2/sheet.png
+exit code: 0

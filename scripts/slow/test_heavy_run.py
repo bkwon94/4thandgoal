@@ -1,6 +1,6 @@
 """
-Tests scripts/heavy_run.py with real processes, and the heavy runs that go through it: the hook, make check-fast, an
-evidence run, and a smoke run. Each test has its own lock folder, so it takes no slot of the Mac.
+Tests scripts/heavy_run.py with real processes, and the heavy runs that go through it: the hook, make check-fast, and a
+smoke run. Each test has its own lock folder, so it takes no slot of the Mac.
 """
 import os
 import signal
@@ -120,16 +120,13 @@ class TheHeavyRuns(HeavyRunCase):
                                   env=self.env, check=True, capture_output=True, text=True).stdout
             self.assertIn("scripts/heavy_run.py check-fast -- python3 -B scripts/parallel.py", plan)
 
-    def test_the_evidence_run_and_the_smoke_run_wait_for_a_slot(self):
+    def test_the_smoke_run_waits_for_a_slot(self):
         self.holder("one")
         self.holder("two")
-        site = REPO / "apps/site"
-        runs = {"evidence": ["scripts/evidence.mjs", "no-feature"], "smoke": ["scripts/smoke.mjs", "--out", self.folder / "smoke"]}
-        for name, args in runs.items():
-            run = self.start(["node", *map(str, args)], cwd=site)
-            self.assertIn(f"{name}: waits for a free slot", run.stdout.readline())
-            os.kill(run.pid, signal.SIGTERM)
-            self.assertNotEqual(run.wait(timeout=20), 0)
+        run = self.start([str(REPO / "bin/verify"), "smoke", "--out", str(self.folder / "smoke")], cwd=REPO / "apps/site")
+        self.assertIn("smoke: waits for a free slot", run.stdout.readline())
+        os.kill(run.pid, signal.SIGTERM)
+        self.assertNotEqual(run.wait(timeout=20), 0)
 
 
 if __name__ == "__main__":

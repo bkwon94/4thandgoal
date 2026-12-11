@@ -1,0 +1,51 @@
+$ bin/verify map drive week-report --out .scratch/verify-feature-map/pr-2/evidence/AT-9/week-report
+drive week-report: 8 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/week-report
+$ bin/verify browser open /rankings/ --size phone
+  ok: opened http://127.0.0.1:50048/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 22543
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser expect --role dialog --name Pages
+  ok: role dialog "Pages" is visible
+ok: Open the menu
+$ bin/verify browser click --role link --name "Week 13 Scores and recaps"
+  ok: clicked role link "Week 13 Scores and recaps"
+$ bin/verify browser expect --text "Week 13 // Matchup of the Week"
+  ok: text "Week 13 // Matchup of the Week" is visible
+ok: Open the latest week
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/week-report/week-13.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/2026/week-13/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/week-report/week-13.aria.txt (208 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/week-report/week-13.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/2026/week-13/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/week-report/week-13.png
+ok: Proof of the hero
+$ bin/verify browser scroll --role heading --name Standings
+  ok: scrolled role heading "Standings" into view
+$ bin/verify browser expect --role list --name Standings
+  ok: role list "Standings" is visible
+ok: Read the chapters
+$ bin/verify browser scroll --role heading --name "Every game"
+  ok: scrolled role heading "Every game" into view
+$ bin/verify browser click --role button --name "Show the details"
+  ok: clicked role button "Show the details"
+$ bin/verify browser expect --role button --name "Hide the details"
+  ok: role button "Hide the details" is visible
+ok: Open a recap
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser click --role button --name "Past weeks"
+  ok: clicked role button "Past weeks"
+$ bin/verify browser click --role link --name "WK 12"
+  ok: clicked role link "WK 12"
+$ bin/verify browser expect --text "Week 12 // Matchup of the Week"
+  ok: text "Week 12 // Matchup of the Week" is visible
+ok: Open a past week
+$ bin/verify browser scroll --role navigation --name Weeks
+  ok: scrolled role navigation "Weeks" into view
+$ bin/verify browser click --selector "role=navigation[name=\"Weeks\"] >> role=link[name=/^Previous/]"
+  ok: clicked selector role=navigation[name="Weeks"] >> role=link[name=/^Previous/]
+$ bin/verify browser expect --text "Week 11 // Matchup of the Week"
+  ok: text "Week 11 // Matchup of the Week" is visible
+ok: Open the week before
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/2026/week-11/
+ok: Close
+ok: drove week-report: 8 ok, 0 skipped

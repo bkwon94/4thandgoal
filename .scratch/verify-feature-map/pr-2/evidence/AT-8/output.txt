@@ -1,0 +1,20 @@
+$ bin/verify doctor
+fail: no instance is live
+next: bin/verify launch
+exit: 2
+
+$ ls -R .scratch/verify-feature-map/pr-2/evidence/AT-8
+drive.log
+ladder.aria.txt
+ladder.png
+menu-entry.aria.txt
+menu-entry.png
+menu.aria.txt
+menu.png
+output.txt
+README.md
+session.txt
+week-12-details.png
+week-12.aria.txt
+week-12.png
+exit: 0

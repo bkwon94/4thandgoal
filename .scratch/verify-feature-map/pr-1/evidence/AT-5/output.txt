@@ -1,0 +1,33 @@
+$ bin/verify launch --client cpc
+launch cpc: site http://127.0.0.1:61948, API http://127.0.0.1:61949
+build cpc: 4.7 s
+build cpc: Trades closed
+ok: cpc is live in 4.9 s. Site http://127.0.0.1:61948, API http://127.0.0.1:61949
+exit code: 0
+
+$ bin/verify browser open /rankings/
+ok: opened http://127.0.0.1:61948/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 42995
+exit code: 0
+
+$ bin/verify browser screenshot --path .scratch/verify-feature-map/pr-1/evidence/AT-5/ladder.png
+ok: wrote a 390x660 shot of http://127.0.0.1:61948/rankings/ to .scratch/verify-feature-map/pr-1/evidence/AT-5/ladder.png
+exit code: 0
+
+$ bin/verify cleanup
+stopped browser: session pid 42995 and webkit pid 43026
+stopped site: pid 42988
+stopped API: process group 42710
+port 62004 (browser session): free
+port 61948 (site): free
+port 61949 (API): free
+ok: the instance of cpc is stopped, and each proof file stays
+exit code: 0
+
+$ bin/verify doctor
+fail: no instance is live
+next: bin/verify launch
+exit code: 2
+
+$ ls .scratch/verify-feature-map/pr-1/evidence/AT-5
+ladder.png
+exit code: 0

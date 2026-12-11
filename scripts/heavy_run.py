@@ -1,5 +1,5 @@
 """
-Runs one heavy run of the Mac in one of 2 slots: the hook, make check-fast, an evidence run, or a smoke run.
+Runs one heavy run of the Mac in one of 2 slots: the hook, make check-fast, a launch, or a smoke run.
 A third run waits for a free slot with no time limit, so a long wait never fails it, and the wait goes into waits.log.
 Two site runs fit on the Mac. A third run made tests fail their timeouts, so the lock caps heavy runs, not agents.
 waits.log shows if 2 slots are too few. See .scratch/fast-loop/PRD.md, stories 36 to 38.

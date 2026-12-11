@@ -13,6 +13,7 @@ managers and the repo is public, so the tracker is not GitHub Issues (ADR 0021).
 
 A new feature is a plan feature: `.scratch/<feature-slug>/PLAN.md` (ADR 0042). `4ag:plan` writes the plan file.
 The folder also holds `evidence/AT-<n>/` and `VERDICTS.md`, and no `EVIDENCE.md`.
+The evidence of a site test is the session record `session.txt` of `bin/verify` and its proof files. A test with `Flow: none` has `output.txt`.
 
 The plan file starts with its title and two lines, and ends with the comments:
 
@@ -49,8 +50,8 @@ Then: each position shows five leaders.
 - [ ] Perf: n/a: the cut adds no work.
 ```
 
-- The Flow line names a flow of `.claude/skills/verify/flows.json`.
-- A test with no site flow, such as a pipeline test, has the line `Flow: none: <reason>`.
+- The Flow line names a feature of `.claude/plugin/skills/verify/pick.json`.
+- A test with no site feature, such as a pipeline test, has the line `Flow: none: <reason>`.
 - A test id is unique in the plan file. A test whose title holds the word Retired needs no other line.
 - A box with no test says `n/a: <reason>`.
 

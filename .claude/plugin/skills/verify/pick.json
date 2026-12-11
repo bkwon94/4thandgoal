@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Front door",
+    "globs": ["apps/site/src/app/page.tsx", "apps/site/src/app/front-page.tsx", "apps/site/src/app/home-*.tsx", "apps/site/src/app/front-door/**", "apps/site/src/app/_routes/ask/**", "apps/api/**"],
+    "claude": true,
+    "layout": true
+  },
+  {
+    "name": "Week report",
+    "globs": ["apps/site/src/app/_routes/week/**", "packages/week/site/**"],
+    "claude": false,
+    "layout": true
+  },
+  {
+    "name": "Managers",
+    "globs": ["apps/site/src/app/_routes/managers/**", "packages/managers/site/**"],
+    "claude": false,
+    "layout": true
+  },
+  {
+    "name": "Analyzer",
+    "globs": ["apps/site/src/app/_routes/analyzer/**", "packages/analyzer/site/**", "apps/api/**"],
+    "claude": true,
+    "layout": true
+  },
+  {
+    "name": "Power rankings",
+    "globs": ["apps/site/src/app/_routes/rankings/**", "packages/rankings/site/**"],
+    "claude": false,
+    "layout": false
+  },
+  {
+    "name": "Midseason report",
+    "globs": ["apps/site/src/app/_routes/midseason/**", "packages/midseason/site/**"],
+    "claude": false,
+    "layout": false
+  },
+  {
+    "name": "The Race",
+    "globs": ["apps/site/src/app/_routes/sim/**", "packages/sim/site/**"],
+    "claude": false,
+    "layout": true
+  }
+]

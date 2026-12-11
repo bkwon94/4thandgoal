@@ -133,7 +133,7 @@ class TheSitePaths(unittest.TestCase):
                 self.assertEqual(selection.groups, SITE)
 
     def test_the_flow_list_of_the_smoke_run_still_forces_the_full_set(self):
-        self.assertTrue(select(REPO, [".claude/skills/verify/flows.json"]).full)
+        self.assertTrue(select(REPO, [".claude/plugin/skills/verify/flows.json"]).full)
 
     def test_a_fixture_that_a_site_test_reads_with_fs_selects_that_test(self):
         # AT-4.

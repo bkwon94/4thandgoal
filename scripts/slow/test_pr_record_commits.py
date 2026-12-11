@@ -14,6 +14,8 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from test_pr_record import GIT_ENV, JUDGE, rejudge, rule_ids, run  # noqa: E402
 
+PLAN = Path(__file__).resolve().parent.parent / "fixtures" / "verdict" / "plan"
+
 
 class TheCommitsOfThePr(unittest.TestCase):
     """A temp repo: main holds the feature, and the PR range holds the commits of each case."""
@@ -77,6 +79,28 @@ class TheCommitsOfThePr(unittest.TestCase):
         self.assertIn("VERDICTS.md has 3 Judge rounds", output)
         self.assertIn("The limit is 2.", output)
 
+    def change_a_test(self) -> None:
+        self.edit("ACCEPTANCE.md", "has a `bye_week` number", "has a `bye_week` number or none")
+        self.edit("ACCEPTANCE.md", "None yet.", "- 2026-12-08: AT-1 allows no bye week. Brian approved.")
+        self.commit("Change AT-1")
+
+    def test_a_change_of_a_test_starts_a_new_count_of_judge_rounds(self):
+        for note in ("round 1", "round 2"):
+            self.judge_round(note)
+        self.change_a_test()
+        self.judge_round("round 3")
+        code, output = self.check()
+        self.assertEqual(code, 0, output)
+
+    def test_a_third_judge_round_after_a_change_of_a_test_is_an_offense(self):
+        self.judge_round("round 1")
+        self.change_a_test()
+        for note in ("round 2", "round 3", "round 4"):
+            self.judge_round(note)
+        code, output = self.check()
+        self.assertEqual(rule_ids(output), ["judge/rounds"], output)
+        self.assertIn("VERDICTS.md has 3 Judge rounds", output)
+
     def test_at_19_a_changed_then_line_with_no_revision_is_an_offense(self):
         self.edit("ACCEPTANCE.md", "has a `bye_week` number", "has a `bye_week` number or none")
         self.commit("Change AT-1")
@@ -120,6 +144,36 @@ class TheCommitsOfThePr(unittest.TestCase):
             run(str(self.feature / "ACCEPTANCE.md"), "--verdicts", str(self.feature / "VERDICTS.md"),
                 "--feature", str(outside), "--commits", f"{self.base}..HEAD")
         self.assertIn(f"git rev-parse --show-prefix failed in {outside}", str(stop.exception.code))
+
+
+    def test_a_section_in_the_ci_layout_counts_the_rounds_after_the_last_change_of_the_plan_file(self):
+        plan = self.repo / ".scratch" / "bye-week"
+        section = plan / "pr-1"
+        section.mkdir(parents=True)
+        shutil.copy(PLAN / "PLAN.md", plan / "PLAN.md")
+        shutil.copy(PLAN / "VERDICTS.md", section / "VERDICTS.md")
+        self.commit("Write the plan")
+        base = self.git("rev-parse", "HEAD").strip()
+        for note in ("round 1", "round 2", "change", "round 3", "round 4", "round 5"):
+            path = plan / "PLAN.md" if note == "change" else section / "VERDICTS.md"
+            path.write_text(path.read_text() + f"{note}\n")
+            self.commit(note)
+        workspace = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, workspace)
+        clone = workspace / "head"
+        subprocess.run(["git", "clone", "-q", "--no-checkout", str(self.repo), str(clone)], check=True, env=GIT_ENV)
+        subprocess.run(["git", "-C", str(clone), "sparse-checkout", "set", "--no-cone", "/.scratch/bye-week/pr-1/"],
+                       check=True, env=GIT_ENV)
+        subprocess.run(["git", "-C", str(clone), "checkout", "-q", "main"], check=True, env=GIT_ENV)
+        self.assertFalse((clone / ".scratch" / "bye-week" / "PLAN.md").exists())
+        downloaded = workspace / ".scratch" / "bye-week"
+        downloaded.mkdir(parents=True)
+        shutil.copy(plan / "PLAN.md", downloaded / "PLAN.md")
+        code, output = run(str(downloaded / "PLAN.md"), "--verdicts", str(clone / ".scratch" / "bye-week" / "pr-1" / "VERDICTS.md"),
+                           "--feature", str(clone / ".scratch" / "bye-week" / "pr-1"), "--commits", f"{base}..HEAD",
+                           "--section", "PR-1")
+        self.assertIn("judge/rounds", rule_ids(output), output)
+        self.assertIn("VERDICTS.md has 3 Judge rounds after the last change of PLAN.md", output)
 
 
 if __name__ == "__main__":

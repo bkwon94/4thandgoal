@@ -1,0 +1,37 @@
+$ bin/verify map drive managers --out .scratch/verify-feature-map/pr-2/evidence/AT-9/managers
+drive managers: 6 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/managers
+$ bin/verify browser open /rankings/ --size phone
+  ok: opened http://127.0.0.1:50048/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 22756
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser click --role link --name "Managers Grades and records"
+  ok: clicked role link "Managers Grades and records"
+$ bin/verify browser expect --role heading --name Managers
+  ok: role heading "Managers" is visible
+ok: Open the index
+$ bin/verify browser expect --role list --name "Index List"
+  ok: role list "Index List" is visible
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/index.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/2026/managers/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/index.aria.txt (47 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/index.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/2026/managers/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/index.png
+ok: Proof of the index
+$ bin/verify browser click --selector "role=list[name=\"Index List\"] >> role=button"
+  ok: clicked selector role=list[name="Index List"] >> role=button
+$ bin/verify browser expect --role list --name "Grade Dial"
+  ok: role list "Grade Dial" is visible
+ok: Open a card
+$ bin/verify browser click --selector "role=link[name=/Manager page of /]"
+  ok: clicked selector role=link[name=/Manager page of /]
+$ bin/verify browser expect --role heading --name "Season So Far"
+  ok: role heading "Season So Far" is visible
+ok: Open the manager page
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/manager.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/2026/managers/3/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/manager.aria.txt (179 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/manager.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/2026/managers/3/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/manager.png
+ok: Proof of the manager page
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/2026/managers/3/
+ok: Close
+ok: drove managers: 6 ok, 0 skipped

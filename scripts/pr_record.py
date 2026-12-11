@@ -10,12 +10,13 @@ Each rule keeps the record of a spec true for the Judge and for main:
 - No Evidence flag is open when the Judge runs. Each `Action:` of FLAGS.md is `recorded again`, `fix group`, or
   `disagree: <why>` (ADR 0031).
 - Each Judge round is one commit that changes only VERDICTS.md, so each change of a Test verdict leaves a trace.
-- A spec gets at most two Judge rounds: the first round and one fix round.
+- A spec gets at most two Judge rounds after the last change of its test file: the first round and one fix round.
+  Only Brian changes a test, and that change starts a new count.
 - A test of ACCEPTANCE.md changes only with Brian, and each change adds a dated line under `## Revisions`.
 """
 import re
 import subprocess
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import NamedTuple
 
 ADR = "docs/adr/0026-the-judge-gives-the-test-verdicts.md"
@@ -114,12 +115,19 @@ def _git(repo: Path, *args: str) -> str | None:
     return None if run.returncode else run.stdout
 
 
-def judge_commits(repo: Path, base: str, head: str) -> list[Finding]:
-    verdicts = _git(repo, "rev-parse", "--show-prefix").strip() + "VERDICTS.md"
+def judge_commits(repo: Path, base: str, head: str, tests: Path, section: bool = False) -> list[Finding]:
+    """The record offenses of the Judge rounds of base..head. tests is the test file: PLAN.md or ACCEPTANCE.md. The
+    test file sits in the folder of VERDICTS.md, or one folder up for a section. The file system copy of the test file
+    can sit outside repo, so only its name counts."""
+    prefix = PurePosixPath(_git(repo, "rev-parse", "--show-prefix").strip())
+    verdicts = str(prefix / "VERDICTS.md")
+    tests_path = str((prefix.parent if section else prefix) / tests.name)
     log = _git(repo, "log", "--reverse", "--format=%x00%h", "--name-only", f"{base}..{head}")
     rounds, found = [], []
     for entry in log.split("\0")[1:]:
         sha, *paths = entry.split()
+        if tests_path in paths:
+            rounds = []
         if verdicts not in paths:
             continue
         rounds.append(sha)
@@ -128,10 +136,11 @@ def judge_commits(repo: Path, base: str, head: str) -> list[Finding]:
                                  "commit VERDICTS.md alone, one commit per Judge round.",
                                  "each Judge round is one commit that changes only VERDICTS.md"))
     if len(rounds) > ROUND_LIMIT:
-        found.append(Finding(verdicts, 0, "judge/rounds", f"VERDICTS.md has {len(rounds)} Judge rounds: "
-                             f"{', '.join(rounds)}. The limit is {ROUND_LIMIT}.",
-                             "tell Brian each test with no PASS. He decides on the work.",
-                             "a spec gets at most two Judge rounds: the first round and one fix round"))
+        found.append(Finding(verdicts, 0, "judge/rounds", f"VERDICTS.md has {len(rounds)} Judge rounds after the last "
+                             f"change of {tests.name}: {', '.join(rounds)}. The limit is {ROUND_LIMIT}.",
+                             f"tell Brian each test with no PASS. He decides on the work, or changes {tests.name}.",
+                             "a spec gets at most two Judge rounds after the last change of its test file: the first "
+                             "round and one fix round"))
     return found
 
 

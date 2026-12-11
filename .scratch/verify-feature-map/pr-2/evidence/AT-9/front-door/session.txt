@@ -1,0 +1,45 @@
+$ bin/verify map drive front-door --out .scratch/verify-feature-map/pr-2/evidence/AT-9/front-door
+drive front-door: 8 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/front-door
+$ bin/verify browser open / --size phone
+  ok: opened http://127.0.0.1:50048/ ("Cornerstone Fantasy Football League") in webkit at 390x660; session pid 21912
+$ bin/verify browser expect --role dialog --name "Which team is yours?"
+  ok: role dialog "Which team is yours?" is visible
+ok: Open the front door
+$ bin/verify browser click --role radio
+  ok: clicked role radio
+$ bin/verify browser expect --role dialog --name Suggestions
+  ok: role dialog "Suggestions" is visible
+ok: Pick a team
+$ bin/verify browser click --role button --name Skip
+  ok: clicked role button "Skip"
+$ bin/verify browser expect --text "Ask about"
+  ok: text "Ask about" is visible
+$ bin/verify browser expect --role group --name Suggestions
+  ok: role group "Suggestions" is visible
+ok: Skip the Tour
+$ bin/verify browser click --role button --name "who has the best roster"
+  ok: clicked role button "who has the best roster"
+$ bin/verify browser expect --role dialog --name "What is the league passphrase?"
+  ok: role dialog "What is the league passphrase?" is visible
+$ bin/verify browser expect --role textbox --name "League passphrase" --focused
+  ok: role textbox "League passphrase" has the focus
+ok: Ask a question
+$ bin/verify browser fill --role textbox --name "League passphrase" --value localtest
+  ok: filled role textbox "League passphrase" with "localtest"
+$ bin/verify browser click --role button --name "Use this passphrase"
+  ok: clicked role button "Use this passphrase"
+$ bin/verify browser expect --role article --name "who has the best roster"
+  ok: role article "who has the best roster" is visible
+ok: Send the passphrase
+$ bin/verify browser expect --selector "role=article[name=\"who has the best roster\"] >> role=status >> text=Checked" --wait 120
+  ok: selector role=article[name="who has the best roster"] >> role=status >> text=Checked is visible
+ok: Read the answer
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/front-door/answer.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/front-door/answer.aria.txt (25 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/front-door/answer.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/front-door/answer.png
+ok: Proof
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/
+ok: Close
+ok: drove front-door: 8 ok, 0 skipped

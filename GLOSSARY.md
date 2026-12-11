@@ -1361,6 +1361,10 @@ _Avoid_: Grader, reviewer, checker, QA agent
 The files and the observation that show what the finished work does for one acceptance test. It holds no Test verdict.
 _Avoid_: Proof, result, QA output
 
+**Session record**:
+The file `session.txt` of one recorded browser session of `bin/verify`, in the evidence folder of a site test. It holds the open command, the sub-feature id, and the entry point, then each command with its result and the state of the page after it. A path that the data cannot reach adds an `unreachable:` line.
+_Avoid_: Step list, transcript, drive log
+
 **Evidence flag**:
 A note from Jev that the evidence of one acceptance test of an old feature may not show what the test asks. It holds a reason and is never a Test verdict. A plan feature has none. `scripts/pr_record.py` still checks the flags of old features.
 _Avoid_: Pre-check, screen, pre-verdict, lint
@@ -1390,7 +1394,7 @@ The one sentence that says when the change of one `4ag:fix` run is done. It is n
 _Avoid_: Acceptance test, criterion, definition of done
 
 **Smoke run**:
-One run of the `verify` skill that boots the site and the API and drives the flow that a change touches, before the PR opens.
+One run of `bin/verify smoke` that drives the recipe of each feature that a change picks, at each smoke size, with no agent, before the PR opens. It uses the live instance when Doctor is green.
 _Avoid_: Smoke test, verify step, sanity check, manual test
 
 **Flaky test**:
@@ -1409,9 +1413,21 @@ _Avoid_: Main check, nightly, full check
 The code that maps a set of changed paths to the tests that must run. The diff run, the commit hook, and the agent runs use the same rule.
 _Avoid_: Test filter, scope, affected tests
 
-**Flow list**:
-The list of user flows that a smoke run can drive. Each flow names the code it covers, so a diff picks its flows.
-_Avoid_: Feature map, test plan, scenario list
+**Pick list**:
+The file `pick.json` of the `4ag:verify` skill: the name of each feature, the globs of the code it covers, and the flags `claude` and `layout`. A diff picks its features by the globs. It holds no steps: the recipe holds them.
+_Avoid_: Flow list, test plan, scenario list
+
+**Feature map**:
+The folder `features/` of the `4ag:verify` skill: a README and one file per user-facing feature. Each file says what the feature is, how a user reaches it, its recipe, and its gotchas. `bin/verify map check` holds it to the feature entry contract.
+_Avoid_: Flow list, test plan, feature list
+
+**Recipe**:
+The labeled bullets of the section "Driving it with verify" of one feature file. Each bullet pairs one user action with an exact `bin/verify` command and the result that a user sees. `bin/verify map drive` runs it with no agent.
+_Avoid_: Script, steps, playbook
+
+**Live instance**:
+The one site server and local API of a checkout that `bin/verify launch` starts and `bin/verify cleanup` stops. Doctor checks it and changes nothing.
+_Avoid_: Dev server, preview, environment
 
 **Rule test**:
 A test, a lint rule, or a hook step that fails when the repo breaks one rule. It prints each offense with the rule and the fix.

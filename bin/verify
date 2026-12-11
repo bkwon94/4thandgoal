@@ -1,0 +1,15 @@
+#!/bin/sh
+# The CLI verify of the site: one command per user action on a live instance. Run bin/verify help.
+root=$(cd "$(dirname "$0")/.." && pwd -P)
+if ! node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 24 ? 1 : 0)' 2>/dev/null; then
+  echo "fail: bin/verify needs Node 24 or later first on PATH"
+  echo "next: nvm use 24"
+  exit 2
+fi
+command=$1
+set -- node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import "$root/apps/site/scripts/verify/hook.mjs" "$root/apps/site/scripts/verify.mjs" "$@"
+# A launch builds a client and a smoke run drives browsers, so each takes one slot of the heavy-run lock.
+case "$command" in
+  launch | smoke) exec python3 -B "$root/scripts/heavy_run.py" "$command" -- "$@" ;;
+esac
+exec "$@"

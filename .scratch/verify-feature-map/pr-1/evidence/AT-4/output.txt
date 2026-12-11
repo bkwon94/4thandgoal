@@ -1,0 +1,57 @@
+$ bin/verify launch --client cpc
+fail: an instance of cpc is live at http://127.0.0.1:61864, and one checkout has one instance
+next: bin/verify cleanup
+exit code: 2
+
+$ cat .verify/launch.log
+launch cpc: site http://127.0.0.1:61864, API http://127.0.0.1:61865
+build cpc: 4.9 s
+build cpc: Trades closed
+ok: cpc is live in 5.1 s. Site http://127.0.0.1:61864, API http://127.0.0.1:61865
+exit code: 0
+
+$ echo "" >> apps/site/src/app/page.tsx
+
+exit code: 0
+
+$ bin/verify doctor
+ok site process: pid 42091 is alive
+ok API process: process group 41855 is alive
+ok site port: port 61864 belongs to the site pid 42091
+ok API port: port 61865 belongs to the API group 41855
+ok site page: GET http://127.0.0.1:61864/ gave 200 and names "Cornerstone Fantasy Football League"
+ok API health: GET http://127.0.0.1:61865/health gave 200
+ok API URL in the served code: 1 of 24 scripts hold http://127.0.0.1:61865
+fail source of the build: 1 changed since the launch: apps/site/src/app/page.tsx
+next: bin/verify cleanup, then bin/verify launch
+fail: 1 of 8 checks fail for the instance of cpc
+exit code: 1
+
+$ git checkout -- apps/site/src/app/page.tsx && git status --short apps/site
+
+exit code: 0
+
+$ pid=$(python3 -c 'import json; print(json.load(open(".verify/instance.json"))["api"]["pid"])'); kill -TERM -- "-$pid"; while kill -0 -- "-$pid" 2>/dev/null; do sleep 0.1; done; echo "stopped API process group $pid"
+stopped API process group 41855
+exit code: 0
+
+$ bin/verify doctor
+ok site process: pid 42091 is alive
+fail API process: process group 41855 is not running
+ok site port: port 61864 belongs to the site pid 42091
+fail API port: no process listens on port 61865
+ok site page: GET http://127.0.0.1:61864/ gave 200 and names "Cornerstone Fantasy Football League"
+fail API health: GET http://127.0.0.1:61865/health gave connect ECONNREFUSED 127.0.0.1:61865
+ok API URL in the served code: 1 of 24 scripts hold http://127.0.0.1:61865
+ok source of the build: each file matches the source at launch
+next: bin/verify cleanup, then bin/verify launch
+fail: 3 of 8 checks fail for the instance of cpc
+exit code: 1
+
+$ bin/verify cleanup
+stopped site: pid 42091
+stopped API: process group 41855 was not running
+port 61864 (site): free
+port 61865 (API): free
+ok: the instance of cpc is stopped, and each proof file stays
+exit code: 0
