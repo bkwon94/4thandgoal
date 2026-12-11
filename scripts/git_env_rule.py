@@ -13,9 +13,7 @@ from pathlib import Path
 SKIPPED = {"node_modules", ".git", ".venv", ".next", ".scratch", ".pnpm-store", ".claude", "dist", "build", "__pycache__"}
 OWNER = ("scripts/git_env.py", "git_env.clean_env")
 # A copy of the owner, for a folder whose tests cannot import scripts/ with no path hack. Each copy drops every GIT_*.
-# The rerun job checks out scripts/rerun.py alone from main, so that file imports no other script.
-COPIES = {"apps/pipeline/tests/": ("apps/pipeline/tests/rule_report.py", "rule_report.clean_git_env"),
-          "scripts/rerun.py": ("scripts/rerun.py", "clean_env")}
+COPIES = {"apps/pipeline/tests/": ("apps/pipeline/tests/rule_report.py", "rule_report.clean_git_env")}
 ENV_FUNCTIONS = {"clean_env", "clean_git_env"}
 COPY_NAME = re.compile(r"clean_(?:git_)?env")
 # Only a file with one of these marks can hold a git call, a copy, or a name of the owner env, so the rest go unparsed.

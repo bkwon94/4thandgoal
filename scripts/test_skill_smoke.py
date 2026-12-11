@@ -1,5 +1,5 @@
 """
-Tests the skill text of 4ag:build and 4ag:quick for the smoke run (AT-12, AT-13).
+Tests the skill text of 4ag:build and 4ag:fix for the smoke run and the proof (AT-12, AT-13).
 Each case reads the real skill files and checks that they name the smoke run, its folder, the stop, and the blocks.
 """
 import re
@@ -9,7 +9,7 @@ from pathlib import Path
 SKILLS = Path(__file__).resolve().parent.parent / ".claude" / "plugin" / "skills"
 BUILD = SKILLS / "build"
 REVIEW = SKILLS / "review"
-QUICK = SKILLS / "quick"
+FIX = SKILLS / "fix"
 
 
 def text(path: Path) -> str:
@@ -48,33 +48,25 @@ class BuildSmokeTest(unittest.TestCase):
         self.assertNotIn("EVIDENCE.md", brief)
 
 
-class QuickSmokeTest(unittest.TestCase):
-    def test_format_names_the_smoke_block_and_the_rebuild_block(self):
-        fmt = text(QUICK / "format.md")
-        self.assertRegex(fmt, r"(?m)^Smoke:")
-        self.assertRegex(fmt, r"(?m)^Rebuild:")
+class FixSkillTest(unittest.TestCase):
+    def test_skill_names_its_playbook_and_keeps_the_notice(self):
+        skill = text(FIX / "SKILL.md")
+        self.assertIn("playbook `bug-fix`, pstack 0.15.51", skill.split("## ", 1)[0])
+        self.assertIn("Copyright (c) 2026 Lauren Tan", skill)
 
-    def test_rebuild_block_lines_have_the_shape_that_the_rebuild_check_reads(self):
-        fmt = text(QUICK / "format.md")
-        self.assertIn("- <client> <file> <JSON path>: <reason>", fmt)
+    def test_pr_body_holds_the_red_and_the_green_output_of_one_command(self):
+        skill = text(FIX / "SKILL.md")
+        self.assertRegex(skill, r"(?i)failed output[^\n]*before the fix[^\n]*passed output[^\n]*same command")
 
-    def test_judge_brief_asks_the_third_question(self):
-        judge = text(QUICK / "judge.md")
-        self.assertIn("Does the smoke run show the changed flow at work?", judge)
+    def test_a_ui_change_gets_the_smoke_run_of_the_picked_flows(self):
+        skill = text(FIX / "SKILL.md")
+        self.assertIn("pnpm --dir apps/site pick --base main", skill)
+        self.assertIn("pnpm --dir apps/site smoke --out", skill)
 
-    def test_quick_judge_gets_the_rebuild_block_and_output(self):
-        judge = text(QUICK / "judge.md")
-        self.assertIn("`Rebuild:` block", judge)
-        self.assertIn("output of the rebuild run", judge)
-
-    def test_quick_judge_gets_the_paths_of_the_smoke_files(self):
-        judge = text(QUICK / "judge.md")
-        self.assertIn("the path of `smoke.log` and the path of each shot", judge)
-        self.assertIn("Also open the `smoke.log` file", judge)
-
-    def test_skill_runs_the_smoke_run_before_the_quick_judge(self):
-        skill = text(QUICK / "SKILL.md")
-        self.assertLess(skill.index("## Step 7: the smoke run"), skill.index("## Step 8: the quick Judge"))
+    def test_skill_checks_names_and_never_merges(self):
+        skill = text(FIX / "SKILL.md")
+        self.assertIn("python3 scripts/names.py", skill)
+        self.assertNotIn("gh pr merge", skill)
 
 
 class PartialJudgeTest(unittest.TestCase):

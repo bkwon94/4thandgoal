@@ -1,0 +1,115 @@
+---
+name: fix
+description: Fix a bug or make a small change of this repo, with one green PR that shows the red and green proof. Use when Brian describes a bug or a small change, or names a task in the queue sections Bugs or Quick Wins.
+argument-hint: '<description> | <queue task name>'
+---
+
+# Fix
+
+This skill is a variation of the pstack playbook `bug-fix`, pstack 0.15.51, at
+`<pstack>/skills/poteto-mode/playbooks/bug-fix.md`. `<pstack>` is `~/.claude/plugins/cache/cursor-plugins/pstack/0.15.51`.
+Read the playbook, `opening-a-pr.md` beside it, and `<pstack>/docs/harness/claude-code.md` first. The steps below
+replace the playbook where they differ (ADR 0042):
+
+1. The input is a description, or a task of the queue sections `Bugs` or `Quick Wins`.
+2. One worktree, one branch, and one PR. The branch is `bug-<slug>` for a bug, or `win-<slug>` for a small change with no bug.
+3. A builder subagent on `opus` with `effort: medium` runs `make check-fast` only. No `architect`, `interrogate`, `why`, or `/loop` step runs.
+4. A small change with no bug shows its new test red, then green.
+5. A change to `apps/site/` or `apps/api/` also gets the smoke run of the `verify` skill.
+6. No Judge and no check `verdict` apply. The red and green proof in the PR body is the evidence.
+7. Nobody merges, rebases a pushed branch, or pushes with force. Brian merges.
+8. STE is the style. No `/deslop`, `control-ui`, or Bugbot step runs. A PR title and body never name a league manager or a team.
+
+A change that needs a new term in `GLOSSARY.md`, an ADR, a new page, or a new shape of a data file is too large for one PR, so it goes to `4ag:plan`.
+
+## Step 1: before you start
+
+1. In the main checkout, run `git fetch origin main`, then `git merge --ff-only origin/main` on `main`.
+2. Run `python3 scripts/preflight.py fix`.
+3. Try the input as a queue task: `python3 scripts/queue.py take "<name>" bugs/probe --dry-run`. It prints the title and the text of the task.
+   The warning "the queue has no open task" means the input is the words of Brian. A failed call prints a warning and exits 0. Go on.
+4. Write one done condition of one sentence. Choose a slug of two to four lowercase words with hyphens.
+5. Run `python3 scripts/worktree.py <branch> main`. If it fails to install, run `pnpm install` and `uv sync --all-packages` in the worktree.
+
+## Step 2: the builder
+
+Start a fresh subagent with `subagent_type: general-purpose`, `model: opus`, and `effort: medium`. Give it this brief:
+
+```text
+Read <pstack>/skills/poteto-mode/worker.md before anything else.
+
+Fix this in the 4thandgoal repo: <title>. Done condition: <done condition>.
+Work only in the worktree <absolute path>, on the branch <branch>. Read AGENTS.md and the AGENTS.md of each app you change.
+Put Node 24 or later first on PATH.
+
+1. Load the skill diagnosing-bugs for a bug, or tdd for a change with no bug.
+2. Write one command that fails on the bug, or on the old behavior. Its failure must show the done condition, not an import error.
+3. Use real data or the one fake of a port (ADR 0015). Add no mock.
+4. Commit the failed test alone. This is the red commit. Save the command and its whole output.
+5. Fix the root cause. Run the same command, character for character. It must pass. Save its whole output.
+6. Commit the fix. Run make check-fast BASE=main at the root of the worktree. It must pass. Run no full suite.
+7. Commit with a plain git commit. The hook must pass. Never use --no-verify. Push nothing.
+8. Report the root cause, the red commit, the fix commit, the command, and both outputs verbatim.
+
+If no command goes red on the bug, put back each changed file and return STUCK: <what I tried / what failed / what I need>.
+If the fix needs a new glossary term, an ADR, a new page, or a new shape of a data file, return TOO LARGE: <what it needs>.
+
+Write all output in Simplified Technical English. Rules: ~/.claude/rules/communication/simplified-technical-english.md.
+Active voice, present tense, one instruction per sentence, 20 words or fewer, no -ing as a verb, plain words.
+Code, technical names, and quoted output are exempt. Refer to Brian by name.
+```
+
+A `STUCK` reply stops the run. Tell Brian the reason. A `TOO LARGE` reply stops the run too. Give Brian one line he can run:
+`4ag:plan <what the change does>, so that <the goal it serves>`.
+
+## Step 3: the smoke run
+
+Skip this step when the diff has no change under `apps/site/` or `apps/api/`.
+
+1. Pick the flows with `pnpm --dir apps/site pick --base main`.
+2. Run `pnpm --dir apps/site smoke --out <scratch>/smoke <flow name> ...`. Keep `smoke.log` out of the repo.
+3. A red smoke run gets one fix round from a fresh builder. A second red run stops the run. Tell Brian the log.
+
+## Step 4: the PR
+
+1. Push the branch with `git push -u origin <branch>`.
+2. Write the body in `<scratch>`, per `opening-a-pr.md`. Put the root cause under `## Why`.
+3. Under `## Verification`, quote the failed output at the red commit before the fix, and the passed output after the fix, from the same command.
+   Name the command, and the SHA of each commit. Add the last line of `smoke.log` and the flows that ran, if step 3 ran.
+4. Run `python3 scripts/names.py <body file> "<title>"`. It must pass.
+5. Run `gh pr create --base main --head <branch> --title "<title>" --body-file <body file>`.
+6. Run `gh pr checks <PR number> --watch`. On a red check, read the raw job log first. Fix the cause in a new commit, then push.
+   A check that is red two times stops the run. Tell Brian the failed test.
+
+## Step 5: the queue
+
+Do this step only for a queue task. The folder is `bugs` for a bug, or `quick-wins` for a change with no bug.
+
+1. Run `python3 scripts/queue.py take "<name>" <folder>/pr/<PR number>`. The key line of the task now names the PR.
+2. Run `python3 scripts/queue.py wait <folder> merge-pr <PR number>`.
+
+The Merge sweep of the next `4ag` skill completes both tasks after Brian merges.
+
+## The end
+
+1. Run `python3 scripts/worktree.py --remove <branch>`.
+2. Give Brian the PR address as a bare URL, the root cause, and the state of the checks.
+
+## License of the copied text
+
+The steps above copy and change text of pstack 0.15.51 (`github.com/cursor/plugins`, folder `pstack`), under this notice:
+
+Copyright (c) 2026 Lauren Tan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

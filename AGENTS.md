@@ -36,7 +36,7 @@ The repo plugin `4ag` takes an idea to a green PR. Brian gives one go, on the pl
 2. `4ag:build <feature>` builds each section in its own worktree, records the evidence, runs the smoke run and the Judge, and opens one PR per section. It never merges.
 3. Brian posts no comment unless he gives a FAIL. `4ag:review <PR number>` does one round of feedback per run. The check `verdict` passes when each test has PASS from the Judge and no FAIL from Brian, and Brian merges.
 
-A bug or a small change skips the spec flow. Run `4ag:quick <description or queue task>` instead. It writes a quick file of up to five items of one kind. It builds each item with `diagnosing-bugs` or `tdd`, has a fresh Judge give each Test verdict, and opens one PR. ADR 0033 sets the rules.
+A bug or a small change skips the plan. Run `4ag:fix <description or queue task>` instead. It opens one green PR with the red and green proof in its body. It has no Judge and no check `verdict`, and it never merges.
 
 ## The harness words
 

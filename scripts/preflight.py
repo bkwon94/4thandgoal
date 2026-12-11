@@ -5,8 +5,8 @@ Run `python3 scripts/preflight.py <skill> [<slug>] [--dry-run]` at the root of t
 
 - The Merge sweep runs first, through `scripts/queue.py sweep`. A failed sweep or a failed `td` call prints a warning
   and stops nothing, because the queue is a view of the tracker and never blocks the work.
-- A red last full run on `main`, from `scripts/main_run.py`, stops the skill and offers a `4ag:quick` Bug run. In
-  `4ag:quick` it only warns, because the Bug run that fixes `main` must start.
+- A red last full run on `main`, from `scripts/main_run.py`, stops the skill and offers a `4ag:fix` run. In
+  `4ag:fix` it only warns, because the run that fixes `main` must start.
 - A plan file must exist in the checkout, on the branch of the feature, or on `main`. Each gap names the skill that writes it.
 - A skill that calls GitHub needs `gh` and its login.
 - A skill that makes worktrees and opens a PR needs a sandbox that can write to `.git` and call `gh`. Each probe is a
@@ -41,8 +41,8 @@ class Needs:
 
 SKILLS = {
     "build": Needs(files=("PLAN.md",), gh_login=True, sandbox=True),
+    "fix": Needs(sandbox=True),
     "plan": Needs(),
-    "quick": Needs(sandbox=True),
     "review": Needs(gh_login=True),
 }
 
@@ -69,11 +69,11 @@ def red_main_gaps(root: Path, skill: str, run: str | None) -> list[str]:
     print(text)
     if code == 0:
         return []
-    if skill == "quick":
-        print("warning: main is red. 4ag:quick goes on, so its Bug run can fix main.")
+    if skill == "fix":
+        print("warning: main is red. 4ag:fix goes on, so its run can fix main.")
         return []
     return ["preflight/red-main: main is red. Stop before the first step. "
-            "Fix: offer Brian a 4ag:quick Bug run that starts from the job log above."]
+            "Fix: offer Brian a 4ag:fix run that starts from the job log above."]
 
 
 def has_file(root: Path, path: str, slug: str) -> bool:

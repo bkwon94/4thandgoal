@@ -22,13 +22,13 @@ def check(run: str) -> tuple[int, str]:
 
 
 class MainRunTest(unittest.TestCase):
-    def test_a_red_run_exits_1_offers_a_quick_bug_run_and_names_the_job_log(self):
+    def test_a_red_run_exits_1_offers_a_fix_run_and_names_the_job_log(self):
         code, out = check(str(FIXTURES / "red.json"))
         self.assertEqual(code, 1, out)
         self.assertIn("main is red: run 48464378403", out)
         self.assertIn("- site-browser (4): https://github.com/", out)
         self.assertIn("Job log: gh run view 48464378403 --log-failed", out)
-        self.assertIn("4ag:quick Bug run", out)
+        self.assertIn("4ag:fix run", out)
         self.assertNotIn("- packages:", out)
 
     def test_a_green_run_says_main_is_green_and_exits_0(self):

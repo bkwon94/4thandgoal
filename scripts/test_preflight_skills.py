@@ -7,8 +7,8 @@ import preflight
 
 
 class TheSkillList(unittest.TestCase):
-    def test_the_skills_are_plan_build_quick_and_review(self):
-        self.assertEqual(sorted(preflight.SKILLS), ["build", "plan", "quick", "review"])
+    def test_the_skills_are_plan_build_fix_and_review(self):
+        self.assertEqual(sorted(preflight.SKILLS), ["build", "fix", "plan", "review"])
 
     def test_build_needs_the_plan_file_that_plan_writes(self):
         self.assertEqual(preflight.SKILLS["build"].files, ("PLAN.md",))

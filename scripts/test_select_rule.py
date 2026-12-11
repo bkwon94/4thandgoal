@@ -91,7 +91,7 @@ class TheFullSet(unittest.TestCase):
         # AT-6, plus a root path of code that no rule knows, so the rule fails safe.
         for path in ("pnpm-lock.yaml", "uv.lock", ".github/workflows/check.yml", "Makefile", "apps/site/bunfig.toml",
                      "apps/site/test/preload.ts", "packages/design/site/tokens.css", "scripts/scope.py",
-                     ".claude/plugin/skills/quick/SKILL.md", "clients/cpc/brand.toml"):
+                     ".claude/plugin/skills/fix/SKILL.md", "clients/cpc/brand.toml"):
             with self.subTest(path=path):
                 selection = select(REPO, [path])
                 self.assertTrue(selection.full)
