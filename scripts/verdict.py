@@ -266,7 +266,7 @@ def name_offenses(pr: dict) -> list[Offense]:
             for hit in names.find_hits(texts, names.load_names())]
 
 
-def record_offenses(feature: str | None, evidence: str | None, commits: str | None) -> list[Offense]:
+def record_offenses(feature: str | None, evidence: str | None, commits: str | None, tests: str) -> list[Offense]:
     """An offense for each break of a record rule of the PR head or its commits. See pr_record.py."""
     findings = []
     if feature:
@@ -278,7 +278,7 @@ def record_offenses(feature: str | None, evidence: str | None, commits: str | No
     if commits:
         base, _, head = commits.partition("..")
         repo = Path(feature or ".")
-        findings += pr_record.judge_commits(repo, base, head) + pr_record.acceptance_revisions(repo, base, head)
+        findings += pr_record.judge_commits(repo, base, head, Path(tests)) + pr_record.acceptance_revisions(repo, base, head)
     return [Offense(*finding) for finding in findings]
 
 
@@ -350,7 +350,7 @@ def main(argv: list[str]) -> int:
         result.offenses.extend(brian_fails(Path(args.comment).read_text(), args.comment))
     if args.pr:
         result.offenses.extend(name_offenses(json.loads(Path(args.pr).read_text())))
-    result.offenses.extend(record_offenses(args.feature, args.evidence, args.commits))
+    result.offenses.extend(record_offenses(args.feature, args.evidence, args.commits, args.acceptance))
     print(result.report())
     if args.summary:
         Path(args.summary).write_text(result.summary() + "\n")
