@@ -79,7 +79,7 @@ class RecordedEvidenceTest(unittest.TestCase):
     def test_the_judge_reads_the_session_record_and_blocks_an_unreachable_path(self):
         brief = self.judge()
         self.assertIn("session.txt", brief)
-        self.assertRegex(brief, r"Give BLOCKED to a test whose session\.txt has an unreachable: line")
+        self.assertIn("Give BLOCKED to a test whose session.txt has an unreachable: line, unless its Then line asks for that line.", brief)
 
     def test_no_skill_names_the_step_list_or_the_old_evidence_run(self):
         found = [f"{path.relative_to(REPO)}:{number}: {line}" for path in sorted(SKILLS.rglob("*.md"))

@@ -127,7 +127,7 @@ of evidence/AT-<k>/. Look at each image. The first line of each text file is the
 A site test has session.txt, the record of the drive. Its first line is the open command, then the sub-feature id and the
 entry point. Each line that starts with "$ " is one command, and the lines under it are its result and the state of the page after it.
 Give PASS only if the files show that the Then line is true. Give FAIL if a file is missing or the files show something else.
-Give BLOCKED if the test cannot run as written. Give BLOCKED to a test whose session.txt has an unreachable: line.
+Give BLOCKED if the test cannot run as written. Give BLOCKED to a test whose session.txt has an unreachable: line, unless its Then line asks for that line.
 A FAIL or a BLOCKED gets one sentence of reason.
 If REBUILD.md exists, give FAIL to a test whose reason in it fits no Then line.
 
