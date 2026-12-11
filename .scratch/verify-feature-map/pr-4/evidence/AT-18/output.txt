@@ -1,0 +1,12 @@
+$ bin/verify browser open /2026/week-13/ --size desktop --theme dark --record .scratch/verify-feature-map/pr-4/evidence/AT-18 --feature week-chapters --entry "the route of the week"
+recorded: /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-4/.scratch/verify-feature-map/pr-4/evidence/AT-18/session.txt
+ok: opened http://127.0.0.1:49595/2026/week-13/ ("Week 13 · Cornerstone Fantasy Football League") in chromium at 1280x800 in the dark theme; session pid 61717
+exit code: 0
+
+$ bin/verify browser screenshot --full --path .scratch/verify-feature-map/pr-4/evidence/AT-18/week-13.png
+ok: wrote a 1280x5531 shot of the whole page http://127.0.0.1:49595/2026/week-13/ to .scratch/verify-feature-map/pr-4/evidence/AT-18/week-13.png
+exit code: 0
+
+$ bin/verify browser close
+ok: closed the chromium session at http://127.0.0.1:49595/2026/week-13/
+exit code: 0

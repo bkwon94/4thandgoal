@@ -1,0 +1,24 @@
+$ ls apps/site/scripts/evidence.mjs apps/site/e2e/evidence.spec.ts
+"apps/site/scripts/evidence.mjs": No such file or directory (os error 2)
+"apps/site/e2e/evidence.spec.ts": No such file or directory (os error 2)
+exit code: 2
+
+$ rg -n "steps\.json|pnpm (--dir apps/site )?evidence" .claude/plugin apps/site/AGENTS.md AGENTS.md docs/agents/issue-tracker.md
+
+exit code: 1
+
+$ python3 -m unittest scripts/test_skill_smoke.py
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 0.006s
+
+OK
+exit code: 0
+
+$ rg -n "session.txt|--record|unreachable" .claude/plugin/skills/build/SKILL.md
+75:   bin/verify browser open <route> --size <size> --record <evidence folder> --feature <sub-feature id> --entry "<entry point>".
+76:   Send one bin/verify browser command per user action. The CLI writes each command and the state after it to session.txt.
+78:   If the data cannot reach a path, run bin/verify browser note --unreachable "<unmet precondition>" after the failed command.
+127:A site test has session.txt, the record of the drive. Its first line is the open command, then the sub-feature id and the
+130:Give BLOCKED if the test cannot run as written. Give BLOCKED to a test whose session.txt has an unreachable: line.
+exit code: 0
