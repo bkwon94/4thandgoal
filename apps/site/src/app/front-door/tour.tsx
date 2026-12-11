@@ -80,7 +80,7 @@ type Box = { x: number; y: number; width: number; height: number };
 type Hole = Box & { radius: number };
 
 /* The Tour waits for the entrance of the dock to settle, so Stop 1 measures its control at rest. */
-const START_DELAY_MS = 600;
+export const START_DELAY_MS = 600;
 /* An Announcement checks for an open modal layer once, LOAD_BEAT_MS after the page loads, and skips the load if one is
    open. Brian chose that the Announcement shows first, so the first start of a visit waits past that beat. The margin
    gives the Announcement time to render its open sheet, which the modal-layer rule then waits for. */
@@ -244,6 +244,10 @@ export function replayTour() {
    A replay passes the same start gate in the phase "replay", but it does not read the seen key. */
 export function Tour({ ready, tradesClosed = false }: { ready: boolean; tradesClosed?: boolean }) {
   const [phase, setPhase] = useState<"wait" | "replay" | "on" | "done">("wait");
+  const mountedAt = useRef(0);
+  useEffect(() => {
+    mountedAt.current = performance.now();
+  }, []);
   useEffect(() => {
     if (!ready || (phase !== "wait" && phase !== "replay")) return;
     if (phase === "wait" && tourSeen()) {
@@ -266,9 +270,13 @@ export function Tour({ ready, tradesClosed = false }: { ready: boolean; tradesCl
       window.addEventListener("resize", settle);
       settle();
     };
-    // Only the first check of a visit, with no layer open, waits past the beat of an Announcement. A replay and a start
-    // after the exit of a layer keep the short delay.
-    let delay = phase === "wait" ? FIRST_START_DELAY_MS : START_DELAY_MS;
+    // Only the first check of a visit, with no layer open, waits past the beat of an Announcement. The beat counts from the
+    // mount, as the Announcement counts it, so a first check after the beat, such as after a team pick, keeps the short
+    // delay. A replay and a start after the exit of a layer keep the short delay too.
+    let delay =
+      phase === "wait"
+        ? Math.max(START_DELAY_MS, FIRST_START_DELAY_MS - (performance.now() - mountedAt.current))
+        : START_DELAY_MS;
     // Only a change from open to clear starts the delay again, so the many changes of a busy page do not hold the Tour off.
     const checkModal = () => {
       const now = modalOpen();
