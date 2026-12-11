@@ -1,5 +1,7 @@
 # `main` is the record branch
 
+Superseded in part by ADR 0042: the spec branch, the ticket branches, and the close of the tickets with the spec merge go. Each change gets one worktree and one PR. `main` stays the record branch, and the `publish` exception holds.
+
 An agent that commits on `main` skips every gate that a branch gives. So `main` is the record
 branch: it holds only work that passed review. No agent commits on `main` or pushes to `main`.
 ADR 0040 adds the guard of `main`: the prek hook stops each local commit on `main`, from an agent or from Brian.

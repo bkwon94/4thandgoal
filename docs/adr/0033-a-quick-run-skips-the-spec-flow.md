@@ -1,5 +1,7 @@
 # A quick run skips the spec flow
 
+Superseded in part by ADR 0042: the pstack playbook `bug-fix` replaces `4ag:quick` and the quick file. The red and green evidence of a Bug and the rule that the builder gives no Test verdict hold.
+
 This ADR amends ADR 0026. ADRs 0020 and 0026 say a PR to `main` merges on the Test verdicts of its
 acceptance tests. That flow costs hours for a spec, and the same cost falls on a one-line bug fix.
 We decided that a bug or a small change goes through `4ag:quick`, a quick run, and skips the spec flow.

@@ -1,5 +1,7 @@
 # The tracker is local markdown
 
+Superseded in part by ADR 0042: one plan file replaces the shape of a feature. The tracker stays local markdown.
+
 The repo is public, and the notes name league managers. A GitHub issue is public too, so it
 cannot hold those notes. We decided that the tracker is local markdown under `.scratch/<feature>/`.
 GitHub holds only the pull requests, and a pull request names no manager.
