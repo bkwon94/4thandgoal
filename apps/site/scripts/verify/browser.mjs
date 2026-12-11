@@ -6,8 +6,15 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { needInstance, pathsOf, readSession } from "./instance.mjs";
 import { checkMap } from "./map.mjs";
-import { CliError } from "./output.mjs";
-import { addToRecord, addUnreachable, commandLine, startRecord, subFeatureOf } from "./record.mjs";
+import { CliError, shownPath } from "./output.mjs";
+import {
+  addToRecord,
+  addUnreachable,
+  commandLine,
+  RECORD_FILE,
+  startRecord,
+  subFeatureOf,
+} from "./record.mjs";
 import { isAlive, pause } from "./processes.mjs";
 
 const DAEMON = fileURLToPath(new URL("./browser-daemon.mjs", import.meta.url));
@@ -70,8 +77,13 @@ async function open({ positionals, flags }, { home, cwd, write, argv }, instance
         entry: flags.entry,
       })
     : null;
+  const shownRecord = record ? shownPath(flags.record, RECORD_FILE) : null;
   try {
-    return await openSession({ positionals, flags }, { home, write, record }, instance);
+    return await openSession(
+      { positionals, flags },
+      { home, write, record, shownRecord },
+      instance,
+    );
   } catch (error) {
     if (record && error instanceof CliError)
       addToRecord(record, { lines: [`fail: ${error.message}`] });
@@ -79,7 +91,7 @@ async function open({ positionals, flags }, { home, cwd, write, argv }, instance
   }
 }
 
-async function openSession({ positionals, flags }, { home, write, record }, instance) {
+async function openSession({ positionals, flags }, { home, write, record, shownRecord }, instance) {
   const paths = pathsOf(home);
   rmSync(paths.session, { force: true });
   rmSync(paths.sessionError, { force: true });
@@ -90,7 +102,11 @@ async function openSession({ positionals, flags }, { home, write, record }, inst
   const fd = openSync(paths.browserLog, "w");
   const child = spawn(
     process.execPath,
-    [...process.execArgv, DAEMON, JSON.stringify({ home, url, size, browser, theme, record })],
+    [
+      ...process.execArgv,
+      DAEMON,
+      JSON.stringify({ home, url, size, browser, theme, record, shownRecord }),
+    ],
     {
       detached: true,
       stdio: ["ignore", fd, fd],
@@ -104,7 +120,7 @@ async function openSession({ positionals, flags }, { home, write, record }, inst
       const line = `ok: opened ${url} ("${session.title}") in ${browser} at ${session.viewport} in the ${theme} theme; session pid ${session.pid}`;
       if (record) {
         addToRecord(record, { lines: [line], state: await stateOf(session) });
-        write(`recorded: ${record}`);
+        write(`recorded: ${shownRecord}`);
       }
       write(line);
       return 0;
@@ -131,7 +147,7 @@ function note({ flags }, { write, argv }, session) {
     });
   addUnreachable(session.record, commandLine(argv), flags.unreachable);
   write(`unreachable: ${flags.unreachable}`);
-  write(`ok: recorded the unreachable path in ${session.record}`);
+  write(`ok: recorded the unreachable path in ${session.shownRecord}`);
   return 0;
 }
 

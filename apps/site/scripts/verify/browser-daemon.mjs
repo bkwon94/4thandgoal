@@ -10,7 +10,15 @@ import { sizesOf } from "../../e2e/smoke.ts";
 import { act } from "./actions.mjs";
 import { pathsOf, writeSession } from "./instance.mjs";
 
-const { home, url, size, browser: browserName, theme, record } = JSON.parse(process.argv[2]);
+const {
+  home,
+  url,
+  size,
+  browser: browserName,
+  theme,
+  record,
+  shownRecord,
+} = JSON.parse(process.argv[2]);
 const SIZES = Object.fromEntries(
   ["phone", "tablet", "tablet-wide", "desktop"].map((name, index) => [
     name,
@@ -80,6 +88,7 @@ writeSession(home, {
   size,
   theme,
   record,
+  shownRecord,
   viewport: `${width}x${height}`,
   url,
   title: await page.title(),

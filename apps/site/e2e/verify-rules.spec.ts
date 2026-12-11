@@ -330,6 +330,7 @@ test("a recorded session writes the open, the sub-feature id, the entry point, a
   for (const step of steps) {
     const run = verify(...step);
     expect(run.code, `${step.join(" ")}\n${run.lines.join("\n")}`).toBe(0);
+    if (step[1] === "open") expect(run.lines).toContain(`recorded: ${join(folder, "session.txt")}`);
   }
   const lines = recordLines(folder);
   expect(lines[0]).toMatch(/^\$ bin\/verify browser open \/rankings\/ --size phone --record /);
@@ -365,19 +366,21 @@ test("a recorded session writes the open, the sub-feature id, the entry point, a
 });
 
 test("a failed command of a recorded session writes the ARIA snapshot, and the note writes the unreachable line", () => {
-  const folder = join(RECORD, "unreachable");
+  const relative = join("proof", "record", "unreachable");
+  const folder = join(HOME, relative);
   const open = verify(
     "browser",
     "open",
     "/rankings/",
     "--record",
-    folder,
+    relative,
     "--feature",
     "ladder-details",
     "--entry",
     "the route /rankings/",
   );
   expect(open.code, open.lines.join("\n")).toBe(0);
+  expect(open.lines).toContain(`recorded: ${join(relative, "session.txt")}`);
   const early = verify("browser", "note", "--unreachable", "No precondition is missing");
   expect(early.code).toBe(2);
   expect(early.last).toBe(
@@ -386,7 +389,7 @@ test("a failed command of a recorded session writes the ARIA snapshot, and the n
   expect(verify("browser", "click", "--role", "button", "--name", "No such button").code).toBe(1);
   const note = verify("browser", "note", "--unreachable", "The ladder has no such button");
   expect(note.code, note.lines.join("\n")).toBe(0);
-  expect(note.last).toMatch(/^ok: recorded the unreachable path in /);
+  expect(note.last).toBe(`ok: recorded the unreachable path in ${join(relative, "session.txt")}`);
   expect(verify("browser", "close").code).toBe(0);
   const click = blockOf(recordLines(folder), "browser click");
   expect(click).toContainEqual(
