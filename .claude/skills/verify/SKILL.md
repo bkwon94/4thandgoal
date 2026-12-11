@@ -8,9 +8,7 @@ argument-hint: '[<flow name> ...]'
 
 A smoke run drives the flows of the site through the evidence runner, in WebKit at 390x660 and in Chromium at 1280x800, in the light theme. A layout flow adds the iPad sizes 810x980 and 1080x740 in WebKit. A flow that calls Claude runs once, in WebKit at 390x660, so a smoke run costs a few cents. It calls the real local API. A green run shows that the change works in the running app. A red run is a red check: one fix round, then a stop.
 
-The flow list is `flows.json` beside this file. Each flow has a name, the globs of the code it covers, a route, its steps in the step-list shape of the evidence runner, its expected results, the flag `claude` for a flow that calls Claude, and the flag `layout` for a flow whose layout changes with the width. The route `{latest-week}` opens the latest published week of the client. In a route, `{season}` gives the season of that week.
-
-The flow list holds eight flows: Front door, Passphrase, Week report, Managers index, Manager page, Analyzer, Power rankings, and Midseason report.
+The flow list is `flows.json` beside this file. Each flow has a name, the globs of the code it covers, a route, its steps in the step-list shape of the evidence runner, its expected results, the flag `claude` for a flow that calls Claude, and the flag `layout` for a flow whose layout changes with the width. A flow can also have `closedSteps`. A build with Trades closed runs them in place of the steps, and the output of the run says "build <slug>: Trades closed" or "build <slug>: Trades open". The route `{latest-week}` opens the latest published week of the client. In a route, `{season}` gives the season of that week.
 
 ## Pick the flows
 
@@ -19,7 +17,7 @@ The globs of the diff since the merge base pick the flows. Do not pick the flows
 1. Run `pnpm --dir apps/site pick --base main`. Use the spec branch as the base for a ticket branch.
 2. Read the output. It lists one flow name per line, or it says why it picks no flow.
 
-A change to a shared part picks each flow. The shared parts are the design package, the league package, the shell and the lib of the site, the client build, the package files, the smoke run, and this skill. `SHARED_GLOBS` in `apps/site/scripts/flow-pick.mjs` lists them. A diff that matches no glob picks no flow. A diff of the pipeline only picks no flow, because the base and head rebuild covers it. To try the pick on some files with no diff, name the files after the options.
+A change to a shared part picks each flow. The shared parts are the design package, the league package, the shell and the lib of the site, the client build, the package files, the evidence runner, the floor, the smoke run, and this skill. `SHARED_GLOBS` in `apps/site/scripts/flow-pick.mjs` lists them. A diff that matches no glob picks no flow. A diff of the pipeline only picks no flow, because the base and head rebuild covers it. To try the pick on some files with no diff, name the files after the options.
 
 ## Site
 
@@ -36,7 +34,7 @@ The API runs in its own env, `.venv-api-evidence/` at the root, so its `uv run -
 
 To test the site with the local API stopped, add `--no-api`. The run then starts no API. Its build calls a free port that ends each connection at once.
 
-The smoke folder gets `smoke.log`, `api.log`, the output of the API of the run, and one folder of shots per flow. A shot is `<width>-light.png`, or `<shot name>-<width>-light.png` for a `shot` step. A failed flow also gets `fail-<width>-light.png`, a shot of the page as it failed.
+The smoke folder gets `smoke.log`, `api.log` with the output of the API of the run, `run.ports` with the ports of the run, `api.pid`, and one folder of shots per flow. A shot is `<width>-light.png`, or `<shot name>-<width>-light.png` for a `shot` step. A failed flow also gets `fail-<width>-light.png`, a shot of the page as it failed.
 
 A step of a flow that calls Claude waits up to 120 s for its element, because one answer of Claude takes up to a minute. The local API needs `ANTHROPIC_API_KEY` and `TYPESAFE_API_KEY` in its env for these flows. The API of the run gets the env of the smoke run, so source `~/.secrets` in the same shell before `pnpm smoke`. Never print a key.
 

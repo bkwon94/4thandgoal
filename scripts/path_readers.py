@@ -37,7 +37,7 @@ FIXED_SITES = (SITE_UNIT, f"{SRC}app/_routes/managers/manager-page.test.tsx", f"
                f"{SRC}reduced-motion-blocks.test.tsx")
 CLIENT_TOML = (f"{SRC}app/brand-tokens.test.ts", f"{SITE}scripts/brand-contrast.test.mjs",
                f"{SITE}scripts/client-build.test.mjs", f"{SRC}app/site-pages.test.tsx",
-               f"{SITE}scripts/midseason-fixture.test.mjs")
+               f"{SITE}scripts/midseason-fixture.test.mjs", f"{SITE}scripts/flow-pick.test.mjs")
 GRADE = (f"{SRC}grade-weights.test.ts", f"{SRC}grade-three-parts.test.tsx")
 # The scripts that the Playwright config and the specs import or name, and the scripts that `pnpm check:browser` runs.
 BROWSER_SCRIPTS = ("playwright-*", "run-ports.mjs", "evidence.mjs", "pixel-diff.mjs", "smoke.mjs", "check-floor.mjs",

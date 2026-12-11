@@ -3,7 +3,7 @@
     "name": "Front door",
     "globs": ["apps/site/src/app/page.tsx", "apps/site/src/app/front-page.tsx", "apps/site/src/app/home-*.tsx", "apps/site/src/app/front-door/**", "apps/site/src/app/_routes/ask/**", "apps/api/**"],
     "route": "/",
-    "expected": "The team pick, then the first-visit Tour at Stop 1, which the reader skips, then the h1 \"Ask about <team>\" and the topic chips. The question \"who has the best roster\" gets one free answer of Claude, marked Checked.",
+    "expected": "The team pick, then the first-visit Tour at Stop 1, which the reader skips, then the h1 \"Ask about <team>\" and the topic chips. The question \"who has the best roster\" opens the passphrase sheet, and the passphrase \"localtest\" sends it. It gets one free answer of Claude, marked Checked.",
     "claude": true,
     "layout": true,
     "steps": [
@@ -115,7 +115,7 @@
     "name": "Power rankings",
     "globs": ["apps/site/src/app/_routes/rankings/**", "packages/rankings/site/**"],
     "route": "/rankings/",
-    "expected": "The eyebrow \"Week N // Power Rankings\" and the Ladder.",
+    "expected": "The eyebrow \"WEEK N // POWER RANKINGS\" and the Ladder.",
     "claude": false,
     "layout": false,
     "steps": [{ "expect": "[data-hero-slot=eyebrow] >> text=/Power Rankings/i" }, { "expect": "role=heading[name=\"The Ladder\"]" }]
@@ -128,5 +128,18 @@
     "claude": false,
     "layout": false,
     "steps": [{ "expect": "[data-hero-slot=eyebrow] >> text=/Midseason Report/" }, { "expect": "h1" }]
+  },
+  {
+    "name": "The Race",
+    "globs": ["apps/site/src/app/_routes/sim/**", "packages/sim/site/**"],
+    "route": "/sim/{season}/",
+    "expected": "With no kept team, the heading \"Pick your team\" and the Teams list. A tap on the first team opens the sim page of that team with its Your team card.",
+    "claude": false,
+    "layout": true,
+    "steps": [
+      { "expect": "role=heading[name=\"Pick your team\"]" },
+      { "click": "role=list[name=\"Teams\"] >> role=button" },
+      { "expect": "role=region[name=\"Your team\"]" }
+    ]
   }
 ]
