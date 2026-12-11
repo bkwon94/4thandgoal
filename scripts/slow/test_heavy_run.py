@@ -124,9 +124,10 @@ class TheHeavyRuns(HeavyRunCase):
         self.holder("one")
         self.holder("two")
         site = REPO / "apps/site"
-        runs = {"evidence": ["scripts/evidence.mjs", "no-feature"], "smoke": ["scripts/smoke.mjs", "--out", self.folder / "smoke"]}
+        runs = {"evidence": ["node", "scripts/evidence.mjs", "no-feature"],
+                "smoke": [REPO / "bin/verify", "smoke", "--out", self.folder / "smoke"]}
         for name, args in runs.items():
-            run = self.start(["node", *map(str, args)], cwd=site)
+            run = self.start(list(map(str, args)), cwd=site)
             self.assertIn(f"{name}: waits for a free slot", run.stdout.readline())
             os.kill(run.pid, signal.SIGTERM)
             self.assertNotEqual(run.wait(timeout=20), 0)
