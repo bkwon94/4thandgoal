@@ -4,6 +4,19 @@ import { createServer } from "node:net";
 
 const STOP_MS = 5000;
 
+/* The time limit of one call of lsof or ps. A call past it throws, so a stalled call never holds a command. */
+const CALL_MS = 5000;
+
+/* The output of a call of lsof or ps. Its time limit throws. Any other failure gives null. */
+function callOutput(command, args) {
+  try {
+    return execFileSync(command, args, { encoding: "utf8", timeout: CALL_MS });
+  } catch (error) {
+    if (error.code === "ETIMEDOUT") throw new Error(`${command} gave no answer in ${CALL_MS} ms`);
+    return null;
+  }
+}
+
 export const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
 function signal(target, name) {
@@ -23,27 +36,13 @@ export const isGroupAlive = (pid) => pid > 0 && signal(-pid, 0);
 
 /* The pids that listen on a TCP port of this machine. lsof exits 1 when no process listens. */
 export function listenerPids(port) {
-  try {
-    return execFileSync("lsof", ["-nP", `-iTCP:${port}`, "-sTCP:LISTEN", "-t"], {
-      encoding: "utf8",
-    })
-      .split("\n")
-      .filter(Boolean)
-      .map(Number);
-  } catch {
-    return [];
-  }
+  const output = callOutput("lsof", ["-nP", `-iTCP:${port}`, "-sTCP:LISTEN", "-t"]) ?? "";
+  return output.split("\n").filter(Boolean).map(Number);
 }
 
 /* The process group of a pid, or 0 for a process that is gone. */
 export function groupOf(pid) {
-  try {
-    return Number(
-      execFileSync("ps", ["-o", "pgid=", "-p", String(pid)], { encoding: "utf8" }).trim(),
-    );
-  } catch {
-    return 0;
-  }
+  return Number(callOutput("ps", ["-o", "pgid=", "-p", String(pid)])?.trim() ?? 0);
 }
 
 export async function isPortFree(port) {

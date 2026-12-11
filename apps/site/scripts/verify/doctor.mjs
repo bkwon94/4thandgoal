@@ -15,17 +15,26 @@ const FETCH_MS = 3000;
 const pass = (detail) => ({ ok: true, detail });
 const fail = (detail) => ({ ok: false, detail });
 
-/* A GET by node:http, so the page origin and the CORS rules of a test window do not apply. */
+/*
+ * A GET by node:http, so the page origin and the CORS rules of a test window do not apply. The time limit covers the whole
+ * answer, so a body that trickles in and never ends still fails.
+ */
 function get(url) {
   return new Promise((done) => {
-    const request = httpGet(url, { timeout: FETCH_MS }, (response) => {
+    const fail = (error) => done({ status: 0, body: "", error: error.message });
+    const request = httpGet(url, (response) => {
       let body = "";
       response.setEncoding("utf8");
       response.on("data", (chunk) => (body += chunk));
       response.on("end", () => done({ status: response.statusCode, body }));
+      response.on("error", fail);
     });
-    request.on("timeout", () => request.destroy(new Error(`no answer in ${FETCH_MS} ms`)));
-    request.on("error", (error) => done({ status: 0, body: "", error: error.message }));
+    const limit = setTimeout(
+      () => request.destroy(new Error(`no answer in ${FETCH_MS} ms`)),
+      FETCH_MS,
+    );
+    request.on("close", () => clearTimeout(limit));
+    request.on("error", fail);
   });
 }
 
@@ -136,7 +145,9 @@ export async function doctorCommand(_, { home, write }) {
 export async function runChecks(instance, context) {
   const results = [];
   for (const { name, run } of CHECKS) {
-    const { ok, detail } = await run(instance, context);
+    const { ok, detail } = await Promise.resolve()
+      .then(() => run(instance, context))
+      .catch((error) => fail(error.message.split("\n")[0]));
     results.push({ name, ok, line: `${ok ? "ok" : "fail"} ${name}: ${detail}` });
   }
   return results;

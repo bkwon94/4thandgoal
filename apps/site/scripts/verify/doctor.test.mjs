@@ -163,6 +163,23 @@ describe("the checks of Doctor", () => {
     expect(bad.detail).toContain("Cornerstone Fantasy Football League");
   });
 
+  it("fails the site page in the time limit of the GET when the page trickles in and never ends", async () => {
+    const timers = [];
+    const slow = await serve((_, response) => {
+      response.write("<title>");
+      timers.push(setInterval(() => response.write(" "), 500));
+    });
+    const start = Date.now();
+    const result = await check("site page")(
+      instanceOf({ site: { ...slow, pid: process.pid } }),
+      {},
+    );
+    for (const timer of timers) clearInterval(timer);
+    expect(result.ok).toBe(false);
+    expect(result.detail).toContain("no answer in 3000 ms");
+    expect(Date.now() - start).toBeLessThan(5000);
+  }, 15_000);
+
   it("passes the API health only on a 200 from /health", async () => {
     const healthy = await serve((request, response) => {
       response.statusCode = request.url === "/health" ? 200 : 404;
