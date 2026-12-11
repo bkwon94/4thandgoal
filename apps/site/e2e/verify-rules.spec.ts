@@ -1,7 +1,8 @@
 /**
  * Proves the CLI verify on a real instance of cpc: the launch, Doctor, a browser session in WebKit and in Chromium, a
  * failed action, a second launch, the count of builds, and the cleanup. The tests share one instance in a temp folder,
- * so they run in order. bin/verify needs Node 24 and the API needs uv, so a runner without them skips the file.
+ * so they run in order. bin/verify needs Node 24 and the API needs uv. A local runner without them skips the file, and a
+ * CI runner without them fails it, so a broken runner of CI cannot hide the tests.
  */
 import { expect, test } from "@playwright/test";
 import { spawnSync } from "node:child_process";
@@ -19,8 +20,14 @@ const ENV = {
   VERIFY_HOME: HOME,
   PATH: `${dirname(process.execPath)}:${process.env.PATH ?? ""}`,
 };
-const READY =
-  Number(process.versions.node.split(".")[0]) >= 24 && spawnSync("uv", ["--version"]).status === 0;
+const NODE_READY = Number(process.versions.node.split(".")[0]) >= 24;
+const UV_READY = spawnSync("uv", ["--version"]).status === 0;
+const READY = NODE_READY && UV_READY;
+if (process.env.CI && !READY) {
+  throw new Error(
+    `CI must run verify-rules.spec.ts, and bin/verify needs Node 24 and uv. Node: ${process.versions.node}. uv: ${UV_READY ? "found" : "missing"}.`,
+  );
+}
 
 type Run = { code: number | null; lines: string[]; last: string; ms: number };
 
