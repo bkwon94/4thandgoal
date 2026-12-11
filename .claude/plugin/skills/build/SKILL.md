@@ -124,9 +124,7 @@ Then reply with the full text of the file.
 4. Commit `VERDICTS.md` alone with the message `Record the Test verdicts of the Judge`. Each round is one commit.
 5. `0 offenses.` goes to step 7. A shape offense gets a fresh Judge. A `verdict/not-pass` with FAIL gets the fix round below.
 
-The fix round: fix the cause in its own commit, and record the evidence of each failed test again. Start a fresh Judge with the
-brief above, and with "Some tests only" and "After a fix" of [`../review/judge.md`](../review/judge.md#some-tests-only).
-Run `python3 scripts/judge_diff.py .scratch/<run>/VERDICTS.md AT-<k> ...`, then step 3 and step 4 again.
+The fix round is in [`fix-round.md`](fix-round.md). Its Judge gets the lines of ["Some tests only"](fix-round.md#some-tests-only) and "After a fix".
 
 A test with BLOCKED, or with FAIL after the fix round, stops the section. Push nothing, and open no PR for the section or for
 a section stacked on it. Give Brian each such test and the reason of the Judge, quoted from `VERDICTS.md`.
@@ -140,7 +138,7 @@ a section stacked on it. Give Brian each such test and the reason of the Judge, 
 5. Run `gh pr checks <PR number> --watch`. On a red check, read the raw job log first. Fix the cause in a new commit, then push.
 6. A check that is red two times stops the section. Tell Brian the failed test.
 
-Never write the line `Test verdicts` or `AT-<k>: PASS` in a PR comment. Those lines belong to Brian, who blocks a merge with them. `4ag:review` acts on his comment.
+Never write the line `Test verdicts` or `AT-<k>: PASS` in a PR comment. Those lines belong to Brian, who blocks a merge with them. `4ag:babysit` acts on his comment.
 
 ## The end
 
