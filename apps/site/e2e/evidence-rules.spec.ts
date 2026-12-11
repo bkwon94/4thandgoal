@@ -562,6 +562,24 @@ test("an expect that holds takes its shot, and an expect that fails stops the ro
   expect(readdirSync(bad.folder("AT-2"))).toEqual(["steps.json"]);
 });
 
+test("a step whose selector matches nothing stops the round in its time limit and names the selector", async ({
+  browser,
+}) => {
+  const fx = fixture({
+    "AT-1": { route: "/verbs/", steps: [{ click: "#missing" }], widths: [1280], themes: ["dark"] },
+  });
+  await expect(
+    runRound({
+      scratch: fx.scratch,
+      slug: "demo",
+      browser,
+      serve: () => serveDir(join(fx.root, "site")),
+      log: (line) => fx.lines.push(line),
+      stepMs: 300,
+    }),
+  ).rejects.toThrow(/AT-1 .*step 1 \{"click":"#missing"\}: .*300 ?ms.*#missing/s);
+});
+
 /* WebKit refuses a screenshot whose bitmap is over this many px on one side. */
 const SHOT_LIMIT = 32767;
 
