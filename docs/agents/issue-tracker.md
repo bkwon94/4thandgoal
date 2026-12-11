@@ -75,6 +75,10 @@ Then: each position shows five leaders.
 - A test id is unique in the plan file. A test whose title holds the word Retired needs no other line.
 - A box with no test says `n/a: <reason>`.
 
+A plan with more than one section builds section `PR-<n>` on the branch `<feature>-pr-<n>`. Its run folder is
+`.scratch/<feature>/pr-<n>/`, which holds the `evidence/AT-<n>/` and the `VERDICTS.md` of that section. A plan with one
+section uses `.scratch/<feature>/` as its run folder.
+
 `scripts/plan_file_rule.py` checks the format. The check `verdict` reads the tests of `PLAN.md` when the
 folder has no `ACCEPTANCE.md`. Then `VERDICTS.md` names only the line `PLAN.md: <blob SHA>`.
 

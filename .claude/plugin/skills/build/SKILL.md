@@ -1,0 +1,169 @@
+---
+name: build
+description: Build each section of the plan file of one feature of this repo, with one worktree and one green PR per section, the evidence, the smoke run, and a fresh Judge. Use after Brian gives the go on .scratch/<feature>/PLAN.md.
+argument-hint: '<feature>'
+---
+
+# Build
+
+This skill is a variation of the pstack playbooks `feature` and `autopilot-stack`, pstack 0.15.51, in
+`<pstack>/skills/poteto-mode/playbooks/`. `<pstack>` is `~/.claude/plugins/cache/cursor-plugins/pstack/0.15.51`.
+`autopilot-stack` runs `autopilot-full` with no merge. Read the three playbooks, `opening-a-pr.md`, and
+`<pstack>/docs/harness/claude-code.md` first. The steps below replace the playbooks where they differ (ADR 0042):
+
+1. Each section of the plan file gets one worktree and one PR. A PR stacks on another PR only when its Depends on box names it.
+2. A fresh builder subagent builds each section. At most 3 subagents run at a time. The groups of step 2 are the throughput checkpoint of `feature`.
+3. Each builder runs `make check-fast` only. CI runs the full suite. No `arena`, swarm, or `interrogate` step runs.
+4. The builder records the evidence of each test. It gives no Test verdict, and it writes no `EVIDENCE.md`.
+5. The smoke run of the `verify` skill and a fresh Judge replace the swarm verification of `autopilot-full`.
+6. Nobody merges, rebases a pushed branch, or pushes with force. Brian merges. No `/loop` audit runs.
+7. STE is the style. No `/deslop`, `control-ui`, or Bugbot step runs. A PR title and body never name a league manager or a team.
+
+## The branch and the run folder
+
+- A plan with one section: the branch is `<feature>`, and the run folder `<run>` is `<feature>`.
+- A plan with more sections: the branch of section `PR-<n>` is `<feature>-pr-<n>`, and `<run>` is `<feature>/pr-<n>`.
+
+The run folder `.scratch/<run>/` holds `evidence/AT-<k>/`, `evidence/smoke/`, and `VERDICTS.md`. The check `verdict`
+finds the plan file and the section from the branch name. Never change `PLAN.md` in a build, because `VERDICTS.md` names its SHA.
+
+## Step 1: before you start
+
+1. In the main checkout, run `git fetch origin main`, then `git merge --ff-only origin/main` on `main`.
+2. Run `python3 scripts/preflight.py build <feature>`.
+3. Read the plan file on the branch `<feature>`, and `.claude/skills/verify/SKILL.md`.
+4. If a branch of a section has an open PR, skip that section. `gh pr list --head <branch> --state open` lists it.
+
+## Step 2: the groups
+
+1. Put each section with `Depends on: none` in the first group. Put each other section in the group after the section that it names.
+2. Split a group of more than 3 sections into groups of 3.
+3. Start each subagent of one group in the same message. Each start returns at once, and a notification comes when the subagent ends.
+4. Start the next group only after the notification of each subagent of the group before it.
+
+## Step 3: the worktree
+
+1. The base of a section is the branch of the section that its Depends on box names. Otherwise the base is `<feature>`.
+2. Run `python3 scripts/worktree.py <branch> <base>`. A plan with one section reuses the worktree of `<feature>`.
+3. The script runs `pnpm install` and `uv sync --all-packages`. If it fails, run both at the root of the worktree. The hook fails without them.
+4. If `main` has commits that the base does not have, run `git merge --no-edit main` in the worktree. A conflict stops the section. Tell Brian.
+
+## Step 4: the builder
+
+Start a fresh subagent with `model: opus` and `effort: medium`. Give it this brief:
+
+```text
+Read <pstack>/skills/poteto-mode/worker.md before anything else.
+
+Build the section PR-<n> of .scratch/<feature>/PLAN.md in the 4thandgoal repo.
+Work only in the worktree <absolute path>, on the branch <branch>. Read AGENTS.md, the AGENTS.md of each app you change,
+and the section. Put Node 24 or later first on PATH.
+
+1. Name the data shape first. Build the Change box test-first with the skill tdd, with real data and no mock.
+2. Run make check-fast BASE=<base> at the root of the worktree. It must pass. Run no full suite.
+3. Commit with a plain git commit. The hook must pass. Never use --no-verify. Push nothing. Never change PLAN.md.
+4. Record the evidence of each test AT-<k> of the Live box in .scratch/<run>/evidence/AT-<k>/.
+   Each text file starts with the line "$ <the command that made it>".
+   A site test: write steps.json, then run pnpm --dir apps/site evidence <run> AT-<k>.
+   Save the command and its output as command.txt beside the shots.
+   A test with Flow: none: run the command of its When line, and save the command and its output as output.txt.
+5. If the change alters the pipeline output on purpose, add one line per value to .scratch/<feature>/REBUILD.md,
+   in the shape "- <client> <file> <JSON path>: <reason>".
+6. Commit the evidence. Give no Test verdict. Report the commits, the test count, and each evidence file.
+
+If you cannot make the section true, put back each changed file and return STUCK: <what I tried / what failed / what I need>.
+
+Write all output in Simplified Technical English. Rules: ~/.claude/rules/communication/simplified-technical-english.md.
+Active voice, present tense, one instruction per sentence, 20 words or fewer, no -ing as a verb, plain words.
+Code, technical names, and quoted output are exempt. Refer to Brian by name.
+```
+
+A `STUCK` reply stops the section and each section stacked on it. Tell Brian the reason.
+
+## Step 5: the smoke run
+
+Run the smoke run of each section before its Judge. Run one smoke run at a time.
+
+1. Pick the flows with `pnpm --dir apps/site pick --base <base>`. Add each flow that a test of the Live box names.
+2. Run `pnpm --dir apps/site smoke --out .scratch/<run>/evidence/smoke <flow name> ...`. The folder gets `smoke.log` and the shots.
+3. Commit the smoke folder. A test with `Flow: none` gets no flow here. Its `output.txt` is its evidence.
+
+Skip the smoke run when the diff has no change under `apps/site/` or `apps/api/` and each test says `Flow: none`.
+A red smoke run gets one fix round. A red smoke run after the fix round stops the section before the Judge. Tell Brian the log.
+
+## Step 6: the Judge
+
+1. Run `git hash-object .scratch/<feature>/PLAN.md` for the SHA.
+2. Start a fresh subagent with `subagent_type: general-purpose` and `model: opus`. Never use a fork. Give it this brief, and nothing else:
+
+````text
+You are the Judge of the tests of one section of a plan. You did not build the work. Give each test a Test verdict from its evidence only.
+
+Read only the Live box of the section PR-<n> of <worktree>/.scratch/<feature>/PLAN.md, the folder <worktree>/.scratch/<run>/evidence/,
+and <worktree>/.scratch/<feature>/REBUILD.md if it exists. The folder evidence/smoke/ holds smoke.log and the shots of the smoke run.
+Read no code, no diff, and no other file. Run no git command.
+
+For each test AT-<k> of the Live box: skip a test with the word Retired in its title. Read its Then line. Open each file
+of evidence/AT-<k>/. Look at each image. The first line of each text file is the command that made it.
+Give PASS only if the files show that the Then line is true. Give FAIL if a file is missing or the files show something else.
+Give BLOCKED if the test cannot run as written. A FAIL or a BLOCKED gets one sentence of reason.
+If REBUILD.md exists, give FAIL to a test whose reason in it fits no Then line.
+
+Write <worktree>/.scratch/<run>/VERDICTS.md with exactly this shape:
+
+PLAN.md: <PLAN.md SHA>
+
+Test verdicts
+AT-1: PASS
+AT-2: FAIL <reason>
+
+Then reply with the full text of the file.
+````
+
+3. Run `python3 scripts/verdict.py .scratch/<feature>/PLAN.md --verdicts .scratch/<run>/VERDICTS.md`. Add `--section PR-<n>` for a plan with more sections.
+4. Commit `VERDICTS.md` alone with the message `Record the Test verdicts of the Judge`. Each round is one commit.
+5. `0 offenses.` goes to step 7. A shape offense gets a fresh Judge. A `verdict/not-pass` with FAIL gets the fix round below.
+
+The fix round: fix the cause in its own commit, and record the evidence of each failed test again. Start a fresh Judge with the
+brief above, and with "Some tests only" and "After a fix" of [`../review/judge.md`](../review/judge.md#some-tests-only).
+Run `python3 scripts/judge_diff.py .scratch/<run>/VERDICTS.md AT-<k> ...`, then step 3 and step 4 again.
+
+A test with BLOCKED, or with FAIL after the fix round, stops the section. Push nothing, and open no PR for the section or for
+a section stacked on it. Give Brian each such test and the reason of the Judge, quoted from `VERDICTS.md`.
+
+## Step 7: the PR
+
+1. Push the branch with `git push -u origin <branch>`.
+2. Write the body in a scratch folder outside the repo, per `opening-a-pr.md`, in STE. Link `VERDICTS.md` and `evidence/` at the head SHA.
+3. Run `python3 scripts/names.py <body file> "<title>"`. It must pass.
+4. Run `gh pr create --base <base> --head <branch> --title "<title>" --body-file <body file>`. The base is `main` for a section on `<feature>`.
+5. Run `gh pr checks <PR number> --watch`. On a red check, read the raw job log first. Fix the cause in a new commit, then push.
+6. A check that is red two times stops the section. Tell Brian the failed test.
+
+Never write the line `Test verdicts` or `AT-<k>: PASS` in a PR comment. Those lines belong to Brian, who blocks a merge with them. `4ag:review` acts on his comment.
+
+## The end
+
+1. Run `python3 scripts/worktree.py --remove <branch>` for each section with an open PR.
+2. Give Brian each PR with its Test verdicts, each stopped section with its reason, and each section that waits.
+3. Tell Brian that a stacked PR targets the branch of its parent PR. After the parent merges, its base must be `main`.
+   GitHub changes it when the merge deletes the parent branch. Otherwise run `gh api -X PATCH repos/{owner}/{repo}/pulls/<PR number> -f base=main`.
+
+## License of the copied text
+
+The steps above copy and change text of pstack 0.15.51 (`github.com/cursor/plugins`, folder `pstack`), under this notice:
+
+Copyright (c) 2026 Lauren Tan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

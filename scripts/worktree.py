@@ -1,9 +1,10 @@
 """
 Adds the worktree of a Spec branch or a Ticket branch at .claude/worktrees/<branch> of the main checkout, and installs
-its packages. Run it from the main checkout or from any worktree. See 4ag:implement build.md and 4ag:quick.
+its packages. Run it from the main checkout or from any worktree. See 4ag:build and 4ag:quick.
 
-The worktree is sparse: it drops the evidence of each other feature, about 1 GB of PNG files under .scratch/*/evidence/.
-The feature is the branch without its suffix -<NN>, -fix-<letter>, or -flags. --detach checks out the base with no
+The worktree is sparse: it drops the evidence of each other feature, about 1 GB of PNG files under .scratch/*/evidence/
+and .scratch/*/pr-*/evidence/.
+The feature is the branch without its suffix -<NN>, -fix-<letter>, -flags, or -pr-<n>. --detach checks out the base with no
 branch, for a scratch worktree such as <slug>-flags.
 
 --remove <run> removes each worktree of a run, with its node_modules and .next, so the disk and the swap stay free. It
@@ -25,8 +26,8 @@ import sys
 from pathlib import Path
 
 # Git reads the patterns in order, and the last match wins. Only the non-cone mode takes a pattern that starts with "!".
-DROP_EVIDENCE = ["/*", "!/.scratch/*/evidence/"]
-RUN_SUFFIX = re.compile(r"-(\d{2}|fix-[a-z]|flags)$")
+DROP_EVIDENCE = ["/*", "!/.scratch/*/evidence/", "!/.scratch/*/pr-*/evidence/"]
+RUN_SUFFIX = re.compile(r"-(\d{2}|fix-[a-z]|flags|pr-\d+)$")
 INSTALLS = (("pnpm-lock.yaml", ["pnpm", "install", "--frozen-lockfile"]), ("uv.lock", ["uv", "sync", "--all-packages"]))
 
 
@@ -70,13 +71,14 @@ def add(branch: str, base: str, detach: bool) -> Path:
 
 
 def feature_of(branch: str) -> str:
-    """The feature slug of a Spec branch, a Ticket branch, a fix branch, or a flags worktree."""
+    """The feature slug of a Spec branch, a Ticket branch, a fix branch, a flags worktree, or a section branch."""
     return RUN_SUFFIX.sub("", branch)
 
 
 def sparse(tree: Path, feature: str) -> None:
     """Sets the patterns before the first checkout, so git never writes the evidence of other features to the disk."""
-    for args in (("sparse-checkout", "set", "--no-cone", *DROP_EVIDENCE, f"/.scratch/{feature}/evidence/"),
+    for args in (("sparse-checkout", "set", "--no-cone", *DROP_EVIDENCE, f"/.scratch/{feature}/evidence/",
+                                                         f"/.scratch/{feature}/pr-*/evidence/"),
                  ("read-tree", "-m", "-u", "HEAD")):
         run = git("-C", str(tree), *args)
         if run.returncode != 0:
