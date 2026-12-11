@@ -66,6 +66,19 @@ class WorktreeRunTest(unittest.TestCase):
         self.assertEqual(git(tree, "status", "--porcelain"), "")
         self.assertTrue((self.main / ".scratch/other/evidence/AT-1/shot.png").is_file())
 
+    def test_a_section_worktree_holds_the_evidence_of_its_own_feature_and_its_sections_only(self) -> None:
+        for path in (".scratch/own/pr-2/evidence/AT-1/shot.png", ".scratch/other/pr-1/evidence/AT-1/shot.png"):
+            (self.main / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.main / path).write_text("x\n")
+        self.commit_evidence()
+        code, out = self.run_script(self.main, "own-pr-2", "main")
+        tree = self.main / ".claude/worktrees/own-pr-2"
+        self.assertEqual(code, 0, out)
+        self.assertTrue((tree / ".scratch/own/pr-2/evidence/AT-1/shot.png").is_file())
+        self.assertTrue((tree / ".scratch/own/evidence/AT-1/shot.png").is_file())
+        self.assertFalse((tree / ".scratch/other/pr-1/evidence").exists())
+        self.assertFalse((tree / ".scratch/other/evidence").exists())
+
     def test_a_new_shot_of_its_own_feature_commits_in_the_sparse_worktree(self) -> None:
         self.commit_evidence()
         self.run_script(self.main, "own", "main")

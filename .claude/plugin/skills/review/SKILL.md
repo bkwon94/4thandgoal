@@ -1,6 +1,6 @@
 ---
 name: review
-description: Do one round of feedback on a spec PR of this repo. Read the open review comments, the Test verdicts of the Judge, and the latest Test verdicts comment of Brian, then make a correction commit or a reply for each, push, and post a summary. Use when Brian finishes a round of comments on a PR that 4ag:implement opened.
+description: Do one round of feedback on a spec PR of this repo. Read the open review comments, the Test verdicts of the Judge, and the latest Test verdicts comment of Brian, then make a correction commit or a reply for each, push, and post a summary. Use when Brian finishes a round of comments on a spec PR.
 argument-hint: '<PR number>'
 ---
 
@@ -39,13 +39,13 @@ Run `python3 scripts/preflight.py review`.
 | A change request | One correction commit, and a reply with the commit id. |
 | A question | A reply with the answer. No change. |
 | A conflict with the spec, an ADR, or an approved test | A reply that names the conflict. No change. |
-| A FAIL from Brian | One finding. A correction commit, built with `tdd` when it changes behavior. Then new evidence for that test with [`../implement/evidence.md`](../implement/evidence.md), committed. Then a fresh Judge on that test, with the lines of "Some tests only" and "After a fix" of [`../implement/judge.md`](../implement/judge.md#some-tests-only). A reply with the commit ids, the new evidence link, and the new word of the Judge in a sentence, such as "The Judge now gives PASS to AT-2." |
+| A FAIL from Brian | One finding. A correction commit, built with `tdd` when it changes behavior. Then new evidence for that test with [`evidence.md`](evidence.md), committed. Then a fresh Judge on that test, with the lines of "Some tests only" and "After a fix" of [`judge.md`](judge.md#some-tests-only). A reply with the commit ids, the new evidence link, and the new word of the Judge in a sentence, such as "The Judge now gives PASS to AT-2." |
 | A BLOCKED from Brian | A reply that names what the test needs. If the agent can supply it, such as a missing evidence file, supply it, run a fresh Judge on that test as for a FAIL, and reply with the link. |
 | A FAIL or BLOCKED from the Judge | A reply in the round comment that names the test and the reason of the Judge. Tell Brian. The agent gives the test no third round. |
-| A stale `VERDICTS.md` | A fresh Judge on each test, with [`../implement/judge.md`](../implement/judge.md), committed. |
+| A stale `VERDICTS.md` | A fresh Judge on each test, with [`judge.md`](judge.md), committed. |
 | A test with PASS | No action. A PASS stays valid after a correction commit. |
-| A change to an approved acceptance test | A reply that tells Brian to change the test with `4ag:to-acceptance`. No change. |
-| A decision for a blocked ticket | A reply that tells Brian to run `4ag:implement <slug>`. This skill builds no ticket. |
+| A change to an approved acceptance test | A reply that tells Brian that only he changes an approved test. No change. |
+| A decision for a blocked ticket | A reply that tells Brian to plan the ticket with `4ag:plan`. This skill builds no ticket. |
 
 ## The rules
 

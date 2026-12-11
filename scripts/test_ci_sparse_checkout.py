@@ -13,6 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 EVIDENCE_PATTERN = "!/.scratch/*/evidence/"
+SECTION_EVIDENCE_PATTERN = "!/.scratch/*/pr-*/evidence/"
 CHECKOUT = re.compile(r"uses: actions/checkout@\S+\n((?:[ ]{8,}\S.*\n)*)")
 IMAGE_PATTERNS = ("!/.scratch/**/*.png", "!/.scratch/**/*.gif")
 DATA_PATTERNS = ("!/clients/*/data/**/players.json", "!/clients/*/data/**/projections.json",
@@ -20,7 +21,8 @@ DATA_PATTERNS = ("!/clients/*/data/**/players.json", "!/clients/*/data/**/projec
 RULE = "each CI checkout step checks out no file under an evidence folder (.scratch/fast-loop/PRD.md, AT-17)"
 FIX = (
     "give the step a with block that sets sparse-checkout-cone-mode: false and a sparse-checkout list. "
-    f"Keep the whole tree with /* and drop the evidence folders with {EVIDENCE_PATTERN}, or list only the files the job needs."
+    f"Keep the whole tree with /* and drop the evidence folders with {EVIDENCE_PATTERN} and {SECTION_EVIDENCE_PATTERN}, "
+    "or list only the files the job needs."
 )
 
 
@@ -36,6 +38,8 @@ def gaps(block: str) -> list[str]:
         found.append("The checkout step is not sparse in non-cone mode.")
     if "/*\n" in block and EVIDENCE_PATTERN not in block:
         found.append(f"The checkout step keeps the whole tree with /* and has no {EVIDENCE_PATTERN}.")
+    if "/*\n" in block and SECTION_EVIDENCE_PATTERN not in block:
+        found.append(f"The checkout step keeps the whole tree with /* and has no {SECTION_EVIDENCE_PATTERN}.")
     if any("/evidence" in line and "!" not in line for line in block.splitlines()):
         found.append("The checkout step lists a path under an evidence folder to keep.")
     return found
@@ -59,10 +63,19 @@ class TheOffenseReport(unittest.TestCase):
             "          sparse-checkout: |\n            /*\n          sparse-checkout-cone-mode: false\n"
         )
         found = offenses({"check.yml": workflow})
-        self.assertEqual(len(found), 1, found)
+        self.assertEqual(len(found), 2, found)
         self.assertTrue(found[0].startswith(".github/workflows/check.yml:4  ci/sparse-checkout\n"), found[0])
         self.assertIn("  Rule: ", found[0])
         self.assertIn("  Fix: ", found[0])
+
+    def test_a_whole_tree_checkout_that_keeps_the_evidence_of_a_section_is_an_offense(self):
+        workflow = (
+            "      - uses: actions/checkout@v7\n        with:\n          sparse-checkout: |\n            /*\n"
+            f"            {EVIDENCE_PATTERN}\n          sparse-checkout-cone-mode: false\n"
+        )
+        found = offenses({"check.yml": workflow})
+        self.assertEqual(len(found), 1, found)
+        self.assertIn(SECTION_EVIDENCE_PATTERN, found[0])
 
     def test_a_checkout_with_no_with_block_is_an_offense(self):
         found = offenses({"deploy.yml": "    steps:\n      - uses: actions/checkout@v7\n      - run: make\n"})

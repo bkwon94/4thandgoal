@@ -20,24 +20,21 @@ Write all output in Simplified Technical English. Rules: `~/.claude/rules/commun
 
 ## The flow
 
-ADRs 0018 to 0021 and ADR 0026 set the flow. ADR 0026 supersedes ADR 0020.
+ADR 0042 sets the flow. It supersedes ADRs 0019 to 0021, 0026, and 0033 in part.
 
 1. `main` is the record branch.
-2. A spec branch is named `<slug>` and starts from `main`.
-3. A ticket branch is named `<slug>-<NN>`. It is local, starts from the spec branch, and has its own worktree.
-4. A ticket merges into its spec branch with `git merge --no-edit`, after the check passes.
-5. One pull request goes from the spec branch to `main`, as a squash merge.
-6. An agent records the evidence of each acceptance test `AT-<n>`. The agent gives no test verdict.
-7. A fresh subagent, the Judge, gives PASS, FAIL, or BLOCKED for each test in `VERDICTS.md`. A check blocks the merge until each test has PASS. A FAIL from Brian in a PR comment overrides the Judge (ADR 0026).
+2. A feature has one plan file, `.scratch/<feature>/PLAN.md`, with one section per PR.
+3. Each section gets one branch, one worktree, and one PR to `main`. A PR stacks on another PR only when its Depends on box names it.
+4. The branch is `<feature>` for a plan with one section, and `<feature>-pr-<n>` for section `PR-<n>` of a plan with more.
+5. An agent records the evidence of each test `AT-<n>` of a Live box. The agent gives no test verdict.
+6. A fresh subagent, the Judge, gives PASS, FAIL, or BLOCKED for each test in `VERDICTS.md`. A check blocks the merge until each test has PASS. A FAIL from Brian in a PR comment overrides the Judge (ADR 0026).
+7. Brian merges each PR as a squash merge. No agent merges.
 
-The repo plugin `4ag` takes an idea to a merged spec. Run its skills in this order. Brian approves the output of each of steps 2 to 4.
+The repo plugin `4ag` takes an idea to a green PR. Brian gives one go, on the plan file.
 
-1. `4ag:plan <outcome statement>` writes the map and the decision tickets. `4ag:plan <feature>` clears one decision ticket per session.
-2. `4ag:to-spec <feature>` writes `PRD.md`.
-3. `4ag:to-acceptance <feature>` writes `ACCEPTANCE.md`.
-4. `4ag:to-tickets <feature>` writes the tickets and the `state.md` row.
-5. `4ag:implement <feature>` builds each ticket on its ticket branch, merges it into the spec branch, records the evidence in `EVIDENCE.md`, has the Judge write `VERDICTS.md`, and opens one PR to `main`.
-6. Brian posts no comment unless he gives a FAIL. `4ag:review <PR number>` does one round of feedback per run. The check `verdict` passes when each test has PASS from the Judge and no FAIL from Brian, and Brian merges.
+1. `4ag:plan <outcome statement>` writes the plan file. It settles each open question by a run, and stops for the go of Brian.
+2. `4ag:build <feature>` builds each section in its own worktree, records the evidence, runs the smoke run and the Judge, and opens one PR per section. It never merges.
+3. Brian posts no comment unless he gives a FAIL. `4ag:review <PR number>` does one round of feedback per run. The check `verdict` passes when each test has PASS from the Judge and no FAIL from Brian, and Brian merges.
 
 A bug or a small change skips the spec flow. Run `4ag:quick <description or queue task>` instead. It writes a quick file of up to five items of one kind. It builds each item with `diagnosing-bugs` or `tdd`, has a fresh Judge give each Test verdict, and opens one PR. ADR 0033 sets the rules.
 

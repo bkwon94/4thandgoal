@@ -1,69 +1,66 @@
 ---
 name: plan
-description: Take an idea for this repo to a map, decision tickets, a spec, acceptance tests, and tickets in the local tracker. Use when Brian gives an outcome statement for a new feature, or names a feature under .scratch/ whose fog is not clear yet.
-argument-hint: '<outcome statement> | <feature slug> [decision ticket number]'
+description: Write the plan file of one feature of this repo, .scratch/<feature>/PLAN.md, with one section per PR, and stop for one go from Brian. Use when Brian gives an outcome statement for a new feature.
+argument-hint: '<outcome statement>'
 ---
 
 # Plan
 
-An idea arrives with fog: parts of the feature that are not specified yet. This skill writes a map of the fog, turns each fog item into a decision ticket, and clears one decision ticket per session. When no fog is left, it hands off to `4ag:to-spec`, `4ag:to-acceptance`, and `4ag:to-tickets`.
+This skill is a variation of the pstack playbook `multi-phase-plan`, pstack 0.15.51, at
+`<pstack>/skills/poteto-mode/playbooks/multi-phase-plan.md`. `<pstack>` is `~/.claude/plugins/cache/cursor-plugins/pstack/0.15.51`.
+Read the playbook and `<pstack>/docs/harness/claude-code.md` first. The steps below replace the playbook where they differ (ADR 0042):
 
-A bug or a small change does not need a map. Send it to `4ag:quick`.
-
-A decision ticket records a choice. It writes no product code. If you want to build something, you are at the edge of the map: that is the spec.
-
-## The queue
-
-Run each call at the root of the checkout or worktree. A failed call prints a warning and exits 0, so never stop on it. Name each missed push in the final report.
-
-The steps below hold the other calls.
+1. The plan file is `.scratch/<feature>/PLAN.md`, in the format of "The plan feature" in `docs/agents/issue-tracker.md`.
+2. Each test of a Live box names a flow of `.claude/skills/verify/flows.json`, or says `Flow: none: <reason>`.
+3. The plan settles each open question by a run. It writes no map and no decision ticket, and it has no grill.
+4. A small change goes to `4ag:quick`, not to a plan.
+5. STE is the style. The plan has no `/deslop`, `control-ui`, or Bugbot step, and no step that merges.
 
 ## Before you start
 
-Run `python3 scripts/preflight.py plan`.
+1. In the main checkout, run `git fetch origin main`, then `git merge --ff-only origin/main` on `main`. A stale `main` gives stale skill text.
+2. Run `python3 scripts/preflight.py plan`.
+3. Read "The plan feature" in `docs/agents/issue-tracker.md`.
 
-1. Check that these global skills are in the available skill list: `grilling`, `domain-modeling`, `research`, `prototype`. The `4ag` skills ship with this skill, so do not check them.
-2. If one is missing, stop. Tell Brian the name of the missing skill. Do not guess its steps.
-3. Read `docs/agents/issue-tracker.md` and the Workflow section of `GLOSSARY.md`.
+## Steps
 
-## Invocation
+1. Check that the outcome statement says what the feature does and the goal it serves. If one part is missing, ask Brian for it.
+2. Choose a feature slug of two to four lowercase words with hyphens. Check that `.scratch/<feature>/` does not exist on `main`.
+3. Run `python3 scripts/worktree.py <feature> main`. Write each file in that worktree, on the branch `<feature>`.
+4. Settle each open question by a run or a prototype, per `<pstack>/skills/poteto-mode/playbooks/prototype.md`. Delete the prototype code after it answers. Ask Brian only a product call that no run can settle.
+5. Write the plan file. Open it with what changes, a table of the PRs in landing order with the Depends on and the review gate of each, and a list "Proven before this plan" with each answer of step 4.
+6. Write one section `## PR-<n>: <title>` per PR, with the seven boxes. One PR is one change with its own evidence.
+7. Write the Depends on box as `none` or as the PR ids that the PR builds on. Name a PR only when its code builds on the code of that PR. `4ag:build` stacks a PR only on the PR that it names.
+8. Give each section at least one test in its Live box. Number the tests `AT-1`, `AT-2`, and on, across the whole file.
+9. Write each test for a Judge with no build context. Name the client, the real week, the page or the command, and the exact value that the reader sees.
+10. A test of the site names its flow. A test of the pipeline or a script says `Flow: none: <reason>`. Its When names the command, and its Then names the output.
+11. Write the Perf box with the metric, the probe, the baseline measured on `main` first, and the number that fails. Or write `n/a: <reason>`.
+12. End the file with `## What stays unproven`.
+13. Stage the file with `git add`. Run `python3 scripts/plan_file_rule.py`. It must print 0 offenses.
+14. Commit the plan file with the message `Plan <feature>`. The hook must pass.
 
-| Command | Stage |
-| --- | --- |
-| `/4ag:plan <outcome statement>` | Stage 1: write the map. |
-| `/4ag:plan <feature slug>` | Stage 2: clear the next open decision ticket, or hand off. |
-| `/4ag:plan <feature slug> <NN>` | Stage 2, for the decision ticket that Brian names. |
+## The go
 
-## The human side
+Stop one time, here. Give Brian the plan path, the PR ids with their Depends on, the review-gated PRs, and what stays unproven. Ask Brian for one go.
 
-Grill and prototype tickets need Brian. Never answer a question for Brian. Wait for the answer from Brian, then record it.
+- **A go.** Tell Brian that `/4ag:build <feature>` is next.
+- **A change.** Change the plan file. Do steps 13 and 14 again. Show the plan again and wait.
 
-## Stage 1: write the map
+## License of the copied text
 
-The outcome statement has two parts: what the feature does, and the goal that it serves. If one part is missing, ask for it first.
+The steps above copy and change text of pstack 0.15.51 (`github.com/cursor/plugins`, folder `pstack`), under this notice:
 
-1. Load the skill `grilling` and the skill `domain-modeling`. Settle the destination with Brian: the one spec this feature ends in.
-2. Grill again, breadth first. Ask which app the feature touches: `site`, `pipeline`, or both. Ask which seam moves. Ask which term conflicts with `GLOSSARY.md`.
-3. Choose a feature slug of two to four lowercase words with hyphens. Check that `.scratch/<slug>/` does not exist.
-4. Run `python3 scripts/worktree.py <slug> main`. Write every file of the feature in that worktree.
-5. If no fog is left, skip the map. Ask Brian to confirm. Then go to [`build-out.md`](build-out.md).
-6. Write `.scratch/<slug>/MAP.md` in the format of [`formats.md`](formats.md).
-7. Write one decision ticket for each fog item at `.scratch/<slug>/decisions/<NN>-<kind>-<slug>.md`. Number from `01`. See [`formats.md`](formats.md) for the kind and the format.
-8. Do not add a row to `docs/agents/state.md`. The tracker rule fails a row for a feature with no open ticket. `4ag:to-tickets` adds the row.
-9. Commit the map and the decision tickets on the Spec branch. Run `python3 scripts/queue.py push <path>` for each decision ticket. Then stop. Stage 1 clears no decision ticket.
+Copyright (c) 2026 Lauren Tan
 
-## Stage 2: clear one decision ticket
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
 
-1. Work in the worktree of the Spec branch `<slug>`. Run `python3 scripts/queue.py pull <slug>` there, and commit each changed `Status:` line. Read `.scratch/<slug>/MAP.md`.
-2. Choose the decision ticket that Brian names. Otherwise:
-   Run `python3 scripts/frontier.py <slug> --decisions`.
-3. If no ticket is open except `spec` tickets, go to [`build-out.md`](build-out.md).
-4. Clear the ticket by its kind:
-   - `grill`: load the skill `grilling` and the skill `domain-modeling`.
-   - `research`: load the skill `research`. Tell it to write its findings beside the ticket, at `.scratch/<slug>/decisions/<NN>-research-<slug>.notes.md`.
-   - `prototype`: load the skill `prototype`. Record what the prototype answered, then delete the prototype code.
-5. Write the decision under `## Decision` of the ticket. Set its Status to `done`.
-6. Move the fog item from NOT YET SPECIFIED to DECISIONS SO FAR on the map, as one line with the gist and the ticket path.
-7. If the decision shows new fog, add it to the map and add a decision ticket for it. If it shows work past the destination, add it to OUT OF SCOPE with the reason.
-8. If a decision needs an ADR or a glossary term, write it with `domain-modeling` now.
-9. Commit the ticket, the map, and any record on the Spec branch. Run `python3 scripts/queue.py push <path>` for the decision ticket. Then stop. Clear one decision ticket per session. A research ticket may run in the background while you clear the next one.
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

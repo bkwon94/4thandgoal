@@ -1,6 +1,6 @@
 # The evidence
 
-Stage 3 of `4ag:implement`. Record the evidence of each acceptance test `AT-<n>` of `.scratch/<slug>/ACCEPTANCE.md`. The evidence uses real data and a real build, with no mock (ADR 0020).
+The evidence stage of a spec PR of the old shape, for `4ag:review`. Record the evidence of each acceptance test `AT-<n>` of `.scratch/<slug>/ACCEPTANCE.md`. The evidence uses real data and a real build, with no mock (ADR 0020).
 
 The evidence states what the instrument showed. Only the Judge gives a Test verdict, in stage 4 (ADR 0026).
 

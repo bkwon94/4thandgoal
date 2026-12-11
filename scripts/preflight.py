@@ -7,7 +7,7 @@ Run `python3 scripts/preflight.py <skill> [<slug>] [--dry-run]` at the root of t
   and stops nothing, because the queue is a view of the tracker and never blocks the work.
 - A red last full run on `main`, from `scripts/main_run.py`, stops the skill and offers a `4ag:quick` Bug run. In
   `4ag:quick` it only warns, because the Bug run that fixes `main` must start.
-- A spec file must exist in the checkout, on the Spec branch, or on `main`. Each gap names the skill that writes it.
+- A plan file must exist in the checkout, on the branch of the feature, or on `main`. Each gap names the skill that writes it.
 - A skill that calls GitHub needs `gh` and its login.
 - A skill that makes worktrees and opens a PR needs a sandbox that can write to `.git` and call `gh`. Each probe is a
   read that changes nothing. A failed probe means the session needs the permission profile of the harness.
@@ -29,7 +29,7 @@ import main_run
 
 CALL_TIMEOUT = 10
 
-WRITERS = {"PRD.md": "4ag:to-spec", "ACCEPTANCE.md": "4ag:to-acceptance", "issues": "4ag:to-tickets"}
+WRITERS = {"PLAN.md": "4ag:plan"}
 
 
 @dataclass(frozen=True)
@@ -40,13 +40,10 @@ class Needs:
 
 
 SKILLS = {
-    "implement": Needs(files=("PRD.md", "ACCEPTANCE.md", "issues"), gh_login=True, sandbox=True),
+    "build": Needs(files=("PLAN.md",), gh_login=True, sandbox=True),
     "plan": Needs(),
     "quick": Needs(sandbox=True),
     "review": Needs(gh_login=True),
-    "to-acceptance": Needs(files=("PRD.md",)),
-    "to-spec": Needs(),
-    "to-tickets": Needs(files=("PRD.md", "ACCEPTANCE.md")),
 }
 
 
