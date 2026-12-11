@@ -1020,16 +1020,17 @@ const watchReveal = (page: Page) =>
     });
   }, READ_HERO);
 
-/* Starts a watch of the light of the read mesh in each row, in the page. Near the peak of the flash and near the deepest
-   dip it sums the light of the canvas inside the box of each row, and 2.5 s after the read hero
-   shows it sums the light of the flat mesh at rest. The light of a pixel is its color times its alpha. */
+/* Starts a watch of the light of the read mesh in each row, in the page. At each frame of the flash and of the dip it
+   sums the light of the canvas inside the box of each row, and 2.5 s after the read hero shows it sums the light of the
+   flat mesh at rest. The light of a pixel is its color times its alpha. A slow frame can skip the top of the flash, so
+   the peak is the highest flash and the deepest dip that a frame drew, not a fixed share. */
 const watchRowLight = (page: Page) =>
   page.evaluate((hero) => {
     const w = window as unknown as { rowLight: Promise<unknown> };
     w.rowLight = new Promise((done) => {
       let shown: number | null = null;
-      let best = { flash: 0, sums: [] as number[] };
-      let deepest = { pull: 0, sums: [] as number[] };
+      const flashes: { amount: number; sums: number[] }[] = [];
+      const dips: { amount: number; sums: number[] }[] = [];
       const sums = (canvas: HTMLCanvasElement) => {
         const origin = canvas.getBoundingClientRect();
         const scale = canvas.width / origin.width;
@@ -1050,6 +1051,12 @@ const watchRowLight = (page: Page) =>
           return sum;
         });
       };
+      const total = (list: number[]) => list.reduce((a, b) => a + b, 0);
+      // A resize clears the canvas until the next frame, so a frame with no light does not count.
+      const peakOf = (frames: { amount: number; sums: number[] }[]) =>
+        frames
+          .filter((f) => total(f.sums) > 0)
+          .reduce((a, b) => (b.amount > a.amount ? b : a), { amount: 0, sums: [] as number[] });
       const tick = () => {
         const canvas = document.querySelector<HTMLCanvasElement>(`${hero} canvas[data-hero-mesh]`);
         if (canvas && canvas.width > 1) {
@@ -1059,18 +1066,17 @@ const watchRowLight = (page: Page) =>
             0,
             ...(canvas.dataset.meshPulls ?? "").split(",").filter(Boolean).map(Number),
           );
-          // A resize clears the canvas until the next frame, so of the frames near the peak, the brightest one counts.
-          const total = (list: number[]) => list.reduce((a, b) => a + b, 0);
-          if (flash > 0.5) {
-            const now = sums(canvas);
-            if (total(now) > total(best.sums)) best = { flash, sums: now };
+          if (flash > 0) flashes.push({ amount: flash, sums: sums(canvas) });
+          if (pull > 0) dips.push({ amount: pull, sums: sums(canvas) });
+          if (Date.now() - shown > 2500) {
+            const best = peakOf(flashes);
+            const deepest = peakOf(dips);
+            return done({
+              flash: { flash: best.amount, sums: best.sums },
+              dip: { pull: deepest.amount, sums: deepest.sums },
+              rest: sums(canvas),
+            });
           }
-          if (pull > 0.45) {
-            const now = sums(canvas);
-            if (total(now) > total(deepest.sums)) deepest = { pull, sums: now };
-          }
-          if (Date.now() - shown > 2500)
-            return done({ flash: best, dip: deepest, rest: sums(canvas) });
         }
         requestAnimationFrame(tick);
       };
@@ -1250,6 +1256,7 @@ test.describe("the reveal, with motion on", () => {
         `reveal rows: ${CLIENT} ${theme} ${width}px: favored row ${favored}; flash ${flash.flash} lights ${flashLit.map((v) => v.toFixed(0)).join(", ")}; ` +
           `dip ${dip.pull} lights ${dipLit.map((v) => v.toFixed(0)).join(", ")}`,
       );
+      expect(flash.flash, "no frame drew the flash").toBeGreaterThan(0);
       expect(flashLit[favored!], "the flash did not light the favored row").toBeGreaterThan(0);
       for (const i of other) {
         expect(flashLit[i], `the flash lit row ${i}`).toBeLessThan(0.15 * flashLit[favored!]);
