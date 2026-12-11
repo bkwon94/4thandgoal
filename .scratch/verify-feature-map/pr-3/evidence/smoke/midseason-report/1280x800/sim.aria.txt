@@ -561,7 +561,6 @@
       - text: Weeks 9 to 17
       - paragraph: Each press replays one of 200 stored runs of the sim. The odds come from all 10,000 runs.
       - button "Sim the season"
-      - button "Skip to the end"
       - region "The replay":
         - text: Regular season
         - list "Regular season":
@@ -576,21 +575,21 @@
           - listitem: "15"
           - listitem: "16"
           - listitem: "17"
-        - status: Week 9 final
-        - list "Standings":
-          - listitem: 01 up 2 Bo Girds 11-7 1060.0
-          - listitem: 02 Lil Fridge 11-7 1014.6
-          - listitem: 03 up 4 Return of T Mac 11-7 954.0
-          - listitem: 04 down 3 All You Need Is Love 11-7 937.7
-          - listitem: 05 Maye d'force B with U 10-8 978.6
-          - listitem: 06 The Blue Tent 10-8 969.9
-          - listitem: 07 down 3 London Cooking 9-9 995.7
-          - listitem: 08 Teehee 9-9 992.7
-          - listitem: 09 To Infinity and Bijan 9-9 879.1
-          - listitem: 10 up 1 behold the lamb 8-10 895.9
-          - listitem: 11 down 1 Unsolicited Dak Picks 6-12 876.4
-          - listitem: 12 NFC Least 3-15 775.4
-        - group "Week 9 final": WEEK 9 FINAL Median 101.9 Lil Fridge 105.0·behold the lamb 130.5 London Cooking 76.7·Maye d'force B with U 77.9 All You Need Is Love 87.5·Return of T Mac 121.4 The Blue Tent 98.7·NFC Least 74.4 To Infinity and Bijan 110.0·Unsolicited Dak Picks 82.8 Bo Girds 138.4·Teehee 106.7
+        - status: Unsolicited Dak Picks wins the title in this run
+        - group "Champion of This Run": Champion of This Run Unsolicited Dak Picks Wins the title in 0.6% of all 10,000 runs
+        - list "Bracket":
+          - listitem "Round 1, week 15":
+            - text: Round 1 Wk 15
+            - group "Seed 3 Unsolicited Dak Picks against seed 6 Teehee": 3 Unsolicited Dak Picks 103.5 6 Teehee 62.1
+            - group "Seed 4 London Cooking against seed 5 Bo Girds": 4 London Cooking 108.9 5 Bo Girds 94.2
+            - text: 1 All You Need Is Love BYE 2 Lil Fridge BYE
+          - listitem "Semifinal, week 16":
+            - text: Semifinal Wk 16
+            - group "Seed 1 All You Need Is Love against seed 4 London Cooking": 1 All You Need Is Love 127.6 4 London Cooking 142.0
+            - group "Seed 2 Lil Fridge against seed 3 Unsolicited Dak Picks": 2 Lil Fridge 70.3 3 Unsolicited Dak Picks 98.4
+          - listitem "Final, week 17":
+            - text: Final Wk 17
+            - group "Seed 3 Unsolicited Dak Picks against seed 4 London Cooking": 3 Unsolicited Dak Picks 111.0 4 London Cooking 80.0
       - table "The Odds of All 10,000 Runs":
         - caption: The Odds of All 10,000 Runs
         - rowgroup:
@@ -601,24 +600,24 @@
             - columnheader "Title"
             - columnheader "Seed"
         - rowgroup:
-          - row "All You Need Is Love 81% 33% 9.7% –":
+          - row "All You Need Is Love 81% 33% 9.7% 1":
             - rowheader "All You Need Is Love"
             - cell "81%"
             - cell "33%"
             - cell "9.7%"
-            - cell "–"
-          - row "Lil Fridge 86% 38% 14.4% –":
+            - cell "1"
+          - row "Lil Fridge 86% 38% 14.4% 2":
             - rowheader "Lil Fridge"
             - cell "86%"
             - cell "38%"
             - cell "14.4%"
-            - cell "–"
-          - row "London Cooking 83% 34% 16.8% –":
+            - cell "2"
+          - row "London Cooking 83% 34% 16.8% 4":
             - rowheader "London Cooking"
             - cell "83%"
             - cell "34%"
             - cell "16.8%"
-            - cell "–"
+            - cell "4"
           - row "The Blue Tent 75% 23% 13.4% –":
             - rowheader "The Blue Tent"
             - cell "75%"
@@ -631,18 +630,18 @@
             - cell "26%"
             - cell "14.5%"
             - cell "–"
-          - row "Bo Girds 74% 26% 16.3% –":
+          - row "Bo Girds 74% 26% 16.3% 5":
             - rowheader "Bo Girds"
             - cell "74%"
             - cell "26%"
             - cell "16.3%"
-            - cell "–"
-          - row "Teehee 62% 13% 8.4% –":
+            - cell "5"
+          - row "Teehee 62% 13% 8.4% 6":
             - rowheader "Teehee"
             - cell "62%"
             - cell "13%"
             - cell "8.4%"
-            - cell "–"
+            - cell "6"
           - row "Return of T Mac 43% 6% 5.4% –":
             - rowheader "Return of T Mac"
             - cell "43%"
@@ -655,12 +654,12 @@
             - cell "1%"
             - cell "0.3%"
             - cell "–"
-          - row "Unsolicited Dak Picks 8% 1% 0.6% –":
+          - row "Unsolicited Dak Picks 8% 1% 0.6% 3":
             - rowheader "Unsolicited Dak Picks"
             - cell "8%"
             - cell "1%"
             - cell "0.6%"
-            - cell "–"
+            - cell "3"
           - row "behold the lamb 4% 1% 0.2% –":
             - rowheader "behold the lamb"
             - cell "4%"

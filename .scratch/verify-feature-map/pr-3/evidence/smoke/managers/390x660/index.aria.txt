@@ -1,7 +1,7 @@
 - banner:
   - link "Cornerstone Fantasy Football League":
     - /url: /
-  - button "Switch to dark theme"
+  - button "Switch to light theme"
   - button "Open the menu"
 - main:
   - heading "Managers" [level=1]
@@ -44,4 +44,3 @@
       - button "11 I m m a c u l a t e C o n c e p c i o n 0%"
     - listitem:
       - button "12 U n s o l i c i t e d D a k P i c k s 0%"
-- alert

@@ -53,7 +53,7 @@
       - listitem: W 11
       - listitem: W 12
       - listitem: W 13
-    - group "Hero Numbers": Playoff 26% no change Bye 98% Seed 1st
+    - group "Hero Numbers": Playoff 13% no change Bye 98% Seed 1st
   - heading "Season So Far" [level=2]
   - img "Points per week against the league median"
   - list "Legend":

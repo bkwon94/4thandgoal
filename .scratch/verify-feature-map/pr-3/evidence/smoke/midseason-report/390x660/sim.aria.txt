@@ -551,7 +551,6 @@
       - text: Weeks 9 to 17
       - paragraph: Each press replays one of 200 stored runs of the sim. The odds come from all 10,000 runs.
       - button "Sim the season"
-      - button "Skip to the end"
       - region "The replay":
         - text: Regular season
         - list "Regular season":
@@ -566,21 +565,21 @@
           - listitem: "15"
           - listitem: "16"
           - listitem: "17"
-        - status: Week 9 final
-        - list "Standings":
-          - listitem: 01 All You Need Is Love 12-6
-          - listitem: 02 up 3 Maye d'force B with U 11-7
-          - listitem: 03 down 1 Lil Fridge 11-7
-          - listitem: 04 up 3 Return of T Mac 11-7
-          - listitem: 05 up 3 Teehee 10-8
-          - listitem: 06 down 3 Bo Girds 9-9
-          - listitem: 07 down 3 London Cooking 9-9
-          - listitem: 08 down 2 The Blue Tent 9-9
-          - listitem: 09 up 1 Unsolicited Dak Picks 8-10
-          - listitem: 10 down 1 To Infinity and Bijan 8-10
-          - listitem: 11 behold the lamb 6-12
-          - listitem: 12 NFC Least 4-14
-        - group "Week 9 final": WEEK 9 FINAL Median 104.5 Lil Fridge 91.5·behold the lamb 71.5 London Cooking 63.1·Maye d'force B with U 120.8 All You Need Is Love 109.9·Return of T Mac 114.1 The Blue Tent 98.4·NFC Least 99.1 To Infinity and Bijan 110.0·Unsolicited Dak Picks 114.9 Bo Girds 94.1·Teehee 137.2
+        - status: Lil Fridge wins the title in this run
+        - group "Champion of This Run": Champion of This Run Lil Fridge Wins the title in 14.4% of all 10,000 runs
+        - list "Bracket":
+          - listitem "Round 1, week 15":
+            - text: Round 1 Wk 15
+            - group "Seed 3 London Cooking against seed 6 All You Need Is Love": 3 London Cooking 133.8 6 All You Need Is Love 104.6
+            - group "Seed 4 Maye d'force B with U against seed 5 The Blue Tent": 4 Maye d'force B with U 176.2 5 The Blue Tent 147.7
+            - text: 1 Lil Fridge BYE 2 Return of T Mac BYE
+          - listitem "Semifinal, week 16":
+            - text: Semifinal Wk 16
+            - group "Seed 1 Lil Fridge against seed 4 Maye d'force B with U": 1 Lil Fridge 122.9 4 Maye d'force B with U 98.2
+            - group "Seed 2 Return of T Mac against seed 3 London Cooking": 2 Return of T Mac 100.5 3 London Cooking 99.3
+          - listitem "Final, week 17":
+            - text: Final Wk 17
+            - group "Seed 1 Lil Fridge against seed 2 Return of T Mac": 1 Lil Fridge 123.1 2 Return of T Mac 117.8
       - table "The Odds of All 10,000 Runs":
         - caption: The Odds of All 10,000 Runs
         - rowgroup:
@@ -591,36 +590,36 @@
             - columnheader "Title"
             - columnheader "Seed"
         - rowgroup:
-          - row "All You Need Is Love 81% 33% 9.7% –":
+          - row "All You Need Is Love 81% 33% 9.7% 6":
             - rowheader "All You Need Is Love"
             - cell "81%"
             - cell "33%"
             - cell "9.7%"
-            - cell "–"
-          - row "Lil Fridge 86% 38% 14.4% –":
+            - cell "6"
+          - row "Lil Fridge 86% 38% 14.4% 1":
             - rowheader "Lil Fridge"
             - cell "86%"
             - cell "38%"
             - cell "14.4%"
-            - cell "–"
-          - row "London Cooking 83% 34% 16.8% –":
+            - cell "1"
+          - row "London Cooking 83% 34% 16.8% 3":
             - rowheader "London Cooking"
             - cell "83%"
             - cell "34%"
             - cell "16.8%"
-            - cell "–"
-          - row "The Blue Tent 75% 23% 13.4% –":
+            - cell "3"
+          - row "The Blue Tent 75% 23% 13.4% 5":
             - rowheader "The Blue Tent"
             - cell "75%"
             - cell "23%"
             - cell "13.4%"
-            - cell "–"
-          - row "Maye d'force B with U 77% 26% 14.5% –":
+            - cell "5"
+          - row "Maye d'force B with U 77% 26% 14.5% 4":
             - rowheader "Maye d'force B with U"
             - cell "77%"
             - cell "26%"
             - cell "14.5%"
-            - cell "–"
+            - cell "4"
           - row "Bo Girds 74% 26% 16.3% –":
             - rowheader "Bo Girds"
             - cell "74%"
@@ -633,12 +632,12 @@
             - cell "13%"
             - cell "8.4%"
             - cell "–"
-          - row "Return of T Mac 43% 6% 5.4% –":
+          - row "Return of T Mac 43% 6% 5.4% 2":
             - rowheader "Return of T Mac"
             - cell "43%"
             - cell "6%"
             - cell "5.4%"
-            - cell "–"
+            - cell "2"
           - row "To Infinity and Bijan 7% 1% 0.3% –":
             - rowheader "To Infinity and Bijan"
             - cell "7%"

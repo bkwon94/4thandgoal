@@ -8,7 +8,7 @@ ok: Front door 390x660 webkit: Send the passphrase
 ok: Front door 390x660 webkit: Read the answer
 ok: Front door 390x660 webkit: Proof
 ok: Front door 390x660 webkit: Close
-PASS Front door 390x660 webkit in 12.8 s
+PASS Front door 390x660 webkit in 13.6 s
 ok: Week report 390x660 webkit: Start on another page
 ok: Week report 390x660 webkit: Open the menu (phone, tablet)
 ok: Week report 390x660 webkit: Open the latest week (phone, tablet)
@@ -20,7 +20,7 @@ ok: Week report 390x660 webkit: Open a past week (phone, tablet)
 skipped: Week report 390x660 webkit: Open a past week (tablet-wide, desktop): the size is phone
 ok: Week report 390x660 webkit: Open the week before
 ok: Week report 390x660 webkit: Close
-PASS Week report 390x660 webkit in 6.3 s
+PASS Week report 390x660 webkit in 6.4 s
 ok: Week report 810x980 webkit: Start on another page
 ok: Week report 810x980 webkit: Open the menu (phone, tablet)
 ok: Week report 810x980 webkit: Open the latest week (phone, tablet)
@@ -32,7 +32,7 @@ ok: Week report 810x980 webkit: Open a past week (phone, tablet)
 skipped: Week report 810x980 webkit: Open a past week (tablet-wide, desktop): the size is tablet
 ok: Week report 810x980 webkit: Open the week before
 ok: Week report 810x980 webkit: Close
-PASS Week report 810x980 webkit in 6.5 s
+PASS Week report 810x980 webkit in 6.6 s
 ok: Week report 1080x740 webkit: Start on another page
 skipped: Week report 1080x740 webkit: Open the menu (phone, tablet): the size is tablet-wide
 skipped: Week report 1080x740 webkit: Open the latest week (phone, tablet): the size is tablet-wide
@@ -44,7 +44,7 @@ skipped: Week report 1080x740 webkit: Open a past week (phone, tablet): the size
 ok: Week report 1080x740 webkit: Open a past week (tablet-wide, desktop)
 ok: Week report 1080x740 webkit: Open the week before
 ok: Week report 1080x740 webkit: Close
-PASS Week report 1080x740 webkit in 4.6 s
+PASS Week report 1080x740 webkit in 4.7 s
 ok: Week report 1280x800 chromium: Start on another page
 skipped: Week report 1280x800 chromium: Open the menu (phone, tablet): the size is desktop
 skipped: Week report 1280x800 chromium: Open the latest week (phone, tablet): the size is desktop
@@ -56,7 +56,7 @@ skipped: Week report 1280x800 chromium: Open a past week (phone, tablet): the si
 ok: Week report 1280x800 chromium: Open a past week (tablet-wide, desktop)
 ok: Week report 1280x800 chromium: Open the week before
 ok: Week report 1280x800 chromium: Close
-PASS Week report 1280x800 chromium in 4.0 s
+PASS Week report 1280x800 chromium in 3.9 s
 ok: Managers 390x660 webkit: Start on another page
 ok: Managers 390x660 webkit: Open the index (phone, tablet)
 skipped: Managers 390x660 webkit: Open the index (tablet-wide, desktop): the size is phone
@@ -86,7 +86,7 @@ ok: Managers 1080x740 webkit: Proof of the card
 ok: Managers 1080x740 webkit: Open the manager page
 ok: Managers 1080x740 webkit: Proof of the manager page
 ok: Managers 1080x740 webkit: Close
-PASS Managers 1080x740 webkit in 2.6 s
+PASS Managers 1080x740 webkit in 3.6 s
 ok: Managers 1280x800 chromium: Start on another page
 skipped: Managers 1280x800 chromium: Open the index (phone, tablet): the size is desktop
 ok: Managers 1280x800 chromium: Open the index (tablet-wide, desktop)
@@ -118,7 +118,7 @@ ok: Power rankings 390x660 webkit: Proof of the past week
 ok: Power rankings 390x660 webkit: Menu entry (phone, tablet)
 skipped: Power rankings 390x660 webkit: Menu entry (tablet-wide, desktop): the size is phone
 ok: Power rankings 390x660 webkit: Close
-PASS Power rankings 390x660 webkit in 3.2 s
+PASS Power rankings 390x660 webkit in 3.1 s
 ok: Power rankings 1280x800 chromium: Open the ladder
 ok: Power rankings 1280x800 chromium: See the latest week
 ok: Power rankings 1280x800 chromium: Proof of the latest week
@@ -128,21 +128,23 @@ ok: Power rankings 1280x800 chromium: Proof of the past week
 skipped: Power rankings 1280x800 chromium: Menu entry (phone, tablet): the size is desktop
 ok: Power rankings 1280x800 chromium: Menu entry (tablet-wide, desktop)
 ok: Power rankings 1280x800 chromium: Close
-PASS Power rankings 1280x800 chromium in 2.1 s
+PASS Power rankings 1280x800 chromium in 2.0 s
 ok: Midseason report 390x660 webkit: Open the report
 ok: Midseason report 390x660 webkit: Proof of the top
 ok: Midseason report 390x660 webkit: Jump to an act
 ok: Midseason report 390x660 webkit: Sim the season
+ok: Midseason report 390x660 webkit: Wait for the end
 ok: Midseason report 390x660 webkit: Proof of the sim
 ok: Midseason report 390x660 webkit: Close
-FAIL Midseason report 390x660 webkit: overlap: <span> "PLAYOFFS" and <span> "Return of T Mac"
+PASS Midseason report 390x660 webkit in 23.4 s
 ok: Midseason report 1280x800 chromium: Open the report
 ok: Midseason report 1280x800 chromium: Proof of the top
 ok: Midseason report 1280x800 chromium: Jump to an act
 ok: Midseason report 1280x800 chromium: Sim the season
+ok: Midseason report 1280x800 chromium: Wait for the end
 ok: Midseason report 1280x800 chromium: Proof of the sim
 ok: Midseason report 1280x800 chromium: Close
-PASS Midseason report 1280x800 chromium in 11.3 s
+PASS Midseason report 1280x800 chromium in 23.5 s
 ok: The Race 390x660 webkit: Start on another page
 ok: The Race 390x660 webkit: Open the page (phone, tablet)
 skipped: The Race 390x660 webkit: Open the page (tablet-wide, desktop): the size is phone
@@ -152,7 +154,7 @@ ok: The Race 390x660 webkit: Sim the next week
 ok: The Race 390x660 webkit: Proof of the sim
 ok: The Race 390x660 webkit: Close the replay
 ok: The Race 390x660 webkit: Close
-PASS The Race 390x660 webkit in 2.8 s
+PASS The Race 390x660 webkit in 2.9 s
 ok: The Race 810x980 webkit: Start on another page
 ok: The Race 810x980 webkit: Open the page (phone, tablet)
 skipped: The Race 810x980 webkit: Open the page (tablet-wide, desktop): the size is tablet
@@ -182,5 +184,5 @@ ok: The Race 1280x800 chromium: Sim the next week
 ok: The Race 1280x800 chromium: Proof of the sim
 ok: The Race 1280x800 chromium: Close the replay
 ok: The Race 1280x800 chromium: Close
-PASS The Race 1280x800 chromium in 1.8 s
-Smoke run: 7 features, 6 passed, 1 failed
+PASS The Race 1280x800 chromium in 1.7 s
+Smoke run: 7 features, 7 passed, 0 failed
