@@ -1,0 +1,675 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 13":
+      - /url: /2026/week-13/
+    - link "Power Rankings":
+      - /url: /rankings/
+    - link "The Race":
+      - /url: /sim/2026/
+    - link "Managers":
+      - /url: /2026/managers/
+  - button "Switch to dark theme"
+- navigation "Chapters":
+  - list:
+    - listitem:
+      - link "How We Got Here":
+        - /url: "#how-we-got-here"
+    - listitem:
+      - link "The Moves":
+        - /url: "#the-moves"
+    - listitem:
+      - link "What Comes Next":
+        - /url: "#what-comes-next"
+- main:
+  - region "The Title Race":
+    - text: 2026 Midseason Report // Week 8
+    - heading "The Title Race" [level=1]
+    - text: All You Need Is Love leads the standings at 11-5.
+    - list "Title odds":
+      - listitem: Title odds 16.8% London Cooking
+      - listitem: Title odds 16.3% Bo Girds
+      - listitem: Title odds 14.5% Maye d'force B with U
+    - text: Record leader 9.7% All You Need Is Love, 11-5, 6th in title odds
+    - link "See the sim":
+      - /url: "#sim"
+  - paragraph: The title odds still rank it 6th, at 9.7%. London Cooking tops them at 16.8% after 3 moves all season. Napping works, apparently.
+  - region "How We Got Here":
+    - 'region "Act I: How We Got Here"':
+      - text: Act I
+      - heading "How We Got Here" [level=2]
+    - region "The State of the League":
+      - heading "The State of the League" [level=3]
+      - table:
+        - rowgroup:
+          - row "Team Record PF PA Streak Playoff":
+            - columnheader "Team"
+            - columnheader "Record"
+            - columnheader "PF"
+            - columnheader "PA"
+            - columnheader "Streak"
+            - columnheader "Playoff"
+        - rowgroup:
+          - row "01 All You Need Is Love 11-5 850.17 787.92 W3 81%":
+            - rowheader "01 All You Need Is Love"
+            - cell "11-5"
+            - cell "850.17"
+            - cell "787.92"
+            - cell "W3"
+            - cell "81%"
+          - row "02 Lil Fridge 10-6 909.55 797.91 L2 86%":
+            - rowheader "02 Lil Fridge"
+            - cell "10-6"
+            - cell "909.55"
+            - cell "797.91"
+            - cell "L2"
+            - cell "86%"
+          - row "03 Bo Girds 9-7 921.62 867.73 L4 74%":
+            - rowheader "03 Bo Girds"
+            - cell "9-7"
+            - cell "921.62"
+            - cell "867.73"
+            - cell "L4"
+            - cell "74%"
+          - row "04 London Cooking 9-7 918.99 843.15 L2 83%":
+            - rowheader "04 London Cooking"
+            - cell "9-7"
+            - cell "918.99"
+            - cell "843.15"
+            - cell "L2"
+            - cell "83%"
+          - row "05 Maye d'force B with U 9-7 900.65 680.77 W1 77%":
+            - rowheader "05 Maye d'force B with U"
+            - cell "9-7"
+            - cell "900.65"
+            - cell "680.77"
+            - cell "W1"
+            - cell "77%"
+          - row "06 The Blue Tent 9-7 871.19 844.88 W2 75%":
+            - rowheader "06 The Blue Tent"
+            - cell "9-7"
+            - cell "871.19"
+            - cell "844.88"
+            - cell "W2"
+            - cell "75%"
+          - row "07 Return of T Mac 9-7 832.55 834.39 W5 43%":
+            - rowheader "07 Return of T Mac"
+            - cell "9-7"
+            - cell "832.55"
+            - cell "834.39"
+            - cell "W5"
+            - cell "43%"
+          - row "08 Teehee 8-8 885.98 821.78 W2 62%":
+            - rowheader "08 Teehee"
+            - cell "8-8"
+            - cell "885.98"
+            - cell "821.78"
+            - cell "W2"
+            - cell "62%"
+          - row "09 To Infinity and Bijan 7-9 769.09 947.27 W1 7%":
+            - rowheader "09 To Infinity and Bijan"
+            - cell "7-9"
+            - cell "769.09"
+            - cell "947.27"
+            - cell "W1"
+            - cell "7%"
+          - row "10 Unsolicited Dak Picks 6-10 793.58 917.23 L1 8%":
+            - rowheader "10 Unsolicited Dak Picks"
+            - cell "6-10"
+            - cell "793.58"
+            - cell "917.23"
+            - cell "L1"
+            - cell "8%"
+          - row "11 behold the lamb 6-10 765.42 878.73 L2 4%":
+            - rowheader "11 behold the lamb"
+            - cell "6-10"
+            - cell "765.42"
+            - cell "878.73"
+            - cell "L2"
+            - cell "4%"
+          - row "12 NFC Least 3-13 700.97 898.00 L1 1%":
+            - rowheader "12 NFC Least"
+            - cell "3-13"
+            - cell "700.97"
+            - cell "898.00"
+            - cell "L1"
+            - cell "1%"
+      - paragraph: First place at 11-5 buys All You Need Is Love only 81% playoff odds. Bo Girds sits 3rd and has dropped 4 head-to-head games in a row. NFC Least is 3-13 with 1% playoff odds. Pack it up.
+    - region "Arcs":
+      - heading "Arcs" [level=3]
+      - list "Arcs":
+        - listitem: "All You Need Is Love Wire to wire Start, weeks 1 to 4: 6-2 Now, weeks 5 to 8: 5-3 Smoke and mirrors Schedule luck: +2.7 wins"
+        - listitem: "Bo Girds Collapse Start, weeks 1 to 4: 6-2 Now, weeks 5 to 8: 3-5 Snakebit Schedule luck: −2.2 wins"
+        - listitem: "Maye d'force B with U Turnaround Start, weeks 1 to 4: 3-5 Now, weeks 5 to 8: 6-2"
+        - listitem: "Return of T Mac Roller coaster Longest win streak: 5 Longest loss streak: 3 Turnaround Start, weeks 1 to 4: 2-6 Now, weeks 5 to 8: 7-1"
+        - listitem: "NFC Least Never got going Start, weeks 1 to 4: 0-8 Now, weeks 5 to 8: 3-5"
+      - paragraph: "Bo Girds opened 6-2 over the first four weeks, then faceplanted to 3-5 in the last four. Textbook collapse. Return of T Mac flipped the script: 2-6, then 7-1. NFC Least opened 0-8 and never got going."
+    - region "Schedule Luck":
+      - heading "Schedule Luck" [level=3]
+      - region "What \"wins if you played everyone\" means":
+        - heading "What \"wins if you played everyone\" means" [level=5]
+        - paragraph: Each week, count the 11 other teams you outscored, as if you played them all that week.
+        - heading "One real example" [level=5]
+        - paragraph: "In week 3, All You Need Is Love scored 114.33 and outscored 9 of 11 teams: 0.82 of a win. Over 8 weeks it outscored 47 of 88: 4.27 wins."
+        - heading "Luck" [level=5]
+        - paragraph: It won 7 real games, 2.73 more than 4.27. That gap is schedule luck.
+      - table "Schedule luck":
+        - rowgroup:
+          - row "Team Real wins Wins if you played everyone Luck (gap) PA Close":
+            - columnheader "Team"
+            - columnheader "Real wins"
+            - columnheader "Wins if you played everyone"
+            - columnheader "Luck (gap)"
+            - columnheader "PA"
+            - columnheader "Close"
+        - rowgroup:
+          - 'row "All You Need Is Love 7 4.27 +2.73 lucky 788 #11 2-0"':
+            - rowheader "All You Need Is Love"
+            - cell "7"
+            - cell "4.27"
+            - cell "+2.73 lucky"
+            - 'cell "788 #11"'
+            - cell "2-0"
+          - 'row "Maye d''force B with U 5 4.09 +0.91 lucky 681 #12 0-2"':
+            - rowheader "Maye d'force B with U"
+            - cell "5"
+            - cell "4.09"
+            - cell "+0.91 lucky"
+            - 'cell "681 #12"'
+            - cell "0-2"
+          - 'row "Return of T Mac 5 4.18 +0.82 lucky 834 #8 0-0"':
+            - rowheader "Return of T Mac"
+            - cell "5"
+            - cell "4.18"
+            - cell "+0.82 lucky"
+            - 'cell "834 #8"'
+            - cell "0-0"
+          - 'row "Lil Fridge 5 4.64 +0.36 even 798 #10 0-0"':
+            - rowheader "Lil Fridge"
+            - cell "5"
+            - cell "4.64"
+            - cell "+0.36 even"
+            - 'cell "798 #10"'
+            - cell "0-0"
+          - 'row "behold the lamb 3 2.91 +0.09 even 879 #4 1-0"':
+            - rowheader "behold the lamb"
+            - cell "3"
+            - cell "2.91"
+            - cell "+0.09 even"
+            - 'cell "879 #4"'
+            - cell "1-0"
+          - 'row "The Blue Tent 4 4.09 −0.09 even 845 #6 2-1"':
+            - rowheader "The Blue Tent"
+            - cell "4"
+            - cell "4.09"
+            - cell "−0.09 even"
+            - 'cell "845 #6"'
+            - cell "2-1"
+          - 'row "NFC Least 2 2.09 −0.09 even 898 #3 0-0"':
+            - rowheader "NFC Least"
+            - cell "2"
+            - cell "2.09"
+            - cell "−0.09 even"
+            - 'cell "898 #3"'
+            - cell "0-0"
+          - 'row "Unsolicited Dak Picks 3 3.36 −0.36 even 917 #2 1-0"':
+            - rowheader "Unsolicited Dak Picks"
+            - cell "3"
+            - cell "3.36"
+            - cell "−0.36 even"
+            - 'cell "917 #2"'
+            - cell "1-0"
+          - 'row "Teehee 4 4.55 −0.55 unlucky 822 #9 0-1"':
+            - rowheader "Teehee"
+            - cell "4"
+            - cell "4.55"
+            - cell "−0.55 unlucky"
+            - 'cell "822 #9"'
+            - cell "0-1"
+          - 'row "To Infinity and Bijan 3 3.64 −0.64 unlucky 947 #1 1-1"':
+            - rowheader "To Infinity and Bijan"
+            - cell "3"
+            - cell "3.64"
+            - cell "−0.64 unlucky"
+            - 'cell "947 #1"'
+            - cell "1-1"
+          - 'row "London Cooking 4 5.00 −1.00 unlucky 843 #7 0-2"':
+            - rowheader "London Cooking"
+            - cell "4"
+            - cell "5.00"
+            - cell "−1.00 unlucky"
+            - 'cell "843 #7"'
+            - cell "0-2"
+          - 'row "Bo Girds 3 5.18 −2.18 unlucky 868 #5 0-0"':
+            - rowheader "Bo Girds"
+            - cell "3"
+            - cell "5.18"
+            - cell "−2.18 unlucky"
+            - 'cell "868 #5"'
+            - cell "0-0"
+      - paragraph: These count the 8 head-to-head games only. The median game is out. Luck is real wins minus wins if you played everyone.
+      - heading "The Schedule Swap" [level=4]
+      - paragraph: Each row puts your scores against another team's schedule. Here is your best and your worst.
+      - paragraph: These records count all 16 games, 8 head to head and 8 median games, as in the standings. Best and worst use the 11 other schedules.
+      - list "Schedule swap":
+        - listitem:
+          - heading "Bo Girds" [level=5]
+          - text: Real 9-7 Best 14-2 on the schedule of Maye d'force B with U+5 Worst 8-8 on the schedule of To Infinity and Bijan−1
+        - listitem:
+          - heading "To Infinity and Bijan" [level=5]
+          - text: Real 7-9 Best 10-6 on the schedule of Maye d'force B with U or Teehee+3 Worst 4-12 on the schedule of NFC Least−3
+        - listitem:
+          - heading "behold the lamb" [level=5]
+          - text: Real 6-10 Best 10-6 on the schedule of Maye d'force B with U+4 Worst 4-12 on the schedule of Unsolicited Dak Picks or NFC Least−2
+        - listitem:
+          - heading "London Cooking" [level=5]
+          - text: Real 9-7 Best 13-3 on the schedule of Maye d'force B with U+4 Worst 8-8 on the schedule of Bo Girds or Unsolicited Dak Picks−1
+        - listitem:
+          - heading "Unsolicited Dak Picks" [level=5]
+          - text: Real 6-10 Best 9-7 on the schedule of Teehee+3 Worst 4-12 on the schedule of Bo Girds−2
+        - listitem:
+          - heading "All You Need Is Love" [level=5]
+          - text: Real 11-5 Best 11-5 on the schedule of Maye d'force B with Usame Worst 7-9 on the schedule of London Cooking and 2 others−4
+        - listitem:
+          - heading "The Blue Tent" [level=5]
+          - text: Real 9-7 Best 11-5 on the schedule of All You Need Is Love and 2 others+2 Worst 7-9 on the schedule of Unsolicited Dak Picks−2
+        - listitem:
+          - heading "Teehee" [level=5]
+          - text: Real 8-8 Best 11-5 on the schedule of Maye d'force B with U+3 Worst 7-9 on the schedule of The Blue Tent or Unsolicited Dak Picks−1
+        - listitem:
+          - heading "Lil Fridge" [level=5]
+          - text: Real 10-6 Best 11-5 on the schedule of All You Need Is Love and 2 others+1 Worst 8-8 on the schedule of Return of T Mac−2
+        - listitem:
+          - heading "Return of T Mac" [level=5]
+          - text: Real 9-7 Best 10-6 on the schedule of Maye d'force B with U+1 Worst 7-9 on the schedule of To Infinity and Bijan and 2 others−2
+        - listitem:
+          - heading "NFC Least" [level=5]
+          - text: Real 3-13 Best 5-11 on the schedule of Maye d'force B with U+2 Worst 2-14 on the schedule of Lil Fridge or Unsolicited Dak Picks−1
+        - listitem:
+          - heading "Maye d'force B with U" [level=5]
+          - text: Real 9-7 Best 9-7 on the schedule of All You Need Is Love and 2 otherssame Worst 7-9 on the schedule of The Blue Tent or NFC Least−2
+      - paragraph: All You Need Is Love has 7 head-to-head wins on scores worth 4.27. It is 2-0 in games with a margin under 5. Charmed life. London Cooking would post a better record with 7 other schedules than its own.
+    - region "Position Top 10":
+      - heading "Position Top 10" [level=3]
+      - text: Total league points
+      - tablist "Position":
+        - tab "QB"
+        - tab "RB" [selected]
+        - tab "WR"
+        - tab "TE"
+        - tab "DEF"
+      - tabpanel "RB":
+        - list "RB top 10":
+          - listitem:
+            - text: "01"
+            - img "Jahmyr Gibbs"
+            - text: Jahmyr Gibbs DET · Maye d'force B with U 178.8 25.5 a game
+          - listitem:
+            - text: "02"
+            - img "Kenneth Walker III"
+            - text: Kenneth Walker III KC · Bo Girds 149.1 21.3 a game
+          - listitem:
+            - text: "03"
+            - img "Bijan Robinson"
+            - text: Bijan Robinson ATL · Return of T Mac 138.8 17.4 a game
+          - listitem:
+            - text: "04"
+            - img "D'Andre Swift"
+            - text: D'Andre Swift CHI · Maye d'force B with U 138.7 17.3 a game
+          - listitem:
+            - text: "05"
+            - img "Jonathan Taylor"
+            - text: Jonathan Taylor IND · Unsolicited Dak Picks 133.7 16.7 a game
+          - listitem:
+            - text: "06"
+            - img "Kyren Williams"
+            - text: Kyren Williams LAR · Bo Girds 133.5 16.7 a game
+          - listitem:
+            - text: "07"
+            - img "Derrick Henry"
+            - text: Derrick Henry BAL · Lil Fridge 130.7 16.3 a game
+          - listitem:
+            - text: "08"
+            - img "Jaylen Warren"
+            - text: Jaylen Warren PIT · Return of T Mac 127.3 15.9 a game
+          - listitem:
+            - text: "09"
+            - img "Christian McCaffrey"
+            - text: Christian McCaffrey SF · Lil Fridge 127.0 18.1 a game
+          - listitem:
+            - text: "10"
+            - img "Javonte Williams"
+            - text: Javonte Williams DAL · London Cooking 125.2 15.7 a game
+      - paragraph: "behold the lamb owns the QB #1 in Josh Allen and still sits 6-10. Then it traded away CeeDee Lamb, now the WR #2, to NFC Least. Read your own team name."
+  - region "The Moves":
+    - 'region "Act II: The Moves"':
+      - text: Act II
+      - heading "The Moves" [level=2]
+    - region "Draft Steals and Busts":
+      - heading "Draft Steals and Busts" [level=3]
+      - text: Cost rank against points rank
+      - heading "Steals" [level=4]
+      - list "Steals":
+        - listitem: Matthew Golden WR · Bo Girds · $2 WR44 cost, WR7 points 110.0 pts
+        - listitem: Jalen Coker WR · NFC Least · $1 WR58 cost, WR24 points 64.9 pts
+        - listitem: Stefon Diggs WR · The Blue Tent · $1 WR51 cost, WR23 points 68.7 pts
+        - listitem: Aaron Jones RB · All You Need Is Love · $1 RB50 cost, RB22 points 70.3 pts
+        - listitem: Tyler Allgeier RB · Bo Girds · $2 RB44 cost, RB20 points 73.6 pts
+      - heading "Busts" [level=4]
+      - list "Busts":
+        - listitem: A.J. Brown WR · Unsolicited Dak Picks · $39 Just bad WR7 cost, WR60 points 13.6 pts
+        - listitem: De'Von Achane RB · The Blue Tent · $46 Hurt RB10 cost, RB50 points 21.1 pts
+        - listitem: Jadarian Price RB · The Blue Tent · $20 Hurt RB21 cost, RB53 points 16.7 pts
+        - listitem: Saquon Barkley RB · behold the lamb · $58 Hurt RB3 cost, RB33 points 46.0 pts
+        - listitem: Ladd McConkey WR · Bo Girds · $29 Just bad WR15 cost, WR45 points 43.1 pts
+      - heading "Letdowns" [level=4]
+      - list "Letdowns":
+        - listitem: "Bijan Robinson RB · To Infinity and Bijan · $81 Letdown #1 price, RB3 points Last top 17 wk 4"
+      - paragraph: "Unsolicited Dak Picks spent $39 on A.J. Brown for 13.6 points. That is 60th among drafted receivers. Official tag: just bad. NFC Least found Jalen Coker for $1, then traded him away in week 1. No survivors."
+    - region "Waiver Hits and Misses":
+      - heading "Waiver Hits and Misses" [level=3]
+      - text: Points over the line
+      - heading "Hits" [level=4]
+      - list "Hits":
+        - listitem: Ollie Gordon II RB · Unsolicited Dak Picks · week 3 · $40 +30.3 4 starts
+        - listitem: Braelon Allen RB · Return of T Mac · week 3 · $41 +18.5 3 starts
+        - listitem: Emanuel Wilson RB · Return of T Mac · week 4 · Free add +17.5 1 start
+        - listitem: Juwan Johnson TE · Unsolicited Dak Picks · week 1 · Free add +16.3 7 starts
+        - listitem: Tre Tucker WR · All You Need Is Love · week 2 · $8 +16.0 4 starts
+      - heading "Misses" [level=4]
+      - list "Misses":
+        - listitem: Joe Mixon RB · To Infinity and Bijan · week 4 · $40 +0.0 0 starts
+        - listitem: Omar Cooper Jr. WR · NFC Least · week 6 · $28 +13.6 1 start
+        - listitem: Rico Dowdle RB · NFC Least · week 5 · $26 +0.0 0 starts
+        - listitem: Keaton Mitchell RB · Unsolicited Dak Picks · week 3 · $25 −0.8 1 start
+        - listitem: Jaylen Wright RB · The Blue Tent · week 3 · $23 +0.0 0 starts
+      - heading "Outbid" [level=4]
+      - list "Outbid":
+        - listitem: The Blue Tent bid $36 on Ollie Gordon II and lost to Unsolicited Dak Picks by $4. He gave +30.3 over the line.
+        - listitem: To Infinity and Bijan bid $20 on Ollie Gordon II and lost to Unsolicited Dak Picks by $20. He gave +30.3 over the line.
+        - listitem: The Blue Tent bid $32 on Braelon Allen and lost to Return of T Mac by $9. He gave +18.5 over the line.
+      - heading "Streamers of QB, K, and DEF" [level=4]
+      - list "Streamers":
+        - listitem: Return of T Mac Streaming king 4 players, 11 starts 174.4
+        - listitem: Bo Girds 9 players, 14 starts 160.7
+        - listitem: Lil Fridge 5 players, 14 starts 159.3
+        - listitem: NFC Least 5 players, 11 starts 90.4
+        - listitem: To Infinity and Bijan 6 players, 9 starts 88.5
+      - button "Show all 11"
+      - paragraph: To Infinity and Bijan paid $40 for Joe Mixon in week 4. Joe Mixon got 0 starts. The Blue Tent lost Ollie Gordon II to Unsolicited Dak Picks by $4. Of course it did.
+    - region "The Trade Report Card":
+      - heading "The Trade Report Card" [level=3]
+      - text: 20 trades
+      - article:
+        - text: Week 1 Robbery to Maye d'force B with U
+        - paragraph: Maye d'force B with U leads by 165.8 points over the line.
+        - text: NFC Least 3-13 since Net −82.9
+        - list:
+          - listitem: MarShawn Lloyd RB +0.0
+          - listitem: Rhamondre Stevenson RB +22.6
+        - text: Maye d'force B with U 9-7 since Net +82.9
+        - list:
+          - listitem: Jalen Coker WR +16.0
+          - listitem: D'Andre Swift RB +89.5
+      - article:
+        - text: Week 3 Robbery to Bo Girds
+        - paragraph: Bo Girds leads by 93.0 points over the line.
+        - text: Bo Girds 5-7 since Net +46.5
+        - list:
+          - listitem: Kyren Williams RB +55.3
+          - listitem: Parker Washington WR +5.1
+        - text: Teehee 6-6 since Net −46.5
+        - list:
+          - listitem: Jacory Croskey-Merritt RB −1.0
+          - listitem: Amon-Ra St. Brown WR +14.9
+      - article:
+        - text: Week 4 Clear win to Bo Girds
+        - paragraph: Bo Girds leads by 89.0 points over the line.
+        - text: NFC Least 3-7 since Net −44.5
+        - list:
+          - listitem: Rome Odunze WR −5.6
+          - listitem: Ladd McConkey WR −10.1
+          - listitem: Tyler Warren TE +12.5
+        - text: Bo Girds 5-5 since Net +44.5
+        - list:
+          - listitem: Trey McBride TE +44.3
+          - listitem: Jordan Addison WR −3.0
+      - list "Every other trade":
+        - listitem: Week 7 To Infinity and Bijan · Return of T Mac Clear win to To Infinity and Bijan To Infinity and Bijan got Braelon Allen, Malik Nabers, Jared Goff, Breece Hall; Return of T Mac got Marvin Harrison Jr., Brian Robinson Jr., Bijan Robinson
+        - listitem: Week 5 To Infinity and Bijan · Return of T Mac · Teehee Slight edge to Return of T Mac To Infinity and Bijan got Harold Fannin Jr., Terry McLaurin; Return of T Mac got Carnell Tate, Jaylen Warren; Teehee got Emanuel Wilson, Devaughn Vele, DJ Moore
+        - listitem: Week 6 NFC Least · Teehee Slight edge to Teehee NFC Least got Jacory Croskey-Merritt, David Montgomery; Teehee got Omarion Hampton, Tony Pollard
+        - listitem: Week 6 Bo Girds · To Infinity and Bijan Slight edge to To Infinity and Bijan Bo Girds got Lamar Jackson; To Infinity and Bijan got Patrick Mahomes, Brian Robinson Jr.
+        - listitem: Week 4 The Blue Tent · Lil Fridge Slight edge to The Blue Tent The Blue Tent got Rashee Rice, Bucky Irving, Davante Adams; Lil Fridge got Stefon Diggs, Derrick Henry
+      - button "Show all 17"
+      - paragraph: NFC Least traded away Jalen Coker and D'Andre Swift in week 1, a 165.8-point Robbery. Since then, 3-13. In week 4 they shipped Trey McBride to Bo Girds, graded a Clear win the other way. Hang up the phone.
+    - region "The Record Book":
+      - heading "The Record Book" [level=3]
+      - list "Records":
+        - listitem: Highest score 158.96 Maye d'force B with U, week 5
+        - listitem: Lowest score 46.08 To Infinity and Bijan, week 6
+        - listitem: Biggest margin 92.14 Maye d'force B with U 158.96, To Infinity and Bijan 66.82, week 5 Beatdown of the year — Maye d'force B with U — Beat To Infinity and Bijan by 92.14 in week 5.
+        - listitem: Closest game 0.4 All You Need Is Love 114.33, The Blue Tent 113.93, week 3 Heartbreak of the year — The Blue Tent — Lost to All You Need Is Love by 0.4 in week 3.
+      - heading "The Awards" [level=4]
+      - list "Awards":
+        - listitem:
+          - img "Jahmyr Gibbs"
+          - text: MVP — Jahmyr Gibbs, Maye d'force B with U — 135.1 points over the line in his starts.
+        - listitem:
+          - img "Return of T Mac"
+          - text: Streaming king — Return of T Mac — 11 starts of streamed QBs, kickers, and defenses for 174.4 points.
+        - listitem:
+          - img "London Cooking"
+          - text: Bench crime of the year — London Cooking — 27.54 points on the bench in the week 2 loss to Unsolicited Dak Picks.
+        - listitem:
+          - img "Bo Girds"
+          - text: Most active — Bo Girds — 42 moves, adds and trades.
+        - listitem:
+          - img "London Cooking"
+          - text: Set and forget — London Cooking — 3 moves and a 9-7 record.
+      - paragraph: To Infinity and Bijan posted 46.08 in week 6, the lowest score of the season. Maye d'force B with U beat them by 92.14 in week 5, the biggest head-to-head margin of the season. Same victim, both records.
+    - region "Quick Hits":
+      - heading "Quick Hits" [level=3]
+      - region "Lineup Choices":
+        - heading "Lineup Choices" [level=4]
+        - text: Bench points
+        - list "Bench points":
+          - listitem: 01 NFC Least 119.80
+          - listitem: "02 Teehee Week 2: lost to All You Need Is Love by 12.07. The best lineup scored 100.06. Week 3: lost to To Infinity and Bijan by 0.51. The best lineup scored 124.98. 115.00"
+          - listitem: "03 London Cooking Week 2: lost to Unsolicited Dak Picks by 1.67. The best lineup scored 139.68. Week 8: lost to The Blue Tent by 1.43. The best lineup scored 104.68. 103.80"
+          - listitem: 04 Return of T Mac 93.90
+          - listitem: "05 Lil Fridge Week 7: lost to Return of T Mac by 11.84. The best lineup scored 104.47. 85.02"
+        - button "Show all 12"
+        - paragraph: "Teehee left 115 points on the bench, 2nd most. Week 3: a 0.51 loss its bench would have won. Unforgivable."
+      - region "The Injury Toll":
+        - heading "The Injury Toll" [level=4]
+        - text: Starter games lost
+        - list "Injury toll":
+          - listitem: 01 The Blue Tent Jadarian Price (RB) 5, De'Von Achane (RB) 4, Travis Etienne Jr. (RB) 4, Davante Adams (WR) 2, Mike Evans (WR) 1, RJ Harvey (RB) 1 17 games
+          - listitem: 02 behold the lamb Kyle Monangai (RB) 4, Saquon Barkley (RB) 3, Emeka Egbuka (WR) 2, Quinshon Judkins (RB) 1 10 games
+          - listitem: 03 London Cooking DeVonta Smith (WR) 4, Jayden Daniels (QB) 2 6 games
+          - listitem: 04 Return of T Mac Breece Hall (RB) 5, Carnell Tate (WR) 1 6 games
+          - listitem: 05 Lil Fridge Caleb Williams (QB) 3 3 games
+          - listitem: 06 NFC Least Jalen Hurts (QB) 3 3 games
+          - listitem: 07 To Infinity and Bijan Lamar Jackson (QB) 3 3 games
+          - listitem: 08 All You Need Is Love Jeremiyah Love (RB) 2 2 games
+          - listitem: 09 Teehee David Montgomery (RB) 2 2 games
+          - listitem: 10 Maye d'force B with U Justin Jefferson (WR) 1 1 game
+          - listitem: 11 Bo Girds 0 games
+          - listitem: 12 Unsolicited Dak Picks 0 games
+        - paragraph: The Blue Tent lost a league-high 17 starter games. Lil Fridge's 3 were all Caleb Williams. Brutal roster build.
+  - region "What Comes Next":
+    - 'region "Act III: What Comes Next"':
+      - text: Act III
+      - heading "What Comes Next" [level=2]
+    - region "The Look Ahead":
+      - heading "The Look Ahead" [level=3]
+      - text: Weeks 9 to 14
+      - paragraph: The rate is the win rate of the opponents so far. A lower rate is a softer path.
+      - list "Schedules left":
+        - listitem:
+          - text: Maye d'force B with U Softest Opponents .440
+          - list "Games left of Maye d'force B with U":
+            - listitem: Week 9 London Cooking 9-7
+            - listitem: Week 10 NFC Least 3-13
+            - listitem: Week 11 Bo Girds 9-7
+            - listitem: Week 12 Unsolicited Dak Picks 6-10
+            - listitem: Week 13 Return of T Mac 9-7
+            - listitem: Week 14 behold the lamb 6-10
+        - listitem:
+          - text: The Blue Tent Opponents .460
+          - list "Games left of The Blue Tent":
+            - listitem: Week 9 NFC Least 3-13
+            - listitem: Week 10 Bo Girds 9-7
+            - listitem: Week 11 Unsolicited Dak Picks 6-10
+            - listitem: Week 12 Return of T Mac 9-7
+            - listitem: Week 13 behold the lamb 6-10
+            - listitem: Week 14 All You Need Is Love 11-5
+        - listitem:
+          - text: Lil Fridge Opponents .470
+          - list "Games left of Lil Fridge":
+            - listitem: Week 9 behold the lamb 6-10
+            - listitem: Week 10 London Cooking 9-7
+            - listitem: Week 11 All You Need Is Love 11-5
+            - listitem: Week 12 NFC Least 3-13
+            - listitem: Week 13 To Infinity and Bijan 7-9
+            - listitem: Week 14 Bo Girds 9-7
+        - listitem:
+          - text: Unsolicited Dak Picks Opponents .470
+          - list "Games left of Unsolicited Dak Picks":
+            - listitem: Week 9 To Infinity and Bijan 7-9
+            - listitem: Week 10 Teehee 8-8
+            - listitem: Week 11 The Blue Tent 9-7
+            - listitem: Week 12 Maye d'force B with U 9-7
+            - listitem: Week 13 London Cooking 9-7
+            - listitem: Week 14 NFC Least 3-13
+        - listitem:
+          - text: London Cooking Opponents .480
+          - list "Games left of London Cooking":
+            - listitem: Week 9 Maye d'force B with U 9-7
+            - listitem: Week 10 Lil Fridge 10-6
+            - listitem: Week 11 NFC Least 3-13
+            - listitem: Week 12 Bo Girds 9-7
+            - listitem: Week 13 Unsolicited Dak Picks 6-10
+            - listitem: Week 14 Return of T Mac 9-7
+      - button "Show all 12"
+      - paragraph: "Maye d'force B with U gets the softest road ahead, opponents at a 0.44 win rate. The rich get a buffet. Then there's behold the lamb: 6-10, and handed the hardest schedule, at 0.56. Some names are prophecies."
+    - region "Sim the Rest of the Season":
+      - heading "Sim the Rest of the Season" [level=3]
+      - text: Weeks 9 to 17
+      - paragraph: Each press replays one of 200 stored runs of the sim. The odds come from all 10,000 runs.
+      - button "Sim the season"
+      - region "The replay":
+        - text: Regular season
+        - list "Regular season":
+          - listitem: "9"
+          - listitem: "10"
+          - listitem: "11"
+          - listitem: "12"
+          - listitem: "13"
+          - listitem: "14"
+        - text: Playoffs
+        - list "Playoffs":
+          - listitem: "15"
+          - listitem: "16"
+          - listitem: "17"
+        - status: Bo Girds wins the title in this run
+        - group "Champion of This Run": Champion of This Run Bo Girds Wins the title in 16.3% of all 10,000 runs
+        - list "Bracket":
+          - listitem "Round 1, week 15":
+            - text: Round 1 Wk 15
+            - group "Seed 3 Lil Fridge against seed 6 Bo Girds": 3 Lil Fridge 106.2 6 Bo Girds 130.0
+            - group "Seed 4 Maye d'force B with U against seed 5 London Cooking": 4 Maye d'force B with U 104.4 5 London Cooking 102.4
+            - text: 1 All You Need Is Love BYE 2 The Blue Tent BYE
+          - listitem "Semifinal, week 16":
+            - text: Semifinal Wk 16
+            - group "Seed 1 All You Need Is Love against seed 6 Bo Girds": 1 All You Need Is Love 105.9 6 Bo Girds 138.3
+            - group "Seed 2 The Blue Tent against seed 4 Maye d'force B with U": 2 The Blue Tent 102.9 4 Maye d'force B with U 108.3
+          - listitem "Final, week 17":
+            - text: Final Wk 17
+            - group "Seed 4 Maye d'force B with U against seed 6 Bo Girds": 4 Maye d'force B with U 118.3 6 Bo Girds 131.2
+      - table "The Odds of All 10,000 Runs":
+        - caption: The Odds of All 10,000 Runs
+        - rowgroup:
+          - row "Team Playoff Bye Title Seed":
+            - columnheader "Team"
+            - columnheader "Playoff"
+            - columnheader "Bye"
+            - columnheader "Title"
+            - columnheader "Seed"
+        - rowgroup:
+          - row "All You Need Is Love 81% 33% 9.7% 1":
+            - rowheader "All You Need Is Love"
+            - cell "81%"
+            - cell "33%"
+            - cell "9.7%"
+            - cell "1"
+          - row "Lil Fridge 86% 38% 14.4% 3":
+            - rowheader "Lil Fridge"
+            - cell "86%"
+            - cell "38%"
+            - cell "14.4%"
+            - cell "3"
+          - row "London Cooking 83% 34% 16.8% 5":
+            - rowheader "London Cooking"
+            - cell "83%"
+            - cell "34%"
+            - cell "16.8%"
+            - cell "5"
+          - row "The Blue Tent 75% 23% 13.4% 2":
+            - rowheader "The Blue Tent"
+            - cell "75%"
+            - cell "23%"
+            - cell "13.4%"
+            - cell "2"
+          - row "Maye d'force B with U 77% 26% 14.5% 4":
+            - rowheader "Maye d'force B with U"
+            - cell "77%"
+            - cell "26%"
+            - cell "14.5%"
+            - cell "4"
+          - row "Bo Girds 74% 26% 16.3% 6":
+            - rowheader "Bo Girds"
+            - cell "74%"
+            - cell "26%"
+            - cell "16.3%"
+            - cell "6"
+          - row "Teehee 62% 13% 8.4% –":
+            - rowheader "Teehee"
+            - cell "62%"
+            - cell "13%"
+            - cell "8.4%"
+            - cell "–"
+          - row "Return of T Mac 43% 6% 5.4% –":
+            - rowheader "Return of T Mac"
+            - cell "43%"
+            - cell "6%"
+            - cell "5.4%"
+            - cell "–"
+          - row "To Infinity and Bijan 7% 1% 0.3% –":
+            - rowheader "To Infinity and Bijan"
+            - cell "7%"
+            - cell "1%"
+            - cell "0.3%"
+            - cell "–"
+          - row "Unsolicited Dak Picks 8% 1% 0.6% –":
+            - rowheader "Unsolicited Dak Picks"
+            - cell "8%"
+            - cell "1%"
+            - cell "0.6%"
+            - cell "–"
+          - row "behold the lamb 4% 1% 0.2% –":
+            - rowheader "behold the lamb"
+            - cell "4%"
+            - cell "1%"
+            - cell "0.2%"
+            - cell "–"
+          - row "NFC Least 1% 1% 0% –":
+            - rowheader "NFC Least"
+            - cell "1%"
+            - cell "1%"
+            - cell "0%"
+            - cell "–"
+- alert

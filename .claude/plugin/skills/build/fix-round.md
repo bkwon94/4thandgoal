@@ -6,7 +6,7 @@
 1. Fix the cause in its own commit. Use `tdd` when the fix changes behavior. The hook must pass.
 2. Run `make check-fast BASE=<base>` at the root of the worktree.
 3. Record the evidence of each failed test again in `.scratch/<run>/evidence/AT-<k>/`, as step 5 of the builder brief in `SKILL.md` shows.
-   Change no evidence of another test.
+   A recorded session of a site test writes a new `session.txt` in place of the old one. Change no evidence of another test.
 4. Commit the evidence with the message `Record the evidence of <run> again`.
 5. Start a fresh Judge with the brief of step 6 in `SKILL.md`. Never send a brief to an earlier Judge.
    Add the lines of "Some tests only" at its end, then the line of "After a fix".

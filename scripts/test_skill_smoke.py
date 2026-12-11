@@ -61,6 +61,35 @@ class BuildSmokeTest(unittest.TestCase):
         self.assertNotIn("EVIDENCE.md", brief)
 
 
+class RecordedEvidenceTest(unittest.TestCase):
+    OLD = re.compile(r"steps\.json|pnpm (--dir apps/site )?evidence")
+
+    def builder(self) -> str:
+        return re.search(r"```text\n(Read <pstack>.+?)```", text(BUILD / "SKILL.md"), re.S).group(1)
+
+    def judge(self) -> str:
+        return re.search(r"````text\n(You are the Judge.+?)````", text(BUILD / "SKILL.md"), re.S).group(1)
+
+    def test_the_builder_drives_each_site_test_with_a_recorded_session(self):
+        brief = self.builder()
+        for words in ("bin/verify launch", "bin/verify browser snapshot", "--record", "--feature", "--entry",
+                      "bin/verify browser note --unreachable", "bin/verify run --out", "bin/verify cleanup"):
+            self.assertIn(words, brief)
+
+    def test_the_judge_reads_the_session_record_and_blocks_an_unreachable_path(self):
+        brief = self.judge()
+        self.assertIn("session.txt", brief)
+        self.assertRegex(brief, r"Give BLOCKED to a test whose session\.txt has an unreachable: line")
+
+    def test_no_skill_names_the_step_list_or_the_old_evidence_run(self):
+        found = [f"{path.relative_to(REPO)}:{number}: {line}" for path in sorted(SKILLS.rglob("*.md"))
+                 for number, line in enumerate(path.read_text().splitlines(), start=1) if self.OLD.search(line)]
+        self.assertEqual(found, [])
+
+    def test_the_evidence_script_is_gone_from_the_site_package(self):
+        self.assertNotIn('"evidence":', (REPO / "apps" / "site" / "package.json").read_text())
+
+
 class FixSkillTest(unittest.TestCase):
     def test_skill_names_its_playbook_and_keeps_the_notice(self):
         skill = text(FIX / "SKILL.md")

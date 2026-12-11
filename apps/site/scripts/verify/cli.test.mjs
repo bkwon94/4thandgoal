@@ -1,6 +1,6 @@
 /** Tests of the argument parse, the nearest-name message, the help, and the run command of the CLI verify. */
 import { afterAll, describe, expect, it } from "bun:test";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { COMMANDS, helpLines, main, parseCommand } from "./cli.mjs";
@@ -150,6 +150,47 @@ describe("the nearest-name message", () => {
     expect(error.next).toBe("bin/verify map check --help");
   });
 
+  it("reads the record, the theme, the note, and the full shot of a browser session", () => {
+    expect(
+      parseCommand([
+        "browser",
+        "open",
+        "/rankings/",
+        "--theme",
+        "dark",
+        "--record",
+        "proof",
+        "--feature",
+        "ladder-week",
+        "--entry",
+        "the route /rankings/",
+      ]).flags,
+    ).toEqual({
+      theme: "dark",
+      record: "proof",
+      feature: "ladder-week",
+      entry: "the route /rankings/",
+    });
+    expect(parseCommand(["browser", "screenshot", "--full", "--path", "a.png"]).flags).toEqual({
+      full: true,
+      path: "a.png",
+    });
+    expect(
+      parseCommand(["browser", "note", "--unreachable", "Trades are closed in cpc"]).flags,
+    ).toEqual({ unreachable: "Trades are closed in cpc" });
+  });
+
+  it("stops a record with no sub-feature id or no entry point, and a theme that is not light or dark", () => {
+    expect(stopOf(["browser", "open", "/", "--record", "proof"]).message).toBe(
+      "browser open takes --record, --feature, and --entry together, and it has no --feature and no --entry",
+    );
+    expect(stopOf(["browser", "open", "/", "--feature", "ladder-week"]).message).toBe(
+      "browser open takes --record, --feature, and --entry together, and it has no --record and no --entry",
+    );
+    expect(stopOf(["browser", "open", "/", "--theme", "blue"]).code).toBe(2);
+    expect(stopOf(["browser", "note"]).message).toBe("browser note needs --unreachable");
+  });
+
   it("gives the edit distance and the nearest name", () => {
     expect(editDistance("brwser", "browser")).toBe(1);
     expect(nearest("doctr", Object.keys(COMMANDS))).toBe("doctor");
@@ -214,6 +255,26 @@ describe("the main of the CLI", () => {
     const result = await cli(["browser", "expect", "--role", "dialog"], home);
     expect(result.code).toBe(2);
     expect(result.last).toBe("next: bin/verify browser open <route>");
+  });
+
+  it("exits 2 for an open with an unknown sub-feature id, lists the ids of its feature, and opens no session", async () => {
+    const home = tempHome();
+    writeInstance(home, {
+      client: "cpc",
+      league: "Cornerstone Fantasy Football League",
+      launchedAt: "2026-12-11T14:00:00.000Z",
+      site: { url: "http://127.0.0.1:51001", port: 51001, pid: 4101 },
+      api: { url: "http://127.0.0.1:51002", port: 51002, pid: 4102 },
+    });
+    const argv = ["browser", "open", "/rankings/", "--record", "proof", "--feature", "ladder-wek"];
+    const result = await cli([...argv, "--entry", "the route /rankings/"], home);
+    expect(result.code).toBe(2);
+    expect(result.lines.join("\n")).toContain(
+      "with the ids ladder-open, ladder-week, ladder-details, ladder-menu",
+    );
+    expect(result.last).toBe("next: bin/verify features");
+    expect(existsSync(join(home, "browser.json"))).toBe(false);
+    expect(existsSync(join(home, "proof"))).toBe(false);
   });
 
   it("records a command with its stdout, its stderr, and its exit code", async () => {

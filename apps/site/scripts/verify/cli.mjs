@@ -33,7 +33,7 @@ export async function main(
       return 0;
     }
     const handler = await HANDLERS[parsed.command]();
-    return await handler(parsed, { home, cwd, write });
+    return await handler(parsed, { home, cwd, write, argv });
   } catch (error) {
     const stop = error instanceof CliError ? error : new CliError(1, error.message.split("\n")[0]);
     for (const line of failLines(stop)) write(line);

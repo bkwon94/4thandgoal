@@ -1,0 +1,7 @@
+$ bin/verify cleanup
+stopped site: pid 55522
+stopped API: process group 55443
+port 53602 (site): free
+port 53603 (API): free
+ok: the instance of cpc is stopped, and each proof file stays
+exit code: 0

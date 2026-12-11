@@ -1361,6 +1361,10 @@ _Avoid_: Grader, reviewer, checker, QA agent
 The files and the observation that show what the finished work does for one acceptance test. It holds no Test verdict.
 _Avoid_: Proof, result, QA output
 
+**Session record**:
+The file `session.txt` of one recorded browser session of `bin/verify`, in the evidence folder of a site test. It holds the open command, the sub-feature id, and the entry point, then each command with its result and the state of the page after it. A path that the data cannot reach adds an `unreachable:` line.
+_Avoid_: Step list, transcript, drive log
+
 **Evidence flag**:
 A note from Jev that the evidence of one acceptance test of an old feature may not show what the test asks. It holds a reason and is never a Test verdict. A plan feature has none. `scripts/pr_record.py` still checks the flags of old features.
 _Avoid_: Pre-check, screen, pre-verdict, lint

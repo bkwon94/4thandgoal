@@ -293,6 +293,176 @@ test("map drive skips a bullet whose sizes do not hold the size of the session",
   expect(run.last).toBe("ok: drove power-rankings: 3 ok, 1 skipped");
 });
 
+const RECORD = join(PROOF, "record");
+const recordLines = (folder: string) =>
+  readFileSync(join(folder, "session.txt"), "utf8").trimEnd().split("\n");
+
+/* The lines of the record from the $ line of the command that starts with start, up to the next $ line. */
+function blockOf(lines: string[], start: string): string[] {
+  const from = lines.findIndex((line) => line.startsWith(`$ bin/verify ${start}`));
+  expect(from, `no $ line for ${start}`).toBeGreaterThanOrEqual(0);
+  const to = lines.findIndex((line, index) => index > from && line.startsWith("$ "));
+  return lines.slice(from, to === -1 ? undefined : to);
+}
+
+test("a recorded session writes the open, the sub-feature id, the entry point, and each command with its state", () => {
+  const folder = join(RECORD, "green");
+  const steps = [
+    [
+      "browser",
+      "open",
+      "/rankings/",
+      "--size",
+      "phone",
+      "--record",
+      folder,
+      "--feature",
+      "ladder-week",
+      "--entry",
+      "the route /rankings/",
+    ],
+    ["browser", "click", "--role", "tab", "--name", "Week 12"],
+    ["browser", "expect", "--role", "tabpanel", "--name", "Week 12"],
+    ["browser", "snapshot", "--aria", "--path", join(folder, "week-12.aria.txt")],
+    ["browser", "screenshot", "--path", join(folder, "week-12.png")],
+    ["browser", "close"],
+  ];
+  for (const step of steps) {
+    const run = verify(...step);
+    expect(run.code, `${step.join(" ")}\n${run.lines.join("\n")}`).toBe(0);
+    if (step[1] === "open") expect(run.lines).toContain(`recorded: ${join(folder, "session.txt")}`);
+  }
+  const lines = recordLines(folder);
+  expect(lines[0]).toMatch(/^\$ bin\/verify browser open \/rankings\/ --size phone --record /);
+  expect(lines[1]).toBe("feature: ladder-week of power-rankings.md (Power rankings)");
+  expect(lines[2]).toBe("entry: the route /rankings/");
+  expect(lines.filter((line) => line.startsWith("$ "))).toHaveLength(steps.length);
+  for (const step of [
+    "browser open",
+    "browser click",
+    "browser expect",
+    "browser snapshot",
+    "browser screenshot",
+    "browser close",
+  ])
+    expect(
+      blockOf(lines, step).filter((line) => line.startsWith("ok:")),
+      step,
+    ).toHaveLength(1);
+  const click = blockOf(lines, "browser click");
+  expect(click[0]).toBe("$ bin/verify browser click --role tab --name 'Week 12'");
+  expect(click).toContainEqual(
+    expect.stringMatching(
+      /^state: the ARIA snapshot of http:\/\/127\.0\.0\.1:\d+\/rankings\/\S* after the command:$/,
+    ),
+  );
+  expect(click).toContainEqual(expect.stringMatching(/^ {2,}- tab "Week 12" \[selected\]/));
+  expect(blockOf(lines, "browser open")).toContainEqual(
+    expect.stringContaining('heading "The Ladder"'),
+  );
+  expect(readFileSync(join(folder, "week-12.aria.txt"), "utf8")).toContain(
+    'tab "Week 12" [selected]',
+  );
+});
+
+test("a failed command of a recorded session writes the ARIA snapshot, and the note writes the unreachable line", () => {
+  const relative = join("proof", "record", "unreachable");
+  const folder = join(HOME, relative);
+  const open = verify(
+    "browser",
+    "open",
+    "/rankings/",
+    "--record",
+    relative,
+    "--feature",
+    "ladder-details",
+    "--entry",
+    "the route /rankings/",
+  );
+  expect(open.code, open.lines.join("\n")).toBe(0);
+  expect(open.lines).toContain(`recorded: ${join(relative, "session.txt")}`);
+  const early = verify("browser", "note", "--unreachable", "No precondition is missing");
+  expect(early.code).toBe(2);
+  expect(early.last).toBe(
+    "fail: note --unreachable follows a failed command, and the last command of the record passed",
+  );
+  expect(verify("browser", "click", "--role", "button", "--name", "No such button").code).toBe(1);
+  const note = verify("browser", "note", "--unreachable", "The ladder has no such button");
+  expect(note.code, note.lines.join("\n")).toBe(0);
+  expect(note.last).toBe(`ok: recorded the unreachable path in ${join(relative, "session.txt")}`);
+  expect(verify("browser", "close").code).toBe(0);
+  const click = blockOf(recordLines(folder), "browser click");
+  expect(click).toContainEqual(
+    expect.stringMatching(/^The ARIA snapshot of http:\/\/127\.0\.0\.1:\d+\/rankings\/\S*:$/),
+  );
+  expect(click).toContainEqual(expect.stringContaining('heading "The Ladder"'));
+  expect(click.at(-1)).toMatch(/^fail: click role button "No such button" failed$/);
+  expect(click.filter((line) => line.startsWith("ok:"))).toEqual([]);
+  expect(blockOf(recordLines(folder), "browser note")).toEqual([
+    "$ bin/verify browser note --unreachable 'The ladder has no such button'",
+    "unreachable: The ladder has no such button",
+  ]);
+});
+
+test("an open with an unknown sub-feature id exits 2, lists the ids of its feature, and opens no session", () => {
+  const folder = join(RECORD, "unknown");
+  const run = verify(
+    "browser",
+    "open",
+    "/rankings/",
+    "--record",
+    folder,
+    "--feature",
+    "ladder-wek",
+    "--entry",
+    "the route /rankings/",
+  );
+  expect(run.code).toBe(2);
+  expect(run.lines).toContain(
+    'fail: unknown sub-feature id "ladder-wek". The nearest id is "ladder-week" of power-rankings.md, with the ids ladder-open, ladder-week, ladder-details, ladder-menu.',
+  );
+  expect(run.last).toBe("next: bin/verify features");
+  expect(existsSync(join(HOME, "browser.json"))).toBe(false);
+  expect(existsSync(folder)).toBe(false);
+});
+
+test("--full writes a dark shot of the whole week 13 page at the desktop size", () => {
+  const shot = join(RECORD, "full", "week-13.png");
+  const open = verify("browser", "open", "/2026/week-13/", "--size", "desktop", "--theme", "dark");
+  expect(open.code, open.lines.join("\n")).toBe(0);
+  expect(open.last).toContain("in the dark theme");
+  const run = verify("browser", "screenshot", "--full", "--path", shot);
+  expect(run.code, run.lines.join("\n")).toBe(0);
+  expect(run.last).toMatch(/^ok: wrote a 1280x\d+ shot of the whole page /);
+  const png = readFileSync(shot);
+  expect(png.readUInt32BE(16)).toBe(1280);
+  expect(png.readUInt32BE(20)).toBeGreaterThan(800);
+  expect(verify("browser", "close").code).toBe(0);
+});
+
+test("perf: the evidence of two site tests on one instance takes one build", () => {
+  for (const id of ["AT-1", "AT-2"]) {
+    const folder = join(RECORD, "perf", id);
+    expect(
+      verify(
+        "browser",
+        "open",
+        "/rankings/",
+        "--record",
+        folder,
+        "--feature",
+        "ladder-open",
+        "--entry",
+        "the route /rankings/",
+      ).code,
+    ).toBe(0);
+    expect(verify("browser", "expect", "--role", "heading", "--name", "The Ladder").code).toBe(0);
+    expect(verify("browser", "close").code).toBe(0);
+    expect(existsSync(join(folder, "session.txt"))).toBe(true);
+  }
+  expect(builds()).toBeLessThanOrEqual(1);
+});
+
 test("perf: three drives of one page on one instance take one build", () => {
   for (let drive = 0; drive < 3; drive += 1) {
     expect(verify("browser", "open", "/rankings/").code).toBe(0);
