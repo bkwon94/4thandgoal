@@ -86,29 +86,29 @@ The spike ran Bombadil 0.8.1 on the clean tree at `b79df4e4`. Fact 29 ran on `ma
 - [ ] Depends on: none
 - [ ] Files: `apps/site/package.json`, `pnpm-lock.yaml`, `bin/verify`, `apps/site/scripts/verify/commands.mjs`, `apps/site/scripts/verify/cli.mjs`, `apps/site/scripts/verify/property-run.mjs`, `apps/site/scripts/verify/property-run.test.mjs`, `apps/site/e2e/property-run-rules.spec.ts`, `apps/site/properties/spec.ts`, `apps/site/playwright.config.ts`, `apps/site/AGENTS.md`, `.claude/plugin/skills/verify/SKILL.md`, `GLOSSARY.md`, `docs/adr/0044-a-property-run-explores-the-site-and-gates-no-pr.md`, `docs/adr/README.md`.
 - [ ] Change: Add the exact dev dependency `@antithesishq/bombadil` 0.8.1 and the command `bin/verify property-run --out <folder> [--time <limit>] [--client <slug>] [--start <route>] [--width <px>] [--height <px>] [--build-now <time>]`. The defaults are `3m`, `cpc`, `/`, 1024, and 768. The command takes a slot of `scripts/heavy_run.py`, as `launch` and `smoke` do. It always launches its own instance in a temp folder with `launchCommand`, and stops it at the end, as the smoke run does with no live instance. It never uses the live instance, because that API can hold the keys. It removes `ANTHROPIC_API_KEY` and `TYPESAFE_API_KEY` from the env before the launch. It sets `CHROME` to the Chromium of Playwright. `--build-now` sets `BUILD_NOW` of the build. The spec exports the four default properties by name, the default actions, and one first action that keeps the passphrase `localtest`. Add the term "property run" to the glossary, the ADR, the command to `apps/site/AGENTS.md`, and a section "Property run" to the skill `4ag:verify`.
-- [ ] Result: One command explores the built site of one client for the time limit. It writes `run.log`, `run.trace`, and `api.log` into the out folder. `run.log` has one line `violation: <property> at <URL>` per property and URL, and the line `Property run: <N> states, <V> violations`. The last line of the command starts with `ok:` and the exit code is 0 with no violation. It starts with `fail:` and the exit code is 1 with a violation. A usage error exits 2. No check and no CI job starts a property run of the site.
+- [ ] Result: One command explores the built site of one client for the time limit. It writes `run.log`, `run.trace`, and `api.log` into the out folder. The command prints one line `violation: <property> at <URL>` per property and URL, then the line `Property run: <N> states, <V> violations`, then each cleanup line. `run.log` holds the same lines. The last line of the command starts with `ok:` and the exit code is 0 with no violation. It starts with `fail:` and the exit code is 1 with a violation. A usage error exits 2. No check and no CI job starts a property run of the site.
 - [ ] Unit: `property-run.test.mjs` proves the option parse, the exit 2 with no `--out`, the `--help` text with one real example, and that the env of the launch holds neither key when the shell holds both. `property-run-rules.spec.ts` runs in the project "rules": a temp page that calls `console.error("planted")` when it loads gives exit 1 and the line `violation: noConsoleErrors`. Each run of the spec uses `--exit-on-violation`, so it ends at the first state. `make check-fast` passes.
 - [ ] Live:
 
 AT-1: Three property runs of cpc at the desktop size are clean
 Flow: none: the test runs a command, and Bombadil picks each action at random, so no recipe of a feature drives it.
-When: at the root of the PR worktree, run `bin/verify run --out <evidence folder>/run-1 -- bin/verify property-run --out <evidence folder>/run-1/property --time 3m`. Run it two more times, with `run-2` and `run-3`. Run one at a time.
-Then: each `output.txt` shows exit code 0 and a last line that starts with `ok:`. Each `property/run.log` holds the line `Property run: <N> states, 0 violations`, with N of 500 or more. Each `output.txt` holds one line `port <n> (site): free` and one line `port <n> (API): free`.
+When: at the root of the PR worktree, run `bin/verify property-run --out <out>/run-1 --time 3m`. Run it two more times, with `run-2` and `run-3`. Run one at a time. Use a temp folder outside the repo as `<out>`, because one trace is 20 to 30 MB. Do not commit it.
+Then: the output of each run shows exit code 0, a last line that starts with `ok:`, and the line `Property run: <N> states, 0 violations`, with N of 500 or more. It also holds one line `port <n> (site): free` and one line `port <n> (API): free`.
 
 AT-2: A property run of cpc at the phone size is clean
 Flow: none: the test runs a command, and Bombadil picks each action at random, so no recipe of a feature drives it.
-When: at the root of the PR worktree, run `bin/verify run --out <evidence folder>/run-390 -- bin/verify property-run --out <evidence folder>/run-390/property --time 3m --width 390 --height 660`.
-Then: `output.txt` shows exit code 0 and a last line that starts with `ok:`. `property/run.log` holds the line `Property run: <N> states, 0 violations`, with N of 500 or more.
+When: at the root of the PR worktree, run `bin/verify property-run --out <out>/run-390 --time 3m --width 390 --height 660`. Use a temp folder outside the repo as `<out>`, because one trace is 20 to 30 MB. Do not commit it.
+Then: the output shows exit code 0, a last line that starts with `ok:`, and the line `Property run: <N> states, 0 violations`, with N of 500 or more.
 
 AT-3: A property run calls no model when the shell holds both keys
 Flow: none: the test reads the log of the local API of a run, not a page of the site.
-When: at the root of the PR worktree, run `source ~/.secrets`. Never print a key. Then run `bin/verify run --out <evidence folder>/run-keys -- bin/verify property-run --out <evidence folder>/run-keys/property --time 3m`. Then run `bin/verify run --out <evidence folder>/count -- grep -c "POST https://api.anthropic" <evidence folder>/run-keys/property/api.log`.
-Then: `run-keys/output.txt` holds the line `property-run: the API of the run has no model key` and shows exit code 0. `count/output.txt` shows the count 0.
+When: at the root of the PR worktree, in a shell that holds both keys after `source ~/.secrets`, run `bin/verify property-run --out <out>/run-keys --time 3m`. Never print a key. Then run `grep -c "POST https://api.anthropic" <out>/run-keys/api.log`. Use a temp folder outside the repo as `<out>`, because one trace is 20 to 30 MB. Do not commit it.
+Then: the output of the run holds the line `property-run: the API of the run has no model key` and shows exit code 0. The output of the `grep` shows the count 0 and exit code 1.
 
 AT-4: A planted console error gives exit 1 and names the property
 Flow: none: the test runs a spec of the Playwright project "rules" on a temp page, not a page of the site.
-When: at the root of the PR worktree, run `bin/verify run --out <evidence folder>/rules -- pnpm --dir apps/site exec playwright test --project=rules property-run-rules`.
-Then: `output.txt` shows exit code 0, and lists the test of the planted console error as passed. The test asserts exit code 1 and the line `violation: noConsoleErrors`.
+When: at the root of the PR worktree, run `pnpm --dir apps/site exec playwright test --project=rules property-run-rules`.
+Then: the output shows exit code 0, and lists the test of the planted console error as passed. The test asserts exit code 1 and the line `violation: noConsoleErrors`.
 
 - [ ] Perf: Metric: the wall time of `make check-fast` at the root, because the new dependency and the new script test join it. Probe: `time make check-fast`, two runs each on `main` and on the branch, lower value of each. Baseline: measure it on `main` first and record it. It fails when the branch is more than 10 s above the baseline.
 
@@ -116,20 +116,20 @@ Then: `output.txt` shows exit code 0, and lists the test of the planted console 
 
 - [ ] Depends on: PR-1
 - [ ] Files: `apps/site/properties/spec.ts`, `apps/site/properties/text.ts`, `apps/site/properties/text.test.ts`, `apps/site/e2e/property-run-rules.spec.ts`, `apps/site/scripts/verify/property-run.mjs`, `apps/site/AGENTS.md`, `AGENTS.md`, `GLOSSARY.md`.
-- [ ] Change: Add properties 1, 2, 13, 14, 15, and 16 of the table in "What changes" to the spec. Each one reads the visible text of the page through one function that a Bun test can call. `run.log` gets one line `properties:` with the name of each property of the run. Add two rows to the rule table of `AGENTS.md`: the copy never says "rival", and the copy never says an internal name, each with its property as the check.
+- [ ] Change: Add properties 1, 2, 13, 14, 15, and 16 of the table in "What changes" to the spec. Each one reads the visible text of the page through one function that a Bun test can call. The command prints one line `properties:` with the name of each property of the run. Add two rows to the rule table of `AGENTS.md`: the copy never says "rival", and the copy never says an internal name, each with its property as the check.
 - [ ] Result: A property run checks ten properties in each state. A planted fault of each of the six gives exit 1 and names its property. The two copy rules have a check in the repo, not only a note in agent memory.
 - [ ] Unit: A Bun test of each function proves one page that holds the fault and one page that does not. `property-run-rules.spec.ts` gets one temp page per property with a planted fault: the text "Score NaN", the text "another rival", the text "-3 wins", a page with two `h1`, a page at `/2026/week-13/` with the title "Week 12", and the text "TypeError: x is not a function". Each gives exit 1 and the line `violation: <property>`. One more temp page at `/` with no `h1` gives exit 0. `make check-fast` passes.
 - [ ] Live:
 
 AT-5: Three property runs of cpc with ten properties are clean
 Flow: none: the test runs a command, and Bombadil picks each action at random, so no recipe of a feature drives it.
-When: at the root of the PR worktree, run `bin/verify run --out <evidence folder>/run-1 -- bin/verify property-run --out <evidence folder>/run-1/property --time 3m`. Run it two more times, with `run-2` and `run-3`. Run one at a time.
-Then: each `output.txt` shows exit code 0 and a last line that starts with `ok:`. Each `property/run.log` holds the line `Property run: <N> states, 0 violations`, with N of 400 or more. The line `properties:` of each `run.log` names ten properties.
+When: at the root of the PR worktree, run `bin/verify property-run --out <out>/run-1 --time 3m`. Run it two more times, with `run-2` and `run-3`. Run one at a time. Use a temp folder outside the repo as `<out>`, because one trace is 20 to 30 MB. Do not commit it.
+Then: the output of each run shows exit code 0, a last line that starts with `ok:`, and the line `Property run: <N> states, 0 violations`, with N of 400 or more. The line `properties:` of each output names ten properties.
 
 AT-6: Each of the six text properties fires on its planted fault
 Flow: none: the test runs a spec of the Playwright project "rules" on temp pages, not pages of the site.
-When: at the root of the PR worktree, run `bin/verify run --out <evidence folder>/rules -- pnpm --dir apps/site exec playwright test --project=rules property-run-rules`.
-Then: `output.txt` shows exit code 0. It lists as passed one test for each planted fault: the "NaN" text, the "rival" text, the negative record, the two `h1`, the wrong week, and the raw error text. It also lists as passed the test of `/` with no `h1`.
+When: at the root of the PR worktree, run `pnpm --dir apps/site exec playwright test --project=rules property-run-rules`.
+Then: the output shows exit code 0. It lists as passed one test for each planted fault: the "NaN" text, the "rival" text, the negative record, the two `h1`, the wrong week, and the raw error text. It also lists as passed the test of `/` with no `h1`.
 
 - [ ] Perf: Metric: the states of one 3 minute property run of cpc at 1024x768. Probe: the N of the last line of `run.log`. Baseline: measure three runs on the base branch of this PR first. The spike gave 760 to 1406. It fails when a run with ten properties gives under 400 states.
 
@@ -144,13 +144,13 @@ Then: `output.txt` shows exit code 0. It lists as passed one test for each plant
 
 AT-7: Three property runs of cpc with 14 properties are clean
 Flow: none: the test runs a command, and Bombadil picks each action at random, so no recipe of a feature drives it.
-When: at the root of the PR worktree, run `bin/verify run --out <evidence folder>/run-1 -- bin/verify property-run --out <evidence folder>/run-1/property --time 3m`. Run it two more times, with `run-2` and `run-3`. Run one at a time.
-Then: each `output.txt` shows exit code 0 and a last line that starts with `ok:`. Each `property/run.log` holds the line `Property run: <N> states, 0 violations`, with N of 400 or more. The line `properties:` of each `run.log` names 14 properties.
+When: at the root of the PR worktree, run `bin/verify property-run --out <out>/run-1 --time 3m`. Run it two more times, with `run-2` and `run-3`. Run one at a time. Use a temp folder outside the repo as `<out>`, because one trace is 20 to 30 MB. Do not commit it.
+Then: the output of each run shows exit code 0, a last line that starts with `ok:`, and the line `Property run: <N> states, 0 violations`, with N of 400 or more. The line `properties:` of each output names 14 properties.
 
 AT-8: Each of the four layout properties fires on its planted fault
 Flow: none: the test runs a spec of the Playwright project "rules" on temp pages, not pages of the site.
-When: at the root of the PR worktree, run `bin/verify run --out <evidence folder>/rules -- pnpm --dir apps/site exec playwright test --project=rules property-run-rules`.
-Then: `output.txt` shows exit code 0. It lists as passed one test for each planted fault: the overlap, the wide page, the broken image, and the covered button. It also lists as passed the test of the overlap that ends after 1 second.
+When: at the root of the PR worktree, run `pnpm --dir apps/site exec playwright test --project=rules property-run-rules`.
+Then: the output shows exit code 0. It lists as passed one test for each planted fault: the overlap, the wide page, the broken image, and the covered button. It also lists as passed the test of the overlap that ends after 1 second.
 
 - [ ] Perf: Metric: the states of one 3 minute property run of cpc at 1024x768. Probe: the N of the last line of `run.log`. Baseline: measure three runs on the base branch of this PR first. The spike gave 760 to 1406. It fails when a run with 14 properties gives under 400 states.
 
@@ -165,18 +165,18 @@ Then: `output.txt` shows exit code 0. It lists as passed one test for each plant
 
 AT-9: Three property runs of cpc with 20 properties are clean
 Flow: none: the test runs a command, and Bombadil picks each action at random, so no recipe of a feature drives it.
-When: at the root of the PR worktree, run `bin/verify run --out <evidence folder>/run-1 -- bin/verify property-run --out <evidence folder>/run-1/property --time 3m`. Run it two more times, with `run-2` and `run-3`. Run one at a time.
-Then: each `output.txt` shows exit code 0 and a last line that starts with `ok:`. Each `property/run.log` holds the line `Property run: <N> states, 0 violations`, with N of 400 or more. The line `properties:` of each `run.log` names 20 properties.
+When: at the root of the PR worktree, run `bin/verify property-run --out <out>/run-1 --time 3m`. Run it two more times, with `run-2` and `run-3`. Run one at a time. Use a temp folder outside the repo as `<out>`, because one trace is 20 to 30 MB. Do not commit it.
+Then: the output of each run shows exit code 0, a last line that starts with `ok:`, and the line `Property run: <N> states, 0 violations`, with N of 400 or more. The line `properties:` of each output names 20 properties.
 
 AT-10: A property run of norcal grades a trade, and the Grade button leaves its busy state
 Flow: none: the test runs a command. The action of `--grade` follows the recipe of the feature "Analyzer", and the other actions are random.
-When: at the root of the PR worktree, run `bin/verify run --out <evidence folder>/run-grade -- bin/verify property-run --out <evidence folder>/run-grade/property --time 3m --client norcal --start /analyze/ --build-now 2026-11-21T09:55:00-05:00 --grade`. Then run `bin/verify run --out <evidence folder>/grades -- grep -c "POST /clients/norcal/analyze" <evidence folder>/run-grade/property/api.log`, and `bin/verify run --out <evidence folder>/models -- grep -c "POST https://api.anthropic" <evidence folder>/run-grade/property/api.log`.
-Then: `run-grade/output.txt` shows exit code 0, and `property/run.log` holds the line `Property run: <N> states, 0 violations`. `grades/output.txt` shows a count of 1 or more. `models/output.txt` shows the count 0.
+When: at the root of the PR worktree, run `bin/verify property-run --out <out>/run-grade --time 3m --client norcal --start /analyze/ --build-now 2026-11-21T09:55:00-05:00 --grade`. Then run `grep -c "POST /clients/norcal/analyze" <out>/run-grade/api.log`, then `grep -c "POST https://api.anthropic" <out>/run-grade/api.log`. Use a temp folder outside the repo as `<out>`, because one trace is 20 to 30 MB. Do not commit it.
+Then: the output of the run shows exit code 0 and the line `Property run: <N> states, 0 violations`. The output of the first `grep` shows a count of 1 or more. The output of the second `grep` shows the count 0.
 
 AT-11: Each of the six state properties fires on its planted fault
 Flow: none: the test runs a spec of the Playwright project "rules" on temp pages, not pages of the site.
-When: at the root of the PR worktree, run `bin/verify run --out <evidence folder>/rules -- pnpm --dir apps/site exec playwright test --project=rules property-run-rules`.
-Then: `output.txt` shows exit code 0. It lists as passed one test for each planted fault: the busy button, the sheet that stays open, the wrong team, the team lost on a reload, the two dialogs, and the Back that does not return.
+When: at the root of the PR worktree, run `pnpm --dir apps/site exec playwright test --project=rules property-run-rules`.
+Then: the output shows exit code 0. It lists as passed one test for each planted fault: the busy button, the sheet that stays open, the wrong team, the team lost on a reload, the two dialogs, and the Back that does not return.
 
 - [ ] Perf: Metric: the states of one 3 minute property run of cpc at 1024x768. Probe: the N of the last line of `run.log`. Baseline: measure three runs on the base branch of this PR first. The spike gave 760 to 1406. It fails when a run with 20 properties gives under 400 states.
 
@@ -192,5 +192,6 @@ Then: `output.txt` shows exit code 0. It lists as passed one test for each plant
 8. The text properties on each old week. A run opens the pages that random clicks reach, not each page.
 9. A title for the team pick of the front door. Property 14 exempts `/`. A title there is a separate `4ag:fix`, if Brian wants it.
 10. Each planted fault of PR-4 in a temp site. The spike proved each state property only on the clean tree.
+11. The evidence holds no trace. A trace is 20 to 30 MB, so each test keeps it outside the repo. A violation in a later run needs its trace kept by hand.
 
 ## Comments
