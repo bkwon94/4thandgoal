@@ -25,7 +25,7 @@ This folder is the maintained source to prove each user-facing feature of the 4t
 ## Proof and skip reporting
 
 - Capture the user action and the state after it, not only the last screen.
-- A site proof has an ARIA snapshot and a shot that shows the name of the league, "Cornerstone Fantasy Football League".
+- A site proof has an ARIA snapshot and a shot. The shot shows the logo of the league in the banner. The snapshot holds the name of the league, the link "Cornerstone Fantasy Football League". A phone shows the logo with no text, so the snapshot carries the name.
 - A terminal proof has the command, the stdout, the stderr, and the exit code. `bin/verify run` writes them to `output.txt`.
 - A proof of a rewritten file has a second, read-only view of the stored value.
 - Record the sub-feature id and the entry point with each proof file.

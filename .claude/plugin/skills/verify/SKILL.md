@@ -65,7 +65,7 @@ The drive is the proof. Put each proof file in the folder that the task names, s
 `.scratch/<run>/evidence/AT-<k>/`. Hold each proof to these standards:
 
 - Drive the real user path from an entry point that the feature file lists. Never use an internal setter, a test-only route, or a mock.
-- Capture each action and the state after it, not only the last screen. A site proof has an ARIA snapshot, `bin/verify browser snapshot --aria --path <file>`, and a shot, `bin/verify browser screenshot --path <file>`, that shows the name of the league.
+- Capture each action and the state after it, not only the last screen. A site proof has an ARIA snapshot, `bin/verify browser snapshot --aria --path <file>`, and a shot, `bin/verify browser screenshot --path <file>`. The shot shows the logo of the league in the banner, and the snapshot holds its name.
 - Capture a terminal command with `bin/verify run`. Its `output.txt` holds the command, the stdout, the stderr, and the exit code.
 - Check a side effect beside the screen: read back a written file with a second command.
 - Name the sub-feature id and the entry point with each proof file.

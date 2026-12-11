@@ -45,7 +45,7 @@ function check(parsed, { cwd, write }) {
     return 0;
   }
   write(
-    `fail: ${count}. The contract is in the section "Feature entry contract" of ${relative(cwd, join(dir, "README.md")) || "README.md"}.`,
+    `fail: ${count}. The contract is in the section "Feature entry contract" of ${shownPath(cwd, join(dir, "README.md"))}.`,
   );
   return 1;
 }

@@ -23,7 +23,7 @@ Preconditions:
 
 - **Open the ladder.** Open the page on a phone. Run `bin/verify browser open /rankings/ --size phone` and `bin/verify browser expect --role heading --name "The Ladder"`. The page "Power Rankings" opens, and the heading "The Ladder" shows.
 - **See the latest week.** Check the tab of the latest week. Run `bin/verify browser expect --role tabpanel --name "Week 13"`. The panel "Week 13" shows.
-- **Proof of the latest week.** Capture the ladder. Run `bin/verify browser snapshot --aria --path <proof>/ladder.aria.txt` and `bin/verify browser screenshot --path <proof>/ladder.png`. The snapshot holds `heading "The Ladder"` and `tab "Week 13" [selected]`, and the shot is 390 px wide with the name of the league.
+- **Proof of the latest week.** Capture the ladder. Run `bin/verify browser snapshot --aria --path <proof>/ladder.aria.txt` and `bin/verify browser screenshot --path <proof>/ladder.png`. The snapshot holds `heading "The Ladder"` and `tab "Week 13" [selected]`, and the shot is 390 px wide with the logo of the league in the banner.
 - **Switch the week.** Choose the tab "Week 12". Run `bin/verify browser click --role tab --name "Week 12"` and `bin/verify browser expect --role tabpanel --name "Week 12"`. The ladder of week 12 replaces week 13.
 - **Open the details of a row.** Choose `Show the details` on the first row. Run `bin/verify browser click --role button --name "Show the details"` and `bin/verify browser expect --role button --name "Hide the details"`. The row opens, and its button reads "Hide the details".
 - **Proof of the past week.** Capture week 12. Run `bin/verify browser snapshot --aria --path <proof>/week-12.aria.txt`. The snapshot holds `tab "Week 12" [selected]`.
