@@ -6,6 +6,7 @@ import { expect } from "@playwright/test";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { takeShot } from "../../e2e/evidence.ts";
+import { errorLines } from "./output.mjs";
 
 const ACTION_MS = 3000;
 const SNAPSHOT_MS = 1000;
@@ -105,7 +106,7 @@ async function run(page, action, flags) {
   }
 }
 
-/* Runs one action. A failure gives the error, the ARIA snapshot of the page, and a fail: line, with exit 1. */
+/* Runs one action. A failure gives the error, the call log, the ARIA snapshot of the page, and a fail: line, with exit 1. */
 export async function act(page, action, flags) {
   try {
     return { code: 0, lines: await run(page, action, flags) };
@@ -116,7 +117,7 @@ export async function act(page, action, flags) {
     return {
       code: 1,
       lines: [
-        `error: ${error.message.split("\n")[0]}`,
+        ...errorLines(error),
         `The ARIA snapshot of ${page.url()}:`,
         ...snapshot.split("\n"),
         `fail: ${action} ${handleOf(flags)} failed`,
