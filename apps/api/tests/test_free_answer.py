@@ -871,7 +871,8 @@ HAND_BUILT_KINDS = tuple(kind for kind in FIFTEEN_KINDS if kind not in TOPIC_KIN
 # The Topics file of the weekly build of cpc week 9, with the block of each league Topic, as the site fixture holds it.
 TOPICS_WEEK_9 = (Path(__file__).parents[3] / "apps" / "site" / "src" / "fixtures" / "recap" / "cpc" / "public" / "2026"
                  / "week-09" / "topics.json")
-CPC_SIM = Path(__file__).parents[3] / "clients" / "cpc" / "published" / "2026" / "sim.json"
+# A fixed copy of the published sim of cpc.
+CPC_SIM = Path(__file__).parent / "fixtures" / "sim" / "cpc-sim.json"
 
 
 def _published(folder: Path, week: int = 9) -> None:
