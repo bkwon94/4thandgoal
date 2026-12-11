@@ -1,7 +1,7 @@
-PLAN.md: 8c6492d4c9b0112dba868c037a031a266f2ff42c
+PLAN.md: 9f4940a18982f7b6183856c3eb496891f4ac3019
 
 Test verdicts
-AT-17: BLOCKED The shot is 1170 px wide, not 390 px, and its header shows only a logo, not the text "Cornerstone Fantasy Football League".
+AT-17: PASS
 AT-18: PASS
 AT-19: PASS
 AT-20: PASS
