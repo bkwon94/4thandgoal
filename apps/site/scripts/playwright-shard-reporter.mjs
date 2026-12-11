@@ -24,22 +24,38 @@ export function testTime(timings, [, project, file, ...titles]) {
   return sorted[Math.floor(sorted.length / 2)];
 }
 
-/* The tests of `shard`, out of `tests` in the order of the run. The slowest test goes first, and each test goes to the
-   shard with the least time so far. A tie goes to the lower shard, so with equal times each shard keeps each Nth test.
+/* The tests of `shard`, out of `tests` in the order of the run. The tests of one unit, as `unitOf` names it, stay in one
+   shard, and the time of a unit is the sum of its tests. The slowest unit goes first, and each unit goes to the shard with
+   the least time so far. A tie goes to the lower shard, so with equal times each shard keeps each Nth test.
    Each shard computes the same split, so every test lands in exactly one shard. The built-in split gives each shard one
    block of tests in a row, so the slow first file of a run, such as evidence-rules.spec.ts, landed in shard 1 alone. */
-export function inShard(tests, shard, { timeOf = () => 1 } = {}) {
+export function inShard(tests, shard, { timeOf = () => 1, unitOf = (test) => test } = {}) {
+  const units = new Map();
+  for (const [rank, test] of tests.entries()) {
+    const unit = units.get(unitOf(test)) ?? { rank, time: 0 };
+    unit.time += timeOf(test);
+    units.set(unitOf(test), unit);
+  }
   const totals = Array.from({ length: shard.total }, () => 0);
   const shardOf = new Map();
-  const slowestFirst = tests
-    .map((test, rank) => ({ test, rank, time: timeOf(test) }))
-    .sort((a, b) => b.time - a.time || a.rank - b.rank);
-  for (const { test, time } of slowestFirst) {
+  const slowestFirst = [...units].sort(([, a], [, b]) => b.time - a.time || a.rank - b.rank);
+  for (const [unit, { time }] of slowestFirst) {
     const least = totals.indexOf(Math.min(...totals));
     totals[least] += time;
-    shardOf.set(test, least);
+    shardOf.set(unit, least);
   }
-  return tests.filter((test) => shardOf.get(test) === shard.current - 1);
+  return tests.filter((test) => shardOf.get(unitOf(test)) === shard.current - 1);
+}
+
+/* The outermost serial suite of a test, or the test itself. The tests of a serial suite share state and run in order,
+   so they must stay in one shard, as in the built-in split of Playwright. Playwright has no public API for the mode of a
+   suite, so this reads the field _parallelMode that its own split reads. */
+export function serialUnitOf(test) {
+  let unit = test;
+  for (let parent = test.parent; parent; parent = parent.parent) {
+    if (parent._parallelMode === "serial") unit = parent;
+  }
+  return unit;
 }
 
 /* Splits the tests of a run with a shard, such as one that PLAYWRIGHT_SHARD sets. A run with no shard keeps every test.
@@ -52,7 +68,7 @@ export default class TimedShard {
     const timings = JSON.parse(readFileSync(TIMINGS_FILE, "utf8"));
     const tests = suite.allTests();
     const timeOf = (test) => testTime(timings, test.titlePath());
-    const kept = new Set(inShard(tests, config.shard, { timeOf }));
+    const kept = new Set(inShard(tests, config.shard, { timeOf, unitOf: serialUnitOf }));
     for (const test of tests) {
       if (!kept.has(test)) testRun.exclude(test);
     }
