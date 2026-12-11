@@ -124,6 +124,32 @@ describe("the nearest-name message", () => {
     expect(stopOf(["run", "--out", "x"]).message).toBe("run needs a command after --");
   });
 
+  it("reads --wait of expect as seconds, and stops on a value that is no whole count", () => {
+    expect(parseCommand(["browser", "expect", "--text", "Checked", "--wait", "120"]).flags).toEqual(
+      {
+        text: "Checked",
+        wait: "120",
+      },
+    );
+    expect(stopOf(["browser", "expect", "--text", "Checked", "--wait", "soon"]).message).toBe(
+      '--wait takes a whole count of seconds, not "soon"',
+    );
+  });
+
+  it("reads the feature of map drive, and names the nearest action of map", () => {
+    expect(parseCommand(["map", "drive", "power-rankings", "--out", "proof"])).toMatchObject({
+      command: "map",
+      action: "drive",
+      positionals: ["power-rankings"],
+      flags: { out: "proof" },
+    });
+    expect(stopOf(["map", "drive", "--out", "proof"]).message).toBe("map drive needs a feature");
+    expect(stopOf(["map", "drive", "power-rankings"]).message).toBe("map drive needs --out");
+    const error = stopOf(["map", "chek"]);
+    expect(error.message).toBe('unknown action "chek". The nearest action is "check".');
+    expect(error.next).toBe("bin/verify map check --help");
+  });
+
   it("gives the edit distance and the nearest name", () => {
     expect(editDistance("brwser", "browser")).toBe(1);
     expect(nearest("doctr", Object.keys(COMMANDS))).toBe("doctor");

@@ -20,7 +20,7 @@ const ALL = [
   "Midseason report",
   "The Race",
 ];
-const CLIENTS = join(FLOW_LIST, "..", "..", "..", "..", "clients");
+const CLIENTS = join(FLOW_LIST, "..", "..", "..", "..", "..", "clients");
 
 /* Each package of a client builds the page of its folder of src/app/_routes/, and the flag front_door off builds the ask folder. */
 function builtFolders() {

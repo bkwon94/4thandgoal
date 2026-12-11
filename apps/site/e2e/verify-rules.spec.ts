@@ -6,7 +6,7 @@
  */
 import { expect, test } from "@playwright/test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -43,7 +43,11 @@ function verify(...args: string[]): Run {
   return { code: result.status, lines, last: lines.at(-1) ?? "", ms: Date.now() - start };
 }
 
-type Instance = { site: { pid: number; port: number }; api: { pid: number; port: number } };
+type Instance = {
+  tradesClosed: boolean;
+  site: { pid: number; port: number };
+  api: { pid: number; port: number };
+};
 type Session = { pid: number; port: number; browserPid: number };
 
 const instance = (): Instance => JSON.parse(readFileSync(join(HOME, "instance.json"), "utf8"));
@@ -160,6 +164,103 @@ test("a second launch exits 2, starts no build, and names the cleanup", () => {
   expect(run.last).toBe("next: bin/verify cleanup");
   expect(builds()).toBe(before);
   expect(verify("doctor").code).toBe(0);
+});
+
+/* A fixture map with one feature, power-rankings.md, whose recipe holds the given bullets. */
+function fixtureMap(bullets: string[]): string {
+  const features = join(HOME, `map-${Date.now()}`, "features");
+  mkdirSync(features, { recursive: true });
+  writeFileSync(
+    join(features, "power-rankings.md"),
+    [
+      "# Power rankings",
+      "",
+      "The power rankings rank each team of the league.",
+      "",
+      "## Sub-features",
+      "",
+      "- `ladder-open` shows the ladder.",
+      "",
+      "## How to get to it (user POV)",
+      "",
+      "- Open the route `/rankings/`.",
+      "",
+      "## Driving it with verify",
+      "",
+      "Preconditions:",
+      "",
+      "- An instance of cpc is live.",
+      "",
+      ...bullets,
+      "",
+      "## Gotchas",
+      "",
+      "- None.",
+      "",
+    ].join("\n"),
+  );
+  writeFileSync(join(features, "README.md"), "# Fixture\n");
+  return features;
+}
+
+const OPEN =
+  "- **Open the ladder.** Run `bin/verify browser open /rankings/ --size phone`. The page opens.";
+const CLOSE = "- **Close.** Run `bin/verify browser close`. The session ends.";
+
+test("map drive runs a green recipe in order, with one ok: line per bullet and the proof in --out", () => {
+  const map = fixtureMap([
+    OPEN,
+    '- **See the ladder.** Run `bin/verify browser expect --role heading --name "The Ladder"`. The heading shows.',
+    "- **Proof.** Run `bin/verify browser snapshot --aria --path <proof>/ladder.aria.txt`. The file holds the ladder.",
+    CLOSE,
+  ]);
+  const run = verify("map", "drive", "power-rankings", "--map", map, "--out", join(PROOF, "green"));
+  expect(run.code, run.lines.join("\n")).toBe(0);
+  expect(run.lines.filter((line) => /^(ok|skipped|fail):/.test(line))).toEqual([
+    "ok: Open the ladder",
+    "ok: See the ladder",
+    "ok: Proof",
+    "ok: Close",
+    "ok: drove power-rankings: 4 ok, 0 skipped",
+  ]);
+  expect(readFileSync(join(PROOF, "green", "ladder.aria.txt"), "utf8")).toContain(
+    'heading "The Ladder"',
+  );
+  expect(verify("browser", "close").code).toBe(2);
+});
+
+test("map drive stops at the first failed command, names its bullet, and closes the session", () => {
+  const map = fixtureMap([
+    OPEN,
+    '- **See the stairs.** Run `bin/verify browser expect --role heading --name "The Stairs"`. The heading shows.',
+    CLOSE,
+  ]);
+  const run = verify("map", "drive", "power-rankings", "--map", map, "--out", join(PROOF, "red"));
+  expect(run.code).toBe(1);
+  expect(run.lines.some((line) => line.includes('heading "The Ladder"'))).toBe(true);
+  expect(run.last).toBe(
+    'fail: See the stairs: bin/verify browser expect --role heading --name "The Stairs" exited 1',
+  );
+  expect(run.lines).not.toContain("ok: Close");
+  expect(verify("browser", "close").code).toBe(2);
+});
+
+test("map drive skips a bullet whose condition differs from the build, and runs the one that matches", () => {
+  const closed = instance().tradesClosed;
+  const [runs, skips] = closed
+    ? ["Trades closed", "Trades open"]
+    : ["Trades open", "Trades closed"];
+  const map = fixtureMap([
+    OPEN,
+    `- **Match (${runs}).** Run \`bin/verify browser expect --role heading --name "The Ladder"\`. The heading shows.`,
+    `- **Differ (${skips}).** Run \`bin/verify browser expect --role heading --name "No such heading"\`. Nothing shows.`,
+    CLOSE,
+  ]);
+  const run = verify("map", "drive", "power-rankings", "--map", map, "--out", join(PROOF, "skip"));
+  expect(run.code, run.lines.join("\n")).toBe(0);
+  expect(run.lines).toContain(`ok: Match (${runs})`);
+  expect(run.lines).toContain(`skipped: Differ (${skips}): the build of cpc has ${runs}`);
+  expect(run.last).toBe("ok: drove power-rankings: 3 ok, 1 skipped");
 });
 
 test("perf: three drives of one page on one instance take one build", () => {

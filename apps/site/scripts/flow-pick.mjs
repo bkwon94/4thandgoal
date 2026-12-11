@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..", "..");
-export const FLOW_LIST = join(ROOT, ".claude", "skills", "verify", "flows.json");
+export const FLOW_LIST = join(ROOT, ".claude", "plugin", "skills", "verify", "flows.json");
 
 /*
  * The shared parts of the site. A change to one of them can break each page, so it picks each flow.
@@ -32,7 +32,7 @@ export const SHARED_GLOBS = [
   "apps/site/e2e/smoke.ts",
   "apps/site/e2e/smoke.spec.ts",
   "apps/site/e2e/local-api.ts",
-  ".claude/skills/verify/**",
+  ".claude/plugin/skills/verify/**",
 ];
 
 /* The folders of the pipeline. A diff of these only picks no flow, because the base and head rebuild covers it. */

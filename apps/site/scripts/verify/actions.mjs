@@ -68,13 +68,15 @@ async function run(page, action, flags) {
       await target().scrollIntoViewIfNeeded({ timeout: ACTION_MS });
       await frames(page);
       return [`ok: scrolled ${handle} into view`];
-    case "expect":
+    case "expect": {
+      const timeout = flags.wait ? Number(flags.wait) * 1000 : ACTION_MS;
       if (flags.focused) {
-        await expect(target()).toBeFocused({ timeout: ACTION_MS });
+        await expect(target()).toBeFocused({ timeout });
         return [`ok: ${handle} has the focus`];
       }
-      await target().waitFor({ state: "visible", timeout: ACTION_MS });
+      await target().waitFor({ state: "visible", timeout });
       return [`ok: ${handle} is visible`];
+    }
     case "snapshot": {
       const snapshot = await ariaSnapshotOf(page, ACTION_MS);
       const count = snapshot.split("\n").length;

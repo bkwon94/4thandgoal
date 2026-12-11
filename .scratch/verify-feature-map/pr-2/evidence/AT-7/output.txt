@@ -1,0 +1,38 @@
+$ bin/verify map check
+ok: 8 features, 0 offenses
+exit code: 0
+
+$ bin/verify features
+analyzer           analyzer.md            analyzer-closed, analyzer-passphrase, analyzer-pick, analyzer-grade
+front-door         front-door.md          door-team-pick, door-tour-skip, door-passphrase, door-answer
+managers           managers.md            managers-index, managers-card, managers-page
+midseason-report   midseason-report.md    midseason-open, midseason-acts, midseason-sim
+power-rankings     power-rankings.md      ladder-open, ladder-week, ladder-details, ladder-menu
+the-race           the-race.md            race-pick, race-odds, race-sim-week
+week-report        week-report.md         week-open, week-chapters, week-recap, week-past, week-previous
+weekly-build       weekly-build.md        build-facts, build-page-json, build-read
+ok: 8 features
+exit code: 0
+
+$ mkdir -p /tmp/at7-copy && rm -rf /tmp/at7-copy/verify && cp -R .claude/plugin/skills/verify /tmp/at7-copy/verify
+
+exit code: 0
+
+$ sed -i '' '/^## Gotchas$/d' /tmp/at7-copy/verify/features/power-rankings.md
+
+exit code: 0
+
+$ grep -n '^## ' /tmp/at7-copy/verify/features/power-rankings.md
+5:## Sub-features
+12:## How to get to it (user POV)
+17:## Driving it with verify
+exit code: 0
+
+$ bin/verify map check --map /tmp/at7-copy/verify/features
+power-rankings.md has no H2 "Gotchas"
+power-rankings.md:34 holds a line after the first labeled bullet that is no labeled bullet
+power-rankings.md:35 holds a line after the first labeled bullet that is no labeled bullet
+power-rankings.md:36 holds a line after the first labeled bullet that is no labeled bullet
+power-rankings.md:37 holds a line after the first labeled bullet that is no labeled bullet
+fail: 8 features, 5 offenses. The contract is in the section "Feature entry contract" of /tmp/at7-copy/verify/features/README.md.
+exit code: 1

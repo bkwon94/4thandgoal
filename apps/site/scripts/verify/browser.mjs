@@ -99,7 +99,11 @@ export async function browserCommand(parsed, context) {
     });
   const flags = { ...parsed.flags };
   if (flags.path) flags.file = resolve(cwd, flags.path);
-  const reply = await send(session, { action: parsed.action, flags });
+  const reply = await send(
+    session,
+    { action: parsed.action, flags },
+    30_000 + Number(flags.wait ?? 0) * 1000,
+  );
   for (const line of reply.lines) write(line);
   return reply.code;
 }

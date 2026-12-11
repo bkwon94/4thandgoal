@@ -15,7 +15,7 @@ replace the playbook where they differ (ADR 0042):
 2. One worktree, one branch, and one PR. The branch is `bug-<slug>` for a bug, or `win-<slug>` for a small change with no bug.
 3. A builder subagent on `opus` with `effort: medium` runs `make check-fast` only. No `architect`, `interrogate`, `why`, or `/loop` step runs.
 4. A small change with no bug shows its new test red, then green.
-5. A change to `apps/site/` or `apps/api/` also gets the smoke run of the `verify` skill.
+5. A change to `apps/site/` or `apps/api/` also gets the smoke run of the `4ag:verify` skill.
 6. No Judge and no check `verdict` apply. The red and green proof in the PR body is the evidence.
 7. Nobody merges, rebases a pushed branch, or pushes with force. Brian merges.
 8. STE is the style. No `/deslop`, `control-ui`, or Bugbot step runs. A PR title and body never name a league manager or a team.

@@ -1,0 +1,35 @@
+$ bin/verify map drive midseason-report --out .scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report
+drive midseason-report: 6 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report
+$ bin/verify browser open /midseason/2026/ --size phone
+  ok: opened http://127.0.0.1:50048/midseason/2026/ ("2026 Midseason Report · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 23147
+$ bin/verify browser expect --text "2026 Midseason Report // Week 8"
+  ok: text "2026 Midseason Report // Week 8" is visible
+$ bin/verify browser expect --role heading --name "The Title Race"
+  ok: role heading "The Title Race" is visible
+ok: Open the report
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/report.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/midseason/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/report.aria.txt (665 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/report.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/midseason/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/report.png
+ok: Proof of the top
+$ bin/verify browser click --role link --name "What Comes Next"
+  ok: clicked role link "What Comes Next"
+$ bin/verify browser expect --role heading --name "The Look Ahead"
+  ok: role heading "The Look Ahead" is visible
+ok: Jump to an act
+$ bin/verify browser scroll --role heading --name "Sim the Rest of the Season"
+  ok: scrolled role heading "Sim the Rest of the Season" into view
+$ bin/verify browser click --role button --name "Sim the season"
+  ok: clicked role button "Sim the season"
+$ bin/verify browser expect --selector "role=region[name=\"The replay\"] >> role=status >> text=/final/" --wait 30
+  ok: selector role=region[name="The replay"] >> role=status >> text=/final/ is visible
+ok: Sim the season
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/sim.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/midseason/2026/#what-comes-next to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/sim.png
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/sim.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/midseason/2026/#what-comes-next to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/sim.aria.txt (666 lines)
+ok: Proof of the sim
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/midseason/2026/#what-comes-next
+ok: Close
+ok: drove midseason-report: 6 ok, 0 skipped

@@ -1,0 +1,34 @@
+# Midseason report
+
+The midseason report is one long page per season in three acts: How We Got Here, The Moves, and What Comes Next. Its table of contents jumps to each act, and its season sim replays the rest of the season. The smoke flow `Midseason report` drives it.
+
+## Sub-features
+
+- `midseason-open` shows the eyebrow of the report and the Title Race.
+- `midseason-acts` jumps to an act from the table of contents.
+- `midseason-sim` replays the rest of the season with the button "Sim the season".
+
+## How to get to it (user POV)
+
+- Open the route `/midseason/2026/`.
+
+## Driving it with verify
+
+Preconditions:
+
+- An instance of `cpc` is live, and `bin/verify doctor` passes each check.
+- No browser session is open.
+
+- **Open the report.** Open the report of 2026 on a phone. Run `bin/verify browser open /midseason/2026/ --size phone`, `bin/verify browser expect --text "2026 Midseason Report // Week 8"`, and `bin/verify browser expect --role heading --name "The Title Race"`. The eyebrow and the Title Race show.
+- **Proof of the top.** Capture the top of the report. Run `bin/verify browser snapshot --aria --path <proof>/report.aria.txt` and `bin/verify browser screenshot --path <proof>/report.png`. The snapshot holds the three acts.
+- **Jump to an act.** Choose the link "What Comes Next" of the table of contents. Run `bin/verify browser click --role link --name "What Comes Next"` and `bin/verify browser expect --role heading --name "The Look Ahead"`. The page moves to the third act.
+- **Sim the season.** Scroll to the sim, and choose "Sim the season". Run `bin/verify browser scroll --role heading --name "Sim the Rest of the Season"`, `bin/verify browser click --role button --name "Sim the season"`, and `bin/verify browser expect --selector 'role=region[name="The replay"] >> role=status >> text=/final/' --wait 30`. The replay ends with a status such as "Week 10 final".
+- **Proof of the sim.** Capture the replay. Run `bin/verify browser screenshot --path <proof>/sim.png` and `bin/verify browser snapshot --aria --path <proof>/sim.aria.txt`. The snapshot holds `region "The replay"` with its status.
+- **Close.** End the session. Run `bin/verify browser close`. The instance stays live.
+
+## Gotchas
+
+- The menu of `cpc` has no row for the report, so the route is the one entry point.
+- The report of 2026 is the report of week 8. A later week does not change it.
+- The status of the replay is empty before the first sim. Each sim draws again, so the last week of the status can differ.
+- The page is long. Scroll to a heading before a shot of a lower part.

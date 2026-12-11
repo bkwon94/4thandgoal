@@ -1,0 +1,8 @@
+PLAN.md: 8c6492d4c9b0112dba868c037a031a266f2ff42c
+
+Test verdicts
+AT-7: PASS
+AT-8: PASS
+AT-9: PASS
+AT-10: PASS
+AT-11: PASS

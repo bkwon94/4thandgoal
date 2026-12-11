@@ -1,0 +1,41 @@
+# Front door
+
+The front door is the home page of the site. A first-visit reader picks a team, skips or follows the Tour, and asks a question about the league, and Claude answers with a Checked mark. The smoke flows `Front door` and `Passphrase` drive it.
+
+## Sub-features
+
+- `door-team-pick` asks a first-visit reader for a team and keeps the pick.
+- `door-tour-skip` skips the first-visit Tour of the Suggestions.
+- `door-passphrase` asks for the league passphrase on the first question, with the focus in its field.
+- `door-answer` sends the question to Claude and shows one answer marked Checked.
+
+## How to get to it (user POV)
+
+- Open the route `/`.
+- Choose the link `Cornerstone Fantasy Football League` in the banner of any page.
+- Choose `Open the menu`, then the link `Home Ask about your team`.
+
+## Driving it with verify
+
+Preconditions:
+
+- An instance of `cpc` is live, launched in a shell that sourced `~/.secrets`, and `bin/verify doctor` passes each check.
+- No browser session is open, so the browser has no kept team and no kept passphrase.
+- The passphrase of the local API is `localtest`.
+
+- **Open the front door.** Open the home page on a phone. Run `bin/verify browser open / --size phone` and `bin/verify browser expect --role dialog --name "Which team is yours?"`. The dialog "Which team is yours?" lists each team of the league.
+- **Pick a team.** Choose the first team. Run `bin/verify browser click --role radio` and `bin/verify browser expect --role dialog --name "Suggestions"`. The Tour opens at "1 of 4".
+- **Skip the Tour.** Choose `Skip`. Run `bin/verify browser click --role button --name "Skip"`, `bin/verify browser expect --text "Ask about"`, and `bin/verify browser expect --role group --name "Suggestions"`. The h1 reads "Ask about" and the team, and the topic chips show.
+- **Ask a question.** Choose the topic "who has the best roster". Run `bin/verify browser click --role button --name "who has the best roster"`, `bin/verify browser expect --role dialog --name "What is the league passphrase?"`, and `bin/verify browser expect --role textbox --name "League passphrase" --focused`. The passphrase sheet opens with the focus in its field.
+- **Send the passphrase.** Type the passphrase and send it. Run `bin/verify browser fill --role textbox --name "League passphrase" --value localtest`, `bin/verify browser click --role button --name "Use this passphrase"`, and `bin/verify browser expect --role article --name "who has the best roster"`. The question shows in the thread.
+- **Read the answer.** Wait for the answer of Claude. Run `bin/verify browser expect --selector 'role=article[name="who has the best roster"] >> role=status >> text=Checked' --wait 120`. The answer shows, marked Checked.
+- **Proof.** Capture the answer. Run `bin/verify browser snapshot --aria --path <proof>/answer.aria.txt` and `bin/verify browser screenshot --path <proof>/answer.png`. The snapshot holds `article "who has the best roster"` and `status: Checked`.
+- **Close.** End the session. Run `bin/verify browser close`. The instance stays live.
+
+## Gotchas
+
+- The Tour opens about 0.9 s after the team pick. A tap on a topic before the Skip loses the race, and the Tour opens over the answer later.
+- The answer calls Claude through the local API. It costs a few cents, and it takes up to a minute. With no key in the shell of the launch, the answer fails.
+- A second session keeps no team and no passphrase, because each session starts a fresh browser context. A kept passphrase skips the sheet.
+- The names of the radios and of the h1 hold team names and records, which change each week. Use the first radio and the text "Ask about".
+- The status "Checked" has no accessible name, so the handle is a selector inside the article of the question.

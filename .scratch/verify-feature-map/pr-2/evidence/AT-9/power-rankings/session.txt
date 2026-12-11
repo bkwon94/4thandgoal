@@ -1,0 +1,39 @@
+$ bin/verify map drive power-rankings --out .scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings
+drive power-rankings: 8 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings
+$ bin/verify browser open /rankings/ --size phone
+  ok: opened http://127.0.0.1:50048/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 22987
+$ bin/verify browser expect --role heading --name "The Ladder"
+  ok: role heading "The Ladder" is visible
+ok: Open the ladder
+$ bin/verify browser expect --role tabpanel --name "Week 13"
+  ok: role tabpanel "Week 13" is visible
+ok: See the latest week
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/ladder.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/rankings/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/ladder.aria.txt (67 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/ladder.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/rankings/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/ladder.png
+ok: Proof of the latest week
+$ bin/verify browser click --role tab --name "Week 12"
+  ok: clicked role tab "Week 12"
+$ bin/verify browser expect --role tabpanel --name "Week 12"
+  ok: role tabpanel "Week 12" is visible
+ok: Switch the week
+$ bin/verify browser click --role button --name "Show the details"
+  ok: clicked role button "Show the details"
+$ bin/verify browser expect --role button --name "Hide the details"
+  ok: role button "Hide the details" is visible
+ok: Open the details of a row
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/week-12.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/rankings/#week-12 to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/week-12.aria.txt (79 lines)
+ok: Proof of the past week
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser click --role link --name "Power Rankings The league, ranked"
+  ok: clicked role link "Power Rankings The league, ranked"
+$ bin/verify browser expect --role tabpanel --name "Week 13"
+  ok: role tabpanel "Week 13" is visible
+ok: Menu entry
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/rankings/
+ok: Close
+ok: drove power-rankings: 8 ok, 0 skipped

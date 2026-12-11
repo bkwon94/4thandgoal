@@ -1,0 +1,303 @@
+$ set -a; . ~/.secrets >/dev/null 2>&1; set +a; bin/verify launch --client cpc
+launch cpc: site http://127.0.0.1:50048, API http://127.0.0.1:50049
+build cpc: 4.9 s
+build cpc: Trades closed
+ok: cpc is live in 5.0 s. Site http://127.0.0.1:50048, API http://127.0.0.1:50049exit code: 0
+
+$ bin/verify doctor
+ok site process: pid 21839 is alive
+ok API process: process group 21768 is alive
+ok site port: port 50048 belongs to the site pid 21839
+ok API port: port 50049 belongs to the API group 21768
+ok site page: GET http://127.0.0.1:50048/ gave 200 and names "Cornerstone Fantasy Football League"
+ok API health: GET http://127.0.0.1:50049/health gave 200
+ok API URL in the served code: 1 of 24 scripts hold http://127.0.0.1:50049
+ok source of the build: each file matches the source at launch
+ok: 8 of 8 checks pass for cpc at http://127.0.0.1:50048exit code: 0
+
+$ bin/verify map drive front-door --out .scratch/verify-feature-map/pr-2/evidence/AT-9/front-door
+drive front-door: 8 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/front-door
+$ bin/verify browser open / --size phone
+  ok: opened http://127.0.0.1:50048/ ("Cornerstone Fantasy Football League") in webkit at 390x660; session pid 21912
+$ bin/verify browser expect --role dialog --name "Which team is yours?"
+  ok: role dialog "Which team is yours?" is visible
+ok: Open the front door
+$ bin/verify browser click --role radio
+  ok: clicked role radio
+$ bin/verify browser expect --role dialog --name Suggestions
+  ok: role dialog "Suggestions" is visible
+ok: Pick a team
+$ bin/verify browser click --role button --name Skip
+  ok: clicked role button "Skip"
+$ bin/verify browser expect --text "Ask about"
+  ok: text "Ask about" is visible
+$ bin/verify browser expect --role group --name Suggestions
+  ok: role group "Suggestions" is visible
+ok: Skip the Tour
+$ bin/verify browser click --role button --name "who has the best roster"
+  ok: clicked role button "who has the best roster"
+$ bin/verify browser expect --role dialog --name "What is the league passphrase?"
+  ok: role dialog "What is the league passphrase?" is visible
+$ bin/verify browser expect --role textbox --name "League passphrase" --focused
+  ok: role textbox "League passphrase" has the focus
+ok: Ask a question
+$ bin/verify browser fill --role textbox --name "League passphrase" --value localtest
+  ok: filled role textbox "League passphrase" with "localtest"
+$ bin/verify browser click --role button --name "Use this passphrase"
+  ok: clicked role button "Use this passphrase"
+$ bin/verify browser expect --role article --name "who has the best roster"
+  ok: role article "who has the best roster" is visible
+ok: Send the passphrase
+$ bin/verify browser expect --selector "role=article[name=\"who has the best roster\"] >> role=status >> text=Checked" --wait 120
+  ok: selector role=article[name="who has the best roster"] >> role=status >> text=Checked is visible
+ok: Read the answer
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/front-door/answer.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/front-door/answer.aria.txt (25 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/front-door/answer.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/front-door/answer.png
+ok: Proof
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/
+ok: Close
+ok: drove front-door: 8 ok, 0 skipped
+exit code: 0
+
+$ bin/verify map drive week-report --out .scratch/verify-feature-map/pr-2/evidence/AT-9/week-report
+drive week-report: 8 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/week-report
+$ bin/verify browser open /rankings/ --size phone
+  ok: opened http://127.0.0.1:50048/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 22543
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser expect --role dialog --name Pages
+  ok: role dialog "Pages" is visible
+ok: Open the menu
+$ bin/verify browser click --role link --name "Week 13 Scores and recaps"
+  ok: clicked role link "Week 13 Scores and recaps"
+$ bin/verify browser expect --text "Week 13 // Matchup of the Week"
+  ok: text "Week 13 // Matchup of the Week" is visible
+ok: Open the latest week
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/week-report/week-13.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/2026/week-13/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/week-report/week-13.aria.txt (208 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/week-report/week-13.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/2026/week-13/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/week-report/week-13.png
+ok: Proof of the hero
+$ bin/verify browser scroll --role heading --name Standings
+  ok: scrolled role heading "Standings" into view
+$ bin/verify browser expect --role list --name Standings
+  ok: role list "Standings" is visible
+ok: Read the chapters
+$ bin/verify browser scroll --role heading --name "Every game"
+  ok: scrolled role heading "Every game" into view
+$ bin/verify browser click --role button --name "Show the details"
+  ok: clicked role button "Show the details"
+$ bin/verify browser expect --role button --name "Hide the details"
+  ok: role button "Hide the details" is visible
+ok: Open a recap
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser click --role button --name "Past weeks"
+  ok: clicked role button "Past weeks"
+$ bin/verify browser click --role link --name "WK 12"
+  ok: clicked role link "WK 12"
+$ bin/verify browser expect --text "Week 12 // Matchup of the Week"
+  ok: text "Week 12 // Matchup of the Week" is visible
+ok: Open a past week
+$ bin/verify browser scroll --role navigation --name Weeks
+  ok: scrolled role navigation "Weeks" into view
+$ bin/verify browser click --selector "role=navigation[name=\"Weeks\"] >> role=link[name=/^Previous/]"
+  ok: clicked selector role=navigation[name="Weeks"] >> role=link[name=/^Previous/]
+$ bin/verify browser expect --text "Week 11 // Matchup of the Week"
+  ok: text "Week 11 // Matchup of the Week" is visible
+ok: Open the week before
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/2026/week-11/
+ok: Close
+ok: drove week-report: 8 ok, 0 skipped
+exit code: 0
+
+$ bin/verify map drive managers --out .scratch/verify-feature-map/pr-2/evidence/AT-9/managers
+drive managers: 6 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/managers
+$ bin/verify browser open /rankings/ --size phone
+  ok: opened http://127.0.0.1:50048/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 22756
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser click --role link --name "Managers Grades and records"
+  ok: clicked role link "Managers Grades and records"
+$ bin/verify browser expect --role heading --name Managers
+  ok: role heading "Managers" is visible
+ok: Open the index
+$ bin/verify browser expect --role list --name "Index List"
+  ok: role list "Index List" is visible
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/index.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/2026/managers/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/index.aria.txt (47 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/index.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/2026/managers/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/index.png
+ok: Proof of the index
+$ bin/verify browser click --selector "role=list[name=\"Index List\"] >> role=button"
+  ok: clicked selector role=list[name="Index List"] >> role=button
+$ bin/verify browser expect --role list --name "Grade Dial"
+  ok: role list "Grade Dial" is visible
+ok: Open a card
+$ bin/verify browser click --selector "role=link[name=/Manager page of /]"
+  ok: clicked selector role=link[name=/Manager page of /]
+$ bin/verify browser expect --role heading --name "Season So Far"
+  ok: role heading "Season So Far" is visible
+ok: Open the manager page
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/manager.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/2026/managers/3/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/manager.aria.txt (179 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/manager.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/2026/managers/3/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/managers/manager.png
+ok: Proof of the manager page
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/2026/managers/3/
+ok: Close
+ok: drove managers: 6 ok, 0 skipped
+exit code: 0
+
+$ bin/verify map drive analyzer --out .scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer
+drive analyzer: 11 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer
+$ bin/verify browser open /analyze/ --size phone
+  ok: opened http://127.0.0.1:50048/analyze/ ("Trade Analyzer · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 22898
+ok: Open the analyzer
+$ bin/verify browser expect --role heading --name "The trade deadline has passed. Trades open again next season."
+  ok: role heading "The trade deadline has passed. Trades open again next season." is visible
+$ bin/verify browser expect --role link --name Home
+  ok: role link "Home" is visible
+ok: See the closed page (Trades closed)
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer/closed.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/analyze/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer/closed.aria.txt (11 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer/closed.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/analyze/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/analyzer/closed.png
+ok: Proof of the closed page (Trades closed)
+skipped: Give the passphrase (Trades open): the build of cpc has Trades closed
+skipped: Pick your team (Trades open): the build of cpc has Trades closed
+skipped: Pick team two (Trades open): the build of cpc has Trades closed
+skipped: Add a player to your side (Trades open): the build of cpc has Trades closed
+skipped: Add a player to team two (Trades open): the build of cpc has Trades closed
+skipped: Grade the trade (Trades open): the build of cpc has Trades closed
+skipped: Proof of the grade (Trades open): the build of cpc has Trades closed
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/analyze/
+ok: Close
+ok: drove analyzer: 4 ok, 7 skipped
+exit code: 0
+
+$ bin/verify map drive power-rankings --out .scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings
+drive power-rankings: 8 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings
+$ bin/verify browser open /rankings/ --size phone
+  ok: opened http://127.0.0.1:50048/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 22987
+$ bin/verify browser expect --role heading --name "The Ladder"
+  ok: role heading "The Ladder" is visible
+ok: Open the ladder
+$ bin/verify browser expect --role tabpanel --name "Week 13"
+  ok: role tabpanel "Week 13" is visible
+ok: See the latest week
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/ladder.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/rankings/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/ladder.aria.txt (67 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/ladder.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/rankings/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/ladder.png
+ok: Proof of the latest week
+$ bin/verify browser click --role tab --name "Week 12"
+  ok: clicked role tab "Week 12"
+$ bin/verify browser expect --role tabpanel --name "Week 12"
+  ok: role tabpanel "Week 12" is visible
+ok: Switch the week
+$ bin/verify browser click --role button --name "Show the details"
+  ok: clicked role button "Show the details"
+$ bin/verify browser expect --role button --name "Hide the details"
+  ok: role button "Hide the details" is visible
+ok: Open the details of a row
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/week-12.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/rankings/#week-12 to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/power-rankings/week-12.aria.txt (79 lines)
+ok: Proof of the past week
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser click --role link --name "Power Rankings The league, ranked"
+  ok: clicked role link "Power Rankings The league, ranked"
+$ bin/verify browser expect --role tabpanel --name "Week 13"
+  ok: role tabpanel "Week 13" is visible
+ok: Menu entry
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/rankings/
+ok: Close
+ok: drove power-rankings: 8 ok, 0 skipped
+exit code: 0
+
+$ bin/verify map drive midseason-report --out .scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report
+drive midseason-report: 6 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report
+$ bin/verify browser open /midseason/2026/ --size phone
+  ok: opened http://127.0.0.1:50048/midseason/2026/ ("2026 Midseason Report · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 23147
+$ bin/verify browser expect --text "2026 Midseason Report // Week 8"
+  ok: text "2026 Midseason Report // Week 8" is visible
+$ bin/verify browser expect --role heading --name "The Title Race"
+  ok: role heading "The Title Race" is visible
+ok: Open the report
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/report.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/midseason/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/report.aria.txt (665 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/report.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/midseason/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/report.png
+ok: Proof of the top
+$ bin/verify browser click --role link --name "What Comes Next"
+  ok: clicked role link "What Comes Next"
+$ bin/verify browser expect --role heading --name "The Look Ahead"
+  ok: role heading "The Look Ahead" is visible
+ok: Jump to an act
+$ bin/verify browser scroll --role heading --name "Sim the Rest of the Season"
+  ok: scrolled role heading "Sim the Rest of the Season" into view
+$ bin/verify browser click --role button --name "Sim the season"
+  ok: clicked role button "Sim the season"
+$ bin/verify browser expect --selector "role=region[name=\"The replay\"] >> role=status >> text=/final/" --wait 30
+  ok: selector role=region[name="The replay"] >> role=status >> text=/final/ is visible
+ok: Sim the season
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/sim.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/midseason/2026/#what-comes-next to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/sim.png
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/sim.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/midseason/2026/#what-comes-next to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/midseason-report/sim.aria.txt (666 lines)
+ok: Proof of the sim
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/midseason/2026/#what-comes-next
+ok: Close
+ok: drove midseason-report: 6 ok, 0 skipped
+exit code: 0
+
+$ bin/verify map drive the-race --out .scratch/verify-feature-map/pr-2/evidence/AT-9/the-race
+drive the-race: 6 bullets, on cpc with Trades closed, proof in .scratch/verify-feature-map/pr-2/evidence/AT-9/the-race
+$ bin/verify browser open /rankings/ --size phone
+  ok: opened http://127.0.0.1:50048/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660; session pid 23276
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser click --role link --name "The Race Your path to the playoffs"
+  ok: clicked role link "The Race Your path to the playoffs"
+$ bin/verify browser expect --role heading --name "Pick your team"
+  ok: role heading "Pick your team" is visible
+ok: Open the page
+$ bin/verify browser click --selector "role=list[name=\"Teams\"] >> role=button"
+  ok: clicked selector role=list[name="Teams"] >> role=button
+$ bin/verify browser expect --role region --name "Your team"
+  ok: role region "Your team" is visible
+ok: Pick a team
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/odds.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/sim/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/odds.aria.txt (73 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/odds.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:50048/sim/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/odds.png
+ok: Proof of the odds
+$ bin/verify browser click --role button --name "Sim week 14"
+  ok: clicked role button "Sim week 14"
+$ bin/verify browser expect --role region --name "Sim replay"
+  ok: role region "Sim replay" is visible
+ok: Sim the next week
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/sim.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:50048/sim/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/.scratch/verify-feature-map/pr-2/evidence/AT-9/the-race/sim.aria.txt (92 lines)
+ok: Proof of the sim
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:50048/sim/2026/
+ok: Close
+ok: drove the-race: 6 ok, 0 skipped
+exit code: 0
+
+$ bin/verify cleanup
+stopped site: pid 21839
+stopped API: process group 21768
+port 50048 (site): free
+port 50049 (API): free
+ok: the instance of cpc is stopped, and each proof file staysexit code: 0

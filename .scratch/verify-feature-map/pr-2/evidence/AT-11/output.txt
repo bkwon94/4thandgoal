@@ -1,0 +1,15 @@
+$ python3 scripts/plan_file_rule.py
+
+exit code: 0
+
+$ pnpm --dir apps/site pick apps/site/src/app/_routes/rankings/page.tsx
+> 4thandgoal-site@0.1.0 pick /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/verify-feature-map-pr-2/apps/site
+> node scripts/flow-pick.mjs apps/site/src/app/_routes/rankings/page.tsx
+
+Power rankings
+exit code: 0
+
+$ /bin/ls .claude/skills/verify .agents/skills/verify
+ls: .agents/skills/verify: No such file or directory
+ls: .claude/skills/verify: No such file or directory
+exit code: 1

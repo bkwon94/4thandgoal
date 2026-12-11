@@ -51,11 +51,11 @@ const ACTIONS = {
     handle: "optional",
   },
   expect: {
-    usage: `bin/verify browser expect ${HANDLE_USAGE} [--focused]`,
+    usage: `bin/verify browser expect ${HANDLE_USAGE} [--focused] [--wait <seconds>]`,
     about:
-      "Passes when the element of the handle is visible, and with --focused when it has the focus.",
-    example: 'bin/verify browser expect --role dialog --name "What is the league passphrase?"',
-    flags: { ...HANDLE, focused: "switch" },
+      "Passes when the element of the handle is visible, and with --focused when it has the focus. It waits 3 s, or the seconds of --wait for a slow answer, such as one of Claude.",
+    example: "bin/verify browser expect --text Checked --wait 120",
+    flags: { ...HANDLE, focused: "switch", wait: "seconds" },
     handle: "required",
   },
   snapshot: {
@@ -77,6 +77,25 @@ const ACTIONS = {
     about: "Closes the browser session. The instance stays live.",
     example: "bin/verify browser close",
     flags: {},
+  },
+};
+
+const MAP_ACTIONS = {
+  check: {
+    usage: "bin/verify map check [--map <features folder>]",
+    about:
+      "Checks that each file of the feature map follows the feature entry contract, and that a feature names each flow of flows.json. Exit 1 on an offense.",
+    example: "bin/verify map check",
+    flags: { map: "value" },
+  },
+  drive: {
+    usage: "bin/verify map drive <feature> --out <proof folder> [--map <features folder>]",
+    about:
+      "Runs each bin/verify command of the recipe of one feature in order, with <proof> as the proof folder. It stops at the first failed command, and skips a bullet whose condition differs from the build.",
+    example: "bin/verify map drive power-rankings --out evidence/power-rankings",
+    flags: { map: "value", out: "value" },
+    required: ["out"],
+    word: "feature",
   },
 };
 
@@ -117,6 +136,18 @@ export const COMMANDS = {
     example: "bin/verify cleanup",
     flags: {},
   },
+  map: {
+    usage: `bin/verify map <action> [<option> ...], with the actions ${Object.keys(MAP_ACTIONS).join(", ")}`,
+    about: "Checks the feature map, or drives the recipe of one feature with no agent.",
+    example: "bin/verify map check",
+    actions: MAP_ACTIONS,
+  },
+  features: {
+    usage: "bin/verify features [--map <features folder>]",
+    about: "Lists each feature of the map, with its file and its sub-feature ids.",
+    example: "bin/verify features",
+    flags: { map: "value" },
+  },
   help: {
     usage: "bin/verify help [<command> [<action>]]",
     about: "Prints the help of the CLI, of one command, or of one browser action.",
@@ -154,6 +185,10 @@ function readFlags(words, spec) {
     const value = inline ?? words[(index += 1)];
     if (value === undefined || value === "")
       throw new CliError(2, `the flag "--${name}" needs a value`, { usage: usageOf(spec) });
+    if (kind === "seconds" && !/^[1-9]\d*$/.test(value))
+      throw new CliError(2, `--${name} takes a whole count of seconds, not "${value}"`, {
+        usage: usageOf(spec),
+      });
     if (Array.isArray(kind) && !kind.includes(value)) {
       const choices = `${kind.slice(0, -1).join(", ")}, or ${kind.at(-1)}`;
       throw new CliError(
@@ -206,9 +241,9 @@ export function parseCommand(argv) {
     [action, ...args] = tail;
     if (!action) {
       if (help) return { command, flags: {}, positionals: [], rest, help };
-      throw new CliError(2, "name a browser action", {
+      throw new CliError(2, `name a ${command} action`, {
         usage: usageOf(top),
-        next: "bin/verify browser --help",
+        next: `bin/verify ${command} --help`,
       });
     }
     spec = top.actions[action];
@@ -216,16 +251,18 @@ export function parseCommand(argv) {
       const near = nearest(action, Object.keys(top.actions));
       throw new CliError(2, `unknown action "${action}". The nearest action is "${near}".`, {
         usage: usageOf(top.actions[near]),
-        next: `bin/verify browser ${near} --help`,
+        next: `bin/verify ${command} ${near} --help`,
       });
     }
   }
   if (help) return { command, action, flags: {}, positionals: [], rest, help };
   const label = action ? `${command} ${action}` : command;
   const { flags, positionals } = readFlags(args, spec);
-  const routes = spec.route ? 1 : 0;
+  const routes = spec.route || spec.word ? 1 : 0;
   if (spec.route && !positionals[0]?.startsWith("/"))
     throw new CliError(2, `${label} needs a route that starts with /`, { usage: usageOf(spec) });
+  if (spec.word && !positionals[0])
+    throw new CliError(2, `${label} needs a ${spec.word}`, { usage: usageOf(spec) });
   if (positionals.length > routes)
     throw new CliError(2, `${label} takes no word "${positionals[routes]}"`, {
       usage: usageOf(spec),
@@ -284,6 +321,8 @@ const HANDLERS = {
   browser: async () => (await import("./browser.mjs")).browserCommand,
   run: async () => (await import("./run.mjs")).runCommand,
   cleanup: async () => (await import("./cleanup.mjs")).cleanupCommand,
+  map: async () => (await import("./map-command.mjs")).mapCommand,
+  features: async () => (await import("./map-command.mjs")).featuresCommand,
 };
 
 /* Runs one call of the CLI, and gives its exit code. */
