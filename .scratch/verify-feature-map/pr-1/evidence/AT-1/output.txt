@@ -1,0 +1,18 @@
+$ bin/verify launch --client cpc
+launch cpc: site http://127.0.0.1:61864, API http://127.0.0.1:61865
+build cpc: 4.9 s
+build cpc: Trades closed
+ok: cpc is live in 5.1 s. Site http://127.0.0.1:61864, API http://127.0.0.1:61865
+exit code: 0
+
+$ bin/verify doctor
+ok site process: pid 42091 is alive
+ok API process: process group 41855 is alive
+ok site port: port 61864 belongs to the site pid 42091
+ok API port: port 61865 belongs to the API group 41855
+ok site page: GET http://127.0.0.1:61864/ gave 200 and names "Cornerstone Fantasy Football League"
+ok API health: GET http://127.0.0.1:61865/health gave 200
+ok API URL in the served code: 1 of 24 scripts hold http://127.0.0.1:61865
+ok source of the build: each file matches the source at launch
+ok: 8 of 8 checks pass for cpc at http://127.0.0.1:61864
+exit code: 0
