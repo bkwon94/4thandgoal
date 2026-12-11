@@ -1,4 +1,3 @@
-$ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-2/evidence/AT-8/menu-entry.aria.txt
 - banner:
   - link "Cornerstone Fantasy Football League":
     - /url: /

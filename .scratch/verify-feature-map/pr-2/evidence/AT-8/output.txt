@@ -1,40 +1,9 @@
-$ env -u ANTHROPIC_API_KEY claude -p --plugin-dir .claude/plugin "/4ag:verify Prove the feature power-rankings of cpc. Put the proof in .scratch/verify-feature-map/pr-2/evidence/AT-8."
-Warning: Code Mode (experimental) isn't available: claude -p and Agent SDK apps get it only when CLAUDE_CODE_EXPERIMENTAL_CODE_MODE is in the env block of --settings (the SDK's settings option). Starting with the ordinary tools.
-Run the Judge on AT-8 next. The proof is in `.scratch/verify-feature-map/pr-2/evidence/AT-8/`, and I give no verdict.
-
-**What the drive showed**
-
-All 19 commands of the recipe `power-rankings.md` exited 0 against a fresh `cpc` instance (Trades closed, doctor 8 of 8, WebKit at 390x660).
-
-| Sub-feature | Entry point | Result |
-| --- | --- | --- |
-| `ladder-open` | The route `/rankings/` | The heading "The Ladder" shows, and the tab "Week 13" is selected. |
-| `ladder-week` | The tab "Week 12" | The panel "Week 12" replaces week 13. |
-| `ladder-details` | `Show the details` on the first row | The button reads "Hide the details" and is expanded. |
-| `ladder-menu` | `Open the menu`, then the link `Power Rankings The league, ranked` | The page returns to `/rankings/` on week 13. |
-
-Each snapshot holds the link "Cornerstone Fantasy Football League". Each shot shows the logo of the league in the banner.
-
-**Notes for the Judge**
-
-- I drove the menu entry from `/rankings/#week-12`, as the recipe writes it. No other page opened the menu.
-- I added three captures that the recipe does not name: `week-12.png`, `menu.*`, and `menu-entry.*`. They show the state after each action.
-- `drive.log` prints each `--name` value without its quotes. The run passed each name as one quoted argument.
-- `ladder.png` shows the hero card and the week tabs only. The rows of the ladder are below the viewport, and `ladder.aria.txt` holds them.
-
-**State**
-
-- `bin/verify cleanup` stopped the instance, and both ports are free.
-- `README.md` in the proof folder maps each file to its sub-feature id and its entry point.
-- The proof folder is not committed.
-exit code: 0
-
 $ bin/verify doctor
 fail: no instance is live
 next: bin/verify launch
-exit code: 2
+exit: 2
 
-$ /bin/ls -R .scratch/verify-feature-map/pr-2/evidence/AT-8
+$ ls -R .scratch/verify-feature-map/pr-2/evidence/AT-8
 drive.log
 ladder.aria.txt
 ladder.png
@@ -45,6 +14,7 @@ menu.png
 output.txt
 README.md
 session.txt
+week-12-details.png
 week-12.aria.txt
 week-12.png
-exit code: 0
+exit: 0

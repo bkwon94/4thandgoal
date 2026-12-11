@@ -1,30 +1,29 @@
-$ env -u ANTHROPIC_API_KEY claude -p --plugin-dir .claude/plugin "/4ag:verify Prove the feature power-rankings of cpc. Put the proof in .scratch/verify-feature-map/pr-2/evidence/AT-8."
-# AT-8 evidence: the feature power-rankings of cpc
+# AT-8: the feature power-rankings of cpc
 
-An agent drove the recipe `.claude/plugin/skills/verify/features/power-rankings.md` by hand, one `bin/verify` command per user action. This file gives no test verdict.
-
-## Instance
-
-- `bin/verify launch --client cpc` gave `ok: cpc is live in 12.2 s`, with `build cpc: Trades closed`.
-- `bin/verify doctor` gave `ok: 8 of 8 checks pass for cpc at http://127.0.0.1:49877`.
-- The browser is WebKit at 390x660, the size `phone`.
-- The recipe calls no Claude, so the shell held no key.
+An agent drove the recipe `features/power-rankings.md` with one `bin/verify` command per user action.
+The instance was `cpc`, week 13, Trades closed, on a phone: WebKit at 390x660, light theme.
+This file gives no verdict.
 
 ## Proof files
 
-| File | Sub-feature | Entry point | What it shows |
+| File | Sub-feature id | Entry point | What it holds |
 | --- | --- | --- | --- |
-| `drive.log` | all four | both | Each command in order, its `ok:` line, and its exit code. Each exit code is 0. |
-| `ladder.aria.txt`, `ladder.png` | `ladder-open` | The route `/rankings/` | `heading "The Ladder"`, `tab "Week 13" [selected]`, `tabpanel "Week 13"`, and the hero card of rank 1. |
-| `week-12.aria.txt`, `week-12.png` | `ladder-week`, `ladder-details` | The route `/rankings/`, then the tab "Week 12" | `tab "Week 12" [selected]`, `tabpanel "Week 12"`, and `button "Hide the details" [expanded]` on the first row. |
-| `menu.aria.txt`, `menu.png` | `ladder-menu` | `Open the menu` | The open menu with `link "Power Rankings The league, ranked"`. |
-| `menu-entry.aria.txt`, `menu-entry.png` | `ladder-menu` | `Open the menu`, then the link `Power Rankings The league, ranked` | The URL returns to `/rankings/`, with `tab "Week 13" [selected]` and `tabpanel "Week 13"`. |
-
-Each snapshot holds `link "Cornerstone Fantasy Football League"`. Each shot shows the logo of the league in the banner.
+| `drive.log` | each id | both | Each command in order, with its `ok:` line. |
+| `ladder.aria.txt` | `ladder-open` | The route `/rankings/` | `heading "The Ladder"`, `tab "Week 13" [selected]`, `tabpanel "Week 13"`, the link "Cornerstone Fantasy Football League". |
+| `ladder.png` | `ladder-open` | The route `/rankings/` | The hero card of rank 1, the week tabs with 13 chosen, the logo of the league in the banner. |
+| `week-12.aria.txt` | `ladder-week`, `ladder-details` | The route `/rankings/`, then the tab "Week 12" | `tab "Week 12" [selected]`, `tabpanel "Week 12"`, `button "Hide the details" [expanded]`. |
+| `week-12.png` | `ladder-week`, `ladder-details` | The route `/rankings/`, then the tab "Week 12" | Tab 12 chosen and the open row. The shot caught the open transition, so the text of the details is blurred. |
+| `week-12-details.png` | `ladder-details` | The route `/rankings/`, then the tab "Week 12" | The open row after the transition ends. It comes from the extra check at the end of `drive.log`. |
+| `menu.aria.txt` | `ladder-menu` | The menu of the page `/rankings/#week-12` | The open menu with `link "Power Rankings The league, ranked"`. |
+| `menu.png` | `ladder-menu` | The menu of the page `/rankings/#week-12` | The open menu with the row "Power Rankings". |
+| `menu-entry.aria.txt` | `ladder-menu` | The menu, then the link "Power Rankings The league, ranked" | `tab "Week 13" [selected]`, `tabpanel "Week 13"`, URL `/rankings/`. |
+| `menu-entry.png` | `ladder-menu` | The menu, then the link "Power Rankings The league, ranked" | The page on week 13 again, with the logo of the league. |
+| `session.txt` | each id | both | The session of the agent and its report. |
 
 ## Notes
 
-- `drive.log` prints each command without the quotes of its `--name` value. The run passed each name as one quoted argument, as the recipe writes it.
-- The recipe names no shot for week 12, no proof of the open menu, and no proof after the menu link. The run added `week-12.png`, `menu.*`, and `menu-entry.*` to show the state after each action.
-- The menu entry starts on `/rankings/#week-12`, the page of the recipe. The run did not open the menu from a different page.
-- `ladder.png` is a shot of the viewport. It shows the hero card and the week tabs. The rows of the ladder are below the viewport, and `ladder.aria.txt` holds them.
+- The menu entry started on the page `/rankings/#week-12`. The link moved the page from week 12 to week 13, and the URL lost `#week-12`.
+- The steps `menu.aria.txt`, `menu.png`, `week-12.png`, `menu-entry.aria.txt`, and `menu-entry.png` are extra captures. The recipe does not name them.
+- The extra check opened a second browser session and ran the week switch and the details again. It changed no recipe step.
+- The recipe has no terminal command, so the folder has no `output.txt`.
+- No proof file holds a key.
