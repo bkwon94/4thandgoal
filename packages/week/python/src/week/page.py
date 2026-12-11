@@ -107,7 +107,7 @@ def _trades(bundle: Bundle, teams: dict, headshots: dict[str, str]) -> list[dict
 
 
 def _leaders(bundle: Bundle, teams: dict) -> list[dict]:
-    """One board per position, in lineup order, each with its leaders from first to third."""
+    """One board per position, in lineup order, each with its leaders from first to fifth."""
     # A board shows for each position the league starts, even when no one started at it.
     boards = {position: {"position": position, "rows": []} for position in bundle.data.leader_positions}
     for lead in bundle.data.leaders:

@@ -261,11 +261,11 @@ def test_a_league_with_no_def_slot_has_no_def_board_and_no_def_leader(fixture_ra
     assert all(leader.position != "DEF" for leader in b.data.leaders)
 
 
-def test_position_leaders_hold_five_boards_and_fifteen_rows(fixture_raw_dir, tmp_path):
+def test_position_leaders_hold_five_boards_and_twenty_five_rows(fixture_raw_dir, tmp_path):
     b = _bundle(fixture_raw_dir)
     data = _page(render_week(b, _blurbs(b), tmp_path, _fake_png))
     assert len(data["leaders"]) == 5
-    assert sum(len(board["rows"]) for board in data["leaders"]) == 15
+    assert sum(len(board["rows"]) for board in data["leaders"]) == 25
     assert data["blurbs"]["position_leaders"] == "Blurb for position_leaders."
 
 
@@ -310,6 +310,18 @@ def test_headshots_are_fetched_once_per_player_and_saved_next_to_the_page(fixtur
     for pid in lines:
         assert (page.parent / "headshots" / f"{pid}.png").read_bytes() == PNG_BYTES
         assert saved[pid] == f"headshots/{pid}.png"
+
+
+def test_one_render_fetches_at_most_24_player_headshots(fixture_raw_dir, tmp_path):
+    b = _bundle(fixture_raw_dir)
+    urls = []
+
+    def fetch(url):
+        urls.append(url)
+        return PNG_BYTES
+
+    render_week(b, _blurbs(b), tmp_path, fetch)
+    assert len([u for u in urls if "sleepercdn.com/content/nfl/players/" in u]) <= 24
 
 
 def test_failed_headshot_uses_the_default_silhouette(fixture_raw_dir, tmp_path):

@@ -1,0 +1,6 @@
+$ make -C apps/pipeline facts CLIENT=norcal WEEK=13 && make -C apps/pipeline page-json CLIENT=norcal WEEK=13
+uv run --exact --package cornerstone cornerstone facts --client norcal --season 2026 --week 13
+INFO cornerstone.pipeline: facts-only rebuild of week 13 reads /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/top-five-leaders/clients/norcal/data/2026/week-13/raw/nflverse.json, /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/top-five-leaders/clients/norcal/data/2026/week-13/raw/slow_sources.json, /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/top-five-leaders/clients/norcal/data/2026/week-13/raw/news.json, the clock of verify.json, and the research of facts.json
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/top-five-leaders/clients/norcal/data/2026/week-13/facts.json
+uv run --exact --package cornerstone cornerstone page-json --client norcal --season 2026 --week 13
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/top-five-leaders/clients/norcal/build/2026/week-13/page.json

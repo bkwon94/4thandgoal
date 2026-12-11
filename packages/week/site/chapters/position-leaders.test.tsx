@@ -1,5 +1,5 @@
 /**
- * Tests for Position leaders. They render the week 8 JSON of CPC, tap a position chip, and read the top three.
+ * Tests for Position leaders. They render the week 8 JSON of CPC, tap a position chip, and read the top five.
  * They check what a reader sees and the chip state, not the class names.
  */
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";

@@ -346,13 +346,13 @@ def test_week_five_add_is_a_recent_add(hbundle, bundle):
     assert "M4.move.13274" not in bundle.sheet.facts
 
 
-def test_position_leaders_are_the_top_three_started_at_each_position(bundle):
+def test_position_leaders_are_the_top_five_started_at_each_position(bundle):
     leaders = bundle.data.leaders
     positions = [leader.position for leader in leaders]
-    assert positions == [p for p in ("QB", "RB", "WR", "TE", "DEF") for _ in range(3)]
+    assert positions == [p for p in ("QB", "RB", "WR", "TE", "DEF") for _ in range(5)]
     for p in ("QB", "RB", "WR", "TE", "DEF"):
         board = [leader for leader in leaders if leader.position == p]
-        assert [leader.rank for leader in board] == [1, 2, 3]
+        assert [leader.rank for leader in board] == [1, 2, 3, 4, 5]
         assert all(a.line.points >= b.line.points for a, b in itertools.pairwise(board))
     assert all(leader.line.started for leader in leaders)
     rbs = [
@@ -363,9 +363,11 @@ def test_position_leaders_are_the_top_three_started_at_each_position(bundle):
         ("Kenneth Walker", 31, "Bo Girds"),
         ("Christian McCaffrey", 31, "Lil Fridge"),
         ("James Cook", 31, "London Cooking"),
+        ("Bhayshul Tuten", 31, "Amon-Ra Dawg Your Team"),
+        ("D'Andre Swift", 31, "Maye d'force B with U"),
     ]
     assert [leader.line.name for leader in leaders if leader.position == "DEF"] == [
-        "Pittsburgh Steelers", "Kansas City Chiefs", "Denver Broncos",
+        "Pittsburgh Steelers", "Kansas City Chiefs", "Denver Broncos", "Cleveland Browns", "Tampa Bay Buccaneers",
     ]
 
 
@@ -375,7 +377,7 @@ def test_leader_fact_names_the_player_team_and_numbers(bundle):
     assert "26.9" in f.text and "1st of 31" in f.text
     assert {"26.9", "1", "31"} <= set(f.numbers)
     assert f.teams == ["Bo Girds"] and f.players == ["Kenneth Walker"]
-    assert len([fid for fid in bundle.sheet.facts if fid.startswith("LEAD.")]) == 15
+    assert len([fid for fid in bundle.sheet.facts if fid.startswith("LEAD.")]) == 25
 
 
 @pytest.mark.parametrize("name", ["bundle", "tbundle"])
@@ -385,7 +387,7 @@ def test_position_leaders_chapter_sits_after_awards(request, name):
     ch = b.sheet.chapters[keys.index("position_leaders")]
     assert ch.title == "Position Leaders"
     assert ch.fact_ids and all(fid.startswith("LEAD.") for fid in ch.fact_ids)
-    assert len(ch.fact_ids) == 15
+    assert len(ch.fact_ids) == 25
     assert (ch.min_sentences, ch.max_sentences) == (2, 4)
     assert set(ch.scope_teams) == {t.name for t in b.data.teams.values()}
     assert {leader.line.name for leader in b.data.leaders} == set(ch.scope_players)
@@ -403,7 +405,7 @@ def test_tied_players_get_the_same_rank_in_the_rank_and_leader_facts(fixture_raw
     b = build_bundle(week, news=lambda pid: [], client=CLIENT)
     rank_of = {r.player_id: r.rank for r in b.data.ranks}
     leads = [leader for leader in b.data.leaders if leader.position == "RB"]
-    assert len(leads) == 3
+    assert len(leads) == 5
     for lead in leads:
         assert rank_of[lead.line.player_id] == lead.rank
         assert f"RANK.{lead.line.player_id}" in b.sheet.facts

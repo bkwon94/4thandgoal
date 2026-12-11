@@ -273,6 +273,8 @@ jobs:
           # A clean hook of apt would delete the .deb files after the install, so the step keeps them.
           sudo rm -f /etc/apt/apt.conf.d/docker-clean
           echo 'APT::Keep-Downloaded-Packages "true";' | sudo tee /etc/apt/apt.conf.d/99keep-downloaded-packages
+          # The runner image adds the apt source of Microsoft, and a 403 from it fails apt-get update. The site needs no package of it.
+          sudo find /etc/apt/sources.list.d -type f -exec grep -q packages.microsoft.com {} \; -delete
           find ~/.cache/apt-archives -name '*.deb' -exec sudo cp -t /var/cache/apt/archives/ {} +
           if [ "$BROWSERS_CACHED" = "true" ]; then
             pnpm --dir apps/site exec playwright install-deps chromium webkit
