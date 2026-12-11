@@ -1,8 +1,8 @@
 $ bin/verify browser open /rankings/ --size phone --record .scratch/verify-feature-map/pr-4/evidence/AT-17 --feature ladder-week --entry 'the route /rankings/'
 feature: ladder-week of power-rankings.md (Power rankings)
 entry: the route /rankings/
-ok: opened http://127.0.0.1:53602/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 55529
-state: the ARIA snapshot of http://127.0.0.1:53602/rankings/ after the command:
+ok: opened http://127.0.0.1:56695/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 67889
+state: the ARIA snapshot of http://127.0.0.1:56695/rankings/ after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -72,7 +72,7 @@ state: the ARIA snapshot of http://127.0.0.1:53602/rankings/ after the command:
   - alert
 $ bin/verify browser click --role tab --name 'Week 12'
 ok: clicked role tab "Week 12"
-state: the ARIA snapshot of http://127.0.0.1:53602/rankings/#week-12 after the command:
+state: the ARIA snapshot of http://127.0.0.1:56695/rankings/#week-12 after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -143,8 +143,8 @@ state: the ARIA snapshot of http://127.0.0.1:53602/rankings/#week-12 after the c
 $ bin/verify browser expect --role tabpanel --name 'Week 12'
 ok: role tabpanel "Week 12" is visible
 $ bin/verify browser snapshot --aria --path .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.aria.txt
-ok: wrote the ARIA snapshot of http://127.0.0.1:53602/rankings/#week-12 to .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.aria.txt (67 lines)
-$ bin/verify browser screenshot --path .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.png
-ok: wrote a 390x660 shot of http://127.0.0.1:53602/rankings/#week-12 to .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.png
+ok: wrote the ARIA snapshot of http://127.0.0.1:56695/rankings/#week-12 to .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.aria.txt (67 lines)
+$ bin/verify browser screenshot --full --path .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.png
+ok: wrote a 1170x10341 shot of the whole page http://127.0.0.1:56695/rankings/#week-12 to .scratch/verify-feature-map/pr-4/evidence/AT-17/week-12.png
 $ bin/verify browser close
-ok: closed the webkit session at http://127.0.0.1:53602/rankings/#week-12
+ok: closed the webkit session at http://127.0.0.1:56695/rankings/#week-12
