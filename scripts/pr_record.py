@@ -16,7 +16,7 @@ Each rule keeps the record of a spec true for the Judge and for main:
 """
 import re
 import subprocess
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import NamedTuple
 
 ADR = "docs/adr/0026-the-judge-gives-the-test-verdicts.md"
@@ -115,11 +115,13 @@ def _git(repo: Path, *args: str) -> str | None:
     return None if run.returncode else run.stdout
 
 
-def judge_commits(repo: Path, base: str, head: str, tests: Path) -> list[Finding]:
-    """The record offenses of the Judge rounds of base..head. tests is the test file: PLAN.md or ACCEPTANCE.md."""
-    verdicts = _git(repo, "rev-parse", "--show-prefix").strip() + "VERDICTS.md"
-    top = Path(_git(repo, "rev-parse", "--show-toplevel").strip())
-    tests_path = str(tests.resolve().relative_to(top.resolve()))
+def judge_commits(repo: Path, base: str, head: str, tests: Path, section: bool = False) -> list[Finding]:
+    """The record offenses of the Judge rounds of base..head. tests is the test file: PLAN.md or ACCEPTANCE.md. The
+    test file sits in the folder of VERDICTS.md, or one folder up for a section. The file system copy of the test file
+    can sit outside repo, so only its name counts."""
+    prefix = PurePosixPath(_git(repo, "rev-parse", "--show-prefix").strip())
+    verdicts = str(prefix / "VERDICTS.md")
+    tests_path = str((prefix.parent if section else prefix) / tests.name)
     log = _git(repo, "log", "--reverse", "--format=%x00%h", "--name-only", f"{base}..{head}")
     rounds, found = [], []
     for entry in log.split("\0")[1:]:
