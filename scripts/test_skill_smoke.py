@@ -8,7 +8,7 @@ from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parent.parent / ".claude" / "plugin" / "skills"
 BUILD = SKILLS / "build"
-REVIEW = SKILLS / "review"
+FIX_ROUND = BUILD / "fix-round.md"
 FIX = SKILLS / "fix"
 
 
@@ -71,8 +71,8 @@ class FixSkillTest(unittest.TestCase):
 
 class PartialJudgeTest(unittest.TestCase):
     def some_tests_only(self) -> str:
-        judge = text(REVIEW / "judge.md")
-        return judge.split("### Some tests only", 1)[1].split("\n### ", 1)[0]
+        judge = text(FIX_ROUND)
+        return judge.split("## Some tests only", 1)[1].split("\n## ", 1)[0]
 
     def test_the_judge_of_a_partial_round_writes_its_own_lines_and_shas(self):
         brief = re.search(r"````text\n(.+?)````", self.some_tests_only(), re.S).group(1)
@@ -83,7 +83,7 @@ class PartialJudgeTest(unittest.TestCase):
         self.assertRegex(brief, r"(?i)do not read the old line")
 
     def test_no_step_tells_the_orchestrator_to_copy_or_change_a_verdicts_line(self):
-        for body in (text(REVIEW / "judge.md"), text(BUILD / "SKILL.md")):
+        for body in (text(FIX_ROUND), text(BUILD / "SKILL.md")):
             self.assertNotRegex(body, r"(?i)\bcop(y|ies)\b[^\n]*\b(Judge|reply|VERDICTS)")
             self.assertNotRegex(body, r"(?i)orchestrator writes its reply")
 
