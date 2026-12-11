@@ -86,16 +86,22 @@ jobs:
           contents="repos/$REPO/contents"
           raw="Accept: application/vnd.github.raw"
 
-          # A Spec branch <slug> has .scratch/<slug>/ACCEPTANCE.md. A PR with no such file is not a spec PR,
-          # such as a records PR, so it needs no Test verdict and passes.
+          # A Spec branch <slug> has .scratch/<slug>/ACCEPTANCE.md, and a plan feature has .scratch/<slug>/PLAN.md
+          # (ADR 0042). A PR with neither file, such as a records PR, needs no Test verdict and passes. Until the
+          # script of main reads a plan file, a plan feature passes the same way.
           dir=".scratch/$slug"
           path="$dir/ACCEPTANCE.md"
+          plan="$dir/PLAN.md"
           mkdir -p "$dir"
+          if ! get "$path" -H "$raw" "$contents/$path?ref=$sha" && grep -q -e '"PLAN.md"' scripts/verdict.py \
+               && get "$plan" -H "$raw" "$contents/$plan?ref=$sha"; then
+            path="$plan"
+          fi
           # A PR with no Test verdict still gets the name check of ADR 0021. names.py never prints a name.
-          if ! get "$path" -H "$raw" "$contents/$path?ref=$sha"; then
+          if [ ! -f "$path" ]; then
             jq -r '.body // ""' pr.json > body.txt
             if [ ! -f scripts/names.py ] || python3 scripts/names.py body.txt "$(jq -r .title pr.json)"; then
-              post success "No $path, so this PR needs no Test verdict."
+              post success "No $dir/ACCEPTANCE.md or PLAN.md, so this PR needs no Test verdict."
             else
               post failure "The PR title or body names a league manager or a team. See the run log."
             fi
@@ -103,7 +109,8 @@ jobs:
           fi
 
           # The contents API gives the git blob SHA of each file at the PR head in "sha". The script compares
-          # them with the SHAs in VERDICTS.md. An empty SHA tells the script that the PR has no EVIDENCE.md.
+          # them with the SHAs in VERDICTS.md. An empty SHA tells the script that the PR has no EVIDENCE.md. The
+          # script needs no EVIDENCE.md for a plan feature.
           get acceptance_sha.txt "$contents/$path?ref=$sha" --jq .sha
           get evidence_sha.txt "$contents/$dir/EVIDENCE.md?ref=$sha" --jq .sha || : > evidence_sha.txt
           # With no VERDICTS.md, the script gets no file and fails with a rule that asks for the Judge.
