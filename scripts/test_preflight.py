@@ -31,19 +31,14 @@ class PreflightTest(unittest.TestCase):
                              capture_output=True, text=True, env=env, timeout=10)
         return run.returncode, run.stdout + run.stderr
 
-    def test_implement_names_the_missing_acceptance_file_and_its_skill(self):
-        (self.feature / "PRD.md").write_text("# Demo\n")
-        (self.feature / "issues").mkdir()
-        (self.feature / "issues" / "01-a.md").write_text("# 01\n")
-        code, out = self.run_preflight("implement", "demo")
+    def test_build_names_the_missing_plan_file_and_its_skill(self):
+        code, out = self.run_preflight("build", "demo")
         self.assertEqual(code, 1, out)
-        self.assertIn("preflight/file: .scratch/demo/ACCEPTANCE.md is missing. Stop. Fix: run 4ag:to-acceptance demo first.",
+        self.assertIn("preflight/file: .scratch/demo/PLAN.md is missing. Stop. Fix: run 4ag:plan demo first.",
                       out.splitlines())
-        self.assertEqual(len([line for line in out.splitlines() if "ACCEPTANCE.md" in line]), 1, out)
         self.assertLess(out.index("Merge sweep:"), out.index("preflight/file"))
-
     def test_a_skill_with_files_needs_the_slug_and_a_skill_that_calls_github_needs_gh(self):
-        code, out = self.run_preflight("implement")
+        code, out = self.run_preflight("build")
         self.assertEqual(code, 1, out)
         self.assertIn("preflight/slug", out)
         self.assertIn("preflight/gh: gh is not on the PATH. Stop. Fix: install gh, then run gh auth login.", out)

@@ -8,7 +8,7 @@ VERDICTS.md names the git blob SHA of each file that the Judge read, then holds 
     ACCEPTANCE.md: <blob SHA>
     EVIDENCE.md: <blob SHA>
 
-A plan feature names only PLAN.md: <blob SHA>.
+A plan feature names only PLAN.md: <blob SHA>. With --section PR-<n>, only the tests of that section of PLAN.md count.
 
     Test verdicts
     AT-1: PASS
@@ -44,6 +44,7 @@ SHA_LINE = re.compile(r"^\s*(?:[-*]\s+)?`?(ACCEPTANCE\.md|EVIDENCE\.md|PLAN\.md)
 READ_FILES = {"ACCEPTANCE.md": "verdict/stale-acceptance", "EVIDENCE.md": "verdict/stale-evidence"}
 PLAN = "PLAN.md"
 PLAN_READ_FILES = {PLAN: "verdict/stale-plan"}
+SECTION_HEADING = re.compile(r"^## (PR-\d+):")
 
 
 @dataclass(frozen=True)
@@ -177,6 +178,18 @@ def check_verdicts(acceptance: str, verdicts: str | None, acceptance_path: str =
     return result
 
 
+def section_text(plan: str, section: str) -> str | None:
+    """The plan text with each line outside the section blank, so the line numbers stay, or None with no such section."""
+    lines, inside, found = [], False, False
+    for line in plan.splitlines():
+        if line.startswith("## "):
+            heading = SECTION_HEADING.match(line)
+            inside = bool(heading) and heading.group(1) == section
+            found = found or inside
+        lines.append(line if inside else "")
+    return "\n".join(lines) if found else None
+
+
 def blob_sha(data: bytes) -> str:
     """The git blob SHA of the bytes, as `git hash-object` gives it and the GitHub contents API returns it."""
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
@@ -302,14 +315,21 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--pr", help="a JSON file of the PR, as the GitHub API gives it, with its title and body")
     parser.add_argument("--feature", help="the folder of the feature at the PR head, with its tickets and FLAGS.md")
     parser.add_argument("--commits", metavar="BASE..HEAD", help="the commits of the PR, read with git in --feature")
+    parser.add_argument("--section", metavar="PR-<n>", help="with PLAN.md: check only the tests of the section ## PR-<n>:")
     parser.add_argument("--summary", help="write the one-line summary to this file")
     args = parser.parse_args(argv)
     if args.feature and not args.evidence:
         args.evidence = str(Path(args.feature, "EVIDENCE.md"))
 
     acceptance = Path(args.acceptance).read_text()
+    tests = section_text(acceptance, args.section) if args.section else acceptance
     verdicts = _read(args.verdicts)
-    result = check_verdicts(acceptance, verdicts, acceptance_path=args.acceptance, verdicts_path=args.verdicts)
+    result = check_verdicts(tests or "", verdicts, acceptance_path=args.acceptance, verdicts_path=args.verdicts)
+    if tests is None:
+        result.offenses.insert(0, Offense(
+            args.acceptance, 0, "verdict/no-section", f"{args.acceptance} has no section ## {args.section}:.",
+            "name the branch <feature>-pr-<n> after a section ## PR-<n>: of the plan file.",
+        ))
     if verdicts is not None and Path(args.acceptance).name == PLAN:
         head_shas = {PLAN: _head_sha(args.acceptance_sha, args.acceptance)}
         result.offenses.extend(stale_files(verdicts, head_shas, args.verdicts, PLAN_READ_FILES))

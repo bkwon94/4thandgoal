@@ -10,6 +10,8 @@ name: Verdict
 on:
   pull_request:
     branches: [main]
+    # A stacked PR targets the branch of its parent PR. After the parent merges, the new base main gets a run.
+    types: [opened, synchronize, reopened, edited]
   issue_comment:
     types: [created, edited]
 
@@ -89,13 +91,25 @@ jobs:
           # A Spec branch <slug> has .scratch/<slug>/ACCEPTANCE.md. A PR with no such file is not a spec PR,
           # such as a records PR, so it needs no Test verdict and passes.
           # Until the script of main reads a plan file, a plan feature passes the same way.
+          # The branch <feature>-pr-<n> builds the section PR-<n> of a plan with more than one section. Its Judge
+          # writes .scratch/<feature>/pr-<n>/VERDICTS.md. Until the script of main reads a section, it passes the same way.
           dir=".scratch/$slug"
           path="$dir/ACCEPTANCE.md"
           plan="$dir/PLAN.md"
+          section_flags=()
           mkdir -p "$dir"
-          if ! get "$path" -H "$raw" "$contents/$path?ref=$sha" && grep -q -e '"PLAN.md"' scripts/verdict.py \
-               && get "$plan" -H "$raw" "$contents/$plan?ref=$sha"; then
-            path="$plan"
+          if ! get "$path" -H "$raw" "$contents/$path?ref=$sha" && grep -q -e '"PLAN.md"' scripts/verdict.py; then
+            if get "$plan" -H "$raw" "$contents/$plan?ref=$sha"; then
+              path="$plan"
+            elif [[ "$slug" =~ ^(.+)-pr-([1-9][0-9]*)$ ]] && grep -q -e '"--section"' scripts/verdict.py; then
+              plan=".scratch/${BASH_REMATCH[1]}/PLAN.md"
+              dir=".scratch/${BASH_REMATCH[1]}/pr-${BASH_REMATCH[2]}"
+              section_flags=(--section "PR-${BASH_REMATCH[2]}")
+              mkdir -p "$dir"
+              if get "$plan" -H "$raw" "$contents/$plan?ref=$sha"; then
+                path="$plan"
+              fi
+            fi
           fi
           # A PR with no Test verdict still gets the name check of ADR 0021. names.py never prints a name.
           if [ ! -f "$path" ]; then
@@ -133,7 +147,8 @@ jobs:
 
           if python3 scripts/verdict.py "$path" --verdicts "$dir/VERDICTS.md" \
                --acceptance-sha "$(cat acceptance_sha.txt)" --evidence-sha "$(cat evidence_sha.txt)" \
-               --comments comments.json --owner "$OWNER" "${record_flags[@]}" --summary summary.txt; then
+               --comments comments.json --owner "$OWNER" "${record_flags[@]}" "${section_flags[@]}" \
+               --summary summary.txt; then
             post success "$(cat summary.txt)"
           else
             post failure "$(cat summary.txt)"

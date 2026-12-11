@@ -20,18 +20,17 @@ class PreflightOnGitTest(unittest.TestCase):
         subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=self.root, check=True,
                        capture_output=True, env=clean_env())
 
-    def test_a_spec_file_on_main_counts(self):
-        (self.feature / "PRD.md").write_text("# Demo\n")
-        (self.feature / "ACCEPTANCE.md").write_text("AT-1\n")
-        self.git("init", "-q", "-b", "main")
+    def test_a_plan_file_on_the_branch_of_the_feature_counts(self):
+        (self.feature / "PLAN.md").write_text("# Demo\n")
+        self.git("init", "-q", "-b", "demo")
         self.git("add", ".")
-        self.git("commit", "-q", "-m", "spec")
+        self.git("commit", "-q", "-m", "plan")
         self.git("switch", "-q", "-c", "other")
         self.git("rm", "-q", "-r", ".scratch")
         self.git("commit", "-q", "-m", "drop")
-        code, out = self.run_preflight("to-tickets", "demo")
-        self.assertEqual(code, 0, out)
-        self.assertIn("0 gaps.", out)
+        code, out = self.run_preflight("build", "demo")
+        self.assertNotIn("preflight/file", out)
+        self.assertIn("preflight/gh", out)
 
 
 if __name__ == "__main__":
