@@ -3,7 +3,7 @@
 The App column is `site`, `pipeline`, or `both`. A shared feature has a `site/` and a `pipeline/` subfolder.
 It gets one row for each subfolder with an open ticket. The App of that row names the subfolder, and the
 number in Next ticket is a ticket in `.scratch/<feature>/<app>/issues/`. So the row `waiver`, `pipeline`, 09
-names `.scratch/waiver/pipeline/issues/09-*.md`. A feature with no subfolder has one row.
+names `.scratch/waiver/pipeline/issues/09-*.md`. A feature with no subfolder has one row. A plan feature has no row.
 
 | Feature | App | Next ticket | Blocked by | Hold |
 | --- | --- | --- | --- | --- |

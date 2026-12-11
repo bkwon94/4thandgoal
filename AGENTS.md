@@ -38,40 +38,15 @@ The repo plugin `4ag` takes an idea to a green PR. Brian gives one go, on the pl
 
 A bug or a small change skips the plan. Run `4ag:fix <description or queue task>` instead. It opens one green PR with the red and green proof in its body. It has no Judge and no check `verdict`, and it never merges.
 
-## The harness words
-
-The 4ag skills run in Claude Code and in Codex. The skill text uses neutral words. This table maps each one to the tool of each harness.
-
-| The skill says | Claude Code | Codex |
-| --- | --- | --- |
-| The skill `<name>` is in the available skill list | The skill list of the session names it. | The skill list names it, or `~/.agents/skills/<name>/SKILL.md` exists. Codex hides a skill whose `agents/openai.yaml` sets `allow_implicit_invocation: false`, such as `to-spec`. |
-| Load the skill `<name>` | The Skill tool. | A `$<name>` mention, or a read of the `SKILL.md` of the skill. |
-| Start a fresh subagent | The Agent tool with `subagent_type: general-purpose`. Never use `fork`, because a fork gets the context of the session. | `spawn_agent` with `fork_turns: "none"`. Keep at most 6 open at a time. Close each finished one with `close_agent`. |
-| Start the subagents at the same time, within the limit of the harness | Several Agent tool calls in one message, so they run in parallel. | `spawn_agent` for at most 6 at a time. Close each finished one with `close_agent` before you start the next. |
-| Run it in the background | The Bash tool with `run_in_background`. | A background shell command. |
-| A scratch folder outside the repo, `<scratch>` | The scratchpad of the session. | `$TMPDIR`. |
-| With the default model | `model: sonnet`. | Set no `model`. The subagent uses the default model of the session. |
-| With the strong model | `model: opus`. | `model: "gpt-6-astra"` with `reasoning_effort: "high"`. |
-| The permission profile of the harness | The permission of the session itself. | The profile `4ag` in `.codex/config.toml`. The fix is in `docs/agents/codex.md`. |
-| The global skill `research` | `mattpocock-skills:research`. | `mattpocock-skills:research` in the skill list. It counts as present when `~/.agents/skills/research/SKILL.md` exists. |
-| The global skill `diagnosing-bugs` | `mattpocock-skills:diagnosing-bugs`. | `mattpocock-skills:diagnosing-bugs` in the skill list. It counts as present when `~/.agents/skills/diagnosing-bugs/SKILL.md` exists. Step 6 of `docs/agents/codex.md` installs it. |
-
-Each other global skill has the same name in both harnesses.
-
-In Codex, start the session at the main checkout root, never in a worktree. Codex in a linked worktree cannot write its own gitdir.
-
 ## Tracker
 
-The tracker is local markdown, because the notes name league managers and the repo is public (ADR 0021).
-
-- The tracker is `.scratch/<feature>/` at the root, for both apps. See `docs/agents/issue-tracker.md`.
-- A feature that both old trackers held keeps a `site/` and a `pipeline/` subfolder, each with its own PRD and `issues/`.
-- A new feature has an optional `MAP.md`, `decisions/`, `PRD.md`, `ACCEPTANCE.md`, and `issues/`. Old features keep their shape.
+The tracker is local markdown in `.scratch/<feature>/` at the root, for both apps (ADR 0021). See `docs/agents/issue-tracker.md`.
+A new feature has one plan file, `.scratch/<feature>/PLAN.md`. Old features keep their shape.
 
 ## Where the work sits
 
-`docs/agents/state.md` lists each open feature, its next ticket, and its blocker. An agent new to the repo reads it
-after this file, then reads one ticket in the tracker.
+`docs/agents/state.md` lists each old feature with an open ticket, its next ticket, and its blocker.
+A plan feature has no row there. Its open PRs show where it sits: run `gh pr list`.
 
 ## Rules and their checks
 

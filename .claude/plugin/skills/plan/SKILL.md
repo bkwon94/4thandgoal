@@ -19,25 +19,31 @@ Read the playbook and `<pstack>/docs/harness/claude-code.md` first. The steps be
 ## Before you start
 
 1. In the main checkout, run `git fetch origin main`, then `git merge --ff-only origin/main` on `main`. A stale `main` gives stale skill text.
-2. Run `python3 scripts/preflight.py plan`.
+2. Run `python3 scripts/preflight.py plan`. A `warning:` line stops nothing. A gap line stops the run.
 3. Read "The plan feature" in `docs/agents/issue-tracker.md`.
 
 ## Steps
 
 1. Check that the outcome statement says what the feature does and the goal it serves. If one part is missing, ask Brian for it.
+   If the work is one PR with an obvious approach, stop. Tell Brian that it goes to `4ag:fix`.
 2. Choose a feature slug of two to four lowercase words with hyphens. Check that `.scratch/<feature>/` does not exist on `main`.
 3. Run `python3 scripts/worktree.py <feature> main`. Write each file in that worktree, on the branch `<feature>`.
-4. Settle each open question by a run or a prototype, per `<pstack>/skills/poteto-mode/playbooks/prototype.md`. Delete the prototype code after it answers. Ask Brian only a product call that no run can settle.
-5. Write the plan file. Open it with what changes, a table of the PRs in landing order with the Depends on and the review gate of each, and a list "Proven before this plan" with each answer of step 4.
+4. Settle each open question by a run or a prototype, per `<pstack>/skills/poteto-mode/playbooks/prototype.md`. After it answers, restore each tracked file, so `git status` shows only the plan file. Ask Brian only a product call that no run can settle.
+5. Write the plan file from the skeleton in "The plan feature". Open it with what changes, a table of the PRs in landing order with the Depends on and the review gate of each,
+   and a list "Proven before this plan" with each answer of step 4. A PR has a review gate when it changes an interaction,
+   or sets how later work runs. Brian reads it before the merge. Otherwise write `none: <reason>`.
 6. Write one section `## PR-<n>: <title>` per PR, with the seven boxes. One PR is one change with its own evidence.
 7. Write the Depends on box as `none` or as the PR ids that the PR builds on. Name a PR only when its code builds on the code of that PR. `4ag:build` stacks a PR only on the PR that it names.
 8. Give each section at least one test in its Live box. Number the tests `AT-1`, `AT-2`, and on, across the whole file.
 9. Write each test for a Judge with no build context. Name the client, the real week, the page or the command, and the exact value that the reader sees.
-10. A test of the site names its flow. A test of the pipeline or a script says `Flow: none: <reason>`. Its When names the command, and its Then names the output.
+   A test can rebuild a saved week with `make -C apps/pipeline facts`, then `page-json`. Its When then says "Do not commit the output."
+10. A test of the site names its flow and a width, not a browser. The evidence runner drives Chromium only. The smoke run covers WebKit at 390x660.
+    A site test that reads pipeline output names the step that puts the rebuilt week in `clients/<slug>/published/`, and the restore after it.
+    A test of the pipeline or a script says `Flow: none: <reason>`. Its When names the command, and its Then names the output.
 11. Write the Perf box with the metric, the probe, the baseline measured on `main` first, and the number that fails. Or write `n/a: <reason>`.
-12. End the file with `## What stays unproven`.
-13. Stage the file with `git add`. Run `python3 scripts/plan_file_rule.py`. It must print 0 offenses.
-14. Commit the plan file with the message `Plan <feature>`. The hook must pass.
+12. End the file with `## What stays unproven`, then `## Comments`.
+13. Stage the file with `git add`. Run `python3 scripts/plan_file_rule.py`. On a pass it prints nothing and exits 0.
+14. Commit the plan file with the message `Plan <feature>`, ended with the attribution line of the session. The hook must pass.
 
 ## The go
 

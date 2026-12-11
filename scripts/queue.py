@@ -22,130 +22,32 @@ from git_env import clean_env
 
 PROJECT = "4thandgoal"
 REPO = "bkwon94/4thandgoal"
-GITHUB = f"https://github.com/{REPO}/blob/main"
 
-# The statuses that Brian sets in the queue. A push writes one of them only when it makes the task.
+# The statuses that Brian sets in the queue.
 TRIAGE_STATUSES = ("needs-triage", "needs-info", "ready-for-agent", "ready-for-human")
-# The statuses that only the skills set. A push always writes them.
+# The statuses that only the flow sets.
 FLOW_STATUSES = ("in-progress", "in-review", "blocked")
 OPEN_STATUSES = TRIAGE_STATUSES + FLOW_STATUSES
 # The statuses of a closed ticket. Only the flow sets them.
 CLOSED_STATUSES = ("done", "wontfix")
-APPS = ("site", "pipeline", "api")
-# A push replaces only these labels on a task, and keeps every other label that Brian adds.
-FLOW_LABELS = OPEN_STATUSES + ("wontfix", "decision") + APPS
 
-# An open decision ticket waits on Brian or on an agent by its kind. A grill and a prototype need Brian. A research and
-# a spec ticket are work that an agent clears.
-DECISION_KINDS = {"grill": "ready-for-human", "prototype": "ready-for-human", "research": "ready-for-agent",
-                  "spec": "ready-for-agent"}
 
 # The metadata lines of a ticket, such as "**Status:** ready-for-agent". The Status line may be plain or bold, as in
 # the tracker rule of the pipeline and of the site.
 STATUS_LINE = re.compile(r"^(?:\*\*)?Status:(?:\*\*)?[ \t]*(\S*)", re.MULTILINE)
-KIND_LINE = re.compile(r"^\*\*Kind:\*\*\s*(\S*)", re.MULTILINE)
-BLOCKED_LINE = re.compile(r"^\*\*Blocked by:\*\*\s*(.*?)\s*$", re.MULTILINE)
-WHAT_TO_BUILD = re.compile(r"^\*\*What to build:\*\*\s*(.+)$", re.MULTILINE)
-# A paragraph that is not prose: a heading, a metadata line such as "**Kind:** grill", or a pointer such as "Map: x".
-NOT_PROSE = re.compile(r"^(#|\*\*[^*]+:\*\*|[A-Z][A-Za-z ]*: |[-*] |\d+\. )")
-H1 = re.compile(r"^#\s+(?:(\d+):\s*)?(.+?)\s*$", re.MULTILINE)
-SUMMARY_LIMIT = 500
-# A dead network can hang one `td` call for about 2 minutes, because the SDK retries. A push gives up sooner. A `gh`
+# A dead network can hang one `td` call for about 2 minutes, because the SDK retries. A call gives up sooner. A `gh`
 # call has the same limit.
 CALL_TIMEOUT = 10
 
 
-@dataclass(frozen=True)
-class Ticket:
-    """One ticket or decision ticket, as the push reads it from its file."""
-    key: str
-    feature: str
-    title: str
-    status: str
-    decision: bool
-    apps: tuple[str, ...]
-    description: str
-
-
-def _feature(key: str) -> str:
-    """The feature slug, the folder under .scratch/, which names the section of the task."""
-    return key.split("/")[1]
-
-
-# A quick file sits in one shared folder, not in a feature folder. The folder names a fixed section of its own, and
-# the sweep never archives it, because Brian drops new tasks there from his phone.
+# The folders bugs and quick-wins name the intake sections of 4ag:fix. The sweep never archives them, because Brian
+# drops new tasks there from his phone.
 QUICK_SECTIONS = {"bugs": "Bugs", "quick-wins": "Quick Wins"}
-# A quick run lives on its own branch, `bug-<slug>` or `win-<slug>`, not on a spec branch named for its folder.
-QUICK_BRANCH_PREFIXES = {"bugs": "bug", "quick-wins": "win"}
 
 
 def section_name(feature: str) -> str:
-    """The name of the queue section of a feature. A quick folder has a fixed name. Any other feature keeps its slug."""
+    """The name of the queue section of a feature. An intake folder has a fixed name. Any other feature keeps its slug."""
     return QUICK_SECTIONS.get(feature, feature)
-
-
-def _section(feature: str, queue: "Queue") -> tuple[str, str | None]:
-    """The section name of the feature, and its id in the queue, or None when the queue has no such section."""
-    name = section_name(feature)
-    return name, queue.sections.get(name)
-
-
-def _app_words(text: str) -> tuple[str, ...]:
-    """The app labels that a text names, in the order of APPS. `both` names the site and the pipeline."""
-    words = set(re.findall(r"[a-z]+", text.lower()))
-    if "both" in words:
-        words |= {"site", "pipeline"}
-    return tuple(app for app in APPS if app in words)
-
-
-# A reader gives the text of a file by its path from the repo root, or None when the file does not exist. It reads the
-# checkout, or a branch for a feature on a live spec branch.
-Reader = Callable[[str], "str | None"]
-
-
-def checkout_reader(root: Path) -> Reader:
-    """Read the files of the checkout at the root."""
-    def read(path: str) -> str | None:
-        file = root / path
-        return file.read_text() if file.is_file() else None
-    return read
-
-
-def branch_reader(root: Path, branch: str) -> Reader:
-    """Read the files of a branch of the repo at the root, with no checkout of that branch."""
-    def read(path: str) -> str | None:
-        show = _git(root, "show", f"{branch}:{path}")
-        return show.stdout if show.returncode == 0 else None
-    return read
-
-
-def _apps(read: Reader, key: str) -> tuple[str, ...]:
-    """The app of a ticket: the subfolder of a shared feature, else the App column of its row in state.md, else the
-    Apps line of its PRD."""
-    parts = key.split("/")
-    if len(parts) > 3 and parts[2] in APPS:
-        return (parts[2],)
-    feature = parts[1]
-    state = read("docs/agents/state.md")
-    if state is not None:
-        row = re.compile(rf"^\|\s*`?{re.escape(feature)}`?\s*\|\s*([^|]*)\|", re.MULTILINE)
-        apps = _app_words(" ".join(row.findall(state)))
-        if apps:
-            return apps
-    prd = read(f".scratch/{feature}/PRD.md")
-    if prd is not None:
-        line = re.search(r"^Apps:([^.\n]*)", prd, re.MULTILINE)
-        if line:
-            return _app_words(line.group(1))
-    return ()
-
-
-def _on_main(root: Path, key: str) -> bool:
-    """Whether the file exists on the branch main of the repo at the root.
-
-    A root that is not the top of a git repo has no main, such as a folder of fixtures inside the repo.
-    """
-    return _is_repo_top(root) and _git(root, "cat-file", "-e", f"main:{key}").returncode == 0
 
 
 def _git(root: Path, *args: str, timeout: float | None = None) -> subprocess.CompletedProcess:
@@ -160,80 +62,10 @@ def _is_repo_top(root: Path) -> bool:
     return top.returncode == 0 and Path(top.stdout.strip()).resolve() == root.resolve()
 
 
-def _summary(text: str) -> str | None:
-    """The inline `**What to build:**` text, or else the first paragraph of prose of the body, cut to 500 characters."""
-    match = WHAT_TO_BUILD.search(text)
-    if match:
-        summary = match.group(1)
-    else:
-        paragraphs = (p.strip() for p in re.split(r"\n\s*\n", text))
-        summary = next((p for p in paragraphs if p and not NOT_PROSE.match(p)), None)
-        if summary is None:
-            return None
-    summary = " ".join(summary.split())
-    return summary if len(summary) <= SUMMARY_LIMIT else summary[:SUMMARY_LIMIT - 3] + "..."
-
-
-def load_ticket(root: Path, path: Path) -> Ticket:
-    """Read the ticket at the path. The key is its path from the root, as the first line of the task description."""
-    key = path.resolve().relative_to(root.resolve()).as_posix()
-    return ticket_of(root, key, path.read_text(), checkout_reader(root))
-
-
-def ticket_of(root: Path, key: str, text: str, read: Reader) -> Ticket:
-    """The ticket with the key and the text. The reader gives state.md and the PRD from the same place as the text."""
-    path = Path(key)
-    number, name = H1.search(text).groups()
-    number = number or path.name.split("-")[0]
-    quick = _is_quick(key)
-    decision = _is_decision(path)
-    status = _status(text)
-    if decision and status == "open":
-        status = DECISION_KINDS.get(_first(KIND_LINE, text), "needs-triage")
-    # A ticket with no Status line is open. An odd word, which the tracker rule rejects, never becomes a label.
-    if status not in OPEN_STATUSES + CLOSED_STATUSES:
-        status = "needs-triage"
-    blocked = _first(BLOCKED_LINE, text)
-    # "None (can start immediately)." and "none. Before this ticket, ..." both mean no blocker.
-    if blocked and re.match(r"none\b", blocked, re.IGNORECASE):
-        blocked = None
-    feature = _feature(key)
-    apps = _apps(read, key)
-    lines = [
-        f"4ag: {key}",
-        f"App: {', '.join(apps)}" if apps else None,
-        f"Blocked by: {blocked}" if blocked else None,
-        f"{GITHUB}/{key}" if _on_main(root, key) else _branch_line(key),
-        _summary(text),
-    ]
-    if quick:
-        # A quick file has no number. Its slug is not a number, so the title is the H1 alone.
-        title = name
-    else:
-        title = f"Decision {number}: {name}" if decision else f"{number} {name}"
-    return Ticket(
-        key=key, feature=feature, title=title,
-        status=status, decision=decision, apps=apps, description="\n".join(line for line in lines if line),
-    )
-
-
 def _status(text: str) -> str:
     """The first word of the Status line of a ticket, in lowercase with no trailing punctuation, or "" when it has
     none. The tracker rule of the pipeline and of the site read it the same way."""
     return (_first(STATUS_LINE, text) or "").lower().rstrip(".,;:")
-
-
-def _branch_line(key: str) -> str:
-    """The line that names the branch of a file off main: the branch of a quick run, or the spec branch of a feature."""
-    feature = _feature(key)
-    if _is_quick(key):
-        return f"On the branch {QUICK_BRANCH_PREFIXES[feature]}-{Path(key).stem}."
-    return f"On the spec branch {feature}."
-
-
-def _is_quick(key: str) -> bool:
-    """Whether the file of the key is a quick file, `.scratch/bugs/<slug>.md` or `.scratch/quick-wins/<slug>.md`."""
-    return _feature(key) in QUICK_SECTIONS
 
 
 def _is_decision(path: Path) -> bool:
@@ -291,84 +123,6 @@ def project_id(projects: dict) -> str:
     raise QueueError("NO_PROJECT", f"Todoist has no project named {PROJECT}")
 
 
-def plan_push(ticket: Ticket, queue: Queue) -> list[list[str]]:
-    """The `td` commands that make the task of the ticket match its file. Each command omits the leading `td`.
-
-    No command sets the priority or the order, because the queue owns them. A quick file of several items can have
-    several tasks with its key line, one for each task that `take` claimed, so the push plans each of them. Two tasks
-    plan the same `label create` or `section create`, so the second copy drops out.
-    """
-    tasks = [task for task in queue.tasks if _key(task) == ticket.key]
-    closed = ticket.status in CLOSED_STATUSES
-    if not tasks:
-        # A closed ticket never enters the queue.
-        return [] if closed else _plan_ticket_add(ticket, queue)
-    plan: list[list[str]] = []
-    for task in tasks:
-        plan += [command for command in _plan_task_update(ticket, task, queue) if command not in plan]
-    return plan
-
-
-def _plan_task_update(ticket: Ticket, task: dict, queue: Queue) -> list[list[str]]:
-    """The `td` commands that make one task of the ticket match its file."""
-    labels = _labels(ticket, task["labels"])
-    plan = [["label", "create", "--name", label] for label in labels
-            if label in FLOW_LABELS and label not in queue.labels]
-    update = []
-    # The task of a quick file is often a task that Brian filed and `take` claimed. It keeps the title and the text of
-    # Brian, so a push changes only its labels and its section.
-    if not _is_quick(ticket.key):
-        if task["content"] != ticket.title:
-            update += ["--content", ticket.title]
-        if _bare_links(task["description"]) != ticket.description:
-            update += ["--description", ticket.description]
-    if set(labels) != set(task["labels"]):
-        update += ["--labels", ",".join(labels)]
-    if update:
-        plan.append(["task", "update", f"id:{task['id']}", *update])
-    name, section = _section(ticket.feature, queue)
-    if section is None:
-        plan.append(_section_create(name, queue))
-        plan.append(["task", "move", f"id:{task['id']}", "--project", f"id:{queue.project_id}",
-                     "--section", name])
-    elif task["sectionId"] != section:
-        plan.append(["task", "move", f"id:{task['id']}", "--section", f"id:{section}"])
-    # Only the merge sweep completes the task of a done ticket. A done decision ticket has no merge, so it completes
-    # here.
-    if ticket.status == "wontfix" or (ticket.status == "done" and ticket.decision):
-        plan.append(["task", "complete", f"id:{task['id']}"])
-    return plan
-
-
-# Todoist stores a bare URL in a description as a markdown link with the title of the page, `[<title>](<url>)`.
-TITLED_LINK = re.compile(r"\[[^\]\n]*\]\((https?://[^)\s]+)\)")
-
-
-def _bare_links(description: str) -> str:
-    """The description with each titled link back as its bare URL, as the push writes it."""
-    return TITLED_LINK.sub(r"\1", description)
-
-
-def _labels(ticket: Ticket, current: list[str]) -> list[str]:
-    """The labels of the task: the labels of Brian outside the flow, then the status, `decision`, and the apps.
-
-    A flow status in the file always wins. A triage status that Brian set in the queue wins over a triage status
-    in the file, because the queue owns the triage. A flow label in the queue gives way to the file, because only
-    the skills set a flow label, and a file back at a triage status means a skill moved the ticket on.
-    """
-    others = [label for label in current if label not in FLOW_LABELS]
-    queued = next((label for label in current if label in OPEN_STATUSES), None)
-    if ticket.status in TRIAGE_STATUSES and queued in TRIAGE_STATUSES:
-        status = queued
-    elif ticket.status == "done":
-        # A done decision ticket completes with no status label. A done ticket keeps its label until the sweep.
-        status = None if ticket.decision else queued
-    else:
-        status = ticket.status
-    flow = [status] if status else []
-    return others + flow + (["decision"] if ticket.decision else []) + list(ticket.apps)
-
-
 def _section_create(name: str, queue: Queue) -> list[str]:
     return ["section", "create", "--name", name, "--project", f"id:{queue.project_id}"]
 
@@ -382,13 +136,6 @@ def _plan_task_add(title: str, name: str, labels: list[str], description: str, q
                  "--section", f"id:{section}" if section else name,
                  "--labels", ",".join(labels), "--description", description])
     return plan
-
-
-def _plan_ticket_add(ticket: Ticket, queue: Queue) -> list[list[str]]:
-    """Make the task of the ticket, and first each missing label."""
-    labels = _labels(ticket, [])
-    plan = [["label", "create", "--name", label] for label in labels if label not in queue.labels]
-    return plan + _plan_task_add(ticket.title, section_name(ticket.feature), labels, ticket.description, queue)
 
 
 # The kinds of a wait task, each with its title. The section names the feature, so the title does not.
@@ -424,7 +171,7 @@ ADD_SECTIONS = ("Bugs", "Quick Wins", "Ideas")
 
 def plan_add(section: str, title: str, description: str, queue: Queue) -> list[list[str]]:
     """The `td` commands that file one new task with the label needs-triage in Bugs, Quick Wins, or Ideas. The
-    description has no key line, because `take` or `push` adds it later. The caller checks the section against
+    description has no key line, because `take` adds it later. The caller checks the section against
     ADD_SECTIONS.
     """
     plan = [] if "needs-triage" in queue.labels else [["label", "create", "--name", "needs-triage"]]
@@ -509,7 +256,7 @@ def _root_holds(root: Path, ref: str | None, feature: str) -> bool:
 
 
 def plan_sweep(root: Path, queue: Queue, states: dict[int, str]) -> list[list[str]]:
-    """The `td` commands that close the tasks of each merged spec PR, given the state of the PR of each wait task.
+    """The `td` commands that close the tasks of each merged PR, given the state of the PR of each wait task.
 
     For a merged PR, the task whose key names the PR, `<folder>/pr/<n>` of a 4ag:fix run, and the task of each ticket
     that is `done` on main complete, then the wait task. A ticket still open
@@ -549,7 +296,7 @@ def plan_sweep(root: Path, queue: Queue, states: dict[int, str]) -> list[list[st
                 plan.append(["task", "update", f"id:{wait['id']}", "--labels", ",".join(labels)])
 
     for feature in swept:
-        # A quick section stays, because Brian drops new tasks there. Each other feature keeps its slug as its name.
+        # An intake section stays, because Brian drops new tasks there. Each other feature keeps its slug as its name.
         if feature in QUICK_SECTIONS:
             continue
         section = queue.sections.get(feature)
@@ -613,77 +360,14 @@ def write_statuses(root: Path, plan: list[tuple[str, str]], dry_run: bool) -> No
     print(f"{len(plan)} file{'' if len(plan) == 1 else 's'}{' planned, none written' if dry_run else ' written'}.")
 
 
-IDEAS = "Ideas"
-# The filter of the steps that wait on Brian. Its query reads the project and the label, not a description.
-WAITS_FILTER = ("Waits on Brian", f"#{PROJECT} & @ready-for-human")
 # A ticket or a decision ticket is a file such as `03-the-skill-sync.md`. A research ticket keeps its notes beside it
 # in `03-the-skill-sync.notes.md`, which is not a ticket.
 TICKET_FILE = re.compile(r"^\d+-[^.]+\.md$")
 
 
-def spec_branches(root: Path) -> list[str]:
-    """The local branches that hold a feature folder of their own name, `.scratch/<branch>/`, in name order.
-
-    A root that is not the top of a git repo has no branch, such as a folder of fixtures inside the repo.
-    """
-    if not _is_repo_top(root):
-        return []
-    refs = _git(root, "for-each-ref", "--format=%(refname:short)", "refs/heads")
-    return sorted(branch for branch in refs.stdout.split()
-                  if _git(root, "cat-file", "-e", f"{branch}:.scratch/{branch}").returncode == 0)
-
-
 def _is_ticket(key: str) -> bool:
     parts = key.split("/")
     return parts[-2] in ("issues", "decisions") and TICKET_FILE.match(parts[-1]) is not None
-
-
-def _branch_tickets(root: Path, branch: str) -> list[str]:
-    """The keys of the tickets and decision tickets of the feature on its spec branch."""
-    files = _git(root, "ls-tree", "-r", "--name-only", branch, "--", f".scratch/{branch}/").stdout.split("\n")
-    return sorted(key for key in files if key and _is_ticket(key))
-
-
-def plan_import(root: Path, queue: Queue, filters: dict, prs: dict[str, list[dict]]) -> list[list[str]]:
-    """The `td` commands that load the open work into the queue, given the PRs of each spec branch from `gh`.
-
-    First come the labels of the flow, the Ideas section, and the filter, each only when it is missing. Then a push
-    of each ticket and decision ticket, and a wait task for each open PR of a live spec. A live spec branch has no
-    merged PR, and its feature reads from the branch. Each other feature reads from the checkout. A squash merge leaves
-    the commits of the branch off main, so only `gh` tells a merged branch.
-    """
-    plan = [["label", "create", "--name", label] for label in FLOW_LABELS if label not in queue.labels]
-    if IDEAS not in queue.sections:
-        plan.append(_section_create(IDEAS, queue))
-    name, query = WAITS_FILTER
-    if not any(item["name"] == name for item in filters["results"]):
-        plan.append(["filter", "create", "--name", name, "--query", query])
-    # The pushes below see each label of the flow, because the first commands make the missing ones.
-    pushes = Queue(queue.project_id, queue.sections, queue.tasks, queue.labels | set(FLOW_LABELS))
-
-    live = [branch for branch in spec_branches(root)
-            if branch in prs and not any(pr["state"] == "MERGED" for pr in prs[branch])]
-    checkout = root / ".scratch"
-    features = {path.name for path in checkout.iterdir() if path.is_dir()} if checkout.is_dir() else set()
-    for feature in sorted(features | set(live)):
-        if feature in live:
-            read = branch_reader(root, feature)
-            keys = _branch_tickets(root, feature)
-        else:
-            read = checkout_reader(root)
-            keys = [path.relative_to(root).as_posix() for path in _feature_tickets(root, feature)]
-        for key in keys:
-            plan += plan_push(ticket_of(root, key, read(key), read), pushes)
-        for pr in prs.get(feature, []) if feature in live else []:
-            if pr["state"] == "OPEN":
-                plan += plan_wait(feature, "merge-pr", pr["number"], False, pushes)
-
-    # Each push plans the section of a new feature, so the second plan of the same section drops out.
-    unique: list[list[str]] = []
-    for command in plan:
-        if command[:2] != ["section", "create"] or command not in unique:
-            unique.append(command)
-    return unique
 
 
 class QueueError(Exception):
@@ -773,12 +457,6 @@ def read_pr_state(number: int) -> str:
     return pr_state(run_gh(["pr", "view", str(number), "--json", "state"], f"PR #{number}"))
 
 
-def read_prs(branch: str) -> list[dict]:
-    """The number and the state of each PR from the branch, from `gh`."""
-    return json.loads(run_gh(["pr", "list", "--head", branch, "--state", "all", "--json", "number,state"],
-                             f"the PRs of {branch}"))
-
-
 def report_failure(subcommand: str, target: str, error: QueueError) -> int:
     """Print one warning line and return 0. A failed Todoist call never stops the work of a skill."""
     print(f"warning: the queue {subcommand} of {target} failed: {error}. The queue is behind the tracker.")
@@ -792,21 +470,6 @@ def run_plan(plan: list[list[str]], dry_run: bool) -> None:
         if not dry_run:
             run_td(command)
     print(f"{len(plan)} command{'' if len(plan) == 1 else 's'}{' planned, none sent' if dry_run else ' sent'}.")
-
-
-def _ticket_path(root: Path, given: str) -> Path:
-    """The path of a ticket, given as an absolute path, a path from the root, or a path from the current folder."""
-    path = Path(given)
-    if path.is_absolute():
-        return path
-    return root / path if (root / path).is_file() else Path.cwd() / path
-
-
-def push(args: argparse.Namespace) -> tuple[str, list[list[str]]]:
-    ticket = load_ticket(args.root, _ticket_path(args.root, args.path))
-    # A failed read below names the ticket by its key in the warning.
-    args.target = ticket.key
-    return ticket.key, plan_push(ticket, read_queue())
 
 
 def wait(args: argparse.Namespace) -> tuple[str, list[list[str]]]:
@@ -869,14 +532,6 @@ def sweep(args: argparse.Namespace) -> tuple[str, list[list[str]]]:
     return "sweep", plan_sweep(args.root, queue, {number: read_pr_state(number) for number in merge_prs(queue)})
 
 
-def import_(args: argparse.Namespace) -> tuple[str, list[list[str]]]:
-    args.target = "the open work"
-    queue = read_queue()
-    filters = run_td(["filter", "list"])
-    return "import", plan_import(args.root, queue, filters,
-                                 {branch: read_prs(branch) for branch in spec_branches(args.root)})
-
-
 # The completed-task read of `td` covers at most 93 days per call.
 COMPLETED_DAYS = 90
 
@@ -904,16 +559,13 @@ def main(argv: list[str]) -> int:
                         help="read the tracker under this folder in place of the repo root")
     parser = argparse.ArgumentParser(description="Make the Todoist queue match the tracker in .scratch/.")
     subcommands = parser.add_subparsers(dest="subcommand", required=True)
-    push_parser = subcommands.add_parser("push", parents=[shared], help="make the task of one ticket match its file")
-    push_parser.add_argument("path", help="the path of a ticket or a decision ticket")
-    push_parser.set_defaults(plan=push)
     wait_parser = subcommands.add_parser("wait", parents=[shared], help="open or complete the wait task of one step")
     wait_parser.add_argument("feature", help="the feature slug, which names the section")
     wait_parser.add_argument("kind", choices=WAIT_TITLES, help="the step that waits on Brian")
     wait_parser.add_argument("number", nargs="?", type=int, help="the number of the PR, for merge-pr")
     wait_parser.add_argument("--done", action="store_true", help="complete the wait task")
     wait_parser.set_defaults(plan=wait)
-    sweep_parser = subcommands.add_parser("sweep", parents=[shared], help="close the tasks of each merged spec PR")
+    sweep_parser = subcommands.add_parser("sweep", parents=[shared], help="close the tasks of each merged PR")
     sweep_parser.set_defaults(plan=sweep)
     pull_parser = subcommands.add_parser("pull", parents=[shared],
                                          help="write the triage in the queue into the Status lines of a feature")
@@ -922,7 +574,7 @@ def main(argv: list[str]) -> int:
     take_parser = subcommands.add_parser("take", parents=[shared],
                                          help="claim the open task of a name in Bugs or Quick Wins")
     take_parser.add_argument("name", help="the title of the task")
-    take_parser.add_argument("path", help="the key line of the task: a quick file, or <folder>/pr/<n> for a 4ag:fix PR")
+    take_parser.add_argument("path", help="the key line of the task: <folder>/pr/<n> for a 4ag:fix PR")
     take_parser.set_defaults(plan=take)
     add_parser = subcommands.add_parser("add", parents=[shared],
                                         help="file one new task with the label needs-triage in Bugs, Quick Wins, or Ideas")
@@ -930,9 +582,6 @@ def main(argv: list[str]) -> int:
     add_parser.add_argument("title", help="the title of the task")
     add_parser.add_argument("--description", default="", help="the text of the task, with no key line")
     add_parser.set_defaults(plan=add)
-    import_parser = subcommands.add_parser("import", parents=[shared],
-                                           help="load the open work, the labels, Ideas, and the filter into the queue")
-    import_parser.set_defaults(plan=import_)
     args = parser.parse_args(argv)
     if args.subcommand == "wait" and args.kind == "merge-pr" and args.number is None and not args.done:
         wait_parser.error("merge-pr needs the number of the PR")

@@ -1,5 +1,5 @@
 """
-Adds the worktree of a Spec branch or a Ticket branch at .claude/worktrees/<branch> of the main checkout, and installs
+Adds the worktree of a branch at .claude/worktrees/<branch> of the main checkout, and installs
 its packages. Run it from the main checkout or from any worktree. See 4ag:build and 4ag:fix.
 
 The worktree is sparse: it drops the evidence of each other feature, about 1 GB of PNG files under .scratch/*/evidence/
@@ -71,7 +71,7 @@ def add(branch: str, base: str, detach: bool) -> Path:
 
 
 def feature_of(branch: str) -> str:
-    """The feature slug of a Spec branch, a Ticket branch, a fix branch, a flags worktree, or a section branch."""
+    """The feature slug of a feature branch, a fix branch, a flags worktree, or a section branch."""
     return RUN_SUFFIX.sub("", branch)
 
 
@@ -126,7 +126,7 @@ def install(tree: Path) -> int:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Add the worktree of a branch and install its packages, or remove "
                                                  "each worktree of a run.")
-    parser.add_argument("branch", help="the Spec branch <slug> or the Ticket branch <slug>-<NN>, or the run to remove")
+    parser.add_argument("branch", help="the branch <feature> or <feature>-pr-<n>, or the run to remove")
     parser.add_argument("base", nargs="?", help="the branch that a new branch starts from, such as main or <slug>")
     parser.add_argument("--detach", action="store_true", help="check out the base with no branch, such as <slug>-flags")
     parser.add_argument("--remove", action="store_true", help="remove each worktree of the run <branch>")

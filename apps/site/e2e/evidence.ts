@@ -92,6 +92,8 @@ export type RoundOptions = {
   log: (line: string) => void;
   // The count of pages that take shots at the same time. The default is 1, so a real round shoots each page alone.
   pages?: number;
+  // The time in ms that each step waits for its element, in place of STEP_MS. Only the rules of the runner set it.
+  stepMs?: number;
 };
 
 /* Starts one browser and logs the start, so the log of a run shows each browser start. */
@@ -530,6 +532,9 @@ export async function writePageShot(page: Page, path: string): Promise<void> {
 /* The time in ms that "expect" waits for its element to show, as the default time of a Playwright expect. */
 const EXPECT_MS = 5000;
 
+/* The time limit of each other step, so a selector that matches nothing fails the run and does not wait forever. */
+const STEP_MS = 30_000;
+
 /*
  * Runs the steps of one test in one page. A shot or a url step writes its file for this width and theme.
  * A failed step throws an error that names the step by its number and its JSON, so the log says which step failed.
@@ -618,6 +623,7 @@ async function takeShots(
   client: string,
   width: number,
   theme: Theme,
+  stepMs = STEP_MS,
 ): Promise<void> {
   // A fresh page per width and theme, because openPage adds an init script that sets the theme, and a page keeps each one.
   const page = await browser.newPage({
@@ -627,6 +633,7 @@ async function takeShots(
   try {
     await openPage(page, `${url}${test.route}`, theme);
     await page.waitForLoadState("networkidle");
+    page.setDefaultTimeout(stepMs);
     await runSteps(page, test, client, width, theme);
   } catch (error) {
     throw new Error(`${test.id} ${client} ${width} ${theme}: ${(error as Error).message}`);
@@ -674,7 +681,15 @@ export async function runRound(options: RoundOptions): Promise<void> {
           let left = pages.length;
           return pages.map(({ width, theme }) => async () => {
             begin ||= Date.now();
-            await takeShots(options.browser, server.url, test, client, width, theme);
+            await takeShots(
+              options.browser,
+              server.url,
+              test,
+              client,
+              width,
+              theme,
+              options.stepMs,
+            );
             left -= 1;
             if (left > 0) return;
             const count = shotCount(test);

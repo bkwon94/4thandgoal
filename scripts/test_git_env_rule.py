@@ -2,10 +2,12 @@
 Tests the rule of scripts/git_env_rule.py with Python files in a scratch folder, and with the files of the repo.
 A git call that keeps the GIT_* variables of a commit hook acts on the repo of the hook.
 """
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
+from git_env import clean_env
 from git_env_rule import check_git_env
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,6 +28,7 @@ class TheGitEnvRule(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         self.addCleanup(self.tmp.cleanup)
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True, env=clean_env())
 
     def write(self, name: str, text: str) -> None:
         path = self.root / name
@@ -72,6 +75,11 @@ class TheGitEnvRule(unittest.TestCase):
         self.write("apps/pipeline/tests/rule_report.py", 'import os\ndef clean_git_env():\n'
                                                          '    return {k: v for k, v in os.environ.items() if k != "GIT_DIR"}\n')
         self.assertEqual(len(check_git_env(self.root)), 1)
+
+    def test_a_file_that_git_ignores_passes(self):
+        self.write(".gitignore", ".venv-api-evidence/\n")
+        self.write(".venv-api-evidence/lib/a.py", 'import subprocess\nsubprocess.run(["git", "init"])\n')
+        self.assertEqual(check_git_env(self.root), [])
 
     def test_the_files_of_the_repo_pass(self):
         self.assertEqual(check_git_env(ROOT), [])

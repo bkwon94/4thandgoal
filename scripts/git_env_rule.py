@@ -5,10 +5,12 @@ copies that dropped only 3 variables. So each git call passes the env of the one
 Run `python3 scripts/git_env_rule.py [root]`. The exit code is 1 when a file breaks the rule.
 """
 import ast
-import os
 import re
+import subprocess
 import sys
 from pathlib import Path
+
+from git_env import clean_env
 
 SKIPPED = {"node_modules", ".git", ".venv", ".next", ".scratch", ".pnpm-store", ".claude", "dist", "build", "__pycache__"}
 OWNER = ("scripts/git_env.py", "git_env.clean_env")
@@ -83,14 +85,19 @@ def file_offenses(relative: str, nodes: list[ast.AST], text: str, exported: dict
     return [f"{relative}:{line}  {message}" for line, message in sorted(found)]
 
 
+def python_files(root: Path) -> list[str]:
+    """The Python files of the repo that git does not ignore, tracked or not."""
+    listed = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", "*.py"],
+                            cwd=root, check=True, capture_output=True, text=True, env=clean_env()).stdout
+    return sorted({relative for relative in listed.split("\0") if relative
+                   and not SKIPPED & set(Path(relative).parts) and (root / relative).is_file()})
+
+
 def check_git_env(root: Path) -> list[str]:
     parsed = {}
-    for folder, names, files in os.walk(root):
-        names[:] = sorted(name for name in names if name not in SKIPPED)
-        for name in sorted(files):
-            path = Path(folder) / name
-            if name.endswith(".py") and MARKS.search(text := path.read_text(errors="replace")):
-                parsed[path.relative_to(root).as_posix()] = (list(ast.walk(ast.parse(text))), text)
+    for relative in python_files(root):
+        if MARKS.search(text := (root / relative).read_text(errors="replace")):
+            parsed[relative] = (list(ast.walk(ast.parse(text))), text)
     exported = {Path(relative).stem: clean_names(nodes) for relative, (nodes, _) in parsed.items()}
     return [offense for relative, (nodes, text) in parsed.items()
             for offense in file_offenses(relative, nodes, text, exported)]
