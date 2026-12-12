@@ -1,0 +1,5 @@
+$ grep 'Property run:' /private/tmp/claude-503/s/120869473162/scratchpad/property-pr-3/saInkN/run-2/run.log
+--- stdout
+Property run: 1133 states, 0 violations
+--- stderr
+exit code: 0

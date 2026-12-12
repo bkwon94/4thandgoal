@@ -1,0 +1,17 @@
+$ bin/verify property-run --out /private/tmp/claude-503/s/120869473162/scratchpad/property-pr-3/saInkN/run-1 --time 3m
+--- stdout
+property-run: the API of the run has no model key
+properties: noConsoleErrors, noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections, noBlankValueText, noRivalOrInternalNameText, noNegativeRecordOrPercentOutOfRange, oneHeadingOnEachPageButHome, weekPageTitleMatchesItsUrl, noRawErrorText, noOverlappingText, noSidewaysScroll, noBrokenImage, noCoveredButton
+launch cpc: site http://127.0.0.1:59827, API http://127.0.0.1:59828
+build cpc: 8.7 s
+build cpc: Trades closed
+ok: cpc is live in 8.8 s. Site http://127.0.0.1:59827, API http://127.0.0.1:59828
+Property run: 1139 states, 0 violations
+stopped site: pid 36955
+stopped API: process group 36813
+port 59827 (site): free
+port 59828 (API): free
+ok: the instance of cpc is stopped, and each proof file stays
+ok: the property run of cpc is clean: 1139 states, 0 violations. See /private/tmp/claude-503/s/120869473162/scratchpad/property-pr-3/saInkN/run-1/run.log.
+--- stderr
+exit code: 0

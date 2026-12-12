@@ -5,6 +5,7 @@
  */
 import { devices, type BrowserContextOptions, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { overlappingLines, type TextLine } from "../properties/layout.ts";
 
 /* One size of a smoke run: its name in the CLI, its name in the log, its browser, and its context. */
 export type Size = {
@@ -68,9 +69,6 @@ export function sizesOf(feature: { claude: boolean; layout: boolean }): readonly
 /* The smoke run uses the light theme only. */
 export const THEME = "light";
 
-/* Two text boxes overlap when they share more than this many px on each axis. Less is the touch of two near lines. */
-const OVERLAP_PX = 2;
-
 /* The folder name of a feature: its name in lower case, with a hyphen for each run of other characters. */
 export const slugOf = (name: string) =>
   name
@@ -95,8 +93,9 @@ export function tradesClosedOf(clientValuesFile: string): boolean {
  * inert and covers it by design, so a text of the page under the layer is no text that a person reads then.
  */
 export async function findOverlap(page: Page): Promise<string | null> {
-  return page.evaluate((limit) => {
-    type Box = { owner: Element; top: number; bottom: number; left: number; right: number };
+  const { lines, names } = await page.evaluate(() => {
+    const owners = new Map<Element, number>();
+    const names: string[] = [];
     const describe = (element: Element) => {
       const id = element.id ? `#${element.id}` : "";
       const text = (element.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 40);
@@ -127,13 +126,17 @@ export async function findOverlap(page: Page): Promise<string | null> {
     const layers = [...document.querySelectorAll('[aria-modal="true"]')].filter((layer) =>
       layer.checkVisibility(),
     );
-    const boxes: Box[] = [];
+    const lines: TextLine[] = [];
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const owner = node.parentElement;
       if (!owner || !node.textContent?.trim() || owner.closest("script, style, noscript")) continue;
       if (!owner.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
       if (layers.length > 0 && !layers.some((layer) => layer.contains(owner))) continue;
+      if (!owners.has(owner)) {
+        owners.set(owner, names.length);
+        names.push(describe(owner));
+      }
       const clip = clipOf(owner);
       // A glyph box can be taller than the line height, so with tight leading two lines of one paragraph share a few px.
       // Each line keeps only its line height, cut evenly from the top and the bottom. A line height of "normal" cuts none.
@@ -142,28 +145,19 @@ export async function findOverlap(page: Page): Promise<string | null> {
       range.selectNodeContents(node);
       for (const line of range.getClientRects()) {
         const trim = Number.isNaN(lineHeight) ? 0 : Math.max(0, (line.height - lineHeight) / 2);
-        const box = {
-          owner,
+        lines.push({
+          owner: owners.get(owner)!,
           top: Math.max(line.top + trim, clip.top),
           bottom: Math.min(line.bottom - trim, clip.bottom),
           left: Math.max(line.left, clip.left),
           right: Math.min(line.right, clip.right),
-        };
-        if (box.bottom - box.top > limit && box.right - box.left > limit) boxes.push(box);
+        });
       }
     }
-    boxes.sort((a, b) => a.top - b.top);
-    for (const [index, a] of boxes.entries()) {
-      for (const b of boxes.slice(index + 1)) {
-        if (b.top >= a.bottom - limit) break;
-        if (a.owner === b.owner) continue;
-        const across = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-        const down = Math.min(a.bottom, b.bottom) - b.top;
-        if (across > limit && down > limit) return `${describe(a.owner)} and ${describe(b.owner)}`;
-      }
-    }
-    return null;
-  }, OVERLAP_PX);
+    return { lines, names };
+  });
+  const pair = overlappingLines(lines);
+  return pair && `${names[pair[0].owner]} and ${names[pair[1].owner]}`;
 }
 
 /*

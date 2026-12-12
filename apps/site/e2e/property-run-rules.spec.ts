@@ -96,6 +96,51 @@ const PLANTED_TEXT_FAULTS = [
   },
 ];
 
+const OVERLAP_STYLE =
+  "position:absolute;margin:0;width:400px;white-space:nowrap;font:24px/30px sans-serif";
+const FIRST_TEXT = `<p style="${OVERLAP_STYLE};top:200px;left:10px">First planted text runs long</p>`;
+const SECOND_TEXT = (id = "") =>
+  `<p${id} style="${OVERLAP_STYLE};top:220px;left:150px">Second planted text</p>`;
+const FIXED_BAR = "position:fixed;left:0;bottom:0;width:100%;height:60px";
+
+const PLANTED_LAYOUT_FAULTS = [
+  {
+    fault: "two texts at the same place",
+    property: "noOverlappingText",
+    route: "/",
+    html: page("Planted", `<h1>Planted</h1><button>Sort</button>${FIRST_TEXT}${SECOND_TEXT()}`),
+  },
+  {
+    fault: "a page 2000 px wide",
+    property: "noSidewaysScroll",
+    route: "/",
+    html: page(
+      "Planted",
+      '<h1>Planted</h1><button>Sort</button><div style="width:2000px">Wide</div>',
+    ),
+  },
+  {
+    fault: "an img with a dead src",
+    property: "noBrokenImage",
+    route: "/",
+    html: page(
+      "Planted",
+      '<h1>Planted</h1><button>Sort</button><img src="data:image/png;base64,AAAA" alt="Planted headshot" width="40" height="40">',
+    ),
+  },
+  {
+    fault: "a button under a fixed block",
+    property: "noCoveredButton",
+    route: "/",
+    html: page(
+      "Planted",
+      `<h1>Planted</h1><button>Sort</button>
+      <div style="${FIXED_BAR}"><button style="margin:10px;width:120px;height:40px">Save</button></div>
+      <div style="${FIXED_BAR};width:300px;height:80px;background:#ccc">Saved</div>`,
+    ),
+  },
+];
+
 test("a planted console error gives exit 1 and the line violation: noConsoleErrors", async () => {
   const { dir, out } = site(`<html><head><title>Planted</title></head><body>
     <h1>Planted</h1>
@@ -122,7 +167,7 @@ test("a planted console error gives exit 1 and the line violation: noConsoleErro
   }
 });
 
-for (const { fault, property, route, html } of PLANTED_TEXT_FAULTS) {
+for (const { fault, property, route, html } of [...PLANTED_TEXT_FAULTS, ...PLANTED_LAYOUT_FAULTS]) {
   test(`${fault} gives exit 1 and the line violation: ${property}`, async () => {
     const { dir, out } = site(html, route);
     const run = await explore(dir, out, route, { time: "60s", exitOnViolation: true });
@@ -135,6 +180,24 @@ for (const { fault, property, route, html } of PLANTED_TEXT_FAULTS) {
 test("the page / with no h1 gives exit 0", async () => {
   const { dir, out } = site(
     page("The team pick", "<p>Pick your team</p><button>The Blue Tent</button>"),
+  );
+  const run = await explore(dir, out, "/", { time: "15s", exitOnViolation: false });
+  expect(run.code).toBe(0);
+  expect(run.lines.at(-1)).toMatch(/^Property run: \d+ states?, 0 violations$/);
+});
+
+test("two texts that overlap for 1 second, then part, give exit 0", async () => {
+  const { dir, out } = site(
+    page(
+      "Planted",
+      `<h1>Planted</h1><button>Sort</button>${FIRST_TEXT}${SECOND_TEXT(' id="second"')}
+      <script>
+        const firstLoad = Number(sessionStorage.getItem("first-load") ?? Date.now());
+        sessionStorage.setItem("first-load", String(firstLoad));
+        const part = () => { document.getElementById("second").style.top = "400px"; };
+        setTimeout(part, Math.max(0, firstLoad + 1000 - Date.now()));
+      </script>`,
+    ),
   );
   const run = await explore(dir, out, "/", { time: "15s", exitOnViolation: false });
   expect(run.code).toBe(0);

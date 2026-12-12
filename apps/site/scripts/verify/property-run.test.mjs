@@ -98,7 +98,7 @@ describe("the main of property-run", () => {
 });
 
 describe("the property names of the spec", () => {
-  it("names the four default properties and the six text properties of properties/spec.ts", () => {
+  it("names the four default properties, the six text properties, and the four layout properties of properties/spec.ts", () => {
     expect(propertyNames()).toEqual([
       "noConsoleErrors",
       "noHttpErrorCodes",
@@ -110,6 +110,10 @@ describe("the property names of the spec", () => {
       "oneHeadingOnEachPageButHome",
       "weekPageTitleMatchesItsUrl",
       "noRawErrorText",
+      "noOverlappingText",
+      "noSidewaysScroll",
+      "noBrokenImage",
+      "noCoveredButton",
     ]);
   });
 });
