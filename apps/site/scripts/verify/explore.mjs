@@ -36,6 +36,8 @@ async function readTrace(bombadil, trace) {
   for await (const line of createInterface({ input: child.stdout })) {
     if (!line.trim()) continue;
     const { metadata } = JSON.parse(line);
+    // The last entry of a trace can be an action that the time limit cut, with no state.
+    if (!metadata) continue;
     states += 1;
     for (const { name } of metadata.violations ?? []) {
       const url = metadata.state.url;
