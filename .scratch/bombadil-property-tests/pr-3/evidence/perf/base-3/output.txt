@@ -1,0 +1,5 @@
+$ grep 'Property run:' .scratch/bombadil-property-tests/pr-2/evidence/AT-5/run-3/output.txt
+--- stdout
+Property run: 1169 states, 0 violations
+--- stderr
+exit code: 0
