@@ -9,6 +9,7 @@ export * from "./spec.ts";
 
 const PASSPHRASE = "localtest";
 const TRIES_KEY = "property.grade-tries";
+const GRADED_KEY = "property.graded";
 const MOST_TRIES = 3;
 const FIND_MS = 4000;
 const STEP_MS = 100;
@@ -72,6 +73,7 @@ async function fillAndGrade(document: Document, window: Window & typeof globalTh
     await until(window, () => (dialogNamed(document, null) ? null : true));
   }
   (await until(window, () => buttonIn(document, (name) => name === "Grade the Trade"))).click();
+  window.sessionStorage.setItem(GRADED_KEY, "true");
 }
 
 const gradeTrade = registerCustomAction("gradeTrade", async (document, window) => {
@@ -84,6 +86,7 @@ const canGrade = extract(
   (state) =>
     state.window.location.pathname.startsWith("/analyze") &&
     state.window.localStorage.getItem("cpc.passphrase") === PASSPHRASE &&
+    state.window.sessionStorage.getItem(GRADED_KEY) === null &&
     Number(state.window.sessionStorage.getItem(TRIES_KEY) ?? "0") < MOST_TRIES,
 );
 
