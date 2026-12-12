@@ -1,0 +1,16 @@
+$ bin/verify property-run --out /private/tmp/claude-503/s/120869473162/scratchpad/property/run-3 --time 3m
+--- stdout
+property-run: the API of the run has no model key
+launch cpc: site http://127.0.0.1:55109, API http://127.0.0.1:55110
+build cpc: 4.1 s
+build cpc: Trades closed
+ok: cpc is live in 4.3 s. Site http://127.0.0.1:55109, API http://127.0.0.1:55110
+Property run: 1143 states, 0 violations
+stopped site: pid 78022
+stopped API: process group 77946
+port 55109 (site): free
+port 55110 (API): free
+ok: the instance of cpc is stopped, and each proof file stays
+ok: the property run of cpc is clean: 1143 states, 0 violations. See /private/tmp/claude-503/s/120869473162/scratchpad/property/run-3/run.log.
+--- stderr
+exit code: 0
