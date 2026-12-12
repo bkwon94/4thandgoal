@@ -57,9 +57,7 @@ async function fillAndGrade(document: Document, window: Window & typeof globalTh
     if (!open) continue;
     open.click();
     const dialog = await until(window, () => dialogNamed(document, pick));
-    const teams = await until(window, () =>
-      dialog.querySelector('[role=list][aria-label="Teams"]'),
-    );
+    const teams = await until(window, () => dialog.querySelector('[aria-label="Teams"]'));
     (await until(window, () => buttonIn(teams, () => true))).click();
     await until(window, () => (dialogNamed(document, pick) ? null : true));
   }
