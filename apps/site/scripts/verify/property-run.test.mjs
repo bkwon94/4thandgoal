@@ -106,7 +106,7 @@ describe("the property names of the spec", () => {
       "noUnhandledPromiseRejections",
       "noBlankValueText",
       "noRivalOrInternalNameText",
-      "noNegativeNumberOrPercentAboveHundred",
+      "noNegativeRecordOrPercentOutOfRange",
       "oneHeadingOnEachPageButHome",
       "weekPageTitleMatchesItsUrl",
       "noRawErrorText",

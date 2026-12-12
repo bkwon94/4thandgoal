@@ -17,13 +17,17 @@ export const internalNameTexts = (page: PageText): string[] =>
   page.texts.filter((text) => INTERNAL_NAME.test(text));
 
 const MINUS = String.fromCharCode(0x2212);
-const NEGATIVE = new RegExp(`(^|[^\\w.\\-${MINUS}+])[-${MINUS}]\\d`);
+const NEGATIVE_RECORD_OR_PERCENT = new RegExp(
+  `(^|[^\\w.\\-${MINUS}+])[-${MINUS}]\\d+(?:\\.\\d+)?(?:\\s?%|-\\d|\\s(?:wins?|loss(?:es)?|ties?)\\b)`,
+  "i",
+);
 const PERCENT = /(\d+(?:\.\d+)?)\s?%/g;
 
-export const outOfRangeNumberTexts = (page: PageText): string[] =>
+export const outOfRangeRecordOrPercentTexts = (page: PageText): string[] =>
   page.texts.filter(
     (text) =>
-      NEGATIVE.test(text) || [...text.matchAll(PERCENT)].some(([, value]) => Number(value) > 100),
+      NEGATIVE_RECORD_OR_PERCENT.test(text) ||
+      [...text.matchAll(PERCENT)].some(([, value]) => Number(value) > 100),
   );
 
 const pathOf = (url: string): string =>

@@ -72,7 +72,7 @@ const PLANTED_TEXT_FAULTS = [
   },
   {
     fault: "the text -3 wins",
-    property: "noNegativeNumberOrPercentAboveHundred",
+    property: "noNegativeRecordOrPercentOutOfRange",
     route: "/",
     html: page("Planted", "<h1>Planted</h1><p>-3 wins</p>"),
   },

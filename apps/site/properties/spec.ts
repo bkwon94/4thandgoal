@@ -15,7 +15,7 @@ export {
 import {
   blankValueTexts,
   internalNameTexts,
-  outOfRangeNumberTexts,
+  outOfRangeRecordOrPercentTexts,
   rawErrorTexts,
   showsOneHeading,
   titleMatchesWeek,
@@ -74,8 +74,8 @@ export const noRivalOrInternalNameText = always(
   () => internalNameTexts(pageText.current).length === 0,
 );
 
-export const noNegativeNumberOrPercentAboveHundred = always(
-  () => outOfRangeNumberTexts(pageText.current).length === 0,
+export const noNegativeRecordOrPercentOutOfRange = always(
+  () => outOfRangeRecordOrPercentTexts(pageText.current).length === 0,
 );
 
 export const oneHeadingOnEachPageButHome = always(

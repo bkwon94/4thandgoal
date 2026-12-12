@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import {
   blankValueTexts,
   internalNameTexts,
-  outOfRangeNumberTexts,
+  outOfRangeRecordOrPercentTexts,
   showsOneHeading,
   titleMatchesWeek,
   rawErrorTexts,
@@ -61,18 +61,26 @@ describe("internalNameTexts", () => {
   });
 });
 
-describe("outOfRangeNumberTexts", () => {
-  it("finds a negative number and a percent above 100", () => {
+describe("outOfRangeRecordOrPercentTexts", () => {
+  it("finds a negative record, a negative percent, and a percent above 100", () => {
     expect(
-      outOfRangeNumberTexts(
-        page({ texts: ["-3 wins", "Score \u{2212}2.5", "120% likely", "(-1-4)"] }),
+      outOfRangeRecordOrPercentTexts(
+        page({ texts: ["-3 wins", "\u{2212}1 losses", "(-1-4)", "-5% likely", "120% likely"] }),
       ),
-    ).toEqual(["-3 wins", "Score \u{2212}2.5", "120% likely", "(-1-4)"]);
+    ).toEqual(["-3 wins", "\u{2212}1 losses", "(-1-4)", "-5% likely", "120% likely"]);
+  });
+
+  it("passes a negative box score, because a player or a defense can score below zero", () => {
+    expect(
+      outOfRangeRecordOrPercentTexts(
+        page({ texts: ["-2.7", "-0.2", "Score \u{2212}2.5", "DEF -3"] }),
+      ),
+    ).toEqual([]);
   });
 
   it("passes a margin with a plus, a record, a date, a range, and a percent up to 100", () => {
     expect(
-      outOfRangeNumberTexts(
+      outOfRangeRecordOrPercentTexts(
         page({
           texts: [
             "+10.41",
