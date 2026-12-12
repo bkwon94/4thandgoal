@@ -1,0 +1,17 @@
+$ pnpm --dir apps/site exec playwright test --project=rules property-run-rules
+--- stdout
+
+Running 8 tests using 2 workers
+
+  ✓  1 [rules] › e2e/property-run-rules.spec.ts:99:5 › a planted console error gives exit 1 and the line violation: noConsoleErrors (1.6s)
+  ✓  2 [rules] › e2e/property-run-rules.spec.ts:126:7 › the text Score NaN gives exit 1 and the line violation: noBlankValueText (1.6s)
+  ✓  4 [rules] › e2e/property-run-rules.spec.ts:126:7 › the text -3 wins gives exit 1 and the line violation: noNegativeRecordOrPercentOutOfRange (1.0s)
+  ✓  3 [rules] › e2e/property-run-rules.spec.ts:126:7 › the text another rival gives exit 1 and the line violation: noRivalOrInternalNameText (1.1s)
+  ✓  6 [rules] › e2e/property-run-rules.spec.ts:126:7 › the title Week 12 at /2026/week-13/ gives exit 1 and the line violation: weekPageTitleMatchesItsUrl (913ms)
+  ✓  7 [rules] › e2e/property-run-rules.spec.ts:126:7 › the text TypeError: x is not a function gives exit 1 and the line violation: noRawErrorText (722ms)
+  ✓  5 [rules] › e2e/property-run-rules.spec.ts:126:7 › a page with two h1 gives exit 1 and the line violation: oneHeadingOnEachPageButHome (4.0s)
+  ✓  8 [rules] › e2e/property-run-rules.spec.ts:135:5 › the page / with no h1 gives exit 0 (15.2s)
+
+  8 passed (19.9s)
+--- stderr
+exit code: 0
