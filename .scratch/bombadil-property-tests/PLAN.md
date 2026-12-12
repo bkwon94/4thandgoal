@@ -31,7 +31,7 @@ A property is a behavior that holds in each state of the site, after any order o
 | 10 | A reload shows the same URL and the same team. Settles. | `next` | PR-4 |
 | 11 | At most one `role=dialog` is open. Settles. | `always` of `eventually` | PR-4 |
 | 12 | Back, after a click on a link to another page, returns to the URL before. | `next` | PR-4 |
-| 13 | No record, score, or percent is negative, and no percent is above 100. | `always` | PR-2 |
+| 13 | No record or percent is negative, and no percent is above 100. A score does not count, because a player or a defense can score below zero. | `always` | PR-2 |
 | 14 | Each page except `/` has exactly one visible `h1`, and it is not empty. Settles. | `always` of `eventually` | PR-2 |
 | 15 | On a `/<season>/week-NN/` page, the week of the page title matches the week of the URL. | `always` | PR-2 |
 | 16 | No visible text is raw error text: an error class name with a colon, `Traceback`, `{"detail"`, "Internal Server Error", "Service Unavailable", "Failed to fetch", "NetworkError", a status such as "HTTP 503", or a stack line. | `always` | PR-2 |
@@ -73,7 +73,7 @@ The spike ran Bombadil 0.8.1 on the clean tree at `b79df4e4`. Fact 29 ran on `ma
 21. Properties 6 to 16 hold on the clean tree, but for property 14. Run: two runs of 3 minutes on cpc from `/` and one on norcal from `/analyze/`, with all candidates. The only violations were of the `h1` property.
 22. `/` has no `h1` while the team pick shows. Brian chose on 2026-12-11 that property 14 exempts `/`. The `h1` of the Managers page and of The Race is hidden for one state while it fades in, so property 14 settles.
 23. The kept team is the `localStorage` key `cpc.your-team`, in `packages/analyzer/site/lib/your-team.ts`. The front door chip and `section#race-you` of The Race show it.
-24. The site shows no negative number on purpose. A margin shows as `+10.41`.
+24. The site shows no negative record and no negative percent. A margin shows as `+10.41`. A box score can be negative: the first build of PR-2 found `-0.2` and `-2.7` in "Your last matchup" on `/`. Brian chose on 2026-12-11 that property 13 does not read a score.
 25. With no key, the site shows "The question did not go through. Ask again." after an ask, and "The API did not answer. Try again." after a grade. Neither matches property 16.
 26. A property function runs outside the page. It has no `URL` global, so it reads a URL with a regex.
 27. The 12 extra properties cost no measured speed. Run: the three runs of fact 21 gave 888 to 1278 states.
