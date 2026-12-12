@@ -61,6 +61,8 @@ Each rule has a check that fails on a break. When Brian corrects an agent, add t
 | Each route folder that a client builds has a flow. | `apps/site/scripts/flow-pick.test.mjs` |
 | No config sets a retry. | `scripts/retry_rule.py` |
 | The feature map of `4ag:verify` follows the feature entry contract. | `bin/verify map check` |
+| The copy never says "rival". It says "manager" or "another manager". | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
+| The copy never says an internal name: Jev, Advisor, Finder, or front door. | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
 
 ## Flaky tests
 

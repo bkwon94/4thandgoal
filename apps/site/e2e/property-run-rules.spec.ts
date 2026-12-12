@@ -18,15 +18,83 @@ test.afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true });
 });
 
-/* A temp site with one page at /, and a temp out folder for the run. */
-function site(html: string): { dir: string; out: string } {
+/* A temp site with one page at the route, and a temp out folder for the run. */
+function site(html: string, route = "/"): { dir: string; out: string } {
   const root = mkdtempSync(join(tmpdir(), "property-run-"));
   roots.push(root);
   const dir = join(root, "site");
-  mkdirSync(dir);
-  writeFileSync(join(dir, "index.html"), html);
+  mkdirSync(join(dir, route), { recursive: true });
+  writeFileSync(join(dir, route, "index.html"), html);
   return { dir, out: join(root, "out") };
 }
+
+/* Lets Bombadil explore the one page of the site from its route, and gives the code and each line of the run. */
+async function explore(
+  dir: string,
+  out: string,
+  route: string,
+  { time, exitOnViolation }: { time: string; exitOnViolation: boolean },
+) {
+  const server = await serveDir(dir);
+  const lines: string[] = [];
+  try {
+    const result = await exploreSite({
+      site: process.cwd(),
+      url: `${server.url}${route}`,
+      out,
+      time,
+      width: 1024,
+      height: 768,
+      exitOnViolation,
+      log: (line) => lines.push(line),
+    });
+    return { code: result.code, lines, url: `${server.url}${route}` };
+  } finally {
+    await server.close();
+  }
+}
+
+const page = (title: string, body: string) =>
+  `<html><head><title>${title}</title></head><body>${body}</body></html>`;
+
+const PLANTED_TEXT_FAULTS = [
+  {
+    fault: "the text Score NaN",
+    property: "noBlankValueText",
+    route: "/",
+    html: page("Planted", "<h1>Planted</h1><p>Score NaN</p>"),
+  },
+  {
+    fault: "the text another rival",
+    property: "noRivalOrInternalNameText",
+    route: "/",
+    html: page("Planted", "<h1>Planted</h1><p>Beat another rival</p>"),
+  },
+  {
+    fault: "the text -3 wins",
+    property: "noNegativeNumberOrPercentAboveHundred",
+    route: "/",
+    html: page("Planted", "<h1>Planted</h1><p>-3 wins</p>"),
+  },
+  {
+    fault: "a page with two h1",
+    property: "oneHeadingOnEachPageButHome",
+    route: "/standings/",
+    html: page("Standings", "<h1>Standings</h1><h1>Standings again</h1><button>Sort</button>"),
+  },
+  {
+    fault: "the title Week 12 at /2026/week-13/",
+    property: "weekPageTitleMatchesItsUrl",
+    route: "/2026/week-13/",
+    html: page("Week 12", "<h1>Week 13</h1>"),
+  },
+  {
+    fault: "the text TypeError: x is not a function",
+    property: "noRawErrorText",
+    route: "/",
+    html: page("Planted", "<h1>Planted</h1><p>TypeError: x is not a function</p>"),
+  },
+];
 
 test("a planted console error gives exit 1 and the line violation: noConsoleErrors", async () => {
   const { dir, out } = site(`<html><head><title>Planted</title></head><body>
@@ -52,4 +120,23 @@ test("a planted console error gives exit 1 and the line violation: noConsoleErro
   } finally {
     await server.close();
   }
+});
+
+for (const { fault, property, route, html } of PLANTED_TEXT_FAULTS) {
+  test(`${fault} gives exit 1 and the line violation: ${property}`, async () => {
+    const { dir, out } = site(html, route);
+    const run = await explore(dir, out, route, { time: "60s", exitOnViolation: true });
+    expect(run.code).toBe(1);
+    expect(run.lines).toContain(`violation: ${property} at ${run.url}`);
+    expect(run.lines.at(-1)).toMatch(/^Property run: \d+ states?, 1 violation$/);
+  });
+}
+
+test("the page / with no h1 gives exit 0", async () => {
+  const { dir, out } = site(
+    page("The team pick", "<p>Pick your team</p><button>The Blue Tent</button>"),
+  );
+  const run = await explore(dir, out, "/", { time: "15s", exitOnViolation: false });
+  expect(run.code).toBe(0);
+  expect(run.lines.at(-1)).toMatch(/^Property run: \d+ states?, 0 violations$/);
 });

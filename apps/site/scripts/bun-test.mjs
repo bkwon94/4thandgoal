@@ -24,6 +24,7 @@ const TEST_FOLDERS = [
   "./src",
   "./scripts",
   "./test",
+  "./properties",
   // Each package with a site side, so a new package gets its tests run with no change here.
   ...readdirSync(PACKAGES)
     .filter((name) => existsSync(join(PACKAGES, name, "site")))

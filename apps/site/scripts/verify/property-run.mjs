@@ -10,6 +10,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -48,6 +49,21 @@ export function propertyOptions(flags) {
   };
 }
 
+const REEXPORTED = /^export \{([^}]*)\} from "[^"]*\/properties";/gm;
+const PROPERTY = /^export const (\w+) = always\(/gm;
+
+/* The name of each property that the spec exports, in the order of the file. */
+export function propertyNames(spec = join(SITE, "properties", "spec.ts")) {
+  const source = readFileSync(spec, "utf8");
+  const reexported = [...source.matchAll(REEXPORTED)].flatMap(([, names]) =>
+    names
+      .split(",")
+      .map((name) => name.trim())
+      .filter(Boolean),
+  );
+  return [...reexported, ...[...source.matchAll(PROPERTY)].map(([, name]) => name)];
+}
+
 /* Removes each model key from the env, so the API of the run cannot call a model. */
 export function withoutModelKeys(env) {
   for (const key of MODEL_KEYS) delete env[key];
@@ -77,6 +93,7 @@ export async function propertyRunCommand({ flags }, { cwd, write }) {
   if (MODEL_KEYS.some((key) => key in process.env))
     throw new CliError(1, "the env of the run still holds a model key");
   log("property-run: the API of the run has no model key");
+  log(`properties: ${propertyNames().join(", ")}`);
   if (options.buildNow) process.env.BUILD_NOW = options.buildNow;
   const own = mkdtempSync(join(tmpdir(), "verify-property-"));
   const stop = async () => {

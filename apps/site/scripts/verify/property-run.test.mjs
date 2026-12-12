@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { main, parseCommand } from "./cli.mjs";
-import { MODEL_KEYS, propertyOptions, withoutModelKeys } from "./property-run.mjs";
+import { MODEL_KEYS, propertyNames, propertyOptions, withoutModelKeys } from "./property-run.mjs";
 
 const homes = [];
 afterAll(() => {
@@ -94,6 +94,23 @@ describe("the main of property-run", () => {
       "Example: bin/verify property-run --out /tmp/property/run-1 --time 3m --width 390 --height 660",
     );
     expect(run.last).toBe("ok: help of bin/verify property-run");
+  });
+});
+
+describe("the property names of the spec", () => {
+  it("names the four default properties and the six text properties of properties/spec.ts", () => {
+    expect(propertyNames()).toEqual([
+      "noConsoleErrors",
+      "noHttpErrorCodes",
+      "noUncaughtExceptions",
+      "noUnhandledPromiseRejections",
+      "noBlankValueText",
+      "noRivalOrInternalNameText",
+      "noNegativeNumberOrPercentAboveHundred",
+      "oneHeadingOnEachPageButHome",
+      "weekPageTitleMatchesItsUrl",
+      "noRawErrorText",
+    ]);
   });
 });
 
