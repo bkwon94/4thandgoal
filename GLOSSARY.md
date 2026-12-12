@@ -1397,6 +1397,10 @@ _Avoid_: Acceptance test, criterion, definition of done
 One run of `bin/verify smoke` that drives the recipe of each feature that a change picks, at each smoke size, with no agent, before the PR opens. It uses the live instance when Doctor is green.
 _Avoid_: Smoke test, verify step, sanity check, manual test
 
+**Property run**:
+One run of `bin/verify property-run`: Bombadil explores the built site of one client with random actions for a time limit, and checks each property of `apps/site/properties/spec.ts` in each state. It calls no model and gates no PR (ADR 0044).
+_Avoid_: Fuzz run, monkey test, chaos test
+
 **Flaky test**:
 A test that passes and fails on the same commit with no change. It gets a fix of its cause, or a delete with the reason written down, never a retry.
 _Avoid_: Flake (alone), intermittent test, unstable test

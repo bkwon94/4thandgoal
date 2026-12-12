@@ -205,6 +205,23 @@ export const COMMANDS = {
     required: ["out"],
     words: "feature",
   },
+  "property-run": {
+    usage:
+      "bin/verify property-run --out <folder> [--time <limit>] [--client <slug>] [--start <route>] [--width <px>] [--height <px>] [--build-now <time>]",
+    about:
+      "Launches its own instance of one client with no model key, and lets Bombadil explore the site with random actions for the time limit. It writes run.log, run.trace, and api.log into the folder, and prints one violation: line per property and URL. The defaults are 3m, cpc, /, 1024, and 768. It never uses the live instance.",
+    example: "bin/verify property-run --out /tmp/property/run-1 --time 3m --width 390 --height 660",
+    flags: {
+      out: "value",
+      time: "value",
+      client: "value",
+      start: "value",
+      width: "value",
+      height: "value",
+      "build-now": "value",
+    },
+    required: ["out"],
+  },
   features: {
     usage: "bin/verify features [--map <features folder>]",
     about: "Lists each feature of the map, with its file and its sub-feature ids.",

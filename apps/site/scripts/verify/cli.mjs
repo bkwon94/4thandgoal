@@ -18,6 +18,7 @@ const HANDLERS = {
   features: async () => (await import("./map-command.mjs")).featuresCommand,
   pick: async () => (await import("./smoke-command.mjs")).pickCommand,
   smoke: async () => (await import("./smoke-command.mjs")).smokeCommand,
+  "property-run": async () => (await import("./property-run.mjs")).propertyRunCommand,
 };
 
 /* Runs one call of the CLI, and gives its exit code. */
