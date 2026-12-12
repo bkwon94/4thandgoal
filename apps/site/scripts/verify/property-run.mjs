@@ -31,7 +31,7 @@ function pixels(flags, name, fallback) {
   return Number(value);
 }
 
-/* The options of one property run, with the defaults: 3m, cpc, /, 1024, and 768. */
+/* The options of one property run, with the defaults: 3m, cpc, /, 1024, 768, and no grade. */
 export function propertyOptions(flags) {
   const time = flags.time ?? "3m";
   if (!/^[1-9]\d*[smhd]$/.test(time))
@@ -46,6 +46,7 @@ export function propertyOptions(flags) {
     width: pixels(flags, "width", 1024),
     height: pixels(flags, "height", 768),
     buildNow: flags["build-now"] ?? null,
+    grade: flags.grade === true,
   };
 }
 
@@ -108,6 +109,7 @@ export async function propertyRunCommand({ flags }, { cwd, write }) {
     result = await exploreSite({
       ...options,
       site: SITE,
+      spec: join(SITE, "properties", options.grade ? "grade.ts" : "spec.ts"),
       url: `${instance.site.url}${options.start}`,
       out,
       log,

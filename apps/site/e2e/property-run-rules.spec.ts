@@ -18,15 +18,19 @@ test.afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true });
 });
 
-/* A temp site with one page at the route, and a temp out folder for the run. */
-function site(html: string, route = "/"): { dir: string; out: string } {
+/* A temp site with one page at each route, and a temp out folder for the run. */
+function siteOf(pages: Record<string, string>): { dir: string; out: string } {
   const root = mkdtempSync(join(tmpdir(), "property-run-"));
   roots.push(root);
   const dir = join(root, "site");
-  mkdirSync(join(dir, route), { recursive: true });
-  writeFileSync(join(dir, route, "index.html"), html);
+  for (const [route, html] of Object.entries(pages)) {
+    mkdirSync(join(dir, route), { recursive: true });
+    writeFileSync(join(dir, route, "index.html"), html);
+  }
   return { dir, out: join(root, "out") };
 }
+
+const site = (html: string, route = "/") => siteOf({ [route]: html });
 
 /* Lets Bombadil explore the one page of the site from its route, and gives the code and each line of the run. */
 async function explore(
@@ -141,6 +145,91 @@ const PLANTED_LAYOUT_FAULTS = [
   },
 ];
 
+const TEAM_PICK = `<div role="radiogroup" aria-labelledby="your-team-title">
+  <div><button role="radio"><span>The Blue Tent</span></button><input type="radio" value="1"></div>
+  <div><button role="radio"><span>Lil Fridge</span></button><input type="radio" value="3"></div>
+</div>`;
+
+const PLANTED_STATE_FAULTS: {
+  fault: string;
+  property: string;
+  time: string;
+  pages: Record<string, string>;
+}[] = [
+  {
+    fault: "a button that keeps aria-busy",
+    property: "busyPartLeavesItsBusyStateWithin30Seconds",
+    time: "90s",
+    pages: { "/": page("Planted", '<h1>Planted</h1><button aria-busy="true">Saving</button>') },
+  },
+  {
+    fault: "a dialog whose Close does nothing",
+    property: "sheetClosesAfterAClickOnItsCloseControl",
+    time: "60s",
+    pages: {
+      "/": page(
+        "Planted",
+        '<h1>Planted</h1><div role="dialog" aria-label="Planted sheet"><button>Close</button></div>',
+      ),
+    },
+  },
+  {
+    fault: "a page that shows a team other than the kept team",
+    property: "eachPageShowsTheKeptTeam",
+    time: "60s",
+    pages: {
+      "/": page(
+        "Planted",
+        `<h1>Planted</h1>${TEAM_PICK}<section id="race-you" aria-label="Your team">Your team Lil Fridge</section>
+        <script>localStorage.setItem("cpc.your-team", "1")</script>`,
+      ),
+    },
+  },
+  {
+    fault: "a page that drops the kept team on a reload",
+    property: "reloadKeepsTheUrlAndTheTeam",
+    time: "60s",
+    pages: {
+      "/": page(
+        "Planted",
+        `<h1>Planted</h1><button>Sort</button><div id="chip"></div>
+        <script>
+          if (performance.getEntriesByType("navigation")[0].type !== "reload")
+            document.getElementById("chip").innerHTML =
+              '<button aria-label="Your team: The Blue Tent. Change the team">The Blue Tent</button>';
+        </script>`,
+      ),
+    },
+  },
+  {
+    fault: "two open dialogs",
+    property: "atMostOneDialogIsOpen",
+    time: "60s",
+    pages: {
+      "/": page(
+        "Planted",
+        `<h1>Planted</h1>
+        <div role="dialog" aria-label="First sheet"><button>Next</button></div>
+        <div role="dialog" aria-label="Second sheet"><button>Next</button></div>`,
+      ),
+    },
+  },
+  {
+    fault: "a link whose page replaces the history entry",
+    property: "backAfterALinkReturnsToTheUrlBefore",
+    time: "90s",
+    pages: {
+      "/": page("Start", '<h1>Start</h1><button>Sort</button><a href="/a/">Page A</a>'),
+      "/a/": page(
+        "Page A",
+        `<h1>Page A</h1><button>Sort</button>
+        <a href="/b/" onclick="event.preventDefault(); location.replace(this.href)">Page B</a>`,
+      ),
+      "/b/": page("Page B", '<h1>Page B</h1><button>Sort</button><a href="/">Start</a>'),
+    },
+  },
+];
+
 test("a planted console error gives exit 1 and the line violation: noConsoleErrors", async () => {
   const { dir, out } = site(`<html><head><title>Planted</title></head><body>
     <h1>Planted</h1>
@@ -173,6 +262,16 @@ for (const { fault, property, route, html } of [...PLANTED_TEXT_FAULTS, ...PLANT
     const run = await explore(dir, out, route, { time: "60s", exitOnViolation: true });
     expect(run.code).toBe(1);
     expect(run.lines).toContain(`violation: ${property} at ${run.url}`);
+    expect(run.lines.at(-1)).toMatch(/^Property run: \d+ states?, 1 violation$/);
+  });
+}
+
+for (const { fault, property, time, pages } of PLANTED_STATE_FAULTS) {
+  test(`${fault} gives exit 1 and the line violation: ${property}`, async () => {
+    const { dir, out } = siteOf(pages);
+    const run = await explore(dir, out, "/", { time, exitOnViolation: true });
+    expect(run.code).toBe(1);
+    expect(run.lines.some((line) => line.startsWith(`violation: ${property} at `))).toBe(true);
     expect(run.lines.at(-1)).toMatch(/^Property run: \d+ states?, 1 violation$/);
   });
 }

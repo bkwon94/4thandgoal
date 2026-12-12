@@ -30,7 +30,7 @@ export const outOfRangeRecordOrPercentTexts = (page: PageText): string[] =>
       [...text.matchAll(PERCENT)].some(([, value]) => Number(value) > 100),
   );
 
-const pathOf = (url: string): string =>
+export const pathOf = (url: string): string =>
   url.replace(/^[a-z]+:\/\/[^/]+/, "").replace(/[?#].*$/, "") || "/";
 
 export const showsOneHeading = (page: PageText): boolean =>

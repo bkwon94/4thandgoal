@@ -1,0 +1,17 @@
+$ bin/verify property-run --out /private/tmp/claude-503/s/120869473162/scratchpad/property-pr-4/grade-RXt7CX/run-grade --time 3m --client norcal --start /analyze/ --build-now 2026-11-21T09:55:00-05:00 --grade
+--- stdout
+property-run: the API of the run has no model key
+properties: noConsoleErrors, noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections, noBlankValueText, noRivalOrInternalNameText, noNegativeRecordOrPercentOutOfRange, oneHeadingOnEachPageButHome, weekPageTitleMatchesItsUrl, noRawErrorText, noOverlappingText, noSidewaysScroll, noBrokenImage, noCoveredButton, busyPartLeavesItsBusyStateWithin30Seconds, sheetClosesAfterAClickOnItsCloseControl, eachPageShowsTheKeptTeam, reloadKeepsTheUrlAndTheTeam, atMostOneDialogIsOpen, backAfterALinkReturnsToTheUrlBefore
+launch norcal: site http://127.0.0.1:63496, API http://127.0.0.1:63497
+build norcal: 4.2 s
+build norcal: Trades open
+ok: norcal is live in 4.3 s. Site http://127.0.0.1:63496, API http://127.0.0.1:63497
+Property run: 910 states, 0 violations
+stopped site: pid 53520
+stopped API: process group 53443
+port 63496 (site): free
+port 63497 (API): free
+ok: the instance of norcal is stopped, and each proof file stays
+ok: the property run of norcal is clean: 910 states, 0 violations. See /private/tmp/claude-503/s/120869473162/scratchpad/property-pr-4/grade-RXt7CX/run-grade/run.log.
+--- stderr
+exit code: 0

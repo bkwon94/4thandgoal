@@ -50,11 +50,12 @@ async function readTrace(bombadil, trace) {
 }
 
 /**
- * Lets Bombadil explore the site at url with properties/spec.ts of the site app folder, in the Chromium of Playwright. It
+ * Lets Bombadil explore the site at url with the spec, properties/spec.ts of the site app folder by default, in the Chromium of Playwright. It
  * writes run.log and run.trace into out, and logs one violation: line per property and URL, then the line "Property run: N states, V violations".
  */
 export async function exploreSite({
   site,
+  spec = join(site, "properties", "spec.ts"),
   url,
   out,
   time,
@@ -69,7 +70,7 @@ export async function exploreSite({
     "browser",
     "test",
     url,
-    join(site, "properties", "spec.ts"),
+    spec,
     "--headless",
     "--time-limit",
     time,

@@ -2,9 +2,10 @@
  * The specification of a property run (ADR 0044). Bombadil checks each exported property in each state, and picks each
  * action from the exported action generators. `bin/verify property-run` passes this file to Bombadil.
  */
-import { always, eventually } from "@antithesishq/bombadil";
+import { always, eventually, next, now } from "@antithesishq/bombadil";
 import { actions, extract, registerCustomAction, weighted } from "@antithesishq/bombadil/browser";
 import { defaultActions } from "@antithesishq/bombadil/browser/defaults";
+import { lastAction } from "@antithesishq/bombadil/browser/defaults/actions";
 
 export {
   noConsoleErrors,
@@ -32,6 +33,19 @@ import {
   type PointHit,
   type TextLine,
 } from "./layout.ts";
+import {
+  backReturns,
+  isBusy,
+  isCloseControl,
+  leftByLink,
+  reloadKeeps,
+  showsMoreThanOneDialog,
+  showsOtherTeam,
+  waitsOnClose,
+  type CloseClick,
+  type PageState,
+  type TeamView,
+} from "./state.ts";
 
 const PASSPHRASE_KEY = "cpc.passphrase";
 const LOCAL_PASSPHRASE = "localtest";
@@ -247,3 +261,138 @@ export const noCoveredButton = always(
     "seconds",
   ),
 );
+
+const BUSY_SECONDS = 30;
+const YOUR_TEAM_KEY = "cpc.your-team";
+const TEAM_NAMES_KEY = "property.team-names";
+
+const nameOf = (element: Element, document: Document) => {
+  const labelledBy = element.getAttribute("aria-labelledby");
+  const label =
+    element.getAttribute("aria-label") ??
+    (labelledBy ? document.getElementById(labelledBy)?.textContent : null) ??
+    element.textContent ??
+    "";
+  return label.trim().replace(/\s+/g, " ");
+};
+
+const shortOf = (element: Element, document: Document) =>
+  `<${element.tagName.toLowerCase()}> "${nameOf(element, document).slice(0, 40)}"`;
+
+const CLOSE_WATCH_KEY = "property.close-watch";
+
+type CloseWatch = { dialog: string; control: string; url: string };
+
+const closeClickOf = (
+  document: Document,
+  window: Window & typeof globalThis & { closeWatched?: boolean },
+): CloseClick | null => {
+  if (!window.closeWatched) {
+    window.closeWatched = true;
+    document.addEventListener(
+      "click",
+      (event) => {
+        const target = event.target instanceof window.Element ? event.target : null;
+        const control = target?.closest("button, [role=button], a");
+        const dialog = target?.closest("[role=dialog]");
+        if (!control || !dialog || !isCloseControl(nameOf(control, document))) return;
+        const watch: CloseWatch = {
+          dialog: nameOf(dialog, document),
+          control: nameOf(control, document),
+          url: window.location.href,
+        };
+        window.sessionStorage.setItem(CLOSE_WATCH_KEY, JSON.stringify(watch));
+      },
+      true,
+    );
+  }
+  const watch: CloseWatch | null = JSON.parse(
+    window.sessionStorage.getItem(CLOSE_WATCH_KEY) ?? "null",
+  );
+  if (!watch) return null;
+  const open =
+    watch.url === window.location.href &&
+    [...document.querySelectorAll("[role=dialog]")].some(
+      (dialog) => shows(dialog) && nameOf(dialog, document) === watch.dialog,
+    );
+  if (!open) window.sessionStorage.removeItem(CLOSE_WATCH_KEY);
+  return { control: watch.control, open };
+};
+
+const teamOf = (document: Document, window: Window): TeamView => {
+  const names: Record<string, string> = JSON.parse(
+    window.sessionStorage.getItem(TEAM_NAMES_KEY) ?? "{}",
+  );
+  for (const radio of document.querySelectorAll(
+    '[aria-labelledby="your-team-title"] [role=radio]',
+  )) {
+    const id = radio.parentElement?.querySelector("input[type=radio]")?.getAttribute("value");
+    const name = [...radio.querySelectorAll("span")]
+      .find((span) => span.children.length === 0 && span.textContent?.trim())
+      ?.textContent?.trim();
+    if (id && name) names[id] = name;
+  }
+  window.sessionStorage.setItem(TEAM_NAMES_KEY, JSON.stringify(names));
+  const places = [
+    ...document.querySelectorAll('button[aria-label^="Your team: "]'),
+    ...document.querySelectorAll("section#race-you"),
+  ].filter(shows);
+  return {
+    kept: window.localStorage.getItem(YOUR_TEAM_KEY),
+    names,
+    shown: places.map((place) => nameOf(place, document)),
+  };
+};
+
+const pageState = extract((state): PageState => {
+  const { document, window } = state;
+  return {
+    url: window.location.href,
+    busy: [...document.querySelectorAll('[aria-busy="true"], [data-pending]')]
+      .filter(shows)
+      .map((part) => shortOf(part, document)),
+    dialogs: [...document.querySelectorAll("[role=dialog]")]
+      .filter(shows)
+      .map((dialog) => nameOf(dialog, document).slice(0, 40)),
+    closeClick: closeClickOf(document, window as Window & typeof globalThis),
+    team: teamOf(document, window),
+  };
+});
+
+export const busyPartLeavesItsBusyStateWithin30Seconds = always(
+  now(() => isBusy(pageState.current)).implies(
+    eventually(() => !isBusy(pageState.current)).within(BUSY_SECONDS, "seconds"),
+  ),
+);
+
+export const sheetClosesAfterAClickOnItsCloseControl = always(
+  now(() => waitsOnClose(pageState.current)).implies(
+    eventually(() => !waitsOnClose(pageState.current)).within(SETTLE_SECONDS, "seconds"),
+  ),
+);
+
+export const eachPageShowsTheKeptTeam = always(
+  eventually(() => !showsOtherTeam(pageState.current.team)).within(SETTLE_SECONDS, "seconds"),
+);
+
+export const reloadKeepsTheUrlAndTheTeam = always(() => {
+  const before = pageState.current;
+  return next(() =>
+    lastAction.current !== "Reload"
+      ? true
+      : eventually(() => reloadKeeps(before, pageState.current)).within(SETTLE_SECONDS, "seconds"),
+  );
+});
+
+export const atMostOneDialogIsOpen = always(
+  eventually(() => !showsMoreThanOneDialog(pageState.current)).within(SETTLE_SECONDS, "seconds"),
+);
+
+export const backAfterALinkReturnsToTheUrlBefore = always(() => {
+  const before = pageState.current.url;
+  return next(() =>
+    leftByLink(lastAction.current, before, pageState.current.url)
+      ? next(() => backReturns(lastAction.current, before, pageState.current.url))
+      : true,
+  );
+});

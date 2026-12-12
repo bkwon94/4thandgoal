@@ -1,6 +1,7 @@
 /* The types of scripts/verify/explore.mjs, for the rules of the property run. */
 export type ExploreOptions = {
   site: string;
+  spec?: string;
   url: string;
   out: string;
   time: string;

@@ -1,0 +1,5 @@
+$ grep -c 'POST https://api.anthropic' /private/tmp/claude-503/s/120869473162/scratchpad/property-pr-4/grade-RXt7CX/run-grade/api.log
+--- stdout
+0
+--- stderr
+exit code: 1
