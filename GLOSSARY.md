@@ -1401,6 +1401,10 @@ _Avoid_: Smoke test, verify step, sanity check, manual test
 One run of `bin/verify property-run`: Bombadil explores the built site of one client with random actions for a time limit, and checks each property of `apps/site/properties/spec.ts` in each state. It calls no model and gates no PR (ADR 0044).
 _Avoid_: Fuzz run, monkey test, chaos test
 
+**Property**:
+A rule of the site that holds in each state, after any order of actions. Each one is an export of `apps/site/properties/spec.ts`, and a property run checks it.
+_Avoid_: Invariant, assertion, check
+
 **Flaky test**:
 A test that passes and fails on the same commit with no change. It gets a fix of its cause, or a delete with the reason written down, never a retry.
 _Avoid_: Flake (alone), intermittent test, unstable test
