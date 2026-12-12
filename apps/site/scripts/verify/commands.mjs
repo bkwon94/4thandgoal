@@ -207,9 +207,9 @@ export const COMMANDS = {
   },
   "property-run": {
     usage:
-      "bin/verify property-run --out <folder> [--time <limit>] [--client <slug>] [--start <route>] [--width <px>] [--height <px>] [--build-now <time>]",
+      "bin/verify property-run --out <folder> [--time <limit>] [--client <slug>] [--start <route>] [--width <px>] [--height <px>] [--build-now <time>] [--grade]",
     about:
-      "Launches its own instance of one client with no model key, and lets Bombadil explore the site with random actions for the time limit. It writes run.log, run.trace, and api.log into the folder, and prints one violation: line per property and URL. The defaults are 3m, cpc, /, 1024, and 768. It never uses the live instance.",
+      "Launches its own instance of one client with no model key, and lets Bombadil explore the site with random actions for the time limit. It writes run.log, run.trace, and api.log into the folder, and prints one violation: line per property and URL. The defaults are 3m, cpc, /, 1024, and 768. --grade adds one action that fills a two-team trade and presses Grade the Trade. It never uses the live instance.",
     example: "bin/verify property-run --out /tmp/property/run-1 --time 3m --width 390 --height 660",
     flags: {
       out: "value",
@@ -219,6 +219,7 @@ export const COMMANDS = {
       width: "value",
       height: "value",
       "build-now": "value",
+      grade: "switch",
     },
     required: ["out"],
   },

@@ -1,0 +1,28 @@
+$ pnpm --dir apps/site exec playwright test --project=rules property-run-rules
+--- stdout
+
+Running 19 tests using 2 workers
+
+  ✓   1 [rules] › e2e/property-run-rules.spec.ts:260:7 › the text Score NaN gives exit 1 and the line violation: noBlankValueText (1.1s)
+  ✓   2 [rules] › e2e/property-run-rules.spec.ts:233:5 › a planted console error gives exit 1 and the line violation: noConsoleErrors (1.1s)
+  ✓   3 [rules] › e2e/property-run-rules.spec.ts:260:7 › the text another rival gives exit 1 and the line violation: noRivalOrInternalNameText (973ms)
+  ✓   4 [rules] › e2e/property-run-rules.spec.ts:260:7 › the text -3 wins gives exit 1 and the line violation: noNegativeRecordOrPercentOutOfRange (983ms)
+  ✓   6 [rules] › e2e/property-run-rules.spec.ts:260:7 › the title Week 12 at /2026/week-13/ gives exit 1 and the line violation: weekPageTitleMatchesItsUrl (1.0s)
+  ✓   7 [rules] › e2e/property-run-rules.spec.ts:260:7 › the text TypeError: x is not a function gives exit 1 and the line violation: noRawErrorText (692ms)
+  ✓   5 [rules] › e2e/property-run-rules.spec.ts:260:7 › a page with two h1 gives exit 1 and the line violation: oneHeadingOnEachPageButHome (4.1s)
+  ✓   8 [rules] › e2e/property-run-rules.spec.ts:260:7 › two texts at the same place gives exit 1 and the line violation: noOverlappingText (3.8s)
+  ✓   9 [rules] › e2e/property-run-rules.spec.ts:260:7 › a page 2000 px wide gives exit 1 and the line violation: noSidewaysScroll (3.8s)
+  ✓  10 [rules] › e2e/property-run-rules.spec.ts:260:7 › an img with a dead src gives exit 1 and the line violation: noBrokenImage (3.8s)
+  ✓  11 [rules] › e2e/property-run-rules.spec.ts:260:7 › a button under a fixed block gives exit 1 and the line violation: noCoveredButton (3.8s)
+  ✓  13 [rules] › e2e/property-run-rules.spec.ts:270:7 › a dialog whose Close does nothing gives exit 1 and the line violation: sheetClosesAfterAClickOnItsCloseControl (3.9s)
+  ✓  14 [rules] › e2e/property-run-rules.spec.ts:270:7 › a page that shows a team other than the kept team gives exit 1 and the line violation: eachPageShowsTheKeptTeam (3.7s)
+  ✓  15 [rules] › e2e/property-run-rules.spec.ts:270:7 › a page that drops the kept team on a reload gives exit 1 and the line violation: reloadKeepsTheUrlAndTheTeam (4.0s)
+  ✓  16 [rules] › e2e/property-run-rules.spec.ts:270:7 › two open dialogs gives exit 1 and the line violation: atMostOneDialogIsOpen (3.8s)
+  ✓  17 [rules] › e2e/property-run-rules.spec.ts:270:7 › a link whose page replaces the history entry gives exit 1 and the line violation: backAfterALinkReturnsToTheUrlBefore (6.7s)
+  ✓  12 [rules] › e2e/property-run-rules.spec.ts:270:7 › a button that keeps aria-busy gives exit 1 and the line violation: busyPartLeavesItsBusyStateWithin30Seconds (30.8s)
+  ✓  18 [rules] › e2e/property-run-rules.spec.ts:279:5 › the page / with no h1 gives exit 0 (15.2s)
+  ✓  19 [rules] › e2e/property-run-rules.spec.ts:288:5 › two texts that overlap for 1 second, then part, give exit 0 (15.2s)
+
+  19 passed (57.6s)
+--- stderr
+exit code: 0

@@ -37,6 +37,7 @@ describe("the option parse of property-run", () => {
       "660",
       "--build-now",
       "2026-11-21T09:55:00-05:00",
+      "--grade",
     ]);
     expect(propertyOptions(flags)).toEqual({
       time: "90s",
@@ -45,10 +46,11 @@ describe("the option parse of property-run", () => {
       width: 390,
       height: 660,
       buildNow: "2026-11-21T09:55:00-05:00",
+      grade: true,
     });
   });
 
-  it("gives the defaults 3m, cpc, /, 1024, and 768", () => {
+  it("gives the defaults 3m, cpc, /, 1024, 768, and no grade", () => {
     const { flags } = parseCommand(["property-run", "--out", "runs/one"]);
     expect(propertyOptions(flags)).toEqual({
       time: "3m",
@@ -57,6 +59,7 @@ describe("the option parse of property-run", () => {
       width: 1024,
       height: 768,
       buildNow: null,
+      grade: false,
     });
   });
 
@@ -98,7 +101,7 @@ describe("the main of property-run", () => {
 });
 
 describe("the property names of the spec", () => {
-  it("names the four default properties, the six text properties, and the four layout properties of properties/spec.ts", () => {
+  it("names the four default properties, the six text properties, the four layout properties, and the six state properties of properties/spec.ts", () => {
     expect(propertyNames()).toEqual([
       "noConsoleErrors",
       "noHttpErrorCodes",
@@ -114,6 +117,12 @@ describe("the property names of the spec", () => {
       "noSidewaysScroll",
       "noBrokenImage",
       "noCoveredButton",
+      "busyPartLeavesItsBusyStateWithin30Seconds",
+      "sheetClosesAfterAClickOnItsCloseControl",
+      "eachPageShowsTheKeptTeam",
+      "reloadKeepsTheUrlAndTheTeam",
+      "atMostOneDialogIsOpen",
+      "backAfterALinkReturnsToTheUrlBefore",
     ]);
   });
 });

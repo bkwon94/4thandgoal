@@ -1,0 +1,5 @@
+$ grep -c 'POST /clients/norcal/analyze' /private/tmp/claude-503/s/120869473162/scratchpad/property-pr-4/grade-RXt7CX/run-grade/api.log
+--- stdout
+1
+--- stderr
+exit code: 0
