@@ -64,3 +64,4 @@ An ADR from 0022 on has one number, so it needs no map. Some numbers hold more t
 | 0041 | [A PR gets a diff run, and the full run on main gates the deploy](0041-a-pr-gets-a-diff-run-and-the-full-run-gates-the-deploy.md) |
 | 0042 | [The 4ag skills run on pstack](0042-the-4ag-skills-run-on-pstack.md) |
 | 0043 | [The verify skill follows create-verification-skill, with a feature map and one CLI](0043-the-verify-skill-follows-create-verification-skill.md) |
+| 0044 | [A property run explores the site, and gates no PR](0044-a-property-run-explores-the-site-and-gates-no-pr.md) |

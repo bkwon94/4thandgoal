@@ -1,0 +1,211 @@
+$ /usr/bin/time -p make check-fast
+--- stdout
+==> scripts: check-fast
+==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> four: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+==> four: got a slot after 0.3 s
+==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+==> three: waits for a free slot (2 heavy runs hold the 2 slots)
+==> three: got a slot after 0.6 s
+.........
+.
+............
+...........
+...................................
+...
+................
+.....
+.......
+.............
+...
+........
+.....
+.........
+........
+..........
+....
+........
+........
+.....
+........
+.......
+........
+.....
+....
+......
+...............
+........
+......
+..
+...............................................
+..
+.
+.....................
+...............
+......
+.......
+.............................
+.....................
+.......
+........
+.......................
+.....
+.......
+....
+Ran 452 tests in 13.801s
+OK
+==> scripts: ok (13.9 s)
+==> site: check-fast
+
+> 4thandgoal-site@0.1.0 check:fast /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/bombadil-property-tests-pr-1/apps/site
+> CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs && python3 -B ../../scripts/parallel.py lint 'pnpm lint' fmt 'pnpm fmt:check' typecheck 'pnpm typecheck' test 'node scripts/network-leak-check.mjs'
+
+(node:68543) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/brian.kwon/repos/4thandgoal/.claude/worktrees/bombadil-property-tests-pr-1/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/bombadil-property-tests-pr-1/apps/site/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> 4thandgoal-site@0.1.0 fmt:check /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/bombadil-property-tests-pr-1/apps/site
+> cd ../.. && bun fmt --no-script --check --no-error-on-unmatched-pattern --ignore-pattern apps/site/next-env.d.ts ${FMT_FILES:-'apps/site/**/*.{ts,tsx,mjs,mts,css}' 'packages/*/site/**/*.{ts,tsx,css}' packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+
+All 696 files are formatted.
+==> fmt: ok (0.5 s)
+
+> 4thandgoal-site@0.1.0 lint /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/bombadil-property-tests-pr-1/apps/site
+> cd ../.. && apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern ${LINT_FILES:-apps/site packages/*/site packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs}
+
+==> lint: ok (1.0 s)
+
+> 4thandgoal-site@0.1.0 typecheck /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/bombadil-property-tests-pr-1/apps/site
+> next typegen && bun check --no-script
+
+Generating route types...
+✓ Types generated successfully
+✓ No type errors in 622 files [364.17ms]
+==> typecheck: ok (1.1 s)
+ 2127 pass
+ 0 fail
+Ran 2127 tests across 227 files. [42.06s]
+bun test exit code: 0
+PASS: no output line shows a request to the live API, a Fly address, Cross-Origin Request Blocked, ECONNREFUSED, ECANCELED.
+==> test: ok (42.1 s)
+==> site: ok (42.6 s)
+==> pipeline: check-fast
+uv run --exact --package cornerstone ruff check src tests
+Installed 12 packages in 8ms
+All checks passed!
+uv run --exact --package cornerstone pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cornerstone pytest -q tests/test_layers.py tests/test_rule_client.py tests/test_rule_harness.py tests/test_rule_ports.py tests/test_rule_publish.py tests/test_rule_readmes.py tests/test_rule_suppressions.py tests/test_rule_tracker.py
+..........................................................               [100%]
+58 passed in 2.08s
+==> api: check-fast
+uv run --exact --package cpc-api ruff check src tests
+Uninstalled 3 packages in 1ms
+Installed 8 packages in 13ms
+All checks passed!
+uv run --exact --package cpc-api pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-api pytest -q tests/test_rule_api.py
+.....                                                                    [100%]
+5 passed in 0.15s
+==> packages/analyzer: check-fast
+uv run --exact --package cpc-analyzer ruff check src tests
+Uninstalled 14 packages in 56ms
+Installed 2 packages in 8ms
+All checks passed!
+uv run --exact --package cpc-analyzer pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-analyzer pytest -q
+..................................                                       [100%]
+34 passed in 1.70s
+==> packages/design: check-fast
+The site check covers it.
+==> packages/facts: check-fast
+uv run --exact --package cpc-facts ruff check src tests
+Uninstalled 6 packages in 30ms
+All checks passed!
+uv run --exact --package cpc-facts pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-facts pytest -q
+...............                                                          [100%]
+15 passed in 0.64s
+==> packages/league: check-fast
+uv run --exact --package cpc-league ruff check src tests
+Uninstalled 1 package in 0.80ms
+Installed 2 packages in 6ms
+All checks passed!
+uv run --exact --package cpc-league pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-league pytest -q
+...............                                                          [100%]
+15 passed in 0.66s
+==> packages/managers: check-fast
+uv run --exact --package cpc-managers ruff check src tests
+Installed 2 packages in 3ms
+All checks passed!
+uv run --exact --package cpc-managers pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-managers pytest -q
+...........                                                              [100%]
+11 passed in 1.16s
+==> packages/midseason: check-fast
+uv run --exact --package cpc-midseason ruff check src tests
+Uninstalled 3 packages in 13ms
+Installed 1 package in 2ms
+All checks passed!
+uv run --exact --package cpc-midseason pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-midseason pytest -q
+........................................................................ [ 54%]
+............................................................             [100%]
+132 passed in 0.75s
+==> packages/rankings: check-fast
+uv run --exact --package cpc-rankings ruff check src tests
+Uninstalled 1 package in 0.58ms
+Installed 1 package in 2ms
+All checks passed!
+uv run --exact --package cpc-rankings pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-rankings pytest -q
+........                                                                 [100%]
+8 passed in 0.09s
+==> packages/sim: check-fast
+uv run --exact --package cpc-sim ruff check src tests
+Uninstalled 1 package in 0.51ms
+Installed 1 package in 2ms
+All checks passed!
+uv run --exact --package cpc-sim pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-sim pytest -q
+........................................................................ [ 63%]
+.........................................                                [100%]
+113 passed in 30.97s
+==> packages/waiver: check-fast
+uv run --exact --package cpc-waiver ruff check src tests
+Uninstalled 1 package in 0.65ms
+Installed 1 package in 1ms
+All checks passed!
+uv run --exact --package cpc-waiver pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-waiver pytest -q
+...................................................................      [100%]
+67 passed, 1 deselected in 2.87s
+==> packages/week: check-fast
+uv run --exact --package cpc-week ruff check src tests
+Uninstalled 1 package in 0.50ms
+Installed 1 package in 2ms
+All checks passed!
+uv run --exact --package cpc-week pyright
+0 errors, 0 warnings, 0 informations
+uv run --exact --package cpc-week pytest -q
+.......                                                                  [100%]
+7 passed in 0.60s
+==> python: ok (65.8 s)
+--- stderr
+real 66.05
+user 173.45
+sys 16.54
+exit code: 0

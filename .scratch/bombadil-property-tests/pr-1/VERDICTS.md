@@ -1,0 +1,7 @@
+PLAN.md: 51b303a7c556604eda309e6a82e6cb932fba5b93
+
+Test verdicts
+AT-1: PASS
+AT-2: PASS
+AT-3: PASS
+AT-4: PASS

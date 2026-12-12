@@ -36,7 +36,8 @@ export default defineConfig({
   },
   projects: [
     // The project "rules" proves each scan of the floor, the full-page shot, the smoke run, and the start of its local API, on
-    // small real pages. It also drives the CLI verify, its recorded sessions, and the smoke run on a real instance of cpc.
+    // small real pages. It also drives the CLI verify, its recorded sessions, and the smoke run on a real instance of cpc, and
+    // proves that a property run names a planted fault.
     {
       name: "rules",
       testMatch: [
@@ -45,6 +46,7 @@ export default defineConfig({
         "smoke-rules.spec.ts",
         "local-api-rules.spec.ts",
         "verify-rules.spec.ts",
+        "property-run-rules.spec.ts",
       ],
     },
     // The project "floor" runs the floor on the static export in out/ of the current CLIENT, and checks the hero scene of

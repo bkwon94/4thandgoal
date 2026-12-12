@@ -1,0 +1,10 @@
+$ pnpm --dir apps/site exec playwright test --project=rules property-run-rules
+--- stdout
+
+Running 1 test using 1 worker
+
+  ✓  1 [rules] › e2e/property-run-rules.spec.ts:31:5 › a planted console error gives exit 1 and the line violation: noConsoleErrors (841ms)
+
+  1 passed (1.1s)
+--- stderr
+exit code: 0

@@ -138,6 +138,23 @@ ARIA snapshot of the page, and stops the recipe at that size. Each `FAIL` line n
 cause, with the label of the bullet. A failed size gets `fail-<width>-light.png`. The proof files of each size go in
 `<smoke folder>/<feature>/<size>/`.
 
+## Property run
+
+A property run lets Bombadil explore the site with random actions, and checks each property of
+`apps/site/properties/spec.ts` in each state. It adds to the smoke run, and does not replace it: Bombadil drives
+Chromium only. It gates no PR (ADR 0044). Run it by hand, after the smoke run.
+
+1. Run `bin/verify property-run --out <out> --time 3m`. Use a temp folder outside the repo as `<out>`, because one trace is 20 to 30 MB. Never commit a trace.
+2. Read the last lines. `Property run: <N> states, 0 violations`, then a last line that starts with `ok:`, is a clean run.
+3. Read each `violation: <property> at <URL>` line of a red run. Run `bombadil browser inspect <out>/run.trace` from `apps/site` to see the states before it.
+
+The command launches its own instance in a temp folder and stops it at the end. It never uses the live instance, because
+that API can hold the keys. It removes `ANTHROPIC_API_KEY` and `TYPESAFE_API_KEY` from its env before the launch, so a
+run calls no model and costs nothing. Run one property run at a time. Add `--width 390 --height 660` for the phone
+size, `--client` and `--start` for another client or route, and `--build-now` to set `BUILD_NOW` of the build.
+
+A violation becomes one fixed test or one check, with the trace as the evidence. Then the fix goes in through `4ag:fix`.
+
 ## Upkeep
 
 A PR that changes a feature changes its feature file in the same PR. Run `bin/verify map check` after each change of

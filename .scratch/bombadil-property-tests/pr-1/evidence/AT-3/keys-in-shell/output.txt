@@ -1,0 +1,5 @@
+$ sh -c 'test -n "$ANTHROPIC_API_KEY" && test -n "$TYPESAFE_API_KEY" && echo "the shell holds both keys"'
+--- stdout
+the shell holds both keys
+--- stderr
+exit code: 0

@@ -1,0 +1,92 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - heading "The Race" [level=1]
+  - paragraph: After week 13 · 1 weeks left
+  - radiogroup "Goal":
+    - radio "Spot"
+    - radio "Bye" [checked]
+    - radio "Seed"
+  - region "Your team":
+    - button "Your team 💿 🐑 17-9 18% Bye odds" [expanded]
+    - region "Your odds of a bye by final record":
+      - heading "Your odds of a bye by final record" [level=2]
+      - paragraph: Your game and the median each count. Tap a record to see what you need.
+      - group "Finish list for a bye":
+        - 'button "2-0, ends 19-9, 36% likely: 46% odds of a bye"': 2-0 ends 19-9 36% likely 46%
+        - 'button "1-1, ends 18-10, 23% likely: 5% odds of a bye"': 1-1 ends 18-10 23% likely 5%
+        - 'button "0-2, ends 17-11, 42% likely: 1% odds of a bye"': 0-2 ends 17-11 42% likely 1%
+    - article "Week 14 vs Teez Nuts":
+      - heading "Week 14 vs Teez Nuts" [level=3]
+      - table "Score to beat":
+        - rowgroup:
+          - row "Score to beat To win To be sure":
+            - columnheader "Score to beat"
+            - columnheader "To win"
+            - columnheader "To be sure"
+        - rowgroup:
+          - row "Beat Teez Nuts 109 128":
+            - rowheader "Beat Teez Nuts"
+            - cell "109"
+            - cell "128"
+          - row "Beat the median 106 113":
+            - rowheader "Beat the median"
+            - cell "106"
+            - cell "113"
+      - paragraph: Tap a result to see your odds of a bye after it.
+      - group "Results":
+        - button "Win and beat the median 46% 36% likely"
+        - button "Win, but miss the median 12% 10% likely"
+        - button "Lose, but beat the median 1% 13% likely"
+        - button "Lose and miss the median 1% 42% likely"
+      - region "Who to root for":
+        - paragraph: "If you lose and miss the median, you sit at 1%. Root for:"
+        - list "Games to root for":
+          - listitem: Bo Girds vs Lil Fridge Doesn't matter
+          - listitem: Nico Collinsizer vs Chili's Baby Back Gibbs Doesn't matter
+          - listitem: Bengals Buddies vs The Blue Tent Doesn't matter
+          - listitem: Immaculate Concepcion vs Omarion Himpton Doesn't matter
+          - listitem: NFC Least vs Unsolicited Dak Picks Doesn't matter
+        - list "Median results to root for":
+          - listitem: Lil Fridge misses the median → 1%
+    - button "Sim week 14"
+    - button "Sim the season"
+  - region "League board":
+    - heading "League board" [level=2]
+    - paragraph: Each team's odds of a bye.
+    - 'group "League board: odds of a bye"':
+      - 'button "Lil Fridge: 98% odds of a bye. Clinches a bye with a median win."': Lil Fridge 19-7 98% Clinches a bye with a median win.
+      - 'button "Chili''s Baby Back Gibbs: 75% odds of a bye. Clinches a bye with a win, a median win, and a 💿 🐑 loss to Teez Nuts. Out of the bye race with a median miss, a Teez Nuts loss to 💿 🐑, and a 💿 🐑 median win."': Chili's Baby Back Gibbs 17-9 75% Clinches a bye with a win, a median win, and a 💿 🐑 loss to Teez Nuts. Out of the bye race with a median miss, a Teez Nuts loss to 💿 🐑, and a 💿 🐑 median win.
+      - 'button "💿 🐑, your team: 18% odds of a bye. Clinches a bye with a win, a median win, and a Chili''s Baby Back Gibbs median miss. Out of the bye race with any loss, a Chili''s Baby Back Gibbs median win, and a Nico Collinsizer loss to Chili''s Baby Back Gibbs."': 💿 🐑 You 17-9 18% Clinches a bye with a win, a median win, and a Chili's Baby Back Gibbs median miss. Out of the bye race with any loss, a Chili's Baby Back Gibbs median win, and a Nico Collinsizer loss to Chili's Baby Back Gibbs.
+      - 'button "Teez Nuts: 9% odds of a bye. Clinches a bye with a median win, a Chili''s Baby Back Gibbs loss to Nico Collinsizer, a 💿 🐑 median miss, and 2 more results. Out of the bye race with a Chili''s Baby Back Gibbs median win and a Nico Collinsizer loss to Chili''s Baby Back Gibbs."': Teez Nuts 16-10 9% Clinches a bye with a median win, a Chili's Baby Back Gibbs loss to Nico Collinsizer, a 💿 🐑 median miss, and 2 more results. Out of the bye race with a Chili's Baby Back Gibbs median win and a Nico Collinsizer loss to Chili's Baby Back Gibbs.
+      - 'button "The Blue Tent: 1% odds of a bye. Clinches a bye with a win, a median win, a 💿 🐑 loss to Teez Nuts, a Teez Nuts median miss, and 2 more results. Out of the bye race with a Nico Collinsizer loss to Chili''s Baby Back Gibbs and a Chili''s Baby Back Gibbs median win."': The Blue Tent 16-10 1% Clinches a bye with a win, a median win, a 💿 🐑 loss to Teez Nuts, a Teez Nuts median miss, and 2 more results. Out of the bye race with a Nico Collinsizer loss to Chili's Baby Back Gibbs and a Chili's Baby Back Gibbs median win.
+      - 'button "Bengals Buddies: 1% odds of a bye. Out of the bye race with a Nico Collinsizer loss to Chili''s Baby Back Gibbs."': Bengals Buddies 15-11 1% Out of the bye race with a Nico Collinsizer loss to Chili's Baby Back Gibbs.
+      - 'button "Bo Girds: 0% odds of a bye. Out."': Bo Girds Out 13-13 0%
+      - 'button "Omarion Himpton: 0% odds of a bye. Out."': Omarion Himpton Out 12-14 0%
+      - 'button "Nico Collinsizer: 0% odds of a bye. Out."': Nico Collinsizer Out 10-16 0%
+      - 'button "Immaculate Concepcion: 0% odds of a bye. Out."': Immaculate Concepcion Out 9-17 0%
+      - 'button "Unsolicited Dak Picks: 0% odds of a bye. Out."': Unsolicited Dak Picks Out 6-20 0%
+      - 'button "NFC Least: 0% odds of a bye. Out."': NFC Least Out 6-20 0%
+  - region "Sim replay":
+    - status: Week 14 games
+    - radiogroup "Parts of the week":
+      - radio "Games" [checked]
+      - radio "Standings" [disabled]
+    - button "Close the replay"
+    - text: Week 14
+    - list "Week 14 games":
+      - listitem: 💿 🐑 – – Teez Nuts Your game.
+      - listitem: Lil Fridge – – Bo Girds
+      - listitem: Immaculate Concepcion – – Omarion Himpton
+      - listitem: NFC Least – – Unsolicited Dak Picks
+      - listitem: The Blue Tent – – Bengals Buddies
+      - listitem: Chili's Baby Back Gibbs – – Nico Collinsizer
+    - paragraph: Median –
+    - group "Replay controls":
+      - button "Pause"
+      - button "Skip"
+      - button "Sim again"
+- alert
