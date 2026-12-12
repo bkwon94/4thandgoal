@@ -1,0 +1,28 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - heading "Ask about 💿 🐑" [level=1]
+    - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+    - button "Clear"
+    - article "who has the best roster":
+      - paragraph: who has the best roster
+      - status:
+        - list "Steps":
+          - listitem: Reading the league data
+      - paragraph: As of today, Omarion Himpton has the best roster in the league. It holds an A and ranks 1st on Projection Ahead, 7th on Season Production and 7th on Depth And Holes. Your team, 💿 🐑, is 6th with a B.
+      - status: Checked
+      - button "Power rankings"
+    - group "Suggestions":
+      - button "More"
+      - 'button "Start or sit: Next kickoff Sun 1:00 PM"'
+      - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+      - 'button "Weak spots: QB ranks 8th of 12"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+- alert
