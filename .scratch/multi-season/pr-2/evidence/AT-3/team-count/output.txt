@@ -1,0 +1,5 @@
+$ sh -c 'grep -c '\''listitem:'\'' /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-2/.scratch/multi-season/pr-2/evidence/AT-3/managers.aria.txt'
+--- stdout
+12
+--- stderr
+exit code: 0

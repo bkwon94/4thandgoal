@@ -1,0 +1,9 @@
+$ env BUILD_NOW=2026-11-21T09:55:00-05:00 bin/verify launch --client cpc --season-state two-seasons
+--- stdout
+season state two-seasons: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-two-seasons-jc1Nmt
+launch cpc: site http://127.0.0.1:59506, API http://127.0.0.1:59507
+build cpc: 4.6 s
+build cpc: Trades open
+ok: cpc is live in 4.8 s. Site http://127.0.0.1:59506, API http://127.0.0.1:59507
+--- stderr
+exit code: 0

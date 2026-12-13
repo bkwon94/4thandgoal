@@ -1,0 +1,6 @@
+$ sh -c 'curl -s -H '\''X-League-Passphrase: localtest'\'' -o /tmp/at5-body.json -w '\''status %{http_code}\n'\'' '\''http://127.0.0.1:59111/clients/cpc/teams?season=2026'\''; head -c 400 /tmp/at5-body.json; echo'
+--- stdout
+status 200
+{"teams":[{"roster_id":1,"team":"The Blue Tent","manager":"tjhong0104","avatar":"https://sleepercdn.com/uploads/090ef5a064db7159671f14ab9f134d5c.jpg","players":[{"player_id":"11584","name":"Bucky Irving","position":"RB","nfl_team":"TB","headshot":"https://sleepercdn.com/content/nfl/players/11584.jpg"},{"player_id":"11604","name":"Brock Bowers","position":"TE","nfl_team":"LV","headshot":"https://sl
+--- stderr
+exit code: 0
