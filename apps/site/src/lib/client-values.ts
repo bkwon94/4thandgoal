@@ -17,6 +17,8 @@ export type ClientValues = {
   packages: PackageName[];
   // The current season of the client (ADR 0045). The teams and analyze routes of the API read it.
   season: number;
+  // The first season of client.toml. A value that the browser stored with no season counts as this season.
+  firstSeason: number;
   // The Sleeper league of the current season, or null with none. The Live names read its rosters and users.
   leagueId: string | null;
   // The GoatCounter site code. With none, the layout loads no count script.

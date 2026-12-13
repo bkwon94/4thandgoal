@@ -431,6 +431,7 @@ function clientValuesText(slug, values, brand, copy, now, season) {
     slug,
     packages: values.packages,
     season,
+    firstSeason: Math.min(...Object.keys(values.seasons).map(Number)),
     // The Sleeper league of the current season. The Live names read its rosters and users in the browser.
     leagueId: values.seasons[String(season)].league_id ?? null,
     usageCode: values.usage_code ?? null,

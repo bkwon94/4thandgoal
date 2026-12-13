@@ -1271,6 +1271,10 @@ _Avoid_: Design system, UI kit, components, parts (alone; a part is one componen
 The one season that a client shows and serves: the newest season of `client.toml` that has a published week. A client with no published week uses its newest season table. A new season table changes nothing until the first week of that season publishes. The site build, each site reader, and the API read it (ADR 0045).
 _Avoid_: Latest season, newest season, active season, this season (in code)
 
+**First season**:
+The oldest season table of `client.toml`. Each value that the browser keeps, such as Your team or the Thread, holds its season, and a value with no season counts as the first season. A read drops a value of another season than the current season.
+_Avoid_: Oldest season, start season
+
 **League settings**:
 The sizes of one season of a league that the provider gives: the team count, the playoff spots, the roster slots, and the weeks of the regular season. The lines and the star ranks derive from them.
 _Avoid_: League config, sizes (alone), league rules
