@@ -108,7 +108,7 @@ Then: the URL is `/2026/managers/`, and the page lists 12 teams. On `main` this 
 
 AT-4: The analyzer target follows the current season in each state
 Flow: none: the test reads the built HTML with curl.
-When: for each of `table-only` and `two-seasons`, launch cpc with that state, and run `curl -s <site>/analyze/ | grep -o '"season":[0-9]*' | sort -u` through `bin/verify run`.
+When: for each of `table-only` and `two-seasons`, launch cpc with that state and `BUILD_NOW=2026-11-21T09:55:00-05:00`, and run `curl -s <site>/analyze/ | tr -d '\\' | grep -o '"season":[0-9]*' | sort -u` through `bin/verify run`.
 Then: `table-only` prints `"season":2026`. `two-seasons` prints `"season":2027`. On `main`, `table-only` prints `"season":2027`.
 
 AT-5: With the state table-only, the local API of cpc answers for 2026
