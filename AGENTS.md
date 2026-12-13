@@ -8,6 +8,7 @@ This repo holds three apps. The site and the pipeline each have an AGENTS.md wit
 
 The root holds one uv workspace and one pnpm workspace.
 Run `uv sync --all-packages` and `pnpm install` at the root. A member runs with `uv run --exact --package <name>`.
+A new root script under `scripts/` or `bin/` is a `.mjs` file that Node runs, with a `bun:test` test beside it.
 
 ## Style
 
@@ -63,6 +64,7 @@ Each rule has a check that fails on a break. When Brian corrects an agent, add t
 | The feature map of `4ag:verify` follows the feature entry contract. | `bin/verify map check` |
 | The copy never says "rival". It says "manager" or "another manager". | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
 | The copy never says an internal name: Jev, Advisor, Finder, or front door. | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
+| A new script under `scripts/` or `bin/` is a `.mjs` file, not Python. | `scripts/python-rule.mjs` |
 
 ## Flaky tests
 
