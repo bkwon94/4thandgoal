@@ -39,6 +39,12 @@ const context = await browser.newContext({
 const page = await context.newPage();
 page.on("pageerror", (error) => notes.push(`page error: ${error.message.split("\n")[0]}`));
 
+function noteSentBody(request) {
+  if (request.method() === "POST")
+    notes.push(`request: POST ${request.url()} ${request.postData() ?? ""}`);
+}
+if (record) page.on("request", noteSentBody);
+
 let closing = false;
 async function shutdown(code) {
   if (closing) return;
