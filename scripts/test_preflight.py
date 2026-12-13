@@ -72,6 +72,12 @@ class PreflightTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("main is green: run 48461878640", out)
 
+    def test_a_job_that_launchctl_cannot_find_gives_a_warning_and_stops_nothing(self):
+        code, out = self.run_preflight("plan", "--main-run", str(MAIN_RUNS / "green.json"))
+        self.assertEqual(code, 0, out)
+        self.assertIn("warning: the upkeep job is not loaded. It stops nothing. "
+                      "Fix: run node scripts/upkeep.mjs install in the main checkout.", out.splitlines())
+
 
 
 if __name__ == "__main__":

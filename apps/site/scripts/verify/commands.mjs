@@ -160,6 +160,13 @@ const MAP_ACTIONS = {
     required: ["out"],
     word: "feature",
   },
+  stale: {
+    usage: "bin/verify map stale [--ref <ref>] [--map <features folder>]",
+    about:
+      "Counts, for each feature of pick.json, the commits on its globs after the last commit of its feature file, up to the ref. The default ref is HEAD. It prints one stale:, fresh:, or no globs: line per feature.",
+    example: "bin/verify map stale --ref origin/main",
+    flags: { map: "value", ref: "value" },
+  },
 };
 
 export const COMMANDS = {

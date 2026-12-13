@@ -1417,6 +1417,10 @@ _Avoid_: Smoke test, verify step, sanity check, manual test
 One run of `bin/verify property-run`: Bombadil explores the built site of one client with random actions for a time limit, and checks each property of `apps/site/properties/spec.ts` in each state. It calls no model and gates no PR (ADR 0044).
 _Avoid_: Fuzz run, monkey test, chaos test
 
+**Upkeep run**:
+One run of `node scripts/upkeep.mjs run`, which the launchd job starts each Wednesday at 18:00. Each step runs a pstack upkeep skill headless in its own worktree of `main` only on a signal, such as a stale feature of `bin/verify map stale`. It opens at most one PR per step and never merges (ADR 0045).
+_Avoid_: Cron run, maintenance job, nightly
+
 **Property**:
 A rule of the site that holds in each state, after any order of actions. Each one is an export of `apps/site/properties/spec.ts`, and a property run checks it.
 _Avoid_: Invariant, assertion, check

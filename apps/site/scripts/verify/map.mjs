@@ -2,6 +2,7 @@
  * The feature map of the skill verify: one README.md and one file per feature, in the shape of the feature entry contract
  * of the pstack skill create-verification-skill. The check reads the map, and map drive reads the recipe of one feature.
  */
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { readPick } from "../flow-pick.mjs";
@@ -9,6 +10,7 @@ import { parseCommand, PROOF, SEASON, SIZES, splitWords } from "./commands.mjs";
 
 export { PROOF, SEASON, splitWords };
 import { ROOT } from "./instance.mjs";
+import { gitEnv } from "./source.mjs";
 
 export const MAP = join(ROOT, "verify-map", "features");
 export const HARNESS = "verify";
@@ -242,4 +244,29 @@ export function checkMap(dir = MAP) {
     ...pickOffenses(dir, features),
   ].map((message) => ({ message }));
   return { features, offenses };
+}
+
+const gitOut = (cwd, ...args) =>
+  execFileSync("git", args, { cwd, env: gitEnv(), encoding: "utf8" }).trim();
+
+/*
+ * The stale signal: for each feature of the pick list, the count of commits up to the ref on its globs after the last
+ * commit of its feature file. A feature file with no pick entry has no globs. The rows keep the order of the pick list.
+ */
+export function staleMap(dir = MAP, ref = "HEAD") {
+  const features = featureFiles(dir).map((file) => readFeature(join(dir, file)));
+  const pick = readPick(pickOf(dir));
+  const rows = pick.map((entry) => {
+    const feature = features.find((each) => each.title === entry.name);
+    const last = gitOut(dir, "log", "-1", "--format=%H", ref, "--", feature.file);
+    const range = last ? `${last}..${ref}` : ref;
+    const globs = entry.globs.map((glob) => `:(top,glob)${glob}`);
+    const commits = Number(gitOut(dir, "rev-list", "--count", range, "--", ...globs));
+    return { name: entry.name, state: commits > 0 ? "stale" : "fresh", commits };
+  });
+  const picked = new Set(pick.map((entry) => entry.name));
+  const unpicked = features
+    .filter((feature) => !picked.has(feature.title))
+    .map((feature) => ({ name: feature.title, state: "no globs", commits: 0 }));
+  return { rows: [...rows, ...unpicked] };
 }

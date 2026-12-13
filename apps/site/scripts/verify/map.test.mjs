@@ -1,11 +1,13 @@
-/** Tests of the check of the feature map on fixture maps, one per offense, and on the real map of the skill verify. */
+/** Tests of the check of the feature map on fixture maps, one per offense, and on the real map of the skill verify, and of the stale signal on a temp git repo. */
 import { afterAll, describe, expect, it } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { main } from "./cli.mjs";
 import { ROOT } from "./instance.mjs";
-import { checkMap, conditionOf, featureOfTitle, MAP, splitWords } from "./map.mjs";
+import { checkMap, conditionOf, featureOfTitle, MAP, splitWords, staleMap } from "./map.mjs";
+import { gitEnv } from "./source.mjs";
 
 const README = `# Fixture verification map
 
@@ -321,5 +323,98 @@ describe("the real map of the skill verify", () => {
     expect(commands.some((command) => command.startsWith("bin/verify browser screenshot"))).toBe(
       true,
     );
+  });
+});
+
+/* A temp git repo with the fixture map under .claude/plugin/skills/verify/ and one source file of the feature. */
+function staleRepo() {
+  const root = mkdtempSync(join(tmpdir(), "verify-stale-"));
+  dirs.push(root);
+  const skill = join(root, ".claude", "plugin", "skills", "verify");
+  const features = join(skill, "features");
+  mkdirSync(features, { recursive: true });
+  mkdirSync(join(root, "packages", "rankings", "site"), { recursive: true });
+  writeFileSync(join(features, "README.md"), README);
+  writeFileSync(join(features, "power-rankings.md"), FEATURE);
+  writeFileSync(
+    join(features, "weekly-build.md"),
+    FEATURE.replace("# Power rankings", "# Weekly build"),
+  );
+  writeFileSync(
+    join(skill, "pick.json"),
+    JSON.stringify([{ ...PICK[0], globs: ["packages/rankings/site/**"] }]),
+  );
+  writeFileSync(join(root, "packages", "rankings", "site", "ladder.tsx"), "export {};\n");
+  git(root, "init", "-q", "-b", "main");
+  commitAll(root, "the map and the source");
+  return { root, features };
+}
+
+const git = (cwd, ...args) =>
+  execFileSync("git", ["-c", "user.name=test", "-c", "user.email=test@example.com", ...args], {
+    cwd,
+    env: gitEnv(),
+    encoding: "utf8",
+  });
+
+function commitAll(root, message) {
+  git(root, "add", "-A");
+  git(root, "commit", "-q", "-m", message);
+}
+
+async function staleLines(features) {
+  const lines = [];
+  const code = await main(["map", "stale", "--map", features], {
+    write: (line) => lines.push(line),
+  });
+  return { code, lines };
+}
+
+describe("the stale signal of the map", () => {
+  it("reads fresh before a source commit, stale with 1 commit after it, and fresh after a commit on the feature file", async () => {
+    const { root, features } = staleRepo();
+    expect(staleMap(features).rows).toEqual([
+      { name: "Power rankings", state: "fresh", commits: 0 },
+      { name: "Weekly build", state: "no globs", commits: 0 },
+    ]);
+
+    appendFileSync(join(root, "packages", "rankings", "site", "ladder.tsx"), "\n");
+    commitAll(root, "a source change");
+    expect(staleMap(features).rows[0]).toEqual({
+      name: "Power rankings",
+      state: "stale",
+      commits: 1,
+    });
+
+    appendFileSync(join(features, "power-rankings.md"), "\n");
+    commitAll(root, "a map change");
+    expect(staleMap(features).rows[0]).toEqual({
+      name: "Power rankings",
+      state: "fresh",
+      commits: 0,
+    });
+  });
+
+  it("prints one line per feature and a last ok line through the CLI, with exit code 0", async () => {
+    const { root, features } = staleRepo();
+    appendFileSync(join(root, "packages", "rankings", "site", "ladder.tsx"), "\n");
+    commitAll(root, "a source change");
+    expect(await staleLines(features)).toEqual({
+      code: 0,
+      lines: [
+        "stale: Power rankings: 1 commits",
+        "no globs: Weekly build",
+        "ok: 2 features, 1 stale",
+      ],
+    });
+  });
+
+  it("counts the commits up to the ref of --ref", async () => {
+    const { root, features } = staleRepo();
+    git(root, "branch", "before");
+    appendFileSync(join(root, "packages", "rankings", "site", "ladder.tsx"), "\n");
+    commitAll(root, "a source change");
+    expect(staleMap(features, "before").rows[0].state).toBe("fresh");
+    expect(staleMap(features, "HEAD").rows[0].state).toBe("stale");
   });
 });

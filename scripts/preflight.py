@@ -11,6 +11,7 @@ Run `python3 scripts/preflight.py <skill> [<slug>] [--dry-run]` at the root of t
 - A skill that calls GitHub needs `gh` and its login.
 - A skill that makes worktrees and opens a PR needs a sandbox that can write to `.git` and call `gh`. Each probe is a
   read that changes nothing. A failed probe means the session needs the permission to write .git and call gh.
+- A missing upkeep job prints a warning and stops nothing. Brian installs it with `node scripts/upkeep.mjs install`.
 - The check of the global skills needs the skill list of the session, so it stays in each skill.
 
 Exit code 0 means no gap. Exit code 1 means one gap or more, and each gap line gives the fix.
@@ -28,6 +29,7 @@ from pathlib import Path
 import main_run
 
 CALL_TIMEOUT = 10
+UPKEEP_LABEL = "com.4thandgoal.upkeep"
 
 WRITERS = {"PLAN.md": "4ag:plan"}
 
@@ -62,6 +64,14 @@ def merge_sweep(root: Path, dry_run: bool) -> None:
     print((sweep.stdout + sweep.stderr).rstrip())
     if sweep.returncode != 0:
         print(f"warning: the Merge sweep exited {sweep.returncode}. It stops nothing. The queue is behind the tracker.")
+
+
+def upkeep_warning(root: Path) -> None:
+    launchctl = shutil.which("launchctl")
+    if launchctl and run([launchctl, "print", f"gui/{os.getuid()}/{UPKEEP_LABEL}"], root).returncode == 0:
+        return
+    print("warning: the upkeep job is not loaded. It stops nothing. "
+          "Fix: run node scripts/upkeep.mjs install in the main checkout.")
 
 
 def red_main_gaps(root: Path, skill: str, run: str | None) -> list[str]:
@@ -127,6 +137,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--main-run", help="a run id, or a file of gh run view --json output, to check in place of the last run on main")
     args = parser.parse_args(argv)
     merge_sweep(args.root, args.dry_run)
+    upkeep_warning(args.root)
     needs = SKILLS[args.skill]
     gaps = red_main_gaps(args.root, args.skill, args.main_run) + file_gaps(args.root, args.slug, needs, args.skill) + gh_gaps(args.root, needs)
     for gap in gaps:

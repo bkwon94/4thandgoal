@@ -1,0 +1,444 @@
+/**
+ * The upkeep job: a launchd job runs `node scripts/upkeep.mjs run` each Wednesday at 18:00 (ADR 0045).
+ * The map step reads `bin/verify map stale`. On a stale feature it runs the pstack skill maintain-verification-skill
+ * headless in a worktree of main, and the agent opens at most one PR. The job never merges.
+ *
+ * Run `node scripts/upkeep.mjs <run|install|uninstall|status> [<option> ...]`.
+ * - run [--dry-run] [--force] [--only map]: --dry-run prints each command and calls no model.
+ * - install [--dry-run] [--label <label>] [--run-args "<args>"]: writes and loads the plist.
+ * - uninstall [--label <label>] and status [--label <label>].
+ * The job of the default label runs the script of the main checkout. A job of another label, such as a test job, runs
+ * the script of the checkout that installs it.
+ */
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+
+export const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
+export const LABEL = "com.4thandgoal.upkeep";
+export const SYSTEM_PATH = "/usr/bin:/bin:/usr/sbin:/sbin";
+export const TOOLS_ON_PATH = ["claude", "gh", "uv", "bun", "git"];
+export const STEP_LIMIT_MS = 90 * 60 * 1000;
+export const SKILL_FOLDER = ".claude/plugin/skills/verify/";
+const PSTACK = "pstack@cursor-plugins";
+const LAUNCH_AGENTS = join(homedir(), "Library", "LaunchAgents");
+const LOGS = join(homedir(), "Library", "Logs", "4thandgoal");
+
+const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+const gitEnv = (env = process.env) =>
+  Object.fromEntries(Object.entries(env).filter(([key]) => !key.startsWith("GIT_")));
+const escapeXml = (text) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const strings = (values, indent) =>
+  values.map((value) => `${indent}<string>${escapeXml(value)}</string>`).join("\n");
+
+export function plistText({ label, node, root, path, log, runArgs }) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>${escapeXml(label)}</string>
+  <key>ProgramArguments</key>
+  <array>
+${strings([node, join(root, "scripts", "upkeep.mjs"), "run", ...runArgs], "    ")}
+  </array>
+  <key>WorkingDirectory</key>
+  <string>${escapeXml(root)}</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>${escapeXml(path)}</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>3</integer>
+    <key>Hour</key>
+    <integer>18</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>${escapeXml(log)}</string>
+  <key>StandardErrorPath</key>
+  <string>${escapeXml(log)}</string>
+</dict>
+</plist>
+`;
+}
+
+export function parseStale(text) {
+  const last = /^ok: (\d+) features?, (\d+) stale$/m.exec(text);
+  if (!last) throw new Error(`bin/verify map stale printed no ok line: ${text.trim()}`);
+  return { features: Number(last[1]), stale: Number(last[2]) };
+}
+
+export function mapDecision({ stale }, { force }) {
+  const count = `${stale} stale features`;
+  if (stale > 0) return { run: true, line: `run: map: ${count}` };
+  if (force) return { run: true, line: `run: map: ${count}, forced` };
+  return { run: false, line: `skip: map: ${count}` };
+}
+
+const OUTCOME = /^outcome: (clean|changed|blocked)(?::? (.*))?$/;
+
+export function parseOutcome(text) {
+  const found = text
+    .split("\n")
+    .map((line) => OUTCOME.exec(line.trim()))
+    .filter(Boolean)
+    .at(-1);
+  if (!found) return { kind: "blocked", reason: "no outcome line" };
+  const [, kind, rest = ""] = found;
+  if (kind === "clean") return { kind };
+  if (kind === "blocked") return { kind, reason: rest.trim() || "no reason given" };
+  const url = /https:\/\/github\.com\/\S+\/pull\/\d+/.exec(rest)?.[0];
+  return url ? { kind, url } : { kind: "blocked", reason: "changed with no PR URL" };
+}
+
+export const outcomeLine = (outcome) =>
+  ({
+    clean: "outcome: clean",
+    changed: `outcome: changed ${outcome.url}`,
+    blocked: `outcome: blocked: ${outcome.reason}`,
+  })[outcome.kind];
+
+export function allowedTools(branch) {
+  return [
+    "Read",
+    "Edit",
+    "Write",
+    "Glob",
+    "Grep",
+    "Agent",
+    "Task",
+    "TodoWrite",
+    "Skill",
+    "Bash(bin/verify:*)",
+    "Bash(git status:*)",
+    "Bash(git diff:*)",
+    "Bash(git log:*)",
+    "Bash(git show:*)",
+    "Bash(git rev-parse:*)",
+    "Bash(git branch --show-current)",
+    "Bash(git add:*)",
+    "Bash(git commit:*)",
+    `Bash(git push -u origin ${branch})`,
+    "Bash(gh pr create:*)",
+    "Bash(gh pr view:*)",
+    "Bash(gh pr list:*)",
+    "Bash(lsof:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(head:*)",
+    "Bash(tail:*)",
+    "Bash(wc:*)",
+    "Bash(grep:*)",
+    "Bash(rg:*)",
+    "Bash(find:*)",
+    "Bash(mkdir:*)",
+    "Bash(date:*)",
+    "Bash(sleep:*)",
+  ];
+}
+
+export function mapPrompt(branch) {
+  return [
+    `/pstack:maintain-verification-skill The target is the skill ${SKILL_FOLDER} of this repo.`,
+    `Edit only files under ${SKILL_FOLDER}. Never edit product code.`,
+    `You work in a worktree of main on the branch ${branch}. Run each command from the root of this worktree, with no cd and no && chain.`,
+    "Read AGENTS.md first. Check lsof before a launch, and never stop a process that you did not start.",
+    `For changed: run bin/verify map check, commit, run git push -u origin ${branch}, then gh pr create --base main --head ${branch}. Never merge. Never force push.`,
+    "End your last message with one line: outcome: clean, outcome: changed <PR URL>, or outcome: blocked: <reason>.",
+  ].join("\n");
+}
+
+const pstackFolder = () =>
+  JSON.parse(readFileSync(join(homedir(), ".claude", "plugins", "installed_plugins.json"), "utf8"))
+    .plugins[PSTACK][0].installPath;
+
+export const claudeCommand = (branch, pstack) => [
+  "env",
+  "-u",
+  "ANTHROPIC_API_KEY",
+  "claude",
+  "-p",
+  mapPrompt(branch),
+  "--model",
+  "opus",
+  "--plugin-dir",
+  pstack,
+  "--permission-mode",
+  "acceptEdits",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--allowedTools",
+  ...allowedTools(branch),
+];
+
+const shown = (argv) =>
+  argv.map((word) => (/^[\w@%+=:,./-]+$/.test(word) ? word : JSON.stringify(word))).join(" ");
+
+function exec(argv, { cwd = ROOT } = {}) {
+  const run = spawnSync(argv[0], argv.slice(1), { cwd, env: gitEnv(), encoding: "utf8" });
+  return { code: run.status ?? 1, out: `${run.stdout ?? ""}${run.stderr ?? ""}` };
+}
+
+function step(argv, write, options) {
+  write(`$ ${shown(argv)}`);
+  const result = exec(argv, options);
+  for (const line of result.out.trimEnd().split("\n")) if (line) write(`  ${line}`);
+  return result;
+}
+
+const today = () => {
+  const now = new Date();
+  const pad = (value) => String(value).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+};
+
+/* One line of the log per event of the stream: each text, each tool call, each tool error, and the result. */
+function streamLines(event) {
+  if (event.type === "assistant")
+    return (event.message?.content ?? []).flatMap((part) => {
+      if (part.type === "text") return part.text.split("\n").map((line) => `  ${line}`);
+      if (part.type !== "tool_use") return [];
+      const input = part.input ?? {};
+      const what =
+        input.command ?? input.file_path ?? input.pattern ?? input.skill ?? input.description ?? "";
+      return [`  tool: ${part.name} ${String(what).split("\n")[0]}`];
+    });
+  if (event.type === "user")
+    return (event.message?.content ?? [])
+      .filter((part) => part.type === "tool_result" && part.is_error)
+      .map((part) => {
+        const text = typeof part.content === "string" ? part.content : JSON.stringify(part.content);
+        return `  tool error: ${text.split("\n")[0].slice(0, 300)}`;
+      });
+  if (event.type === "result") return [`  result: ${event.subtype}, ${event.num_turns} turns`];
+  return [];
+}
+
+function runAgent(argv, cwd, write) {
+  return new Promise((done) => {
+    const child = spawn(argv[0], argv.slice(1), {
+      cwd,
+      env: gitEnv(),
+      detached: true,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let result = "";
+    let rest = "";
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      process.kill(-child.pid, "SIGTERM");
+    }, STEP_LIMIT_MS);
+    child.stdout.on("data", (chunk) => {
+      const lines = (rest + chunk).split("\n");
+      rest = lines.pop();
+      for (const line of lines) {
+        if (!line.trim()) continue;
+        let event;
+        try {
+          event = JSON.parse(line);
+        } catch {
+          write(`  ${line}`);
+          continue;
+        }
+        for (const each of streamLines(event)) write(each);
+        if (event.type === "result") result = event.result ?? "";
+      }
+    });
+    child.stderr.on("data", (chunk) => {
+      for (const line of String(chunk).trimEnd().split("\n")) write(`  stderr: ${line}`);
+    });
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      done({ code, result, timedOut });
+    });
+  });
+}
+
+async function mapStep({ dryRun, force }, write) {
+  const stale = step(["bin/verify", "map", "stale", "--ref", "origin/main"], write);
+  if (stale.code !== 0)
+    return { models: 0, outcome: { kind: "blocked", reason: "bin/verify map stale failed" } };
+  const decision = mapDecision(parseStale(stale.out), { force });
+  write(decision.line);
+  if (!decision.run) return { models: 0 };
+  const branch = `upkeep-map-${today()}`;
+  const add = ["python3", "-B", "scripts/worktree.py", branch, "origin/main"];
+  const agent = claudeCommand(branch, pstackFolder());
+  if (dryRun) {
+    for (const argv of [add, agent]) write(`$ ${shown(argv)}`);
+    write("skip: map: dry run, no model call");
+    return { models: 0 };
+  }
+  const added = step(add, write);
+  if (added.code !== 0)
+    return { models: 0, outcome: { kind: "blocked", reason: "scripts/worktree.py failed" } };
+  const tree = added.out.trimEnd().split("\n").at(-1).trim();
+  write(`$ ${shown(agent)}`);
+  const run = await runAgent(agent, tree, write);
+  const outcome = run.timedOut
+    ? { kind: "blocked", reason: "time limit" }
+    : parseOutcome(run.result);
+  if (outcome.kind !== "changed")
+    step(["python3", "-B", "scripts/worktree.py", "--remove", branch, "--force"], write);
+  if (outcome.kind === "clean") step(["git", "branch", "-D", branch], write);
+  return { models: 1, outcome };
+}
+
+const STEPS = { map: mapStep };
+
+async function runCommand({ "dry-run": dryRun, force, only }, write) {
+  const names = only ? [only] : Object.keys(STEPS);
+  const unknown = names.filter((name) => !STEPS[name]);
+  if (unknown.length) {
+    write(
+      `fail: unknown step ${unknown.join(", ")}. The steps are ${Object.keys(STEPS).join(", ")}.`,
+    );
+    return 2;
+  }
+  const fetch = ["git", "fetch", "origin", "main"];
+  if (dryRun) write(`$ ${shown(fetch)}`);
+  else if (step(fetch, write).code !== 0) {
+    write("fail: git fetch origin main failed");
+    return 1;
+  }
+  let models = 0;
+  let blocked = 0;
+  for (const name of names) {
+    const result = await STEPS[name]({ dryRun, force }, write);
+    models += result.models;
+    if (!result.outcome) continue;
+    write(outcomeLine(result.outcome));
+    if (result.outcome.kind !== "blocked") continue;
+    blocked += 1;
+    step(
+      [
+        "python3",
+        "-B",
+        "scripts/queue.py",
+        "add",
+        "Bugs",
+        `The upkeep step ${name} is blocked`,
+        "--description",
+        `${result.outcome.reason}. Log: ${LOGS}/${LABEL}.log`,
+      ],
+      write,
+    );
+  }
+  if (blocked) {
+    write(`fail: upkeep, ${plural(models, "model call")}, ${blocked} blocked`);
+    return 1;
+  }
+  write(`ok: upkeep, ${plural(models, "model call")}`);
+  return 0;
+}
+
+const domain = () => `gui/${process.getuid()}`;
+const plistPath = (label) => join(LAUNCH_AGENTS, `${label}.plist`);
+const mainCheckout = () =>
+  dirname(
+    execFileSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], {
+      cwd: ROOT,
+      env: gitEnv(),
+      encoding: "utf8",
+    }).trim(),
+  );
+
+function jobPath() {
+  const folders = [dirname(process.execPath)];
+  for (const tool of TOOLS_ON_PATH) {
+    const found = exec(["/usr/bin/which", tool]).out.trim();
+    if (!found) throw new Error(`${tool} is not on PATH, and the job needs it`);
+    folders.push(dirname(found));
+  }
+  return [...new Set([...folders, ...SYSTEM_PATH.split(":")])].join(":");
+}
+
+function installCommand({ label, "dry-run": dryRun, "run-args": runArgs }, write) {
+  if (Number(process.versions.node.split(".")[0]) < 24) {
+    write(`fail: the job needs Node 24 or later, and this is Node ${process.versions.node}`);
+    return 1;
+  }
+  const job = {
+    label,
+    node: process.execPath,
+    root: label === LABEL ? mainCheckout() : ROOT,
+    path: jobPath(),
+    log: join(LOGS, `${label}.log`),
+    runArgs: runArgs ? runArgs.split(" ").filter(Boolean) : [],
+  };
+  const text = plistText(job);
+  if (dryRun) {
+    write(text.trimEnd());
+    write("ok: dry run, no file written");
+    return 0;
+  }
+  mkdirSync(LOGS, { recursive: true });
+  mkdirSync(LAUNCH_AGENTS, { recursive: true });
+  exec(["launchctl", "bootout", `${domain()}/${label}`]);
+  writeFileSync(plistPath(label), text);
+  const loaded = step(["launchctl", "bootstrap", domain(), plistPath(label)], write);
+  if (loaded.code !== 0) {
+    write(`fail: launchctl bootstrap exited ${loaded.code}`);
+    return 1;
+  }
+  write(`ok: the job ${label} is loaded, log in ${job.log}`);
+  return 0;
+}
+
+function uninstallCommand({ label }, write) {
+  step(["launchctl", "bootout", `${domain()}/${label}`], write);
+  rmSync(plistPath(label), { force: true });
+  write(`ok: the job ${label} is removed`);
+  return 0;
+}
+
+export const isLoaded = (label) => exec(["launchctl", "print", `${domain()}/${label}`]).code === 0;
+
+function statusCommand({ label }, write) {
+  if (isLoaded(label)) {
+    write("ok: the upkeep job is loaded");
+    return 0;
+  }
+  write("warning: the upkeep job is not loaded");
+  return 1;
+}
+
+const COMMANDS = {
+  run: runCommand,
+  install: installCommand,
+  uninstall: uninstallCommand,
+  status: statusCommand,
+};
+
+export async function main(argv, write = (line) => console.log(line)) {
+  const { values, positionals } = parseArgs({
+    args: argv,
+    allowPositionals: true,
+    options: {
+      "dry-run": { type: "boolean", default: false },
+      force: { type: "boolean", default: false },
+      only: { type: "string" },
+      label: { type: "string", default: LABEL },
+      "run-args": { type: "string" },
+    },
+  });
+  const command = COMMANDS[positionals[0]];
+  if (!command) {
+    write(`fail: the commands are ${Object.keys(COMMANDS).join(", ")}`);
+    return 2;
+  }
+  return command(values, write);
+}
+
+if (import.meta.main) process.exitCode = await main(process.argv.slice(2));
