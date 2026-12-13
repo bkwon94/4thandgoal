@@ -56,8 +56,10 @@ const seasonParents = (root, slug) => [
   join(root, "data", "nfl"),
 ];
 
+/* A new season table holds only the provider and the league id. The Lock and the Deadline week belong to one season. */
 function addNextTable(values, season, next) {
-  values.seasons = { ...values.seasons, [next]: values.seasons[season] };
+  const { provider, league_id } = values.seasons[season];
+  values.seasons = { ...values.seasons, [next]: { provider, league_id } };
 }
 
 function copyNextSeason(root, slug, season, next) {

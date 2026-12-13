@@ -1292,11 +1292,11 @@ One thing that we deploy, such as the site or the API. An app holds only the bui
 _Avoid_: Shell (that is the frame of a page), service, project
 
 **Deadline week**:
-The event of the trade deadline on the site of one client. It runs from its deploy until the Lock, then it turns off by itself. The value `deadline_week = true` under `[values.analyzer]` turns it on. A Lock alone does not.
+The event of the trade deadline on the site of one client. It runs from its deploy until the Lock, then it turns off by itself. The value `deadline_week = true` in the season table `[seasons.<season>]` turns it on for that season. A Lock alone does not.
 _Avoid_: Deadline event, trade week, promo
 
 **Lock**:
-The time when Sleeper closes trades for the season, as one value in the client config. The Deadline banner counts down to it. Code and config say Lock; site copy says "trade deadline".
+The time when Sleeper closes trades for the season, as the value `lock` of the season table `[seasons.<season>]` in the client config. Each reader takes the Lock of the Current season, so the Lock of one season never closes the next one. The Deadline banner counts down to it. Code and config say Lock; site copy says "trade deadline".
 _Avoid_: Deadline (alone), cutoff, close
 
 **Deadline banner**:
@@ -1304,7 +1304,7 @@ The slim strip under the top band of each page during Deadline week. It counts d
 _Avoid_: Banner (alone), countdown bar, alert, announcement
 
 **Trades closed**:
-The state of a client after its Lock. Each trade tool is closed: the analyzer with its Finder, the Deadline banner and the Trade Wire, and the trade Topics of the front door. The trade history stays. A client with no Lock never has trades closed. Site copy says "The trade deadline has passed."
+The state of a client after the Lock of its Current season. Each trade tool is closed: the analyzer with its Finder, the Deadline banner and the Trade Wire, and the trade Topics of the front door. The trade history stays. A Current season with no Lock never has trades closed. Site copy says "The trade deadline has passed."
 _Avoid_: Trades off, locked, offseason, close (alone)
 
 **Trade Wire**:

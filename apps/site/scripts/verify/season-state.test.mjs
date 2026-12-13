@@ -59,6 +59,15 @@ const seasonDirs = (season) => [
   join("data", "nfl", season),
 ];
 
+/* The git status of clients/, so a test compares it before and after the states, and an edit of a branch passes. */
+const clientsStatus = () =>
+  spawnSync("git", ["status", "--short", "--", "clients/"], {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+    env: Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_"))),
+  }).stdout;
+const STATUS_BEFORE = clientsStatus();
+
 const roots = [];
 afterAll(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -87,10 +96,13 @@ describe("the state table-only", () => {
     root = make("table-only");
   });
 
-  it("adds the table of the next season, a copy of the table of the season", () => {
+  it("adds the table of the next season, with the provider and the league id of the season and no Lock", () => {
     expect(tablesOf(root)).toEqual(["2026", "2027"]);
     const { seasons } = parse(readFileSync(join(root, "clients", SLUG, "client.toml"), "utf8"));
-    expect(seasons["2027"]).toEqual(seasons["2026"]);
+    expect(seasons["2027"]).toEqual({
+      provider: seasons["2026"].provider,
+      league_id: seasons["2026"].league_id,
+    });
   });
 
   it("has an empty published folder of the next season, and the weeks of the season as they are", () => {
@@ -213,13 +225,6 @@ describe("a season state", () => {
   });
 
   it("changes no file under clients/", () => {
-    const status = spawnSync("git", ["status", "--short", "--", "clients/"], {
-      cwd: REPO_ROOT,
-      encoding: "utf8",
-      env: Object.fromEntries(
-        Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")),
-      ),
-    });
-    expect(status.stdout).toBe("");
+    expect(clientsStatus()).toBe(STATUS_BEFORE);
   });
 });
