@@ -10,6 +10,7 @@ const HANDLE_USAGE = "(--role <role> [--name <name>] | --text <text> | --selecto
 export const SIZES = ["phone", "tablet", "tablet-wide", "desktop"];
 export const BROWSERS = ["webkit", "chromium"];
 export const THEMES = ["light", "dark"];
+export const SEASON_STATES = ["table-only", "two-seasons", "past-season"];
 
 /* The proof folder of a command of a recipe. map drive and the smoke run put a real folder in its place. */
 export const PROOF = "<proof>";
@@ -146,11 +147,20 @@ const MAP_ACTIONS = {
 
 export const COMMANDS = {
   launch: {
-    usage: "bin/verify launch [--client <slug>]",
+    usage:
+      "bin/verify launch [--client <slug>] [--season-state table-only|two-seasons|past-season]",
     about:
-      "Builds one client against its own local API, and keeps a site server and the API alive on free ports. The default client is cpc.",
-    example: "bin/verify launch --client cpc",
-    flags: { client: "value" },
+      "Builds one client against its own local API, and keeps a site server and the API alive on free ports. The default client is cpc. --season-state makes the temp root of that state, and the build and the API read it. The cleanup removes the root.",
+    example: "bin/verify launch --client cpc --season-state two-seasons",
+    flags: { client: "value", "season-state": SEASON_STATES },
+  },
+  "season-root": {
+    usage: "bin/verify season-root --state table-only|two-seasons|past-season [--client <slug>]",
+    about:
+      "Makes a temp root with a copy of one client in a season state, and prints its path. table-only adds the table of the next season and an empty published folder. two-seasons also copies weeks 06 and 07 as the next season. past-season names each season folder and value as the season before. The caller removes the root.",
+    example: "bin/verify season-root --state two-seasons",
+    flags: { state: SEASON_STATES, client: "value" },
+    required: ["state"],
   },
   doctor: {
     usage: "bin/verify doctor",

@@ -61,6 +61,19 @@ describe("the argument parse", () => {
     expect(parseCommand(["launch", "--client=norcal"]).flags).toEqual({ client: "norcal" });
   });
 
+  it("reads the season state of a launch and of season-root, and stops on an unknown state", () => {
+    expect(parseCommand(["launch", "--season-state", "two-seasons"]).flags).toEqual({
+      "season-state": "two-seasons",
+    });
+    expect(parseCommand(["season-root", "--state", "past-season"]).flags).toEqual({
+      state: "past-season",
+    });
+    expect(stopOf(["season-root"]).message).toBe("season-root needs --state");
+    expect(stopOf(["launch", "--season-state", "two-season"]).message).toBe(
+      '--season-state takes table-only, two-seasons, or past-season, not "two-season". The nearest is "two-seasons".',
+    );
+  });
+
   it("reads a browser action, its route, and its flags", () => {
     const parsed = parseCommand(["browser", "open", "/rankings/", "--size", "phone"]);
     expect(parsed).toMatchObject({
