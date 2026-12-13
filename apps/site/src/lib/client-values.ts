@@ -23,12 +23,13 @@ export type ClientValues = {
   usageCode: string | null;
   // The trade finder of the analyzer.
   finder: boolean;
-  // The Lock of [values.analyzer], in ms since the epoch: the time when Sleeper closes trades. With none, the client has
-  // no Deadline week.
+  // The Lock of the season table of the current season, in ms since the epoch: the time when Sleeper closes trades. With
+  // none, the season has Trades open and no Deadline week.
   lock: number | null;
   // True when the build ran at or after the Lock. The build sets it, so no browser code reads the clock for it.
   tradesClosed: boolean;
-  // The flag deadline_week: it turns on the Deadline banner and the Trade Wire. A Lock alone does not.
+  // The flag deadline_week of the season table of the current season: it turns on the Deadline banner and the Trade Wire.
+  // A Lock alone does not.
   deadlineWeek: boolean;
   // The front door at /, from front_door of client.toml. Off, / is the home page and the front door sits at /ask/.
   frontDoor: boolean;

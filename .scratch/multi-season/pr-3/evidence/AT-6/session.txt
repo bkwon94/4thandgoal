@@ -1,0 +1,178 @@
+$ bin/verify browser open /analyze/ --size phone --record /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-3/.scratch/multi-season/pr-3/evidence/AT-6 --feature analyzer-passphrase --entry 'Open the route /analyze/'
+feature: analyzer-passphrase of analyzer.md (Analyzer)
+entry: Open the route /analyze/
+ok: opened http://127.0.0.1:61528/analyze/ ("Trade Analyzer · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 43705
+state: the ARIA snapshot of http://127.0.0.1:61528/analyze/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Trade Analyzer":
+      - text: Trade Analyzer
+      - radiogroup "Mode":
+        - radio "Grade a trade" [checked]
+        - radio "Find a trade"
+      - heading "Trade Analyzer" [level=1]
+      - text: Who gets what?
+    - region "Who gets what":
+      - list "Teams in the trade":
+        - listitem:
+          - button "Pick Your Team" [disabled]: 1 Your Team
+        - listitem:
+          - button "Pick Team Two" [disabled]: 2 Team Two
+        - listitem:
+          - button "Add a team" [disabled]
+          - text: 2 of 4
+      - region "Your Team gets":
+        - heading "Your Team gets" [level=3]
+        - text: No team yet
+        - button "Add a player Your Team gets" [disabled]
+      - region "Team Two gets":
+        - heading "Team Two gets" [level=3]
+        - text: No team yet
+        - button "Add a player Team Two gets" [disabled]
+      - paragraph: Each team gives and gets at least one player.
+    - button "Grade the Trade" [disabled]
+  - alert
+  - dialog "League Passphrase":
+    - heading "League Passphrase" [level=2]
+    - paragraph: Ask a league member for it.
+    - text: Passphrase
+    - textbox "Passphrase"
+    - button "Continue"
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Trade Analyzer":
+    - text: Trade Analyzer
+    - radiogroup "Mode":
+      - radio "Grade a trade" [checked]
+      - radio "Find a trade"
+    - heading "Trade Analyzer" [level=1]
+    - text: Who gets what?
+  - region "Who gets what":
+    - list "Teams in the trade":
+      - listitem:
+        - button "Pick Your Team" [disabled]: 1 Your Team
+      - listitem:
+        - button "Pick Team Two" [disabled]: 2 Team Two
+      - listitem:
+        - button "Add a team" [disabled]
+        - text: 2 of 4
+    - region "Your Team gets":
+      - heading "Your Team gets" [level=3]
+      - text: No team yet
+      - button "Add a player Your Team gets" [disabled]
+    - region "Team Two gets":
+      - heading "Team Two gets" [level=3]
+      - text: No team yet
+      - button "Add a player Team Two gets" [disabled]
+    - paragraph: Each team gives and gets at least one player.
+  - button "Grade the Trade" [disabled]
+- alert
+- dialog "League Passphrase":
+  - heading "League Passphrase" [level=2]
+  - paragraph: Ask a league member for it.
+  - text: Passphrase
+  - textbox "Passphrase"
+  - button "Continue"
+ok: the ARIA snapshot of http://127.0.0.1:61528/analyze/ has 39 lines
+$ bin/verify browser fill --selector 'role=dialog[name="League Passphrase"] >> role=textbox[name="Passphrase"]' --value localtest
+ok: filled selector role=dialog[name="League Passphrase"] >> role=textbox[name="Passphrase"] with "localtest"
+state: the ARIA snapshot of http://127.0.0.1:61528/analyze/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Trade Analyzer":
+      - text: Trade Analyzer
+      - radiogroup "Mode":
+        - radio "Grade a trade" [checked]
+        - radio "Find a trade"
+      - heading "Trade Analyzer" [level=1]
+      - text: Who gets what?
+    - region "Who gets what":
+      - list "Teams in the trade":
+        - listitem:
+          - button "Pick Your Team" [disabled]: 1 Your Team
+        - listitem:
+          - button "Pick Team Two" [disabled]: 2 Team Two
+        - listitem:
+          - button "Add a team" [disabled]
+          - text: 2 of 4
+      - region "Your Team gets":
+        - heading "Your Team gets" [level=3]
+        - text: No team yet
+        - button "Add a player Your Team gets" [disabled]
+      - region "Team Two gets":
+        - heading "Team Two gets" [level=3]
+        - text: No team yet
+        - button "Add a player Team Two gets" [disabled]
+      - paragraph: Each team gives and gets at least one player.
+    - button "Grade the Trade" [disabled]
+  - alert
+  - dialog "League Passphrase":
+    - heading "League Passphrase" [level=2]
+    - paragraph: Ask a league member for it.
+    - text: Passphrase
+    - textbox "Passphrase": localtest
+    - button "Continue"
+$ bin/verify browser click --role button --name Continue
+ok: clicked role button "Continue"
+state: the ARIA snapshot of http://127.0.0.1:61528/analyze/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Trade Analyzer":
+      - text: Trade Analyzer
+      - radiogroup "Mode":
+        - radio "Grade a trade" [checked]
+        - radio "Find a trade"
+      - heading "Trade Analyzer" [level=1]
+      - text: Who gets what?
+    - status: Loading the teams…
+    - region "Who gets what":
+      - list "Teams in the trade":
+        - listitem:
+          - button "Pick Your Team" [disabled]: 1 Your Team
+        - listitem:
+          - button "Pick Team Two" [disabled]: 2 Team Two
+        - listitem:
+          - button "Add a team" [disabled]
+          - text: 2 of 4
+      - region "Your Team gets":
+        - heading "Your Team gets" [level=3]
+        - text: No team yet
+        - button "Add a player Your Team gets" [disabled]
+      - region "Team Two gets":
+        - heading "Team Two gets" [level=3]
+        - text: No team yet
+        - button "Add a player Team Two gets" [disabled]
+      - paragraph: Each team gives and gets at least one player.
+    - button "Grade the Trade" [disabled]
+  - alert
+  - dialog "League Passphrase":
+    - heading "League Passphrase" [level=2]
+    - paragraph: Ask a league member for it.
+    - text: Passphrase
+    - textbox "Passphrase"
+    - button "Continue"
+$ bin/verify browser expect --role button --name 'Grade the Trade'
+ok: role button "Grade the Trade" is visible
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-3/.scratch/multi-season/pr-3/evidence/AT-6/analyzer.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:61528/analyze/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-3/.scratch/multi-season/pr-3/evidence/AT-6/analyzer.aria.txt (40 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-3/.scratch/multi-season/pr-3/evidence/AT-6/analyzer.png
+ok: wrote a 390x660 shot of http://127.0.0.1:61528/analyze/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-3/.scratch/multi-season/pr-3/evidence/AT-6/analyzer.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:61528/analyze/

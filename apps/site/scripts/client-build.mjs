@@ -100,18 +100,29 @@ function schemaLines(schema, values, prefix = []) {
   return [...new Set(check.errors.map((error) => ruleLine(error, prefix)))];
 }
 
+/* The keys of a season table that a [values.<package>] table may not hold. The check names the season table for each. */
+const SEASON_KEYS = ["lock", "deadline_week"];
+
 /* One plain line per broken rule of the [values.<package>] tables. A table names league or a package of the list, and
-   the schema of its package checks it, as the model of each package does in the pipeline. */
-function tableLines(root, values) {
+   the schema of its package checks it, as the model of each package does in the pipeline. A key of the season table
+   gets a line that names the table of the current season `season`. */
+function tableLines(root, values, season) {
   const taken = ["league", ...values.packages];
   const lines = [];
   for (const [name, table] of Object.entries(values.values ?? {})) {
+    for (const key of SEASON_KEYS.filter((key) => key in table))
+      lines.push(
+        `- values.${name}.${key}: sits in the season table. Move it to [seasons.${season}].`,
+      );
     if (!taken.includes(name)) {
       lines.push(`- values.${name}: names a package that is not in the package list`);
       continue;
     }
+    const rest = Object.fromEntries(
+      Object.entries(table).filter(([key]) => !SEASON_KEYS.includes(key)),
+    );
     const schema = JSON.parse(readFileSync(join(root, valuesSchemaFile(name)), "utf8"));
-    lines.push(...schemaLines(schema, table, ["values", name]));
+    lines.push(...schemaLines(schema, rest, ["values", name]));
   }
   return lines;
 }
@@ -135,7 +146,11 @@ export function readClient(root, slug) {
           `- menu.${list}: The menu item for ${item.package} names a package that is not in the package list.`,
       ),
   );
-  const lines = [...omitted, ...tableLines(root, values)];
+  const season = currentSeason(
+    join(root, "clients", slug, "published"),
+    Object.keys(values.seasons).map(Number),
+  );
+  const lines = [...omitted, ...tableLines(root, values, season)];
   if (lines.length > 0) throw new ClientBuildError(`${file} breaks a rule:\n${lines.join("\n")}`);
   return values;
 }
@@ -268,8 +283,8 @@ const CLOSED_ROUTES = {
 
 /* The packages that Trades closed takes out of the menu, the home tools, and the Site answer. The analyzer code stays
    in the repo, so a build with a later Lock has the analyzer again. */
-function closedPackages(values, now) {
-  return tradesClosed(lockOf(values), now) ? ["analyzer"] : [];
+function closedPackages(values, season, now) {
+  return tradesClosed(lockOf(values, season), now) ? ["analyzer"] : [];
 }
 
 /* The home tool of each package that has one: a row of the Tools chapter of the home page, in the order of the chapter.
@@ -404,9 +419,9 @@ function frontDoorOf(values) {
   return values.front_door ?? false;
 }
 
-/* The Lock of [values.analyzer] in ms since the epoch, or null when the client has none. */
-function lockOf(values) {
-  const lock = values.values?.analyzer?.lock;
+/* The Lock of the season table of `season` in ms since the epoch, or null when the season has none. */
+function lockOf(values, season) {
+  const lock = values.seasons[String(season)].lock;
   return lock === undefined ? null : Date.parse(lock);
 }
 
@@ -421,10 +436,10 @@ function clientValuesText(slug, values, brand, copy, now, season) {
     usageCode: values.usage_code ?? null,
     finder: values.values?.analyzer?.finder ?? false,
     // The Lock as ms since the epoch, so the site compares it with Date.now(). The schema asks for a UTC offset.
-    lock: lockOf(values),
+    lock: lockOf(values, season),
     // Trades closed is decided here, at build time, so the site needs no second code path in the browser.
-    tradesClosed: tradesClosed(lockOf(values), now),
-    deadlineWeek: values.values?.analyzer?.deadline_week ?? false,
+    tradesClosed: tradesClosed(lockOf(values, season), now),
+    deadlineWeek: values.seasons[String(season)].deadline_week ?? false,
     frontDoor: frontDoorOf(values),
     menu: menuOf(values),
     brand,
@@ -506,8 +521,8 @@ export function buildClient({
   const published = join(root, "clients", slug, "published");
   rmSync(join(site, ROUTE_GROUP), { recursive: true, force: true });
   rmSync(join(site, GENERATED_DIR), { recursive: true, force: true });
-  const closed = closedPackages(values, now);
   const season = currentSeason(published, Object.keys(values.seasons).map(Number));
+  const closed = closedPackages(values, season, now);
   for (const name of values.packages) {
     for (const route of closed.includes(name) ? CLOSED_ROUTES[name] : ROUTES[name]) {
       if (route.needs && !route.needs(published, season)) continue;

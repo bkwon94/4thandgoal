@@ -1,0 +1,6 @@
+$ sh -c 'curl -s -w '\''\nstatus %{http_code}\n'\'' -X POST -H '\''Content-Type: application/json'\'' -H '\''X-League-Passphrase: localtest'\'' -d '\''{"season":2026,"sides":[{"roster_id":4,"gives":[{"player_id":"7569","to":12}]},{"roster_id":12,"gives":[{"player_id":"10236","to":4},{"player_id":"8146","to":4}]}],"asker":4}'\'' http://127.0.0.1:61270/clients/cpc/analyze'
+--- stdout
+{"closed":true,"line":"The trade deadline has passed. Trades open again next season."}
+status 410
+--- stderr
+exit code: 0
