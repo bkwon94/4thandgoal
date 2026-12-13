@@ -104,10 +104,10 @@ def _file_for_week(listing: list[dict], start: date, end: date, chart: str) -> s
 
 
 def fetch_chart(season_start: date, week: int, nfl: Path, fetch: Callable[[str], bytes] = http_get, *,
-                chart: str) -> Path | None:
-    """The cached PNG of the week of the chart `chart`. It never raises: an outage gives the PNG of a recent earlier
-    week or None."""
-    path = chart_image(nfl, chart, week)
+                chart: str, season: int) -> Path | None:
+    """The cached PNG of the week of the chart `chart` in the season. It never raises: an outage gives the PNG of a
+    recent earlier week of the season or None."""
+    path = chart_image(nfl, chart, season, week)
     # A PNG that is in the cache wins, so a hand-placed file stays and the build never re-fetches.
     if path.exists():
         return path
@@ -117,7 +117,7 @@ def fetch_chart(season_start: date, week: int, nfl: Path, fetch: Callable[[str],
         url = _file_for_week(json.loads(fetch(media_url(chart))), start, end, chart)
     except (httpx.HTTPError, ValueError, KeyError, TypeError) as error:
         logger.warning("The chart list failed (%s)", error)
-        return _fallback(nfl, chart, week)
+        return _fallback(nfl, chart, season, week)
     if url is None:
         logger.warning("The site lists no chart for week %d, so the week gets no trade values", week)
         return None
@@ -125,20 +125,20 @@ def fetch_chart(season_start: date, week: int, nfl: Path, fetch: Callable[[str],
         body = fetch(url)
     except httpx.HTTPError as error:
         logger.warning("The chart download of %s failed (%s)", url, error)
-        return _fallback(nfl, chart, week)
+        return _fallback(nfl, chart, season, week)
     # A body that is not a PNG never goes into the cache, so the next run fetches again.
     if not body.startswith(PNG_SIGNATURE):
         logger.warning("The chart download of %s is not a PNG", url)
-        return _fallback(nfl, chart, week)
-    charts_dir(nfl, chart).mkdir(parents=True, exist_ok=True)
+        return _fallback(nfl, chart, season, week)
+    charts_dir(nfl, chart, season).mkdir(parents=True, exist_ok=True)
     write_bytes_atomic(path, body)
     return path
 
 
-def _fallback(nfl: Path, chart: str, week: int) -> Path | None:
-    """The cached PNG of the newest of the STAND_IN_WEEKS weeks before the week, never a later week."""
+def _fallback(nfl: Path, chart: str, season: int, week: int) -> Path | None:
+    """The cached PNG of the newest of the STAND_IN_WEEKS weeks before the week, never a later week or another season."""
     for earlier in range(week - 1, week - 1 - STAND_IN_WEEKS, -1):
-        stand_in = chart_image(nfl, chart, earlier)
+        stand_in = chart_image(nfl, chart, season, earlier)
         if stand_in.exists():
             logger.warning("The chart fetch failed, so the chart of week %d stands in for week %d", earlier, week)
             return stand_in
@@ -253,13 +253,13 @@ def _saved_hash(path: Path) -> str | None:
         return None
 
 
-def _current_saved_read(nfl: Path, chart: str, week: int) -> ChartRead | None:
+def _current_saved_read(nfl: Path, chart: str, season: int, week: int) -> ChartRead | None:
     """The saved read of the week, unless the PNG in the cache is not the image that it read.
 
     The hash of the PNG decides, not the file time: a touch or a copy keeps the read, and a changed file
     reads again. A saved read with no hash falls back to the file times.
     """
-    json_path, png = chart_read(nfl, chart, week), chart_image(nfl, chart, week)
+    json_path, png = chart_read(nfl, chart, season, week), chart_image(nfl, chart, season, week)
     if png.exists() and json_path.exists():
         saved_hash = _saved_hash(json_path)
         if saved_hash is not None:
@@ -270,27 +270,29 @@ def _current_saved_read(nfl: Path, chart: str, week: int) -> ChartRead | None:
     return _saved_read(json_path)
 
 
-def saved_chart_read(nfl: Path, week: int, *, chart: str) -> ChartRead | None:
-    """The saved read of the week of the chart `chart` under the cache rules, or None. It never fetches or reads an image."""
-    return _current_saved_read(nfl, chart, week)
+def saved_chart_read(nfl: Path, week: int, *, chart: str, season: int) -> ChartRead | None:
+    """The saved read of the week of the chart `chart` in the season under the cache rules, or None. It never fetches
+    or reads an image."""
+    return _current_saved_read(nfl, chart, season, week)
 
 
-def chart_values_before(nfl: Path, week: int, lines: Iterable[PlayerLine], *, chart: str) -> ChartValues | None:
-    """The trade values of the newest saved read of the STAND_IN_WEEKS weeks before the week, or None.
+def chart_values_before(nfl: Path, week: int, lines: Iterable[PlayerLine], *, chart: str,
+                        season: int) -> ChartValues | None:
+    """The trade values of the newest saved read of the STAND_IN_WEEKS weeks before the week in the season, or None.
 
     The superstar check reads it when the week has no chart, so a star still counts early in the week. It never
     fetches or reads an image, and it never reads the week itself or a later week.
     """
     for earlier in range(week - 1, week - 1 - STAND_IN_WEEKS, -1):
-        read = _current_saved_read(nfl, chart, earlier)
+        read = _current_saved_read(nfl, chart, season, earlier)
         if read is not None:
             return match_chart(read, lines)
     return None
 
 
-def _prior_row_count(nfl: Path, chart: str, week: int) -> int | None:
-    """The row count of the saved read of the week before, or None when no good read is saved."""
-    prior = _saved_read(chart_read(nfl, chart, week - 1))
+def _prior_row_count(nfl: Path, chart: str, season: int, week: int) -> int | None:
+    """The row count of the saved read of the week before in the season, or None when no good read is saved."""
+    prior = _saved_read(chart_read(nfl, chart, season, week - 1))
     return len(prior.rows) if prior else None
 
 
@@ -312,40 +314,40 @@ def _read_png(png: Path, read: ChartReader) -> ChartRead | None:
 
 
 def check_chart(nfl: Path, season_start: date, week: int, fetch: Callable[[str], bytes] = http_get, *,
-                read: ChartReader, chart: str) -> ChartCheck | None:
+                read: ChartReader, chart: str, season: int) -> ChartCheck | None:
     """The chart week, its parsed read, and the guard results, or None when no read exists. It never raises.
 
     After an outage the chart week can be an earlier week than the one asked for.
     """
     chart_week = week
-    parsed = _current_saved_read(nfl, chart, week)
+    parsed = _current_saved_read(nfl, chart, season, week)
     fresh = False
     if parsed is None:
-        png = fetch_chart(season_start, week, nfl, fetch, chart=chart)
+        png = fetch_chart(season_start, week, nfl, fetch, chart=chart, season=season)
         if png is None:
             return None
         chart_week = week_from_label(png.stem)
-        parsed = _current_saved_read(nfl, chart, chart_week)
+        parsed = _current_saved_read(nfl, chart, season, chart_week)
         if parsed is None:
             parsed = _read_png(png, read)
             if parsed is None:
                 return None
             fresh = True
     # A saved read passed the guards before the save. A second check catches a guard added since then.
-    guards = guard_results(parsed, chart_week, _prior_row_count(nfl, chart, chart_week))
+    guards = guard_results(parsed, chart_week, _prior_row_count(nfl, chart, season, chart_week))
     # On a failed guard the PNG stays for a hand check. No JSON is written, so the next run reads the image again.
     if fresh and all(guards.values()):
-        _write_json(chart_read(nfl, chart, chart_week), parsed, png)
+        _write_json(chart_read(nfl, chart, season, chart_week), parsed, png)
     return ChartCheck(chart_week, parsed, guards)
 
 
 def load_chart(nfl: Path, season_start: date, week: int, fetch: Callable[[str], bytes] = http_get, *,
-               read: ChartReader, chart: str) -> tuple[int, ChartRead] | None:
+               read: ChartReader, chart: str, season: int) -> tuple[int, ChartRead] | None:
     """The chart week and its parsed read, or None. It never raises, so a build goes on without trade values.
 
     After an outage the chart week can be an earlier week than the one asked for.
     """
-    check = check_chart(nfl, season_start, week, fetch, read=read, chart=chart)
+    check = check_chart(nfl, season_start, week, fetch, read=read, chart=chart, season=season)
     if check is None:
         return None
     failed = [name for name, ok in check.guards.items() if not ok]
@@ -362,7 +364,8 @@ def _write_json(path: Path, parsed: ChartRead, png: Path) -> None:
 
 
 def chart_values(nfl: Path, season_start: date, week: int, lines: Iterable[PlayerLine],
-                 fetch: Callable[[str], bytes] = http_get, *, read: ChartReader, chart: str) -> ChartValues | None:
+                 fetch: Callable[[str], bytes] = http_get, *, read: ChartReader, chart: str,
+                 season: int) -> ChartValues | None:
     """The trade values of the players the chart `chart` lists, or None when the week has no good chart."""
-    loaded = load_chart(nfl, season_start, week, fetch, read=read, chart=chart)
+    loaded = load_chart(nfl, season_start, week, fetch, read=read, chart=chart, season=season)
     return match_chart(loaded[1], lines) if loaded else None

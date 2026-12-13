@@ -375,7 +375,8 @@ def saved_chart_before(client: Client, week: int, raw: RawWeek, chart: ChartValu
     """
     if chart is not None or client.chart is None:
         return None
-    return chart_values_before(client.nfl_dir, week, week_lines(parse_week(raw)), chart=client.chart)
+    league = parse_week(raw)
+    return chart_values_before(client.nfl_dir, week, week_lines(league), chart=client.chart, season=league.season)
 
 
 def load_snapshot(

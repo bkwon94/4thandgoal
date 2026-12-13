@@ -162,6 +162,8 @@ def test_overlap_rows_that_agree_dedupe_and_pass():
 
 
 SEASON_START = date(2026, 9, 9)
+# The season of SEASON_START. Each chart file sits in the folder of its season.
+SEASON = 2026
 
 
 def _url(chart_date):
@@ -199,7 +201,7 @@ def test_the_fetch_searches_and_picks_the_chart_of_the_client(tmp_path):
             return json.dumps(listing).encode()
         return PNG_SIGNATURE + b"png of " + url.rsplit("/", 1)[1].encode()
 
-    path = fetch_chart(SEASON_START, 6, tmp_path, fetch, chart="1QB1.0PPR4pt")
+    path = fetch_chart(SEASON_START, 6, tmp_path, fetch, chart="1QB1.0PPR4pt", season=SEASON)
     assert path is not None
     assert path.read_bytes() == PNG_SIGNATURE + b"png of 1QB1.0PPR4pt_20261014.png"
     assert "search=1QB1.0PPR4pt" in calls[0]
@@ -216,71 +218,71 @@ def test_two_charts_of_one_week_keep_their_own_cache(tmp_path):
             return json.dumps(listing).encode()
         return PNG_SIGNATURE + b"png of " + url.rsplit("/", 1)[1].encode()
 
-    half_path = fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=CHART)
-    full_path = fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=full)
+    half_path = fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=CHART, season=SEASON)
+    full_path = fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=full, season=SEASON)
     assert half_path != full_path
     assert half_path.read_bytes() == PNG_SIGNATURE + f"png of {CHART}_20261013.png".encode()
     assert full_path.read_bytes() == PNG_SIGNATURE + f"png of {full}_20261013.png".encode()
     read = _read((40.0, "Ja'Marr Chase", "WR"))
-    (charts_dir(tmp_path, CHART) / "week-06.json").write_text(read.model_dump_json(), encoding="utf-8")
-    assert saved_chart_read(tmp_path, 6, chart=CHART) == read
-    assert saved_chart_read(tmp_path, 6, chart=full) is None
+    (charts_dir(tmp_path, CHART, SEASON) / "week-06.json").write_text(read.model_dump_json(), encoding="utf-8")
+    assert saved_chart_read(tmp_path, 6, chart=CHART, season=SEASON) == read
+    assert saved_chart_read(tmp_path, 6, chart=full, season=SEASON) is None
 
 
 def test_fetch_picks_the_file_in_the_week_window(tmp_path):
     fetch = _site("20261006", "20261013", "20261020")
-    path = fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=CHART)
-    assert path == charts_dir(tmp_path, CHART) / "week-06.png"
+    path = fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=CHART, season=SEASON)
+    assert path == charts_dir(tmp_path, CHART, SEASON) / "week-06.png"
     assert path.read_bytes() == PNG_SIGNATURE + b"png of 20261013.png"
-    path = fetch_chart(SEASON_START, 7, tmp_path, fetch, chart=CHART)
+    path = fetch_chart(SEASON_START, 7, tmp_path, fetch, chart=CHART, season=SEASON)
     assert path.read_bytes() == PNG_SIGNATURE + b"png of 20261020.png"
 
 def test_a_fetched_body_that_is_not_a_png_is_a_failed_fetch(tmp_path, caplog):
     listing = _site("20261013")
     def fetch(url):
         return listing(url) if url == media_url(CHART) else b"<html>Not found</html>"
-    assert fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=CHART) is None
-    assert not (charts_dir(tmp_path, CHART) / "week-06.png").exists()
+    assert fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=CHART, season=SEASON) is None
+    assert not (charts_dir(tmp_path, CHART, SEASON) / "week-06.png").exists()
     assert "is not a PNG" in caplog.text
 
 
 
 def test_fetch_finds_no_file_for_a_week_the_site_lacks(tmp_path):
-    assert fetch_chart(SEASON_START, 8, tmp_path, _site("20261013", "20261020"), chart=CHART) is None
+    assert fetch_chart(SEASON_START, 8, tmp_path, _site("20261013", "20261020"), chart=CHART, season=SEASON) is None
 
 
 def test_a_hand_placed_png_wins_and_nothing_is_fetched(tmp_path):
-    charts_dir(tmp_path, CHART).mkdir(parents=True)
-    (charts_dir(tmp_path, CHART) / "week-06.png").write_bytes(b"by hand")
+    charts_dir(tmp_path, CHART, SEASON).mkdir(parents=True)
+    (charts_dir(tmp_path, CHART, SEASON) / "week-06.png").write_bytes(b"by hand")
     fetch = _site("20261013")
-    assert fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=CHART).read_bytes() == b"by hand"
+    assert fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=CHART, season=SEASON).read_bytes() == b"by hand"
     assert fetch.calls == []
 
 
 def _cached(repo, *weeks):
-    charts_dir(repo, CHART).mkdir(parents=True)
+    charts_dir(repo, CHART, SEASON).mkdir(parents=True)
     for week in weeks:
-        (charts_dir(repo, CHART) / f"week-{week:02d}.png").write_bytes(b"old")
+        (charts_dir(repo, CHART, SEASON) / f"week-{week:02d}.png").write_bytes(b"old")
 
 
 def test_an_outage_uses_the_week_before(tmp_path):
     _cached(tmp_path, 6)
-    assert fetch_chart(SEASON_START, 7, tmp_path, _down, chart=CHART) == charts_dir(tmp_path, CHART) / "week-06.png"
+    assert fetch_chart(SEASON_START, 7, tmp_path, _down, chart=CHART, season=SEASON) == charts_dir(tmp_path, CHART, SEASON) / "week-06.png"
 
 
 def test_an_outage_ignores_a_chart_three_weeks_old(tmp_path):
     _cached(tmp_path, 4)
-    assert fetch_chart(SEASON_START, 7, tmp_path, _down, chart=CHART) is None
+    assert fetch_chart(SEASON_START, 7, tmp_path, _down, chart=CHART, season=SEASON) is None
 
 
 def test_an_outage_never_uses_a_later_week(tmp_path):
     _cached(tmp_path, 8)
-    assert fetch_chart(SEASON_START, 7, tmp_path, _down, chart=CHART) is None
+    assert fetch_chart(SEASON_START, 7, tmp_path, _down, chart=CHART, season=SEASON) is None
 
 
 def test_an_outage_uses_the_newest_of_the_two_weeks_before(tmp_path, caplog):
     _cached(tmp_path, 5, 6)
-    assert fetch_chart(SEASON_START, 7, tmp_path, _down, chart=CHART) == charts_dir(tmp_path, CHART) / "week-06.png"
+    assert fetch_chart(SEASON_START, 7, tmp_path, _down, chart=CHART, season=SEASON) == charts_dir(tmp_path, CHART, SEASON) / "week-06.png"
     assert "week 6 stands in for week 7" in caplog.text
 
 
@@ -289,11 +291,11 @@ def test_a_failed_file_fetch_falls_back_too(tmp_path):
     listing = _site("20261013")
     def fetch(url):
         return listing(url) if url == media_url(CHART) else _down(url)
-    assert fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=CHART) == charts_dir(tmp_path, CHART) / "week-05.png"
+    assert fetch_chart(SEASON_START, 6, tmp_path, fetch, chart=CHART, season=SEASON) == charts_dir(tmp_path, CHART, SEASON) / "week-05.png"
 
 
 def test_an_outage_with_no_cache_gives_none(tmp_path):
-    assert fetch_chart(SEASON_START, 6, tmp_path, _down, chart=CHART) is None
+    assert fetch_chart(SEASON_START, 6, tmp_path, _down, chart=CHART, season=SEASON) is None
 
 
 def _site_with_png(chart_date, height=1500):
@@ -322,115 +324,115 @@ def test_chart_values_fetch_read_match_and_cache(tmp_path):
     fetch = _site_with_png("20261013")
     reader = _Reader(_padded((50.0, "Ja'Marr Chase", "WR"), (40.0, "Kenneth Walker", "RB")))
     lines = [_line("1", "Ja'Marr Chase", "WR"), _line("2", "Kenneth Walker III", "RB")]
-    values = chart_values(tmp_path, SEASON_START, 6, lines, fetch, read=reader, chart=CHART)
+    values = chart_values(tmp_path, SEASON_START, 6, lines, fetch, read=reader, chart=CHART, season=SEASON)
     assert values.values == {"1": 50.0, "2": 40.0}
-    assert (charts_dir(tmp_path, CHART) / "week-06.png").exists()
-    assert ChartRead.model_validate_json((charts_dir(tmp_path, CHART) / "week-06.json").read_text()) == reader.result
+    assert (charts_dir(tmp_path, CHART, SEASON) / "week-06.png").exists()
+    assert ChartRead.model_validate_json((charts_dir(tmp_path, CHART, SEASON) / "week-06.json").read_text()) == reader.result
 
 
 def test_a_parsed_json_is_reused_with_no_fetch_and_no_read(tmp_path):
     fetch = _site_with_png("20261013")
     reader = _Reader(_padded((50.0, "Ja'Marr Chase", "WR")))
-    chart_values(tmp_path, SEASON_START, 6, [], fetch, read=reader, chart=CHART)
+    chart_values(tmp_path, SEASON_START, 6, [], fetch, read=reader, chart=CHART, season=SEASON)
     fetch.calls.clear()
-    values = chart_values(tmp_path, SEASON_START, 6, [_line("9", "Ja'Marr Chase", "WR")], _down, read=_Reader(None), chart=CHART)
+    values = chart_values(tmp_path, SEASON_START, 6, [_line("9", "Ja'Marr Chase", "WR")], _down, read=_Reader(None), chart=CHART, season=SEASON)
     assert values.values == {"9": 50.0}
     assert reader.calls == 1
     assert fetch.calls == []
 
 
 def test_a_hand_placed_png_is_read_not_fetched(tmp_path):
-    charts_dir(tmp_path, CHART).mkdir(parents=True)
-    (charts_dir(tmp_path, CHART) / "week-06.png").write_bytes(_png(1500))
+    charts_dir(tmp_path, CHART, SEASON).mkdir(parents=True)
+    (charts_dir(tmp_path, CHART, SEASON) / "week-06.png").write_bytes(_png(1500))
     reader = _Reader(_padded((50.0, "A", "RB")))
-    assert load_chart(tmp_path, SEASON_START, 6, _down, read=reader, chart=CHART) == (6, reader.result)
+    assert load_chart(tmp_path, SEASON_START, 6, _down, read=reader, chart=CHART, season=SEASON) == (6, reader.result)
 
 
 def test_a_newer_png_with_the_same_hash_is_not_read_again(tmp_path):
     import os
-    charts = charts_dir(tmp_path, CHART)
+    charts = charts_dir(tmp_path, CHART, SEASON)
     charts.mkdir(parents=True)
     png, saved = charts / "week-06.png", charts / "week-06.json"
     png.write_bytes(_png(1500))
     first = _Reader(_padded((50.0, "A", "RB")))
-    assert load_chart(tmp_path, SEASON_START, 6, _down, read=first, chart=CHART) == (6, first.result)
+    assert load_chart(tmp_path, SEASON_START, 6, _down, read=first, chart=CHART, season=SEASON) == (6, first.result)
     # A touch gives the PNG a newer file time. Its bytes, and so its hash, stay the same.
     os.utime(saved, (1_000_000, 1_000_000))
     png.touch()
     second = _Reader(None)
-    assert load_chart(tmp_path, SEASON_START, 6, _down, read=second, chart=CHART) == (6, first.result)
+    assert load_chart(tmp_path, SEASON_START, 6, _down, read=second, chart=CHART, season=SEASON) == (6, first.result)
     assert second.calls == 0
 
 
 def test_a_png_with_a_changed_hash_is_read_again(tmp_path):
-    charts = charts_dir(tmp_path, CHART)
+    charts = charts_dir(tmp_path, CHART, SEASON)
     charts.mkdir(parents=True)
     png = charts / "week-06.png"
     png.write_bytes(_png(1500))
     first = _Reader(_padded((50.0, "A", "RB")))
-    assert load_chart(tmp_path, SEASON_START, 6, _down, read=first, chart=CHART) == (6, first.result)
+    assert load_chart(tmp_path, SEASON_START, 6, _down, read=first, chart=CHART, season=SEASON) == (6, first.result)
     # A later PNG drop, by hand, with other bytes must beat the saved read of the old image.
     png.write_bytes(_png(1501))
     second = _Reader(_padded((60.0, "A", "RB")))
-    assert load_chart(tmp_path, SEASON_START, 6, _down, read=second, chart=CHART) == (6, second.result)
+    assert load_chart(tmp_path, SEASON_START, 6, _down, read=second, chart=CHART, season=SEASON) == (6, second.result)
     assert second.calls == 1
     assert json.loads((charts / "week-06.json").read_text())["png_sha256"] == hashlib.sha256(_png(1501)).hexdigest()
 
 
 def test_a_parsed_json_that_is_not_utf_8_is_read_again_from_the_image(tmp_path):
-    charts_dir(tmp_path, CHART).mkdir(parents=True)
-    (charts_dir(tmp_path, CHART) / "week-06.png").write_bytes(_png(1500))
-    (charts_dir(tmp_path, CHART) / "week-06.json").write_bytes(b"\xff\xfe not utf-8")
+    charts_dir(tmp_path, CHART, SEASON).mkdir(parents=True)
+    (charts_dir(tmp_path, CHART, SEASON) / "week-06.png").write_bytes(_png(1500))
+    (charts_dir(tmp_path, CHART, SEASON) / "week-06.json").write_bytes(b"\xff\xfe not utf-8")
     reader = _Reader(_padded((50.0, "A", "RB")))
-    assert load_chart(tmp_path, SEASON_START, 6, _down, read=reader, chart=CHART) == (6, reader.result)
+    assert load_chart(tmp_path, SEASON_START, 6, _down, read=reader, chart=CHART, season=SEASON) == (6, reader.result)
     assert reader.calls == 1
 
 
 def test_a_hand_placed_file_with_html_inside_gives_no_trade_values_and_does_not_raise(tmp_path, caplog):
-    charts_dir(tmp_path, CHART).mkdir(parents=True)
-    (charts_dir(tmp_path, CHART) / "week-06.png").write_bytes(b"<html>Not found</html>")
-    assert load_chart(tmp_path, SEASON_START, 6, _down, read=_Reader(None), chart=CHART) is None
+    charts_dir(tmp_path, CHART, SEASON).mkdir(parents=True)
+    (charts_dir(tmp_path, CHART, SEASON) / "week-06.png").write_bytes(b"<html>Not found</html>")
+    assert load_chart(tmp_path, SEASON_START, 6, _down, read=_Reader(None), chart=CHART, season=SEASON) is None
     assert "does not open as an image" in caplog.text
 
 
 def test_a_failed_guard_keeps_the_png_writes_no_json_and_names_the_guard(tmp_path, caplog):
     fetch = _site_with_png("20261013")
     bad = _Reader(_read((10.0, "A", "RB"), (20.0, "B", "RB")))
-    assert chart_values(tmp_path, SEASON_START, 6, [_line("1", "A", "RB")], fetch, read=bad, chart=CHART) is None
-    assert (charts_dir(tmp_path, CHART) / "week-06.png").exists()
-    assert not (charts_dir(tmp_path, CHART) / "week-06.json").exists()
+    assert chart_values(tmp_path, SEASON_START, 6, [_line("1", "A", "RB")], fetch, read=bad, chart=CHART, season=SEASON) is None
+    assert (charts_dir(tmp_path, CHART, SEASON) / "week-06.png").exists()
+    assert not (charts_dir(tmp_path, CHART, SEASON) / "week-06.json").exists()
     assert "trade values never rise" in caplog.text
 
 
 def test_a_failed_header_week_guard_gives_no_trade_values(tmp_path):
     wrong_week = _Reader(_read((50.0, "A", "RB")).model_copy(update={"week": 5}))
-    assert load_chart(tmp_path, SEASON_START, 6, _site_with_png("20261013"), read=wrong_week, chart=CHART) is None
+    assert load_chart(tmp_path, SEASON_START, 6, _site_with_png("20261013"), read=wrong_week, chart=CHART, season=SEASON) is None
 
 
 def test_the_row_count_guard_uses_the_parsed_prior_week(tmp_path):
-    charts_dir(tmp_path, CHART).mkdir(parents=True)
+    charts_dir(tmp_path, CHART, SEASON).mkdir(parents=True)
     prior = _read(*_rows(200)).model_copy(update={"week": 5})
-    (charts_dir(tmp_path, CHART) / "week-05.json").write_text(prior.model_dump_json())
+    (charts_dir(tmp_path, CHART, SEASON) / "week-05.json").write_text(prior.model_dump_json())
     short = _Reader(_read(*_rows(150, 100.0)))
-    assert load_chart(tmp_path, SEASON_START, 6, _site_with_png("20261013"), read=short, chart=CHART) is None
+    assert load_chart(tmp_path, SEASON_START, 6, _site_with_png("20261013"), read=short, chart=CHART, season=SEASON) is None
 
 
 def test_a_failed_read_gives_no_trade_values_and_does_not_raise(tmp_path):
     def broken(strips, output_model):
         raise WriterError("no parsed output")
 
-    assert load_chart(tmp_path, SEASON_START, 6, _site_with_png("20261013"), read=broken, chart=CHART) is None
+    assert load_chart(tmp_path, SEASON_START, 6, _site_with_png("20261013"), read=broken, chart=CHART, season=SEASON) is None
 
 
 def test_no_chart_and_no_cache_gives_no_trade_values(tmp_path):
-    assert chart_values(tmp_path, SEASON_START, 6, [], _down, read=_Reader(None), chart=CHART) is None
+    assert chart_values(tmp_path, SEASON_START, 6, [], _down, read=_Reader(None), chart=CHART, season=SEASON) is None
 
 
 def test_an_outage_reads_the_stand_in_as_its_own_week(tmp_path):
-    charts_dir(tmp_path, CHART).mkdir(parents=True)
-    (charts_dir(tmp_path, CHART) / "week-05.png").write_bytes(_png(1500))
+    charts_dir(tmp_path, CHART, SEASON).mkdir(parents=True)
+    (charts_dir(tmp_path, CHART, SEASON) / "week-05.png").write_bytes(_png(1500))
     stand_in = _Reader(_padded((50.0, "A", "RB")).model_copy(update={"week": 5}))
-    assert load_chart(tmp_path, SEASON_START, 6, _down, read=stand_in, chart=CHART) == (5, stand_in.result)
+    assert load_chart(tmp_path, SEASON_START, 6, _down, read=stand_in, chart=CHART, season=SEASON) == (5, stand_in.result)
 
 
 def test_claude_read_sends_the_strips_in_order_then_one_text_block():
@@ -461,7 +463,7 @@ def test_claude_read_sends_the_strips_in_order_then_one_text_block():
 
 @pytest.mark.live
 def test_live_week_6_chart_passes_the_guards(tmp_path):
-    loaded = load_chart(tmp_path, SEASON_START, 6, read=claude_reader(parse_call), chart=CHART)
+    loaded = load_chart(tmp_path, SEASON_START, 6, read=claude_reader(parse_call), chart=CHART, season=SEASON)
     assert loaded is not None, "a guard failed or the fetch failed, see the log"
     chart_week, parsed = loaded
     assert chart_week == 6
@@ -470,9 +472,26 @@ def test_live_week_6_chart_passes_the_guards(tmp_path):
 
 
 def test_saved_chart_read_gives_the_saved_read_or_none(tmp_path):
-    assert saved_chart_read(tmp_path, 6, chart=CHART) is None
-    charts = charts_dir(tmp_path, CHART)
+    assert saved_chart_read(tmp_path, 6, chart=CHART, season=SEASON) is None
+    charts = charts_dir(tmp_path, CHART, SEASON)
     charts.mkdir(parents=True)
     read = _read((40.0, "Ja'Marr Chase", "WR"))
     (charts / "week-06.json").write_text(read.model_dump_json(), encoding="utf-8")
-    assert saved_chart_read(tmp_path, 6, chart=CHART) == read
+    assert saved_chart_read(tmp_path, 6, chart=CHART, season=SEASON) == read
+
+
+def test_an_outage_never_uses_a_week_of_another_season(tmp_path):
+    charts_dir(tmp_path, CHART, SEASON).mkdir(parents=True)
+    (charts_dir(tmp_path, CHART, SEASON) / "week-06.png").write_bytes(b"old")
+    assert fetch_chart(SEASON_START, 7, tmp_path, _down, chart=CHART, season=SEASON + 1) is None
+    assert fetch_chart(SEASON_START, 7, tmp_path, _down, chart=CHART, season=SEASON) == (
+        charts_dir(tmp_path, CHART, SEASON) / "week-06.png")
+
+
+def test_a_saved_read_of_one_season_is_not_the_read_of_the_same_week_of_the_next_season(tmp_path):
+    charts = charts_dir(tmp_path, CHART, SEASON)
+    charts.mkdir(parents=True)
+    read = _read((40.0, "Ja'Marr Chase", "WR"))
+    (charts / "week-06.json").write_text(read.model_dump_json(), encoding="utf-8")
+    assert saved_chart_read(tmp_path, 6, chart=CHART, season=SEASON) == read
+    assert saved_chart_read(tmp_path, 6, chart=CHART, season=SEASON + 1) is None
