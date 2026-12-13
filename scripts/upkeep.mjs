@@ -421,9 +421,15 @@ const COMMANDS = {
   status: statusCommand,
 };
 
-export async function main(argv, write = (line) => console.log(line)) {
+const joinRunArgs = (argv) =>
+  argv.flatMap((word, index) => {
+    if (argv[index - 1] === "--run-args") return [];
+    return word === "--run-args" ? [`--run-args=${argv[index + 1] ?? ""}`] : [word];
+  });
+
+export function parseCli(argv) {
   const { values, positionals } = parseArgs({
-    args: argv,
+    args: joinRunArgs(argv),
     allowPositionals: true,
     options: {
       "dry-run": { type: "boolean", default: false },
@@ -433,12 +439,16 @@ export async function main(argv, write = (line) => console.log(line)) {
       "run-args": { type: "string" },
     },
   });
-  const command = COMMANDS[positionals[0]];
-  if (!command) {
+  return { command: positionals[0], values };
+}
+
+export async function main(argv, write = (line) => console.log(line)) {
+  const { command, values } = parseCli(argv);
+  if (!COMMANDS[command]) {
     write(`fail: the commands are ${Object.keys(COMMANDS).join(", ")}`);
     return 2;
   }
-  return command(values, write);
+  return COMMANDS[command](values, write);
 }
 
 if (import.meta.main) process.exitCode = await main(process.argv.slice(2));

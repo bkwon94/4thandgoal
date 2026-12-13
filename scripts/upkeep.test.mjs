@@ -3,6 +3,7 @@ import {
   allowedTools,
   LABEL,
   mapDecision,
+  parseCli,
   parseOutcome,
   parseStale,
   plistText,
@@ -108,5 +109,21 @@ describe("the tool list of the headless run", () => {
       expect(tool).not.toContain("+");
     }
     expect(tools.some((tool) => /^Bash\(git push(:|\))/.test(tool))).toBe(false);
+  });
+});
+
+describe("the command line", () => {
+  it("takes run arguments that start with a dash", () => {
+    const { command, values } = parseCli([
+      "install",
+      "--label",
+      "com.4thandgoal.upkeep-test",
+      "--run-args",
+      "--dry-run",
+    ]);
+    expect(command).toBe("install");
+    expect(values.label).toBe("com.4thandgoal.upkeep-test");
+    expect(values["run-args"]).toBe("--dry-run");
+    expect(values["dry-run"]).toBe(false);
   });
 });
