@@ -74,7 +74,7 @@ class FairWarmer:
         # A closed client takes no trade, so a warm-up of it would spend Jev for nothing.
         if slug not in WARM_SLUGS or client_closed(served.client):
             return
-        snapshot = served.sources.snapshot(served.client.values.latest_season)
+        snapshot = served.sources.snapshot(served.client.current_season)
         mark = signature(snapshot)
         if mark == self._signatures.get(slug):
             return

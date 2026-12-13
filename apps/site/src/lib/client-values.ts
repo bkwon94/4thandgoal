@@ -15,9 +15,9 @@ export type PackageName =
 export type ClientValues = {
   slug: string;
   packages: PackageName[];
-  // The latest season of the client. The teams and analyze routes of the API read it.
+  // The current season of the client (ADR 0045). The teams and analyze routes of the API read it.
   season: number;
-  // The Sleeper league of the latest season, or null with none. The Live names read its rosters and users.
+  // The Sleeper league of the current season, or null with none. The Live names read its rosters and users.
   leagueId: string | null;
   // The GoatCounter site code. With none, the layout loads no count script.
   usageCode: string | null;

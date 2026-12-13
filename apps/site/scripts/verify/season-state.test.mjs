@@ -3,11 +3,12 @@
  * changes no file under clients/.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, setDefaultTimeout } from "bun:test";
 import { parse } from "smol-toml";
-import { REPO_ROOT } from "../client-build.mjs";
+import { buildClient, REPO_ROOT } from "../client-build.mjs";
 import { seasonRoot } from "./season-state.mjs";
 
 setDefaultTimeout(120_000);
@@ -69,6 +70,17 @@ function make(state) {
   return root;
 }
 
+/* The site values and the route files of a client build of the root, in a temp site app. */
+function siteBuild(root) {
+  const site = mkdtempSync(join(tmpdir(), "season-state-site-"));
+  roots.push(site);
+  buildClient({ slug: SLUG, root, site });
+  const text = readFileSync(join(site, "src", "generated", "client-values.ts"), "utf8");
+  const values = JSON.parse(text.slice(text.indexOf("= {") + 2, text.lastIndexOf("}") + 1));
+  const app = join(site, "src", "app", "(client)");
+  return { values, routes: readdirSync(app, { recursive: true }).map(String) };
+}
+
 describe("the state table-only", () => {
   let root;
   beforeAll(() => {
@@ -88,6 +100,12 @@ describe("the state table-only", () => {
     );
     expect(listOf(join(root, "clients", SLUG, "data", "2027"))).toBeNull();
   });
+
+  it("keeps the current season 2026 in the site build, with its managers routes (AT-3, AT-4)", () => {
+    const { values, routes } = siteBuild(root);
+    expect(values.season).toBe(2026);
+    expect(routes).toContain(join("[season]", "managers", "page.tsx"));
+  });
 });
 
 describe("the state two-seasons", () => {
@@ -98,6 +116,10 @@ describe("the state two-seasons", () => {
 
   it("has the tables of both seasons", () => {
     expect(tablesOf(root)).toEqual(["2026", "2027"]);
+  });
+
+  it("makes 2027 the current season of the site build (AT-4)", () => {
+    expect(siteBuild(root).values.season).toBe(2027);
   });
 
   it("copies weeks 06 and 07 and the season files into the next season", () => {
@@ -149,6 +171,10 @@ describe("the state past-season", () => {
 
   it("names the table of the season by the season before it", () => {
     expect(tablesOf(root)).toEqual(["2025"]);
+  });
+
+  it("makes 2025 the current season of the site build", () => {
+    expect(siteBuild(root).values.season).toBe(2025);
   });
 
   it("names each season folder by the season before it", () => {

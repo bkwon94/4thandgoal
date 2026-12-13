@@ -5,7 +5,8 @@ JSON Schemas, and the League settings. The CLI and the API entry build the Clien
 import inspect
 import json
 import tomllib
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
+from functools import cached_property
 from pathlib import Path
 from typing import Annotated, Any, Literal, Self, TypeVar
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -22,7 +23,7 @@ from pydantic import (
 )
 
 from league.league_settings import LeagueSettings
-from league.paths import client_dir, league_file, nfl_dir
+from league.paths import client_dir, league_file, nfl_dir, published_dir
 from league.values import LeagueValues, PackageValues
 
 # The exported schema of the kernel keys. "make schema" writes it, and a rule test fails when it is stale.
@@ -123,10 +124,6 @@ class ClientValues(_Strict):
             if package in self.packages and needed not in self.packages:
                 raise ValueError(f"The {package} package needs the {needed} package. Add {needed} to the package list.")
         return self
-
-    @property
-    def latest_season(self) -> int:
-        return max(self.seasons)
 
     def package(self, model: type[V]) -> V:
         """The checked package values of the package of `model`. A package off the list has none, so a KeyError."""
@@ -251,6 +248,18 @@ def check_schema_files(models: ValueModels) -> None:
         check_schema_file(model)
 
 
+# A week the site serves: its page file in a week folder of a published season.
+PUBLISHED_WEEK = "week-[0-9][0-9]/page.json"
+
+
+def current_season(folder: Path, seasons: Iterable[int]) -> int:
+    """The current season of the client folder `folder`: the newest of `seasons` with a published week, else the newest
+    of `seasons`. GLOSSARY.md, "Current season" (ADR 0045)."""
+    seasons = list(seasons)
+    published = [season for season in seasons if any(published_dir(folder, season).glob(PUBLISHED_WEEK))]
+    return max(published or seasons)
+
+
 class Client(BaseModel):
     """One league and its site: the folder of the client, its values, and the League settings of the season of the
     run. GLOSSARY.md, "Client". The sizes come from the provider, so a typed size never disagrees with the league.
@@ -288,10 +297,15 @@ class Client(BaseModel):
             raise ClientError(f"No league id for season {season}. Add [seasons.{season}] to {self.folder / CLIENT_FILE}.")
         return self.values.seasons[season].league_id
 
+    @cached_property
+    def current_season(self) -> int:
+        """The current season of the client, read from its published folder once per Client (ADR 0045)."""
+        return current_season(self.folder, self.values.seasons)
+
     @property
     def current_league_id(self) -> str:
-        """The league id of the latest season. A live fetch uses it, because it learns the season from the reply."""
-        return self.values.seasons[self.values.latest_season].league_id
+        """The league id of the current season. A live fetch uses it, because it learns the season from the reply."""
+        return self.values.seasons[self.current_season].league_id
 
 
 # The provider fetch of the League settings: the league id and the cache file of the season.
@@ -302,13 +316,13 @@ def load_client(root: Path, slug: str, season: int | None, fetch_settings: Setti
                 models: ValueModels) -> Client:
     """The client `slug` under the repo root `root`, with the League settings of `season`. `models` checks the tables.
 
-    A season of None takes the latest season of client.toml, so a caller reads the file one time.
+    A season of None takes the current season of the client, so a caller reads the file one time.
     A missing or bad client.toml, or a season the file does not name, raises ClientError.
     """
     folder = client_dir(root, slug)
     values = read_client_values(folder, models)
     if season is None:
-        season = values.latest_season
+        season = current_season(folder, values.seasons)
     if season not in values.seasons:
         raise ClientError(f"{folder / CLIENT_FILE} has no [seasons.{season}].")
     settings = fetch_settings(values.seasons[season].league_id, league_file(folder, season))

@@ -1,0 +1,18 @@
+$ sh -c 'curl -s -H '\''X-League-Passphrase: localtest'\'' '\''http://127.0.0.1:59111/clients/cpc/teams?season=2026'\'' | python3 -c '\''import json,sys; body=json.load(sys.stdin); teams=body["teams"]; print("season", body.get("season")); print(len(teams), "teams"); print("\n".join(t["team"] for t in teams))'\'''
+--- stdout
+season None
+12 teams
+The Blue Tent
+Bengals Buddies
+Lil Fridge
+NFC Least
+Teez Nuts
+Bo Girds
+Immaculate Concepcion
+💿 🐑
+Chili's Baby Back Gibbs
+Nico Collinsizer
+Unsolicited Dak Picks
+Omarion Himpton
+--- stderr
+exit code: 0

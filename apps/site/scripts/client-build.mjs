@@ -168,13 +168,16 @@ function hasFile(dir, test) {
   return readdirSync(dir, { recursive: true }).some((path) => test(String(path)));
 }
 
-/* The latest season folder of the published data, or null when it holds none. */
-function latestSeasonDir(publishedDir) {
-  if (!existsSync(publishedDir)) return null;
-  const seasons = readdirSync(publishedDir)
-    .filter((name) => SEASON.test(name))
-    .sort();
-  return seasons.length > 0 ? join(publishedDir, seasons.at(-1)) : null;
+/* A week the site serves: its page file in a week folder of a published season. */
+const PUBLISHED_WEEK = /^week-\d{2}[\\/]page\.json$/;
+
+/* The current season of the client: the newest of `seasons` with a published week under `published`, else the newest
+   of `seasons`. GLOSSARY.md, "Current season" (ADR 0045). */
+export function currentSeason(published, seasons) {
+  const withWeek = seasons.filter((season) =>
+    hasFile(join(published, String(season)), (path) => PUBLISHED_WEEK.test(path)),
+  );
+  return Math.max(...(withWeek.length > 0 ? withWeek : seasons));
 }
 
 /* The route files of each package. A route file re-exports its page from src/app/_routes/, which Next does not route.
@@ -297,10 +300,9 @@ const HOME_BANNERS = {
    for a package of the list, so the week page of a client that omits the package holds none of its code. */
 const WEEK_TILES = { sim: "@/app/_routes/sim/week-tile" };
 
-/* The managers routes build only for the latest season, so its managers file gives their params. */
-function managersFile(published) {
-  const season = latestSeasonDir(published);
-  return season !== null && existsSync(join(season, "managers.json"));
+/* The managers routes build only for the current season, so its managers file gives their params. */
+function managersFile(published, season) {
+  return existsSync(join(published, String(season), "managers.json"));
 }
 
 function headerLine(slug) {
@@ -408,15 +410,14 @@ function lockOf(values) {
   return lock === undefined ? null : Date.parse(lock);
 }
 
-/* The values of the client that the site reads. The site season is the latest season of the client. */
-function clientValuesText(slug, values, brand, copy, now) {
-  const seasons = Object.keys(values.seasons).map(Number);
+/* The values of the client that the site reads. The site season is the current season of the client. */
+function clientValuesText(slug, values, brand, copy, now, season) {
   const site = {
     slug,
     packages: values.packages,
-    season: Math.max(...seasons),
-    // The Sleeper league of the latest season. The Live names read its rosters and users in the browser.
-    leagueId: values.seasons[String(Math.max(...seasons))].league_id ?? null,
+    season,
+    // The Sleeper league of the current season. The Live names read its rosters and users in the browser.
+    leagueId: values.seasons[String(season)].league_id ?? null,
     usageCode: values.usage_code ?? null,
     finder: values.values?.analyzer?.finder ?? false,
     // The Lock as ms since the epoch, so the site compares it with Date.now(). The schema asks for a UTC offset.
@@ -506,9 +507,10 @@ export function buildClient({
   rmSync(join(site, ROUTE_GROUP), { recursive: true, force: true });
   rmSync(join(site, GENERATED_DIR), { recursive: true, force: true });
   const closed = closedPackages(values, now);
+  const season = currentSeason(published, Object.keys(values.seasons).map(Number));
   for (const name of values.packages) {
     for (const route of closed.includes(name) ? CLOSED_ROUTES[name] : ROUTES[name]) {
-      if (route.needs && !route.needs(published)) continue;
+      if (route.needs && !route.needs(published, season)) continue;
       writeFile(join(site, ROUTE_GROUP, route.path), routeText(slug, route));
     }
   }
@@ -518,7 +520,7 @@ export function buildClient({
   const logo = copyAssets(root, slug, site);
   writeFile(
     join(site, GENERATED_DIR, "client-values.ts"),
-    clientValuesText(slug, values, { sets: setsOf(brand), logo }, copy, now),
+    clientValuesText(slug, values, { sets: setsOf(brand), logo }, copy, now, season),
   );
   writeFile(
     join(site, GENERATED_DIR, "brand.css"),

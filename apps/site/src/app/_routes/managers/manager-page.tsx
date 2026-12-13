@@ -1,6 +1,6 @@
 /**
  * The manager page at /<season>/managers/<roster_id>/, one static page per entry in the season managers file.
- * The client build writes its route file only when the client takes managers and the latest season has a managers file.
+ * The client build writes its route file only when the client takes managers and the current season has a managers file.
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";

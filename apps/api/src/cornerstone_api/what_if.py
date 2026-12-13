@@ -66,7 +66,7 @@ def what_if(request: Request, body: WhatIfRequest, served: ServedClient) -> dict
     client = served.client
     if "sim" not in client.values.packages:
         raise HTTPException(status_code=404, detail=f"The client {client.slug} has no sim.")
-    schema_version, file = _week_file(client.folder, client.values.latest_season)
+    schema_version, file = _week_file(client.folder, client.current_season)
     if body.you not in file.records:
         raise HTTPException(status_code=422, detail=f"Roster {body.you} is not a team of the league.")
 

@@ -56,7 +56,7 @@ def test_a_press_snapshot_with_a_changed_roster_wakes_the_worker(settings, sourc
     served = app.state.served[SLUG]
     warmer = FairWarmer(app.state.served, app.state.fair_cache, jev)
     warmer.warm(served)
-    snapshot = served.sources.snapshot(served.client.values.latest_season)
+    snapshot = served.sources.snapshot(served.client.current_season)
     warmer.check(snapshot)
     assert not warmer.wake.is_set()
     rosters = {rid: list(roster) for rid, roster in snapshot.rosters.items()}
@@ -95,7 +95,7 @@ def test_a_press_of_a_client_outside_the_warm_slugs_never_wakes_the_worker(setti
     jev = FakeJev()
     app = _app(settings, sources, jev)
     cpc = app.state.served[SLUG]
-    snapshot = cpc.sources.snapshot(cpc.client.values.latest_season)
+    snapshot = cpc.sources.snapshot(cpc.client.current_season)
     norcal = snapshot.model_copy(update={"client": snapshot.client.model_copy(update={"slug": "norcal"})})
     warmer = FairWarmer(app.state.served, app.state.fair_cache, jev)
     warmer.check(norcal)

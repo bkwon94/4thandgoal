@@ -14,7 +14,7 @@ import type {
 } from "@cpc/managers/schema/manager-types";
 import { clientValues } from "../../generated/client-values";
 import { readPublished } from "./published-file";
-import { latestSeason, loadRankings } from "./rankings-data";
+import { loadRankings } from "./rankings-data";
 import type { RankingsRow } from "@cpc/rankings/schema/rankings-types";
 
 /* The managers file layout version this site reads. It counts apart from the page JSON version. */
@@ -25,11 +25,8 @@ function managersFileOf(season: string): string {
   return join(process.cwd(), "public", season, "managers.json");
 }
 
-/* The managers file of the latest season, or null when no season has a week page. */
-function managersFile(): string | null {
-  const season = latestSeason();
-  return season === null ? null : managersFileOf(season);
-}
+/* The current season of the client, the one season that builds the managers routes. */
+const currentSeason = (): string => String(clientValues.season);
 
 /* The standings order with no rankings file: more wins first, then more points. */
 function byRecord(a: ManagerEntry, b: ManagerEntry): number {
@@ -39,8 +36,7 @@ function byRecord(a: ManagerEntry, b: ManagerEntry): number {
 /* A schema change must fail the build loud, the same rule as the week reader. A missing file is not an error:
    the site ships before the pipeline writes the file, so the routes do not build and the menu has no entry. */
 export function loadManagers(): Managers | null {
-  const file = managersFile();
-  const data = file === null ? null : readPublished(file, SCHEMA_VERSION, managersFileSchema);
+  const data = readPublished(managersFileOf(currentSeason()), SCHEMA_VERSION, managersFileSchema);
   if (data === null) return null;
   const { season, through, managers } = data;
   // One number has one source, so the odds and the power rank come from the last week of the rankings file.
@@ -66,20 +62,19 @@ export function loadManagers(): Managers | null {
   return { season, through, managers: joined.sort((a, b) => a.standing - b.standing) };
 }
 
-/* The masthead link to the managers index of the latest season. A season with no file has no route, so no link.
+/* The masthead link to the managers index of the current season. A season with no file has no route, so no link.
    A client that omits the managers package has no route either, even with a managers file in its published data.
    The link is a plain anchor, so the route builder puts the base path in it. */
 export function currentManagersHref(): string | null {
   if (!clientValues.packages.includes("managers")) return null;
-  const file = managersFile();
-  const season = latestSeason();
-  return file !== null && season !== null && existsSync(file) ? managersHref(season) : null;
+  const season = currentSeason();
+  return existsSync(managersFileOf(season)) ? managersHref(season) : null;
 }
 
 /* The managers index of the season a page shows, for the links from its team names.
-   Only the latest season builds the managers routes, so a page of an older season gets null and plain names. */
+   Only the current season builds the managers routes, so a page of another season gets null and plain names. */
 export function seasonManagersHref(season: string): string | null {
-  return season === latestSeason() ? currentManagersHref() : null;
+  return season === currentSeason() ? currentManagersHref() : null;
 }
 
 /* The saved weeks of every team of a season, one list per team, for the Trend tiles of the week page of that season.
