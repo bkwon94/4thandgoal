@@ -6,7 +6,6 @@ from fastapi import APIRouter, Request
 
 from analyzer import routes as analyzer_routes
 from analyzer.cache import TeamsCache
-from analyzer.values import AnalyzerValues
 from cornerstone_api.season import check_season
 from cornerstone_api.sources import Sources
 from league.models import Trade
@@ -42,7 +41,7 @@ def _team(roster_id: int, trade: Trade, teams: dict[int, dict], players: dict[st
 
 def _build(sources: Sources, served: analyzer_routes.Served, season: int) -> dict:
     # Sleeper moves to the next leg before the banner ends, one day after the Lock, so the Lock caps the leg.
-    lock = served.client.values.package(AnalyzerValues).lock
+    lock = served.client.lock
     leg, transactions = sources.fetch_transactions(served.client.current_league_id, until=lock)
     # Sleeper gives one leg, but a transaction of another leg never belongs in the list of this one.
     trades = sorted(parse_trades([each for each in transactions if each.leg == leg]),

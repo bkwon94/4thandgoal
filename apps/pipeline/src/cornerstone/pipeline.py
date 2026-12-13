@@ -641,6 +641,11 @@ def run_week_sim(
     return write_week_sim(week_sim_file(sim, names), build_dir(client.folder)) if sim is not None else None
 
 
+# The saved week of CPC that the fixtures of the sim page tests read. The fixtures pin it, so it is no season setting.
+SIM_FIXTURE_SEASON = 2026
+SIM_FIXTURE_WEEK = 10
+
+
 def run_sim_fixtures(season: int, week: int, out: Path, *, client: Client) -> list[str]:
     """Write the playoff fixtures of the sim page tests into `out`: the week files of the playoff weeks and the season
     end, each from the inputs of `week` with the later weeks played as stored run 1 (ACCEPTANCE.md). It reads the

@@ -1,10 +1,13 @@
 /**
  * The Topics that the manager opened, kept in local storage next to Your team: each team keeps the fact of each opened
- * Topic for one week. A new fact or a new week brings the Topic back to the Suggestions (decision 02).
+ * Topic for one week of one season. A new fact, a new week, or a new season brings the Topic back to the Suggestions
+ * (decision 02).
  */
+import { inSeason, type StoreSeasons } from "@cpc/league/stored-season";
+
 export const OPENED_KEY = "cpc.opened-topics";
 
-type Opened = Record<string, { week: number; topics: Record<string, string> }>;
+type Opened = Record<string, { season?: number; week: number; topics: Record<string, string> }>;
 
 function readAll(): Opened {
   try {
@@ -16,10 +19,19 @@ function readAll(): Opened {
   }
 }
 
-/* The opened Topics of one team in this week, each with the fact it had at the open. An older week reads as none. */
-export function getOpened(teamId: number, week: number): Record<string, string> {
+/* The opened Topics of one team in this season and week, each with the fact it had at the open. Another season or an
+   older week reads as none. */
+export function getOpened(
+  teamId: number,
+  week: number,
+  seasons: StoreSeasons,
+): Record<string, string> {
   const entry = readAll()[String(teamId)];
-  return entry && entry.week === week && entry.topics && typeof entry.topics === "object"
+  return entry &&
+    inSeason(entry.season, seasons) &&
+    entry.week === week &&
+    entry.topics &&
+    typeof entry.topics === "object"
     ? entry.topics
     : {};
 }
@@ -27,12 +39,13 @@ export function getOpened(teamId: number, week: number): Record<string, string> 
 export function markOpened(
   teamId: number,
   week: number,
+  seasons: StoreSeasons,
   topic: string,
   fact: string,
 ): Record<string, string> {
   const all = readAll();
-  const topics = { ...getOpened(teamId, week), [topic]: fact };
-  all[String(teamId)] = { week, topics };
+  const topics = { ...getOpened(teamId, week, seasons), [topic]: fact };
+  all[String(teamId)] = { season: seasons.season, week, topics };
   try {
     localStorage.setItem(OPENED_KEY, JSON.stringify(all));
   } catch {

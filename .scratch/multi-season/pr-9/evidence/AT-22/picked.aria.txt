@@ -1,0 +1,27 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - text: Good evening · Week 7
+    - heading "Ask about Bengals Buddies" [level=1]
+    - paragraph: or any team in the league.
+    - paragraph:
+      - text: Try
+      - button "who has the best roster"
+      - text: or
+      - button "week 1 results"
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+    - 'button "Your team: All You Need Is Love. Change the team"': Not your team? Change it
+  - dialog "Ask":
+    - heading "Ask" [level=2]
+    - text: 1 of 3
+    - paragraph: Type any question about your team or your league, such as start or sit or the playoff race.
+    - button "Skip"
+    - button "Next"
+- alert

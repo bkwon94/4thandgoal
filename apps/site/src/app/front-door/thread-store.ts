@@ -1,7 +1,9 @@
 /**
  * The Thread of each team in local storage: the entries that the manager opened this fantasy week, oldest first.
- * The week of the latest build keys each Thread, so the Tuesday build starts an empty one (decision 05).
+ * The season and the week of the latest build key each Thread, so the Tuesday build starts an empty one (decision 05),
+ * and week N of a later season never shows the Thread of week N of an earlier season.
  */
+import { inSeason, type StoreSeasons } from "@cpc/league/stored-season";
 import type { ThreadItem } from "./ask-thread";
 import { personalResultSchema } from "./personal-stream";
 import { tradeAnswerSchema } from "./trade-api";
@@ -35,7 +37,7 @@ function kept(item: ThreadItem): item is ThreadEntry {
   return KEPT.has(item.kind);
 }
 
-type Threads = Record<string, { week: number; entries: ThreadEntry[] }>;
+type Threads = Record<string, { season?: number; week: number; entries: ThreadEntry[] }>;
 
 function readAll(): Threads {
   try {
@@ -57,20 +59,26 @@ function writeAll(all: Threads): void {
   }
 }
 
-/* The Thread of one team in this week. A Thread of an older week reads as empty. */
-export function getThread(teamId: number, week: number): ThreadEntry[] {
+/* The Thread of one team in this season and week. A Thread of another season or an older week reads as empty. */
+export function getThread(teamId: number, week: number, seasons: StoreSeasons): ThreadEntry[] {
   const entry = readAll()[String(teamId)];
-  if (!entry || entry.week !== week || !Array.isArray(entry.entries)) return [];
+  if (!entry || !inSeason(entry.season, seasons) || entry.week !== week) return [];
+  if (!Array.isArray(entry.entries)) return [];
   return entry.entries.filter((item) => item && typeof item === "object" && kept(item));
 }
 
-/* Keep the Thread of one team for this week. Only the kinds that mean something after a reload stay. */
-export function saveThread(teamId: number, week: number, items: ThreadItem[]): void {
+/* Keep the Thread of one team for this season and week. Only the kinds that mean something after a reload stay. */
+export function saveThread(
+  teamId: number,
+  week: number,
+  seasons: StoreSeasons,
+  items: ThreadItem[],
+): void {
   const entries = items.filter(kept);
-  writeAll({ ...readAll(), [String(teamId)]: { week, entries } });
+  writeAll({ ...readAll(), [String(teamId)]: { season: seasons.season, week, entries } });
 }
 
-/* Clear empties the Thread of this week for one team. The Threads of the other teams stay. */
-export function clearThread(teamId: number, week: number): void {
-  writeAll({ ...readAll(), [String(teamId)]: { week, entries: [] } });
+/* Clear empties the Thread of this season and week for one team. The Threads of the other teams stay. */
+export function clearThread(teamId: number, week: number, seasons: StoreSeasons): void {
+  writeAll({ ...readAll(), [String(teamId)]: { season: seasons.season, week, entries: [] } });
 }

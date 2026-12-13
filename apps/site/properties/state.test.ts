@@ -3,6 +3,7 @@ import {
   backReturns,
   isBusy,
   isCloseControl,
+  keptRosterId,
   leftByLink,
   reloadKeeps,
   showsMoreThanOneDialog,
@@ -100,6 +101,19 @@ describe("shownTeams", () => {
 
   it("gives the whole text when it holds no known name", () => {
     expect(shownTeams(team({ shown: ["Your team Bo Girds"] }))).toEqual(["Your team Bo Girds"]);
+  });
+});
+
+describe("keptRosterId", () => {
+  it("reads a bare roster id and the team of a value with its season", () => {
+    expect(keptRosterId("3")).toBe("3");
+    expect(keptRosterId(JSON.stringify({ season: 2027, team: 3 }))).toBe("3");
+  });
+
+  it("reads no value and a bad value as no roster id", () => {
+    expect(keptRosterId(null)).toBeNull();
+    expect(keptRosterId("abc")).toBeNull();
+    expect(keptRosterId(JSON.stringify({ season: 2027 }))).toBeNull();
   });
 });
 

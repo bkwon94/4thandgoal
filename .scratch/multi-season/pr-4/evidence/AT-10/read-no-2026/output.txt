@@ -1,0 +1,5 @@
+$ grep -cE '/2026/managers/|^fail:|^FAIL' .scratch/multi-season/pr-4/evidence/AT-10/smoke/smoke.log
+--- stdout
+0
+--- stderr
+exit code: 1

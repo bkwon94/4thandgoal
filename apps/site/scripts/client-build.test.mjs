@@ -263,8 +263,7 @@ describe("the client build", () => {
     const omitted = tempRepo(
       CPC_TOML.replace('"analyzer", ', "")
         .replaceAll('  { package = "analyzer", label = "Trade Analyzer" },\n', "")
-        .replace(/\[values\.analyzer\]\n(?:.*\n)*?lock = .*\n/, "")
-        .replace(/deadline_week = .*\n/, ""),
+        .replace("[values.analyzer]\nfinder = true\n", ""),
     );
     buildClient(omitted);
     const without = readFileSync(join(omitted.site, "src", "generated", "registry.ts"), "utf8");
@@ -553,7 +552,11 @@ describe("the client build", () => {
     expect(routeFiles(repo.site)).toContain("(client)/[season]/managers/page.tsx");
     published(repo.root, "cpc", "2027/week-01/page.json");
     buildClient(repo);
-    expect(clientValuesOf(repo.site)).toMatchObject({ season: 2027, leagueId: "2" });
+    expect(clientValuesOf(repo.site)).toMatchObject({
+      season: 2027,
+      firstSeason: 2026,
+      leagueId: "2",
+    });
     expect(routeFiles(repo.site)).not.toContain("(client)/[season]/managers/page.tsx");
   });
 
@@ -590,7 +593,46 @@ describe("the client build", () => {
 
   it("fails on a Lock with no UTC offset and names the key", () => {
     const repo = tempRepo(CPC_TOML.replace(/lock = .*\n/, 'lock = "2026-11-24T00:00:00"\n'));
-    expect(() => buildClient(repo)).toThrow("- values.analyzer.lock:");
+    expect(() => buildClient(repo)).toThrow("- seasons.2026.lock:");
+  });
+
+  it("fails on a Lock or a deadline_week under [values.analyzer] and names the season table", () => {
+    const repo = tempRepo(
+      CPC_TOML.replace(
+        "finder = true",
+        'finder = true\nlock = "2026-11-24T00:00:00-05:00"\ndeadline_week = true',
+      ),
+    );
+    expect(() => buildClient(repo)).toThrow(
+      "- values.analyzer.lock: sits in the season table. Move it to [seasons.2026].\n" +
+        "- values.analyzer.deadline_week: sits in the season table. Move it to [seasons.2026].",
+    );
+  });
+
+  it("takes the Lock and deadline_week of the current season only", () => {
+    const repo = tempRepo(
+      CPC_TOML.replace(
+        "[seasons.2026]",
+        '[seasons.2027]\nprovider = "sleeper"\nleague_id = "2"\n\n[seasons.2026]',
+      ),
+    );
+    published(repo.root, "cpc", "2026/week-13/page.json");
+    const after2026Lock = Date.parse("2027-09-15T12:00:00-04:00");
+    buildClient({ ...repo, now: after2026Lock });
+    expect(clientValuesOf(repo.site)).toMatchObject({
+      season: 2026,
+      lock: Date.parse("2026-11-24T05:00:00Z"),
+      tradesClosed: true,
+      deadlineWeek: true,
+    });
+    published(repo.root, "cpc", "2027/week-01/page.json");
+    buildClient({ ...repo, now: after2026Lock });
+    expect(clientValuesOf(repo.site)).toMatchObject({
+      season: 2027,
+      lock: null,
+      tradesClosed: false,
+      deadlineWeek: false,
+    });
   });
 
   it("writes the menu items of client.toml into the client values", () => {
