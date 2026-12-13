@@ -1,0 +1,17 @@
+$ python3 /private/tmp/claude-503/s/001277744628/scratchpad/pr-11/points_for.py /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-past-season-ZjLFFa/clients/cpc/published/2025/managers.json
+--- stdout
+season 2025 through week 13
+1539.3 Chili's Baby Back Gibbs
+1473.64 Lil Fridge
+1443.57 Teez Nuts
+1430.68 Bo Girds
+1429.74 💿 🐑
+1391.27 The Blue Tent
+1388.41 Omarion Himpton
+1357.95 Bengals Buddies
+1233.94 Unsolicited Dak Picks
+1233.8 Nico Collinsizer
+1228.21 Immaculate Concepcion
+1220.1 NFC Least
+--- stderr
+exit code: 0
