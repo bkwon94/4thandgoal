@@ -9,7 +9,7 @@ import { join, relative } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, setDefaultTimeout } from "bun:test";
 import { parse } from "smol-toml";
 import { buildClient, REPO_ROOT } from "../client-build.mjs";
-import { seasonRoot } from "./season-state.mjs";
+import { recipeSeason, seasonRoot } from "./season-state.mjs";
 
 setDefaultTimeout(120_000);
 
@@ -226,5 +226,22 @@ describe("a season state", () => {
 
   it("changes no file under clients/", () => {
     expect(clientsStatus()).toBe(STATUS_BEFORE);
+  });
+});
+
+describe("the season of a recipe", () => {
+  const repoSeason = Math.max(...tablesOf(REPO_ROOT).map(Number));
+
+  it("is the current season of the repo client with no instance", () => {
+    expect(recipeSeason(null)).toBe(repoSeason);
+  });
+
+  it("is the current season of the root of the season state of the instance", () => {
+    for (const [state, season] of [
+      ["table-only", repoSeason],
+      ["two-seasons", repoSeason + 1],
+      ["past-season", repoSeason - 1],
+    ])
+      expect(recipeSeason({ client: SLUG, season: { state, root: make(state) } })).toBe(season);
   });
 });

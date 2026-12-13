@@ -65,7 +65,7 @@ const week = (bullets: SmokeBullet[], route = "/week/"): SmokeFeature => ({
 async function smoke(
   pages: Record<string, string>,
   features: SmokeFeature[],
-  options: { tradesClosed?: boolean; api?: (url: string) => string } = {},
+  options: { tradesClosed?: boolean; season?: number; api?: (url: string) => string } = {},
 ) {
   const { dir, out } = site(pages);
   const server = await serveDir(dir);
@@ -77,6 +77,7 @@ async function smoke(
       api: options.api?.(server.url),
       out,
       tradesClosed: options.tradesClosed,
+      season: options.season,
       log: (line) => lines.push(line),
     });
     return { result, lines, out };
@@ -93,15 +94,15 @@ test("a green recipe logs one ok: line per bullet at 390 in WebKit and at 1280 i
   const { result, lines, out } = await smoke({ week: WEEK_PAGE }, [week([SEE_WEEK, proof])]);
   expect(result.failures).toEqual([]);
   expect(verdicts(lines)).toEqual([
-    "ok: Week report 390x660 webkit: Open the page",
-    "ok: Week report 390x660 webkit: See the week",
-    "ok: Week report 390x660 webkit: Proof",
-    "ok: Week report 390x660 webkit: Close",
+    "ok: Week report 390x660 webkit: Open the page at /week/",
+    "ok: Week report 390x660 webkit: See the week at /week/",
+    "ok: Week report 390x660 webkit: Proof at /week/",
+    "ok: Week report 390x660 webkit: Close at /week/",
     expect.stringMatching(/^PASS Week report 390x660 webkit in [\d.]+ s$/),
-    "ok: Week report 1280x800 chromium: Open the page",
-    "ok: Week report 1280x800 chromium: See the week",
-    "ok: Week report 1280x800 chromium: Proof",
-    "ok: Week report 1280x800 chromium: Close",
+    "ok: Week report 1280x800 chromium: Open the page at /week/",
+    "ok: Week report 1280x800 chromium: See the week at /week/",
+    "ok: Week report 1280x800 chromium: Proof at /week/",
+    "ok: Week report 1280x800 chromium: Close at /week/",
     expect.stringMatching(/^PASS Week report 1280x800 chromium in [\d.]+ s$/),
   ]);
   for (const [size, width] of [
@@ -111,6 +112,19 @@ test("a green recipe logs one ok: line per bullet at 390 in WebKit and at 1280 i
     expect(readFileSync(join(out, "week-report", size, "week.png")).readUInt32BE(16)).toBe(width);
   expect(lines.at(-1)).toBe("Smoke run: 1 feature, 1 passed, 0 failed");
   expect(readFileSync(join(out, "smoke.log"), "utf8")).toBe(`${lines.join("\n")}\n`);
+});
+
+test("a route with <season> opens the route of the given season, and each ok: line names the route", async () => {
+  const { result, lines } = await smoke(
+    { "2027/week": WEEK_PAGE },
+    [week([SEE_WEEK], "/<season>/week/")],
+    {
+      season: 2027,
+    },
+  );
+  expect(result.failures).toEqual([]);
+  expect(lines).toContain("ok: Week report 390x660 webkit: Open the page at /2027/week/");
+  expect(lines).toContain("ok: Week report 1280x800 chromium: See the week at /2027/week/");
 });
 
 test("two features start each browser one time, and the log says so", async () => {
@@ -177,7 +191,7 @@ test("a bullet whose condition differs from the build logs skipped:, and the bul
     expect(lines).toContain(
       `skipped: Week report ${size}: Grade a trade (Trades open): the build has Trades closed`,
     );
-    expect(lines).toContain(`ok: Week report ${size}: See the week (Trades closed)`);
+    expect(lines).toContain(`ok: Week report ${size}: See the week (Trades closed) at /week/`);
   }
   const reopened = await smoke({ week: WEEK_PAGE }, [week([closed])], { tradesClosed: false });
   expect(reopened.lines).toContain(
@@ -202,7 +216,9 @@ test("a bullet with a list of sizes runs only at those sizes, and logs skipped: 
   );
   const { result, lines } = await smoke({ week: WEEK_PAGE }, [week([menu, nav])]);
   expect(result.failures).toEqual([]);
-  expect(lines).toContain("ok: Week report 390x660 webkit: Open the menu (phone, tablet)");
+  expect(lines).toContain(
+    "ok: Week report 390x660 webkit: Open the menu (phone, tablet) at /week/",
+  );
   expect(lines).toContain(
     "skipped: Week report 390x660 webkit: Open the site menu (tablet-wide, desktop): the size is phone",
   );
@@ -210,7 +226,7 @@ test("a bullet with a list of sizes runs only at those sizes, and logs skipped: 
     "skipped: Week report 1280x800 chromium: Open the menu (phone, tablet): the size is desktop",
   );
   expect(lines).toContain(
-    "ok: Week report 1280x800 chromium: Open the site menu (tablet-wide, desktop)",
+    "ok: Week report 1280x800 chromium: Open the site menu (tablet-wide, desktop) at /week/",
   );
 });
 

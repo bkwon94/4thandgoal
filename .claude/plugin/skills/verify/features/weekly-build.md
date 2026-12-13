@@ -22,10 +22,10 @@ Preconditions:
 - `git status --short clients/` prints nothing, so the restore loses no change.
 - No instance is needed.
 
-- **Rebuild the facts.** Rebuild the facts of cpc week 13. Run `bin/verify run --out <proof>/facts -- make -C apps/pipeline facts CLIENT=cpc WEEK=13`. The output ends with `clients/cpc/data/2026/week-13/facts.json` and `exit code: 0`.
-- **Write the page data.** Write `page.json` of cpc week 13. Run `bin/verify run --out <proof>/page-json -- make -C apps/pipeline page-json CLIENT=cpc WEEK=13`. The output ends with `clients/cpc/build/2026/week-13/page.json` and `exit code: 0`.
-- **Read the week back.** Read the season and the week of the written file. Run `bin/verify run --out <proof>/read -- python3 -c "import json, sys; page = json.load(open(sys.argv[1])); print(sys.argv[1], {key: page[key] for key in sys.argv[2:]})" clients/cpc/build/2026/week-13/page.json season week`. The stdout reads `clients/cpc/build/2026/week-13/page.json {'season': 2026, 'week': 13}`.
-- **Restore the files.** Put back each file that the rebuild wrote. Run `bin/verify run --out <proof>/restore -- git checkout -- clients/cpc/data/2026/week-13 clients/cpc/build/2026/week-13`. The output ends with `exit code: 0`, and `git status --short clients/` prints nothing.
+- **Rebuild the facts.** Rebuild the facts of cpc week 13. Run `bin/verify run --out <proof>/facts -- make -C apps/pipeline facts CLIENT=cpc WEEK=13`. The output ends with `clients/cpc/data/<season>/week-13/facts.json` and `exit code: 0`.
+- **Write the page data.** Write `page.json` of cpc week 13. Run `bin/verify run --out <proof>/page-json -- make -C apps/pipeline page-json CLIENT=cpc WEEK=13`. The output ends with `clients/cpc/build/<season>/week-13/page.json` and `exit code: 0`.
+- **Read the week back.** Read the season and the week of the written file. Run `bin/verify run --out <proof>/read -- python3 -c "import json, sys; page = json.load(open(sys.argv[1])); print(sys.argv[1], {key: page[key] for key in sys.argv[2:]})" clients/cpc/build/<season>/week-13/page.json season week`. The stdout reads `clients/cpc/build/<season>/week-13/page.json {'season': <season>, 'week': 13}`, with the current season in place of `<season>`.
+- **Restore the files.** Put back each file that the rebuild wrote. Run `bin/verify run --out <proof>/restore -- git checkout -- clients/cpc/data/<season>/week-13 clients/cpc/build/<season>/week-13`. The output ends with `exit code: 0`, and `git status --short clients/` prints nothing.
 
 ## Gotchas
 

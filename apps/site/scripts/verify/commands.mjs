@@ -15,6 +15,9 @@ export const SEASON_STATES = ["table-only", "two-seasons", "past-season"];
 /* The proof folder of a command of a recipe. map drive and the smoke run put a real folder in its place. */
 export const PROOF = "<proof>";
 
+/* The current season of the instance in a command of a recipe (ADR 0045). map drive and the smoke run put it in its place. */
+export const SEASON = "<season>";
+
 /* The words of a command as the shell reads them: single and double quotes group a word, and the quotes go. */
 export function splitWords(command) {
   const words = [];
