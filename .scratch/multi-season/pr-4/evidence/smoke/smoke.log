@@ -1,0 +1,188 @@
+browser webkit: start
+browser chromium: start
+ok: Front door 390x660 webkit: Open the front door at /
+ok: Front door 390x660 webkit: Pick a team at /
+ok: Front door 390x660 webkit: Skip the Tour at /
+ok: Front door 390x660 webkit: Ask a question at /
+ok: Front door 390x660 webkit: Send the passphrase at /
+ok: Front door 390x660 webkit: Read the answer at /
+ok: Front door 390x660 webkit: Proof at /
+ok: Front door 390x660 webkit: Close at /
+PASS Front door 390x660 webkit in 14.7 s
+ok: Week report 390x660 webkit: Start on another page at /rankings/
+ok: Week report 390x660 webkit: Open the menu (phone, tablet) at /rankings/
+ok: Week report 390x660 webkit: Open the latest week (phone, tablet) at /2026/week-13/
+skipped: Week report 390x660 webkit: Open the latest week (tablet-wide, desktop): the size is phone
+ok: Week report 390x660 webkit: Proof of the hero at /2026/week-13/
+ok: Week report 390x660 webkit: Read the chapters at /2026/week-13/
+ok: Week report 390x660 webkit: Open a recap at /2026/week-13/
+ok: Week report 390x660 webkit: Open a past week (phone, tablet) at /2026/week-12/
+skipped: Week report 390x660 webkit: Open a past week (tablet-wide, desktop): the size is phone
+ok: Week report 390x660 webkit: Open the week before at /2026/week-11/
+ok: Week report 390x660 webkit: Close at /2026/week-11/
+PASS Week report 390x660 webkit in 6.5 s
+ok: Week report 810x980 webkit: Start on another page at /rankings/
+ok: Week report 810x980 webkit: Open the menu (phone, tablet) at /rankings/
+ok: Week report 810x980 webkit: Open the latest week (phone, tablet) at /2026/week-13/
+skipped: Week report 810x980 webkit: Open the latest week (tablet-wide, desktop): the size is tablet
+ok: Week report 810x980 webkit: Proof of the hero at /2026/week-13/
+ok: Week report 810x980 webkit: Read the chapters at /2026/week-13/
+ok: Week report 810x980 webkit: Open a recap at /2026/week-13/
+ok: Week report 810x980 webkit: Open a past week (phone, tablet) at /2026/week-12/
+skipped: Week report 810x980 webkit: Open a past week (tablet-wide, desktop): the size is tablet
+ok: Week report 810x980 webkit: Open the week before at /2026/week-11/
+ok: Week report 810x980 webkit: Close at /2026/week-11/
+PASS Week report 810x980 webkit in 6.4 s
+ok: Week report 1080x740 webkit: Start on another page at /rankings/
+skipped: Week report 1080x740 webkit: Open the menu (phone, tablet): the size is tablet-wide
+skipped: Week report 1080x740 webkit: Open the latest week (phone, tablet): the size is tablet-wide
+ok: Week report 1080x740 webkit: Open the latest week (tablet-wide, desktop) at /2026/week-13/
+ok: Week report 1080x740 webkit: Proof of the hero at /2026/week-13/
+ok: Week report 1080x740 webkit: Read the chapters at /2026/week-13/
+ok: Week report 1080x740 webkit: Open a recap at /2026/week-13/
+skipped: Week report 1080x740 webkit: Open a past week (phone, tablet): the size is tablet-wide
+ok: Week report 1080x740 webkit: Open a past week (tablet-wide, desktop) at /2026/week-12/
+ok: Week report 1080x740 webkit: Open the week before at /2026/week-11/
+ok: Week report 1080x740 webkit: Close at /2026/week-11/
+PASS Week report 1080x740 webkit in 4.9 s
+ok: Week report 1280x800 chromium: Start on another page at /rankings/
+skipped: Week report 1280x800 chromium: Open the menu (phone, tablet): the size is desktop
+skipped: Week report 1280x800 chromium: Open the latest week (phone, tablet): the size is desktop
+ok: Week report 1280x800 chromium: Open the latest week (tablet-wide, desktop) at /2026/week-13/
+ok: Week report 1280x800 chromium: Proof of the hero at /2026/week-13/
+ok: Week report 1280x800 chromium: Read the chapters at /2026/week-13/
+ok: Week report 1280x800 chromium: Open a recap at /2026/week-13/
+skipped: Week report 1280x800 chromium: Open a past week (phone, tablet): the size is desktop
+ok: Week report 1280x800 chromium: Open a past week (tablet-wide, desktop) at /2026/week-12/
+ok: Week report 1280x800 chromium: Open the week before at /2026/week-11/
+ok: Week report 1280x800 chromium: Close at /2026/week-11/
+PASS Week report 1280x800 chromium in 4.0 s
+ok: Managers 390x660 webkit: Start on another page at /rankings/
+ok: Managers 390x660 webkit: Open the index (phone, tablet) at /2026/managers/
+skipped: Managers 390x660 webkit: Open the index (tablet-wide, desktop): the size is phone
+ok: Managers 390x660 webkit: Proof of the index at /2026/managers/
+ok: Managers 390x660 webkit: Open a card at /2026/managers/
+ok: Managers 390x660 webkit: Proof of the card at /2026/managers/
+ok: Managers 390x660 webkit: Open the manager page at /2026/managers/3/
+ok: Managers 390x660 webkit: Proof of the manager page at /2026/managers/3/
+ok: Managers 390x660 webkit: Close at /2026/managers/3/
+PASS Managers 390x660 webkit in 4.5 s
+ok: Managers 810x980 webkit: Start on another page at /rankings/
+ok: Managers 810x980 webkit: Open the index (phone, tablet) at /2026/managers/
+skipped: Managers 810x980 webkit: Open the index (tablet-wide, desktop): the size is tablet
+ok: Managers 810x980 webkit: Proof of the index at /2026/managers/
+ok: Managers 810x980 webkit: Open a card at /2026/managers/
+ok: Managers 810x980 webkit: Proof of the card at /2026/managers/
+ok: Managers 810x980 webkit: Open the manager page at /2026/managers/3/
+ok: Managers 810x980 webkit: Proof of the manager page at /2026/managers/3/
+ok: Managers 810x980 webkit: Close at /2026/managers/3/
+PASS Managers 810x980 webkit in 4.5 s
+ok: Managers 1080x740 webkit: Start on another page at /rankings/
+skipped: Managers 1080x740 webkit: Open the index (phone, tablet): the size is tablet-wide
+ok: Managers 1080x740 webkit: Open the index (tablet-wide, desktop) at /2026/managers/
+ok: Managers 1080x740 webkit: Proof of the index at /2026/managers/
+ok: Managers 1080x740 webkit: Open a card at /2026/managers/
+ok: Managers 1080x740 webkit: Proof of the card at /2026/managers/
+ok: Managers 1080x740 webkit: Open the manager page at /2026/managers/3/
+ok: Managers 1080x740 webkit: Proof of the manager page at /2026/managers/3/
+ok: Managers 1080x740 webkit: Close at /2026/managers/3/
+PASS Managers 1080x740 webkit in 2.8 s
+ok: Managers 1280x800 chromium: Start on another page at /rankings/
+skipped: Managers 1280x800 chromium: Open the index (phone, tablet): the size is desktop
+ok: Managers 1280x800 chromium: Open the index (tablet-wide, desktop) at /2026/managers/
+ok: Managers 1280x800 chromium: Proof of the index at /2026/managers/
+ok: Managers 1280x800 chromium: Open a card at /2026/managers/
+ok: Managers 1280x800 chromium: Proof of the card at /2026/managers/
+ok: Managers 1280x800 chromium: Open the manager page at /2026/managers/3/
+ok: Managers 1280x800 chromium: Proof of the manager page at /2026/managers/3/
+ok: Managers 1280x800 chromium: Close at /2026/managers/3/
+PASS Managers 1280x800 chromium in 2.2 s
+ok: Analyzer 390x660 webkit: Open the analyzer at /analyze/
+ok: Analyzer 390x660 webkit: See the closed page (Trades closed) at /analyze/
+ok: Analyzer 390x660 webkit: Proof of the closed page (Trades closed) at /analyze/
+skipped: Analyzer 390x660 webkit: Give the passphrase (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Pick your team (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Pick team two (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Add a player to your side (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Add a player to team two (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Grade the trade (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Proof of the grade (Trades open): the build has Trades closed
+ok: Analyzer 390x660 webkit: Close at /analyze/
+PASS Analyzer 390x660 webkit in 1.1 s
+ok: Power rankings 390x660 webkit: Open the ladder at /rankings/
+ok: Power rankings 390x660 webkit: See the latest week at /rankings/
+ok: Power rankings 390x660 webkit: Proof of the latest week at /rankings/
+ok: Power rankings 390x660 webkit: Switch the week at /rankings/
+ok: Power rankings 390x660 webkit: Open the details of a row at /rankings/
+ok: Power rankings 390x660 webkit: Proof of the past week at /rankings/
+ok: Power rankings 390x660 webkit: Menu entry (phone, tablet) at /rankings/
+skipped: Power rankings 390x660 webkit: Menu entry (tablet-wide, desktop): the size is phone
+ok: Power rankings 390x660 webkit: Close at /rankings/
+PASS Power rankings 390x660 webkit in 3.2 s
+ok: Power rankings 1280x800 chromium: Open the ladder at /rankings/
+ok: Power rankings 1280x800 chromium: See the latest week at /rankings/
+ok: Power rankings 1280x800 chromium: Proof of the latest week at /rankings/
+ok: Power rankings 1280x800 chromium: Switch the week at /rankings/
+ok: Power rankings 1280x800 chromium: Open the details of a row at /rankings/
+ok: Power rankings 1280x800 chromium: Proof of the past week at /rankings/
+skipped: Power rankings 1280x800 chromium: Menu entry (phone, tablet): the size is desktop
+ok: Power rankings 1280x800 chromium: Menu entry (tablet-wide, desktop) at /rankings/
+ok: Power rankings 1280x800 chromium: Close at /rankings/
+PASS Power rankings 1280x800 chromium in 2.1 s
+ok: Midseason report 390x660 webkit: Open the report at /midseason/2026/
+ok: Midseason report 390x660 webkit: Proof of the top at /midseason/2026/
+ok: Midseason report 390x660 webkit: Jump to an act at /midseason/2026/
+ok: Midseason report 390x660 webkit: Sim the season at /midseason/2026/
+ok: Midseason report 390x660 webkit: Wait for the end at /midseason/2026/
+ok: Midseason report 390x660 webkit: Proof of the sim at /midseason/2026/
+ok: Midseason report 390x660 webkit: Close at /midseason/2026/
+PASS Midseason report 390x660 webkit in 23.5 s
+ok: Midseason report 1280x800 chromium: Open the report at /midseason/2026/
+ok: Midseason report 1280x800 chromium: Proof of the top at /midseason/2026/
+ok: Midseason report 1280x800 chromium: Jump to an act at /midseason/2026/
+ok: Midseason report 1280x800 chromium: Sim the season at /midseason/2026/
+ok: Midseason report 1280x800 chromium: Wait for the end at /midseason/2026/
+ok: Midseason report 1280x800 chromium: Proof of the sim at /midseason/2026/
+ok: Midseason report 1280x800 chromium: Close at /midseason/2026/
+PASS Midseason report 1280x800 chromium in 23.6 s
+ok: The Race 390x660 webkit: Start on another page at /rankings/
+ok: The Race 390x660 webkit: Open the page (phone, tablet) at /sim/2026/
+skipped: The Race 390x660 webkit: Open the page (tablet-wide, desktop): the size is phone
+ok: The Race 390x660 webkit: Pick a team at /sim/2026/
+ok: The Race 390x660 webkit: Proof of the odds at /sim/2026/
+ok: The Race 390x660 webkit: Sim the next week at /sim/2026/
+ok: The Race 390x660 webkit: Proof of the sim at /sim/2026/
+ok: The Race 390x660 webkit: Close the replay at /sim/2026/
+ok: The Race 390x660 webkit: Close at /sim/2026/
+PASS The Race 390x660 webkit in 2.9 s
+ok: The Race 810x980 webkit: Start on another page at /rankings/
+ok: The Race 810x980 webkit: Open the page (phone, tablet) at /sim/2026/
+skipped: The Race 810x980 webkit: Open the page (tablet-wide, desktop): the size is tablet
+ok: The Race 810x980 webkit: Pick a team at /sim/2026/
+ok: The Race 810x980 webkit: Proof of the odds at /sim/2026/
+ok: The Race 810x980 webkit: Sim the next week at /sim/2026/
+ok: The Race 810x980 webkit: Proof of the sim at /sim/2026/
+ok: The Race 810x980 webkit: Close the replay at /sim/2026/
+ok: The Race 810x980 webkit: Close at /sim/2026/
+PASS The Race 810x980 webkit in 2.9 s
+ok: The Race 1080x740 webkit: Start on another page at /rankings/
+skipped: The Race 1080x740 webkit: Open the page (phone, tablet): the size is tablet-wide
+ok: The Race 1080x740 webkit: Open the page (tablet-wide, desktop) at /sim/2026/
+ok: The Race 1080x740 webkit: Pick a team at /sim/2026/
+ok: The Race 1080x740 webkit: Proof of the odds at /sim/2026/
+ok: The Race 1080x740 webkit: Sim the next week at /sim/2026/
+ok: The Race 1080x740 webkit: Proof of the sim at /sim/2026/
+ok: The Race 1080x740 webkit: Close the replay at /sim/2026/
+ok: The Race 1080x740 webkit: Close at /sim/2026/
+PASS The Race 1080x740 webkit in 1.8 s
+ok: The Race 1280x800 chromium: Start on another page at /rankings/
+skipped: The Race 1280x800 chromium: Open the page (phone, tablet): the size is desktop
+ok: The Race 1280x800 chromium: Open the page (tablet-wide, desktop) at /sim/2026/
+ok: The Race 1280x800 chromium: Pick a team at /sim/2026/
+ok: The Race 1280x800 chromium: Proof of the odds at /sim/2026/
+ok: The Race 1280x800 chromium: Sim the next week at /sim/2026/
+ok: The Race 1280x800 chromium: Proof of the sim at /sim/2026/
+ok: The Race 1280x800 chromium: Close the replay at /sim/2026/
+ok: The Race 1280x800 chromium: Close at /sim/2026/
+PASS The Race 1280x800 chromium in 1.8 s
+Smoke run: 7 features, 7 passed, 0 failed
