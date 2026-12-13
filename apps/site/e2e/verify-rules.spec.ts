@@ -539,3 +539,11 @@ test("the cleanup stops the site, the API, and the browser, frees each port, and
   expect(doctor.code).toBe(2);
   expect(doctor.last).toBe("next: bin/verify launch");
 });
+
+test("perf: a launch of cpc with a warm cache is live in 10 s or less, and its cleanup frees it", () => {
+  const launch = verify("launch", "--client", "cpc");
+  expect(launch.code, launch.lines.join("\n")).toBe(0);
+  const seconds = Number(launch.last.match(/^ok: cpc is live in ([\d.]+) s\./)?.[1]);
+  expect(seconds).toBeLessThanOrEqual(10);
+  expect(verify("cleanup").code).toBe(0);
+});

@@ -22,6 +22,7 @@ import { parse } from "smol-toml";
 import { pathsOf, readInstance, ROOT, SITE, writeInstance } from "./instance.mjs";
 import { CliError, nearest } from "./output.mjs";
 import { isAlive, pause, stopProcess } from "./processes.mjs";
+import { seasonRoot } from "./season-state.mjs";
 import { fingerprint, sourcePaths } from "./source.mjs";
 
 const SITE_SERVER = fileURLToPath(new URL("./site-server.mjs", import.meta.url));
@@ -114,6 +115,10 @@ export async function launchCommand({ flags }, { home, write }) {
     write(line);
   };
   writeFileSync(paths.source, JSON.stringify(fingerprint(ROOT, sourcePaths(client))));
+  const state = flags["season-state"];
+  const season = state ? { state, root: seasonRoot(state, client) } : undefined;
+  if (season) log(`season state ${state}: ${season.root}`);
+  const dropRoot = () => season && rmSync(season.root, { recursive: true, force: true });
   process.chdir(SITE);
   const { freePort, startApi } = await import("../../e2e/local-api.ts");
   const { buildEnv } = await import("../../e2e/evidence.ts");
@@ -127,15 +132,17 @@ export async function launchCommand({ flags }, { home, write }) {
   const listeners = process.listeners("exit");
   const start = Date.now();
   const [api, built] = await Promise.allSettled([
-    startApi({ origin, out: home, port: apiPort }),
-    build(buildEnv(client, apiUrl), join(home, "build.log")).then(() =>
-      log(`build ${client}: ${((Date.now() - start) / 1000).toFixed(1)} s`),
-    ),
+    startApi({ origin, out: home, port: apiPort, repo: season?.root }),
+    build(
+      season ? { ...buildEnv(client, apiUrl), CLIENT_ROOT: season.root } : buildEnv(client, apiUrl),
+      join(home, "build.log"),
+    ).then(() => log(`build ${client}: ${((Date.now() - start) / 1000).toFixed(1)} s`)),
   ]);
   keepAfterExit(listeners);
   const stopApi = () => (api.status === "fulfilled" ? api.value.stop() : undefined);
   if (api.status === "rejected" || built.status === "rejected") {
     await stopApi();
+    dropRoot();
     throw new CliError(1, (api.reason ?? built.reason).message);
   }
   const tradesClosed = tradesClosedOf(join(SITE, "src", "generated", "client-values.ts"));
@@ -148,6 +155,7 @@ export async function launchCommand({ flags }, { home, write }) {
     site = await startSite(paths.out, sitePort, paths.siteLog);
   } catch (error) {
     await stopApi();
+    dropRoot();
     throw new CliError(1, error.message);
   }
   writeInstance(home, {
@@ -157,6 +165,7 @@ export async function launchCommand({ flags }, { home, write }) {
     tradesClosed,
     site,
     api: { url: apiUrl, port: apiPort, pid: apiPid },
+    ...(season && { season }),
   });
   log(
     `ok: ${client} is live in ${((Date.now() - start) / 1000).toFixed(1)} s. Site ${site.url}, API ${apiUrl}`,

@@ -14,6 +14,7 @@ const HANDLERS = {
   browser: async () => (await import("./browser.mjs")).browserCommand,
   run: async () => (await import("./run.mjs")).runCommand,
   cleanup: async () => (await import("./cleanup.mjs")).cleanupCommand,
+  "season-root": async () => (await import("./season-state.mjs")).seasonRootCommand,
   map: async () => (await import("./map-command.mjs")).mapCommand,
   features: async () => (await import("./map-command.mjs")).featuresCommand,
   pick: async () => (await import("./smoke-command.mjs")).pickCommand,

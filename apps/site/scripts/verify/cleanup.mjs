@@ -51,6 +51,12 @@ export async function cleanupCommand(_, { home, write }) {
     write(await stopLine("site", instance.site.pid, false));
     write(await stopLine("API", instance.api.pid, true));
     ports.push([instance.site.port, "site"], [instance.api.port, "API"]);
+    if (instance.season) {
+      rmSync(instance.season.root, { recursive: true, force: true });
+      write(
+        `removed the root of the season state ${instance.season.state}: ${instance.season.root}`,
+      );
+    }
   }
   for (const file of [
     paths.instance,

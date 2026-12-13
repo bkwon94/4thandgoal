@@ -1,0 +1,5 @@
+$ python3 -c 'import json;print(json.load(open('\''.verify/instance.json'\''))['\''season'\''])'
+--- stdout
+{'state': 'past-season', 'root': '/var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-past-season-hrvaDC'}
+--- stderr
+exit code: 0
