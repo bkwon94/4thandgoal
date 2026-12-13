@@ -7,7 +7,7 @@ Outcome: A weekly job on the Mac runs the pstack skills `correct` and `maintain-
 
 Each skill ran one time, by hand, on 2026-12-10: `correct` as PR #141 and `maintain-verification-skill` as PR #140. Nothing starts a second run. The feature map of `4ag:verify` has had no full pass.
 
-This plan adds two signals, one job, and two checks. Brian said on 2026-12-12 to avoid Python in this repo from now on. So each new script is a `.mjs` file that Node 24 runs with no package, and the first PR holds that rule with a check. The rule covers the tooling under `scripts/` and `bin/`. The pipeline and the API stay Python apps.
+This plan adds two signals, one job, and two checks. Brian said on 2026-12-12 to avoid Python in this repo from now on. So each new script is a `.mjs` file that Node runs, with a `bun:test` test file beside it, as the scripts of the site app, and the first PR holds that rule with a check. The rule covers the tooling under `scripts/` and `bin/`. The pipeline and the API stay Python apps.
 
 - **The rule on new Python.** `scripts/python-rule.mjs` fails on a new `.py` file under `scripts/` or `bin/`. The 85 Python scripts of today stay, and a later change can move one.
 - **The rule table check.** `scripts/rule-table-rule.mjs` fails when a row of the rule table of `AGENTS.md` names a check that does not exist.
@@ -26,12 +26,12 @@ The plan adds no step to `4ag:build` or `4ag:fix`, and no variation of `reflect`
 
 | PR | Title | Depends on | Review gate |
 | --- | --- | --- | --- |
-| PR-1 | The Node lane of the root scripts and the rule on new Python | none | Brian reads it before the merge: it sets how later work runs, with a language rule and a new test lane |
+| PR-1 | The Bun lane of the root scripts and the rule on new Python | none | Brian reads it before the merge: it sets how later work runs, with a language rule and a Bun test lane |
 | PR-2 | The rule table check | PR-1 | none: it adds one check of a table that exists |
 | PR-3 | The stale signal and the upkeep job with the map step | PR-1 | Brian reads it before the merge: it sets how later work runs, with a scheduled agent and an ADR |
 | PR-4 | The corrections brief and the rules step | PR-3 | Brian reads it before the merge: the job then opens PRs that add rules |
 
-PR-2 and PR-3 each add a test to the Node lane of PR-1. PR-4 adds a step to the script of PR-3. The stale signal is in PR-3, because the map step is its only reader.
+PR-2 and PR-3 each add a test to the Bun lane of PR-1. PR-4 adds a step to the script of PR-3. The stale signal is in PR-3, because the map step is its only reader.
 
 After the merge of PR-3, Brian runs `node scripts/upkeep.mjs install` one time in the main checkout. `node scripts/upkeep.mjs status` then prints `ok: the upkeep job is loaded`.
 
@@ -50,15 +50,16 @@ Each run was on `main` at `dbece6b2`, on 2026-12-12.
 9. The corrections have sources that a script can read. Run: `gh pr list` gave 12 merged `bug-` PRs from 2026-12-10 to 2026-12-11. `gh run list --branch main` gave 10 red runs of the last 60. The comment of Brian on PR #11 holds `AT-7: FAIL`. The memory folder holds 26 feedback files.
 10. `bin/verify map check` takes 0.10 s. Run: `time bin/verify map check`.
 11. Brian said on 2026-12-12 that a run at 18:00 or later is fine for the load of the Mac.
-12. Node 24 runs a root test file with no package and no install. Run: `node --test scripts/*.test.mjs` on one probe file that calls git gave 1 pass in 0.12 s. The probe file is removed.
-13. The root has no `package.json`, and `scripts/` holds 85 Python files and no `.mjs` file. The CI job `scripts` sets up no Node version.
+12. Bun 1.4.5 runs a root test file with no package and no install. Run: `bun test ./scripts` on one probe file that calls git gave 1 pass in 0.03 s. The probe file is removed.
+13. `bun test scripts/`, with no `./`, is a name filter. Run: it ran 241 tests of 21 files of the site app, and 1 failed. So the lane must name `./scripts`.
+14. The root has no `package.json`, and `scripts/` holds 85 Python files and no `.mjs` file. The CI job `scripts` sets up no Node version and no Bun. The site jobs read the Bun version from `.bun-version`.
 
-## PR-1: The Node lane of the root scripts and the rule on new Python
+## PR-1: The Bun lane of the root scripts and the rule on new Python
 
 - [ ] Depends on: none
 - [ ] Files: `scripts/python-rule.mjs`, `scripts/python-rule.test.mjs`, `Makefile`, `.github/workflows/check.yml`, `AGENTS.md`.
-- [ ] Change: Add a Node lane to the scripts lane of `make check-fast`: it runs `node --test` on each `scripts/*.test.mjs` file, with no package and no install. Give the CI job `scripts` Node 24. Add `scripts/python-rule.mjs`. It fails on a `.py` file under `scripts/` or `bin/` that its kept list does not name. The kept list holds the 85 Python files of `main`. A test `test_<name>.py` of a kept file passes. A kept name with no file is an offense, so the list gets shorter with each delete. Add the rule and its check to the rule table of `AGENTS.md`, and one sentence that a new root script is a `.mjs` file.
-- [ ] Result: A commit that adds a Python script to `scripts/` or `bin/` fails the hook and CI, and a root script in Node has a test lane.
+- [ ] Change: Add a Bun lane to the scripts lane of `make check-fast`: it runs `bun test ./scripts`, with no package and no install. A test file imports `bun:test`, as each test of `apps/site/scripts/`. Give the CI job `scripts` the Bun version of `.bun-version`. Add `scripts/python-rule.mjs`. It fails on a `.py` file under `scripts/` or `bin/` that its kept list does not name. The kept list holds the 85 Python files of `main`. A test `test_<name>.py` of a kept file passes. A kept name with no file is an offense, so the list gets shorter with each delete. Add the rule and its check to the rule table of `AGENTS.md`, and one sentence that a new root script is a `.mjs` file with a `bun:test` test.
+- [ ] Result: A commit that adds a Python script to `scripts/` or `bin/` fails the hook and CI, and a root `.mjs` script has a test lane.
 - [ ] Unit: `scripts/python-rule.test.mjs` checks a clean folder, a new `.py` file, a new test of a kept file, and a kept name with no file, each in a temp folder.
 - [ ] Live:
 
@@ -72,13 +73,13 @@ Flow: none: the test runs a script, not the site.
 When: the builder writes the empty file `scripts/probe_rule.py`, runs `node scripts/python-rule.mjs`, then removes the file. Do not commit the file.
 Then: the exit code is 1, and one output line holds `scripts/probe_rule.py` and the words "write it as a .mjs file".
 
-- [ ] Perf: The metric is the clock time of the Node lane. The probe is `time node --test scripts/*.test.mjs`. The baseline on `main` is 0.12 s for one test file. A time above 5 s fails.
+- [ ] Perf: The metric is the clock time of the Bun lane. The probe is `time bun test ./scripts`. The baseline on `main` is 0.03 s for one test file. A time above 5 s fails.
 
 ## PR-2: The rule table check
 
 - [ ] Depends on: PR-1
 - [ ] Files: `scripts/rule-table-rule.mjs`, `scripts/rule-table-rule.test.mjs`, `AGENTS.md`.
-- [ ] Change: Add the script. It reads each row of the table "Rules and their checks" and resolves each backticked name of the Check cell: a file path, a lint rule of `packages/design/lint/rules/`, a `bin/verify` command, or a property of `apps/site/properties/spec.ts`. An offense names the line of `AGENTS.md` and the missing name. The Node lane of PR-1 runs its test, and that test runs the rule on the real table. Add its own row to the table.
+- [ ] Change: Add the script. It reads each row of the table "Rules and their checks" and resolves each backticked name of the Check cell: a file path, a lint rule of `packages/design/lint/rules/`, a `bin/verify` command, or a property of `apps/site/properties/spec.ts`. An offense names the line of `AGENTS.md` and the missing name. The Bun lane of PR-1 runs its test, and that test runs the rule on the real table. Add its own row to the table.
 - [ ] Result: A commit that removes or renames a check, and leaves its row, fails the hook and CI.
 - [ ] Unit: `scripts/rule-table-rule.test.mjs` has one case per kind of name, one case of a missing name per kind, and one case of a row with no backticked name.
 - [ ] Live:
@@ -93,7 +94,7 @@ Flow: none: the test runs a script, not the site.
 When: the builder changes `scripts/retry_rule.py` to `scripts/no_such_rule.py` in the table of `AGENTS.md`, runs `node scripts/rule-table-rule.mjs`, then restores the file. Do not commit the change.
 Then: the exit code is 1, and one output line holds `AGENTS.md:`, a line number, and `scripts/no_such_rule.py`.
 
-- [ ] Perf: n/a: the Perf box of PR-1 limits the Node lane to 5 s.
+- [ ] Perf: n/a: the Perf box of PR-1 limits the Bun lane to 5 s.
 
 ## PR-3: The stale signal and the upkeep job with the map step
 
@@ -172,7 +173,7 @@ Then: the log of the run ends with `outcome: clean` or with `outcome: changed` a
 - The Mac must be awake at 18:00 on Wednesday. launchd starts a missed job at the next wake.
 - A pstack update can change the text of the two skills. The job reads the installed version, and no check compares the texts.
 - The rules step reads names and descriptions of local memory files, and the repo is public. The prompt forbids names of managers and teams, but no check reads the PR body.
-- No run showed the Node lane in the CI job `scripts`. The build of PR-1 is the first one.
+- No run showed the Bun lane in the CI job `scripts`. The build of PR-1 is the first one.
 - The job still calls the Python scripts `worktree.py`, `queue.py`, and `heavy_run.py` as child processes. This plan moves no old script to Node.
 - `Weekly build` has no globs, so the stale signal never names it.
 
