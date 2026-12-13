@@ -1,0 +1,46 @@
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-10/.scratch/multi-season/pr-10/evidence/AT-23/answer.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - heading "Ask about 💿 🐑" [level=1]
+    - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+    - button "Clear"
+    - article "Who leads the standings?":
+      - paragraph: Who leads the standings?
+      - paragraph: Playoff odds 100%
+      - text: Clinched spot
+      - list "Rest of season":
+        - 'listitem "2-0, ends 19-9, 36% likely: 100% playoff odds"'
+        - 'listitem "1-1, ends 18-10, 23% likely: 100% playoff odds"'
+        - 'listitem "0-2, ends 17-11, 42% likely: 100% playoff odds"'
+      - list "Standings":
+        - listitem "1. Lil Fridge, 19-7, 100% playoff odds"
+        - listitem "2. Chili's Baby Back Gibbs, 17-9, 100% playoff odds"
+        - listitem "3. 💿 🐑, your team, 17-9, 100% playoff odds"
+        - listitem "4. Teez Nuts, 16-10, 100% playoff odds"
+        - listitem "5. The Blue Tent, 16-10, 100% playoff odds"
+        - listitem "6. Bengals Buddies, 15-11, 82% playoff odds, the last playoff spot"
+        - listitem "7. Bo Girds, 13-13, 18% playoff odds"
+        - listitem "8. Omarion Himpton, 12-14, 0% playoff odds"
+        - listitem "9. Nico Collinsizer, 10-16, 0% playoff odds"
+        - listitem "10. Immaculate Concepcion, 9-17, 0% playoff odds"
+        - listitem "11. Unsolicited Dak Picks, 6-20, 0% playoff odds"
+        - listitem "12. NFC Least, 6-20, 0% playoff odds"
+      - link "Open The Race":
+        - /url: /sim/2026/
+      - link "Read the full report":
+        - /url: /2026/managers/#race
+    - group "Suggestions":
+      - button "More"
+      - 'button "Start or sit: Next kickoff Sun 1:00 PM"'
+      - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+      - 'button "Weak spots: QB ranks 8th of 12"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+- alert

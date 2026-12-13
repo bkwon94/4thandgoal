@@ -7,8 +7,9 @@ import type { SitePage } from "@/app/site-pages";
 import type { PackageName } from "@/lib/client-values";
 import type { Turn } from "./chat-turns";
 
-/* The API that a call goes to: its base URL and the slug of the client. The app builds it from its config. */
-export type AskTarget = { url: string; client: string };
+/* The API that a call goes to: its base URL, the slug of the client, and the season of the build. The app builds it
+   from its config. */
+export type AskTarget = { url: string; client: string; season: number };
 
 /* The page of a Site answer that asks about the whole site, so the Thread shows the list view. */
 export const ALL_PAGES = "all";
@@ -149,5 +150,8 @@ export async function askRoute(
   passphrase: string,
   body: AskQuestion,
 ): Promise<AskAnswer> {
-  return readBody(await postClient(target, passphrase, "ask", body), askAnswerSchema);
+  return readBody(
+    await postClient(target, passphrase, "ask", { ...body, season: target.season }),
+    askAnswerSchema,
+  );
 }

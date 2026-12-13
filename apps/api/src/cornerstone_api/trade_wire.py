@@ -6,6 +6,7 @@ from fastapi import APIRouter, Request
 
 from analyzer import routes as analyzer_routes
 from analyzer.cache import TeamsCache
+from cornerstone_api.season import check_season
 from cornerstone_api.sources import Sources
 from league.models import Trade
 from league.parse import parse_trades
@@ -60,12 +61,14 @@ def _build(sources: Sources, served: analyzer_routes.Served, season: int) -> dic
 
 
 @router.get("/deadline/trades")
-def trades(request: Request, served: analyzer_routes.ServedClient) -> dict:
-    """The accepted trades of the leg that Sleeper is in, capped at the week of the Lock, newest first by the time Sleeper accepted them."""
+def trades(request: Request, served: analyzer_routes.ServedClient, season: int | None = None) -> dict:
+    """The accepted trades of the leg that Sleeper is in, capped at the week of the Lock, newest first by the time Sleeper accepted them.
+    The `season` of the query is the season of the build of the page, and None is the current season."""
     slug = served.client.slug
-    season = served.client.current_season
+    current = served.client.current_season
+    check_season(season, current)
     wire = request.app.state.trade_wires[slug].get_or_build(
-        season, lambda: _build(request.app.state.sources[slug], served, season))
+        current, lambda: _build(request.app.state.sources[slug], served, current))
     # A new trade moves players, so the fair warm-up asks the fair questions of the offers that hold them (decision 19).
     request.app.state.fair_warmer.trades_seen(slug, [trade["transaction_id"] for trade in wire["trades"]])
     return wire

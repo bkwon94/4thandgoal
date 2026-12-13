@@ -5,8 +5,9 @@
 import { whatIfAnswerSchema } from "../schema/what-if";
 import type { SetResult, WhatIfAnswer } from "../schema/sim-types";
 
-/* The API that a call goes to: its base URL and the slug of the client. The app builds it from its config. */
-export type WhatIfTarget = { url: string; client: string };
+/* The API that a call goes to: its base URL, the slug of the client, and the season of the build. The app builds it
+   from its config. */
+export type WhatIfTarget = { url: string; client: string; season: number };
 
 /* One What-if: Your team and its set results, at most one for each week left. */
 export type WhatIfAsk = { you: number; set: SetResult[] };
@@ -43,7 +44,7 @@ export function whatIfApi(target: WhatIfTarget): WhatIfApi {
       response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(ask),
+        body: JSON.stringify({ ...ask, season: target.season }),
         signal,
       });
     } catch (error) {

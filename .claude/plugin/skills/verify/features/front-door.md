@@ -40,3 +40,4 @@ Preconditions:
 - The kept team `cpc.your-team` holds its season, such as `{"season":<season>,"team":1}`. A bare roster id from an older build counts as the first season of the client. With `--season-state two-seasons`, a team of the first season reads as no pick, so the dialog "Which team is yours?" opens again.
 - The names of the radios and of the h1 hold team names and records, which change each week. Use the first radio and the text "Ask about".
 - The status "Checked" has no accessible name, so the handle is a selector inside the article of the question.
+- Each request of the front door holds the season of the build, such as `"season":<season>`. The API answers 422 "The season <n> is not the current season." for another season, so an instance that builds one season against an API of another season gets no answer.

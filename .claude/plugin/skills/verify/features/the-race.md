@@ -38,3 +38,4 @@ Preconditions:
 - The buttons of the list "Teams" carry team names, so the handle is the list. The first team is the first name in alphabetic order.
 - The button of the sim names the next week, "Sim week 14" in the data of `cpc`. A publish changes it.
 - The seed buttons and the board rows name odds that change each week.
+- A set result calls the What-if route of the API with the season of the build. The API answers 422 "The season <n> is not the current season." for another season.
