@@ -1,0 +1,18 @@
+$ find /private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts -type f
+--- stdout
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB0.5PPR4pt/week-11.json
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB0.5PPR4pt/week-07.json
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB0.5PPR4pt/week-06.json
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB0.5PPR4pt/week-09.png
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB0.5PPR4pt/week-08.png
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB0.5PPR4pt/week-09.json
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB0.5PPR4pt/week-06.png
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB0.5PPR4pt/week-07.png
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB0.5PPR4pt/week-11.png
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB0.5PPR4pt/week-08.json
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB1.0PPR4pt/week-11.json
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB1.0PPR4pt/week-09.png
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB1.0PPR4pt/week-09.json
+/private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts/1QB1.0PPR4pt/week-11.png
+--- stderr
+exit code: 0

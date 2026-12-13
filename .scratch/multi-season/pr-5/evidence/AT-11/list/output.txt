@@ -1,0 +1,4 @@
+$ ls -A /private/tmp/claude-503/s/001277744628/scratchpad/pr-5/fetch-2025
+--- stdout
+--- stderr
+exit code: 0

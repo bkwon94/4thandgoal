@@ -40,6 +40,7 @@ import { PersonalAnswerCard, PersonalAnswerLive } from "./personal-answer";
 import type { SitePage } from "@/app/site-pages";
 import { SiteAnswer } from "./site-answer";
 import { PERSONAL_LINES, isPersonal } from "./personal-stream";
+import type { StoreSeasons } from "@cpc/league/stored-season";
 import { getOpened, markOpened } from "./opened-store";
 import { Suggestions } from "./suggestions";
 import { PassphraseSheet } from "./passphrase-sheet";
@@ -90,6 +91,7 @@ export function FrontDoor({
   personalHrefs = {},
   pages = [],
   askTarget,
+  seasons,
   tradesClosed = false,
 }: {
   siteName: string;
@@ -101,6 +103,8 @@ export function FrontDoor({
   // The pages of the Site answer, from the Menu of the build. Each ask sends them, so the route can answer about the site.
   pages?: SitePage[];
   askTarget: AskTarget;
+  // The current season and the first season of the client. The Thread and the opened Topics keep the season.
+  seasons: StoreSeasons;
   // True for a build after the Lock of the client: the front door offers no trade Topic and no trade line.
   tradesClosed?: boolean;
 }) {
@@ -136,7 +140,7 @@ export function FrontDoor({
   openedNow.current = opened;
   // A kept entry gets a fresh id on load, so a reply of the API never lands on an entry of an earlier visit.
   const load = (id: number): Entry[] =>
-    getThread(id, week).map((item) => ({ ...item, id: nextId.current++ }));
+    getThread(id, week, seasons).map((item) => ({ ...item, id: nextId.current++ }));
 
   useEffect(() => {
     const stored = getYourTeam();
@@ -146,19 +150,19 @@ export function FrontDoor({
     // The opened Topics and the Thread load with Your team in one render, so an opened Topic never flashes in the
     // Suggestions and a kept Thread never flashes empty.
     if (known !== null) {
-      setOpened(getOpened(known, week));
+      setOpened(getOpened(known, week, seasons));
       setThread(load(known));
     }
     const now = new Date();
     setHour(now.getHours());
     setDay(now.getDay());
-  }, [teams, week]);
+  }, [teams, week, seasons]);
 
   // The browser keeps the Thread of Your team on each change. The Thread and Your team change in one render, so the
   // Thread of one team never lands under another team.
   useEffect(() => {
-    if (teamId != null) saveThread(teamId, week, thread);
-  }, [thread, teamId, week]);
+    if (teamId != null) saveThread(teamId, week, seasons, thread);
+  }, [thread, teamId, week, seasons]);
 
   // On open, the API serves the Suggestions of Your team: the live fact of each personal Topic and the Topics that are
   // urgent. It also builds the Answer of the top Suggestion when it is a personal Topic, so the first tap shows it at
@@ -397,7 +401,8 @@ export function FrontDoor({
       }
       const passphrase = getPassphrase() ?? "";
       // A trade Topic of Your team drops off the Suggestions until the API serves a new fact for it.
-      if (owner === team.id && facts[key]) setOpened(markOpened(team.id, week, key, facts[key]));
+      if (owner === team.id && facts[key])
+        setOpened(markOpened(team.id, week, seasons, key, facts[key]));
       // A tapped Topic has no closest Topics of its own, so a cap line offers the Suggestions of the day. A trade
       // Topic past the cap stops at the same cap, so the cap line leaves each one out. Sell high speaks to the manager
       // of the roster as "you", so it always reads Your team.
@@ -416,7 +421,8 @@ export function FrontDoor({
     if (isPersonal(key)) {
       setMoreOpen(false);
       // A personal Topic of Your team drops off the Suggestions until the API serves a new fact for it.
-      if (owner === team.id && facts[key]) setOpened(markOpened(team.id, week, key, facts[key]));
+      if (owner === team.id && facts[key])
+        setOpened(markOpened(team.id, week, seasons, key, facts[key]));
       put(
         nextId.current++,
         { kind: "personal", key, team: owner, question: null, result: null },
@@ -444,7 +450,7 @@ export function FrontDoor({
       return;
     }
     // Only a Topic of Your team drops off the Suggestions of Your team.
-    if (owner === team.id) setOpened(markOpened(team.id, week, key, answer.fact));
+    if (owner === team.id) setOpened(markOpened(team.id, week, seasons, key, answer.fact));
     put(nextId.current++, { kind: "topic", key, team: owner, question: null }, true);
   };
   /* The earlier turns of the Thread before the item of `id`, so a follow-up reads like the whole question. */
@@ -511,7 +517,7 @@ export function FrontDoor({
     setYourTeam(id);
     setTeamId(id);
     // Each team keeps its own opened Topics and its own Thread, so a quick look at another team never erases a Thread.
-    setOpened(getOpened(id, week));
+    setOpened(getOpened(id, week, seasons));
     setThread(load(id));
     setMoreOpen(false);
     setPicking(false);
@@ -520,7 +526,7 @@ export function FrontDoor({
   // The opened Topics stay, so the Suggestions stay fresh (decision 05).
   const clear = () => {
     if (!team) return;
-    clearThread(team.id, week);
+    clearThread(team.id, week, seasons);
     setThread([]);
     setMoreOpen(false);
   };

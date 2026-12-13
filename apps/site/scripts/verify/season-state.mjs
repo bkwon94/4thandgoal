@@ -20,7 +20,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { parse, stringify } from "smol-toml";
-import { REPO_ROOT } from "../client-build.mjs";
+import { currentSeason, REPO_ROOT } from "../client-build.mjs";
 import { tempClientRoot } from "../midseason-fixture.mjs";
 import { SEASON_STATES } from "./commands.mjs";
 import { CliError, nearest } from "./output.mjs";
@@ -56,8 +56,10 @@ const seasonParents = (root, slug) => [
   join(root, "data", "nfl"),
 ];
 
+/* A new season table holds only the provider and the league id. The Lock and the Deadline week belong to one season. */
 function addNextTable(values, season, next) {
-  values.seasons = { ...values.seasons, [next]: values.seasons[season] };
+  const { provider, league_id } = values.seasons[season];
+  values.seasons = { ...values.seasons, [next]: { provider, league_id } };
 }
 
 function copyNextSeason(root, slug, season, next) {
@@ -116,6 +118,18 @@ export function seasonRoot(state, slug = "cpc") {
   }
   writeFileSync(toml, stringify(values));
   return root;
+}
+
+/* The season that the placeholder <season> of a recipe names: the current season of the client of the instance, in the
+   root of its season state, or of cpc of the repo with no instance (ADR 0045). */
+export function recipeSeason(instance) {
+  const root = instance?.season?.root ?? REPO_ROOT;
+  const slug = instance?.client ?? "cpc";
+  const values = parse(readFileSync(join(root, "clients", slug, "client.toml"), "utf8"));
+  return currentSeason(
+    join(root, "clients", slug, "published"),
+    Object.keys(values.seasons).map(Number),
+  );
 }
 
 /* The command season-root: it makes the temp root of one state and prints its path. */

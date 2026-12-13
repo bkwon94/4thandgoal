@@ -1,0 +1,4 @@
+$ sh -c 'printf '\''SEASON ?= 2027\n'\'' >> apps/pipeline/Makefile'
+--- stdout
+--- stderr
+exit code: 0

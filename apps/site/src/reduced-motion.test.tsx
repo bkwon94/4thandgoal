@@ -406,6 +406,7 @@ describe("Reduced motion on the waiver page", () => {
         board={waiver}
         teams={week6.teams}
         avatars={week6.avatars}
+        seasons={{ season: 2026, first: 2026 }}
         TeamPicker={TeamPicker}
       />,
     );
@@ -450,6 +451,7 @@ describe("Reduced motion on the bars", () => {
         board={waiver}
         teams={week6.teams}
         avatars={week6.avatars}
+        seasons={{ season: 2026, first: 2026 }}
         TeamPicker={TeamPicker}
       />,
     );

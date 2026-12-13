@@ -913,3 +913,14 @@ def test_weak_spots_carries_the_bye_grid_with_the_bye_weeks_of_the_nfl_schedules
     # Kyren Williams and Matthew Golden in week 11, Zay Flowers in week 13, and Trey McBride in week 14.
     assert sorted((p["bye"], p["name"]) for p in starters if p["bye"] in grid["weeks"]) == [
         (11, "Kyren Williams"), (11, "Matthew Golden"), (13, "Zay Flowers"), (14, "Trey McBride")]
+
+
+@pytest.mark.parametrize(("season", "status"), [({"season": 2025}, 422), ({"season": 2026}, 200), ({}, 200)])
+def test_a_personal_topic_of_another_season_is_422_with_no_claude_call(settings, sources, season, status):
+    writer = Writer()
+    api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
+    response = _ask(api, "weak_spots", **season)
+    assert response.status_code == status
+    if status == 422:
+        assert response.json()["detail"] == "The season 2025 is not the current season."
+    assert writer.calls == (status == 200)

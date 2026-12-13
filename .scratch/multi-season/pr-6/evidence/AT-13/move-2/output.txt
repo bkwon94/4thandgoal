@@ -1,0 +1,5 @@
+$ python3 scripts/chart_cache_move.py 2026 --root /private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts
+--- stdout
+moved 0 chart files into 2026/
+--- stderr
+exit code: 0

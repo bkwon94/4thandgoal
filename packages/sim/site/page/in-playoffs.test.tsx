@@ -243,7 +243,7 @@ describe("the What-if of a bracket game", () => {
       <SimPage
         sim={playoffsWeekSim}
         you={you()}
-        whatIf={whatIfApi({ url: "http://127.0.0.1:9", client: "cpc" })}
+        whatIf={whatIfApi({ url: "http://127.0.0.1:9", client: "cpc", season: 2026 })}
       />,
     );
     fireEvent.click(tile("Lose"));

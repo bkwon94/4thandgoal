@@ -67,7 +67,7 @@ _TREND_NUMBERS = re.compile(r"\b\d+%|\b\d+\.\d air yards per target")
 
 def save_chart_read(nfl: Path, week: int, read: Path) -> None:
     """Save the chart read file `read` as the saved read of `week` for the chart of the client, under `nfl`."""
-    path = chart_read(nfl, CLIENT.chart, week)
+    path = chart_read(nfl, CLIENT.chart, 2026, week)
     path.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(read, path)
 
