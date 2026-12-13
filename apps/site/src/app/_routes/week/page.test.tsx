@@ -12,6 +12,7 @@ import { fixturePublished, readFixtureSite } from "@/fixtures/sites";
 import { weekPageJson } from "@/fixtures/week-page-json";
 import weekSimJson from "@cpc/sim/fixtures/week-sim.json";
 import { YOUR_TEAM_KEY } from "@cpc/analyzer/lib/your-team";
+import { clientValues } from "@/generated/client-values";
 import WeekPage from "./page";
 
 /* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
@@ -220,6 +221,19 @@ describe("WeekPage order of week 8 (AT-16)", () => {
     const links = within(recap).getAllByRole("link");
     expect(links).toHaveLength(1);
     expect(links[0].getAttribute("href")).toMatch(/^\/2026\/managers\/\d+\/$/);
+  });
+
+  it("links a recap of 2026 to a 2026 manager page after 2027 starts", async () => {
+    const built = clientValues.season;
+    clientValues.season = 2027;
+    try {
+      await renderWeek8();
+      const recap = document.getElementById("recap-3")!;
+      const href = within(recap).getAllByRole("link", { hidden: true })[0].getAttribute("href");
+      expect(href).toMatch(/^\/2026\/managers\/\d+\/$/);
+    } finally {
+      clientValues.season = built;
+    }
   });
 });
 

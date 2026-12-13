@@ -1,5 +1,5 @@
 /**
- * The power rankings page at /rankings/, read from the season rankings file at build time.
+ * The power rankings page at /rankings/, read from the rankings file of the current season at build time.
  * It reads the file and the shell values, and the rankings package renders the page from them.
  */
 import type { Metadata } from "next";
@@ -13,8 +13,9 @@ export const metadata: Metadata = {
   title: pageTitle(undefined, "Power Rankings"),
 };
 
-export default function RankingsPage() {
-  const rankings = loadRankings();
+/* The page of the rankings file of one season, or of the current season with no season. */
+export function SeasonRankings({ season, pageHref }: { season?: string; pageHref: string }) {
+  const rankings = loadRankings(season);
   const filled = rankings && rankings.weeks.length > 0 ? rankings : null;
   return (
     <RankingsScreen
@@ -22,7 +23,11 @@ export default function RankingsPage() {
       avatars={filled ? latestAvatars(filled.season) : {}}
       managersHref={filled ? seasonManagersHref(String(filled.season)) : null}
       shell={shellProps()}
-      pageHref={rankingsHref()}
+      pageHref={pageHref}
     />
   );
+}
+
+export default function RankingsPage() {
+  return <SeasonRankings pageHref={rankingsHref()} />;
 }

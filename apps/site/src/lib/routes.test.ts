@@ -12,6 +12,7 @@ type Routes = typeof import("./routes");
 const builders: [string, (routes: Routes) => string, string][] = [
   ["homeHref", (r) => r.homeHref(), "/"],
   ["rankingsHref", (r) => r.rankingsHref(), "/rankings/"],
+  ["seasonRankingsHref", (r) => r.seasonRankingsHref("2026"), "/2026/rankings/"],
   ["analyzeHref", (r) => r.analyzeHref(), "/analyze/"],
   ["analyzeHref grade", (r) => r.analyzeHref("grade"), "/analyze/?mode=grade"],
   ["analyzeHref find", (r) => r.analyzeHref("find"), "/analyze/?mode=find"],

@@ -12,6 +12,7 @@ The power rankings rank each team of the league for the latest week, with a hero
 ## How to get to it (user POV)
 
 - Open the route `/rankings/`.
+- Open the route `/2026/rankings/`, the rankings of one season.
 - Choose `Open the menu`, then the link `Power Rankings The league, ranked`.
 
 ## Driving it with verify
@@ -34,6 +35,7 @@ Preconditions:
 ## Gotchas
 
 - The latest week is 13 in the data of `cpc`. A publish adds a tab and moves the selected tab.
+- `/rankings/` shows the current season (ADR 0045). Each season with a rankings file also has `/<season>/rankings/`. With `--season-state two-seasons`, `/2026/rankings/` shows week 13 of 2026, and `/rankings/` shows 2027.
 - The names of the rows hold team names and records, which change each week. Use the tab, the heading, and the details button as handles.
 - The hero card is rank 1, so the ladder list starts at rank 2.
 - The page has no theme flag. The shot is in the light theme.
