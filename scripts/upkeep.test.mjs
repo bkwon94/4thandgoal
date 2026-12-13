@@ -3,6 +3,7 @@ import {
   allowedTools,
   LABEL,
   mapDecision,
+  worktreePath,
   parseCli,
   parseOutcome,
   parseStale,
@@ -125,5 +126,15 @@ describe("the command line", () => {
     expect(values.label).toBe("com.4thandgoal.upkeep-test");
     expect(values["run-args"]).toBe("--dry-run");
     expect(values["dry-run"]).toBe(false);
+  });
+});
+
+describe("the worktree of a step", () => {
+  it("reads the path from the last line of the stdout of scripts/worktree.py", () => {
+    const stdout =
+      "Run: pnpm install --frozen-lockfile\nDone in 3s\nRun: uv sync --all-packages\n/Users/me/repos/4thandgoal/.claude/worktrees/upkeep-map-2026-12-16\n";
+    expect(worktreePath(stdout)).toBe(
+      "/Users/me/repos/4thandgoal/.claude/worktrees/upkeep-map-2026-12-16",
+    );
   });
 });

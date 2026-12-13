@@ -71,6 +71,8 @@ ${strings([node, join(root, "scripts", "upkeep.mjs"), "run", ...runArgs], "    "
 `;
 }
 
+export const worktreePath = (stdout) => stdout.trimEnd().split("\n").at(-1).trim();
+
 export function parseStale(text) {
   const last = /^ok: (\d+) features?, (\d+) stale$/m.exec(text);
   if (!last) throw new Error(`bin/verify map stale printed no ok line: ${text.trim()}`);
@@ -186,7 +188,11 @@ const shown = (argv) =>
 
 function exec(argv, { cwd = ROOT } = {}) {
   const run = spawnSync(argv[0], argv.slice(1), { cwd, env: gitEnv(), encoding: "utf8" });
-  return { code: run.status ?? 1, out: `${run.stdout ?? ""}${run.stderr ?? ""}` };
+  return {
+    code: run.status ?? 1,
+    stdout: run.stdout ?? "",
+    out: `${run.stdout ?? ""}${run.stderr ?? ""}`,
+  };
 }
 
 function step(argv, write, options) {
@@ -258,6 +264,14 @@ function runAgent(argv, cwd, write) {
     child.stderr.on("data", (chunk) => {
       for (const line of String(chunk).trimEnd().split("\n")) write(`  stderr: ${line}`);
     });
+    child.on("error", (error) => {
+      clearTimeout(timer);
+      done({
+        code: 1,
+        result: `outcome: blocked: the agent did not start: ${error.message}`,
+        timedOut,
+      });
+    });
     child.on("close", (code) => {
       clearTimeout(timer);
       done({ code, result, timedOut });
@@ -283,7 +297,7 @@ async function mapStep({ dryRun, force }, write) {
   const added = step(add, write);
   if (added.code !== 0)
     return { models: 0, outcome: { kind: "blocked", reason: "scripts/worktree.py failed" } };
-  const tree = added.out.trimEnd().split("\n").at(-1).trim();
+  const tree = worktreePath(added.stdout);
   write(`$ ${shown(agent)}`);
   const run = await runAgent(agent, tree, write);
   const outcome = run.timedOut
