@@ -553,7 +553,11 @@ describe("the client build", () => {
     expect(routeFiles(repo.site)).toContain("(client)/[season]/managers/page.tsx");
     published(repo.root, "cpc", "2027/week-01/page.json");
     buildClient(repo);
-    expect(clientValuesOf(repo.site)).toMatchObject({ season: 2027, leagueId: "2" });
+    expect(clientValuesOf(repo.site)).toMatchObject({
+      season: 2027,
+      firstSeason: 2026,
+      leagueId: "2",
+    });
     expect(routeFiles(repo.site)).not.toContain("(client)/[season]/managers/page.tsx");
   });
 

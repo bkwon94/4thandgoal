@@ -67,6 +67,6 @@ describe("the Tour of the norcal front door", () => {
       ).toBeNull(),
     );
     // Bo Girds is roster 7 in norcal, so the pick came from the norcal teams.
-    expect(localStorage.getItem("cpc.your-team")).toBe("7");
+    expect(JSON.parse(localStorage.getItem("cpc.your-team")!)).toEqual({ season: 2026, team: 7 });
   });
 });

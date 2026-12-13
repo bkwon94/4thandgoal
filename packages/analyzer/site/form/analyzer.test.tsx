@@ -119,7 +119,7 @@ async function submitPassphrase(value: string) {
 
 describe("Analyzer", () => {
   it("shows the dialog over the empty Stack on first load, with each control off", async () => {
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     expect(await screen.findByRole("dialog")).toBeTruthy();
     // The modal dialog hides the page from the accessibility tree, so these queries take hidden elements too.
     expect(
@@ -139,7 +139,7 @@ describe("Analyzer", () => {
 
   it("fetches the teams with the header after a submit and shows both pickers", async () => {
     answer(200, TEAMS);
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     await submitPassphrase("localtest");
 
     await formReady();
@@ -160,7 +160,7 @@ describe("Analyzer", () => {
   it("skips the dialog when a passphrase is stored", async () => {
     localStorage.setItem("cpc.passphrase", "localtest");
     answer(200, TEAMS);
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
 
     await formReady();
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -170,7 +170,7 @@ describe("Analyzer", () => {
   it("clears the passphrase on a 401, shows the error, and fetches again after a new submit", async () => {
     localStorage.setItem("cpc.passphrase", "wrong");
     answer(401, { detail: "bad passphrase" });
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
 
     expect(await screen.findByText("That passphrase is wrong.")).toBeTruthy();
     expect(screen.getByRole("dialog")).toBeTruthy();
@@ -185,21 +185,21 @@ describe("Analyzer", () => {
   it("shows the wait time on a 429", async () => {
     localStorage.setItem("cpc.passphrase", "localtest");
     answer(429, { detail: "slow down" }, { "Retry-After": "30" });
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     expect(await screen.findByText("Too many requests. Try again in 30 seconds.")).toBeTruthy();
   });
 
   it("shows the wait in hours on a 429 with a Retry-After over an hour", async () => {
     localStorage.setItem("cpc.passphrase", "localtest");
     answer(429, { detail: "slow down" }, { "Retry-After": "50000" });
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     expect(await screen.findByText("Too many requests. Try again in 14 hours.")).toBeTruthy();
   });
 
   it("shows the loading line and the Stack off before the teams arrive, then turns the Stack on", async () => {
     localStorage.setItem("cpc.passphrase", "localtest");
     const release = answerLater(TEAMS);
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
 
     expect(await screen.findByText("Loading the teams…")).toBeTruthy();
     expect(slot("Your Team").disabled).toBe(true);
@@ -214,7 +214,7 @@ describe("Analyzer", () => {
     localStorage.setItem("cpc.passphrase", "localtest");
     storeEntry(STORED, 60_000);
     const release = answerLater(TEAMS);
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
 
     // The fetch has not answered, so the pickers come from the store.
     await formReady();
@@ -238,7 +238,7 @@ describe("Analyzer", () => {
     localStorage.setItem("cpc.passphrase", "localtest");
     storeEntry(STORED, 6 * 60_000);
     const release = answerLater(TEAMS);
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
 
     expect(await screen.findByText("Loading the teams…")).toBeTruthy();
     expect(screen.queryByText("Stored Sliders")).toBeNull();
@@ -252,7 +252,7 @@ describe("Analyzer", () => {
     localStorage.setItem("cpc.passphrase", "localtest");
     storeEntry(STORED, 60_000);
     answer(500);
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
 
     await formReady();
     await waitFor(() => expect(fetchStub).toHaveBeenCalledTimes(1));
@@ -267,7 +267,7 @@ describe("Analyzer", () => {
     localStorage.setItem("cpc.passphrase", "wrong");
     storeEntry(STORED, 60_000);
     answer(401, { detail: "bad passphrase" });
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
 
     expect(await screen.findByText("That passphrase is wrong.")).toBeTruthy();
     expect(screen.getByRole("dialog")).toBeTruthy();
@@ -281,7 +281,7 @@ describe("Analyzer", () => {
       60_000,
     );
     const release = answerLater({ teams: ROSTERS });
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     await formReady();
 
     // The stored roster still has Ana One, so the other side gets her.
@@ -303,7 +303,7 @@ describe("Analyzer", () => {
   it("clears the store and fetches the teams again on a 422 from analyze", async () => {
     localStorage.setItem("cpc.passphrase", "localtest");
     answer(200, { teams: ROSTERS });
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     await formReady();
     expect(sessionStorage.getItem(STORE_KEY)).not.toBeNull();
 
@@ -326,7 +326,7 @@ describe("Analyzer", () => {
   it("shows a retry button when the API fails, and the button fetches again", async () => {
     localStorage.setItem("cpc.passphrase", "localtest");
     answer(500);
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     expect(await screen.findByText("The API did not answer. Try again.")).toBeTruthy();
 
     answer(200, TEAMS);
@@ -337,7 +337,7 @@ describe("Analyzer", () => {
   it("puts the hero, the teams row, the cards in order, and the line before the grade bar", async () => {
     localStorage.setItem("cpc.passphrase", "localtest");
     answer(200, { teams: ROSTERS });
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     await formReady();
     await pickTeam("Your Team", "Gridiron Ghosts");
     await pickTeam("Team Two", "Blitz Bakers");
@@ -361,7 +361,7 @@ describe("Analyzer", () => {
   it("dims the team that the other side holds in its team sheet", async () => {
     localStorage.setItem("cpc.passphrase", "localtest");
     answer(200, TEAMS);
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     await formReady();
 
     await pickTeam("Your Team", "Gridiron Ghosts");
@@ -374,7 +374,7 @@ describe("Analyzer", () => {
     localStorage.setItem("cpc.passphrase", "pw");
     answer(200, { teams: ROSTERS });
     window.history.pushState({}, "", "/analyze/?team=1&with=2&give=p2&get=p3");
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     await formReady();
     expect(slot("Your Team").getAttribute("aria-label")).toMatch(/^Your Team: Gridiron Ghosts/);
     expect(slot("Team Two").getAttribute("aria-label")).toMatch(/^Team Two: Blitz Bakers/);
@@ -388,7 +388,7 @@ describe("Analyzer", () => {
     localStorage.setItem("cpc.passphrase", "pw");
     answer(200, { teams: ROSTERS });
     window.history.pushState({}, "", "/analyze/?team=1");
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     await formReady();
     expect(slot("Your Team").getAttribute("aria-label")).toMatch(/^Your Team: Gridiron Ghosts/);
     expect(slot("Team Two").getAttribute("aria-label")).toMatch(/^Pick Team Two/);
@@ -400,7 +400,7 @@ describe("Analyzer", () => {
     localStorage.setItem("cpc.passphrase", "pw");
     localStorage.setItem("cpc.your-team", "2");
     answer(200, { teams: ROSTERS });
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     await formReady();
     expect(slot("Your Team").getAttribute("aria-label")).toMatch(/^Your Team: Blitz Bakers/);
     expect(slot("Team Two").getAttribute("aria-label")).toMatch(/^Pick Team Two/);
@@ -408,7 +408,7 @@ describe("Analyzer", () => {
 
     answer(200, { teams: ROSTERS });
     window.history.pushState({}, "", "/analyze/?team=1");
-    render(<Analyzer target={apiTarget} finderOn={false} />);
+    render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     await formReady();
     expect(slot("Your Team").getAttribute("aria-label")).toMatch(/^Your Team: Gridiron Ghosts/);
     window.history.pushState({}, "", "/");

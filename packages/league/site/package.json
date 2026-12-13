@@ -8,7 +8,8 @@
     "./headshot": "./headshot.tsx",
     "./hrefs": "./hrefs.ts",
     "./images": "./images.ts",
-    "./live-names": "./live-names.tsx"
+    "./live-names": "./live-names.tsx",
+    "./stored-season": "./stored-season.ts"
   },
   "dependencies": {
     "@cpc/design": "workspace:*"
