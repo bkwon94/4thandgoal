@@ -1,0 +1,4 @@
+$ git checkout HEAD -- apps/pipeline/Makefile
+--- stdout
+--- stderr
+exit code: 0

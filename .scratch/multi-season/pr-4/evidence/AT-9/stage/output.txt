@@ -1,0 +1,4 @@
+$ git add apps/pipeline/Makefile
+--- stdout
+--- stderr
+exit code: 0
