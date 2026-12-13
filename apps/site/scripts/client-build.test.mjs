@@ -512,7 +512,7 @@ describe("the client build", () => {
     expect(() => buildNow({ BUILD_NOW: "yesterday" })).toThrow(ClientBuildError);
   });
 
-  it("writes the finder value, the usage code, and the latest season into the client values", () => {
+  it("writes the finder value, the usage code, and the newest season table with no published week into the client values", () => {
     const repo = tempRepo(
       CPC_TOML.replace(
         "[seasons.2026]",
@@ -535,7 +535,29 @@ describe("the client build", () => {
     expect(clientValuesOf(none.site).lock).toBeNull();
   });
 
-  it("writes the league id of the latest season into the client values, for the Live names", () => {
+  it("writes the newest season with a published week, not a newer table, with its league id and managers routes", () => {
+    const repo = tempRepo(
+      CPC_TOML.replace(
+        "[seasons.2026]",
+        '[seasons.2027]\nprovider = "sleeper"\nleague_id = "2"\n\n[seasons.2026]',
+      ),
+    );
+    published(repo.root, "cpc", "2026/week-13/page.json");
+    published(repo.root, "cpc", "2026/managers.json");
+    published(repo.root, "cpc", "2027/rankings.json");
+    buildClient(repo);
+    expect(clientValuesOf(repo.site)).toMatchObject({
+      season: 2026,
+      leagueId: "1386167364424318976",
+    });
+    expect(routeFiles(repo.site)).toContain("(client)/[season]/managers/page.tsx");
+    published(repo.root, "cpc", "2027/week-01/page.json");
+    buildClient(repo);
+    expect(clientValuesOf(repo.site)).toMatchObject({ season: 2027, leagueId: "2" });
+    expect(routeFiles(repo.site)).not.toContain("(client)/[season]/managers/page.tsx");
+  });
+
+  it("writes the league id of the newest season table into the client values, for the Live names", () => {
     const repo = tempRepo(
       CPC_TOML.replace(
         "[seasons.2026]",

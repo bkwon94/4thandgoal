@@ -9,6 +9,7 @@
 # The waiver file of each published week comes back too, because the waiver targets Topic fits its list to the
 # weak spots of a team.
 # The sim file of each published week comes back too, because the What-if runs the sim on the inputs of its draw.
+# The page file of each published week comes back too, because the current season is the newest season with one (ADR 0045).
 # The last matching line wins, so the line with "!" after the exclusion of the published folder puts the file back.
 # Docker reads this file because it sits beside apps/api/Dockerfile.
 *
@@ -36,6 +37,7 @@ clients/*/published
 !clients/*/published/*/rankings.json
 !clients/*/published/*/week-*/waiver.json
 !clients/*/published/*/week-*/sim.json
+!clients/*/published/*/week-*/page.json
 clients/*/assets
 **/__pycache__
 **/.venv

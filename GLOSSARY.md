@@ -1267,6 +1267,10 @@ _Avoid_: Plugin, hook, slot, extension point
 The one site package that each client takes: the primitives, the parts, the shell, and the code that applies a brand. It holds no rule of the league, so its name is not a league word.
 _Avoid_: Design system, UI kit, components, parts (alone; a part is one component of it)
 
+**Current season**:
+The one season that a client shows and serves: the newest season of `client.toml` that has a published week. A client with no published week uses its newest season table. A new season table changes nothing until the first week of that season publishes. The site build, each site reader, and the API read it (ADR 0045).
+_Avoid_: Latest season, newest season, active season, this season (in code)
+
 **League settings**:
 The sizes of one season of a league that the provider gives: the team count, the playoff spots, the roster slots, and the weeks of the regular season. The lines and the star ranks derive from them.
 _Avoid_: League config, sizes (alone), league rules

@@ -1,6 +1,6 @@
 /**
  * The managers index at /<season>/managers/, read from the season managers file at build time.
- * The client build writes its route file only when the client takes managers and the latest season has a managers file.
+ * The client build writes its route file only when the client takes managers and the current season has a managers file.
  */
 import type { Metadata } from "next";
 import { TopBand } from "@cpc/design/shell/top-band";

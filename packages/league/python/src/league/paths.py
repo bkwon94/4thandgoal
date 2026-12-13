@@ -76,6 +76,11 @@ def build_dir(client: Path) -> Path:
     return client / "build"
 
 
+def published_dir(client: Path, season: int) -> Path:
+    """The published folder of the season: the files of the client that the site serves."""
+    return client / "published" / str(season)
+
+
 def season_dir(site: Path, season: int) -> Path:
     return site / str(season)
 

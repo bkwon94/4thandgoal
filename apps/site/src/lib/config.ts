@@ -11,10 +11,10 @@ import { clientValues } from "../generated/client-values";
 
 export const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "https://api.4thandgoal.app";
 
-// The league season the teams and analyze routes read: the latest season of the client.
+// The league season the teams and analyze routes read: the current season of the client (ADR 0045).
 export const season = clientValues.season;
 
-// The Sleeper league of the latest season, for the Live names of every page.
+// The Sleeper league of the current season, for the Live names of every page.
 export const leagueId = clientValues.leagueId;
 
 // The API of the analyzer: the base URL, the slug of the client of the build, and the season. Each call goes to
