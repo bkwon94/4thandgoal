@@ -1,9 +1,9 @@
 $ env BUILD_NOW=2026-11-21T09:55:00-05:00 bin/verify launch --client cpc --season-state table-only
 --- stdout
-season state table-only: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-table-only-brnEZe
-launch cpc: site http://127.0.0.1:59456, API http://127.0.0.1:59457
-build cpc: 12.4 s
+season state table-only: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-table-only-Yy3NzY
+launch cpc: site http://127.0.0.1:60331, API http://127.0.0.1:60332
+build cpc: 4.7 s
 build cpc: Trades open
-ok: cpc is live in 12.6 s. Site http://127.0.0.1:59456, API http://127.0.0.1:59457
+ok: cpc is live in 4.9 s. Site http://127.0.0.1:60331, API http://127.0.0.1:60332
 --- stderr
 exit code: 0

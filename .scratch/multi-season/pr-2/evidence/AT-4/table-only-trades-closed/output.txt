@@ -1,4 +1,0 @@
-$ sh -c 'curl -s http://127.0.0.1:59110/analyze/ | grep -o '\''"season":[0-9]*'\'' | sort -u'
---- stdout
---- stderr
-exit code: 0
