@@ -132,7 +132,7 @@ export async function fetchTeams(target: ApiTarget, passphrase: string): Promise
 
 /* The accepted trades of the current leg, newest first, from the Trade Wire route. */
 export async function fetchTradeWire(target: ApiTarget, passphrase: string): Promise<WireTrade[]> {
-  const response = await fetch(`${clientBase(target)}/deadline/trades`, {
+  const response = await fetch(`${clientBase(target)}/deadline/trades?season=${target.season}`, {
     headers: { "X-League-Passphrase": passphrase },
   });
   if (!response.ok) throw await toApiError(response);

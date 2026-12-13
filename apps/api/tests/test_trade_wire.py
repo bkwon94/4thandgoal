@@ -9,6 +9,7 @@ from functools import partial
 from pathlib import Path
 
 import httpx
+import pytest
 import test_api
 import test_start_sit
 from fakes import FakeJev
@@ -151,3 +152,13 @@ def test_the_route_gives_the_lock_of_the_client_config_to_the_sleeper_read(setti
     wire = Wire()
     _trades(_api(settings, sources, wire))
     assert wire.until == datetime.fromisoformat("2026-11-24T00:00:00-05:00")
+
+
+@pytest.mark.parametrize(("season", "status"), [({"season": 2025}, 422), ({"season": 2026}, 200), ({}, 200)])
+def test_the_trade_wire_of_another_season_is_422_with_no_sleeper_read(settings, sources, season, status):
+    wire = Wire()
+    response = _api(settings, sources, wire).get(TRADE_WIRE.format(slug="cpc"), params=season, headers=HEADERS)
+    assert response.status_code == status
+    if status == 422:
+        assert response.json()["detail"] == "The season 2025 is not the current season."
+    assert wire.reads == (status == 200)

@@ -120,7 +120,7 @@ describe("itemOfRoute with Trades closed", () => {
 
 describe("a trade call after the Lock", () => {
   const CLOSED_LINE = "The trade deadline has passed. Trades open again next season.";
-  const target = { url: "https://api.test", client: "cpc" };
+  const target = { url: "https://api.test", client: "cpc", season: 2026 };
   const events = { onStep: () => {}, onKey: () => {}, onAnswer: () => {}, onCap: () => {} };
 
   it("shows the line of a 410 with closed true as the answer, with no retry", async () => {

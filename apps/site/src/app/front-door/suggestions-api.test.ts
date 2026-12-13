@@ -4,10 +4,11 @@
  */
 import { afterEach, describe, expect, it, mock } from "bun:test";
 import { stubGlobal } from "../../../test/stubs";
-import { AskError } from "./ask-api";
+import { AskError, askRoute } from "./ask-api";
+import { fetchLiveMatchup } from "./live-matchup";
 import { checkCurrent, fetchSuggestions } from "./suggestions-api";
 
-const TARGET = { url: "https://api.test", client: "cpc" };
+const TARGET = { url: "https://api.test", client: "cpc", season: 2026 };
 
 afterEach(() => {});
 
@@ -68,5 +69,25 @@ describe("the Suggestions route", () => {
         headers: expect.objectContaining({ "X-League-Passphrase": "pw" }),
       }),
     );
+  });
+});
+
+describe("the season of each request", () => {
+  it("sends the season of the build in the body of the ask, the Suggestions, the key check, and the live card", async () => {
+    const stub = mock(async () => Response.json({}));
+    stubGlobal("fetch", stub);
+    await askRoute(TARGET, "pw", { question: "q", roster_id: 3, week: 13 }).catch(() => undefined);
+    await fetchSuggestions(TARGET, "pw", { roster_id: 3, order: [], opened: {} }).catch(
+      () => undefined,
+    );
+    await checkCurrent(TARGET, "pw", []).catch(() => undefined);
+    await fetchLiveMatchup(TARGET, "pw", 3).catch(() => undefined);
+    const calls = stub.mock.calls as unknown as [string, RequestInit][];
+    expect(calls.map(([url, init]) => [url, JSON.parse(String(init.body)).season])).toEqual([
+      ["https://api.test/clients/cpc/ask", 2026],
+      ["https://api.test/clients/cpc/suggestions", 2026],
+      ["https://api.test/clients/cpc/personal/current", 2026],
+      ["https://api.test/clients/cpc/next-matchup", 2026],
+    ]);
   });
 });

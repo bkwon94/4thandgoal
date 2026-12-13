@@ -39,3 +39,4 @@ Preconditions:
 - A second session keeps no team and no passphrase, because each session starts a fresh browser context. A kept passphrase skips the sheet.
 - The names of the radios and of the h1 hold team names and records, which change each week. Use the first radio and the text "Ask about".
 - The status "Checked" has no accessible name, so the handle is a selector inside the article of the question.
+- Each request of the front door holds the season of the build, such as `"season":2026`. The API answers 422 "The season <n> is not the current season." for another season, so an instance that builds one season against an API of another season gets no answer.

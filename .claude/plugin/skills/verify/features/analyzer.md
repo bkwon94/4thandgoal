@@ -43,3 +43,4 @@ Preconditions:
 - The grade calls Claude and TypeSafe through the local API. With no key in the shell of the launch, the grade fails.
 - The menu of `cpc` has no row for the analyzer while Trades are closed, so the route is the entry point of the closed page.
 - The pickers load the teams from the API. The `--wait 10` of the dialog covers the load.
+- The Trade Wire of the deadline banner reads `/deadline/trades?season=<season>` with the season of the build. The API answers 422 "The season <n> is not the current season." for another season.

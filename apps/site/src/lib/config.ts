@@ -21,11 +21,13 @@ export const leagueId = clientValues.leagueId;
 // /clients/<slug>/ of the API.
 export const apiTarget: ApiTarget = { url: apiUrl, client: clientValues.slug, season };
 
-// The What-if of the sim page: the base URL and the slug of the client. Each call goes to /clients/<slug>/sim/what-if.
-export const simTarget: WhatIfTarget = { url: apiUrl, client: clientValues.slug };
+// The What-if of the sim page: the base URL, the slug of the client, and the season. Each call goes to
+// /clients/<slug>/sim/what-if.
+export const simTarget: WhatIfTarget = { url: apiUrl, client: clientValues.slug, season };
 
-// The ask box of the front door: the base URL and the slug of the client. Each question goes to /clients/<slug>/ask.
-export const askTarget: AskTarget = { url: apiUrl, client: clientValues.slug };
+// The ask box of the front door: the base URL, the slug of the client, and the season. Each question goes to
+// /clients/<slug>/ask.
+export const askTarget: AskTarget = { url: apiUrl, client: clientValues.slug, season };
 
 // The trade finder, from finder under [values.analyzer] of client.toml.
 export const finderOn = clientValues.finder;
