@@ -83,7 +83,7 @@ function runSteps(env, season) {
       return run.status ?? 1;
     }
     // Each check of the report skips a client with no report page, so a build with no page must fail here.
-    if (script === "build" && !existsSync(join("out", "midseason", season, "index.html"))) {
+    if (script === "build" && !existsSync(join("out", season, "midseason", "index.html"))) {
       console.error("The build of the midseason fixture has no report page.");
       return 1;
     }
