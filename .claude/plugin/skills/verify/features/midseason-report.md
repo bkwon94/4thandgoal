@@ -11,6 +11,7 @@ The midseason report is one long page per season in three acts: How We Got Here,
 ## How to get to it (user POV)
 
 - Open the route `/2026/midseason/`.
+- Ask the front door "where is the midseason report", then choose the link `Open the Midseason Report` of the answer.
 
 ## Driving it with verify
 
