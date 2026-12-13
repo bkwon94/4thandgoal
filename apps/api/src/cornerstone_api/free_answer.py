@@ -31,6 +31,7 @@ from cornerstone_api.free_blocks import BLOCK, Block, ReadyBlock, row_sentences
 from cornerstone_api.free_wording import INSTRUCTIONS, TOPIC_BLOCK_TOOL, rewrite_prompt, run_instructions
 from cornerstone_api.personal_facts import _ahead
 from cornerstone_api.personal_topics import LiveCache, _load
+from cornerstone_api.season import check_season
 from cornerstone_api.start_sit import load_live_week
 from facts.writer import route_model
 from league.live import fetch_live_week
@@ -227,7 +228,8 @@ def shown_block(deps: FreeDeps) -> tuple[dict, list[str]] | None:
 class FreeRequest(BaseModel):
     """The body of a free answer, as the route of the ask box, with the earlier turns of the Thread. useChat adds its
     own fields, such as the messages, and the route reads none of them, so a client never writes the prompt of Claude.
-    Each turn is plain text under its cap, and Claude reads it as context only."""
+    Each turn is plain text under its cap, and Claude reads it as context only. The season is the season of the build
+    of the page, and None is the current season."""
 
     model_config = ConfigDict(extra="ignore")
 
@@ -235,6 +237,7 @@ class FreeRequest(BaseModel):
     roster_id: int
     week: int = Field(ge=1, le=WEEK_MAX)
     turns: Turns = Field(default_factory=list)
+    season: int | None = None
 
 
 def question_key(question: str, instructions: str, turns: list[Turn] | None = None) -> str:
@@ -359,6 +362,7 @@ async def free(body: FreeRequest, asker: ClientAsker, served: ServedClient,
     """The stream of one free answer. It reads the free route that the ask route gave for the same question, team, and
     week, so the question gets no second Jev request. A question with no kept free route gets 409 and no Claude call,
     so only a question that Jev routes to a free answer reaches Claude, whatever the client sends."""
+    check_season(body.season, asker.season)
     rosters = await anyio.to_thread.run_sync(asker.rosters)
     if body.roster_id not in rosters:
         raise HTTPException(status_code=422, detail="Pick your team again.")

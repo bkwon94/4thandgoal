@@ -140,7 +140,7 @@ describe("the front door of cpc", () => {
     ).toBe("true");
     fireEvent.click(within(sheet).getByRole("radio", { name: /Bo Girds/ }));
     await screen.findByRole("heading", { level: 1, name: "Ask about Bo Girds" }, { timeout: 3000 });
-    expect(localStorage.getItem("cpc.your-team")).toBe("6");
+    expect(JSON.parse(localStorage.getItem("cpc.your-team")!)).toEqual({ season: 2026, team: 6 });
   });
 
   /* The sheet of a change of team closes three ways, and each way keeps the old team. */

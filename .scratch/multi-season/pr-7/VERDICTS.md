@@ -1,6 +1,6 @@
-PLAN.md: b147370f105c7a48189bfc39cbbe0ad4b0457cdc
+PLAN.md: b61b91983dcc8f454e62ebf253b1d25981bfdbaf
 
 Test verdicts
-AT-14: FAIL The files show the tap opens /2026/managers/3/ for Lil Fridge and /2027/managers/ lists 12 teams, but no file shows the tap on main gives the 404 page.
+AT-14: PASS
 AT-15: PASS
 AT-16: PASS

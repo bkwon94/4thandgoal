@@ -94,7 +94,7 @@
     },
     "Season": {
       "additionalProperties": false,
-      "description": "The provider and the league id of one season. The provider gives the league a new id each season.",
+      "description": "The provider, the league id, and the trade deadline of one season. The provider gives the league a new id each\nseason.",
       "properties": {
         "provider": {
           "const": "sleeper",
@@ -104,6 +104,24 @@
         "league_id": {
           "title": "League Id",
           "type": "string"
+        },
+        "lock": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lock"
+        },
+        "deadline_week": {
+          "default": false,
+          "title": "Deadline Week",
+          "type": "boolean"
         }
       },
       "required": [

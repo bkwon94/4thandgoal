@@ -11,7 +11,7 @@ The Race shows the playoff path of one team: its odds of each seed by final reco
 ## How to get to it (user POV)
 
 - Choose `Open the menu`, then the link `The Race Your path to the playoffs`.
-- Open the route `/2026/sim/`.
+- Open the route `/<season>/sim/`.
 - Choose the link `Open The Race` in the chapter "The Race" of a week report.
 
 ## Driving it with verify
@@ -33,9 +33,10 @@ Preconditions:
 
 ## Gotchas
 
-- The old URL `/sim/2026/` answers 301 on the Worker only. The site server of `bin/verify launch` reads no `_redirects`, so it answers 404 there.
+- The old URL `/sim/<season>/` answers 301 on the Worker only. The site server of `bin/verify launch` reads no `_redirects`, so it answers 404 there.
 - A kept team skips the pick. Each fresh session has no kept team.
 - A phone and an upright tablet show the button "Open the menu". From 1080 px, the banner shows the navigation "Site menu" in its place, with the link "The Race".
 - The buttons of the list "Teams" carry team names, so the handle is the list. The first team is the first name in alphabetic order.
 - The button of the sim names the next week, "Sim week 14" in the data of `cpc`. A publish changes it.
 - The seed buttons and the board rows name odds that change each week.
+- A set result calls the What-if route of the API with the season of the build. The API answers 422 "The season <n> is not the current season." for another season.

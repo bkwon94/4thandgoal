@@ -47,16 +47,19 @@ function deadlineEyebrow(deadline: Deadline | null): ReactNode {
   );
 }
 
-/* The API target, the finder flag, and the Lock come from the page, so the analyzer and the form under it import no
-   config. A client with no Lock, or with no deadlineWeek, has no Deadline week and no eyebrow. The Lock is in epoch
+/* The API target, the first season of the client, the finder flag, and the Lock come from the page, so the analyzer and
+   the form under it import no config. A client with no Lock, or with no deadlineWeek, has no Deadline week and no eyebrow. The Lock is in epoch
    milliseconds. */
 export function Analyzer({
   target,
+  firstSeason,
   finderOn,
   lock,
   deadlineWeek = false,
 }: {
   target: ApiTarget;
+  // A kept team with no season counts as this season.
+  firstSeason: number;
   finderOn: boolean;
   lock?: number | null;
   deadlineWeek?: boolean;
@@ -85,7 +88,7 @@ export function Analyzer({
       return;
     }
     // A link with no team opens on the team that the manager picked on the front door.
-    const team = getYourTeam();
+    const team = getYourTeam({ season: target.season, first: firstSeason });
     if (team !== null) setPrefill(prefillSides({ team, partner: null, gives: [], gets: [] }));
   }, []);
 

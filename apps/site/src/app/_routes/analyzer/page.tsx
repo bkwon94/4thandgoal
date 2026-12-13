@@ -22,6 +22,7 @@ export default function AnalyzePage() {
       <main className="max-w-page px-gutter pt-sp-6 pb-sp-6 mx-auto w-full">
         <Analyzer
           target={apiTarget}
+          firstSeason={clientValues.firstSeason}
           finderOn={finderOn}
           lock={clientValues.lock}
           deadlineWeek={clientValues.deadlineWeek}

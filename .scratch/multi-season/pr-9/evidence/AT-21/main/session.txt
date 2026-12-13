@@ -1,0 +1,71 @@
+$ bin/verify browser open / --size phone --record /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-9/.scratch/multi-season/pr-9/evidence/AT-21/main --feature door-team-pick --entry 'Open the route `/`.'
+feature: door-team-pick of front-door.md (Front door)
+entry: Open the route `/`.
+ok: opened http://127.0.0.1:64218/ ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 92292
+state: the ARIA snapshot of http://127.0.0.1:64218/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "💿 🐑 17-9 · 3rd"
+      - radio "Bengals Buddies 15-11 · 6th"
+      - radio "Bo Girds 13-13 · 7th"
+      - radio "Chili's Baby Back Gibbs 17-9 · 2nd"
+      - radio "Immaculate Concepcion 9-17 · 10th"
+      - radio "Lil Fridge 19-7 · 1st"
+      - radio "NFC Least 6-20 · 12th"
+      - radio "Nico Collinsizer 10-16 · 9th"
+      - radio "Omarion Himpton 12-14 · 8th"
+      - radio "Teez Nuts 16-10 · 4th"
+      - radio "The Blue Tent 16-10 · 5th"
+      - radio "Unsolicited Dak Picks 6-20 · 11th"
+$ bin/verify browser expect --role dialog --name 'Which team is yours?'
+ok: role dialog "Which team is yours?" is visible
+$ bin/verify browser click --role radio
+ok: clicked role radio
+state: the ARIA snapshot of http://127.0.0.1:64218/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "💿 🐑 17-9 · 3rd" [checked]
+      - radio "Bengals Buddies 15-11 · 6th"
+      - radio "Bo Girds 13-13 · 7th"
+      - radio "Chili's Baby Back Gibbs 17-9 · 2nd"
+      - radio "Immaculate Concepcion 9-17 · 10th"
+      - radio "Lil Fridge 19-7 · 1st"
+      - radio "NFC Least 6-20 · 12th"
+      - radio "Nico Collinsizer 10-16 · 9th"
+      - radio "Omarion Himpton 12-14 · 8th"
+      - radio "Teez Nuts 16-10 · 4th"
+      - radio "The Blue Tent 16-10 · 5th"
+      - radio "Unsolicited Dak Picks 6-20 · 11th"
+$ bin/verify browser expect --role dialog --name Suggestions --wait 10
+ok: role dialog "Suggestions" is visible
+$ bin/verify browser storage --key cpc.your-team
+cpc.your-team: 8
+ok: read the local storage key cpc.your-team
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-9/.scratch/multi-season/pr-9/evidence/AT-21/main/picked.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:64218/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-9/.scratch/multi-season/pr-9/evidence/AT-21/main/picked.aria.txt (32 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-9/.scratch/multi-season/pr-9/evidence/AT-21/main/picked.png
+ok: wrote a 390x660 shot of http://127.0.0.1:64218/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-9/.scratch/multi-season/pr-9/evidence/AT-21/main/picked.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:64218/

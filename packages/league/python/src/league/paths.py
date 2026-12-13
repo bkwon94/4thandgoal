@@ -103,17 +103,18 @@ def nflverse_cache_dir(nfl: Path) -> Path:
     return _cache_dir(nfl) / "nflverse"
 
 
-def charts_dir(nfl: Path, chart: str) -> Path:
-    """The cache of the chart `chart`. Clients that read different charts share data/nfl, so each chart has its own dir."""
-    return _cache_dir(nfl) / "charts" / chart
+def charts_dir(nfl: Path, chart: str, season: int) -> Path:
+    """The cache of the chart `chart` in the season. Clients that read different charts share data/nfl, so each chart
+    has its own dir. Each season has its own dir under it, so week N of one season never reads week N of another."""
+    return _cache_dir(nfl) / "charts" / chart / str(season)
 
 
-def chart_image(nfl: Path, chart: str, week: int) -> Path:
-    return charts_dir(nfl, chart) / f"{week_label(week)}.png"
+def chart_image(nfl: Path, chart: str, season: int, week: int) -> Path:
+    return charts_dir(nfl, chart, season) / f"{week_label(week)}.png"
 
 
-def chart_read(nfl: Path, chart: str, week: int) -> Path:
-    return charts_dir(nfl, chart) / f"{week_label(week)}.json"
+def chart_read(nfl: Path, chart: str, season: int, week: int) -> Path:
+    return charts_dir(nfl, chart, season) / f"{week_label(week)}.json"
 
 
 def results_cache_dir(root: Path) -> Path:

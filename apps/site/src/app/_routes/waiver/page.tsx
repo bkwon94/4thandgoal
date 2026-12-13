@@ -13,6 +13,7 @@ import { loadWeek, type WeekRef } from "@/lib/data/week-data";
 import { waiverHref, weekHref } from "@/lib/routes";
 import type { AvatarMap } from "@cpc/waiver/types";
 import { shellProps, pageTitle } from "@/app/shell-props";
+import { clientValues } from "@/generated/client-values";
 
 type Props = { params: Promise<WeekRef> };
 
@@ -59,6 +60,7 @@ export default async function WaiverPage({ params }: Props) {
           board={board}
           teams={page.teams}
           avatars={weekAvatars(season, week, page.avatars)}
+          seasons={{ season: Number(season), first: clientValues.firstSeason }}
           TeamPicker={TeamPicker}
         />
       </main>

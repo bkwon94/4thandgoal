@@ -153,7 +153,7 @@ describe("the live card of Your next matchup", () => {
       String(each).endsWith("/next-matchup"),
     )! as unknown as [string, RequestInit];
     expect(url).toMatch(/\/clients\/cpc\/next-matchup$/);
-    expect(JSON.parse(String(init.body))).toEqual({ roster_id: BO_GIRDS.cpc });
+    expect(JSON.parse(String(init.body))).toEqual({ roster_id: BO_GIRDS.cpc, season: 2026 });
   });
 
   it("keeps the card of the weekly build when the API sends no live card", async () => {

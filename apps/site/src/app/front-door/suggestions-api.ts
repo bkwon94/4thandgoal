@@ -38,10 +38,13 @@ async function post<T>(
   target: AskTarget,
   passphrase: string,
   path: string,
-  body: unknown,
+  body: object,
   schema: z.ZodType<T>,
 ): Promise<T> {
-  return readBody(await postClient(target, passphrase, path, body), schema);
+  return readBody(
+    await postClient(target, passphrase, path, { ...body, season: target.season }),
+    schema,
+  );
 }
 
 /* The Suggestions of Your team for the order of the day and the opened Topics. On open, the API also builds the
