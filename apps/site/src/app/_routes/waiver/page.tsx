@@ -49,7 +49,7 @@ export default async function WaiverPage({ params }: Props) {
   const page = loadWeek(season, week);
   return (
     <>
-      <TopBand {...shellProps()} pageHref={waiverHref(season, week)}>
+      <TopBand {...shellProps(season)} pageHref={waiverHref(season, week)}>
         <WeekLine label="WEEK" number={board.week} />
         <div className="mt-sp-1 text-meta text-on-dark-2 tabular-nums">{`Built ${BUILT.format(new Date(board.built))}`}</div>
       </TopBand>

@@ -22,7 +22,7 @@ export function SeasonRankings({ season, pageHref }: { season?: string; pageHref
       rankings={filled}
       avatars={filled ? latestAvatars(filled.season) : {}}
       managersHref={filled ? seasonManagersHref(String(filled.season)) : null}
-      shell={shellProps()}
+      shell={shellProps(season)}
       pageHref={pageHref}
     />
   );

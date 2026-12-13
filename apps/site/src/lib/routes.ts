@@ -12,6 +12,8 @@ export const seasonRankingsHref = (season: string) => `/${season}/rankings/`;
 /* With a mode, the analyzer opens on that half of its switch, such as /analyze/?mode=find for the links of the Trade Wire. */
 export const analyzeHref = (mode?: AnalyzerMode) =>
   mode === undefined ? "/analyze/" : `/analyze/?mode=${mode}`;
+/* The season page of one season, such as /2026/, with a link to each page of that season. */
+export const seasonHref = (season: string) => `/${season}/`;
 /* The week is the folder name, such as week-06, as the published folders name it. */
 export const weekHref = (season: string, week: string) => `/${season}/${week}/`;
 export const waiverHref = (season: string, week: string) => `${weekHref(season, week)}waiver/`;

@@ -90,6 +90,7 @@ export function TopBand({
             <MenuSheet
               items={menu.items}
               weeks={menu.weeks}
+              seasons={menu.seasons}
               current={current}
               pageHref={pageHref}
               foot={menuFoot}

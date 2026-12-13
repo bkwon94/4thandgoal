@@ -16,8 +16,9 @@ export type NavItem = Destination & { kind: NavKind; short: string };
 /* One published week of the season, for the menu sheet. */
 export type WeekLink = { number: number; href: string };
 
-/* The menu of the shell: the destinations in the order of client.toml, and the published weeks, newest first. */
-export type SiteMenu = { items: NavItem[]; weeks: WeekLink[] };
+/* The menu of the shell: the destinations in the order of client.toml, the published weeks of one season, newest first,
+   and the season page of each past season, newest first. A client with one season has no past season. */
+export type SiteMenu = { items: NavItem[]; weeks: WeekLink[]; seasons?: Destination[] };
 
 /* The home link and the logo src of the brand, each with the base path. A brand with no logo gives null,
    and the top band shows its title as text. */

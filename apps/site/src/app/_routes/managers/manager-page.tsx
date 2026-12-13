@@ -48,7 +48,7 @@ export default async function ManagerPage({ params }: Props) {
   const { managers, manager } = found;
   return (
     <>
-      <TopBand {...shellProps()} pageHref={managerHref(season, manager.roster_id)} />
+      <TopBand {...shellProps(season)} pageHref={managerHref(season, manager.roster_id)} />
       <PageColumn rail={<ChapterRail chapters={MANAGER_CHAPTERS} />}>
         {/* The back link comes first, so a reader moves to the next team in one tap. It is a full tap target. */}
         <div className="px-gutter pt-sp-4 tablet:px-0">

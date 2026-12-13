@@ -28,7 +28,7 @@ export default async function SimRoute({ params }: Props) {
   const sim = latestWeekSim(season)!;
   return (
     <>
-      <TopBand {...shellProps()} pageHref={simHref(season)} />
+      <TopBand {...shellProps(season)} pageHref={simHref(season)} />
       <div className="bg-page">
         <PageColumn>
           <YourSimPage sim={sim} avatars={latestAvatars(Number(season))} />

@@ -49,6 +49,7 @@ Keep the details of the code out of the map. Name only the user paths, the stabl
 
 - [Front door](./front-door.md) covers the team pick, the Tour, the passphrase sheet, and one answer of Claude.
 - [Week report](./week-report.md) covers the report of the latest week, the chapters, and the past weeks.
+- [Season page](./season-page.md) covers the season page of one season, its pages, and its weeks.
 - [Managers](./managers.md) covers the managers index, the card of one team, and the manager page.
 - [Analyzer](./analyzer.md) covers the trade analyzer, and the closed page when Trades are closed.
 - [Power rankings](./power-rankings.md) covers the ladder, the week tabs, and the details of a row.

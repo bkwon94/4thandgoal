@@ -256,25 +256,25 @@ describe("the split of a command into words", () => {
 });
 
 describe("the real map of the skill verify", () => {
-  it("has eight features and no offense", () => {
+  it("has nine features and no offense", () => {
     const { features, offenses } = checkMap(MAP);
     expect(offenses).toEqual([]);
-    expect(features).toHaveLength(8);
+    expect(features).toHaveLength(9);
   });
 
-  it("prints ok: 8 features, 0 offenses through the CLI", async () => {
+  it("prints ok: 9 features, 0 offenses through the CLI", async () => {
     const lines = [];
     const code = await main(["map", "check"], { write: (line) => lines.push(line) });
     expect(code).toBe(0);
-    expect(lines.at(-1)).toBe("ok: 8 features, 0 offenses");
+    expect(lines.at(-1)).toBe("ok: 9 features, 0 offenses");
   });
 
   it("lists each feature with its file and its ids", async () => {
     const lines = [];
     const code = await main(["features"], { write: (line) => lines.push(line) });
     expect(code).toBe(0);
-    expect(lines.filter((line) => line.includes(".md"))).toHaveLength(8);
-    expect(lines.at(-1)).toBe("ok: 8 features");
+    expect(lines.filter((line) => line.includes(".md"))).toHaveLength(9);
+    expect(lines.at(-1)).toBe("ok: 9 features");
   });
 
   it("has pick.json and no flows.json beside the features", () => {

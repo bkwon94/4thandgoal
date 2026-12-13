@@ -23,6 +23,14 @@ _Avoid_: Tab bar, nav bar, link row
 The control in the top band that shows the current week and opens the strip of the weeks of the season.
 _Avoid_: Week picker, week dropdown, week selector
 
+**Season page**:
+The page of one season at `/<season>/`. It links each page that the season has, such as the power rankings and the managers, and lists each week of the season. The menu links the season page of each past season, as "2026 season".
+_Avoid_: Archive, season index, year page
+
+**Past season**:
+A season with a published week that is not the current season. A client with one season has no past season.
+_Avoid_: Old season, archive season
+
 **Page column**:
 The centered column that holds every page's content.
 _Avoid_: Container, wrapper, main column

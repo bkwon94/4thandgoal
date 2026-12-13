@@ -136,6 +136,7 @@ describe("the client build", () => {
       "(client)/[season]/[week]/page.tsx",
       "(client)/[season]/managers/[roster]/page.tsx",
       "(client)/[season]/managers/page.tsx",
+      "(client)/[season]/page.tsx",
       "(client)/analyze/page.tsx",
       // The front door is off, so the build writes its hidden route (ticket 43).
       "(client)/ask/page.tsx",
@@ -381,6 +382,7 @@ describe("the client build", () => {
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
+      "(client)/[season]/page.tsx",
       "(client)/ask/page.tsx",
     ]);
     const registry = readFileSync(join(repo.site, "src", "generated", "registry.ts"), "utf8");
@@ -405,6 +407,7 @@ describe("the client build", () => {
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
+      "(client)/[season]/page.tsx",
       "(client)/ask/page.tsx",
     ]);
     published(repo.root, "report", "2026/midseason.json");
@@ -412,6 +415,7 @@ describe("the client build", () => {
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
       "(client)/[season]/midseason/page.tsx",
+      "(client)/[season]/page.tsx",
       "(client)/ask/page.tsx",
     ]);
     const route = readFileSync(
@@ -447,12 +451,14 @@ describe("the client build", () => {
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
+      "(client)/[season]/page.tsx",
       "(client)/ask/page.tsx",
     ]);
     published(repo.root, "sim-page", "2026/week-10/sim.json");
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
+      "(client)/[season]/page.tsx",
       "(client)/[season]/sim/page.tsx",
       "(client)/ask/page.tsx",
     ]);
