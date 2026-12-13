@@ -1,0 +1,25 @@
+$ bin/verify browser open /2026/managers/3/ --size phone --record /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-7/.scratch/multi-season/pr-7/evidence/AT-14/main/link-url --feature managers-page --entry 'Choose a row of the list Standings of a week report'
+feature: managers-page of managers.md (Managers)
+entry: Choose a row of the list Standings of a week report
+ok: opened http://127.0.0.1:62633/2026/managers/3/ ("Page Not Found · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 61280
+state: the ARIA snapshot of http://127.0.0.1:62633/2026/managers/3/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Page not found":
+      - heading "Page not found" [level=1]
+      - text: This page does not exist. The link may be old, or the week is not out yet.
+      - link "Go to Week 7":
+        - /url: /2027/week-07/
+      - link "Go Home":
+        - /url: /
+  - alert
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-7/.scratch/multi-season/pr-7/evidence/AT-14/main/link-url/page.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:62633/2026/managers/3/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-7/.scratch/multi-season/pr-7/evidence/AT-14/main/link-url/page.aria.txt (14 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-7/.scratch/multi-season/pr-7/evidence/AT-14/main/link-url/page.png
+ok: wrote a 390x660 shot of http://127.0.0.1:62633/2026/managers/3/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-7/.scratch/multi-season/pr-7/evidence/AT-14/main/link-url/page.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:62633/2026/managers/3/
