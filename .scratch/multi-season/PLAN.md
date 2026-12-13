@@ -214,7 +214,7 @@ Then: the list holds 14 files, each under `<chart>/2026/`, and none beside a sea
 AT-14: With two seasons, a 2026 week page of cpc opens a 2026 manager page
 Flow: Managers
 When: run `bin/verify launch --client cpc --season-state two-seasons`. Run `bin/verify browser open /2026/week-13/ --size phone`, tap the first team name that is a link, then open `/2027/managers/`.
-Then: the tap opens a `/2026/managers/<roster>/` page with the name of that team. `/2027/managers/` lists 12 teams. On `main` the tap gives the 404 page.
+Then: the tap opens a `/2026/managers/<roster>/` page with the name of that team. `/2027/managers/` lists 12 teams. On `main`, `/2026/week-13/` holds no link to a manager page, and `/2026/managers/3/` gives 404.
 
 AT-15: With two seasons, cpc has a rankings page for 2026
 Flow: Power rankings
