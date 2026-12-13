@@ -513,7 +513,7 @@ describe("WeekPage Sim tile", () => {
     expect(standings.compareDocumentPosition(sim) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(sim.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const link = within(sim).getByRole("link");
-    expect(link.getAttribute("href")).toBe("/sim/2026/");
+    expect(link.getAttribute("href")).toBe("/2026/sim/");
     expect(link.textContent).toContain("Open The Race");
     expect(link.textContent).toContain("58%");
     expect(link.textContent).toContain("Win 5 of the 8 left and you're in.");

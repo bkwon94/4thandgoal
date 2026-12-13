@@ -242,7 +242,7 @@ const ROUTES = {
   // The sim page reads the newest week sim file, week-NN/sim.json. The season file of the midseason replay gives no route.
   sim: [
     {
-      path: "sim/[season]/page.tsx",
+      path: "[season]/sim/page.tsx",
       source: "@/app/_routes/sim/page",
       exports: ["default", "generateStaticParams", "generateMetadata"],
       dynamic: true,
@@ -252,7 +252,7 @@ const ROUTES = {
   ],
   midseason: [
     {
-      path: "midseason/[season]/page.tsx",
+      path: "[season]/midseason/page.tsx",
       source: "@/app/_routes/midseason/page",
       exports: ["default", "generateStaticParams", "generateMetadata"],
       dynamic: true,
@@ -493,10 +493,32 @@ function wranglerText(slug) {
   return `${headerLine(slug)}\n${JSON.stringify(config, null, 2)}\n`;
 }
 
-/* The rule file of the Cloudflare Worker static assets. With the front door on, the old address /ask/ sends the visitor
-   to /, so a saved link still works. With the flag off, the hidden /ask/ page must serve, so the file goes. Next.js
-   copies public/ into out/, and the Worker reads out/_redirects. */
-const REDIRECTS = "/ask / 301\n/ask/ / 301\n";
+/* The rule file of the Cloudflare Worker static assets. Next.js copies public/ into out/, and the Worker reads
+   out/_redirects. With the front door on, the old address /ask/ sends the visitor to /. With the flag off, the hidden
+   /ask/ page must serve, so the file has no /ask/ rule. */
+const ASK_REDIRECTS = ["/ask / 301", "/ask/ / 301"];
+
+/* The seasons with a page of the report and of The Race. The old URL /<feature>/<season>/ of each one sends the
+   visitor to /<season>/<feature>/, so a link that a manager shared before still opens the page. */
+const SEASON_PAGES = {
+  midseason: (season) => existsSync(join(season, "midseason.json")),
+  sim: (season) => hasFile(season, (path) => /^week-\d{2}[\\/]sim\.json$/.test(path)),
+};
+
+function seasonRedirects(published, packages) {
+  if (!existsSync(published)) return [];
+  const seasons = readdirSync(published).filter((season) => SEASON.test(season));
+  return Object.entries(SEASON_PAGES)
+    .filter(([name]) => packages.includes(name))
+    .flatMap(([name, hasPage]) =>
+      seasons
+        .filter((season) => hasPage(join(published, season)))
+        .flatMap((season) => [
+          `/${name}/${season} /${season}/${name}/ 301`,
+          `/${name}/${season}/ /${season}/${name}/ 301`,
+        ]),
+    );
+}
 
 function writeFile(file, text) {
   mkdirSync(dirname(file), { recursive: true });
@@ -538,7 +560,11 @@ export function buildClient({
   );
   copyPublished(published, join(site, "public"));
   const redirects = join(site, "public", "_redirects");
-  if (frontDoorOf(values)) writeFile(redirects, REDIRECTS);
+  const rules = [
+    ...(frontDoorOf(values) ? ASK_REDIRECTS : []),
+    ...seasonRedirects(published, values.packages),
+  ];
+  if (rules.length > 0) writeFile(redirects, `${rules.join("\n")}\n`);
   else rmSync(redirects, { force: true });
   writeFile(join(site, "wrangler.jsonc"), wranglerText(slug));
   return values;

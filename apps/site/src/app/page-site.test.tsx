@@ -114,7 +114,7 @@ describe("the page card of a site question", () => {
       page: "sim",
       label: "Playoff Sim",
       blurb: "Plays out the rest of the season, game by game.",
-      href: "/midseason/2026/#sim",
+      href: "/2026/midseason/#sim",
       the: "the ",
       at: "AT-4",
     },
@@ -132,7 +132,7 @@ describe("the page card of a site question", () => {
       page: "midseason",
       label: "Midseason Report",
       blurb: "The midseason awards, grades, and roasts.",
-      href: "/midseason/2026/",
+      href: "/2026/midseason/",
       the: "the ",
       at: "AT-6",
     },
@@ -198,8 +198,8 @@ describe("the page card of a site question", () => {
       ["Week 8The recap, scores, and awards of the week.", "/2026/week-08/"],
       ["Power RankingsEvery team ranked, with the weekly moves.", "/rankings/"],
       ["ManagersEach manager, with the grades of the season.", "/2026/managers/"],
-      ["Midseason ReportThe midseason awards, grades, and roasts.", "/midseason/2026/"],
-      ["Playoff SimPlays out the rest of the season, game by game.", "/midseason/2026/#sim"],
+      ["Midseason ReportThe midseason awards, grades, and roasts.", "/2026/midseason/"],
+      ["Playoff SimPlays out the rest of the season, game by game.", "/2026/midseason/#sim"],
     ]);
   });
 
@@ -265,13 +265,13 @@ describe("the list view of a site question", () => {
       tiles(group).map((tile) => [tile.textContent, tile.getAttribute("href")]);
     expect(shown("Tools")).toEqual([
       ["Trade AnalyzerGrades a trade between two or more teams.", "/analyze/"],
-      ["Playoff SimPlays out the rest of the season, game by game.", "/midseason/2026/#sim"],
+      ["Playoff SimPlays out the rest of the season, game by game.", "/2026/midseason/#sim"],
     ]);
     expect(shown("Pages to read")).toEqual([
       ["Week 8The recap, scores, and awards of the week.", "/2026/week-08/"],
       ["Power RankingsEvery team ranked, with the weekly moves.", "/rankings/"],
       ["ManagersEach manager, with the grades of the season.", "/2026/managers/"],
-      ["Midseason ReportThe midseason awards, grades, and roasts.", "/midseason/2026/"],
+      ["Midseason ReportThe midseason awards, grades, and roasts.", "/2026/midseason/"],
     ]);
     // The list view is the launcher: no rows of the card, no Home, and no past week.
     expect(within(view).queryByRole("list", { name: "Pages" })).toBeNull();
@@ -301,8 +301,8 @@ describe("the none case of a site question", () => {
       "/rankings/",
       "/2026/managers/",
       "/analyze/",
-      "/midseason/2026/",
-      "/midseason/2026/#sim",
+      "/2026/midseason/",
+      "/2026/midseason/#sim",
     ]);
     expect(within(card).queryByRole("link", { name: /^Open the/ })).toBeNull();
     expect(askCalls()).toHaveLength(0);
@@ -329,8 +329,8 @@ describe("the none case of a site question", () => {
           "/rankings/",
           "/2026/managers/",
           "/analyze/",
-          "/midseason/2026/",
-          "/midseason/2026/#sim",
+          "/2026/midseason/",
+          "/2026/midseason/#sim",
         ][index],
       ]),
     );

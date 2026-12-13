@@ -153,7 +153,7 @@ describe("titleMatchesWeek", () => {
       titleMatchesWeek(page({ url: "http://127.0.0.1:4173/managers/", title: "Week 12" })),
     ).toBe(true);
     expect(
-      titleMatchesWeek(page({ url: "http://127.0.0.1:4173/midseason/2026/", title: "Midseason" })),
+      titleMatchesWeek(page({ url: "http://127.0.0.1:4173/2026/midseason/", title: "Midseason" })),
     ).toBe(true);
   });
 });

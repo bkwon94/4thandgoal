@@ -1072,7 +1072,7 @@ _Avoid_: Snapshot, data file, output, artifact, feed, export
 ### The midseason report
 
 **Midseason report**:
-The one page per season that recaps the season to date for one client: arcs, steals and busts, waiver pickups, trades, schedule luck, and the sim of the weeks left. Brian runs its build by hand for one week, and it does not rebuild each week.
+The one page per season that recaps the season to date for one client: arcs, steals and busts, waiver pickups, trades, schedule luck, and the sim of the weeks left. Brian runs its build by hand for one week, and it does not rebuild each week. The route is `/<season>/midseason/`. The old URL `/midseason/<season>/` answers 301 to it.
 _Avoid_: Season recap, halftime report, mid-year review
 
 **Arc**:
@@ -1156,7 +1156,7 @@ A set of results that a manager sets for Your team in the weeks left: a win or a
 _Avoid_: Scenario, simulation, prediction
 
 **The Race**:
-The name of the sim page on the site, with the short label "Race". Use "sim" in code and "the sim page" in the docs. The route is `/sim/<season>/`.
+The name of the sim page on the site, with the short label "Race". Use "sim" in code and "the sim page" in the docs. The route is `/<season>/sim/`. The old URL `/sim/<season>/` answers 301 to it.
 _Avoid_: The race (lower case), Season sim (the old name), playoff picture, race page
 
 **In the hunt**:

@@ -164,7 +164,7 @@ describe("The menu sheet of every page (AT-9)", () => {
   it("leaves out the midseason report, so the sheet lists the five destinations of the dock", () => {
     const items: SiteMenu["items"] = [
       ...MENU.items,
-      { kind: "midseason", label: "Midseason Report", short: "Report", href: "/midseason/2026/" },
+      { kind: "midseason", label: "Midseason Report", short: "Report", href: "/2026/midseason/" },
     ];
     renderBand("/", { ...MENU, items });
     expect(

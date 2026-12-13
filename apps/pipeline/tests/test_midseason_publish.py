@@ -22,7 +22,7 @@ from test_midseason import (
 )
 from test_rule_publish import _outside_offenses
 
-from cornerstone.publish import PublishError, run_midseason_publish
+from cornerstone.publish import PublishError, midseason_page_url, run_midseason_publish
 from cornerstone.value_models import VALUE_MODELS
 from league.models import Verdict, VerifyOut
 from league.paths import build_dir
@@ -164,3 +164,7 @@ def test_the_midseason_publish_command_prints_the_refusal_and_names_the_blurb(tm
     # The empty fake writer fails the Claude check of the clean arcs blurb, and a failed check is no pass.
     assert "The blurb arcs has no verdict" in out
     assert not (tmp_path / "clients" / "cpc" / "published").exists()
+
+
+def test_midseason_page_url_puts_the_season_first():
+    assert midseason_page_url("cpc", 2026) == "https://cpc.4thandgoal.app/2026/midseason/"
