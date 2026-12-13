@@ -1,0 +1,60 @@
+$ bin/verify browser open /2027/managers/ --size phone --record /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-7/.scratch/multi-season/pr-7/evidence/AT-14/index-2027 --feature managers-index --entry 'Open the route /2027/managers/'
+feature: managers-index of managers.md (Managers)
+entry: Open the route /2027/managers/
+ok: opened http://127.0.0.1:61596/2027/managers/ ("Managers · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 44983
+state: the ARIA snapshot of http://127.0.0.1:61596/2027/managers/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - heading "Managers" [level=1]
+    - text: 12 teams · through week 13
+    - group "Playoff Race":
+      - button "All 12" [pressed]:
+        - text: All
+        - superscript: "12"
+      - button "In 6":
+        - text: In
+        - superscript: "6"
+      - button "Bubble 0" [disabled]:
+        - text: Bubble
+        - superscript: "0"
+      - button "Out 6":
+        - text: Out
+        - superscript: "6"
+    - list "Index List":
+      - listitem:
+        - button "1 L i l F r i d g e 100%"
+      - listitem:
+        - button "2 💿 🐑 100%"
+      - listitem:
+        - button "3 C h i l i ' s B a b y B a c k G i b b s 100%"
+      - listitem:
+        - button "4 T h e B l u e T e n t 100%"
+      - listitem:
+        - button "5 T e e z N u t s 100%"
+      - listitem:
+        - button "6 B o G i r d s 18%"
+      - listitem:
+        - button "7 B e n g a l s B u d d i e s 82%"
+      - listitem:
+        - button "8 O m a r i o n H i m p t o n 0%"
+      - listitem:
+        - button "9 N F C L e a s t 0%"
+      - listitem:
+        - button "10 N i c o C o l l i n s i z e r 0%"
+      - listitem:
+        - button "11 I m m a c u l a t e C o n c e p c i o n 0%"
+      - listitem:
+        - button "12 U n s o l i c i t e d D a k P i c k s 0%"
+  - alert
+$ bin/verify browser expect --role list --name 'Index List'
+ok: role list "Index List" is visible
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-7/.scratch/multi-season/pr-7/evidence/AT-14/index-2027/index.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:61596/2027/managers/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-7/.scratch/multi-season/pr-7/evidence/AT-14/index-2027/index.aria.txt (47 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-7/.scratch/multi-season/pr-7/evidence/AT-14/index-2027/index.png
+ok: wrote a 390x660 shot of http://127.0.0.1:61596/2027/managers/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-7/.scratch/multi-season/pr-7/evidence/AT-14/index-2027/index.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:61596/2027/managers/
