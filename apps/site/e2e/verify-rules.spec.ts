@@ -244,6 +244,26 @@ test("map drive runs a green recipe in order, with one ok: line per bullet and t
   expect(verify("browser", "close").code).toBe(2);
 });
 
+test("map drive runs a command with <season> as the current season of the instance", () => {
+  const map = fixtureMap([
+    "- **Name the season.** Run `bin/verify run --out <proof>/season -- echo <season>`. The output holds the season.",
+  ]);
+  const run = verify(
+    "map",
+    "drive",
+    "power-rankings",
+    "--map",
+    map,
+    "--out",
+    join(PROOF, "season"),
+  );
+  expect(run.code, run.lines.join("\n")).toBe(0);
+  expect(run.lines).toContainEqual(
+    expect.stringMatching(/^\$ bin\/verify run --out \S+ -- echo \d{4}$/),
+  );
+  expect(readFileSync(join(PROOF, "season", "season", "output.txt"), "utf8")).toMatch(/^\d{4}$/m);
+});
+
 test("map drive stops at the first failed command, names its bullet, and closes the session", () => {
   const map = fixtureMap([
     OPEN,
@@ -484,7 +504,7 @@ test("a smoke run on the green instance uses it, and drives each bullet of Power
   );
   const log = readFileSync(join(out, "smoke.log"), "utf8").trim().split("\n");
   for (const size of ["390x660 webkit", "1280x800 chromium"])
-    expect(log).toContain(`ok: Power rankings ${size}: Open the ladder`);
+    expect(log).toContain(`ok: Power rankings ${size}: Open the ladder at /rankings/`);
   expect(log.at(-1)).toBe("Smoke run: 1 feature, 1 passed, 0 failed");
   expect(run.last).toBe(`ok: the smoke run of 1 feature is green. See ${join(out, "smoke.log")}.`);
   expect(verify("doctor").code).toBe(0);
