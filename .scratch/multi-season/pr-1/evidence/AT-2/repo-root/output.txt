@@ -1,0 +1,5 @@
+$ git rev-parse --show-toplevel
+--- stdout
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-1
+--- stderr
+exit code: 0
