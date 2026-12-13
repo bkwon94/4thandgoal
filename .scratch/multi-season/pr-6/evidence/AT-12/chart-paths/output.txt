@@ -1,0 +1,7 @@
+$ uv run --exact --package cornerstone python -c 'from pathlib import Path; from league.paths import chart_read, nfl_dir; nfl = nfl_dir(Path('\''.'\'')); [print(season, chart_read(nfl, '\''1QB0.5PPR4pt'\'', season, 6)) for season in (2026, 2027)]'
+--- stdout
+2026 data/nfl/cache/charts/1QB0.5PPR4pt/2026/week-06.json
+2027 data/nfl/cache/charts/1QB0.5PPR4pt/2027/week-06.json
+--- stderr
+Installed 12 packages in 7ms
+exit code: 0
