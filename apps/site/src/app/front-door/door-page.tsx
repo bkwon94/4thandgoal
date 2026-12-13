@@ -6,7 +6,7 @@ import { TopBand } from "@cpc/design/shell/top-band";
 import { clientValues } from "@/generated/client-values";
 import { homeBanners, menuLinks } from "@/generated/registry";
 import { loadFrontDoor } from "@/lib/data/front-door-data";
-import { askTarget } from "@/lib/config";
+import { askTarget, storeSeasons } from "@/lib/config";
 import { homeHref } from "@/lib/routes";
 import { shellProps } from "@/app/shell-props";
 import { clientSitePages } from "@/app/site-pages";
@@ -46,6 +46,7 @@ export default function FrontDoorPage({ pageHref = homeHref() }: { pageHref?: st
               personalHrefs={door.personalHrefs}
               pages={clientSitePages()}
               askTarget={askTarget}
+              seasons={storeSeasons}
               tradesClosed={clientValues.tradesClosed}
             />
           </SimLinkProvider>

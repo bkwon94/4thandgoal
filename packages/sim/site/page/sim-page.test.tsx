@@ -237,7 +237,7 @@ describe("the What-if", () => {
       <SimPage
         sim={weekSim}
         you={CPC_YOU}
-        whatIf={whatIfApi({ url: "http://127.0.0.1:9", client: "cpc" })}
+        whatIf={whatIfApi({ url: "http://127.0.0.1:9", client: "cpc", season: 2026 })}
       />,
     );
     fireEvent.click(screen.getByRole("radio", { name: "Spot" }));

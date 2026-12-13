@@ -66,6 +66,13 @@ DRAFT_FILE = "draft.json"
 PICKS_FILE = "picks.json"
 
 
+class SeasonLeft(ValueError):
+    """Sleeper is in another season than the fetch asks for, so its rosters and its state are not of that season."""
+
+    def __init__(self, sleeper_season: int, season: int):
+        super().__init__(f"Sleeper is in season {sleeper_season}, not {season}.")
+
+
 def _position_params() -> list[tuple[str, str]]:
     # httpx repeats the key for each tuple, which Sleeper needs for position[].
     return [("season_type", "regular")] + [("position[]", p) for p in FETCH_POSITIONS]
@@ -237,15 +244,20 @@ def fetch_week(
 
     The schedule runs to `last_regular_week`. The projections ahead run to `last_season_week`, because the waiver
     board reads the fantasy playoffs too. They hold the projection at `points_key` of the League settings.
+    It raises SeasonLeft and writes no file when Sleeper is in another season than `season`.
     """
     league = f"{OFFICIAL_URL}/league/{league_id}"
     with httpx.Client(timeout=TIMEOUT_SECONDS, transport=transport) as client:
+        state = _get(client, f"{OFFICIAL_URL}/state/nfl")
+        if int(state["season"]) != season:
+            raise SeasonLeft(int(state["season"]), season)
         # Week N-1 comes first, so the fetch time below is later than both calls.
         previous = _get(client, f"{league}/transactions/{week - 1}") if week > 1 else None
         transactions = _get(client, f"{league}/transactions/{week}")
         # The code takes the time right after the call returns. The page shows it and the history keeps it.
         fetched = datetime.now(tz)
-        data = _league_raw(client, league, season, week, players_cache, {"transactions": transactions})
+        data = _league_raw(client, league, season, week, players_cache,
+                           {"state": state, "transactions": transactions})
         schedule = _schedule(client, league, week, last_regular_week)
         projections_ahead = _projections_ahead(client, season, week, last_season_week, points_key)
         trending = _trending(client)

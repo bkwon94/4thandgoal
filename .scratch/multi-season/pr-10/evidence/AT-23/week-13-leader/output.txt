@@ -1,0 +1,5 @@
+$ bash -c 'python3 -c "import json; d=json.load(open('\''clients/cpc/published/2026/week-13/page.json'\'')); r=d['\''table'\''][0]; print(d['\''season'\''], d['\''week'\''], r['\''standing'\'']['\''rank'\''], r['\''team'\'']['\''name'\''], str(r['\''standing'\'']['\''wins'\''])+'\''-'\''+str(r['\''standing'\'']['\''losses'\'']))"'
+--- stdout
+2026 13 1 Lil Fridge 19-7
+--- stderr
+exit code: 0

@@ -27,7 +27,7 @@ const DEFAULT_BROWSER = {
 };
 
 /* The actions that change the page. A recorded session adds the ARIA snapshot of the page after each one. */
-const PAGE_ACTIONS = ["click", "fill", "press", "scroll"];
+const PAGE_ACTIONS = ["click", "fill", "press", "scroll", "reload"];
 
 /* Sends one action to the session, and gives its reply. */
 export function send(session, message, timeout = 30_000) {

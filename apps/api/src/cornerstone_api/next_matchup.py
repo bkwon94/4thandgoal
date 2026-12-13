@@ -18,6 +18,7 @@ from analyzer.routes import ServedClient
 from cornerstone_api.ask import ClientAsker
 from cornerstone_api.claude_stream import adapter, data
 from cornerstone_api.personal_topics import AGENT, load_week
+from cornerstone_api.season import check_season
 from cornerstone_api.start_sit import LiveWeek
 from cornerstone_api.week_lineup import WeekLineup, week_lineup
 from league.jev_port import Jev, JevError
@@ -33,12 +34,13 @@ SIM_FILE = "sim.json"
 
 
 class NextMatchupRequest(BaseModel):
-    """The body of the live card: the roster id of the team that the Answer is about. useChat adds its own fields, and
-    the route reads none of them."""
+    """The body of the live card: the roster id of the team that the Answer is about, and the season of the build of the
+    page, where None is the current season. useChat adds its own fields, and the route reads none of them."""
 
     model_config = ConfigDict(extra="ignore")
 
     roster_id: int
+    season: int | None = None
 
 
 def win_odds(you: float, them: float, spread: float) -> float:
@@ -134,6 +136,7 @@ async def next_matchup(body: NextMatchupRequest, asker: ClientAsker, served: Ser
     """The stream of the live card of Your next matchup: one data block from code, with one Jev read of the Swaps and
     no Claude call. A team with no game in the live week gets a stream with no block, so the site keeps the card of
     topics.json."""
+    check_season(body.season, asker.season)
     week = await load_week(served, asker.season)
     if body.roster_id not in week.rosters:
         raise HTTPException(status_code=422, detail="Pick your team again.")

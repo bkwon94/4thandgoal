@@ -36,6 +36,7 @@ from cornerstone_api.caps import Caps
 from cornerstone_api.chat_turns import Turn, Turns, with_turns
 from cornerstone_api.miss_log import MissLog
 from cornerstone_api.named_players import named_players
+from cornerstone_api.season import check_season
 from cornerstone_api.trades_closed import trades_closed
 from league.client import PackageName
 from league.jev_port import Jev, JevError, JevResponse
@@ -217,13 +218,15 @@ class AskRequest(BaseModel):
     """The body of the ask route: the question as the manager typed it, the roster id of Your team, the latest week
     that the site shows, because each Topic Answer of the site covers that week only, and the earlier turns of the
     Thread, oldest first. The pages of the client let the route answer a question about the site. With no pages, the
-    route has no site row. A request with no pages asks no site question and routes on the base table."""
+    route has no site row. A request with no pages asks no site question and routes on the base table. The season is the
+    season of the build of the page, and None is the current season."""
 
     question: str = Field(min_length=1, max_length=QUESTION_MAX)
     roster_id: int
     week: int = Field(ge=1, le=WEEK_MAX)
     turns: Turns = Field(default_factory=list)
     pages: list[SitePage] | None = Field(default=None, max_length=PAGES_MAX)
+    season: int | None = None
 
 
 def _names_other_rosters(asker: Asker, question: str, roster_id: int) -> bool:
@@ -239,6 +242,7 @@ def _names_other_rosters(asker: Asker, question: str, roster_id: int) -> bool:
 @router.post("/ask")
 def ask(body: AskRequest, asker: ClientAsker) -> dict:
     """The route of one typed question, with each Jev answer. A failed Jev request is a 503, never a "no"."""
+    check_season(body.season, asker.season)
     rosters = asker.rosters()
     if body.roster_id not in rosters:
         raise HTTPException(status_code=422, detail="Pick your team again.")

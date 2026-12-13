@@ -14,7 +14,7 @@ The week report is the page of one published week: the Matchup of the Week, the 
 
 - Choose `Open the menu`, then the link `Week 13 Scores and recaps`.
 - Choose `Open the menu`, then `Past weeks`, then a link such as `WK 12`.
-- Open the route `/2026/week-13/`.
+- Open the route `/<season>/week-13/`.
 - Choose the link `Previous` at the end of a week report.
 
 ## Driving it with verify

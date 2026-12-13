@@ -1,0 +1,5 @@
+$ python3 scripts/season_year_rule.py
+--- stdout
+apps/pipeline/Makefile:145: SEASON ?= 2027
+--- stderr
+exit code: 1

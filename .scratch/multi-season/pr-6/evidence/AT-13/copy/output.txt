@@ -1,0 +1,4 @@
+$ cp -R /Users/brian.kwon/repos/4thandgoal/data/nfl/cache/charts /private/tmp/claude-503/s/001277744628/scratchpad/pr-6/at13-charts
+--- stdout
+--- stderr
+exit code: 0

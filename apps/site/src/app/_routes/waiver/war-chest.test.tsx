@@ -25,6 +25,7 @@ function renderBoard(board: WaiverBoard = waiver) {
       board={board}
       teams={week6.teams}
       avatars={{ "4": "/2026/week-06/avatars/4.jpg" }}
+      seasons={{ season: 2026, first: 2026 }}
       TeamPicker={TeamPicker}
     />,
   );
@@ -351,7 +352,13 @@ describe("the team pick", () => {
 
   it("holds an empty slot of the chip height until it reads storage", () => {
     const markup = renderToString(
-      <WarChest board={waiver} teams={week6.teams} avatars={{}} TeamPicker={TeamPicker} />,
+      <WarChest
+        board={waiver}
+        teams={week6.teams}
+        avatars={{}}
+        seasons={{ season: 2026, first: 2026 }}
+        TeamPicker={TeamPicker}
+      />,
     );
     expect(markup).toContain("h-pick-chip");
     expect(markup).not.toContain('name="Your team"');
@@ -445,7 +452,7 @@ describe("the Change link", () => {
     expect(document.activeElement).toBe(checked);
     fireEvent.click(within(pickList()!).getByRole("radio", { name: /Bo Girds/ }));
     expect(within(chip()!).getByText("Bo Girds")).toBeTruthy();
-    expect(localStorage.getItem("cpc.waiver-team")).toBe("6");
+    expect(JSON.parse(localStorage.getItem("cpc.waiver-team")!)).toEqual({ season: 2026, team: 6 });
   });
 });
 

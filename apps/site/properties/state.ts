@@ -32,6 +32,17 @@ export const shownTeams = (team: TeamView): string[] => {
   return team.shown.map((text) => names.find((name) => text.includes(name)) ?? text);
 };
 
+/** The roster id of the stored value of `cpc.your-team`: a bare roster id, or the team of {"season":2027,"team":3}. */
+export const keptRosterId = (raw: string | null): string | null => {
+  if (raw === null || /^\d+$/.test(raw)) return raw;
+  try {
+    const team: unknown = (JSON.parse(raw) as { team?: unknown } | null)?.team;
+    return typeof team === "number" ? String(team) : null;
+  } catch {
+    return null;
+  }
+};
+
 export const showsOtherTeam = (team: TeamView): boolean => {
   const kept = team.kept === null ? undefined : team.names[team.kept];
   return kept !== undefined && shownTeams(team).some((name) => name !== kept);

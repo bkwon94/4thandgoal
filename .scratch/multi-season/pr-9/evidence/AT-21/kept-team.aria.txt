@@ -1,0 +1,32 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - text: Good evening · Week 13
+    - heading "Ask about 💿 🐑" [level=1]
+    - paragraph: or any team in the league.
+    - paragraph:
+      - text: Try
+      - button "who has the best roster"
+      - text: or
+      - button "week 1 results"
+    - group "Suggestions":
+      - button "More"
+      - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+      - 'button "Playoff race: Clinched, seed 4"'
+      - 'button "Week recap: You scored 148.51, 1st of 12"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+    - 'button "Your team: 💿 🐑. Change the team"': Not your team? Change it
+  - dialog "Suggestions":
+    - heading "Suggestions" [level=2]
+    - text: 1 of 4
+    - paragraph: Picks for your team right now. Tap one to open it, or tap More for the full list.
+    - button "Skip"
+    - button "Next"
+- alert

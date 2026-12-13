@@ -4,7 +4,6 @@ the time and never waits for a date. The closed reply and the check of a client 
 """
 from datetime import UTC, datetime
 
-from analyzer.values import AnalyzerValues
 from league.client import Client
 
 # The line of the closed reply. The site shows the same words, so a change here changes the page.
@@ -27,6 +26,5 @@ def wall_clock() -> datetime:
 
 
 def client_closed(client: Client) -> bool:
-    """True when the Lock of `client` has passed. A client with no analyzer package has no Lock, so it is never closed."""
-    values = client.values.package_values.get(AnalyzerValues.package)
-    return isinstance(values, AnalyzerValues) and trades_closed(values.lock, wall_clock())
+    """True when the Lock of the current season of `client` has passed. A season with no Lock is never closed."""
+    return trades_closed(client.lock, wall_clock())
