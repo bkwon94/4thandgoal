@@ -57,6 +57,7 @@ RUN ln -s /data /app/data && for folder in /app/clients/*/; do \
         ln -s "/data/clients/$slug/data" "$folder/data"; \
     done
 
+COPY scripts/chart_cache_move.py ./scripts/chart_cache_move.py
 COPY apps/api/deploy/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 

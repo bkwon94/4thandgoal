@@ -149,7 +149,7 @@ def _save_chart(tmp_path, parsed):
     from league.paths import charts_dir
 
     # The chart of the cpc client in its client.toml.
-    charts = charts_dir(tmp_path / "data" / "nfl", "1QB0.5PPR4pt")
+    charts = charts_dir(tmp_path / "data" / "nfl", "1QB0.5PPR4pt", 2026)
     charts.mkdir(parents=True)
     # A saved parse means the command makes no fetch and no Claude call.
     (charts / "week-06.json").write_text(parsed.model_dump_json())
@@ -368,7 +368,7 @@ def test_chart_reads_a_placed_png_once_and_prints_the_row_count(tmp_path, monkey
     parsed = ChartRead(week=6, date="2026-10-13", rows=[ChartRow(value=60.0, name="Some One", position="RB"),
                                                         *_pad_rows(50.0)])
     _save_chart(tmp_path, parsed)
-    charts = charts_dir(tmp_path / "data" / "nfl", "1QB0.5PPR4pt")
+    charts = charts_dir(tmp_path / "data" / "nfl", "1QB0.5PPR4pt", 2026)
     out = io.BytesIO()
     Image.new("RGB", (40, 40), "white").save(out, format="PNG")
     (charts / "week-06.png").write_bytes(out.getvalue())

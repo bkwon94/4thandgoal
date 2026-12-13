@@ -4,9 +4,13 @@ Each test runs the real script with SEED and DATA set to temp folders, and the c
 """
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 ENTRYPOINT = Path(__file__).resolve().parents[1] / "deploy" / "entrypoint.sh"
+CHART_MOVE = Path(__file__).resolve().parents[3] / "scripts" / "chart_cache_move.py"
+# The entrypoint runs the chart move with python3, so the PATH holds the folder of a Python.
+PATH = f"{Path(sys.executable).parent}:/usr/bin:/bin"
 
 
 def _write(path: Path, text: str) -> None:
@@ -40,7 +44,8 @@ def _old_volume(root: Path) -> Path:
 
 
 def _boot(seed: Path, data: Path) -> subprocess.CompletedProcess:
-    return subprocess.run(["sh", str(ENTRYPOINT), "true"], env={"SEED": str(seed), "DATA": str(data), "PATH": "/usr/bin:/bin"},
+    return subprocess.run(["sh", str(ENTRYPOINT), "true"], env={"SEED": str(seed), "DATA": str(data), "PATH": PATH,
+                               "CHART_MOVE": str(CHART_MOVE)},
                           capture_output=True, text=True, check=True)
 
 
@@ -96,3 +101,19 @@ def test_a_client_new_to_the_seed_gets_its_data_on_a_seeded_volume(tmp_path):
     assert (data / "clients" / "empty" / "data").is_dir()
     # The data folder of a client on the volume stays as the service wrote it.
     assert (data / "clients" / "cpc" / "data" / "2026" / "history" / "week-08" / "matchups.json").is_file()
+
+
+def test_a_volume_with_the_old_chart_cache_moves_each_chart_file_under_2026_one_time(tmp_path):
+    seed, data = _seed(tmp_path), tmp_path / "data"
+    _boot(seed, data)
+    charts = data / "nfl" / "cache" / "charts" / "1QB0.5PPR4pt"
+    _write(charts / "week-06.json", '{"week": 6}')
+    _write(charts / "week-06.png", "png")
+    (data / ".charts-season").unlink()
+    out = _boot(seed, data).stdout
+    assert "the chart cache moves into its season folders" in out
+    assert json.loads((charts / "2026" / "week-06.json").read_text()) == {"week": 6}
+    assert (charts / "2026" / "week-06.png").is_file()
+    assert not (charts / "week-06.json").exists()
+    # The marker stops the move on each later boot.
+    assert "the chart cache moves" not in _boot(seed, data).stdout

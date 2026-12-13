@@ -275,7 +275,7 @@ class RaisingChart:
     def __init__(self):
         self.calls = 0
 
-    def __call__(self, repo, season_start, week, lines, chart):
+    def __call__(self, repo, season_start, week, lines, *, chart, season):
         self.calls += 1
         raise TypeError("no api key")
 
@@ -1458,7 +1458,7 @@ def test_a_refresh_with_no_chart_for_the_week_lists_the_chart_as_stale(settings,
 
 
 def test_a_refresh_with_a_chart_read_that_raises_lists_the_chart_once(settings, sources, fixture_nflverse_dir):
-    def read_chart(repo, season_start, week, lines, chart):
+    def read_chart(repo, season_start, week, lines, *, chart, season):
         raise TypeError("no api key")
 
     raising = dataclasses.replace(sources, read_chart=read_chart,
