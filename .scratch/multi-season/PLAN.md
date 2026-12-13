@@ -28,16 +28,17 @@ The tests need a second season now, not in September 2027. PR-1 adds three seaso
 | PR-5 | A fetch refuses a season that Sleeper has left | none | none: a guard with one error line |
 | PR-6 | The chart cache holds the season | none | none: a path change with a move of the saved files |
 | PR-7 | Each season keeps its managers pages and its rankings page | PR-2 | none: new pages with the layout of the pages of today |
-| PR-8 | The week lists show one season, with a season page | PR-7 | Brian reads it before the merge: it changes the menu and adds a page |
+| PR-12 | Each season page has the URL `/<season>/<feature>/` | PR-7 | Brian reads it before the merge: it moves two public URLs |
+| PR-8 | The week lists show one season, with a season page | PR-12 | Brian reads it before the merge: it changes the menu and adds a page |
 | PR-9 | Each stored value of the browser holds its season | PR-2 | none: no visible change in 2026 |
 | PR-10 | Each API request holds the season | PR-2 | none: no visible change in 2026 |
 | PR-11 | The API answers from saved data after Sleeper leaves the season | PR-10 | none: no visible change in 2026 |
 
-PR-5 and PR-6 branch from `main`. PR-2 stacks on PR-1. PR-3, PR-4, PR-7, PR-9, and PR-10 each stack on PR-2. PR-8 stacks on PR-7, and PR-11 stacks on PR-10.
+PR-5 and PR-6 branch from `main`. PR-2 stacks on PR-1. PR-3, PR-4, PR-7, PR-9, and PR-10 each stack on PR-2. PR-12 stacks on PR-7, PR-8 stacks on PR-12, and PR-11 stacks on PR-10.
 
-I chose these defaults. Brian can reverse each one at the go.
+I chose defaults 2 to 5. Brian can reverse each one at the go.
 
-1. No URL moves. `/midseason/2026/` and `/sim/2026/` keep their form. `/`, `/rankings/`, and `/analyze/` have no season and show the current season.
+1. Each page of a season has the URL `/<season>/<feature>/`. Brian chose this on 2026-12-12. PR-12 moves the midseason report and The Race, with a 301 from each old URL. `/`, `/rankings/`, and `/analyze/` have no season and show the current season.
 2. A past season stays on the site, with each of its pages.
 3. The site shows the last season until the first week of the next season publishes. It has no preseason page.
 4. A season with no `lock` has Trades open.
@@ -227,9 +228,40 @@ Then: the count is 30, which is the 29 of `main` and `/2026/rankings/`. `out/202
 
 - [ ] Perf: Metric: the wall time of a cold site build of cpc. Probe: `rm -rf .next out`, then `time` of the build command of AT-16. Baseline on `main`: 14.5 s. It fails above 22 s.
 
-## PR-8: The week lists show one season, with a season page
+## PR-12: Each season page has the URL /<season>/<feature>/
 
 - [ ] Depends on: PR-7
+- [ ] Files: new `apps/site/src/app/(client)/[season]/midseason/` and `[season]/sim/`, in place of `(client)/midseason/[season]/` and `(client)/sim/[season]/`; `apps/site/src/lib/routes.ts`; the `menu.ts` and the home parts of `_routes/midseason/` and `_routes/sim/`; the redirect list that holds the 301 of `/ask/`; `apps/site/scripts/client-build.mjs` and `check-export.mjs`; `apps/pipeline/src/cornerstone/publish.py`; `.claude/plugin/skills/verify/features/` of the two features; the tests and `playwright-timings.json` entries that name the old paths; `GLOSSARY.md`.
+- [ ] Change: The midseason report moves from `/midseason/<season>/` to `/<season>/midseason/`. The Race moves from `/sim/<season>/` to `/<season>/sim/`. Each old URL answers 301 to its new URL, as `/ask/` does. `midseason_page_url` of `publish.py` gives the new URL. Each link of the site uses the new URL.
+- [ ] Result: Each page of a season has the form `/<season>/<feature>/`. A link that a manager shared before still opens the page.
+- [ ] Unit: A test of `routes.ts` gives the new URL of each of the two pages. A test of the redirect list holds the two old URLs. The flow tests of the two route folders pass. The test of `midseason_page_url` gives the new URL.
+- [ ] Live:
+
+AT-27: The midseason report of cpc opens at its season URL
+Flow: Midseason report
+When: run `bin/verify launch --client cpc`. Run `bin/verify browser open /2026/midseason/ --size phone` and take a snapshot. Then open `/`, tap the link to the midseason report, and read the URL.
+Then: `/2026/midseason/` shows the same heading that `/midseason/2026/` shows on `main`. The tap opens `/2026/midseason/`.
+
+AT-28: The Race of cpc opens at its season URL
+Flow: The Race
+When: with the instance of AT-27, run `bin/verify browser open / --size phone`, open the menu, tap the item of The Race, and read the URL.
+Then: the URL is `/2026/sim/`, and the page shows the same heading that `/sim/2026/` shows on `main`.
+
+AT-29: Each old URL of cpc sends the reader to the new URL
+Flow: none: the test reads the response headers with curl.
+When: with the instance of AT-27, through `bin/verify run`, run `curl -sI` on `/midseason/2026/` and on `/sim/2026/` of the site server. If that server holds no redirect, as for `/ask/` on `main`, read the two lines of the built redirect list in place of the headers.
+Then: `/midseason/2026/` gives 301 to `/2026/midseason/`. `/sim/2026/` gives 301 to `/2026/sim/`.
+
+AT-30: A publish of the midseason report prints the new URL
+Flow: none: the test prints the value of one function.
+When: through `bin/verify run`, print `midseason_page_url("cpc", 2026)` with `uv run --exact --package cornerstone python -c`.
+Then: the output ends with `/2026/midseason/`.
+
+- [ ] Perf: n/a: the page count stays the same.
+
+## PR-8: The week lists show one season, with a season page
+
+- [ ] Depends on: PR-12
 - [ ] Files: a new `apps/site/src/app/(client)/[season]/page.tsx` with its route folder under `_routes/`; `apps/site/src/app/shell-props.ts`; `packages/design/site/shell/menu-sheet.tsx`; `apps/site/src/app/_routes/week/home.tsx` and `menu.ts`; the `menu.ts` and the home parts of `_routes/midseason/` and `_routes/sim/`; `.claude/plugin/skills/verify/pick.json` and one new feature file; `GLOSSARY.md`.
 - [ ] Change: Each week list shows the weeks of one season: the season of the page, or the current season on a page with no season. A client with more than one season gets one link per past season in the menu, "2026 season". It opens the season page `/<season>/`, which lists the weeks, the rankings, the managers, the midseason report, and The Race of that season. The week control of a past season shows the season: "2026 · Week 13". Each new part uses ui-sdk through its wrapper (ADR 0037). A client with one season shows no season link.
 - [ ] Result: The reader never sees two chips with one week number, and reaches each page of a past season in two taps.
@@ -244,7 +276,7 @@ Then: "Past weeks" holds the one chip "WK 06". The menu holds the link "2026 sea
 AT-18: The season page of 2026 lists each part of that season
 Flow: Week report
 When: with the instance of AT-17, tap "2026 season" in the menu at the size `phone`, and take a snapshot.
-Then: the URL is `/2026/`. The page has the heading "2026 season" and links for Week 13 down to Week 6, Power Rankings, Managers, Midseason Report, and The Race. Each link holds `2026` in its URL.
+Then: the URL is `/2026/`. The page has the heading "2026 season" and links for Week 13 down to Week 6, Power Rankings, Managers, Midseason Report, and The Race. Each link starts with `/2026/`, such as `/2026/midseason/` and `/2026/sim/`.
 
 AT-19: A week page of a past season names its season and lists only its weeks
 Flow: Week report
@@ -330,6 +362,7 @@ Then: the page shows one answer that names the team with the most points for in 
 5. The cause of the 503 of `/suggestions` in the prototype of fact 11 is not clear. The fake of the prototype was not complete. PR-11 has the unit test for it.
 6. A new `data/2027/` folder of the image does not reach a Fly volume that holds the client. The API fetches the league file from Sleeper at its start. No run checked that this is enough for the first week of 2027.
 7. Brian has one manual step after the merge of PR-6: run `python3 scripts/chart_cache_move.py 2026` one time in the main checkout. It moves the 14 local chart files.
-8. The five defaults of "What changes" are my choices. No run can settle them.
+8. Defaults 2 to 5 of "What changes" are my choices. No run can settle them.
+9. No run checked the 301 of an old URL on the live Worker. AT-29 reads the local server or the built redirect list.
 
 ## Comments
