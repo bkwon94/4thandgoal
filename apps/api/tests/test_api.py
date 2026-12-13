@@ -1418,6 +1418,21 @@ def test_a_refresh_fetches_every_source_even_on_a_fresh_cache(settings, sources,
     assert len(asked) == len(ALL_SOURCES)
 
 
+def test_a_refresh_with_no_season_refreshes_the_current_season(settings, sources, fixture_nflverse_dir, monkeypatch):
+    seasons = []
+    refresh = Sources.refresh
+
+    def recorded(self, season, **kwargs):
+        seasons.append(season)
+        return refresh(self, season, **kwargs)
+
+    monkeypatch.setattr(Sources, "refresh", recorded)
+    refreshing = dataclasses.replace(sources, fetch_nflverse=_fixture_fetch(fixture_nflverse_dir, []))
+    response = _client(settings, refreshing).post("/refresh", headers=HEADERS)
+    assert response.status_code == 200
+    assert seasons == [refreshing.client.current_season]
+
+
 def _aged(repo, url, seconds=2 * 24 * 60 * 60):
     """Make the cached file of `url` older by `seconds`. The default is two days."""
     path = cache_path(repo / "data" / "cache" / "nflverse", url, 2026)

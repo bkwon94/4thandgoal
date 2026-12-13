@@ -1,0 +1,7 @@
+$ bin/verify launch --client cpc
+==> launch: waits for a free slot (2 heavy runs hold the 2 slots)
+==> launch: got a slot after 8.3 s
+launch cpc: site http://127.0.0.1:61269, API http://127.0.0.1:61270
+build cpc: 10.7 s
+build cpc: Trades closed
+ok: cpc is live in 11.0 s. Site http://127.0.0.1:61269, API http://127.0.0.1:61270

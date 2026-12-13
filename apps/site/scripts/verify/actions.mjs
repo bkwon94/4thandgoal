@@ -101,6 +101,23 @@ async function run(page, action, flags) {
       const shot = await page.screenshot({ path: flags.file, scale: "css", timeout: SHOT_MS });
       return [`ok: wrote a ${pngSize(shot)} shot of ${page.url()} to ${flags.path}`];
     }
+    case "storage": {
+      const stored = await page.evaluate(
+        ({ key, value }) => {
+          if (value !== undefined) localStorage.setItem(key, value);
+          return localStorage.getItem(key);
+        },
+        { key: flags.key, value: flags.value },
+      );
+      return [
+        `${flags.key}: ${stored ?? "(none)"}`,
+        `ok: ${flags.value === undefined ? "read" : "set"} the local storage key ${flags.key}`,
+      ];
+    }
+    case "reload":
+      await page.reload({ waitUntil: "load" });
+      await page.waitForLoadState("networkidle", { timeout: SHOT_MS }).catch(() => undefined);
+      return [`ok: reloaded ${page.url()}`];
     default:
       throw new Error(`unknown action ${action}`);
   }

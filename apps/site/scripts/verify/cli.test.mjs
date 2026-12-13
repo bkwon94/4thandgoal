@@ -214,6 +214,17 @@ describe("the nearest-name message", () => {
     ).toEqual({ unreachable: "Trades are closed in cpc" });
   });
 
+  it("reads the storage key with or with no value, and a reload with no flag", () => {
+    expect(parseCommand(["browser", "storage", "--key", "cpc.your-team"]).flags).toEqual({
+      key: "cpc.your-team",
+    });
+    expect(
+      parseCommand(["browser", "storage", "--key", "cpc.your-team", "--value", "1"]).flags,
+    ).toEqual({ key: "cpc.your-team", value: "1" });
+    expect(parseCommand(["browser", "reload"]).flags).toEqual({});
+    expect(stopOf(["browser", "storage"]).message).toBe("browser storage needs --key");
+  });
+
   it("stops a record with no sub-feature id or no entry point, and a theme that is not light or dark", () => {
     expect(stopOf(["browser", "open", "/", "--record", "proof"]).message).toBe(
       "browser open takes --record, --feature, and --entry together, and it has no --feature and no --entry",

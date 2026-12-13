@@ -11,7 +11,7 @@ The managers index lists each team with its playoff odds. A tap on a row opens i
 ## How to get to it (user POV)
 
 - Choose `Open the menu`, then the link `Managers Grades and records`.
-- Open the route `/2026/managers/`.
+- Open the route `/<season>/managers/`.
 - Choose a row of the list "Standings" of a week report, which opens the manager page of that team.
 - Choose the link `Manager page` on the hero card of the power rankings.
 
@@ -38,4 +38,4 @@ Preconditions:
 - The link of a card has the name "Manager page Manager page of" and the team name. The selector matches the open card only.
 - A phone and an upright tablet show the button "Open the menu". From 1080 px, the banner shows the navigation "Site menu" in its place, with the link "Managers".
 - The filter buttons "All", "In", "Bubble", and "Out" name a count that changes each week. "Bubble 0" is disabled in week 13.
-- Only the current season has the managers pages: the newest season with a published week (ADR 0045). With `--season-state table-only`, the route stays `/2026/managers/`. With `two-seasons`, it is `/2027/managers/`, and `/2026/managers/` gives the 404 page.
+- Only the current season has the managers pages: the newest season with a published week (ADR 0045). With `--season-state table-only`, the route stays on the season of the repo. With `two-seasons`, it moves to the next season, and the managers route of the season before gives the 404 page. The smoke log names the route after each bullet.

@@ -1,0 +1,5 @@
+$ grep -c '^ok: .* at /2027/managers/' .scratch/multi-season/pr-4/evidence/AT-10/smoke/smoke.log
+--- stdout
+28
+--- stderr
+exit code: 0

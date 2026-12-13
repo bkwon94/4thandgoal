@@ -5,9 +5,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { readPick } from "../flow-pick.mjs";
-import { parseCommand, PROOF, SIZES, splitWords } from "./commands.mjs";
+import { parseCommand, PROOF, SEASON, SIZES, splitWords } from "./commands.mjs";
 
-export { PROOF, splitWords };
+export { PROOF, SEASON, splitWords };
 import { ROOT } from "./instance.mjs";
 
 export const MAP = join(ROOT, ".claude", "plugin", "skills", "verify", "features");

@@ -19,6 +19,8 @@ from cornerstone.advisor_eval import Meter, MeteredJev, fetch_press_sources, loa
 from cornerstone.evidence_eval import DEFAULT_LABELS, run_evidence_eval
 from cornerstone.evidence_flags import run_evidence_flags
 from cornerstone.pipeline import (
+    SIM_FIXTURE_SEASON,
+    SIM_FIXTURE_WEEK,
     BuildStopped,
     has_raw,
     preview,
@@ -94,8 +96,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     fixtures = sub.add_parser("sim-fixtures", parents=[named],
                               help="write the playoff and season-end fixtures of the sim page tests from a saved week")
-    fixtures.add_argument("--week", type=int)
-    fixtures.add_argument("--season", type=int)
+    fixtures.add_argument("--week", type=int, default=SIM_FIXTURE_WEEK)
+    fixtures.add_argument("--season", type=int, default=SIM_FIXTURE_SEASON)
     fixtures.add_argument("--out", type=Path, required=True)
 
     midseason = sub.add_parser("midseason", parents=[named],

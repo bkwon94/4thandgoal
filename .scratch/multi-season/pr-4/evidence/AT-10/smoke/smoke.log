@@ -1,0 +1,43 @@
+browser webkit: start
+browser chromium: start
+ok: Managers 390x660 webkit: Start on another page at /rankings/
+ok: Managers 390x660 webkit: Open the index (phone, tablet) at /2027/managers/
+skipped: Managers 390x660 webkit: Open the index (tablet-wide, desktop): the size is phone
+ok: Managers 390x660 webkit: Proof of the index at /2027/managers/
+ok: Managers 390x660 webkit: Open a card at /2027/managers/
+ok: Managers 390x660 webkit: Proof of the card at /2027/managers/
+ok: Managers 390x660 webkit: Open the manager page at /2027/managers/3/
+ok: Managers 390x660 webkit: Proof of the manager page at /2027/managers/3/
+ok: Managers 390x660 webkit: Close at /2027/managers/3/
+PASS Managers 390x660 webkit in 4.1 s
+ok: Managers 810x980 webkit: Start on another page at /rankings/
+ok: Managers 810x980 webkit: Open the index (phone, tablet) at /2027/managers/
+skipped: Managers 810x980 webkit: Open the index (tablet-wide, desktop): the size is tablet
+ok: Managers 810x980 webkit: Proof of the index at /2027/managers/
+ok: Managers 810x980 webkit: Open a card at /2027/managers/
+ok: Managers 810x980 webkit: Proof of the card at /2027/managers/
+ok: Managers 810x980 webkit: Open the manager page at /2027/managers/3/
+ok: Managers 810x980 webkit: Proof of the manager page at /2027/managers/3/
+ok: Managers 810x980 webkit: Close at /2027/managers/3/
+PASS Managers 810x980 webkit in 4.6 s
+ok: Managers 1080x740 webkit: Start on another page at /rankings/
+skipped: Managers 1080x740 webkit: Open the index (phone, tablet): the size is tablet-wide
+ok: Managers 1080x740 webkit: Open the index (tablet-wide, desktop) at /2027/managers/
+ok: Managers 1080x740 webkit: Proof of the index at /2027/managers/
+ok: Managers 1080x740 webkit: Open a card at /2027/managers/
+ok: Managers 1080x740 webkit: Proof of the card at /2027/managers/
+ok: Managers 1080x740 webkit: Open the manager page at /2027/managers/3/
+ok: Managers 1080x740 webkit: Proof of the manager page at /2027/managers/3/
+ok: Managers 1080x740 webkit: Close at /2027/managers/3/
+PASS Managers 1080x740 webkit in 2.7 s
+ok: Managers 1280x800 chromium: Start on another page at /rankings/
+skipped: Managers 1280x800 chromium: Open the index (phone, tablet): the size is desktop
+ok: Managers 1280x800 chromium: Open the index (tablet-wide, desktop) at /2027/managers/
+ok: Managers 1280x800 chromium: Proof of the index at /2027/managers/
+ok: Managers 1280x800 chromium: Open a card at /2027/managers/
+ok: Managers 1280x800 chromium: Proof of the card at /2027/managers/
+ok: Managers 1280x800 chromium: Open the manager page at /2027/managers/3/
+ok: Managers 1280x800 chromium: Proof of the manager page at /2027/managers/3/
+ok: Managers 1280x800 chromium: Close at /2027/managers/3/
+PASS Managers 1280x800 chromium in 2.5 s
+Smoke run: 1 feature, 1 passed, 0 failed

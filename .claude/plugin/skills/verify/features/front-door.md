@@ -37,5 +37,6 @@ Preconditions:
 - The Tour opens about 1.7 s after the team pick on the Mac, and later on a slow CI runner. The click on `Skip` has a limit of 3 s, so wait for the dialog "Suggestions" with `--wait 10` first. A tap on a topic before the Skip loses the race, and the Tour opens over the answer later.
 - The answer calls Claude through the local API. It costs a few cents, and it takes up to a minute. With no key in the shell of the launch, the answer fails.
 - A second session keeps no team and no passphrase, because each session starts a fresh browser context. A kept passphrase skips the sheet.
+- The kept team `cpc.your-team` holds its season, such as `{"season":<season>,"team":1}`. A bare roster id from an older build counts as the first season of the client. With `--season-state two-seasons`, a team of the first season reads as no pick, so the dialog "Which team is yours?" opens again.
 - The names of the radios and of the h1 hold team names and records, which change each week. Use the first radio and the text "Ask about".
 - The status "Checked" has no accessible name, so the handle is a selector inside the article of the question.

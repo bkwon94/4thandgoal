@@ -15,6 +15,9 @@ export const SEASON_STATES = ["table-only", "two-seasons", "past-season"];
 /* The proof folder of a command of a recipe. map drive and the smoke run put a real folder in its place. */
 export const PROOF = "<proof>";
 
+/* The current season of the instance in a command of a recipe (ADR 0045). map drive and the smoke run put it in its place. */
+export const SEASON = "<season>";
+
 /* The words of a command as the shell reads them: single and double quotes group a word, and the quotes go. */
 export function splitWords(command) {
   const words = [];
@@ -109,6 +112,20 @@ const ACTIONS = {
     example: "bin/verify browser screenshot --full --path week-13.png",
     flags: { path: "value", full: "switch" },
     required: ["path"],
+  },
+  storage: {
+    usage: "bin/verify browser storage --key <key> [--value <text>]",
+    about:
+      "Prints the value of one key of the local storage of the page. --value sets the key first. A test that needs a value of an older build uses it, so the session records the value.",
+    example: "bin/verify browser storage --key cpc.your-team",
+    flags: { key: "value", value: "value" },
+    required: ["key"],
+  },
+  reload: {
+    usage: "bin/verify browser reload",
+    about: "Reloads the page, as the reload button of the browser does.",
+    example: "bin/verify browser reload",
+    flags: {},
   },
   note: {
     usage: "bin/verify browser note --unreachable <unmet precondition>",
