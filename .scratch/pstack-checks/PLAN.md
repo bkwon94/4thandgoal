@@ -1,0 +1,217 @@
+# pstack checks
+
+Status: in-progress
+Outcome: The repo gets the checks that the pstack draft left open, a comment step in each build, and shorter agent text, so that checks in code hold the rules and not agent text.
+
+## What changes
+
+The draft `.scratch/pstack/DRAFT.md` has open work in its steps 6, 7, and 8, and in its goal 3. Step 9, the formal verification spike, is out of this plan by the word of Brian on 2026-12-12. Step 10 is done.
+
+Seven PRs do the repo work. Each one is independent and branches from `main`.
+
+| PR | Title | Depends on | Review gate |
+| --- | --- | --- | --- |
+| PR-1 | Pyright checks the whole source of each Python member | none | none: it widens a check that exists, and changes no output |
+| PR-2 | A dead code check of the Python source with vulture | none | none: it adds one check and deletes 3 unused names |
+| PR-3 | A dead code check of the site with knip | none | Brian reads it before the merge: it deletes files and exports of the site |
+| PR-4 | A lint rule: a site package imports no app code | none | none: it adds one lint rule with no offense on `main` |
+| PR-5 | A mutation command for the grade and the season sim | none | none: the command is in no check and no hook |
+| PR-6 | A comment step in `4ag:build` and `4ag:fix` | none | Brian reads it before the merge: it sets how each later build runs |
+| PR-7 | The agent text loses each claim that a check holds | none | Brian reads it before the merge: it changes the text that each session loads |
+
+Rules for each PR:
+
+- Brian said on 2026-12-12 to avoid Python for new tooling. A new script or a new test of a script is a `.mjs` file with a `bun:test` file beside it. It needs the Bun lane of PR #172 on `main`. If #172 is open, the builder of that section stops and tells Brian.
+- A change to a file that exists, such as `scripts/test_skill_smoke.py` or a `pyproject.toml`, stays in its language.
+- No PR changes the output of the pipeline. A PR that would change a page file stops.
+
+Steps by hand, outside the repo. They get no PR section, because their files are in the dotfiles of Brian.
+
+1. Brian types `/pstack:automate-me`. The skill asks Brian questions, reads the session logs of this workspace, and writes one mode skill. It cannot run with no person.
+2. After the mode skill exists, delete each line of `~/.claude/CLAUDE.md` that the mode skill holds.
+3. After PR-7 merges, run steps 1 and 2 of `/pstack:no-prose` on `~/.claude/CLAUDE.md`. It has 5544 bytes now. Its comment rule lines stay until PR-6 merges.
+
+## Proven before this plan
+
+Each run was in a worktree of `main` at `dbece6b2`, on 2026-12-12. Each run restored its files.
+
+1. **Pyright on the whole `src` of each member gives 152 errors in 8 of 11 members.** Run: `pyright src --outputjson` in each member. analyzer 26, facts 45, league 12, managers 4, waiver 9, week 33, `apps/api` 6, `apps/pipeline` 17. midseason, rankings, and sim give 0. 110 of the 152 are `reportArgumentType`. The slowest member takes 2.3 s.
+2. **The Pyright baseline is 0 errors on the listed modules.** Run: `pyright --outputjson` in each member. The slowest member, `apps/api`, takes 3.5 s. The sum is 20.5 s.
+3. **vulture 2.16 gives 3 findings at 80% confidence and 111 at 60%.** Run: `uvx vulture packages/*/python/src apps/api/src apps/pipeline/src --min-confidence 80`. It takes 1.4 s. The 3 are the unused variable `mtime_ns`: two in `analyzer/trade_splits.py`, one in `league/nflverse.py`. At 60%, 76 of the 111 are "unused variable", which is the usual false alarm on a model field. So the check runs at 80%.
+4. **knip 6.55.0 with no config is not usable, and it is fast.** Run: `pnpm dlx knip` in `apps/site`, 4.1 s. It gives 180 unused files, 93 unused exports, 16 unused types, 7 unused dependencies, and 11 unresolved imports. Most of the 180 are entry files that knip does not know: test files, `scripts/*.mjs`, `properties/`, and `e2e/`. Each unresolved import is `@/generated/*`, which the client build writes. So PR-3 starts with a config, and the true count comes after it.
+5. **The Python side already has its import-boundary check.** `apps/pipeline/tests/test_layers.py` reads each import with `ast` against the layer map of ADR 0010. `tests/test_imports.py` of each package imports each module in an env that holds only its allowed packages. So this plan adds no Python boundary check.
+6. **The site side has one gap.** Run: `rg` on each import of `packages/*/site`. Each `@cpc/<name>` import names a package that the `package.json` lists: 0 offenses. 8 lines import `apps/site/src/fixtures/` by a relative path, each for fixture JSON. No lint rule stops a package from an import of app code by a relative path.
+7. **mutmut 3 runs here, with named test files only.** Run: `uv run --exact --package cpc-sim --with mutmut mutmut run` with `[tool.mutmut]` in the `pyproject.toml`. With the whole `tests/` folder it fails: the rule tests find their modules through a fixed path in `conftest.py`, and the copy under `mutants/` is one level deeper. With one named test file it passes.
+8. **The mutation numbers.** `clinch.py`, `goals.py`, and `percent.py` of sim with `tests/test_clinch.py`: 498 mutants in 69 s, 397 killed, 99 survived, 2 timed out. `managers/grade.py` with `tests/test_properties_grade.py`: 412 mutants in 7 s, 40 killed, 20 survived, and 352 that no test of the package reaches. `sim/season.py` with `tests/test_season.py`: 1535 mutants, and 159 ran in 200 s, so the whole file needs about 32 minutes. So a mutation run is a command on request, never a hook step or a PR gate.
+9. **No script can decide the comment rule.** Run: `git show` of the last 30 merges of `main`. They add 574 comment lines. The source holds 7456 comment lines and 53 suppression lines. The rule keeps a comment that an external dependency forces, and a script cannot tell that one from the rest. So the step is the pstack agent `comment-sicko` on the diff of one PR. A sweep of the whole repo stays out of scope, as in the draft.
+10. **`/pstack:no-prose` has a part that cannot run here.** Its step 3 needs a judge model from another vendor, and this setup has only Claude models. Its steps 1 and 2 need no model from another vendor. The three `AGENTS.md` files have 20435 bytes: the root 5025, the pipeline 2720, the site 12690.
+
+## PR-1: Pyright checks the whole source of each Python member
+
+- [ ] Depends on: none
+- [ ] Files: the `pyproject.toml` of each of the 11 Python members, and each module under `src/` of analyzer, facts, league, managers, waiver, week, `apps/api`, and `apps/pipeline` that has a type error.
+- [ ] Change: The `include` list of `[tool.pyright]` in each member names `src`, not single modules. Each test path of the list stays as it is. Fix each of the 152 errors with a type, a narrow check that the data already passes, or a cast. Add no `# type: ignore` and no `# pyright: ignore`. Change no behavior.
+- [ ] Result: A type error in each module of each member fails `make typecheck`, the hook, and CI.
+- [ ] Unit: `make check-fast BASE=main` passes. The tests of each member pass with no change to a test.
+- [ ] Live:
+
+AT-1: Pyright reads the whole source of each member and finds no error
+Flow: none: the test runs a command of each Python member.
+When: at the root of the PR worktree, run `make typecheck` in each of these 11 folders, one at a time: `apps/api`, `apps/pipeline`, and `packages/<name>/python` for analyzer, facts, league, managers, midseason, rankings, sim, waiver, and week. Then run `rg -n -A4 '^include' <folder>/pyproject.toml` for each folder.
+Then: each of the 11 outputs of `make typecheck` ends with the line `0 errors, 0 warnings, 0 informations`. Each `include` list holds the entry `"src"` and no entry that starts with `"src/`.
+
+AT-2: A type error in a module that the old list did not name fails the check
+Flow: none: the test runs a command of the week package.
+When: in the PR worktree, add the line `BROKEN: int = "text"` at the end of `packages/week/python/src/week/facts_league.py`. Run `make typecheck` in `packages/week/python`. Then run `git checkout packages/week/python/src/week/facts_league.py`. Do not commit the line.
+Then: the output names `facts_league.py` with an error of the rule `reportAssignmentType`, and ends with `1 error, 0 warnings, 0 informations`. `git status --short` shows no change after the restore.
+
+AT-3: The PR adds no suppression
+Flow: none: the test reads the diff of the PR.
+When: at the root of the PR worktree, run `git diff main...HEAD -- apps packages | rg -c '^\+.*(type: ignore|pyright: ignore)'`.
+Then: the command prints no count and its exit code is 1.
+
+- [ ] Perf: Metric: the seconds of Pyright for each member. Probe: `timeInSec` of `pyright --outputjson` in each member. Baseline, measured on `main`: 3.5 s for the slowest member and 20.5 s for the sum of the 11. It fails when one member takes more than 6 s.
+
+## PR-2: A dead code check of the Python source with vulture
+
+- [ ] Depends on: none
+- [ ] Files: `Makefile`, `pyproject.toml` at the root, `uv.lock`, `.github/workflows/check.yml`, `packages/analyzer/python/src/analyzer/trade_splits.py`, `packages/league/python/src/league/nflverse.py`.
+- [ ] Change: Add vulture at one exact version. Add one root target `dead-code` that runs it on the `src` folder of each Python member at `--min-confidence 80`. The scripts lane of `check-fast` and the CI job of the root scripts call the target. Remove the 3 unused `mtime_ns` variables. If a name must stay, the builder changes the code so that the name has a use. Add no allow list.
+- [ ] Result: An unused import, an unused argument, or code after a `return` in the source of a Python member fails the hook and CI. A plain unused variable has 60% confidence in vulture, so it does not fail.
+- [ ] Unit: `make check-fast BASE=main` passes. The tests of analyzer and league pass with no change to a test.
+- [ ] Live:
+
+AT-4: The dead code check passes on the Python source
+Flow: none: the test runs a root command.
+When: at the root of the PR worktree, run `make dead-code`, then `echo "exit: $?"`.
+Then: the output names no file with an unused name, and it ends with `exit: 0`.
+
+AT-5: Code after a return fails the dead code check
+Flow: none: the test runs a root command.
+When: in the PR worktree, add these three lines at the end of `packages/sim/python/src/sim/percent.py`: `def planted():`, then `    return 1`, then `    never = 2`. Run `make dead-code`, then `echo "exit: $?"`. Then run `git checkout packages/sim/python/src/sim/percent.py`. Do not commit the lines.
+Then: the output names `percent.py` with the text `unreachable code after 'return'`, and it ends with an exit code that is not 0. `git status --short` shows no change after the restore.
+
+- [ ] Perf: Metric: the seconds of `make dead-code`. Probe: `time make dead-code`. Baseline, measured on `main` with `uvx vulture`: 1.4 s. It fails when the target takes more than 5 s.
+
+## PR-3: A dead code check of the site with knip
+
+- [ ] Depends on: none
+- [ ] Files: a new `knip.json` at the root, `apps/site/package.json`, `pnpm-lock.yaml`, the site lane of `Makefile` or the script `check:fast` of the site, and each site file that knip names after the config.
+- [ ] Change: Add knip at one exact version as a dev dependency of the site. The config names the workspaces `apps/site` and `packages/*/site`, and the entry files that knip does not know: the test files, `scripts/*.mjs`, `properties/`, `e2e/`, and each config file. It ignores the generated folder `src/generated/`. Then delete each unused file, export, type, and dependency that stays in the report. The site script `check:fast` runs knip. A name that a test alone uses is not dead. Keep the ignore list to generated paths only.
+- [ ] Result: An unused file, export, or dependency of the site fails the hook and CI.
+- [ ] Unit: `make check-fast BASE=main` passes. The site tests pass. A deleted file takes its own test file with it, and no other test changes.
+- [ ] Live:
+
+AT-6: knip passes on the site and its packages
+Flow: none: the test runs a command of the site app.
+When: at the root of the PR worktree, run `pnpm --dir apps/site exec knip --no-progress`, then `echo "exit: $?"`.
+Then: the output holds no line that starts with `Unused`, `Unlisted`, or `Unresolved`, and it ends with `exit: 0`.
+
+AT-7: An unused export fails knip
+Flow: none: the test runs a command of the site app.
+When: in the PR worktree, add the line `export const plantedUnused = 1;` at the end of `apps/site/src/app/site-pages.ts`. Run `pnpm --dir apps/site exec knip --no-progress`, then `echo "exit: $?"`. Then run `git checkout apps/site/src/app/site-pages.ts`. Do not commit the line.
+Then: the output holds a line `Unused exports (1)` and a line that names `plantedUnused` and `site-pages.ts`. It ends with an exit code that is not 0.
+
+AT-8: The power rankings page still works after the deletes
+Flow: Power rankings
+When: the reader opens the power rankings page of cpc at the size `phone`, by the recipe of the feature file `power-rankings.md`.
+Then: the session record shows that each `expect` command of the recipe passes, and the screenshot shows the ranked teams.
+
+- [ ] Perf: Metric: the seconds of one knip run. Probe: `time pnpm --dir apps/site exec knip --no-progress`. Baseline, measured on `main` with no config: 4.1 s. It fails when the run takes more than 15 s.
+
+## PR-4: A lint rule: a site package imports no app code
+
+- [ ] Depends on: none
+- [ ] Files: a new rule file and its test in `packages/design/lint/rules/`, `packages/design/lint/plugin.mjs`, the oxlint config of the site, `AGENTS.md` (one row of the rule table).
+- [ ] Change: Add the lint rule `design/no-app-import`. It fails on an import in `packages/*/site` whose path resolves under `apps/`, except a path under `apps/site/src/fixtures/`. The error text says to move the code to a package. Add the row "A site package imports no app code" to the rule table.
+- [ ] Result: A package that imports app code fails the lint. The 8 fixture imports of today pass.
+- [ ] Unit: the test of the rule proves one offense, one fixture import that passes, and one `@cpc/<name>` import that passes. `make check-fast BASE=main` passes.
+- [ ] Live:
+
+AT-9: The lint passes on the site and its packages with the rule on
+Flow: none: the test runs the lint command of the site app.
+When: at the root of the PR worktree, run `pnpm --dir apps/site lint`, then `echo "exit: $?"`. Then run `rg -n "no-app-import" packages/design/lint/plugin.mjs`.
+Then: the lint output ends with `exit: 0`. The `rg` output shows one line or more of `plugin.mjs`.
+
+AT-10: An import of app code from a package fails the lint
+Flow: none: the test runs the lint command of the site app.
+When: in the PR worktree, add the line `import "../../../../apps/site/src/app/site-pages";` at the start of `packages/week/site/fixtures/week-page.ts`. Run `pnpm --dir apps/site lint`, then `echo "exit: $?"`. Then run `git checkout packages/week/site/fixtures/week-page.ts`. Do not commit the line.
+Then: the output names `week-page.ts` and the rule `design/no-app-import`, and it ends with an exit code that is not 0.
+
+- [ ] Perf: n/a: one more rule in the oxlint run that exists adds no measured time.
+
+## PR-5: A mutation command for the grade and the season sim
+
+- [ ] Depends on: none
+- [ ] Files: `packages/managers/python/pyproject.toml`, `packages/managers/python/Makefile`, `packages/sim/python/pyproject.toml`, `packages/sim/python/Makefile`, `uv.lock`, `.gitignore`, the README of each of the two packages, and new tests in `packages/managers/python/tests/` and `packages/sim/python/tests/`.
+- [ ] Change: Add mutmut at one exact version as a dev dependency of managers and sim, with a `[tool.mutmut]` table. The managers table mutates `grade.py` only. The sim table mutates `clinch.py`, `goals.py`, and `percent.py` only. Each table names its test files one by one, and no rule test. Add the target `mutation` to each Makefile. No `check` target, no hook, and no CI job calls it. Ignore `mutants/` in git. Add tests that kill survived mutants of `grade.py`, and tests that reach its 352 mutants that no test reaches now. Each new test states a behavior of the grade, with real values and no mock. Write the measured numbers in each README.
+- [ ] Result: `make mutation` shows which changes of the grade code and of the clinch code no test catches. The grade has more tests that fail on a real break.
+- [ ] Unit: `make check-fast BASE=main` passes with the new tests.
+- [ ] Live:
+
+AT-11: The mutation command of the managers package runs and reaches most of the grade code
+Flow: none: the test runs a command of the managers package.
+When: at the root of the PR worktree, run `make -C packages/managers/python mutation`. Do not commit the folder `mutants/`.
+Then: the last progress line of the output shows a total of 400 mutants or more. Its count of mutants with no test is under 100. Its count of killed mutants is 250 or more. On `main` the three counts were 412, 352, and 40.
+
+AT-12: The mutation command of the sim package runs on the clinch code
+Flow: none: the test runs a command of the sim package.
+When: at the root of the PR worktree, run `make -C packages/sim/python mutation`. Do not commit the folder `mutants/`.
+Then: the last progress line of the output shows a total of 490 mutants or more, and 397 killed mutants or more. `git status --short` shows no file under `mutants/`.
+
+- [ ] Perf: Metric: the seconds of each `make mutation`. Probe: `time make -C <package> mutation`. Baseline, measured on `main` in the spike: 7 s for managers and 69 s for sim. It fails when one takes more than 300 s.
+
+## PR-6: A comment step in `4ag:build` and `4ag:fix`
+
+- [ ] Depends on: none
+- [ ] Files: `.claude/plugin/skills/build/SKILL.md`, `.claude/plugin/skills/fix/SKILL.md`, `scripts/test_skill_smoke.py`, `docs/adr/` (one ADR that amends ADR 0042), `docs/adr/README.md`, `AGENTS.md` (one row of the rule table).
+- [ ] Change: After the builder commits and before the smoke run, each skill starts the pstack agent `pstack:comment-sicko` on the diff of the branch against its base. The orchestrator accepts or rejects each finding by the rules of the pstack skill `no-comments`. A fresh builder fixes each accepted `MUST KILL` flag inside the Files box. `make check-fast` runs again, and the changes go in one commit. One round only. An open flag goes in the PR body. The step asks Brian nothing. The smoke test of the skills fails when a skill does not name the agent. The rule table gets the row "A diff adds no comment that code can express".
+- [ ] Result: Each PR of `4ag:build` and `4ag:fix` gets one comment pass on its own diff before its evidence run. No pass reads a file outside the diff.
+- [ ] Unit: `scripts/test_skill_smoke.py` passes, and it fails when the line of the step is gone from one of the two skills. `make check-fast BASE=main` passes.
+- [ ] Live:
+
+AT-13: The comment step removes a planted comment and keeps a license header
+Flow: none: the test runs a skill step on a temp branch, not a page of the site.
+When: in a temp worktree of the PR branch, commit a new file `scripts/planted.mjs` with three parts: a license header comment of two lines, the comment line `// add one to the count` above the line `count = count + 1;`, and the comment line `// IMPORTANT: do not remove` above an unused function. Run the comment step of `.claude/plugin/skills/build/SKILL.md` on the diff of that worktree against the PR branch. Save the report of the agent and `git diff` after the step. Remove the temp worktree. Do not push it.
+Then: the report lists `scripts/planted.mjs` with a deletion count of 2 or more. The diff after the step removes the two planted comment lines and keeps the two lines of the license header. The report or the diff names no file other than `scripts/planted.mjs`.
+
+AT-14: Each of the two skills names the step, and the smoke test holds it
+Flow: none: the test runs a root test file.
+When: at the root of the PR worktree, run `rg -n "comment-sicko" .claude/plugin/skills/build/SKILL.md .claude/plugin/skills/fix/SKILL.md`. Then run `python3 -B -m unittest scripts/test_skill_smoke.py -v`.
+Then: the `rg` output shows one line or more for each of the two files. The test output ends with `OK`, and it lists a passed test whose name holds the word `comment`.
+
+- [ ] Perf: Metric: the minutes that the step adds to one section. Probe: the start time and the end time of the step in AT-13. Baseline: 0 minutes, because `main` has no such step. It fails when the step takes more than 5 minutes on the diff of AT-13.
+
+## PR-7: The agent text loses each claim that a check holds
+
+- [ ] Depends on: none
+- [ ] Files: `AGENTS.md`, `apps/site/AGENTS.md`, `apps/pipeline/AGENTS.md`, and a new check with its test for each rule that moves to code.
+- [ ] Change: Run steps 1 and 2 of the pstack skill `no-prose` on the three files. Delete each claim that restates code, a script, or a check that exists. Move each rule that a script can decide to a check, show that the check fails on a real break, then delete the text. Keep each rule of operation, risk, or policy that no check holds. Step 3, the ablation eval, does not run. The PR body lists each deleted claim with the file or the check that holds it, and each kept claim with its reason.
+- [ ] Result: The three files hold only what no check can hold. A fresh session still knows the flow, the commands, and the rules of the repo.
+- [ ] Unit: `make check-fast BASE=main` passes, with the agent text checks and the rule table checks. Each new check has a test with one offense and one pass.
+- [ ] Live:
+
+AT-15: The three files are shorter, and each deleted claim has a holder
+Flow: none: the test reads files of the repo and the PR body.
+When: at the root of the PR worktree, run `wc -c AGENTS.md apps/site/AGENTS.md apps/pipeline/AGENTS.md`. Read the list of deleted claims in the PR body file `.scratch/pstack-checks/pr-7/evidence/AT-15/deleted.md`. For each line of the list, run `ls` on the path of the holder that the line names.
+Then: the total of `wc -c` is under 20435. Each line of `deleted.md` names one holder path, and `ls` finds each one.
+
+AT-16: A fresh session still answers the flow question from the shorter text
+Flow: none: the test runs a headless session, not a page of the site.
+When: at the root of the PR worktree, run `env -u ANTHROPIC_API_KEY claude -p "How does an idea reach main in this repo? Who merges? Which command runs before each commit?"`.
+Then: the answer names `4ag:plan`, `4ag:build`, and a merge by Brian. It names `make check-fast`. It names no skill that the repo does not have.
+
+- [ ] Perf: Metric: the bytes of the three files. Probe: `wc -c AGENTS.md apps/site/AGENTS.md apps/pipeline/AGENTS.md`. Baseline, measured on `main`: 20435 bytes. It fails when the total is 20435 or more.
+
+## What stays unproven
+
+- The count of real knip findings. The run had no config, so the 93 exports and the 180 files hold false alarms. PR-3 finds the true count. If the deletes pass 60 files, the builder stops and tells Brian.
+- The cost of the 152 Pyright fixes. No fix ran. An error that needs a change of behavior stops PR-1 for that module, and the builder tells Brian.
+- The time and the token cost of `comment-sicko` on a real diff. No run was made. AT-13 measures one small diff.
+- How many of the 352 grade mutants a package test can reach. Tests of the grade also sit in `apps/pipeline/tests`, and the spike did not run them.
+- A mutation run of `sim/season.py`. It needs about 32 minutes, so PR-5 leaves it out.
+- Step 3 of `no-prose`, the ablation eval. It needs a judge model from another vendor.
+- The Bun lane of PR #172. A section with a new root script waits on its merge.
+- The mode skill of `/pstack:automate-me`. It needs answers from Brian.
+
+## Comments
