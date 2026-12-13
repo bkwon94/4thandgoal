@@ -34,7 +34,7 @@ from cornerstone_api.personal_topics import LiveCache, _load
 from cornerstone_api.season import check_season
 from cornerstone_api.start_sit import load_live_week
 from facts.writer import route_model
-from league.live import fetch_live_week
+from league.live import season_raw
 from league.paths import history_root
 from league.season_inputs import SeasonInputs
 from managers.grade import roster_places
@@ -335,8 +335,7 @@ def season_data(served: Any, season: int, week: int, teams: dict[int, str],
         return live.get_or_load(season, lambda: _load(served, season, live))
 
     def fetch_raw():
-        raw, _, _ = fetch_live_week(season, client, served.sources.fetch_sleeper)
-        return raw
+        return season_raw(season, client, served.sources.fetch_sleeper)
 
     def fetch_grades() -> free_tools.LeagueGrades:
         # The free answer reads the same cached live league as stack_up, so both give the same grade of a team. The

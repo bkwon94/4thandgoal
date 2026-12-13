@@ -29,6 +29,12 @@ def _season_root(client: Path, season: int) -> Path:
     return client / "data" / str(season)
 
 
+def saved_raw_weeks(client: Path, season: int) -> list[int]:
+    """The weeks of `season` with saved raw data in the client folder `client`, in order."""
+    return sorted(week_from_label(state.parents[1].name)
+                  for state in _season_root(client, season).glob(f"{_WEEK_PREFIX}[0-9][0-9]/raw/state.json"))
+
+
 def league_file(client: Path, season: int) -> Path:
     """The provider league file of the season. The League settings of the season come from it."""
     return _season_root(client, season) / "league.json"

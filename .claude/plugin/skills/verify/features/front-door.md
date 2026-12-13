@@ -40,3 +40,4 @@ Preconditions:
 - The names of the radios and of the h1 hold team names and records, which change each week. Use the first radio and the text "Ask about".
 - The status "Checked" has no accessible name, so the handle is a selector inside the article of the question.
 - Each request of the front door holds the season of the build, such as `"season":2026`. The API answers 422 "The season <n> is not the current season." for another season, so an instance that builds one season against an API of another season gets no answer.
+- After Sleeper leaves the current season, the API answers from the last saved week of that season. The state `past-season` of `bin/verify launch --season-state` shows it: Sleeper is in 2026 and the current season is 2025. The Start or sit facts need the live week, so they do not show then.
