@@ -1,0 +1,5 @@
+$ bin/verify launch --client cpc
+launch cpc: site http://127.0.0.1:65250, API http://127.0.0.1:65251
+build cpc: 7.4 s
+build cpc: Trades closed
+ok: cpc is live in 7.6 s. Site http://127.0.0.1:65250, API http://127.0.0.1:65251
