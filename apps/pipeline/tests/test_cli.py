@@ -149,7 +149,7 @@ def _save_chart(tmp_path, parsed):
     from league.paths import charts_dir
 
     # The chart of the cpc client in its client.toml.
-    charts = charts_dir(tmp_path / "data" / "nfl", "1QB0.5PPR4pt")
+    charts = charts_dir(tmp_path / "data" / "nfl", "1QB0.5PPR4pt", 2026)
     charts.mkdir(parents=True)
     # A saved parse means the command makes no fetch and no Claude call.
     (charts / "week-06.json").write_text(parsed.model_dump_json())
@@ -324,6 +324,14 @@ def test_the_settings_command_prints_the_derived_sizes(tmp_path, monkeypatch, ca
     assert "star_rank_by_position: {'QB': 6, 'RB': 12, 'WR': 12, 'TE': 6}" in out
 
 
+def test_the_sim_fixtures_command_reads_cpc_week_10_of_2026_by_default():
+    # The fixtures of the sim page tests pin one saved week, so the Makefile names no season.
+    from cornerstone import cli
+
+    args = cli.build_parser().parse_args(["sim-fixtures", "--client", "cpc", "--out", "fixtures"])
+    assert (args.season, args.week) == (2026, 10)
+
+
 def test_the_cli_has_no_egg_command_and_publish_takes_no_egg_file(capsys):
     # A parse of an unknown command or an unknown option exits with 2 and names it, through the public parser.
     from cornerstone import cli
@@ -368,7 +376,7 @@ def test_chart_reads_a_placed_png_once_and_prints_the_row_count(tmp_path, monkey
     parsed = ChartRead(week=6, date="2026-10-13", rows=[ChartRow(value=60.0, name="Some One", position="RB"),
                                                         *_pad_rows(50.0)])
     _save_chart(tmp_path, parsed)
-    charts = charts_dir(tmp_path / "data" / "nfl", "1QB0.5PPR4pt")
+    charts = charts_dir(tmp_path / "data" / "nfl", "1QB0.5PPR4pt", 2026)
     out = io.BytesIO()
     Image.new("RGB", (40, 40), "white").save(out, format="PNG")
     (charts / "week-06.png").write_bytes(out.getvalue())

@@ -63,7 +63,7 @@ class ChartRecorder:
         self.weeks = []
         self.charts = []
 
-    def __call__(self, repo, season_start, week, lines, *, chart):
+    def __call__(self, repo, season_start, week, lines, *, chart, season):
         self.weeks.append((season_start, week))
         self.charts.append(chart)
         return self.chart
@@ -465,7 +465,7 @@ def test_no_chart_reader_skips_the_chart_and_notes_no_stale_chart(live_repo, sle
 
 
 def test_a_chart_read_that_raises_gives_no_chart_and_notes_it_stale(live_repo, sleeper):
-    def read_chart(repo, season_start, week, lines, chart):
+    def read_chart(repo, season_start, week, lines, *, chart, season):
         # The Anthropic client raises TypeError when the API key is absent.
         raise TypeError("no api key")
 

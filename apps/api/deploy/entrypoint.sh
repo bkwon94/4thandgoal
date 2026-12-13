@@ -14,6 +14,10 @@ MARKER="$DATA/.seeded"
 LAYOUT_MARKER="$DATA/.layout-clients"
 # The one client of the old layout. Its season folders sat at the root of the volume.
 OLD_CLIENT=cpc
+# The marker of the chart cache with a folder per season: nfl/cache/charts/<chart>/<season>/week-NN.json.
+CHARTS_MARKER="$DATA/.charts-season"
+# The image holds the move script. A test sets it to the repo copy.
+CHART_MOVE="${CHART_MOVE:-/app/scripts/chart_cache_move.py}"
 
 mkdir -p "$DATA"
 if [ ! -f "$MARKER" ]; then
@@ -66,6 +70,13 @@ for seed_client in "$SEED"/clients/*/data; do
         cp -a "$seed_client" "$target"
     fi
 done
+
+# The old chart cache held each file beside the season folders. The API wrote each of them in 2026.
+if [ ! -f "$CHARTS_MARKER" ]; then
+    echo "entrypoint: the chart cache moves into its season folders"
+    python3 "$CHART_MOVE" 2026 --root "$DATA/nfl/cache/charts"
+    touch "$CHARTS_MARKER"
+fi
 
 # The service never writes a returns file. The only change comes from a commit and a deploy, so the image copy wins.
 for seed_returns in "$SEED"/nfl/*/returns.json; do

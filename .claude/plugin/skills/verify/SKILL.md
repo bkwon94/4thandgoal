@@ -147,8 +147,9 @@ its feature file, and the `Flow:` line of a plan test names it. A change to a sh
 `SHARED_GLOBS` in `apps/site/scripts/flow-pick.mjs` lists them. A diff of the pipeline only picks no feature, because the
 base and head rebuild covers it. To cover a change, add a bullet to the recipe of its feature file.
 
-`smoke.log` has one line per bullet and size: `ok:` for a pass, and `skipped:` with the reason for a bullet whose
-condition or sizes do not hold. A size fails on a failed command, a page error or a console error, an API response of 4xx
+`smoke.log` has one line per bullet and size: `ok:` for a pass, with the route of the page after the bullet, and
+`skipped:` with the reason for a bullet whose condition or sizes do not hold. A recipe writes `<season>` for the current
+season, and the smoke run and `map drive` put the season of the instance in its place. A size fails on a failed command, a page error or a console error, an API response of 4xx
 or 5xx, an overlap of two visible texts, and a call to a foreign local server. A failed command logs its error and the
 ARIA snapshot of the page, and stops the recipe at that size. Each `FAIL` line names the feature, the size, and the
 cause, with the label of the bullet. A failed size gets `fail-<width>-light.png`. The proof files of each size go in

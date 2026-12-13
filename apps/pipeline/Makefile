@@ -1,7 +1,9 @@
 # Common tasks for the Cornerstone weekly report. The API app has its own Makefile in apps/api.
 # Run "make help" to list the targets.
 
-SEASON ?= 2026
+# The season of a league command. With no SEASON, the CLI takes the season that Sleeper is in, so a new season needs no edit.
+SEASON ?=
+SEASON_FLAG = $(if $(SEASON), --season $(SEASON))
 # The client slug: the name of its folder under clients/. Each league command needs it, so it has no default.
 CLIENT ?=
 
@@ -78,53 +80,53 @@ rules: ## Run the rule tests
 # Install the hook one time per clone with "prek install".
 check-fast: lint typecheck rules ## Run lint, typecheck, and the rule tests
 
-# Usage: make build CLIENT=cpc WEEK=7 [SEASON=2026]
+# Usage: make build CLIENT=cpc WEEK=7 [SEASON=<season>]
 build: need-client need-week ## Build the report of a week (CLIENT and WEEK required)
-	$(RUN) cornerstone build --client $(CLIENT) --season $(SEASON) --week $(WEEK)
+	$(RUN) cornerstone build --client $(CLIENT)$(SEASON_FLAG) --week $(WEEK)
 
 # This target commits the build, data, and published folders of the season under clients/$(CLIENT)/ and pushes the repo.
 publish: need-client need-week ## Publish a week to clients/$(CLIENT)/published and push it (CLIENT and WEEK required)
-	$(RUN) cornerstone publish --client $(CLIENT) --season $(SEASON) --week $(WEEK)
+	$(RUN) cornerstone publish --client $(CLIENT)$(SEASON_FLAG) --week $(WEEK)
 
 page-json: need-client need-week ## Write page.json for a saved week (CLIENT and WEEK required)
-	$(RUN) cornerstone page-json --client $(CLIENT) --season $(SEASON) --week $(WEEK)
+	$(RUN) cornerstone page-json --client $(CLIENT)$(SEASON_FLAG) --week $(WEEK)
 
 facts: need-client need-week ## Rebuild facts.json of a saved week from its saved inputs (CLIENT and WEEK required)
-	$(RUN) cornerstone facts --client $(CLIENT) --season $(SEASON) --week $(WEEK)
+	$(RUN) cornerstone facts --client $(CLIENT)$(SEASON_FLAG) --week $(WEEK)
 
 rankings: need-client need-week ## Write rankings.json for a saved week (CLIENT and WEEK required)
-	$(RUN) cornerstone rankings --client $(CLIENT) --season $(SEASON) --week $(WEEK)
+	$(RUN) cornerstone rankings --client $(CLIENT)$(SEASON_FLAG) --week $(WEEK)
 
 # It reads the saved data of the week and calls no writer and no network. It writes only to the build folder.
 sim: need-client need-week ## Write week-NN/sim.json for a saved week, the sim step of the build (CLIENT and WEEK required)
-	$(RUN) cornerstone sim --client $(CLIENT) --season $(SEASON) --week $(WEEK)
+	$(RUN) cornerstone sim --client $(CLIENT)$(SEASON_FLAG) --week $(WEEK)
 
-# The playoff fixture and the season-end fixture of the sim page tests (season-sim ACCEPTANCE.md): the inputs of CPC
-# 2026 week 10 with the later weeks played as stored run 1. It writes only the fixture folder of the sim package.
-sim-fixtures: ## Write the playoff and season-end fixtures of the sim page tests from CPC 2026 week 10
-	$(RUN) cornerstone sim-fixtures --client cpc --season 2026 --week 10 --out ../../packages/sim/site/fixtures
+# The playoff fixture and the season-end fixture of the sim page tests (season-sim ACCEPTANCE.md): the inputs of the
+# saved week that the command pins, with the later weeks played as stored run 1. It writes only the fixture folder of the sim package.
+sim-fixtures: ## Write the playoff and season-end fixtures of the sim page tests from the pinned week of CPC
+	$(RUN) cornerstone sim-fixtures --client cpc --out ../../packages/sim/site/fixtures
 
 # The report is one edited moment per season, so only this target builds it, never the weekly build.
 # It writes only to the build folder of the season, never to published/.
 midseason: need-client need-week ## Write the midseason report of a saved week (CLIENT and WEEK required)
-	$(RUN) cornerstone midseason --client $(CLIENT) --season $(SEASON) --week $(WEEK)
+	$(RUN) cornerstone midseason --client $(CLIENT)$(SEASON_FLAG) --week $(WEEK)
 
 # It checks each blurb of the draft again and refuses on a failure. It commits only midseason.json and sim.json of the
 # published season folder, then pushes the repo, as the weekly publish does.
 midseason-publish: need-client need-week ## Check the midseason draft, then commit it to published and push it (CLIENT and WEEK required)
-	$(RUN) cornerstone midseason-publish --client $(CLIENT) --season $(SEASON) --week $(WEEK)
+	$(RUN) cornerstone midseason-publish --client $(CLIENT)$(SEASON_FLAG) --week $(WEEK)
 
 settings: need-client ## Print the League settings and the derived sizes of a season (CLIENT required)
-	$(RUN) cornerstone settings --client $(CLIENT) --season $(SEASON)
+	$(RUN) cornerstone settings --client $(CLIENT)$(SEASON_FLAG)
 
 # The two commands of the Finder backtest call the live Jev on the live week, so make check-fast never runs them.
 # TYPESAFE_API_KEY must be set. The marks file holds Brian's Backtest marks (decision 05).
 MARKS ?= ../../.scratch/deadline-week/backtest-marks.json
 spares-list: need-client ## Print about 30 Spares tree stops and passes of the live week for Brian to mark (CLIENT required)
-	$(RUN) cornerstone spares-list --client $(CLIENT) --season $(SEASON)
+	$(RUN) cornerstone spares-list --client $(CLIENT)$(SEASON_FLAG)
 
 backtest: need-client ## Check each Backtest mark against the tree with the live Jev (CLIENT required, MARKS optional)
-	$(RUN) cornerstone backtest --client $(CLIENT) --season $(SEASON) --marks $(MARKS)
+	$(RUN) cornerstone backtest --client $(CLIENT)$(SEASON_FLAG) --marks $(MARKS)
 
 # The refresh cron runs from main.
 push: need-main ## Push main to origin (main branch, clean tree only)

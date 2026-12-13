@@ -56,11 +56,11 @@ logger = logging.getLogger(__name__)
 # It has the shape of Provider.fetch_live. Each fetcher here stays a callable, so a test fakes one fetch, not five.
 SleeperFetcher = Callable[[str], tuple[RawWeek, datetime]]
 class ChartReader(Protocol):
-    """The chart read: the NFL data folder, the season start, the chart week, the player lines, and the chart of the
-    client, the package value `chart` of league."""
+    """The chart read: the NFL data folder, the season start, the chart week, the player lines, the chart of the
+    client, the package value `chart` of league, and the season of the week."""
 
     def __call__(self, nfl: Path, season_start: date, week: int, lines: Iterable[PlayerLine], *,
-                 chart: str) -> ChartValues | None: ...
+                 chart: str, season: int) -> ChartValues | None: ...
 
 
 # The projections fetch takes the season, the raw week, the last regular week, and the points key. It gives the
@@ -125,14 +125,14 @@ def _refresh(
 
 def _read_chart(
         read_chart: ChartReader, nfl: Path, season_start: date, week: int,
-        lines: Iterable[PlayerLine], chart: str) -> tuple[ChartValues | None, bool]:
+        lines: Iterable[PlayerLine], chart: str, season: int) -> tuple[ChartValues | None, bool]:
     """The chart of `week`, and True when the read raised.
 
     The Anthropic client raises TypeError with no API key, so any error must not stop the service.
     The log names only the error type, so it never holds the key or the prompt.
     """
     try:
-        return read_chart(nfl, season_start, week, lines, chart=chart), False
+        return read_chart(nfl, season_start, week, lines, chart=chart, season=season), False
     except Exception as error:  # noqa: BLE001 - the docstring says why: no error may stop the service
         logger.warning("Chart read for week %d failed (%s), so the week has no chart", week, type(error).__name__)
         return None, True
@@ -242,7 +242,7 @@ def saved_snapshot(season: int, week: int, *, client: Client) -> Snapshot:
     """The snapshot of the saved week `week` of `season`, with the saved chart read of the week. It reads only files."""
     path = raw_dir(client.folder, season, week)
     raw = load_raw(path)
-    read = saved_chart_read(client.nfl_dir, week, chart=client.chart) if client.chart is not None else None
+    read = saved_chart_read(client.nfl_dir, week, chart=client.chart, season=season) if client.chart is not None else None
     chart = match_chart(read, week_lines(parse_week(raw))) if read is not None else None
     history = history_root(client.folder, season)
     slow = load_slow_sources(nflverse_cache_dir(client.nfl_dir), season, week, history, raw.league.scoring_settings,
@@ -297,7 +297,7 @@ def refresh_sources(
     chart = None
     if read_chart is not None and client.chart is not None:
         chart, failed = _read_chart(read_chart, client.nfl_dir, week.season_start, trade_week, week_lines(week),
-                                    client.chart)
+                                    client.chart, week.season)
         if failed:
             stale.append("chart")
     return RefreshResult(refreshed=refreshed, stale=stale, trade_week=trade_week, chart=chart)

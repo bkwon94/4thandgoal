@@ -22,7 +22,7 @@ Preconditions:
 - An instance of `cpc` is live, launched in a shell that sourced `~/.secrets`, and `bin/verify doctor` passes each check.
 - No browser session is open.
 - The passphrase of the local API is `localtest`.
-- The data of `cpc` has Trades closed, so `map drive` skips each bullet with `(Trades open)`.
+- The data of `cpc` has Trades closed, because the Lock of its current season has passed. So `map drive` skips each bullet with `(Trades open)`.
 
 - **Open the analyzer.** Open the page on a phone. Run `bin/verify browser open /analyze/ --size phone`. The page "Trade Analyzer" opens.
 - **See the closed page (Trades closed).** Check the closed line and the Home link. Run `bin/verify browser expect --role heading --name "The trade deadline has passed. Trades open again next season."` and `bin/verify browser expect --role link --name "Home"`. The page shows the line and one Home link.
@@ -38,9 +38,9 @@ Preconditions:
 
 ## Gotchas
 
+- The Lock sits in the season table `[seasons.<season>]` of `client.toml`, and the build reads the Lock of the current season. With `--season-state two-seasons`, the current season has no Lock, so the analyzer page of `cpc` shows "Grade the Trade" with no `BUILD_NOW`.
 - Trades are closed in `cpc`. The grade journey cannot run on this data: each bullet with `(Trades open)` stays as written, and `map drive` reports it as `skipped:`. A proof of the grade needs a client or a build with Trades open.
 - The bullets with `(Trades open)` hold the steps of the grade that passed in a smoke run on a build with Trades open. No run of this map has driven them yet.
 - The grade calls Claude and TypeSafe through the local API. With no key in the shell of the launch, the grade fails.
 - The menu of `cpc` has no row for the analyzer while Trades are closed, so the route is the entry point of the closed page.
 - The pickers load the teams from the API. The `--wait 10` of the dialog covers the load.
-- The Trade Wire of the deadline banner reads `/deadline/trades?season=<season>` with the season of the build. The API answers 422 "The season <n> is not the current season." for another season.

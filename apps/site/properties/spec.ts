@@ -37,6 +37,7 @@ import {
   backReturns,
   isBusy,
   isCloseControl,
+  keptRosterId,
   leftByLink,
   reloadKeeps,
   showsMoreThanOneDialog,
@@ -338,7 +339,7 @@ const teamOf = (document: Document, window: Window): TeamView => {
     ...document.querySelectorAll("section#race-you"),
   ].filter(shows);
   return {
-    kept: window.localStorage.getItem(YOUR_TEAM_KEY),
+    kept: keptRosterId(window.localStorage.getItem(YOUR_TEAM_KEY)),
     names,
     shown: places.map((place) => nameOf(place, document)),
   };
