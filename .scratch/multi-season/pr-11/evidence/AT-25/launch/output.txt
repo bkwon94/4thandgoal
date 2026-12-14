@@ -1,0 +1,11 @@
+$ bin/verify launch --client cpc --season-state past-season
+--- stdout
+season state past-season: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-past-season-ZjLFFa
+launch cpc: site http://127.0.0.1:50101, API http://127.0.0.1:50102
+build cpc: 13.9 s
+build cpc: Trades closed
+ok: cpc is live in 14.1 s. Site http://127.0.0.1:50101, API http://127.0.0.1:50102
+--- stderr
+==> launch: waits for a free slot (2 heavy runs hold the 2 slots)
+==> launch: got a slot after 17.6 s
+exit code: 0

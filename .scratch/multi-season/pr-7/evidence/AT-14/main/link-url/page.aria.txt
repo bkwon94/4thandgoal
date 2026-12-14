@@ -1,0 +1,14 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Page not found":
+    - heading "Page not found" [level=1]
+    - text: This page does not exist. The link may be old, or the week is not out yet.
+    - link "Go to Week 7":
+      - /url: /2027/week-07/
+    - link "Go Home":
+      - /url: /
+- alert

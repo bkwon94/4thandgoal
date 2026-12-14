@@ -19,6 +19,8 @@ export type ApiOptions = {
   port?: number;
   // The command that runs the API on a port for an origin. The default is make -C apps/api api-evidence.
   command?: (port: number, origin: string) => string[];
+  // The root that holds clients/ and data/ for the API. The default is the repo.
+  repo?: string;
   // The time in ms that the start waits for the API. The first start of a checkout installs the env of the API first.
   timeoutMs?: number;
 };
@@ -100,7 +102,9 @@ export async function startApi(options: ApiOptions): Promise<LocalApi> {
   const log = join(options.out, "api.log");
   const pidFile = join(options.out, "api.pid");
   const fd = openSync(log, "w");
-  const [command, ...args] = (options.command ?? makeTarget)(port, options.origin);
+  const [command, ...args] = options.command
+    ? options.command(port, options.origin)
+    : [...makeTarget(port, options.origin), ...(options.repo ? [`API_REPO=${options.repo}`] : [])];
   // detached gives the API its own process group, so one signal stops make, uv, and uvicorn together.
   const child = spawn(command, args, {
     detached: true,

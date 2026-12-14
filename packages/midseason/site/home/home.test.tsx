@@ -25,7 +25,7 @@ describe("takeoverOn", () => {
 
 describe("Takeover", () => {
   it("shows the opener, the title race, with the leaders, the record leader, and a link to the report", () => {
-    render(<Takeover report={midseason} href="/midseason/2026/" />);
+    render(<Takeover report={midseason} href="/2026/midseason/" />);
     const takeover = within(screen.getByRole("region", { name: "2026 Midseason Report" }));
     expect(takeover.getByText("2026 Midseason Report // Week 8")).toBeTruthy();
     // The intro of the home page holds the h1, so the title of the opener is a level 2 heading.
@@ -37,13 +37,13 @@ describe("Takeover", () => {
     ]);
     expect(takeover.getByText("All You Need Is Love, 11-5, 6th in title odds")).toBeTruthy();
     const link = takeover.getByRole("link", { name: "Read the Midseason Report" });
-    expect(link.getAttribute("href")).toBe("/midseason/2026/");
+    expect(link.getAttribute("href")).toBe("/2026/midseason/");
   });
 });
 
 describe("The takeover slots", () => {
   it("fills the eyebrow, the title at level 2, the leader tiles, and the link, with no meta", () => {
-    render(<Takeover report={midseason} href="/midseason/2026/" />);
+    render(<Takeover report={midseason} href="/2026/midseason/" />);
     const region = screen.getByRole("region", { name: "2026 Midseason Report" });
     const slots = [...region.querySelectorAll("[data-hero-slot]")];
     expect(slots.map((slot) => slot.getAttribute("data-hero-slot"))).toEqual([
@@ -65,7 +65,7 @@ describe("The takeover slots", () => {
 
 describe("The takeover hero", () => {
   it("keeps the static grid, the glow, and the brackets, and draws no scene (AT-35, AT-44)", () => {
-    render(<Takeover report={midseason} href="/midseason/2026/" />);
+    render(<Takeover report={midseason} href="/2026/midseason/" />);
     const region = screen.getByRole("region", { name: "2026 Midseason Report" });
     expect(region.querySelectorAll("canvas[data-hero-scene]")).toHaveLength(0);
     // The static hero: the texture layer holds the grid and the glow, and the four brackets sit in the corners.
@@ -76,9 +76,9 @@ describe("The takeover hero", () => {
 
 describe("ReportTile", () => {
   it("shows one big fact, the title odds of the favorite, as one link to the report", () => {
-    render(<ReportTile report={midseason} href="/midseason/2026/" />);
+    render(<ReportTile report={midseason} href="/2026/midseason/" />);
     const link = screen.getByRole("link", { name: /Midseason Report/ });
-    expect(link.getAttribute("href")).toBe("/midseason/2026/");
+    expect(link.getAttribute("href")).toBe("/2026/midseason/");
     expect(within(link).getByText("2026 Midseason Report")).toBeTruthy();
     expect(within(link).getByText("Title favorite")).toBeTruthy();
     expect(within(link).getByText("16.8%")).toBeTruthy();

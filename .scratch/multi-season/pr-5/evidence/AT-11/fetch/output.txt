@@ -1,0 +1,9 @@
+$ uv run --exact --package cornerstone python -c 'from pathlib import Path; from league.provider.sleeper import fetch_week, SeasonLeft; from zoneinfo import ZoneInfo
+try:
+    fetch_week("1386167364424318976", 2025, 9, Path("/private/tmp/claude-503/s/001277744628/scratchpad/pr-5/fetch-2025"), Path("/private/tmp/claude-503/s/001277744628/scratchpad/pr-5/players.json"), ZoneInfo("America/New_York"), 14, 17, "pts_half_ppr")
+except SeasonLeft as err:
+    print(err)'
+--- stdout
+Sleeper is in season 2026, not 2025.
+--- stderr
+exit code: 0

@@ -1,5 +1,5 @@
 /**
- * The menu link of the managers package: the managers index of the latest season, with the default label of its menu item.
+ * The menu link of the managers package: the managers index of the current season, with the default label of its menu item.
  * It also gives the line of its page in the Site answer. The registry imports it only when the client takes managers.
  */
 import type { Destination } from "@cpc/design/shell/nav";

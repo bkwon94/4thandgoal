@@ -320,7 +320,10 @@ describe("the start of the Tour", () => {
     expect(
       screen.getByRole("group", { name: "Suggestions" }).hasAttribute("data-tour-target"),
     ).toBe(true);
-    expect(localStorage.getItem("cpc.your-team")).toBe(BO_GIRDS);
+    expect(JSON.parse(localStorage.getItem("cpc.your-team")!)).toEqual({
+      season: 2026,
+      team: Number(BO_GIRDS),
+    });
   });
 
   it("starts on the short delay after a pick that comes after the load beat of an Announcement", async () => {

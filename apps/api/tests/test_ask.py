@@ -427,3 +427,19 @@ def test_the_free_answer_has_no_tool_that_grades_or_finds_a_trade():
     from cornerstone_api import free_answer, free_topic
     names = set(free_answer.READERS) | set(free_topic.TopicBlock.__args__)
     assert not {name for name in names if "trade" in name or "sell" in name or "find" in name}
+
+
+def test_a_question_of_another_season_is_422_with_no_jev_request(api, jev):
+    response = api.post(ASK, json={"question": "who am i playing sunday", "roster_id": LIL_FRIDGE, "week": 8,
+                                   "season": 2025}, headers=PASS)
+    assert response.status_code == 422
+    assert response.json()["detail"] == "The season 2025 is not the current season."
+    assert jev.requests == []
+
+
+@pytest.mark.parametrize("season", [{"season": 2026}, {}])
+def test_a_question_of_the_current_season_or_of_no_season_gets_its_route(api, season):
+    response = api.post(ASK, json={"question": "who am i playing sunday", "roster_id": LIL_FRIDGE, "week": 8,
+                                   **season}, headers=PASS)
+    assert response.status_code == 200
+    assert response.json()["topic"] == "next_matchup"

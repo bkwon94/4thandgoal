@@ -1,5 +1,5 @@
 /**
- * The midseason report at /midseason/<season>/, one static page per season with a published midseason file.
+ * The midseason report at /<season>/midseason/, one static page per season with a published midseason file.
  * It reads the file, the avatars of the latest week, and the shell values, and the midseason package renders the page.
  * The app mounts the sim replay as the finale of the report, so neither package imports the other.
  */
@@ -32,7 +32,7 @@ export default async function MidseasonPage({ params }: Props) {
   return (
     <MidseasonScreen
       report={report}
-      shell={shellProps()}
+      shell={shellProps(season)}
       pageHref={midseasonHref(season)}
       avatars={avatars}
     >

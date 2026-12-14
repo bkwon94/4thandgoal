@@ -23,6 +23,7 @@ from league.live import (
     live_rosters_snapshot,
     live_snapshot,
     refresh_sources,
+    sleeper_left,
 )
 from league.models import Week
 from league.nflverse import CACHE_MAX_AGE_SECONDS, http_get
@@ -90,12 +91,15 @@ class Sources:
         _, _, week = fetch_live_week(season, self.client, self.fetch_sleeper)
         return self._refresh_week(week, max_age_seconds)
 
-    def refresh_current_season(self, *, max_age_seconds: int = CACHE_MAX_AGE_SECONDS) -> RefreshResult:
-        """Refresh as `refresh` does, for the season that Sleeper is in now.
+    def refresh_current_season(self, *, max_age_seconds: int = CACHE_MAX_AGE_SECONDS) -> RefreshResult | None:
+        """Refresh as `refresh` does, for the current season of the client. It does nothing and gives None when Sleeper
+        has left that season, because the last saved week of the season needs no fresh source.
 
         The start-up refresh calls it, because no request gives a season then. It fetches Sleeper once.
         """
         _, _, week = fetch_current_week(self.client, self.fetch_sleeper)
+        if sleeper_left(self.client.current_season, week, self.client):
+            return None
         return self._refresh_week(week, max_age_seconds)
 
     def _refresh_week(self, week: Week, max_age_seconds: int) -> RefreshResult:

@@ -66,7 +66,7 @@ export function useAnswerStream<V extends FreeView>({
         api: `${target.url}/clients/${encodeURIComponent(target.client)}/${path}`,
         headers: { "X-League-Passphrase": passphrase },
         // The API reads only these fields, so the prompt of Claude never comes from a message of the chat.
-        body,
+        body: { ...body, season: target.season },
       }),
     [target, passphrase, path, body],
   );

@@ -1,6 +1,6 @@
 # The files that go into the Cornerstone API image. The build context is the repo root, so the list starts empty.
 # The image keeps the workspace files, the lock file, the pyproject of the pipeline, the league, facts, analyzer,
-# managers, and sim packages, the API, the deploy script, the values of each client, and the tracked data of each
+# managers, and sim packages, the API, the deploy script, the chart cache move script, the values of each client, and the tracked data of each
 # client and the NFL.
 # The published pages and the assets of each client are for the site, so the image leaves them out.
 # The one exception is the published rankings of each season. The team facts of the analyzer read the playoff odds
@@ -9,6 +9,7 @@
 # The waiver file of each published week comes back too, because the waiver targets Topic fits its list to the
 # weak spots of a team.
 # The sim file of each published week comes back too, because the What-if runs the sim on the inputs of its draw.
+# The page file of each published week comes back too, because the current season is the newest season with one (ADR 0045).
 # The last matching line wins, so the line with "!" after the exclusion of the published folder puts the file back.
 # Docker reads this file because it sits beside apps/api/Dockerfile.
 *
@@ -31,11 +32,13 @@
 !apps/api/pyproject.toml
 !apps/api/src
 !apps/api/deploy
+!scripts/chart_cache_move.py
 data/nfl/cache
 clients/*/published
 !clients/*/published/*/rankings.json
 !clients/*/published/*/week-*/waiver.json
 !clients/*/published/*/week-*/sim.json
+!clients/*/published/*/week-*/page.json
 clients/*/assets
 **/__pycache__
 **/.venv

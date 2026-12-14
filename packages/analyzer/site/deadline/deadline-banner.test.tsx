@@ -160,7 +160,7 @@ describe("the Trade Wire", () => {
   it("reads the Trade Wire route of the client with the passphrase", async () => {
     await bannerAt("2026-11-21T09:55:00-05:00");
     const [url, init] = fetchStub.mock.calls[0];
-    expect(url).toBe("https://api.example.test/clients/cpc/deadline/trades");
+    expect(url).toBe("https://api.example.test/clients/cpc/deadline/trades?season=2026");
     expect((init as RequestInit).headers).toMatchObject({ "X-League-Passphrase": "league-word" });
   });
 

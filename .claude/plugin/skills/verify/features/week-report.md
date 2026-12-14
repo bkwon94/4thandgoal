@@ -14,7 +14,7 @@ The week report is the page of one published week: the Matchup of the Week, the 
 
 - Choose `Open the menu`, then the link `Week 13 Scores and recaps`.
 - Choose `Open the menu`, then `Past weeks`, then a link such as `WK 12`.
-- Open the route `/2026/week-13/`.
+- Open the route `/<season>/week-13/`.
 - Choose the link `Previous` at the end of a week report.
 
 ## Driving it with verify
@@ -43,3 +43,5 @@ Preconditions:
 - A phone and an upright tablet show the button "Open the menu". From 1080 px, the banner shows the navigation "Site menu" in its place. It has the link "Week 13" and no list "Past weeks", so a past week opens from the link `Previous`.
 - The name of the link `Previous` holds the dates of the week, so its handle is a selector inside the navigation "Weeks".
 - The first week of a season has no `Previous` link.
+- "Past weeks" lists only the weeks of the season of the page. A page with no season, such as `/`, lists the current season.
+- On a page of a past season, the week row names the season year and the week, with a dot between them. With `--season-state two-seasons`, the menu adds the link of the season before under "Past weeks". The data of `cpc` has one season, so it shows no season link.

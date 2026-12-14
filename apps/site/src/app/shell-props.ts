@@ -3,12 +3,13 @@
  * It reads public/ at build time in the app layer, so the shell itself reads no file and builds no route.
  */
 import type { Brand, NavItem, NavKind, SiteMenu } from "@cpc/design/shell/nav";
+import type { WeekSummary } from "@cpc/week/schema/week-types";
 import { clientValues } from "@/generated/client-values";
 import { createElement, type ReactNode } from "react";
 import { menuLinks } from "@/generated/registry";
 import type { ClientValues, MenuItem, MenuLinks } from "@/lib/client-values";
-import { listWeekSummaries } from "@/lib/data/week-data";
-import { analyzeHref, homeHref, logoSrc } from "@/lib/routes";
+import { listWeekSummaries, pastSeasons } from "@/lib/data/week-data";
+import { analyzeHref, homeHref, logoSrc, seasonHref } from "@/lib/routes";
 import { apiTarget, finderOn } from "@/lib/config";
 import { DeadlineBanner } from "@cpc/analyzer/deadline/deadline-banner";
 
@@ -40,6 +41,18 @@ export function menuPages(items: MenuItem[], links: MenuLinks, home: string): Na
   });
 }
 
+/* The week item of the menu on a page of one season. The current season keeps the label of the package, "Week 13". A
+   past season gets the newest week of that season, and the label names the season: "2026 · Week 13". */
+function seasonWeekItem(item: NavItem, season: string, newest?: WeekSummary): NavItem {
+  if (item.kind !== "week" || season === String(clientValues.season) || newest === undefined)
+    return item;
+  const label = `${season} · Week ${newest.number}`;
+  return { kind: "week", label, short: label, href: newest.href };
+}
+
+/* The link of the menu to the season page of a past season: "2026 season". */
+const seasonLink = (season: string) => ({ label: `${season} season`, href: seasonHref(season) });
+
 /* The metadata title of a page: the page name, then the site name of copy.toml. The home page gives no page name. */
 export function pageTitle(copy: ClientValues["copy"] = clientValues.copy, page?: string): string {
   return page ? `${page} · ${copy.siteName}` : copy.siteName;
@@ -68,7 +81,8 @@ export function deadlineStrip(
   });
 }
 
-export function shellProps(): {
+/* The shell of a page of one season, such as a week page. A page with no season, such as /, shows the current season. */
+export function shellProps(season: string = String(clientValues.season)): {
   title: string;
   brand: Brand;
   menu: SiteMenu;
@@ -76,14 +90,17 @@ export function shellProps(): {
 } {
   // The registry holds only the packages of the client, so an omitted package has no link and no code in the bundle.
   const home = homeHref();
-  // Every published week, newest first, for the menu sheet. A client with no week lists none.
-  const weeks = clientValues.packages.includes("week")
-    ? listWeekSummaries().map((summary) => ({ number: summary.number, href: summary.href }))
-    : [];
+  // The published weeks of the season, newest first, for the menu sheet. A client with no week lists none.
+  const hasWeeks = clientValues.packages.includes("week");
+  const summaries = hasWeeks ? listWeekSummaries(season) : [];
+  const weeks = summaries.map((summary) => ({ number: summary.number, href: summary.href }));
+  const items = menuPages(clientValues.menu.items, menuLinks, home).map((item) =>
+    seasonWeekItem(item, season, summaries[0]),
+  );
   return {
     title: clientValues.copy.masthead,
     brand: { home, logo: logoSrc(clientValues.brand.logo) },
-    menu: { items: menuPages(clientValues.menu.items, menuLinks, home), weeks },
+    menu: { items, weeks, seasons: hasWeeks ? pastSeasons().map(seasonLink) : [] },
     // The Deadline banner under the row of the band during Deadline week. A client with no Lock has none.
     strip: deadlineStrip(),
   };

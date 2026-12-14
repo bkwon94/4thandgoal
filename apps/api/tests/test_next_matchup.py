@@ -119,3 +119,13 @@ def test_a_failed_jev_read_gives_the_card_by_projection(with_sim, sources):
     card = _card(api)
     assert card["you"]["score"] == 121.7 and card["odds"] is not None
     assert "Matthew Golden" in {slot["you"]["name"] for slot in card["slots"] if slot["you"]}
+
+
+@pytest.mark.parametrize(("season", "status"), [({"season": 2025}, 422), ({"season": 2026}, 200), ({}, 200)])
+def test_the_live_card_of_another_season_is_422(with_sim, sources, season, status):
+    api = test_start_sit._api(with_sim, sources)
+    response = api.post(NEXT_MATCHUP.format(slug="cpc"), json={"roster_id": BO_GIRDS["cpc"], **season},
+                        headers=HEADERS)
+    assert response.status_code == status
+    if status == 422:
+        assert response.json()["detail"] == "The season 2025 is not the current season."

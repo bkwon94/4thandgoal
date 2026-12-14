@@ -14,6 +14,7 @@ import { Chapter } from "@cpc/design/parts/chapter";
 import { Label } from "@cpc/design/parts/label";
 import { Avatar } from "@cpc/league/avatar";
 import { Headshot } from "@cpc/league/headshot";
+import type { StoreSeasons } from "@cpc/league/stored-season";
 import { getTeamPick, setTeamPick } from "./team-pick-store";
 import { cn } from "@cpc/design/lib/utils";
 import {
@@ -158,16 +159,19 @@ function RestList({
   );
 }
 
-/* The War chest page. TeamPicker is the port of the team list: the route passes the picker of the app. */
+/* The War chest page. TeamPicker is the port of the team list: the route passes the picker of the app. The pick keeps
+   the season of the page, so a pick of another season asks again. */
 export function WarChest({
   board,
   teams,
   avatars,
+  seasons,
   TeamPicker,
 }: {
   board: WaiverBoard;
   teams: TeamNames;
   avatars: AvatarMap;
+  seasons: StoreSeasons;
   TeamPicker: ComponentType<TeamPickerProps>;
 }) {
   // Only the buckets in the file get a tab, so an older file shows no empty tabs.
@@ -186,12 +190,12 @@ export function WarChest({
   useMarkHydrated();
 
   useEffect(() => {
-    setPick(getTeamPick());
-  }, []);
+    setPick(getTeamPick(seasons));
+  }, [seasons]);
 
   function choose(rosterId: number) {
     setPick(rosterId);
-    setTeamPick(rosterId);
+    setTeamPick(rosterId, seasons.season);
   }
 
   return (

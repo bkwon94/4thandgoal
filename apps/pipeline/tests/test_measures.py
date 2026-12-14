@@ -223,7 +223,7 @@ def _no_chart_week_9(snap, raw_dir, nfl):
 
     The week 9 chart exists, so the test leaves it out. Walker takes his live Sleeper name, as in _week_9.
     """
-    before = chart_values_before(nfl, 9, week_lines(parse_week(load_raw(raw_dir))), chart=CLIENT.chart)
+    before = chart_values_before(nfl, 9, week_lines(parse_week(load_raw(raw_dir))), chart=CLIENT.chart, season=2026)
     players = {**snap.players, WALKER: snap.players[WALKER].model_copy(update={"name": "Kenneth Walker III"})}
     return snap.model_copy(update={"week": 9, "chart": None, "chart_before": before, "players": players})
 
@@ -267,8 +267,15 @@ def test_the_newest_saved_read_of_the_weeks_before_stands_in(fixture_raw_dir, tm
     save_chart_read(tmp_path, 8, WEEK_8_READ)
     save_chart_read(tmp_path, 9, WEEK_9_READ)
     # The read of the week itself never stands in for the week: the chart of the week is the snapshot chart.
-    assert chart_values_before(tmp_path, 9, lines, chart=CLIENT.chart).week == 8
-    assert chart_values_before(tmp_path, 10, lines, chart=CLIENT.chart).week == 9
+    assert chart_values_before(tmp_path, 9, lines, chart=CLIENT.chart, season=2026).week == 8
+    assert chart_values_before(tmp_path, 10, lines, chart=CLIENT.chart, season=2026).week == 9
+
+
+def test_a_saved_read_of_last_season_never_stands_in_for_a_week_of_this_season(fixture_raw_dir, tmp_path):
+    lines = week_lines(parse_week(load_raw(fixture_raw_dir)))
+    save_chart_read(tmp_path, 8, WEEK_8_READ)
+    assert chart_values_before(tmp_path, 9, lines, chart=CLIENT.chart, season=2026).week == 8
+    assert chart_values_before(tmp_path, 9, lines, chart=CLIENT.chart, season=2027) is None
 
 
 def test_a_given_player_not_on_the_giving_roster_is_an_input_error(snap):

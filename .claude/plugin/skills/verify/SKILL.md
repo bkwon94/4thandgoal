@@ -24,6 +24,22 @@ real example of each command.
 2. Run `bin/verify launch --client cpc`. It builds the client against its own local API on a free port, copies the export into `.verify/`, and starts a site server on another free port.
 3. Read the last line. `ok: cpc is live in <n> s. Site http://127.0.0.1:<port>, API http://127.0.0.1:<port>` is a usable instance. The line before it says `build cpc: Trades closed` or `build cpc: Trades open`.
 
+### Season states
+
+A test of a second season or a past season launches on a season state. Run `bin/verify launch --client cpc --season-state <state>`.
+The launch makes a temp root with a copy of the client, its schemas, and `data/nfl`. The build reads it through
+`CLIENT_ROOT`, and the local API reads it through `CORNERSTONE_REPO`. No file under `clients/` changes. The season is the
+newest season table of `client.toml`, such as 2026.
+
+| State | What the temp root holds |
+| --- | --- |
+| `table-only` | the table of the next season, a copy of the table of the season, and an empty `published/<next>/` |
+| `two-seasons` | that table, with weeks 06 and 07, `managers.json`, `rankings.json`, and `league.json` of the season copied as the next season |
+| `past-season` | each season folder, the season table, and each `season` value named as the season before, such as 2025 |
+
+The launch log names the root on the line `season state <state>: <root>`. `bin/verify cleanup` removes the root. Run
+`bin/verify season-root --state <state>` to make a root with no launch. It prints the path, and the caller removes the root.
+
 The launch takes about 12 s with a warm `.next`. The site server and the API stay alive after the command ends. One
 checkout has one instance: a second launch exits 2 and names `bin/verify cleanup`. Two checkouts can each have one
 instance, because each one takes free ports. The API runs in its own env, `.venv-api-evidence/` at the root.
@@ -131,8 +147,9 @@ its feature file, and the `Flow:` line of a plan test names it. A change to a sh
 `SHARED_GLOBS` in `apps/site/scripts/flow-pick.mjs` lists them. A diff of the pipeline only picks no feature, because the
 base and head rebuild covers it. To cover a change, add a bullet to the recipe of its feature file.
 
-`smoke.log` has one line per bullet and size: `ok:` for a pass, and `skipped:` with the reason for a bullet whose
-condition or sizes do not hold. A size fails on a failed command, a page error or a console error, an API response of 4xx
+`smoke.log` has one line per bullet and size: `ok:` for a pass, with the route of the page after the bullet, and
+`skipped:` with the reason for a bullet whose condition or sizes do not hold. A recipe writes `<season>` for the current
+season, and the smoke run and `map drive` put the season of the instance in its place. A size fails on a failed command, a page error or a console error, an API response of 4xx
 or 5xx, an overlap of two visible texts, and a call to a foreign local server. A failed command logs its error and the
 ARIA snapshot of the page, and stops the recipe at that size. Each `FAIL` line names the feature, the size, and the
 cause, with the label of the bullet. A failed size gets `fail-<width>-light.png`. The proof files of each size go in

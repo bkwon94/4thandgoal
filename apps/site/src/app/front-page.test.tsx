@@ -13,6 +13,8 @@ import { weekPageJson } from "@/fixtures/week-page-json";
 import fixture from "@cpc/rankings/fixtures/rankings.json";
 import { week8 } from "@cpc/week/fixtures/week-page";
 import { season } from "@/lib/config";
+import { clientValues } from "@/generated/client-values";
+import { twoSeasonPublic } from "@/fixtures/two-season-public";
 import HomePage from "./front-page";
 
 /* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
@@ -265,6 +267,31 @@ describe("HomePage of the NorCal data", () => {
     expect(
       within(screen.getByRole("region", { name: "Weekly Reports" })).getByText("1 week"),
     ).toBeTruthy();
+  });
+});
+
+describe("HomePage of two seasons", () => {
+  const built = clientValues.season;
+
+  afterEach(() => {
+    clientValues.season = built;
+  });
+
+  it("lists only the weeks of the current season, then links the season page of the past season", async () => {
+    const root = twoSeasonPublic();
+    roots.push(root);
+    clientValues.season = 2027;
+    const Home = await homeAt(root);
+    render(<Home />);
+    const chapter = screen.getByRole("region", { name: "Weekly Reports" });
+    // The note of the chapter counts the one week of 2027, and the row of 2026 counts its one week.
+    expect(within(chapter).getAllByText("1 week")).toHaveLength(2);
+    expect(
+      within(chapter)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(["/2027/week-06/", "/2026/"]);
+    expect(within(chapter).getByRole("link", { name: /^2026 season/ })).toBeTruthy();
   });
 });
 

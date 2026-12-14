@@ -15,20 +15,23 @@ export type PackageName =
 export type ClientValues = {
   slug: string;
   packages: PackageName[];
-  // The latest season of the client. The teams and analyze routes of the API read it.
+  // The current season of the client (ADR 0045). The teams and analyze routes of the API read it.
   season: number;
-  // The Sleeper league of the latest season, or null with none. The Live names read its rosters and users.
+  // The first season of client.toml. A value that the browser stored with no season counts as this season.
+  firstSeason: number;
+  // The Sleeper league of the current season, or null with none. The Live names read its rosters and users.
   leagueId: string | null;
   // The GoatCounter site code. With none, the layout loads no count script.
   usageCode: string | null;
   // The trade finder of the analyzer.
   finder: boolean;
-  // The Lock of [values.analyzer], in ms since the epoch: the time when Sleeper closes trades. With none, the client has
-  // no Deadline week.
+  // The Lock of the season table of the current season, in ms since the epoch: the time when Sleeper closes trades. With
+  // none, the season has Trades open and no Deadline week.
   lock: number | null;
   // True when the build ran at or after the Lock. The build sets it, so no browser code reads the clock for it.
   tradesClosed: boolean;
-  // The flag deadline_week: it turns on the Deadline banner and the Trade Wire. A Lock alone does not.
+  // The flag deadline_week of the season table of the current season: it turns on the Deadline banner and the Trade Wire.
+  // A Lock alone does not.
   deadlineWeek: boolean;
   // The front door at /, from front_door of client.toml. Off, / is the home page and the front door sits at /ask/.
   frontDoor: boolean;

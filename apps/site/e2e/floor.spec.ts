@@ -419,7 +419,7 @@ test(`the week chips of the Ladder of ${CLIENT} stay on one row at 375px`, async
 
 /* The midseason report of the latest season. A client builds it only when it takes midseason and the season has a
    published midseason file, so each check of the report skips a client with no report page. */
-const MIDSEASON_ROUTE = `/midseason/${SEASON}/`;
+const MIDSEASON_ROUTE = `/${SEASON}/midseason/`;
 const hasReport = routes.includes(MIDSEASON_ROUTE);
 
 /* The widths of the report: a phone, a tablet, and a laptop (ticket 11 of midseason-report). */

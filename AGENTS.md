@@ -61,6 +61,7 @@ Each rule has a check that fails on a break. When Brian corrects an agent, add t
 | A Python test reads no live file of a real client. | `scripts/live_data_rule.py` |
 | Each route folder that a client builds has a flow. | `apps/site/scripts/flow-pick.test.mjs` |
 | No config sets a retry. | `scripts/retry_rule.py` |
+| No Makefile, workflow, or recipe of the verify map names a season year. `docs/agents/new-season.md` lists the steps of a new season. | `scripts/season_year_rule.py` |
 | The feature map of `4ag:verify` follows the feature entry contract. | `bin/verify map check` |
 | The copy never says "rival". It says "manager" or "another manager". | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
 | The copy never says an internal name: Jev, Advisor, Finder, or front door. | The property `noRivalOrInternalNameText` of `bin/verify property-run` |

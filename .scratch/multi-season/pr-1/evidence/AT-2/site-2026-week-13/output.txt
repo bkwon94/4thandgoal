@@ -1,0 +1,5 @@
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:58246/2026/week-13/
+--- stdout
+404
+--- stderr
+exit code: 0

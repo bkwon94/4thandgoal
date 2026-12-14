@@ -124,7 +124,7 @@ MIDSEASON_FILES = (MIDSEASON_FILE, SIM_FILE)
 
 def midseason_page_url(slug: str, season: int) -> str:
     """The public URL of the midseason report of the client `slug`."""
-    return f"https://{slug}.{SITE_DOMAIN}/midseason/{season}/"
+    return f"https://{slug}.{SITE_DOMAIN}/{season}/midseason/"
 
 
 def run_midseason_publish(

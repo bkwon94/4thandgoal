@@ -1,0 +1,6 @@
+$ sh -c 'curl -s http://127.0.0.1:58050/2027/week-07/ | grep -o '\''<title>[^<]*</title>'\''; curl -s http://127.0.0.1:58050/2026/week-13/ | grep -o '\''<title>[^<]*</title>'\'''
+--- stdout
+<title>Week 7 · Cornerstone Fantasy Football League</title>
+<title>Week 13 · Cornerstone Fantasy Football League</title>
+--- stderr
+exit code: 0

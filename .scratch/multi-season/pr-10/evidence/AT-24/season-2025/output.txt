@@ -1,0 +1,6 @@
+$ bash -c 'python3 -c "import json,sys; l=next(x for x in open(sys.argv[1]) if '\''/clients/cpc/ask '\'' in x); b=json.loads(l[l.index('\''{'\''):]); b['\''season'\'']=2025; print(json.dumps(b))" .scratch/multi-season/pr-10/evidence/AT-23/session.txt | curl -sS -w '\''\nstatus: %{http_code}\n'\'' -X POST http://127.0.0.1:64157/clients/cpc/ask -H '\''Content-Type: application/json'\'' -H '\''X-League-Passphrase: localtest'\'' --data @-'
+--- stdout
+{"detail":"The season 2025 is not the current season."}
+status: 422
+--- stderr
+exit code: 0

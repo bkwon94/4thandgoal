@@ -1,0 +1,125 @@
+$ bin/verify browser open / --size phone --record /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-12/.scratch/multi-season/pr-12/evidence/AT-28/main --feature race-odds --entry 'Choose `Open the menu`, then the link `The Race Your path to the playoffs`.'
+feature: race-odds of the-race.md (The Race)
+entry: Choose `Open the menu`, then the link `The Race Your path to the playoffs`.
+ok: opened http://127.0.0.1:50725/ ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 28405
+state: the ARIA snapshot of http://127.0.0.1:50725/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "💿 🐑 17-9 · 3rd"
+      - radio "Bengals Buddies 15-11 · 6th"
+      - radio "Bo Girds 13-13 · 7th"
+      - radio "Chili's Baby Back Gibbs 17-9 · 2nd"
+      - radio "Immaculate Concepcion 9-17 · 10th"
+      - radio "Lil Fridge 19-7 · 1st"
+      - radio "NFC Least 6-20 · 12th"
+      - radio "Nico Collinsizer 10-16 · 9th"
+      - radio "Omarion Himpton 12-14 · 8th"
+      - radio "Teez Nuts 16-10 · 4th"
+      - radio "The Blue Tent 16-10 · 5th"
+      - radio "Unsolicited Dak Picks 6-20 · 11th"
+$ bin/verify browser click --role radio --name 'Lil Fridge 19-7 · 1st'
+ok: clicked role radio "Lil Fridge 19-7 · 1st"
+state: the ARIA snapshot of http://127.0.0.1:50725/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "💿 🐑 17-9 · 3rd"
+      - radio "Bengals Buddies 15-11 · 6th"
+      - radio "Bo Girds 13-13 · 7th"
+      - radio "Chili's Baby Back Gibbs 17-9 · 2nd"
+      - radio "Immaculate Concepcion 9-17 · 10th"
+      - radio "Lil Fridge 19-7 · 1st" [checked]
+      - radio "NFC Least 6-20 · 12th"
+      - radio "Nico Collinsizer 10-16 · 9th"
+      - radio "Omarion Himpton 12-14 · 8th"
+      - radio "Teez Nuts 16-10 · 4th"
+      - radio "The Blue Tent 16-10 · 5th"
+      - radio "Unsolicited Dak Picks 6-20 · 11th"
+$ bin/verify browser click --role button --name 'Open the menu'
+ok: clicked role button "Open the menu"
+state: the ARIA snapshot of http://127.0.0.1:50725/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Close the menu" [expanded]
+  - main:
+    - region "Thread":
+      - text: Good evening · Week 13
+      - heading "Ask about Lil Fridge" [level=1]
+      - paragraph: or any team in the league.
+      - paragraph:
+        - text: Try
+        - button "who has the best roster"
+        - text: or
+        - button "week 1 results"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Your next matchup: Next: Bo Girds, 13-13"'
+        - 'button "Playoff race: Clinched, seed 1"'
+        - 'button "Week recap: You scored 115.91, 3rd of 12"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+      - 'button "Your team: Lil Fridge. Change the team"': Not your team? Change it
+  - alert
+  - dialog "Pages":
+    - heading "Pages" [level=2]
+    - navigation "Pages":
+      - list:
+        - listitem:
+          - link "Home Ask about your team":
+            - /url: /
+        - listitem:
+          - link "Week 13 Scores and recaps":
+            - /url: /2026/week-13/
+          - button "Past weeks"
+        - listitem:
+          - link "Power Rankings The league, ranked":
+            - /url: /rankings/
+        - listitem:
+          - link "The Race Your path to the playoffs":
+            - /url: /sim/2026/
+        - listitem:
+          - link "Managers Grades and records":
+            - /url: /2026/managers/
+    - button "Show the tour"
+$ bin/verify browser click --role link --name 'The Race Your path to the playoffs'
+ok: clicked role link "The Race Your path to the playoffs"
+state: the ARIA snapshot of http://127.0.0.1:50725/sim/2026/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to light theme"
+    - button "Open the menu"
+  - main
+$ bin/verify browser expect --role heading --name 'The Race'
+ok: role heading "The Race" is visible
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-12/.scratch/multi-season/pr-12/evidence/AT-28/main/race.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:50725/sim/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-12/.scratch/multi-season/pr-12/evidence/AT-28/main/race.aria.txt (72 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-12/.scratch/multi-season/pr-12/evidence/AT-28/main/race.png
+ok: wrote a 390x660 shot of http://127.0.0.1:50725/sim/2026/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-12/.scratch/multi-season/pr-12/evidence/AT-28/main/race.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:50725/sim/2026/

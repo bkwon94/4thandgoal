@@ -17,7 +17,7 @@ describe("the menu link of the midseason package", () => {
   it("links the report of the season of the latest week", async () => {
     expect(await linkOver(fixture)).toEqual({
       label: "Midseason Report",
-      href: "/midseason/2026/",
+      href: "/2026/midseason/",
     });
   });
 

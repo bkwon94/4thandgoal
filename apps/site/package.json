@@ -25,8 +25,11 @@
     "check:grade-bar-export": "playwright test --project=grade-bar",
     "check:trades-closed": "CLIENT=cpc BUILD_NOW=2026-11-25T12:00:00-05:00 pnpm build && playwright test --project=trades-closed",
     "check:open-card": "playwright test --project=open-card",
-    "check": "pnpm check:fast && pnpm check:browser",
+    "check": "pnpm check:fast && pnpm check:browser && pnpm check:season-states",
     "check:browser": "pnpm test:floor && node scripts/build-each-client.mjs && node scripts/midseason-fixture.mjs",
+    "check:season-states": "node scripts/season-state-builds.mjs",
+    "perf:cold-build": "node scripts/cold-build-time.mjs",
+    "perf:launch": "node scripts/launch-time.mjs",
     "check:fast": "CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs && python3 -B ../../scripts/parallel.py lint 'pnpm lint' fmt 'pnpm fmt:check' typecheck 'pnpm typecheck' test 'node scripts/network-leak-check.mjs'",
     "hook:install": "prek install"
   },

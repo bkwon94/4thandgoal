@@ -1,0 +1,10 @@
+$ bin/verify cleanup
+--- stdout
+stopped site: pid 54720
+stopped API: process group 54642
+removed the root of the season state past-season: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-past-season-hrvaDC
+port 58246 (site): free
+port 58247 (API): free
+ok: the instance of cpc is stopped, and each proof file stays
+--- stderr
+exit code: 0

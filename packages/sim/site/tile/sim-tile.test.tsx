@@ -10,7 +10,7 @@ import { simTileOf } from "./tile";
 
 afterEach(cleanup);
 
-const HREF = "/sim/2026/";
+const HREF = "/2026/sim/";
 
 /* The one link of the tile, which is the whole card. */
 const tileLink = () => screen.getByRole("link");

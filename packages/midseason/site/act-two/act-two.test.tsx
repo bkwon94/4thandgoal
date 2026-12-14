@@ -30,7 +30,7 @@ const renderReport = () =>
     <MidseasonScreen
       report={midseason}
       shell={SHELL}
-      pageHref="/midseason/2026/"
+      pageHref="/2026/midseason/"
       avatars={AVATARS}
     />,
   );

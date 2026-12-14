@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { weekPageJson } from "@/fixtures/week-page-json";
 import fixture from "@cpc/rankings/fixtures/rankings.json";
+import { clientValues } from "../../generated/client-values";
 
 /* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
 const roots: string[] = [];
@@ -16,18 +17,18 @@ afterEach(() => {
 });
 
 /* A temp public/ folder with one week page per week folder, and the rankings file when one is given. */
-async function readerOver(weeks: string[], rankings?: unknown) {
+async function readerOver(weeks: string[], rankings?: unknown, season = "2026") {
   const root = mkdtempSync(join(tmpdir(), "rankings-data-"));
   roots.push(root);
   for (const week of weeks) {
-    mkdirSync(join(root, "public", "2026", week), { recursive: true });
+    mkdirSync(join(root, "public", season, week), { recursive: true });
     writeFileSync(
-      join(root, "public", "2026", week, "page.json"),
+      join(root, "public", season, week, "page.json"),
       weekPageJson({ avatars: { "10": "avatars/10.jpg" } }),
     );
   }
   if (rankings !== undefined) {
-    writeFileSync(join(root, "public", "2026", "rankings.json"), JSON.stringify(rankings));
+    writeFileSync(join(root, "public", season, "rankings.json"), JSON.stringify(rankings));
   }
   spyOn(process, "cwd").mockReturnValue(root);
   // The readers read the working folder on each call, so the spy points them at the temp folder.
@@ -68,6 +69,12 @@ describe("loadRankings", () => {
 
   it("returns null when the file is missing", async () => {
     const { loadRankings } = await readerOver(["week-06"]);
+    expect(loadRankings()).toBeNull();
+  });
+
+  it("reads the season of the client values, not a newer season folder", async () => {
+    const { loadRankings } = await readerOver(["week-06"], { ...fixture, season: 2099 }, "2099");
+    expect(clientValues.season).toBe(2026);
     expect(loadRankings()).toBeNull();
   });
 });

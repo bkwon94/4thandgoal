@@ -24,7 +24,7 @@ describe("LiveNamesPart", () => {
   });
 
   it("makes no Sleeper call on the midseason report", async () => {
-    window.history.replaceState(null, "", "/midseason/2026/");
+    window.history.replaceState(null, "", "/2026/midseason/");
     render(<LiveNamesPart leagueId="1386167364424318976" teams={TEAMS} />);
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(fetch).not.toHaveBeenCalled();

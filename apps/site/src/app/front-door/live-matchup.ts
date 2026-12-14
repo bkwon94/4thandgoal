@@ -28,7 +28,10 @@ export async function fetchLiveMatchup(
   passphrase: string,
   rosterId: number,
 ): Promise<MatchupBlock | null> {
-  const response = await postClient(target, passphrase, "next-matchup", { roster_id: rosterId });
+  const response = await postClient(target, passphrase, "next-matchup", {
+    roster_id: rosterId,
+    season: target.season,
+  });
   return liveMatchupOf(await response.text());
 }
 

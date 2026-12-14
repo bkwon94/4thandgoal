@@ -61,6 +61,19 @@ describe("the argument parse", () => {
     expect(parseCommand(["launch", "--client=norcal"]).flags).toEqual({ client: "norcal" });
   });
 
+  it("reads the season state of a launch and of season-root, and stops on an unknown state", () => {
+    expect(parseCommand(["launch", "--season-state", "two-seasons"]).flags).toEqual({
+      "season-state": "two-seasons",
+    });
+    expect(parseCommand(["season-root", "--state", "past-season"]).flags).toEqual({
+      state: "past-season",
+    });
+    expect(stopOf(["season-root"]).message).toBe("season-root needs --state");
+    expect(stopOf(["launch", "--season-state", "two-season"]).message).toBe(
+      '--season-state takes table-only, two-seasons, or past-season, not "two-season". The nearest is "two-seasons".',
+    );
+  });
+
   it("reads a browser action, its route, and its flags", () => {
     const parsed = parseCommand(["browser", "open", "/rankings/", "--size", "phone"]);
     expect(parsed).toMatchObject({
@@ -199,6 +212,17 @@ describe("the nearest-name message", () => {
     expect(
       parseCommand(["browser", "note", "--unreachable", "Trades are closed in cpc"]).flags,
     ).toEqual({ unreachable: "Trades are closed in cpc" });
+  });
+
+  it("reads the storage key with or with no value, and a reload with no flag", () => {
+    expect(parseCommand(["browser", "storage", "--key", "cpc.your-team"]).flags).toEqual({
+      key: "cpc.your-team",
+    });
+    expect(
+      parseCommand(["browser", "storage", "--key", "cpc.your-team", "--value", "1"]).flags,
+    ).toEqual({ key: "cpc.your-team", value: "1" });
+    expect(parseCommand(["browser", "reload"]).flags).toEqual({});
+    expect(stopOf(["browser", "storage"]).message).toBe("browser storage needs --key");
   });
 
   it("stops a record with no sub-feature id or no entry point, and a theme that is not light or dark", () => {

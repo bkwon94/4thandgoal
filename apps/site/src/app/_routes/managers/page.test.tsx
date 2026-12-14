@@ -12,6 +12,8 @@ import { type FixtureClient, fixturePublished } from "@/fixtures/sites";
 import { weekPageJson } from "@/fixtures/week-page-json";
 import { managers as fixture } from "@cpc/managers/fixtures/managers";
 import { rankings as rankingsFixture } from "@cpc/rankings/fixtures/rankings";
+import { twoSeasonPublic } from "@/fixtures/two-season-public";
+import { clientValues } from "@/generated/client-values";
 
 /* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
 const roots: string[] = [];
@@ -76,6 +78,29 @@ describe("generateStaticParams", () => {
   it("lists no season when the managers file is missing", async () => {
     const { generateStaticParams } = await routeOver();
     expect(generateStaticParams()).toEqual([]);
+  });
+
+  it("lists each season with a managers file, and the 2026 index links its own season", async () => {
+    const built = clientValues.season;
+    clientValues.season = 2027;
+    try {
+      const root = twoSeasonPublic();
+      roots.push(root);
+      spyOn(process, "cwd").mockReturnValue(root);
+      const { generateStaticParams, default: ManagersPage } = await import("./page");
+      expect(generateStaticParams()).toEqual([{ season: "2026" }, { season: "2027" }]);
+      render(await ManagersPage({ params: Promise.resolve({ season: "2026" }) }));
+      const rows = within(screen.getByRole("list", { name: "Index List" })).getAllByRole(
+        "listitem",
+      );
+      expect(rows).toHaveLength(12);
+      const head = headOf(rows[0]);
+      fireEvent.click(head);
+      const panel = within(document.getElementById(head.getAttribute("aria-controls")!)!);
+      expect(panel.getByRole("link").getAttribute("href")).toMatch(/^\/2026\/managers\/\d+\/$/);
+    } finally {
+      clientValues.season = built;
+    }
   });
 });
 

@@ -95,7 +95,13 @@ describe("the ask box of Lil Fridge", () => {
     expect(init.headers["X-League-Passphrase"]).toBe(PASSPHRASE);
     // The first question of an empty Thread carries no earlier turn. The pages of the Menu go with each ask.
     const { pages, ...body } = JSON.parse(init.body);
-    expect(body).toEqual({ question: "who am i playing sunday", roster_id: 3, week: 8, turns: [] });
+    expect(body).toEqual({
+      question: "who am i playing sunday",
+      roster_id: 3,
+      week: 8,
+      turns: [],
+      season: 2026,
+    });
     expect(pages.map((page: { key: string }) => page.key)).toEqual([
       "week",
       "rankings",
