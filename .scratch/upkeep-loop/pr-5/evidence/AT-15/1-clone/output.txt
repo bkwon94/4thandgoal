@@ -1,0 +1,4 @@
+$ git clone --quiet /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/upkeep-loop-pr-5 /private/tmp/claude-503/s/588944657769/scratchpad/at15-clone
+--- stdout
+--- stderr
+exit code: 0

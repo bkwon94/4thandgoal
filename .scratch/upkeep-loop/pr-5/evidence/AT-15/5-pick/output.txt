@@ -1,0 +1,6 @@
+$ bin/verify pick --base 'HEAD~1'
+--- stdout
+The Race
+ok: 1 feature picked
+--- stderr
+exit code: 0
