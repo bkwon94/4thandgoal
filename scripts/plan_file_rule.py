@@ -1,5 +1,7 @@
 """
 Fails on a PR section of a plan file with a missing box, and on a test of a Live box with no feature of pick.json, no When, or no Then.
+It also fails on a Then line that says what main does when the When line records no evidence/AT-<n>/main/.
+The plans of PLANS_BEFORE_MAIN_EVIDENCE came before that rule and skip it.
 Run `python3 scripts/plan_file_rule.py [root]`. The exit code is 1 when a tracked file breaks a rule. See ADR 0042.
 """
 import json
@@ -18,6 +20,8 @@ NOT_APPLICABLE = re.compile(r"^n/a: \S")
 NO_FLOW = re.compile(r"^none: \S")
 TEST_BLOCK = re.compile(r"^AT-.*?(?=\n\n|\Z)", re.MULTILINE | re.DOTALL)
 GOOD_ID = re.compile(r"^AT-([1-9]\d*): \S")
+NAMES_MAIN = re.compile(r"`main`|\bon main\b", re.IGNORECASE)
+PLANS_BEFORE_MAIN_EVIDENCE = {".scratch/multi-season/PLAN.md"}
 PICK = Path(__file__).resolve().parent.parent / "verify-map" / "pick.json"
 
 
@@ -44,7 +48,19 @@ def test_offenses(path: str, text: str, block: re.Match, flows: set[str]) -> lis
             found.append(Offense(path, number, "plan/flow", f"{name} names the feature {flow!r}, and pick.json has no such feature.",
                                  "each test of a Live box names a feature of verify-map/pick.json, or none: <reason>",
                                  "write the name of a feature of pick.json, or none: <reason> for a test with no site feature."))
-    return found
+    return found + main_evidence_offenses(path, name, lines, line)
+
+
+def main_evidence_offenses(path: str, name: str, lines: list[str], line: int) -> list[Offense]:
+    if path in PLANS_BEFORE_MAIN_EVIDENCE:
+        return []
+    main_folder = f"evidence/{name}/main/"
+    when = " ".join(item for item in lines if item.startswith("When:"))
+    return [Offense(path, number, "plan/main-evidence", f"{name} says what main does, and its When line records no {main_folder}.",
+                    "a Then line that says what main does needs a When line that records it, so the Judge has evidence",
+                    f"add to the When line: record what main does in {main_folder}, from a detached checkout of main. Or cut the sentence about main.")
+            for number, item in enumerate(lines, start=line)
+            if item.startswith("Then:") and NAMES_MAIN.search(item) and main_folder not in when]
 
 
 def live_offenses(path: str, text: str, pr: str, box: re.Match, end: int, flows: set[str]) -> list[Offense]:
