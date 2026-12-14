@@ -8,9 +8,9 @@
 name: Verdict
 
 on:
+  # A stacked PR targets the branch of its parent PR, and gets a failure until its base is main. The edit of the base
+  # to main starts a new run.
   pull_request:
-    branches: [main]
-    # A stacked PR targets the branch of its parent PR. After the parent merges, the new base main gets a run.
     types: [opened, synchronize, reopened, edited]
   issue_comment:
     types: [created, edited]
@@ -44,6 +44,7 @@ jobs:
           sparse-checkout: |
             scripts/verdict.py
             scripts/names.py
+            scripts/pr-base.mjs
             scripts/pr_record.py
             clients/*/data/**/users.json
           sparse-checkout-cone-mode: false
@@ -70,7 +71,12 @@ jobs:
             echo "verdict: $1: $2"
           }
 
-          if [ "$base" != "main" ]; then
+          if [ -f scripts/pr-base.mjs ]; then
+            if ! node scripts/pr-base.mjs pr.json > base.txt; then
+              post failure "$(cat base.txt)"
+              exit 0
+            fi
+          elif [ "$base" != "main" ]; then
             echo "The PR targets $base, not main. Nothing to judge."
             exit 0
           fi
