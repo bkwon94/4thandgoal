@@ -11,8 +11,8 @@ This skill drives the real app of this repo the way a user does, and captures th
 `~/.claude/plugins/cache/cursor-plugins/pstack/0.15.51`. ADR 0043 records the choice.
 
 The surface is the static site of one client, served with its own local API, and the commands of the pipeline. The
-harness is the CLI `bin/verify` at the repo root. The feature map in `features/` beside this file holds one recipe per
-feature. Read `features/README.md` first, then the file of the feature that you prove.
+harness is the CLI `bin/verify` at the repo root. The feature map in `verify-map/features/` at the repo root holds one recipe
+per feature. Read `verify-map/features/README.md` first, then the file of the feature that you prove.
 
 Run each command at the root of the checkout. Put Node 24 or later first on PATH. On a Mac where `node` is a lazy zsh
 function, run `unset -f node` first. Run `bin/verify help`, or `bin/verify <command> --help`, for the usage and one
@@ -57,7 +57,7 @@ page of the site, the health of the API, the API URL in the served code, and the
 
 ## Drive
 
-Drive one feature with its recipe in `features/<feature>.md`. Run the commands of each bullet in order, as written, and
+Drive one feature with its recipe in `verify-map/features/<feature>.md`. Run the commands of each bullet in order, as written, and
 replace `<proof>` with your proof folder. Each command ends with a line that starts with `ok:` or `fail:`.
 
 - `bin/verify browser open <route> --size phone` opens a page in a session that stays open between calls. `phone` is 390x660 in WebKit, `tablet` is 810x980 and `tablet-wide` is 1080x740 in WebKit, and `desktop` is 1280x800 in Chromium. Add `--theme dark` for the dark theme. The default is light.
@@ -122,7 +122,7 @@ exits 2 with `next: bin/verify launch`.
 ## Helpers
 
 - `bin/verify` is the one helper. It is executable, and `bin/verify help` lists each command. The code is `apps/site/scripts/verify.mjs` and `apps/site/scripts/verify/`.
-- `pick.json` beside this file is the pick list of the smoke run below. Each feature names the code it covers, so a diff picks its features.
+- `verify-map/pick.json` is the pick list of the smoke run below. Each feature names the code it covers, so a diff picks its features.
 
 ## The smoke run
 

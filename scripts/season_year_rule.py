@@ -14,7 +14,7 @@ SKIPPED = {"node_modules", ".git", ".venv", ".next", ".scratch", ".pnpm-store", 
            "data", "out"}
 
 WORKFLOWS = Path(".github", "workflows")
-RECIPES = Path(".claude", "plugin", "skills", "verify", "features")
+RECIPES = Path("verify-map", "features")
 
 SEASON_YEAR = re.compile(r"(?<![\w.-])20[2-9]\d(?![\w-])")
 

@@ -2,8 +2,9 @@
 import { afterAll, describe, expect, it } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { main } from "./cli.mjs";
+import { ROOT } from "./instance.mjs";
 import { checkMap, conditionOf, featureOfTitle, MAP, splitWords } from "./map.mjs";
 
 const README = `# Fixture verification map
@@ -275,6 +276,10 @@ describe("the real map of the skill verify", () => {
     expect(code).toBe(0);
     expect(lines.filter((line) => line.includes(".md"))).toHaveLength(9);
     expect(lines.at(-1)).toBe("ok: 9 features");
+  });
+
+  it("sits in verify-map/features at the root of the repo, outside .claude", () => {
+    expect(relative(ROOT, MAP)).toBe(join("verify-map", "features"));
   });
 
   it("has pick.json and no flows.json beside the features", () => {

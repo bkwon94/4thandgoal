@@ -9,14 +9,14 @@ import { fileURLToPath } from "node:url";
 import { gitEnv } from "./verify/source.mjs";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..", "..");
-export const PICK_LIST = join(ROOT, ".claude", "plugin", "skills", "verify", "pick.json");
+export const PICK_LIST = join(ROOT, "verify-map", "pick.json");
 
 /* The keys of one feature of the pick list. Any other key, such as steps, is an error: the recipe holds the steps. */
 export const PICK_KEYS = ["name", "globs", "claude", "layout"];
 
 /*
  * The shared parts of the site. A change to one of them can break each page, so it picks each feature.
- * The smoke run and the skill verify are shared too, because a change to them changes each recipe.
+ * The smoke run, the skill verify, and its map are shared too, because a change to them changes each recipe.
  */
 export const SHARED_GLOBS = [
   "packages/design/site/**",
@@ -37,6 +37,7 @@ export const SHARED_GLOBS = [
   "apps/site/e2e/local-api.ts",
   "apps/site/scripts/verify/**",
   ".claude/plugin/skills/verify/**",
+  "verify-map/**",
 ];
 
 /* The folders of the pipeline. A diff of these only picks no feature, because the base and head rebuild covers it. */

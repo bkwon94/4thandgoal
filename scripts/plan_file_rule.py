@@ -18,7 +18,7 @@ NOT_APPLICABLE = re.compile(r"^n/a: \S")
 NO_FLOW = re.compile(r"^none: \S")
 TEST_BLOCK = re.compile(r"^AT-.*?(?=\n\n|\Z)", re.MULTILINE | re.DOTALL)
 GOOD_ID = re.compile(r"^AT-([1-9]\d*): \S")
-PICK = Path(__file__).resolve().parent.parent / ".claude" / "plugin" / "skills" / "verify" / "pick.json"
+PICK = Path(__file__).resolve().parent.parent / "verify-map" / "pick.json"
 
 
 def feature_names() -> set[str]:
@@ -42,7 +42,7 @@ def test_offenses(path: str, text: str, block: re.Match, flows: set[str]) -> lis
         flow = item.removeprefix("Flow:").strip().strip("`").rstrip(".")
         if item.startswith("Flow:") and flow not in flows and not NO_FLOW.match(flow):
             found.append(Offense(path, number, "plan/flow", f"{name} names the feature {flow!r}, and pick.json has no such feature.",
-                                 "each test of a Live box names a feature of .claude/plugin/skills/verify/pick.json, or none: <reason>",
+                                 "each test of a Live box names a feature of verify-map/pick.json, or none: <reason>",
                                  "write the name of a feature of pick.json, or none: <reason> for a test with no site feature."))
     return found
 

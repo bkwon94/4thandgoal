@@ -12,7 +12,7 @@ from season_year_rule import check_season_years
 
 ROOT = Path(__file__).resolve().parent.parent
 RULE = ROOT / "scripts" / "season_year_rule.py"
-RECIPE = ".claude/plugin/skills/verify/features/managers.md"
+RECIPE = "verify-map/features/managers.md"
 
 
 class TheSeasonYearRule(unittest.TestCase):
