@@ -1,0 +1,17 @@
+$ sh -c 'curl -sS -H '\''X-League-Passphrase: localtest'\'' '\''http://127.0.0.1:50102/clients/cpc/teams?season=2025'\'' | python3 -c '\''import json,sys; t=json.load(sys.stdin)["teams"]; print("teams:", len(t)); [print(x["roster_id"], x["team"]) for x in t]'\'''
+--- stdout
+teams: 12
+1 The Blue Tent
+2 Bengals Buddies
+3 Lil Fridge
+4 NFC Least
+5 Teez Nuts
+6 Bo Girds
+7 Immaculate Concepcion
+8 💿 🐑
+9 Chili's Baby Back Gibbs
+10 Nico Collinsizer
+11 Unsolicited Dak Picks
+12 Omarion Himpton
+--- stderr
+exit code: 0
