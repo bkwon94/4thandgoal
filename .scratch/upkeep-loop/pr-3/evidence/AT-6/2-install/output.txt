@@ -1,0 +1,4 @@
+$ pnpm install --frozen-lockfile --silent
+--- stdout
+--- stderr
+exit code: 0

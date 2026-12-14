@@ -1,0 +1,21 @@
+$ bash -c 'time node scripts/upkeep.mjs run --dry-run --base upkeep-loop-pr-3'
+--- stdout
+$ bin/verify map stale --ref upkeep-loop-pr-3
+  fresh: Front door
+  fresh: Week report
+  fresh: Season page
+  fresh: Managers
+  fresh: Analyzer
+  fresh: Power rankings
+  fresh: Midseason report
+  fresh: The Race
+  no globs: Weekly build
+  ok: 9 features, 0 stale
+skip: map: 0 stale features
+ok: upkeep, 0 model calls
+--- stderr
+
+real	0m0.304s
+user	0m0.203s
+sys	0m0.100s
+exit code: 0

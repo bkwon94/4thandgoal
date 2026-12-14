@@ -1,0 +1,4 @@
+$ rm -f /Users/brian.kwon/Library/Logs/4thandgoal/com.4thandgoal.upkeep-test.log
+--- stdout
+--- stderr
+exit code: 0
