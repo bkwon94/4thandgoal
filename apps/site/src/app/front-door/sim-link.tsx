@@ -12,5 +12,5 @@ export function SimLinkProvider({ href, children }: { href: string | null; child
   return <SimLink.Provider value={href}>{children}</SimLink.Provider>;
 }
 
-/* The path of the sim page, such as "/sim/2026/", or null with no sim page. */
+/* The path of the sim page, such as "/2026/sim/", or null with no sim page. */
 export const useSimLink = (): string | null => useContext(SimLink);

@@ -2,7 +2,8 @@
  * Checks that out/ holds a byte-identical copy of every file under public/, that each week page holds its text, that
  * each package the client omits is absent, that each page opens dark, and that the pages show the copy, the theme button,
  * and the finder of the client, and that each page preloads the two font files of the look from its own origin, under
- * their byte budget, and that the front door sits at / or at the hidden /ask/ as the flag front_door says.
+ * their byte budget, that the front door sits at / or at the hidden /ask/ as the flag front_door says, and that each
+ * old URL of the report and The Race sends the visitor to its season URL.
  * Run it after pnpm build with the same CLIENT. It exits 1 on a mismatch.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -72,7 +73,7 @@ for (const file of pages) {
 const PACKAGE_MARKS = {
   waiver: { route: /(^|\/)waiver\/index\.html$/, text: "War chest" },
   // The movement cell of the rankings table, a client component that the home page chapter of rankings shows too.
-  rankings: { route: /^rankings\/index\.html$/, text: "No last week" },
+  rankings: { route: /(^|\/)rankings\/index\.html$/, text: "No last week" },
   // The key prefix of the teams store of @cpc/analyzer. The analyzer page and the teams prefetch of the home page both
   // hold it, so the mark finds a home page that still imports a part of the analyzer.
   analyzer: { route: /(^|\/)analyze\/index\.html$/, text: "cpc.teams." },
@@ -141,14 +142,14 @@ if (values.packages.includes("analyzer")) {
 // has noindex, and no other page links to it. On, the front door is at /, and the export has no /ask/ page.
 const ASK_PAGE = join("out", "ask", "index.html");
 const noindex = /<meta name="robots" content="noindex"\/?>/;
+// The Worker reads out/_redirects.
+const rules = existsSync(join("out", "_redirects"))
+  ? readFileSync(join("out", "_redirects"), "utf8").split("\n")
+  : [];
 let ask;
 if (values.front_door ?? false) {
   if (exported.includes(ASK_PAGE))
     fail(`${ASK_PAGE} exists, but the front door of ${process.env.CLIENT} is at /`);
-  // The Worker reads out/_redirects, so the old /ask and /ask/ addresses must send the visitor to /.
-  const rules = existsSync(join("out", "_redirects"))
-    ? readFileSync(join("out", "_redirects"), "utf8").split("\n")
-    : [];
   for (const rule of ["/ask / 301", "/ask/ / 301"]) {
     if (!rules.includes(rule))
       fail(
@@ -157,8 +158,8 @@ if (values.front_door ?? false) {
   }
   ask = "the front door at / with a redirect from /ask/ and no /ask/ page";
 } else {
-  if (existsSync(join("out", "_redirects")))
-    fail("out/_redirects exists, but the hidden /ask/ page must serve");
+  if (rules.some((rule) => rule.startsWith("/ask")))
+    fail("out/_redirects holds an /ask rule, but the hidden /ask/ page must serve");
   if (!exported.includes(ASK_PAGE))
     fail(`${ASK_PAGE} is missing, but the front door of ${process.env.CLIENT} is off`);
   if (!noindex.test(readFileSync(ASK_PAGE, "utf8"))) fail(`${ASK_PAGE} has no robots noindex meta`);
@@ -167,6 +168,24 @@ if (values.front_door ?? false) {
   );
   if (link) fail(`${link} links to the hidden /ask/ page`);
   ask = "the front door at /ask/ with noindex and no link";
+}
+// Each season page of the report and The Race sits at /<season>/<feature>/, and its old URL /<feature>/<season>/
+// sends the visitor there.
+const seasonPages = exported
+  .map((file) => file.match(/^out\/(\d{4})\/(midseason|sim)\/index\.html$/))
+  .filter((match) => match !== null);
+for (const [, season, name] of seasonPages) {
+  if (exported.includes(join("out", name, season, "index.html")))
+    fail(`out/${name}/${season}/index.html exists, but the page sits at /${season}/${name}/`);
+  for (const rule of [
+    `/${name}/${season} /${season}/${name}/ 301`,
+    `/${name}/${season}/ /${season}/${name}/ 301`,
+  ]) {
+    if (!rules.includes(rule))
+      fail(
+        `out/_redirects has no rule "${rule}", so the old /${name}/${season}/ address does not open the page`,
+      );
+  }
 }
 // The fonts load from the site itself (AT-36). The media folder holds exactly the two font files, under the budget,
 // and each page preloads both of them from its own origin. No page and no stylesheet names an outside font host.

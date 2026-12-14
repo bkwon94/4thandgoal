@@ -8,7 +8,7 @@ This folder is the maintained source to prove each user-facing feature of the 4t
 - Launch one instance of the client `cpc` with `bin/verify launch --client cpc`. A recipe that calls Claude needs `ANTHROPIC_API_KEY` and `TYPESAFE_API_KEY` in the shell of the launch, so source `~/.secrets` first. Never print a key.
 - Run `bin/verify doctor`. Each line starts with `ok`, and the last line is `ok: 8 of 8 checks pass`.
 - Open no browser session before a recipe. `bin/verify browser close` closes one.
-- The data of `cpc` is the published week 13 of the 2026 season, with Trades closed. A publish changes the names, the counts, and the week numbers in the recipes.
+- The data of `cpc` is the published week 13 of the current season, with Trades closed. A publish changes the names, the counts, and the week numbers in the recipes.
 - Never drive an instance that this checkout did not launch. One checkout has one instance.
 
 ## Driving conventions
@@ -16,6 +16,7 @@ This folder is the maintained source to prove each user-facing feature of the 4t
 - Start each recipe from the baseline state, with no browser session open.
 - Run the commands of a bullet in order, as written. Keep each quoted name and each flag.
 - Replace `<proof>` with the proof folder of the run. `bin/verify map drive <feature> --out <folder>` does it for you.
+- Write `<season>` for the season in a route or a path, never a year. `<season>` is the current season of the instance, or of `cpc` with no instance (ADR 0045). `map drive` and the smoke run put it in its place, so a new season needs no edit of a recipe. `scripts/season_year_rule.py` fails on a year in this folder.
 - Run each browser action through `bin/verify browser`, and each terminal command through `bin/verify run --out <proof>/<step> -- <command>`.
 - Prefer a role and an accessible name. A `--selector` handle appears only where the name holds data that changes each week, such as a team name.
 - A label that ends with `(Trades open)` or `(Trades closed)` applies only to a build in that state. `map drive` skips it on the other build and prints a `skipped:` line.
@@ -49,6 +50,7 @@ Keep the details of the code out of the map. Name only the user paths, the stabl
 
 - [Front door](./front-door.md) covers the team pick, the Tour, the passphrase sheet, and one answer of Claude.
 - [Week report](./week-report.md) covers the report of the latest week, the chapters, and the past weeks.
+- [Season page](./season-page.md) covers the season page of one season, its pages, and its weeks.
 - [Managers](./managers.md) covers the managers index, the card of one team, and the manager page.
 - [Analyzer](./analyzer.md) covers the trade analyzer, and the closed page when Trades are closed.
 - [Power rankings](./power-rankings.md) covers the ladder, the week tabs, and the details of a row.

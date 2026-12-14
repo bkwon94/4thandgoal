@@ -6,6 +6,7 @@
 import { type Page, devices, expect, test } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { clientValues } from "../src/generated/client-values";
 import { serveDir } from "./serve";
 
 const OUT = join(process.cwd(), "out");
@@ -101,18 +102,21 @@ async function openAt(
     (route) => route.abort(),
   );
   // A route added later takes the call first, so this one wins over the abort above.
-  await page.route(/\/deadline\/trades$/, async (route) => {
-    if (route.request().method() === "OPTIONS")
-      return route.fulfill({ status: 204, headers: CORS });
-    await gate;
-    if (wire === "fail") return route.abort();
-    return route.fulfill({
-      status: 200,
-      headers: CORS,
-      contentType: "application/json",
-      body: JSON.stringify(wire),
-    });
-  });
+  await page.route(
+    new RegExp(`/deadline/trades\\?season=${clientValues.season}$`),
+    async (route) => {
+      if (route.request().method() === "OPTIONS")
+        return route.fulfill({ status: 204, headers: CORS });
+      await gate;
+      if (wire === "fail") return route.abort();
+      return route.fulfill({
+        status: 200,
+        headers: CORS,
+        contentType: "application/json",
+        body: JSON.stringify(wire),
+      });
+    },
+  );
   if (ticks) await page.clock.install({ time: new Date(time) });
   else await page.clock.setFixedTime(new Date(time));
   await page.addInitScript(

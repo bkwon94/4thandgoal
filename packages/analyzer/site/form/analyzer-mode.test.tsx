@@ -63,6 +63,7 @@ function open(
   render(
     <Analyzer
       target={apiTarget}
+      firstSeason={2026}
       finderOn={props.finderOn ?? true}
       lock={props.lock}
       deadlineWeek={props.deadlineWeek ?? props.lock !== undefined}

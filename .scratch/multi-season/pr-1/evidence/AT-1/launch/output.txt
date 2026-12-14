@@ -1,0 +1,9 @@
+$ bin/verify launch --client cpc --season-state two-seasons
+--- stdout
+season state two-seasons: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-two-seasons-nqHpZR
+launch cpc: site http://127.0.0.1:58050, API http://127.0.0.1:58051
+build cpc: 5.0 s
+build cpc: Trades closed
+ok: cpc is live in 5.2 s. Site http://127.0.0.1:58050, API http://127.0.0.1:58051
+--- stderr
+exit code: 0

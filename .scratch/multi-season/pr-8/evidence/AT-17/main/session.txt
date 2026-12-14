@@ -1,0 +1,214 @@
+$ bin/verify browser open / --size phone --record /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-8/.scratch/multi-season/pr-8/evidence/AT-17/main --feature door-team-pick --entry 'Open the route `/`.'
+feature: door-team-pick of front-door.md (Front door)
+entry: Open the route `/`.
+ok: opened http://127.0.0.1:51952/ ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 46993
+state: the ARIA snapshot of http://127.0.0.1:51952/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "Bengals Buddies 9-5 · 4th"
+      - radio "Omarion Himpton 6-8 · 8th"
+      - radio "Nico Collinsizer 6-8 · 10th"
+      - radio "Bo Girds 9-5 · 2nd"
+      - radio "The Blue Tent 7-7 · 6th"
+      - radio "Lil Fridge 10-4 · 1st"
+      - radio "Teez Nuts 9-5 · 3rd"
+      - radio "Chili's Baby Back Gibbs 7-7 · 5th"
+      - radio "NFC Least 3-11 · 12th"
+      - radio "💿 🐑 7-7 · 7th"
+      - radio "Immaculate Concepcion 5-9 · 11th"
+      - radio "Unsolicited Dak Picks 6-8 · 9th"
+$ bin/verify browser click --role radio
+ok: clicked role radio
+state: the ARIA snapshot of http://127.0.0.1:51952/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "Bengals Buddies 9-5 · 4th" [checked]
+      - radio "Omarion Himpton 6-8 · 8th"
+      - radio "Nico Collinsizer 6-8 · 10th"
+      - radio "Bo Girds 9-5 · 2nd"
+      - radio "The Blue Tent 7-7 · 6th"
+      - radio "Lil Fridge 10-4 · 1st"
+      - radio "Teez Nuts 9-5 · 3rd"
+      - radio "Chili's Baby Back Gibbs 7-7 · 5th"
+      - radio "NFC Least 3-11 · 12th"
+      - radio "💿 🐑 7-7 · 7th"
+      - radio "Immaculate Concepcion 5-9 · 11th"
+      - radio "Unsolicited Dak Picks 6-8 · 9th"
+$ bin/verify browser expect --role dialog --name Ask --wait 10
+ok: role dialog "Ask" is visible
+$ bin/verify browser click --role button --name Skip
+ok: clicked role button "Skip"
+state: the ARIA snapshot of http://127.0.0.1:51952/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - text: Good evening · Week 7
+      - heading "Ask about Bengals Buddies" [level=1]
+      - paragraph: or any team in the league.
+      - paragraph:
+        - text: Try
+        - button "who has the best roster"
+        - text: or
+        - button "week 1 results"
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+      - 'button "Your team: All You Need Is Love. Change the team"': Not your team? Change it
+    - dialog "Ask":
+      - heading "Ask" [level=2]
+      - text: 1 of 3
+      - paragraph: Type any question about your team or your league, such as start or sit or the playoff race.
+      - button "Skip"
+      - button "Next"
+  - alert
+$ bin/verify browser click --role button --name 'Open the menu'
+ok: clicked role button "Open the menu"
+state: the ARIA snapshot of http://127.0.0.1:51952/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Close the menu" [expanded]
+  - main:
+    - region "Thread":
+      - text: Good evening · Week 7
+      - heading "Ask about Bengals Buddies" [level=1]
+      - paragraph: or any team in the league.
+      - paragraph:
+        - text: Try
+        - button "who has the best roster"
+        - text: or
+        - button "week 1 results"
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+      - 'button "Your team: All You Need Is Love. Change the team"': Not your team? Change it
+    - dialog "Ask":
+      - heading "Ask" [level=2]
+      - text: 1 of 3
+      - paragraph: Type any question about your team or your league, such as start or sit or the playoff race.
+      - button "Skip"
+      - button "Next"
+  - alert
+  - dialog "Pages":
+    - heading "Pages" [level=2]
+    - navigation "Pages":
+      - list:
+        - listitem:
+          - link "Home Ask about your team":
+            - /url: /
+        - listitem:
+          - link "Week 7 Scores and recaps":
+            - /url: /2027/week-07/
+          - button "Past weeks"
+        - listitem:
+          - link "Power Rankings The league, ranked":
+            - /url: /rankings/
+        - listitem:
+          - link "Managers Grades and records":
+            - /url: /2027/managers/
+    - button "Show the tour"
+$ bin/verify browser click --role button --name 'Past weeks'
+ok: clicked role button "Past weeks"
+state: the ARIA snapshot of http://127.0.0.1:51952/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Close the menu" [expanded]
+  - main:
+    - region "Thread":
+      - text: Good evening · Week 7
+      - heading "Ask about Bengals Buddies" [level=1]
+      - paragraph: or any team in the league.
+      - paragraph:
+        - text: Try
+        - button "who has the best roster"
+        - text: or
+        - button "week 1 results"
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+      - 'button "Your team: All You Need Is Love. Change the team"': Not your team? Change it
+  - alert
+  - dialog "Pages":
+    - heading "Pages" [level=2]
+    - navigation "Pages":
+      - list:
+        - listitem:
+          - link "Home Ask about your team":
+            - /url: /
+        - listitem:
+          - link "Week 7 Scores and recaps":
+            - /url: /2027/week-07/
+          - button "Past weeks" [expanded]
+          - list "Past weeks":
+            - listitem:
+              - link "WK 06":
+                - /url: /2027/week-06/
+            - listitem:
+              - link "WK 13":
+                - /url: /2026/week-13/
+            - listitem:
+              - link "WK 12":
+                - /url: /2026/week-12/
+            - listitem:
+              - link "WK 11":
+                - /url: /2026/week-11/
+            - listitem:
+              - link "WK 10":
+                - /url: /2026/week-10/
+            - listitem:
+              - link "WK 09":
+                - /url: /2026/week-09/
+            - listitem:
+              - link "WK 08":
+                - /url: /2026/week-08/
+            - listitem:
+              - link "WK 07":
+                - /url: /2026/week-07/
+            - listitem:
+              - link "WK 06":
+                - /url: /2026/week-06/
+        - listitem:
+          - link "Power Rankings The league, ranked":
+            - /url: /rankings/
+        - listitem:
+          - link "Managers Grades and records":
+            - /url: /2027/managers/
+    - button "Show the tour"
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-8/.scratch/multi-season/pr-8/evidence/AT-17/main/menu.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:51952/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-8/.scratch/multi-season/pr-8/evidence/AT-17/main/menu.aria.txt (67 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-8/.scratch/multi-season/pr-8/evidence/AT-17/main/menu.png
+ok: wrote a 390x660 shot of http://127.0.0.1:51952/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-8/.scratch/multi-season/pr-8/evidence/AT-17/main/menu.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:51952/

@@ -107,7 +107,7 @@ describe("the link of the standings ladder", () => {
     render(<Door />);
     const ladder = await openBlock("Playoff race", "ladder");
     const link = within(ladder).getByRole("link", { name: "Open The Race" });
-    expect(link.getAttribute("href")).toBe("/sim/2026/");
+    expect(link.getAttribute("href")).toBe("/2026/sim/");
   });
 
   it("has no link while the season has no sim page", async () => {
@@ -137,7 +137,7 @@ describe("the race Answer", () => {
     expect(ladder.querySelector("[data-race-finishes]")!.textContent).toContain("Playoff odds48%");
     expect(ladder.querySelector("[data-status-pill]")).toBeNull();
     const link = within(ladder).getByRole("link", { name: "Open The Race" });
-    expect(link.getAttribute("href")).toBe("/sim/2026/");
+    expect(link.getAttribute("href")).toBe("/2026/sim/");
   });
 
   it("shows the Out pill for a team that cannot reach a spot", async () => {

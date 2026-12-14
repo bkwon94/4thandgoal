@@ -10,9 +10,13 @@ const HANDLE_USAGE = "(--role <role> [--name <name>] | --text <text> | --selecto
 export const SIZES = ["phone", "tablet", "tablet-wide", "desktop"];
 export const BROWSERS = ["webkit", "chromium"];
 export const THEMES = ["light", "dark"];
+export const SEASON_STATES = ["table-only", "two-seasons", "past-season"];
 
 /* The proof folder of a command of a recipe. map drive and the smoke run put a real folder in its place. */
 export const PROOF = "<proof>";
+
+/* The current season of the instance in a command of a recipe (ADR 0045). map drive and the smoke run put it in its place. */
+export const SEASON = "<season>";
 
 /* The words of a command as the shell reads them: single and double quotes group a word, and the quotes go. */
 export function splitWords(command) {
@@ -42,7 +46,7 @@ const ACTIONS = {
     usage:
       "bin/verify browser open <route> [--size phone|tablet|tablet-wide|desktop] [--browser webkit|chromium] [--theme light|dark] [--record <folder> --feature <sub-feature id> --entry <entry point>]",
     about:
-      "Opens one page of the instance in a browser session that stays open between calls. phone is 390x660 in WebKit, tablet is 810x980 and tablet-wide is 1080x740 in WebKit, desktop is 1280x800 in Chromium. The theme is light by default. --record writes session.txt in the folder: each command of the session with its result and the state of the page after it. --feature names a sub-feature id of the feature map, and --entry the entry point of the user.",
+      "Opens one page of the instance in a browser session that stays open between calls. phone is 390x660 in WebKit, tablet is 810x980 and tablet-wide is 1080x740 in WebKit, desktop is 1280x800 in Chromium. The theme is light by default. --record writes session.txt in the folder: each command of the session with its result, each POST that the page sent with its body, and the state of the page after it. --feature names a sub-feature id of the feature map, and --entry the entry point of the user.",
     example:
       'bin/verify browser open /rankings/ --size phone --record evidence/AT-17 --feature ladder-week --entry "the route /rankings/"',
     flags: {
@@ -109,6 +113,20 @@ const ACTIONS = {
     flags: { path: "value", full: "switch" },
     required: ["path"],
   },
+  storage: {
+    usage: "bin/verify browser storage --key <key> [--value <text>]",
+    about:
+      "Prints the value of one key of the local storage of the page. --value sets the key first. A test that needs a value of an older build uses it, so the session records the value.",
+    example: "bin/verify browser storage --key cpc.your-team",
+    flags: { key: "value", value: "value" },
+    required: ["key"],
+  },
+  reload: {
+    usage: "bin/verify browser reload",
+    about: "Reloads the page, as the reload button of the browser does.",
+    example: "bin/verify browser reload",
+    flags: {},
+  },
   note: {
     usage: "bin/verify browser note --unreachable <unmet precondition>",
     about:
@@ -146,11 +164,20 @@ const MAP_ACTIONS = {
 
 export const COMMANDS = {
   launch: {
-    usage: "bin/verify launch [--client <slug>]",
+    usage:
+      "bin/verify launch [--client <slug>] [--season-state table-only|two-seasons|past-season]",
     about:
-      "Builds one client against its own local API, and keeps a site server and the API alive on free ports. The default client is cpc.",
-    example: "bin/verify launch --client cpc",
-    flags: { client: "value" },
+      "Builds one client against its own local API, and keeps a site server and the API alive on free ports. The default client is cpc. --season-state makes the temp root of that state, and the build and the API read it. The cleanup removes the root.",
+    example: "bin/verify launch --client cpc --season-state two-seasons",
+    flags: { client: "value", "season-state": SEASON_STATES },
+  },
+  "season-root": {
+    usage: "bin/verify season-root --state table-only|two-seasons|past-season [--client <slug>]",
+    about:
+      "Makes a temp root with a copy of one client in a season state, and prints its path. table-only adds the table of the next season and an empty published folder. two-seasons also copies weeks 06 and 07 as the next season. past-season names each season folder and value as the season before. The caller removes the root.",
+    example: "bin/verify season-root --state two-seasons",
+    flags: { state: SEASON_STATES, client: "value" },
+    required: ["state"],
   },
   doctor: {
     usage: "bin/verify doctor",

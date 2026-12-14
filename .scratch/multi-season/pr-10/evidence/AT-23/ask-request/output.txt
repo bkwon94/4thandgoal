@@ -1,0 +1,5 @@
+$ bash -c 'rg -m1 '\''request: POST .*/clients/cpc/ask '\'' /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-10/.scratch/multi-season/pr-10/evidence/AT-23/session.txt'
+--- stdout
+request: POST http://127.0.0.1:64157/clients/cpc/ask {"question":"Who leads the standings?","roster_id":8,"week":13,"turns":[],"pages":[{"key":"week","label":"Week 13","blurb":"The recap, scores, and awards of the week."},{"key":"rankings","label":"Power Rankings","blurb":"Every team ranked, with the weekly moves."},{"key":"sim","label":"The Race","blurb":"Plays out the rest of the season, game by game."},{"key":"managers","label":"Managers","blurb":"Each manager, with the grades of the season."},{"key":"midseason","label":"Midseason Report","blurb":"The midseason awards, grades, and roasts."}],"season":2026}
+--- stderr
+exit code: 0

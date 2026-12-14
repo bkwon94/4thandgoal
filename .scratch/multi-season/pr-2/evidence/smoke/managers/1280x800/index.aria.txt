@@ -1,0 +1,71 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 13":
+      - /url: /2026/week-13/
+    - link "Power Rankings":
+      - /url: /rankings/
+    - link "The Race":
+      - /url: /sim/2026/
+    - link "Managers":
+      - /url: /2026/managers/
+  - button "Switch to dark theme"
+- main:
+  - heading "Managers" [level=1]
+  - text: 12 teams · through week 13
+  - group "Playoff Race":
+    - button "All 12" [pressed]:
+      - text: All
+      - superscript: "12"
+    - button "In 6":
+      - text: In
+      - superscript: "6"
+    - button "Bubble 0" [disabled]:
+      - text: Bubble
+      - superscript: "0"
+    - button "Out 6":
+      - text: Out
+      - superscript: "6"
+  - list "Index List":
+    - listitem:
+      - button "1 L i l F r i d g e 100%"
+    - listitem:
+      - button "2 💿 🐑 100%"
+    - listitem:
+      - button "3 C h i l i ' s B a b y B a c k G i b b s 100%"
+    - listitem:
+      - button "4 T h e B l u e T e n t 100%"
+    - listitem:
+      - button "5 T e e z N u t s 100%"
+    - listitem:
+      - button "6 B o G i r d s 18%"
+    - listitem:
+      - button "7 B e n g a l s B u d d i e s 82%"
+    - listitem:
+      - button "8 O m a r i o n H i m p t o n 0%"
+    - listitem:
+      - button "9 N F C L e a s t 0%"
+    - listitem:
+      - button "10 N i c o C o l l i n s i z e r 0%"
+    - listitem:
+      - button "11 I m m a c u l a t e C o n c e p c i o n 0%"
+    - listitem:
+      - button "12 U n s o l i c i t e d D a k P i c k s 0%"
+  - 'region "Stage: Lil Fridge"':
+    - text: In
+    - heading "Lil Fridge" [level=2]
+    - text: "19-7 · Power #1 · 100% playoff"
+    - list "Grade Dial":
+      - listitem:
+        - 'img "Projection Ahead: 4th of 12, 50% of the grade"': 4th Projection Ahead 50%
+      - listitem:
+        - 'img "Season Production: 3rd of 12, 33% of the grade"': 3rd Season Production 33%
+      - listitem:
+        - 'img "Depth And Holes: 10th of 12, 17% of the grade"': 10th Depth And Holes 17%
+    - text: Grade B
+    - link "Manager page of Lil Fridge":
+      - /url: /2026/managers/3/
+- alert

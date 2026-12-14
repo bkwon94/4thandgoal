@@ -1,0 +1,48 @@
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-8/.scratch/multi-season/pr-8/evidence/AT-20/week-control.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Close the menu" [expanded]
+- main:
+  - region "Thread":
+    - text: Good evening · Week 13
+    - heading "Ask about 💿 🐑" [level=1]
+    - paragraph: or any team in the league.
+    - paragraph:
+      - text: Try
+      - button "who has the best roster"
+      - text: or
+      - button "week 1 results"
+    - group "Suggestions":
+      - button "More"
+      - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+      - 'button "Playoff race: Clinched, seed 4"'
+      - 'button "Week recap: You scored 148.51, 1st of 12"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+    - 'button "Your team: 💿 🐑. Change the team"': Not your team? Change it
+- alert
+- dialog "Pages":
+  - heading "Pages" [level=2]
+  - navigation "Pages":
+    - list:
+      - listitem:
+        - link "Home Ask about your team":
+          - /url: /
+      - listitem:
+        - link "Week 13 Scores and recaps":
+          - /url: /2026/week-13/
+        - button "Past weeks"
+      - listitem:
+        - link "Power Rankings The league, ranked":
+          - /url: /rankings/
+      - listitem:
+        - link "The Race Your path to the playoffs":
+          - /url: /2026/sim/
+      - listitem:
+        - link "Managers Grades and records":
+          - /url: /2026/managers/
+  - button "Show the tour"

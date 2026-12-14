@@ -136,11 +136,23 @@ describe("the client build", () => {
       "(client)/[season]/[week]/page.tsx",
       "(client)/[season]/managers/[roster]/page.tsx",
       "(client)/[season]/managers/page.tsx",
+      "(client)/[season]/page.tsx",
       "(client)/analyze/page.tsx",
       // The front door is off, so the build writes its hidden route (ticket 43).
       "(client)/ask/page.tsx",
       "(client)/rankings/page.tsx",
     ]);
+  });
+
+  it("writes the season rankings route when a season has a rankings file, and keeps /rankings/", () => {
+    const repo = tempRepo();
+    published(repo.root, "cpc", "2026/week-06/page.json");
+    buildClient(repo);
+    expect(routeFiles(repo.site)).not.toContain("(client)/[season]/rankings/page.tsx");
+    published(repo.root, "cpc", "2026/rankings.json");
+    buildClient(repo);
+    expect(routeFiles(repo.site)).toContain("(client)/[season]/rankings/page.tsx");
+    expect(routeFiles(repo.site)).toContain("(client)/rankings/page.tsx");
   });
 
   it("gives cpc only the packages that the site renders, and imports each part from one of them", () => {
@@ -263,8 +275,7 @@ describe("the client build", () => {
     const omitted = tempRepo(
       CPC_TOML.replace('"analyzer", ', "")
         .replaceAll('  { package = "analyzer", label = "Trade Analyzer" },\n', "")
-        .replace(/\[values\.analyzer\]\n(?:.*\n)*?lock = .*\n/, "")
-        .replace(/deadline_week = .*\n/, ""),
+        .replace("[values.analyzer]\nfinder = true\n", ""),
     );
     buildClient(omitted);
     const without = readFileSync(join(omitted.site, "src", "generated", "registry.ts"), "utf8");
@@ -370,6 +381,7 @@ describe("the client build", () => {
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
+      "(client)/[season]/page.tsx",
       "(client)/ask/page.tsx",
     ]);
     const registry = readFileSync(join(repo.site, "src", "generated", "registry.ts"), "utf8");
@@ -394,17 +406,19 @@ describe("the client build", () => {
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
+      "(client)/[season]/page.tsx",
       "(client)/ask/page.tsx",
     ]);
     published(repo.root, "report", "2026/midseason.json");
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
+      "(client)/[season]/midseason/page.tsx",
+      "(client)/[season]/page.tsx",
       "(client)/ask/page.tsx",
-      "(client)/midseason/[season]/page.tsx",
     ]);
     const route = readFileSync(
-      join(repo.site, "src", "app", "(client)", "midseason", "[season]", "page.tsx"),
+      join(repo.site, "src", "app", "(client)", "[season]", "midseason", "page.tsx"),
       "utf8",
     );
     expect(route).toContain(
@@ -436,17 +450,19 @@ describe("the client build", () => {
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
+      "(client)/[season]/page.tsx",
       "(client)/ask/page.tsx",
     ]);
     published(repo.root, "sim-page", "2026/week-10/sim.json");
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
+      "(client)/[season]/page.tsx",
+      "(client)/[season]/sim/page.tsx",
       "(client)/ask/page.tsx",
-      "(client)/sim/[season]/page.tsx",
     ]);
     const route = readFileSync(
-      join(repo.site, "src", "app", "(client)", "sim", "[season]", "page.tsx"),
+      join(repo.site, "src", "app", "(client)", "[season]", "sim", "page.tsx"),
       "utf8",
     );
     expect(route).toContain(
@@ -512,7 +528,7 @@ describe("the client build", () => {
     expect(() => buildNow({ BUILD_NOW: "yesterday" })).toThrow(ClientBuildError);
   });
 
-  it("writes the finder value, the usage code, and the latest season into the client values", () => {
+  it("writes the finder value, the usage code, and the newest season table with no published week into the client values", () => {
     const repo = tempRepo(
       CPC_TOML.replace(
         "[seasons.2026]",
@@ -535,7 +551,34 @@ describe("the client build", () => {
     expect(clientValuesOf(none.site).lock).toBeNull();
   });
 
-  it("writes the league id of the latest season into the client values, for the Live names", () => {
+  it("writes the newest season with a published week, not a newer table, with its league id and managers routes", () => {
+    const repo = tempRepo(
+      CPC_TOML.replace(
+        "[seasons.2026]",
+        '[seasons.2027]\nprovider = "sleeper"\nleague_id = "2"\n\n[seasons.2026]',
+      ),
+    );
+    published(repo.root, "cpc", "2026/week-13/page.json");
+    published(repo.root, "cpc", "2026/managers.json");
+    published(repo.root, "cpc", "2027/rankings.json");
+    buildClient(repo);
+    expect(clientValuesOf(repo.site)).toMatchObject({
+      season: 2026,
+      leagueId: "1386167364424318976",
+    });
+    expect(routeFiles(repo.site)).toContain("(client)/[season]/managers/page.tsx");
+    published(repo.root, "cpc", "2027/week-01/page.json");
+    buildClient(repo);
+    expect(clientValuesOf(repo.site)).toMatchObject({
+      season: 2027,
+      firstSeason: 2026,
+      leagueId: "2",
+    });
+    // The 2026 managers file keeps its routes after 2027 starts, so a 2026 page still links to them.
+    expect(routeFiles(repo.site)).toContain("(client)/[season]/managers/page.tsx");
+  });
+
+  it("writes the league id of the newest season table into the client values, for the Live names", () => {
     const repo = tempRepo(
       CPC_TOML.replace(
         "[seasons.2026]",
@@ -568,7 +611,46 @@ describe("the client build", () => {
 
   it("fails on a Lock with no UTC offset and names the key", () => {
     const repo = tempRepo(CPC_TOML.replace(/lock = .*\n/, 'lock = "2026-11-24T00:00:00"\n'));
-    expect(() => buildClient(repo)).toThrow("- values.analyzer.lock:");
+    expect(() => buildClient(repo)).toThrow("- seasons.2026.lock:");
+  });
+
+  it("fails on a Lock or a deadline_week under [values.analyzer] and names the season table", () => {
+    const repo = tempRepo(
+      CPC_TOML.replace(
+        "finder = true",
+        'finder = true\nlock = "2026-11-24T00:00:00-05:00"\ndeadline_week = true',
+      ),
+    );
+    expect(() => buildClient(repo)).toThrow(
+      "- values.analyzer.lock: sits in the season table. Move it to [seasons.2026].\n" +
+        "- values.analyzer.deadline_week: sits in the season table. Move it to [seasons.2026].",
+    );
+  });
+
+  it("takes the Lock and deadline_week of the current season only", () => {
+    const repo = tempRepo(
+      CPC_TOML.replace(
+        "[seasons.2026]",
+        '[seasons.2027]\nprovider = "sleeper"\nleague_id = "2"\n\n[seasons.2026]',
+      ),
+    );
+    published(repo.root, "cpc", "2026/week-13/page.json");
+    const after2026Lock = Date.parse("2027-09-15T12:00:00-04:00");
+    buildClient({ ...repo, now: after2026Lock });
+    expect(clientValuesOf(repo.site)).toMatchObject({
+      season: 2026,
+      lock: Date.parse("2026-11-24T05:00:00Z"),
+      tradesClosed: true,
+      deadlineWeek: true,
+    });
+    published(repo.root, "cpc", "2027/week-01/page.json");
+    buildClient({ ...repo, now: after2026Lock });
+    expect(clientValuesOf(repo.site)).toMatchObject({
+      season: 2027,
+      lock: null,
+      tradesClosed: false,
+      deadlineWeek: false,
+    });
   });
 
   it("writes the menu items of client.toml into the client values", () => {
@@ -680,6 +762,22 @@ describe("the client build", () => {
     const off = repoClient("cpc", false);
     buildClient(off);
     expect(existsSync(join(off.site, "public", "_redirects"))).toBe(false);
+  });
+
+  it("writes a _redirects rule that sends each old season URL of the report and The Race to its new URL", () => {
+    for (const on of [true, false]) {
+      const repo = repoClient("cpc", on);
+      published(repo.root, "cpc", "2026/week-10/page.json");
+      published(repo.root, "cpc", "2026/week-10/sim.json");
+      published(repo.root, "cpc", "2026/midseason.json");
+      buildClient(repo);
+      const rules = readFileSync(join(repo.site, "public", "_redirects"), "utf8").split("\n");
+      expect(rules).toContain("/midseason/2026 /2026/midseason/ 301");
+      expect(rules).toContain("/midseason/2026/ /2026/midseason/ 301");
+      expect(rules).toContain("/sim/2026 /2026/sim/ 301");
+      expect(rules).toContain("/sim/2026/ /2026/sim/ 301");
+      expect(rules.some((rule) => rule.startsWith("/ask"))).toBe(on);
+    }
   });
 
   it("takes the front door as off when client.toml omits it", () => {

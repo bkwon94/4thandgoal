@@ -37,7 +37,7 @@ const title = () => screen.queryByRole("dialog", { name: "The Race is on" });
 
 /* One page load of the home page: mount the Announcement, then let the load beat pass. Unmount it before the next load. */
 function load() {
-  const page = render(<SimAnnouncement data={DATA} siteName="Test League" href="/sim/2026/" />);
+  const page = render(<SimAnnouncement data={DATA} siteName="Test League" href="/2026/sim/" />);
   act(() => jest.advanceTimersByTime(LOAD_BEAT_MS));
   return page;
 }
@@ -45,7 +45,7 @@ function load() {
 describe("The Race Announcement on the home page", () => {
   it("opens with the copy of the spec about 0.7 s after load, with Bo Girds set (AT-49)", () => {
     localStorage.setItem(YOUR_TEAM_KEY, String(BO_GIRDS));
-    render(<SimAnnouncement data={DATA} siteName="Test League" href="/sim/2026/" />);
+    render(<SimAnnouncement data={DATA} siteName="Test League" href="/2026/sim/" />);
     act(() => jest.advanceTimersByTime(LOAD_BEAT_MS - 1));
     expect(title()).toBeNull();
     act(() => jest.advanceTimersByTime(1));
@@ -64,7 +64,7 @@ describe("The Race Announcement on the home page", () => {
     expect(sheet.textContent).toContain("Omarion Himpton");
     expect(sheet.textContent).toContain("League board");
     expect(screen.getByRole("link", { name: "Open The Race" }).getAttribute("href")).toBe(
-      "/sim/2026/",
+      "/2026/sim/",
     );
   });
 
@@ -90,7 +90,7 @@ describe("The Race Announcement on the home page", () => {
 
   it("does not open on the page it links to", () => {
     localStorage.setItem(YOUR_TEAM_KEY, String(BO_GIRDS));
-    window.history.replaceState(null, "", "/sim/2026/");
+    window.history.replaceState(null, "", "/2026/sim/");
     load();
     expect(title()).toBeNull();
   });
@@ -100,7 +100,7 @@ describe("The Race Announcement on the home page", () => {
     const first = render(
       <>
         <TeamSheet siteName="Test League" teams={[]} current={null} onPick={() => {}} />
-        <SimAnnouncement data={DATA} siteName="Test League" href="/sim/2026/" />
+        <SimAnnouncement data={DATA} siteName="Test League" href="/2026/sim/" />
       </>,
     );
     act(() => jest.advanceTimersByTime(LOAD_BEAT_MS * 3));
@@ -121,7 +121,7 @@ describe("The Race Announcement on the home page", () => {
   });
 
   it("skips the load of the team picker after a pick before the beat, and opens on the next load", () => {
-    const first = render(<SimAnnouncement data={DATA} siteName="Test League" href="/sim/2026/" />);
+    const first = render(<SimAnnouncement data={DATA} siteName="Test League" href="/2026/sim/" />);
     act(() => jest.advanceTimersByTime(LOAD_BEAT_MS / 2));
     localStorage.setItem(YOUR_TEAM_KEY, String(BO_GIRDS));
     act(() => jest.advanceTimersByTime(LOAD_BEAT_MS * 3));

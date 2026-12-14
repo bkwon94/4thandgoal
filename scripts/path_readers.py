@@ -37,12 +37,13 @@ FIXED_SITES = (SITE_UNIT, f"{SRC}app/_routes/managers/manager-page.test.tsx", f"
                f"{SRC}reduced-motion-blocks.test.tsx")
 CLIENT_TOML = (f"{SRC}app/brand-tokens.test.ts", f"{SITE}scripts/brand-contrast.test.mjs",
                f"{SITE}scripts/client-build.test.mjs", f"{SRC}app/site-pages.test.tsx",
-               f"{SITE}scripts/midseason-fixture.test.mjs", f"{SITE}scripts/flow-pick.test.mjs")
+               f"{SITE}scripts/midseason-fixture.test.mjs", f"{SITE}scripts/flow-pick.test.mjs",
+               f"{SITE}scripts/verify/season-state.test.mjs")
 GRADE = (f"{SRC}grade-weights.test.ts", f"{SRC}grade-three-parts.test.tsx")
 # The scripts that the Playwright config and the specs import or name, and the scripts that `pnpm check:browser` runs.
 BROWSER_SCRIPTS = ("playwright-*", "run-ports.mjs", "pixel-diff.mjs", "check-floor.mjs",
                    "check-export.mjs", "export-closed.mjs", "build-each-client.mjs", "client-steps.mjs",
-                   "midseason-fixture.mjs")
+                   "midseason-fixture.mjs", "season-state-builds.mjs")
 
 # Each glob and what a path that it matches selects. "**" stands for any path, "*" for one name.
 READERS: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -85,10 +86,11 @@ READERS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("clients/*/*.toml", (EVERY_GROUP,) + CLIENT_TOML),
     # A weekly publish. The site build copies published/ into public/, and the api and pipeline tests read it.
     ("clients/*/published/**", (SITE_BROWSER, *PIPELINE, API, f"{SRC}lib/data/published-files.test.ts",
-                                f"{SITE}scripts/midseason-fixture.test.mjs")),
-    ("clients/*/data/**", (*PIPELINE, API)),
+                                f"{SITE}scripts/midseason-fixture.test.mjs", f"{SITE}scripts/verify/season-state.test.mjs")),
+    ("clients/*/data/**", (*PIPELINE, API, f"{SITE}scripts/verify/season-state.test.mjs")),
     # The pipeline tests read the build folder of the real client.
-    ("clients/*/build/**", PIPELINE),
+    ("clients/*/build/**", (*PIPELINE, f"{SITE}scripts/verify/season-state.test.mjs")),
+    ("data/nfl/**", (f"{SITE}scripts/verify/season-state.test.mjs",)),
 )
 
 

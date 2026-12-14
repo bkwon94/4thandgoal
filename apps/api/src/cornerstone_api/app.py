@@ -34,7 +34,6 @@ from analyzer.ratelimit import GradeLimiter, RateLimiter, request_address
 from analyzer.sell_high import pick_sells
 from analyzer.trade_news import NEWS
 from analyzer.tunables import GRADES_PER_DAY, GRADES_PER_MINUTE
-from analyzer.values import AnalyzerValues
 from cornerstone_api import ask as ask_routes
 from cornerstone_api import free_answer as free_routes
 from cornerstone_api import next_matchup, personal_topics, suggestions, trade_topics, trade_wire
@@ -139,7 +138,7 @@ def _what_if_limit(request: Request) -> None:
 
 
 def refresh_sources_on_start(settings: Settings, sources: Mapping[str, Sources]) -> None:
-    """Refresh the slow sources of each client, for the season that Sleeper is in, with the normal max age.
+    """Refresh the slow sources of each client, for its current season, with the normal max age.
 
     The normal max age keeps a fresh file, so the refresh fetches only the old files again.
     It runs in a background thread at start. Any error logs a warning and never raises, so the app keeps running,
@@ -147,7 +146,8 @@ def refresh_sources_on_start(settings: Settings, sources: Mapping[str, Sources])
     """
     for slug, each in sources.items():
         try:
-            each.refresh_current_season()
+            if each.refresh_current_season() is None:
+                logger.info("Sleeper has left the current season of %s, so the start-up refresh does nothing", slug)
         except Exception as error:  # noqa: BLE001 - the app keeps running after a failed refresh
             logger.warning("The start-up refresh of the slow sources of %s failed (%s)", slug, type(error).__name__)
 
@@ -171,7 +171,7 @@ def _served(settings: Settings, client: Client, sources: Sources) -> analyzer_ro
 def _rosters(client: Client, served: analyzer_routes.Served) -> Callable[[], dict[int, str]]:
     """The team name of each roster of `client`, from the teams route of the analyzer, so it shares the cache of the
     live Sleeper rosters."""
-    season = client.values.latest_season
+    season = client.current_season
 
     def rosters() -> dict[int, str]:
         return {team["roster_id"]: team["team"] for team in analyzer_routes.teams(season, served)["teams"]}
@@ -182,7 +182,7 @@ def _rosters(client: Client, served: analyzer_routes.Served) -> Callable[[], dic
 def _roster_players(client: Client, served: analyzer_routes.Served) -> Callable[[], dict[int, dict[str, str]]]:
     """The name of each rostered player of `client` by player id, per roster, from the teams route of the analyzer, so
     it shares the cache of the live Sleeper rosters."""
-    season = client.values.latest_season
+    season = client.current_season
 
     def players() -> dict[int, dict[str, str]]:
         return {team["roster_id"]: {player["player_id"]: player["name"] for player in team["players"]}
@@ -195,11 +195,11 @@ def _asker(settings: Settings, client: Client, served: analyzer_routes.Served, j
     """The ask route of one client. Its miss log is <slug>.sqlite and its caps are <slug>.caps.sqlite in the ask folder,
     on the volume on Fly, so each league keeps its own budget."""
     folder = ask_dir(settings)
-    return ask_routes.Asker(season=client.values.latest_season, jev=jev, misses=MissLog(folder / f"{client.slug}.sqlite"),
+    return ask_routes.Asker(season=client.current_season, jev=jev, misses=MissLog(folder / f"{client.slug}.sqlite"),
                             rosters=_rosters(client, served), clock=lambda: datetime.now(client.tz),
                             caps=Caps(folder / f"{client.slug}.caps.sqlite", client.slug),
                             roster_players=_roster_players(client, served),
-                            lock=client.values.package(AnalyzerValues).lock)
+                            lock=client.lock)
 
 
 def create_app(
@@ -319,12 +319,12 @@ def create_app(
 
 
 def load_clients(repo: Path, fetch: SettingsFetch = fetch_settings) -> list[Client]:
-    """Each client folder under `repo`/clients, with the League settings of its latest season, in slug order.
+    """Each client folder under `repo`/clients, with the League settings of its current season, in slug order.
 
     A folder with a missing or bad client.toml raises ClientError with the file and the key, so the start stops.
     """
     folders = sorted(path for path in (repo / "clients").iterdir() if path.is_dir())
-    # A season of None takes the latest season, so the start reads each client.toml one time.
+    # A season of None takes the current season, so the start reads each client.toml one time.
     return [load_client(repo, folder.name, None, fetch, VALUE_MODELS) for folder in folders]
 
 

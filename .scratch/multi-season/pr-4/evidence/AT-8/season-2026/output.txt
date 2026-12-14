@@ -1,0 +1,7 @@
+$ make -n -C apps/pipeline facts CLIENT=cpc WEEK=13 SEASON=2026
+--- stdout
+test -n "cpc" || { echo "Set CLIENT, the client slug. Example: make facts CLIENT=cpc WEEK=8"; exit 1; }
+test -n "13" || { echo "Set WEEK. Example: make facts WEEK=7"; exit 1; }
+uv run --exact --package cornerstone cornerstone facts --client cpc --season 2026 --week 13
+--- stderr
+exit code: 0

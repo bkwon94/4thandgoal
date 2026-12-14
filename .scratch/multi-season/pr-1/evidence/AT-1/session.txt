@@ -1,0 +1,1210 @@
+$ bin/verify browser open /2027/week-07/ --size phone --record .scratch/multi-season/pr-1/evidence/AT-1 --feature week-past --entry 'the route /2027/week-07/, then the menu list Past weeks'
+feature: week-past of week-report.md (Week report)
+entry: the route /2027/week-07/, then the menu list Past weeks
+ok: opened http://127.0.0.1:58050/2027/week-07/ ("Week 7 · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 54352
+state: the ARIA snapshot of http://127.0.0.1:58050/2027/week-07/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Matchup of the Week":
+      - text: Week 07 // Matchup of the Week
+      - heading "💿 🐑 by 11.84" [level=1]
+      - text: Oct 22 – Oct 26, 2026 · Published Tue Oct 27, 2026 Top of the Table
+      - img "Jordan Love": JL
+      - text: 💿 🐑 Jordan Love · QB · 17.96 101.61 Lil Fridge Jaxon Smith-Njigba · WR · 26.8 89.77
+      - meter "Share of the points"
+    - paragraph: 💿 🐑 knocked off first-place Lil Fridge 101.61 to 89.77 in an upset. The league leaders left Caleb Williams and his 22.12 on the bench to start Bryce Young and his 7.42, a swap that would have flipped the result. Brutal lineup call. On the winning side, Bijan Robinson, a recent trade add, managed 14.7 on a 21.8 projection and still outscored the margin on his own. Courtland Sutton, the new pickup for the leaders, added 6, and Christian McCaffrey, who is now listed Questionable, scored 19. The winners have now taken 4 straight and sit at 7-7.
+    - region "The week in numbers":
+      - list:
+        - listitem:
+          - text: Top Score 148.13 Omarion Himpton
+          - img "Up from 126.79 in week 6."
+        - listitem:
+          - text: Median 103.87 6 above, 6 below
+          - img "Down from 106.83 in week 6."
+        - listitem: Closest 4.68 The Blue Tent over Chili's Baby Back Gibbs
+        - listitem: Game Changer +13.75 Douglas over projection
+    - region "Every game":
+      - heading "Every game" [level=2]
+      - text: Tap for the recap
+      - list:
+        - listitem:
+          - button "Omarion Himpton 148.13 60.1% Teez Nuts 98.15":
+            - text: Omarion Himpton 148.13
+            - meter "Share of the points"
+            - text: Teez Nuts 98.15
+          - button "Show the details"
+        - listitem:
+          - button "NFC Least 122.5 53.5% Immaculate Concepcion 106.32":
+            - text: NFC Least 122.5
+            - meter "Share of the points"
+            - text: Immaculate Concepcion 106.32
+          - button "Show the details"
+        - listitem:
+          - button "Bengals Buddies 121.63 52.4% Bo Girds 110.27":
+            - text: Bengals Buddies 121.63
+            - meter "Share of the points"
+            - text: Bo Girds 110.27
+          - button "Show the details"
+        - listitem:
+          - button "Unsolicited Dak Picks 106.12 53.7% Nico Collinsizer 91.65":
+            - text: Unsolicited Dak Picks 106.12
+            - meter "Share of the points"
+            - text: Nico Collinsizer 91.65
+          - button "Show the details"
+        - listitem:
+          - button "💿 🐑 101.61 53.1% Lil Fridge 89.77":
+            - text: 💿 🐑 101.61
+            - meter "Share of the points"
+            - text: Lil Fridge 89.77
+          - button "Show the details"
+        - listitem:
+          - button "The Blue Tent 85.87 51.4% Chili's Baby Back Gibbs 81.19":
+            - text: The Blue Tent 85.87
+            - meter "Share of the points"
+            - text: Chili's Baby Back Gibbs 81.19
+          - button "Show the details"
+    - region "Game Changer":
+      - heading "Game Changer" [level=2]
+      - img "Caleb Douglas"
+      - text: Caleb Douglas WR · MIA · Unsolicited Dak Picks
+      - list:
+        - listitem: Scored 20
+        - listitem: Projected 6.25
+        - listitem: Over +13.75
+      - paragraph: Caleb Douglas, the new pickup, scored 20 on a 6.25 projection for Unsolicited Dak Picks. That was enough to beat Nico Collinsizer by 14.47 in an upset, from 10th place no less. Without Douglas, that is a loss, since he outscored the margin on his own. He ranked 7th among started WRs this week, straight off a free agent add. Great week to check the wire.
+    - region "Awards":
+      - heading "Awards" [level=2]
+      - list:
+        - listitem:
+          - text: Top Scorer 35
+          - img "Tony Pollard"
+          - text: Tony Pollard Omarion Himpton
+        - listitem:
+          - text: MVB · Most Valuable Benchwarmer 23.28
+          - img "Dak Prescott"
+          - text: Dak Prescott Unsolicited Dak Picks
+        - listitem:
+          - text: Underperformer 1.6
+          - img "Nico Collins"
+          - text: Nico Collins Teez Nuts · proj 14.46
+        - listitem:
+          - text: Overachiever 23.6
+          - img "Jameson Williams"
+          - text: Jameson Williams NFC Least · proj 10.67
+      - paragraph: Tony Pollard took Top Scorer with 35, a recent add from a week 6 trade by Omarion Himpton. Unsolicited Dak Picks left Dak Prescott's 23.28 on the bench and still won, with new pickup Caleb Douglas taking Game Changer on 20 points. Teez Nuts got 1.6 from Nico Collins on a 14.46 projection, good for Underperformer. Served it raw.
+    - region "Position leaders":
+      - heading "Position leaders" [level=2]
+      - tablist "Position":
+        - tab "QB" [selected]
+        - tab "RB"
+        - tab "WR"
+        - tab "TE"
+        - tab "DEF"
+      - tabpanel "QB":
+        - list "QB leaders":
+          - listitem:
+            - text: "1"
+            - img "Joe Burrow"
+            - text: Joe Burrow Bengals Buddies 28.88
+          - listitem:
+            - text: "2"
+            - img "Drake Maye"
+            - text: Drake Maye Chili's Baby Back Gibbs 28.44
+          - listitem:
+            - text: "3"
+            - img "Bo Nix"
+            - text: Bo Nix Omarion Himpton 25.28
+      - paragraph: Joe Burrow led the quarterbacks at 28.88 and the Vikings led the defenses, both for Bengals Buddies, whose Colston Loveland chipped in from the tight end spot like the name demanded.
+    - region "Trades":
+      - heading "Trades" [level=2]
+      - text: 2 this week
+      - article:
+        - link "Immaculate Concepcion":
+          - /url: /2027/managers/7/
+        - text: Gets
+        - list "To Infinity and Bijan gets":
+          - listitem: Braelon Allen
+          - listitem: Malik Nabers
+          - listitem: Jared Goff
+          - listitem: Breece Hall
+        - link "💿 🐑":
+          - /url: /2027/managers/8/
+        - text: Gets
+        - list "Return of T Mac gets":
+          - listitem: Marvin Harrison Jr.
+          - listitem: Brian Robinson Jr.
+          - listitem: Bijan Robinson
+      - article:
+        - link "NFC Least":
+          - /url: /2027/managers/4/
+        - text: Gets
+        - list "Pukancun on 3 gets":
+          - listitem: DeVonta Smith
+          - listitem: Jordan Mason
+        - link "Teez Nuts":
+          - /url: /2027/managers/5/
+        - text: Gets
+        - list "London Cooking gets":
+          - listitem: Nico Collins
+    - region "The median game":
+      - heading "The median game" [level=2]
+      - text: Line 103.87
+      - list "Scores against the median":
+        - listitem: Omarion Himpton 148.13 Above
+        - listitem: NFC Least 122.5 Above
+        - listitem: Bengals Buddies 121.63 Above
+        - listitem: Bo Girds 110.27 Above
+        - listitem: Immaculate Concepcion 106.32 Above
+        - listitem: Unsolicited Dak Picks 106.12 Above
+        - listitem: 💿 🐑 101.61 Below
+        - listitem: Teez Nuts 98.15 Below
+        - listitem: Nico Collinsizer 91.65 Below
+        - listitem: Lil Fridge 89.77 Below
+        - listitem: The Blue Tent 85.87 Below
+        - listitem: Chili's Baby Back Gibbs 81.19 Below
+      - paragraph: Omarion Himpton set a season high and lapped the 103.87 median by 44.27. 💿 🐑 missed by the exact sliver Unsolicited Dak Picks cleared it by. Even NFC Least, sitting at 3-11, cleared the bar with a season-high 122.5. Chili's Baby Back Gibbs fell to a season-low 81.19, a full 22.68 under it.
+    - region "Standings":
+      - heading "Standings" [level=2]
+      - text: Playoff line after 6th
+      - list "Standings":
+        - listitem:
+          - link "01 Lil Fridge , playoff spot 10-4 829.44":
+            - /url: /2027/managers/3/
+        - listitem:
+          - link "02 Bo Girds , playoff spot 9-5 833.42":
+            - /url: /2027/managers/6/
+        - listitem:
+          - link "03 Teez Nuts , playoff spot 9-5 820.11":
+            - /url: /2027/managers/5/
+        - listitem:
+          - link "04 Bengals Buddies , playoff spot 9-5 733.34":
+            - /url: /2027/managers/2/
+        - listitem:
+          - link "05 Chili's Baby Back Gibbs , playoff spot 7-7 779.49":
+            - /url: /2027/managers/9/
+        - listitem:
+          - link "06 The Blue Tent , playoff spot 7-7 770.88":
+            - /url: /2027/managers/1/
+        - listitem:
+          - link "07 💿 🐑 7-7 720.58":
+            - /url: /2027/managers/8/
+        - listitem:
+          - link "08 Omarion Himpton 6-8 751.88":
+            - /url: /2027/managers/12/
+        - listitem:
+          - link "09 Unsolicited Dak Picks 6-8 701.03":
+            - /url: /2027/managers/11/
+        - listitem:
+          - link "10 Nico Collinsizer 6-8 679.66":
+            - /url: /2027/managers/10/
+        - listitem:
+          - link "11 Immaculate Concepcion 5-9 650.20":
+            - /url: /2027/managers/7/
+        - listitem:
+          - link "12 NFC Least 3-11 615.89":
+            - /url: /2027/managers/4/
+      - text: "Records include the weekly median game: every team plays its opponent and the league median each week."
+    - region "Next week":
+      - heading "Next week" [level=2]
+      - text: Week 08
+      - paragraph: 💿 🐑 brings a win streak into a Must Watch near the cut against Nico Collinsizer, with playoff odds that swing from 64% on a win to 37% on a loss. The other Must Watch is a race to stop the slide, as Bo Girds and Immaculate Concepcion both bring losing streaks, and neither side's playoff odds budge either way. NFC Least at 3-11 and Omarion Himpton at 6-8, both below the cut, meet in a showdown of the awful.
+      - article: Lil Fridge 10-4 Chili's Baby Back Gibbs 7-7
+      - article: Must Watch 💿 🐑 puts a 4-game win streak on the line, and both sit near the cut 💿 🐑 7-7 Nico Collinsizer 6-8
+      - article: The Blue Tent 7-7 Teez Nuts 9-5
+      - article: Bengals Buddies 9-5 Unsolicited Dak Picks 6-8
+      - article: NFC Least 3-11 Omarion Himpton 6-8
+      - article: Must Watch Bo Girds puts a 3-game loss streak on the line, and Immaculate Concepcion a 3-game loss streak Bo Girds 9-5 Immaculate Concepcion 5-9
+    - navigation "Weeks":
+      - list:
+        - listitem:
+          - link "Previous Week 6 Oct 15 – Oct 19, 2026":
+            - /url: /2027/week-06/
+        - listitem
+  - alert
+$ bin/verify browser expect --text 'Week 07 // Matchup of the Week'
+ok: text "Week 07 // Matchup of the Week" is visible
+$ bin/verify browser snapshot --aria --path .scratch/multi-season/pr-1/evidence/AT-1/week-2027-07.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:58050/2027/week-07/ to .scratch/multi-season/pr-1/evidence/AT-1/week-2027-07.aria.txt (222 lines)
+$ bin/verify browser screenshot --path .scratch/multi-season/pr-1/evidence/AT-1/week-2027-07.png
+ok: wrote a 390x660 shot of http://127.0.0.1:58050/2027/week-07/ to .scratch/multi-season/pr-1/evidence/AT-1/week-2027-07.png
+$ bin/verify browser click --role button --name 'Open the menu'
+ok: clicked role button "Open the menu"
+state: the ARIA snapshot of http://127.0.0.1:58050/2027/week-07/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Close the menu" [expanded]
+  - main:
+    - region "Matchup of the Week":
+      - text: Week 07 // Matchup of the Week
+      - heading "💿 🐑 by 11.84" [level=1]
+      - text: Oct 22 – Oct 26, 2026 · Published Tue Oct 27, 2026 Top of the Table
+      - img "Jordan Love": JL
+      - text: 💿 🐑 Jordan Love · QB · 17.96 101.61 Lil Fridge Jaxon Smith-Njigba · WR · 26.8 89.77
+      - meter "Share of the points"
+    - paragraph: 💿 🐑 knocked off first-place Lil Fridge 101.61 to 89.77 in an upset. The league leaders left Caleb Williams and his 22.12 on the bench to start Bryce Young and his 7.42, a swap that would have flipped the result. Brutal lineup call. On the winning side, Bijan Robinson, a recent trade add, managed 14.7 on a 21.8 projection and still outscored the margin on his own. Courtland Sutton, the new pickup for the leaders, added 6, and Christian McCaffrey, who is now listed Questionable, scored 19. The winners have now taken 4 straight and sit at 7-7.
+    - region "The week in numbers":
+      - list:
+        - listitem:
+          - text: Top Score 148.13 Omarion Himpton
+          - img "Up from 126.79 in week 6."
+        - listitem:
+          - text: Median 103.87 6 above, 6 below
+          - img "Down from 106.83 in week 6."
+        - listitem: Closest 4.68 The Blue Tent over Chili's Baby Back Gibbs
+        - listitem: Game Changer +13.75 Douglas over projection
+    - region "Every game":
+      - heading "Every game" [level=2]
+      - text: Tap for the recap
+      - list:
+        - listitem:
+          - button "Omarion Himpton 148.13 60.1% Teez Nuts 98.15":
+            - text: Omarion Himpton 148.13
+            - meter "Share of the points"
+            - text: Teez Nuts 98.15
+          - button "Show the details"
+        - listitem:
+          - button "NFC Least 122.5 53.5% Immaculate Concepcion 106.32":
+            - text: NFC Least 122.5
+            - meter "Share of the points"
+            - text: Immaculate Concepcion 106.32
+          - button "Show the details"
+        - listitem:
+          - button "Bengals Buddies 121.63 52.4% Bo Girds 110.27":
+            - text: Bengals Buddies 121.63
+            - meter "Share of the points"
+            - text: Bo Girds 110.27
+          - button "Show the details"
+        - listitem:
+          - button "Unsolicited Dak Picks 106.12 53.7% Nico Collinsizer 91.65":
+            - text: Unsolicited Dak Picks 106.12
+            - meter "Share of the points"
+            - text: Nico Collinsizer 91.65
+          - button "Show the details"
+        - listitem:
+          - button "💿 🐑 101.61 53.1% Lil Fridge 89.77":
+            - text: 💿 🐑 101.61
+            - meter "Share of the points"
+            - text: Lil Fridge 89.77
+          - button "Show the details"
+        - listitem:
+          - button "The Blue Tent 85.87 51.4% Chili's Baby Back Gibbs 81.19":
+            - text: The Blue Tent 85.87
+            - meter "Share of the points"
+            - text: Chili's Baby Back Gibbs 81.19
+          - button "Show the details"
+    - region "Game Changer":
+      - heading "Game Changer" [level=2]
+      - img "Caleb Douglas"
+      - text: Caleb Douglas WR · MIA · Unsolicited Dak Picks
+      - list:
+        - listitem: Scored 20
+        - listitem: Projected 6.25
+        - listitem: Over +13.75
+      - paragraph: Caleb Douglas, the new pickup, scored 20 on a 6.25 projection for Unsolicited Dak Picks. That was enough to beat Nico Collinsizer by 14.47 in an upset, from 10th place no less. Without Douglas, that is a loss, since he outscored the margin on his own. He ranked 7th among started WRs this week, straight off a free agent add. Great week to check the wire.
+    - region "Awards":
+      - heading "Awards" [level=2]
+      - list:
+        - listitem:
+          - text: Top Scorer 35
+          - img "Tony Pollard"
+          - text: Tony Pollard Omarion Himpton
+        - listitem:
+          - text: MVB · Most Valuable Benchwarmer 23.28
+          - img "Dak Prescott"
+          - text: Dak Prescott Unsolicited Dak Picks
+        - listitem:
+          - text: Underperformer 1.6
+          - img "Nico Collins"
+          - text: Nico Collins Teez Nuts · proj 14.46
+        - listitem:
+          - text: Overachiever 23.6
+          - img "Jameson Williams"
+          - text: Jameson Williams NFC Least · proj 10.67
+      - paragraph: Tony Pollard took Top Scorer with 35, a recent add from a week 6 trade by Omarion Himpton. Unsolicited Dak Picks left Dak Prescott's 23.28 on the bench and still won, with new pickup Caleb Douglas taking Game Changer on 20 points. Teez Nuts got 1.6 from Nico Collins on a 14.46 projection, good for Underperformer. Served it raw.
+    - region "Position leaders":
+      - heading "Position leaders" [level=2]
+      - tablist "Position":
+        - tab "QB" [selected]
+        - tab "RB"
+        - tab "WR"
+        - tab "TE"
+        - tab "DEF"
+      - tabpanel "QB":
+        - list "QB leaders":
+          - listitem:
+            - text: "1"
+            - img "Joe Burrow"
+            - text: Joe Burrow Bengals Buddies 28.88
+          - listitem:
+            - text: "2"
+            - img "Drake Maye"
+            - text: Drake Maye Chili's Baby Back Gibbs 28.44
+          - listitem:
+            - text: "3"
+            - img "Bo Nix"
+            - text: Bo Nix Omarion Himpton 25.28
+      - paragraph: Joe Burrow led the quarterbacks at 28.88 and the Vikings led the defenses, both for Bengals Buddies, whose Colston Loveland chipped in from the tight end spot like the name demanded.
+    - region "Trades":
+      - heading "Trades" [level=2]
+      - text: 2 this week
+      - article:
+        - link "Immaculate Concepcion":
+          - /url: /2027/managers/7/
+        - text: Gets
+        - list "To Infinity and Bijan gets":
+          - listitem: Braelon Allen
+          - listitem: Malik Nabers
+          - listitem: Jared Goff
+          - listitem: Breece Hall
+        - link "💿 🐑":
+          - /url: /2027/managers/8/
+        - text: Gets
+        - list "Return of T Mac gets":
+          - listitem: Marvin Harrison Jr.
+          - listitem: Brian Robinson Jr.
+          - listitem: Bijan Robinson
+      - article:
+        - link "NFC Least":
+          - /url: /2027/managers/4/
+        - text: Gets
+        - list "Pukancun on 3 gets":
+          - listitem: DeVonta Smith
+          - listitem: Jordan Mason
+        - link "Teez Nuts":
+          - /url: /2027/managers/5/
+        - text: Gets
+        - list "London Cooking gets":
+          - listitem: Nico Collins
+    - region "The median game":
+      - heading "The median game" [level=2]
+      - text: Line 103.87
+      - list "Scores against the median":
+        - listitem: Omarion Himpton 148.13 Above
+        - listitem: NFC Least 122.5 Above
+        - listitem: Bengals Buddies 121.63 Above
+        - listitem: Bo Girds 110.27 Above
+        - listitem: Immaculate Concepcion 106.32 Above
+        - listitem: Unsolicited Dak Picks 106.12 Above
+        - listitem: 💿 🐑 101.61 Below
+        - listitem: Teez Nuts 98.15 Below
+        - listitem: Nico Collinsizer 91.65 Below
+        - listitem: Lil Fridge 89.77 Below
+        - listitem: The Blue Tent 85.87 Below
+        - listitem: Chili's Baby Back Gibbs 81.19 Below
+      - paragraph: Omarion Himpton set a season high and lapped the 103.87 median by 44.27. 💿 🐑 missed by the exact sliver Unsolicited Dak Picks cleared it by. Even NFC Least, sitting at 3-11, cleared the bar with a season-high 122.5. Chili's Baby Back Gibbs fell to a season-low 81.19, a full 22.68 under it.
+    - region "Standings":
+      - heading "Standings" [level=2]
+      - text: Playoff line after 6th
+      - list "Standings":
+        - listitem:
+          - link "01 Lil Fridge , playoff spot 10-4 829.44":
+            - /url: /2027/managers/3/
+        - listitem:
+          - link "02 Bo Girds , playoff spot 9-5 833.42":
+            - /url: /2027/managers/6/
+        - listitem:
+          - link "03 Teez Nuts , playoff spot 9-5 820.11":
+            - /url: /2027/managers/5/
+        - listitem:
+          - link "04 Bengals Buddies , playoff spot 9-5 733.34":
+            - /url: /2027/managers/2/
+        - listitem:
+          - link "05 Chili's Baby Back Gibbs , playoff spot 7-7 779.49":
+            - /url: /2027/managers/9/
+        - listitem:
+          - link "06 The Blue Tent , playoff spot 7-7 770.88":
+            - /url: /2027/managers/1/
+        - listitem:
+          - link "07 💿 🐑 7-7 720.58":
+            - /url: /2027/managers/8/
+        - listitem:
+          - link "08 Omarion Himpton 6-8 751.88":
+            - /url: /2027/managers/12/
+        - listitem:
+          - link "09 Unsolicited Dak Picks 6-8 701.03":
+            - /url: /2027/managers/11/
+        - listitem:
+          - link "10 Nico Collinsizer 6-8 679.66":
+            - /url: /2027/managers/10/
+        - listitem:
+          - link "11 Immaculate Concepcion 5-9 650.20":
+            - /url: /2027/managers/7/
+        - listitem:
+          - link "12 NFC Least 3-11 615.89":
+            - /url: /2027/managers/4/
+      - text: "Records include the weekly median game: every team plays its opponent and the league median each week."
+    - region "Next week":
+      - heading "Next week" [level=2]
+      - text: Week 08
+      - paragraph: 💿 🐑 brings a win streak into a Must Watch near the cut against Nico Collinsizer, with playoff odds that swing from 64% on a win to 37% on a loss. The other Must Watch is a race to stop the slide, as Bo Girds and Immaculate Concepcion both bring losing streaks, and neither side's playoff odds budge either way. NFC Least at 3-11 and Omarion Himpton at 6-8, both below the cut, meet in a showdown of the awful.
+      - article: Lil Fridge 10-4 Chili's Baby Back Gibbs 7-7
+      - article: Must Watch 💿 🐑 puts a 4-game win streak on the line, and both sit near the cut 💿 🐑 7-7 Nico Collinsizer 6-8
+      - article: The Blue Tent 7-7 Teez Nuts 9-5
+      - article: Bengals Buddies 9-5 Unsolicited Dak Picks 6-8
+      - article: NFC Least 3-11 Omarion Himpton 6-8
+      - article: Must Watch Bo Girds puts a 3-game loss streak on the line, and Immaculate Concepcion a 3-game loss streak Bo Girds 9-5 Immaculate Concepcion 5-9
+    - navigation "Weeks":
+      - list:
+        - listitem:
+          - link "Previous Week 6 Oct 15 – Oct 19, 2026":
+            - /url: /2027/week-06/
+        - listitem
+  - alert
+  - dialog "Pages":
+    - heading "Pages" [level=2]
+    - navigation "Pages":
+      - list:
+        - listitem:
+          - link "Home Ask about your team":
+            - /url: /
+        - listitem:
+          - link "Week 7 Scores and recaps":
+            - /url: /2027/week-07/
+          - button "Past weeks"
+        - listitem:
+          - link "Power Rankings The league, ranked":
+            - /url: /rankings/
+        - listitem:
+          - link "Managers Grades and records":
+            - /url: /2027/managers/
+$ bin/verify browser expect --role dialog --name Pages
+ok: role dialog "Pages" is visible
+$ bin/verify browser click --role button --name 'Past weeks'
+ok: clicked role button "Past weeks"
+state: the ARIA snapshot of http://127.0.0.1:58050/2027/week-07/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Close the menu" [expanded]
+  - main:
+    - region "Matchup of the Week":
+      - text: Week 07 // Matchup of the Week
+      - heading "💿 🐑 by 11.84" [level=1]
+      - text: Oct 22 – Oct 26, 2026 · Published Tue Oct 27, 2026 Top of the Table
+      - img "Jordan Love": JL
+      - text: 💿 🐑 Jordan Love · QB · 17.96 101.61 Lil Fridge Jaxon Smith-Njigba · WR · 26.8 89.77
+      - meter "Share of the points"
+    - paragraph: 💿 🐑 knocked off first-place Lil Fridge 101.61 to 89.77 in an upset. The league leaders left Caleb Williams and his 22.12 on the bench to start Bryce Young and his 7.42, a swap that would have flipped the result. Brutal lineup call. On the winning side, Bijan Robinson, a recent trade add, managed 14.7 on a 21.8 projection and still outscored the margin on his own. Courtland Sutton, the new pickup for the leaders, added 6, and Christian McCaffrey, who is now listed Questionable, scored 19. The winners have now taken 4 straight and sit at 7-7.
+    - region "The week in numbers":
+      - list:
+        - listitem:
+          - text: Top Score 148.13 Omarion Himpton
+          - img "Up from 126.79 in week 6."
+        - listitem:
+          - text: Median 103.87 6 above, 6 below
+          - img "Down from 106.83 in week 6."
+        - listitem: Closest 4.68 The Blue Tent over Chili's Baby Back Gibbs
+        - listitem: Game Changer +13.75 Douglas over projection
+    - region "Every game":
+      - heading "Every game" [level=2]
+      - text: Tap for the recap
+      - list:
+        - listitem:
+          - button "Omarion Himpton 148.13 60.1% Teez Nuts 98.15":
+            - text: Omarion Himpton 148.13
+            - meter "Share of the points"
+            - text: Teez Nuts 98.15
+          - button "Show the details"
+        - listitem:
+          - button "NFC Least 122.5 53.5% Immaculate Concepcion 106.32":
+            - text: NFC Least 122.5
+            - meter "Share of the points"
+            - text: Immaculate Concepcion 106.32
+          - button "Show the details"
+        - listitem:
+          - button "Bengals Buddies 121.63 52.4% Bo Girds 110.27":
+            - text: Bengals Buddies 121.63
+            - meter "Share of the points"
+            - text: Bo Girds 110.27
+          - button "Show the details"
+        - listitem:
+          - button "Unsolicited Dak Picks 106.12 53.7% Nico Collinsizer 91.65":
+            - text: Unsolicited Dak Picks 106.12
+            - meter "Share of the points"
+            - text: Nico Collinsizer 91.65
+          - button "Show the details"
+        - listitem:
+          - button "💿 🐑 101.61 53.1% Lil Fridge 89.77":
+            - text: 💿 🐑 101.61
+            - meter "Share of the points"
+            - text: Lil Fridge 89.77
+          - button "Show the details"
+        - listitem:
+          - button "The Blue Tent 85.87 51.4% Chili's Baby Back Gibbs 81.19":
+            - text: The Blue Tent 85.87
+            - meter "Share of the points"
+            - text: Chili's Baby Back Gibbs 81.19
+          - button "Show the details"
+    - region "Game Changer":
+      - heading "Game Changer" [level=2]
+      - img "Caleb Douglas"
+      - text: Caleb Douglas WR · MIA · Unsolicited Dak Picks
+      - list:
+        - listitem: Scored 20
+        - listitem: Projected 6.25
+        - listitem: Over +13.75
+      - paragraph: Caleb Douglas, the new pickup, scored 20 on a 6.25 projection for Unsolicited Dak Picks. That was enough to beat Nico Collinsizer by 14.47 in an upset, from 10th place no less. Without Douglas, that is a loss, since he outscored the margin on his own. He ranked 7th among started WRs this week, straight off a free agent add. Great week to check the wire.
+    - region "Awards":
+      - heading "Awards" [level=2]
+      - list:
+        - listitem:
+          - text: Top Scorer 35
+          - img "Tony Pollard"
+          - text: Tony Pollard Omarion Himpton
+        - listitem:
+          - text: MVB · Most Valuable Benchwarmer 23.28
+          - img "Dak Prescott"
+          - text: Dak Prescott Unsolicited Dak Picks
+        - listitem:
+          - text: Underperformer 1.6
+          - img "Nico Collins"
+          - text: Nico Collins Teez Nuts · proj 14.46
+        - listitem:
+          - text: Overachiever 23.6
+          - img "Jameson Williams"
+          - text: Jameson Williams NFC Least · proj 10.67
+      - paragraph: Tony Pollard took Top Scorer with 35, a recent add from a week 6 trade by Omarion Himpton. Unsolicited Dak Picks left Dak Prescott's 23.28 on the bench and still won, with new pickup Caleb Douglas taking Game Changer on 20 points. Teez Nuts got 1.6 from Nico Collins on a 14.46 projection, good for Underperformer. Served it raw.
+    - region "Position leaders":
+      - heading "Position leaders" [level=2]
+      - tablist "Position":
+        - tab "QB" [selected]
+        - tab "RB"
+        - tab "WR"
+        - tab "TE"
+        - tab "DEF"
+      - tabpanel "QB":
+        - list "QB leaders":
+          - listitem:
+            - text: "1"
+            - img "Joe Burrow"
+            - text: Joe Burrow Bengals Buddies 28.88
+          - listitem:
+            - text: "2"
+            - img "Drake Maye"
+            - text: Drake Maye Chili's Baby Back Gibbs 28.44
+          - listitem:
+            - text: "3"
+            - img "Bo Nix"
+            - text: Bo Nix Omarion Himpton 25.28
+      - paragraph: Joe Burrow led the quarterbacks at 28.88 and the Vikings led the defenses, both for Bengals Buddies, whose Colston Loveland chipped in from the tight end spot like the name demanded.
+    - region "Trades":
+      - heading "Trades" [level=2]
+      - text: 2 this week
+      - article:
+        - link "Immaculate Concepcion":
+          - /url: /2027/managers/7/
+        - text: Gets
+        - list "To Infinity and Bijan gets":
+          - listitem: Braelon Allen
+          - listitem: Malik Nabers
+          - listitem: Jared Goff
+          - listitem: Breece Hall
+        - link "💿 🐑":
+          - /url: /2027/managers/8/
+        - text: Gets
+        - list "Return of T Mac gets":
+          - listitem: Marvin Harrison Jr.
+          - listitem: Brian Robinson Jr.
+          - listitem: Bijan Robinson
+      - article:
+        - link "NFC Least":
+          - /url: /2027/managers/4/
+        - text: Gets
+        - list "Pukancun on 3 gets":
+          - listitem: DeVonta Smith
+          - listitem: Jordan Mason
+        - link "Teez Nuts":
+          - /url: /2027/managers/5/
+        - text: Gets
+        - list "London Cooking gets":
+          - listitem: Nico Collins
+    - region "The median game":
+      - heading "The median game" [level=2]
+      - text: Line 103.87
+      - list "Scores against the median":
+        - listitem: Omarion Himpton 148.13 Above
+        - listitem: NFC Least 122.5 Above
+        - listitem: Bengals Buddies 121.63 Above
+        - listitem: Bo Girds 110.27 Above
+        - listitem: Immaculate Concepcion 106.32 Above
+        - listitem: Unsolicited Dak Picks 106.12 Above
+        - listitem: 💿 🐑 101.61 Below
+        - listitem: Teez Nuts 98.15 Below
+        - listitem: Nico Collinsizer 91.65 Below
+        - listitem: Lil Fridge 89.77 Below
+        - listitem: The Blue Tent 85.87 Below
+        - listitem: Chili's Baby Back Gibbs 81.19 Below
+      - paragraph: Omarion Himpton set a season high and lapped the 103.87 median by 44.27. 💿 🐑 missed by the exact sliver Unsolicited Dak Picks cleared it by. Even NFC Least, sitting at 3-11, cleared the bar with a season-high 122.5. Chili's Baby Back Gibbs fell to a season-low 81.19, a full 22.68 under it.
+    - region "Standings":
+      - heading "Standings" [level=2]
+      - text: Playoff line after 6th
+      - list "Standings":
+        - listitem:
+          - link "01 Lil Fridge , playoff spot 10-4 829.44":
+            - /url: /2027/managers/3/
+        - listitem:
+          - link "02 Bo Girds , playoff spot 9-5 833.42":
+            - /url: /2027/managers/6/
+        - listitem:
+          - link "03 Teez Nuts , playoff spot 9-5 820.11":
+            - /url: /2027/managers/5/
+        - listitem:
+          - link "04 Bengals Buddies , playoff spot 9-5 733.34":
+            - /url: /2027/managers/2/
+        - listitem:
+          - link "05 Chili's Baby Back Gibbs , playoff spot 7-7 779.49":
+            - /url: /2027/managers/9/
+        - listitem:
+          - link "06 The Blue Tent , playoff spot 7-7 770.88":
+            - /url: /2027/managers/1/
+        - listitem:
+          - link "07 💿 🐑 7-7 720.58":
+            - /url: /2027/managers/8/
+        - listitem:
+          - link "08 Omarion Himpton 6-8 751.88":
+            - /url: /2027/managers/12/
+        - listitem:
+          - link "09 Unsolicited Dak Picks 6-8 701.03":
+            - /url: /2027/managers/11/
+        - listitem:
+          - link "10 Nico Collinsizer 6-8 679.66":
+            - /url: /2027/managers/10/
+        - listitem:
+          - link "11 Immaculate Concepcion 5-9 650.20":
+            - /url: /2027/managers/7/
+        - listitem:
+          - link "12 NFC Least 3-11 615.89":
+            - /url: /2027/managers/4/
+      - text: "Records include the weekly median game: every team plays its opponent and the league median each week."
+    - region "Next week":
+      - heading "Next week" [level=2]
+      - text: Week 08
+      - paragraph: 💿 🐑 brings a win streak into a Must Watch near the cut against Nico Collinsizer, with playoff odds that swing from 64% on a win to 37% on a loss. The other Must Watch is a race to stop the slide, as Bo Girds and Immaculate Concepcion both bring losing streaks, and neither side's playoff odds budge either way. NFC Least at 3-11 and Omarion Himpton at 6-8, both below the cut, meet in a showdown of the awful.
+      - article: Lil Fridge 10-4 Chili's Baby Back Gibbs 7-7
+      - article: Must Watch 💿 🐑 puts a 4-game win streak on the line, and both sit near the cut 💿 🐑 7-7 Nico Collinsizer 6-8
+      - article: The Blue Tent 7-7 Teez Nuts 9-5
+      - article: Bengals Buddies 9-5 Unsolicited Dak Picks 6-8
+      - article: NFC Least 3-11 Omarion Himpton 6-8
+      - article: Must Watch Bo Girds puts a 3-game loss streak on the line, and Immaculate Concepcion a 3-game loss streak Bo Girds 9-5 Immaculate Concepcion 5-9
+    - navigation "Weeks":
+      - list:
+        - listitem:
+          - link "Previous Week 6 Oct 15 – Oct 19, 2026":
+            - /url: /2027/week-06/
+        - listitem
+  - alert
+  - dialog "Pages":
+    - heading "Pages" [level=2]
+    - navigation "Pages":
+      - list:
+        - listitem:
+          - link "Home Ask about your team":
+            - /url: /
+        - listitem:
+          - link "Week 7 Scores and recaps":
+            - /url: /2027/week-07/
+          - button "Past weeks" [expanded]
+          - list "Past weeks":
+            - listitem:
+              - link "WK 06":
+                - /url: /2027/week-06/
+            - listitem:
+              - link "WK 13":
+                - /url: /2026/week-13/
+            - listitem:
+              - link "WK 12":
+                - /url: /2026/week-12/
+            - listitem:
+              - link "WK 11":
+                - /url: /2026/week-11/
+            - listitem:
+              - link "WK 10":
+                - /url: /2026/week-10/
+            - listitem:
+              - link "WK 09":
+                - /url: /2026/week-09/
+            - listitem:
+              - link "WK 08":
+                - /url: /2026/week-08/
+            - listitem:
+              - link "WK 07":
+                - /url: /2026/week-07/
+            - listitem:
+              - link "WK 06":
+                - /url: /2026/week-06/
+        - listitem:
+          - link "Power Rankings The league, ranked":
+            - /url: /rankings/
+        - listitem:
+          - link "Managers Grades and records":
+            - /url: /2027/managers/
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Close the menu" [expanded]
+- main:
+  - region "Matchup of the Week":
+    - text: Week 07 // Matchup of the Week
+    - heading "💿 🐑 by 11.84" [level=1]
+    - text: Oct 22 – Oct 26, 2026 · Published Tue Oct 27, 2026 Top of the Table
+    - img "Jordan Love": JL
+    - text: 💿 🐑 Jordan Love · QB · 17.96 101.61 Lil Fridge Jaxon Smith-Njigba · WR · 26.8 89.77
+    - meter "Share of the points"
+  - paragraph: 💿 🐑 knocked off first-place Lil Fridge 101.61 to 89.77 in an upset. The league leaders left Caleb Williams and his 22.12 on the bench to start Bryce Young and his 7.42, a swap that would have flipped the result. Brutal lineup call. On the winning side, Bijan Robinson, a recent trade add, managed 14.7 on a 21.8 projection and still outscored the margin on his own. Courtland Sutton, the new pickup for the leaders, added 6, and Christian McCaffrey, who is now listed Questionable, scored 19. The winners have now taken 4 straight and sit at 7-7.
+  - region "The week in numbers":
+    - list:
+      - listitem:
+        - text: Top Score 148.13 Omarion Himpton
+        - img "Up from 126.79 in week 6."
+      - listitem:
+        - text: Median 103.87 6 above, 6 below
+        - img "Down from 106.83 in week 6."
+      - listitem: Closest 4.68 The Blue Tent over Chili's Baby Back Gibbs
+      - listitem: Game Changer +13.75 Douglas over projection
+  - region "Every game":
+    - heading "Every game" [level=2]
+    - text: Tap for the recap
+    - list:
+      - listitem:
+        - button "Omarion Himpton 148.13 60.1% Teez Nuts 98.15":
+          - text: Omarion Himpton 148.13
+          - meter "Share of the points"
+          - text: Teez Nuts 98.15
+        - button "Show the details"
+      - listitem:
+        - button "NFC Least 122.5 53.5% Immaculate Concepcion 106.32":
+          - text: NFC Least 122.5
+          - meter "Share of the points"
+          - text: Immaculate Concepcion 106.32
+        - button "Show the details"
+      - listitem:
+        - button "Bengals Buddies 121.63 52.4% Bo Girds 110.27":
+          - text: Bengals Buddies 121.63
+          - meter "Share of the points"
+          - text: Bo Girds 110.27
+        - button "Show the details"
+      - listitem:
+        - button "Unsolicited Dak Picks 106.12 53.7% Nico Collinsizer 91.65":
+          - text: Unsolicited Dak Picks 106.12
+          - meter "Share of the points"
+          - text: Nico Collinsizer 91.65
+        - button "Show the details"
+      - listitem:
+        - button "💿 🐑 101.61 53.1% Lil Fridge 89.77":
+          - text: 💿 🐑 101.61
+          - meter "Share of the points"
+          - text: Lil Fridge 89.77
+        - button "Show the details"
+      - listitem:
+        - button "The Blue Tent 85.87 51.4% Chili's Baby Back Gibbs 81.19":
+          - text: The Blue Tent 85.87
+          - meter "Share of the points"
+          - text: Chili's Baby Back Gibbs 81.19
+        - button "Show the details"
+  - region "Game Changer":
+    - heading "Game Changer" [level=2]
+    - img "Caleb Douglas"
+    - text: Caleb Douglas WR · MIA · Unsolicited Dak Picks
+    - list:
+      - listitem: Scored 20
+      - listitem: Projected 6.25
+      - listitem: Over +13.75
+    - paragraph: Caleb Douglas, the new pickup, scored 20 on a 6.25 projection for Unsolicited Dak Picks. That was enough to beat Nico Collinsizer by 14.47 in an upset, from 10th place no less. Without Douglas, that is a loss, since he outscored the margin on his own. He ranked 7th among started WRs this week, straight off a free agent add. Great week to check the wire.
+  - region "Awards":
+    - heading "Awards" [level=2]
+    - list:
+      - listitem:
+        - text: Top Scorer 35
+        - img "Tony Pollard"
+        - text: Tony Pollard Omarion Himpton
+      - listitem:
+        - text: MVB · Most Valuable Benchwarmer 23.28
+        - img "Dak Prescott"
+        - text: Dak Prescott Unsolicited Dak Picks
+      - listitem:
+        - text: Underperformer 1.6
+        - img "Nico Collins"
+        - text: Nico Collins Teez Nuts · proj 14.46
+      - listitem:
+        - text: Overachiever 23.6
+        - img "Jameson Williams"
+        - text: Jameson Williams NFC Least · proj 10.67
+    - paragraph: Tony Pollard took Top Scorer with 35, a recent add from a week 6 trade by Omarion Himpton. Unsolicited Dak Picks left Dak Prescott's 23.28 on the bench and still won, with new pickup Caleb Douglas taking Game Changer on 20 points. Teez Nuts got 1.6 from Nico Collins on a 14.46 projection, good for Underperformer. Served it raw.
+  - region "Position leaders":
+    - heading "Position leaders" [level=2]
+    - tablist "Position":
+      - tab "QB" [selected]
+      - tab "RB"
+      - tab "WR"
+      - tab "TE"
+      - tab "DEF"
+    - tabpanel "QB":
+      - list "QB leaders":
+        - listitem:
+          - text: "1"
+          - img "Joe Burrow"
+          - text: Joe Burrow Bengals Buddies 28.88
+        - listitem:
+          - text: "2"
+          - img "Drake Maye"
+          - text: Drake Maye Chili's Baby Back Gibbs 28.44
+        - listitem:
+          - text: "3"
+          - img "Bo Nix"
+          - text: Bo Nix Omarion Himpton 25.28
+    - paragraph: Joe Burrow led the quarterbacks at 28.88 and the Vikings led the defenses, both for Bengals Buddies, whose Colston Loveland chipped in from the tight end spot like the name demanded.
+  - region "Trades":
+    - heading "Trades" [level=2]
+    - text: 2 this week
+    - article:
+      - link "Immaculate Concepcion":
+        - /url: /2027/managers/7/
+      - text: Gets
+      - list "To Infinity and Bijan gets":
+        - listitem: Braelon Allen
+        - listitem: Malik Nabers
+        - listitem: Jared Goff
+        - listitem: Breece Hall
+      - link "💿 🐑":
+        - /url: /2027/managers/8/
+      - text: Gets
+      - list "Return of T Mac gets":
+        - listitem: Marvin Harrison Jr.
+        - listitem: Brian Robinson Jr.
+        - listitem: Bijan Robinson
+    - article:
+      - link "NFC Least":
+        - /url: /2027/managers/4/
+      - text: Gets
+      - list "Pukancun on 3 gets":
+        - listitem: DeVonta Smith
+        - listitem: Jordan Mason
+      - link "Teez Nuts":
+        - /url: /2027/managers/5/
+      - text: Gets
+      - list "London Cooking gets":
+        - listitem: Nico Collins
+  - region "The median game":
+    - heading "The median game" [level=2]
+    - text: Line 103.87
+    - list "Scores against the median":
+      - listitem: Omarion Himpton 148.13 Above
+      - listitem: NFC Least 122.5 Above
+      - listitem: Bengals Buddies 121.63 Above
+      - listitem: Bo Girds 110.27 Above
+      - listitem: Immaculate Concepcion 106.32 Above
+      - listitem: Unsolicited Dak Picks 106.12 Above
+      - listitem: 💿 🐑 101.61 Below
+      - listitem: Teez Nuts 98.15 Below
+      - listitem: Nico Collinsizer 91.65 Below
+      - listitem: Lil Fridge 89.77 Below
+      - listitem: The Blue Tent 85.87 Below
+      - listitem: Chili's Baby Back Gibbs 81.19 Below
+    - paragraph: Omarion Himpton set a season high and lapped the 103.87 median by 44.27. 💿 🐑 missed by the exact sliver Unsolicited Dak Picks cleared it by. Even NFC Least, sitting at 3-11, cleared the bar with a season-high 122.5. Chili's Baby Back Gibbs fell to a season-low 81.19, a full 22.68 under it.
+  - region "Standings":
+    - heading "Standings" [level=2]
+    - text: Playoff line after 6th
+    - list "Standings":
+      - listitem:
+        - link "01 Lil Fridge , playoff spot 10-4 829.44":
+          - /url: /2027/managers/3/
+      - listitem:
+        - link "02 Bo Girds , playoff spot 9-5 833.42":
+          - /url: /2027/managers/6/
+      - listitem:
+        - link "03 Teez Nuts , playoff spot 9-5 820.11":
+          - /url: /2027/managers/5/
+      - listitem:
+        - link "04 Bengals Buddies , playoff spot 9-5 733.34":
+          - /url: /2027/managers/2/
+      - listitem:
+        - link "05 Chili's Baby Back Gibbs , playoff spot 7-7 779.49":
+          - /url: /2027/managers/9/
+      - listitem:
+        - link "06 The Blue Tent , playoff spot 7-7 770.88":
+          - /url: /2027/managers/1/
+      - listitem:
+        - link "07 💿 🐑 7-7 720.58":
+          - /url: /2027/managers/8/
+      - listitem:
+        - link "08 Omarion Himpton 6-8 751.88":
+          - /url: /2027/managers/12/
+      - listitem:
+        - link "09 Unsolicited Dak Picks 6-8 701.03":
+          - /url: /2027/managers/11/
+      - listitem:
+        - link "10 Nico Collinsizer 6-8 679.66":
+          - /url: /2027/managers/10/
+      - listitem:
+        - link "11 Immaculate Concepcion 5-9 650.20":
+          - /url: /2027/managers/7/
+      - listitem:
+        - link "12 NFC Least 3-11 615.89":
+          - /url: /2027/managers/4/
+    - text: "Records include the weekly median game: every team plays its opponent and the league median each week."
+  - region "Next week":
+    - heading "Next week" [level=2]
+    - text: Week 08
+    - paragraph: 💿 🐑 brings a win streak into a Must Watch near the cut against Nico Collinsizer, with playoff odds that swing from 64% on a win to 37% on a loss. The other Must Watch is a race to stop the slide, as Bo Girds and Immaculate Concepcion both bring losing streaks, and neither side's playoff odds budge either way. NFC Least at 3-11 and Omarion Himpton at 6-8, both below the cut, meet in a showdown of the awful.
+    - article: Lil Fridge 10-4 Chili's Baby Back Gibbs 7-7
+    - article: Must Watch 💿 🐑 puts a 4-game win streak on the line, and both sit near the cut 💿 🐑 7-7 Nico Collinsizer 6-8
+    - article: The Blue Tent 7-7 Teez Nuts 9-5
+    - article: Bengals Buddies 9-5 Unsolicited Dak Picks 6-8
+    - article: NFC Least 3-11 Omarion Himpton 6-8
+    - article: Must Watch Bo Girds puts a 3-game loss streak on the line, and Immaculate Concepcion a 3-game loss streak Bo Girds 9-5 Immaculate Concepcion 5-9
+  - navigation "Weeks":
+    - list:
+      - listitem:
+        - link "Previous Week 6 Oct 15 – Oct 19, 2026":
+          - /url: /2027/week-06/
+      - listitem
+- alert
+- dialog "Pages":
+  - heading "Pages" [level=2]
+  - navigation "Pages":
+    - list:
+      - listitem:
+        - link "Home Ask about your team":
+          - /url: /
+      - listitem:
+        - link "Week 7 Scores and recaps":
+          - /url: /2027/week-07/
+        - button "Past weeks" [expanded]
+        - list "Past weeks":
+          - listitem:
+            - link "WK 06":
+              - /url: /2027/week-06/
+          - listitem:
+            - link "WK 13":
+              - /url: /2026/week-13/
+          - listitem:
+            - link "WK 12":
+              - /url: /2026/week-12/
+          - listitem:
+            - link "WK 11":
+              - /url: /2026/week-11/
+          - listitem:
+            - link "WK 10":
+              - /url: /2026/week-10/
+          - listitem:
+            - link "WK 09":
+              - /url: /2026/week-09/
+          - listitem:
+            - link "WK 08":
+              - /url: /2026/week-08/
+          - listitem:
+            - link "WK 07":
+              - /url: /2026/week-07/
+          - listitem:
+            - link "WK 06":
+              - /url: /2026/week-06/
+      - listitem:
+        - link "Power Rankings The league, ranked":
+          - /url: /rankings/
+      - listitem:
+        - link "Managers Grades and records":
+          - /url: /2027/managers/
+ok: the ARIA snapshot of http://127.0.0.1:58050/2027/week-07/ has 267 lines
+$ bin/verify browser click --role link --name 'WK 13'
+ok: clicked role link "WK 13"
+state: the ARIA snapshot of http://127.0.0.1:58050/2026/week-13/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to light theme"
+    - button "Open the menu"
+  - main:
+    - region "Matchup of the Week":
+      - text: Week 13 // Matchup of the Week
+      - heading "Teez Nuts by 10.41" [level=1]
+      - text: Dec 3 – Dec 7, 2026 · Published Tue Dec 8, 2026 Closest Finish
+      - img "Josh Allen"
+      - text: Teez Nuts Josh Allen · QB · 22.68 81.88 Unsolicited Dak Picks C.J. Stroud · QB · 12.82 71.47
+      - meter "Share of the points"
+    - paragraph: Teez Nuts posted its season low of 81.88 and still clinched a playoff spot with the win. The losing side led by 12.6 after Thursday, but the lead flipped after the early Sunday games and stayed put. Josh Allen outscored the margin on his own with 22.68. Hunter Henry, the new pickup off waivers, put up 10.3 on a 6.33 projection for the losers. Ollie Gordon II and Tank Dell are now listed Questionable. Unsolicited Dak Picks stayed 11th and have now lost 6 straight.
+    - region "The week in numbers":
+      - list:
+        - listitem:
+          - text: Top Score 148.51 💿 🐑
+          - img "Down from 160.5 in week 12."
+        - listitem:
+          - text: Median 96.58 6 above, 6 below
+          - img "Down from 109.78 in week 12."
+        - listitem: Closest 8.01 Bo Girds over NFC Least
+        - listitem: Game Changer +9.23 Charbonnet over projection
+    - region "Every game":
+      - heading "Every game" [level=2]
+      - text: Tap for the recap
+      - list:
+        - listitem:
+          - button "💿 🐑 148.51 59.4% Chili's Baby Back Gibbs 101.35":
+            - text: 💿 🐑 148.51
+            - meter "Share of the points"
+            - text: Chili's Baby Back Gibbs 101.35
+          - button "Show the details"
+        - listitem:
+          - button "Bo Girds 122.03 51.7% NFC Least 114.02":
+            - text: Bo Girds 122.03
+            - meter "Share of the points"
+            - text: NFC Least 114.02
+          - button "Show the details"
+        - listitem:
+          - button "Lil Fridge 115.91 56.9% Immaculate Concepcion 87.85":
+            - text: Lil Fridge 115.91
+            - meter "Share of the points"
+            - text: Immaculate Concepcion 87.85
+          - button "Show the details"
+        - listitem:
+          - button "The Blue Tent 97.92 63.8% Nico Collinsizer 55.6":
+            - text: The Blue Tent 97.92
+            - meter "Share of the points"
+            - text: Nico Collinsizer 55.6
+          - button "Show the details"
+        - listitem:
+          - button "Bengals Buddies 95.24 56.2% Omarion Himpton 74.26":
+            - text: Bengals Buddies 95.24
+            - meter "Share of the points"
+            - text: Omarion Himpton 74.26
+          - button "Show the details"
+        - listitem:
+          - button "Teez Nuts 81.88 53.4% Unsolicited Dak Picks 71.47":
+            - text: Teez Nuts 81.88
+            - meter "Share of the points"
+            - text: Unsolicited Dak Picks 71.47
+          - button "Show the details"
+    - region "Game Changer":
+      - heading "Game Changer" [level=2]
+      - img "Zach Charbonnet"
+      - text: Zach Charbonnet RB · SEA · Bengals Buddies
+      - list:
+        - listitem: Scored 24.5
+        - listitem: Projected 15.27
+        - listitem: Over +9.23
+      - paragraph: Zach Charbonnet put up 24.5 on a 15.27 projection for Bengals Buddies. He ran for 111 yards on 23 carries in the Monday night blowout of the Cowboys. That ranked 1st of 34 started RBs this week. They beat Omarion Himpton by 20.98, and Charbonnet outscored the margin on his own. Without Charbonnet, that is a loss.
+    - region "Awards":
+      - heading "Awards" [level=2]
+      - list:
+        - listitem:
+          - text: Top Scorer 34.4
+          - img "Justin Jefferson"
+          - text: Justin Jefferson Chili's Baby Back Gibbs
+        - listitem:
+          - text: MVB · Most Valuable Benchwarmer 27.5
+          - img "Pat Bryant"
+          - text: Pat Bryant The Blue Tent
+        - listitem:
+          - text: Underperformer 0.4
+          - img "Jayden Daniels"
+          - text: Jayden Daniels Nico Collinsizer · proj 19.42
+        - listitem:
+          - text: Overachiever 34.4
+          - img "Justin Jefferson"
+          - text: Justin Jefferson Chili's Baby Back Gibbs · proj 14.17
+      - paragraph: Justin Jefferson swept Top Scorer and Overachiever for Chili's Baby Back Gibbs, posting 34.4 on a 14.17 projection. Jayden Daniels took the Underperformer award for Nico Collinsizer with 0.4 points on a 19.42 projection. Not a typo. AJ Barner, the new pickup for NFC Least, turned a 6.62 projection into 16.1.
+    - region "Position leaders":
+      - heading "Position leaders" [level=2]
+      - tablist "Position":
+        - tab "QB" [selected]
+        - tab "RB"
+        - tab "WR"
+        - tab "TE"
+        - tab "DEF"
+      - tabpanel "QB":
+        - list "QB leaders":
+          - listitem:
+            - text: "1"
+            - img "Brock Purdy"
+            - text: Brock Purdy The Blue Tent 28.32
+          - listitem:
+            - text: "2"
+            - img "Jordan Love"
+            - text: Jordan Love 💿 🐑 24.76
+          - listitem:
+            - text: "3"
+            - img "Josh Allen"
+            - text: Josh Allen Teez Nuts 22.68
+      - paragraph: Brock Purdy led all started quarterbacks with 28.32 for The Blue Tent.
+    - region "The median game":
+      - heading "The median game" [level=2]
+      - text: Line 96.58
+      - list "Scores against the median":
+        - listitem: 💿 🐑 148.51 Above
+        - listitem: Bo Girds 122.03 Above
+        - listitem: Lil Fridge 115.91 Above
+        - listitem: NFC Least 114.02 Above
+        - listitem: Chili's Baby Back Gibbs 101.35 Above
+        - listitem: The Blue Tent 97.92 Above
+        - listitem: Bengals Buddies 95.24 Below
+        - listitem: Immaculate Concepcion 87.85 Below
+        - listitem: Teez Nuts 81.88 Below
+        - listitem: Omarion Himpton 74.26 Below
+        - listitem: Unsolicited Dak Picks 71.47 Below
+        - listitem: Nico Collinsizer 55.6 Below
+      - paragraph: 💿 🐑 lapped the median with a season-high 148.51, while Nico Collinsizer bottomed out at a season-low 55.6. Not even close. The Blue Tent cleared it by 1.34, and Bengals Buddies missed it by exactly that much. Teez Nuts has already clinched a playoff spot and celebrated with a season-low 81.88, 14.7 under the line.
+    - region "Standings":
+      - heading "Standings" [level=2]
+      - text: Playoff line after 6th
+      - list "Standings":
+        - listitem: 01 Lil Fridge , playoff spot 19-7 1473.64
+        - listitem: 02 Chili's Baby Back Gibbs , playoff spot 17-9 1539.30
+        - listitem: 03 💿 🐑 , playoff spot 17-9 1429.74
+        - listitem: 04 Teez Nuts , playoff spot 16-10 1443.57
+        - listitem: 05 The Blue Tent , playoff spot 16-10 1391.27
+        - listitem: 06 Bengals Buddies , playoff spot 15-11 1357.95
+        - listitem: 07 Bo Girds 13-13 1430.68
+        - listitem: 08 Omarion Himpton 12-14 1388.41
+        - listitem: 09 Nico Collinsizer 10-16 1233.80
+        - listitem: 10 Immaculate Concepcion 9-17 1228.21
+        - listitem: 11 Unsolicited Dak Picks 6-20 1233.94
+        - listitem: 12 NFC Least 6-20 1220.10
+      - text: "Records include the weekly median game: every team plays its opponent and the league median each week."
+    - region "The Race":
+      - heading "The Race" [level=2]
+      - text: After week 13
+      - link "The league 2 managers fight for the last spot Open The Race":
+        - /url: /sim/2026/
+    - region "Next week":
+      - heading "Next week" [level=2]
+      - text: Week 14
+      - paragraph: Bo Girds get a rematch with Lil Fridge, who won the first meeting by 24.86 and now put a 5-game win streak on the line. The leaders are in either way, but the challengers land at 40% playoff odds with a win and 1% with a loss. The Blue Tent and Bengals Buddies meet right at the cut in a rematch, with the first meeting's losers chasing revenge. Those losers are in either way, while the winners of that first game get 99% playoff odds with a win and 68% with a loss. Immaculate Concepcion at 9-17 and Omarion Himpton at 12-14 both sit below the cut. At the bottom, NFC Least and Unsolicited Dak Picks, both 6-20 and below the cut, stage a showdown of the awful with the latter on a 6-game losing streak.
+      - article:
+        - text: Must Watch Lil Fridge puts a 5-game win streak on the line, and a week 3 rematch Lil Fridge won by 24.86 Lil Fridge 19-7 On bye Tyler Allgeier RB Bo Girds 13-13 On bye
+        - strong: Trey McBride
+        - text: TE
+      - article: Immaculate Concepcion 9-17 On bye Ryan Flournoy WR Omarion Himpton 12-14
+      - article:
+        - text: NFC Least 6-20 On bye Zonovan Knight RB Unsolicited Dak Picks 6-20 On bye
+        - strong: George Pickens
+        - text: WR · Dak Prescott QB
+      - article: Must Watch Both sit near the cut, and a week 3 rematch Bengals Buddies won by 0.4 The Blue Tent 16-10 Bengals Buddies 15-11 On bye Jeremiyah Love RB
+      - article:
+        - text: Teez Nuts 16-10 💿 🐑 17-9 On bye
+        - strong: CeeDee Lamb
+        - text: WR
+      - article:
+        - text: Chili's Baby Back Gibbs 17-9 Nico Collinsizer 10-16 On bye
+        - strong: Javonte Williams
+        - text: RB
+    - navigation "Weeks":
+      - list:
+        - listitem:
+          - link "Previous Week 12 Nov 26 – Nov 30, 2026":
+            - /url: /2026/week-12/
+        - listitem
+$ bin/verify browser expect --text 'Week 13 // Matchup of the Week'
+ok: text "Week 13 // Matchup of the Week" is visible
+$ bin/verify browser snapshot --aria --path .scratch/multi-season/pr-1/evidence/AT-1/week-2026-13.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:58050/2026/week-13/ to .scratch/multi-season/pr-1/evidence/AT-1/week-2026-13.aria.txt (184 lines)
+$ bin/verify browser screenshot --path .scratch/multi-season/pr-1/evidence/AT-1/week-2026-13.png
+ok: wrote a 390x660 shot of http://127.0.0.1:58050/2026/week-13/ to .scratch/multi-season/pr-1/evidence/AT-1/week-2026-13.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:58050/2026/week-13/

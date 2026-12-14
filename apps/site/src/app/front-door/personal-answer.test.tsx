@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import { stubGlobal } from "../../../test/stubs";
 import { PersonalAnswerLive } from "./personal-answer";
 
-const TARGET = { url: "https://api.test", client: "cpc" };
+const TARGET = { url: "https://api.test", client: "cpc", season: 2026 };
 const BODY = { topic: "weak_spots" as const, roster_id: 3, team: null };
 const fetchStub = mock();
 
@@ -60,6 +60,10 @@ describe("the live card of a personal Topic", () => {
     await waitFor(() => expect(ends.onDone).toHaveBeenCalledTimes(1), { timeout: 3000 });
     expect(fetchStub).toHaveBeenCalledTimes(1);
     expect(String(fetchStub.mock.calls[0][0])).toBe("https://api.test/clients/cpc/personal");
+    expect(JSON.parse(String(fetchStub.mock.calls[0][1].body))).toMatchObject({
+      ...BODY,
+      season: 2026,
+    });
     expect(ends.onError).not.toHaveBeenCalled();
   });
 

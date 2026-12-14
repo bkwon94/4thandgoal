@@ -4,6 +4,7 @@
  */
 import { spawnSync } from "node:child_process";
 import {
+  constants,
   cpSync,
   existsSync,
   mkdirSync,
@@ -32,11 +33,10 @@ const FIXTURES = {
 /* The packages that the report needs. The fixture client takes them even before the real client does. */
 const REPORT_PACKAGES = ["midseason", "sim"];
 
-/* A temp root with the exported schemas and a copy of the client `slug`. The copy takes midseason and sim, and its
-   season folder holds both package fixtures. The client build reads it through CLIENT_ROOT, so no file under clients/
-   changes. */
-export function fixtureRoot(slug = SLUG) {
-  const root = mkdtempSync(join(tmpdir(), "midseason-fixture-"));
+/* A temp root, with the prefix in its name, that holds the exported schemas and a copy of the client `slug`. The client
+   build reads it through CLIENT_ROOT, so no file under clients/ changes. */
+export function tempClientRoot(slug, prefix) {
+  const root = mkdtempSync(join(tmpdir(), prefix));
   const schemas = readdirSync(join(REPO_ROOT, "packages"))
     .map(valuesSchemaFile)
     .filter((path) => existsSync(join(REPO_ROOT, path)));
@@ -44,8 +44,17 @@ export function fixtureRoot(slug = SLUG) {
     mkdirSync(join(root, path, ".."), { recursive: true });
     cpSync(join(REPO_ROOT, path), join(root, path));
   }
+  cpSync(join(REPO_ROOT, "clients", slug), join(root, "clients", slug), {
+    recursive: true,
+    mode: constants.COPYFILE_FICLONE,
+  });
+  return root;
+}
+
+/* A temp root of the client `slug` that takes midseason and sim, and whose season folder holds both package fixtures. */
+export function fixtureRoot(slug = SLUG) {
+  const root = tempClientRoot(slug, "midseason-fixture-");
   const client = join(root, "clients", slug);
-  cpSync(join(REPO_ROOT, "clients", slug), client, { recursive: true });
   const toml = join(client, "client.toml");
   const values = parse(readFileSync(toml, "utf8"));
   values.packages = [
@@ -74,7 +83,7 @@ function runSteps(env, season) {
       return run.status ?? 1;
     }
     // Each check of the report skips a client with no report page, so a build with no page must fail here.
-    if (script === "build" && !existsSync(join("out", "midseason", season, "index.html"))) {
+    if (script === "build" && !existsSync(join("out", season, "midseason", "index.html"))) {
       console.error("The build of the midseason fixture has no report page.");
       return 1;
     }

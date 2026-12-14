@@ -1,5 +1,5 @@
 /**
- * The sim page at /sim/<season>/, one static page per season with a week sim file. It reads the newest week sim file,
+ * The sim page at /<season>/sim/, one static page per season with a week sim file. It reads the newest week sim file,
  * the avatars of the latest week, and the shell values. The browser picks the page block of Your team.
  */
 import type { Metadata } from "next";
@@ -28,7 +28,7 @@ export default async function SimRoute({ params }: Props) {
   const sim = latestWeekSim(season)!;
   return (
     <>
-      <TopBand {...shellProps()} pageHref={simHref(season)} />
+      <TopBand {...shellProps(season)} pageHref={simHref(season)} />
       <div className="bg-page">
         <PageColumn>
           <YourSimPage sim={sim} avatars={latestAvatars(Number(season))} />

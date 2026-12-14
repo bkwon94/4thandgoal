@@ -1112,3 +1112,14 @@ def test_the_real_check_of_a_follow_up_reads_the_earlier_answer_and_no_more(repo
     states = [c["data"]["state"] for c in chunks if c["type"] == "data-check"]
     print(f"\n{reply!r}: route {route['route']}, checks {states}")
     assert states[-1] == ("checked" if passes else "failed"), f"{reply!r} ended with {states}"
+
+
+@pytest.mark.parametrize(("season", "status"), [({"season": 2025}, 422), ({"season": 2026}, 200), ({}, 200)])
+def test_a_free_answer_of_another_season_is_422_with_no_claude_call(repo, fixture_raw_dir, season, status):
+    script = Script("standings", {}, _leader)
+    api = _api(repo, fixture_raw_dir, FakeJev(answer=Checks([True]).answer, choose=_choice), script.model())
+    response = _ask(api, "highest scoring team this season", **season)
+    assert response.status_code == status
+    if status == 422:
+        assert response.json()["detail"] == "The season 2025 is not the current season."
+    assert bool(script.requests) is (status == 200)

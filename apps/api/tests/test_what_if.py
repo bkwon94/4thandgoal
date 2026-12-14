@@ -242,3 +242,11 @@ def test_a_client_that_goes_away_after_100_ms_stops_the_sim_before_10000_runs(se
     assert len(lines) == 1 and "stopped after" in lines[0] and "the client went away" in lines[0]
     done = int(lines[0].split("stopped after ")[1].split(" of ")[0])
     assert 0 < done < 10_000
+
+
+@pytest.mark.parametrize(("season", "status"), [({"season": 2025}, 422), ({"season": 2026}, 200), ({}, 200)])
+def test_a_what_if_of_another_season_is_422(api, season, status):
+    response = api.post(WHAT_IF, json={"you": BO_GIRDS, **season})
+    assert response.status_code == status
+    if status == 422:
+        assert response.json()["detail"] == "The season 2025 is not the current season."

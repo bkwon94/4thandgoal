@@ -24,7 +24,7 @@ describe("the menu link of the sim package", () => {
     publicWithSims(10, [10]);
     expect((await import("./menu")).menuLink()).toEqual({
       label: "The Race",
-      href: "/sim/2026/",
+      href: "/2026/sim/",
     });
   });
 

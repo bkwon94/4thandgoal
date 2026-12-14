@@ -100,18 +100,29 @@ function schemaLines(schema, values, prefix = []) {
   return [...new Set(check.errors.map((error) => ruleLine(error, prefix)))];
 }
 
+/* The keys of a season table that a [values.<package>] table may not hold. The check names the season table for each. */
+const SEASON_KEYS = ["lock", "deadline_week"];
+
 /* One plain line per broken rule of the [values.<package>] tables. A table names league or a package of the list, and
-   the schema of its package checks it, as the model of each package does in the pipeline. */
-function tableLines(root, values) {
+   the schema of its package checks it, as the model of each package does in the pipeline. A key of the season table
+   gets a line that names the table of the current season `season`. */
+function tableLines(root, values, season) {
   const taken = ["league", ...values.packages];
   const lines = [];
   for (const [name, table] of Object.entries(values.values ?? {})) {
+    for (const key of SEASON_KEYS.filter((key) => key in table))
+      lines.push(
+        `- values.${name}.${key}: sits in the season table. Move it to [seasons.${season}].`,
+      );
     if (!taken.includes(name)) {
       lines.push(`- values.${name}: names a package that is not in the package list`);
       continue;
     }
+    const rest = Object.fromEntries(
+      Object.entries(table).filter(([key]) => !SEASON_KEYS.includes(key)),
+    );
     const schema = JSON.parse(readFileSync(join(root, valuesSchemaFile(name)), "utf8"));
-    lines.push(...schemaLines(schema, table, ["values", name]));
+    lines.push(...schemaLines(schema, rest, ["values", name]));
   }
   return lines;
 }
@@ -135,7 +146,11 @@ export function readClient(root, slug) {
           `- menu.${list}: The menu item for ${item.package} names a package that is not in the package list.`,
       ),
   );
-  const lines = [...omitted, ...tableLines(root, values)];
+  const season = currentSeason(
+    join(root, "clients", slug, "published"),
+    Object.keys(values.seasons).map(Number),
+  );
+  const lines = [...omitted, ...tableLines(root, values, season)];
   if (lines.length > 0) throw new ClientBuildError(`${file} breaks a rule:\n${lines.join("\n")}`);
   return values;
 }
@@ -168,13 +183,16 @@ function hasFile(dir, test) {
   return readdirSync(dir, { recursive: true }).some((path) => test(String(path)));
 }
 
-/* The latest season folder of the published data, or null when it holds none. */
-function latestSeasonDir(publishedDir) {
-  if (!existsSync(publishedDir)) return null;
-  const seasons = readdirSync(publishedDir)
-    .filter((name) => SEASON.test(name))
-    .sort();
-  return seasons.length > 0 ? join(publishedDir, seasons.at(-1)) : null;
+/* A week the site serves: its page file in a week folder of a published season. */
+const PUBLISHED_WEEK = /^week-\d{2}[\\/]page\.json$/;
+
+/* The current season of the client: the newest of `seasons` with a published week under `published`, else the newest
+   of `seasons`. GLOSSARY.md, "Current season" (ADR 0045). */
+export function currentSeason(published, seasons) {
+  const withWeek = seasons.filter((season) =>
+    hasFile(join(published, String(season)), (path) => PUBLISHED_WEEK.test(path)),
+  );
+  return Math.max(...(withWeek.length > 0 ? withWeek : seasons));
 }
 
 /* The route files of each package. A route file re-exports its page from src/app/_routes/, which Next does not route.
@@ -189,12 +207,27 @@ const ROUTES = {
       dynamic: true,
       needs: (published) => hasFile(published, (path) => path.endsWith("page.json")),
     },
+    // The season page of each season with a published week, with a link to each page of that season.
+    {
+      path: "[season]/page.tsx",
+      source: "@/app/_routes/season/page",
+      exports: ["default", "generateStaticParams", "generateMetadata"],
+      dynamic: true,
+      needs: (published) => hasFile(published, (path) => path.endsWith("page.json")),
+    },
   ],
   rankings: [
     {
       path: "rankings/page.tsx",
       source: "@/app/_routes/rankings/page",
       exports: ["default", "metadata"],
+    },
+    {
+      path: "[season]/rankings/page.tsx",
+      source: "@/app/_routes/rankings/season-page",
+      exports: ["default", "generateStaticParams", "metadata"],
+      dynamic: true,
+      needs: (published) => hasSeasonFile(published, "rankings.json"),
     },
   ],
   managers: [
@@ -203,14 +236,14 @@ const ROUTES = {
       source: "@/app/_routes/managers/page",
       exports: ["default", "generateStaticParams", "metadata"],
       dynamic: true,
-      needs: managersFile,
+      needs: (published) => hasSeasonFile(published, "managers.json"),
     },
     {
       path: "[season]/managers/[roster]/page.tsx",
       source: "@/app/_routes/managers/manager-page",
       exports: ["default", "generateStaticParams", "generateMetadata"],
       dynamic: true,
-      needs: managersFile,
+      needs: (published) => hasSeasonFile(published, "managers.json"),
     },
   ],
   waiver: [
@@ -232,7 +265,7 @@ const ROUTES = {
   // The sim page reads the newest week sim file, week-NN/sim.json. The season file of the midseason replay gives no route.
   sim: [
     {
-      path: "sim/[season]/page.tsx",
+      path: "[season]/sim/page.tsx",
       source: "@/app/_routes/sim/page",
       exports: ["default", "generateStaticParams", "generateMetadata"],
       dynamic: true,
@@ -242,7 +275,7 @@ const ROUTES = {
   ],
   midseason: [
     {
-      path: "midseason/[season]/page.tsx",
+      path: "[season]/midseason/page.tsx",
       source: "@/app/_routes/midseason/page",
       exports: ["default", "generateStaticParams", "generateMetadata"],
       dynamic: true,
@@ -265,8 +298,8 @@ const CLOSED_ROUTES = {
 
 /* The packages that Trades closed takes out of the menu, the home tools, and the Site answer. The analyzer code stays
    in the repo, so a build with a later Lock has the analyzer again. */
-function closedPackages(values, now) {
-  return tradesClosed(lockOf(values), now) ? ["analyzer"] : [];
+function closedPackages(values, season, now) {
+  return tradesClosed(lockOf(values, season), now) ? ["analyzer"] : [];
 }
 
 /* The home tool of each package that has one: a row of the Tools chapter of the home page, in the order of the chapter.
@@ -297,10 +330,12 @@ const HOME_BANNERS = {
    for a package of the list, so the week page of a client that omits the package holds none of its code. */
 const WEEK_TILES = { sim: "@/app/_routes/sim/week-tile" };
 
-/* The managers routes build only for the latest season, so its managers file gives their params. */
-function managersFile(published) {
-  const season = latestSeasonDir(published);
-  return season !== null && existsSync(join(season, "managers.json"));
+/* A season file of any season, such as 2026/managers.json. Each season with the file builds its season routes. */
+function hasSeasonFile(published, name) {
+  if (!existsSync(published)) return false;
+  return readdirSync(published).some(
+    (season) => SEASON.test(season) && existsSync(join(published, season, name)),
+  );
 }
 
 function headerLine(slug) {
@@ -402,28 +437,28 @@ function frontDoorOf(values) {
   return values.front_door ?? false;
 }
 
-/* The Lock of [values.analyzer] in ms since the epoch, or null when the client has none. */
-function lockOf(values) {
-  const lock = values.values?.analyzer?.lock;
+/* The Lock of the season table of `season` in ms since the epoch, or null when the season has none. */
+function lockOf(values, season) {
+  const lock = values.seasons[String(season)].lock;
   return lock === undefined ? null : Date.parse(lock);
 }
 
-/* The values of the client that the site reads. The site season is the latest season of the client. */
-function clientValuesText(slug, values, brand, copy, now) {
-  const seasons = Object.keys(values.seasons).map(Number);
+/* The values of the client that the site reads. The site season is the current season of the client. */
+function clientValuesText(slug, values, brand, copy, now, season) {
   const site = {
     slug,
     packages: values.packages,
-    season: Math.max(...seasons),
-    // The Sleeper league of the latest season. The Live names read its rosters and users in the browser.
-    leagueId: values.seasons[String(Math.max(...seasons))].league_id ?? null,
+    season,
+    firstSeason: Math.min(...Object.keys(values.seasons).map(Number)),
+    // The Sleeper league of the current season. The Live names read its rosters and users in the browser.
+    leagueId: values.seasons[String(season)].league_id ?? null,
     usageCode: values.usage_code ?? null,
     finder: values.values?.analyzer?.finder ?? false,
     // The Lock as ms since the epoch, so the site compares it with Date.now(). The schema asks for a UTC offset.
-    lock: lockOf(values),
+    lock: lockOf(values, season),
     // Trades closed is decided here, at build time, so the site needs no second code path in the browser.
-    tradesClosed: tradesClosed(lockOf(values), now),
-    deadlineWeek: values.values?.analyzer?.deadline_week ?? false,
+    tradesClosed: tradesClosed(lockOf(values, season), now),
+    deadlineWeek: values.seasons[String(season)].deadline_week ?? false,
     frontDoor: frontDoorOf(values),
     menu: menuOf(values),
     brand,
@@ -482,10 +517,32 @@ function wranglerText(slug) {
   return `${headerLine(slug)}\n${JSON.stringify(config, null, 2)}\n`;
 }
 
-/* The rule file of the Cloudflare Worker static assets. With the front door on, the old address /ask/ sends the visitor
-   to /, so a saved link still works. With the flag off, the hidden /ask/ page must serve, so the file goes. Next.js
-   copies public/ into out/, and the Worker reads out/_redirects. */
-const REDIRECTS = "/ask / 301\n/ask/ / 301\n";
+/* The rule file of the Cloudflare Worker static assets. Next.js copies public/ into out/, and the Worker reads
+   out/_redirects. With the front door on, the old address /ask/ sends the visitor to /. With the flag off, the hidden
+   /ask/ page must serve, so the file has no /ask/ rule. */
+const ASK_REDIRECTS = ["/ask / 301", "/ask/ / 301"];
+
+/* The seasons with a page of the report and of The Race. The old URL /<feature>/<season>/ of each one sends the
+   visitor to /<season>/<feature>/, so a link that a manager shared before still opens the page. */
+const SEASON_PAGES = {
+  midseason: (season) => existsSync(join(season, "midseason.json")),
+  sim: (season) => hasFile(season, (path) => /^week-\d{2}[\\/]sim\.json$/.test(path)),
+};
+
+function seasonRedirects(published, packages) {
+  if (!existsSync(published)) return [];
+  const seasons = readdirSync(published).filter((season) => SEASON.test(season));
+  return Object.entries(SEASON_PAGES)
+    .filter(([name]) => packages.includes(name))
+    .flatMap(([name, hasPage]) =>
+      seasons
+        .filter((season) => hasPage(join(published, season)))
+        .flatMap((season) => [
+          `/${name}/${season} /${season}/${name}/ 301`,
+          `/${name}/${season}/ /${season}/${name}/ 301`,
+        ]),
+    );
+}
 
 function writeFile(file, text) {
   mkdirSync(dirname(file), { recursive: true });
@@ -505,7 +562,8 @@ export function buildClient({
   const published = join(root, "clients", slug, "published");
   rmSync(join(site, ROUTE_GROUP), { recursive: true, force: true });
   rmSync(join(site, GENERATED_DIR), { recursive: true, force: true });
-  const closed = closedPackages(values, now);
+  const season = currentSeason(published, Object.keys(values.seasons).map(Number));
+  const closed = closedPackages(values, season, now);
   for (const name of values.packages) {
     for (const route of closed.includes(name) ? CLOSED_ROUTES[name] : ROUTES[name]) {
       if (route.needs && !route.needs(published)) continue;
@@ -518,7 +576,7 @@ export function buildClient({
   const logo = copyAssets(root, slug, site);
   writeFile(
     join(site, GENERATED_DIR, "client-values.ts"),
-    clientValuesText(slug, values, { sets: setsOf(brand), logo }, copy, now),
+    clientValuesText(slug, values, { sets: setsOf(brand), logo }, copy, now, season),
   );
   writeFile(
     join(site, GENERATED_DIR, "brand.css"),
@@ -526,7 +584,11 @@ export function buildClient({
   );
   copyPublished(published, join(site, "public"));
   const redirects = join(site, "public", "_redirects");
-  if (frontDoorOf(values)) writeFile(redirects, REDIRECTS);
+  const rules = [
+    ...(frontDoorOf(values) ? ASK_REDIRECTS : []),
+    ...seasonRedirects(published, values.packages),
+  ];
+  if (rules.length > 0) writeFile(redirects, `${rules.join("\n")}\n`);
   else rmSync(redirects, { force: true });
   writeFile(join(site, "wrangler.jsonc"), wranglerText(slug));
   return values;
