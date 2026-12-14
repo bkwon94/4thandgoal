@@ -1,4 +1,7 @@
 import { describe, expect, it } from "bun:test";
+import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   addCommand,
   allowedTools,
@@ -8,6 +11,8 @@ import {
   LABEL,
   mapDecision,
   mapPrompt,
+  namesOutcome,
+  ROOT,
   staleCommand,
   worktreePath,
   parseCli,
@@ -118,6 +123,10 @@ describe("the tool list of the headless run", () => {
     }
     expect(tools.some((tool) => /^Bash\(git push(:|\))/.test(tool))).toBe(false);
   });
+
+  it("allows the name check of the PR title and body", () => {
+    expect(allowedTools("upkeep-map-2026-12-16")).toContain("Bash(python3 scripts/names.py:*)");
+  });
 });
 
 describe("the base of a run", () => {
@@ -175,6 +184,13 @@ describe("the prompt of the map step", () => {
     );
   });
 
+  it("checks the PR title and body for a name before it opens the PR", () => {
+    expect(prompt).toContain("Write the PR body to the file .verify/pr-body.md.");
+    expect(prompt).toContain('Run python3 scripts/names.py .verify/pr-body.md "<title>".');
+    expect(prompt).toContain('Fix each hit, and open the PR only after "Hits: none".');
+    expect(prompt).toContain("--body-file .verify/pr-body.md");
+  });
+
   it("opens the PR on the base branch and ends with one outcome line", () => {
     expect(prompt).toContain("gh pr create --base main --head upkeep-map-2026-12-16");
     expect(prompt.split("\n").at(-1)).toBe(
@@ -221,5 +237,31 @@ describe("the worktree of a step", () => {
     expect(worktreePath(stdout)).toBe(
       "/Users/me/repos/4thandgoal/.claude/worktrees/upkeep-map-2026-12-16",
     );
+  });
+});
+
+describe("the name check of a changed step", () => {
+  const root = mkdtempSync(join(tmpdir(), "upkeep-names-"));
+  mkdirSync(join(root, "scripts"));
+  copyFileSync(join(ROOT, "scripts", "names.py"), join(root, "scripts", "names.py"));
+  mkdirSync(join(root, "clients", "test", "data", "2026"), { recursive: true });
+  writeFileSync(
+    join(root, "clients", "test", "data", "2026", "users.json"),
+    JSON.stringify([{ display_name: "Zed Quill", metadata: { team_name: "Gravel Owls" } }]),
+  );
+  const url = "https://github.com/bkwon94/4thandgoal/pull/185";
+  const changed = { kind: "changed", url };
+
+  it("blocks a PR whose body names a team", () => {
+    const pr = { title: "docs(verify-map): refresh the feature map", body: "## Why\nThe Gravel Owls page moved." };
+    expect(namesOutcome(changed, pr, root)).toEqual({
+      kind: "blocked",
+      reason: `the PR ${url} names a manager or a team in its title or body`,
+    });
+  });
+
+  it("keeps a PR with no name as changed", () => {
+    const pr = { title: "docs(verify-map): refresh the feature map", body: "## Why\nThe standings page moved." };
+    expect(namesOutcome(changed, pr, root)).toEqual(changed);
   });
 });
