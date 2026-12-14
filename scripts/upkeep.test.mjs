@@ -6,6 +6,12 @@ import {
   addCommand,
   allowedTools,
   baseBranch,
+  briefCommand,
+  parseBrief,
+  rulesDecision,
+  rulesPrompt,
+  rulesTools,
+  STEP_NAMES,
   claudeCommand,
   fetchCommand,
   LABEL,
@@ -263,5 +269,82 @@ describe("the name check of a changed step", () => {
   it("keeps a PR with no name as changed", () => {
     const pr = { title: "docs(verify-map): refresh the feature map", body: "## Why\nThe standings page moved." };
     expect(namesOutcome(changed, pr, root)).toEqual(changed);
+  });
+});
+
+describe("the rules step", () => {
+  const BRIEF = "fix PR: #158 Count the Judge rounds only after the last change of the test file\nred main: 2026-12-11 b81f8df9\nok: 2 corrections\n";
+
+  it("runs after the map step, and --only rules chooses it", () => {
+    expect(STEP_NAMES).toEqual(["map", "rules"]);
+    expect(parseCli(["run", "--only", "rules"]).values.only).toBe("rules");
+  });
+
+  it("reads the brief of scripts/corrections.mjs with node", () => {
+    expect(briefCommand().slice(1)).toEqual(["scripts/corrections.mjs"]);
+    expect(briefCommand()[0]).toBe(process.execPath);
+  });
+
+  it("skips an empty brief and calls no model", () => {
+    const brief = parseBrief("ok: 0 corrections\n");
+    expect(brief).toEqual({ lines: [] });
+    expect(rulesDecision(brief, { force: false })).toEqual({
+      run: false,
+      line: "skip: rules: 0 corrections",
+    });
+  });
+
+  it("runs on a brief with a line, and on an empty brief with --force", () => {
+    const brief = parseBrief(BRIEF);
+    expect(brief.lines).toHaveLength(2);
+    expect(rulesDecision(brief, { force: false })).toEqual({ run: true, line: "run: rules: 2 corrections" });
+    expect(rulesDecision({ lines: [] }, { force: true })).toEqual({
+      run: true,
+      line: "run: rules: 0 corrections, forced",
+    });
+  });
+
+  it("throws on a brief with no ok line", () => {
+    expect(() => parseBrief("fail: gh auth")).toThrow("scripts/corrections.mjs printed no ok line");
+  });
+
+  it("puts each line of the brief in the prompt of /pstack:correct", () => {
+    const prompt = rulesPrompt("upkeep-rules-2026-12-16", "main", parseBrief(BRIEF).lines);
+    expect(prompt).toStartWith("/pstack:correct");
+    expect(prompt).toContain("fix PR: #158 Count the Judge rounds only after the last change of the test file");
+    expect(prompt).toContain("red main: 2026-12-11 b81f8df9");
+  });
+
+  it("asks for a proof on a past mistake, a row of the rule table, make check-fast, and no name", () => {
+    const prompt = rulesPrompt("upkeep-rules-2026-12-16", "main", ["red main: 2026-12-11 b81f8df9"]);
+    expect(prompt).toContain("Prove each new check on a past mistake");
+    expect(prompt).toContain('Add one row to the table "Rules and their checks" of AGENTS.md for each new check.');
+    expect(prompt).toContain("Run make check-fast.");
+    expect(prompt).toContain("Never name a league manager or a team");
+    expect(prompt).toContain("Run python3 scripts/names.py .verify/pr-body.md");
+    expect(prompt).toContain("gh pr create --base main --head upkeep-rules-2026-12-16");
+    expect(prompt.split("\n").at(-1)).toBe(
+      "End your last message with one line: outcome: clean, outcome: changed <PR URL>, or outcome: blocked: <reason>.",
+    );
+  });
+
+  it("lets the agent run make check-fast and the checks, with no merge and no force push", () => {
+    const tools = rulesTools("upkeep-rules-2026-12-16");
+    expect(tools).toContain("Bash(make check-fast:*)");
+    expect(tools).toContain("Bash(git push -u origin upkeep-rules-2026-12-16)");
+    for (const tool of tools) {
+      expect(tool).not.toContain("gh pr merge");
+      expect(tool).not.toContain("--force");
+    }
+  });
+
+  it("starts claude with the prompt and the tools of the rules step", () => {
+    const prompt = rulesPrompt("upkeep-rules-2026-12-16", "main", ["red main: 2026-12-11 b81f8df9"]);
+    const argv = claudeCommand("upkeep-rules-2026-12-16", "main", "/pstack", {
+      prompt,
+      tools: rulesTools("upkeep-rules-2026-12-16"),
+    });
+    expect(argv).toContain(prompt);
+    expect(argv).toContain("Bash(make check-fast:*)");
   });
 });

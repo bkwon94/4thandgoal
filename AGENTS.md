@@ -58,6 +58,7 @@ Brian installs it one time in the main checkout with `node scripts/upkeep.mjs in
 
 Each rule has a check that fails on a break. When Brian corrects an agent, add the rule and its check here in the same change.
 `/pstack:reflect` reviews one session. `/pstack:correct` holds a repeated mistake with a check and adds its row to this table.
+The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node scripts/corrections.mjs` (ADR 0046). Brian merges its PR.
 
 | Rule | Check |
 | --- | --- |

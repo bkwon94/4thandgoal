@@ -1,7 +1,7 @@
 # A daily job runs the upkeep skills
 
 This ADR adds to ADR 0042 and ADR 0043. The pstack skill `maintain-verification-skill` keeps the feature map of
-`4ag:verify` true. It ran one time, by hand, as PR #140, and nothing starts a second run. Brian decided in the plan
+`4ag:verify` true, and the pstack skill `correct` holds a repeated mistake with a check. It ran one time, by hand, as PR #140, and nothing starts a second run. Brian decided in the plan
 `.scratch/upkeep-loop/PLAN.md` to start the upkeep skills from a daily job on the Mac, with no typed command.
 
 ## The facts
@@ -48,6 +48,15 @@ This ADR adds to ADR 0042 and ADR 0043. The pstack skill `maintain-verification-
    `verdict`, as a PR of `4ag:fix`.
 9. **Each step ends with one outcome line.** `outcome: clean`, `outcome: changed <PR URL>`, or
    `outcome: blocked: <reason>`. A run with no outcome line from the agent is blocked.
+10. **The rules step runs after the map step on the corrections brief.** `node scripts/corrections.mjs` prints one line
+    per correction of the last 7 days: a merged PR of a `bug-` branch, a failed run of `check.yml` on `main`, a FAIL of
+    Brian under "Test verdicts" in a PR comment, and a feedback memory changed in the window. Its last line is
+    `ok: <N> corrections`. With no line the step prints `skip: rules: 0 corrections` and calls no model. Else it runs
+    `/pstack:correct` with the brief in the prompt, in the worktree `upkeep-rules-<date>`, with the limits and the
+    name check of the map step. The agent proves each new check on a past mistake, adds its row to the table "Rules
+    and their checks" of `AGENTS.md`, and runs `make check-fast`. `--only rules` runs only this step. The cost: the
+    brief reads the names and the descriptions of local memory files, and only the prompt and the name check keep a
+    name out of the PR.
 
 ## What still holds
 

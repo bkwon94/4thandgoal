@@ -1,10 +1,12 @@
 /**
  * The upkeep job: a launchd job runs `node scripts/upkeep.mjs run` each day at 18:00 (ADR 0046).
  * The map step reads `bin/verify map stale`. On a stale feature it runs the pstack skill maintain-verification-skill
- * headless in a worktree of the base, and the agent opens at most one PR to the base branch. The job never merges.
+ * headless in a worktree of the base. The rules step reads the brief of `scripts/corrections.mjs`. On a brief with a
+ * line it runs the pstack skill correct the same way. The agent of each step opens at most one PR to the base branch.
+ * The job never merges.
  *
  * Run `node scripts/upkeep.mjs <run|install|uninstall|status> [<option> ...]`.
- * - run [--dry-run] [--force] [--only map] [--base <ref>]: --dry-run prints each command and calls no model. The
+ * - run [--dry-run] [--force] [--only map|rules] [--base <ref>]: --dry-run prints each command and calls no model. The
  *   default base is origin/main.
  * - install [--dry-run] [--label <label>] [--run-args "<args>"]: writes and loads the plist.
  * - uninstall [--label <label>] and status [--label <label>].
@@ -162,23 +164,73 @@ export const addCommand = (branch, base) => ["python3", "-B", "scripts/worktree.
 
 const BODY_FILE = ".verify/pr-body.md";
 
+const worktreeLines = (branch, target) => [
+  `You work in a worktree of ${target} on the branch ${branch}. Run each command from the root of this worktree.`,
+  "Send one command per Bash call, with no cd and no chain of commands.",
+  "Give this rule to each subagent that you start.",
+];
+
+const pullRequestLines = (branch, target, firstSteps) => [
+  "The repo is public. A PR title and body never name a league manager or a team.",
+  `Write the PR body to the file ${BODY_FILE}.`,
+  `Run python3 scripts/names.py ${BODY_FILE} "<title>".`,
+  'Fix each hit, and open the PR only after "Hits: none".',
+  `For changed: ${firstSteps}commit, run git push -u origin ${branch}, then gh pr create --base ${target} --head ${branch} --body-file ${BODY_FILE}. Never merge. Never force push.`,
+  "End your last message with one line: outcome: clean, outcome: changed <PR URL>, or outcome: blocked: <reason>.",
+];
+
 export function mapPrompt(branch, target) {
   return [
     `/pstack:maintain-verification-skill The target is the skill 4ag:verify of this repo: ${SKILL_FILE} and its feature map ${MAP_FOLDER}.`,
     `Edit only files under ${MAP_FOLDER}. Never edit product code.`,
     `Report a fault of ${SKILL_FILE} in the PR body, and do not edit it.`,
-    `You work in a worktree of ${target} on the branch ${branch}. Run each command from the root of this worktree.`,
-    "Send one command per Bash call, with no cd and no chain of commands.",
-    "Give this rule to each subagent that you start.",
+    ...worktreeLines(branch, target),
     "Read AGENTS.md first. Check lsof before a launch, and never stop a process that you did not start.",
     "The app has no model key. Report each recipe bullet that needs an answer of Claude as out of reach, with the cause: the app has no model key.",
-    "The repo is public. A PR title and body never name a league manager or a team.",
-    `Write the PR body to the file ${BODY_FILE}.`,
-    `Run python3 scripts/names.py ${BODY_FILE} "<title>".`,
-    'Fix each hit, and open the PR only after "Hits: none".',
-    `For changed: run bin/verify map check, commit, run git push -u origin ${branch}, then gh pr create --base ${target} --head ${branch} --body-file ${BODY_FILE}. Never merge. Never force push.`,
-    "End your last message with one line: outcome: clean, outcome: changed <PR URL>, or outcome: blocked: <reason>.",
+    ...pullRequestLines(branch, target, "run bin/verify map check, "),
   ].join("\n");
+}
+
+export function rulesPrompt(branch, target, brief) {
+  return [
+    "/pstack:correct The target is this repo. The brief below lists the corrections of agents in the last 7 days, one line each.",
+    ...(brief.length ? brief : ["The brief has no line. Read the recent commits for the mistakes."]),
+    "Prove each new check on a past mistake: run it on the file or the commit of that mistake, and show that it fails there.",
+    'Add one row to the table "Rules and their checks" of AGENTS.md for each new check.',
+    "Run make check-fast. It must pass.",
+    "Never name a league manager or a team in a check, a test, a fixture, a commit, or the PR.",
+    "In the PR body, name each mistake class with its proof on a past mistake.",
+    ...worktreeLines(branch, target),
+    "Read AGENTS.md first.",
+    ...pullRequestLines(branch, target, ""),
+  ].join("\n");
+}
+
+export const rulesTools = (branch) => [
+  ...allowedTools(branch),
+  "Bash(make check-fast:*)",
+  "Bash(bun test:*)",
+  "Bash(node scripts/:*)",
+  "Bash(python3 -B scripts/:*)",
+];
+
+export const briefCommand = () => [process.execPath, "scripts/corrections.mjs"];
+
+export function parseBrief(text) {
+  if (!/^ok: \d+ corrections?$/m.test(text))
+    throw new Error(`scripts/corrections.mjs printed no ok line: ${text.trim()}`);
+  const lines = text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => /^(fix PR|red main|FAIL comment|memory): /.test(line));
+  return { lines };
+}
+
+export function rulesDecision({ lines }, { force }) {
+  const count = `${lines.length} corrections`;
+  if (lines.length > 0) return { run: true, line: `run: rules: ${count}` };
+  if (force) return { run: true, line: `run: rules: ${count}, forced` };
+  return { run: false, line: `skip: rules: ${count}` };
 }
 
 export function namesOutcome(outcome, { title, body }, root = ROOT) {
@@ -207,12 +259,17 @@ const pstackFolder = () =>
   JSON.parse(readFileSync(join(homedir(), ".claude", "plugins", "installed_plugins.json"), "utf8"))
     .plugins[PSTACK][0].installPath;
 
-export const claudeCommand = (branch, target, pstack) => [
+export const claudeCommand = (
+  branch,
+  target,
+  pstack,
+  { prompt = mapPrompt(branch, target), tools = allowedTools(branch) } = {},
+) => [
   "env",
   ...MODEL_KEYS.flatMap((key) => ["-u", key]),
   "claude",
   "-p",
-  mapPrompt(branch, target),
+  prompt,
   "--model",
   "opus",
   "--plugin-dir",
@@ -223,7 +280,7 @@ export const claudeCommand = (branch, target, pstack) => [
   "stream-json",
   "--verbose",
   "--allowedTools",
-  ...allowedTools(branch),
+  ...tools,
 ];
 
 const shown = (argv) =>
@@ -329,12 +386,34 @@ async function mapStep({ dryRun, force, base }, write) {
   const decision = mapDecision(parseStale(stale.out), { force });
   write(decision.line);
   if (!decision.run) return { models: 0 };
-  const branch = `upkeep-map-${today()}`;
+  return agentStep("map", { dryRun, base }, write, (branch, target) =>
+    claudeCommand(branch, target, pstackFolder()),
+  );
+}
+
+async function rulesStep({ dryRun, force, base }, write) {
+  const made = step(briefCommand(), write);
+  if (made.code !== 0)
+    return { models: 0, outcome: { kind: "blocked", reason: "scripts/corrections.mjs failed" } };
+  const brief = parseBrief(made.out);
+  const decision = rulesDecision(brief, { force });
+  write(decision.line);
+  if (!decision.run) return { models: 0 };
+  return agentStep("rules", { dryRun, base }, write, (branch, target) =>
+    claudeCommand(branch, target, pstackFolder(), {
+      prompt: rulesPrompt(branch, target, brief.lines),
+      tools: rulesTools(branch),
+    }),
+  );
+}
+
+async function agentStep(name, { dryRun, base }, write, agentFor) {
+  const branch = `upkeep-${name}-${today()}`;
   const add = addCommand(branch, base);
-  const agent = claudeCommand(branch, baseBranch(base), pstackFolder());
+  const agent = agentFor(branch, baseBranch(base));
   if (dryRun) {
     for (const argv of [add, agent]) write(`$ ${shown(argv)}`);
-    write("skip: map: dry run, no model call");
+    write(`skip: ${name}: dry run, no model call`);
     return { models: 0 };
   }
   const added = step(add, write);
@@ -352,7 +431,8 @@ async function mapStep({ dryRun, force, base }, write) {
   return { models: 1, outcome };
 }
 
-const STEPS = { map: mapStep };
+const STEPS = { map: mapStep, rules: rulesStep };
+export const STEP_NAMES = Object.keys(STEPS);
 
 async function runCommand({ "dry-run": dryRun, force, only, base }, write) {
   const names = only ? [only] : Object.keys(STEPS);
