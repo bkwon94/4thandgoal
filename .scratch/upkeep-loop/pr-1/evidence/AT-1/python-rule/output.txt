@@ -1,0 +1,5 @@
+$ node scripts/python-rule.mjs
+--- stdout
+ok: 87 kept files, 0 offenses
+--- stderr
+exit code: 0

@@ -1,0 +1,4 @@
+$ rm scripts/probe_rule.py
+--- stdout
+--- stderr
+exit code: 0

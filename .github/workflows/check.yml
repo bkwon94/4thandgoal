@@ -110,6 +110,11 @@ jobs:
             !/clients/*/data/**/stats.json
           sparse-checkout-cone-mode: false
 
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
       - name: Run the check of the root scripts
         if: github.event_name != 'pull_request'
         run: make check-scripts

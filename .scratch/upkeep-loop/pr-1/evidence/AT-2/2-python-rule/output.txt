@@ -1,0 +1,6 @@
+$ node scripts/python-rule.mjs
+--- stdout
+scripts/probe_rule.py: a new Python script. Brian wants no new Python in scripts/ or bin/: write it as a .mjs file with a bun:test test.
+fail: 85 kept files, 1 offense
+--- stderr
+exit code: 1

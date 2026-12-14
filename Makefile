@@ -32,11 +32,13 @@ api-check-fast = make -C apps/api check-fast
 # package, and a change in a package always selects the site, because the site depends on each package.
 package-check = $(if $(wildcard packages/$(1)/python),make -C packages/$(1)/python $(2); ,echo "The site check covers it."; )
 
-# The root scripts have their own tests, such as the Test verdict rule of scripts/verdict.py. They use only the
-# Python standard library, and each test file uses 1 second of CPU time or less, so both targets run them first.
+# The root scripts have their own tests, such as the Test verdict rule of scripts/verdict.py. A Python test uses only the
+# Python standard library, and each Python test file uses 1 second of CPU time or less, so both targets run them first.
+# A .mjs script has a bun:test test. The path ./scripts needs its "./": without it, Bun reads a name filter.
 # The -B flag writes no __pycache__, so a run leaves the tree clean. unittest discover enters only a folder with an
 # __init__.py, so scripts/slow/__init__.py lets the full check run the slow tests, which the scripts lane leaves out.
-scripts-check = python3 -B -m unittest discover -s scripts -p 'test_*.py'
+scripts-bun = bun test ./scripts
+scripts-check = $(scripts-bun) && python3 -B -m unittest discover -s scripts -p 'test_*.py'
 
 # With BASE set, only the apps and the packages that a change since the merge base selects run: each changed member,
 # and each member that needs it. A change outside apps/ and packages/, such as a root file, selects every one,
@@ -57,7 +59,7 @@ PIPELINE_TESTS = $(if $(SELECTION),$(eval PIPELINE_TESTS := $(call select,--pipe
 APPS = $(if $(SELECTION),$(filter $(ALL_APPS),$(CHANGED)),$(ALL_APPS))
 PY_APPS = $(filter-out site,$(APPS))
 # The lanes of check-fast. Each lane is one shell command. The scripts lane fails a test file that uses over 1 second of CPU time.
-scripts-lane = echo "==> scripts: check-fast"; python3 -B scripts/scripts_lane.py scripts
+scripts-lane = echo "==> scripts: check-fast"; $(scripts-bun) && python3 -B scripts/scripts_lane.py scripts
 site-lane = echo "==> site: check-fast"; $(site-check-fast)
 # A heavy run takes one of the 2 slots of the Mac, and a third run waits. See scripts/heavy_run.py.
 heavy-run = python3 -B scripts/heavy_run.py
