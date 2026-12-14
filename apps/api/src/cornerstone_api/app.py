@@ -138,7 +138,7 @@ def _what_if_limit(request: Request) -> None:
 
 
 def refresh_sources_on_start(settings: Settings, sources: Mapping[str, Sources]) -> None:
-    """Refresh the slow sources of each client, for the season that Sleeper is in, with the normal max age.
+    """Refresh the slow sources of each client, for its current season, with the normal max age.
 
     The normal max age keeps a fresh file, so the refresh fetches only the old files again.
     It runs in a background thread at start. Any error logs a warning and never raises, so the app keeps running,
@@ -146,7 +146,8 @@ def refresh_sources_on_start(settings: Settings, sources: Mapping[str, Sources])
     """
     for slug, each in sources.items():
         try:
-            each.refresh_current_season()
+            if each.refresh_current_season() is None:
+                logger.info("Sleeper has left the current season of %s, so the start-up refresh does nothing", slug)
         except Exception as error:  # noqa: BLE001 - the app keeps running after a failed refresh
             logger.warning("The start-up refresh of the slow sources of %s failed (%s)", slug, type(error).__name__)
 

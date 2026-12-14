@@ -1,0 +1,28 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - heading "Ask about 💿 🐑" [level=1]
+    - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+    - button "Clear"
+    - article "Who has the highest scoring team this season?":
+      - paragraph: Who has the highest scoring team this season?
+      - status:
+        - list "Steps":
+          - listitem: Reading the standings
+      - paragraph: Chili's Baby Back Gibbs has the highest scoring team this season, with 1,539.30 points through week 13. Lil Fridge is second with 1,473.64 points.
+      - status: Checked
+      - button "Your season"
+    - group "Suggestions":
+      - button "More"
+      - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+      - 'button "Weak spots: QB ranks 6th of 12"'
+      - 'button "Playoff race: Clinched, seed 4"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+- alert
