@@ -7,7 +7,7 @@
 import { usePathname } from "next/navigation";
 import { LiveNames, type PublishedTeam } from "@cpc/league/live-names";
 
-const MIDSEASON = "/midseason/";
+const MIDSEASON = /^\/\d{4}\/midseason\//;
 
 export function LiveNamesPart({
   leagueId,
@@ -19,5 +19,5 @@ export function LiveNamesPart({
   // Outside the router, such as in a test, usePathname gives null, so the part reads the address of the window.
   const path = usePathname() ?? (typeof window === "undefined" ? "" : window.location.pathname);
   if (leagueId === null) return null;
-  return <LiveNames leagueId={leagueId} teams={teams} on={!path.startsWith(MIDSEASON)} />;
+  return <LiveNames leagueId={leagueId} teams={teams} on={!MIDSEASON.test(path)} />;
 }

@@ -42,7 +42,7 @@ describe("the fixture client of the midseason report", () => {
     const site = join(root, "apps", "site");
     buildClient({ slug: "cpc", root, site });
     expect(
-      existsSync(join(site, "src", "app", "(client)", "midseason", "[season]", "page.tsx")),
+      existsSync(join(site, "src", "app", "(client)", "[season]", "midseason", "page.tsx")),
     ).toBe(true);
     expect(existsSync(join(site, "public", "2026", "sim.json"))).toBe(true);
   });

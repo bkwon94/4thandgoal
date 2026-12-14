@@ -10,7 +10,8 @@ The midseason report is one long page per season in three acts: How We Got Here,
 
 ## How to get to it (user POV)
 
-- Open the route `/midseason/<season>/`.
+- Open the route `/<season>/midseason/`.
+- Ask the front door "where is the midseason report", then choose the link `Open the Midseason Report` of the answer.
 
 ## Driving it with verify
 
@@ -19,7 +20,7 @@ Preconditions:
 - An instance of `cpc` is live, and `bin/verify doctor` passes each check.
 - No browser session is open.
 
-- **Open the report.** Open the report of the current season on a phone. Run `bin/verify browser open /midseason/<season>/ --size phone`, `bin/verify browser expect --text "<season> Midseason Report // Week 8"`, and `bin/verify browser expect --role heading --name "The Title Race"`. The eyebrow and the Title Race show.
+- **Open the report.** Open the report of the current season on a phone. Run `bin/verify browser open /<season>/midseason/ --size phone`, `bin/verify browser expect --text "<season> Midseason Report // Week 8"`, and `bin/verify browser expect --role heading --name "The Title Race"`. The eyebrow and the Title Race show.
 - **Proof of the top.** Capture the top of the report. Run `bin/verify browser snapshot --aria --path <proof>/report.aria.txt` and `bin/verify browser screenshot --path <proof>/report.png`. The snapshot holds the three acts.
 - **Jump to an act.** Choose the link "What Comes Next" of the table of contents. Run `bin/verify browser click --role link --name "What Comes Next"` and `bin/verify browser expect --role heading --name "The Look Ahead"`. The page moves to the third act.
 - **Sim the season.** Scroll to the sim, and choose "Sim the season". Run `bin/verify browser scroll --role heading --name "Sim the Rest of the Season"`, `bin/verify browser click --role button --name "Sim the season"`, and `bin/verify browser expect --selector 'role=region[name="The replay"] >> role=status >> text=/final/' --wait 30`. The replay starts with a status such as "Week 9 final".
@@ -30,6 +31,7 @@ Preconditions:
 ## Gotchas
 
 - The menu of `cpc` has no row for the report, so the route is the one entry point.
+- The old URL `/midseason/<season>/` answers 301 on the Worker only. The site server of `bin/verify launch` reads no `_redirects`, so it answers 404 there.
 - The report of the current season is the report of week 8 in the data of `cpc`. A later week does not change it.
 - A season with no report gives the 404 page, such as the next season of the state `two-seasons`.
 - The status of the replay is empty before the first sim. Each sim draws again, so the champion of the status can differ.

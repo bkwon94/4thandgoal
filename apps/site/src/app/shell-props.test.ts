@@ -46,11 +46,11 @@ describe("menuPages", () => {
   });
 
   it("gives the sim page a destination, The Race, with the short label Race (AT-50)", () => {
-    const links = { ...LINKS, sim: () => ({ label: "The Race", href: "/sim/2026/" }) };
+    const links = { ...LINKS, sim: () => ({ label: "The Race", href: "/2026/sim/" }) };
     const pages = menuPages([{ page: "home" }, { package: "sim" }], links, "/");
     expect(pages).toEqual([
       { kind: "home", label: "Home", short: "Home", href: "/" },
-      { kind: "sim", label: "The Race", short: "Race", href: "/sim/2026/" },
+      { kind: "sim", label: "The Race", short: "Race", href: "/2026/sim/" },
     ]);
   });
 
@@ -62,7 +62,7 @@ describe("menuPages", () => {
   it("lists no midseason item, because a sixth item overflows the pill bar of CPC at 1280px", () => {
     const links = {
       ...LINKS,
-      midseason: () => ({ label: "Midseason Report", href: "/midseason/2026/" }),
+      midseason: () => ({ label: "Midseason Report", href: "/2026/midseason/" }),
     };
     const pages = menuPages(
       [{ package: "rankings" }, { package: "midseason", label: "Midseason Report" }],

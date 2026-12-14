@@ -410,11 +410,11 @@ describe("the client build", () => {
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
+      "(client)/[season]/midseason/page.tsx",
       "(client)/ask/page.tsx",
-      "(client)/midseason/[season]/page.tsx",
     ]);
     const route = readFileSync(
-      join(repo.site, "src", "app", "(client)", "midseason", "[season]", "page.tsx"),
+      join(repo.site, "src", "app", "(client)", "[season]", "midseason", "page.tsx"),
       "utf8",
     );
     expect(route).toContain(
@@ -452,11 +452,11 @@ describe("the client build", () => {
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
       "(client)/[season]/[week]/page.tsx",
+      "(client)/[season]/sim/page.tsx",
       "(client)/ask/page.tsx",
-      "(client)/sim/[season]/page.tsx",
     ]);
     const route = readFileSync(
-      join(repo.site, "src", "app", "(client)", "sim", "[season]", "page.tsx"),
+      join(repo.site, "src", "app", "(client)", "[season]", "sim", "page.tsx"),
       "utf8",
     );
     expect(route).toContain(
@@ -756,6 +756,22 @@ describe("the client build", () => {
     const off = repoClient("cpc", false);
     buildClient(off);
     expect(existsSync(join(off.site, "public", "_redirects"))).toBe(false);
+  });
+
+  it("writes a _redirects rule that sends each old season URL of the report and The Race to its new URL", () => {
+    for (const on of [true, false]) {
+      const repo = repoClient("cpc", on);
+      published(repo.root, "cpc", "2026/week-10/page.json");
+      published(repo.root, "cpc", "2026/week-10/sim.json");
+      published(repo.root, "cpc", "2026/midseason.json");
+      buildClient(repo);
+      const rules = readFileSync(join(repo.site, "public", "_redirects"), "utf8").split("\n");
+      expect(rules).toContain("/midseason/2026 /2026/midseason/ 301");
+      expect(rules).toContain("/midseason/2026/ /2026/midseason/ 301");
+      expect(rules).toContain("/sim/2026 /2026/sim/ 301");
+      expect(rules).toContain("/sim/2026/ /2026/sim/ 301");
+      expect(rules.some((rule) => rule.startsWith("/ask"))).toBe(on);
+    }
   });
 
   it("takes the front door as off when client.toml omits it", () => {

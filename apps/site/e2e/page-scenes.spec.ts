@@ -103,7 +103,7 @@ test.describe(`the static heroes of ${CLIENT}`, () => {
 
   test("the report has no scene, and its opener is static (AT-35, AT-44)", async ({ page }) => {
     test.skip(!MIDSEASON, `${CLIENT} has no midseason report`);
-    await open(page, `/midseason/${SEASON}/`);
+    await open(page, `/${SEASON}/midseason/`);
     await expectStatic(page, MIDSEASON!.opener.title);
     await expect(page.locator(CANVAS)).toHaveCount(0);
   });

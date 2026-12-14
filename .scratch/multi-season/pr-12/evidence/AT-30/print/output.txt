@@ -1,0 +1,6 @@
+$ uv run --exact --package cornerstone python -c 'from cornerstone.publish import midseason_page_url; print(midseason_page_url("cpc", 2026))'
+--- stdout
+https://cpc.4thandgoal.app/2026/midseason/
+--- stderr
+Installed 12 packages in 8ms
+exit code: 0

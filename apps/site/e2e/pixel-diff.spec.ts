@@ -34,8 +34,8 @@ const ROUTES: { route: string; fullPage: boolean }[] = [
   { route: "/2026/managers/", fullPage: true },
   { route: MANAGER, fullPage: true },
   { route: "/analyze/", fullPage: true },
-  { route: "/midseason/2026/", fullPage: true },
-  { route: "/sim/2026/", fullPage: true },
+  { route: "/2026/midseason/", fullPage: true },
+  { route: "/2026/sim/", fullPage: true },
   // No page has this path, so the server gives 404.html, as the Worker does.
   { route: "/404-pixel-diff/", fullPage: true },
 ];

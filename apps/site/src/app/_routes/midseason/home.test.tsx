@@ -32,7 +32,7 @@ describe("the home part of the midseason package", () => {
       within(takeover)
         .getByRole("link", { name: "Read the Midseason Report" })
         .getAttribute("href"),
-    ).toBe("/midseason/2026/");
+    ).toBe("/2026/midseason/");
   });
 
   it.each([9, 10])(
@@ -43,7 +43,7 @@ describe("the home part of the midseason package", () => {
       render(<>{sections[0].part}</>);
       expect(screen.queryByRole("region", { name: "2026 Midseason Report" })).toBeNull();
       const link = screen.getByRole("link", { name: /Midseason Report/ });
-      expect(link.getAttribute("href")).toBe("/midseason/2026/");
+      expect(link.getAttribute("href")).toBe("/2026/midseason/");
       expect(within(link).getByText("16.8%")).toBeTruthy();
       expect(within(link).getByText("London Cooking")).toBeTruthy();
     },

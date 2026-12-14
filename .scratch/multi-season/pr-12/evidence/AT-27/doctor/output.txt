@@ -1,0 +1,13 @@
+$ bin/verify doctor
+--- stdout
+ok site process: pid 9266 is alive
+ok API process: process group 9044 is alive
+ok site port: port 65250 belongs to the site pid 9266
+ok API port: port 65251 belongs to the API group 9044
+ok site page: GET http://127.0.0.1:65250/ gave 200 and names "Cornerstone Fantasy Football League"
+ok API health: GET http://127.0.0.1:65251/health gave 200
+ok API URL in the served code: 1 of 24 scripts hold http://127.0.0.1:65251
+ok source of the build: each file matches the source at launch
+ok: 8 of 8 checks pass for cpc at http://127.0.0.1:65250
+--- stderr
+exit code: 0

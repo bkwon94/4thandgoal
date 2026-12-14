@@ -17,7 +17,7 @@ const SHELL = {
 };
 
 const renderReport = () =>
-  render(<MidseasonScreen report={midseason} shell={SHELL} pageHref="/midseason/2026/" />);
+  render(<MidseasonScreen report={midseason} shell={SHELL} pageHref="/2026/midseason/" />);
 
 /* The chapter of the fixture with the key `key`. */
 function chapterOf<K extends MidseasonChapter["key"]>(
