@@ -32,7 +32,7 @@ export default async function MidseasonPage({ params }: Props) {
   return (
     <MidseasonScreen
       report={report}
-      shell={shellProps()}
+      shell={shellProps(season)}
       pageHref={midseasonHref(season)}
       avatars={avatars}
     >

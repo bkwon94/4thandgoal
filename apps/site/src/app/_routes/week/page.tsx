@@ -79,7 +79,7 @@ export default async function WeekPage({ params }: Props) {
   return (
     <>
       {/* The hero starts the page, so the top band holds no week line. */}
-      <TopBand {...shellProps()} pageHref={weekHref(season, week)} />
+      <TopBand {...shellProps(season)} pageHref={weekHref(season, week)} />
       {/* The page color fills the width under the band, so the cards sit on the page in both themes. */}
       <div className="bg-page">
         <PageColumn rail={<ChapterRail chapters={chapters} />}>

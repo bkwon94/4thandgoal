@@ -207,6 +207,14 @@ const ROUTES = {
       dynamic: true,
       needs: (published) => hasFile(published, (path) => path.endsWith("page.json")),
     },
+    // The season page of each season with a published week, with a link to each page of that season.
+    {
+      path: "[season]/page.tsx",
+      source: "@/app/_routes/season/page",
+      exports: ["default", "generateStaticParams", "generateMetadata"],
+      dynamic: true,
+      needs: (published) => hasFile(published, (path) => path.endsWith("page.json")),
+    },
   ],
   rankings: [
     {

@@ -1,13 +1,27 @@
 [
   {
     "name": "Front door",
-    "globs": ["apps/site/src/app/page.tsx", "apps/site/src/app/front-page.tsx", "apps/site/src/app/home-*.tsx", "apps/site/src/app/front-door/**", "apps/site/src/app/_routes/ask/**", "apps/api/**"],
+    "globs": [
+      "apps/site/src/app/page.tsx",
+      "apps/site/src/app/front-page.tsx",
+      "apps/site/src/app/home-*.tsx",
+      "apps/site/src/app/week-list.tsx",
+      "apps/site/src/app/front-door/**",
+      "apps/site/src/app/_routes/ask/**",
+      "apps/api/**"
+    ],
     "claude": true,
     "layout": true
   },
   {
     "name": "Week report",
     "globs": ["apps/site/src/app/_routes/week/**", "packages/week/site/**"],
+    "claude": false,
+    "layout": true
+  },
+  {
+    "name": "Season page",
+    "globs": ["apps/site/src/app/_routes/season/**", "apps/site/src/app/week-list.tsx"],
     "claude": false,
     "layout": true
   },
