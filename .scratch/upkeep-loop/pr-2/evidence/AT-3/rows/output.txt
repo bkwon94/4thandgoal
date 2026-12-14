@@ -1,5 +1,5 @@
 $ grep -c '^| [^R-]' AGENTS.md
 --- stdout
-10
+11
 --- stderr
 exit code: 0
