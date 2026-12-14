@@ -1,0 +1,6 @@
+$ node scripts/rule-table-rule.mjs
+--- stdout
+AGENTS.md:63: scripts/no_such_rule.py: no such file. Fix: name a check that exists, or remove the row with its rule.
+fail: 10 rows, 1 offense
+--- stderr
+exit code: 1
