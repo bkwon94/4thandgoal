@@ -26,6 +26,12 @@ function dirsMatching(dir: string, pattern: RegExp): string[] {
     .sort();
 }
 
+/* Each season folder that holds the season file `name`, such as managers.json, oldest first. */
+export function seasonsWith(name: string): string[] {
+  const root = publicDir();
+  return dirsMatching(root, SEASON_DIR).filter((season) => existsSync(join(root, season, name)));
+}
+
 /* Every week folder that holds a page.json. A folder with only images is not a week page yet. */
 export function listWeeks(): WeekRef[] {
   const root = publicDir();

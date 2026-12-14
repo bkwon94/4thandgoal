@@ -1,5 +1,5 @@
 /**
- * Reads the rankings file of the current season from public/ at build time, and the avatars of the latest published week.
+ * Reads the rankings file of a season from public/ at build time, and the avatars of the latest published week.
  * The file sits beside the week folders, so a missing file means the pipeline has not written it yet.
  */
 import { join } from "node:path";
@@ -8,20 +8,26 @@ import { rankingsSchema } from "@cpc/rankings/schema/rankings";
 import type { Rankings } from "@cpc/rankings/schema/rankings-types";
 import { clientValues } from "../../generated/client-values";
 import { readPublished } from "./published-file";
-import { listWeeks, loadWeek } from "./week-data";
+import { listWeeks, loadWeek, seasonsWith } from "./week-data";
 import type { AvatarMap } from "@cpc/week/schema/week-types";
 
 /* The rankings file layout version this site reads. It counts apart from the page JSON version. */
 const SCHEMA_VERSION = 1;
 
 /* A schema change must fail the build loud, the same rule as the week reader. A missing file is not an error:
-   the site ships before the pipeline writes the file, so the route shows an empty state. */
-export function loadRankings(): Rankings | null {
+   the site ships before the pipeline writes the file, so the route shows an empty state. With no season, it reads the
+   current season. */
+export function loadRankings(season = String(clientValues.season)): Rankings | null {
   return readPublished(
-    join(process.cwd(), "public", String(clientValues.season), "rankings.json"),
+    join(process.cwd(), "public", season, "rankings.json"),
     SCHEMA_VERSION,
     rankingsSchema,
   );
+}
+
+/* Each season with a rankings file, the params of the route /<season>/rankings/. */
+export function rankingsSeasons(): string[] {
+  return seasonsWith("rankings.json");
 }
 
 /* The avatars of the latest published week in a season, so the rankings rows show the same images as the week page.

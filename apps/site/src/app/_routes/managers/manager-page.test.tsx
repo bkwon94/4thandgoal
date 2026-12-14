@@ -13,6 +13,8 @@ import { fixturePublished } from "@/fixtures/sites";
 import { weekPageJson } from "@/fixtures/week-page-json";
 import { managers as fixture } from "@cpc/managers/fixtures/managers";
 import { rankings as rankingsFixture } from "@cpc/rankings/fixtures/rankings";
+import { twoSeasonPublic } from "@/fixtures/two-season-public";
+import { clientValues } from "@/generated/client-values";
 
 /* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
 const roots: string[] = [];
@@ -86,6 +88,23 @@ describe("generateStaticParams", () => {
   it("lists no page when the managers file is missing", async () => {
     const { generateStaticParams } = await routeOver({ managers: false });
     expect(generateStaticParams()).toEqual([]);
+  });
+
+  it("lists one page per roster of each season with a managers file", async () => {
+    const built = clientValues.season;
+    clientValues.season = 2027;
+    try {
+      const root = twoSeasonPublic();
+      roots.push(root);
+      spyOn(process, "cwd").mockReturnValue(root);
+      const { generateStaticParams } = await import("./manager-page");
+      const params = generateStaticParams();
+      expect(params).toHaveLength(24);
+      expect(params).toContainEqual({ season: "2026", roster: "9" });
+      expect(params).toContainEqual({ season: "2027", roster: "9" });
+    } finally {
+      clientValues.season = built;
+    }
   });
 });
 

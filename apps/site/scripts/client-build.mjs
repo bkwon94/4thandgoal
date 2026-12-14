@@ -214,6 +214,13 @@ const ROUTES = {
       source: "@/app/_routes/rankings/page",
       exports: ["default", "metadata"],
     },
+    {
+      path: "[season]/rankings/page.tsx",
+      source: "@/app/_routes/rankings/season-page",
+      exports: ["default", "generateStaticParams", "metadata"],
+      dynamic: true,
+      needs: (published) => hasSeasonFile(published, "rankings.json"),
+    },
   ],
   managers: [
     {
@@ -221,14 +228,14 @@ const ROUTES = {
       source: "@/app/_routes/managers/page",
       exports: ["default", "generateStaticParams", "metadata"],
       dynamic: true,
-      needs: managersFile,
+      needs: (published) => hasSeasonFile(published, "managers.json"),
     },
     {
       path: "[season]/managers/[roster]/page.tsx",
       source: "@/app/_routes/managers/manager-page",
       exports: ["default", "generateStaticParams", "generateMetadata"],
       dynamic: true,
-      needs: managersFile,
+      needs: (published) => hasSeasonFile(published, "managers.json"),
     },
   ],
   waiver: [
@@ -315,9 +322,12 @@ const HOME_BANNERS = {
    for a package of the list, so the week page of a client that omits the package holds none of its code. */
 const WEEK_TILES = { sim: "@/app/_routes/sim/week-tile" };
 
-/* The managers routes build only for the current season, so its managers file gives their params. */
-function managersFile(published, season) {
-  return existsSync(join(published, String(season), "managers.json"));
+/* A season file of any season, such as 2026/managers.json. Each season with the file builds its season routes. */
+function hasSeasonFile(published, name) {
+  if (!existsSync(published)) return false;
+  return readdirSync(published).some(
+    (season) => SEASON.test(season) && existsSync(join(published, season, name)),
+  );
 }
 
 function headerLine(slug) {
@@ -526,7 +536,7 @@ export function buildClient({
   const closed = closedPackages(values, season, now);
   for (const name of values.packages) {
     for (const route of closed.includes(name) ? CLOSED_ROUTES[name] : ROUTES[name]) {
-      if (route.needs && !route.needs(published, season)) continue;
+      if (route.needs && !route.needs(published)) continue;
       writeFile(join(site, ROUTE_GROUP, route.path), routeText(slug, route));
     }
   }

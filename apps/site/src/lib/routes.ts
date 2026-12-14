@@ -7,6 +7,8 @@ import type { AnalyzerMode } from "@cpc/analyzer/lib/mode";
 
 export const homeHref = () => "/";
 export const rankingsHref = () => "/rankings/";
+/* The power rankings of one season, such as /2026/rankings/. /rankings/ shows the current season. */
+export const seasonRankingsHref = (season: string) => `/${season}/rankings/`;
 /* With a mode, the analyzer opens on that half of its switch, such as /analyze/?mode=find for the links of the Trade Wire. */
 export const analyzeHref = (mode?: AnalyzerMode) =>
   mode === undefined ? "/analyze/" : `/analyze/?mode=${mode}`;

@@ -1,6 +1,6 @@
 /**
  * The manager page at /<season>/managers/<roster_id>/, one static page per entry in the season managers file.
- * The client build writes its route file only when the client takes managers and the current season has a managers file.
+ * The client build writes its route file only when the client takes managers and a season has a managers file.
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -11,7 +11,7 @@ import { managerScene } from "@cpc/managers/page/manager-scene";
 import { PageColumn } from "@cpc/design/parts/page-column";
 import { ChapterRail } from "@cpc/design/parts/chapter-rail";
 import { avatarSrc } from "@cpc/league/images";
-import { loadManagers, seasonManagersHref } from "@/lib/data/manager-data";
+import { loadManagers, managersSeasons, seasonManagersHref } from "@/lib/data/manager-data";
 import { latestAvatars } from "@/lib/data/rankings-data";
 import { managerHref, managersHref } from "@/lib/routes";
 import { shellProps, pageTitle } from "@/app/shell-props";
@@ -20,30 +20,30 @@ type Params = { season: string; roster: string };
 type Props = { params: Promise<Params> };
 
 export function generateStaticParams(): Params[] {
-  const managers = loadManagers();
-  if (!managers) return [];
-  return managers.managers.map((manager) => ({
-    season: String(managers.season),
-    roster: String(manager.roster_id),
-  }));
+  return managersSeasons().flatMap((season) =>
+    loadManagers(season)!.managers.map((manager) => ({
+      season,
+      roster: String(manager.roster_id),
+    })),
+  );
 }
 
-/* The entry of one roster, or none when the file or the roster is missing. */
-function managerOf(roster: string) {
-  const managers = loadManagers();
+/* The entry of one roster in one season, or none when the file or the roster is missing. */
+function managerOf(season: string, roster: string) {
+  const managers = loadManagers(season);
   const manager = managers?.managers.find((entry) => String(entry.roster_id) === roster);
   return managers && manager ? { managers, manager } : null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { roster } = await params;
-  const found = managerOf(roster);
+  const { season, roster } = await params;
+  const found = managerOf(season, roster);
   return { title: pageTitle(undefined, found?.manager.team.name ?? "Managers") };
 }
 
 export default async function ManagerPage({ params }: Props) {
   const { season, roster } = await params;
-  const found = managerOf(roster);
+  const found = managerOf(season, roster);
   if (!found) notFound();
   const { managers, manager } = found;
   return (

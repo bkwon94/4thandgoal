@@ -143,6 +143,17 @@ describe("the client build", () => {
     ]);
   });
 
+  it("writes the season rankings route when a season has a rankings file, and keeps /rankings/", () => {
+    const repo = tempRepo();
+    published(repo.root, "cpc", "2026/week-06/page.json");
+    buildClient(repo);
+    expect(routeFiles(repo.site)).not.toContain("(client)/[season]/rankings/page.tsx");
+    published(repo.root, "cpc", "2026/rankings.json");
+    buildClient(repo);
+    expect(routeFiles(repo.site)).toContain("(client)/[season]/rankings/page.tsx");
+    expect(routeFiles(repo.site)).toContain("(client)/rankings/page.tsx");
+  });
+
   it("gives cpc only the packages that the site renders, and imports each part from one of them", () => {
     const repo = tempRepo();
     buildClient(repo);
@@ -557,7 +568,8 @@ describe("the client build", () => {
       firstSeason: 2026,
       leagueId: "2",
     });
-    expect(routeFiles(repo.site)).not.toContain("(client)/[season]/managers/page.tsx");
+    // The 2026 managers file keeps its routes after 2027 starts, so a 2026 page still links to them.
+    expect(routeFiles(repo.site)).toContain("(client)/[season]/managers/page.tsx");
   });
 
   it("writes the league id of the newest season table into the client values, for the Live names", () => {

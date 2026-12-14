@@ -1,0 +1,18 @@
+$ sh -c 'cd apps/site && ls out/2026/'
+--- stdout
+managers
+managers.json
+midseason.json
+rankings
+rankings.json
+sim.json
+week-06
+week-07
+week-08
+week-09
+week-10
+week-11
+week-12
+week-13
+--- stderr
+exit code: 0
