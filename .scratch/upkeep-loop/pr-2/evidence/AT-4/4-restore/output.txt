@@ -1,0 +1,4 @@
+$ git checkout -- AGENTS.md
+--- stdout
+--- stderr
+exit code: 0
