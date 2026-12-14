@@ -180,4 +180,4 @@ the map. For a full pass over the map, run `/pstack:maintain-verification-skill`
 `bin/verify map stale [--ref <ref>]` counts, for each feature of `pick.json`, the commits on its globs after the last
 commit of its feature file. It prints `stale: <feature>: <n> commits` or `fresh: <feature>`, then `no globs: <feature>`
 for a feature file with no entry in `pick.json`, and a last line `ok: <N> features, <M> stale`. The upkeep job of
-`scripts/upkeep.mjs` reads it each Wednesday, and runs the full pass on a stale map (ADR 0045).
+`scripts/upkeep.mjs` reads it each day, and runs the full pass on a stale map (ADR 0046).

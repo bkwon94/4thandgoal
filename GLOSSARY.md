@@ -1418,7 +1418,7 @@ One run of `bin/verify property-run`: Bombadil explores the built site of one cl
 _Avoid_: Fuzz run, monkey test, chaos test
 
 **Upkeep run**:
-One run of `node scripts/upkeep.mjs run`, which the launchd job starts each Wednesday at 18:00. Each step runs a pstack upkeep skill headless in its own worktree of `main` only on a signal, such as a stale feature of `bin/verify map stale`. It opens at most one PR per step and never merges (ADR 0045).
+One run of `node scripts/upkeep.mjs run`, which the launchd job starts each day at 18:00. Each step runs a pstack upkeep skill headless in its own worktree of the base, `origin/main` by default, only on a signal, such as a stale feature of `bin/verify map stale`. It opens at most one PR per step and never merges (ADR 0046).
 _Avoid_: Cron run, maintenance job, nightly
 
 **Property**:

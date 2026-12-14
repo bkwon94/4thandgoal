@@ -1,10 +1,11 @@
 /**
- * The upkeep job: a launchd job runs `node scripts/upkeep.mjs run` each Wednesday at 18:00 (ADR 0045).
+ * The upkeep job: a launchd job runs `node scripts/upkeep.mjs run` each day at 18:00 (ADR 0046).
  * The map step reads `bin/verify map stale`. On a stale feature it runs the pstack skill maintain-verification-skill
- * headless in a worktree of main, and the agent opens at most one PR. The job never merges.
+ * headless in a worktree of the base, and the agent opens at most one PR to the base branch. The job never merges.
  *
  * Run `node scripts/upkeep.mjs <run|install|uninstall|status> [<option> ...]`.
- * - run [--dry-run] [--force] [--only map]: --dry-run prints each command and calls no model.
+ * - run [--dry-run] [--force] [--only map] [--base <ref>]: --dry-run prints each command and calls no model. The
+ *   default base is origin/main.
  * - install [--dry-run] [--label <label>] [--run-args "<args>"]: writes and loads the plist.
  * - uninstall [--label <label>] and status [--label <label>].
  * The job of the default label runs the script of the main checkout. A job of another label, such as a test job, runs
@@ -22,7 +23,10 @@ export const LABEL = "com.4thandgoal.upkeep";
 export const SYSTEM_PATH = "/usr/bin:/bin:/usr/sbin:/sbin";
 export const TOOLS_ON_PATH = ["claude", "gh", "uv", "bun", "git"];
 export const STEP_LIMIT_MS = 90 * 60 * 1000;
-export const SKILL_FOLDER = ".claude/plugin/skills/verify/";
+export const MAP_FOLDER = "verify-map/";
+export const SKILL_FILE = ".claude/plugin/skills/verify/SKILL.md";
+export const MODEL_KEYS = ["ANTHROPIC_API_KEY", "TYPESAFE_API_KEY"];
+export const DEFAULT_BASE = "origin/main";
 const PSTACK = "pstack@cursor-plugins";
 const LAUNCH_AGENTS = join(homedir(), "Library", "LaunchAgents");
 const LOGS = join(homedir(), "Library", "Logs", "4thandgoal");
@@ -55,8 +59,6 @@ ${strings([node, join(root, "scripts", "upkeep.mjs"), "run", ...runArgs], "    "
   </dict>
   <key>StartCalendarInterval</key>
   <dict>
-    <key>Weekday</key>
-    <integer>3</integer>
     <key>Hour</key>
     <integer>18</integer>
     <key>Minute</key>
@@ -148,13 +150,26 @@ export function allowedTools(branch) {
   ];
 }
 
-export function mapPrompt(branch) {
+export const baseBranch = (base) => base.replace(/^origin\//, "");
+
+export const fetchCommand = (base) =>
+  base.startsWith("origin/") ? ["git", "fetch", "origin", baseBranch(base)] : null;
+
+export const staleCommand = (base) => ["bin/verify", "map", "stale", "--ref", base];
+
+export const addCommand = (branch, base) => ["python3", "-B", "scripts/worktree.py", branch, base];
+
+export function mapPrompt(branch, target) {
   return [
-    `/pstack:maintain-verification-skill The target is the skill ${SKILL_FOLDER} of this repo.`,
-    `Edit only files under ${SKILL_FOLDER}. Never edit product code.`,
-    `You work in a worktree of main on the branch ${branch}. Run each command from the root of this worktree, with no cd and no && chain.`,
+    `/pstack:maintain-verification-skill The target is the skill 4ag:verify of this repo: ${SKILL_FILE} and its feature map ${MAP_FOLDER}.`,
+    `Edit only files under ${MAP_FOLDER}. Never edit product code.`,
+    `Report a fault of ${SKILL_FILE} in the PR body, and do not edit it.`,
+    `You work in a worktree of ${target} on the branch ${branch}. Run each command from the root of this worktree.`,
+    "Send one command per Bash call, with no cd and no chain of commands.",
+    "Give this rule to each subagent that you start.",
     "Read AGENTS.md first. Check lsof before a launch, and never stop a process that you did not start.",
-    `For changed: run bin/verify map check, commit, run git push -u origin ${branch}, then gh pr create --base main --head ${branch}. Never merge. Never force push.`,
+    "The app has no model key. Report each recipe bullet that needs an answer of Claude as out of reach, with the cause: the app has no model key.",
+    `For changed: run bin/verify map check, commit, run git push -u origin ${branch}, then gh pr create --base ${target} --head ${branch}. Never merge. Never force push.`,
     "End your last message with one line: outcome: clean, outcome: changed <PR URL>, or outcome: blocked: <reason>.",
   ].join("\n");
 }
@@ -163,13 +178,12 @@ const pstackFolder = () =>
   JSON.parse(readFileSync(join(homedir(), ".claude", "plugins", "installed_plugins.json"), "utf8"))
     .plugins[PSTACK][0].installPath;
 
-export const claudeCommand = (branch, pstack) => [
+export const claudeCommand = (branch, target, pstack) => [
   "env",
-  "-u",
-  "ANTHROPIC_API_KEY",
+  ...MODEL_KEYS.flatMap((key) => ["-u", key]),
   "claude",
   "-p",
-  mapPrompt(branch),
+  mapPrompt(branch, target),
   "--model",
   "opus",
   "--plugin-dir",
@@ -279,16 +293,16 @@ function runAgent(argv, cwd, write) {
   });
 }
 
-async function mapStep({ dryRun, force }, write) {
-  const stale = step(["bin/verify", "map", "stale", "--ref", "origin/main"], write);
+async function mapStep({ dryRun, force, base }, write) {
+  const stale = step(staleCommand(base), write);
   if (stale.code !== 0)
     return { models: 0, outcome: { kind: "blocked", reason: "bin/verify map stale failed" } };
   const decision = mapDecision(parseStale(stale.out), { force });
   write(decision.line);
   if (!decision.run) return { models: 0 };
   const branch = `upkeep-map-${today()}`;
-  const add = ["python3", "-B", "scripts/worktree.py", branch, "origin/main"];
-  const agent = claudeCommand(branch, pstackFolder());
+  const add = addCommand(branch, base);
+  const agent = claudeCommand(branch, baseBranch(base), pstackFolder());
   if (dryRun) {
     for (const argv of [add, agent]) write(`$ ${shown(argv)}`);
     write("skip: map: dry run, no model call");
@@ -311,7 +325,7 @@ async function mapStep({ dryRun, force }, write) {
 
 const STEPS = { map: mapStep };
 
-async function runCommand({ "dry-run": dryRun, force, only }, write) {
+async function runCommand({ "dry-run": dryRun, force, only, base }, write) {
   const names = only ? [only] : Object.keys(STEPS);
   const unknown = names.filter((name) => !STEPS[name]);
   if (unknown.length) {
@@ -320,34 +334,33 @@ async function runCommand({ "dry-run": dryRun, force, only }, write) {
     );
     return 2;
   }
-  const fetch = ["git", "fetch", "origin", "main"];
-  if (dryRun) write(`$ ${shown(fetch)}`);
-  else if (step(fetch, write).code !== 0) {
-    write("fail: git fetch origin main failed");
+  const fetch = fetchCommand(base);
+  if (fetch && dryRun) write(`$ ${shown(fetch)}`);
+  else if (fetch && step(fetch, write).code !== 0) {
+    write(`fail: ${shown(fetch)} failed`);
     return 1;
   }
   let models = 0;
   let blocked = 0;
   for (const name of names) {
-    const result = await STEPS[name]({ dryRun, force }, write);
+    const result = await STEPS[name]({ dryRun, force, base }, write);
     models += result.models;
     if (!result.outcome) continue;
     write(outcomeLine(result.outcome));
     if (result.outcome.kind !== "blocked") continue;
     blocked += 1;
-    step(
-      [
-        "python3",
-        "-B",
-        "scripts/queue.py",
-        "add",
-        "Bugs",
-        `The upkeep step ${name} is blocked`,
-        "--description",
-        `${result.outcome.reason}. Log: ${LOGS}/${LABEL}.log`,
-      ],
-      write,
-    );
+    const file = [
+      "python3",
+      "-B",
+      "scripts/queue.py",
+      "add",
+      "Bugs",
+      `The upkeep step ${name} is blocked`,
+      "--description",
+      `${result.outcome.reason}. Log: ${LOGS}/${LABEL}.log`,
+    ];
+    if (dryRun) write(`$ ${shown(file)}`);
+    else step(file, write);
   }
   if (blocked) {
     write(`fail: upkeep, ${plural(models, "model call")}, ${blocked} blocked`);
@@ -451,6 +464,7 @@ export function parseCli(argv) {
       only: { type: "string" },
       label: { type: "string", default: LABEL },
       "run-args": { type: "string" },
+      base: { type: "string", default: DEFAULT_BASE },
     },
   });
   return { command: positionals[0], values };

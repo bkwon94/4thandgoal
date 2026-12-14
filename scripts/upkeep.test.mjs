@@ -1,8 +1,14 @@
 import { describe, expect, it } from "bun:test";
 import {
+  addCommand,
   allowedTools,
+  baseBranch,
+  claudeCommand,
+  fetchCommand,
   LABEL,
   mapDecision,
+  mapPrompt,
+  staleCommand,
   worktreePath,
   parseCli,
   parseOutcome,
@@ -20,7 +26,7 @@ const JOB = {
 };
 
 describe("the plist of the upkeep job", () => {
-  it("starts node scripts/upkeep.mjs run of the main checkout each Wednesday at 18:00, with its own PATH and log", () => {
+  it("starts node scripts/upkeep.mjs run of the main checkout each day at 18:00, with its own PATH and log", () => {
     const text = plistText(JOB);
     expect(text).toStartWith('<?xml version="1.0" encoding="UTF-8"?>');
     expect(text).toContain("<key>Label</key>\n  <string>com.4thandgoal.upkeep</string>");
@@ -28,8 +34,9 @@ describe("the plist of the upkeep job", () => {
       "<key>ProgramArguments</key>\n  <array>\n    <string>/Users/me/.nvm/versions/node/v24.15.0/bin/node</string>\n    <string>/Users/me/repos/4thandgoal/scripts/upkeep.mjs</string>\n    <string>run</string>\n  </array>",
     );
     expect(text).toContain(
-      "<key>StartCalendarInterval</key>\n  <dict>\n    <key>Weekday</key>\n    <integer>3</integer>\n    <key>Hour</key>\n    <integer>18</integer>\n    <key>Minute</key>\n    <integer>0</integer>\n  </dict>",
+      "<key>StartCalendarInterval</key>\n  <dict>\n    <key>Hour</key>\n    <integer>18</integer>\n    <key>Minute</key>\n    <integer>0</integer>\n  </dict>",
     );
+    expect(text).not.toContain("Weekday");
     expect(text).toContain(`<key>PATH</key>\n    <string>${JOB.path}</string>`);
     expect(text).toContain(
       "<key>WorkingDirectory</key>\n  <string>/Users/me/repos/4thandgoal</string>",
@@ -110,6 +117,84 @@ describe("the tool list of the headless run", () => {
       expect(tool).not.toContain("+");
     }
     expect(tools.some((tool) => /^Bash\(git push(:|\))/.test(tool))).toBe(false);
+  });
+});
+
+describe("the base of a run", () => {
+  it("is origin/main by default, and --base sets it", () => {
+    expect(parseCli(["run"]).values.base).toBe("origin/main");
+    expect(parseCli(["run", "--base", "upkeep-loop-pr-5"]).values.base).toBe("upkeep-loop-pr-5");
+  });
+
+  it("names the branch that the PR of a step targets", () => {
+    expect(baseBranch("origin/main")).toBe("main");
+    expect(baseBranch("origin/upkeep-loop-pr-5")).toBe("upkeep-loop-pr-5");
+    expect(baseBranch("upkeep-loop-pr-5")).toBe("upkeep-loop-pr-5");
+  });
+
+  it("fetches a remote base, and reads the stale signal and starts the worktree from the base", () => {
+    expect(fetchCommand("origin/main")).toEqual(["git", "fetch", "origin", "main"]);
+    expect(fetchCommand("upkeep-loop-pr-5")).toBeNull();
+    expect(staleCommand("upkeep-loop-pr-5")).toEqual([
+      "bin/verify",
+      "map",
+      "stale",
+      "--ref",
+      "upkeep-loop-pr-5",
+    ]);
+    expect(addCommand("upkeep-map-2026-12-16", "upkeep-loop-pr-5")).toEqual([
+      "python3",
+      "-B",
+      "scripts/worktree.py",
+      "upkeep-map-2026-12-16",
+      "upkeep-loop-pr-5",
+    ]);
+  });
+});
+
+describe("the prompt of the map step", () => {
+  const prompt = mapPrompt("upkeep-map-2026-12-16", "main");
+
+  it("limits the edits to verify-map/ and sends a fault of SKILL.md to the PR body", () => {
+    expect(prompt).toContain("Edit only files under verify-map/.");
+    expect(prompt).toContain(
+      "Report a fault of .claude/plugin/skills/verify/SKILL.md in the PR body, and do not edit it.",
+    );
+  });
+
+  it("asks for one command per Bash call, with no cd and no chain, also from each subagent", () => {
+    expect(prompt).toContain(
+      "Send one command per Bash call, with no cd and no chain of commands.",
+    );
+    expect(prompt).toContain("Give this rule to each subagent that you start.");
+  });
+
+  it("reports a recipe bullet that needs an answer of Claude as out of reach", () => {
+    expect(prompt).toContain(
+      "The app has no model key. Report each recipe bullet that needs an answer of Claude as out of reach, with the cause: the app has no model key.",
+    );
+  });
+
+  it("opens the PR on the base branch and ends with one outcome line", () => {
+    expect(prompt).toContain("gh pr create --base main --head upkeep-map-2026-12-16");
+    expect(prompt.split("\n").at(-1)).toBe(
+      "End your last message with one line: outcome: clean, outcome: changed <PR URL>, or outcome: blocked: <reason>.",
+    );
+  });
+});
+
+describe("the headless claude of the map step", () => {
+  it("runs with no model key, so the app that it launches has none", () => {
+    const argv = claudeCommand("upkeep-map-2026-12-16", "main", "/pstack");
+    expect(argv.slice(0, 6)).toEqual([
+      "env",
+      "-u",
+      "ANTHROPIC_API_KEY",
+      "-u",
+      "TYPESAFE_API_KEY",
+      "claude",
+    ]);
+    expect(argv).toContain("opus");
   });
 });
 

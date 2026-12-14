@@ -51,7 +51,7 @@ A plan feature has no row there. Its open PRs show where it sits: run `gh pr lis
 
 ## Upkeep
 
-A launchd job runs `node scripts/upkeep.mjs run` each Wednesday at 18:00 (ADR 0045). It runs a pstack upkeep skill only on a signal, and it never merges.
+A launchd job runs `node scripts/upkeep.mjs run` each day at 18:00 (ADR 0046). It runs a pstack upkeep skill only on a signal, and it never merges.
 Brian installs it one time in the main checkout with `node scripts/upkeep.mjs install`. `node scripts/upkeep.mjs status` checks it.
 
 ## Rules and their checks
