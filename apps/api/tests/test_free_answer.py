@@ -1017,6 +1017,8 @@ NOT_KNOWN = "The opponent of Your team in week {week} is not known yet."
     (PLAYOFF_WEEK, 6, False, NOT_KNOWN.format(week=15)),
     # Roster 3 has the game of round 2 in the winners bracket, and its other side is not set before round 1 ends.
     (PLAYOFF_WEEK + 1, 3, True, NOT_KNOWN.format(week=16)),
+    # Roster 8 plays in round 1, and no game of round 2 names it while a side of round 2 is not set.
+    (PLAYOFF_WEEK + 1, 8, True, NOT_KNOWN.format(week=16)),
 ])
 def test_the_free_live_card_says_no_game_only_when_both_brackets_hold_no_game_of_the_team(topic_data, week, roster_id,
                                                                                           losers, error):

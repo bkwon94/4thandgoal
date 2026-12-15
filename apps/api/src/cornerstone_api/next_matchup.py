@@ -122,13 +122,17 @@ def _bracket_game(week: LiveWeek, round_: int, roster_id: int) -> RawBracketMatc
 
 
 def no_game(week: LiveWeek, roster_id: int) -> bool:
-    """True when `roster_id` surely has no game in the live week. In a playoff week, that needs both brackets with no
-    game of the round that holds the team. A failed read of the losers bracket or a side that the bracket has not set
-    gives False, because the opponent is only not known yet."""
+    """True when `roster_id` surely has no game in the live week. In a playoff week, that needs both brackets with each
+    side of the round set and no game that holds the team. A failed read of the losers bracket or a side that a bracket
+    has not set gives False, because the opponent is only not known yet."""
     round_ = playoff_round(week.raw)
     if round_ is None:
         return opponent(week, roster_id) is None
-    return week.losers_bracket is not None and _bracket_game(week, round_, roster_id) is None
+    if week.losers_bracket is None:
+        return False
+    games = [game for game in [*week.raw.bracket, *week.losers_bracket] if game.r == round_]
+    sides = [side for game in games for side in (game.t1, game.t2)]
+    return None not in sides and roster_id not in sides
 
 
 def matchup_card(week: LiveWeek, roster_id: int, spread: float | None, jev: Jev | None) -> MatchupBlock | None:
