@@ -6,6 +6,7 @@ The week report is the page of one published week: the Matchup of the Week, the 
 
 - `week-open` opens the report of the latest week from the menu.
 - `week-chapters` shows the chapters, down to the Standings.
+- `week-leaders` switches the Position leaders to another position with its tab.
 - `week-recap` opens the recap of one game.
 - `week-past` opens a past week from the menu list "Past weeks".
 - `week-previous` opens the week before from the link at the end of the page.
@@ -30,6 +31,7 @@ Preconditions:
 - **Open the latest week (tablet-wide, desktop).** Choose the link of week 13 in the site menu of the banner. Run `bin/verify browser click --role link --name "Week 13"` and `bin/verify browser expect --text "Week 13 // Matchup of the Week"`. The report of week 13 opens on the Matchup of the Week.
 - **Proof of the hero.** Capture the top of the report. Run `bin/verify browser expect --role region --name "Matchup of the Week"`, `bin/verify browser snapshot --aria --path <proof>/week-13.aria.txt` and `bin/verify browser screenshot --path <proof>/week-13.png`. The snapshot holds `region "Matchup of the Week"` and `region "Standings"`.
 - **Read the chapters.** Scroll to the Standings. Run `bin/verify browser scroll --role heading --name "Standings"` and `bin/verify browser expect --role list --name "Standings"`. The standings list shows each team.
+- **Switch the position leaders.** Scroll to the Position leaders, and choose the tab "RB". Run `bin/verify browser scroll --role heading --name "Position leaders"`, `bin/verify browser click --role tab --name "RB"`, and `bin/verify browser expect --role tabpanel --name "RB"`. The leaders of the running backs replace the quarterbacks.
 - **Open a recap.** Scroll to the games, and choose `Show the details` of the first game. Run `bin/verify browser scroll --role heading --name "Every game"`, `bin/verify browser click --role button --name "Show the details"`, and `bin/verify browser expect --role button --name "Hide the details"`. The recap of the first game opens.
 - **Open a past week (phone, tablet).** Choose `Past weeks` in the menu, then week 12. Run `bin/verify browser click --role button --name "Open the menu"`, `bin/verify browser click --role button --name "Past weeks"`, `bin/verify browser click --role link --name "WK 12"`, and `bin/verify browser expect --text "Week 12 // Matchup of the Week"`. The report of week 12 opens.
 - **Open a past week (tablet-wide, desktop).** Choose the link `Previous` at the end of the report of week 13. Run `bin/verify browser scroll --role navigation --name "Weeks"`, `bin/verify browser click --selector 'role=navigation[name="Weeks"] >> role=link[name=/^Previous/]'`, and `bin/verify browser expect --text "Week 12 // Matchup of the Week"`. The report of week 12 opens.
@@ -40,7 +42,7 @@ Preconditions:
 
 - The menu link of the latest week names its number, such as "Week 13 Scores and recaps". A publish changes it.
 - The chapter rail shows only from a width of 1152 px. A phone shows no rail.
-- A phone and an upright tablet show the button "Open the menu". From 1080 px, the banner shows the navigation "Site menu" in its place. It has the link "Week 13" and no list "Past weeks", so a past week opens from the link `Previous`.
+- A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place. It has the link "Week 13" and no list "Past weeks", so a past week opens from the link `Previous`.
 - The name of the link `Previous` holds the dates of the week, so its handle is a selector inside the navigation "Weeks".
 - The first week of a season has no `Previous` link.
 - "Past weeks" lists only the weeks of the season of the page. A page with no season, such as `/`, lists the current season.

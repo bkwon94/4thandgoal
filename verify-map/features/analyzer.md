@@ -24,10 +24,10 @@ Preconditions:
 - The passphrase of the local API is `localtest`.
 - The data of `cpc` has Trades closed, because the Lock of its current season has passed. So `map drive` skips each bullet with `(Trades open)`.
 
-- **Open the analyzer.** Open the page on a phone. Run `bin/verify browser open /analyze/ --size phone`. The page "Trade Analyzer" opens.
+- **Open the analyzer.** Open the page on a phone. Run `bin/verify browser open /analyze/ --size phone`. The page with the title "Trade Analyzer" opens.
 - **See the closed page (Trades closed).** Check the closed line and the Home link. Run `bin/verify browser expect --role heading --name "The trade deadline has passed. Trades open again next season."` and `bin/verify browser expect --role link --name "Home"`. The page shows the line and one Home link.
 - **Proof of the closed page (Trades closed).** Capture the closed page. Run `bin/verify browser snapshot --aria --path <proof>/closed.aria.txt` and `bin/verify browser screenshot --path <proof>/closed.png`. The snapshot holds `region "Trades closed"` with the line.
-- **Give the passphrase (Trades open).** Type the passphrase and continue. Run `bin/verify browser fill --selector 'role=dialog[name="League Passphrase"] >> role=textbox[name="Passphrase"]' --value localtest` and `bin/verify browser click --role button --name "Continue"`. The dialog closes.
+- **Give the passphrase (Trades open).** Type the passphrase and continue. Run `bin/verify browser fill --selector 'role=dialog[name="League Passphrase"] >> role=textbox[name="Passphrase"]' --value localtest`, `bin/verify browser click --role button --name "Continue"`, and `bin/verify browser expect --selector 'role=button[name="Pick Your Team"][disabled=false]' --wait 30`. The dialog closes, and the teams load.
 - **Pick your team (Trades open).** Open the picker and choose the first team. Run `bin/verify browser click --role button --name "Pick Your Team"`, `bin/verify browser expect --role dialog --name "Pick Your Team" --wait 10`, and `bin/verify browser click --selector 'role=dialog[name="Pick Your Team"] >> role=list[name="Teams"] >> button:enabled'`. The first side has a team.
 - **Pick team two (Trades open).** Open the second picker and choose the first free team. Run `bin/verify browser click --role button --name "Pick Team Two"`, `bin/verify browser expect --role dialog --name "Pick Team Two" --wait 10`, and `bin/verify browser click --selector 'role=dialog[name="Pick Team Two"] >> role=list[name="Teams"] >> button:enabled'`. The second side has a team.
 - **Add a player to your side (Trades open).** Add the first player that your team gets. Run `bin/verify browser click --role button --name "Add a player Your Team gets"`, `bin/verify browser click --selector 'role=dialog >> role=checkbox'`, and `bin/verify browser click --selector 'role=dialog >> role=button[name=/^Done/]'`. Your side lists one player.
@@ -39,8 +39,7 @@ Preconditions:
 ## Gotchas
 
 - The Lock sits in the season table `[seasons.<season>]` of `client.toml`, and the build reads the Lock of the current season. With `--season-state two-seasons`, the current season has no Lock, so the analyzer page of `cpc` shows "Grade the Trade" with no `BUILD_NOW`.
-- Trades are closed in `cpc`. The grade journey cannot run on this data: each bullet with `(Trades open)` stays as written, and `map drive` reports it as `skipped:`. A proof of the grade needs a client or a build with Trades open.
-- The bullets with `(Trades open)` hold the steps of the grade that passed in a smoke run on a build with Trades open. No run of this map has driven them yet.
-- The grade calls Claude and TypeSafe through the local API. With no key in the shell of the launch, the grade fails.
+- Trades are closed in `cpc`, so `map drive` reports each bullet with `(Trades open)` as `skipped:`. Launch with `--season-state two-seasons` to drive them. The launch log then says `build cpc: Trades open`.
+- The grade calls Claude and TypeSafe through the local API. With no key in the shell of the launch, the group "The grade failed" shows "The API did not answer. Try again." with the button "Try Again".
 - The menu of `cpc` has no row for the analyzer while Trades are closed, so the route is the entry point of the closed page.
-- The pickers load the teams from the API. The `--wait 10` of the dialog covers the load.
+- The pickers load the teams from the API after the passphrase. During the load, the status says "Loading the teams…" and each team button is disabled. A click has a limit of 3 s, so wait for the enabled button "Pick Your Team" first.

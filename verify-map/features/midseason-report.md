@@ -11,6 +11,7 @@ The midseason report is one long page per season in three acts: How We Got Here,
 ## How to get to it (user POV)
 
 - Open the route `/<season>/midseason/`.
+- Choose the tile `Midseason Report` of the season page `/<season>/`.
 - Ask the front door "where is the midseason report", then choose the link `Open the Midseason Report` of the answer.
 
 ## Driving it with verify
@@ -30,7 +31,7 @@ Preconditions:
 
 ## Gotchas
 
-- The menu of `cpc` has no row for the report, so the route is the one entry point.
+- The menu of `cpc` has no row for the report. The route and the tile of the season page reach it.
 - The old URL `/midseason/<season>/` answers 301 on the Worker only. The site server of `bin/verify launch` reads no `_redirects`, so it answers 404 there.
 - The report of the current season is the report of week 8 in the data of `cpc`. A later week does not change it.
 - A season with no report gives the 404 page, such as the next season of the state `two-seasons`.
