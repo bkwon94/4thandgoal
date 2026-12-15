@@ -209,6 +209,18 @@ describe("the checks of Doctor", () => {
     expect(bad.detail).toContain("http://127.0.0.1:3");
   });
 
+  it("passes the served code when only a served page holds the API URL, as when a server component passes it", async () => {
+    const home = tempDir();
+    const { out } = pathsOf(home);
+    const chunks = join(out, "_next", "static", "chunks");
+    mkdirSync(chunks, { recursive: true });
+    writeFileSync(join(chunks, "a.js"), "const page=1;");
+    writeFileSync(join(out, "index.html"), '<script>{"url":"http://127.0.0.1:2"}</script>');
+    expect((await check("API URL in the served code")(instanceOf(), { home })).ok).toBe(true);
+    const other = instanceOf({ api: { url: "http://127.0.0.1:3", port: 3, pid: 1 } });
+    expect((await check("API URL in the served code")(other, { home })).ok).toBe(false);
+  });
+
   it("fails the source of the build on a changed tracked file and on an untracked file, and names the file", async () => {
     const { root, home } = sourceRepo();
     const same = await check("source of the build")(instanceOf(), {
