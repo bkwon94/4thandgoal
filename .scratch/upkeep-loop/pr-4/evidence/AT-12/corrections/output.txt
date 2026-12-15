@@ -1,0 +1,20 @@
+$ node scripts/corrections.mjs --since 2026-11-05 --until 2026-11-06
+--- stdout
+red main: 2026-11-06 fbd6f24e
+FAIL comment: #11 AT-7
+FAIL comment: #11 AT-8
+FAIL comment: #11 AT-10
+FAIL comment: #11 AT-11
+FAIL comment: #11 AT-16
+FAIL comment: #11 AT-18
+FAIL comment: #11 AT-20
+FAIL comment: #11 AT-25
+FAIL comment: #11 AT-26
+FAIL comment: #11 AT-28
+FAIL comment: #11 AT-34
+memory: check-fast-only: In cpc:implement, a subagent runs only make check-fast; never add the full pipeline suite to a brief
+memory: manual-wrangler-deploy-guard: before a local wrangler deploy, check the Worker name in wrangler.jsonc and the title in out/ name the same client
+memory: verdict-command: When Brian approves the verdicts of a PR, give him the ready `! gh pr comment` command; never post it myself
+ok: 15 corrections
+--- stderr
+exit code: 0

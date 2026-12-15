@@ -1,0 +1,30 @@
+$ /usr/bin/time -p node scripts/corrections.mjs
+--- stdout
+fix PR: #164 Wait for the Tour dialog before the click on Skip
+fix PR: #163 Make the README path test fit its CPU limit on a slow runner
+fix PR: #162 Print the Playwright call log of a failed browser action
+fix PR: #161 Start the Tour on the short delay after a team pick
+fix PR: #160 Let the Judge pass a test whose Then line asks for the unreachable line
+fix PR: #159 Find the test file of the Judge rounds from git, not from the file system
+fix PR: #158 Count the Judge rounds only after the last change of the test file
+fix PR: #152 Remove the Microsoft apt source before each apt step of the browsers
+fix PR: #143 Fix the reveal rows flake: take the peak frame that the mesh drew
+fix PR: #142 Make the tests of the scripts lane use less CPU time
+fix PR: #112 Bug: WebKit smoke fails on every WebKit size
+red main: 2026-12-12 3dcc3fd2
+red main: 2026-12-11 b81f8df9
+red main: 2026-12-11 cd721aae
+red main: 2026-12-11 76368a73
+red main: 2026-12-10 69e557d9
+red main: 2026-12-10 cc9e602d
+memory: avoid-python: New tooling of the 4thandgoal repo is not Python; use Bun to run and to test it
+memory: evening-agent-runs: Scheduled headless agent runs on the Mac start at 18:00 or later, when load is low
+memory: no-key-for-verification: Do not use the Anthropic API key for a verification run such as the smoke run; the key is off in ~/.secrets on purpose
+memory: plan-test-text: Rules for the Then and When lines of a 4ag plan test, from three Judge stops in multi-season
+memory: stacked-pr-base: Before Brian merges a stacked PR, change its base to main and merge main into it; else it lands on the parent branch
+ok: 22 corrections
+--- stderr
+real 1.26
+user 0.34
+sys 0.15
+exit code: 0

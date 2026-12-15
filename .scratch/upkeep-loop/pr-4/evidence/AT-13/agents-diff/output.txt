@@ -1,0 +1,17 @@
+$ git diff upkeep-loop-pr-4...upkeep-rules-2026-12-14 -- AGENTS.md
+--- stdout
+diff --git a/AGENTS.md b/AGENTS.md
+index f20f8179..b3681d2b 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -72,6 +72,8 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
+ | The copy never says "rival". It says "manager" or "another manager". | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
+ | The copy never says an internal name: Jev, Advisor, Finder, or front door. | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
+ | A new script under `scripts/` or `bin/` is a `.mjs` file, not Python. | `scripts/python-rule.mjs` |
++| A PR merges only into `main`. A stacked PR gets its base changed to `main` after its parent merges. | The status `verdict` fails on a PR to another base: `scripts/pr-base.mjs` in `.github/workflows/verdict.yml` |
++| A Then line of a plan test that says what `main` does has a When line that records `evidence/AT-<n>/main/`. | The rule `plan/main-evidence` of `scripts/plan_file_rule.py` |
+ 
+ ## Flaky tests
+ 
+--- stderr
+exit code: 0

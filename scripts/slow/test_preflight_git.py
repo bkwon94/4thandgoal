@@ -9,12 +9,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from git_env import clean_env  # noqa: E402
-from test_preflight import PreflightTest  # noqa: E402
+from test_preflight import make_tracker, run_preflight  # noqa: E402
 
 
 class PreflightOnGitTest(unittest.TestCase):
-    setUp = PreflightTest.setUp
-    run_preflight = PreflightTest.run_preflight
+    run_preflight = run_preflight
+
+    def setUp(self):
+        make_tracker(self)
 
     def git(self, *args: str) -> None:
         subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=self.root, check=True,
