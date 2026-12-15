@@ -48,7 +48,16 @@ def next_facts(c: Context) -> list[Fact]:
         if nx.must_watch:
             text += f" Must Watch: {n.text(nx.reason)}."
         out.append(fact(f"NX.{nx.a}v{nx.b}", text, n, [c.team(nx.a), c.team(nx.b)], []))
-    return out + storyline_facts(c.next, c.by_rank, c.team) + bye_facts(c)
+    return out + storyline_facts(c.next, c.by_rank, c.team) + bye_facts(c) + playoff_bye_facts(c)
+
+
+def playoff_bye_facts(c: Context) -> list[Fact]:
+    """One fact per team with a bye in the bracket round of next week, id `NX.playoff_bye.<roster>`."""
+    out = []
+    for rid in c.week.next_byes:
+        team = c.team(rid)
+        out.append(fact(f"NX.playoff_bye.{rid}", f"{team} has a bye in the playoffs next week.", Nums(), [team], []))
+    return out
 
 
 def _ranked(position: str, rank: int | None, n: Nums) -> str:

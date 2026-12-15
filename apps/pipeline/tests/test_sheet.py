@@ -31,6 +31,7 @@ from facts.tokens import fmt
 from league.history import load_history
 from league.models import History, NextMatchup, OddsResult, PowerRow, Standing, Storyline, Swing, TeamOdds
 from league.parse import parse_week
+from league.provider.raw import RawBracketMatch
 from league.provider.sleeper import load_raw
 from league.snapshot import week_snapshot
 from league.standings_table import season_records
@@ -594,6 +595,29 @@ def test_swing_fact_states_both_sides():
                 "A win puts the playoff odds of Bo Girds at 84%, a loss at 67%.")
     assert f.numbers == ["71", "38", "84", "67"]
     assert f.teams == ["Lil Fridge", "Bo Girds"]
+
+
+# Round 1 is week 7: two games. Rosters 3 and 9 have a bye, and the game for 5th place has no set teams.
+BRACKET = [
+    {"m": 1, "r": 1, "t1": 8, "t2": 1}, {"m": 2, "r": 1, "t1": 2, "t2": 5},
+    {"m": 3, "r": 2, "t1": 3, "t2": None}, {"m": 4, "r": 2, "t1": 9, "t2": None},
+    {"p": 5, "m": 5, "r": 2, "t1": None, "t2": None},
+]
+
+
+def test_the_week_before_the_bracket_gives_the_bracket_games_and_a_fact_per_bye(fixture_raw_dir):
+    raw = load_raw(fixture_raw_dir)
+    raw.league.settings.playoff_week_start = 7
+    raw.bracket = [RawBracketMatch.model_validate(m) for m in BRACKET]
+    b = build_bundle(parse_week(raw), news=lambda pid: [], client=CLIENT)
+    assert [(nx.a, nx.b) for nx in b.data.next] == [(1, 8), (2, 5)]
+    byes = {fid: f.teams for fid, f in b.sheet.facts.items() if fid.startswith("NX.playoff_bye.")}
+    assert byes == {"NX.playoff_bye.3": [b.data.teams[3].name], "NX.playoff_bye.9": [b.data.teams[9].name]}
+
+
+def test_a_pair_with_no_swing_gives_no_swing_fact():
+    odds = OddsResult(teams={1: _team_odds(1, 100, 100, 1, "in"), 8: _team_odds(8, 100, 0, 6, "in")}, swings=[])
+    assert swing_facts(odds, [(1, 8)], {1: "Lil Fridge", 8: "Bo Girds"}.get) == []
 
 
 def test_open_odds_fact_states_the_playoff_bye_and_seed():

@@ -21,7 +21,7 @@ from league.models import (
     Trade,
     Week,
 )
-from league.provider.raw import RawMatchup, RawPastWeek, RawTransaction, RawUser, RawWeek, SchedulePair
+from league.provider.raw import RawBracketMatch, RawMatchup, RawPastWeek, RawTransaction, RawUser, RawWeek, SchedulePair
 
 AVATAR_THUMB_URL = "https://sleepercdn.com/avatars/thumbs/{avatar}"
 MOVE_KINDS = ("waiver", "free_agent", "trade")
@@ -139,8 +139,33 @@ def _pairs(entries: Sequence[RawMatchup | SchedulePair]) -> list[tuple[int, int]
     return [tuple(sorted(groups[mid])) for mid in sorted(groups) if len(groups[mid]) == 2]
 
 
-def _next_matchups(raw: RawWeek) -> list[tuple[int, int]]:
-    return _pairs(raw.matchups_next)
+def _next_round(raw: RawWeek, week: int) -> int | None:
+    """The bracket round of next week, or None when next week is a regular week."""
+    start = raw.league.settings.playoff_week_start
+    return week + 2 - start if start is not None and week + 1 >= start else None
+
+
+def _title_games(raw: RawWeek, round_: int) -> list[RawBracketMatch]:
+    return [m for m in raw.bracket if m.r == round_ and m.p in (None, 1)]
+
+
+def _next_matchups(raw: RawWeek, week: int) -> list[tuple[int, int]]:
+    # Sleeper pairs every roster in a bracket week, so only the winners bracket gives the real games.
+    round_ = _next_round(raw, week)
+    if round_ is None:
+        return _pairs(raw.matchups_next)
+    return [
+        (min(m.t1, m.t2), max(m.t1, m.t2)) for m in _title_games(raw, round_) if m.t1 is not None and m.t2 is not None
+    ]
+
+
+def _next_byes(raw: RawWeek, week: int) -> list[int]:
+    round_ = _next_round(raw, week)
+    if round_ is None:
+        return []
+    playing = {t for m in _title_games(raw, round_) for t in (m.t1, m.t2)}
+    later = {t for m in _title_games(raw, round_ + 1) for t in (m.t1, m.t2) if t is not None}
+    return sorted(later - playing)
 
 
 def _schedule(raw: RawWeek) -> dict[int, list[tuple[int, int]]]:
@@ -258,13 +283,15 @@ def parse_week(
             "Delete the league.json of the season in the client data, so the next run fetches the settings again."
         )
     state = raw.state
+    # state.week is the current NFL week, not the scored week, so use display_week by default.
+    number = week if week is not None else state.display_week
     return Week(
         season=int(state.season),
-        # state.week is the current NFL week, not the scored week, so use display_week by default.
-        week=week if week is not None else state.display_week,
+        week=number,
         teams=_teams(raw),
         matchups=_matchups(raw, points_key),
-        next_matchups=_next_matchups(raw),
+        next_matchups=_next_matchups(raw, number),
+        next_byes=_next_byes(raw, number),
         schedule=_schedule(raw),
         projections_ahead=_projections_ahead(raw),
         moves=parse_moves(raw.transactions),
