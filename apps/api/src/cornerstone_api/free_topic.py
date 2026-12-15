@@ -9,7 +9,7 @@ import httpx
 
 from cornerstone_api.free_tools import SeasonData
 from cornerstone_api.free_wording import LINEUP_BY_PROJECTION, TOPIC_MEANINGS
-from cornerstone_api.next_matchup import league_spread, matchup_card
+from cornerstone_api.next_matchup import league_spread, matchup_card, no_game
 from cornerstone_api.personal_facts import PersonalTopic
 from cornerstone_api.personal_wording import FACT_MEANINGS
 from league.paths import week_label
@@ -73,7 +73,10 @@ def _live(data: SeasonData, topic: str, roster_id: int) -> dict:
     spread = None if data.client_folder is None else league_spread(data.client_folder, data.season)
     card = matchup_card(week, roster_id, spread, None)
     if card is None:
-        return {"error": f"Your team has no game in week {week.raw.state.display_week}."}
+        number = week.raw.state.display_week
+        if no_game(week, roster_id):
+            return {"error": f"Your team has no game in week {number}."}
+        return {"error": f"The opponent of Your team in week {number} is not known yet."}
     block = card.model_dump(mode="json")
     # The time of the read changes with each request, so it stays out of the result, and a kept answer still matches.
     shown = {key: value for key, value in block.items() if key != "read_at"}
