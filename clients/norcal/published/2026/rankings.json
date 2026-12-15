@@ -4657,6 +4657,489 @@
           }
         }
       ]
+    },
+    {
+      "week": 14,
+      "rows": [
+        {
+          "roster_id": 9,
+          "name": "kaiedmonds",
+          "wins": 9,
+          "losses": 5,
+          "rank": 1,
+          "movement": 0,
+          "components": {
+            "standing": 2,
+            "form": 1,
+            "schedule_played": 1,
+            "scoring": 1
+          },
+          "blurb": [
+            {
+              "text": "kaiedmonds stays on top of the power rankings, riding a 4-game winning streak.",
+              "fact_ids": [
+                "PR.9",
+                "H.9.streak"
+              ]
+            },
+            {
+              "text": "Over the last 3 weeks this side has averaged 167.68 a week.",
+              "fact_ids": [
+                "H.9.trend"
+              ]
+            },
+            {
+              "text": "Playoff spot clinched, with a bye already in hand.",
+              "fact_ids": [
+                "ODDS.9",
+                "S.2"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 100,
+            "seed": 2,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 1,
+          "name": "puurdygood",
+          "wins": 10,
+          "losses": 4,
+          "rank": 2,
+          "movement": 0,
+          "components": {
+            "standing": 1,
+            "form": 2,
+            "schedule_played": 6,
+            "scoring": 7
+          },
+          "blurb": [
+            {
+              "text": "puurdygood owns the top seed at 10-4, yet sits 2nd here.",
+              "fact_ids": [
+                "PR.1",
+                "S.1"
+              ]
+            },
+            {
+              "text": "Winning 3 straight while ranking 7th in scoring takes some nerve.",
+              "fact_ids": [
+                "H.1.streak",
+                "PR.1"
+              ]
+            },
+            {
+              "text": "The playoff spot is clinched anyway.",
+              "fact_ids": [
+                "ODDS.1"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 100,
+            "seed": 1,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 8,
+          "name": "Hock Tua 💦",
+          "wins": 9,
+          "losses": 5,
+          "rank": 3,
+          "movement": 0,
+          "components": {
+            "standing": 3,
+            "form": 3,
+            "schedule_played": 3,
+            "scoring": 2
+          },
+          "blurb": [
+            {
+              "text": "Hock Tua 💦 holds 3rd with the 2nd-ranked scoring in the league.",
+              "fact_ids": [
+                "PR.8"
+              ]
+            },
+            {
+              "text": "They have won 2 straight and clinched a playoff spot.",
+              "fact_ids": [
+                "H.8.streak",
+                "ODDS.8"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 0,
+            "seed": 3,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 3,
+          "name": "BobBuckstein",
+          "wins": 8,
+          "losses": 6,
+          "rank": 4,
+          "movement": 4,
+          "components": {
+            "standing": 6,
+            "form": 4,
+            "schedule_played": 2,
+            "scoring": 6
+          },
+          "blurb": [
+            {
+              "text": "BobBuckstein jumped 4 places to 4th.",
+              "fact_ids": [
+                "PR.3"
+              ]
+            },
+            {
+              "text": "The jump followed a 22-point win over the 5th-place team.",
+              "fact_ids": [
+                "PR.3.why"
+              ]
+            },
+            {
+              "text": "A playoff spot is clinched from the 6 seed.",
+              "fact_ids": [
+                "ODDS.3",
+                "S.6"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 0,
+            "seed": 6,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 5,
+          "name": "Skol Daddy",
+          "wins": 7,
+          "losses": 7,
+          "rank": 5,
+          "movement": -1,
+          "components": {
+            "standing": 7,
+            "form": 6,
+            "schedule_played": 9,
+            "scoring": 3
+          },
+          "blurb": [
+            {
+              "text": "Skol Daddy slid 1 place to 5th.",
+              "fact_ids": [
+                "PR.5"
+              ]
+            },
+            {
+              "text": "They finish 7-7 and out of the playoffs despite ranking 3rd in scoring.",
+              "fact_ids": [
+                "S.7",
+                "PR.5",
+                "ODDS.5"
+              ]
+            },
+            {
+              "text": "All that scoring, no postseason.",
+              "fact_ids": []
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 11,
+          "name": "Breece Mode",
+          "wins": 6,
+          "losses": 8,
+          "rank": 6,
+          "movement": 5,
+          "components": {
+            "standing": 9,
+            "form": 5,
+            "schedule_played": 11,
+            "scoring": 8
+          },
+          "blurb": [
+            {
+              "text": "Breece Mode rocketed up 5 places to 6th.",
+              "fact_ids": [
+                "PR.11"
+              ]
+            },
+            {
+              "text": "That followed a 43-point demolition of the 10th-place team.",
+              "fact_ids": [
+                "PR.11.why"
+              ]
+            },
+            {
+              "text": "Too late to matter, since they already missed the playoffs at 6-8.",
+              "fact_ids": [
+                "S.9",
+                "ODDS.11"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 10,
+          "name": "Davlionman",
+          "wins": 8,
+          "losses": 6,
+          "rank": 7,
+          "movement": -1,
+          "components": {
+            "standing": 5,
+            "form": 7,
+            "schedule_played": 5,
+            "scoring": 9
+          },
+          "blurb": [
+            {
+              "text": "Davlionman dipped to 7th on a 22-point loss.",
+              "fact_ids": [
+                "PR.10",
+                "PR.10.why"
+              ]
+            },
+            {
+              "text": "They have lost 2 straight but still clinched a playoff spot as the 5 seed.",
+              "fact_ids": [
+                "H.10.streak",
+                "ODDS.10",
+                "S.5"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 0,
+            "seed": 5,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 6,
+          "name": "Mitseeker5000",
+          "wins": 8,
+          "losses": 6,
+          "rank": 8,
+          "movement": -3,
+          "components": {
+            "standing": 4,
+            "form": 9,
+            "schedule_played": 8,
+            "scoring": 4
+          },
+          "blurb": [
+            {
+              "text": "Mitseeker5000 fell 3 places to 8th.",
+              "fact_ids": [
+                "PR.6"
+              ]
+            },
+            {
+              "text": "The slide followed a 38-point loss to the 3rd-place team.",
+              "fact_ids": [
+                "PR.6.why"
+              ]
+            },
+            {
+              "text": "Still the 4 seed, still clinched, still losing.",
+              "fact_ids": [
+                "S.4",
+                "ODDS.6",
+                "H.6.streak"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 0,
+            "seed": 4,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 7,
+          "name": "Bo Girds",
+          "wins": 7,
+          "losses": 7,
+          "rank": 9,
+          "movement": 0,
+          "components": {
+            "standing": 8,
+            "form": 8,
+            "schedule_played": 10,
+            "scoring": 5
+          },
+          "blurb": [
+            {
+              "text": "Bo Girds stayed put at 9th.",
+              "fact_ids": [
+                "PR.7"
+              ]
+            },
+            {
+              "text": "Scoring has sagged to 106.58 a week over the last 3 weeks.",
+              "fact_ids": [
+                "H.7.trend"
+              ]
+            },
+            {
+              "text": "They miss the playoffs at 7-7.",
+              "fact_ids": [
+                "S.8",
+                "ODDS.7"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 2,
+          "name": "VarsityBlue2",
+          "wins": 5,
+          "losses": 9,
+          "rank": 10,
+          "movement": -3,
+          "components": {
+            "standing": 10,
+            "form": 10,
+            "schedule_played": 4,
+            "scoring": 10
+          },
+          "blurb": [
+            {
+              "text": "VarsityBlue2 tumbled to 10th.",
+              "fact_ids": [
+                "PR.2"
+              ]
+            },
+            {
+              "text": "The fall followed a 43-point loss to the 9th-place team.",
+              "fact_ids": [
+                "PR.2.why"
+              ]
+            },
+            {
+              "text": "Season over, out of the playoff race.",
+              "fact_ids": [
+                "ODDS.2",
+                "S.10"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 12,
+          "name": "The Dart Side",
+          "wins": 4,
+          "losses": 10,
+          "rank": 11,
+          "movement": -1,
+          "components": {
+            "standing": 11,
+            "form": 11,
+            "schedule_played": 7,
+            "scoring": 12
+          },
+          "blurb": [
+            {
+              "text": "The Dart Side sits 11th and ranks last in scoring.",
+              "fact_ids": [
+                "PR.12"
+              ]
+            },
+            {
+              "text": "A 4-10 record, and no playoff trip to show for it.",
+              "fact_ids": [
+                "S.11",
+                "ODDS.12"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 4,
+          "name": "The Mean Machine",
+          "wins": 3,
+          "losses": 11,
+          "rank": 12,
+          "movement": 0,
+          "components": {
+            "standing": 12,
+            "form": 12,
+            "schedule_played": 12,
+            "scoring": 11
+          },
+          "blurb": [
+            {
+              "text": "The Mean Machine holds down 12th for another week.",
+              "fact_ids": [
+                "PR.4"
+              ]
+            },
+            {
+              "text": "They have lost 7 straight, and the name has aged poorly.",
+              "fact_ids": [
+                "H.4.streak"
+              ]
+            },
+            {
+              "text": "A 3-11 record ends the season.",
+              "fact_ids": [
+                "S.12",
+                "ODDS.4"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        }
+      ]
     }
   ]
 }
