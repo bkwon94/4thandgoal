@@ -62,7 +62,7 @@ fails with exit 126, so run unset -f node first, or call pnpm exec node.
 
 1. Name the data shape first. Build the Change box test-first with the skill tdd, with real data and no mock.
    Build the test of the Perf box as a real test. Run each test file that the section changes: make check-fast selects only some.
-2. Change the feature file in .claude/plugin/skills/verify/features/ of each feature that the section changes.
+2. Change the feature file in verify-map/features/ of each feature that the section changes.
    Run its recipe on the live app with bin/verify map drive <feature>. Then run bin/verify map check. It must pass.
 3. Run make check-fast BASE=<base> at the root of the worktree. It must pass. Run no full suite.
 4. Commit with a plain git commit. The hook must pass. Never use --no-verify. Push nothing. Never change PLAN.md.

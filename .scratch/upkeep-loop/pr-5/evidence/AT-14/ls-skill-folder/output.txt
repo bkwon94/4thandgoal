@@ -1,0 +1,5 @@
+$ ls .claude/plugin/skills/verify
+--- stdout
+SKILL.md
+--- stderr
+exit code: 0

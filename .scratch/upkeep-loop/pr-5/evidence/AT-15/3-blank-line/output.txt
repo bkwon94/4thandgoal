@@ -1,0 +1,4 @@
+$ sh -c 'printf '\''\n'\'' >> packages/sim/site/page/README.md'
+--- stdout
+--- stderr
+exit code: 0

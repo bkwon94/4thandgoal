@@ -1,0 +1,6 @@
+$ git diff --stat
+--- stdout
+ verify-map/features/README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+--- stderr
+exit code: 0

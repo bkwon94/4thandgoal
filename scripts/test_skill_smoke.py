@@ -32,7 +32,7 @@ class BuildSmokeTest(unittest.TestCase):
 
     def test_the_builder_changes_the_feature_file_of_each_feature_that_it_changes(self):
         brief = re.search(r"```text\n(Read <pstack>.+?)```", text(BUILD / "SKILL.md"), re.S).group(1)
-        self.assertRegex(brief, r"Change the feature file in \.claude/plugin/skills/verify/features/ of each feature that the section changes\.")
+        self.assertRegex(brief, r"Change the feature file in verify-map/features/ of each feature that the section changes\.")
         self.assertIn("bin/verify map check", brief)
 
     def test_the_fix_round_names_the_evidence_step_of_the_brief(self):

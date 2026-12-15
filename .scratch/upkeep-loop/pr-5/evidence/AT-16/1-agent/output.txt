@@ -1,0 +1,6 @@
+$ env -u ANTHROPIC_API_KEY claude -p 'Use the Edit tool to add one blank line at the end of verify-map/features/README.md. Reply done or the denial text.' --permission-mode acceptEdits --allowedTools Read Edit --model haiku
+--- stdout
+Done.
+--- stderr
+Warning: Code Mode (experimental) isn't available: claude -p and Agent SDK apps get it only when CLAUDE_CODE_EXPERIMENTAL_CODE_MODE is in the env block of --settings (the SDK's settings option). Starting with the ordinary tools.
+exit code: 0

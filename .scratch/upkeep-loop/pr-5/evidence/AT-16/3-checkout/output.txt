@@ -1,0 +1,4 @@
+$ git checkout -- verify-map
+--- stdout
+--- stderr
+exit code: 0

@@ -20,7 +20,7 @@ const ALL = [
   "Midseason report",
   "The Race",
 ];
-const CLIENTS = join(PICK_LIST, "..", "..", "..", "..", "..", "clients");
+const CLIENTS = join(PICK_LIST, "..", "..", "clients");
 
 /* Each package of a client builds the page of its folder of src/app/_routes/, the week package builds the season folder,
    and the flag front_door off builds the ask folder. */
@@ -87,10 +87,7 @@ describe("the pick", () => {
   });
 
   it("picks each feature for a diff of the code of the smoke run or of a recipe", () => {
-    for (const file of [
-      "apps/site/scripts/verify/smoke.mjs",
-      ".claude/plugin/skills/verify/features/analyzer.md",
-    ])
+    for (const file of ["apps/site/scripts/verify/smoke.mjs", "verify-map/features/analyzer.md"])
       expect(pickFeatures(features, [file]).features).toEqual(ALL);
   });
 

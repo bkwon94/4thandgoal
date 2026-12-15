@@ -10,7 +10,7 @@ import { parseCommand, PROOF, SEASON, SIZES, splitWords } from "./commands.mjs";
 export { PROOF, SEASON, splitWords };
 import { ROOT } from "./instance.mjs";
 
-export const MAP = join(ROOT, ".claude", "plugin", "skills", "verify", "features");
+export const MAP = join(ROOT, "verify-map", "features");
 export const HARNESS = "verify";
 export const README_H2S = [
   "Baseline preconditions",
