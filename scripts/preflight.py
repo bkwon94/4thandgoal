@@ -128,6 +128,10 @@ def sandbox_gaps(root: Path) -> list[str]:
     return gaps
 
 
+def tally(gaps: list[str]) -> str:
+    return f"{len(gaps)} gap{'' if len(gaps) == 1 else 's'}."
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Check what one 4ag skill needs, and run the Merge sweep.")
     parser.add_argument("skill", choices=sorted(SKILLS))
@@ -142,7 +146,7 @@ def main(argv: list[str]) -> int:
     gaps = red_main_gaps(args.root, args.skill, args.main_run) + file_gaps(args.root, args.slug, needs, args.skill) + gh_gaps(args.root, needs)
     for gap in gaps:
         print(gap)
-    print(f"{len(gaps)} gap{'' if len(gaps) == 1 else 's'}.")
+    print(tally(gaps))
     return 1 if gaps else 0
 
 
