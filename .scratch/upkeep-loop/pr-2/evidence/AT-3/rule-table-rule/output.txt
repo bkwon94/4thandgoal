@@ -1,0 +1,5 @@
+$ node scripts/rule-table-rule.mjs
+--- stdout
+ok: 11 rows, 0 offenses
+--- stderr
+exit code: 0
