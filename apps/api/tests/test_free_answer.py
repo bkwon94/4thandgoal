@@ -2,6 +2,7 @@
 Tests for the free answer of the ask box at the route seam: the FastAPI test client with FakeJev, a function model of
 Pydantic AI in place of Claude, and the recorded week 6 Sleeper data with its saved weeks 1 to 5.
 """
+import itertools
 import json
 import os
 import shutil
@@ -33,7 +34,7 @@ from cornerstone_api.answer_store import AnswerStore
 from cornerstone_api.app import create_app
 from cornerstone_api.ask import FREE_ROUTE_SECONDS, FreeRoutes
 from cornerstone_api.claude_stream import kept_text
-from cornerstone_api.free_answer import AGENT, NO_READY_BLOCK, FreeDeps, shown_block
+from cornerstone_api.free_answer import AGENT, LIMIT_RESULT, NO_READY_BLOCK, FreeDeps, shown_block
 from cornerstone_api.free_tools import SeasonData
 from cornerstone_api.free_topic import topic_block
 from cornerstone_api.free_wording import INSTRUCTIONS, rewrite_prompt, sentences
@@ -62,6 +63,7 @@ ASK = "/clients/cpc/ask"
 LIL_FRIDGE = 3
 BO_GIRDS = 6
 INTERNAL = ("Jev", "Advisor", "Finder")
+WEEK_6_ERROR = "Week 6 has no saved results. This season holds weeks 1 to 5."
 # The live Sleeper week 10 of cpc, recorded on 2026-11-12 before the games, as Start or sit reads it.
 START_SIT_WEEK_10 = START_SIT_RECORDED / "cpc-week-10"
 
@@ -325,6 +327,18 @@ def test_a_second_failed_claim_ends_with_the_honest_miss_and_a_log_entry(repo, f
     assert (entry.question, entry.team) == ("highest scoring team this season", "Lil Fridge")
 
 
+def _assert_4_calls_read(chunks: list[dict]):
+    """Each call of week `c + 1` that wins the cap reads that week, and the other 2 read nothing. The fixture saves the
+    weeks 1 to 5, so week 6 reads its error."""
+    outputs = {c["toolCallId"]: c["output"] for c in chunks if c["type"] == "tool-output-available"}
+    assert len(outputs) == 6
+    read = {call: output for call, output in outputs.items() if output != LIMIT_RESULT}
+    assert len(read) == 4
+    for call, output in read.items():
+        week = int(call.removeprefix("c")) + 1
+        assert output.get("week", output.get("error")) == (week if week <= 5 else WEEK_6_ERROR)
+
+
 def test_the_fifth_tool_call_reads_nothing_and_says_the_cap_is_used(repo, fixture_raw_dir):
     # The hard cap of 4 tool calls: Claude asks for 6 in one turn, and only 4 read data.
     async def stream(messages: list[ModelMessage], info: AgentInfo) -> AsyncIterator[str | DeltaToolCalls]:
@@ -336,13 +350,24 @@ def test_the_fifth_tool_call_reads_nothing_and_says_the_cap_is_used(repo, fixtur
 
     api = _api(repo, fixture_raw_dir, FakeJev(answer=Checks([True]).answer, choose=_choice),
                FunctionModel(stream_function=stream))
-    chunks = _chunks(_ask(api, "week 1 results"))
-    outputs = [c["output"] for c in chunks if c["type"] == "tool-output-available"]
-    assert len(outputs) == 6
-    capped = [o for o in outputs if "limit of 4 tool calls" in o.get("error", "")]
-    assert len(capped) == 2
-    # The calls run side by side, so any 4 of the 6 read their week.
-    assert len([o for o in outputs if "week" in o]) == 4
+    _assert_4_calls_read(_chunks(_ask(api, "week 1 results")))
+
+
+@pytest.mark.parametrize("winners", list(itertools.combinations(range(6), 4)))
+def test_any_4_of_the_6_tool_calls_that_win_the_cap_give_the_same_result(repo, fixture_raw_dir, winners):
+    # The 4 winners come in the first turn and the other 2 in the second, so each way to win the cap runs.
+    async def stream(messages: list[ModelMessage], info: AgentInfo) -> AsyncIterator[str | DeltaToolCalls]:
+        turns = [winners, [i for i in range(6) if i not in winners]]
+        done = len([m for m in messages if isinstance(m, ModelResponse)])
+        if done < 2:
+            yield {i: DeltaToolCall(name="week_results", json_args=json.dumps({"week": i + 1}), tool_call_id=f"c{i}")
+                   for i in turns[done]}
+            return
+        yield "Weeks 1 to 4 are here, and I could not read more."
+
+    api = _api(repo, fixture_raw_dir, FakeJev(answer=Checks([True]).answer, choose=_choice),
+               FunctionModel(stream_function=stream))
+    _assert_4_calls_read(_chunks(_ask(api, "week 1 results")))
 
 
 def test_the_prompt_is_the_question_and_never_a_message_of_the_client(repo, fixture_raw_dir):
