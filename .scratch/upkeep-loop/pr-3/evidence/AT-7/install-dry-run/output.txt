@@ -1,0 +1,37 @@
+$ node scripts/upkeep.mjs install --dry-run
+--- stdout
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.4thandgoal.upkeep</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/brian.kwon/.brv-cli/bin/node</string>
+    <string>/Users/brian.kwon/repos/4thandgoal/scripts/upkeep.mjs</string>
+    <string>run</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/brian.kwon/repos/4thandgoal</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/brian.kwon/.brv-cli/bin:/Users/brian.kwon/.local/bin:/opt/homebrew/bin:/Users/brian.kwon/.bun/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>18</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/brian.kwon/Library/Logs/4thandgoal/com.4thandgoal.upkeep.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/brian.kwon/Library/Logs/4thandgoal/com.4thandgoal.upkeep.log</string>
+</dict>
+</plist>
+ok: dry run, no file written
+--- stderr
+exit code: 0

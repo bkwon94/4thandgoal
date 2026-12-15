@@ -176,3 +176,8 @@ A violation becomes one fixed test or one check, with the trace as the evidence.
 
 A PR that changes a feature changes its feature file in the same PR. Run `bin/verify map check` after each change of
 the map. For a full pass over the map, run `/pstack:maintain-verification-skill` on this skill.
+
+`bin/verify map stale [--ref <ref>]` counts, for each feature of `pick.json`, the commits on its globs after the last
+commit of its feature file. It prints `stale: <feature>: <n> commits` or `fresh: <feature>`, then `no globs: <feature>`
+for a feature file with no entry in `pick.json`, and a last line `ok: <N> features, <M> stale`. The upkeep job of
+`scripts/upkeep.mjs` reads it each day, and runs the full pass on a stale map (ADR 0046).

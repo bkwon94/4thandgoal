@@ -1,0 +1,12 @@
+$ gh pr diff 185 --name-only
+--- stdout
+verify-map/features/analyzer.md
+verify-map/features/front-door.md
+verify-map/features/managers.md
+verify-map/features/midseason-report.md
+verify-map/features/power-rankings.md
+verify-map/features/the-race.md
+verify-map/features/week-report.md
+verify-map/features/weekly-build.md
+--- stderr
+exit code: 0

@@ -1,0 +1,6 @@
+$ node scripts/upkeep.mjs uninstall --label com.4thandgoal.upkeep-test
+--- stdout
+$ launchctl bootout gui/503/com.4thandgoal.upkeep-test
+ok: the job com.4thandgoal.upkeep-test is removed
+--- stderr
+exit code: 0

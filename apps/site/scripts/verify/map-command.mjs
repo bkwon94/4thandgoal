@@ -1,10 +1,19 @@
-/** The commands map check, map drive, and features of the CLI verify: they read the feature map of the skill verify. */
+/** The commands map check, map drive, map stale, and features of the CLI verify: they read the feature map of the skill verify. */
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { liveSession } from "./browser.mjs";
 import { needInstance, ROOT } from "./instance.mjs";
-import { checkMap, featureFiles, MAP, PROOF, readFeature, SEASON, splitWords } from "./map.mjs";
+import {
+  checkMap,
+  featureFiles,
+  MAP,
+  PROOF,
+  readFeature,
+  SEASON,
+  splitWords,
+  staleMap,
+} from "./map.mjs";
 import { recipeSeason } from "./season-state.mjs";
 import { CliError, nearest, shownPath } from "./output.mjs";
 
@@ -149,6 +158,24 @@ async function drive(parsed, context) {
   return 0;
 }
 
+const STALE_LINES = {
+  stale: (row) => `stale: ${row.name}: ${row.commits} commits`,
+  fresh: (row) => `fresh: ${row.name}`,
+  "no globs": (row) => `no globs: ${row.name}`,
+};
+
+function stale(parsed, { cwd, write }) {
+  const dir = mapOf(parsed, cwd);
+  needMap(dir);
+  const { rows } = staleMap(dir, parsed.flags.ref ?? "HEAD");
+  for (const row of rows) write(STALE_LINES[row.state](row));
+  const count = rows.filter((row) => row.state === "stale").length;
+  write(`ok: ${plural(rows.length, "feature")}, ${count} stale`);
+  return 0;
+}
+
+const MAP_HANDLERS = { check, drive, stale };
+
 export async function mapCommand(parsed, context) {
-  return parsed.action === "check" ? check(parsed, context) : drive(parsed, context);
+  return MAP_HANDLERS[parsed.action](parsed, context);
 }

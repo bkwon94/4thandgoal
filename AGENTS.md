@@ -49,6 +49,11 @@ A new feature has one plan file, `.scratch/<feature>/PLAN.md`. Old features keep
 `docs/agents/state.md` lists each old feature with an open ticket, its next ticket, and its blocker.
 A plan feature has no row there. Its open PRs show where it sits: run `gh pr list`.
 
+## Upkeep
+
+A launchd job runs `node scripts/upkeep.mjs run` each day at 18:00 (ADR 0046). It runs a pstack upkeep skill only on a signal, and it never merges.
+Brian installs it one time in the main checkout with `node scripts/upkeep.mjs install`. `node scripts/upkeep.mjs status` checks it.
+
 ## Rules and their checks
 
 Each rule has a check that fails on a break. When Brian corrects an agent, add the rule and its check here in the same change.

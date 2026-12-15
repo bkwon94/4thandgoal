@@ -1,0 +1,5 @@
+$ gh pr view 185 --json state,mergedAt,baseRefName,url
+--- stdout
+{"baseRefName":"upkeep-loop-pr-3","mergedAt":null,"state":"OPEN","url":"https://github.com/bkwon94/4thandgoal/pull/185"}
+--- stderr
+exit code: 0
