@@ -187,6 +187,8 @@ class Week(BaseModel):
     teams: dict[int, Team]
     matchups: list[Matchup]
     next_matchups: list[tuple[int, int]]
+    # The rosters with a bye in the bracket round of next week. Empty when next week is a regular week.
+    next_byes: list[int] = []
     moves: list[Move]
     last_scored_week: int
     season_start: date

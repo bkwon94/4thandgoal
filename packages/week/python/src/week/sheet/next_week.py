@@ -38,17 +38,38 @@ def pick_facts(c: Context) -> list[Fact]:
 
 def next_facts(c: Context) -> list[Fact]:
     out = []
+    round_ = c.week.week + 1 - c.client.settings.last_regular_week
     for nx in c.next:
         n = Nums()
         sa, sb = c.by_rank[nx.a], c.by_rank[nx.b]
-        text = (
-            f"Next week {c.team(nx.a)} ({n.record(sa.wins, sa.losses)}, {n.ord(sa.rank)}) "
-            f"plays {c.team(nx.b)} ({n.record(sb.wins, sb.losses)}, {n.ord(sb.rank)})."
-        )
+        if round_ >= 1:
+            high, low = sorted((sa, sb), key=lambda s: s.rank)
+            text = (
+                f"In round {n(round_)} of the playoffs next week, "
+                f"{c.team(high.roster_id)} (the {n(high.rank)} seed, {n.record(high.wins, high.losses)}) "
+                f"plays {c.team(low.roster_id)} (the {n(low.rank)} seed, {n.record(low.wins, low.losses)}). "
+                "The loser is out."
+            )
+        else:
+            text = (
+                f"Next week {c.team(nx.a)} ({n.record(sa.wins, sa.losses)}, {n.ord(sa.rank)}) "
+                f"plays {c.team(nx.b)} ({n.record(sb.wins, sb.losses)}, {n.ord(sb.rank)})."
+            )
         if nx.must_watch:
             text += f" Must Watch: {n.text(nx.reason)}."
         out.append(fact(f"NX.{nx.a}v{nx.b}", text, n, [c.team(nx.a), c.team(nx.b)], []))
-    return out + storyline_facts(c.next, c.by_rank, c.team) + bye_facts(c)
+    return out + storyline_facts(c.next, c.by_rank, c.team) + bye_facts(c) + playoff_bye_facts(c)
+
+
+def playoff_bye_facts(c: Context) -> list[Fact]:
+    """One fact per team with a bye in the bracket round of next week, with its seed, id `NX.playoff_bye.<roster>`."""
+    out = []
+    for rid in c.week.next_byes:
+        team = c.team(rid)
+        n = Nums()
+        text = f"{team}, the {n(c.by_rank[rid].rank)} seed, has a bye in the playoffs next week."
+        out.append(fact(f"NX.playoff_bye.{rid}", text, n, [team], []))
+    return out
 
 
 def _ranked(position: str, rank: int | None, n: Nums) -> str:

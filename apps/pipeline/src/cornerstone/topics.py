@@ -160,16 +160,20 @@ def _playoff_race(rid: int, ranked: dict | None, page: dict, sim: dict | None) -
     if row is None:
         return None
     odds = row["odds"]
-    fact = {"in": f"Clinched, seed {odds['seed']}", "out": f"Out, {odds['playoff']}% playoff odds"}.get(
+    seed = odds["seed"]
+    clinched = "Clinched" if seed is None else f"Clinched, seed {seed}"
+    fact = {"in": clinched, "out": f"Out, {odds['playoff']}% playoff odds"}.get(
         odds["status"], f"{odds['playoff']}% playoff odds")
-    stats = [Stat(label="Playoff odds", value=f"{odds['playoff']}%"), Stat(label="Bye odds", value=f"{odds['bye']}%"),
-             Stat(label="Seed", value=str(odds["seed"]))]
+    stats = [Stat(label="Playoff odds", value=f"{odds['playoff']}%"), Stat(label="Bye odds", value=f"{odds['bye']}%")]
+    if seed is not None:
+        stats.append(Stat(label="Seed", value=str(seed)))
     standing = next((t["standing"] for t in page["table"] if t["team"]["roster_id"] == rid), None)
     if standing is not None:
         stats.append(Stat(label="Games from the cut", value=f"{standing['games_from_cut']:+d}"))
     at = with_odds.index(row)
     near = with_odds[max(at - 1, 0):at + 2]
-    rows = [Row(label=r["name"], value=f"{r['odds']['playoff']}%", note=f"Seed {r['odds']['seed']}",
+    rows = [Row(label=r["name"], value=f"{r['odds']['playoff']}%",
+                note=None if r["odds"]["seed"] is None else f"Seed {r['odds']['seed']}",
                 roster_id=r["roster_id"], you=r is row) for r in near]
     sim_page = (sim or {}).get("pages", {}).get(str(rid))
     return TopicAnswer(topic="playoff_race", fact=fact, stats=stats, rows=rows,

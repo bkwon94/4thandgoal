@@ -118,9 +118,11 @@ def projected_values(projections_ahead: ProjectionsAhead, client: Client) -> dic
 
     A week with no projection for him counts 0 in the mean. The weeks stop at the last regular week of `client`,
     because the file runs to the end of the NFL season and a playoff week says nothing of the roster in the regular
-    season.
+    season. With no regular week left, the weeks stop at the last season week of `client`.
     """
-    weeks = [projections for week, projections in projections_ahead.items() if week <= client.settings.last_regular_week]
+    weeks = ([projections for week, projections in projections_ahead.items() if week <= client.settings.last_regular_week]
+             or [projections for week, projections in projections_ahead.items()
+                 if week <= client.settings.last_season_week])
     players = {pid for projections in weeks for pid in projections}
     return {pid: sum(projections.get(pid, 0.0) for projections in weeks) / len(weeks) for pid in players}
 

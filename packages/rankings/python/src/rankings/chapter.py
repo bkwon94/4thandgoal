@@ -201,7 +201,10 @@ def odds_why_facts(
 
 
 def swing_facts(odds: OddsResult | None, pairs: list[tuple[int, int]], team: Callable[[int], str]) -> list[Fact]:
-    """One fact per given next-week pair: each side's odds after a win and after a loss, in the pair order."""
+    """One fact per given next-week pair with a swing: each side's odds after a win and after a loss, in the pair order.
+
+    A bracket game has no swing, so it gives no fact.
+    """
     if odds is None:
         return []
     swings = {(s.a, s.b): s for s in odds.swings}
@@ -219,7 +222,9 @@ def swing_facts(odds: OddsResult | None, pairs: list[tuple[int, int]], team: Cal
 
     out = []
     for a, b in pairs:
-        s = swings[(a, b)]
+        s = swings.get((a, b))
+        if s is None:
+            continue
         n = Nums()
         text = f"{side(a, s.a_win, s.a_loss, n)} {side(b, s.b_win, s.b_loss, n)}"
         out.append(fact(f"SW.{a}v{b}", text, n, [team(a), team(b)], []))

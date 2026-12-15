@@ -368,7 +368,9 @@ def live_snapshot(
     # Only the grade reads the projections ahead, so this route fetches them and the rosters route does not.
     # A fetcher that gives them already, as a saved week's raw data does, needs no fetch here.
     if raw.projections_ahead is None:
-        ahead = projections.get_or_fetch(season, week.week, client.settings.last_regular_week,
+        last = (client.settings.last_regular_week if week.week < client.settings.last_regular_week
+                else client.settings.last_season_week)
+        ahead = projections.get_or_fetch(season, week.week, last,
                                          client.settings.points_key, fetch_projections)
         raw = raw.model_copy(update={"projections_ahead": ahead})
     return _build_live(season, raw, fetched, trade_week, result.chart, stale, now, client)

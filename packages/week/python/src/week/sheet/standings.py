@@ -41,7 +41,26 @@ def cut_phrase(rank: int, last_spot: int, n: Nums) -> str:
     return CUT_PHRASES["below"].format(spots=spots)
 
 
+def final_standings_facts(c: Context) -> list[Fact]:
+    """The seed of each team after the last regular week, with its bye, or the miss of the playoffs."""
+    out = []
+    for s in c.table:
+        n = Nums()
+        team = c.team(s.roster_id)
+        record = f"with a {n.record(s.wins, s.losses)} record and {n(s.points_for)} points for"
+        if not s.in_playoffs:
+            text = f"{team} is {n.ord(s.rank)} {record}, and missed the playoffs."
+        elif s.rank <= c.client.settings.bye_count:
+            text = f"{team} is the {n(s.rank)} seed {record}, with a bye in round {n(1)}."
+        else:
+            text = f"{team} is the {n(s.rank)} seed {record}."
+        out.append(fact(f"S.{s.rank}", text, n, [team], []))
+    return out
+
+
 def standings_facts(c: Context) -> list[Fact]:
+    if c.week.week >= c.client.settings.last_regular_week:
+        return final_standings_facts(c)
     out = []
     last_spot = max((s.rank for s in c.table if s.in_playoffs), default=0)
     for s in c.table:

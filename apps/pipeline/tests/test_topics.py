@@ -368,6 +368,15 @@ def test_the_race_answer_of_a_team_out_of_the_race_has_the_out_pill(tmp_path):
     assert [f["name"] for f in block["finishes"]] == ["4-2", "3-3", "2-4"]
 
 
+def test_the_race_answer_of_a_team_with_no_seed_shows_no_seed_text(tmp_path):
+    """NFC Least has no seed in week 11, so its Answer and its row show no seed and no "None"."""
+    answer = _race_week_11(tmp_path, "4")
+    rows = [row for row in answer["rows"] if row["you"]]
+    assert "Seed" not in [stat["label"] for stat in answer["stats"]]
+    assert rows[0]["note"] is None
+    assert "None" not in json.dumps(answer)
+
+
 def test_a_week_with_no_sim_file_has_no_finishes_and_no_pill(tmp_path):
     """A client with no sim package writes no sim.json, so the race Answer keeps only the ladder."""
     block = _block(tmp_path, "cpc", "playoff_race")

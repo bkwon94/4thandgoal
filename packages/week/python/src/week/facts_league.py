@@ -265,7 +265,7 @@ def next_week(
     games = []
     for a_id, b_id in week.next_matchups:
         a, b = by_roster[a_id], by_roster[b_id]
-        stories = _storylines(week, a, b, history)
+        stories = _storylines(week, a, b, history, bracket=week.week >= client.settings.last_regular_week)
         if a_id in top and b_id in top:
             stories.append(_story("shootout", totals=(one_decimal(ahead[a_id]), one_decimal(ahead[b_id]))))
         games.append((a, b, _sorted_storylines(stories)))
@@ -290,8 +290,11 @@ def next_week(
     return out
 
 
-def _storylines(week: Week, a: Standing, b: Standing, history: History | None) -> list[Storyline]:
-    """The storylines of one next-week game that read the history and the standings."""
+def _storylines(week: Week, a: Standing, b: Standing, history: History | None, *, bracket: bool) -> list[Storyline]:
+    """The storylines of one next-week game that read the history and the standings.
+
+    A bracket game has no cut storyline, because the regular season is over.
+    """
     out = []
     if history is not None and history.complete():
         for side in (a, b):
@@ -307,7 +310,7 @@ def _storylines(week: Week, a: Standing, b: Standing, history: History | None) -
             if loser is not None:
                 out.append(_story("revenge", roster_id=loser, week=number, margin=margin))
     near = [s.roster_id for s in (a, b) if abs(s.games_from_cut) <= 1]
-    if near:
+    if near and not bracket:
         out.append(_story("cut", teams=near))
     if a.rank <= TABLE_TOP and b.rank <= TABLE_TOP:
         out.append(_story("table"))
