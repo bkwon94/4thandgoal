@@ -19,10 +19,11 @@ from cornerstone_api.ask import ClientAsker
 from cornerstone_api.claude_stream import adapter, data
 from cornerstone_api.personal_topics import AGENT, load_week
 from cornerstone_api.season import check_season
-from cornerstone_api.start_sit import LiveWeek
+from cornerstone_api.start_sit import LiveWeek, playoff_round
 from cornerstone_api.week_lineup import WeekLineup, week_lineup
 from league.jev_port import Jev, JevError
 from league.matchup_card import MatchupBlock, MatchupPlayer, MatchupTeam, matchup_slots, starting_slots
+from league.provider.raw import RawBracketMatch
 
 logger = logging.getLogger(__name__)
 
@@ -93,7 +94,19 @@ def _your_side(week: LiveWeek, jev: Jev | None, roster_id: int) -> tuple[list[tu
 
 
 def opponent(week: LiveWeek, roster_id: int) -> int | None:
-    """The roster that meets `roster_id` in the live week: the other roster of its Sleeper matchup, or None."""
+    """The roster that meets `roster_id` in the live week, or None.
+
+    A regular week pairs by the Sleeper matchup. Sleeper pairs every roster in a playoff week, and those pairs are not
+    the real games, so a playoff week reads the game of the round in the winners bracket, then in the losers bracket
+    when it loaded. A side that the bracket has not set gives None, and so does a team of the losers bracket after a
+    failed read of it. `no_game` tells these cases apart from a week with no game.
+    """
+    round_ = playoff_round(week.raw)
+    if round_ is not None:
+        game = _bracket_game(week, round_, roster_id)
+        if game is None:
+            return None
+        return game.t2 if game.t1 == roster_id else game.t1
     mine = next((m for m in week.raw.matchups if m.roster_id == roster_id), None)
     if mine is None or mine.matchup_id is None:
         return None
@@ -101,8 +114,29 @@ def opponent(week: LiveWeek, roster_id: int) -> int | None:
                  if m.matchup_id == mine.matchup_id and m.roster_id != roster_id), None)
 
 
+def _bracket_game(week: LiveWeek, round_: int, roster_id: int) -> RawBracketMatch | None:
+    """The game of the round that holds `roster_id`: first in the winners bracket, then in the losers bracket when it
+    loaded."""
+    games = [game for game in [*week.raw.bracket, *(week.losers_bracket or [])] if game.r == round_]
+    return next((game for game in games if roster_id in (game.t1, game.t2)), None)
+
+
+def no_game(week: LiveWeek, roster_id: int) -> bool:
+    """True when `roster_id` surely has no game in the live week. In a playoff week, that needs both brackets with each
+    side of the round set and no game that holds the team. A failed read of the losers bracket or a side that a bracket
+    has not set gives False, because the opponent is only not known yet."""
+    round_ = playoff_round(week.raw)
+    if round_ is None:
+        return opponent(week, roster_id) is None
+    if week.losers_bracket is None:
+        return False
+    games = [game for game in [*week.raw.bracket, *week.losers_bracket] if game.r == round_]
+    sides = [side for game in games for side in (game.t1, game.t2)]
+    return None not in sides and roster_id not in sides
+
+
 def matchup_card(week: LiveWeek, roster_id: int, spread: float | None, jev: Jev | None) -> MatchupBlock | None:
-    """The live card of the next game of `roster_id`, or None when the team has no game in the live week.
+    """The live card of the next game of `roster_id`, or None when the live week gives the team no opponent.
 
     Your side is the lineup of Start or sit with its Jev Swaps, so a bye, an OUT player, or a Swap moves Your total and
     the odds. The other team is the lineup by projection, so its bye and its OUT players move its total too. The card

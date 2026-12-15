@@ -155,7 +155,8 @@ class RawAheadWeek(_Raw):
 
 
 class RawBracketMatch(_Raw):
-    """One match of the winners bracket from bracket.json. A dump must give back the file, so the extras stay."""
+    """One match of the winners bracket from bracket.json, or of the losers bracket. A dump must give back the file, so
+    the extras stay."""
     r: int
     m: int
     # A team is None until the game before it ends. A place, such as 5 for the game for 5th place, is set on a game
