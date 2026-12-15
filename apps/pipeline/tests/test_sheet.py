@@ -641,6 +641,15 @@ def test_a_bracket_game_next_week_names_the_round_and_the_seeds_and_has_no_cut_s
     assert facts["NX.playoff_bye.3"].text == f"{team[3]}, the 1 seed, has a bye in the playoffs next week."
 
 
+def test_the_standings_after_the_last_regular_week_give_the_seed_the_bye_and_a_missed_playoff(fixture_raw_dir):
+    b = _last_regular_week_bundle(fixture_raw_dir)
+    team = {rid: t.name for rid, t in b.data.teams.items()}
+    facts = b.sheet.facts
+    assert facts["S.1"].text == f"{team[3]} is the 1 seed with a 10-2 record and 739.67 points for, with a bye in round 1."
+    assert facts["S.4"].text == f"{team[9]} is the 4 seed with a 7-5 record and 698.3 points for."
+    assert facts["S.7"].text == f"{team[8]} is 7th with a 6-6 record and 618.97 points for, and missed the playoffs."
+
+
 def test_a_pair_with_no_swing_gives_no_swing_fact():
     odds = OddsResult(teams={1: _team_odds(1, 100, 100, 1, "in"), 8: _team_odds(8, 100, 0, 6, "in")}, swings=[])
     assert swing_facts(odds, [(1, 8)], {1: "Lil Fridge", 8: "Bo Girds"}.get) == []
