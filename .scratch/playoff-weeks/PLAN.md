@@ -22,7 +22,7 @@ The playoff edition has no Matchup of the Week, no four numbers, no median game,
 The rules of the brackets:
 
 1. The winners bracket sends the higher score on. The toilet bowl sends the lower score on, toward last place.
-2. The two teams of the toilet bowl final pay. Last place pays $50, and 11th place pays $25. So the two low scores of the week 16 toilet bowl round already owe at least $25.
+2. In cpc, the two teams of the toilet bowl final pay. Last place pays $50, and 11th place pays $25. So the two low scores of the week 16 toilet bowl round already owe at least $25. norcal has no fees, so no norcal page, fact, or answer names a fee.
 3. A team with no game in a week is in no award, no Game Changer, and no position leader list. A bye shows as "Bye", with no score and no recap.
 4. Records, power rankings, and playoff odds stop at week 14.
 
@@ -41,7 +41,7 @@ The PR of the branch `bug-playoff-next-opponent` merges first. It adds the reade
 
 Choices that Brian can reverse at the go:
 
-1. Both leagues have the same fees, $50 and $25, and the toilet bowl decides last place. Brian gave the amounts on 2026-12-15 and did not confirm these two points. The amounts sit in each `client.toml`, so a change is one line.
+1. Only cpc has the fees, $50 and $25, and the toilet bowl decides last place. Brian confirmed both points on 2026-12-15. The amounts sit in the `client.toml` of cpc, so a change is one line. A client without the two keys has no fees.
 2. When Sleeper has set the result of a bracket game, its result wins over the scores, and the build logs the difference.
 3. A tie in the winners bracket goes to the higher seed. That is the rule of Sleeper. Sleeper states no rule for a tie in the toilet bowl, so the report says that the result waits for Sleeper.
 4. Week 17 does not show prizes, because Brian gave no amounts.
@@ -118,10 +118,10 @@ Then: the sum of wins is 84 for each week. Both SHA-1 values are the same after 
 ## PR-3: The pipeline writes the playoff edition
 
 - [ ] Depends on: PR-2
-- [ ] Files: `sheet/base.py`, `sheet/assemble.py`, `sheet/next_week.py`, `sheet/awards.py`, a new `sheet/bracket.py`, `page.py`, and `values.py` of the week package; `packages/week/site/schema/week.ts` and each reader of `pick` and `table`; `apps/pipeline/src/cornerstone/topics.py` and `topic_blocks.py`; the writer prompts in `packages/facts/` and `packages/week/`; both `client.toml` files; `apps/site/scripts/verify/season-state.mjs` and `commands.mjs`; the golden files.
-- [ ] Change: The build takes weeks up to the last season week. The playoff edition has facts and text for each bracket game, the byes, the next round, the fees, the champion, and the final places. The facts say "goes on toward last place" for the low score of a toilet bowl game, and never call it a win. `page.json` gets `bracket`, `places`, `champion`, and `fees`. `pick` is null in a playoff week, and `table` keeps the week 14 standings. The summary names the round, such as "Week 15 · Playoffs, round 1". `[values.week]` gets `last_place_fee` and `second_last_place_fee`. The writer prompt gets the rules of a toilet bowl recap: a roast, with last place as the stake. `topics.json` works for a team with no game. The CLI verify gets the season states `playoff-15`, `playoff-16`, and `playoff-17`: a temp root of cpc 2025 with the published files of the fixture up to that week.
+- [ ] Files: `sheet/base.py`, `sheet/assemble.py`, `sheet/next_week.py`, `sheet/awards.py`, a new `sheet/bracket.py`, `page.py`, and `values.py` of the week package; `packages/week/site/schema/week.ts` and each reader of `pick` and `table`; `apps/pipeline/src/cornerstone/topics.py` and `topic_blocks.py`; the writer prompts in `packages/facts/` and `packages/week/`; the `client.toml` of cpc; `apps/site/scripts/verify/season-state.mjs` and `commands.mjs`; the golden files.
+- [ ] Change: The build takes weeks up to the last season week. The playoff edition has facts and text for each bracket game, the byes, the next round, the fees, the champion, and the final places. The facts say "goes on toward last place" for the low score of a toilet bowl game, and never call it a win. `page.json` gets `bracket`, `places`, `champion`, and `fees`. `pick` is null in a playoff week, and `table` keeps the week 14 standings. The summary names the round, such as "Week 15 · Playoffs, round 1". `[values.week]` gets the optional keys `last_place_fee` and `second_last_place_fee`, and only cpc sets them. Without them, `fees` is absent and no fact or text names a fee. The writer prompt gets the rules of a toilet bowl recap: a roast, with last place as the stake. `topics.json` works for a team with no game. The CLI verify gets the season states `playoff-15`, `playoff-16`, and `playoff-17`: a temp root of cpc 2025 with the published files of the fixture up to that week.
 - [ ] Result: One command builds each playoff week of the 2025 fixture. The site builds with a playoff week as its newest week.
-- [ ] Unit: Golden files for weeks 15, 16, and 17 of the fixture, with the fallback text. A test for each fee fact. A test that no fact of a playoff week names a median, playoff odds, or a Matchup of the Week. A test that `topics.json` holds all 12 teams in each of the three weeks.
+- [ ] Unit: Golden files for weeks 15, 16, and 17 of the fixture, with the fallback text. A test for each fee fact. A test that a client with no fee keys gets the three weeks with no fee in any fact. A test that no fact of a playoff week names a median, playoff odds, or a Matchup of the Week. A test that `topics.json` holds all 12 teams in each of the three weeks.
 - [ ] Live:
 
 AT-6: The week 15 page file of cpc 2025 holds both brackets
@@ -152,7 +152,7 @@ Then: the launch ends with a line that starts with "ok:". The menu holds a link 
 - [ ] Files: new sections in `packages/week/site/chapters/` and parts in `packages/week/site/parts/`; the sections file of PR-1; `apps/site/src/lib/data/week-data.ts`; the week list and the season page; `apps/site/e2e/`; `verify-map/features/week-report.md` and the recipes that name the newest week.
 - [ ] Change: The bracket section shows the tree, then the cards of this week, each with its recap in place. One component draws both brackets. On a phone the tree flows down. From the tablet size it flows from left to right. Each toilet bowl row says "Safe" or "One step closer to last". In week 17 the page opens with the champion and ends with the final places and the fees. A long team name wraps or clamps in the tree, and its card shows the full name. The page links of the season list name the round. The recipes of the verify map name no newest week, so a publish of week 15 does not break them. The design uses the tokens of the design package and the wrapped ui-sdk parts (ADR 0037).
 - [ ] Result: A reader sees who is alive, who is out, who owes a fee, and who plays next, from the top of the page.
-- [ ] Unit: Component tests for each round state, a bye, a game with no set team, a tie that waits for Sleeper, and the fee rows. A run of `pnpm check:floor` on each of the three playoff states, in CI with the other season states. An overlap check at 390x660, 810x980, 1080x740, and 1280x800.
+- [ ] Unit: Component tests for each round state, a bye, a game with no set team, a tie that waits for Sleeper, and the fee rows. A component test that a client with no fees shows the toilet bowl and the final places with no fee text. A run of `pnpm check:floor` on each of the three playoff states, in CI with the other season states. An overlap check at 390x660, 810x980, 1080x740, and 1280x800.
 - [ ] Live:
 
 AT-10: Week 15 opens with the winners bracket on a phone
@@ -186,7 +186,7 @@ Then: both runs end with a line that starts with "ok:".
 
 - [ ] Depends on: PR-3
 - [ ] Files: `apps/pipeline/src/cornerstone/topics.py` and `topic_blocks.py`; `apps/site/src/lib/data/front-door-data.ts`; `apps/api/src/cornerstone_api/free_tools.py`, `start_sit_fact.py`, `ask_wording.py`, `free_wording.py`, and `live.py`; `verify-map/features/front-door.md`.
-- [ ] Change: The answer "Playoffs" says where Your team is: its round, its next game, its bye, its final place, or its fee. The week recap compares only the teams that played, with no median. The next matchup says that a team has no game. The season schedule does not show once the regular season is over. A link to a section that the playoff edition does not have goes to the bracket. The standings tool of a free answer stops at week 14. The week results tool names the bracket and the team that goes on, with no median. The API history stops at the last regular week. The start or sit fact of a team with no game names no kickoff.
+- [ ] Change: The answer "Playoffs" says where Your team is: its round, its next game, its bye, its final place, or its fee in a client with fees. The week recap compares only the teams that played, with no median. The next matchup says that a team has no game. The season schedule does not show once the regular season is over. A link to a section that the playoff edition does not have goes to the bracket. The standings tool of a free answer stops at week 14. The week results tool names the bracket and the team that goes on, with no median. The API history stops at the last regular week. The start or sit fact of a team with no game names no kickoff.
 - [ ] Result: A manager gets a true answer about the playoffs for each of the 12 teams, in each playoff week.
 - [ ] Unit: Tests of each league answer for a winner, a loser, a bye team, and a toilet bowl team. An API test with a saved week 15 shows a record of 14 weeks.
 - [ ] Live:
