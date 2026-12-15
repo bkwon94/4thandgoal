@@ -1,0 +1,685 @@
+{
+  "motw": {
+    "chapter": "motw",
+    "sentences": [
+      {
+        "text": "puurdygood led from Thursday on and barely survived Skol Daddy 106.44 to 101.78.",
+        "fact_ids": [
+          "M1.result",
+          "M1.lead"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The lead was 37.86 after Sunday night and only 4.66 when Monday ended.",
+        "fact_ids": [
+          "M1.lead"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "DeVonta Smith blew it with a 0 for the losing side, while Jordan Addison's 10 on the bench would have flipped the result.",
+        "fact_ids": [
+          "M1.driver.7525",
+          "M1.regret.9756",
+          "M1.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The losers' playoff odds went from about 76% to 0% this week, and they are now out of the playoff race.",
+        "fact_ids": [
+          "M1.impact"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The winners stayed 1st and have now won 3 straight.",
+        "fact_ids": [
+          "M1.impact"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Denzel Boston is now listed Out with a concussion.",
+        "fact_ids": [
+          "M1.inj.13346"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "game_changer": {
+    "chapter": "game_changer",
+    "sentences": [
+      {
+        "text": "Josh Allen put up 44.14 for BobBuckstein, a full 23.25 over his projection.",
+        "fact_ids": [
+          "AW.game_changer",
+          "M6.starter.3.4984"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "They beat Davlionman by 22.28 in an upset.",
+        "fact_ids": [
+          "M6.result",
+          "M6.upset"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Allen outscored the margin on his own, so without him, that is a loss.",
+        "fact_ids": [
+          "M6.swing.4984",
+          "M6.driver.4984"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "He threw for 256 yards and added 49 more on the ground.",
+        "fact_ids": [
+          "AW.game_changer.news"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "He also finished 1 of 12 among started quarterbacks this week.",
+        "fact_ids": [
+          "RANK.4984"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 2,
+    "fallback": false
+  },
+  "awards": {
+    "chapter": "awards",
+    "sentences": [
+      {
+        "text": "Josh Allen put up 44.14 for BobBuckstein, the most of any starter, and his 23.25 over projection takes the Game Changer too.",
+        "fact_ids": [
+          "AW.top_scorer",
+          "AW.game_changer"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Justin Herbert posted the top bench score of the week on kaiedmonds' pine, and they won anyway.",
+        "fact_ids": [
+          "AW.mvb",
+          "M4.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "DeVonta Smith handed Skol Daddy a 0 on a 14.88 projection.",
+        "fact_ids": [
+          "AW.underperformer"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Quentin Johnston, Davlionman's new pickup off free agency, scored 24.6 on a 7.47 projection.",
+        "fact_ids": [
+          "W.adds"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "position_leaders": {
+    "chapter": "position_leaders",
+    "sentences": [
+      {
+        "text": "Josh Allen led every quarterback with 44.14 for BobBuckstein.",
+        "fact_ids": [
+          "LEAD.QB.1"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Jaxon Smith-Njigba topped the receivers at 42.1 for Breece Mode, on the biggest share of his team's targets and air yards among started WRs.",
+        "fact_ids": [
+          "LEAD.WR.1",
+          "LEAD.WR.1.volume"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Chuba Hubbard led all backs with 39.5 for kaiedmonds, and James Cook III sat right behind him on the same roster.",
+        "fact_ids": [
+          "LEAD.RB.1",
+          "LEAD.RB.2"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Travis Kelce topped the tight ends for Mitseeker5000, though Isaiah Likely got the biggest share of targets and air yards at the position.",
+        "fact_ids": [
+          "LEAD.TE.1",
+          "LEAD.TE.2.volume"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_1": {
+    "chapter": "recap_1",
+    "sentences": [
+      {
+        "text": "Jordan Addison sat on the Skol Daddy bench with 10 while DeVonta Smith started and put up a 0, a swap that would have flipped the result.",
+        "fact_ids": [
+          "M1.regret.9756",
+          "M1.starter.5.7525"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "puurdygood led by 37.86 after Sunday night and held on by just 4.66 after Monday, and Denzel Boston is now listed Out with a concussion.",
+        "fact_ids": [
+          "M1.lead",
+          "M1.result",
+          "M1.inj.13346"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "This side fell out of the playoff spots and out of the playoff race entirely this week, while the winners stayed on top of the standings.",
+        "fact_ids": [
+          "M1.impact"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_2": {
+    "chapter": "recap_2",
+    "sentences": [
+      {
+        "text": "Breece Mode trailed after Thursday, then ran away from VarsityBlue2 in a showdown of the awful between sides that both already missed the playoffs.",
+        "fact_ids": [
+          "M2.result",
+          "M2.lead",
+          "S.10",
+          "S.9"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Jaxon Smith-Njigba posted 42.1 by himself, and the win snapped a 4-game losing streak.",
+        "fact_ids": [
+          "M2.top.11",
+          "M2.result",
+          "M2.impact"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Mike Evans, now listed Questionable (Achilles), managed 2.8 for a side that stayed stuck in 10th.",
+        "fact_ids": [
+          "M2.inj.2216",
+          "M2.starter.2.2216",
+          "M2.impact"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 2,
+    "fallback": false
+  },
+  "recap_3": {
+    "chapter": "recap_3",
+    "sentences": [
+      {
+        "text": "Bo Girds trailed after the early Sunday games, flipped it late Sunday and won going away, but this week still knocked them out of the playoff race.",
+        "fact_ids": [
+          "M3.lead",
+          "M3.result",
+          "M3.impact"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Recent adds Raheim Sanders and Malik Nabers put up 22.7 and 13.6 for the winners.",
+        "fact_ids": [
+          "M3.move.12472",
+          "M3.move.11632"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The Dart Side started new pickup Joe Milton for 2.96 while Bryce Young sat on the bench with 36.18, and Tucker Kraft, hurt in the opening quarter, is now listed Out, with Caleb Douglas now listed Questionable.",
+        "fact_ids": [
+          "M3.move.11557",
+          "M3.regret.9228",
+          "M3.hurt.9484",
+          "M3.inj.9484",
+          "M3.inj.13296"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_4": {
+    "chapter": "recap_4",
+    "sentences": [
+      {
+        "text": "Mitseeker5000 still led by 1.36 after the late Sunday games, then kaiedmonds ran away with it on Sunday night and won by 37.64.",
+        "fact_ids": [
+          "M4.lead",
+          "M4.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Chuba Hubbard outscored the margin on his own, so without him, that is a loss, and Justin Jefferson was hurt late in his game.",
+        "fact_ids": [
+          "M4.swing.7594",
+          "M4.result",
+          "M4.hurt.6794"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The losing side's new pickup, Xavier Restrepo, added 5.9 and Chris Rodriguez Jr. is now listed Out (Coach's Decision), but both teams clinched a playoff spot this week and the winners rose to 2nd.",
+        "fact_ids": [
+          "M4.move.12520",
+          "M4.inj.10219",
+          "M4.impact"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_5": {
+    "chapter": "recap_5",
+    "sentences": [
+      {
+        "text": "The Mean Machine led through Sunday night, lost by 1.04 when Hock Tua 💦 took over on Monday, and has now dropped 7 straight.",
+        "fact_ids": [
+          "M5.result",
+          "M5.lead",
+          "M5.turn",
+          "M5.impact"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The new pickups flopped on both sides, Audric Estime with 0.8 and Mark Andrews with 1.9.",
+        "fact_ids": [
+          "M5.move.11579",
+          "M5.move.5012"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The winners clinched a playoff spot anyway, though Patrick Mahomes and Deebo Samuel Sr. are now listed Questionable.",
+        "fact_ids": [
+          "M5.impact",
+          "M5.inj.4046",
+          "M5.inj.5872"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_6": {
+    "chapter": "recap_6",
+    "sentences": [
+      {
+        "text": "BobBuckstein beat Davlionman 165.84 to 143.56 in an upset, and Josh Allen won it.",
+        "fact_ids": [
+          "M6.result",
+          "M6.upset",
+          "M6.driver.4984"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The losing side's new pickups split the difference: Quentin Johnston, a recent add, scored 24.6, while Sione Vaki was hurt in this game after 6.4 and is now listed Out with a rib injury.",
+        "fact_ids": [
+          "M6.move.9754",
+          "M6.move.11729",
+          "M6.hurt.11729",
+          "M6.inj.11729"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Both sides clinched a playoff spot this week anyway, and the winners crossed into the playoff spots.",
+        "fact_ids": [
+          "M6.impact"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "next_week": {
+    "chapter": "next_week",
+    "sentences": [
+      {
+        "text": "Mitseeker5000 and Davlionman meet in a playoff rematch where the loser is out, and Davlionman wants revenge for a 17.9-point loss in week 4.",
+        "fact_ids": [
+          "NX.6v10",
+          "NX.6v10.rematch",
+          "NX.6v10.revenge"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Both sides have lost 2 straight, but the revenge seekers have been scoring 139.45 per week lately.",
+        "fact_ids": [
+          "H.6.streak",
+          "H.10.streak",
+          "H.10.trend"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Hock Tua 💦 wants revenge on BobBuckstein after losing their week 8 meeting by 77.76, with the loser out.",
+        "fact_ids": [
+          "NX.3v8",
+          "NX.3v8.rematch",
+          "NX.3v8.revenge"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "They come in having won 2 straight.",
+        "fact_ids": [
+          "H.8.streak"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "puurdygood and kaiedmonds put their feet up on round 1 byes.",
+        "fact_ids": [
+          "NX.playoff_bye.1",
+          "NX.playoff_bye.9"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "DET at MIN looks like a shootout, with Jared Goff and Justin Jefferson among the league starters in it.",
+        "fact_ids": [
+          "NX.shootout.DETvMIN"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 2,
+    "fallback": false
+  },
+  "rankings": {
+    "chapter": "rankings",
+    "sentences": [
+      {
+        "text": "kaiedmonds stays on top of the power rankings, riding a 4-game winning streak.",
+        "fact_ids": [
+          "PR.9",
+          "H.9.streak"
+        ],
+        "roster_id": 9
+      },
+      {
+        "text": "Over the last 3 weeks this side has averaged 167.68 a week.",
+        "fact_ids": [
+          "H.9.trend"
+        ],
+        "roster_id": 9
+      },
+      {
+        "text": "Playoff spot clinched, with a bye already in hand.",
+        "fact_ids": [
+          "ODDS.9",
+          "S.2"
+        ],
+        "roster_id": 9
+      },
+      {
+        "text": "puurdygood owns the top seed at 10-4, yet sits 2nd here.",
+        "fact_ids": [
+          "PR.1",
+          "S.1"
+        ],
+        "roster_id": 1
+      },
+      {
+        "text": "Winning 3 straight while ranking 7th in scoring takes some nerve.",
+        "fact_ids": [
+          "H.1.streak",
+          "PR.1"
+        ],
+        "roster_id": 1
+      },
+      {
+        "text": "The playoff spot is clinched anyway.",
+        "fact_ids": [
+          "ODDS.1"
+        ],
+        "roster_id": 1
+      },
+      {
+        "text": "Hock Tua 💦 holds 3rd with the 2nd-ranked scoring in the league.",
+        "fact_ids": [
+          "PR.8"
+        ],
+        "roster_id": 8
+      },
+      {
+        "text": "They have won 2 straight and clinched a playoff spot.",
+        "fact_ids": [
+          "H.8.streak",
+          "ODDS.8"
+        ],
+        "roster_id": 8
+      },
+      {
+        "text": "BobBuckstein jumped 4 places to 4th.",
+        "fact_ids": [
+          "PR.3"
+        ],
+        "roster_id": 3
+      },
+      {
+        "text": "The jump followed a 22-point win over the 5th-place team.",
+        "fact_ids": [
+          "PR.3.why"
+        ],
+        "roster_id": 3
+      },
+      {
+        "text": "A playoff spot is clinched from the 6 seed.",
+        "fact_ids": [
+          "ODDS.3",
+          "S.6"
+        ],
+        "roster_id": 3
+      },
+      {
+        "text": "Skol Daddy slid 1 place to 5th.",
+        "fact_ids": [
+          "PR.5"
+        ],
+        "roster_id": 5
+      },
+      {
+        "text": "They finish 7-7 and out of the playoffs despite ranking 3rd in scoring.",
+        "fact_ids": [
+          "S.7",
+          "PR.5",
+          "ODDS.5"
+        ],
+        "roster_id": 5
+      },
+      {
+        "text": "All that scoring, no postseason.",
+        "fact_ids": [],
+        "roster_id": 5
+      },
+      {
+        "text": "Breece Mode rocketed up 5 places to 6th.",
+        "fact_ids": [
+          "PR.11"
+        ],
+        "roster_id": 11
+      },
+      {
+        "text": "That followed a 43-point demolition of the 10th-place team.",
+        "fact_ids": [
+          "PR.11.why"
+        ],
+        "roster_id": 11
+      },
+      {
+        "text": "Too late to matter, since they already missed the playoffs at 6-8.",
+        "fact_ids": [
+          "S.9",
+          "ODDS.11"
+        ],
+        "roster_id": 11
+      },
+      {
+        "text": "Davlionman dipped to 7th on a 22-point loss.",
+        "fact_ids": [
+          "PR.10",
+          "PR.10.why"
+        ],
+        "roster_id": 10
+      },
+      {
+        "text": "They have lost 2 straight but still clinched a playoff spot as the 5 seed.",
+        "fact_ids": [
+          "H.10.streak",
+          "ODDS.10",
+          "S.5"
+        ],
+        "roster_id": 10
+      },
+      {
+        "text": "Mitseeker5000 fell 3 places to 8th.",
+        "fact_ids": [
+          "PR.6"
+        ],
+        "roster_id": 6
+      },
+      {
+        "text": "The slide followed a 38-point loss to the 3rd-place team.",
+        "fact_ids": [
+          "PR.6.why"
+        ],
+        "roster_id": 6
+      },
+      {
+        "text": "Still the 4 seed, still clinched, still losing.",
+        "fact_ids": [
+          "S.4",
+          "ODDS.6",
+          "H.6.streak"
+        ],
+        "roster_id": 6
+      },
+      {
+        "text": "Bo Girds stayed put at 9th.",
+        "fact_ids": [
+          "PR.7"
+        ],
+        "roster_id": 7
+      },
+      {
+        "text": "Scoring has sagged to 106.58 a week over the last 3 weeks.",
+        "fact_ids": [
+          "H.7.trend"
+        ],
+        "roster_id": 7
+      },
+      {
+        "text": "They miss the playoffs at 7-7.",
+        "fact_ids": [
+          "S.8",
+          "ODDS.7"
+        ],
+        "roster_id": 7
+      },
+      {
+        "text": "VarsityBlue2 tumbled to 10th.",
+        "fact_ids": [
+          "PR.2"
+        ],
+        "roster_id": 2
+      },
+      {
+        "text": "The fall followed a 43-point loss to the 9th-place team.",
+        "fact_ids": [
+          "PR.2.why"
+        ],
+        "roster_id": 2
+      },
+      {
+        "text": "Season over, out of the playoff race.",
+        "fact_ids": [
+          "ODDS.2",
+          "S.10"
+        ],
+        "roster_id": 2
+      },
+      {
+        "text": "The Dart Side sits 11th and ranks last in scoring.",
+        "fact_ids": [
+          "PR.12"
+        ],
+        "roster_id": 12
+      },
+      {
+        "text": "A 4-10 record, and no playoff trip to show for it.",
+        "fact_ids": [
+          "S.11",
+          "ODDS.12"
+        ],
+        "roster_id": 12
+      },
+      {
+        "text": "The Mean Machine holds down 12th for another week.",
+        "fact_ids": [
+          "PR.4"
+        ],
+        "roster_id": 4
+      },
+      {
+        "text": "They have lost 7 straight, and the name has aged poorly.",
+        "fact_ids": [
+          "H.4.streak"
+        ],
+        "roster_id": 4
+      },
+      {
+        "text": "A 3-11 record ends the season.",
+        "fact_ids": [
+          "S.12",
+          "ODDS.4"
+        ],
+        "roster_id": 4
+      }
+    ],
+    "attempt": 2,
+    "fallback": false
+  }
+}
