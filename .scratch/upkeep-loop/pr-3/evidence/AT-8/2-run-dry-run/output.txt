@@ -2,20 +2,17 @@ $ node scripts/upkeep.mjs run --dry-run
 --- stdout
 $ git fetch origin main
 $ bin/verify map stale --ref origin/main
-  stale: Front door: 70 commits
-  stale: Week report: 25 commits
-  stale: Season page: 1 commits
-  stale: Managers: 22 commits
-  stale: Analyzer: 60 commits
-  stale: Power rankings: 16 commits
-  stale: Midseason report: 13 commits
-  stale: The Race: 18 commits
+  fresh: Front door
+  fresh: Week report
+  fresh: Season page
+  fresh: Managers
+  fresh: Analyzer
+  fresh: Power rankings
+  fresh: Midseason report
+  fresh: The Race
   no globs: Weekly build
-  ok: 9 features, 8 stale
-run: map: 8 stale features
-$ python3 -B scripts/worktree.py upkeep-map-2026-12-14 origin/main
-$ env -u ANTHROPIC_API_KEY -u TYPESAFE_API_KEY claude -p "/pstack:maintain-verification-skill The target is the skill 4ag:verify of this repo: .claude/plugin/skills/verify/SKILL.md and its feature map verify-map/.\nEdit only files under verify-map/. Never edit product code.\nReport a fault of .claude/plugin/skills/verify/SKILL.md in the PR body, and do not edit it.\nYou work in a worktree of main on the branch upkeep-map-2026-12-14. Run each command from the root of this worktree.\nSend one command per Bash call, with no cd and no chain of commands.\nGive this rule to each subagent that you start.\nRead AGENTS.md first. Check lsof before a launch, and never stop a process that you did not start.\nThe app has no model key. Report each recipe bullet that needs an answer of Claude as out of reach, with the cause: the app has no model key.\nFor changed: run bin/verify map check, commit, run git push -u origin upkeep-map-2026-12-14, then gh pr create --base main --head upkeep-map-2026-12-14. Never merge. Never force push.\nEnd your last message with one line: outcome: clean, outcome: changed <PR URL>, or outcome: blocked: <reason>." --model opus --plugin-dir /Users/brian.kwon/.claude/plugins/cache/cursor-plugins/pstack/0.15.51 --permission-mode acceptEdits --output-format stream-json --verbose --allowedTools Read Edit Write Glob Grep Agent Task TodoWrite Skill "Bash(bin/verify:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)" "Bash(git show:*)" "Bash(git rev-parse:*)" "Bash(git branch --show-current)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git push -u origin upkeep-map-2026-12-14)" "Bash(gh pr create:*)" "Bash(gh pr view:*)" "Bash(gh pr list:*)" "Bash(lsof:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(grep:*)" "Bash(rg:*)" "Bash(find:*)" "Bash(mkdir:*)" "Bash(date:*)" "Bash(sleep:*)"
-skip: map: dry run, no model call
+  ok: 9 features, 0 stale
+skip: map: 0 stale features
 ok: upkeep, 0 model calls
 --- stderr
 exit code: 0

@@ -1,0 +1,15 @@
+$ git worktree list
+--- stdout
+/Users/brian.kwon/repos/4thandgoal                                            ac204a91 [main]
+/Users/brian.kwon/repos/4thandgoal-oracles                                    cb20228f [oracles-explore]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/bug-door-reduced-fade    36173d88 [bug-door-reduced-fade]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/pstack-checks            14ea6dfc [pstack-checks]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/upkeep-loop              746961a2 [upkeep-loop]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/upkeep-loop-pr-1         9ee63362 [upkeep-loop-pr-1]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/upkeep-loop-pr-2         e81df80f [upkeep-loop-pr-2]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/upkeep-loop-pr-3         aaa93862 [upkeep-loop-pr-3]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/upkeep-loop-pr-4         14cdcfd0 [upkeep-loop-pr-4]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/upkeep-loop-pr-5         b52ff98e [upkeep-loop-pr-5]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/upkeep-rules-2026-12-14  0606e41c [upkeep-rules-2026-12-14]
+--- stderr
+exit code: 0

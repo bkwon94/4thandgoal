@@ -25,6 +25,7 @@ import {
   parseOutcome,
   parseStale,
   plistText,
+  queuePlan,
 } from "./upkeep.mjs";
 
 const JOB = {
@@ -132,6 +133,13 @@ describe("the tool list of the headless run", () => {
 
   it("allows the name check of the PR title and body", () => {
     expect(allowedTools("upkeep-map-2026-12-16")).toContain("Bash(python3 scripts/names.py:*)");
+  });
+
+  it("ends each prefix rule at the end of a word, because claude matches a prefix by whole words", () => {
+    const prefixes = [...allowedTools("upkeep-map-2026-12-16"), ...rulesTools("upkeep-rules-2026-12-16")]
+      .map((tool) => /^Bash\((.+):\*\)$/.exec(tool)?.[1])
+      .filter(Boolean);
+    expect(prefixes.filter((prefix) => !/\w$/.test(prefix))).toEqual([]);
   });
 });
 
@@ -328,9 +336,10 @@ describe("the rules step", () => {
     );
   });
 
-  it("lets the agent run make check-fast and the checks, with no merge and no force push", () => {
+  it("lets the agent run make check-fast, the checks, and the CI runs, with no merge and no force push", () => {
     const tools = rulesTools("upkeep-rules-2026-12-16");
-    expect(tools).toContain("Bash(make check-fast:*)");
+    for (const rule of ["make", "bun", "node", "python3", "gh run list", "gh run view"])
+      expect(tools).toContain(`Bash(${rule}:*)`);
     expect(tools).toContain("Bash(git push -u origin upkeep-rules-2026-12-16)");
     for (const tool of tools) {
       expect(tool).not.toContain("gh pr merge");
@@ -345,6 +354,37 @@ describe("the rules step", () => {
       tools: rulesTools("upkeep-rules-2026-12-16"),
     });
     expect(argv).toContain(prompt);
-    expect(argv).toContain("Bash(make check-fast:*)");
+    expect(argv).toContain("Bash(make:*)");
+  });
+});
+
+describe("the queue task of a blocked step", () => {
+  const SENT = [
+    "python3",
+    "-B",
+    "scripts/queue.py",
+    "add",
+    "Bugs",
+    "The upkeep step rules is blocked",
+    "--description",
+  ];
+
+  it("is sent on a run with no --force", () => {
+    const plan = queuePlan("rules", "time limit", { dryRun: false, force: false });
+    expect(plan.send).toBe(true);
+    expect(plan.argv.slice(0, SENT.length)).toEqual(SENT);
+    expect(plan.argv.at(-1)).toStartWith("time limit. Log: ");
+  });
+
+  it("is printed and not sent on a forced run, which is a test by hand", () => {
+    const plan = queuePlan("rules", "time limit", { dryRun: false, force: true });
+    expect(plan.send).toBe(false);
+    expect(plan.line).toStartWith("not sent: forced run: $ python3 -B scripts/queue.py add Bugs");
+  });
+
+  it("is printed and not sent on a dry run", () => {
+    const plan = queuePlan("rules", "time limit", { dryRun: true, force: false });
+    expect(plan.send).toBe(false);
+    expect(plan.line).toStartWith("$ python3 -B scripts/queue.py add Bugs");
   });
 });

@@ -208,10 +208,12 @@ export function rulesPrompt(branch, target, brief) {
 
 export const rulesTools = (branch) => [
   ...allowedTools(branch),
-  "Bash(make check-fast:*)",
-  "Bash(bun test:*)",
-  "Bash(node scripts/:*)",
-  "Bash(python3 -B scripts/:*)",
+  "Bash(make:*)",
+  "Bash(bun:*)",
+  "Bash(node:*)",
+  "Bash(python3:*)",
+  "Bash(gh run list:*)",
+  "Bash(gh run view:*)",
 ];
 
 export const briefCommand = () => [process.execPath, "scripts/corrections.mjs"];
@@ -431,6 +433,22 @@ async function agentStep(name, { dryRun, base }, write, agentFor) {
   return { models: 1, outcome };
 }
 
+export function queuePlan(name, reason, { dryRun, force }) {
+  const argv = [
+    "python3",
+    "-B",
+    "scripts/queue.py",
+    "add",
+    "Bugs",
+    `The upkeep step ${name} is blocked`,
+    "--description",
+    `${reason}. Log: ${LOGS}/${LABEL}.log`,
+  ];
+  if (force) return { send: false, line: `not sent: forced run: $ ${shown(argv)}` };
+  if (dryRun) return { send: false, line: `$ ${shown(argv)}` };
+  return { send: true, argv };
+}
+
 const STEPS = { map: mapStep, rules: rulesStep };
 export const STEP_NAMES = Object.keys(STEPS);
 
@@ -458,18 +476,9 @@ async function runCommand({ "dry-run": dryRun, force, only, base }, write) {
     write(outcomeLine(result.outcome));
     if (result.outcome.kind !== "blocked") continue;
     blocked += 1;
-    const file = [
-      "python3",
-      "-B",
-      "scripts/queue.py",
-      "add",
-      "Bugs",
-      `The upkeep step ${name} is blocked`,
-      "--description",
-      `${result.outcome.reason}. Log: ${LOGS}/${LABEL}.log`,
-    ];
-    if (dryRun) write(`$ ${shown(file)}`);
-    else step(file, write);
+    const queue = queuePlan(name, result.outcome.reason, { dryRun, force });
+    if (queue.send) step(queue.argv, write);
+    else write(queue.line);
   }
   if (blocked) {
     write(`fail: upkeep, ${plural(models, "model call")}, ${blocked} blocked`);

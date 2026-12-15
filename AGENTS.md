@@ -72,8 +72,9 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 | The copy never says "rival". It says "manager" or "another manager". | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
 | The copy never says an internal name: Jev, Advisor, Finder, or front door. | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
 | A new script under `scripts/` or `bin/` is a `.mjs` file, not Python. | `scripts/python-rule.mjs` |
-| A PR merges only into `main`. A stacked PR gets its base changed to `main` after its parent merges. | The status `verdict` fails on a PR to another base: `scripts/pr-base.mjs` in `.github/workflows/verdict.yml` |
-| A Then line of a plan test that says what `main` does has a When line that records `evidence/AT-<n>/main/`. | The rule `plan/main-evidence` of `scripts/plan_file_rule.py` |
+| Each row of this table names a check that exists. | `scripts/rule-table-rule.mjs` |
+| A PR merges only into `main`. A stacked PR gets its base changed to `main` after its parent merges. | The status verdict fails on a PR to another base: `scripts/pr-base.mjs` in `.github/workflows/verdict.yml` |
+| A Then line of a plan test that says what `main` does has a When line that records `evidence/AT-<n>/main/`. | The rule plan/main-evidence of `scripts/plan_file_rule.py` |
 
 ## Flaky tests
 

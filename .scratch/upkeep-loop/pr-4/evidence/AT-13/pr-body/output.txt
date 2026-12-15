@@ -1,0 +1,61 @@
+$ gh pr view 186 --json title,body --jq '.title, .body'
+--- stdout
+Check the base of a stacked PR and the main evidence of a plan test
+## What this changes
+
+Two checks for two classes of agent mistakes from the last 7 days. Each check fails on its past mistake.
+
+### Class 1: a stacked PR merges into the branch of its parent
+
+- **Evidence:** PRs #175, #176, and #177 merged into `multi-season-pr-2` after #174 was on `main`. `main` never got them, so #180 had to carry them.
+- **Repeat:** the build skill already said "after the parent merges, its base must be `main`". Nothing enforced it.
+- **Check:** `verdict.yml` now runs on each PR. `scripts/pr-base.mjs` posts a failure on the status `verdict` while the base is not `main`. The edit of the base to `main` starts a new run.
+- **Proof on the past mistake:** the base of #175 from `gh pr view 175`, given to the check:
+
+```
+$ bun scripts/pr-base.mjs .verify/pr-175.json
+The PR targets multi-season-pr-2, not main, so a merge lands on multi-season-pr-2 and main never gets it. Fix: after the parent PR merges, run gh api -X PATCH repos/{owner}/{repo}/pulls/<n> -f base=main and merge main into the branch.
+exit 1
+```
+
+- **Level:** a CI check. Architecture is higher: the repo setting "Automatically delete head branches" makes GitHub move each child PR to `main` when its parent merges. That is a repo setting, so this PR can not make it. Brian, turn it on if the kept branches have no other use.
+- **Note:** the workflow reads `scripts/pr-base.mjs` from `main`, so the check starts after this merges. This PR has the base `upkeep-loop-pr-4`, so after the merge it shows the failure itself.
+
+### Class 2: a plan test says what `main` does, with no evidence of `main`
+
+- **Evidence:** the Judge stopped AT-14, AT-15, and AT-16 of the multi-season plan. Each Then line said what `main` does, and no When line recorded it.
+- **Check:** the new rule `plan/main-evidence` of `scripts/plan_file_rule.py`. A Then line that names `main` needs a When line that records `evidence/AT-<n>/main/`.
+- **Proof on the past mistake:** the rule on the plan file at `8bb57b93`, the commit the Judge used:
+
+```
+217 plan/main-evidence AT-14 says what main does, and its When line records no evidence/AT-14/main/.
+222 plan/main-evidence AT-15 says what main does, and its When line records no evidence/AT-15/main/.
+227 plan/main-evidence AT-16 says what main does, and its When line records no evidence/AT-16/main/.
+11 offenses
+```
+
+- **Level:** a check in the existing plan rule. No type or architecture can see a sentence of a plan.
+- **Exception:** the rule also flags 8 more tests of that plan that the Judge passed, so it is stricter than the Judge. The merged multi-season plan sits in `PLANS_BEFORE_MAIN_EVIDENCE` and skips the rule. Brian, approve or reject that exception.
+
+## Classes with no new check
+
+- **Browser steps that act before the page is ready** (#164, #161, #143, #112, and 6 red main runs in the browser job): the fixes differ: a longer wait, a shorter app delay, a peak frame. No static rule fits all of them. The rule "no fixed wait" already holds.
+- **The CPU limit of the scripts lane fails under load** (#142, #163): this run hit it again. In the hook, `scripts/test_preflight.py` used 1.41 s and 1.04 s, and `scripts/test_scope.py` used 1.10 s, at a load average of about 27. Alone, they use 0.65 s and 0.58 s. The limit is a rule of ADR 0040, so Brian decides: cut the CPU of those two files, or change the measure.
+- **Judge round count** (#158, #159, #160): three bugs in one script, each fixed with a test. No repeat of one mistake.
+- **avoid-python**: `scripts/python-rule.mjs` already enforces it.
+- **evening-agent-runs and no-key-for-verification**: judgment calls with one case each.
+
+## Follow-up for Brian
+
+The build skill files are protected in a headless run, so this PR does not change them. Add this line to step 7.5 of `.claude/plugin/skills/build/SKILL.md`: "On a stacked PR, the status `verdict` fails until its base is `main`. That failure is no fault. Do not fix it." Without it, a build agent can count that failure as a red check.
+
+## Checks
+
+- `make check-fast` passes.
+- `bun test scripts/pr-base.test.mjs`: 2 pass.
+- The tests of `scripts/test_plan_file_rule.py`: 17 pass.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+--- stderr
+exit code: 0

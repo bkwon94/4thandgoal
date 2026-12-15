@@ -1,0 +1,4 @@
+$ sed -i '' '/^| No config sets a retry/s#scripts/retry_rule.py#scripts/no_such_rule.py#' AGENTS.md
+--- stdout
+--- stderr
+exit code: 0
