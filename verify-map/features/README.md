@@ -8,7 +8,7 @@ This folder is the maintained source to prove each user-facing feature of the 4t
 - Launch one instance of the client `cpc` with `bin/verify launch --client cpc`. A recipe that calls Claude needs `ANTHROPIC_API_KEY` and `TYPESAFE_API_KEY` in the shell of the launch, so source `~/.secrets` first. Never print a key.
 - Run `bin/verify doctor`. Each line starts with `ok`, and the last line is `ok: 8 of 8 checks pass`.
 - Open no browser session before a recipe. `bin/verify browser close` closes one.
-- The data of `cpc` is the published week 13 of the current season, with Trades closed. A publish changes the names, the counts, and the week numbers in the recipes.
+- The data of `cpc` is the published week 14 of the current season, with Trades closed. A publish changes the names, the counts, and the week numbers in the recipes.
 - Never drive an instance that this checkout did not launch. One checkout has one instance.
 
 ## Driving conventions
