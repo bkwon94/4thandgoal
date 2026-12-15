@@ -39,5 +39,5 @@ Preconditions:
 - The link of a card has the name "Manager page Manager page of" and the team name. Scope each handle of the card to the list "Index List".
 - From 1024 px, a stage beside the list shows the staged row with its own list "Grade Dial" and its own link "Manager page", before any tap. An unscoped handle can match the stage.
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place, with the link "Managers".
-- The filter buttons "All", "In", "Bubble", and "Out" name a count that changes each week. "Bubble 0" is disabled in week 13.
+- The filter buttons "All", "In", "Bubble", and "Out" name a count that changes each week. A filter with a count of 0, such as "Bubble 0", is disabled.
 - Each season with a managers file has its managers pages. The menu links the index of the current season: the newest season with a published week (ADR 0045). With `--season-state table-only`, the menu opens the managers index of the season of the repo. With `two-seasons`, the menu opens the managers index of the next season, and a week page of the season before links to a manager page of that season. The smoke log names the route after each bullet.

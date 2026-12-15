@@ -132,6 +132,21 @@ export function recipeSeason(instance) {
   );
 }
 
+const WEEK_FOLDER = /^week-(\d{2})$/;
+
+/* The week that the placeholder <week> of a recipe names: the newest week folder with a page.json in the season of
+   recipeSeason, or null when that season has no published week. */
+export function recipeWeek(instance) {
+  const root = instance?.season?.root ?? REPO_ROOT;
+  const slug = instance?.client ?? "cpc";
+  const season = join(root, "clients", slug, "published", String(recipeSeason(instance)));
+  if (!existsSync(season)) return null;
+  const weeks = readdirSync(season)
+    .filter((name) => WEEK_FOLDER.test(name) && existsSync(join(season, name, "page.json")))
+    .map((name) => Number(WEEK_FOLDER.exec(name)[1]));
+  return weeks.length > 0 ? Math.max(...weeks) : null;
+}
+
 /* The command season-root: it makes the temp root of one state and prints its path. */
 export async function seasonRootCommand({ flags }, { write }) {
   const client = flags.client ?? "cpc";

@@ -10,7 +10,7 @@ import { LOCAL_API, startBrowser, writePageShot } from "../../e2e/evidence.ts";
 import { openPage } from "../../e2e/floor.ts";
 import { findOverlap, sizesOf, slugOf, THEME, watchPage } from "../../e2e/smoke.ts";
 import { act } from "./actions.mjs";
-import { parseCommand, PROOF, SEASON, splitWords } from "./commands.mjs";
+import { fillWord, parseCommand, splitWords } from "./commands.mjs";
 
 const LOAD_MS = 10_000;
 
@@ -23,16 +23,16 @@ async function open(page, url) {
 }
 
 /*
- * Runs the commands of one bullet in order, with <proof> as the proof folder of the size and <season> as the season. It
- * gives null for a pass, or the cause of the first failed command. A failed action logs its error and the ARIA snapshot
- * of the page.
+ * Runs the commands of one bullet in order, with <proof> as the proof folder of the size, <season> as the season, and
+ * <week> as its latest week. It gives null for a pass, or the cause of the first failed command. A failed action logs its
+ * error and the ARIA snapshot of the page.
  */
-async function driveBullet(page, bullet, { url, proof, season, log }) {
+async function driveBullet(page, bullet, { url, proof, season, week, log }) {
   for (const command of bullet.commands) {
     const parsed = parseCommand(
       splitWords(command)
         .slice(1)
-        .map((word) => word.replaceAll(PROOF, proof).replaceAll(SEASON, String(season))),
+        .map((word) => fillWord(word, { proof, season, week })),
     );
     if (parsed.command !== "browser")
       return `${command}: the smoke run drives only the command bin/verify browser`;
@@ -131,7 +131,7 @@ function skipOf(bullet, size, build) {
 
 /* Drives the recipe of one feature at one size, and gives the causes of a failure, or an empty list for a pass. */
 async function driveSize(browser, size, feature, options) {
-  const { url, api, out, build, season, log } = options;
+  const { url, api, out, build, season, week, log } = options;
   const where = `${feature.name} ${size.name} ${size.browser}`;
   const folder = join(out, slugOf(feature.name));
   const proof = join(folder, size.name);
@@ -148,7 +148,7 @@ async function driveSize(browser, size, feature, options) {
         log(`skipped: ${where}: ${bullet.label}: ${skip}`);
         continue;
       }
-      const failed = await driveBullet(page, bullet, { url, proof, season, log });
+      const failed = await driveBullet(page, bullet, { url, proof, season, week, log });
       if (failed) {
         causes.push(`${bullet.label}: ${failed}`);
         drove = false;
@@ -180,6 +180,7 @@ export async function runSmoke({
   out,
   tradesClosed = false,
   season,
+  week = null,
   log: report,
 }) {
   mkdirSync(out, { recursive: true });
@@ -206,6 +207,7 @@ export async function runSmoke({
           out,
           build,
           season,
+          week,
           log,
         });
         const where = `${feature.name} ${size.name} ${size.browser}`;

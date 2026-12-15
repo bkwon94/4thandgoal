@@ -18,6 +18,26 @@ export const PROOF = "<proof>";
 /* The current season of the instance in a command of a recipe (ADR 0045). map drive and the smoke run put it in its place. */
 export const SEASON = "<season>";
 
+/*
+ * The latest published week of that season, <week>, and the two weeks before it, <week-1> and <week-2>, in a command of a
+ * recipe. The form with :02, such as <week-1:02>, gives two digits, as the folder week-09 and the chip "WK 09" write it.
+ * map drive and the smoke run put the number in its place.
+ */
+export const WEEK = /<week(-[12])?(:02)?>/g;
+
+/* One word of a recipe with the proof folder, the season, and each week in the place of its placeholder. With no
+   published week, a week placeholder stays as it is. */
+export function fillWord(word, { proof, season, week }) {
+  return word
+    .replaceAll(PROOF, proof)
+    .replaceAll(SEASON, String(season))
+    .replace(WEEK, (token, back, digits) => {
+      if (week === null) return token;
+      const number = String(week + Number(back ?? 0));
+      return digits ? number.padStart(2, "0") : number;
+    });
+}
+
 /* The words of a command as the shell reads them: single and double quotes group a word, and the quotes go. */
 export function splitWords(command) {
   const words = [];

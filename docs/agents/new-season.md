@@ -18,6 +18,7 @@ These parts follow the current season with no edit:
 - Each target of `apps/pipeline/Makefile` passes `--season` only when `SEASON` is set.
 - The daily refresh of `.github/workflows/refresh.yml` sends no season, and the refresh route refreshes the current
   season.
-- Each recipe of `verify-map/features/` writes `<season>` for the season.
+- Each recipe of `verify-map/features/` writes `<season>` for the season, and `<week>`, `<week-1>`, or `<week-2>` for
+  its latest published week and the two weeks before it. A recipe with `<week-2>` needs three published weeks.
 
 To run a command on another season, set `SEASON`, such as `make -C apps/pipeline facts CLIENT=cpc WEEK=13 SEASON=<year>`.

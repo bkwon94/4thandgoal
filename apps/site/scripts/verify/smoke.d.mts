@@ -18,6 +18,7 @@ export type SmokeOptions = {
   out: string;
   tradesClosed?: boolean;
   season?: number;
+  week?: number | null;
   log: (line: string) => void;
 };
 export function runSmoke(options: SmokeOptions): Promise<{ failures: string[] }>;

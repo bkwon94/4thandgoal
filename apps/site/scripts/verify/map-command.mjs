@@ -7,14 +7,13 @@ import { needInstance, ROOT } from "./instance.mjs";
 import {
   checkMap,
   featureFiles,
+  fillWord,
   MAP,
-  PROOF,
   readFeature,
-  SEASON,
   splitWords,
   staleMap,
 } from "./map.mjs";
-import { recipeSeason } from "./season-state.mjs";
+import { recipeSeason, recipeWeek } from "./season-state.mjs";
 import { CliError, nearest, shownPath } from "./output.mjs";
 
 const VERIFY = join(ROOT, "bin", "verify");
@@ -55,8 +54,8 @@ function check(parsed, { cwd, write }) {
   return 1;
 }
 
-/* Runs one command of a recipe as written, with <proof> as the proof folder and <season> as the current season, and gives
-   its exit code and its lines. */
+/* Runs one command of a recipe as written, with <proof> as the proof folder, <season> as the current season, and <week>
+   as its latest week, and gives its exit code and its lines. */
 function runOne(words, { home, write }) {
   return new Promise((done) => {
     const child = spawn(VERIFY, words.slice(1), {
@@ -112,7 +111,7 @@ async function drive(parsed, context) {
   const out = resolve(cwd, parsed.flags.out);
   mkdirSync(out, { recursive: true });
   const build = instance ? `Trades ${instance.tradesClosed ? "closed" : "open"}` : null;
-  const season = String(recipeSeason(instance));
+  const values = { proof: out, season: recipeSeason(instance), week: recipeWeek(instance) };
   write(
     `drive ${name}: ${plural(feature.bullets.length, "bullet")}${instance ? `, on ${instance.client} with ${build}` : ""}, proof in ${shownPath(parsed.flags.out)}`,
   );
@@ -141,9 +140,7 @@ async function drive(parsed, context) {
       }
     }
     for (const command of bullet.commands) {
-      const argv = splitWords(command).map((word) =>
-        word.replaceAll(PROOF, out).replaceAll(SEASON, season),
-      );
+      const argv = splitWords(command).map((word) => fillWord(word, values));
       write(`$ ${argv.map(quoted).join(" ")}`);
       const code = await runOne(argv, context);
       if (code === 0) continue;
