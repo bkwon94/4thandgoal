@@ -172,9 +172,10 @@ def test_a_playoff_week_pairs_each_team_by_its_game_of_the_winners_or_the_losers
     assert {roster_id: _them(api, roster_id) for roster_id in ROUND_1} == ROUND_1
 
 
-def test_a_failed_read_of_the_losers_bracket_gives_no_card_in_a_playoff_week(settings, sources):
+def test_a_failed_read_of_the_losers_bracket_hides_only_the_cards_of_the_losers_bracket(settings, sources):
+    # Roster 1 meets roster 8 in the winners bracket, and roster 6 meets roster 10 in the losers bracket.
     api = _playoff_api(settings, sources, _down)
-    assert {roster_id: _them(api, roster_id) for roster_id in (1, 6)} == {1: None, 6: None}
+    assert {roster_id: _them(api, roster_id) for roster_id in (1, 6)} == {1: 8, 6: None}
 
 
 def test_a_regular_week_reads_no_losers_bracket(settings, sources):

@@ -427,5 +427,6 @@ def _losers_bracket(sources, raw: RawWeek) -> list[RawBracketMatch] | None:
     try:
         return sources.fetch_losers_bracket(sources.client.current_league_id)
     except (httpx.HTTPError, ValueError) as error:
-        logger.warning("The losers bracket did not load (%s), so no team gets a playoff opponent", type(error).__name__)
+        logger.warning("The losers bracket did not load (%s), so no team of it gets a playoff opponent",
+                       type(error).__name__)
         return None

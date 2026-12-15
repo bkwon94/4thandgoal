@@ -1007,6 +1007,27 @@ def test_the_free_live_card_of_a_playoff_week_shows_the_bracket_game(topic_data)
     assert topic_block(no_game, "next_matchup") == {"error": f"Your team has no game in week {PLAYOFF_WEEK}."}
 
 
+NOT_KNOWN = "The opponent of Your team in week {week} is not known yet."
+
+
+@pytest.mark.parametrize(("week", "roster_id", "losers", "error"), [
+    # Roster 3 has no game of round 1 in either bracket.
+    (PLAYOFF_WEEK, 3, True, "Your team has no game in week 15."),
+    # Roster 6 plays in the losers bracket, and its read failed.
+    (PLAYOFF_WEEK, 6, False, NOT_KNOWN.format(week=15)),
+    # Roster 3 has the game of round 2 in the winners bracket, and its other side is not set before round 1 ends.
+    (PLAYOFF_WEEK + 1, 3, True, NOT_KNOWN.format(week=16)),
+])
+def test_the_free_live_card_says_no_game_only_when_both_brackets_hold_no_game_of_the_team(topic_data, week, roster_id,
+                                                                                          losers, error):
+    raw = playoff_raw()
+    raw.state.display_week = week
+    live = LiveWeek(raw=raw, now=BEFORE_KICKOFF, tz=ET, losers_bracket=bracket("losers") if losers else None,
+                    kickoffs=week_kickoffs(2026, 10, sleeper_scores, espn_scoreboard))
+    data = dataclasses.replace(topic_data, roster_id=roster_id, fetch_week=lambda: live)
+    assert topic_block(data, "next_matchup") == {"error": error}
+
+
 def test_the_grade_blocks_are_the_blocks_of_the_personal_topics(topic_data):
     for topic in ("weak_spots", "stack_up"):
         facts = topic_data.fetch_personal(topic, BO_GIRDS)
