@@ -585,6 +585,21 @@ def test_the_live_snapshot_fetches_the_projections_ahead_once_in_the_cache_windo
     assert fetch.calls == [(2026, 6, "pts_half_ppr"), (2026, 6, "pts_half_ppr")]
 
 
+def test_the_live_snapshot_of_the_last_regular_week_fetches_the_projections_through_the_last_season_week(
+        live_repo, sleeper_now):
+    asked = []
+
+    def fetch(season, week, last, points_key):
+        asked.append((week, last))
+        return [RawAheadWeek(week=7, projections={"5850": 18.0})]
+
+    client = cpc_client(at=live_repo, last_regular_week=6)
+    live_snapshot(2026, now=datetime(2026, 10, 19, 12, 0, tzinfo=ET), fetch_sleeper=sleeper_now,
+                  fetch_nflverse=_no_network, fetch_history_week=_no_history_fetch, read_chart=None,
+                  fetch_projections=fetch, projections=ProjectionsCache(TEAMS_CACHE_SECONDS), client=client)
+    assert asked == [(6, client.settings.last_season_week)]
+
+
 def test_the_rosters_snapshot_fetches_no_projections_ahead(live_repo, sleeper_now):
     # The teams route never grades, so it never waits on the projections.
     snap = live_rosters_snapshot(2026, now=datetime(2026, 10, 19, 12, 0, tzinfo=ET),
