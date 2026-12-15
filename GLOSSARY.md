@@ -47,6 +47,10 @@ _Avoid_: Sidebar, table of contents, TOC, outline
 One part of a page under its heading, such as Awards of the week page. "Card" names a plain surface, and "Tile" names a small card with one number.
 _Avoid_: Section, block, panel, black chapter, dark chapter
 
+**Edition**:
+The ordered list of the chapters of one weekly report. The page and the chapter rail read the same list, and the pipeline writes facts and text only for its chapters. The regular edition is the page of a regular week. A `page.json` with no `edition` key is regular. The code names one entry of the list a section (ADR 0047).
+_Avoid_: Layout, template, variant, mode
+
 **Sheet**:
 The panel that moves in from an edge over the dimmed page, such as the team list, the player picker of the analyzer, and the menu sheet. The pipeline term is "Fact sheet". `Drawer` names the ui-sdk part in code only.
 _Avoid_: Drawer, modal, overlay
