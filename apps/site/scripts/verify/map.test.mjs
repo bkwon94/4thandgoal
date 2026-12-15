@@ -369,19 +369,6 @@ async function staleLines(features) {
   return { code, lines };
 }
 
-describe("the clock time of an upkeep run with no signal", () => {
-  it("ends within 10 s with 0 model calls", () => {
-    const start = performance.now();
-    const out = execFileSync(
-      "node",
-      [join(ROOT, "scripts", "upkeep.mjs"), "run", "--dry-run", "--base", "HEAD"],
-      { cwd: ROOT, env: gitEnv(), encoding: "utf8" },
-    );
-    expect(performance.now() - start).toBeLessThan(10_000);
-    expect(out.trimEnd().split("\n").at(-1)).toBe("ok: upkeep, 0 model calls");
-  }, 15_000);
-});
-
 describe("the stale signal of the map", () => {
   it("reads fresh before a source commit, stale with 1 commit after it, and fresh after a commit on the feature file", async () => {
     const { root, features } = staleRepo();

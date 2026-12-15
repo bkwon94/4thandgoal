@@ -34,7 +34,10 @@ This ADR adds to ADR 0042 and ADR 0043. The pstack skill `maintain-verification-
    files one task in the queue section `Bugs`.
 5. **The prompt sets the bounds of the agent.** The agent edits only `verify-map/`. It reports a fault of `SKILL.md`
    in the PR body. It sends one command per Bash call, with no `cd` and no chain, and gives that rule to each
-   subagent. A chained command does not match the tool list, so it fails.
+   subagent. A chained command does not match the tool list, so it fails. The repo is public, so the agent writes the
+   PR body to `.verify/pr-body.md` and runs `python3 scripts/names.py` on the body and the title. It fixes each hit
+   and opens the PR only after `Hits: none`. After a step ends as changed, the script reads the title and the body of
+   the PR with `gh` and runs `scripts/names.py` again. A hit makes the step blocked.
 6. **The app gets no model key.** The headless `claude` runs with `ANTHROPIC_API_KEY` and `TYPESAFE_API_KEY`
    removed, so the app that it launches has no model key, and a pass costs no API call. A recipe bullet that needs an
    answer of Claude is reported as out of reach, with that cause.

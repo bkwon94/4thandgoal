@@ -12,8 +12,8 @@
  * the script of the checkout that installs it.
  */
 import { execFileSync, spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -135,6 +135,7 @@ export function allowedTools(branch) {
     "Bash(gh pr create:*)",
     "Bash(gh pr view:*)",
     "Bash(gh pr list:*)",
+    "Bash(python3 scripts/names.py:*)",
     "Bash(lsof:*)",
     "Bash(ls:*)",
     "Bash(cat:*)",
@@ -159,6 +160,8 @@ export const staleCommand = (base) => ["bin/verify", "map", "stale", "--ref", ba
 
 export const addCommand = (branch, base) => ["python3", "-B", "scripts/worktree.py", branch, base];
 
+const BODY_FILE = ".verify/pr-body.md";
+
 export function mapPrompt(branch, target) {
   return [
     `/pstack:maintain-verification-skill The target is the skill 4ag:verify of this repo: ${SKILL_FILE} and its feature map ${MAP_FOLDER}.`,
@@ -169,9 +172,35 @@ export function mapPrompt(branch, target) {
     "Give this rule to each subagent that you start.",
     "Read AGENTS.md first. Check lsof before a launch, and never stop a process that you did not start.",
     "The app has no model key. Report each recipe bullet that needs an answer of Claude as out of reach, with the cause: the app has no model key.",
-    `For changed: run bin/verify map check, commit, run git push -u origin ${branch}, then gh pr create --base ${target} --head ${branch}. Never merge. Never force push.`,
+    "The repo is public. A PR title and body never name a league manager or a team.",
+    `Write the PR body to the file ${BODY_FILE}.`,
+    `Run python3 scripts/names.py ${BODY_FILE} "<title>".`,
+    'Fix each hit, and open the PR only after "Hits: none".',
+    `For changed: run bin/verify map check, commit, run git push -u origin ${branch}, then gh pr create --base ${target} --head ${branch} --body-file ${BODY_FILE}. Never merge. Never force push.`,
     "End your last message with one line: outcome: clean, outcome: changed <PR URL>, or outcome: blocked: <reason>.",
   ].join("\n");
+}
+
+export function namesOutcome(outcome, { title, body }, root = ROOT) {
+  const bodyFile = join(mkdtempSync(join(tmpdir(), "upkeep-pr-body-")), "body.md");
+  writeFileSync(bodyFile, body);
+  const check = exec(["python3", "-B", "scripts/names.py", bodyFile, title], { cwd: root });
+  rmSync(dirname(bodyFile), { recursive: true, force: true });
+  if (check.out.includes("Hits: none.")) return outcome;
+  if (/Hits: \d+\./.test(check.out))
+    return {
+      kind: "blocked",
+      reason: `the PR ${outcome.url} names a manager or a team in its title or body`,
+    };
+  return { kind: "blocked", reason: `scripts/names.py failed on the PR ${outcome.url}` };
+}
+
+function checkNames(outcome, write) {
+  if (outcome.kind !== "changed") return outcome;
+  const view = step(["gh", "pr", "view", outcome.url, "--json", "title,body"], write);
+  if (view.code !== 0)
+    return { kind: "blocked", reason: `gh pr view failed on the PR ${outcome.url}` };
+  return namesOutcome(outcome, JSON.parse(view.stdout));
 }
 
 const pstackFolder = () =>
@@ -316,7 +345,7 @@ async function mapStep({ dryRun, force, base }, write) {
   const run = await runAgent(agent, tree, write);
   const outcome = run.timedOut
     ? { kind: "blocked", reason: "time limit" }
-    : parseOutcome(run.result);
+    : checkNames(parseOutcome(run.result), write);
   if (outcome.kind !== "changed")
     step(["python3", "-B", "scripts/worktree.py", "--remove", branch, "--force"], write);
   if (outcome.kind === "clean") step(["git", "branch", "-D", branch], write);

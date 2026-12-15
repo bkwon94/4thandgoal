@@ -1,0 +1,5 @@
+$ grep -c 'sensitive file' .scratch/upkeep-loop/pr-3/evidence/AT-10/run/output.txt
+--- stdout
+0
+--- stderr
+exit code: 1
