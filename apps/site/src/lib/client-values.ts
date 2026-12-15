@@ -25,6 +25,8 @@ export type ClientValues = {
   usageCode: string | null;
   // The trade finder of the analyzer.
   finder: boolean;
+  // The page of The Race at /<season>/sim/, from page under [values.sim] of client.toml. Off, no link leads to it.
+  simPage: boolean;
   // The Lock of the season table of the current season, in ms since the epoch: the time when Sleeper closes trades. With
   // none, the season has Trades open and no Deadline week.
   lock: number | null;

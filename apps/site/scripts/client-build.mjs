@@ -302,6 +302,17 @@ function closedPackages(values, season, now) {
   return tradesClosed(lockOf(values, season), now) ? ["analyzer"] : [];
 }
 
+/* The flag page of [values.sim]: The Race at /<season>/sim/. With none, the page is on. */
+function simPageOf(values) {
+  return values.values?.sim?.page ?? true;
+}
+
+/* The packages whose page the client hides: no route, no menu link, no home banner, no week tile, and no redirect. The
+   pipeline still writes their files, and the Site answer keeps the sim section of the midseason report. */
+function hiddenPackages(values) {
+  return simPageOf(values) ? [] : ["sim"];
+}
+
 /* The home tool of each package that has one: a row of the Tools chapter of the home page, in the order of the chapter.
    The registry imports it only for a package of the list, so the home page of a client that omits the package holds
    none of its code. The order is fixed here and not by the package list, so the order of client.toml never moves a row. */
@@ -367,17 +378,19 @@ const SITE_LINES = ["week", "rankings", "managers", "analyzer", "midseason", "si
 
 /* The registry of import lines. Only a package of the list gets an import line, so an omitted package is absent from
    the bundle. The map and the list have an explicit type, so a client with no package still type-checks. */
-function registryText(slug, values, closed = []) {
+function registryText(slug, values, closed = [], hidden = []) {
   const open = values.packages.filter((name) => !closed.includes(name));
+  const linked = open.filter((name) => !hidden.includes(name));
+  const shown = values.packages.filter((name) => !hidden.includes(name));
   const tools = Object.keys(HOME_TOOLS).filter((name) => open.includes(name));
   const home = HOME_SECTIONS.filter((name) => values.packages.includes(name));
-  const banners = Object.keys(HOME_BANNERS).filter((name) => values.packages.includes(name));
-  const weekTiles = Object.keys(WEEK_TILES).filter((name) => values.packages.includes(name));
+  const banners = Object.keys(HOME_BANNERS).filter((name) => shown.includes(name));
+  const weekTiles = Object.keys(WEEK_TILES).filter((name) => shown.includes(name));
   const lines = SITE_LINES.filter((name) => open.includes(name));
   return [
     headerLine(slug),
     `import type { HomeBanner, HomeSections, HomeTool, MenuLinks, SiteLines, WeekTile } from "@/lib/client-values";`,
-    ...open.map(
+    ...linked.map(
       (name) => `import { menuLink as ${name}MenuLink } from "@/app/_routes/${name}/menu";`,
     ),
     ...lines.map(
@@ -396,7 +409,7 @@ function registryText(slug, values, closed = []) {
     "",
     "/* The menu link of each package of the client. */",
     "export const menuLinks: MenuLinks = {",
-    ...open.map((name) => `  ${name}: ${name}MenuLink,`),
+    ...linked.map((name) => `  ${name}: ${name}MenuLink,`),
     "};",
     "",
     "/* The site line of each package of the client that shows in the Site answer. */",
@@ -454,6 +467,7 @@ function clientValuesText(slug, values, brand, copy, now, season) {
     leagueId: values.seasons[String(season)].league_id ?? null,
     usageCode: values.usage_code ?? null,
     finder: values.values?.analyzer?.finder ?? false,
+    simPage: simPageOf(values),
     // The Lock as ms since the epoch, so the site compares it with Date.now(). The schema asks for a UTC offset.
     lock: lockOf(values, season),
     // Trades closed is decided here, at build time, so the site needs no second code path in the browser.
@@ -564,7 +578,9 @@ export function buildClient({
   rmSync(join(site, GENERATED_DIR), { recursive: true, force: true });
   const season = currentSeason(published, Object.keys(values.seasons).map(Number));
   const closed = closedPackages(values, season, now);
-  for (const name of values.packages) {
+  const hidden = hiddenPackages(values);
+  const shown = values.packages.filter((name) => !hidden.includes(name));
+  for (const name of shown) {
     for (const route of closed.includes(name) ? CLOSED_ROUTES[name] : ROUTES[name]) {
       if (route.needs && !route.needs(published)) continue;
       writeFile(join(site, ROUTE_GROUP, route.path), routeText(slug, route));
@@ -572,7 +588,7 @@ export function buildClient({
   }
   if (!frontDoorOf(values))
     writeFile(join(site, ROUTE_GROUP, ASK_ROUTE.path), routeText(slug, ASK_ROUTE));
-  writeFile(join(site, GENERATED_DIR, "registry.ts"), registryText(slug, values, closed));
+  writeFile(join(site, GENERATED_DIR, "registry.ts"), registryText(slug, values, closed, hidden));
   const logo = copyAssets(root, slug, site);
   writeFile(
     join(site, GENERATED_DIR, "client-values.ts"),
@@ -586,7 +602,7 @@ export function buildClient({
   const redirects = join(site, "public", "_redirects");
   const rules = [
     ...(frontDoorOf(values) ? ASK_REDIRECTS : []),
-    ...seasonRedirects(published, values.packages),
+    ...seasonRedirects(published, shown),
   ];
   if (rules.length > 0) writeFile(redirects, `${rules.join("\n")}\n`);
   else rmSync(redirects, { force: true });

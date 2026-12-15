@@ -1,7 +1,13 @@
 {
   "additionalProperties": false,
-  "description": "The package values of sim. It has no values.",
-  "properties": {},
+  "description": "The package values of sim. The page of The Race is on by default. Off, the site builds no page and no link to it.",
+  "properties": {
+    "page": {
+      "default": true,
+      "title": "Page",
+      "type": "boolean"
+    }
+  },
   "title": "SimValues",
   "type": "object"
 }

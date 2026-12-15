@@ -2,7 +2,7 @@
 
 ## Knows
 
-- The package values in `values.py` (`cpc-sim`, imported as `sim`). It has no values.
+- The package values in `values.py` (`cpc-sim`, imported as `sim`). Its one value, `page`, shows The Race on the site. It is on by default.
 - The sim in `season.py`, the one odds engine (ADR 0037): the draw over the rest of the regular season, then the bracket of the playoff weeks. The bracket reseeds after each round when `reseed` of the League settings is on. It counts the playoff, the bye, the final, the title, each seed, and each final win total over 10,000 runs, and keeps the first 200 runs. It gives the seed, the status, and the swing of each game next week, and `weekly_odds` turns them into the weekly odds.
 - The page block of one team in `page.py`: the ladder, the results of each week left, the odds after a loss, and the root-for rows, each by a split of the runs of one sim. A What-if counts its set wins apart, so the sentence names only the wins still open. It also gives the league fact of the Sim tile. The page has no week switch, so the week file and the What-if answer leave out the ladder and the weeks. The ladder still feeds the sentence before the dump.
 - With no regular week left, the page block holds the playoffs: the seed, the title odds, the game of this round with the title odds after a win or a loss, the bracket, and the champion after the final. The real scores of each played bracket week (`played`) hold in each run, so a played round is the real one. The league fact then names the favorite, or the champion.

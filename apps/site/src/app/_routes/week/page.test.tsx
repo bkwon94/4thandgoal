@@ -504,36 +504,44 @@ async function renderWeek10() {
 describe("WeekPage Sim tile", () => {
   afterEach(() => localStorage.clear());
 
-  it("sits between Standings and Next week with the odds of Bo Girds and a link to the sim page (AT-45)", async () => {
-    localStorage.setItem(YOUR_TEAM_KEY, "6");
-    await renderWeek10();
-    const standings = document.getElementById("standings")!;
-    const sim = document.getElementById("sim")!;
-    const next = document.getElementById("next-week")!;
-    expect(standings.compareDocumentPosition(sim) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(sim.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const link = within(sim).getByRole("link");
-    expect(link.getAttribute("href")).toBe("/2026/sim/");
-    expect(link.textContent).toContain("Open The Race");
-    expect(link.textContent).toContain("58%");
-    expect(link.textContent).toContain("Win 5 of the 8 left and you're in.");
-    // The rail links the tile between the two chapters, with the words of its heading.
-    const labels = within(screen.getByRole("navigation", { name: "Chapters" }))
-      .getAllByRole("link")
-      .map((item) => item.textContent);
-    expect(labels.slice(labels.indexOf("Standings"), labels.indexOf("Standings") + 3)).toEqual([
-      "Standings",
-      "The Race",
-      "Next week",
-    ]);
-  });
+  it.skipIf(!clientValues.simPage)(
+    "sits between Standings and Next week with the odds of Bo Girds and a link to the sim page (AT-45)",
+    async () => {
+      localStorage.setItem(YOUR_TEAM_KEY, "6");
+      await renderWeek10();
+      const standings = document.getElementById("standings")!;
+      const sim = document.getElementById("sim")!;
+      const next = document.getElementById("next-week")!;
+      expect(
+        standings.compareDocumentPosition(sim) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(sim.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      const link = within(sim).getByRole("link");
+      expect(link.getAttribute("href")).toBe("/2026/sim/");
+      expect(link.textContent).toContain("Open The Race");
+      expect(link.textContent).toContain("58%");
+      expect(link.textContent).toContain("Win 5 of the 8 left and you're in.");
+      // The rail links the tile between the two chapters, with the words of its heading.
+      const labels = within(screen.getByRole("navigation", { name: "Chapters" }))
+        .getAllByRole("link")
+        .map((item) => item.textContent);
+      expect(labels.slice(labels.indexOf("Standings"), labels.indexOf("Standings") + 3)).toEqual([
+        "Standings",
+        "The Race",
+        "Next week",
+      ]);
+    },
+  );
 
-  it("shows the league fact of the file with no team set (AT-46)", async () => {
-    await renderWeek10();
-    expect(within(document.getElementById("sim")!).getByRole("link").textContent).toContain(
-      "6 managers fight for the last 4 spots",
-    );
-  });
+  it.skipIf(!clientValues.simPage)(
+    "shows the league fact of the file with no team set (AT-46)",
+    async () => {
+      await renderWeek10();
+      expect(within(document.getElementById("sim")!).getByRole("link").textContent).toContain(
+        "6 managers fight for the last 4 spots",
+      );
+    },
+  );
 
   it("has no tile and no rail link on a week with no sim file", async () => {
     await renderWeek7();

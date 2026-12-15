@@ -21,7 +21,11 @@ lock = "2026-12-15T00:00:00-05:00"
 # so each QB projection is 2 points low for each passing touchdown. The matchup scores stay exact.
 chart = "1QB1.0PPR4pt"
 
-# midseason takes its default roast, "savage", so the file has no [values.midseason]. sim has no values.
+# midseason takes its default roast, "savage", so the file has no [values.midseason].
+
+# The Race is off after the regular season. Set page = true to show it again.
+[values.sim]
+page = false
 
 [values.analyzer]
 finder = true
