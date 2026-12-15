@@ -72,6 +72,7 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 | The copy never says "rival". It says "manager" or "another manager". | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
 | The copy never says an internal name: Jev, Advisor, Finder, or front door. | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
 | A new script under `scripts/` or `bin/` is a `.mjs` file, not Python. | `scripts/python-rule.mjs` |
+| Each row of this table names a check that exists. | `scripts/rule-table-rule.mjs` |
 
 ## Flaky tests
 

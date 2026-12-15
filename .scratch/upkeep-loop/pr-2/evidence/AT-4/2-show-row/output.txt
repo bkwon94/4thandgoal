@@ -1,0 +1,5 @@
+$ grep -n no_such_rule AGENTS.md
+--- stdout
+63:| No config sets a retry. | `scripts/no_such_rule.py` |
+--- stderr
+exit code: 0
