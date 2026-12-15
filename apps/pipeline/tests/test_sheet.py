@@ -615,6 +615,32 @@ def test_the_week_before_the_bracket_gives_the_bracket_games_and_a_fact_per_bye(
     assert byes == {"NX.playoff_bye.3": [b.data.teams[3].name], "NX.playoff_bye.9": [b.data.teams[9].name]}
 
 
+# The bracket of the fixture seeds after a last regular week of 6: seeds 1 and 2 (rosters 3 and 5) have a bye.
+SEEDED_BRACKET = [
+    {"m": 1, "r": 1, "t1": 6, "t2": 1}, {"m": 2, "r": 1, "t1": 9, "t2": 2},
+    {"m": 3, "r": 2, "t1": 3, "t2": None}, {"m": 4, "r": 2, "t1": 5, "t2": None},
+    {"p": 5, "m": 5, "r": 2, "t1": None, "t2": None},
+]
+
+
+def _last_regular_week_bundle(fixture_raw_dir):
+    raw = load_raw(fixture_raw_dir)
+    raw.league.settings.playoff_week_start = 7
+    raw.bracket = [RawBracketMatch.model_validate(m) for m in SEEDED_BRACKET]
+    return build_bundle(parse_week(raw), news=lambda pid: [], client=cpc_client(last_regular_week=6))
+
+
+def test_a_bracket_game_next_week_names_the_round_and_the_seeds_and_has_no_cut_storyline(fixture_raw_dir):
+    b = _last_regular_week_bundle(fixture_raw_dir)
+    team = {rid: t.name for rid, t in b.data.teams.items()}
+    facts = b.sheet.facts
+    assert [fid for fid in facts if fid.startswith("NX.") and fid.endswith(".cut")] == []
+    assert facts["NX.2v9"].text.startswith(
+        f"In round 1 of the playoffs next week, {team[9]} (the 4 seed, 7-5) plays {team[2]} (the 5 seed, 7-5). "
+        "The loser is out.")
+    assert facts["NX.playoff_bye.3"].text == f"{team[3]}, the 1 seed, has a bye in the playoffs next week."
+
+
 def test_a_pair_with_no_swing_gives_no_swing_fact():
     odds = OddsResult(teams={1: _team_odds(1, 100, 100, 1, "in"), 8: _team_odds(8, 100, 0, 6, "in")}, swings=[])
     assert swing_facts(odds, [(1, 8)], {1: "Lil Fridge", 8: "Bo Girds"}.get) == []
