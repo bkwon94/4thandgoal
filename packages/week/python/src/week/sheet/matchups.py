@@ -359,11 +359,13 @@ def _odds_clause(before: OddsResult | None, after: OddsResult | None, rid: int, 
     """The playoff odds of last week's saved odds and of this week. GLOSSARY.md, "Playoff odds", "Impact fact".
 
     The other games and the median game move the odds too, so the clause says "this week", not the game.
-    With no saved odds before this week, or no odds after it, no odds part shows.
+    With no saved odds before this week, or no odds after it, or the same odds before and after, no odds part shows.
     """
     if before is None or after is None or rid not in before.teams or rid not in after.teams:
         return []
     old, new = before.teams[rid].playoff, after.teams[rid].playoff
+    if old == new:
+        return []
     # Brian chose one "about" per clause, because two read heavy: "from about 99% to 86%".
     # It goes before the first engine number. A clinched 100 or an out 0 is sure, so it takes none.
     first = next((i for i, p in enumerate((old, new)) if p not in (0, 100)), None)

@@ -11,7 +11,7 @@ from fakes import no_news
 
 from cornerstone import season_sim
 from cornerstone.pipeline import make_bundle
-from cornerstone.sheet import build_bundle
+from cornerstone.sheet import build_bundle, read_bundle
 from league.history import load_history
 from league.parse import parse_week
 from league.provider.sleeper import load_raw
@@ -165,13 +165,18 @@ def test_the_impact_fact_gives_the_playoff_odds_before_and_after_the_week(week_8
 @pytest.mark.skipif(not (SAVED / "week-08" / "raw").is_dir(), reason="no saved week 8 data")
 def test_the_odds_after_the_week_match_the_saved_playoff_odds_of_each_team(week_8):
     team = {t.name: rid for rid, t in week_8.data.teams.items()}
+    before = read_bundle(SAVED / "week-07" / "facts.json").odds
     impacts = [f for fid, f in week_8.sheet.facts.items() if fid.endswith(".impact")]
     assert len(impacts) == 6
     for f in impacts:
         for sentence in f.text.split(". "):
             name = next(n for n in f.teams if sentence.startswith(n))
+            now = week_8.odds.teams[team[name]].playoff
             after = re.search(r"playoff odds go from (?:about )?\d+% to (?:about )?(\d+)% this week", sentence)
-            assert after is not None and int(after.group(1)) == week_8.odds.teams[team[name]].playoff, sentence
+            if after is None:
+                assert before.teams[team[name]].playoff == now, sentence
+                continue
+            assert int(after.group(1)) == now, sentence
             assert after.group(1) in f.numbers
 
 
@@ -200,3 +205,13 @@ def test_a_sure_100_or_0_takes_no_about_and_an_engine_number_does(fixture_raw_di
     brock, fridge = b.sheet.facts["M1.impact"].text.split(". ")[:2]
     assert f"saw its playoff odds go from 100% to about {b.odds.teams[3].playoff}% this week" in fridge
     assert f"saw its playoff odds go from 0% to about {b.odds.teams[1].playoff}% this week" in brock
+
+
+def test_equal_odds_before_and_after_the_week_give_no_odds_part(fixture_raw_dir, fixture_history_root, hbundle):
+    # The odds before are the odds of this week, so no team saw its odds change.
+    raw = load_raw(fixture_raw_dir)
+    b = build_bundle(parse_week(raw), news=lambda pid: [], history=load_history(fixture_history_root, raw, week=6),
+                     odds_before=hbundle.odds, client=CLIENT)
+    assert b.odds == hbundle.odds
+    texts = [b.sheet.facts[f"M{mid}.impact"].text for mid in range(1, 7)]
+    assert [t for t in texts if "playoff odds" in t] == []
