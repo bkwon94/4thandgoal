@@ -84,8 +84,9 @@ export default async function WeekPage({ params }: Props) {
       <div className="bg-page">
         <PageColumn rail={<ChapterRail chapters={chapters} />}>
           {/* One scroll with no tabs, in the order of the spec (decision 05). The hero and the four numbers rise in on load.
-              Each chapter below rises in once as it enters the view. */}
-          <div className="gap-sp-6 px-gutter pt-sp-4 pb-sp-6 tablet:px-0 flex flex-col">
+              Each chapter below rises in once as it enters the view.
+              From the rail tier Next week fills the view under the top band, so a jump to it puts its heading in the band of the rail. */}
+          <div className="gap-sp-6 px-gutter pt-sp-4 pb-sp-6 tablet:px-0 rail:[&>#next-week]:min-h-[calc(100dvh-var(--spacing-band-height))] flex flex-col">
             <MatchupOfTheWeek
               week={page.week}
               dates={page.dates}
