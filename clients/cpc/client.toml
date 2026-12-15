@@ -21,7 +21,11 @@ deadline_week = true
 [values.league]
 chart = "1QB0.5PPR4pt"
 
-# midseason takes its default roast, "savage", so the file has no [values.midseason]. sim has no values.
+# midseason takes its default roast, "savage", so the file has no [values.midseason].
+
+# The Race is off after the regular season. Set page = true to show it again.
+[values.sim]
+page = false
 
 [values.analyzer]
 finder = true

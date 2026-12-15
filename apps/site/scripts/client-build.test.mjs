@@ -27,11 +27,11 @@ import {
 } from "./client-build.mjs";
 
 const SCRIPT = join(process.cwd(), "scripts", "client-build.mjs");
-// The repo client has the front door on. These fixtures turn it off on purpose, to cover the off path.
-const CPC_TOML = readFileSync(join(REPO_ROOT, "clients", "cpc", "client.toml"), "utf8").replace(
-  "front_door = true",
-  "front_door = false",
-);
+// The repo client has the front door on and The Race off. These fixtures turn the front door off, to cover the off
+// path, and The Race on.
+const CPC_TOML = readFileSync(join(REPO_ROOT, "clients", "cpc", "client.toml"), "utf8")
+  .replace("front_door = true", "front_door = false")
+  .replace("page = false", "page = true");
 const CPC_BRAND = readFileSync(join(REPO_ROOT, "clients", "cpc", "brand.toml"), "utf8");
 const CPC_COPY = readFileSync(join(REPO_ROOT, "clients", "cpc", "copy.toml"), "utf8");
 
@@ -682,11 +682,14 @@ describe("the client build", () => {
     ],
   };
 
-  /* A temp repo with the client.toml of the client `slug` of the repo. The file has the front door on; `on` false turns it off. */
-  function repoClient(slug, on) {
+  /* A temp repo with the client.toml of the client `slug` of the repo. The file has the front door on; `on` false turns it off.
+     The file has The Race off; `race` true turns it on. */
+  function repoClient(slug, on, race = false) {
     const toml = readFileSync(join(REPO_ROOT, "clients", slug, "client.toml"), "utf8");
     expect(toml, slug).toContain("front_door = true");
-    return tempRepo(on ? toml : toml.replace("front_door = true", "front_door = false"), slug);
+    expect(toml, slug).toContain("page = false");
+    const door = on ? toml : toml.replace("front_door = true", "front_door = false");
+    return tempRepo(race ? door.replace("page = false", "page = true") : door, slug);
   }
 
   it("gives each client of the repo the menu of main when the front door is turned off (ticket 43)", () => {
@@ -764,9 +767,29 @@ describe("the client build", () => {
     expect(existsSync(join(off.site, "public", "_redirects"))).toBe(false);
   });
 
+  it("hides The Race of each client of the repo: no route, menu link, home banner, week tile, or redirect", () => {
+    for (const slug of ["cpc", "norcal"]) {
+      const repo = repoClient(slug, true);
+      published(repo.root, slug, "2026/week-10/page.json");
+      published(repo.root, slug, "2026/week-10/sim.json");
+      buildClient(repo);
+      expect(
+        routeFiles(repo.site).filter((path) => path.includes("sim")),
+        slug,
+      ).toEqual([]);
+      expect(clientValuesOf(repo.site).simPage, slug).toBe(false);
+      const registry = readFileSync(join(repo.site, "src", "generated", "registry.ts"), "utf8");
+      expect(registry, slug).not.toContain("simMenuLink");
+      expect(registry, slug).not.toContain("sim/home-banner");
+      expect(registry, slug).not.toContain("sim/week-tile");
+      const rules = readFileSync(join(repo.site, "public", "_redirects"), "utf8");
+      expect(rules, slug).not.toContain("sim");
+    }
+  });
+
   it("writes a _redirects rule that sends each old season URL of the report and The Race to its new URL", () => {
     for (const on of [true, false]) {
-      const repo = repoClient("cpc", on);
+      const repo = repoClient("cpc", on, true);
       published(repo.root, "cpc", "2026/week-10/page.json");
       published(repo.root, "cpc", "2026/week-10/sim.json");
       published(repo.root, "cpc", "2026/midseason.json");

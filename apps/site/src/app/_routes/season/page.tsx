@@ -72,7 +72,10 @@ const PARTS: SeasonPart[] = [
 /* The parts that the client takes and that the season has the file of. A part with no file has no route, so no tile. */
 function partsOf(season: string): SeasonPart[] {
   return PARTS.filter(
-    (part) => clientValues.packages.includes(part.pkg) && part.seasons().includes(season),
+    (part) =>
+      clientValues.packages.includes(part.pkg) &&
+      (part.pkg !== "sim" || clientValues.simPage) &&
+      part.seasons().includes(season),
   );
 }
 

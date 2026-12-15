@@ -53,6 +53,7 @@ describe("the season page of cpc", () => {
 
 describe("the season page of two seasons", () => {
   const built = clientValues.season;
+  const builtSimPage = clientValues.simPage;
   let root = "";
 
   beforeEach(() => {
@@ -63,6 +64,7 @@ describe("the season page of two seasons", () => {
 
   afterEach(() => {
     clientValues.season = built;
+    clientValues.simPage = builtSimPage;
     rmSync(root, { recursive: true, force: true });
   });
 
@@ -81,10 +83,18 @@ describe("the season page of two seasons", () => {
   });
 
   it("lists The Race of a season with a week sim file", async () => {
+    clientValues.simPage = true;
     writeFileSync(join(root, "public", "2026", "week-06", "sim.json"), JSON.stringify(weekSim));
     const links = await linksOfSeason("2026");
     expect(links.map(([, href]) => href)).toContain("/2026/sim/");
     expect(links.map(([, href]) => href)).not.toContain("/2027/sim/");
+  });
+
+  it("lists no Race with the flag page of [values.sim] off", async () => {
+    clientValues.simPage = false;
+    writeFileSync(join(root, "public", "2026", "week-06", "sim.json"), JSON.stringify(weekSim));
+    const links = await linksOfSeason("2026");
+    expect(links.map(([, href]) => href)).not.toContain("/2026/sim/");
   });
 
   it("names the season of the page in the week item of the menu", async () => {
