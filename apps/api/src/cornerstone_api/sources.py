@@ -27,8 +27,8 @@ from league.live import (
 )
 from league.models import Week
 from league.nflverse import CACHE_MAX_AGE_SECONDS, http_get
-from league.provider.raw import RawTransaction, RawTrending
-from league.provider.sleeper import fetch_current_transactions, fetch_past_week, fetch_trending
+from league.provider.raw import RawBracketMatch, RawTransaction, RawTrending
+from league.provider.sleeper import fetch_current_transactions, fetch_losers_bracket, fetch_past_week, fetch_trending
 from league.snapshot import Snapshot
 
 
@@ -62,6 +62,8 @@ class Sources:
     fetch_espn_scoreboard: ScoresFetcher = fetch_espn_scoreboard
     # The Sleeper DEF projections of one week, which the NFL game card of a free answer reads.
     fetch_def_projections: Callable[[int, int], list[dict]] = fetch_def_projections
+    # The losers bracket of the league. The live matchup card of a playoff week reads it with the winners bracket.
+    fetch_losers_bracket: Callable[[str], list[RawBracketMatch]] = fetch_losers_bracket
     # One shared partial is safe as the default, because it holds no state that a call changes.
     read_chart: ChartReader = partial(chart_values, read=claude_reader(parse_call))  # noqa: RUF009
 

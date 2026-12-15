@@ -20,6 +20,7 @@ from test_api import HEADERS, PASSPHRASE, _here
 from cornerstone_api.app import create_app
 from cornerstone_api.game_lock import ESPN_SCOREBOARD_URL, SLEEPER_GRAPHQL_URL
 from league.jev_port import ChoiceQuestion, JevError, NoulQuestion
+from league.provider.raw import RawBracketMatch, RawWeek
 from league.provider.sleeper import load_raw
 
 repo = test_api.repo
@@ -44,6 +45,24 @@ DEF_PROJECTIONS = Path(__file__).parent / "fixtures" / "nfl-game"
 
 def _recorded(name: str) -> dict:
     return json.loads((RECORDED / name).read_text())
+
+
+# Week 15 is round 1 of the playoffs of cpc. The brackets of cpc are recorded on 2026-12-15, before week 15.
+PLAYOFF_WEEK = 15
+
+
+def bracket(name: str) -> list[RawBracketMatch]:
+    """The recorded winners or losers bracket of cpc before week 15."""
+    return [RawBracketMatch.model_validate(game) for game in _recorded(f"cpc-week-{PLAYOFF_WEEK}-{name}-bracket.json")]
+
+
+def playoff_raw() -> RawWeek:
+    """The recorded week 10 of cpc as the live week 15 with the recorded winners bracket. The Sleeper pairs of week 10
+    stay, so a card that reads the pairs and not the bracket shows the wrong opponent."""
+    raw = load_raw(RECORDED / "cpc-week-10")
+    raw.state.display_week = PLAYOFF_WEEK
+    raw.bracket = bracket("winners")
+    return raw
 
 
 def sleeper_scores(season: int, week: int) -> dict:
@@ -121,15 +140,19 @@ class Edges:
 
 
 def _sources(base, slug: str, now: datetime, calls: Calls | None = None, scores=sleeper_scores,
-             scoreboard=espn_scoreboard):
+             scoreboard=espn_scoreboard, **fetches):
+    """The sources of the recorded week 10 of `slug`. Each fetch in `fetches` takes the place of its recorded one."""
     calls = calls or Calls()
     raw = load_raw(RECORDED / f"{slug}-week-10")
+    recorded = {
+        "fetch_sleeper": calls.wrap("sleeper", lambda league_id: (raw, BEFORE_KICKOFF)),
+        "fetch_sleeper_scores": calls.wrap("sleeper scores", scores),
+        "fetch_espn_scoreboard": calls.wrap("espn scoreboard", scoreboard),
+        "fetch_def_projections": calls.wrap("def projections", def_projections),
+        "fetch_losers_bracket": calls.wrap("losers bracket", _forbidden),
+    }
     return dataclasses.replace(
-        base, clock=lambda: now.astimezone(base.client.tz),
-        fetch_sleeper=calls.wrap("sleeper", lambda league_id: (raw, BEFORE_KICKOFF)),
-        fetch_sleeper_scores=calls.wrap("sleeper scores", scores),
-        fetch_espn_scoreboard=calls.wrap("espn scoreboard", scoreboard),
-        fetch_def_projections=calls.wrap("def projections", def_projections),
+        base, clock=lambda: now.astimezone(base.client.tz), **{**recorded, **fetches},
         fetch_nflverse=_forbidden, fetch_history_week=_forbidden, fetch_trending=_forbidden, read_chart=_forbidden,
         fetch_past=_forbidden)
 

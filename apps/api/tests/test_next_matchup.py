@@ -6,12 +6,23 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 
+import httpx
 import pytest
 import test_api
 import test_start_sit
 from fakes import FakeJev
 from test_api import HEADERS
-from test_start_sit import BEFORE_KICKOFF, BO_GIRDS, _edges, sleeper_scores
+from test_start_sit import (
+    BEFORE_KICKOFF,
+    BO_GIRDS,
+    Calls,
+    _edges,
+    bracket,
+    def_projections,
+    espn_scoreboard,
+    playoff_raw,
+    sleeper_scores,
+)
 
 from league.jev_port import JevError
 
@@ -129,3 +140,44 @@ def test_the_live_card_of_another_season_is_422(with_sim, sources, season, statu
     assert response.status_code == status
     if status == 422:
         assert response.json()["detail"] == "The season 2025 is not the current season."
+
+
+# The bracket game of each cpc roster in round 1 of the playoffs, week 15. Rosters 3, 4, 9, and 11 have no game that week.
+ROUND_1 = {1: 8, 8: 1, 2: 5, 5: 2, 6: 10, 10: 6, 7: 12, 12: 7, 3: None, 4: None, 9: None, 11: None}
+
+
+def _week_10(fetch):
+    return lambda season, week: fetch(season, 10)
+
+
+def _playoff_api(settings, sources, fetch_losers_bracket):
+    """The app over the live cpc week 15, with the kickoffs and the DEF projections of the recorded week 10."""
+    raw = playoff_raw()
+    return test_start_sit._api(settings, sources, scores=_week_10(sleeper_scores), scoreboard=_week_10(espn_scoreboard),
+                               fetch_sleeper=lambda league_id: (raw, BEFORE_KICKOFF),
+                               fetch_def_projections=_week_10(def_projections), fetch_losers_bracket=fetch_losers_bracket)
+
+
+def _them(api, roster_id: int) -> int | None:
+    blocks = [chunk["data"] for chunk in _stream(api, roster_id) if chunk["type"] == "data-block"]
+    return blocks[0]["them"]["roster_id"] if blocks else None
+
+
+def _down(league_id: str):
+    raise httpx.ConnectError("Sleeper is down")
+
+
+def test_a_playoff_week_pairs_each_team_by_its_game_of_the_winners_or_the_losers_bracket(settings, sources):
+    api = _playoff_api(settings, sources, lambda league_id: bracket("losers"))
+    assert {roster_id: _them(api, roster_id) for roster_id in ROUND_1} == ROUND_1
+
+
+def test_a_failed_read_of_the_losers_bracket_gives_no_card_in_a_playoff_week(settings, sources):
+    api = _playoff_api(settings, sources, _down)
+    assert {roster_id: _them(api, roster_id) for roster_id in (1, 6)} == {1: None, 6: None}
+
+
+def test_a_regular_week_reads_no_losers_bracket(settings, sources):
+    calls = Calls()
+    assert _card(test_start_sit._api(settings, sources, calls=calls))["them"]["roster_id"] == THE_BLUE_TENT
+    assert "losers bracket" not in calls.names

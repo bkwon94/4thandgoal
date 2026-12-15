@@ -3,6 +3,7 @@ The Topic Start or sit: the live Sleeper week and its kickoffs for one request, 
 the block of the lineup that the site shows and the Fact sheet of each player that Claude and the Jev checks read.
 """
 import dataclasses
+import logging
 from dataclasses import dataclass, field
 from datetime import datetime
 from functools import cached_property
@@ -24,7 +25,9 @@ from league.jev_port import Jev, JevError
 from league.lineup import allowed_positions
 from league.parse import team_name
 from league.paths import history_root
-from league.provider.raw import RawWeek
+from league.provider.raw import RawBracketMatch, RawWeek
+
+logger = logging.getLogger(__name__)
 
 START_SIT = "start_sit"
 # The kind of the data block of Start or sit. The site picks the view of the lineup block from it.
@@ -56,6 +59,8 @@ class LiveWeek:
     tz: ZoneInfo
     defenses: list[dict] = field(default_factory=list)
     stats: dict[int, list[dict]] = field(default_factory=dict)
+    # The losers bracket of a playoff week, or None in a regular week or when its read failed.
+    losers_bracket: list[RawBracketMatch] | None = None
     # A memo of the defense strip of each position and the pass share of each NFL team. Every Fact sheet of a request
     # reads them, so each one reads the season rows only once.
     _strips: dict[str, list[dict]] = field(default_factory=dict, init=False, repr=False, compare=False)
@@ -396,6 +401,7 @@ def load_live_week(sources, season: int, *, fact_sheets: bool = True) -> LiveWee
     kickoffs = week_kickoffs(season, week, sources.fetch_sleeper_scores, sources.fetch_espn_scoreboard)
     if not fact_sheets:
         return LiveWeek(raw=raw, kickoffs=kickoffs, now=sources.clock(), tz=sources.client.tz)
+    losers = _losers_bracket(sources, raw)
     try:
         defenses = sources.fetch_def_projections(season, week)
     except (httpx.HTTPError, ValueError):
@@ -404,4 +410,22 @@ def load_live_week(sources, season: int, *, fact_sheets: bool = True) -> LiveWee
         defenses = []
     stats = saved_stats(history_root(sources.client.folder, season), list(range(1, week)))
     return LiveWeek(raw=raw, kickoffs=kickoffs, now=sources.clock(), tz=sources.client.tz, defenses=defenses,
-                    stats=stats)
+                    stats=stats, losers_bracket=losers)
+
+
+def playoff_round(raw: RawWeek) -> int | None:
+    """The round of the playoff brackets in the live week, or None in a regular week."""
+    start = raw.league.settings.playoff_week_start
+    week = raw.state.display_week
+    return week - start + 1 if start is not None and week >= start else None
+
+
+def _losers_bracket(sources, raw: RawWeek) -> list[RawBracketMatch] | None:
+    """The losers bracket in a playoff week, read only then. None in a regular week or when the read fails."""
+    if playoff_round(raw) is None:
+        return None
+    try:
+        return sources.fetch_losers_bracket(sources.client.current_league_id)
+    except (httpx.HTTPError, ValueError) as error:
+        logger.warning("The losers bracket did not load (%s), so no team gets a playoff opponent", type(error).__name__)
+        return None

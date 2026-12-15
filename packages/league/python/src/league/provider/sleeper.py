@@ -15,6 +15,7 @@ from league.files import write_bytes_atomic
 from league.league_settings import BENCH_SLOTS, LeagueSettings, bracket_byes, star_ranks
 from league.provider.raw import (
     RawAheadWeek,
+    RawBracketMatch,
     RawDraft,
     RawLeague,
     RawPastWeek,
@@ -315,6 +316,13 @@ def fetch_current_transactions(
             leg = min(leg, week_of(until, date.fromisoformat(state["season_start_date"])))
         answer = _get(client, f"{OFFICIAL_URL}/league/{league_id}/transactions/{leg}", {"t": time.time_ns()})
     return leg, [RawTransaction.model_validate(each) for each in answer]
+
+
+def fetch_losers_bracket(league_id: str, transport: httpx.BaseTransport | None = None) -> list[RawBracketMatch]:
+    """The losers bracket of the league. Each game of a round counts, so a playoff week pairs each team by its game."""
+    with httpx.Client(timeout=TIMEOUT_SECONDS, transport=transport) as client:
+        answer = _get(client, f"{OFFICIAL_URL}/league/{league_id}/losers_bracket")
+    return [RawBracketMatch.model_validate(each) for each in answer]
 
 
 def fetch_past_week(

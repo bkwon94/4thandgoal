@@ -2,6 +2,7 @@
 Tests for the free answer of the ask box at the route seam: the FastAPI test client with FakeJev, a function model of
 Pydantic AI in place of Claude, and the recorded week 6 Sleeper data with its saved weeks 1 to 5.
 """
+import dataclasses
 import itertools
 import json
 import os
@@ -27,7 +28,7 @@ from pydantic_ai.messages import (
 )
 from pydantic_ai.models.function import AgentInfo, DeltaToolCall, DeltaToolCalls, FunctionModel
 from test_nfl_game import CPC_HISTORY, RAW_WEEK_10, def_projections
-from test_start_sit import BEFORE_KICKOFF, espn_scoreboard, sleeper_scores
+from test_start_sit import BEFORE_KICKOFF, PLAYOFF_WEEK, bracket, espn_scoreboard, playoff_raw, sleeper_scores
 from test_start_sit import RECORDED as START_SIT_RECORDED
 
 from cornerstone_api.answer_store import AnswerStore
@@ -994,6 +995,16 @@ def test_the_lineup_and_the_live_card_are_by_projection_with_no_jev_read(topic_d
     assert lineup["block"]["total"] == lineup["block"]["swap_total"] == card["block"]["you"]["score"] == 121.7
     assert not any(row["swap"] for row in lineup["block"]["rows"])
     assert card["block"]["odds"] is not None and card["block"]["read_at"] and "read_at" not in card["card"]
+
+
+def test_the_free_live_card_of_a_playoff_week_shows_the_bracket_game(topic_data):
+    # Roster 6 meets roster 10 in the losers bracket in week 15, and roster 3 has no game that week.
+    week = LiveWeek(raw=playoff_raw(), now=BEFORE_KICKOFF, tz=ET, losers_bracket=bracket("losers"),
+                    kickoffs=week_kickoffs(2026, 10, sleeper_scores, espn_scoreboard))
+    playoff = dataclasses.replace(topic_data, roster_id=6, fetch_week=lambda: week)
+    assert topic_block(playoff, "next_matchup")["block"]["them"]["roster_id"] == 10
+    no_game = dataclasses.replace(playoff, roster_id=3)
+    assert topic_block(no_game, "next_matchup") == {"error": f"Your team has no game in week {PLAYOFF_WEEK}."}
 
 
 def test_the_grade_blocks_are_the_blocks_of_the_personal_topics(topic_data):
