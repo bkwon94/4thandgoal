@@ -1,0 +1,864 @@
+{
+  "build": {
+    "started": "2026-12-15T12:49:19.865991-05:00",
+    "sources": {
+      "history": true,
+      "nflverse_pbp": false,
+      "nflverse_ftn": false,
+      "nflverse_injuries": true,
+      "ffverse": true,
+      "nflverse_snaps": true,
+      "ffopportunity": false,
+      "nflverse_stats_player": true
+    },
+    "fetched": "2026-12-15T08:00:07.634491-05:00"
+  },
+  "chapters": {
+    "motw": [
+      {
+        "chapter": "motw",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M4.result gives the score and M4.upset states it was an upset."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M4.lead says the lead never changed, was 49.13 after the early Sunday games and 2.8 after Monday."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M4.driver.8144 makes Olave a margin driver on the winning side with 24.1 on an 11.43 projection, so 'won it' fits."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "M4.move.12492 and M4.move.JAX name both as recent adds for The Blue Tent, scoring 15.9 and 11.85."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "M4.starter.2.9480 gives Strange 0 at TE for Bengals Buddies, and M4.driver.11604 makes Bowers a losing-side margin driver with 7."
+          },
+          {
+            "index": 5,
+            "supported": true,
+            "reason": "M4.impact says Bengals Buddies clinched a playoff spot and The Blue Tent stayed 5th."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Bengals Buddies edged The Blue Tent 113.73 to 110.93 in an upset.",
+          "The winners led wire to wire, up 49.13 after the early Sunday games and hanging on by just 2.8 after Monday.",
+          "Chris Olave won it with 24.1 on an 11.43 projection.",
+          "The losers got 15.9 from new pickup Pat Bryant and 11.85 from the Jaguars defense, another recent add.",
+          "Brenton Strange posted a 0 at tight end for the winners, while Brock Bowers blew it on the other side with 7.",
+          "The week clinched a playoff spot for the winners, while the losers stayed put in the standings."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.97
+            },
+            {
+              "index": 1,
+              "yes": 0.95
+            },
+            {
+              "index": 2,
+              "yes": 0.92
+            },
+            {
+              "index": 3,
+              "yes": 0.9
+            },
+            {
+              "index": 4,
+              "yes": 0.92
+            },
+            {
+              "index": 5,
+              "yes": 0.95
+            }
+          ],
+          "input_tokens": 6851,
+          "error": null
+        }
+      }
+    ],
+    "game_changer": [
+      {
+        "chapter": "game_changer",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "AW.game_changer gives 38.5 on 17.96 projection, 20.54 over."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M5.result gives margin 37.06 and M5.upset states it was an upset."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M5.swing.7594 says Hubbard is a swing player whose 38.5 exceeded the 37.06 margin."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "News fact states 31 carries for 174 yards against the Saints."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "Reaction with no factual claim."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Chuba Hubbard went for 38.5, a full 20.54 over his projection.",
+          "Teez Nuts beat 💿 🐑 by 37.06 in an upset.",
+          "Without Hubbard, that is a loss, since his 38.5 outscored the margin on his own.",
+          "He ran it 31 times for 174 yards against the Saints.",
+          "Some workload."
+        ],
+        "jev": null
+      }
+    ],
+    "awards": [
+      {
+        "chapter": "awards",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "AW.game_changer and AW.overachiever both name Chuba Hubbard for Teez Nuts with 38.5 on a 17.96 projection; 'swept' only means he won those two awards."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "AW.top_scorer gives Smith-Njigba 38.6 for Lil Fridge, and AW.mvb gives Darnold 29.36 on the 💿 🐑 bench."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "RANK.7525 ranks him 38 of 38 among started WRs, so 'dead last' holds, and AW.underperformer names him for NFC Least."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "W.adds lists Sanders as a free agent add for Bo Girds who scored 22.7 on an 8.38 projection."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Chuba Hubbard swept Game Changer and Overachiever for Teez Nuts, posting 38.5 on a 17.96 projection.",
+          "Jaxon Smith-Njigba took Top Scorer with 38.6 for Lil Fridge, and Sam Darnold won MVB with 29.36 sitting on the 💿 🐑 bench.",
+          "DeVonta Smith finished dead last among started WRs and took Underperformer for NFC Least.",
+          "Raheim Sanders, the new pickup for Bo Girds, scored 22.7 on an 8.38 projection."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.96
+            },
+            {
+              "index": 1,
+              "yes": 0.98
+            },
+            {
+              "index": 2,
+              "yes": 0.95
+            },
+            {
+              "index": 3,
+              "yes": 0.97
+            }
+          ],
+          "input_tokens": 3898,
+          "error": null
+        }
+      }
+    ],
+    "position_leaders": [
+      {
+        "chapter": "position_leaders",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "Allen scored 35.14, 1st of 12 started QBs, and Hubbard scored 38.5, 1st of 34 started RBs, both for Teez Nuts."
+          },
+          {
+            "index": 1,
+            "supported": false,
+            "reason": "The 79 percent carry share is stated, but 'got there on' claims it caused his score, and no fact states that cause."
+          },
+          {
+            "index": 2,
+            "supported": false,
+            "reason": "Seattle was the top started DEF for Teez Nuts, but no fact supports the claim about the opponent never standing a chance; no matchup facts are given."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "Smith-Njigba's 38.6 was 1st of 38 started WRs and Kelce was 1st of 12 started TEs, both for Lil Fridge."
+          }
+        ],
+        "passed": false,
+        "sentences": [
+          "Teez Nuts ran the backfield and the pocket: Josh Allen led every started QB with 35.14, and Chuba Hubbard topped all RBs with 38.5.",
+          "Hubbard got there on a 79 percent carry share.",
+          "They also started the top defense in the Seattle Seahawks, so the opponent never stood a chance on any side of the ball.",
+          "Lil Fridge owned the pass catchers, with Jaxon Smith-Njigba's 38.6 topping every started WR and Travis Kelce first among started TEs."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "position_leaders",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "LEAD.QB.1, LEAD.RB.1, and LEAD.DEF.1 rank Allen (35.14), Hubbard (38.5), and the Seattle defense 1st at their positions, all for Teez Nuts."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "LEAD.RB.1.volume gives Hubbard a 79 percent carry share."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "LEAD.WR.1 ranks Smith-Njigba 1st of 38 started WRs at 38.6, and LEAD.WR.1.volume ranks his targets and air yards share 1st among started WRs."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "LEAD.TE.1 ranks Kelce 1st of 12 started TEs, for Lil Fridge, and 'also' fits Smith-Njigba being on the same team."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Teez Nuts took the top spot at quarterback, running back, and defense, with Josh Allen at 35.14 and Chuba Hubbard at 38.5.",
+          "Hubbard also handled 79 percent of his team's carries.",
+          "Jaxon Smith-Njigba led all started WRs with 38.6 and drew the biggest share of his team's targets and air yards among them.",
+          "Lil Fridge also had the top tight end in Travis Kelce."
+        ],
+        "jev": null
+      }
+    ],
+    "recap_1": [
+      {
+        "chapter": "recap_1",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M1.swing.9488 marks Smith-Njigba as a swing player whose 38.6 exceeded the 34.49 margin, so the 'without him' claim is allowed."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "Both move facts name Sanders (22.7) and Mayer (4.2) as recent adds for Bo Girds."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M1.impact says Bo Girds is out of the playoff race and Lil Fridge stayed 1st with 6 straight wins."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Jaxon Smith-Njigba put up 38.6 for Lil Fridge, more than the whole margin on his own, and without him, that is a loss.",
+          "Bo Girds got 22.7 from recent add Raheim Sanders and 4.2 from the other new pickup, Michael Mayer.",
+          "They are now out of the playoff race, while the other side stays on top of the standings and keeps its win streak going."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.98
+            },
+            {
+              "index": 1,
+              "yes": 0.74
+            },
+            {
+              "index": 2,
+              "yes": 0.95
+            }
+          ],
+          "input_tokens": 4438,
+          "error": null
+        }
+      }
+    ],
+    "recap_2": [
+      {
+        "chapter": "recap_2",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M2.result gives the score, and M2.lead shows Omarion Himpton led from after the early Sunday games through Monday, with one lead change."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M2.impact gives the 4-game losing streak, and M2.move.DET names the Detroit Lions as a recent add that scored 4.1."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "The three .inj. facts list all three players as Questionable, and M2.impact says the winners rose from 8th to 7th."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Omarion Himpton flattened Immaculate Concepcion 125.7 to 72.52, grabbing the lead after the early Sunday games and never giving it back.",
+          "The losers' skid is now 4 straight, and their recent add, the Detroit Lions defense, scored 4.1.",
+          "Mike Evans, Patrick Mahomes and Trevor Lawrence are all now listed Questionable, while the winners climbed a spot in the standings."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.82
+            },
+            {
+              "index": 1,
+              "yes": 0.96
+            },
+            {
+              "index": 2,
+              "yes": 0.96
+            }
+          ],
+          "input_tokens": 4659,
+          "error": null
+        }
+      }
+    ],
+    "recap_3": [
+      {
+        "chapter": "recap_3",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M3.result gives the win, M3.upset calls it an upset, and M3.impact shows NFC Least rising from 12th, the last place per S.12, to 11th. 'Showdown of the awful' is tone."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M3.lead shows Unsolicited led after Thursday, NFC Least led from the early Sunday games on, with one lead change. M3.swing.8148 gives Williams' 28.5 over the margin, and M3.move.LV gives the Raiders as a recent add with -1.35."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "I.12495.pregame gives Doubtful before the game, M3.starter.11.12495 gives the 0, M3.inj.12495 gives the current Out status, and M3.impact gives 7 straight losses."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "NFC Least beat Unsolicited Dak Picks in an upset, climbing out of last place in a showdown of the awful.",
+          "Down after Thursday, they led for good by the early Sunday games, and Jameson Williams outscored the margin on his own with 28.5, enough to bury the new pickup Raiders defense and its -1.35.",
+          "The losers started Ollie Gordon II while he was listed Doubtful before kickoff, got a 0 from a player now listed Out, and have now lost 7 straight."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.41
+            },
+            {
+              "index": 1,
+              "yes": 0.71
+            },
+            {
+              "index": 2,
+              "yes": 0.92
+            }
+          ],
+          "input_tokens": 4811,
+          "error": null
+        }
+      }
+    ],
+    "recap_4": [
+      {
+        "chapter": "recap_4",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M4.move.12492 and M4.move.JAX call both recent adds for The Blue Tent, scoring 15.9 and 11.85."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "Both are margin drivers on the losing side, so 'blew it' fits, and M4.impact says The Blue Tent stayed 5th."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M4.lead shows Bengals Buddies led at every checkpoint and the lead never changed, M4.upset confirms the upset, and M4.impact confirms the clinch."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Recent adds Pat Bryant and the Jaguars defense showed up for The Blue Tent, with 15.9 and 11.85.",
+          "Brock Bowers and Bucky Irving blew it for this side, which still holds 5th.",
+          "Bengals Buddies led wire to wire and held on in an upset, clinching a playoff spot."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.96
+            },
+            {
+              "index": 1,
+              "yes": 0.95
+            },
+            {
+              "index": 2,
+              "yes": 0.88
+            }
+          ],
+          "input_tokens": 5615,
+          "error": null
+        }
+      }
+    ],
+    "recap_5": [
+      {
+        "chapter": "recap_5",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M5.lead shows 💿 🐑 led by 17.8 after Thursday and Teez Nuts led after the late Sunday games; M5.result gives the win and M5.upset calls it an upset."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M5.swing.7594 says Hubbard's 38.5 exceeded the 37.06 margin, so he is a swing player and the 'without him' phrasing is allowed."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M5.impact says Teez Nuts rose from 4th to 3rd while 💿 🐑 fell from 3rd to 4th and ended a 3-game winning streak."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Down 17.8 after Thursday, Teez Nuts flipped it in the late Sunday games and beat 💿 🐑 in an upset.",
+          "Chuba Hubbard outscored the margin on his own with 38.5, so without him, that is a loss.",
+          "They swapped standings places with their victims, whose winning streak ended right there."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.94
+            },
+            {
+              "index": 1,
+              "yes": 0.93
+            },
+            {
+              "index": 2,
+              "yes": 0.91
+            }
+          ],
+          "input_tokens": 4365,
+          "error": null
+        }
+      }
+    ],
+    "recap_6": [
+      {
+        "chapter": "recap_6",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M6.result gives the 0.38 margin and M6.lead gives the 4.48 lead after late Sunday, shrinking to 0.38 after Monday."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M6.regret.11583 states Brooks 13.9 benched behind Wilson 7.2 and that the swap flips the result; M6.move.11435 makes Wilson a recent add."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M6.move.11729, M6.hurt.11729, M6.inj.11729 and M6.inj.5872 support the add, injury and statuses; M6.impact says both teams missed the median."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "A 0.38 margin settled it: Chili's Baby Back Gibbs led by 4.48 after the late Sunday games and barely held off Nico Collinsizer into Monday.",
+          "The losers left Jonathon Brooks and his 13.9 on the bench behind the new pickup Emanuel Wilson and his 7.2, a swap that would have flipped the result.",
+          "Sione Vaki, a recent add for the winners, was hurt in this game and is now listed Out (Ribs), Deebo Samuel Sr. is now listed Questionable, and both sides missed the median this week."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.89
+            },
+            {
+              "index": 1,
+              "yes": 0.95
+            },
+            {
+              "index": 2,
+              "yes": 0.91
+            }
+          ],
+          "input_tokens": 6561,
+          "error": null
+        }
+      }
+    ],
+    "median": [
+      {
+        "chapter": "median",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "H.5.high gives the 149.94 season high and MED.above.5 gives the 41.03 above the median."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "MED.closest states both the 2.02 miss by Bo Girds and the 2.02 clear by The Blue Tent."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "MED.below.11 gives 38.25 below the median and S.12 gives the 6-22 record with the playoffs missed."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "A reaction with no factual claim."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Teez Nuts put up a season high of 149.94 and cleared the median by 41.03.",
+          "Bo Girds missed the median by 2.02, the same gap The Blue Tent cleared it by.",
+          "Unsolicited Dak Picks landed 38.25 below the median and closed the year at 6-22.",
+          "Fitting end, honestly."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.99
+            },
+            {
+              "index": 1,
+              "yes": 0.98
+            },
+            {
+              "index": 2,
+              "yes": 0.96
+            },
+            {
+              "index": 3,
+              "yes": 0.95
+            }
+          ],
+          "input_tokens": 3922,
+          "error": null
+        }
+      }
+    ],
+    "next_week": [
+      {
+        "chapter": "next_week",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "NX.1v8, NX.1v8.revenge and NX.1v8.rematch give the revenge chance, the week 1 win by 31.71, and that the loser is out."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "H.8.trend gives 💿 🐑 130.37 per week over the last 3 weeks, up from 110.19; 'hot' is tone."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "NX.2v5.streak gives both teams 3-game win streaks on the line, and NX.2v5.rematch gives the week 5 meeting."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "The two streaking teams play each other, so one streak must end; this follows from NX.2v5.streak."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "NX.playoff_bye.3 and NX.playoff_bye.9 give both teams byes; 'carnage' is tone."
+          },
+          {
+            "index": 5,
+            "supported": true,
+            "reason": "NX.shootout.DETvMIN calls DET at MIN a shootout and gives 12 league starters on 7 rosters."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "💿 🐑 gets its revenge shot at The Blue Tent, who won the week 1 meeting by 31.71, and the loser goes home.",
+          "They arrive hot, scoring 130.37 per week over the last 3 weeks.",
+          "Teez Nuts and Bengals Buddies both put 3-game win streaks on the line in a rematch of week 5.",
+          "One streak dies.",
+          "Lil Fridge and Chili's Baby Back Gibbs sit on byes and get to watch the carnage.",
+          "DET at MIN is the shootout to track, with 12 league starters spread over 7 rosters."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.96
+            },
+            {
+              "index": 1,
+              "yes": 0.87
+            },
+            {
+              "index": 2,
+              "yes": 0.97
+            },
+            {
+              "index": 3,
+              "yes": 0.44
+            },
+            {
+              "index": 4,
+              "yes": 0.88
+            },
+            {
+              "index": 5,
+              "yes": 0.9
+            }
+          ],
+          "input_tokens": 4563,
+          "error": null
+        }
+      }
+    ],
+    "rankings": [
+      {
+        "chapter": "rankings",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "PR.3 gives 1st with no move and H.3.streak gives 6 straight wins."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "S.1 gives the 1 seed, a 21-7 record and a round-1 bye."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "ODDS.3 says clinched and H.3.trend gives 123.53, up from 115.36."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "PR.5 and PR.5.why give a move up 3 places to 2nd after a 37-point win."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "H.5.streak gives 3 straight wins and ODDS.5 says clinched."
+          },
+          {
+            "index": 5,
+            "supported": true,
+            "reason": "PR.8 and PR.8.why give a drop of 1 place to 3rd after a 37-point loss."
+          },
+          {
+            "index": 6,
+            "supported": true,
+            "reason": "H.8.trend gives 130.37, up from a season average of 110.19."
+          },
+          {
+            "index": 7,
+            "supported": true,
+            "reason": "ODDS.8 says the playoff spot is clinched."
+          },
+          {
+            "index": 8,
+            "supported": true,
+            "reason": "PR.9 and PR.9.why give a drop to 4th after a narrow win over the 9th-place team."
+          },
+          {
+            "index": 9,
+            "supported": true,
+            "reason": "S.2 gives the 2 seed with a bye, and PR.9 gives 1st in scoring."
+          },
+          {
+            "index": 10,
+            "supported": true,
+            "reason": "PR.12 and PR.12.why give a rise of 3 places to 5th after a 53-point win."
+          },
+          {
+            "index": 11,
+            "supported": true,
+            "reason": "S.7 gives 14-14 and missed playoffs; ODDS.12 says out of the race. The timing remark is sarcasm."
+          },
+          {
+            "index": 12,
+            "supported": true,
+            "reason": "PR.1 and PR.1.why give a fall of 2 places to 6th after a 3-point loss."
+          },
+          {
+            "index": 13,
+            "supported": true,
+            "reason": "PR.1 gives 1-2 head-to-head over the last 3 weeks and ODDS.1 says clinched."
+          },
+          {
+            "index": 14,
+            "supported": true,
+            "reason": "PR.2 gives 7th held and H.2.streak gives 3 straight wins."
+          },
+          {
+            "index": 15,
+            "supported": true,
+            "reason": "ODDS.2 says clinched and H.2.trend gives 101.82, down from 105.12."
+          },
+          {
+            "index": 16,
+            "supported": true,
+            "reason": "PR.6 and PR.6.why give a drop to 8th after a 34-point loss to the 1st-place Lil Fridge."
+          },
+          {
+            "index": 17,
+            "supported": true,
+            "reason": "S.8 gives 13-15 and ODDS.6 says out of the playoff race."
+          },
+          {
+            "index": 18,
+            "supported": true,
+            "reason": "PR.4 gives 9th held and S.11 gives a 7-21 record."
+          },
+          {
+            "index": 19,
+            "supported": true,
+            "reason": "H.4.trend gives 104.19, up from 93.84."
+          },
+          {
+            "index": 20,
+            "supported": true,
+            "reason": "PR.10 gives 10th held and H.10.streak gives 3 straight losses."
+          },
+          {
+            "index": 21,
+            "supported": true,
+            "reason": "H.10.trend gives 83.92 per week over the last 3 weeks, which matches the 3-game losing streak."
+          },
+          {
+            "index": 22,
+            "supported": true,
+            "reason": "PR.7 gives 11th held and H.7.streak gives 4 straight losses."
+          },
+          {
+            "index": 23,
+            "supported": true,
+            "reason": "S.10 gives 9-19 and ODDS.7 says out of the playoff race."
+          },
+          {
+            "index": 24,
+            "supported": true,
+            "reason": "PR.11 gives 12th held and H.11.streak gives 7 straight losses."
+          },
+          {
+            "index": 25,
+            "supported": true,
+            "reason": "S.12 gives a 6-22 record; the rest is a joke."
+          },
+          {
+            "index": 26,
+            "supported": true,
+            "reason": "A reaction with no factual claim."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Lil Fridge holds 1st again and has now won 6 straight.",
+          "The 1 seed sits at 21-7 with a first-round bye.",
+          "Playoff spot clinched, and the scoring is trending up, not down.",
+          "Teez Nuts climbed to 2nd after a 37-point blowout.",
+          "That makes 3 straight wins and a clinched playoff spot.",
+          "💿 🐑 slid to 3rd, on the wrong end of that 37-point beating.",
+          "Still, the last 3 weeks average 130.37, way above their season mark.",
+          "Playoff spot already locked.",
+          "Chili's Baby Back Gibbs dropped to 4th despite a narrow win over the 9th-place team.",
+          "Odd spot for the 2 seed, holder of a first-round bye and the top scoring rank.",
+          "Omarion Himpton rose to 5th after a 53-point demolition.",
+          "Nice timing, since the 14-14 side already missed the playoffs.",
+          "The Blue Tent fell to 6th after a 3-point loss.",
+          "Only 1-2 head-to-head lately, but the playoff spot is already clinched.",
+          "Bengals Buddies stay 7th with 3 straight wins.",
+          "Playoff spot clinched, even with the scoring dipping lately.",
+          "Bo Girds slipped to 8th after a 34-point loss to the league leader.",
+          "At 13-15, they are out of the playoff race.",
+          "NFC Least holds 9th, a name that fits a 7-21 record.",
+          "To be fair, they have averaged 104.19 lately, well up from the season mark.",
+          "Nico Collinsizer stays 10th and has lost 3 straight.",
+          "They have managed 83.92 a week across that skid.",
+          "Immaculate Concepcion is parked at 11th and has lost 4 straight.",
+          "No miracle here: 9-19 and out of the playoff race.",
+          "Unsolicited Dak Picks remain 12th, now 7 straight losses deep.",
+          "A 6-22 record, and nobody asked for any of it.",
+          "Grim stuff."
+        ],
+        "jev": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,671 @@
+{
+  "motw": {
+    "chapter": "motw",
+    "sentences": [
+      {
+        "text": "Bengals Buddies edged The Blue Tent 113.73 to 110.93 in an upset.",
+        "fact_ids": [
+          "M4.result",
+          "M4.upset"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The winners led wire to wire, up 49.13 after the early Sunday games and hanging on by just 2.8 after Monday.",
+        "fact_ids": [
+          "M4.lead"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Chris Olave won it with 24.1 on an 11.43 projection.",
+        "fact_ids": [
+          "M4.driver.8144"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The losers got 15.9 from new pickup Pat Bryant and 11.85 from the Jaguars defense, another recent add.",
+        "fact_ids": [
+          "M4.move.12492",
+          "M4.move.JAX"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Brenton Strange posted a 0 at tight end for the winners, while Brock Bowers blew it on the other side with 7.",
+        "fact_ids": [
+          "M4.starter.2.9480",
+          "M4.driver.11604"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The week clinched a playoff spot for the winners, while the losers stayed put in the standings.",
+        "fact_ids": [
+          "M4.impact"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "game_changer": {
+    "chapter": "game_changer",
+    "sentences": [
+      {
+        "text": "Chuba Hubbard went for 38.5, a full 20.54 over his projection.",
+        "fact_ids": [
+          "AW.game_changer"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Teez Nuts beat 💿 🐑 by 37.06 in an upset.",
+        "fact_ids": [
+          "M5.result",
+          "M5.upset"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Without Hubbard, that is a loss, since his 38.5 outscored the margin on his own.",
+        "fact_ids": [
+          "M5.swing.7594",
+          "M5.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "He ran it 31 times for 174 yards against the Saints.",
+        "fact_ids": [
+          "AW.game_changer.news"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Some workload.",
+        "fact_ids": [],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "awards": {
+    "chapter": "awards",
+    "sentences": [
+      {
+        "text": "Chuba Hubbard swept Game Changer and Overachiever for Teez Nuts, posting 38.5 on a 17.96 projection.",
+        "fact_ids": [
+          "AW.game_changer",
+          "AW.overachiever"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Jaxon Smith-Njigba took Top Scorer with 38.6 for Lil Fridge, and Sam Darnold won MVB with 29.36 sitting on the 💿 🐑 bench.",
+        "fact_ids": [
+          "AW.top_scorer",
+          "AW.mvb"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "DeVonta Smith finished dead last among started WRs and took Underperformer for NFC Least.",
+        "fact_ids": [
+          "AW.underperformer",
+          "RANK.7525"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Raheim Sanders, the new pickup for Bo Girds, scored 22.7 on an 8.38 projection.",
+        "fact_ids": [
+          "W.adds"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "position_leaders": {
+    "chapter": "position_leaders",
+    "sentences": [
+      {
+        "text": "Teez Nuts took the top spot at quarterback, running back, and defense, with Josh Allen at 35.14 and Chuba Hubbard at 38.5.",
+        "fact_ids": [
+          "LEAD.QB.1",
+          "LEAD.RB.1",
+          "LEAD.DEF.1"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Hubbard also handled 79 percent of his team's carries.",
+        "fact_ids": [
+          "LEAD.RB.1.volume"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Jaxon Smith-Njigba led all started WRs with 38.6 and drew the biggest share of his team's targets and air yards among them.",
+        "fact_ids": [
+          "LEAD.WR.1",
+          "LEAD.WR.1.volume"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Lil Fridge also had the top tight end in Travis Kelce.",
+        "fact_ids": [
+          "LEAD.TE.1"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 2,
+    "fallback": false
+  },
+  "recap_1": {
+    "chapter": "recap_1",
+    "sentences": [
+      {
+        "text": "Jaxon Smith-Njigba put up 38.6 for Lil Fridge, more than the whole margin on his own, and without him, that is a loss.",
+        "fact_ids": [
+          "M1.swing.9488",
+          "M1.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Bo Girds got 22.7 from recent add Raheim Sanders and 4.2 from the other new pickup, Michael Mayer.",
+        "fact_ids": [
+          "M1.move.12472",
+          "M1.move.9482"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "They are now out of the playoff race, while the other side stays on top of the standings and keeps its win streak going.",
+        "fact_ids": [
+          "M1.impact"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_2": {
+    "chapter": "recap_2",
+    "sentences": [
+      {
+        "text": "Omarion Himpton flattened Immaculate Concepcion 125.7 to 72.52, grabbing the lead after the early Sunday games and never giving it back.",
+        "fact_ids": [
+          "M2.result",
+          "M2.lead"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The losers' skid is now 4 straight, and their recent add, the Detroit Lions defense, scored 4.1.",
+        "fact_ids": [
+          "M2.impact",
+          "M2.move.DET"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Mike Evans, Patrick Mahomes and Trevor Lawrence are all now listed Questionable, while the winners climbed a spot in the standings.",
+        "fact_ids": [
+          "M2.inj.2216",
+          "M2.inj.4046",
+          "M2.inj.7523",
+          "M2.impact"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_3": {
+    "chapter": "recap_3",
+    "sentences": [
+      {
+        "text": "NFC Least beat Unsolicited Dak Picks in an upset, climbing out of last place in a showdown of the awful.",
+        "fact_ids": [
+          "M3.result",
+          "M3.upset",
+          "M3.impact"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Down after Thursday, they led for good by the early Sunday games, and Jameson Williams outscored the margin on his own with 28.5, enough to bury the new pickup Raiders defense and its -1.35.",
+        "fact_ids": [
+          "M3.lead",
+          "M3.swing.8148",
+          "M3.move.LV"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The losers started Ollie Gordon II while he was listed Doubtful before kickoff, got a 0 from a player now listed Out, and have now lost 7 straight.",
+        "fact_ids": [
+          "I.12495.pregame",
+          "M3.starter.11.12495",
+          "M3.inj.12495",
+          "M3.impact"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_4": {
+    "chapter": "recap_4",
+    "sentences": [
+      {
+        "text": "Recent adds Pat Bryant and the Jaguars defense showed up for The Blue Tent, with 15.9 and 11.85.",
+        "fact_ids": [
+          "M4.move.12492",
+          "M4.move.JAX"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Brock Bowers and Bucky Irving blew it for this side, which still holds 5th.",
+        "fact_ids": [
+          "M4.driver.11604",
+          "M4.driver.11584",
+          "M4.impact"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Bengals Buddies led wire to wire and held on in an upset, clinching a playoff spot.",
+        "fact_ids": [
+          "M4.lead",
+          "M4.upset",
+          "M4.result",
+          "M4.impact"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_5": {
+    "chapter": "recap_5",
+    "sentences": [
+      {
+        "text": "Down 17.8 after Thursday, Teez Nuts flipped it in the late Sunday games and beat 💿 🐑 in an upset.",
+        "fact_ids": [
+          "M5.lead",
+          "M5.result",
+          "M5.upset"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Chuba Hubbard outscored the margin on his own with 38.5, so without him, that is a loss.",
+        "fact_ids": [
+          "M5.swing.7594"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "They swapped standings places with their victims, whose winning streak ended right there.",
+        "fact_ids": [
+          "M5.impact"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_6": {
+    "chapter": "recap_6",
+    "sentences": [
+      {
+        "text": "A 0.38 margin settled it: Chili's Baby Back Gibbs led by 4.48 after the late Sunday games and barely held off Nico Collinsizer into Monday.",
+        "fact_ids": [
+          "M6.result",
+          "M6.lead"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The losers left Jonathon Brooks and his 13.9 on the bench behind the new pickup Emanuel Wilson and his 7.2, a swap that would have flipped the result.",
+        "fact_ids": [
+          "M6.regret.11583",
+          "M6.move.11435",
+          "M6.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Sione Vaki, a recent add for the winners, was hurt in this game and is now listed Out (Ribs), Deebo Samuel Sr. is now listed Questionable, and both sides missed the median this week.",
+        "fact_ids": [
+          "M6.move.11729",
+          "M6.hurt.11729",
+          "M6.inj.11729",
+          "M6.inj.5872",
+          "M6.impact",
+          "M6.result"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "median": {
+    "chapter": "median",
+    "sentences": [
+      {
+        "text": "Teez Nuts put up a season high of 149.94 and cleared the median by 41.03.",
+        "fact_ids": [
+          "MED.above.5",
+          "H.5.high"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Bo Girds missed the median by 2.02, the same gap The Blue Tent cleared it by.",
+        "fact_ids": [
+          "MED.closest"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Unsolicited Dak Picks landed 38.25 below the median and closed the year at 6-22.",
+        "fact_ids": [
+          "MED.below.11",
+          "S.12"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Fitting end, honestly.",
+        "fact_ids": [],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "next_week": {
+    "chapter": "next_week",
+    "sentences": [
+      {
+        "text": "💿 🐑 gets its revenge shot at The Blue Tent, who won the week 1 meeting by 31.71, and the loser goes home.",
+        "fact_ids": [
+          "NX.1v8",
+          "NX.1v8.revenge",
+          "NX.1v8.rematch"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "They arrive hot, scoring 130.37 per week over the last 3 weeks.",
+        "fact_ids": [
+          "H.8.trend"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Teez Nuts and Bengals Buddies both put 3-game win streaks on the line in a rematch of week 5.",
+        "fact_ids": [
+          "NX.2v5",
+          "NX.2v5.streak",
+          "NX.2v5.rematch"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "One streak dies.",
+        "fact_ids": [],
+        "roster_id": null
+      },
+      {
+        "text": "Lil Fridge and Chili's Baby Back Gibbs sit on byes and get to watch the carnage.",
+        "fact_ids": [
+          "NX.playoff_bye.3",
+          "NX.playoff_bye.9"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "DET at MIN is the shootout to track, with 12 league starters spread over 7 rosters.",
+        "fact_ids": [
+          "NX.shootout.DETvMIN"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "rankings": {
+    "chapter": "rankings",
+    "sentences": [
+      {
+        "text": "Lil Fridge holds 1st again and has now won 6 straight.",
+        "fact_ids": [
+          "PR.3",
+          "H.3.streak"
+        ],
+        "roster_id": 3
+      },
+      {
+        "text": "The 1 seed sits at 21-7 with a first-round bye.",
+        "fact_ids": [
+          "S.1"
+        ],
+        "roster_id": 3
+      },
+      {
+        "text": "Playoff spot clinched, and the scoring is trending up, not down.",
+        "fact_ids": [
+          "ODDS.3",
+          "H.3.trend"
+        ],
+        "roster_id": 3
+      },
+      {
+        "text": "Teez Nuts climbed to 2nd after a 37-point blowout.",
+        "fact_ids": [
+          "PR.5",
+          "PR.5.why"
+        ],
+        "roster_id": 5
+      },
+      {
+        "text": "That makes 3 straight wins and a clinched playoff spot.",
+        "fact_ids": [
+          "H.5.streak",
+          "ODDS.5"
+        ],
+        "roster_id": 5
+      },
+      {
+        "text": "💿 🐑 slid to 3rd, on the wrong end of that 37-point beating.",
+        "fact_ids": [
+          "PR.8",
+          "PR.8.why"
+        ],
+        "roster_id": 8
+      },
+      {
+        "text": "Still, the last 3 weeks average 130.37, way above their season mark.",
+        "fact_ids": [
+          "H.8.trend"
+        ],
+        "roster_id": 8
+      },
+      {
+        "text": "Playoff spot already locked.",
+        "fact_ids": [
+          "ODDS.8"
+        ],
+        "roster_id": 8
+      },
+      {
+        "text": "Chili's Baby Back Gibbs dropped to 4th despite a narrow win over the 9th-place team.",
+        "fact_ids": [
+          "PR.9",
+          "PR.9.why"
+        ],
+        "roster_id": 9
+      },
+      {
+        "text": "Odd spot for the 2 seed, holder of a first-round bye and the top scoring rank.",
+        "fact_ids": [
+          "S.2",
+          "PR.9"
+        ],
+        "roster_id": 9
+      },
+      {
+        "text": "Omarion Himpton rose to 5th after a 53-point demolition.",
+        "fact_ids": [
+          "PR.12",
+          "PR.12.why"
+        ],
+        "roster_id": 12
+      },
+      {
+        "text": "Nice timing, since the 14-14 side already missed the playoffs.",
+        "fact_ids": [
+          "S.7",
+          "ODDS.12"
+        ],
+        "roster_id": 12
+      },
+      {
+        "text": "The Blue Tent fell to 6th after a 3-point loss.",
+        "fact_ids": [
+          "PR.1",
+          "PR.1.why"
+        ],
+        "roster_id": 1
+      },
+      {
+        "text": "Only 1-2 head-to-head lately, but the playoff spot is already clinched.",
+        "fact_ids": [
+          "PR.1",
+          "ODDS.1"
+        ],
+        "roster_id": 1
+      },
+      {
+        "text": "Bengals Buddies stay 7th with 3 straight wins.",
+        "fact_ids": [
+          "PR.2",
+          "H.2.streak"
+        ],
+        "roster_id": 2
+      },
+      {
+        "text": "Playoff spot clinched, even with the scoring dipping lately.",
+        "fact_ids": [
+          "ODDS.2",
+          "H.2.trend"
+        ],
+        "roster_id": 2
+      },
+      {
+        "text": "Bo Girds slipped to 8th after a 34-point loss to the league leader.",
+        "fact_ids": [
+          "PR.6",
+          "PR.6.why"
+        ],
+        "roster_id": 6
+      },
+      {
+        "text": "At 13-15, they are out of the playoff race.",
+        "fact_ids": [
+          "S.8",
+          "ODDS.6"
+        ],
+        "roster_id": 6
+      },
+      {
+        "text": "NFC Least holds 9th, a name that fits a 7-21 record.",
+        "fact_ids": [
+          "PR.4",
+          "S.11"
+        ],
+        "roster_id": 4
+      },
+      {
+        "text": "To be fair, they have averaged 104.19 lately, well up from the season mark.",
+        "fact_ids": [
+          "H.4.trend"
+        ],
+        "roster_id": 4
+      },
+      {
+        "text": "Nico Collinsizer stays 10th and has lost 3 straight.",
+        "fact_ids": [
+          "PR.10",
+          "H.10.streak"
+        ],
+        "roster_id": 10
+      },
+      {
+        "text": "They have managed 83.92 a week across that skid.",
+        "fact_ids": [
+          "H.10.trend"
+        ],
+        "roster_id": 10
+      },
+      {
+        "text": "Immaculate Concepcion is parked at 11th and has lost 4 straight.",
+        "fact_ids": [
+          "PR.7",
+          "H.7.streak"
+        ],
+        "roster_id": 7
+      },
+      {
+        "text": "No miracle here: 9-19 and out of the playoff race.",
+        "fact_ids": [
+          "S.10",
+          "ODDS.7"
+        ],
+        "roster_id": 7
+      },
+      {
+        "text": "Unsolicited Dak Picks remain 12th, now 7 straight losses deep.",
+        "fact_ids": [
+          "PR.11",
+          "H.11.streak"
+        ],
+        "roster_id": 11
+      },
+      {
+        "text": "A 6-22 record, and nobody asked for any of it.",
+        "fact_ids": [
+          "S.12"
+        ],
+        "roster_id": 11
+      },
+      {
+        "text": "Grim stuff.",
+        "fact_ids": [],
+        "roster_id": 11
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  }
+}
