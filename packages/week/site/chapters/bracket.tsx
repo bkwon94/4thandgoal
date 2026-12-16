@@ -239,17 +239,25 @@ function TreeSide({
       {/* oxlint-disable-next-line design/no-arbitrary-value -- two lines of the name, the clamp of the float layout */}
       <div className="gap-sp-1 text-row tablet:block tablet:max-h-[2lh] tablet:overflow-hidden flex min-w-0 flex-col-reverse leading-tight">
         {side.score !== null && (
-          <span className="gap-sp-1 tablet:float-right tablet:ml-sp-2 inline-flex items-center self-end font-mono tabular-nums">
+          // The score comes first, so it can float, and a screen reader hears it after the name.
+          <span
+            aria-hidden="true"
+            className="gap-sp-1 tablet:float-right tablet:ml-sp-2 inline-flex items-center self-end font-mono tabular-nums"
+          >
             {owed && <span className="text-meta">{`$${owed.amount}`}</span>}
             {outcome?.kind === "safe" && <SafeMark />}
             {outcome?.kind === "closer" && <DownMark />}
             {score(side.score)}
-            {text && <span className="sr-only">{`, ${text}`}</span>}
           </span>
         )}
         <span data-tree-name className="max-tablet:line-clamp-2 break-words">
           {side.team.name}
         </span>
+        {side.score !== null && (
+          <span className="sr-only">
+            {[owed && `$${owed.amount}`, score(side.score), text].filter(Boolean).join(", ")}
+          </span>
+        )}
       </div>
     </div>
   );
