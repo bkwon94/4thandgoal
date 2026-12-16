@@ -11,14 +11,14 @@ The week report is the page of one published week: the Matchup of the Week, the 
 - `week-recap` opens the recap of one game in place.
 - `week-past` opens a past week from the menu list "Past weeks".
 - `week-previous` opens the week before from the link at the end of the page.
-- `week-first` opens the first week of the season from the season page.
+- `week-first` opens the oldest published week of the season from the season page.
 - `week-playoff` opens the latest week of a season in the playoffs, with the winners bracket, the toilet bowl, and no Matchup of the Week and no Standings.
 
 ## How to get to it (user POV)
 
 - Choose `Open the menu`, then the link of the latest week, such as the link that ends with `Scores and recaps`.
 - Choose `Open the menu`, then `Past weeks`, then the chip of a past week.
-- Open the season page `/<season>/`, then the last row of "Weekly Reports", the first week of the season.
+- Open the season page `/<season>/`, then the last row of "Weekly Reports", the oldest published week of the season.
 - Choose the link `Previous` at the end of a week report.
 - Open the route of one week under `/<season>/`.
 - On the season state `playoff-15`, `playoff-16`, or `playoff-17`, open the latest week from the menu.
@@ -31,7 +31,7 @@ Preconditions:
 - No browser session is open.
 
 - **Start on the season page.** Open the page of the current season on a phone. Run `bin/verify browser open /<season>/ --size phone` and `bin/verify browser expect --role region --name "Weekly Reports"`. The season page lists its weeks, newest first.
-- **Open the first week.** Choose the last week row. Run `bin/verify browser click --selector 'role=region[name="Weekly Reports"] >> role=link[name=/^Week \d+ /] >> nth=-1'` and `bin/verify browser expect --role region --name "Matchup of the Week"`. The report of the first week of the season opens on the Matchup of the Week.
+- **Open the first week.** Choose the last week row. Run `bin/verify browser click --selector 'role=region[name="Weekly Reports"] >> role=link[name=/^Week \d+ /] >> nth=-1'` and `bin/verify browser expect --role region --name "Matchup of the Week"`. The report of the oldest published week opens on the Matchup of the Week.
 - **Proof of the hero.** Capture the top of the regular report. Run `bin/verify browser snapshot --aria --path <proof>/first-week.aria.txt` and `bin/verify browser screenshot --path <proof>/first-week.png`. The snapshot holds `region "Matchup of the Week"` and `region "Standings"`.
 - **Read the chapters.** Scroll to the Standings. Run `bin/verify browser scroll --role heading --name "Standings"` and `bin/verify browser expect --role list --name "Standings"`. The standings list shows each team.
 - **Jump with the chapter rail (desktop).** Choose the rail link "Standings". Run `bin/verify browser expect --role navigation --name "Chapters"`, `bin/verify browser click --selector 'role=navigation[name="Chapters"] >> role=link[name="Standings"]'`, and `bin/verify browser expect --role heading --name "Standings"`. The heading "Standings" is in view under the top band.
@@ -48,11 +48,11 @@ Preconditions:
 ## Gotchas
 
 - The recipe names no week number, so a publish of a new week, a regular or a playoff week, does not break it. The latest week can be a playoff week, so each step on it checks only what both editions have: the eyebrow, the Position leaders, and a recap.
-- The first week of a season is a regular week, so the steps of the Matchup of the Week and the Standings run there. The first week has no `Previous` link.
+- The oldest published week of a season is a regular week, so the steps of the Matchup of the Week and the Standings run there. It has no `Previous` link. In the data of `cpc`, it is week 6, not week 1.
 - The eyebrow of a regular week reads "Week" with two digits, then "// Matchup of the Week". The eyebrow of a playoff week reads "// Playoffs", or "// <season> Champion" in the last week.
 - The chapter rail shows only from a width of 1152 px. A phone shows no rail.
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place. It has the link of the latest week and no list "Past weeks", so a past week opens from the link `Previous`.
 - The name of the link `Previous` holds the dates of the week, so its handle is a selector inside the navigation "Weeks".
 - "Past weeks" lists only the weeks of the season of the page, newest first. A page with no season, such as `/`, lists the current season.
 - On a page of a past season, the week row names the season year and the week, with a dot between them. With `--season-state two-seasons`, the menu adds the link of the season before under "Past weeks". The data of `cpc` has one season, so it shows no season link.
-- A playoff week shows only after `bin/verify launch --client cpc --season-state playoff-15`, or `playoff-16` or `playoff-17`. Each text of those weeks is the fallback text. Those states hold one season from its last regular week, so the first week of that season is a regular week.
+- A playoff week shows only after `bin/verify launch --client cpc --season-state playoff-15`, or `playoff-16` or `playoff-17`. Each text of those weeks is the fallback text. Those states hold one season from its last regular week, so the oldest published week of that season is a regular week.
