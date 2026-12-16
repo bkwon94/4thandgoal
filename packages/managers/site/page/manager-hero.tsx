@@ -1,6 +1,7 @@
 /**
  * The hero of a manager page, in the hero slots: the record and the standing as the eyebrow, the team name, the owner,
  * then the avatar, the grade letter with the grade text, and a W or L chip for each week, then the tiles Playoff, Bye, and Seed.
+ * Once the regular season is over, one tile shows the final seed in place of the three.
  */
 import { Avatar } from "@cpc/league/avatar";
 import { Hero } from "@cpc/design/parts/hero";
@@ -12,6 +13,7 @@ import { cn } from "@cpc/design/lib/utils";
 import type { Manager, SeasonWeek } from "../schema/manager-types";
 import { GradeMark, GradePopover } from "./grade-popover";
 import { OddsCount } from "./odds-count";
+import type { FinalSeed } from "./race-group";
 import { stableId } from "@cpc/design/lib/stable-id";
 
 /* A change in words. Positive is up, so the odds change reads up or down. */
@@ -54,6 +56,7 @@ export function ManagerHero({
   teams,
   through,
   scene,
+  finalSeed,
 }: {
   manager: Manager;
   avatar: string;
@@ -62,8 +65,10 @@ export function ManagerHero({
   through: number;
   // The scene of the weeks. The manager page passes it, because this hero is the first hero of the page.
   scene?: HeroScene;
+  // The page passes it once the newest week is a playoff week, and the odds of the race are over.
+  finalSeed?: FinalSeed;
 }) {
-  const { grade, odds } = manager;
+  const { grade } = manager;
   return (
     <Hero
       label={manager.team.name}
@@ -117,25 +122,42 @@ export function ManagerHero({
       stats={
         <Rise step={2} className="tablet:w-auto w-full">
           <div role="group" aria-label="Hero Numbers" className="gap-sp-2 grid grid-cols-3">
-            <Tile
-              tone="hero"
-              label="Playoff"
-              value={odds ? <OddsCount value={odds.playoff} /> : "—"}
-              note={
-                odds && manager.odds_change !== null ? changeWords(manager.odds_change) : undefined
-              }
-              stable="odds-playoff"
-            />
-            <Tile tone="hero" label="Bye" value={odds ? `${odds.bye}%` : "—"} stable="odds-bye" />
-            <Tile
-              tone="hero"
-              label="Seed"
-              value={odds && odds.seed !== null ? ordinal(odds.seed) : "—"}
-              stable="odds-seed"
-            />
+            {finalSeed ? (
+              <Tile
+                tone="hero"
+                label="Final seed"
+                value={ordinal(finalSeed.seed)}
+                stable="final-seed"
+              />
+            ) : (
+              <OddsTiles manager={manager} />
+            )}
           </div>
         </Rise>
       }
     />
+  );
+}
+
+/* The tiles of the race while the regular season runs: the playoff odds with their change, the bye odds, and the seed. */
+function OddsTiles({ manager }: { manager: Manager }) {
+  const { odds } = manager;
+  return (
+    <>
+      <Tile
+        tone="hero"
+        label="Playoff"
+        value={odds ? <OddsCount value={odds.playoff} /> : "—"}
+        note={odds && manager.odds_change !== null ? changeWords(manager.odds_change) : undefined}
+        stable="odds-playoff"
+      />
+      <Tile tone="hero" label="Bye" value={odds ? `${odds.bye}%` : "—"} stable="odds-bye" />
+      <Tile
+        tone="hero"
+        label="Seed"
+        value={odds && odds.seed !== null ? ordinal(odds.seed) : "—"}
+        stable="odds-seed"
+      />
+    </>
   );
 }

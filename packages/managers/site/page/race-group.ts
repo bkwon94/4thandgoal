@@ -6,6 +6,12 @@ import type { JoinedOdds } from "../schema/manager-types";
 
 export type RaceGroup = "in" | "bubble" | "out";
 
+/* The seed of a team once the regular season is over. Playoffs is true for a team of the winners bracket. */
+export type FinalSeed = { seed: number; playoffs: boolean };
+
+/* The final seed of each roster id. */
+export type FinalSeeds = Readonly<Record<number, FinalSeed>>;
+
 /* The race word of each group. The chips of the Index list and the eyebrow of the stage both use it, so they say one word. */
 export const RACE_WORDS: Record<RaceGroup, string> = { in: "In", bubble: "Bubble", out: "Out" };
 

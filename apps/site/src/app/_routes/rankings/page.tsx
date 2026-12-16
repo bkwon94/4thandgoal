@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { RankingsScreen } from "@cpc/rankings/chapters/rankings-screen";
 import { seasonManagersHref } from "@/lib/data/manager-data";
 import { latestAvatars, loadRankings } from "@/lib/data/rankings-data";
+import { regularSeasonOver } from "@/lib/data/season-end";
 import { rankingsHref } from "@/lib/routes";
 import { shellProps, pageTitle } from "@/app/shell-props";
 
@@ -22,6 +23,9 @@ export function SeasonRankings({ season, pageHref }: { season?: string; pageHref
       rankings={filled}
       avatars={filled ? latestAvatars(filled.season) : {}}
       managersHref={filled ? seasonManagersHref(String(filled.season)) : null}
+      finalWeek={
+        filled && regularSeasonOver(String(filled.season)) ? filled.weeks.at(-1)!.week : null
+      }
       shell={shellProps(season)}
       pageHref={pageHref}
     />

@@ -2,6 +2,7 @@
  * The power rankings Ladder: the hero for the team at rank 1, the week chips, one card for each other team, and the note on the four parts.
  * Each card is an Open card. A tap opens the ranks of Stand, Form, Sched, and Pts, the move, the bye and seed odds, the blurb, and a link to the manager page.
  * Every part number is a rank, never a score. The cards and the chips hold state, so this file is a client component.
+ * Once the regular season is over, its last week is Final: it shows the label and no odds, as the race is over.
  */
 "use client";
 
@@ -125,10 +126,12 @@ function TopHero({
   row,
   week,
   managersHref,
+  final,
 }: {
   row: RankingsRow;
   week: RankingsWeek;
   managersHref: string | null;
+  final: boolean;
 }) {
   const odds = row.odds;
   const href = managerHrefOrNull(managersHref, row.roster_id);
@@ -144,26 +147,30 @@ function TopHero({
       }
       stats={
         <Rise step={1} className="tablet:w-auto w-full">
-          <div className="gap-sp-2 grid grid-cols-3">
-            <Tile
-              tone="hero"
-              label="Playoff"
-              value={playoffText(odds)}
-              stable={stableKey("hero-tile", row.roster_id, "playoff")}
-            />
-            <Tile
-              tone="hero"
-              label="Bye"
-              value={odds ? `${odds.bye}%` : <Missing what="No odds" />}
-              stable={stableKey("hero-tile", row.roster_id, "bye")}
-            />
-            <Tile
-              tone="hero"
-              label="Seed"
-              value={odds?.seed != null ? String(odds.seed) : <Missing what="No seed" />}
-              stable={stableKey("hero-tile", row.roster_id, "seed")}
-            />
-          </div>
+          {final ? (
+            <Tile tone="hero" label="Ranking" value="Final" stable="hero-final" />
+          ) : (
+            <div className="gap-sp-2 grid grid-cols-3">
+              <Tile
+                tone="hero"
+                label="Playoff"
+                value={playoffText(odds)}
+                stable={stableKey("hero-tile", row.roster_id, "playoff")}
+              />
+              <Tile
+                tone="hero"
+                label="Bye"
+                value={odds ? `${odds.bye}%` : <Missing what="No odds" />}
+                stable={stableKey("hero-tile", row.roster_id, "bye")}
+              />
+              <Tile
+                tone="hero"
+                label="Seed"
+                value={odds?.seed != null ? String(odds.seed) : <Missing what="No seed" />}
+                stable={stableKey("hero-tile", row.roster_id, "seed")}
+              />
+            </div>
+          )}
         </Rise>
       }
       action={
@@ -184,9 +191,9 @@ function TopHero({
 }
 
 /* The chips of an open card: the four part ranks, the move, and the bye and seed odds. A week with no odds shows a dash. */
-function chipsOf(row: RankingsRow): ReactNode[] {
+function chipsOf(row: RankingsRow, final: boolean): ReactNode[] {
   const odds = row.odds;
-  return [
+  const parts = [
     // Each part of the rank takes the same id as the tile of the ladder before it.
     ...COMPONENTS.map(({ key, name }) => (
       <span {...stableId("ladder", row.roster_id, name)}>{`${name} ${row.components[key]}`}</span>
@@ -194,6 +201,10 @@ function chipsOf(row: RankingsRow): ReactNode[] {
     <>
       Move <Movement movement={row.movement} />
     </>,
+  ];
+  if (final) return parts;
+  return [
+    ...parts,
     odds ? (
       `Bye ${odds.bye}%`
     ) : (
@@ -219,11 +230,13 @@ function LadderCard({
   avatars,
   index,
   managersHref,
+  final,
 }: {
   row: RankingsRow;
   avatars: AvatarMap;
   index: number;
   managersHref: string | null;
+  final: boolean;
 }) {
   const href = managerHrefOrNull(managersHref, row.roster_id);
   return (
@@ -258,11 +271,13 @@ function LadderCard({
                   <RecordLine row={row} />
                 </span>
               </span>
-              <span className="rounded-pill bg-raised px-sp-3 py-sp-1 text-meta text-ink font-mono leading-tight font-bold tabular-nums">
-                Playoff {playoffText(row.odds)}
-              </span>
+              {!final && (
+                <span className="rounded-pill bg-raised px-sp-3 py-sp-1 text-meta text-ink font-mono leading-tight font-bold tabular-nums">
+                  Playoff {playoffText(row.odds)}
+                </span>
+              )}
             </span>
-            {row.odds && (
+            {row.odds && !final && (
               <span
                 aria-hidden
                 className="mx-sp-2 h-sp-1 rounded-pill bg-raised block overflow-hidden"
@@ -281,7 +296,7 @@ function LadderCard({
             Rank {row.rank} · <RecordLine row={row} />
           </>
         }
-        chips={chipsOf(row)}
+        chips={chipsOf(row, final)}
         text={row.blurb.length > 0 ? blurbText(row) : null}
         action={
           href === null ? null : { href, label: "Manager page", hiddenLabel: ` of ${row.name}` }
@@ -341,18 +356,27 @@ export function PowerRankings({
   weeks,
   avatars,
   managersHref = null,
+  finalWeek = null,
 }: {
   weeks: RankingsWeek[];
   avatars: AvatarMap;
   managersHref?: string | null;
+  // The last week of the regular season once the newest published week is a playoff week, or null while it runs.
+  finalWeek?: number | null;
 }) {
   const { week, choose } = useWeekChoice(weeks);
   const [top, ...rest] = week.rows;
+  const final = week.week === finalWeek;
   return (
     <>
       {/* On a phone the chapters fill the width, so the hero takes the gutter. From the tablet tier the main spaces it as a card. */}
       <div className="px-gutter pt-sp-5 tablet:px-0">
-        <TopHero key={week.week} row={top} week={week} managersHref={managersHref} />
+        <TopHero key={week.week} row={top} week={week} managersHref={managersHref} final={final} />
+        {final && (
+          <p className="mt-sp-4 max-w-measure text-lead leading-body text-ink-2 mb-0">
+            The ranking ends with the regular season.
+          </p>
+        )}
         {/* The blurb of rank 1 sits directly under the hero, outside its frame, so the hero stays as short as the others. */}
         {top.blurb.length > 0 && (
           <p
@@ -375,9 +399,11 @@ export function PowerRankings({
               <h2 className="text-meta text-accent-ink m-0 font-mono leading-tight font-bold tracking-wide uppercase">
                 The Ladder
               </h2>
-              <span className="text-meta text-mute font-mono leading-tight uppercase">
-                Odds = playoff
-              </span>
+              {!final && (
+                <span className="text-meta text-mute font-mono leading-tight uppercase">
+                  Odds = playoff
+                </span>
+              )}
             </div>
             <WeekChips weeks={weeks} chosen={week.week} />
           </Reveal>
@@ -392,6 +418,7 @@ export function PowerRankings({
                     avatars={avatars}
                     index={index}
                     managersHref={managersHref}
+                    final={final}
                   />
                 </li>
               ))}

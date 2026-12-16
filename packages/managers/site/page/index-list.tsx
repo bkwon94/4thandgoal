@@ -25,8 +25,10 @@ export type IndexRow = {
   href: string;
   // The playoff odds in whole percents, or null when no week has odds.
   odds: number | null;
+  // The final seed once the regular season is over, or null while it runs.
+  seed: number | null;
   group: RaceGroup | null;
-  // The facts line of the open row: the record, the power rank, and the playoff odds.
+  // The facts line of the open row: the record, the power rank, and the playoff odds or the final seed.
   facts: string;
   grade: ManagerGrade | null;
 };
@@ -39,6 +41,15 @@ const CHIPS: { filter: Filter; label: string }[] = [
   { filter: "bubble", label: RACE_WORDS.bubble },
   { filter: "out", label: RACE_WORDS.out },
 ];
+
+/* The race is over, so no team sits on the bubble. */
+const FINAL_CHIPS = CHIPS.filter(({ filter }) => filter !== "bubble");
+
+/* The race number of a row: the final seed once the regular season is over, else the playoff odds. */
+function raceText(row: IndexRow): string {
+  if (row.seed !== null) return `Seed ${row.seed}`;
+  return row.odds === null ? "—" : `${row.odds}%`;
+}
 
 /* The words of a name, each a run of letters, so a long name wraps between words and never inside one.
    Intl.Segmenter keeps a letter made of two code points, such as an emoji, as one letter. */
@@ -95,7 +106,16 @@ function RowGrade({ grade, teams }: { grade: ManagerGrade; teams: number }) {
   );
 }
 
-export function IndexList({ rows, teams }: { rows: IndexRow[]; teams: number }) {
+export function IndexList({
+  rows,
+  teams,
+  final = false,
+}: {
+  rows: IndexRow[];
+  teams: number;
+  // True once the newest week is a playoff week, so the chips show no Bubble.
+  final?: boolean;
+}) {
   const [filter, setFilter] = useState<Filter>("all");
   const [openId, setOpenId] = useState<number | null>(null);
   // The row in the stage. A row out of the filter leaves the stage to the first row of the filter, as in the item.
@@ -128,7 +148,7 @@ export function IndexList({ rows, teams }: { rows: IndexRow[]; teams: number }) 
           onValueChange={(next) => choose(next[0] ?? "all")}
           className="scroll-mt-band-height gap-sp-1 flex flex-wrap"
         >
-          {CHIPS.map(({ filter: chip, label }) => {
+          {(final ? FINAL_CHIPS : CHIPS).map(({ filter: chip, label }) => {
             const count = countOf(chip);
             const on = chip === filter;
             return (
@@ -183,7 +203,7 @@ export function IndexList({ rows, teams }: { rows: IndexRow[]; teams: number }) 
                     <Avatar src={row.avatar} />
                     <RollName id={row.id} name={row.name} />
                     <span className="text-body text-ink-2 font-mono tabular-nums">
-                      {row.odds === null ? "—" : `${row.odds}%`}
+                      {raceText(row)}
                     </span>
                   </span>
                 }
