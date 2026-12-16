@@ -1,0 +1,7 @@
+$ make -C packages/managers/python typecheck
+--- stdout
+uv run --exact --package cpc-managers pyright
+0 errors, 0 warnings, 0 informations
+--- stderr
+Installed 2 packages in 3ms
+exit code: 0

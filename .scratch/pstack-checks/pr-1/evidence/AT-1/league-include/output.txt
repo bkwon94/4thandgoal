@@ -1,0 +1,9 @@
+$ rg -n -A4 '^include' packages/league/python/pyproject.toml
+--- stdout
+41:include = ["src", "tests"]
+42-# The tests import the rule modules of the pipeline tests, as tests/conftest.py puts them on the path.
+43-extraPaths = ["../../../apps/pipeline/tests"]
+44-
+45-[tool.uv.build-backend]
+--- stderr
+exit code: 0

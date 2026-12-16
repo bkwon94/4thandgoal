@@ -1,0 +1,7 @@
+$ make -C apps/api typecheck
+--- stdout
+uv run --exact --package cpc-api pyright
+0 errors, 0 warnings, 0 informations
+--- stderr
+Installed 17 packages in 31ms
+exit code: 0

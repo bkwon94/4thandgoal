@@ -1,0 +1,8 @@
+$ rg -n -A4 '^include' apps/api/pyproject.toml
+--- stdout
+64:include = ["src"]
+65-
+66-[tool.uv.build-backend]
+67-module-name = "cornerstone_api"
+--- stderr
+exit code: 0

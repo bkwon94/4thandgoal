@@ -1,0 +1,7 @@
+$ make -C packages/facts/python typecheck
+--- stdout
+uv run --exact --package cpc-facts pyright
+0 errors, 0 warnings, 0 informations
+--- stderr
+Uninstalled 6 packages in 14ms
+exit code: 0

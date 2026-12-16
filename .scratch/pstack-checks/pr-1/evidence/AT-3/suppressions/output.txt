@@ -1,0 +1,4 @@
+$ sh -c 'git diff main...HEAD -- apps packages | rg -c '\''^\+.*(type: ignore|pyright: ignore)'\'''
+--- stdout
+--- stderr
+exit code: 1
