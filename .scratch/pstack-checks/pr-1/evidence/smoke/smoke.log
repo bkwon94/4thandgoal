@@ -1,0 +1,53 @@
+browser webkit: start
+browser chromium: start
+ok: Front door 390x660 webkit: Open the front door at /
+ok: Front door 390x660 webkit: Pick a team at /
+ok: Front door 390x660 webkit: Skip the Tour at /
+ok: Front door 390x660 webkit: Ask a question at /
+ok: Front door 390x660 webkit: Send the passphrase at /
+  error: locator.waitFor: Timeout 120000ms exceeded.
+  log:   - waiting for locator('role=article[name="who has the best roster"]').locator('role=status').locator('text=Checked').first() to be visible
+  The ARIA snapshot of http://127.0.0.1:55795/:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - heading "Ask about 💿 🐑" [level=1]
+      - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+      - button "Clear"
+      - article "who has the best roster":
+        - paragraph: who has the best roster
+        - paragraph: The question did not go through. Ask again.
+        - button "Ask again"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Power rankings: 3rd, down 1"'
+        - 'button "Week recap: You scored 112.88, 5th of 12"'
+        - 'button "Playoff race: Clinched, seed 4"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+  - alert
+  fail: expect selector role=article[name="who has the best roster"] >> role=status >> text=Checked failed
+FAIL Front door 390x660 webkit: API error: 503 POST http://127.0.0.1:55796/clients/cpc/ask
+FAIL Front door 390x660 webkit: console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+FAIL Front door 390x660 webkit: API error: 503 POST http://127.0.0.1:55796/clients/cpc/suggestions
+FAIL Front door 390x660 webkit: console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+FAIL Front door 390x660 webkit: Read the answer: bin/verify browser expect --selector 'role=article[name="who has the best roster"] >> role=status >> text=Checked' --wait 120 exited 1
+ok: Analyzer 390x660 webkit: Open the analyzer at /analyze/
+ok: Analyzer 390x660 webkit: See the closed page (Trades closed) at /analyze/
+ok: Analyzer 390x660 webkit: Proof of the closed page (Trades closed) at /analyze/
+skipped: Analyzer 390x660 webkit: Give the passphrase (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Pick your team (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Pick team two (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Add a player to your side (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Add a player to team two (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Grade the trade (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Proof of the grade (Trades open): the build has Trades closed
+ok: Analyzer 390x660 webkit: Close at /analyze/
+PASS Analyzer 390x660 webkit in 1.2 s
+Smoke run: 2 features, 1 passed, 1 failed
