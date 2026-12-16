@@ -20,6 +20,7 @@ The week report is the page of one published week: the Matchup of the Week, the 
 - Choose `Open the menu`, then `Past weeks`, then the chip of a past week.
 - Open the season page `/<season>/`, then the last row of "Weekly Reports", the first week of the season.
 - Choose the link `Previous` at the end of a week report.
+- Open the route of one week under `/<season>/`.
 - On the season state `playoff-15`, `playoff-16`, or `playoff-17`, open the latest week from the menu.
 
 ## Driving it with verify
@@ -40,7 +41,7 @@ Preconditions:
 - **Proof of the latest week.** Capture the top of the latest report. Run `bin/verify browser snapshot --aria --path <proof>/latest-week.aria.txt` and `bin/verify browser screenshot --path <proof>/latest-week.png`. A regular week holds `region "Matchup of the Week"`. A playoff week holds `region "Winners bracket"` and `region "Toilet bowl"`.
 - **Switch the position leaders.** Scroll to the Position leaders, and choose the tab "RB". Run `bin/verify browser scroll --role heading --name "Position leaders"`, `bin/verify browser click --role tab --name "RB"`, and `bin/verify browser expect --role tabpanel --name "RB"`. The leaders of the running backs replace the quarterbacks.
 - **Open a recap.** Scroll to the first game card, and choose `Show the details`. Run `bin/verify browser scroll --role button --name "Show the details"`, `bin/verify browser click --role button --name "Show the details"`, and `bin/verify browser expect --role button --name "Hide the details"`. The recap of the game opens in place.
-- **Open a past week (phone, tablet).** Choose `Past weeks` in the menu, then the second chip, the week before the latest week. Run `bin/verify browser click --role button --name "Open the menu"`, `bin/verify browser click --role button --name "Past weeks"`, `bin/verify browser click --selector 'role=dialog[name="Pages"] >> role=link[name=/^WK \d+$/] >> nth=1'`, and `bin/verify browser expect --selector 'text=/^Week \d+ \/\/ /'`. The report of the week before opens.
+- **Open a past week (phone, tablet).** Choose `Past weeks` in the menu, then the first chip, the newest week before the page. Run `bin/verify browser click --role button --name "Open the menu"`, `bin/verify browser click --role button --name "Past weeks"`, `bin/verify browser click --selector 'role=dialog[name="Pages"] >> role=link[name=/^WK \d+$/] >> nth=0'`, and `bin/verify browser expect --selector 'text=/^Week \d+ \/\/ /'`. The report of a past week opens.
 - **Open a past week (tablet-wide, desktop).** Choose the link `Previous` at the end of the report of the latest week. Run `bin/verify browser scroll --role navigation --name "Weeks"`, `bin/verify browser click --selector 'role=navigation[name="Weeks"] >> role=link[name=/^Previous/]'`, and `bin/verify browser expect --selector 'text=/^Week \d+ \/\/ /'`. The report of the week before opens.
 - **Close.** End the session. Run `bin/verify browser close`. The instance stays live.
 

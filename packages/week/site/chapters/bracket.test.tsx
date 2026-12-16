@@ -48,7 +48,7 @@ describe("BracketChapter, winners bracket", () => {
       within(tree(chapter))
         .getAllByRole("heading")
         .map((h) => h.textContent),
-    ).toEqual(["Round 1 · Week 15", "Semifinals · Week 16", "Final · Week 17"]);
+    ).toEqual(["Round 1 · Wk 15", "Semifinals · Wk 16", "Final · Wk 17"]);
     const places = within(chapter).getByRole("list", { name: "Place games" });
     expect(within(places).getByText("5th place · 16")).toBeTruthy();
     expect(within(places).getByText("3rd place · 17")).toBeTruthy();

@@ -264,7 +264,7 @@ function Tree(props: {
         <li key={round.round} className="gap-sp-2 flex flex-col">
           {/* A phone names the round in each game box, so the round heading shows from the tablet tier only. */}
           <h3 className={cn(LABEL, "text-mute tablet:not-sr-only sr-only m-0")}>
-            {`${roundName(props.kind, round.round, props.rounds)} · Week ${round.week}`}
+            {`${roundName(props.kind, round.round, props.rounds)} · Wk ${round.week}`}
           </h3>
           <ul className="gap-sp-2 tablet:flex tablet:grow tablet:flex-col tablet:justify-around m-0 grid list-none grid-cols-2 p-0">
             {round.games.map((game) => (
