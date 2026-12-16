@@ -1,0 +1,7 @@
+$ cat -n packages/week/site/chapters/planted.ts
+--- stdout
+     1	import "@cpc/sim/x";
+     2	import "../../../sim/site/x";
+     3	import "../../../../apps/site/src/app/site-pages";
+--- stderr
+exit code: 0
