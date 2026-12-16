@@ -1,0 +1,8 @@
+$ wc -c AGENTS.md apps/site/AGENTS.md apps/pipeline/AGENTS.md
+--- stdout
+    6331 AGENTS.md
+    7877 apps/site/AGENTS.md
+    2002 apps/pipeline/AGENTS.md
+   16210 total
+--- stderr
+exit code: 0

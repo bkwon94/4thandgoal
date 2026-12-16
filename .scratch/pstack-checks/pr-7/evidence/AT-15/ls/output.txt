@@ -1,0 +1,31 @@
+$ ls scripts/python-rule.mjs scripts/script-test-rule.mjs scripts/retry_rule.py Makefile uv.lock .pre-commit-config.yaml apps/pipeline/Makefile AGENTS.md apps/pipeline/pyproject.toml apps/site/scripts/client-build.mjs apps/site/package.json apps/site/scripts/bun-test.mjs apps/site/AGENTS.md apps/site/bunfig.toml apps/site/scripts/test-scope.mjs apps/site/scripts/check-floor.mjs apps/site/scripts/verify/commands.mjs apps/site/e2e/smoke.ts apps/site/scripts/verify/property-run.mjs apps/site/properties/spec.ts apps/site/scripts/launch-time.mjs apps/site/scripts/playwright-shard-reporter.mjs scripts/changed_apps.py apps/site/test/preload.ts apps/site/test/dom.test.ts apps/site/src/component-rule.test.ts apps/site/src/readme-rule.test.ts
+--- stdout
+.pre-commit-config.yaml
+AGENTS.md
+apps/pipeline/Makefile
+apps/pipeline/pyproject.toml
+apps/site/AGENTS.md
+apps/site/bunfig.toml
+apps/site/e2e/smoke.ts
+apps/site/package.json
+apps/site/properties/spec.ts
+apps/site/scripts/bun-test.mjs
+apps/site/scripts/check-floor.mjs
+apps/site/scripts/client-build.mjs
+apps/site/scripts/launch-time.mjs
+apps/site/scripts/playwright-shard-reporter.mjs
+apps/site/scripts/test-scope.mjs
+apps/site/scripts/verify/commands.mjs
+apps/site/scripts/verify/property-run.mjs
+apps/site/src/component-rule.test.ts
+apps/site/src/readme-rule.test.ts
+apps/site/test/dom.test.ts
+apps/site/test/preload.ts
+Makefile
+scripts/changed_apps.py
+scripts/python-rule.mjs
+scripts/retry_rule.py
+scripts/script-test-rule.mjs
+uv.lock
+--- stderr
+exit code: 0

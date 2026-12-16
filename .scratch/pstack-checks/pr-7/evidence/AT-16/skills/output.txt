@@ -1,0 +1,9 @@
+$ ls .claude/plugin/skills
+--- stdout
+babysit
+build
+fix
+plan
+verify
+--- stderr
+exit code: 0
