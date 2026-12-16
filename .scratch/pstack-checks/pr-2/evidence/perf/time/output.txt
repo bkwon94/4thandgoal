@@ -1,0 +1,9 @@
+$ bash -c 'time make dead-code'
+--- stdout
+--- stderr
+Installed 1 package in 3ms
+
+real	0m0.727s
+user	0m0.657s
+sys	0m0.059s
+exit code: 0
