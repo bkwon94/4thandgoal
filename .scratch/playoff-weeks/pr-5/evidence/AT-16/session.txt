@@ -1,0 +1,280 @@
+$ bin/verify browser open / --size phone --record /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-5/.scratch/playoff-weeks/pr-5/evidence/AT-16 --feature door-playoffs --entry 'Open the route /.'
+feature: door-playoffs of front-door.md (Front door)
+entry: Open the route /.
+ok: opened http://127.0.0.1:52866/ ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 12534
+state: the ARIA snapshot of http://127.0.0.1:52866/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "Hooked on BoNix 5-9 · 12th"
+      - radio "Lieutenant Dan's Legs 7-7 · 8th"
+      - radio "Lil Fridge 8-6 · 6th"
+      - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+      - radio "Pukachu 9-5 · 1st"
+      - radio "Super Lamario Bros 7-7 · 7th"
+      - radio "Tet2 Holiday 8-6 · 3rd"
+      - radio "To Infinity and Bijan 8-6 · 2nd"
+      - radio "toot toot 5-9 · 11th"
+      - radio "TOP HEAVY 8-6 · 5th"
+      - radio "Woody's World 6-8 · 9th"
+      - radio "Worst Chase Scenario 5-9 · 10th"
+$ bin/verify browser expect --role dialog --name 'Which team is yours?'
+ok: role dialog "Which team is yours?" is visible
+$ bin/verify browser click --role radio --name 'toot toot 5-9 · 11th'
+ok: clicked role radio "toot toot 5-9 · 11th"
+state: the ARIA snapshot of http://127.0.0.1:52866/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "Hooked on BoNix 5-9 · 12th"
+      - radio "Lieutenant Dan's Legs 7-7 · 8th"
+      - radio "Lil Fridge 8-6 · 6th"
+      - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+      - radio "Pukachu 9-5 · 1st"
+      - radio "Super Lamario Bros 7-7 · 7th"
+      - radio "Tet2 Holiday 8-6 · 3rd"
+      - radio "To Infinity and Bijan 8-6 · 2nd"
+      - radio "toot toot 5-9 · 11th" [checked]
+      - radio "TOP HEAVY 8-6 · 5th"
+      - radio "Woody's World 6-8 · 9th"
+      - radio "Worst Chase Scenario 5-9 · 10th"
+$ bin/verify browser expect --role dialog --name Suggestions --wait 10
+ok: role dialog "Suggestions" is visible
+$ bin/verify browser click --role button --name Skip
+ok: clicked role button "Skip"
+state: the ARIA snapshot of http://127.0.0.1:52866/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - text: Good evening · Week 16
+      - heading "Ask about toot toot" [level=1]
+      - paragraph: or any team in the league.
+      - paragraph:
+        - text: Try
+        - button "who has the best roster"
+        - text: or
+        - button "week 1 results"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Week recap: You scored 70, 12th of 12"'
+        - 'button "Your last matchup: Lost 70 to 102.5"'
+        - 'button "Playoff race: Week 17: last place game"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+      - 'button "Your team: toot toot. Change the team"': Not your team? Change it
+    - dialog "Suggestions":
+      - heading "Suggestions" [level=2]
+      - text: 1 of 4
+      - paragraph: Picks for your team right now. Tap one to open it, or tap More for the full list.
+      - button "Skip"
+      - button "Next"
+  - alert
+$ bin/verify browser expect --role group --name Suggestions
+ok: role group "Suggestions" is visible
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - text: Good evening · Week 16
+    - heading "Ask about toot toot" [level=1]
+    - paragraph: or any team in the league.
+    - paragraph:
+      - text: Try
+      - button "who has the best roster"
+      - text: or
+      - button "week 1 results"
+    - group "Suggestions":
+      - button "More"
+      - 'button "Week recap: You scored 70, 12th of 12"'
+      - 'button "Your last matchup: Lost 70 to 102.5"'
+      - 'button "Playoff race: Week 17: last place game"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+    - 'button "Your team: toot toot. Change the team"': Not your team? Change it
+- alert
+ok: the ARIA snapshot of http://127.0.0.1:52866/ has 26 lines
+$ bin/verify browser click --role button --name 'Playoff race: Week 17: last place game'
+ok: clicked role button "Playoff race: Week 17: last place game"
+state: the ARIA snapshot of http://127.0.0.1:52866/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - text: Good evening · Week 16
+      - heading "Ask about toot toot" [level=1]
+      - paragraph: or any team in the league.
+      - paragraph:
+        - text: Try
+        - button "who has the best roster"
+        - text: or
+        - button "week 1 results"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Week recap: You scored 70, 12th of 12"'
+        - 'button "Your last matchup: Lost 70 to 102.5"'
+        - 'button "Playoff race: Week 17: last place game"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+      - 'button "Your team: toot toot. Change the team"': Not your team? Change it
+  - alert
+  - dialog "What is the league passphrase?":
+    - text: Cornerstone Fantasy Football League
+    - heading "What is the league passphrase?" [level=2]
+    - paragraph: Type it once. This device keeps it.
+    - form "Passphrase":
+      - textbox "League passphrase"
+      - button "Use this passphrase" [disabled]
+    - button "Not now"
+$ bin/verify browser expect --role dialog --name 'What is the league passphrase?'
+ok: role dialog "What is the league passphrase?" is visible
+$ bin/verify browser fill --role textbox --name 'League passphrase' --value localtest
+ok: filled role textbox "League passphrase" with "localtest"
+state: the ARIA snapshot of http://127.0.0.1:52866/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - text: Good evening · Week 16
+      - heading "Ask about toot toot" [level=1]
+      - paragraph: or any team in the league.
+      - paragraph:
+        - text: Try
+        - button "who has the best roster"
+        - text: or
+        - button "week 1 results"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Week recap: You scored 70, 12th of 12"'
+        - 'button "Your last matchup: Lost 70 to 102.5"'
+        - 'button "Playoff race: Week 17: last place game"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+      - 'button "Your team: toot toot. Change the team"': Not your team? Change it
+  - alert
+  - dialog "What is the league passphrase?":
+    - text: Cornerstone Fantasy Football League
+    - heading "What is the league passphrase?" [level=2]
+    - paragraph: Type it once. This device keeps it.
+    - form "Passphrase":
+      - textbox "League passphrase": localtest
+      - button "Use this passphrase"
+    - button "Not now"
+$ bin/verify browser click --role button --name 'Use this passphrase'
+request: POST http://127.0.0.1:52867/clients/cpc/suggestions {"roster_id":3,"order":["week_recap","last_matchup","power_rankings","playoff_race","next_matchup","your_season","leaders_trades","waiver_targets","stack_up","weak_spots","start_sit","sell_high","trade_ideas","trade_check"],"opened":{},"season":2025}
+ok: clicked role button "Use this passphrase"
+state: the ARIA snapshot of http://127.0.0.1:52866/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - text: Good evening · Week 16
+      - heading "Ask about toot toot" [level=1]
+      - paragraph: or any team in the league.
+      - paragraph:
+        - text: Try
+        - button "who has the best roster"
+        - text: or
+        - button "week 1 results"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Week recap: You scored 70, 12th of 12"'
+        - 'button "Your last matchup: Lost 70 to 102.5"'
+        - 'button "Playoff race: Week 17: last place game" [expanded]'
+      - button "Open Playoff race": "Playoff race Week 17: last place game"
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+      - 'button "Your team: toot toot. Change the team"': Not your team? Change it
+  - alert
+$ bin/verify browser click --role button --name 'Open Playoff race'
+ok: clicked role button "Open Playoff race"
+state: the ARIA snapshot of http://127.0.0.1:52866/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - heading "Ask about toot toot" [level=1]
+      - 'button "Your team: toot toot. Change the team"': toot toot
+      - button "Clear"
+      - article "Playoff race":
+        - paragraph: Playoff race
+        - term: Seed
+        - definition: "11"
+        - term: Bracket
+        - definition: Toilet bowl
+        - term: Fee
+        - definition: At least $25
+        - list:
+          - listitem: Hooked on BoNix Seed 12
+          - listitem: toot toot Seed 11
+        - paragraph: toot toot has the 11 seed in the toilet bowl. It plays Hooked on BoNix in the last place game of week 17. It owes at least $25.
+        - link "Read the full report":
+          - /url: /2025/week-16/#toilet-bowl
+      - group "Suggestions":
+        - button "More"
+        - 'button "Week recap: You scored 70, 12th of 12"'
+        - 'button "Your last matchup: Lost 70 to 102.5"'
+        - 'button "Your next matchup: Next: Hooked on BoNix, 5-9"'
+      - button "Open Playoff race": "Playoff race Week 17: last place game"
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+  - alert
+$ bin/verify browser expect --role article --name 'Playoff race' --wait 10
+ok: role article "Playoff race" is visible
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-5/.scratch/playoff-weeks/pr-5/evidence/AT-16/answer.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:52866/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-5/.scratch/playoff-weeks/pr-5/evidence/AT-16/answer.aria.txt (34 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-5/.scratch/playoff-weeks/pr-5/evidence/AT-16/answer.png
+ok: wrote a 390x660 shot of http://127.0.0.1:52866/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-5/.scratch/playoff-weeks/pr-5/evidence/AT-16/answer.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:52866/
