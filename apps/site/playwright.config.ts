@@ -14,6 +14,7 @@ const FLOOR_SPECS = [
   "analyzer-stage.spec.ts",
   "menu-sheet.spec.ts",
   "deadline-banner.spec.ts",
+  "playoff-week.spec.ts",
 ];
 
 export default defineConfig({

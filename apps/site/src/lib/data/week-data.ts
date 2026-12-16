@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { weekHref } from "../routes";
 import { parseVersioned } from "./published-file";
 import { clientValues } from "../../generated/client-values";
+import { playoffRound } from "@cpc/week/parts/bracket-model";
 import { weekPageSchema } from "@cpc/week/schema/week";
 import type { WeekPage, WeekSummary } from "@cpc/week/schema/week-types";
 
@@ -85,6 +86,7 @@ export function listWeekSummaries(season?: string): WeekSummary[] {
         pickTeams: page.pick
           ? ([page.pick.sides[0].team.name, page.pick.sides[1].team.name] as [string, string])
           : null,
+        round: playoffRound(page),
       };
     });
 }

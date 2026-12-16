@@ -1,0 +1,5 @@
+$ grep -c 'Next week' /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17.aria.txt
+--- stdout
+0
+--- stderr
+exit code: 1

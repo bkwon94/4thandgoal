@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { weekPageJson } from "@/fixtures/week-page-json";
+import { playoff15, playoff16, playoff17 } from "@cpc/week/fixtures/week-page";
 import { listWeeks, listWeekSummaries, loadWeek } from "./week-data";
 
 /* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
@@ -55,7 +56,33 @@ describe("listWeekSummaries", () => {
       dates: "Oct 15 – Oct 19, 2026",
       href: "/2026/week-06/",
       pickTeams: ["behold the lamb", "Bo Girds"],
+      round: null,
     });
+  });
+
+  it("names the round of each playoff week, from the golden weeks of the 2025 fixture", () => {
+    const root = mkdtempSync(join(tmpdir(), "week-data-"));
+    roots.push(root);
+    for (const [week, page] of [
+      ["week-15", playoff15],
+      ["week-16", playoff16],
+      ["week-17", playoff17],
+    ] as const) {
+      mkdirSync(join(root, "public", "2025", week), { recursive: true });
+      writeFileSync(join(root, "public", "2025", week, "page.json"), JSON.stringify(page));
+    }
+    spyOn(process, "cwd").mockReturnValue(root);
+    expect(
+      listWeekSummaries("2025").map(({ number, pickTeams, round }) => ({
+        number,
+        pickTeams,
+        round,
+      })),
+    ).toEqual([
+      { number: 17, pickTeams: null, round: "Final" },
+      { number: 16, pickTeams: null, round: "Semifinals" },
+      { number: 15, pickTeams: null, round: "Round 1" },
+    ]);
   });
 
   it("sorts the newest week first", () => {

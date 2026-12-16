@@ -7,6 +7,7 @@ import { Card } from "@cpc/design/parts/card";
 import type { AvatarMap, ByePlayer, NextGame, Team } from "../schema/week-types";
 import { Avatar } from "@cpc/league/avatar";
 import { avatarSrc } from "@cpc/league/images";
+import { pairKey } from "../parts/bracket-model";
 import { WeekChapter } from "../parts/week-chapter";
 import { stableId, textId } from "@cpc/design/lib/stable-id";
 
@@ -55,7 +56,7 @@ function Side({ team, avatars }: { team: Team; avatars: AvatarMap }) {
   );
 }
 
-function Game({ game, avatars }: { game: NextGame; avatars: AvatarMap }) {
+function Game({ game, avatars, name }: { game: NextGame; avatars: AvatarMap; name?: string }) {
   return (
     // The article carries the Must Watch state, so a test and a style hook read it without the class names.
     // The id lets the front door link to the next game of one team.
@@ -65,6 +66,11 @@ function Game({ game, avatars }: { game: NextGame; avatars: AvatarMap }) {
       {...stableId("next-game", game.a.roster_id, game.b.roster_id)}
     >
       <Card edge={game.must_watch} className="gap-sp-3 flex h-full flex-col">
+        {name !== undefined && (
+          <span className="text-meta tracking-caps text-mute font-mono leading-tight uppercase">
+            {name}
+          </span>
+        )}
         {game.must_watch && (
           <div className="gap-sp-1 flex flex-col">
             <span className="text-meta tracking-caps text-accent-ink font-mono leading-tight font-bold uppercase">
@@ -85,11 +91,14 @@ export function NextWeek({
   games,
   avatars,
   blurb,
+  gameNames = {},
 }: {
   week: number;
   games: NextGame[];
   avatars: AvatarMap;
   blurb?: string;
+  // The name of each game of a playoff week by the pair key of its two rosters, such as "Semifinal". A regular week has none.
+  gameNames?: Record<string, string>;
 }) {
   return (
     <WeekChapter
@@ -107,7 +116,12 @@ export function NextWeek({
       )}
       <div className="gap-sp-2 tablet:grid-cols-2 grid grid-cols-1">
         {games.map((game) => (
-          <Game key={game.a.roster_id} game={game} avatars={avatars} />
+          <Game
+            key={game.a.roster_id}
+            game={game}
+            avatars={avatars}
+            name={gameNames[pairKey(game.a.roster_id, game.b.roster_id)]}
+          />
         ))}
       </div>
     </WeekChapter>

@@ -76,15 +76,63 @@ describe("the playoff edition", () => {
     const context = playoff(week15);
     expect(context.page.pick).toBeNull();
     render(<EditionColumn sections={EDITIONS.playoff([])} context={context} footer={null} />);
-    expect(railIds()).toEqual(["game-changer", "awards", "leaders", "next-week"]);
+    expect(railIds()).toEqual([
+      "winners-bracket",
+      "toilet-bowl",
+      "game-changer",
+      "awards",
+      "leaders",
+      "next-week",
+    ]);
     expect(pageIds(railIds())).toEqual(railIds());
   });
 
-  it("has no Next week in the last playoff week", () => {
+  it("opens the last playoff week with the champion, ends it with the final places, and has no Next week", () => {
     render(
       <EditionColumn sections={EDITIONS.playoff([])} context={playoff(week17)} footer={null} />,
     );
-    expect(railIds()).toEqual(["game-changer", "awards", "leaders"]);
+    expect(railIds()).toEqual([
+      "champion",
+      "winners-bracket",
+      "toilet-bowl",
+      "game-changer",
+      "awards",
+      "leaders",
+      "places",
+    ]);
+    expect(pageIds(railIds())).toEqual(railIds());
+  });
+
+  it("holds the ids that the answers of the front door link to: #winners-bracket and #toilet-bowl", () => {
+    render(
+      <EditionColumn sections={EDITIONS.playoff([])} context={playoff(week15)} footer={null} />,
+    );
+    const hrefs = within(screen.getByRole("navigation", { name: "Chapters" }))
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"));
+    expect(hrefs).toContain("#winners-bracket");
+    expect(hrefs).toContain("#toilet-bowl");
+    expect(document.getElementById("winners-bracket")?.getAttribute("aria-labelledby")).toBe(
+      "winners-bracket-heading",
+    );
+    expect(document.getElementById("toilet-bowl")?.getAttribute("aria-labelledby")).toBe(
+      "toilet-bowl-heading",
+    );
+  });
+
+  it("shows no Matchup of the Week, no numbers, no median, and no standings in a playoff week", () => {
+    render(
+      <EditionColumn sections={EDITIONS.playoff([])} context={playoff(week15)} footer={null} />,
+    );
+    for (const name of [
+      "Matchup of the Week",
+      "The median game",
+      "Standings",
+      "Every game",
+      "Trades",
+    ])
+      expect(screen.queryByRole("heading", { name })).toBeNull();
+    expect(screen.getByRole("heading", { level: 1, name: "Round 1" })).toBeTruthy();
   });
 
   it("shows no Matchup of the Week and no standings for a page with a null pick and no table", () => {
