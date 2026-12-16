@@ -43,7 +43,8 @@ The launch log names the root on the line `season state <state>: <root>`. `bin/v
 
 The launch takes about 12 s with a warm `.next`. The site server and the API stay alive after the command ends. One
 checkout has one instance: a second launch exits 2 and names `bin/verify cleanup`. Two checkouts can each have one
-instance, because each one takes free ports. The API runs in its own env, `.venv-api-evidence/` at the root.
+instance, because each one takes free ports. The API runs in its own env, `.venv-api-evidence/` at the root,
+and the build of a playoff state in `.venv-season-state/`.
 
 ## Doctor
 

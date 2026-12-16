@@ -95,6 +95,8 @@ function renamePastSeason(values, root, slug, season, past) {
 const PLAYOFF_STATE = /^playoff-(\d+)$/;
 const PLAYOFF_FIXTURE = join(REPO_ROOT, "apps", "pipeline", "tests", "fixtures", "playoffs-2025");
 const PLAYOFF_BUILD = join(REPO_ROOT, "apps", "pipeline", "tests", "playoffs.py");
+// "uv run --exact" removes the packages of other members, so a run in the shared .venv breaks a check that runs beside it.
+const PLAYOFF_ENV = join(REPO_ROOT, ".venv-season-state");
 
 /* The season of the fixture alone: each season folder of the client goes, and the table names the fixture league. Then
    the pipeline builds weeks 14 to `week` with no Claude call and no network call, and publishes them. */
@@ -117,12 +119,12 @@ function playoffSeason(values, root, slug, week) {
   const run = spawnSync(
     "uv",
     ["run", "--exact", "--package", "cornerstone", "python", PLAYOFF_BUILD, root, String(week)],
-    { cwd: REPO_ROOT, encoding: "utf8", env },
+    { cwd: REPO_ROOT, encoding: "utf8", env: { ...env, UV_PROJECT_ENVIRONMENT: PLAYOFF_ENV } },
   );
   if (run.status !== 0)
     throw new CliError(
       1,
-      `the pipeline build of the state playoff-${week} failed: ${(run.stderr ?? "").trim().split("\n").at(-1)}`,
+      `the pipeline build of the state playoff-${week} failed: ${run.error?.message ?? run.stderr.trim().split("\n").at(-1)}`,
     );
 }
 
