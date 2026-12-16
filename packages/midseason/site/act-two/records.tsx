@@ -1,8 +1,3 @@
-/**
- * The record book with the awards, the last chapter of Act II: the high, the low, the biggest margin, and the closest
- * game, then the awards as small cards, each with a headshot or a team avatar. Heartbreak and Beatdown sit on their
- * game in the book, so each game shows once.
- */
 import type { ReactNode } from "react";
 import { num } from "@cpc/design/format/format";
 import { avatarSrc, sleeperHeadshot } from "@cpc/league/images";
@@ -15,7 +10,6 @@ import type { Award, RecordsChapter } from "../schema/midseason-types";
 
 type Book = RecordsChapter["facts"];
 
-/* The title of an award, a mono caps word in the accent color with no box, as the awards of the R3 board. */
 function AwardTitle({ award }: { award: Award }) {
   return (
     <b className="text-meta tracking-caps text-accent-ink font-mono font-bold uppercase">
@@ -24,7 +18,6 @@ function AwardTitle({ award }: { award: Award }) {
   );
 }
 
-/* The words of an award: "Title — winner — short fact". The short fact never names the winner, so no name repeats. */
 function AwardWords({ award }: { award: Award }) {
   return (
     <>
@@ -37,7 +30,6 @@ function AwardWords({ award }: { award: Award }) {
   );
 }
 
-/* One record: its label, the team and the number, the line under it, and the award of its game when it has one. */
 function Entry({
   label,
   value,
@@ -101,8 +93,6 @@ function BookList({ book }: { book: Book }) {
   );
 }
 
-/* The awards as small cards in a grid that wraps (decision ticket 15, later change): the headshot of the player for a
-   player award, else the avatar of the team, then "MVP — Jahmyr Gibbs, Maye d'force B with U — short fact". */
 function Awards({ awards, avatars }: { awards: Award[]; avatars: Avatars }) {
   return (
     <ul

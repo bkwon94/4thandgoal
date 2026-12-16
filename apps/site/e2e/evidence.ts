@@ -1,44 +1,23 @@
-/**
- * The shared parts of a run on a local API: the local API URL, the env of a build against it, the start of a browser, and
- * the full-page shot. The smoke run, the launch of the CLI verify, and its shot --full use them.
- */
 import type { Browser, BrowserType, Page } from "@playwright/test";
 import { writeFileSync } from "node:fs";
 import { crc32, deflateSync, inflateSync } from "node:zlib";
 
-/* The longest reveal of the site, with its stagger, in ms. The shot waits this long after the scroll pass. */
 const SETTLE_MS = 1200;
 
-/*
- * The local API of make -C apps/api api-evidence with its default port, for the route stubs of the grade-bar project.
- * A smoke run and a launch of the CLI verify start their own API on a free port instead.
- * LOCAL_API_URL moves it to a local API on another port, when a second API already holds port 8080.
- */
 export const LOCAL_API = process.env.LOCAL_API_URL ?? "http://localhost:8080";
 
-/*
- * The default port of a site server for the local API. The API answers only the origins it allows, and
- * make -C apps/api api-evidence allows EVIDENCE_ORIGIN when the caller sets no API_ORIGIN. A smoke run and a launch of the
- * CLI verify serve on a free port.
- */
 export const EVIDENCE_PORT = 4173;
 export const EVIDENCE_ORIGIN = `http://127.0.0.1:${EVIDENCE_PORT}`;
 
-/*
- * The env of the build of one client against a local API: the caller env, the client, and always the API URL. The build
- * bakes the API URL into the export, and with no value the site calls the production API. A run must never call
- * production, so the build always sets this URL.
- */
 export function buildEnv(
   client: string,
   api: string,
   env: Partial<NodeJS.ProcessEnv> = process.env,
 ): NodeJS.ProcessEnv {
-  // The types of Next mark NODE_ENV as required, but a build of the site sets it itself.
+  // WARNING: Next.js types mark NODE_ENV as required, but the build sets it, so this cast must stay.
   return { ...env, CLIENT: client, NEXT_PUBLIC_API_URL: api } as NodeJS.ProcessEnv;
 }
 
-/* Starts one browser and logs the start, so the log of a run shows each browser start. */
 export async function startBrowser(
   type: BrowserType,
   log: (line: string) => void,
@@ -48,11 +27,7 @@ export async function startBrowser(
   return browser;
 }
 
-/*
- * Scrolls the page down one half screen at a time to the end, then back to the scroll position it started at. A section
- * that reveals on scroll plays only when it enters the viewport, and a full-page shot does not scroll, so with no pass it
- * stays hidden. The pass ends where it started, so a shot after a scroll shows the sticky parts in their scrolled state.
- */
+// WARNING: A Playwright full-page shot does not scroll, so a section that reveals on scroll stays hidden without this pass.
 async function scrollPass(page: Page): Promise<void> {
   await page.evaluate(async () => {
     const pause = () => new Promise((done) => setTimeout(done, 50));
@@ -69,16 +44,12 @@ async function scrollPass(page: Page): Promise<void> {
   await page.waitForTimeout(SETTLE_MS);
 }
 
-/*
- * Takes one full-page shot, after the scroll pass, so each section that reveals on scroll shows. The pass returns to the
- * scroll position before the shot, so the shot shows the page at that position.
- */
 export async function takeShot(page: Page, path: string): Promise<void> {
   await scrollPass(page);
   await writePageShot(page, path);
 }
 
-/* WebKit throws when a screenshot side is over this many px. */
+// WARNING: WebKit refuses a screenshot with a side over 32767 px, so a taller page shot stitches segments.
 const SHOT_LIMIT = 32767;
 
 function isShotLimit(error: unknown): boolean {
@@ -88,7 +59,6 @@ function isShotLimit(error: unknown): boolean {
 
 type CssBox = { width: number; height: number };
 
-/* The CSS size of the full page. A segment is this size, split so each bitmap side stays within the limit. */
 async function pageCssBox(page: Page): Promise<CssBox> {
   return page.evaluate(() => {
     const root = document.documentElement;
@@ -114,7 +84,6 @@ async function pageCssBox(page: Page): Promise<CssBox> {
   });
 }
 
-/* A small shot gives the bitmap scale. WebKit applies this scale to each side of the shot. */
 async function bitmapScale(page: Page): Promise<number> {
   const viewport = page.viewportSize();
   const css = Math.max(1, Math.min(8, viewport?.width ?? 8, viewport?.height ?? 8));
@@ -123,7 +92,6 @@ async function bitmapScale(page: Page): Promise<number> {
   return scale > 0 ? scale : 1;
 }
 
-/* One band of the page, in CSS px. Each band stays within the WebKit bitmap limit. */
 async function captureGrid(page: Page, box: CssBox, maxSide: number): Promise<Buffer[][]> {
   const grid: Buffer[][] = [];
   for (let y = 0; y < box.height; y += maxSide) {
@@ -153,7 +121,6 @@ function paeth(left: number, up: number, upLeft: number): number {
   return upLeft;
 }
 
-/* Adds the PNG predictor back, in place. prior is the row above, or zeros for the first row. */
 function unfilter(filter: number, row: Buffer, prior: Buffer, channels: number): void {
   if (filter === 0) return;
   for (let index = 0; index < row.length; index += 1) {
@@ -170,7 +137,6 @@ function unfilter(filter: number, row: Buffer, prior: Buffer, channels: number):
   }
 }
 
-/* The pixels of one Playwright PNG. Shots are 8-bit RGB or RGBA, with no interlace. */
 function decodePng(buf: Buffer): Pixels {
   if (buf.toString("ascii", 12, 16) !== "IHDR") throw new Error("the shot is not a png");
   const width = buf.readUInt32BE(16);
@@ -299,7 +265,6 @@ async function writeStitchedShot(page: Page, path: string): Promise<void> {
   }
 }
 
-/* Writes one full-page image. When WebKit refuses the bitmap, this function stitches segments into that same file. */
 export async function writePageShot(page: Page, path: string): Promise<void> {
   try {
     await page.screenshot({ path, fullPage: true });

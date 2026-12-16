@@ -1,7 +1,3 @@
-/**
- * Tests for the label wrapper of the ui-sdk Label: it names the control that its htmlFor points at.
- * Each test reads the name of the control through its role.
- */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { Label } from "./label";

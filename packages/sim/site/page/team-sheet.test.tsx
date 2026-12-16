@@ -1,7 +1,3 @@
-/**
- * Tests for the team sheet on the real CPC week 11 sim file: it lists each stored way of the Clinch lines of the team for
- * the Goal in full, with the copy of clinch-copy.ts, and shows none for a Seed Goal or a team with no line.
- */
 import "@cpc/design/ui/sheet-jsdom";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, spyOn } from "bun:test";
@@ -30,7 +26,6 @@ const wayRows = () =>
 
 describe("The team sheet", () => {
   it("lists each way of the spot line of Lil Fridge in full, with every other result named", () => {
-    // Roster 3 clinches a spot in 4 ways. The last 2 name 4 results of other teams, which the board cuts to 2.
     const [line] = linesOf(3);
     expect(line.ways).toHaveLength(4);
     render(<TeamSheet sim={sim} team={3} goal="spot" onClose={() => {}} />);
@@ -49,7 +44,6 @@ describe("The team sheet", () => {
   });
 
   it("lists all 8 stored ways of a bye line, and only the line of the Goal of the view", () => {
-    // Roster 7 has a spot line and a bye line. The bye view shows only the bye line.
     const bye = linesOf(7).find((line) => line.goal === "bye")!;
     render(<TeamSheet sim={sim} team={7} goal="bye" onClose={() => {}} />);
     const rows = wayRows();

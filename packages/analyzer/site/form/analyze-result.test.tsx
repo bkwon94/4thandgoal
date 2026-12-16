@@ -1,7 +1,3 @@
-/**
- * Tests for the analyzer result. The API fixture document is the one input, and each test reads the screen.
- * They check what a reader sees, not the class names.
- */
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import {
@@ -14,7 +10,6 @@ import AnalyzeResult, { SwapCard, type SwapSide } from "./analyze-result";
 
 const fixture = fixtureJson as AnalyzeResponse;
 const three = threeJson as AnalyzeResponse;
-/* An old document has no to and no from, so the strip drops both from every player. */
 const stripMoves = (doc: AnalyzeResponse): AnalyzeResponse => ({
   ...doc,
   trade: {
@@ -26,40 +21,31 @@ const stripMoves = (doc: AnalyzeResponse): AnalyzeResponse => ({
     })),
   },
 });
-/* The swap card of the sides of a document, the asker first, as the Finder card renders it. The Finder is the one
-   place that shows it, so the tests of the card render it on its own. */
 const swapSidesOf = (doc: AnalyzeResponse): SwapSide[] =>
   doc.trade.sides
     .map((side) => ({ ...side, mine: side.roster_id === doc.trade.asker }))
     .sort((a, b) => Number(b.mine) - Number(a.mine));
 const renderSwap = (doc: AnalyzeResponse) =>
   within(render(<SwapCard sides={swapSidesOf(doc)} />).container);
-/* The heading of the chapter of the sides. */
 const sidesHeading = () => screen.getByRole("heading", { level: 2, name: "The Sides" });
-/* The move tag of a chip, found by its full text. The word and the team sit in two spans, so a plain text match misses it. */
 const byTag = (text: string) => (_: string, el: Element | null) =>
   el?.tagName === "SPAN" && el.textContent === text && el.querySelector("span") !== null;
-/* Every tag the three-side fixture can show, so a test can check that none shows. */
 const THREE_TAGS = three.trade.sides.flatMap((side) => [`To ${side.team}`, `From ${side.team}`]);
 const withLean = (lean: Lean): AnalyzeResponse => ({ ...fixture, lean });
 const withAsker = (asker: number): AnalyzeResponse => ({
   ...fixture,
   trade: { ...fixture.trade, asker },
 });
-/* The first Bullet of the asker in the fixture. */
 const ANALYSIS = fixture.sides[0].bullets[0].text;
 const LEANS = ["Send it", "Lean yes", "Gut call", "Lean no", "Pass"] as const;
-/* A single letter on its own is a grade. A letter in an initial such as "A.J." is a name, so the scan skips it. */
 const LETTER = /(?<![\w.])[A-F](?![\w.])/;
 const NOTE = "This week's player values are not out yet, so both sides start even.";
-/* The switcher of the sides, its tab names in order, and the open tab panel. A closed panel is hidden, so the role query finds the open one only. */
 const switcher = () => screen.getByRole("tablist", { name: "The sides" });
 const tabNames = () =>
   within(switcher())
     .getAllByRole("tab")
     .map((tab) => tab.textContent);
 const openPanel = () => screen.getByRole("tabpanel");
-/* The bands of a panel, each a group named by its heading, and the claims of the rows of a band or a panel. */
 const bandsOf = (panel: HTMLElement) =>
   within(panel)
     .getAllByRole("group")
@@ -68,7 +54,6 @@ const bandName = (group: HTMLElement) =>
   document.getElementById(group.getAttribute("aria-labelledby") ?? "")?.textContent ?? "";
 const bandNames = (panel: HTMLElement) => bandsOf(panel).map(bandName);
 const rowsOf = (el: HTMLElement) => [...el.querySelectorAll("[data-bullet-text]")];
-/* The fixture with other Bullets on one side. */
 const withBullets = (
   rosterId: number,
   bullets: AnalyzeResponse["sides"][number]["bullets"],
@@ -76,12 +61,10 @@ const withBullets = (
   ...fixture,
   sides: fixture.sides.map((side) => (side.roster_id === rosterId ? { ...side, bullets } : side)),
 });
-/* Taps the tab of a team, then returns its open panel. */
 const openTab = (team: string) => {
   fireEvent.click(within(switcher()).getByRole("tab", { name: team }));
   return openPanel();
 };
-/* The fixture reasons repeat Bullet text, so the fairness tests use reasons that show only once on the page. */
 const MY_REASON = "My side gets the better lineup.";
 const THEIR_REASON = "Their side moves up in the standings.";
 const withFairness = (
@@ -103,7 +86,6 @@ afterEach(() => {
   cleanup();
 });
 
-/* The filled hero slots of a hero, in the order of the markup. */
 const slotsOf = (hero: HTMLElement) =>
   [...hero.querySelectorAll("[data-hero-slot]")].map((slot) => slot.getAttribute("data-hero-slot"));
 const slotText = (hero: HTMLElement, slot: string) =>
@@ -135,7 +117,6 @@ describe("AnalyzeResult", () => {
     ).toBeTruthy();
   });
 
-  /* The hero is the one place that shows the players, so no part below it repeats them (AT-30). */
   it.each([
     ["two-side", fixture],
     ["three-side", three],
@@ -159,7 +140,6 @@ describe("AnalyzeResult", () => {
       for (const side of doc.trade.sides) {
         openTab(side.team);
         expect(below().filter((el) => el.tagName === "IMG")).toHaveLength(0);
-        // A Bullet can name a player in its claim, so the scan reads the chips: a list item that is a player name alone.
         expect(
           below().filter((el) => names.includes(el.querySelector("b")?.textContent ?? "")),
         ).toHaveLength(0);
@@ -168,7 +148,6 @@ describe("AnalyzeResult", () => {
     },
   );
 
-  /* The read fills the hero slots, and the hero ends at the feature with no empty stats or action. */
   it("puts the read in the slots: the side, the Lean, then the scale, the Case, and the fairness block in the feature", () => {
     render(<AnalyzeResult doc={fixture} />);
     const hero = screen.getByRole("region", { name: "The Read" });
@@ -186,7 +165,6 @@ describe("AnalyzeResult", () => {
     expect(hero.querySelector("[data-hero-rule]")).toBeNull();
   });
 
-  /* The scale reads from the no end to the yes end, so the lit step shows how strong the call is. */
   it.each(LEANS)("shows the 5-step scale from Pass to Send it with the step %s lit", (lean) => {
     render(<AnalyzeResult doc={withLean(lean)} />);
     const steps = within(screen.getByRole("list", { name: "The Lean scale" })).getAllByRole(
@@ -203,7 +181,6 @@ describe("AnalyzeResult", () => {
     expect(lit.map((step) => step.textContent)).toEqual([lean]);
   });
 
-  /* A phone clamps the Case to 3 lines, and the button opens the rest. jsdom draws no lines, so the test reads the state the button sets. */
   it("clamps the Case on the phone, and Read the full case opens the rest", () => {
     render(<AnalyzeResult doc={fixture} />);
     const button = screen.getByRole("button", { name: "Read the full case" });
@@ -220,7 +197,6 @@ describe("AnalyzeResult", () => {
     render(<AnalyzeResult doc={tradeA} />);
     const hero = screen.getByRole("region", { name: "The Read" });
     expect(document.querySelectorAll("canvas[data-hero-scene]")).toHaveLength(0);
-    // The static hero: the texture layer holds the grid and the glow, and the four brackets sit in the corners.
     expect(hero.querySelectorAll("[data-hero-art='texture']")).toHaveLength(1);
     expect(hero.querySelectorAll("[data-hero-art='bracket']")).toHaveLength(4);
   });
@@ -266,7 +242,6 @@ describe("AnalyzeResult", () => {
     expect(tabNames()).toEqual(["Pukancun on 3"]);
     expect(within(openPanel()).getByText(ANALYSIS)).toBeTruthy();
     expect(screen.queryByRole("region", { name: "This week and next" })).toBeNull();
-    // The trade on the stage still shows both teams.
     expect(screen.getByRole("region", { name: "The Read" }).textContent).toContain("Amon-Ra Dawg");
   });
 
@@ -354,7 +329,6 @@ describe("AnalyzeResult", () => {
       .filter((t) => t && /[▲▼–]/.test(t));
     const GLYPH = { for: "▲", against: "▼", even: "–" } as const;
     expect(glyphs).toEqual(fixture.sides[0].bullets.map((bullet) => GLYPH[bullet.mark]));
-    // The row is a button, and its name starts with the word of the Mark, so the glyph never reaches a screen reader.
     for (const bullet of fixture.sides[0].bullets) {
       expect(
         within(card).getByRole("button", { name: `${bullet.mark} ${bullet.text}` }),
@@ -368,7 +342,6 @@ describe("AnalyzeResult", () => {
     const row = within(openPanel()).getByRole("button", { name: `${bullet.mark} ${bullet.text}` });
     const fact = within(openPanel()).getByText(bullet.fact_text);
     expect(row.getAttribute("aria-expanded")).toBe("false");
-    // The fact waits in the closed panel that the row controls.
     expect(row.getAttribute("aria-controls")).toBe(fact.closest("[hidden]")?.id ?? null);
     fireEvent.click(row);
     expect(row.getAttribute("aria-expanded")).toBe("true");
@@ -379,12 +352,10 @@ describe("AnalyzeResult", () => {
     expect(row.getAttribute("aria-expanded")).toBe("false");
   });
 
-  /* Only the hero shows the players now, so the rank lines of the side card leave with the chips. */
   it("shows no rank line anywhere in the result", () => {
     render(<AnalyzeResult doc={fixture} />);
     for (const side of fixture.trade.sides) {
       openTab(side.team);
-      // A fact text can name a Season rank in prose, so the scan reads the rank lines only.
       expect(screen.queryByText(/^Season rank/)).toBeNull();
     }
   });
@@ -616,7 +587,6 @@ describe("AnalyzeResult", () => {
   });
 
   it("shows the two fairness reasons under the line, the asker's side first", () => {
-    // The asker here is roster 12, the second side of the trade, so the order must flip.
     const doc = withFairness("fair");
     render(<AnalyzeResult doc={{ ...doc, trade: { ...doc.trade, asker: 12 } }} />);
     const line = screen.getByText("Fair");
@@ -626,7 +596,6 @@ describe("AnalyzeResult", () => {
     expect(theirs.compareDocumentPosition(mine) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  /* jsdom lays out no line, so each reason fits here. The e2e test of AT-32 folds a long reason in a real browser. */
   it("shows a fairness reason that fits in full, with no More", () => {
     render(<AnalyzeResult doc={withFairness("fair")} />);
     expect(screen.getByText(MY_REASON)).toBeTruthy();

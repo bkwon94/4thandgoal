@@ -15,7 +15,6 @@ import {
   MeterValue as SdkMeterValue,
 } from "@ui-sdk/react/meter";
 
-// Each part passes its props through, so aria-*, data-agent-*, render, and ref reach the ui-sdk part. A part sets its own look.
 function Meter(props: React.ComponentProps<typeof SdkMeter>) {
   return <SdkMeter {...props} />;
 }

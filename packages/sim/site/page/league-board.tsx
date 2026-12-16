@@ -1,8 +1,3 @@
-/**
- * The League board of The Race: one bar per team with its odds of the Goal, in odds order. Each bar is ink at 80%, and only
- * Your team takes the accent and the "You" tag. A quiet pill marks a team Clinched or Out, and the Clinch lines of this week
- * sit under their team. A tap on Your team opens the Your team card, and a tap on another team opens its sheet.
- */
 "use client";
 
 import { LayoutGroup, motion } from "framer-motion";
@@ -21,7 +16,6 @@ import {
   pillOf,
 } from "./goals";
 
-/* --ease-smooth-out of transitions-dev, for each move of a row and each fill of a bar. */
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const ROW = cn(
@@ -30,8 +24,6 @@ const ROW = cn(
   "px-sp-2 py-sp-2 gap-x-sp-3 gap-y-sp-1 grid grid-cols-[1fr_3.25rem] items-center",
 );
 
-/* A bar that fills to its percent from the left. A Goal change moves each bar with a stagger of 40 ms, the stagger token of
-   transitions-dev. Reduced motion sets the fill at once. */
 function OddsBar({ value, index, mine }: { value: number; index: number; mine: boolean }) {
   return (
     <span aria-hidden className="rounded-pill bg-bar-off h-sp-2 col-span-2 block overflow-hidden">
@@ -50,7 +42,6 @@ function OddsBar({ value, index, mine }: { value: number; index: number; mine: b
   );
 }
 
-/* The quiet tint of the status pill: green for Clinched, red for Out. The tokens live in the brand CSS of packages/design. */
 const PILL_TINT = {
   clinched: "bg-status-in-tint text-status-in-ink",
   out: "bg-status-out-tint text-status-out-ink",
@@ -70,8 +61,6 @@ export function StatusPill({ pill }: { pill: Pill }) {
   );
 }
 
-/* The Clinch lines of one team under its bar, in the lighter text of the board. A line that clinches takes the second ink,
-   and a line that ends the Goal takes the mute ink. */
 function ClinchLines({ sim, lines }: { sim: WeekSim; lines: ClinchLine[] }) {
   if (lines.length === 0) return null;
   return (
@@ -101,7 +90,6 @@ export function LeagueBoard({
   onOther,
 }: {
   sim: WeekSim;
-  // The board odds of a What-if answer. Without it, the board shows the file.
   board?: BoardTeam[];
   you: number;
   goal: GoalKey;

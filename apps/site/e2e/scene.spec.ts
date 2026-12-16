@@ -1,7 +1,3 @@
-/**
- * The hero scene of the latest week page on the static export in out/ of the current CLIENT, in Chromium.
- * It checks what jsdom cannot: the pixels of the lights, the settle, the loop at rest, a tap, a slide, a swipe, and the hint.
- */
 import { DARK_CLASS, THEME_KEY, type Theme } from "@cpc/design/lib/theme";
 import {
   type HeroScene,
@@ -19,8 +15,6 @@ import { serveDir } from "./serve";
 const OUT = join(process.cwd(), "out");
 const CLIENT = process.env.CLIENT ?? "cpc";
 
-/* The route and the page.json of the latest regular week of the export: the last season, then the last week folder
-   with a Matchup of the Week. A playoff week has no Matchup, so it has no hero scene. */
 function latestWeek(): { route: string; scene: HeroScene } {
   if (!existsSync(OUT))
     throw new Error(`${OUT} does not exist. Run CLIENT=${CLIENT} pnpm build first.`);
@@ -52,7 +46,6 @@ test.afterAll(async () => {
   await server.close();
 });
 
-/* Opens the week page in a theme. Each open of the page counts the frames and the canvas contexts that it asks for. */
 async function openWeek(page: Page, theme: Theme = "dark"): Promise<void> {
   await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
     THEME_KEY,
@@ -89,7 +82,6 @@ const counts = (page: Page) =>
       (window as unknown as { sceneCounts: { frames: number; contexts: string[] } }).sceneCounts,
   );
 
-/* The place of each light in the CSS pixels of the canvas, from the same pure math that the canvas draws with. */
 async function lightsOf(page: Page): Promise<ScenePoint[]> {
   const size = await page
     .locator(CANVAS)
@@ -97,13 +89,11 @@ async function lightsOf(page: Page): Promise<ScenePoint[]> {
   return placeLights(SCENE, { ...size, padding: SCENE_PADDING });
 }
 
-/* The page point of a point of the canvas. */
 async function onPage(page: Page, point: ScenePoint): Promise<ScenePoint> {
   const box = (await page.locator(CANVAS).boundingBox())!;
   return { x: box.x + point.x, y: box.y + point.y };
 }
 
-/* The color of the pixel at a point of the canvas, as #rrggbb. */
 async function pixelAt(page: Page, point: ScenePoint): Promise<string> {
   return page.locator(CANVAS).evaluate((canvas: HTMLCanvasElement, at) => {
     const ratio = canvas.width / canvas.clientWidth;
@@ -114,7 +104,6 @@ async function pixelAt(page: Page, point: ScenePoint): Promise<string> {
   }, point);
 }
 
-/* A hex as the long lower-case form, so #fff and #FFFFFF read as one color. */
 function longHex(value: string): string {
   return value
     .trim()
@@ -132,7 +121,6 @@ const frameOf = (page: Page) =>
 const stateOf = (page: Page) => page.locator(CANVAS).getAttribute("data-scene-state");
 const labelOf = (page: Page) => page.locator(CANVAS).getAttribute("data-scene-label");
 
-/* The page records the first time of each state of the canvas, from the first load on. */
 async function recordSceneTimes(page: Page): Promise<void> {
   await page.addInitScript(() => {
     const times: Record<string, number> = {};
@@ -149,17 +137,11 @@ async function recordSceneTimes(page: Page): Promise<void> {
 const sceneTimes = (page: Page) =>
   page.evaluate(() => (window as unknown as { sceneTimes: Record<string, number> }).sceneTimes);
 
-/* The time of the entry of the settle that plays now, as the scene reads it. The time of the first "settle" comes only
-   after the first frame, because a MutationObserver runs after the task that changes the state. */
 const entryOf = async (page: Page): Promise<number> =>
   Number(await page.locator(CANVAS).getAttribute("data-scene-start"));
 
-/* The time from the entry to the rest is inside the designed time of the settle. */
 function expectSettleTime(settled: number): void {
   console.log(`${CLIENT}: the scene came to rest ${Math.round(settled)} ms after entry`);
-  // The lights settle at 1.5 s and the lines draw by 1.75 s, so the scene is at rest at the check at 1.8 s. A frame can
-  // land a little late on a busy machine, so the upper bound has room. The entry and the rest read one clock, and the
-  // rest shows only after the scene reads 1750 ms on it, so the floor needs no room.
   expect(settled).toBeGreaterThanOrEqual(1750);
   expect(settled).toBeLessThan(2200);
 }
@@ -168,7 +150,6 @@ const flares = SCENE.lights.flatMap((light, index) => (light.tone === "flare" ? 
 const restLabel = SCENE.restIndex === null ? "" : SCENE.lights[SCENE.restIndex].label;
 const lastIndex = SCENE.lights.length - 1;
 
-/* The Playwright config turns reduced motion on, so the scene draws its settled chart at once in these tests. */
 test.describe(`the scene of the week page of ${CLIENT}, at rest`, () => {
   for (const width of [375, 768, 1280]) {
     test(`draws the lights of the chart, with the Matchup in the accent color, at ${width} px (AT-15, AT-34)`, async ({
@@ -217,8 +198,6 @@ test.describe(`the scene of the week page of ${CLIENT}, at rest`, () => {
     page,
   }) => {
     await page.setViewportSize(PHONE);
-    // A slow phone reports the entry of the hero late. The page holds each report of the view for 30 frames, so the late
-    // start happens on each run. The page also records each state that the canvas marks, from its first frame on.
     await page.addInitScript(() => {
       const Real = window.IntersectionObserver;
       window.IntersectionObserver = class extends Real {
@@ -247,16 +226,13 @@ test.describe(`the scene of the week page of ${CLIENT}, at rest`, () => {
     const statesOf = () =>
       page.evaluate(() => (window as unknown as { sceneStates: string[] }).sceneStates);
     await openWeek(page, "light");
-    // The entry is the first frame that the canvas draws.
     await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-state", /./);
     await page.waitForTimeout(100);
     expect(await stateOf(page)).toBe("rest");
     const early = await frameOf(page);
     await page.waitForTimeout(2400);
     expect(await frameOf(page)).toBe(early);
-    // The canvas marks only the rest, from its first frame to 2.5 s: no blank chart and no play before it.
     expect(await statesOf()).toEqual(["rest"]);
-    // The hero stays dark in the light theme, and the canvas draws the same lights in both themes.
     const band = await tokenOf(page, "--color-band");
     expect(
       await page
@@ -276,7 +252,6 @@ test.describe(`the scene of the week page of ${CLIENT}, at rest`, () => {
     await openWeek(page);
     await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-state", "rest");
     const lights = await lightsOf(page);
-    // Empty space just right of and under the lowest light, closer to it than to any other light.
     const tap = { x: lights[0].x + 3, y: lights[0].y + 10 };
     expect(nearestLight(lights, tap)).toBe(0);
     const at = await onPage(page, tap);
@@ -345,7 +320,6 @@ test.describe(`the scene of the week page of ${CLIENT}, with motion`, () => {
       await recordSceneTimes(page);
       await openWeek(page);
       await expect.poll(async () => (await sceneTimes(page)).settle).toBeGreaterThan(0);
-      // At 0.4 s after entry the lights are still on their way, so the frame is not the frame at rest.
       const entry = await entryOf(page);
       await page.waitForFunction((at) => performance.now() >= at + 400, entry);
       expect(await stateOf(page)).toBe("settle");
@@ -364,7 +338,6 @@ test.describe(`the scene of the week page of ${CLIENT}, with motion`, () => {
     await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-state", "rest", {
       timeout: 5000,
     });
-    // The reveal of each part of the page ends within 1 s of its entry, and the page does not scroll, so no other part moves.
     await page.waitForTimeout(200);
     const before = (await counts(page)).frames;
     await page.waitForTimeout(3000);

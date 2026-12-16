@@ -1,10 +1,3 @@
-/**
- * The corrections brief: each correction of agents in the window, one line per correction.
- * The rules step of scripts/upkeep.mjs gives it to /pstack:correct (ADR 0046).
- *
- * Run `node scripts/corrections.mjs [--since <YYYY-MM-DD>] [--until <YYYY-MM-DD>] [--memory <folder>]`.
- * The window runs from the start of --since to the end of --until, in UTC. The default is the last 7 days.
- */
 import { execFile } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { homedir } from "node:os";

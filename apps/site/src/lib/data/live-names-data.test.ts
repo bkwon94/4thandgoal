@@ -1,7 +1,3 @@
-/**
- * Tests for the reader of the published teams of the Live names: the names of each roster across the season, newest
- * first, and the avatar URL of the newest week. Each test builds a temp public/ folder of week pages.
- */
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -15,7 +11,6 @@ afterEach(() => {
 
 type Team = { roster_id: number; name: string; avatar_url: string | null };
 
-/* A temp public/ folder with one week page per entry, each with the teams it gets. */
 async function readerOver(weeks: Record<string, Team[]>) {
   const root = mkdtempSync(join(tmpdir(), "live-names-data-"));
   roots.push(root);

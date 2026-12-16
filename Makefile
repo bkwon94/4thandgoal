@@ -70,11 +70,11 @@ python-lane = set -e; $(foreach app,$(PY_APPS),echo "==> $(app): check-fast"; $(
 quote = '$(subst ','\'',$(1))'
 # Node 22.17 cannot read the .ts files of packages/design, so check-fast stops before a lane starts on a Node older than 24.
 node-check = node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 24 ? 1 : 0)' 2>/dev/null || { echo "Node 24 or later must be first on PATH. Fix: put Node 24 first on PATH, such as with nvm use 24."; exit 1; }
-# The hook lints only the staged site files, as paths from the repo root. LINT_FILES is empty without STAGED=1, and the
+# The hook lints only the staged site files and root scripts, as paths from the repo root. LINT_FILES is empty without STAGED=1, and the
 # lint script of the site then lints all site code. The paths leave out packages/design/lint/fixtures/, which break the
 # rules on purpose for the rule test. A git pathspec * crosses a slash, so 'packages/*/site/*.tsx' matches a fixture
 # under a site/ui/ folder, and the exclude drops it.
-LINT_FILES = $(if $(filter 1,$(STAGED)),$(shell git diff --cached --name-only --diff-filter=d -- 'apps/site/*.ts' 'apps/site/*.tsx' 'apps/site/*.mjs' 'packages/*/site/*.ts' 'packages/*/site/*.tsx' packages/design/lint/plugin.mjs 'packages/design/lint/rules/*.mjs' ':(exclude)packages/design/lint/fixtures/*'))
+LINT_FILES = $(if $(filter 1,$(STAGED)),$(shell git diff --cached --name-only --diff-filter=d -- 'apps/site/*.ts' 'apps/site/*.tsx' 'apps/site/*.mjs' 'packages/*/site/*.ts' 'packages/*/site/*.tsx' packages/design/lint/plugin.mjs 'packages/design/lint/rules/*.mjs' 'scripts/*.mjs' ':(exclude)packages/design/lint/fixtures/*'))
 # The hook checks the format of the same staged files, plus the CSS files. FMT_FILES is empty without STAGED=1, and the
 # fmt scripts of the site then take all site code and package code.
 FMT_FILES = $(if $(filter 1,$(STAGED)),$(shell git diff --cached --name-only --diff-filter=d -- 'apps/site/*.ts' 'apps/site/*.tsx' 'apps/site/*.mjs' 'apps/site/*.mts' 'apps/site/*.css' 'packages/*/site/*.ts' 'packages/*/site/*.tsx' 'packages/*/site/*.css' packages/design/lint/plugin.mjs 'packages/design/lint/rules/*.mjs'))

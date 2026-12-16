@@ -1,7 +1,3 @@
-/**
- * The matchup card of Your last matchup and Your next matchup, in the Ledger look: the two teams and their scores, a tug
- * bar, and the lineups slot by slot with a bar from the center line for the gap of each slot. Its schema is in lib/data/blocks/.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -10,8 +6,6 @@ import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { type MatchupBlock, type MatchupSlot, slotGap } from "@/lib/data/blocks/matchup-schema";
 import { SLOW, fadeIn, riseIn, staggerOf } from "./motion";
 
-/* The tug bar: the share of Your team, red from the left, against the share of the other team, gray from the right. It
-   reads the win odds when the card has them, and the share of the two scores when it does not. */
 function Tug({ block, live }: { block: MatchupBlock; live: boolean }) {
   const off = useMotionOff();
   const total = block.you.score + block.them.score;
@@ -19,7 +13,6 @@ function Tug({ block, live }: { block: MatchupBlock; live: boolean }) {
   const percent = Math.round(share * 100);
   const label =
     block.odds === null ? `Your share of the points, ${percent}%` : `Your win odds, ${percent}%`;
-  // The red part grows out from the left edge, as the eye reads; with motion off it only fades in.
   const grow = live
     ? {
         initial: off ? { opacity: 0 } : { opacity: 0, scaleX: 0 },
@@ -52,7 +45,6 @@ function Tug({ block, live }: { block: MatchupBlock; live: boolean }) {
   );
 }
 
-/* One team in the head of the card. The team ahead carries the ink; the other is quiet. */
 function Team({
   name,
   score,
@@ -82,7 +74,6 @@ function Team({
   );
 }
 
-/* One side of one slot: the short name and the points, or "Empty" for a slot with no player. */
 function Side({
   player,
   won,
@@ -133,8 +124,6 @@ function Side({
   );
 }
 
-/* The bar of one slot from the center line: to the left in red when Your player won the slot, to the right in gray when
-   the other player did. Its length is the gap against the widest gap of the card. */
 function GapBar({
   value,
   widest,
@@ -149,7 +138,6 @@ function GapBar({
   const off = useMotionOff();
   const side = value > 0 ? "you" : value < 0 ? "them" : "even";
   const width = widest > 0 ? (Math.abs(value) / widest) * 50 : 0;
-  // A bar grows out from the center line, so the eye sees which way the slot went before how far.
   const grow = live
     ? {
         initial: off ? { opacity: 0 } : { opacity: 0, scaleX: 0 },

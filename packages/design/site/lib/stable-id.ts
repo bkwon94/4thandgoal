@@ -1,17 +1,7 @@
-/**
- * The stable id of an element, a name from its data that a test or the smoke run can find, and the marks of the state of a part.
- * A content package tags its elements with these names.
- */
-
-/* The attribute of an element with a stable id. The value derives from the data that the element renders, such as
-   the chapter, the roster, and the row, so a new render of the same data keeps the id. */
 export const STABLE_ID = "data-stable-id";
 
-/* The mark of the analyzer result, on its root: the trade key. */
 export const TRADE_KEY = "data-trade-key";
 
-/* The stable id of the data that an element renders, as a string. Each part is in lower case, and each run of marks
-   that is not a letter or a digit is one dash. */
 export function stableKey(...parts: (string | number)[]): string {
   return parts
     .map((part) =>
@@ -24,13 +14,10 @@ export function stableKey(...parts: (string | number)[]): string {
     .join("-");
 }
 
-/* The stable id of the data that an element renders, as props to spread on the element. */
 export function stableId(...parts: (string | number)[]): { [STABLE_ID]: string } {
   return { [STABLE_ID]: stableKey(...parts) };
 }
 
-/* The stable id of an element whose data is its text, such as a blurb: the prefix and a short hash of the text.
-   The hash is FNV-1a of 32 bits in base 36, so the id is short and one text always gives one id. */
 export function textId(prefix: string, text: string): { [STABLE_ID]: string } {
   let hash = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) {

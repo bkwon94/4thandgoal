@@ -1,7 +1,3 @@
-/**
- * The team sheet of the Stack: every team of the league as one row, with the teams of the trade dimmed.
- * A tap on a free team picks it and closes the sheet. The form decides which side the team goes to.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -12,10 +8,8 @@ import { Sheet } from "./sheet";
 
 type TeamSheetProps = {
   open: boolean;
-  // The title names the slot, such as "Pick Team Three".
   title: string;
   teams: Team[];
-  // The roster ids that a side of the trade holds. Their rows show dimmed and take no tap.
   taken: number[];
   onPick: (rosterId: number) => void;
   onClose: () => void;

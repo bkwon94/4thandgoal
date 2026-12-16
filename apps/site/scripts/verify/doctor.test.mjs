@@ -1,6 +1,3 @@
-/**
- * Tests of each check of Doctor on real processes, real ports, real files, and a real git repo.
- */
 import { afterAll, describe, expect, it } from "bun:test";
 import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -27,7 +24,6 @@ function tempDir() {
   return root;
 }
 
-/* A real server of this test process on a free port, with one handler. */
 async function serve(handler) {
   const server = createServer(handler);
   servers.push(server);
@@ -36,21 +32,18 @@ async function serve(handler) {
   return { port, url: `http://127.0.0.1:${port}` };
 }
 
-/* A sleep in its own process group, as the API runs. */
 function sleeper() {
   const child = spawn("sleep", ["60"], { detached: true, stdio: "ignore" });
   children.push(child);
   return child.pid;
 }
 
-/* The pid of a process that ran and ended. */
 function deadPid() {
   return spawnSync("sh", ["-c", "echo $$"], { encoding: "utf8" }).stdout.trim() * 1;
 }
 
 const git = (cwd, ...args) => spawnSync("git", args, { cwd, encoding: "utf8" });
 
-/* A git repo with one site file, committed, and the fingerprint of its source at launch. */
 function sourceRepo() {
   const root = tempDir();
   mkdirSync(join(root, "apps", "site"), { recursive: true });

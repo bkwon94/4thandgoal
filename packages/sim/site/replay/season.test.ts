@@ -1,7 +1,3 @@
-/**
- * Tests for the season of one stored run, as the replay plays it: the standings after each week, the bracket, and the champion.
- * Every test reads the real sim file of CPC 2026 week 8, and checks each of its 200 runs against the facts the sim stored.
- */
 import { describe, expect, it } from "bun:test";
 import { sim } from "../fixtures/sim";
 import { replaySeason } from "./season";
@@ -31,7 +27,6 @@ describe("the season of a stored run", () => {
   it("gives each week the scores of its games, the median, and the move of each team", () => {
     const season = replaySeason(sim, 0);
     const week9 = season.weeks[0];
-    // Week 9 of run 0: The Blue Tent scores 112.9, and the median is the mean of the two middle scores of the week.
     const blueTent = week9.games
       .flatMap((game) => game.teams)
       .find((team) => team.roster_id === 1)!;
@@ -40,7 +35,6 @@ describe("the season of a stored run", () => {
       .flatMap((game) => game.teams.map((team) => team.score))
       .sort((a, b) => b - a);
     expect(week9.median).toBeCloseTo((scores[5] + scores[6]) / 2, 5);
-    // The move is the change of place from the week before; the first week compares with the real standings of week 8.
     for (const row of season.weeks[1].standings) {
       const before = season.weeks[0].standings.findIndex((r) => r.roster_id === row.roster_id) + 1;
       expect(row.move).toBe(before - row.place);
@@ -49,7 +43,6 @@ describe("the season of a stored run", () => {
 
   it("names the seeds, the byes, and the cut of the final standings", () => {
     const season = replaySeason(sim, 0);
-    // Run 0 ends with Lil Fridge first and Return of T Mac second, so they take the two byes.
     expect(season.seeds.slice(0, 2).map((team) => team.name)).toEqual([
       "Lil Fridge",
       "Return of T Mac",

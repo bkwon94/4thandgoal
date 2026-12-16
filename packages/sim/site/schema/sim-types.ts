@@ -1,7 +1,3 @@
-/**
- * The types of the sim files that the Python build writes: the season file and the week file with its pages.
- * Each type is inferred from its schema in sim.ts, and the types of the What-if from what-if.ts.
- */
 import type { z } from "zod";
 import type * as schema from "./sim";
 import type * as whatIf from "./what-if";

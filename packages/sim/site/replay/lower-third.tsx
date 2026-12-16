@@ -1,13 +1,8 @@
-/**
- * The lower third of a regular week in the replay: a red plate with "WEEK N FINAL" and the median, over a crawl of the
- * scores of the week. Only the plate scales; its text fades in, so the text never stretches.
- */
 import { motion } from "framer-motion";
 import { oneDecimal } from "@cpc/design/format/format";
 import { enter, type Pace } from "./pace";
 import type { ReplayWeek } from "./season";
 
-/* One pass of the crawl, in seconds. It is slow, so a name stays readable as it passes. */
 const CRAWL = 14;
 
 function Scores({ week }: { week: ReplayWeek }) {
@@ -50,7 +45,6 @@ export function LowerThird({ week, pace }: { week: ReplayWeek; pace: Pace }) {
         )}
       </div>
       {crawl ? (
-        // The crawl runs two copies of the scores end to end, so the loop has no seam. The copy is hidden from a screen reader.
         <div className="border-rule-dark py-sp-1 overflow-hidden border-y">
           <motion.div
             className="gap-sp-4 text-meta text-on-dark-2 flex w-max font-mono"

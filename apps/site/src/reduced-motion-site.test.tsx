@@ -1,19 +1,13 @@
-/**
- * Tests that the launcher, the page card, and the none rows of the Site answer only fade with the reduced-motion media query on (AT-16).
- * The pages come from the real Menu of the cpc build, and the fold opens with no height move and only a fade.
- */
 import { fireEvent, render, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "bun:test";
 import { stubGlobal } from "../test/stubs";
 import { readFixtureSite } from "@/fixtures/sites";
 import { SiteAnswer } from "@/app/front-door/site-answer";
 import { clientSitePages } from "@/app/site-pages";
-// The jsdom stand-ins that a ui-sdk part needs, such as the running animations of the fold.
 import "@cpc/design/ui/sheet-jsdom";
 
 beforeEach(() => readFixtureSite("cpc"));
 
-/* matchMedia is a stub that matches the reduced-motion query. Framer Motion reads it when the first part mounts. */
 beforeEach(() =>
   stubGlobal(
     "matchMedia",
@@ -31,7 +25,6 @@ beforeEach(() =>
   ),
 );
 
-/* No part rises, scales, or blurs. */
 function expectNoMove(root: HTMLElement) {
   for (const part of [root, ...root.querySelectorAll<HTMLElement>("*")]) {
     expect(part.style.filter).not.toMatch(/blur/);
@@ -39,7 +32,6 @@ function expectNoMove(root: HTMLElement) {
   }
 }
 
-/* Every part ends at full view: no part stays at opacity 0. */
 async function expectShown(root: HTMLElement) {
   await waitFor(() => {
     for (const part of [root, ...root.querySelectorAll<HTMLElement>("*")])
@@ -59,7 +51,6 @@ describe("Reduced motion on the Site answer (AT-16)", () => {
     expectNoMove(container);
     fireEvent.click(within(container).getByRole("button", { name: "All pages · 5" }));
     const rows = within(container).getByRole("list", { name: "Pages" });
-    // The panel of the fold never moves its height. Its rise sits behind motion-safe, so reduced motion keeps only the fade.
     const panel = rows.closest<HTMLElement>("[data-slot='collapsible-panel']")!.className;
     expect(panel).not.toMatch(/height/);
     expect(panel).toContain("data-starting-style:opacity-0");

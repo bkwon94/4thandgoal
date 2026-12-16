@@ -1,7 +1,3 @@
-/**
- * Waiver hits and misses, a chapter of Act II: the top hits by Points over the line, the top misses with their bids,
- * the claims lost by a few dollars, and the teams that streamed QB, K, and DEF, the streaming king first.
- */
 import { count, oneDecimal } from "@cpc/design/format/format";
 import { ReportCard } from "../report/report-card";
 import { signedOne } from "../report/numbers";
@@ -15,7 +11,6 @@ type Facts = WaiversChapter["facts"];
 const ROW =
   "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-sp-3 border-b border-rule py-sp-2 last:border-b-0";
 
-/* A free agent add has no bid, so it shows as a free add. */
 const bidText = (bid: number) => (bid > 0 ? `$${bid}` : "Free add");
 
 function PickupRow({ pickup }: { pickup: Pickup }) {

@@ -1,7 +1,3 @@
-/**
- * The schedule strip of Your season, in the Ledger look: a dashed step path of the standings of the opponents over the
- * weeks left, drawn against the playoff line, then one row per week. Its schema is in lib/data/blocks/.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -11,20 +7,14 @@ import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import type { ScheduleBlock } from "@/lib/data/blocks/schedule-schema";
 import { SLOW, VERY_SLOW, fadeIn, riseIn, staggerOf } from "./motion";
 
-/* The units of the drawing: one column of COLUMN per week and a height of HEIGHT. The SVG scales as one, so a dot stays
-   round at each width, and each stroke keeps its width through `vector-effect`. */
 const COLUMN = 60;
 const HEIGHT = 84;
 const PAD = 10;
 
-/* The height of a standing in the drawing: rank 1 at the top, the last rank at the bottom. A half rank places the
-   playoff line between two rows of the ladder. */
 function yOf(rank: number, teams: number): number {
   return teams <= 1 ? HEIGHT / 2 : PAD + ((HEIGHT - 2 * PAD) * (rank - 1)) / (teams - 1);
 }
 
-/* The step path: a flat step across the column of each week at the height of the standing of its opponent, joined by a
-   rise or a drop at each new week. */
 function stepPath(block: ScheduleBlock): string {
   return block.rows
     .map((row, index) => {
@@ -34,8 +24,6 @@ function stepPath(block: ScheduleBlock): string {
     .join(" ");
 }
 
-/* The drawing. The path draws in from the left under a clip, as the weeks run; with motion off it only fades in. A dot
-   marks each week: filled for an opponent over the playoff line, hollow for one under it. */
 function Steps({ block, live }: { block: ScheduleBlock; live: boolean }) {
   const off = useMotionOff();
   const clip = useId().replace(/:/g, "");
@@ -65,7 +53,6 @@ function Steps({ block, live }: { block: ScheduleBlock; live: boolean }) {
             />
           </clipPath>
         </defs>
-        {/* The playoff line: a solid rule in the ink between the last playoff spot and the first team out. */}
         <line
           data-cut
           x1={0}
@@ -110,7 +97,6 @@ function Steps({ block, live }: { block: ScheduleBlock; live: boolean }) {
           })}
         </motion.g>
       </svg>
-      {/* The scale: the week under each column, and the playoff line named in words. */}
       <div
         aria-hidden
         className="text-meta text-mute grid font-mono leading-tight tabular-nums"

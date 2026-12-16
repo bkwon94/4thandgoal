@@ -1,9 +1,3 @@
-/**
- * Builds the site of cpc on each season state of the CLI verify: a temp root with a second season or a past season. The
- * full check runs it, so a change that breaks the build of a second season fails before a real second season exists.
- * The floor of the pages, the week scene, and the playoff layout also run on the export of each playoff state, because
- * its newest week is a playoff week. The other floor specs hold the data of the current season, so they stay out.
- */
 import { spawnSync } from "node:child_process";
 import { rmSync } from "node:fs";
 import { buildTypesEnv } from "./client-steps.mjs";
@@ -23,7 +17,6 @@ for (const state of SEASON_STATES) {
     : [["build"]];
   let failed = null;
   for (const [script, ...args] of scripts) {
-    // CI runs this in shard 1 of the browser half. The floor of a state runs in full, so it takes no shard.
     const run = spawnSync("pnpm", [script, ...args], {
       stdio: "inherit",
       env: { ...env, PLAYWRIGHT_SHARD: "" },

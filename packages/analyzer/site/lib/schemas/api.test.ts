@@ -1,14 +1,9 @@
-/**
- * Parses the API fixtures with the response schemas.
- * A fixture that drifts from its schema fails here, and the message names the bad field.
- */
 import { describe, expect, it } from "bun:test";
 import analyzeJson from "../fixtures/analyze-response.json";
 import findJson from "../fixtures/find-response.json";
 import findBoGirdsJson from "../fixtures/find-response-bo-girds-rb.json";
 import { analyzeResponseSchema, findResponseSchema, teamsResponseSchema } from "./api";
 
-// The raw JSON of each fixture, before a parse. A copy per call, so a test that changes a body leaves the next test as it was.
 const FIXTURES: Record<string, unknown> = {
   "analyze-response.json": analyzeJson,
   "find-response.json": findJson,

@@ -1,7 +1,3 @@
-/**
- * The block of an Answer: the schema union of every block kind, its short text for a turn, and its view.
- * It holds the shape of the `data-block` part, which Claude shows under its lead line.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -60,10 +56,6 @@ const playerBlockSchema = z.object({
   note: z.string().optional(),
 });
 
-/* The block contract of the site: one union over `kind`, for the `data-block` part of the API stream. The kind picks
-   the shape. A new block joins with its schema here, its line in blockText, and its view in BlockView, and TypeScript
-   flags a kind that misses either. A personal Topic sends its stats and rows on the same part as the kind "rows",
-   which is outside this union, so it never reads as an answer block. */
 export const answerBlockSchema = z.discriminatedUnion("kind", [
   listBlockSchema,
   tableBlockSchema,
@@ -85,13 +77,11 @@ export const answerBlockSchema = z.discriminatedUnion("kind", [
 ]);
 export type AnswerBlock = z.infer<typeof answerBlockSchema>;
 
-/* The block of a data part, or null for a part of another shape. */
 export function answerBlockOf(data: unknown): AnswerBlock | null {
   const parsed = answerBlockSchema.safeParse(data);
   return parsed.success ? parsed.data : null;
 }
 
-/* The block as one short line of plain text, so the turn of the Answer carries it and a follow-up has context. */
 export function blockText(block: AnswerBlock): string {
   switch (block.kind) {
     case "list":
@@ -140,7 +130,6 @@ export function blockText(block: AnswerBlock): string {
   }
 }
 
-/* The quiet mono label over a block, as the label of a stat of the data block. */
 function Label({ id, children }: { id?: string; children: ReactNode }) {
   return (
     <p
@@ -152,8 +141,6 @@ function Label({ id, children }: { id?: string; children: ReactNode }) {
   );
 }
 
-/* One part of a block. A live block settles in after the words of its lead line: the label first, then each row rises
-   from a soft blur on the stagger of the rows. A kept block shows at once. */
 function Rise({
   live,
   index,
@@ -170,7 +157,6 @@ function Rise({
 } & Record<string, unknown>) {
   const off = useMotionOff();
   const Tag = motion[as] as typeof motion.div;
-  // The words of the lead line sweep in for up to --duration-very-slow, so the block starts as they settle.
   const motionProps = live
     ? riseIn(off, { text: true, delay: VERY_SLOW * 0.6 + staggerOf(index) })
     : {};
@@ -231,8 +217,6 @@ function ListView({
   );
 }
 
-/* A table fits the card at 390 px: the columns share the width, and a long cell truncates whole with its full text in
-   its title, so the card never scrolls sideways. The first column names each row, so it reads left and takes more room. */
 function TableView({
   block,
   live,
@@ -318,7 +302,6 @@ function PlayerView({
         </p>
       </Rise>
       <Rise live={live} index={1}>
-        {/* The status reads in words and in color, so it never rests on color alone. */}
         <p className="gap-sp-2 text-row text-ink m-0 inline-flex items-center leading-tight font-semibold">
           <span
             aria-hidden
@@ -356,7 +339,6 @@ function PlayerView({
   );
 }
 
-/* The component of each kind of block. `you` is the name of Your team, for a block that names each team only by its name. */
 export function BlockView({
   block,
   live,

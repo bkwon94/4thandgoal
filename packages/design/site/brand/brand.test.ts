@@ -1,7 +1,3 @@
-/**
- * Tests of the brand: the formula of each derived role, an override, the paint order of the two sets, and the contrast.
- * Each test reads the brand CSS or the colors that a real brand gives.
- */
 import { describe, expect, it } from "bun:test";
 import {
   brandCss,
@@ -36,12 +32,10 @@ const DARK: ColorSet = {
   grid: "#161c30",
 };
 
-/* A brand with both sets. A test overrides one set. */
 function brand(sets: Partial<BrandFile> = {}): BrandFile {
   return { light: LIGHT, dark: DARK, ...sets };
 }
 
-/* The value of one custom property in a block of the brand CSS. */
 function declared(
   css: string,
   block: "@theme static" | ".dark",
@@ -87,7 +81,6 @@ describe("the derived roles", () => {
 
   it("mix in srgb as the browser does", () => {
     const colors = colorsOf(brand(), "light");
-    // ink-2 is #111111 85% over #ffffff: 0.85 * 17 + 0.15 * 255 = 52.7 in each channel.
     expect(colors.ink_2.slice(0, 3).map((c) => Math.round(c * 255 * 10) / 10)).toEqual([
       52.7, 52.7, 52.7,
     ]);

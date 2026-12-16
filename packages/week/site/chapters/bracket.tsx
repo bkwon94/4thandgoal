@@ -1,8 +1,3 @@
-/**
- * One bracket of a playoff week: the tree of the whole bracket, the place games under it, then the games of the page
- * week as cards with the recap in place. One part draws the winners bracket and the toilet bowl.
- * On a phone the tree flows down, one round under the other. From the tablet tier it flows from left to right.
- */
 import { cn } from "@cpc/design/lib/utils";
 import { Card } from "@cpc/design/parts/card";
 import { OpenCard } from "@cpc/design/parts/open-card";
@@ -42,12 +37,9 @@ type BracketProps = {
   kind: BracketKind;
   rounds: BracketRound[];
   week: number;
-  // The count of the teams of the league. The toilet bowl counts its places from last.
   teams: number;
   avatars: AvatarMap;
-  // The games of the week with their recaps. A bracket game holds the same recap, and the card shows it once.
   matchups: Matchup[];
-  // The fees of the toilet bowl. A client with no fees passes none, and no text names a fee.
   fees?: Fees;
 };
 
@@ -58,8 +50,6 @@ const COLUMNS: Record<number, string> = {
   4: "tablet:grid-cols-4",
 };
 
-/* The rows of each column from the tablet tier: one row per game of the widest round, so the centers of a pair of games
-   and of the game that they feed line up across the columns. */
 const ROWS: Record<number, string> = {
   1: "tablet:grid-rows-1",
   2: "tablet:grid-rows-2",
@@ -71,11 +61,6 @@ const SPANS: Record<number, string> = {
   4: "tablet:row-span-4",
 };
 
-/* The lines between two rounds, from the tablet tier. A game that feeds one game of the same count draws a line right
-   across the gap. A pair of games that feeds one game draws an elbow: a line right to the middle of the gap, then a line
-   to the middle of the pair. The fed game draws the last line from the middle of the gap into its box. The column gap is
-   sp-4 and the row gap is sp-2, so the middle of the gap is sp-2 out and the middle of the pair is sp-1 past each cell.
-   Each line is an element, not a pseudo element, because axe cannot read the color behind a text over a pseudo element. */
 const LINE = "tablet:block bg-divider pointer-events-none absolute hidden";
 const LINES = {
   straight: [{ line: "out", className: "top-1/2 left-full h-px w-sp-4" }],
@@ -155,8 +140,6 @@ function SafeMark() {
   );
 }
 
-/* The low tone marks the team that moves toward last place or that owes a fee. The high tone marks a team that goes
-   on or is safe. */
 const LOW = "bg-status-out-tint text-status-out-ink";
 const HIGH = "bg-status-in-tint text-status-in-ink";
 
@@ -182,10 +165,6 @@ function Pill({ children, tone }: { children: string; tone: string }) {
   );
 }
 
-/* One side of a game of the tree: the seed, the name, and the score. On a phone the score sits under the name, and the
-   name clamps at two lines. From the tablet tier the score floats right, so the name wraps under it and takes two full
-   lines before it cuts. A side with no team yet names the team that it waits for. A fee shows only once the game has its
-   result: before it, the cards and the text under the heading say what each team owes at least. */
 function TreeSide({
   kind,
   game,
@@ -239,7 +218,6 @@ function TreeSide({
       {/* oxlint-disable-next-line design/no-arbitrary-value -- two lines of the name, the clamp of the float layout */}
       <div className="gap-sp-1 text-row tablet:block tablet:max-h-[2lh] tablet:overflow-hidden flex min-w-0 flex-col-reverse leading-tight">
         {side.score !== null && (
-          // The score comes first, so it can float, and a screen reader hears it after the name.
           <span
             aria-hidden="true"
             className="gap-sp-1 tablet:float-right tablet:ml-sp-2 inline-flex items-center self-end font-mono tabular-nums"
@@ -263,9 +241,6 @@ function TreeSide({
   );
 }
 
-/* One game box of the tree or of the place games. The game of the page week takes the brand edge. A box of the tree has
-   no header, because the title of its round names it and its week. A place game sits outside the rounds, so its header
-   names the game and its week, and says Next for a game of next week. */
 function TreeGame({
   kind,
   game,
@@ -423,8 +398,6 @@ function PlaceGames(props: {
   );
 }
 
-/* One team of a card: the avatar, the full name, the seed, the outcome, the fee, and the score. The name wraps and
-   never cuts, so a long name reads in full here. */
 function CardSide({
   team,
   seed,
@@ -574,7 +547,6 @@ function ByeCard({
   );
 }
 
-/* The list of the names, with "and" before the last: "toot toot and Hooked on BoNix". */
 const names = (teams: Team[]) =>
   teams.length < 2
     ? (teams[0]?.name ?? "")
@@ -583,7 +555,6 @@ const names = (teams: Team[]) =>
         .map((team) => team.name)
         .join(", ")} and ${teams.at(-1)!.name}`;
 
-/* The text under the title: the rule of the bracket, the byes of round 1, and the fees of the toilet bowl. */
 function intro(kind: BracketKind, rounds: BracketRound[], teams: number, fees?: Fees): string[] {
   if (kind === "winners") {
     const byes = rounds[0]?.byes ?? [];
@@ -608,7 +579,6 @@ function intro(kind: BracketKind, rounds: BracketRound[], teams: number, fees?: 
   return lines;
 }
 
-/* The id of the chapter of a bracket. The rail and the answers of the front door link to it. */
 export const bracketChapterId = (kind: BracketKind) =>
   kind === "winners" ? "winners-bracket" : "toilet-bowl";
 

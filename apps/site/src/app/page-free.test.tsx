@@ -1,7 +1,3 @@
-/**
- * Tests for the free answer of the front door at /. Each test renders the page with the fixed copy of the published data of cpc,
- * and the free route plays a stream that the API recorded in a live run with the real Jev and the real Claude.
- */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -22,14 +18,10 @@ import { MISS_LEAD } from "./front-door/miss-card";
 import { FIXING_LINE } from "./front-door/free-answer";
 import HomePage from "./front-door/door-page";
 
-/* The path to "Checked" holds "Checking" for HOLD_MS after the stream, and a loaded CPU can take seconds for the
-   renders before it. So each wait for an Answer gets 8 s, inside a test limit of 15 s. */
 setDefaultTimeout(15_000);
 
 useFakeClock();
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
-   sets the folder, and the preload puts the real one back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
 const PASSPHRASE = "cornerstone-test";
@@ -37,7 +29,6 @@ const fetchStub = mock();
 const routes: unknown[] = [];
 const streams: (() => Response)[] = [];
 
-// The path comes from this file and not from the working folder, because the tests point the working folder at the fixed copy.
 const recorded = (name: string) =>
   readFileSync(join(__dirname, "..", "fixtures", "free-answer", `${name}.sse`), "utf8");
 const freeCalls = () => fetchStub.mock.calls.filter(([url]) => String(url).endsWith("/ask/free"));
@@ -48,7 +39,6 @@ function sse(body: ReadableStream<Uint8Array> | string): Response {
   });
 }
 
-/* The route of the question, then the recorded stream of its free answer. */
 function freeWith(name: string, body: { team?: number | null; suggestion?: string | null } = {}) {
   routes.push({
     route: "free",
@@ -70,8 +60,6 @@ async function ask(question: string) {
   fireEvent.submit(box);
 }
 
-/* The time that `text` first shows on the page, as a MutationObserver sees each change, so a state that shows for one
-   render only is still seen. */
 function watchFor(text: string) {
   const seen: { at: number | null } = { at: null };
   const observer = new MutationObserver(() => {
@@ -82,7 +70,6 @@ function watchFor(text: string) {
   return seen;
 }
 
-/* No box from the element down fades from 0 or blurs, so the card shows as it ended. */
 function expectShown(element: HTMLElement) {
   for (const box of [element, ...element.querySelectorAll<HTMLElement>("*")]) {
     expect(box.style.opacity).not.toBe("0");
@@ -90,7 +77,6 @@ function expectShown(element: HTMLElement) {
   }
 }
 
-/* Whether `text` ever shows on the page with no "Checked" mark, as a MutationObserver sees each change. */
 function watchEarly(text: string) {
   const seen = { early: false };
   const observer = new MutationObserver(() => {
@@ -172,7 +158,6 @@ describe("the free answer of Lil Fridge", () => {
     render(<HomePage />);
     await ask("highest scoring team this season");
     const answer = await articleWith("highest scoring team this season", "Checked");
-    // Bo Girds has 921.62 points for in weeks 1 to 8 of the standings data, the most of the 12 teams.
     expect(answer.textContent).toContain(
       "Bo Girds has scored the most points this season, with 921.62",
     );
@@ -200,7 +185,6 @@ describe("the free answer of Lil Fridge", () => {
     await ask("how's Bo Girds doing");
     const answer = await articleWith("how's Bo Girds doing", "Checked");
     expect(answer.textContent).toContain("Bo Girds is 9-7");
-    // The chip opens the season of Bo Girds, not of Lil Fridge.
     fireEvent.click(within(answer).getByRole("button", { name: /Your season.*Bo Girds/ }));
     const season = await screen.findByRole("article", { name: "Your season" });
     expect(season.textContent).toContain("9-7");
@@ -239,11 +223,8 @@ describe("the free answer of Lil Fridge", () => {
     render(<HomePage />);
     await ask("week 1 results");
     await articleWith("week 1 results", "Checked");
-    // The recorded stream sends "checking" and "checked" in one read, so only the hold shows "Checking".
     expect(checking.at).not.toBeNull();
     expect(checked.at! - checking.at!).toBeGreaterThanOrEqual(500);
-    // The kept card takes the place of the live card in the commit that saves the Thread. It shows as the live card
-    // ended, with no fade from 0 and no blur.
     await waitFor(
       () => {
         expect(localStorage.getItem("cpc.thread")).toContain("you beat NFC Least");
@@ -328,7 +309,6 @@ describe("the free answer of Lil Fridge", () => {
     );
     render(<HomePage />);
     await ask("week 1 results");
-    // Each part up to the check is in, so the steps and "Checking" show, and no word of the text shows yet.
     const held = await articleWith("week 1 results", "Checking");
     expect(within(held).getByRole("list", { name: "Steps" })).toBeTruthy();
     expect(held.querySelectorAll(".stream-word")).toHaveLength(0);
@@ -338,8 +318,6 @@ describe("the free answer of Lil Fridge", () => {
     const answer = await articleWith("week 1 results", "you beat NFC Least");
     expect(answer.textContent).toContain("Checked");
     expect(answer.querySelectorAll(".stream-word").length).toBeGreaterThan(10);
-    // The whole text shows in one read, and its words sweep in one after another, so each word plays its own blur
-    // and not one block. The sweep takes no more than --duration-very-slow.
     const delays = [...answer.querySelectorAll<HTMLElement>(".stream-word")].map((word) =>
       parseFloat(word.style.animationDelay || "0"),
     );
@@ -354,7 +332,6 @@ describe("the free answer of Lil Fridge", () => {
     const { unmount } = render(<HomePage />);
     await ask("week 1 results");
     await articleWith("week 1 results", "Checked");
-    // The Thread keeps the answer once the stream ends, a moment after the mark shows.
     await waitFor(() => expect(localStorage.getItem("cpc.thread")).toContain("you beat NFC Least"));
     unmount();
     render(<HomePage />);
@@ -397,9 +374,7 @@ describe("the block of a free answer (H27)", () => {
     expect(rows[0].textContent).toContain("RB");
     expect(rows[0].textContent).toContain("183.4");
     expect(rows[8].textContent).toContain("On IR, can't play");
-    // The block waits for the check with the text, so no row shows early (H10).
     expect(early.early).toBe(false);
-    // The display tool never shows as a step.
     expect(
       within(within(answer).getByRole("list", { name: "Steps" })).getAllByRole("listitem"),
     ).toHaveLength(1);
@@ -476,7 +451,6 @@ describe("the transaction feed of a free answer (AT-35)", () => {
     const feed = within(answer).getByRole("list", { name: "Week 10 moves" });
     const rows = within(feed).getAllByRole("listitem");
     expect(rows).toHaveLength(5);
-    // Newest first, each row names its kind, its team, and what it added and dropped.
     expect(rows[0].textContent).toContain("Free agent");
     expect(rows[0].textContent).toContain("Puka Deez");
     expect(rows[0].textContent).toContain("Tutu Atwell");
@@ -529,8 +503,6 @@ describe("the transaction feed of a free answer (AT-35)", () => {
   });
 });
 
-/* A free answer whose checked text is `text`, in the parts that the API streams for a live run: one step, the text,
-   then the check. */
 function textWith(text: string) {
   routes.push({
     route: "free",
@@ -556,7 +528,6 @@ function textWith(text: string) {
   );
 }
 
-/* The text block of the Answer: the one element that holds the text marks. */
 function textBlockOf(answer: HTMLElement) {
   const block = answer.querySelector<HTMLElement>("[data-text-block]");
   expect(block).not.toBeNull();
@@ -592,11 +563,9 @@ describe("the text block of an Answer", () => {
       ]);
       expect(block.textContent).not.toContain("*");
     };
-    // The live card sweeps each word in, inside its marks.
     const live = await articleWith("how is my team", "Checked");
     await waitFor(() => expectMarks(live));
     expect(textBlockOf(live).querySelector("strong .stream-word")?.textContent).toBe("3rd");
-    // The kept card takes the place of the live card, and a reload shows the same marks with no stream.
     await waitFor(
       () => expect(localStorage.getItem("cpc.thread")).toContain("Kenneth Walker III"),
       { timeout: 8000 },
@@ -640,7 +609,6 @@ describe("the text block of an Answer", () => {
     expect(block.querySelectorAll("a, img, h1, h2, h3, h4, h5, h6, b, script, table")).toHaveLength(
       0,
     );
-    // Only the elements of the allowlist reach the page.
     const tags = new Set(
       [...block.querySelectorAll("*")].map((element) => element.tagName.toLowerCase()),
     );

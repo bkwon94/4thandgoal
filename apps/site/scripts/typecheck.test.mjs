@@ -1,7 +1,3 @@
-/**
- * Tests the type check script of the site: it runs `next typegen`, then `bun check`, and it fails on a type error.
- * The error case points the script at a scratch project, so the real code stays untouched.
- */
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -23,7 +19,6 @@ describe("the type check script", () => {
   });
 
   it("calls the type checker, not a script named check", () => {
-    // Without the flag, `bun check` runs the package script `check` and skips the type check.
     expect(script).toContain("bun check --no-script");
   });
 
@@ -39,11 +34,10 @@ describe("the type check script", () => {
       join(scratch, "bad.ts"),
       "const ok = 1;\nconst name: string = 42;\nexport { ok, name };\n",
     );
-    // pnpm adds the extra argument to the end of the script, so it reaches `bun check`.
     const run = spawnSync("pnpm", ["run", "typecheck", "-p", scratch], {
       cwd: site,
       encoding: "utf8",
-      // The CI format of `bun check` prints a GitHub annotation, and the test reads the plain format. The plain format reads `bad.ts(2,7)`. The format of an AI agent session reads `file="bad.ts" line="2"`.
+      // WARNING: bun check prints GitHub annotations when GITHUB_ACTIONS is set, so the test unsets it to read the plain format.
       env: { ...process.env, GITHUB_ACTIONS: undefined },
     });
     expect(run.status).not.toBe(0);

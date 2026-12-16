@@ -1,7 +1,3 @@
-/**
- * Runs the real Oxlint config of the repo root on the fixtures of the site test rules, one bad and one good fixture
- * per rule. One lint run covers each fixture. Each case checks the rule name, the line, and the fix in the output.
- */
 import { beforeAll, describe, expect, it } from "bun:test";
 import { lintFixture } from "./design-rule-lint";
 
@@ -44,10 +40,7 @@ const RULES = [
   },
 ];
 
-/*
- * Each Oxlint report starts with "x <rule>: <message>" and names its place on the next line as "[<path>:<line>:<column>]".
- * With CI set, Oxlint uses its graphical theme, and the mark is "×" in place of "x".
- */
+// WARNING: Oxlint uses its graphical theme when CI is set and marks a report with × in place of x, so the regex takes both.
 function reportsOf(output: string): { rule: string; place: string; text: string }[] {
   return output.split(/\n(?=\s+[x×] )/).flatMap((text) => {
     const head = text.match(/[x×] (\S+\(\S+\)):/);

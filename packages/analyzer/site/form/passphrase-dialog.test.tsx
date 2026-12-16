@@ -1,7 +1,3 @@
-/**
- * Tests for the passphrase dialog of the analyzer. It is the shared Sheet, which the Drawer renders with a side.
- * It is a gate, so Escape leaves it open, the Drawer lifts it above the keyboard, and the field and the submit still work.
- */
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import "@cpc/design/ui/sheet-jsdom";
@@ -31,7 +27,6 @@ describe("the passphrase dialog of the analyzer", () => {
   it("leaves the lift above the keyboard to the Drawer, so the content keeps its height", () => {
     render(<PassphraseDialog open onSubmit={noop} />);
     const content = screen.getByRole("dialog", { name: "League Passphrase" });
-    // The Drawer sets the top of the content inline, so a bottom offset would squash the content and push the field off the screen.
     expect(content.style.bottom).toBe("");
     expect(content.parentElement?.style.inset).toContain("var(--keyboard-inset");
   });

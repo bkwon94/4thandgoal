@@ -1,7 +1,3 @@
-/**
- * Tests for the data of the Matchup scene, built from the real week 8 page of CPC.
- * They check the lights, the median guide, the flare, the label at rest, and the margin mark that the hero draws.
- */
 import { describe, expect, it } from "bun:test";
 import {
   type SceneRect,
@@ -53,7 +49,6 @@ describe("matchupScene", () => {
   });
 });
 
-/* True when two rectangles share any area. Rectangles that only touch at an edge do not overlap. */
 function overlaps(a: SceneRect, b: SceneRect): boolean {
   return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 }
@@ -79,9 +74,6 @@ describe("the labels of the Matchup of week 8", () => {
   const scene = matchupScene(week8);
   const margin = scene.margin!;
 
-  // The band of the scene on a phone of 375px, inside the gutter and the side space of the hero, then a wider phone,
-  // the open middle at the tablet width, and a box of 1100px, where the label of London Cooking once covered the
-  // light of The Blue Tent. The labels take the width of the mono font, about 0.6 of 12px per character.
   it.each([
     { width: 293, height: 200, padding: 16 },
     { width: 343, height: 200, padding: 16 },
@@ -108,7 +100,6 @@ describe("the labels of the Matchup of week 8", () => {
   });
 });
 
-/* The square that a light takes, as the margin mark keeps clear of it: 6px on each side of its center. */
 function around(point: { x: number; y: number }): SceneRect {
   return { x: point.x - 6, y: point.y - 6, width: 12, height: 12 };
 }
@@ -117,7 +108,6 @@ describe("the margin mark of week 8", () => {
   const scene = matchupScene(week8);
   const margin = scene.margin!;
 
-  // The band of the scene on a phone of 375px, and the open middle of the hero at the laptop width.
   it.each([
     { width: 293, height: 200, padding: 16 },
     { width: 343, height: 200, padding: 16 },
@@ -127,8 +117,6 @@ describe("the margin mark of week 8", () => {
     "overlaps no label of the two teams in a box of $width by $height, also while the winner is selected",
     (box) => {
       const points = placeLights(scene, box);
-      // The label at rest is the label of the winner. A tap on the winner or on the loser shows that label too.
-      // The canvas places each label clear of the other lights, so the test takes the same place.
       const labels = [margin.from, margin.to].map((index) =>
         placeLightLabel(points, index, estimateTextSize(scene.lights[index].label), box),
       );
@@ -198,7 +186,6 @@ describe("the layout of the scene of week 8", () => {
       expect(blocked.filter((rect) => overlaps(label, rect))).toEqual([]);
       expect(label.x).toBeGreaterThanOrEqual(0);
       expect(label.x + label.width).toBeLessThanOrEqual(box.width);
-      // The label sits directly over or under the line, so it reads as the name of the line.
       const line = layout.guides[0].points[0].y;
       expect(
         Math.min(Math.abs(label.y + label.height - line), Math.abs(label.y - line)),

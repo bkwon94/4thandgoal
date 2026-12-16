@@ -1,7 +1,3 @@
-/**
- * Tests for the Top Performers chapter. They render the fixture entry and spread variants of it.
- * They read the rows a reader sees: the order, the quiet lines, the numbers, and the empty line.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import type { Manager } from "../schema/manager-types";
@@ -12,7 +8,6 @@ afterEach(() => {
   cleanup();
 });
 
-/* The first fixture entry as a joined manager. The join fields do not show in this chapter. */
 const manager = {
   ...fixture.managers[0],
   standing: 1,
@@ -22,7 +17,6 @@ const manager = {
   odds_change: null,
 } as Manager;
 
-/* The text of each row in order, one string per line of the row. */
 function rowLines() {
   const list = screen.getByRole("list");
   return within(list)

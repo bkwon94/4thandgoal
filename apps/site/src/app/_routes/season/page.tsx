@@ -1,8 +1,3 @@
-/**
- * The season page at /<season>/: a link to each page of one season, then each week of it, newest first. It is the way
- * to a past season, so a reader reaches each page of that season in two taps from the menu.
- * The client build writes its route file when the client takes week and a season has a published week.
- */
 import type { Metadata } from "next";
 import { DicesIcon, FileTextIcon, TrophyIcon, UsersIcon, type LucideIcon } from "lucide-react";
 import { TopBand } from "@cpc/design/shell/top-band";
@@ -23,7 +18,6 @@ import { WeekList, weekCount } from "@/app/week-list";
 
 type Props = { params: Promise<{ season: string }> };
 
-/* One page of a season: its package, the seasons that have its file, its link, and its tile. */
 type SeasonPart = {
   pkg: PackageName;
   seasons: () => string[];
@@ -33,7 +27,6 @@ type SeasonPart = {
   line: string;
 };
 
-/* The pages of a season, in the order of the menu. The icons match the rows of the menu sheet. */
 const PARTS: SeasonPart[] = [
   {
     pkg: "rankings",
@@ -69,7 +62,6 @@ const PARTS: SeasonPart[] = [
   },
 ];
 
-/* The parts that the client takes and that the season has the file of. A part with no file has no route, so no tile. */
 function partsOf(season: string): SeasonPart[] {
   return PARTS.filter(
     (part) =>
@@ -95,10 +87,8 @@ export default async function SeasonPage({ params }: Props) {
   return (
     <>
       <TopBand {...shellProps(season)} pageHref={seasonHref(season)} />
-      {/* The page color fills the width under the band, so the cards sit on the page in both themes. */}
       <div className="bg-page">
         <PageColumn>
-          {/* The intro and the chapters of the home page, so a past season reads as the home page of its year. */}
           <div className="gap-sp-6 px-gutter pt-sp-4 pb-sp-6 tablet:px-0 flex flex-col">
             <Rise step={0} className="gap-sp-1 flex flex-col">
               <span className="text-meta tracking-caps text-mute font-mono leading-tight uppercase">
@@ -108,7 +98,6 @@ export default async function SeasonPage({ params }: Props) {
             </Rise>
             {parts.length > 0 && (
               <HomeChapter id="pages" title="Season pages">
-                {/* Two tiles per row, as the Tools chapter of the home page. */}
                 <div className="gap-sp-2 grid grid-cols-2">
                   {parts.map((part) => (
                     <HomeTile

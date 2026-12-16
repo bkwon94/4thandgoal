@@ -1,15 +1,3 @@
-/**
- * The season states of the CLI verify. Each state is a temp root with a copy of one client, its schemas, and data/nfl, in
- * which the client has a second season or a past season. The site build reads the root through CLIENT_ROOT, and the
- * local API through CORNERSTONE_REPO, so no file under clients/ changes.
- *
- * The season of a state is the newest season table of the client.toml of the repo. The states:
- * - table-only: a table of the next season, a copy of the table of the season, and an empty published folder of it.
- * - two-seasons: that table, with weeks 06 and 07 and the season files of the season copied as the next season.
- * - past-season: each season folder, the season table, and each season value named as the season before.
- * - playoff-15, playoff-16, and playoff-17: cpc with the season 2025 alone, built by the pipeline from the fixture
- *   playoffs-2025 from week 14 to that week and published, as the weekly build and the publish leave it.
- */
 import { spawnSync } from "node:child_process";
 import {
   constants,
@@ -35,7 +23,6 @@ const COPIED_SEASON_FILES = {
   data: ["league.json"],
 };
 
-/* A season key of a JSON file with its value, a number or a quoted text: "season": 2026 or "league_season": "2026". */
 const SEASON_VALUE = /("(?:league_)?season"\s*:\s*)("?)(\d{4})\2(?=\s*[,}\]])/g;
 
 function rewriteSeason(dir, from, to) {
@@ -52,7 +39,6 @@ function rewriteSeason(dir, from, to) {
 
 const copy = (from, to) => cpSync(from, to, { recursive: true, mode: constants.COPYFILE_FICLONE });
 
-/* The folders that hold one folder per season: published/, data/, and build/ of the client, and data/nfl/ of the root. */
 const seasonParents = (root, slug) => [
   join(root, "clients", slug, "published"),
   join(root, "clients", slug, "data"),
@@ -60,7 +46,6 @@ const seasonParents = (root, slug) => [
   join(root, "data", "nfl"),
 ];
 
-/* A new season table holds only the provider and the league id. The Lock and the Deadline week belong to one season. */
 function addNextTable(values, season, next) {
   const { provider, league_id } = values.seasons[season];
   values.seasons = { ...values.seasons, [next]: { provider, league_id } };
@@ -95,11 +80,9 @@ function renamePastSeason(values, root, slug, season, past) {
 const PLAYOFF_STATE = /^playoff-(\d+)$/;
 const PLAYOFF_FIXTURE = join(REPO_ROOT, "apps", "pipeline", "tests", "fixtures", "playoffs-2025");
 const PLAYOFF_BUILD = join(REPO_ROOT, "apps", "pipeline", "tests", "playoffs.py");
-// "uv run --exact" removes the packages of other members, so a run in the shared .venv breaks a check that runs beside it.
+// WARNING: uv run --exact removes the packages of other workspace members, so a run in the shared .venv breaks a check beside it.
 const PLAYOFF_ENV = join(REPO_ROOT, ".venv-season-state");
 
-/* The season of the fixture alone: each season folder of the client goes, and the table names the fixture league. Then
-   the pipeline builds weeks 14 to `week` with no Claude call and no network call, and publishes them. */
 function playoffSeason(values, root, slug, week) {
   if (slug !== "cpc")
     throw new CliError(2, `the playoff states hold the fixture of cpc, not ${slug}`, {
@@ -128,7 +111,6 @@ function playoffSeason(values, root, slug, week) {
     );
 }
 
-/* Makes the temp root of the state for the client `slug`, and gives its path. The caller removes it. */
 export function seasonRoot(state, slug = "cpc") {
   if (!SEASON_STATES.includes(state))
     throw new CliError(
@@ -162,8 +144,6 @@ export function seasonRoot(state, slug = "cpc") {
   return root;
 }
 
-/* The season that the placeholder <season> of a recipe names: the current season of the client of the instance, in the
-   root of its season state, or of cpc of the repo with no instance (ADR 0045). */
 export function recipeSeason(instance) {
   const root = instance?.season?.root ?? REPO_ROOT;
   const slug = instance?.client ?? "cpc";
@@ -174,7 +154,6 @@ export function recipeSeason(instance) {
   );
 }
 
-/* The command season-root: it makes the temp root of one state and prints its path. */
 export async function seasonRootCommand({ flags }, { write }) {
   const client = flags.client ?? "cpc";
   const root = seasonRoot(flags.state, client);

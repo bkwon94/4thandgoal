@@ -1,7 +1,3 @@
-/**
- * Tests for the trade form, the Stack: the teams row, the cards, the sheets, the grade bar, the post body, and each error state.
- * fetch is a test stub, and each test reads the screen. A test opens a sheet with a click on its button.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
@@ -21,7 +17,6 @@ import {
 } from "./form-steps";
 import { TradeForm } from "./trade-form";
 
-// The finder flag is a prop from the page, so each render passes the flag the test sets.
 let finderOn = false;
 
 const player = (id: string, name: string, position = "WR") => ({
@@ -56,9 +51,7 @@ const TEAMS: Team[] = [
   },
 ];
 
-/* A clock for `setTimeout` and `clearTimeout` only. The fake timers of `bun:test` drop a timer that is still pending when
-   they end, and a frame would then wait for ever. The preload keeps its frame timer on the real `setTimeout`. The spies end
-   with the test. */
+// WARNING: bun:test fake timers drop pending timers at the end, and Framer Motion then stalls, so this clock fakes only setTimeout and clearTimeout.
 function fakeTimeouts() {
   let now = 0;
   let lastId = 0;
@@ -72,7 +65,6 @@ function fakeTimeouts() {
     pending.delete(id);
   }) as unknown as typeof clearTimeout);
   return {
-    // Runs each timer that falls due within `ms`, in order, as the timers that they set may fall due too.
     advance(ms: number) {
       const end = now + ms;
       for (;;) {
@@ -96,7 +88,6 @@ function answer(status: number, body: unknown = {}, headers: Record<string, stri
   fetchStub.mockResolvedValueOnce(new Response(JSON.stringify(body), { status, headers }));
 }
 
-/* The card of a side, named by its heading. */
 const card = (side: SideTitle) => screen.getByRole("region", { name: `${side} gets` });
 const submit = () => screen.getByRole("button", { name: "Grade the Trade" }) as HTMLButtonElement;
 const sheet = () => screen.getByRole("dialog");
@@ -104,24 +95,19 @@ const regrade = () =>
   within(screen.getByRole("dialog", { name: "Edit the trade" })).getByRole("button", {
     name: "Regrade the Trade",
   }) as HTMLButtonElement;
-/* A result hides the form, so a test taps Edit in the header of The Sides to change the trade. */
 const edit = () => fireEvent.click(screen.getByRole("button", { name: "Edit the trade" }));
-/* The elements that asked to scroll into view. jsdom does no layout and has no scrollIntoView, so each test records them. */
 let scrolled: Element[] = [];
 
-/* Adds a side with a team through "+". */
 async function addTeam(team: string) {
   fireEvent.click(screen.getByRole("button", { name: "Add a team" }));
   await chooseTeam(team);
 }
 
-/* The filled hero slots of a hero, in the order of the markup. */
 const slotsOf = (hero: HTMLElement) =>
   [...hero.querySelectorAll("[data-hero-slot]")].map((slot) => slot.getAttribute("data-hero-slot"));
 const slotText = (hero: HTMLElement, slot: string) =>
   hero.querySelector(`[data-hero-slot=${slot}]`)?.textContent;
 
-/* The row of a team on the stage of a hero, and the src of each player headshot in it. The team avatar is not a headshot. */
 const stageRow = (hero: HTMLElement, team: string) =>
   [...hero.querySelectorAll("[data-mesh-anchor]")].find(
     (row) => row.querySelector("[data-stage-team]")?.textContent === team,
@@ -134,13 +120,11 @@ const stageHeadshots = (el: HTMLElement) =>
 const removeButton = (name: string) =>
   screen.getByRole("button", { name: `Remove ${name}` }) as HTMLButtonElement;
 
-/* The text of each row of a card. */
 const rowsOf = (side: SideTitle) =>
   within(screen.getByRole("list", { name: `Players ${side} gets` }))
     .queryAllByRole("listitem")
     .map((item) => item.textContent);
 
-/* The main trade of p1 for p4: my team gets Ben Two, and the other team gets Ana One. */
 const TRADE = {
   mine: "Pukancun on 3",
   other: "Blitz Bakers",
@@ -171,7 +155,6 @@ afterEach(() => {
   cleanup();
 });
 
-/* A find stream that sends the first step and the document, then ends, as the find stream of the API does. */
 function findStream(doc: unknown) {
   const encoded = (part: unknown) => new TextEncoder().encode(`data: ${JSON.stringify(part)}\n\n`);
   const body = new ReadableStream<Uint8Array>({
@@ -294,13 +277,11 @@ describe("TradeForm", () => {
     expect(rowsOf("Team Two")).toEqual([]);
     expect(screen.getByText("Each team gives and gets at least one player.")).toBeTruthy();
     expect(submit().disabled).toBe(true);
-    // No card can add a player before both sides have a team.
     expect(addPlayer("Your Team").disabled).toBe(true);
   });
 
   it("keeps the bar off until the teams arrive, so a grade never starts with an empty stage (AT-29)", () => {
     cleanup();
-    // A link fills the Stack before the rosters arrive. The trade is complete, but the stage and the lines need the teams.
     const prefill = [
       { id: 0, rosterId: 4, gets: [{ playerId: "p4", fromSide: 1 }] },
       { id: 1, rosterId: 12, gets: [{ playerId: "p1", fromSide: 0 }] },
@@ -321,7 +302,6 @@ describe("TradeForm", () => {
       "Punt PunksCy",
     ]);
     expect(rows[0].querySelector("img")!.getAttribute("src")).toBe("https://cdn.test/ana.png");
-    // A team with no avatar shows the default image.
     expect(rows[1].querySelector("img")!.getAttribute("src")).toContain(
       "/images/avatar-default.svg",
     );
@@ -396,12 +376,10 @@ describe("TradeForm", () => {
     fireEvent.click(addPlayer("Team Two"));
     const open = within(await screen.findByRole("dialog"));
     const chips = within(open.getByRole("group", { name: "Position" })).getAllByRole("button");
-    // The pressed chip All holds the Tab stop of the row. Each other chip leaves the Tab order.
     expect(chips.map((chip) => chip.tabIndex)).toEqual([0, -1, -1, -1, -1, -1]);
     chips[0].focus();
     fireEvent.keyDown(chips[0], { key: "ArrowRight" });
     expect(document.activeElement).toBe(chips[1]);
-    // The chip filters the list, and a second press of the pressed chip keeps it, so the row always has one chip on.
     fireEvent.click(chips[1]);
     fireEvent.click(chips[1]);
     expect(chips[1].getAttribute("aria-pressed")).toBe("true");
@@ -470,7 +448,6 @@ describe("TradeForm", () => {
       within(await screen.findByRole("dialog")).getByRole("checkbox", { name: /Ben Two/ }),
     );
     const dim = document.querySelector<HTMLElement>('[data-slot="drawer-backdrop"]')!;
-    // A tap is a press, a release, and a click, as in a browser. The press closes the sheet and removes the dim, so the click lands on the page.
     const mouse = { pointerId: 1, pointerType: "mouse", button: 0 };
     fireEvent.pointerDown(dim, mouse);
     fireEvent.pointerUp(dim, mouse);
@@ -484,7 +461,6 @@ describe("TradeForm", () => {
     await pickTeam("Team Two", "Blitz Bakers");
     await pickPlayers("Your Team", "Blitz Bakers", "Ben Two", "Ben One");
     fireEvent.click(removeButton("Ben Two"));
-    // The row animates out, so it leaves the page a moment after the click.
     await waitFor(() =>
       expect(screen.queryByRole("button", { name: "Remove Ben Two" })).toBeNull(),
     );
@@ -504,16 +480,13 @@ describe("TradeForm", () => {
   });
 
   it("brightens the Ready halo with each check, reaches full only when the bar can grade, and dims on a remove", async () => {
-    // The halo is decoration, so it carries its level as data, and its opacity is the brightness the reader sees.
     const halo = () => document.querySelector<HTMLElement>("[data-halo]")!;
     const level = () => Number(halo().dataset.level);
     const orbit = () => document.querySelector("[data-orbit]");
     expect(level()).toBe(0);
-    // The orbit sweep turns only above level 0, so the off button has none.
     expect(orbit()).toBeNull();
     await pickTeam("Your Team", "Pukancun on 3");
     await pickTeam("Team Two", "Blitz Bakers");
-    // Two teams and no player: 2 of 6, brighter than no team and below full.
     expect(level()).toBeCloseTo(2 / 6, 2);
     expect(orbit()).not.toBeNull();
     expect(Number(halo().style.opacity)).toBeGreaterThan(0);
@@ -525,7 +498,6 @@ describe("TradeForm", () => {
     expect(halo().style.opacity).toBe("1");
     expect(submit().disabled).toBe(false);
     fireEvent.click(removeButton("Ben Two"));
-    // The remove takes the get of Your Team and the give of Team Two: 4 of 6.
     expect(level()).toBeCloseTo(4 / 6, 2);
     expect(Number(halo().style.opacity)).toBeLessThan(1);
     expect(submit().disabled).toBe(true);
@@ -595,7 +567,6 @@ describe("TradeForm", () => {
   it("keeps the art layer and the brackets in the title hero before a grade, with no scene (AT-35, AT-44)", () => {
     const hero = screen.getByRole("region", { name: "Trade Analyzer" });
     expect(document.querySelectorAll("canvas[data-hero-scene]")).toHaveLength(0);
-    // The art layer holds the mesh, which draws the grid and the glow, and the four brackets sit in the corners.
     expect(hero.querySelectorAll("[data-hero-art='texture']")).toHaveLength(1);
     expect(hero.querySelectorAll("[data-hero-art='bracket']")).toHaveLength(4);
   });
@@ -613,12 +584,10 @@ describe("TradeForm", () => {
     await pickTrade(TRADE);
     fireEvent.click(submit());
     const hero = await screen.findByRole("region", { name: "Grading the Trade" });
-    // The mesh weighs the sides, so each side and the players it gets stay on the stage through the wait.
     expect(stageRow(hero, TRADE.mine)).toBeTruthy();
     expect(stageRow(hero, TRADE.other)).toBeTruthy();
     expect(stageHeadshots(stageRow(hero, TRADE.mine))).toEqual(["https://cdn.test/p4.png"]);
     expect(stageHeadshots(stageRow(hero, TRADE.other))).toEqual(["https://cdn.test/p1.png"]);
-    // The track of a sweep is aria-hidden, so the query includes hidden elements. An image with no alt is presentation too, so the query skips images.
     expect(
       within(hero)
         .queryAllByRole("presentation", { hidden: true })
@@ -660,7 +629,6 @@ describe("TradeForm", () => {
     await pickTrade(TRADE);
     fireEvent.click(submit());
     const heroRead = await screen.findByRole("region", { name: "The Read" });
-    // The rows replace the empty columns, so the hero holds one anchor per side and the dip of the reveal sits under a row.
     const rows = [...heroRead.querySelectorAll("[data-mesh-anchor]")];
     expect(rows.map((row) => row.querySelector("[data-stage-team]")?.textContent)).toEqual([
       "Pukancun on 3",
@@ -673,7 +641,6 @@ describe("TradeForm", () => {
     expect(stageHeadshots(rows[1] as HTMLElement)).toEqual([
       "https://sleepercdn.com/content/nfl/players/7569.jpg",
     ]);
-    // The avatar of a team comes from the teams of the league.
     expect(rows[0].querySelector("img")?.getAttribute("src")).toBe("https://cdn.test/ana.png");
   });
 
@@ -697,7 +664,6 @@ describe("TradeForm", () => {
     expect(await screen.findByText("Grading the Trade")).toBeTruthy();
     expect(screen.getByText("This can take up to a minute.")).toBeTruthy();
     expect(screen.queryByText(/chart/i)).toBeNull();
-    // The label turns to Grading… while the grade runs, and the button stays pending instead of natively disabled.
     const busy = screen.getByRole("button", { name: "Grading…" }) as HTMLButtonElement;
     expect(busy.getAttribute("aria-busy")).toBe("true");
     expect(busy.disabled).toBe(false);
@@ -724,8 +690,6 @@ describe("TradeForm", () => {
     const hero = await screen.findByRole("region", { name: "Grading the Trade" });
     const line = hero.querySelector(".t-think-text:last-child") as HTMLElement;
     expect(line.textContent).toBe("Weighing the sides");
-    // The lines sit inside a part that a screen reader skips. The page holds one status, the pending announcement of
-    // the grade button, so a screen reader hears one message.
     expect(line.closest("[aria-hidden=true]")).not.toBeNull();
     expect(within(hero).queryByRole("status")).toBeNull();
     await screen.findByText("Grading the trade", {}, { timeout: 2500 });
@@ -740,7 +704,6 @@ describe("TradeForm", () => {
   it("names a player, a team, or a manager of the trade in a stage line", async () => {
     fetchStub.mockReturnValueOnce(new Promise(() => {}));
     await pickTrade(TRADE);
-    // The clock starts after the picks, so the picks keep the real timers. The hero mounts in the click.
     const clock = fakeTimeouts();
     fireEvent.click(submit());
     const hero = screen.getByRole("region", { name: "Grading the Trade" });
@@ -774,7 +737,6 @@ describe("TradeForm", () => {
     expect(hero.querySelector("[aria-busy=true]")).not.toBeNull();
     expect(screen.queryByRole("heading", { level: 1, name: "Trade Analyzer" })).toBeNull();
     expect(screen.queryByRole("region", { name: "Who gets what" })).toBeNull();
-    // The stage of the hero shows the trade, so no fold line repeats it above the hero.
     expect(screen.queryByRole("group", { name: "The trade" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Edit the trade" })).toBeNull();
     expect(stageRow(hero, TRADE.mine)).toBeTruthy();
@@ -789,14 +751,12 @@ describe("TradeForm", () => {
     expect(within(heroRead).getByText("The read for Pukancun on 3")).toBeTruthy();
     expect(within(heroRead).getByRole("heading", { level: 2, name: "Lean yes" })).toBeTruthy();
     expect(within(heroRead).getByText("Fairness")).toBeTruthy();
-    // The read is the hero, so the title hero and the grading hero are gone.
     expect(screen.queryByRole("heading", { level: 1, name: "Trade Analyzer" })).toBeNull();
     expect(screen.queryByRole("region", { name: "Grading the Trade" })).toBeNull();
     expect(screen.queryByRole("region", { name: "Who gets what" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Grade the Trade" })).toBeNull();
     expect(screen.queryByRole("group", { name: "The trade" })).toBeNull();
     expect(screen.queryByRole("heading", { name: "The Trade" })).toBeNull();
-    // Edit sits in the header of The Sides, after its heading and before the tabs of the sides.
     const sides = screen.getByRole("heading", { level: 2, name: "The Sides" });
     const header = sides.parentElement as HTMLElement;
     const editButton = within(header).getByRole("button", { name: "Edit the trade" });
@@ -815,7 +775,6 @@ describe("TradeForm", () => {
     fireEvent.click(submit());
     const heroRead = await screen.findByRole("region", { name: "The Read" });
     expect(document.querySelectorAll("canvas[data-hero-scene]")).toHaveLength(0);
-    // The static hero: the texture layer holds the grid and the glow, and the four brackets sit in the corners.
     expect(heroRead.querySelectorAll("[data-hero-art='texture']")).toHaveLength(1);
     expect(heroRead.querySelectorAll("[data-hero-art='bracket']")).toHaveLength(4);
     edit();
@@ -843,7 +802,6 @@ describe("TradeForm", () => {
     let finish!: (response: Response) => void;
     fetchStub.mockReturnValueOnce(new Promise<Response>((resolve) => (finish = resolve)));
     await pickTrade(TRADE);
-    // The grade folds the form out of view, so the test holds each control before the tap.
     const controls = [
       slot("Your Team"),
       slot("Team Two"),
@@ -1020,7 +978,6 @@ describe("TradeForm", () => {
 
   it("aborts after 60 seconds, shows the timeout line, and the retry posts again", async () => {
     await pickTrade(TRADE);
-    // Only the timeout is fake. A fake clock for frames would leave Framer Motion on a stale time, so a later exit would stall.
     const clock = fakeTimeouts();
     fetchStub.mockImplementationOnce(
       (_url: string, init: RequestInit) =>
@@ -1062,7 +1019,6 @@ describe("TradeForm", () => {
   });
 });
 
-/* A trade of three or four sides. A fourth team lets the trade fill every side. */
 describe("TradeForm with three or four sides", () => {
   const FOUR_TEAMS: Team[] = [
     ...TEAMS,
@@ -1097,7 +1053,6 @@ describe("TradeForm with three or four sides", () => {
     await pickTwoTeams();
     fireEvent.click(screen.getByRole("button", { name: "Add a team" }));
     const list = within(await screen.findByRole("list", { name: "Teams" }));
-    // Every team shows, and the two teams of the trade are dimmed.
     expect(list.getAllByRole("button").map((b) => (b as HTMLButtonElement).disabled)).toEqual([
       true,
       true,
@@ -1228,15 +1183,12 @@ describe("TradeForm with three or four sides", () => {
   });
 });
 
-/* The finder cards hand their trade to the form. Each fixture finder trade is between roster 2 and one partner, so these tests render those teams.
-   The page owns the mode of the switch, so the tests hold it in a small parent, as the page does. */
 describe("TradeForm with the finder", () => {
   afterEach(() => {
     finderOn = false;
   });
 
   const [first] = findJson.trades;
-  // The partner of every fixture trade, as a pattern of its team name.
   const partnerName = first.sides[1].team;
   const partnerRow = new RegExp(partnerName);
   const pairTeams: Team[] = [
@@ -1245,12 +1197,10 @@ describe("TradeForm with the finder", () => {
       team: side.team,
       manager: `Manager ${side.roster_id}`,
       avatar: null,
-      // Every player of the fixture trades is on the roster of the side that gives him.
       players: findJson.trades.flatMap(
         (t) => t.sides.find((s) => s.roster_id === side.roster_id)!.gives,
       ),
     })),
-    // A third team lets a test add a third side.
     {
       roster_id: 99,
       team: "Third Wheel",
@@ -1279,15 +1229,12 @@ describe("TradeForm with the finder", () => {
     within(screen.getByRole("radiogroup", { name: "Mode" })).getByRole("radio", { name });
   const partnerButton = () => screen.getByRole("button", { name: /Trade with/ });
 
-  /* Taps "Find a trade" on the switch and waits for the Find hero. */
   async function toFind() {
     fireEvent.click(modeHalf("Find a trade"));
     await screen.findByRole("heading", { level: 1, name: "Trade Ideas" });
-    // The pill of the new hero moves to Find one frame after the swap.
     await waitFor(() => expect(modeHalf("Find a trade").getAttribute("aria-checked")).toBe("true"));
   }
 
-  /* Picks the fixture partner in the sheet of Find and waits for the sheet to close. */
   async function pickPartner() {
     fireEvent.click(partnerButton());
     const rows = within(await screen.findByRole("list", { name: "Partners" })).getAllByRole(
@@ -1358,8 +1305,6 @@ describe("TradeForm with the finder", () => {
     );
   });
 
-  /* Finds with the fixture partner and taps "See the Full Result" on a card. A card with a read shows it at once. A
-     card of a fallback has no read, so the form grades it, and the analyze route answers with the analyze fixture. */
   async function openCard(finderDoc: typeof findJson, index: number) {
     await pickTeam("Your Team", "All You Need Is Love");
     await toFind();
@@ -1389,14 +1334,12 @@ describe("TradeForm with the finder", () => {
     );
     expect(screen.queryAllByRole("article")).toHaveLength(0);
     expect(partnerButton().textContent).toContain("Every team");
-    // With no partner, the search runs over every other team, so Find stays on.
     expect(
       (screen.getByRole("button", { name: "Find a Trade" }) as HTMLButtonElement).disabled,
     ).toBe(false);
   });
 
   it("scrolls the result into view after a card opens its full result", async () => {
-    // jsdom has no scrollIntoView, so the test supplies one.
     const scrollIntoView = mock();
     Element.prototype.scrollIntoView = scrollIntoView;
     await openCard(findJson, 1);
@@ -1425,13 +1368,10 @@ describe("TradeForm with the finder", () => {
     const trade = findJson.trades[1];
     const read = screen.getByRole("region", { name: "The Read" });
     expect(read.textContent).toContain(trade.case!);
-    // The find stream is the one request. The read comes with the find.
     expect(fetchStub.mock.calls.map(([url]) => url)).toEqual([
       "https://api.example.test/clients/cpc/find-stream",
     ]);
-    // The read of a card shows in Grade mode, so Find leaves the page.
     expect(screen.queryByRole("heading", { name: "Trade Ideas" })).toBeNull();
-    // The form shows the trade of the card, so the picks match the read, and an edit grades it again.
     const [mine, theirs] = trade.sides;
     edit();
     expect(slot("Team Two").getAttribute("aria-label")).toContain(partnerName);
@@ -1445,7 +1385,6 @@ describe("TradeForm with the finder", () => {
 
   it("locks the switch in the grade wait and shows the eyebrow of the page, not Live", async () => {
     fetchStub.mockReturnValueOnce(new Promise(() => {}));
-    // Each player of the asker shows in each fixture trade, so the trade goes with the third team, whose one player is plain.
     await pickTeam("Your Team", "Third Wheel");
     await pickTeam("Team Two", partnerName);
     await pickPlayers("Your Team", partnerName, first.sides[1].gives[0].name);

@@ -1,7 +1,3 @@
-/**
- * Tests for the top and the end of a playoff week: the head of weeks 15 and 16, the champion of week 17, and the final
- * places with the fees. They render the golden playoff weeks of the cpc 2025 fixture.
- */
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "bun:test";
 import { playoff15, playoff16, playoff17 } from "../fixtures/week-page";

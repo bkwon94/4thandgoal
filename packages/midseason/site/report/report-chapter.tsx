@@ -1,8 +1,3 @@
-/**
- * A chapter of the midseason report: a region named by its level 3 heading, the part of the chapter, then its prose.
- * Each act holds its chapters, so the act title is the level 2 heading and each chapter sits one level under it.
- * A part of Quick hits sits one level under Quick hits, so it takes a level 4 heading.
- */
 import type { ReactNode } from "react";
 import { DURATION, RISE_EASE } from "@cpc/design/lib/motion";
 import { Reveal } from "@cpc/design/parts/reveal";
@@ -18,12 +13,9 @@ export function ReportChapter({
   blurb = null,
   children,
 }: {
-  // The id of the chapter, from its key, so a link can jump to it.
   id: string;
   title: string;
-  // A short line beside the heading, such as "Weeks 1 to 8".
   note?: string;
-  // The level of the heading: 3 for a chapter of an act, 4 for a part of Quick hits.
   level?: 3 | 4;
   blurb?: Blurb | null;
   children?: ReactNode;

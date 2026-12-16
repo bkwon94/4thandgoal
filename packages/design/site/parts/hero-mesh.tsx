@@ -10,8 +10,6 @@ import { useEffect, useRef } from "react";
 import { useMotionOff } from "../hooks/use-motion-off";
 import { type MeshDrive, runMesh } from "./mesh-canvas";
 
-/* `drive` sets the weights and the pulses of the mesh over time. With none, the mesh is the calm, flat grid of idle.
-   A new drive starts the runner again, so a caller keeps one drive for the life of a state, such as one grade wait. */
 export function HeroMesh({ drive }: { drive?: MeshDrive }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const probe = useRef<HTMLSpanElement>(null);
@@ -19,9 +17,6 @@ export function HeroMesh({ drive }: { drive?: MeshDrive }) {
 
   useEffect(() => {
     const hero = canvas.current?.closest("section");
-    // The runner pauses out of view with an IntersectionObserver. A browser with none, such as jsdom, draws no mesh,
-    // so the mesh never runs where it cannot pause. A browser with no canvas gets no context. Either way the hero shows
-    // its band color with the brackets.
     if (!canvas.current || !probe.current || !hero || typeof IntersectionObserver === "undefined")
       return;
     const ctx = canvas.current.getContext("2d");
@@ -32,7 +27,6 @@ export function HeroMesh({ drive }: { drive?: MeshDrive }) {
   return (
     <>
       <canvas ref={canvas} data-hero-mesh className="absolute inset-0 block size-full" />
-      {/* The probe: the runner reads the grid, the glow, the dot, and the pulse colors from it, and again on a switch of the theme. */}
       <span ref={probe} className="hidden">
         <span className="text-grid" />
         <span className="text-accent-glow" />

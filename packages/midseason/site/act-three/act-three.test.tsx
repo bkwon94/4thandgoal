@@ -1,7 +1,3 @@
-/**
- * Tests for the chapters of Act III on the real build of CPC 2026 week 8 in the package fixture.
- * They read what a manager sees: each team's games left with the opponents' records.
- */
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { midseason } from "../fixtures/midseason";
@@ -19,7 +15,6 @@ const SHELL = {
 const renderReport = () =>
   render(<MidseasonScreen report={midseason} shell={SHELL} pageHref="/2026/midseason/" />);
 
-/* The chapter of the fixture with the key `key`. */
 function chapterOf<K extends MidseasonChapter["key"]>(
   key: K,
 ): Extract<MidseasonChapter, { key: K }> {

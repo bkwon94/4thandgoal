@@ -1,7 +1,3 @@
-/**
- * Tests for the home part of the midseason package. Each test builds a temp public/ folder from the real week 6 page
- * and the real midseason fixture of CPC week 8, then reads the part that the home page gets for the latest week.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import fixture from "@cpc/midseason/fixtures/midseason.json";
@@ -12,8 +8,6 @@ afterEach(() => {
   removePublics();
 });
 
-/* The home part over a temp public/ folder with the week pages up to `latest`, and the midseason file of 2026 when
-   one is given. */
 async function homeOver(latest: number, report?: unknown) {
   publicOver({ latest, report });
   return (await import("./home")).homeSection;

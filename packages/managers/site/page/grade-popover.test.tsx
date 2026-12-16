@@ -1,7 +1,3 @@
-/**
- * Tests for the grade popover of the manager hero. A click on the grade letter opens it.
- * They read the name of the trigger, the four part lines in order, the lead sentence, the close on Escape, and no trigger with no grade.
- */
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import type { Manager } from "../schema/manager-types";
@@ -10,7 +6,6 @@ import { ManagerHero } from "./manager-hero";
 
 afterEach(cleanup);
 
-/* Roster 9 of the fixture, grade B, with the joined fields of the loader. */
 function manager(overrides: Partial<Manager> = {}): Manager {
   const entry = fixture.managers.find((row) => row.roster_id === 9) as Manager;
   return {
@@ -24,7 +19,6 @@ function manager(overrides: Partial<Manager> = {}): Manager {
   };
 }
 
-/* Renders the hero, clicks the grade letter, and returns the open popover. */
 async function openPopover() {
   render(<ManagerHero manager={manager()} avatar="avatars/9.jpg" teams={12} through={9} />);
   fireEvent.click(screen.getByRole("button", { name: "Grade B, how the grade reads" }));

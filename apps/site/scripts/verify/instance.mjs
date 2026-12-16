@@ -1,7 +1,3 @@
-/**
- * The instance folder of the CLI verify, .verify/ at the root of the checkout. It holds instance.json, the browser session
- * file, the copy of the export that the site serves, the fingerprint of the source, and the logs. VERIFY_HOME moves it.
- */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,10 +20,8 @@ export const pathsOf = (home) => ({
   browserLog: join(home, "browser.log"),
 });
 
-/* The shape of instance.json: the client, its league name, and the url, port, and pid of the site and of the API. */
 const SERVER_KEYS = ["url", "port", "pid"];
 
-/* The problems of a value read from instance.json. An empty list is a valid instance. */
 export function instanceProblems(value) {
   if (typeof value !== "object" || value === null || Array.isArray(value))
     return ["it is not an object"];
@@ -58,7 +52,6 @@ function readJson(file) {
   }
 }
 
-/* The live instance, or null when the folder has none. A broken file stops the command. */
 export function readInstance(home) {
   const file = pathsOf(home).instance;
   if (!existsSync(file)) return null;
@@ -71,7 +64,6 @@ export function readInstance(home) {
   return value;
 }
 
-/* The instance, or a stop that names the launch. */
 export function needInstance(home) {
   const instance = readInstance(home);
   if (!instance) throw new CliError(2, "no instance is live", { next: "bin/verify launch" });
@@ -85,7 +77,6 @@ export function writeInstance(home, instance) {
   writeFileSync(pathsOf(home).instance, `${JSON.stringify(instance, null, 2)}\n`);
 }
 
-/* The browser session: the pid and the port of its process, the pid of its browser, and its size. Null with no session. */
 export function readSession(home) {
   const file = pathsOf(home).session;
   return existsSync(file) ? (readJson(file) ?? null) : null;

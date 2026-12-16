@@ -1,7 +1,3 @@
-/**
- * Lineup choices, the first part of Quick hits in Act II: the Bench points of each team, most first, with each loss
- * that its best lineup would have won. The list shows 5 teams, then a "Show all" button.
- */
 import { num } from "@cpc/design/format/format";
 import { ReportCard } from "../report/report-card";
 import { teamScore } from "../report/numbers";

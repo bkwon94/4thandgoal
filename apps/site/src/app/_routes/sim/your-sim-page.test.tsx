@@ -1,7 +1,3 @@
-/**
- * Tests for the sim page of Your team on the real CPC week 10 sim file: the page opens on the stored team, and a visitor
- * with no team picks one in the page, which the browser keeps for the next visit.
- */
 import "@cpc/design/ui/sheet-jsdom";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";

@@ -1,7 +1,3 @@
-/**
- * The temp public/ folder of the tests of the midseason route and the midseason home part. Only those tests import it.
- * It writes real week pages and the given season files, points the working folder at it, and removes it after the test.
- */
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -10,9 +6,6 @@ import { weekPageJson } from "@/fixtures/week-page-json";
 
 const roots: string[] = [];
 
-/* A temp public/ folder with the week pages of 2026 from week 6 to `latest`, and the midseason file and the sim file
-   when each is given. The latest week holds the given avatars. The readers read the working folder on each call, so each
-   route or part reads the temp folder after this call. */
 export function publicOver({
   latest = 8,
   report,
@@ -41,7 +34,6 @@ export function publicOver({
   spyOn(process, "cwd").mockReturnValue(root);
 }
 
-/* Removes each temp folder of the test and gives the working folder back. Call it after each test. */
 export function removePublics(): void {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 }

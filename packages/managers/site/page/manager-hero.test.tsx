@@ -1,7 +1,3 @@
-/**
- * Tests for the scene of the manager hero, rendered from roster 7 of the real managers file.
- * They check one canvas when the page passes the scene, none without it, and the grade popover over the scene.
- */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import type { Manager } from "../schema/manager-types";
@@ -11,7 +7,6 @@ import { managerScene } from "./manager-scene";
 
 afterEach(cleanup);
 
-/* Roster 7 of the fixture, with the joined fields of the loader. */
 const entry = fixture.managers.find((row) => row.roster_id === 7) as Manager;
 const manager: Manager = {
   ...entry,

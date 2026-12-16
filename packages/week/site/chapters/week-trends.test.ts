@@ -1,7 +1,3 @@
-/**
- * Tests for the two week series of the Trend tiles: the top score and the median of each week, from week 1 to the page week.
- * They read the real managers files of CPC, which has a published median, and of NorCal, which has none.
- */
 import { describe, expect, it } from "bun:test";
 import cpcJson from "../../../../apps/site/src/fixtures/sites/cpc/public/2026/managers.json";
 import norcalJson from "../../../../apps/site/src/fixtures/sites/norcal/public/2026/managers.json";
@@ -39,7 +35,6 @@ describe("weekTrends", () => {
     const trends = weekTrends(norcalWeeks, 8);
     const week8 = weekPageSchema.parse(norcalWeek8Json);
     const scores = week8.matchups.flatMap((matchup) => matchup.sides.map((side) => side.score));
-    // The trend of the page week equals the number on the Median tile, which the week page takes from the scores.
     expect(trends.median.at(-1)?.value).toBe(medianOf(scores));
     expect(trends.median).toHaveLength(8);
   });

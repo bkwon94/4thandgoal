@@ -1,4 +1,3 @@
-/** The visible text of one page, as the extractor of properties/spec.ts reads it. */
 export type PageText = {
   url: string;
   title: string;

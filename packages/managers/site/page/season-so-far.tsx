@@ -1,7 +1,3 @@
-/**
- * The Season So Far chapter of a manager page: the points line against the dashed median line, the season tiles, the bench points, and the grade.
- * The four groups stack with air between them. A filled dot of the line marks a win. The grade shows its letter, its read, and the Grade dial.
- */
 import { Chapter } from "@cpc/design/parts/chapter";
 import { Label } from "@cpc/design/parts/label";
 import { Tile } from "@cpc/design/parts/tile";
@@ -11,10 +7,8 @@ import { GradeDial } from "./grade-dial";
 import { mediansOf } from "./medians";
 import { PointsLine } from "./points-line";
 
-/* The quiet label style of the bench points. */
 const QUIET_LABEL = "text-meta leading-tight font-semibold tracking-caps text-mute uppercase";
 
-/* The bench points: the season total as the emphasis, and one quiet sentence that says what the total means. */
 function BenchPoints({ bench }: { bench: Bench | null }) {
   if (bench === null) return <div className="text-meta text-mute m-0">No bench data yet.</div>;
   const { worst } = bench;
@@ -35,14 +29,10 @@ function BenchPoints({ bench }: { bench: Bench | null }) {
   );
 }
 
-/* The week of the most points. A tie goes to the earlier week. */
 function highOf(weeks: SeasonWeek[]): SeasonWeek {
   return weeks.reduce((peak, week) => (week.points > peak.points ? week : peak));
 }
 
-/* The three season tiles: the points for, the record against the median, and the high week.
-   A week above the median is a win against it, and any other week a loss.
-   A league with no median game has no record against the median, so it shows two tiles. */
 function SeasonNumbers({ pointsFor, weeks }: { pointsFor: number; weeks: SeasonWeek[] }) {
   if (weeks.length === 0) return null;
   const high = highOf(weeks);
@@ -61,8 +51,6 @@ function SeasonNumbers({ pointsFor, weeks }: { pointsFor: number; weeks: SeasonW
   );
 }
 
-/* The roster grade: the letter and the read on top, then the three arcs of the Grade dial in one row.
-   The read comes from the pipeline, so the arcs show why the team has its letter. */
 function RosterGrade({ grade, teams }: { grade: ManagerGrade; teams: number }) {
   return (
     <div role="group" aria-label="Roster Grade">
@@ -78,16 +66,13 @@ function RosterGrade({ grade, teams }: { grade: ManagerGrade; teams: number }) {
   );
 }
 
-/* Teams is the count of teams in the league, the count of blades of each arc of the Grade dial. */
 export function SeasonSoFar({ manager, teams }: { manager: Manager; teams: number }) {
   return (
     <Chapter reveal id="season">
-      {/* The meta size keeps the heading over the text floor of 11px on a phone. */}
       <Label heading className="text-meta">
         Season So Far
       </Label>
       <PointsLine weeks={manager.weeks} />
-      {/* The space between the groups sets them apart, so the chapter reads as four groups. */}
       <div className="mt-sp-6">
         <SeasonNumbers pointsFor={manager.points_for} weeks={manager.weeks} />
       </div>

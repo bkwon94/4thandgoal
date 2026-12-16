@@ -1,7 +1,3 @@
-/**
- * Tests for the sheet of the analyzer. It is the shared Sheet, so it shows the grip and drags closed with a mouse pointer.
- * A drag down calls onClose, as the team sheet of the front door does.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
@@ -18,7 +14,6 @@ afterEach(() => {
   putBack();
 });
 
-/* A mouse drag down the sheet: press on it, move the pointer down in steps, then let go. */
 function dragDown(element: Element) {
   const pointer = { pointerId: 1, pointerType: "mouse", button: 0 };
   fireEvent.pointerDown(element, { ...pointer, clientX: 100, clientY: 100 });
@@ -43,7 +38,6 @@ describe("the sheet of the analyzer", () => {
 
   it("closes on a drag down and calls onClose", async () => {
     const closed: string[] = [];
-    /* The caller keeps the open state, as the trade form does. */
     function Holder() {
       const [open, setOpen] = useState(true);
       return (

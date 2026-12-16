@@ -1,7 +1,3 @@
-/**
- * Tests for the motion of the hero scene: the scatter, the settle of about 1.5 s, the dust that stops at rest, and the drift.
- * They need no canvas, so they check the places that the canvas draws at each time after entry.
- */
 import { describe, expect, it } from "bun:test";
 import { type HeroScene, placeLights } from "./scene-math";
 import {
@@ -16,7 +12,6 @@ import {
   settleAt,
 } from "./scene-motion";
 
-/* A scene of twelve lights on a rising line, as the twelve scores of a week sorted low to high. */
 const twelve: HeroScene = {
   lights: Array.from({ length: 12 }, (_, x) => ({
     x,
@@ -34,7 +29,6 @@ const box = { width: 343, height: 200, padding: 16 };
 const chart = placeLights(twelve, box);
 const start = scatterOf(chart.length, box, 1);
 
-/* The mean distance in pixels from each place to its place in the chart. */
 function offChart(points: { x: number; y: number }[]): number {
   return (
     points.reduce(

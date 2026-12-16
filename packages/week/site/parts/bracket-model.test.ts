@@ -1,7 +1,3 @@
-/**
- * Tests for the view of a bracket. They read the golden playoff weeks of the cpc 2025 fixture, so each label and each
- * state comes from a real bracket.
- */
 import { describe, expect, it } from "bun:test";
 import { playoff15, playoff16, playoff17 } from "../fixtures/week-page";
 import type { BracketGame, WeekPage } from "../schema/week-types";

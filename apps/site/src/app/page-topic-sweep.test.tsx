@@ -1,7 +1,3 @@
-/**
- * The sweep of the 14 Topics of the front door: in cpc and in norcal, each Topic Answer shows one block or none.
- * The league Topics read the real week 9 files, and the API Topics play the streams that real runs of the API recorded.
- */
 import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -13,13 +9,9 @@ import sellStream from "./front-door/fixtures/sell-high-stream.json";
 import ideasStream from "./front-door/fixtures/trade-ideas-card-stream.json";
 import { TOPICS } from "./front-door/topics";
 
-/* Bo Girds, the team of the acceptance tests, in each league. */
 const BO_GIRDS = { cpc: 6, norcal: 7 } as const;
 type League = keyof typeof BO_GIRDS;
 
-/* The block that each Topic shows for Bo Girds in week 9, or null for a Topic that shows none (the PRD table). Your
-   next matchup shows the matchup card of the weekly build here, because the live read of the API is not in reach. A
-   tap on Trade check opens the link to the Trade page and makes no call, so it shows no block. */
 const BLOCK_OF: Record<string, string | null> = {
   week_recap: "recap",
   last_matchup: "matchup",
@@ -37,7 +29,6 @@ const BLOCK_OF: Record<string, string | null> = {
   trade_check: null,
 };
 
-// The path comes from this file and not from the working folder, because the test points the working folder at root.
 const recorded = (name: string) =>
   readFileSync(join(__dirname, "..", "fixtures", "personal-answer", `${name}.sse`), "utf8");
 const sseOf = (parts: unknown[]) =>
@@ -47,8 +38,6 @@ const eventStream = (body: string) =>
     headers: { "Content-Type": "text/event-stream", "x-vercel-ai-ui-message-stream": "v1" },
   });
 
-/* The recorded stream of each API Topic. The four personal Topics share one route, so the test sends the stream of the
-   Topic that it opens. */
 const STREAM_OF: Record<string, () => Response> = {
   waiver_targets: () => eventStream(recorded("waiver-list")),
   stack_up: () => eventStream(recorded("stack-up-bars")),
@@ -79,7 +68,6 @@ afterEach(() => {
   localStorage.clear();
 });
 
-/* The front door over week 9 of one league, with Bo Girds as Your team. */
 async function doorOf(league: League) {
   const root = mkdtempSync(join(tmpdir(), "front-door-sweep-"));
   roots.push(root);
@@ -87,22 +75,17 @@ async function doorOf(league: League) {
     recursive: true,
   });
   spyOn(process, "cwd").mockReturnValue(root);
-  // A reset gives each league a fresh load of the page, so no module state of one league reaches the next.
   resetModules();
-  // The page of these tests has its trades open, whatever the day of the build. The reset loads the client values
-  // again, so the pin sets the value on the new copy.
   (await import("@/generated/client-values")).clientValues.tradesClosed = false;
   localStorage.setItem("cpc.your-team", String(BO_GIRDS[league]));
   return (await import("./front-door/door-page")).default;
 }
 
-/* The outer blocks of an Answer. A block inside another block, such as a part of the trade card, is part of it. */
 const blocksIn = (answer: HTMLElement) =>
   Array.from(answer.querySelectorAll<HTMLElement>("[data-block]")).filter(
     (block) => block.parentElement?.closest("[data-block]") === null,
   );
 
-/* Open "More", tap one Topic, and return its Answer once the Answer is whole. */
 async function openTopic(key: string, name: string) {
   opened = key;
   fireEvent.click(await screen.findByRole("button", { name: "More" }));
@@ -114,7 +97,6 @@ async function openTopic(key: string, name: string) {
     await waitFor(() => expect(answer.querySelector(`[data-block="${want}"]`)).not.toBeNull(), {
       timeout: 4000,
     });
-  // A personal Answer ends with the line of its check, so the sweep counts the blocks of the whole Answer.
   if (key in STREAM_OF && !key.startsWith("sell") && !key.startsWith("trade")) {
     await waitFor(() => expect(answer.textContent).toContain("Checked"), { timeout: 4000 });
   }
@@ -151,7 +133,6 @@ describe.each(["cpc", "norcal"] as const)("the 14 Topics of Bo Girds in %s, week
       expect(list).toBeTruthy();
       return Array.from(list!.querySelectorAll("li")).map((li) => li.textContent ?? "");
     });
-    // One item per position of the leaders of the week page, in its order. Norcal starts no DEF, so it has no DEF leader.
     const page = JSON.parse(
       readFileSync(
         join(
@@ -173,7 +154,6 @@ describe.each(["cpc", "norcal"] as const)("the 14 Topics of Bo Girds in %s, week
       .map((group) => group.position);
     expect(positions.slice(0, 4)).toEqual(["QB", "RB", "WR", "TE"]);
     expect(items.map((item) => item.split(" ")[0])).toEqual(positions);
-    // Each position names one player, his points, and his team, as in "RB Kenneth Walker III, 34.3, Bo Girds".
     for (const item of items) expect(item).toMatch(/^[A-Z]+ .+, \d+(\.\d+)?, .+$/);
     if (league === "cpc") expect(items[1]).toBe("RB Kenneth Walker III, 34.3, Bo Girds");
   });

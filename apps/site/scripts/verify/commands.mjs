@@ -1,8 +1,3 @@
-/**
- * The commands of the CLI verify: the spec of each command, the split and the parse of a command line, and the help. Each
- * command ends with a line that starts with ok: or fail:. A usage error or a missing precondition exits 2. The smoke run
- * parses each command of a recipe here, so a spec of Playwright can load this file.
- */
 import { CliError, nearest } from "./output.mjs";
 
 const HANDLE = { role: "value", name: "value", text: "value", selector: "value" };
@@ -19,13 +14,10 @@ export const SEASON_STATES = [
   "playoff-17",
 ];
 
-/* The proof folder of a command of a recipe. map drive and the smoke run put a real folder in its place. */
 export const PROOF = "<proof>";
 
-/* The current season of the instance in a command of a recipe (ADR 0045). map drive and the smoke run put it in its place. */
 export const SEASON = "<season>";
 
-/* The words of a command as the shell reads them: single and double quotes group a word, and the quotes go. */
 export function splitWords(command) {
   const words = [];
   let word = null;
@@ -336,7 +328,6 @@ function checkHandle(flags, spec, label) {
     throw stop(`${label} needs --role, --text, or --selector`);
 }
 
-/* The flags of a group come all together or not at all, such as --record, --feature, and --entry of open. */
 function checkTogether(flags, spec, label) {
   const missing = spec.together.filter((name) => !(name in flags));
   if (missing.length === 0 || missing.length === spec.together.length) return;
@@ -348,7 +339,6 @@ function checkTogether(flags, spec, label) {
   );
 }
 
-/* The parse of one call: the command, the browser action, the flags, the positionals, the words after --, and --help. */
 export function parseCommand(argv) {
   const dash = argv.indexOf("--");
   const words = dash === -1 ? argv : argv.slice(0, dash);
@@ -414,7 +404,6 @@ export function parseCommand(argv) {
   return { command, action, flags, positionals, rest, help };
 }
 
-/* The help of the CLI, of one command, or of one browser action. Each help names one real example of this repo. */
 export function helpLines(command, action) {
   if (!command) {
     return [

@@ -1,7 +1,3 @@
-/**
- * Tests for the avatar wrapper: the pass-through of aria-label and data-agent-test, and the fallback before and after the image loads.
- * Each test reads the screen through the roles and the attributes that a reader or an agent sees.
- */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { Avatar, AvatarFallback, AvatarImage } from "./avatar";

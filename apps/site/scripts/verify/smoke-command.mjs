@@ -1,8 +1,3 @@
-/**
- * The commands pick and smoke of the CLI verify. pick prints the features that a diff picks. smoke drives the recipe of
- * each named feature on the live instance when Doctor is green for its client, and otherwise on its own instance, which
- * it launches in a temp folder and stops at the end. It never stops or changes the live instance.
- */
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -27,7 +22,6 @@ export function pickCommand({ flags, positionals }, { write }) {
   return 0;
 }
 
-/* The picked features of the pick list beside the map, each with the bullets of the recipe of its feature file. */
 function smokeFeatures(map, names) {
   const pick = readPick(pickOf(map));
   const known = pick.map((entry) => entry.name);
@@ -54,7 +48,6 @@ function smokeFeatures(map, names) {
     });
 }
 
-/* The live instance of the client when Doctor is green for it, or null. Each line says why the run uses it or not. */
 async function greenInstance(home, client, write) {
   let instance;
   try {

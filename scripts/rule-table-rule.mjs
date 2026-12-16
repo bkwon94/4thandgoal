@@ -1,7 +1,3 @@
-/**
- * The rule table check: each row of the table "Rules and their checks" of AGENTS.md names a check that exists.
- * Run `node scripts/rule-table-rule.mjs`. The exit code is 1 on an offense.
- */
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

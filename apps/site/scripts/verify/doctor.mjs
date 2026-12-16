@@ -1,7 +1,3 @@
-/**
- * Doctor: the read-only checks of a live instance. Each check reads a process, a port, a page, a file, or the source, and
- * changes nothing.
- */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { get as httpGet } from "node:http";
 import { join } from "node:path";
@@ -15,10 +11,6 @@ const FETCH_MS = 3000;
 const pass = (detail) => ({ ok: true, detail });
 const fail = (detail) => ({ ok: false, detail });
 
-/*
- * A GET by node:http, so the page origin and the CORS rules of a test window do not apply. The time limit covers the whole
- * answer, so a body that trickles in and never ends still fails.
- */
 function get(url) {
   return new Promise((done) => {
     const fail = (error) => done({ status: 0, body: "", error: error.message });
@@ -143,7 +135,6 @@ export async function doctorCommand(_, { home, write }) {
   return 0;
 }
 
-/* Runs each check, and gives one line per check that starts with ok or fail and the name of the check. */
 export async function runChecks(instance, context) {
   const results = [];
   for (const { name, run } of CHECKS) {

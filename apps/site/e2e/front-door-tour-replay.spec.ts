@@ -1,7 +1,3 @@
-/**
- * The replay of the Tour on the static export in out/ of the current CLIENT, in Chromium: the "Show the tour" row of the
- * menu sheet, the "?" button on desktop, the focus after Done, and no replay control on the other pages.
- */
 import { type Page, expect, test } from "@playwright/test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -10,7 +6,6 @@ import { serveDir } from "./serve";
 import { skipTour } from "./tour";
 
 const OUT = join(process.cwd(), "out");
-// The client build writes the hidden /ask/ route only while the flag front_door is off. Then / is the home page.
 const DOOR = existsSync(join(OUT, "ask", "index.html")) ? "/ask/" : "/";
 const BO_GIRDS = "6";
 
@@ -22,7 +17,6 @@ test.afterAll(async () => {
   await server.close();
 });
 
-/* A browser with Your team and a kept passphrase. Each call off the test server fails, because the run uses no real API. */
 async function setUp(page: Page, width: number, height = 900) {
   await page.route(
     (url) => url.hostname !== "127.0.0.1",
@@ -31,13 +25,11 @@ async function setUp(page: Page, width: number, height = 900) {
   await page.addInitScript((team) => {
     localStorage.setItem("cpc.passphrase", "test");
     localStorage.setItem("cpc.your-team", team);
-    // A kept team lets The Race Announcement open first and cover the page, so the setup marks it seen.
     localStorage.setItem("cpc.announcement.the-race-2026", "seen");
   }, BO_GIRDS);
   await page.setViewportSize({ width, height });
 }
 
-/* The front door to a browser that already saw the Tour, so only a replay shows it. */
 async function openSeen(page: Page, width: number, height = 900) {
   await skipTour(page);
   await setUp(page, width, height);
@@ -73,7 +65,6 @@ test("at 390x660 a replay from the menu sheet waits for the sheet to leave, and 
   page,
 }) => {
   await openSeen(page, 390, 660);
-  // The page at the moment the Stop card joins it, before the card moves the focus into itself.
   await page.evaluate(() => {
     const observer = new MutationObserver(() => {
       if (!document.querySelector("[data-tour-card]")) return;
@@ -91,7 +82,6 @@ test("at 390x660 a replay from the menu sheet waits for the sheet to leave, and 
     .getByRole("dialog")
     .filter({ has: page.getByRole("navigation", { name: "Pages" }) });
   await sheet.getByRole("button", { name: "Show the tour" }).click();
-  // Once the sheet leaves, the reader taps the ask box before Stop 1 shows.
   await expect(page.getByRole("navigation", { name: "Pages" })).toHaveCount(0);
   const field = page.getByRole("textbox", { name: "Ask a question" });
   await field.focus();
@@ -117,7 +107,6 @@ test('at 1280 px the "?" button beside the theme button shows Stop 1, and its na
   const replay = tourButton(page);
   await expect(replay).toBeVisible();
   await expect(replay).toHaveAccessibleName("Show the tour");
-  // The "?" sits right before the theme button.
   const next = await replay.evaluate((el) => el.nextElementSibling?.getAttribute("aria-label"));
   expect(next).toMatch(/^Switch to (light|dark) theme$/);
   await replay.click();
@@ -153,7 +142,6 @@ for (const path of ["/analyze/", "/2026/week-10/"]) {
     await page.goto(`${server.url}${path}`);
     await page.getByRole("button", { name: "Open the menu" }).click();
     await expect(page.getByRole("navigation", { name: "Pages" })).toBeVisible();
-    // The Tour of the front door starts 600 ms after load, so a wait past it shows that no Tour starts here.
     await page.waitForTimeout(1200);
     await expect(page.getByRole("button", { name: "Show the tour" })).toHaveCount(0);
     await expect(page.locator("[data-tour-hole], [data-tour-card]")).toHaveCount(0);
