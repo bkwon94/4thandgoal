@@ -1,0 +1,6 @@
+$ bin/verify season-root --state playoff-15
+--- stdout
+/var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-playoff-15-aoZQ7X
+ok: the season state playoff-15 of cpc is at /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-playoff-15-aoZQ7X
+--- stderr
+exit code: 0

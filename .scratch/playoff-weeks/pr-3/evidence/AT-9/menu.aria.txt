@@ -1,0 +1,48 @@
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-3/.scratch/playoff-weeks/pr-3/evidence/AT-9/menu.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Close the menu" [expanded]
+- main:
+  - region "Thread":
+    - text: Good evening · Week 15
+    - heading "Ask about Pukachu" [level=1]
+    - paragraph: or any team in the league.
+    - paragraph:
+      - text: Try
+      - button "who has the best roster"
+      - text: or
+      - button "week 1 results"
+    - group "Suggestions":
+      - button "More"
+      - 'button "Your next matchup: Next: Mr. Steinfeld & Sons, 8-6"'
+      - 'button "Your season: 9-5, 1st of 12"'
+      - 'button "Position leaders and recent trades: 0 trades this week"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+    - 'button "Your team: Pukachu. Change the team"': Not your team? Change it
+- alert
+- dialog "Pages":
+  - heading "Pages" [level=2]
+  - navigation "Pages":
+    - list:
+      - listitem:
+        - link "Home Ask about your team":
+          - /url: /
+      - listitem:
+        - link "Week 15 Scores and recaps":
+          - /url: /2025/week-15/
+        - button "Past weeks"
+      - listitem:
+        - link "Power Rankings The league, ranked":
+          - /url: /rankings/
+      - listitem:
+        - link "Managers Grades and records":
+          - /url: /2025/managers/
+      - listitem:
+        - link "Trade Analyzer Check a trade":
+          - /url: /analyze/
+  - button "Show the tour"

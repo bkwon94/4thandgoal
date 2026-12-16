@@ -1,0 +1,84 @@
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-3/.scratch/playoff-weeks/pr-3/evidence/AT-9/week-15.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Game Changer":
+    - heading "Game Changer" [level=2]
+    - img "Kyle Pitts Sr."
+    - text: Kyle Pitts Sr. TE · ATL · Woody's World
+    - list:
+      - listitem: Scored 40.1
+      - listitem: Projected 9.78
+      - listitem: Over +30.32
+    - paragraph: "Game Changer: Kyle Pitts Sr. (TE, ATL), Woody's World. Kyle Pitts Sr. scored 40.1 on a 9.78 projection, 30.32 over, for the higher score of a toilet bowl game, by 20.98."
+  - region "Awards":
+    - heading "Awards" [level=2]
+    - list:
+      - listitem:
+        - text: Top Scorer 44.3
+        - img "Trevor Lawrence"
+        - text: Trevor Lawrence Woody's World
+      - listitem:
+        - text: MVB · Most Valuable Benchwarmer 22.1
+        - img "Darren Waller"
+        - text: Darren Waller Super Lamario Bros
+      - listitem:
+        - text: Underperformer 7.5
+        - img "Joe Burrow"
+        - text: Joe Burrow Super Lamario Bros · proj 20.75
+      - listitem:
+        - text: Overachiever 40.1
+        - img "Kyle Pitts Sr."
+        - text: Kyle Pitts Sr. Woody's World · proj 9.78
+    - paragraph: "Game Changer: Kyle Pitts Sr. (TE, ATL), Woody's World. Kyle Pitts Sr. scored 40.1 on a 9.78 projection, 30.32 over, for the higher score of a toilet bowl game, by 20.98."
+  - region "Position leaders":
+    - heading "Position leaders" [level=2]
+    - tablist "Position":
+      - tab "QB" [selected]
+      - tab "RB"
+      - tab "WR"
+      - tab "TE"
+      - tab "DEF"
+    - tabpanel "QB":
+      - list "QB leaders":
+        - listitem:
+          - text: "1"
+          - img "Trevor Lawrence"
+          - text: Trevor Lawrence Woody's World 44.3
+        - listitem:
+          - text: "2"
+          - img "Brock Purdy"
+          - text: Brock Purdy Tet2 Holiday 26.2
+        - listitem:
+          - text: "3"
+          - img "Josh Allen"
+          - text: Josh Allen Mr. Steinfeld & Sons 24.52
+        - listitem:
+          - text: "4"
+          - img "Jalen Hurts"
+          - text: Jalen Hurts Lil Fridge 22.9
+        - listitem:
+          - text: "5"
+          - img "Matthew Stafford"
+          - text: Matthew Stafford Lieutenant Dan's Legs 21.92
+    - paragraph: Trevor Lawrence (QB, JAX) scored 44.3 for Woody's World, 1st of 8 among started QBs this week.
+  - region "Next week":
+    - heading "Next week" [level=2]
+    - text: Week 16
+    - paragraph: In the semifinal next week, Pukachu (the 1 seed) plays Mr. Steinfeld & Sons (the 4 seed). The winner goes on to the final.
+    - article: Pukachu 9-5 Mr. Steinfeld & Sons 8-6
+    - article: To Infinity and Bijan 8-6 Tet2 Holiday 8-6
+    - article: TOP HEAVY 8-6 Lil Fridge 8-6
+    - article: Lieutenant Dan's Legs 7-7 Hooked on BoNix 5-9
+    - article: toot toot 5-9 Worst Chase Scenario 5-9
+    - article: Super Lamario Bros 7-7 Woody's World 6-8
+  - navigation "Weeks":
+    - list:
+      - listitem:
+        - link "Previous Week 14 Dec 5 – Dec 9, 2025":
+          - /url: /2025/week-14/
+      - listitem
+- alert
