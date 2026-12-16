@@ -77,6 +77,7 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 | A PR merges only into `main`. A stacked PR gets its base changed to `main` after its parent merges. | The status verdict fails on a PR to another base: `scripts/pr-base.mjs` in `.github/workflows/verdict.yml` |
 | Site code and root `.mjs` scripts hold no comment, except a one-line `// WARNING:` about an outside tool. | The lint rule `landmines/no-comments` |
 | A Then line of a plan test that says what `main` does has a When line that records `evidence/AT-<n>/main/`. | The rule plan/main-evidence of `scripts/plan_file_rule.py` |
+| Only `league/parse.py` pairs the raw Sleeper rows by `matchup_id`. A playoff week pairs by the game of the bracket. | `scripts/matchup-pair-rule.mjs` |
 
 ## Flaky tests
 

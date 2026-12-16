@@ -23,6 +23,7 @@ from cornerstone_api.start_sit import LiveWeek, playoff_round
 from cornerstone_api.week_lineup import WeekLineup, week_lineup
 from league.jev_port import Jev, JevError
 from league.matchup_card import MatchupBlock, MatchupPlayer, MatchupTeam, matchup_slots, starting_slots
+from league.parse import regular_week_opponent
 from league.provider.raw import RawBracketMatch
 
 logger = logging.getLogger(__name__)
@@ -104,11 +105,7 @@ def opponent(week: LiveWeek, roster_id: int) -> int | None:
         if game is None:
             return None
         return game.t2 if game.t1 == roster_id else game.t1
-    mine = next((m for m in week.raw.matchups if m.roster_id == roster_id), None)
-    if mine is None or mine.matchup_id is None:
-        return None
-    return next((m.roster_id for m in week.raw.matchups
-                 if m.matchup_id == mine.matchup_id and m.roster_id != roster_id), None)
+    return regular_week_opponent(week.raw.matchups, roster_id)
 
 
 def _bracket_game(week: LiveWeek, round_: int, roster_id: int) -> RawBracketMatch | None:
