@@ -21,11 +21,9 @@ function rows(text) {
   return found;
 }
 
-function npmPluginHas(plugin, rule) {
-  const { jsPlugins = [] } = JSON.parse(readFileSync(join(ROOT, ".oxlintrc.json"), "utf8"));
-  const entry = jsPlugins.find((item) => typeof item === "object" && item.name === plugin);
-  if (!entry || !existsSync(join(ROOT, entry.specifier))) return false;
-  return readFileSync(join(ROOT, entry.specifier), "utf8").includes(`"${rule}":`);
+function npmPluginRuleIsOn(plugin, rule) {
+  const { jsPlugins, rules } = JSON.parse(readFileSync(join(ROOT, ".oxlintrc.json"), "utf8"));
+  return jsPlugins.some((item) => item.name === plugin) && rules[`${plugin}/${rule}`] === "error";
 }
 
 function isVerifyCommand(name) {
@@ -48,7 +46,7 @@ const KINDS = [
       const [plugin, rule] = name.split("/");
       return (
         existsSync(join(ROOT, "packages", plugin, "lint/rules", `${rule}.mjs`)) ||
-        npmPluginHas(plugin, rule)
+        npmPluginRuleIsOn(plugin, rule)
       );
     },
   },

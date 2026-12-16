@@ -35,7 +35,7 @@ describe("the rule table check", () => {
     expect(check(table("The lint rule `landmines/no-comments`")).offenses).toEqual([]);
   });
 
-  it("fails a row that names a rule that the npm plugin does not have", () => {
+  it("fails a row that names a rule of an npm plugin that .oxlintrc.json does not turn on", () => {
     const { offenses } = check(table("The lint rule `landmines/no-such-rule`"));
     expect(offenses).toEqual([
       expect.stringMatching(/^AGENTS\.md:7: landmines\/no-such-rule: no such lint rule/),
