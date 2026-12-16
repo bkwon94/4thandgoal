@@ -1,5 +1,4 @@
 $ git status --short
 --- stdout
-?? .scratch/pstack-checks/pr-2/
 --- stderr
 exit code: 0
