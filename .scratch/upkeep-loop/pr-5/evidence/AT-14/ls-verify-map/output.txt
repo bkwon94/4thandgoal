@@ -1,0 +1,6 @@
+$ ls verify-map
+--- stdout
+features
+pick.json
+--- stderr
+exit code: 0

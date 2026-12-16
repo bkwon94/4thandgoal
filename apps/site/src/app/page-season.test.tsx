@@ -9,6 +9,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
 import { stubGlobal } from "../../test/stubs";
 import weekSimJson from "@cpc/sim/fixtures/week-sim.json";
+import { clientValues } from "@/generated/client-values";
 
 /* Bo Girds, the team of the acceptance tests, in each league. */
 const BO_GIRDS = { cpc: 6, norcal: 7 } as const;
@@ -106,8 +107,8 @@ describe("the link of the standings ladder", () => {
     const Door = await doorOf("cpc", { sim: true });
     render(<Door />);
     const ladder = await openBlock("Playoff race", "ladder");
-    const link = within(ladder).getByRole("link", { name: "Open The Race" });
-    expect(link.getAttribute("href")).toBe("/sim/2026/");
+    const link = within(ladder).queryByRole("link", { name: "Open The Race" });
+    expect(link?.getAttribute("href") ?? null).toBe(clientValues.simPage ? "/2026/sim/" : null);
   });
 
   it("has no link while the season has no sim page", async () => {
@@ -136,8 +137,8 @@ describe("the race Answer", () => {
     expect(finishes[0].textContent).toContain("80%");
     expect(ladder.querySelector("[data-race-finishes]")!.textContent).toContain("Playoff odds48%");
     expect(ladder.querySelector("[data-status-pill]")).toBeNull();
-    const link = within(ladder).getByRole("link", { name: "Open The Race" });
-    expect(link.getAttribute("href")).toBe("/sim/2026/");
+    const link = within(ladder).queryByRole("link", { name: "Open The Race" });
+    expect(link?.getAttribute("href") ?? null).toBe(clientValues.simPage ? "/2026/sim/" : null);
   });
 
   it("shows the Out pill for a team that cannot reach a spot", async () => {

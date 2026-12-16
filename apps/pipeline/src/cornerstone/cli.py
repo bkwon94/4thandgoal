@@ -19,6 +19,8 @@ from cornerstone.advisor_eval import Meter, MeteredJev, fetch_press_sources, loa
 from cornerstone.evidence_eval import DEFAULT_LABELS, run_evidence_eval
 from cornerstone.evidence_flags import run_evidence_flags
 from cornerstone.pipeline import (
+    SIM_FIXTURE_SEASON,
+    SIM_FIXTURE_WEEK,
     BuildStopped,
     has_raw,
     preview,
@@ -94,8 +96,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     fixtures = sub.add_parser("sim-fixtures", parents=[named],
                               help="write the playoff and season-end fixtures of the sim page tests from a saved week")
-    fixtures.add_argument("--week", type=int)
-    fixtures.add_argument("--season", type=int)
+    fixtures.add_argument("--week", type=int, default=SIM_FIXTURE_WEEK)
+    fixtures.add_argument("--season", type=int, default=SIM_FIXTURE_SEASON)
     fixtures.add_argument("--out", type=Path, required=True)
 
     midseason = sub.add_parser("midseason", parents=[named],
@@ -164,10 +166,10 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _saved_chart_values(nfl: Path, week: int, raw: RawWeek, chart_name: str) -> ChartValues | None:
-    """The trade values of the saved chart read of the week, or None. It never fetches or reads an image."""
+def _saved_chart_values(nfl: Path, season: int, week: int, raw: RawWeek, chart_name: str) -> ChartValues | None:
+    """The trade values of the saved chart read of the week of the season, or None. It never fetches or reads an image."""
     # The chart module owns the rules for a saved read, so a bad or stale one gives None here too.
-    chart = saved_chart_read(nfl, week, chart=chart_name)
+    chart = saved_chart_read(nfl, week, chart=chart_name, season=season)
     if chart is None:
         return None
     return match_chart(chart, week_lines(parse_week(raw)))
@@ -189,7 +191,7 @@ def _saved_snapshot(args: argparse.Namespace, client: Client) -> Snapshot | None
         chart = _given_chart(args.chart)
     else:
         # A client with no chart reads no saved chart read either: each of its chart values is 0.
-        chart = _saved_chart_values(client.nfl_dir, args.week, raw, client.chart) if client.chart is not None else None
+        chart = _saved_chart_values(client.nfl_dir, args.season, args.week, raw, client.chart) if client.chart is not None else None
     # With no chart of the week, the superstar check reads the newest saved read of the weeks before.
     before = saved_chart_before(client, args.week, raw, chart)
     history = history_root(client.folder, args.season)
@@ -295,7 +297,7 @@ def run_chart(
             return 2
         season_start = date.fromisoformat(state.season_start_date)
     check = check_chart(client.nfl_dir, season_start, week, read=claude_reader(partial(parse_call, writer=writer)),
-                        chart=client.chart)
+                        chart=client.chart, season=season)
     if check is None:
         print(f"Week {week} has no chart. The log says why.")
         return 1

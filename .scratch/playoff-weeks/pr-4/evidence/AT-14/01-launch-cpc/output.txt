@@ -1,0 +1,8 @@
+$ bin/verify launch --client cpc
+--- stdout
+launch cpc: site http://127.0.0.1:54048, API http://127.0.0.1:54049
+build cpc: 7.2 s
+build cpc: Trades closed
+ok: cpc is live in 7.3 s. Site http://127.0.0.1:54048, API http://127.0.0.1:54049
+--- stderr
+exit code: 0

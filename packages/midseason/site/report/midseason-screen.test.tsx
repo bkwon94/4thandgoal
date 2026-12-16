@@ -18,7 +18,7 @@ const SHELL = {
 
 const renderReport = (finale?: React.ReactNode) =>
   render(
-    <MidseasonScreen report={midseason} shell={SHELL} pageHref="/midseason/2026/">
+    <MidseasonScreen report={midseason} shell={SHELL} pageHref="/2026/midseason/">
       {finale}
     </MidseasonScreen>,
   );
@@ -274,7 +274,7 @@ describe("MidseasonScreen", () => {
     if (luck.key !== "luck") throw new Error("no luck chapter");
     luck.facts.median_games = 0;
     luck.facts.swap.best_and_worst[0].best.change = 2;
-    render(<MidseasonScreen report={report} shell={SHELL} pageHref="/midseason/2026/" />);
+    render(<MidseasonScreen report={report} shell={SHELL} pageHref="/2026/midseason/" />);
     const chapter = within(document.getElementById("luck")!);
     expect(
       chapter.getByText(/These records count all 8 head-to-head games, as in the standings\./),

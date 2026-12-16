@@ -17,6 +17,7 @@ from cornerstone_api.answer_store import AnswerStore
 from cornerstone_api.ask import YES, Asker, ClientAsker
 from cornerstone_api.personal_facts import PersonalTopic, trade_ideas_fact
 from cornerstone_api.personal_topics import Live, answer_key, claude_answer, load_live, load_week, shown_facts
+from cornerstone_api.season import check_season
 from cornerstone_api.start_sit import START_SIT, load_live_week
 from cornerstone_api.start_sit_fact import start_sit_fact
 from cornerstone_api.suggestion_wording import (
@@ -61,13 +62,15 @@ _building: set[str] = set()
 
 class SuggestionsRequest(BaseModel):
     """The body of the Suggestions: Your team, the 14 Topics in the order of the day of the manager, and the fact of
-    each Topic that the manager opened. The browser knows the day and keeps the opened Topics (decision 02)."""
+    each Topic that the manager opened. The browser knows the day and keeps the opened Topics (decision 02). The season
+    is the season of the build of the page, and None is the current season."""
 
     model_config = ConfigDict(extra="ignore")
 
     roster_id: int
     order: list[str] = Field(min_length=1, max_length=len(ABOUT))
     opened: dict[str, str] = Field(default_factory=dict, max_length=len(ABOUT))
+    season: int | None = None
 
 
 class KeyItem(BaseModel):
@@ -82,9 +85,11 @@ class KeyItem(BaseModel):
 
 
 class CurrentRequest(BaseModel):
-    """The body of the key check: the personal and trade Answers of the Thread, each with its key."""
+    """The body of the key check: the personal and trade Answers of the Thread, each with its key, and the season of
+    the build of the page, where None is the current season."""
 
     answers: list[KeyItem] = Field(max_length=CHECK_MAX)
+    season: int | None = None
 
 
 def league_facts(live: Live, roster_id: int) -> dict[str, str]:
@@ -189,6 +194,7 @@ async def suggestions(body: SuggestionsRequest, asker: ClientAsker, served: Serv
                       tasks: BackgroundTasks) -> dict:
     """The Suggestions of Your team: the fact of each Topic, the lift Noul of each, the urgent Topics, and the 3
     picks. When the top pick is a personal Topic, its Answer builds after the response. A failed Jev call is a 503."""
+    check_season(body.season, asker.season)
     if any(key not in ABOUT for key in [*body.order, *body.opened]) or len(set(body.order)) != len(body.order):
         raise HTTPException(status_code=422, detail="Unknown Topic.")
     live = await load_live(served, asker.season, request.app.state.live[request.path_params["slug"]])
@@ -248,6 +254,7 @@ async def current(body: CurrentRequest, asker: ClientAsker, served: ServedClient
     """Whether the key of each Answer of the Thread is still the key of its data now. It costs nothing: no Claude call
     and no Jev call. A stale personal Answer gets the time that the store kept it, for the stale line. The store keeps
     no trade Answer, so the site keeps the time of its read from the stream."""
+    check_season(body.season, asker.season)
     live = await load_live(served, asker.season, request.app.state.live[request.path_params["slug"]])
     rosters = live.snapshot.rosters
     if any(item.roster_id not in rosters or (item.team is not None and item.team not in rosters)

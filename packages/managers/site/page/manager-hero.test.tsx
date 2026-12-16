@@ -77,3 +77,35 @@ describe("ManagerHero grade label", () => {
     expect(screen.queryByText("after week 9")).toBeNull();
   });
 });
+
+describe("ManagerHero numbers", () => {
+  function numbers() {
+    return screen.getByRole("group", { name: "Hero Numbers" });
+  }
+
+  it("shows the playoff odds, the bye odds, and the seed while the regular season runs", () => {
+    render(
+      <ManagerHero
+        manager={{ ...manager, odds: { playoff: 64, bye: 12, seed: 5, status: "open" } }}
+        avatar="avatars/7.jpg"
+        teams={12}
+        through={9}
+      />,
+    );
+    expect(numbers().textContent).toBe("Playoff64%Bye12%Seed5th");
+  });
+
+  it("shows the final seed in place of the odds once the regular season is over", () => {
+    render(
+      <ManagerHero
+        manager={{ ...manager, odds: { playoff: 100, bye: 100, seed: 1, status: "in" } }}
+        avatar="avatars/7.jpg"
+        teams={12}
+        through={14}
+        finalSeed={{ seed: 1, playoffs: true }}
+      />,
+    );
+    expect(numbers().textContent).toBe("Final seed1st");
+    expect(numbers().textContent).not.toContain("%");
+  });
+});

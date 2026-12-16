@@ -92,11 +92,20 @@ def test_a_client_with_no_chart_value_has_no_chart(tmp_path):
 
 
 def test_the_lock_is_00_00_eastern_on_tue_2026_11_24_for_cpc_and_on_tue_2026_12_15_for_norcal():
-    # AT-24, AT-50: the Lock is one value in the client config. Each client sets its own Lock.
-    lock = read_client_values(CPC, VALUE_MODELS).package(AnalyzerValues).lock
+    # AT-24, AT-50: the Lock is one value of the season table. Each client sets its own Lock.
+    lock = read_client_values(CPC, VALUE_MODELS).seasons[2026].lock
     assert lock == datetime(2026, 11, 24, 0, 0, tzinfo=ZoneInfo("America/New_York"))
-    norcal_lock = read_client_values(ROOT / "clients" / "norcal", VALUE_MODELS).package(AnalyzerValues).lock
+    norcal_lock = read_client_values(ROOT / "clients" / "norcal", VALUE_MODELS).seasons[2026].lock
     assert norcal_lock == datetime(2026, 12, 15, 0, 0, tzinfo=ZoneInfo("America/New_York"))
+
+
+def test_each_season_table_holds_its_own_lock_and_deadline_week(tmp_path):
+    folder = _copy(tmp_path, "[seasons.2026]", '[seasons.2027]\nprovider = "sleeper"\nleague_id = "2"\n\n[seasons.2026]')
+    seasons = read_client_values(folder, VALUE_MODELS).seasons
+    assert seasons[2026].lock == datetime(2026, 11, 24, 0, 0, tzinfo=ZoneInfo("America/New_York"))
+    assert seasons[2026].deadline_week is True
+    assert seasons[2027].lock is None
+    assert seasons[2027].deadline_week is False
 
 
 def test_a_lock_with_no_utc_offset_fails(tmp_path):
@@ -104,7 +113,15 @@ def test_a_lock_with_no_utc_offset_fails(tmp_path):
     folder = _copy(tmp_path, 'lock = "2026-11-24T00:00:00-05:00"', 'lock = "2026-11-24T00:00:00"')
     with pytest.raises(ClientError) as err:
         read_client_values(folder, VALUE_MODELS)
-    assert "values.analyzer.lock" in str(err.value)
+    assert "seasons.2026.lock" in str(err.value)
+
+
+def test_a_lock_under_values_analyzer_fails_and_names_the_season_table(tmp_path):
+    folder = _copy(tmp_path, "finder = true", 'finder = true\nlock = "2026-11-24T00:00:00-05:00"\ndeadline_week = true')
+    with pytest.raises(ClientError) as err:
+        read_client_values(folder, VALUE_MODELS)
+    assert "- values.analyzer.lock: sits in the season table. Move it to [seasons.2026]." in str(err.value)
+    assert "- values.analyzer.deadline_week: sits in the season table. Move it to [seasons.2026]." in str(err.value)
 
 
 def test_an_unknown_key_fails_with_the_key_and_the_file(tmp_path):
@@ -126,7 +143,19 @@ def test_a_table_of_a_package_off_the_list_fails_with_the_table(tmp_path):
 
 def test_a_package_of_the_list_with_no_table_takes_the_defaults_of_its_model():
     values = read_client_values(CPC, VALUE_MODELS)
-    assert values.package(WeekValues) == WeekValues()
+    assert values.package(MidseasonValues) == MidseasonValues()
+
+
+def test_cpc_sets_both_fees_of_the_toilet_bowl():
+    assert read_client_values(CPC, VALUE_MODELS).package(WeekValues) == WeekValues(
+        last_place_fee=50, second_last_place_fee=25)
+
+
+def test_one_fee_with_no_other_fails(tmp_path):
+    folder = _copy(tmp_path, "second_last_place_fee = 25\n", "")
+    with pytest.raises(ClientError) as err:
+        read_client_values(folder, VALUE_MODELS)
+    assert "Set both last_place_fee and second_last_place_fee, or neither." in str(err.value)
 
 
 def test_the_pipeline_has_one_values_model_for_each_package():

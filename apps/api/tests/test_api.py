@@ -275,7 +275,7 @@ class RaisingChart:
     def __init__(self):
         self.calls = 0
 
-    def __call__(self, repo, season_start, week, lines, chart):
+    def __call__(self, repo, season_start, week, lines, *, chart, season):
         self.calls += 1
         raise TypeError("no api key")
 
@@ -1418,6 +1418,21 @@ def test_a_refresh_fetches_every_source_even_on_a_fresh_cache(settings, sources,
     assert len(asked) == len(ALL_SOURCES)
 
 
+def test_a_refresh_with_no_season_refreshes_the_current_season(settings, sources, fixture_nflverse_dir, monkeypatch):
+    seasons = []
+    refresh = Sources.refresh
+
+    def recorded(self, season, **kwargs):
+        seasons.append(season)
+        return refresh(self, season, **kwargs)
+
+    monkeypatch.setattr(Sources, "refresh", recorded)
+    refreshing = dataclasses.replace(sources, fetch_nflverse=_fixture_fetch(fixture_nflverse_dir, []))
+    response = _client(settings, refreshing).post("/refresh", headers=HEADERS)
+    assert response.status_code == 200
+    assert seasons == [refreshing.client.current_season]
+
+
 def _aged(repo, url, seconds=2 * 24 * 60 * 60):
     """Make the cached file of `url` older by `seconds`. The default is two days."""
     path = cache_path(repo / "data" / "cache" / "nflverse", url, 2026)
@@ -1458,7 +1473,7 @@ def test_a_refresh_with_no_chart_for_the_week_lists_the_chart_as_stale(settings,
 
 
 def test_a_refresh_with_a_chart_read_that_raises_lists_the_chart_once(settings, sources, fixture_nflverse_dir):
-    def read_chart(repo, season_start, week, lines, chart):
+    def read_chart(repo, season_start, week, lines, *, chart, season):
         raise TypeError("no api key")
 
     raising = dataclasses.replace(sources, read_chart=read_chart,

@@ -1,0 +1,300 @@
+$ bin/verify browser open / --size phone --record /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-11/.scratch/multi-season/pr-11/evidence/AT-26/session --feature door-answer --entry 'Open the route /'
+feature: door-answer of front-door.md (Front door)
+entry: Open the route /
+ok: opened http://127.0.0.1:50101/ ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 17499
+state: the ARIA snapshot of http://127.0.0.1:50101/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "💿 🐑 17-9 · 3rd"
+      - radio "Bengals Buddies 15-11 · 6th"
+      - radio "Bo Girds 13-13 · 7th"
+      - radio "Chili's Baby Back Gibbs 17-9 · 2nd"
+      - radio "Immaculate Concepcion 9-17 · 10th"
+      - radio "Lil Fridge 19-7 · 1st"
+      - radio "NFC Least 6-20 · 12th"
+      - radio "Nico Collinsizer 10-16 · 9th"
+      - radio "Omarion Himpton 12-14 · 8th"
+      - radio "Teez Nuts 16-10 · 4th"
+      - radio "The Blue Tent 16-10 · 5th"
+      - radio "Unsolicited Dak Picks 6-20 · 11th"
+$ bin/verify browser expect --role dialog --name 'Which team is yours?'
+ok: role dialog "Which team is yours?" is visible
+$ bin/verify browser click --role radio
+ok: clicked role radio
+state: the ARIA snapshot of http://127.0.0.1:50101/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "💿 🐑 17-9 · 3rd" [checked]
+      - radio "Bengals Buddies 15-11 · 6th"
+      - radio "Bo Girds 13-13 · 7th"
+      - radio "Chili's Baby Back Gibbs 17-9 · 2nd"
+      - radio "Immaculate Concepcion 9-17 · 10th"
+      - radio "Lil Fridge 19-7 · 1st"
+      - radio "NFC Least 6-20 · 12th"
+      - radio "Nico Collinsizer 10-16 · 9th"
+      - radio "Omarion Himpton 12-14 · 8th"
+      - radio "Teez Nuts 16-10 · 4th"
+      - radio "The Blue Tent 16-10 · 5th"
+      - radio "Unsolicited Dak Picks 6-20 · 11th"
+$ bin/verify browser expect --role dialog --name Suggestions --wait 10
+ok: role dialog "Suggestions" is visible
+$ bin/verify browser click --role button --name Skip
+ok: clicked role button "Skip"
+state: the ARIA snapshot of http://127.0.0.1:50101/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - text: Good evening · Week 13
+      - heading "Ask about 💿 🐑" [level=1]
+      - paragraph: or any team in the league.
+      - paragraph:
+        - text: Try
+        - button "who has the best roster"
+        - text: or
+        - button "week 1 results"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+        - 'button "Playoff race: Clinched, seed 4"'
+        - 'button "Week recap: You scored 148.51, 1st of 12"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+      - 'button "Your team: 💿 🐑. Change the team"': Not your team? Change it
+    - dialog "Suggestions":
+      - heading "Suggestions" [level=2]
+      - text: 1 of 4
+      - paragraph: Picks for your team right now. Tap one to open it, or tap More for the full list.
+      - button "Skip"
+      - button "Next"
+  - alert
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - text: Good evening · Week 13
+    - heading "Ask about 💿 🐑" [level=1]
+    - paragraph: or any team in the league.
+    - paragraph:
+      - text: Try
+      - button "who has the best roster"
+      - text: or
+      - button "week 1 results"
+    - group "Suggestions":
+      - button "More"
+      - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+      - 'button "Playoff race: Clinched, seed 4"'
+      - 'button "Week recap: You scored 148.51, 1st of 12"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+    - 'button "Your team: 💿 🐑. Change the team"': Not your team? Change it
+- alert
+ok: the ARIA snapshot of http://127.0.0.1:50101/ has 26 lines
+$ bin/verify browser fill --role textbox --name 'Ask a question' --value 'Who has the highest scoring team this season?'
+ok: filled role textbox "Ask a question" with "Who has the highest scoring team this season?"
+state: the ARIA snapshot of http://127.0.0.1:50101/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - text: Good evening · Week 13
+      - heading "Ask about 💿 🐑" [level=1]
+      - paragraph: or any team in the league.
+      - paragraph:
+        - text: Try
+        - button "who has the best roster"
+        - text: or
+        - button "week 1 results"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+        - 'button "Playoff race: Clinched, seed 4"'
+        - 'button "Week recap: You scored 148.51, 1st of 12"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+          - text: Who has the highest scoring team this season?
+        - button "Send"
+      - 'button "Your team: 💿 🐑. Change the team"': Not your team? Change it
+  - alert
+$ bin/verify browser click --role button --name Send
+ok: clicked role button "Send"
+state: the ARIA snapshot of http://127.0.0.1:50101/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - heading "Ask about 💿 🐑" [level=1]
+      - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+      - button "Clear"
+      - article "Who has the highest scoring team this season?":
+        - paragraph: Who has the highest scoring team this season?
+        - status:
+          - list "Steps":
+            - listitem: Reading the league…
+      - group "Suggestions":
+        - button "More"
+        - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+        - 'button "Playoff race: Clinched, seed 4"'
+        - 'button "Week recap: You scored 148.51, 1st of 12"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+  - alert
+  - dialog "What is the league passphrase?":
+    - text: Cornerstone Fantasy Football League
+    - heading "What is the league passphrase?" [level=2]
+    - paragraph: Type it once. This device keeps it.
+    - form "Passphrase":
+      - textbox "League passphrase"
+      - button "Use this passphrase" [disabled]
+    - button "Not now"
+$ bin/verify browser expect --role dialog --name 'What is the league passphrase?'
+ok: role dialog "What is the league passphrase?" is visible
+$ bin/verify browser fill --role textbox --name 'League passphrase' --value localtest
+ok: filled role textbox "League passphrase" with "localtest"
+state: the ARIA snapshot of http://127.0.0.1:50101/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - heading "Ask about 💿 🐑" [level=1]
+      - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+      - button "Clear"
+      - article "Who has the highest scoring team this season?":
+        - paragraph: Who has the highest scoring team this season?
+        - status:
+          - list "Steps":
+            - listitem: Reading the league…
+      - group "Suggestions":
+        - button "More"
+        - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+        - 'button "Playoff race: Clinched, seed 4"'
+        - 'button "Week recap: You scored 148.51, 1st of 12"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+  - alert
+  - dialog "What is the league passphrase?":
+    - text: Cornerstone Fantasy Football League
+    - heading "What is the league passphrase?" [level=2]
+    - paragraph: Type it once. This device keeps it.
+    - form "Passphrase":
+      - textbox "League passphrase": localtest
+      - button "Use this passphrase"
+    - button "Not now"
+$ bin/verify browser click --role button --name 'Use this passphrase'
+request: POST http://127.0.0.1:50102/clients/cpc/ask {"question":"Who has the highest scoring team this season?","roster_id":8,"week":13,"turns":[],"pages":[{"key":"week","label":"Week 13","blurb":"The recap, scores, and awards of the week."},{"key":"rankings","label":"Power Rankings","blurb":"Every team ranked, with the weekly moves."},{"key":"sim","label":"The Race","blurb":"Plays out the rest of the season, game by game."},{"key":"managers","label":"Managers","blurb":"Each manager, with the grades of the season."},{"key":"midseason","label":"Midseason Report","blurb":"The midseason awards, grades, and roasts."}],"season":2025}
+request: POST http://127.0.0.1:50102/clients/cpc/suggestions {"roster_id":8,"order":["start_sit","next_matchup","weak_spots","playoff_race","week_recap","last_matchup","power_rankings","your_season","leaders_trades","waiver_targets","stack_up"],"opened":{},"season":2025}
+ok: clicked role button "Use this passphrase"
+state: the ARIA snapshot of http://127.0.0.1:50101/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - heading "Ask about 💿 🐑" [level=1]
+      - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+      - button "Clear"
+      - article "Who has the highest scoring team this season?":
+        - paragraph: Who has the highest scoring team this season?
+        - status:
+          - list "Steps":
+            - listitem: Reading the league…
+      - group "Suggestions":
+        - button "More"
+        - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+        - 'button "Playoff race: Clinched, seed 4"'
+        - 'button "Week recap: You scored 148.51, 1st of 12"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+  - alert
+$ bin/verify browser expect --role article --name 'Who has the highest scoring team this season?' --wait 30
+request: POST http://127.0.0.1:50102/clients/cpc/ask/free {"question":"Who has the highest scoring team this season?","roster_id":8,"week":13,"turns":[],"season":2025,"id":"J1bLr2jlkw3kYwG1","messages":[{"parts":[{"type":"text","text":"Who has the highest scoring team this season?"}],"id":"LWhAcPq2zRKsHr0P","role":"user"}],"trigger":"submit-message"}
+ok: role article "Who has the highest scoring team this season?" is visible
+$ bin/verify browser expect --selector 'role=article[name="Who has the highest scoring team this season?"] >> text=Chili'\''s Baby Back Gibbs' --wait 120
+ok: selector role=article[name="Who has the highest scoring team this season?"] >> text=Chili's Baby Back Gibbs is visible
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - heading "Ask about 💿 🐑" [level=1]
+    - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+    - button "Clear"
+    - article "Who has the highest scoring team this season?":
+      - paragraph: Who has the highest scoring team this season?
+      - status:
+        - list "Steps":
+          - listitem: Reading the standings
+      - paragraph: Chili's Baby Back Gibbs has the highest scoring team this season, with 1,539.30 points through week 13. Lil Fridge is second with 1,473.64 points.
+      - status: Checked
+      - button "Your season"
+    - group "Suggestions":
+      - button "More"
+      - 'button "Your next matchup: Next: Teez Nuts, 16-10"'
+      - 'button "Weak spots: QB ranks 6th of 12"'
+      - 'button "Playoff race: Clinched, seed 4"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+- alert
+ok: the ARIA snapshot of http://127.0.0.1:50101/ has 28 lines
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-11/.scratch/multi-season/pr-11/evidence/AT-26/session/answer.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:50101/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-11/.scratch/multi-season/pr-11/evidence/AT-26/session/answer.aria.txt (28 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-11/.scratch/multi-season/pr-11/evidence/AT-26/session/answer.png
+ok: wrote a 390x660 shot of http://127.0.0.1:50101/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/multi-season-pr-11/.scratch/multi-season/pr-11/evidence/AT-26/session/answer.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:50101/

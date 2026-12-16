@@ -83,9 +83,12 @@ const FULL_FLOOR_PAGES: readonly (string | OpenState)[] = [
   longestNameRoute(),
   "/analyze/",
   LATEST_WEEK_ROUTE,
-  // The open recap of game 3 of the latest week. The head button and the chevron of each game card control the recap
-  // panel of its game. The chevron has its own label, so the selector names the head.
-  { route: LATEST_WEEK_ROUTE, tap: 'button[aria-controls="recap-3"]:not([aria-label])' },
+  // The open recap of the first game card of the latest week, a regular or a playoff week. The head button and the
+  // chevron of each game card control the recap panel of its game. The chevron has its own label, so the selector names the head.
+  {
+    route: LATEST_WEEK_ROUTE,
+    tap: 'button[aria-controls^="recap-"]:not([aria-label]) >> nth=0',
+  },
   "/",
   ...(existsSync(join(OUT, "ask", "index.html")) ? ["/ask/"] : []),
 ];
@@ -419,7 +422,7 @@ test(`the week chips of the Ladder of ${CLIENT} stay on one row at 375px`, async
 
 /* The midseason report of the latest season. A client builds it only when it takes midseason and the season has a
    published midseason file, so each check of the report skips a client with no report page. */
-const MIDSEASON_ROUTE = `/midseason/${SEASON}/`;
+const MIDSEASON_ROUTE = `/${SEASON}/midseason/`;
 const hasReport = routes.includes(MIDSEASON_ROUTE);
 
 /* The widths of the report: a phone, a tablet, and a laptop (ticket 11 of midseason-report). */

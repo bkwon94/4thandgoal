@@ -9,6 +9,7 @@ import managersJson from "../../../../apps/site/src/fixtures/sites/cpc/public/20
 import rankingsJson from "../../../../apps/site/src/fixtures/sites/cpc/public/2026/rankings.json";
 import { managersFileSchema } from "../schema/managers";
 import { IndexList, type IndexRow } from "./index-list";
+import { indexRows } from "./managers-index";
 
 const LEAGUE = "1386167364424318976";
 
@@ -76,6 +77,7 @@ function cpcRows(): IndexRow[] {
       avatar: `avatars/${row.roster_id}.jpg`,
       href: `/2026/managers/${row.roster_id}/`,
       odds: row.odds.playoff,
+      seed: null,
       // Every team has clinched, as in the last week of a season, so Bubble and Out hold no team.
       group: "in",
       facts: "",
@@ -205,5 +207,57 @@ describe("IndexList", () => {
     expect(stage.className).toContain(
       "desktop:top-[calc(var(--spacing-band-height)+var(--spacing-sp-4))]",
     );
+  });
+});
+
+describe("The Index list after the regular season", () => {
+  /* The managers of the real CPC file with the seeds of the 2025 brackets of cpc: seeds 1 to 6 play in the winners bracket. */
+  function finalRows(): IndexRow[] {
+    const file = managersFileSchema.parse(managersJson);
+    const managers = file.managers.map((entry, i) => ({
+      ...entry,
+      standing: i + 1,
+      rank: i + 1,
+      movement: 0,
+      odds: { playoff: 100, bye: 0, seed: i + 1, status: "in" as const },
+      odds_change: null,
+    }));
+    const seeds = Object.fromEntries(
+      managers.map((manager, i) => [manager.roster_id, { seed: i + 1, playoffs: i < 6 }]),
+    );
+    return indexRows({ season: 2026, through: 14, managers }, {}, "/2026/managers/", seeds);
+  }
+
+  it("shows the chips All, In, and Out, with no Bubble", () => {
+    render(<IndexList rows={finalRows()} teams={12} final />);
+    const chips = within(screen.getByRole("group", { name: "Playoff Race" })).getAllByRole(
+      "button",
+    );
+    expect(chips.map((chip) => chip.textContent)).toEqual(["All12", "In6", "Out6"]);
+  });
+
+  it("shows the final seed of each row and no percent", () => {
+    render(<IndexList rows={finalRows()} teams={12} final />);
+    const list = screen.getByRole("list", { name: "Index List" });
+    // The open panel of a row holds the weights of the grade dial, so the check reads the row heads only.
+    const heads = [...list.querySelectorAll(".ix-cells")].map((head) => head.textContent);
+    expect(heads).toHaveLength(12);
+    expect(heads.filter((head) => head?.includes("%"))).toEqual([]);
+    expect(within(list).getAllByText(/^Seed \d+$/)).toHaveLength(12);
+    expect(finalRows()[0].facts).not.toContain("%");
+    expect(finalRows()[0].facts).toContain("Seed 1");
+  });
+
+  it("keeps the Bubble chip while the regular season runs", () => {
+    render(<IndexList rows={cpcRows()} teams={12} />);
+    const chips = within(screen.getByRole("group", { name: "Playoff Race" })).getAllByRole(
+      "button",
+    );
+    expect(chips.map((chip) => chip.textContent?.replace(/\d+$/, ""))).toEqual([
+      "All",
+      "In",
+      "Bubble",
+      "Out",
+    ]);
   });
 });

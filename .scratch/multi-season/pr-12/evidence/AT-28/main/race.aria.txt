@@ -1,0 +1,72 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - heading "The Race" [level=1]
+  - paragraph: After week 13 · 1 weeks left
+  - radiogroup "Goal":
+    - radio "Spot"
+    - radio "Bye"
+    - radio "Seed" [checked]
+  - group "Seed":
+    - button "Seed 1" [pressed]: "1"
+    - button "Seed 2": "2"
+    - button "Seed 3": "3"
+    - button "Seed 4": "4"
+    - button "Seed 5": "5"
+    - button "Seed 6": "6"
+  - region "Your team":
+    - button "Your team Lil Fridge 19-7 79% Seed 1 odds" [expanded]
+    - region "Your odds of the 1 seed by final record":
+      - heading "Your odds of the 1 seed by final record" [level=2]
+      - paragraph: Your game and the median each count. Tap a record to see what you need.
+      - group "Finish list for the 1 seed":
+        - 'button "2-0, ends 21-7, 46% likely: 99% odds of the 1 seed"': 2-0 ends 21-7 46% likely 99%
+        - 'button "1-1, ends 20-8, 24% likely: 99% odds of the 1 seed"': 1-1 ends 20-8 24% likely 99%
+        - 'button "0-2, ends 19-9, 30% likely: 32% odds of the 1 seed"': 0-2 ends 19-9 30% likely 32%
+    - article "Week 14 vs Bo Girds":
+      - heading "Week 14 vs Bo Girds" [level=3]
+      - table "Score to beat":
+        - rowgroup:
+          - row "Score to beat To win To be sure":
+            - columnheader "Score to beat"
+            - columnheader "To win"
+            - columnheader "To be sure"
+        - rowgroup:
+          - row "Beat Bo Girds 109 128":
+            - rowheader "Beat Bo Girds"
+            - cell "109"
+            - cell "128"
+          - row "Beat the median 105 112":
+            - rowheader "Beat the median"
+            - cell "105"
+            - cell "112"
+      - paragraph: Tap a result to see your odds of the 1 seed after it.
+      - group "Results":
+        - button "Win and beat the median 99% 46% likely"
+        - button "Win, but miss the median 99% 8% likely"
+        - button "Lose, but beat the median 99% 16% likely"
+        - button "Lose and miss the median 32% 30% likely"
+      - region "Who to root for":
+        - paragraph: Pick Spot or Bye to see who to root for.
+    - button "Sim week 14"
+    - button "Sim the season"
+  - region "League board":
+    - heading "League board" [level=2]
+    - paragraph: Each team's odds of the 1 seed.
+    - 'group "League board: odds of the 1 seed"':
+      - 'button "Lil Fridge, your team: 79% odds of the 1 seed."': Lil Fridge You 19-7 79%
+      - 'button "Chili''s Baby Back Gibbs: 19% odds of the 1 seed."': Chili's Baby Back Gibbs 17-9 19%
+      - 'button "💿 🐑: 1% odds of the 1 seed."': 💿 🐑 17-9 1%
+      - 'button "Teez Nuts: 0% odds of the 1 seed. Out."': Teez Nuts Out 16-10 0%
+      - 'button "The Blue Tent: 0% odds of the 1 seed. Out."': The Blue Tent Out 16-10 0%
+      - 'button "Bengals Buddies: 0% odds of the 1 seed. Out."': Bengals Buddies Out 15-11 0%
+      - 'button "Bo Girds: 0% odds of the 1 seed. Out."': Bo Girds Out 13-13 0%
+      - 'button "Omarion Himpton: 0% odds of the 1 seed. Out."': Omarion Himpton Out 12-14 0%
+      - 'button "Nico Collinsizer: 0% odds of the 1 seed. Out."': Nico Collinsizer Out 10-16 0%
+      - 'button "Immaculate Concepcion: 0% odds of the 1 seed. Out."': Immaculate Concepcion Out 9-17 0%
+      - 'button "Unsolicited Dak Picks: 0% odds of the 1 seed. Out."': Unsolicited Dak Picks Out 6-20 0%
+      - 'button "NFC Least: 0% odds of the 1 seed. Out."': NFC Least Out 6-20 0%
+- alert

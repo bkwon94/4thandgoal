@@ -23,11 +23,12 @@ from league.live import (
     live_rosters_snapshot,
     live_snapshot,
     refresh_sources,
+    sleeper_left,
 )
 from league.models import Week
 from league.nflverse import CACHE_MAX_AGE_SECONDS, http_get
-from league.provider.raw import RawTransaction, RawTrending
-from league.provider.sleeper import fetch_current_transactions, fetch_past_week, fetch_trending
+from league.provider.raw import RawBracketMatch, RawTransaction, RawTrending
+from league.provider.sleeper import fetch_current_transactions, fetch_losers_bracket, fetch_past_week, fetch_trending
 from league.snapshot import Snapshot
 
 
@@ -61,6 +62,8 @@ class Sources:
     fetch_espn_scoreboard: ScoresFetcher = fetch_espn_scoreboard
     # The Sleeper DEF projections of one week, which the NFL game card of a free answer reads.
     fetch_def_projections: Callable[[int, int], list[dict]] = fetch_def_projections
+    # The losers bracket of the league. The live matchup card of a playoff week reads it with the winners bracket.
+    fetch_losers_bracket: Callable[[str], list[RawBracketMatch]] = fetch_losers_bracket
     # One shared partial is safe as the default, because it holds no state that a call changes.
     read_chart: ChartReader = partial(chart_values, read=claude_reader(parse_call))  # noqa: RUF009
 
@@ -90,12 +93,15 @@ class Sources:
         _, _, week = fetch_live_week(season, self.client, self.fetch_sleeper)
         return self._refresh_week(week, max_age_seconds)
 
-    def refresh_current_season(self, *, max_age_seconds: int = CACHE_MAX_AGE_SECONDS) -> RefreshResult:
-        """Refresh as `refresh` does, for the season that Sleeper is in now.
+    def refresh_current_season(self, *, max_age_seconds: int = CACHE_MAX_AGE_SECONDS) -> RefreshResult | None:
+        """Refresh as `refresh` does, for the current season of the client. It does nothing and gives None when Sleeper
+        has left that season, because the last saved week of the season needs no fresh source.
 
         The start-up refresh calls it, because no request gives a season then. It fetches Sleeper once.
         """
         _, _, week = fetch_current_week(self.client, self.fetch_sleeper)
+        if sleeper_left(self.client.current_season, week, self.client):
+            return None
         return self._refresh_week(week, max_age_seconds)
 
     def _refresh_week(self, week: Week, max_age_seconds: int) -> RefreshResult:

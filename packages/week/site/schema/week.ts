@@ -134,10 +134,65 @@ export const nextGameSchema = z.object({
   reason: z.string().nullable(),
 });
 
+/* One side of a bracket game. A side is null until the bracket sets its team. */
+export const bracketSideSchema = z.object({
+  team: teamSchema,
+  seed: z.number(),
+  score: z.number().nullable(),
+});
+
+/* One game of a bracket. goes_on is the roster that goes on, and source "waits" marks a toilet bowl tie. */
+export const bracketGameSchema = z.object({
+  id: z.number(),
+  round: z.number(),
+  week: z.number(),
+  place: z.number().nullable(),
+  a: bracketSideSchema.nullable(),
+  b: bracketSideSchema.nullable(),
+  goes_on: z.number().nullable(),
+  source: z.enum(["provider", "scores", "waits", "open"]),
+  recap: z.string().nullable(),
+});
+
+export const bracketRoundSchema = z.object({
+  round: z.number(),
+  week: z.number(),
+  byes: z.array(z.object({ team: teamSchema, seed: z.number() })),
+  games: z.array(bracketGameSchema),
+});
+
+export const placeSchema = z.object({
+  place: z.number(),
+  team: teamSchema,
+  fee: z.number().nullable(),
+});
+
+export const championSchema = z.object({
+  team: teamSchema,
+  seed: z.number(),
+  road: z.array(
+    z.object({
+      week: z.number(),
+      round: z.number(),
+      place: z.number().nullable(),
+      opponent: teamSchema,
+      score: z.number(),
+      opponent_score: z.number(),
+    }),
+  ),
+});
+
+export const feesSchema = z.object({
+  last_place: z.number(),
+  second_last_place: z.number(),
+  owed: z.array(z.object({ team: teamSchema, amount: z.number(), final: z.boolean() })),
+});
+
 /* The catchall holds the per-matchup recap keys, which the page names by matchup. */
 export const blurbsSchema = z
   .object({
-    motw: z.string(),
+    /* A playoff week has no Matchup of the Week, so it has no motw text. */
+    motw: z.string().optional(),
     game_changer: z.string().optional(),
     awards: z.string(),
     position_leaders: z.string().optional(),
@@ -154,20 +209,31 @@ export const weekPageSchema = z.object({
   schema_version: z.literal(2),
   season: z.number(),
   week: z.number(),
+  /* The edition names the sections of the page. A file with no edition is regular. */
+  edition: z.enum(["regular", "playoff"]).optional(),
   dates: z.string(),
   publish_date: z.string(),
   summary: z.string(),
   teams: z.record(z.string(), teamSchema),
-  pick: pickSchema,
+  /* A playoff week has no Matchup of the Week, so its pick is null. */
+  pick: pickSchema.nullable(),
   game_changer: gameChangerSchema.nullable(),
   awards: z.array(awardSchema),
   leaders: z.array(leaderBoardSchema),
   trades: z.array(tradeSchema),
   matchups: z.array(matchupSchema),
   median: medianSchema.nullable(),
-  table: z.array(tableRowSchema),
+  /* A playoff week keeps the standings of the last regular week. A reader takes a null or an absent table too. */
+  table: z.array(tableRowSchema).nullish(),
   next: z.array(nextGameSchema),
   blurbs: blurbsSchema,
   avatars: avatarMapSchema,
   headshots: headshotMapSchema,
+  /* The keys of a playoff week. The bracket section of the site reads them. */
+  bracket: z
+    .object({ winners: z.array(bracketRoundSchema), losers: z.array(bracketRoundSchema) })
+    .optional(),
+  places: z.array(placeSchema).optional(),
+  champion: championSchema.nullable().optional(),
+  fees: feesSchema.optional(),
 });

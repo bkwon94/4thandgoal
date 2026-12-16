@@ -6,6 +6,7 @@ import { type Page, expect, test } from "@playwright/test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { SIM_ANNOUNCEMENT } from "../src/app/_routes/sim/announcement";
+import { clientValues } from "../src/generated/client-values";
 import { serveDir } from "./serve";
 
 const OUT = join(process.cwd(), "out");
@@ -377,6 +378,7 @@ async function openWithAnnouncement(page: Page) {
 test("on a fresh load The Race Announcement opens first, the Tour waits, and Stop 1 shows after its exit (AT-38)", async ({
   page,
 }) => {
+  test.skip(!clientValues.simPage, "The Race is off in client.toml, so no Announcement opens.");
   await openWithAnnouncement(page);
   const announcement = page.getByRole("dialog", { name: "The Race is on" });
   await expect(announcement).toBeVisible();

@@ -1,0 +1,40 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Trade Analyzer":
+    - text: Trade Analyzer
+    - radiogroup "Mode":
+      - radio "Grade a trade" [checked]
+      - radio "Find a trade"
+    - heading "Trade Analyzer" [level=1]
+    - text: Who gets what?
+  - status: Loading the teams…
+  - region "Who gets what":
+    - list "Teams in the trade":
+      - listitem:
+        - button "Pick Your Team" [disabled]: 1 Your Team
+      - listitem:
+        - button "Pick Team Two" [disabled]: 2 Team Two
+      - listitem:
+        - button "Add a team" [disabled]
+        - text: 2 of 4
+    - region "Your Team gets":
+      - heading "Your Team gets" [level=3]
+      - text: No team yet
+      - button "Add a player Your Team gets" [disabled]
+    - region "Team Two gets":
+      - heading "Team Two gets" [level=3]
+      - text: No team yet
+      - button "Add a player Team Two gets" [disabled]
+    - paragraph: Each team gives and gets at least one player.
+  - button "Grade the Trade" [disabled]
+- alert
+- dialog "League Passphrase":
+  - heading "League Passphrase" [level=2]
+  - paragraph: Ask a league member for it.
+  - text: Passphrase
+  - textbox "Passphrase"
+  - button "Continue"

@@ -65,3 +65,6 @@ An ADR from 0022 on has one number, so it needs no map. Some numbers hold more t
 | 0042 | [The 4ag skills run on pstack](0042-the-4ag-skills-run-on-pstack.md) |
 | 0043 | [The verify skill follows create-verification-skill, with a feature map and one CLI](0043-the-verify-skill-follows-create-verification-skill.md) |
 | 0044 | [A property run explores the site, and gates no PR](0044-a-property-run-explores-the-site-and-gates-no-pr.md) |
+| 0045 | [The current season is the newest season with a published week](0045-the-current-season-is-the-newest-season-with-a-published-week.md) |
+| 0046 | [A daily job runs the upkeep skills](0046-a-daily-job-runs-the-upkeep-skills.md) |
+| 0047 | [A week edition is one ordered list of chapters](0047-a-week-edition-is-one-ordered-list-of-chapters.md) |

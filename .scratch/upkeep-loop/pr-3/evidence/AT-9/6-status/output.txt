@@ -1,0 +1,5 @@
+$ node scripts/upkeep.mjs status --label com.4thandgoal.upkeep-test
+--- stdout
+warning: the upkeep job is not loaded
+--- stderr
+exit code: 1

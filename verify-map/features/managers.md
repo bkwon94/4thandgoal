@@ -1,0 +1,44 @@
+# Managers
+
+The managers index lists each team with its playoff odds. A tap on a row opens its card with the record, the grade, and a link to the manager page, which shows the Season So Far, the roster, and the moves of that team. The smoke run drives this recipe as `Managers`.
+
+## Sub-features
+
+- `managers-index` lists each team with its odds, from the menu.
+- `managers-card` opens the card of one row with its grade dial.
+- `managers-page` opens the manager page of one team.
+
+## How to get to it (user POV)
+
+- Choose `Open the menu`, then the link `Managers Grades and records`.
+- Open the route `/<season>/managers/`.
+- Choose the tile `Managers` of the season page `/<season>/`.
+- Choose a row of the list "Standings" of a week report, which opens the manager page of that team.
+- Choose the link `Manager page` on the hero card of the power rankings.
+
+## Driving it with verify
+
+Preconditions:
+
+- An instance of `cpc` is live, and `bin/verify doctor` passes each check.
+- No browser session is open.
+
+- **Start on another page.** Open the power rankings on a phone. Run `bin/verify browser open /rankings/ --size phone`. The page "Power Rankings" opens.
+- **Open the index (phone, tablet).** Choose the link of the menu sheet. Run `bin/verify browser click --role button --name "Open the menu"`, `bin/verify browser click --role link --name "Managers Grades and records"`, and `bin/verify browser expect --role heading --name "Managers"`. The page "Managers" shows the heading and the list "Index List".
+- **Open the index (tablet-wide, desktop).** Choose the link of the site menu of the banner. Run `bin/verify browser click --role link --name "Managers"` and `bin/verify browser expect --role heading --name "Managers"`. The page "Managers" shows the heading and the list "Index List".
+- **Proof of the index.** Capture the closed rows. Run `bin/verify browser expect --role list --name "Index List"`, `bin/verify browser snapshot --aria --path <proof>/index.aria.txt`, and `bin/verify browser screenshot --path <proof>/index.png`. The snapshot holds one button per team.
+- **Open a card.** Choose the first row. Run `bin/verify browser click --selector 'role=list[name="Index List"] >> role=button'`, `bin/verify browser expect --selector 'role=list[name="Index List"] >> role=list[name="Grade Dial"]'`, and `bin/verify browser expect --selector 'role=list[name="Index List"] >> role=link[name=/Manager page of /] >> visible=true'`. The card opens with the grade dial and the link to the manager page.
+- **Proof of the card.** Capture the open card. Run `bin/verify browser screenshot --path <proof>/card.png`. The shot shows the open card with its grade dial.
+- **Open the manager page.** Choose the link of the card. Run `bin/verify browser click --selector 'role=list[name="Index List"] >> role=link[name=/Manager page of /] >> visible=true'`, `bin/verify browser expect --selector 'role=heading[level=1]'`, and `bin/verify browser expect --role heading --name "Season So Far"`. The manager page of that team opens with the team name as its title.
+- **Proof of the manager page.** Capture the page. Run `bin/verify browser snapshot --aria --path <proof>/manager.aria.txt` and `bin/verify browser screenshot --path <proof>/manager.png`. The snapshot holds `heading "Season So Far"` and `heading "Roster"`.
+- **Close.** End the session. Run `bin/verify browser close`. The instance stays live.
+
+## Gotchas
+
+- The name of each row spells the team name with a space between the letters, such as "1 L i l F r i d g e 100%". Use the list as the handle, not the name.
+- The link of a card has the name "Manager page Manager page of" and the team name. Scope each handle of the card to the list "Index List".
+- From 1024 px, a stage beside the list shows the staged row with its own list "Grade Dial" and its own link "Manager page", before any tap. An unscoped handle can match the stage.
+- A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place, with the link "Managers".
+- The filter buttons "All", "In", "Bubble", and "Out" name a count that changes each week. "Bubble 0" is disabled in week 13.
+- Once the newest week of the season is a playoff week, the index shows only "All", "In", and "Out", and each row shows "Seed <n>" in place of its odds. The hero of the manager page shows the tile "Final seed" in place of "Playoff", "Bye", and "Seed". With `--season-state playoff-15`, the menu opens the managers index of the season of the fixture.
+- Each season with a managers file has its managers pages. The menu links the index of the current season: the newest season with a published week (ADR 0045). With `--season-state table-only`, the menu opens the managers index of the season of the repo. With `two-seasons`, the menu opens the managers index of the next season, and a week page of the season before links to a manager page of that season. The smoke log names the route after each bullet.

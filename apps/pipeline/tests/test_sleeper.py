@@ -6,7 +6,7 @@ import pytest
 from cpc import cpc_client
 from fakes import json_transport
 
-from league.provider.sleeper import RAW_FILES, fetch_state, fetch_week, load_raw, read_fetch_time
+from league.provider.sleeper import RAW_FILES, SeasonLeft, fetch_state, fetch_week, load_raw, read_fetch_time
 
 # The client the fetches of these tests read.
 CLIENT = cpc_client()
@@ -25,7 +25,7 @@ def test_fetch_week_writes_every_file(tmp_path):
     fetch_week("1386167364424318976", 2026, 6, tmp_path / "raw", tmp_path / "players.json", CLIENT.tz,
                CLIENT.settings.last_regular_week, CLIENT.settings.last_season_week, CLIENT.settings.points_key)
     assert {p.stem for p in (tmp_path / "raw").glob("*.json")} == {
-        *RAW_FILES, "fetched", "transactions_prev", "schedule", "projections_ahead", "trending"}
+        *RAW_FILES, "fetched", "transactions_prev", "schedule", "projections_ahead", "trending", "losers_bracket"}
 
 
 @pytest.mark.live
@@ -72,7 +72,9 @@ def _fake_get(calls: list[str]):
         if "/matchups/" in url:
             return [{"roster_id": r, "matchup_id": (r + 1) // 2, "points": 0.0, "starters": ["1"],
                      "starters_points": [0.0], "players_points": {"1": 0.0}} for r in range(1, 13)]
-        return {} if url.endswith(("/league/1", "/state/nfl")) else []
+        if url.endswith("/state/nfl"):
+            return {"season": "2026", "display_week": 6, "season_start_date": "2026-09-09"}
+        return {} if url.endswith("/league/1") else []
     return get
 
 
@@ -95,9 +97,53 @@ def test_fetch_week_saves_the_schedule(tmp_path):
     assert len(schedule[0]["matchups"]) == 12
 
 
+def test_fetch_week_saves_the_losers_bracket(tmp_path):
+    import json
+
+    losers = [{"r": 1, "m": 1, "t1": 9, "t2": 5}]
+    fake = _fake_get([])
+
+    def get(url, params):
+        return losers if url == "https://api.sleeper.app/v1/league/1/losers_bracket" else fake(url, params)
+
+    fetch_week("1", 2026, 15, tmp_path / "raw", tmp_path / "players.json", CLIENT.tz,
+               CLIENT.settings.last_regular_week, CLIENT.settings.last_season_week, CLIENT.settings.points_key,
+               json_transport(get))
+    assert json.loads((tmp_path / "raw" / "losers_bracket.json").read_text()) == losers
+
+
 def test_fetch_week_12_saves_one_schedule_week(tmp_path):
     schedule, _ = _fetch_schedule(tmp_path, 12)
     assert [entry["week"] for entry in schedule] == [14]
+
+
+def test_a_fetch_of_a_season_that_sleeper_has_left_raises_and_writes_no_file(tmp_path):
+    calls: list[str] = []
+    fake = _fake_get(calls)
+
+    def get(url, params):
+        if url.endswith("/state/nfl"):
+            calls.append(url)
+            return {"season": "2027", "display_week": 1, "season_start_date": "2027-09-09"}
+        return fake(url, params)
+
+    with pytest.raises(SeasonLeft, match="^Sleeper is in season 2027, not 2026.$"):
+        fetch_week("1", 2026, 9, tmp_path / "raw", tmp_path / "players.json", CLIENT.tz,
+                   CLIENT.settings.last_regular_week, CLIENT.settings.last_season_week, CLIENT.settings.points_key,
+                   json_transport(get))
+    assert not (tmp_path / "raw").exists()
+    assert calls == ["https://api.sleeper.app/v1/state/nfl"]
+
+
+def test_fetch_week_saves_the_one_state_it_reads(tmp_path):
+    import json
+
+    calls: list[str] = []
+    fetch_week("1", 2026, 6, tmp_path / "raw", tmp_path / "players.json", CLIENT.tz,
+               CLIENT.settings.last_regular_week, CLIENT.settings.last_season_week, CLIENT.settings.points_key,
+               json_transport(_fake_get(calls)))
+    assert json.loads((tmp_path / "raw" / "state.json").read_text())["season"] == "2026"
+    assert [url for url in calls if url.endswith("/state/nfl")] == ["https://api.sleeper.app/v1/state/nfl"]
 
 
 def test_fetch_week_13_and_14_save_an_empty_schedule(tmp_path):

@@ -1,0 +1,5 @@
+$ sh -c 'git status --short clients/; echo "lines: $(git status --short clients/ | wc -l)"'
+--- stdout
+lines:        0
+--- stderr
+exit code: 0

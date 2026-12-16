@@ -63,7 +63,7 @@ class ChartRecorder:
         self.weeks = []
         self.charts = []
 
-    def __call__(self, repo, season_start, week, lines, *, chart):
+    def __call__(self, repo, season_start, week, lines, *, chart, season):
         self.weeks.append((season_start, week))
         self.charts.append(chart)
         return self.chart
@@ -301,6 +301,15 @@ def test_on_the_tuesday_before_the_roll_the_raw_week_joins_the_history(live_repo
     assert snap.stale == []
 
 
+def test_on_the_tuesday_after_a_playoff_week_the_raw_week_stays_out_of_the_history(live_repo, sleeper, chart_week6):
+    # With week 5 as the last regular week, Sleeper shows the playoff week 6, and its pairs are not the real games.
+    client = cpc_client(at=live_repo, last_regular_week=5)
+    live_snapshot(2026, now=datetime(2026, 10, 20, 9, 0, tzinfo=ET), fetch_sleeper=sleeper,
+                  fetch_history_week=_no_history_fetch, fetch_nflverse=_no_network,
+                  read_chart=ChartRecorder(chart_week6), client=client)
+    assert not (live_repo / "data" / "2026" / "history" / "week-06").exists()
+
+
 def test_a_failed_history_fetch_keeps_the_saved_weeks_and_notes_it(live_repo, sleeper, chart_week6):
     shutil.rmtree(live_repo / "data" / "2026" / "history" / "week-05")
     asked = []
@@ -465,7 +474,7 @@ def test_no_chart_reader_skips_the_chart_and_notes_no_stale_chart(live_repo, sle
 
 
 def test_a_chart_read_that_raises_gives_no_chart_and_notes_it_stale(live_repo, sleeper):
-    def read_chart(repo, season_start, week, lines, chart):
+    def read_chart(repo, season_start, week, lines, *, chart, season):
         # The Anthropic client raises TypeError when the API key is absent.
         raise TypeError("no api key")
 
@@ -585,6 +594,21 @@ def test_the_live_snapshot_fetches_the_projections_ahead_once_in_the_cache_windo
     assert fetch.calls == [(2026, 6, "pts_half_ppr"), (2026, 6, "pts_half_ppr")]
 
 
+def test_the_live_snapshot_of_the_last_regular_week_fetches_the_projections_through_the_last_season_week(
+        live_repo, sleeper_now):
+    asked = []
+
+    def fetch(season, week, last, points_key):
+        asked.append((week, last))
+        return [RawAheadWeek(week=7, projections={"5850": 18.0})]
+
+    client = cpc_client(at=live_repo, last_regular_week=6)
+    live_snapshot(2026, now=datetime(2026, 10, 19, 12, 0, tzinfo=ET), fetch_sleeper=sleeper_now,
+                  fetch_nflverse=_no_network, fetch_history_week=_no_history_fetch, read_chart=None,
+                  fetch_projections=fetch, projections=ProjectionsCache(TEAMS_CACHE_SECONDS), client=client)
+    assert asked == [(6, client.settings.last_season_week)]
+
+
 def test_the_rosters_snapshot_fetches_no_projections_ahead(live_repo, sleeper_now):
     # The teams route never grades, so it never waits on the projections.
     snap = live_rosters_snapshot(2026, now=datetime(2026, 10, 19, 12, 0, tzinfo=ET),
@@ -603,3 +627,31 @@ def test_a_week_with_no_chart_keeps_the_saved_read_of_the_week_before_for_the_su
     assert snap.chart is None
     # Kenneth Walker is 3rd on the week 8 read.
     assert snap.chart_before is not None and snap.chart_before.values["8151"] == 63.0
+
+
+def _next_season(raw_dir: Path):
+    """The Sleeper fetch after Sleeper moves to the next season: the recorded week 6 data with the state of 2027."""
+    def fetch(league_id: str):
+        raw = load_raw(raw_dir)
+        return raw.model_copy(update={"state": raw.state.model_copy(update={"season": "2027"})}), FETCHED
+    return fetch
+
+
+def test_after_sleeper_leaves_the_current_season_the_snapshot_reads_its_newest_saved_week(live_repo, fixture_raw_dir):
+    for week in (2, 6):
+        shutil.copytree(fixture_raw_dir, live_repo / "data" / "2026" / f"week-{week:02d}" / "raw")
+    client = cpc_client(at=live_repo)
+    snap = live_snapshot(2026, now=FETCHED, fetch_sleeper=_next_season(fixture_raw_dir),
+                         fetch_history_week=_no_history_fetch, fetch_nflverse=_no_network, read_chart=_no_network,
+                         client=client)
+    rosters = live_rosters_snapshot(2026, now=FETCHED, fetch_sleeper=_next_season(fixture_raw_dir), client=client)
+    saved = load_raw(fixture_raw_dir)
+    assert (snap.season, snap.week, snap.sleeper_left) == (2026, saved.state.display_week, True)
+    assert rosters.rosters == snap.rosters
+
+
+def test_after_sleeper_leaves_a_season_that_is_not_the_current_season_the_snapshot_still_refuses_it(live_repo,
+                                                                                                    fixture_raw_dir):
+    client = cpc_client(at=live_repo)
+    with pytest.raises(ValueError, match="Sleeper is in season 2027, not 2025"):
+        live_rosters_snapshot(2025, now=FETCHED, fetch_sleeper=_next_season(fixture_raw_dir), client=client)

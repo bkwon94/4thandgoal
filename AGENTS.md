@@ -8,6 +8,7 @@ This repo holds three apps. The site and the pipeline each have an AGENTS.md wit
 
 The root holds one uv workspace and one pnpm workspace.
 Run `uv sync --all-packages` and `pnpm install` at the root. A member runs with `uv run --exact --package <name>`.
+A new root script under `scripts/` or `bin/` is a `.mjs` file that Node runs, with a `bun:test` test beside it.
 
 ## Style
 
@@ -48,10 +49,16 @@ A new feature has one plan file, `.scratch/<feature>/PLAN.md`. Old features keep
 `docs/agents/state.md` lists each old feature with an open ticket, its next ticket, and its blocker.
 A plan feature has no row there. Its open PRs show where it sits: run `gh pr list`.
 
+## Upkeep
+
+A launchd job runs `node scripts/upkeep.mjs run` each day at 18:00 (ADR 0046). It runs a pstack upkeep skill only on a signal, and it never merges.
+Brian installs it one time in the main checkout with `node scripts/upkeep.mjs install`. `node scripts/upkeep.mjs status` checks it.
+
 ## Rules and their checks
 
 Each rule has a check that fails on a break. When Brian corrects an agent, add the rule and its check here in the same change.
 `/pstack:reflect` reviews one session. `/pstack:correct` holds a repeated mistake with a check and adds its row to this table.
+The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node scripts/corrections.mjs` (ADR 0046). Brian merges its PR.
 
 | Rule | Check |
 | --- | --- |
@@ -60,9 +67,14 @@ Each rule has a check that fails on a break. When Brian corrects an agent, add t
 | A Python test reads no live file of a real client. | `scripts/live_data_rule.py` |
 | Each route folder that a client builds has a flow. | `apps/site/scripts/flow-pick.test.mjs` |
 | No config sets a retry. | `scripts/retry_rule.py` |
-| The feature map of `4ag:verify` follows the feature entry contract. | `bin/verify map check` |
+| No Makefile, workflow, or recipe of the verify map names a season year. `docs/agents/new-season.md` lists the steps of a new season. | `scripts/season_year_rule.py` |
+| The feature map of `4ag:verify` in `verify-map/` follows the feature entry contract. | `bin/verify map check` |
 | The copy never says "rival". It says "manager" or "another manager". | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
 | The copy never says an internal name: Jev, Advisor, Finder, or front door. | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
+| A new script under `scripts/` or `bin/` is a `.mjs` file, not Python. | `scripts/python-rule.mjs` |
+| Each row of this table names a check that exists. | `scripts/rule-table-rule.mjs` |
+| A PR merges only into `main`. A stacked PR gets its base changed to `main` after its parent merges. | The status verdict fails on a PR to another base: `scripts/pr-base.mjs` in `.github/workflows/verdict.yml` |
+| A Then line of a plan test that says what `main` does has a When line that records `evidence/AT-<n>/main/`. | The rule plan/main-evidence of `scripts/plan_file_rule.py` |
 
 ## Flaky tests
 

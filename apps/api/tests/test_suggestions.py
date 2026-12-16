@@ -10,6 +10,7 @@ import shutil
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
 import test_api
 from fakes import FakeJev
 from fastapi.testclient import TestClient
@@ -629,3 +630,24 @@ def test_under_the_race_pin_the_head_start_builds_the_top_personal_suggestion_of
     body = _suggest(api, order=order).json()
     assert body["picks"][:2] == ["playoff_race", "weak_spots"] and body["head_start"] == "weak_spots"
     assert writer.calls == 1
+
+
+@pytest.mark.parametrize(("season", "status"), [({"season": 2025}, 422), ({"season": 2026}, 200), ({}, 200)])
+def test_the_suggestions_of_another_season_are_422_with_no_jev_request(settings, sources, season, status):
+    jev = FakeJev(answer=Lifts().answer)
+    api = _api(settings, sources, jev, Writer())
+    response = api.post(SUGGESTIONS, json={"roster_id": LIL_FRIDGE, "order": WEDNESDAY, "opened": {}, **season},
+                        headers=HEADERS)
+    assert response.status_code == status
+    if status == 422:
+        assert response.json()["detail"] == "The season 2025 is not the current season."
+    assert bool(jev.requests) is (status == 200)
+
+
+@pytest.mark.parametrize(("season", "status"), [({"season": 2025}, 422), ({"season": 2026}, 200), ({}, 200)])
+def test_the_key_check_of_another_season_is_422(settings, sources, season, status):
+    api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), Writer())
+    response = api.post(CURRENT, json={"answers": [_read_item()], **season}, headers=HEADERS)
+    assert response.status_code == status
+    if status == 422:
+        assert response.json()["detail"] == "The season 2025 is not the current season."

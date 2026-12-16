@@ -7,11 +7,16 @@ from datetime import date, timedelta
 
 from facts.chapters import RANKINGS_CHAPTER
 from facts.tokens import Nums
+from league.bracket import fees_owed, playoff_week
 from league.client import Client
 from league.lineup import allowed_positions, fill_slots
 from league.models import (
+    Brackets,
     ChartValues,
+    Edition,
+    Fees,
     History,
+    NextMatchup,
     NflverseWeek,
     OddsResult,
     PlayerLine,
@@ -56,6 +61,16 @@ SENTENCE_RANGES = {
     "median": (2, 4),
     # The third sentence leaves room for the swing of the Must Watch games. The byes next week need up to three more.
     "next_week": (2, 6),
+    "champion": (2, 4),
+    "places": (2, 4),
+}
+
+# The chapters that get facts and text in each edition, in their order. "recap" stands for the recap of each game.
+# The chapters of the chapter port come after them.
+EDITION_CHAPTERS: dict[Edition, tuple[str, ...]] = {
+    "regular": ("motw", "game_changer", "awards", "position_leaders", "recap", "median", "next_week"),
+    # A chapter with no facts in a week, such as the champion before the final, gives no chapter.
+    "playoff": ("champion", "recap", "game_changer", "awards", "position_leaders", "next_week", "places"),
 }
 
 
@@ -74,10 +89,10 @@ def week_dates(season_start: date, week: int) -> str:
 
 
 def check_week_is_buildable(week_target: int, last_scored: int, client: Client) -> str | None:
-    # Playoff comes first: a playoff week is never buildable, scored or not.
-    last = client.settings.last_regular_week
+    # The season comes first: a week after the last season week is never buildable, scored or not.
+    last = client.settings.last_season_week
     if week_target > last:
-        return f"Week {week_target} is a playoff week. Version 1 covers weeks {FIRST_WEEK} to {last}."
+        return f"Week {week_target} is past the season. The report covers weeks {FIRST_WEEK} to {last}."
     if last_scored < week_target:
         return f"Sleeper has scored through week {last_scored}. Week {week_target} is not final."
     return None
@@ -168,11 +183,21 @@ class Context:
         client: Client,
         sources: Sequence[ChapterSource] = (),
     ) -> None:
+        table = standings(week, history, client=client)
+        # A playoff week plays the games of both brackets, seeded by the table of the last regular week.
+        self.brackets: Brackets | None = None
+        if week.week > client.settings.last_regular_week:
+            week, history, self.brackets = playoff_week(
+                week, history, {s.roster_id: s.rank for s in table}, client.settings)
+            # The strength of schedule reads the pairs of the provider for next week, which are wrong in the playoffs.
+            table = [s.model_copy(update={"schedule_strength": None, "strength_rank": None}) for s in table]
         self.week = week
+        self.edition: Edition = "regular" if self.brackets is None else "playoff"
         # The chapter list and the rankings chapter take only the context, so they read the team count from it.
         self.client = client
         # The chapters that other packages give the week, through the chapter port. The odds come from them too.
-        self.sources = tuple(sources)
+        # The playoff edition has no rankings chapter and no odds: the race ended with the regular season.
+        self.sources = tuple(sources) if self.brackets is None else ()
         # The publish date is a parameter so a build is reproducible. None reads the clock.
         self.today = today or date.today()
         self.history = history
@@ -183,19 +208,24 @@ class Context:
         if history is not None and week.week - 1 in history.weeks:
             self.moves += history.weeks[week.week - 1].moves
         self.mfacts = [matchup_facts(m, self.moves, week.week) for m in week.matchups]
-        self.table = standings(week, history, client=client)
+        self.table = table
         self.by_rank = {s.roster_id: s for s in self.table}
-        self.before = ranks_before(week, self.table, history, median_game=client.settings.median_game)
+        self.before = ranks_before(week, self.table, history, median_game=client.settings.median_game,
+                                   last_regular_week=client.settings.last_regular_week)
         # A league with no median game has no median line, so no fact, chapter, or clause reads one.
-        self.median = median_facts(week) if client.settings.median_game else None
-        self.pick = matchup_of_the_week(week, self.mfacts, self.table, self.before, client=client)
+        self.median = median_facts(week) if client.settings.median_game and self.brackets is None else None
+        self.pick = (matchup_of_the_week(week, self.mfacts, self.table, self.before, client=client)
+                     if self.brackets is None else None)
         self.drops = drop_lines(week, nfl)
         self.nfl = nfl
         self.chart = chart
         # The bye facts read the position rank and the lineup value from it. None gives no rank and no bye cover.
         self.snapshot = snapshot
         self.nfl_up = nfl is not None and nfl.drops is not None
-        self.awards = awards(week, self.mfacts)
+        # The id of each toilet bowl game of the week. Its higher score is no win, so no fact calls it one.
+        self.toilet_bowl = frozenset(
+            g.id for g in self.brackets.games(week.week) if g.kind == "losers") if self.brackets is not None else frozenset()
+        self.awards = awards(week, self.mfacts, self.toilet_bowl)
         self.season_history = season_history(week, history)
         # The odds of a chapter source and the shootout storyline read the same projected lineups.
         self.projected = projected_totals(week, client, nfl.bye_weeks if nfl is not None else None)
@@ -205,8 +235,12 @@ class Context:
         # The saved odds of the week before, for the odds part of the impact fact. None leaves that part out.
         self.odds_before = odds_before
         # The swing of the odds ranks the Must Watch games first, so the next week comes after the odds.
-        self.next = next_week(week, self.table, history, self.projected, nfl.bye_weeks if nfl is not None else None,
-                              snapshot.position_rank if snapshot is not None else None, client=client, odds=self.odds)
+        self.next = (next_week(week, self.table, history, self.projected, nfl.bye_weeks if nfl is not None else None,
+                               snapshot.position_rank if snapshot is not None else None, client=client, odds=self.odds)
+                     if self.brackets is None else bracket_next(self.brackets, week.week))
+        self.places = (self.brackets.places(client.settings.team_count)
+                       if self.brackets is not None and week.week == client.settings.last_season_week else None)
+        self.fees = week_fees(self.brackets, week.week, client)
         self.ranks = position_ranks(week)
         self.leaders = position_leaders(week, client.settings.positions)
         self.leader_positions = list(client.settings.positions)
@@ -233,6 +267,23 @@ class Context:
         gap = sub(line.points, line.projection)
         side = "over" if gap >= 0 else "under"
         return f"scored {n(line.points)} on a {n(line.projection)} projection, {n(abs(gap))} {side}"
+
+
+def bracket_next(brackets: Brackets, week: int) -> list[NextMatchup]:
+    """The games of both brackets next week whose teams are set. No game is Must Watch: the odds and the table that pick
+    one ended with the regular season."""
+    return [NextMatchup(a=min(g.t1, g.t2), b=max(g.t1, g.t2), must_watch=False, reason=None)
+            for g in sorted(brackets.games(week + 1), key=lambda g: g.id) if g.t1 is not None and g.t2 is not None]
+
+
+def week_fees(brackets: Brackets | None, week: int, client: Client) -> Fees | None:
+    """The fees of the toilet bowl, for a client that sets both fees in [values.week]. Else None."""
+    values = client.values.package_values.get("week")
+    last, second = getattr(values, "last_place_fee", None), getattr(values, "second_last_place_fee", None)
+    if brackets is None or last is None or second is None:
+        return None
+    return Fees(last_place=last, second_last_place=second,
+                owed=fees_owed(brackets, week, client.settings.team_count, last, second))
 
 
 def trend_text(name: str, beaten: int, n: Nums) -> str:

@@ -108,6 +108,18 @@ class ThePlanFileRule(TrackerCase, unittest.TestCase):
             self.change("Flow: Power rankings", bare)
             self.assert_one_offense(f"{PATH}:13  plan/flow")
 
+    def test_a_then_line_about_main_with_no_evidence_of_main_is_an_offense(self):
+        for sentence in ("On `main`, the page shows three leaders.", "On main the page shows three.", "The count is 4 of `main`."):
+            self.setUp()
+            self.change("Then: each position shows five leaders.", f"Then: each position shows five leaders. {sentence}")
+            self.assert_one_offense(f"{PATH}:15  plan/main-evidence", "evidence/AT-1/main/")
+
+    def test_a_then_line_about_main_with_a_when_line_that_records_main_passes(self):
+        self.change("Then: each position shows five leaders.", "Then: each position shows five leaders. On `main`, it shows three.")
+        self.change("When: the reader opens the power rankings page.",
+                    "When: the reader opens the power rankings page. Record what main does in evidence/AT-1/main/.")
+        self.assertEqual(self.report(), "")
+
     def test_a_bad_or_repeated_test_id_is_an_offense(self):
         self.change("AT-1: The power", "AT-01: The power")
         self.assert_one_offense(f"{PATH}:12  plan/test-id")

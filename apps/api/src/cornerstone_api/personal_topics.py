@@ -66,6 +66,7 @@ from cornerstone_api.personal_wording import (
     rewrite_prompt,
     topic_prompt,
 )
+from cornerstone_api.season import check_season
 from cornerstone_api.start_sit import START_SIT, LiveWeek, checked_block, load_live_week
 from cornerstone_api.waiver_targets import judge
 from facts.writer import route_model
@@ -114,8 +115,8 @@ AGENT = Agent(
 class PersonalRequest(BaseModel):
     """The body of a personal Topic: the Topic, the roster id of Your team, the roster id of the team that the
     Answer is about, or None for Your team, the earlier turns of the Thread, and the typed question. Only a typed
-    question carries turns and its text, and a tapped Topic has none. useChat adds its own fields, and the route reads
-    none of them."""
+    question carries turns and its text, and a tapped Topic has none. The season is the season of the build of the page,
+    and None is the current season. useChat adds its own fields, and the route reads none of them."""
 
     model_config = ConfigDict(extra="ignore")
 
@@ -124,6 +125,7 @@ class PersonalRequest(BaseModel):
     team: int | None = None
     turns: Turns = Field(default_factory=list)
     question: str | None = Field(default=None, min_length=1, max_length=QUESTION_MAX)
+    season: int | None = None
 
 
 def answer_key(topic: str, own: bool, facts: PersonalFacts, roster: list[str]) -> str:
@@ -322,6 +324,7 @@ async def personal(body: PersonalRequest, asker: ClientAsker, served: ServedClie
                    request: Request) -> StreamingResponse:
     """The stream of one personal Topic for the team of the body. The facts come from the live snapshot, so the
     Answer follows each waiver claim and trade. Start or sit reads the live Sleeper week and its kickoffs instead."""
+    check_season(body.season, asker.season)
     subject = body.roster_id if body.team is None else body.team
     own = subject == body.roster_id
     if body.topic == START_SIT:

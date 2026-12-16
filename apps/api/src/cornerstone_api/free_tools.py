@@ -2,6 +2,7 @@
 The data tools of a free answer: the standings, the results and the moves of any week, any roster, the game log of any
 player, and the roster grade of each team. Each tool gives plain JSON with names, never a raw id.
 """
+import json
 import re
 from collections import defaultdict
 from collections.abc import Callable
@@ -13,10 +14,12 @@ from zoneinfo import ZoneInfo
 
 from cornerstone_api.personal_facts import PART_NAMES, PersonalFacts, PersonalTopic
 from cornerstone_api.start_sit import LiveWeek
+from league.bracket import BRACKET_NAMES, game_name
 from league.history import load_saved_weeks
 from league.models import History, PastWeek
 from league.numbers import r2
 from league.parse import player_name
+from league.paths import site_week_dir
 from league.provider.raw import RawWeek
 from league.ranks import OUT_STATUSES, STATUS_WORDS
 from league.standings_table import season_records, standings_order, week_median
@@ -60,6 +63,17 @@ STANDINGS_MEANINGS = {
 }
 
 
+# What the fields of the results of a playoff week mean.
+PLAYOFF_MEANINGS = {
+    "bracket": "The winners bracket plays for the title. The toilet bowl plays for last place.",
+    "goes_on": "The team that goes on from the game. In the winners bracket the higher score goes on. In the toilet "
+               "bowl the lower score goes on, toward last place. None while the game waits for a result.",
+    "byes": "The teams with no game this week.",
+    "other_team": "Only a game with one set team has it: its other team is not known yet.",
+}
+OTHER_TEAM_WAITS = "The other team of this game waits for a result from Sleeper."
+
+
 # What the status fields of a player mean, in the tool result, so the check reads "cannot play now" beside the field.
 STATUS_MEANINGS = {
     "status": "The status of the player on the injury report now, such as \"out\" or \"on IR\". \"healthy\" means "
@@ -98,6 +112,8 @@ class SeasonData:
     history_root: Path
     points_key: str
     median_game: bool
+    # The last week of the regular season. The records stop there, and each later week is a playoff week.
+    last_regular_week: int
     fetch_raw: Callable[[], RawWeek]
     # The live roster grades, as stack_up reads them. They load only when a tool reads them, because the live league
     # costs a snapshot load.
@@ -154,9 +170,10 @@ def _no_week(data: SeasonData, week: int) -> dict:
 def standings(data: SeasonData) -> dict:
     """The record, the points for with its rank, and the points against of each team over the saved weeks, in the
     order of the standings."""
-    # The records need every week from 1, so a gap in the saved weeks ends the table before it.
+    # The records need every week from 1, so a gap in the saved weeks ends the table before it. No playoff game
+    # changes a record, so the table ends at the last regular week.
     through = 0
-    while through + 1 in data.history.weeks:
+    while through + 1 in data.history.weeks and through < data.last_regular_week:
         through += 1
     if through == 0:
         return {"error": "No week of this season is saved yet."}
@@ -191,8 +208,39 @@ def standings(data: SeasonData) -> dict:
     }
 
 
+def _playoff_results(data: SeasonData, week: int) -> dict:
+    """The games of a playoff week from the brackets of its published page.json: the bracket of each game, its name,
+    and the team that goes on, the teams with a bye, and the high and the low score. A playoff week has no median."""
+    path = None if data.client_folder is None else (
+        site_week_dir(data.client_folder / "published", data.season, week) / "page.json")
+    if path is None or not path.exists():
+        return {"error": f"Week {week} is a playoff week with no published weekly report yet."}
+    page = json.loads(path.read_text(encoding="utf-8"))
+    teams, games, byes, scores = len(page["teams"]), [], [], {}
+    final_round = next((r["round"] for r in page["bracket"]["winners"] for g in r["games"] if g["place"] == 1), 0)
+    for kind, rounds in page["bracket"].items():
+        for rnd in (r for r in rounds if r["week"] == week):
+            byes += [bye["team"]["name"] for bye in rnd["byes"]]
+            for game in rnd["games"]:
+                sides = [side for side in (game["a"], game["b"]) if side is not None]
+                names = {side["team"]["roster_id"]: side["team"]["name"] for side in sides}
+                scores.update({side["team"]["name"]: side["score"] for side in sides if side["score"] is not None})
+                games.append({"bracket": BRACKET_NAMES[kind],
+                              "game": game_name(kind, game["round"], game["place"], final_round, teams),
+                              "teams": [{"team": side["team"]["name"], "score": side["score"]} for side in sides],
+                              "goes_on": names.get(game["goes_on"]),
+                              **({"other_team": OTHER_TEAM_WAITS} if len(sides) < 2 else {})})
+    ranked = sorted(scores, key=lambda name: -scores[name])
+    return {"week": week, "what_each_field_means": PLAYOFF_MEANINGS, "games": games, "byes": byes,
+            **({"high_score": {"team": ranked[0], "score": scores[ranked[0]]},
+                "low_score": {"team": ranked[-1], "score": scores[ranked[-1]]}} if ranked else {})}
+
+
 def week_results(data: SeasonData, week: int) -> dict:
-    """The score of each game of one week, its winner, and the median line of the week."""
+    """The score of each game of one week, its winner, and the median line of the week. A playoff week names the
+    bracket of each game and the team that goes on."""
+    if week > data.last_regular_week:
+        return _playoff_results(data, week)
     past = data.history.weeks.get(week)
     if past is None:
         return _no_week(data, week)

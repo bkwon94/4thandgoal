@@ -7,24 +7,33 @@ usage_code = "cpcfantasy"
 # sends the visitor to /. Off, / is the Front page, and the front door sits at the hidden /ask/ route.
 front_door = true
 
-# One table per season. The provider gives the sizes of each season.
+# One table per season. The provider gives the sizes of each season. Each season sets its own Lock.
 [seasons.2026]
 provider = "sleeper"
 league_id = "1386167364424318976"
+# The Lock: the time when Sleeper closes trades, an estimate for the end of the Monday night games of week 11. After
+# it, trades are closed for this season. Quote it, with its UTC offset. A season with no lock has Trades open.
+lock = "2026-11-24T00:00:00-05:00"
+# Deadline week: the Deadline banner and the Trade Wire show until the Lock.
+deadline_week = true
 
 # Only the values that differ from the defaults in the package README.
 [values.league]
 chart = "1QB0.5PPR4pt"
 
-# midseason takes its default roast, "savage", so the file has no [values.midseason]. sim has no values.
+# The two teams of the toilet bowl final pay: last place pays the first fee, and 11th place the second. In dollars.
+[values.week]
+last_place_fee = 50
+second_last_place_fee = 25
+
+# midseason takes its default roast, "savage", so the file has no [values.midseason].
+
+# The Race is off after the regular season. Set page = true to show it again.
+[values.sim]
+page = false
 
 [values.analyzer]
 finder = true
-# The Lock: the time when Sleeper closes trades, an estimate for the end of the Monday night games of week 11. After
-# it, trades are closed. Quote it, with its UTC offset.
-lock = "2026-11-24T00:00:00-05:00"
-# Deadline week: the Deadline banner and the Trade Wire show until the Lock.
-deadline_week = true
 
 # Each item names the home page or one package of the list. The order is the order of the menu.
 # With the front door on, the menu is front_door_items: the front door at Home is the main way in, so the menu keeps

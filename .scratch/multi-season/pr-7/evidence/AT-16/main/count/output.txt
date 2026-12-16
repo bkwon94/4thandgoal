@@ -1,0 +1,5 @@
+$ sh -c 'cd apps/site && find out -name "*.html" | wc -l'
+--- stdout
+      29
+--- stderr
+exit code: 0

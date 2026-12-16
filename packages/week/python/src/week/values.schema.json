@@ -1,7 +1,34 @@
 {
   "additionalProperties": false,
-  "description": "The package values of week. It has no values.",
-  "properties": {},
+  "description": "The package values of week. A client with both fees has fees in the toilet bowl, and one with neither has none.",
+  "properties": {
+    "last_place_fee": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Place Fee"
+    },
+    "second_last_place_fee": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Second Last Place Fee"
+    }
+  },
   "title": "WeekValues",
   "type": "object"
 }

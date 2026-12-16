@@ -305,13 +305,9 @@ The cron reads the passphrase of `cpc` from the repository secret `CORNERSTONE_P
 2. Merge the branch into `main`. GitHub runs a schedule only from the default branch.
 3. Run the workflow once by hand from the Actions tab. Check that it is green.
 
-The season is the workflow variable `CORNERSTONE_SEASON`, with `2026` as the default in the file. At the start
-of a new season, change the default in the file, or set the repository variable:
+The cron sends no season, so the refresh route refreshes the current season of the client (ADR 0045). A new season
+needs no edit of the workflow. `docs/agents/new-season.md` lists the steps of a new season.
 
-```sh
-gh variable set CORNERSTONE_SEASON --body 2027 --repo bkwon94/4thandgoal
-```
-
-In the off-season, the refresh route answers `422` and the daily job fails until the season variable changes.
+In the off-season, the refresh route answers `422` and the daily job fails until the first week of the next season publishes.
 
 The cron runs at 10:00 UTC. That is 06:00 Eastern in daylight time, and 05:00 Eastern in standard time.

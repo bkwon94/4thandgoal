@@ -1,0 +1,513 @@
+$ bin/verify browser open /2025/week-17/ --size phone --record /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13 --feature week-playoff --entry 'Open the route of one week under `/<season>/`.'
+feature: week-playoff of week-report.md (Week report)
+entry: Open the route of one week under `/<season>/`.
+ok: opened http://127.0.0.1:57463/2025/week-17/ ("Week 17 · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 57643
+state: the ARIA snapshot of http://127.0.0.1:57463/2025/week-17/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Champion":
+      - text: Week 17 // 2025 Champion
+      - heading "Tet2 Holiday" [level=1]
+      - text: Beat Pukachu 143.92 to 80.04 in the final. Seed 3
+      - heading "Road to the title" [level=2]
+      - list "Road to the title":
+        - listitem: Week 15 · Round 1 Beat Lil Fridge 115.80 80.80
+        - listitem: Week 16 · Semifinal Beat To Infinity and Bijan 124.50 106.96
+        - listitem: Week 17 · Final Beat Pukachu 143.92 80.04
+    - region "Winners bracket":
+      - heading "Winners bracket" [level=2]
+      - text: 6 teams
+      - paragraph: The high score moves on. Seeds 1 and 2 have a bye in round 1.
+      - list "The tree":
+        - listitem:
+          - heading "Round 1 · Wk 15" [level=3]
+          - list:
+            - listitem: Seed 4 Mr. Steinfeld & Sons 98.12, Goes on Seed 5 TOP HEAVY 69.26, Out of the title race
+            - listitem: Seed 6 Lil Fridge 80.80, Out of the title race Seed 3 Tet2 Holiday 115.80, Goes on
+        - listitem:
+          - heading "Semifinals · Wk 16" [level=3]
+          - list:
+            - listitem: Seed 1 Pukachu 162.10, Goes on Seed 4 Mr. Steinfeld & Sons 80.30, Out of the title race
+            - listitem: Seed 2 To Infinity and Bijan 106.96, Out of the title race Seed 3 Tet2 Holiday 124.50, Goes on
+        - listitem:
+          - heading "Final · Wk 17" [level=3]
+          - list:
+            - listitem: Seed 1 Pukachu 80.04, Finishes 2nd Seed 3 Tet2 Holiday 143.92, Champion
+      - heading "Place games" [level=3]
+      - list "Place games":
+        - listitem: 5th place · Wk 16 Seed 5 TOP HEAVY 142.46, Finishes 5th Seed 6 Lil Fridge 132.30, Finishes 6th
+        - listitem: 3rd place · Wk 17 Seed 4 Mr. Steinfeld & Sons 77.58, Finishes 4th Seed 2 To Infinity and Bijan 127.18, Finishes 3rd
+      - heading "Week 17 games" [level=3]
+      - list "Week 17 games":
+        - listitem:
+          - button "Final Pukachu Seed 1 Finishes 2nd 80.04 Tet2 Holiday Seed 3 Champion 143.92"
+          - button "Show the details"
+        - listitem:
+          - button "3rd place Mr. Steinfeld & Sons Seed 4 Finishes 4th 77.58 To Infinity and Bijan Seed 2 Finishes 3rd 127.18"
+          - button "Show the details"
+    - region "Toilet bowl":
+      - heading "Toilet bowl" [level=2]
+      - text: 6 teams
+      - paragraph: The low score moves on, toward last place. Last place pays $50, and 11th place pays $25.
+      - paragraph: toot toot pays $50, and Hooked on BoNix pays $25.
+      - list "The tree":
+        - listitem:
+          - heading "Round 1 · Wk 15" [level=3]
+          - list:
+            - listitem: Seed 9 Woody's World 158.90, Safe Seed 8 Lieutenant Dan's Legs 137.92, One step closer to last
+            - listitem: Seed 7 Super Lamario Bros 142.80, Safe Seed 10 Worst Chase Scenario 101.40, One step closer to last
+        - listitem:
+          - heading "Round 2 · Wk 16" [level=3]
+          - list:
+            - listitem: Seed 12 Hooked on BoNix 89.08, One step closer to last Seed 8 Lieutenant Dan's Legs 126.28, Safe
+            - listitem: Seed 11 toot toot 70.00, One step closer to last Seed 10 Worst Chase Scenario 102.50, Safe
+        - listitem:
+          - heading "Last place · Wk 17" [level=3]
+          - list:
+            - listitem: Seed 12 Hooked on BoNix $25, 102.90, Finishes 11th Seed 11 toot toot $50, 66.50, Last place
+      - heading "Place games" [level=3]
+      - list "Place games":
+        - listitem: 7th place · Wk 16 Seed 9 Woody's World 137.96, Finishes 7th Seed 7 Super Lamario Bros 94.54, Finishes 8th
+        - listitem: 9th place · Wk 17 Seed 8 Lieutenant Dan's Legs 88.26, Finishes 10th Seed 10 Worst Chase Scenario 94.94, Finishes 9th
+      - heading "Week 17 games" [level=3]
+      - list "Week 17 games":
+        - listitem:
+          - button "Last place game Hooked on BoNix Seed 12 Finishes 11th Pays $25 102.90 toot toot Seed 11 Last place Pays $50 66.50"
+          - button "Show the details"
+        - listitem:
+          - button "9th place Lieutenant Dan's Legs Seed 8 Finishes 10th 88.26 Worst Chase Scenario Seed 10 Finishes 9th 94.94"
+          - button "Show the details"
+    - region "Game Changer":
+      - heading "Game Changer" [level=2]
+      - img "Drake Maye"
+      - text: Drake Maye QB · NE · Worst Chase Scenario
+      - list:
+        - listitem: Scored 32.44
+        - listitem: Projected 22.91
+        - listitem: Over +9.53
+      - paragraph: "Game Changer: Drake Maye (QB, NE), Worst Chase Scenario. Drake Maye scored 32.44 on a 22.91 projection, 9.53 over, for the higher score of a toilet bowl game, by 6.68."
+    - region "Awards":
+      - heading "Awards" [level=2]
+      - list:
+        - listitem:
+          - text: Top Scorer 37.92
+          - img "Brock Purdy"
+          - text: Brock Purdy Tet2 Holiday
+        - listitem:
+          - text: MVB · Most Valuable Benchwarmer 22.5
+          - img "Jacory Croskey-Merritt"
+          - text: Jacory Croskey-Merritt Lieutenant Dan's Legs
+        - listitem:
+          - text: Underperformer 4.08
+          - img "Jared Goff"
+          - text: Jared Goff To Infinity and Bijan · proj 18.99
+        - listitem:
+          - text: Overachiever 37.4
+          - img "Bijan Robinson"
+          - text: Bijan Robinson To Infinity and Bijan · proj 17.94
+      - paragraph: "Game Changer: Drake Maye (QB, NE), Worst Chase Scenario. Drake Maye scored 32.44 on a 22.91 projection, 9.53 over, for the higher score of a toilet bowl game, by 6.68."
+    - region "Position leaders":
+      - heading "Position leaders" [level=2]
+      - tablist "Position":
+        - tab "QB" [selected]
+        - tab "RB"
+        - tab "WR"
+        - tab "TE"
+        - tab "DEF"
+      - tabpanel "QB":
+        - list "QB leaders":
+          - listitem:
+            - text: "1"
+            - img "Brock Purdy"
+            - text: Brock Purdy Tet2 Holiday 37.92
+          - listitem:
+            - text: "2"
+            - img "Drake Maye"
+            - text: Drake Maye Worst Chase Scenario 32.44
+          - listitem:
+            - text: "3"
+            - img "Josh Allen"
+            - text: Josh Allen Mr. Steinfeld & Sons 23.18
+          - listitem:
+            - text: "4"
+            - img "Caleb Williams"
+            - text: Caleb Williams Hooked on BoNix 23
+          - listitem:
+            - text: "5"
+            - img "Baker Mayfield"
+            - text: Baker Mayfield Pukachu 19.44
+      - paragraph: Brock Purdy (QB, SF) scored 37.92 for Tet2 Holiday, 1st of 8 among started QBs this week.
+    - region "Final places":
+      - heading "Final places" [level=2]
+      - text: "2025"
+      - list "Final places":
+        - listitem: Tet2 Holiday Champion
+        - listitem: Pukachu 2nd
+        - listitem: To Infinity and Bijan 3rd
+        - listitem: Mr. Steinfeld & Sons 4th
+        - listitem: TOP HEAVY 5th
+        - listitem: Lil Fridge 6th
+        - listitem: Woody's World 7th
+        - listitem: Super Lamario Bros 8th
+        - listitem: Worst Chase Scenario 9th
+        - listitem: Lieutenant Dan's Legs 10th
+        - listitem: Hooked on BoNix 11th $25
+        - listitem: toot toot 12th · Last place $50
+      - paragraph: "The last two places pay: last place $50, and 11th place $25."
+    - navigation "Weeks":
+      - list:
+        - listitem:
+          - link "Previous Week 16 Dec 19 – Dec 23, 2025":
+            - /url: /2025/week-16/
+        - listitem
+  - alert
+$ bin/verify browser screenshot --full --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17-full.png
+ok: wrote a 1170x16701 shot of the whole page http://127.0.0.1:57463/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17-full.png
+$ bin/verify browser expect --role region --name Champion
+ok: role region "Champion" is visible
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:57463/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17.aria.txt (162 lines)
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/champion.png
+ok: wrote a 390x660 shot of http://127.0.0.1:57463/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/champion.png
+$ bin/verify browser scroll --role heading --name 'Final places'
+ok: scrolled role heading "Final places" into view
+state: the ARIA snapshot of http://127.0.0.1:57463/2025/week-17/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Champion":
+      - text: Week 17 // 2025 Champion
+      - heading "Tet2 Holiday" [level=1]
+      - text: Beat Pukachu 143.92 to 80.04 in the final. Seed 3
+      - heading "Road to the title" [level=2]
+      - list "Road to the title":
+        - listitem: Week 15 · Round 1 Beat Lil Fridge 115.80 80.80
+        - listitem: Week 16 · Semifinal Beat To Infinity and Bijan 124.50 106.96
+        - listitem: Week 17 · Final Beat Pukachu 143.92 80.04
+    - region "Winners bracket":
+      - heading "Winners bracket" [level=2]
+      - text: 6 teams
+      - paragraph: The high score moves on. Seeds 1 and 2 have a bye in round 1.
+      - list "The tree":
+        - listitem:
+          - heading "Round 1 · Wk 15" [level=3]
+          - list:
+            - listitem: Seed 4 Mr. Steinfeld & Sons 98.12, Goes on Seed 5 TOP HEAVY 69.26, Out of the title race
+            - listitem: Seed 6 Lil Fridge 80.80, Out of the title race Seed 3 Tet2 Holiday 115.80, Goes on
+        - listitem:
+          - heading "Semifinals · Wk 16" [level=3]
+          - list:
+            - listitem: Seed 1 Pukachu 162.10, Goes on Seed 4 Mr. Steinfeld & Sons 80.30, Out of the title race
+            - listitem: Seed 2 To Infinity and Bijan 106.96, Out of the title race Seed 3 Tet2 Holiday 124.50, Goes on
+        - listitem:
+          - heading "Final · Wk 17" [level=3]
+          - list:
+            - listitem: Seed 1 Pukachu 80.04, Finishes 2nd Seed 3 Tet2 Holiday 143.92, Champion
+      - heading "Place games" [level=3]
+      - list "Place games":
+        - listitem: 5th place · Wk 16 Seed 5 TOP HEAVY 142.46, Finishes 5th Seed 6 Lil Fridge 132.30, Finishes 6th
+        - listitem: 3rd place · Wk 17 Seed 4 Mr. Steinfeld & Sons 77.58, Finishes 4th Seed 2 To Infinity and Bijan 127.18, Finishes 3rd
+      - heading "Week 17 games" [level=3]
+      - list "Week 17 games":
+        - listitem:
+          - button "Final Pukachu Seed 1 Finishes 2nd 80.04 Tet2 Holiday Seed 3 Champion 143.92"
+          - button "Show the details"
+        - listitem:
+          - button "3rd place Mr. Steinfeld & Sons Seed 4 Finishes 4th 77.58 To Infinity and Bijan Seed 2 Finishes 3rd 127.18"
+          - button "Show the details"
+    - region "Toilet bowl":
+      - heading "Toilet bowl" [level=2]
+      - text: 6 teams
+      - paragraph: The low score moves on, toward last place. Last place pays $50, and 11th place pays $25.
+      - paragraph: toot toot pays $50, and Hooked on BoNix pays $25.
+      - list "The tree":
+        - listitem:
+          - heading "Round 1 · Wk 15" [level=3]
+          - list:
+            - listitem: Seed 9 Woody's World 158.90, Safe Seed 8 Lieutenant Dan's Legs 137.92, One step closer to last
+            - listitem: Seed 7 Super Lamario Bros 142.80, Safe Seed 10 Worst Chase Scenario 101.40, One step closer to last
+        - listitem:
+          - heading "Round 2 · Wk 16" [level=3]
+          - list:
+            - listitem: Seed 12 Hooked on BoNix 89.08, One step closer to last Seed 8 Lieutenant Dan's Legs 126.28, Safe
+            - listitem: Seed 11 toot toot 70.00, One step closer to last Seed 10 Worst Chase Scenario 102.50, Safe
+        - listitem:
+          - heading "Last place · Wk 17" [level=3]
+          - list:
+            - listitem: Seed 12 Hooked on BoNix $25, 102.90, Finishes 11th Seed 11 toot toot $50, 66.50, Last place
+      - heading "Place games" [level=3]
+      - list "Place games":
+        - listitem: 7th place · Wk 16 Seed 9 Woody's World 137.96, Finishes 7th Seed 7 Super Lamario Bros 94.54, Finishes 8th
+        - listitem: 9th place · Wk 17 Seed 8 Lieutenant Dan's Legs 88.26, Finishes 10th Seed 10 Worst Chase Scenario 94.94, Finishes 9th
+      - heading "Week 17 games" [level=3]
+      - list "Week 17 games":
+        - listitem:
+          - button "Last place game Hooked on BoNix Seed 12 Finishes 11th Pays $25 102.90 toot toot Seed 11 Last place Pays $50 66.50"
+          - button "Show the details"
+        - listitem:
+          - button "9th place Lieutenant Dan's Legs Seed 8 Finishes 10th 88.26 Worst Chase Scenario Seed 10 Finishes 9th 94.94"
+          - button "Show the details"
+    - region "Game Changer":
+      - heading "Game Changer" [level=2]
+      - img "Drake Maye"
+      - text: Drake Maye QB · NE · Worst Chase Scenario
+      - list:
+        - listitem: Scored 32.44
+        - listitem: Projected 22.91
+        - listitem: Over +9.53
+      - paragraph: "Game Changer: Drake Maye (QB, NE), Worst Chase Scenario. Drake Maye scored 32.44 on a 22.91 projection, 9.53 over, for the higher score of a toilet bowl game, by 6.68."
+    - region "Awards":
+      - heading "Awards" [level=2]
+      - list:
+        - listitem:
+          - text: Top Scorer 37.92
+          - img "Brock Purdy"
+          - text: Brock Purdy Tet2 Holiday
+        - listitem:
+          - text: MVB · Most Valuable Benchwarmer 22.5
+          - img "Jacory Croskey-Merritt"
+          - text: Jacory Croskey-Merritt Lieutenant Dan's Legs
+        - listitem:
+          - text: Underperformer 4.08
+          - img "Jared Goff"
+          - text: Jared Goff To Infinity and Bijan · proj 18.99
+        - listitem:
+          - text: Overachiever 37.4
+          - img "Bijan Robinson"
+          - text: Bijan Robinson To Infinity and Bijan · proj 17.94
+      - paragraph: "Game Changer: Drake Maye (QB, NE), Worst Chase Scenario. Drake Maye scored 32.44 on a 22.91 projection, 9.53 over, for the higher score of a toilet bowl game, by 6.68."
+    - region "Position leaders":
+      - heading "Position leaders" [level=2]
+      - tablist "Position":
+        - tab "QB" [selected]
+        - tab "RB"
+        - tab "WR"
+        - tab "TE"
+        - tab "DEF"
+      - tabpanel "QB":
+        - list "QB leaders":
+          - listitem:
+            - text: "1"
+            - img "Brock Purdy"
+            - text: Brock Purdy Tet2 Holiday 37.92
+          - listitem:
+            - text: "2"
+            - img "Drake Maye"
+            - text: Drake Maye Worst Chase Scenario 32.44
+          - listitem:
+            - text: "3"
+            - img "Josh Allen"
+            - text: Josh Allen Mr. Steinfeld & Sons 23.18
+          - listitem:
+            - text: "4"
+            - img "Caleb Williams"
+            - text: Caleb Williams Hooked on BoNix 23
+          - listitem:
+            - text: "5"
+            - img "Baker Mayfield"
+            - text: Baker Mayfield Pukachu 19.44
+      - paragraph: Brock Purdy (QB, SF) scored 37.92 for Tet2 Holiday, 1st of 8 among started QBs this week.
+    - region "Final places":
+      - heading "Final places" [level=2]
+      - text: "2025"
+      - list "Final places":
+        - listitem: Tet2 Holiday Champion
+        - listitem: Pukachu 2nd
+        - listitem: To Infinity and Bijan 3rd
+        - listitem: Mr. Steinfeld & Sons 4th
+        - listitem: TOP HEAVY 5th
+        - listitem: Lil Fridge 6th
+        - listitem: Woody's World 7th
+        - listitem: Super Lamario Bros 8th
+        - listitem: Worst Chase Scenario 9th
+        - listitem: Lieutenant Dan's Legs 10th
+        - listitem: Hooked on BoNix 11th $25
+        - listitem: toot toot 12th · Last place $50
+      - paragraph: "The last two places pay: last place $50, and 11th place $25."
+    - navigation "Weeks":
+      - list:
+        - listitem:
+          - link "Previous Week 16 Dec 19 – Dec 23, 2025":
+            - /url: /2025/week-16/
+        - listitem
+  - alert
+$ bin/verify browser expect --role list --name 'Final places'
+ok: role list "Final places" is visible
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/final-places.png
+ok: wrote a 390x660 shot of http://127.0.0.1:57463/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/final-places.png
+$ bin/verify browser scroll --to end
+ok: scrolled to the end of the page
+state: the ARIA snapshot of http://127.0.0.1:57463/2025/week-17/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Champion":
+      - text: Week 17 // 2025 Champion
+      - heading "Tet2 Holiday" [level=1]
+      - text: Beat Pukachu 143.92 to 80.04 in the final. Seed 3
+      - heading "Road to the title" [level=2]
+      - list "Road to the title":
+        - listitem: Week 15 · Round 1 Beat Lil Fridge 115.80 80.80
+        - listitem: Week 16 · Semifinal Beat To Infinity and Bijan 124.50 106.96
+        - listitem: Week 17 · Final Beat Pukachu 143.92 80.04
+    - region "Winners bracket":
+      - heading "Winners bracket" [level=2]
+      - text: 6 teams
+      - paragraph: The high score moves on. Seeds 1 and 2 have a bye in round 1.
+      - list "The tree":
+        - listitem:
+          - heading "Round 1 · Wk 15" [level=3]
+          - list:
+            - listitem: Seed 4 Mr. Steinfeld & Sons 98.12, Goes on Seed 5 TOP HEAVY 69.26, Out of the title race
+            - listitem: Seed 6 Lil Fridge 80.80, Out of the title race Seed 3 Tet2 Holiday 115.80, Goes on
+        - listitem:
+          - heading "Semifinals · Wk 16" [level=3]
+          - list:
+            - listitem: Seed 1 Pukachu 162.10, Goes on Seed 4 Mr. Steinfeld & Sons 80.30, Out of the title race
+            - listitem: Seed 2 To Infinity and Bijan 106.96, Out of the title race Seed 3 Tet2 Holiday 124.50, Goes on
+        - listitem:
+          - heading "Final · Wk 17" [level=3]
+          - list:
+            - listitem: Seed 1 Pukachu 80.04, Finishes 2nd Seed 3 Tet2 Holiday 143.92, Champion
+      - heading "Place games" [level=3]
+      - list "Place games":
+        - listitem: 5th place · Wk 16 Seed 5 TOP HEAVY 142.46, Finishes 5th Seed 6 Lil Fridge 132.30, Finishes 6th
+        - listitem: 3rd place · Wk 17 Seed 4 Mr. Steinfeld & Sons 77.58, Finishes 4th Seed 2 To Infinity and Bijan 127.18, Finishes 3rd
+      - heading "Week 17 games" [level=3]
+      - list "Week 17 games":
+        - listitem:
+          - button "Final Pukachu Seed 1 Finishes 2nd 80.04 Tet2 Holiday Seed 3 Champion 143.92"
+          - button "Show the details"
+        - listitem:
+          - button "3rd place Mr. Steinfeld & Sons Seed 4 Finishes 4th 77.58 To Infinity and Bijan Seed 2 Finishes 3rd 127.18"
+          - button "Show the details"
+    - region "Toilet bowl":
+      - heading "Toilet bowl" [level=2]
+      - text: 6 teams
+      - paragraph: The low score moves on, toward last place. Last place pays $50, and 11th place pays $25.
+      - paragraph: toot toot pays $50, and Hooked on BoNix pays $25.
+      - list "The tree":
+        - listitem:
+          - heading "Round 1 · Wk 15" [level=3]
+          - list:
+            - listitem: Seed 9 Woody's World 158.90, Safe Seed 8 Lieutenant Dan's Legs 137.92, One step closer to last
+            - listitem: Seed 7 Super Lamario Bros 142.80, Safe Seed 10 Worst Chase Scenario 101.40, One step closer to last
+        - listitem:
+          - heading "Round 2 · Wk 16" [level=3]
+          - list:
+            - listitem: Seed 12 Hooked on BoNix 89.08, One step closer to last Seed 8 Lieutenant Dan's Legs 126.28, Safe
+            - listitem: Seed 11 toot toot 70.00, One step closer to last Seed 10 Worst Chase Scenario 102.50, Safe
+        - listitem:
+          - heading "Last place · Wk 17" [level=3]
+          - list:
+            - listitem: Seed 12 Hooked on BoNix $25, 102.90, Finishes 11th Seed 11 toot toot $50, 66.50, Last place
+      - heading "Place games" [level=3]
+      - list "Place games":
+        - listitem: 7th place · Wk 16 Seed 9 Woody's World 137.96, Finishes 7th Seed 7 Super Lamario Bros 94.54, Finishes 8th
+        - listitem: 9th place · Wk 17 Seed 8 Lieutenant Dan's Legs 88.26, Finishes 10th Seed 10 Worst Chase Scenario 94.94, Finishes 9th
+      - heading "Week 17 games" [level=3]
+      - list "Week 17 games":
+        - listitem:
+          - button "Last place game Hooked on BoNix Seed 12 Finishes 11th Pays $25 102.90 toot toot Seed 11 Last place Pays $50 66.50"
+          - button "Show the details"
+        - listitem:
+          - button "9th place Lieutenant Dan's Legs Seed 8 Finishes 10th 88.26 Worst Chase Scenario Seed 10 Finishes 9th 94.94"
+          - button "Show the details"
+    - region "Game Changer":
+      - heading "Game Changer" [level=2]
+      - img "Drake Maye"
+      - text: Drake Maye QB · NE · Worst Chase Scenario
+      - list:
+        - listitem: Scored 32.44
+        - listitem: Projected 22.91
+        - listitem: Over +9.53
+      - paragraph: "Game Changer: Drake Maye (QB, NE), Worst Chase Scenario. Drake Maye scored 32.44 on a 22.91 projection, 9.53 over, for the higher score of a toilet bowl game, by 6.68."
+    - region "Awards":
+      - heading "Awards" [level=2]
+      - list:
+        - listitem:
+          - text: Top Scorer 37.92
+          - img "Brock Purdy"
+          - text: Brock Purdy Tet2 Holiday
+        - listitem:
+          - text: MVB · Most Valuable Benchwarmer 22.5
+          - img "Jacory Croskey-Merritt"
+          - text: Jacory Croskey-Merritt Lieutenant Dan's Legs
+        - listitem:
+          - text: Underperformer 4.08
+          - img "Jared Goff"
+          - text: Jared Goff To Infinity and Bijan · proj 18.99
+        - listitem:
+          - text: Overachiever 37.4
+          - img "Bijan Robinson"
+          - text: Bijan Robinson To Infinity and Bijan · proj 17.94
+      - paragraph: "Game Changer: Drake Maye (QB, NE), Worst Chase Scenario. Drake Maye scored 32.44 on a 22.91 projection, 9.53 over, for the higher score of a toilet bowl game, by 6.68."
+    - region "Position leaders":
+      - heading "Position leaders" [level=2]
+      - tablist "Position":
+        - tab "QB" [selected]
+        - tab "RB"
+        - tab "WR"
+        - tab "TE"
+        - tab "DEF"
+      - tabpanel "QB":
+        - list "QB leaders":
+          - listitem:
+            - text: "1"
+            - img "Brock Purdy"
+            - text: Brock Purdy Tet2 Holiday 37.92
+          - listitem:
+            - text: "2"
+            - img "Drake Maye"
+            - text: Drake Maye Worst Chase Scenario 32.44
+          - listitem:
+            - text: "3"
+            - img "Josh Allen"
+            - text: Josh Allen Mr. Steinfeld & Sons 23.18
+          - listitem:
+            - text: "4"
+            - img "Caleb Williams"
+            - text: Caleb Williams Hooked on BoNix 23
+          - listitem:
+            - text: "5"
+            - img "Baker Mayfield"
+            - text: Baker Mayfield Pukachu 19.44
+      - paragraph: Brock Purdy (QB, SF) scored 37.92 for Tet2 Holiday, 1st of 8 among started QBs this week.
+    - region "Final places":
+      - heading "Final places" [level=2]
+      - text: "2025"
+      - list "Final places":
+        - listitem: Tet2 Holiday Champion
+        - listitem: Pukachu 2nd
+        - listitem: To Infinity and Bijan 3rd
+        - listitem: Mr. Steinfeld & Sons 4th
+        - listitem: TOP HEAVY 5th
+        - listitem: Lil Fridge 6th
+        - listitem: Woody's World 7th
+        - listitem: Super Lamario Bros 8th
+        - listitem: Worst Chase Scenario 9th
+        - listitem: Lieutenant Dan's Legs 10th
+        - listitem: Hooked on BoNix 11th $25
+        - listitem: toot toot 12th · Last place $50
+      - paragraph: "The last two places pay: last place $50, and 11th place $25."
+    - navigation "Weeks":
+      - list:
+        - listitem:
+          - link "Previous Week 16 Dec 19 – Dec 23, 2025":
+            - /url: /2025/week-16/
+        - listitem
+  - alert
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/final-places-end.png
+ok: wrote a 390x660 shot of http://127.0.0.1:57463/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/final-places-end.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:57463/2025/week-17/

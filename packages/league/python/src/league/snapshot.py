@@ -97,6 +97,8 @@ class Snapshot(BaseModel):
     roster_positions: list[str]
     players: dict[str, SnapshotPlayer]
     chart: ChartValues | None
+    # True when Sleeper has left the season, so the snapshot holds the last saved week of the season and no live fetch.
+    sleeper_left: bool = False
     # The trade values of the newest saved chart read of the STAND_IN_WEEKS weeks before, when the week has no chart.
     # Only the superstar Measure reads it. The chart fact never does, so with no chart the sheet says the chart is missing.
     chart_before: ChartValues | None = None
@@ -375,7 +377,8 @@ def saved_chart_before(client: Client, week: int, raw: RawWeek, chart: ChartValu
     """
     if chart is not None or client.chart is None:
         return None
-    return chart_values_before(client.nfl_dir, week, week_lines(parse_week(raw)), chart=client.chart)
+    league = parse_week(raw)
+    return chart_values_before(client.nfl_dir, week, week_lines(league), chart=client.chart, season=league.season)
 
 
 def load_snapshot(

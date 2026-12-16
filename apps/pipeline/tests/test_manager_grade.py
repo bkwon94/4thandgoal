@@ -187,6 +187,12 @@ def test_the_value_stops_at_the_last_regular_week():
     assert projected_values(ahead, CLIENT) == {"a": 15.0}
 
 
+def test_with_no_regular_week_left_the_value_reads_the_weeks_through_the_last_season_week():
+    last, end = CLIENT.settings.last_regular_week, CLIENT.settings.last_season_week
+    ahead = {last + 1: {"a": 10.0}, end: {"a": 20.0}, end + 1: {"a": 90.0}}
+    assert projected_values(ahead, CLIENT) == {"a": 15.0}
+
+
 def test_a_player_with_a_cold_month_and_a_high_projection_ahead_ranks_high(fixture_raw_dir, fixture_history_root):
     snapshot = _snapshot(fixture_raw_dir, fixture_history_root)
     rostered = [pid for roster in snapshot.rosters.values() for pid in roster if snapshot.players[pid].position == "WR"]

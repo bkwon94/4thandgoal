@@ -1,0 +1,9 @@
+$ bin/verify launch --client cpc --season-state playoff-17
+--- stdout
+season state playoff-17: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-playoff-17-OOf24j
+launch cpc: site http://127.0.0.1:57463, API http://127.0.0.1:57464
+build cpc: 4.1 s
+build cpc: Trades open
+ok: cpc is live in 4.2 s. Site http://127.0.0.1:57463, API http://127.0.0.1:57464
+--- stderr
+exit code: 0

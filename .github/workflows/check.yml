@@ -110,6 +110,11 @@ jobs:
             !/clients/*/data/**/stats.json
           sparse-checkout-cone-mode: false
 
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
       - name: Run the check of the root scripts
         if: github.event_name != 'pull_request'
         run: make check-scripts
@@ -172,6 +177,13 @@ jobs:
           node-version: 22
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
+
+      # A test of the season states starts the pipeline with uv, which reads the Python version from the root .python-version.
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
 
       # The Bun version comes from .bun-version at the root, the one place that pins it. bun check and bun fmt need 1.4.5.
       - name: Set up Bun
@@ -302,6 +314,11 @@ jobs:
 
       - name: Run the browser half of the site check
         run: make check-site-browser
+
+      # The builds of the season states need no shard, so shard 1 runs them once.
+      - name: Build the site of cpc on each season state
+        if: matrix.shard == 1
+        run: pnpm --dir apps/site check:season-states
 
   # The parallel pipeline tests run in a matrix of 4 shards, and PYTEST_SHARD of apps/pipeline/tests/shard.py picks the tests
   # of each shard. With 1 job the test step took 387 to 414 s, above the limit of 360 s. With 2 shards the slowest shard took
@@ -603,8 +620,9 @@ jobs:
             !/clients/*/data/**/stats.json
           sparse-checkout-cone-mode: false
 
+      # A site test of the season states starts the pipeline with uv too.
       - name: Set up uv
-        if: env.PYTHON_TESTS != ''
+        if: env.PYTHON_TESTS != '' || env.SITE_TESTS != ''
         uses: astral-sh/setup-uv@v10.3.3
         with:
           enable-cache: true
@@ -764,6 +782,14 @@ jobs:
         uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: .bun-version
+
+      # A site test of the season states starts the pipeline with uv.
+      - name: Set up uv
+        if: steps.select.outputs.site-tests != ''
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
 
       - name: Install the site dependencies
         if: steps.select.outputs.site-tests != ''

@@ -1,5 +1,6 @@
 # The daily refresh of the Cornerstone API: a cron ping to POST /clients/<slug>/refresh of each client at about 06:00 Eastern.
 # A stopped Fly machine cannot run a scheduler, so this ping starts it and runs the refresh. It never deploys.
+# The ping names no season, so the API refreshes the current season (ADR 0045).
 name: Daily refresh
 
 on:
@@ -10,10 +11,6 @@ on:
     # GitHub can start a scheduled run some minutes late.
     - cron: "0 10 * * *"
   workflow_dispatch:
-
-env:
-  # Change this once a year, at the start of the season. A repository variable of the same name overrides it.
-  CORNERSTONE_SEASON: ${{ vars.CORNERSTONE_SEASON || '2026' }}
 
 jobs:
   refresh:
@@ -39,4 +36,4 @@ jobs:
         run: |
           curl --fail --silent --show-error --max-time 300 -X POST \
             -H "X-League-Passphrase: ${PASSPHRASE}" \
-            "https://api.4thandgoal.app/clients/${SLUG}/refresh?season=${CORNERSTONE_SEASON}"
+            "https://api.4thandgoal.app/clients/${SLUG}/refresh"

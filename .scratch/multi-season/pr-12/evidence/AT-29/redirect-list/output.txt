@@ -1,0 +1,8 @@
+$ grep -n 2026 .verify/out/_redirects
+--- stdout
+3:/midseason/2026 /2026/midseason/ 301
+4:/midseason/2026/ /2026/midseason/ 301
+5:/sim/2026 /2026/sim/ 301
+6:/sim/2026/ /2026/sim/ 301
+--- stderr
+exit code: 0

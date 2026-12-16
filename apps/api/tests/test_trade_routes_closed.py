@@ -159,7 +159,7 @@ def test_a_press_or_the_trade_wire_never_wakes_the_warm_up_of_a_closed_client(se
     cpc = test_api.with_week_9_chart(_here(sources, settings))
     app = create_app(settings, [cpc.client], sources={"cpc": cpc}, jev=jev)
     warmer = FairWarmer(app.state.served, app.state.fair_cache, jev)
-    warmer.check(cpc.snapshot(cpc.client.values.latest_season))
+    warmer.check(cpc.snapshot(cpc.client.current_season))
     warmer.trades_seen("cpc", ["1"])
     assert not warmer.wake.is_set()
 

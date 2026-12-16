@@ -164,7 +164,7 @@ describe("The menu sheet of every page (AT-9)", () => {
   it("leaves out the midseason report, so the sheet lists the five destinations of the dock", () => {
     const items: SiteMenu["items"] = [
       ...MENU.items,
-      { kind: "midseason", label: "Midseason Report", short: "Report", href: "/midseason/2026/" },
+      { kind: "midseason", label: "Midseason Report", short: "Report", href: "/2026/midseason/" },
     ];
     renderBand("/", { ...MENU, items });
     expect(
@@ -357,6 +357,26 @@ describe("The menu sheet and the top band of the front door (AT-45, AT-47)", () 
     fireEvent.click(menuButton());
     expect(within(sheet()).getByRole("link", { name: /^Week 8/ })).toBeTruthy();
     expect(within(sheet()).queryByRole("button", { name: "Past weeks" })).toBeNull();
+  });
+
+  it("links the season page of each past season under the week row", () => {
+    renderDoorBand("/", { ...MENU, seasons: [{ label: "2025 season", href: "/2025/" }] });
+    fireEvent.click(menuButton());
+    const seasons = within(sheet()).getByRole("list", { name: "Past seasons" });
+    expect(linksIn(seasons)).toEqual([["2025 season", "/2025/"]]);
+  });
+
+  it("marks the link of the open season page", () => {
+    renderDoorBand("/2025/", { ...MENU, seasons: [{ label: "2025 season", href: "/2025/" }] });
+    fireEvent.click(menuButton());
+    const link = within(sheet()).getByRole("link", { name: "2025 season" });
+    expect(link.getAttribute("aria-current")).toBe("page");
+  });
+
+  it("shows no season link for a client with one season", () => {
+    renderDoorBand("/", { ...MENU, seasons: [] });
+    fireEvent.click(menuButton());
+    expect(within(sheet()).queryByRole("list", { name: "Past seasons" })).toBeNull();
   });
 
   it("shows no Past weeks for a client with no published week", () => {

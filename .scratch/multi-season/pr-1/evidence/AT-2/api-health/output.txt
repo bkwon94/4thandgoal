@@ -1,0 +1,6 @@
+$ curl -s -w '\n%{http_code}\n' http://127.0.0.1:58247/health
+--- stdout
+{"status":"ok"}
+200
+--- stderr
+exit code: 0

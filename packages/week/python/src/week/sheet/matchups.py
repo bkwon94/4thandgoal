@@ -17,6 +17,7 @@ from league.models import (
 from league.numbers import r2
 from league.standings_table import roster_status, season_records
 from week.facts_league import STREAK_ON_THE_LINE, streak
+from week.sheet import bracket
 from week.sheet.base import MOVE_WORDS, Context
 
 # The clause of the impact fact for a first clinch or a first out. The words follow the odds fact of the same status.
@@ -34,19 +35,34 @@ def facts(context: Context, client: Client) -> list[Fact]:
 def matchup_fact_family(c: Context) -> list[Fact]:
     out = []
     new_statuses = _first_statuses(c)
+    games = {g.id: g for g in c.brackets.games(c.week.week)} if c.brackets is not None else {}
     for f, m in zip(c.mfacts, c.week.matchups):
-        out += _result_facts(c, f, m)
+        out += _bracket_result_facts(c, f, games[f.matchup_id]) if games else _result_facts(c, f, m)
         out += _line_facts(c, f, m)
         out += _story_facts(c, f)
         out += _injury_facts(c, f, m)
         out += _hurt_facts(c, f, m)
         out += _lead_facts(c, f, m)
-        out += _context_facts(c, f, m)
-        out.append(_impact_fact(c, f, m, new_statuses))
+        # The records, the places, and the odds stopped with the regular season, so a bracket game has no context.
+        if not games:
+            out += _context_facts(c, f, m)
+            out.append(_impact_fact(c, f, m, new_statuses))
     return out
 
 
+def _bracket_result_facts(c, f, game) -> list[Fact]:
+    """The result of a bracket game in the words of its bracket, and the top scorer of each side."""
+    n = Nums()
+    teams = [c.team(game.t1), c.team(game.t2)]
+    return [fact(f"M{f.matchup_id}.result", bracket.result_text(c, game, n), n, teams, []),
+            *_top_facts(c, f)]
+
+
 def _result_facts(c, f, m) -> list[Fact]:
+    return [_result_fact(c, f, m), *_top_facts(c, f)]
+
+
+def _result_fact(c, f, m) -> Fact:
     n = Nums()
     mid = f"M{f.matchup_id}"
     a, b = c.team(m.a.roster_id), c.team(m.b.roster_id)
@@ -57,7 +73,12 @@ def _result_facts(c, f, m) -> list[Fact]:
         w, loser = c.team(f.winner), c.team(f.loser)
         text = f"{w} beat {loser} {n(f.score_w)} to {n(f.score_l)}, a margin of {n(f.margin)}."
         teams = [w, loser]
-    out = [fact(f"{mid}.result", text, n, teams, [])]
+    return fact(f"{mid}.result", text, n, teams, [])
+
+
+def _top_facts(c, f) -> list[Fact]:
+    mid = f"M{f.matchup_id}"
+    out = []
     for rid, line in f.top_scorer.items():
         n = Nums()
         team = c.team(rid)
@@ -252,7 +273,7 @@ def _lead_facts(c, f, m) -> list[Fact]:
     text = "The lead by game time: " + "; ".join(parts) + ". " + tail
     out = [fact(f"{mid}.lead", text, n, [c.team(a), c.team(b)], [])]
     (prev_after, _), prev = margins[-2]
-    if f.winner is None or prev == 0 or (a if prev > 0 else b) == f.winner:
+    if f.winner is None or f.matchup_id in c.toilet_bowl or prev == 0 or (a if prev > 0 else b) == f.winner:
         return out
     n = Nums()
     leader, winner = c.team(f.loser), c.team(f.winner)
@@ -359,11 +380,13 @@ def _odds_clause(before: OddsResult | None, after: OddsResult | None, rid: int, 
     """The playoff odds of last week's saved odds and of this week. GLOSSARY.md, "Playoff odds", "Impact fact".
 
     The other games and the median game move the odds too, so the clause says "this week", not the game.
-    With no saved odds before this week, or no odds after it, no odds part shows.
+    With no saved odds before this week, or no odds after it, or the same odds before and after, no odds part shows.
     """
     if before is None or after is None or rid not in before.teams or rid not in after.teams:
         return []
     old, new = before.teams[rid].playoff, after.teams[rid].playoff
+    if old == new:
+        return []
     # Brian chose one "about" per clause, because two read heavy: "from about 99% to 86%".
     # It goes before the first engine number. A clinched 100 or an out 0 is sure, so it takes none.
     first = next((i for i, p in enumerate((old, new)) if p not in (0, 100)), None)

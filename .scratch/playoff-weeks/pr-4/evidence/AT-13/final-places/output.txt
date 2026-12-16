@@ -1,0 +1,18 @@
+$ grep -A13 'list "Final places"' /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17.aria.txt
+--- stdout
+    - list "Final places":
+      - listitem: Tet2 Holiday Champion
+      - listitem: Pukachu 2nd
+      - listitem: To Infinity and Bijan 3rd
+      - listitem: Mr. Steinfeld & Sons 4th
+      - listitem: TOP HEAVY 5th
+      - listitem: Lil Fridge 6th
+      - listitem: Woody's World 7th
+      - listitem: Super Lamario Bros 8th
+      - listitem: Worst Chase Scenario 9th
+      - listitem: Lieutenant Dan's Legs 10th
+      - listitem: Hooked on BoNix 11th $25
+      - listitem: toot toot 12th · Last place $50
+    - paragraph: "The last two places pay: last place $50, and 11th place $25."
+--- stderr
+exit code: 0

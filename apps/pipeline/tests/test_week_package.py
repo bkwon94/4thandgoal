@@ -14,6 +14,7 @@ from league.parse import parse_week
 from league.provider.sleeper import load_raw
 from league.snapshot import week_snapshot
 from week.page import render_page_json
+from week.sheet.assemble import read_bundle, write_bundle
 
 
 def _page(client, raw_dir, history_root, site_dir) -> tuple[dict, object]:
@@ -81,3 +82,23 @@ def test_cpc_gets_the_rankings_chapter_through_the_chapter_port(page_of):
     assert bundle.sheet.chapters[-1].key == "rankings"
     assert "rankings" in page["blurbs"]
     assert bundle.odds is not None
+
+
+def test_the_regular_edition_gives_the_chapters_of_today_in_their_order(page_of):
+    page, bundle = page_of(cpc_client())
+    assert page["edition"] == "regular"
+    assert [c.key for c in bundle.sheet.chapters] == [
+        "motw", "game_changer", "awards", "position_leaders",
+        "recap_1", "recap_2", "recap_3", "recap_4", "recap_5", "recap_6",
+        "median", "next_week", "rankings",
+    ]
+
+
+def test_a_saved_bundle_with_no_edition_reads_as_regular(page_of, tmp_path):
+    _, bundle = page_of(cpc_client())
+    path = tmp_path / "facts.json"
+    write_bundle(bundle, path)
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    del saved["data"]["edition"]
+    path.write_text(json.dumps(saved), encoding="utf-8")
+    assert read_bundle(path).data.edition == "regular"

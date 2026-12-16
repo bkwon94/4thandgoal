@@ -1,0 +1,64 @@
+$ bin/verify map drive front-door --out <scratch folder>
+drive front-door: 8 bullets, on cpc with Trades closed, proof in /private/tmp/claude-503/s/623252572900/scratchpad/drive-front-door
+$ bin/verify browser open / --size phone
+  ok: opened http://127.0.0.1:58815/ ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 3619
+$ bin/verify browser expect --role dialog --name "Which team is yours?"
+  ok: role dialog "Which team is yours?" is visible
+ok: Open the front door
+$ bin/verify browser click --role radio
+  ok: clicked role radio
+$ bin/verify browser expect --role dialog --name Suggestions --wait 10
+  ok: role dialog "Suggestions" is visible
+ok: Pick a team
+$ bin/verify browser click --role button --name Skip
+  ok: clicked role button "Skip"
+$ bin/verify browser expect --text "Ask about"
+  ok: text "Ask about" is visible
+$ bin/verify browser expect --role group --name Suggestions
+  ok: role group "Suggestions" is visible
+ok: Skip the Tour
+$ bin/verify browser click --role button --name "who has the best roster"
+  ok: clicked role button "who has the best roster"
+$ bin/verify browser expect --role dialog --name "What is the league passphrase?"
+  ok: role dialog "What is the league passphrase?" is visible
+$ bin/verify browser expect --role textbox --name "League passphrase" --focused
+  ok: role textbox "League passphrase" has the focus
+ok: Ask a question
+$ bin/verify browser fill --role textbox --name "League passphrase" --value localtest
+  ok: filled role textbox "League passphrase" with "localtest"
+$ bin/verify browser click --role button --name "Use this passphrase"
+  ok: clicked role button "Use this passphrase"
+$ bin/verify browser expect --role article --name "who has the best roster"
+  ok: role article "who has the best roster" is visible
+ok: Send the passphrase
+$ bin/verify browser expect --selector "role=article[name=\"who has the best roster\"] >> role=status >> text=Checked" --wait 120
+  error: locator.waitFor: Timeout 120000ms exceeded.
+  log:   - waiting for locator('role=article[name="who has the best roster"]').locator('role=status').locator('text=Checked').first() to be visible
+  The ARIA snapshot of http://127.0.0.1:58815/:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - heading "Ask about 💿 🐑" [level=1]
+      - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+      - button "Clear"
+      - article "who has the best roster":
+        - paragraph: who has the best roster
+        - paragraph: The question did not go through. Ask again.
+        - button "Ask again"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Weak spots: RB ranks 11th of 12"'
+        - 'button "How you stack up: Grade A, RB ranks 11th of 12"'
+        - 'button "Week recap: You scored 112.88, 5th of 12"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+  - alert
+  fail: expect selector role=article[name="who has the best roster"] >> role=status >> text=Checked failed
+  ok: closed the webkit session at http://127.0.0.1:58815/
+fail: Read the answer: bin/verify browser expect --selector 'role=article[name="who has the best roster"] >> role=status >> text=Checked' --wait 120 exited 1

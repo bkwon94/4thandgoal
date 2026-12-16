@@ -6,6 +6,7 @@ import { type Page, expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { rawTeams } from "../src/fixtures/raw-teams";
+import { clientValues } from "../src/generated/client-values";
 import { skipAnnouncements } from "./announcement";
 import { skipTour } from "./tour";
 
@@ -24,7 +25,7 @@ const MANAGER = "/2026/managers/7/";
 const DESKTOP_WIDTH = 1024;
 
 /*
- * The 9 routes. Each route gets a full-page shot, except /. The front door opens the fixed team sheet on a first visit,
+ * The routes, with /2026/sim/ only while The Race is on. Each route gets a full-page shot, except /. The front door opens the fixed team sheet on a first visit,
  * and a full-page shot of a page taller than the viewport resizes the viewport and moves that sheet (decision 04).
  */
 const ROUTES: { route: string; fullPage: boolean }[] = [
@@ -34,8 +35,8 @@ const ROUTES: { route: string; fullPage: boolean }[] = [
   { route: "/2026/managers/", fullPage: true },
   { route: MANAGER, fullPage: true },
   { route: "/analyze/", fullPage: true },
-  { route: "/midseason/2026/", fullPage: true },
-  { route: "/sim/2026/", fullPage: true },
+  { route: "/2026/midseason/", fullPage: true },
+  ...(clientValues.simPage ? [{ route: "/2026/sim/", fullPage: true }] : []),
   // No page has this path, so the server gives 404.html, as the Worker does.
   { route: "/404-pixel-diff/", fullPage: true },
 ];

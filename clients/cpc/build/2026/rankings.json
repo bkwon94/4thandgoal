@@ -4666,6 +4666,455 @@
           }
         }
       ]
+    },
+    {
+      "week": 14,
+      "rows": [
+        {
+          "roster_id": 3,
+          "name": "Lil Fridge",
+          "wins": 21,
+          "losses": 7,
+          "rank": 1,
+          "movement": 0,
+          "components": {
+            "standing": 1,
+            "form": 1,
+            "schedule_played": 6,
+            "scoring": 2
+          },
+          "blurb": [
+            {
+              "text": "Lil Fridge holds 1st again and has now won 6 straight.",
+              "fact_ids": [
+                "PR.3",
+                "H.3.streak"
+              ]
+            },
+            {
+              "text": "The 1 seed sits at 21-7 with a first-round bye.",
+              "fact_ids": [
+                "S.1"
+              ]
+            },
+            {
+              "text": "Playoff spot clinched, and the scoring is trending up, not down.",
+              "fact_ids": [
+                "ODDS.3",
+                "H.3.trend"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 100,
+            "seed": 1,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 5,
+          "name": "Teez Nuts",
+          "wins": 18,
+          "losses": 10,
+          "rank": 2,
+          "movement": 3,
+          "components": {
+            "standing": 3,
+            "form": 2,
+            "schedule_played": 1,
+            "scoring": 3
+          },
+          "blurb": [
+            {
+              "text": "Teez Nuts climbed to 2nd after a 37-point blowout.",
+              "fact_ids": [
+                "PR.5",
+                "PR.5.why"
+              ]
+            },
+            {
+              "text": "That makes 3 straight wins and a clinched playoff spot.",
+              "fact_ids": [
+                "H.5.streak",
+                "ODDS.5"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 0,
+            "seed": 3,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 8,
+          "name": "💿 🐑",
+          "wins": 18,
+          "losses": 10,
+          "rank": 3,
+          "movement": -1,
+          "components": {
+            "standing": 4,
+            "form": 3,
+            "schedule_played": 5,
+            "scoring": 4
+          },
+          "blurb": [
+            {
+              "text": "💿 🐑 slid to 3rd, on the wrong end of that 37-point beating.",
+              "fact_ids": [
+                "PR.8",
+                "PR.8.why"
+              ]
+            },
+            {
+              "text": "Still, the last 3 weeks average 130.37, way above their season mark.",
+              "fact_ids": [
+                "H.8.trend"
+              ]
+            },
+            {
+              "text": "Playoff spot already locked.",
+              "fact_ids": [
+                "ODDS.8"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 0,
+            "seed": 4,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 9,
+          "name": "Chili's Baby Back Gibbs",
+          "wins": 18,
+          "losses": 10,
+          "rank": 4,
+          "movement": -1,
+          "components": {
+            "standing": 2,
+            "form": 6,
+            "schedule_played": 4,
+            "scoring": 1
+          },
+          "blurb": [
+            {
+              "text": "Chili's Baby Back Gibbs dropped to 4th despite a narrow win over the 9th-place team.",
+              "fact_ids": [
+                "PR.9",
+                "PR.9.why"
+              ]
+            },
+            {
+              "text": "Odd spot for the 2 seed, holder of a first-round bye and the top scoring rank.",
+              "fact_ids": [
+                "S.2",
+                "PR.9"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 100,
+            "seed": 2,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 12,
+          "name": "Omarion Himpton",
+          "wins": 14,
+          "losses": 14,
+          "rank": 5,
+          "movement": 3,
+          "components": {
+            "standing": 7,
+            "form": 4,
+            "schedule_played": 3,
+            "scoring": 5
+          },
+          "blurb": [
+            {
+              "text": "Omarion Himpton rose to 5th after a 53-point demolition.",
+              "fact_ids": [
+                "PR.12",
+                "PR.12.why"
+              ]
+            },
+            {
+              "text": "Nice timing, since the 14-14 side already missed the playoffs.",
+              "fact_ids": [
+                "S.7",
+                "ODDS.12"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 1,
+          "name": "The Blue Tent",
+          "wins": 17,
+          "losses": 11,
+          "rank": 6,
+          "movement": -2,
+          "components": {
+            "standing": 5,
+            "form": 7,
+            "schedule_played": 2,
+            "scoring": 6
+          },
+          "blurb": [
+            {
+              "text": "The Blue Tent fell to 6th after a 3-point loss.",
+              "fact_ids": [
+                "PR.1",
+                "PR.1.why"
+              ]
+            },
+            {
+              "text": "Only 1-2 head-to-head lately, but the playoff spot is already clinched.",
+              "fact_ids": [
+                "PR.1",
+                "ODDS.1"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 0,
+            "seed": 5,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 2,
+          "name": "Bengals Buddies",
+          "wins": 17,
+          "losses": 11,
+          "rank": 7,
+          "movement": 0,
+          "components": {
+            "standing": 6,
+            "form": 5,
+            "schedule_played": 8,
+            "scoring": 8
+          },
+          "blurb": [
+            {
+              "text": "Bengals Buddies stay 7th with 3 straight wins.",
+              "fact_ids": [
+                "PR.2",
+                "H.2.streak"
+              ]
+            },
+            {
+              "text": "Playoff spot clinched, even with the scoring dipping lately.",
+              "fact_ids": [
+                "ODDS.2",
+                "H.2.trend"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 100,
+            "bye": 0,
+            "seed": 6,
+            "status": "in"
+          }
+        },
+        {
+          "roster_id": 6,
+          "name": "Bo Girds",
+          "wins": 13,
+          "losses": 15,
+          "rank": 8,
+          "movement": -2,
+          "components": {
+            "standing": 8,
+            "form": 8,
+            "schedule_played": 11,
+            "scoring": 7
+          },
+          "blurb": [
+            {
+              "text": "Bo Girds slipped to 8th after a 34-point loss to the league leader.",
+              "fact_ids": [
+                "PR.6",
+                "PR.6.why"
+              ]
+            },
+            {
+              "text": "At 13-15, they are out of the playoff race.",
+              "fact_ids": [
+                "S.8",
+                "ODDS.6"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 4,
+          "name": "NFC Least",
+          "wins": 7,
+          "losses": 21,
+          "rank": 9,
+          "movement": 0,
+          "components": {
+            "standing": 11,
+            "form": 9,
+            "schedule_played": 10,
+            "scoring": 10
+          },
+          "blurb": [
+            {
+              "text": "NFC Least holds 9th, a name that fits a 7-21 record.",
+              "fact_ids": [
+                "PR.4",
+                "S.11"
+              ]
+            },
+            {
+              "text": "To be fair, they have averaged 104.19 lately, well up from the season mark.",
+              "fact_ids": [
+                "H.4.trend"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 10,
+          "name": "Nico Collinsizer",
+          "wins": 10,
+          "losses": 18,
+          "rank": 10,
+          "movement": 0,
+          "components": {
+            "standing": 9,
+            "form": 11,
+            "schedule_played": 9,
+            "scoring": 9
+          },
+          "blurb": [
+            {
+              "text": "Nico Collinsizer stays 10th and has lost 3 straight.",
+              "fact_ids": [
+                "PR.10",
+                "H.10.streak"
+              ]
+            },
+            {
+              "text": "They have managed 83.92 a week across that skid.",
+              "fact_ids": [
+                "H.10.trend"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 7,
+          "name": "Immaculate Concepcion",
+          "wins": 9,
+          "losses": 19,
+          "rank": 11,
+          "movement": 0,
+          "components": {
+            "standing": 10,
+            "form": 12,
+            "schedule_played": 7,
+            "scoring": 11
+          },
+          "blurb": [
+            {
+              "text": "Immaculate Concepcion is parked at 11th and has lost 4 straight.",
+              "fact_ids": [
+                "PR.7",
+                "H.7.streak"
+              ]
+            },
+            {
+              "text": "No miracle here: 9-19 and out of the playoff race.",
+              "fact_ids": [
+                "S.10",
+                "ODDS.7"
+              ]
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        },
+        {
+          "roster_id": 11,
+          "name": "Unsolicited Dak Picks",
+          "wins": 6,
+          "losses": 22,
+          "rank": 12,
+          "movement": 0,
+          "components": {
+            "standing": 12,
+            "form": 10,
+            "schedule_played": 12,
+            "scoring": 12
+          },
+          "blurb": [
+            {
+              "text": "Unsolicited Dak Picks remain 12th, now 7 straight losses deep.",
+              "fact_ids": [
+                "PR.11",
+                "H.11.streak"
+              ]
+            },
+            {
+              "text": "A 6-22 record, and nobody asked for any of it.",
+              "fact_ids": [
+                "S.12"
+              ]
+            },
+            {
+              "text": "Grim stuff.",
+              "fact_ids": []
+            }
+          ],
+          "odds": {
+            "playoff": 0,
+            "bye": 0,
+            "seed": null,
+            "status": "out"
+          }
+        }
+      ]
     }
   ]
 }

@@ -46,10 +46,12 @@ function portOwner(port, owns, who) {
     : fail(`port ${port} belongs to pid ${pids.join(", ")}, not to the ${who}`);
 }
 
-function scriptFiles(dir) {
+const SERVED_CODE = [".js", ".html", ".txt"];
+
+function servedCodeFiles(dir) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".js"))
+    .filter((entry) => entry.isFile() && SERVED_CODE.some((end) => entry.name.endsWith(end)))
     .map((entry) => join(entry.parentPath, entry.name));
 }
 
@@ -97,11 +99,11 @@ export const CHECKS = [
   {
     name: "API URL in the served code",
     run: ({ api }, { home }) => {
-      const files = scriptFiles(join(pathsOf(home).out, "_next", "static"));
+      const files = servedCodeFiles(pathsOf(home).out);
       const holders = files.filter((file) => readFileSync(file, "utf8").includes(api.url));
       return holders.length > 0
-        ? pass(`${holders.length} of ${files.length} scripts hold ${api.url}`)
-        : fail(`no script of ${pathsOf(home).out} holds ${api.url}`);
+        ? pass(`${holders.length} of ${files.length} scripts and pages hold ${api.url}`)
+        : fail(`no script or page of ${pathsOf(home).out} holds ${api.url}`);
     },
   },
   {

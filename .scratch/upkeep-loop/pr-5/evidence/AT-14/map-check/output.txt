@@ -1,0 +1,5 @@
+$ bin/verify map check
+--- stdout
+ok: 9 features, 0 offenses
+--- stderr
+exit code: 0

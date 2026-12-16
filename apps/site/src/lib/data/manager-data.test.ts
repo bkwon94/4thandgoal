@@ -9,6 +9,8 @@ import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { weekPageJson } from "@/fixtures/week-page-json";
 import { managers as fixture } from "@cpc/managers/fixtures/managers";
 import { rankings as rankingsFixture } from "@cpc/rankings/fixtures/rankings";
+import { twoSeasonPublic } from "@/fixtures/two-season-public";
+import { clientValues } from "../../generated/client-values";
 
 /* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
 const roots: string[] = [];
@@ -138,5 +140,41 @@ describe("currentManagersHref", () => {
   it("gives no link when the file is missing", async () => {
     const { currentManagersHref } = await readerOver({});
     expect(currentManagersHref()).toBeNull();
+  });
+});
+
+describe("two seasons, with 2027 the current season", () => {
+  const built = clientValues.season;
+  afterEach(() => {
+    clientValues.season = built;
+  });
+
+  async function twoSeasonReader() {
+    const root = twoSeasonPublic();
+    roots.push(root);
+    clientValues.season = 2027;
+    spyOn(process, "cwd").mockReturnValue(root);
+    return import("./manager-data");
+  }
+
+  it("lists each season with a managers file", async () => {
+    const { managersSeasons } = await twoSeasonReader();
+    expect(managersSeasons()).toEqual(["2026", "2027"]);
+  });
+
+  it("reads the managers of 2026 with the odds of the 2026 rankings file", async () => {
+    const { loadManagers } = await twoSeasonReader();
+    const managers = loadManagers("2026")!;
+    expect(managers.season).toBe(2026);
+    expect(managers.managers.find((manager) => manager.roster_id === 9)!.odds?.playoff).toBe(71);
+    // The 2027 rankings file holds week 1 only, before the odds engine ran.
+    expect(loadManagers("2027")!.managers.every((manager) => manager.odds === null)).toBe(true);
+  });
+
+  it("links a page of 2026 to the managers index of 2026", async () => {
+    const { seasonManagersHref, currentManagersHref } = await twoSeasonReader();
+    expect(seasonManagersHref("2026")).toBe("/2026/managers/");
+    expect(currentManagersHref()).toBe("/2027/managers/");
+    expect(seasonManagersHref("2025")).toBeNull();
   });
 });

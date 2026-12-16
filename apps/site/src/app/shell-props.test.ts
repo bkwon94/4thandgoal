@@ -4,7 +4,7 @@
  */
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { createElement, type ReactElement } from "react";
-import { beforeEach, describe, expect, it, setSystemTime } from "bun:test";
+import { afterEach, beforeEach, describe, expect, it, setSystemTime, spyOn } from "bun:test";
 import { stubPhone } from "../../test/phone";
 import { readFixtureSite } from "@/fixtures/sites";
 import { TopBand } from "@cpc/design/shell/top-band";
@@ -13,6 +13,8 @@ import "@cpc/design/ui/sheet-jsdom";
 import { DeadlineBanner } from "@cpc/analyzer/deadline/deadline-banner";
 import { apiTarget, finderOn } from "@/lib/config";
 import { clientValues } from "@/generated/client-values";
+import { twoSeasonPublic } from "@/fixtures/two-season-public";
+import { rmSync } from "node:fs";
 import { deadlineStrip, shellProps, menuPages, pageTitle } from "./shell-props";
 
 /* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
@@ -46,11 +48,11 @@ describe("menuPages", () => {
   });
 
   it("gives the sim page a destination, The Race, with the short label Race (AT-50)", () => {
-    const links = { ...LINKS, sim: () => ({ label: "The Race", href: "/sim/2026/" }) };
+    const links = { ...LINKS, sim: () => ({ label: "The Race", href: "/2026/sim/" }) };
     const pages = menuPages([{ page: "home" }, { package: "sim" }], links, "/");
     expect(pages).toEqual([
       { kind: "home", label: "Home", short: "Home", href: "/" },
-      { kind: "sim", label: "The Race", short: "Race", href: "/sim/2026/" },
+      { kind: "sim", label: "The Race", short: "Race", href: "/2026/sim/" },
     ]);
   });
 
@@ -62,7 +64,7 @@ describe("menuPages", () => {
   it("lists no midseason item, because a sixth item overflows the pill bar of CPC at 1280px", () => {
     const links = {
       ...LINKS,
-      midseason: () => ({ label: "Midseason Report", href: "/midseason/2026/" }),
+      midseason: () => ({ label: "Midseason Report", href: "/2026/midseason/" }),
     };
     const pages = menuPages(
       [{ package: "rankings" }, { package: "midseason", label: "Midseason Report" }],
@@ -148,6 +150,10 @@ describe("shellProps of cpc", () => {
     ]);
   });
 
+  it("links no past season for a client with one season", () => {
+    expect(shellProps().menu.seasons).toEqual([]);
+  });
+
   it("takes the top band text of copy.toml and the CPC logo", () => {
     const { title, brand } = shellProps();
     expect(title).toBe("Cornerstone Fantasy Football League");
@@ -215,6 +221,43 @@ describe("shellProps of cpc", () => {
       within(screen.getByRole("navigation", { name: "Pages" })).getAllByRole("link"),
     ).toHaveLength(5);
     cleanup();
+  });
+});
+
+describe("shellProps of two seasons", () => {
+  const built = clientValues.season;
+  let root = "";
+
+  beforeEach(() => {
+    root = twoSeasonPublic();
+    clientValues.season = 2027;
+    spyOn(process, "cwd").mockReturnValue(root);
+  });
+
+  afterEach(() => {
+    clientValues.season = built;
+    rmSync(root, { recursive: true, force: true });
+  });
+
+  it("lists only the weeks of the current season on a page with no season, and links each past season", () => {
+    const { menu } = shellProps();
+    expect(menu.weeks).toEqual([{ number: 6, href: "/2027/week-06/" }]);
+    expect(menu.seasons).toEqual([{ label: "2026 season", href: "/2026/" }]);
+    expect(menu.items.find((item) => item.kind === "week")).toMatchObject({
+      label: "Week 6",
+      href: "/2027/week-06/",
+    });
+  });
+
+  it("lists only the weeks of the season of the page, and names that season in the week item", () => {
+    const { menu } = shellProps("2026");
+    expect(menu.weeks).toEqual([{ number: 6, href: "/2026/week-06/" }]);
+    expect(menu.items.find((item) => item.kind === "week")).toEqual({
+      kind: "week",
+      label: "2026 · Week 6",
+      short: "2026 · Week 6",
+      href: "/2026/week-06/",
+    });
   });
 });
 

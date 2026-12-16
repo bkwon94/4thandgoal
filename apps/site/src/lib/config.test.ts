@@ -39,6 +39,13 @@ describe("config", () => {
     expect(apiTarget).toEqual({ url: "http://localhost:8080", client: "cpc", season: 2026 });
   });
 
+  it("gives the season of the build to the ask box and to the What-if", async () => {
+    stubEnv("NEXT_PUBLIC_API_URL", "http://localhost:8080");
+    const { askTarget, simTarget } = await import("./config");
+    expect(askTarget).toEqual({ url: "http://localhost:8080", client: "cpc", season: 2026 });
+    expect(simTarget).toEqual({ url: "http://localhost:8080", client: "cpc", season: 2026 });
+  });
+
   it("ignores the old env flags of the season, the finder, the waiver page, and the usage code", async () => {
     stubEnv("NEXT_PUBLIC_SEASON", "2027");
     stubEnv("NEXT_PUBLIC_FINDER", "off");

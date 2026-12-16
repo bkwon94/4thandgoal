@@ -1,0 +1,181 @@
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-11/toilet-bowl.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 15":
+      - /url: /2025/week-15/
+    - link "Power Rankings":
+      - /url: /rankings/
+    - link "Managers":
+      - /url: /2025/managers/
+    - link "Trade Analyzer":
+      - /url: /analyze/
+  - button "Switch to dark theme"
+- navigation "Chapters":
+  - list:
+    - listitem:
+      - link "Winners bracket":
+        - /url: "#winners-bracket"
+    - listitem:
+      - link "Toilet bowl":
+        - /url: "#toilet-bowl"
+    - listitem:
+      - link "Game Changer":
+        - /url: "#game-changer"
+    - listitem:
+      - link "Awards":
+        - /url: "#awards"
+    - listitem:
+      - link "Position leaders":
+        - /url: "#leaders"
+    - listitem:
+      - link "Next week":
+        - /url: "#next-week"
+- main:
+  - text: Week 15 // Playoffs
+  - heading "Round 1" [level=1]
+  - text: Dec 12 – Dec 16, 2025
+  - region "Winners bracket":
+    - heading "Winners bracket" [level=2]
+    - text: 6 teams
+    - paragraph: The high score moves on. Seeds 1 and 2 have a bye in round 1.
+    - list "The tree":
+      - listitem:
+        - heading "Round 1 · Wk 15" [level=3]
+        - list:
+          - listitem: Seed 4 Mr. Steinfeld & Sons 98.12, Goes on Seed 5 TOP HEAVY 69.26, Out of the title race
+          - listitem: Seed 6 Lil Fridge 80.80, Out of the title race Seed 3 Tet2 Holiday 115.80, Goes on
+      - listitem:
+        - heading "Semifinals · Wk 16 Next" [level=3]
+        - list:
+          - listitem: Seed 1 Pukachu Seed 4 Mr. Steinfeld & Sons
+          - listitem: Seed 2 To Infinity and Bijan Seed 3 Tet2 Holiday
+      - listitem:
+        - heading "Final · Wk 17" [level=3]
+        - list:
+          - listitem: Winner of a semifinal Winner of a semifinal
+    - heading "Place games" [level=3]
+    - list "Place games":
+      - listitem: 5th place · Wk 16 Next Seed 5 TOP HEAVY Seed 6 Lil Fridge
+      - listitem: 3rd place · Wk 17 Loser of a semifinal Loser of a semifinal
+    - heading "Week 15 games" [level=3]
+    - list "Week 15 games":
+      - listitem:
+        - button "Round 1 Mr. Steinfeld & Sons Seed 4 Goes on 98.12 TOP HEAVY Seed 5 Out of the title race 69.26"
+        - button "Show the details"
+      - listitem:
+        - button "Round 1 Lil Fridge Seed 6 Out of the title race 80.80 Tet2 Holiday Seed 3 Goes on 115.80"
+        - button "Show the details"
+      - listitem: Bye Pukachu Seed 1 Bye To Infinity and Bijan Seed 2 Bye
+  - region "Toilet bowl":
+    - heading "Toilet bowl" [level=2]
+    - text: 6 teams
+    - paragraph: The low score moves on, toward last place. Last place pays $50, and 11th place pays $25.
+    - list "The tree":
+      - listitem:
+        - heading "Round 1 · Wk 15" [level=3]
+        - list:
+          - listitem: Seed 9 Woody's World 158.90, Safe Seed 8 Lieutenant Dan's Legs 137.92, One step closer to last
+          - listitem: Seed 7 Super Lamario Bros 142.80, Safe Seed 10 Worst Chase Scenario 101.40, One step closer to last
+      - listitem:
+        - heading "Round 2 · Wk 16 Next" [level=3]
+        - list:
+          - listitem: Seed 12 Hooked on BoNix Seed 8 Lieutenant Dan's Legs
+          - listitem: Seed 11 toot toot Seed 10 Worst Chase Scenario
+      - listitem:
+        - heading "Last place · Wk 17" [level=3]
+        - list:
+          - listitem: Low score of round 2 Low score of round 2
+    - heading "Place games" [level=3]
+    - list "Place games":
+      - listitem: 7th place · Wk 16 Next Seed 9 Woody's World Seed 7 Super Lamario Bros
+      - listitem: 9th place · Wk 17 High score of round 2 High score of round 2
+    - heading "Week 15 games" [level=3]
+    - list "Week 15 games":
+      - listitem:
+        - button "Round 1 Woody's World Seed 9 Safe 158.90 Lieutenant Dan's Legs Seed 8 One step closer to last 137.92"
+        - button "Show the details"
+      - listitem:
+        - button "Round 1 Super Lamario Bros Seed 7 Safe 142.80 Worst Chase Scenario Seed 10 One step closer to last 101.40"
+        - button "Show the details"
+      - listitem: Bye toot toot Seed 11 Bye Hooked on BoNix Seed 12 Bye
+  - region "Game Changer":
+    - heading "Game Changer" [level=2]
+    - img "Kyle Pitts Sr."
+    - text: Kyle Pitts Sr. TE · ATL · Woody's World
+    - list:
+      - listitem: Scored 40.1
+      - listitem: Projected 9.78
+      - listitem: Over +30.32
+    - paragraph: "Game Changer: Kyle Pitts Sr. (TE, ATL), Woody's World. Kyle Pitts Sr. scored 40.1 on a 9.78 projection, 30.32 over, for the higher score of a toilet bowl game, by 20.98."
+  - region "Awards":
+    - heading "Awards" [level=2]
+    - list:
+      - listitem:
+        - text: Top Scorer 44.3
+        - img "Trevor Lawrence"
+        - text: Trevor Lawrence Woody's World
+      - listitem:
+        - text: MVB · Most Valuable Benchwarmer 22.1
+        - img "Darren Waller"
+        - text: Darren Waller Super Lamario Bros
+      - listitem:
+        - text: Underperformer 7.5
+        - img "Joe Burrow"
+        - text: Joe Burrow Super Lamario Bros · proj 20.75
+      - listitem:
+        - text: Overachiever 40.1
+        - img "Kyle Pitts Sr."
+        - text: Kyle Pitts Sr. Woody's World · proj 9.78
+    - paragraph: "Game Changer: Kyle Pitts Sr. (TE, ATL), Woody's World. Kyle Pitts Sr. scored 40.1 on a 9.78 projection, 30.32 over, for the higher score of a toilet bowl game, by 20.98."
+  - region "Position leaders":
+    - heading "Position leaders" [level=2]
+    - tablist "Position":
+      - tab "QB" [selected]
+      - tab "RB"
+      - tab "WR"
+      - tab "TE"
+      - tab "DEF"
+    - tabpanel "QB":
+      - list "QB leaders":
+        - listitem:
+          - text: "1"
+          - img "Trevor Lawrence"
+          - text: Trevor Lawrence Woody's World 44.3
+        - listitem:
+          - text: "2"
+          - img "Brock Purdy"
+          - text: Brock Purdy Tet2 Holiday 26.2
+        - listitem:
+          - text: "3"
+          - img "Josh Allen"
+          - text: Josh Allen Mr. Steinfeld & Sons 24.52
+        - listitem:
+          - text: "4"
+          - img "Jalen Hurts"
+          - text: Jalen Hurts Lil Fridge 22.9
+        - listitem:
+          - text: "5"
+          - img "Matthew Stafford"
+          - text: Matthew Stafford Lieutenant Dan's Legs 21.92
+    - paragraph: Trevor Lawrence (QB, JAX) scored 44.3 for Woody's World, 1st of 8 among started QBs this week.
+  - region "Next week":
+    - heading "Next week" [level=2]
+    - text: Week 16
+    - paragraph: In the semifinal next week, Pukachu (the 1 seed) plays Mr. Steinfeld & Sons (the 4 seed). The winner goes on to the final.
+    - article: Semifinal Pukachu 9-5 Mr. Steinfeld & Sons 8-6
+    - article: Semifinal To Infinity and Bijan 8-6 Tet2 Holiday 8-6
+    - article: 5th place TOP HEAVY 8-6 Lil Fridge 8-6
+    - article: Toilet bowl, round 2 Lieutenant Dan's Legs 7-7 Hooked on BoNix 5-9
+    - article: Toilet bowl, round 2 toot toot 5-9 Worst Chase Scenario 5-9
+    - article: 7th place Super Lamario Bros 7-7 Woody's World 6-8
+  - navigation "Weeks":
+    - list:
+      - listitem:
+        - link "Previous Week 14 Dec 5 – Dec 9, 2025":
+          - /url: /2025/week-14/
+      - listitem
+- alert

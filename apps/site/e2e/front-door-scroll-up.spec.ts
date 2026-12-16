@@ -2,7 +2,7 @@
  * The scroll of a scrolled-up Thread of the front door at 375 px, in WebKit, on the static export in out/ of the current
  * CLIENT, with motion on. A question sent by a Suggestion chip or the ask box scrolls to its top under the Thread header.
  */
-import { type Page, expect, test } from "@playwright/test";
+import { type Locator, type Page, expect, test } from "@playwright/test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { openDoor, openTopic, samplesWhenStill, startSamples } from "./door-motion";
@@ -71,6 +71,28 @@ async function expectUnderHeader(page: Page, name: string) {
   expect(gap, `the bubble top of ${name} sits ${gap}px under the header`).toBeLessThanOrEqual(16);
 }
 
+/* Wait until the strip of the tapped chip stands open. The strip grows under the row, and the row rises with it. A press
+   in that rise ends over the strip, so the chip gets no click. The strip stands open at the full height of its text,
+   with no transition left. */
+async function expectStripOpen(page: Page, chip: Locator) {
+  await expect(chip).toHaveAttribute("aria-expanded", "true");
+  const strip = page.locator(`[id="${await chip.getAttribute("aria-controls")}"]`);
+  await expect
+    .poll(
+      () =>
+        strip.evaluate((root) => {
+          const text = root.querySelector(":scope > * > * > *");
+          return (
+            !!text &&
+            root.getBoundingClientRect().height >= text.getBoundingClientRect().height &&
+            root.getAnimations({ subtree: true }).every((motion) => motion.playState !== "running")
+          );
+        }),
+      { message: "the strip of the tapped chip stands open" },
+    )
+    .toBe(true);
+}
+
 test("a Suggestion chip tapped in a scrolled-up Thread scrolls its question to the top under the Thread header", async ({
   page,
 }) => {
@@ -82,6 +104,7 @@ test("a Suggestion chip tapped in a scrolled-up Thread scrolls its question to t
   const chip = page.getByRole("group", { name: "Suggestions" }).getByRole("button").nth(1);
   const name = (await chip.getAttribute("aria-label"))!.split(":")[0];
   await chip.click();
+  await expectStripOpen(page, chip);
   await chip.click();
   await expect(page.getByRole("article", { name }).last()).toBeVisible();
   await expectUnderHeader(page, name);

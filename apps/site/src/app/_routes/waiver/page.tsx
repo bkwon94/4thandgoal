@@ -13,6 +13,7 @@ import { loadWeek, type WeekRef } from "@/lib/data/week-data";
 import { waiverHref, weekHref } from "@/lib/routes";
 import type { AvatarMap } from "@cpc/waiver/types";
 import { shellProps, pageTitle } from "@/app/shell-props";
+import { clientValues } from "@/generated/client-values";
 
 type Props = { params: Promise<WeekRef> };
 
@@ -49,7 +50,7 @@ export default async function WaiverPage({ params }: Props) {
   const page = loadWeek(season, week);
   return (
     <>
-      <TopBand {...shellProps()} pageHref={waiverHref(season, week)}>
+      <TopBand {...shellProps(season)} pageHref={waiverHref(season, week)}>
         <WeekLine label="WEEK" number={board.week} />
         <div className="mt-sp-1 text-meta text-on-dark-2 tabular-nums">{`Built ${BUILT.format(new Date(board.built))}`}</div>
       </TopBand>
@@ -59,6 +60,7 @@ export default async function WaiverPage({ params }: Props) {
           board={board}
           teams={page.teams}
           avatars={weekAvatars(season, week, page.avatars)}
+          seasons={{ season: Number(season), first: clientValues.firstSeason }}
           TeamPicker={TeamPicker}
         />
       </main>

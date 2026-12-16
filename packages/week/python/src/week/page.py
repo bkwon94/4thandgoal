@@ -12,7 +12,7 @@ import httpx
 from pydantic import TypeAdapter
 
 from league.files import write_bytes_atomic
-from league.models import Blurb, Bundle, MatchupFacts
+from league.models import Blurb, BracketGame, Brackets, Bundle, MatchupFacts
 from league.paths import site_week_dir
 from league.player_ids import headshot_url, is_def
 from week.sheet.base import AWARD_TITLES
@@ -122,6 +122,67 @@ def _leaders(bundle: Bundle, teams: dict) -> list[dict]:
     return list(boards.values())
 
 
+def _bracket_side(rid: int | None, score: float | None, teams: dict, seeds: dict[int, int]) -> dict | None:
+    """One side of a bracket game: the team, its seed, and its score. None before the team is set."""
+    if rid is None:
+        return None
+    return {"team": teams[rid], "seed": seeds[rid], "score": score}
+
+
+def _bracket_game(game: BracketGame, teams: dict, seeds: dict[int, int], text: dict[str, str], week: int) -> dict:
+    """One bracket game. A game of this week carries its recap. `source` is "waits" for a tie in the toilet bowl."""
+    return {
+        "id": game.id, "round": game.round, "week": game.week, "place": game.place,
+        "a": _bracket_side(game.t1, game.score1, teams, seeds), "b": _bracket_side(game.t2, game.score2, teams, seeds),
+        "goes_on": game.goes_on, "source": game.source,
+        "recap": text.get(f"recap_{game.id}") if game.week == week else None,
+    }
+
+
+def _playoff(bundle: Bundle, brackets: Brackets, teams: dict, text: dict[str, str]) -> dict:
+    """The keys of a playoff week: both brackets, the final places, the champion, and the fees. A client with no fees
+    has no fees key. A week before the last has no places and no champion."""
+    data = bundle.data
+    seeds = {s.roster_id: s.rank for s in data.table}
+    out: dict = {"bracket": {
+        kind: [{"round": r.round, "week": r.week, "byes": [{"team": teams[rid], "seed": seeds[rid]} for rid in r.byes],
+                "games": [_bracket_game(g, teams, seeds, text, data.week) for g in r.games]}
+               for r in rounds]
+        for kind, rounds in (("winners", brackets.winners), ("losers", brackets.losers))
+    }}
+    owed = {o.roster_id: o for o in data.fees.owed} if data.fees is not None else {}
+    if data.places is not None:
+        out["places"] = [{"place": place, "team": teams[rid], "fee": owed[rid].amount if rid in owed else None}
+                         for rid, place in sorted(data.places.items(), key=lambda item: item[1])]
+        out["champion"] = _champion(brackets, data.places, teams, seeds)
+    if data.fees is not None:
+        out["fees"] = {"last_place": data.fees.last_place, "second_last_place": data.fees.second_last_place,
+                       "owed": [{"team": teams[o.roster_id], "amount": o.amount, "final": o.final}
+                                for o in data.fees.owed]}
+    return out
+
+
+def _champion(brackets: Brackets, places: dict[int, int], teams: dict, seeds: dict[int, int]) -> dict | None:
+    """The champion with each game of its road to the title, the final last."""
+    champion = next((rid for rid, place in places.items() if place == 1), None)
+    if champion is None:
+        return None
+    road = []
+    for game in (g for r in brackets.winners for g in r.games if g.goes_on == champion and g.other is not None):
+        scores = {game.t1: game.score1, game.t2: game.score2}
+        road.append({"week": game.week, "round": game.round, "place": game.place, "opponent": teams[game.other],
+                     "score": scores[champion], "opponent_score": scores[game.other]})
+    return {"team": teams[champion], "seed": seeds[champion], "road": road}
+
+
+def _summary(week: int, dates: str, pick_sides: list[dict] | None, brackets: Brackets | None) -> str:
+    """The summary of the week: the Matchup of the Week of a regular week, or the round of a playoff week."""
+    if pick_sides is None and brackets is not None:
+        return f"Week {week} · Playoffs, round {next(r.round for r in brackets.winners if r.week == week)}"
+    assert pick_sides is not None, "a regular week has a Matchup of the Week"
+    return f"Week {week} · {dates} · {pick_sides[0]['team'].name} vs {pick_sides[1]['team'].name}"
+
+
 def build_context(
     bundle: Bundle, blurbs: dict[str, Blurb], avatars: dict[int, str], headshots: dict[str, str],
 ) -> dict:
@@ -129,20 +190,22 @@ def build_context(
     data = bundle.data
     teams = data.teams
     text = {key: " ".join(s.text for s in b.sentences) for key, b in blurbs.items()}
-    pick_facts = next(f for f in data.matchups if f.matchup_id == data.pick.matchup_id)
+    pick = data.pick
+    pick_id = pick.matchup_id if pick is not None else None
+    pick_facts = next((f for f in data.matchups if f.matchup_id == pick_id), None)
     # Each chapter is written and checked alone, so the matchup of the week can fall back while the recap of
     # the same game passes. The page then shows the passed recap, not one dull template line. The blurbs keep the fallback record.
-    recap = blurbs.get(f"recap_{pick_facts.matchup_id}")
+    recap = blurbs.get(f"recap_{pick_id}")
     if "motw" in blurbs and blurbs["motw"].fallback and recap and not recap.fallback:
-        text["motw"] = text[f"recap_{pick_facts.matchup_id}"]
-    pick_sides = _sides(pick_facts, teams)
+        text["motw"] = text[f"recap_{pick_id}"]
+    pick_sides = _sides(pick_facts, teams) if pick_facts else None
     game_changer = next((a for a in data.awards if a.key == "game_changer"), None)
 
     matchups = [
         {
             "id": f.matchup_id,
             "sides": _sides(f, teams),
-            "is_pick": f.matchup_id == data.pick.matchup_id,
+            "is_pick": f.matchup_id == pick_id,
             "recap": text.get(f"recap_{f.matchup_id}", ""),
         }
         for f in sorted(data.matchups, key=lambda f: f.matchup_id)
@@ -150,10 +213,11 @@ def build_context(
     return {
         "season": data.season,
         "week": data.week,
+        "edition": data.edition,
         "dates": data.dates,
         "publish_date": data.publish_date,
         "teams": teams,
-        "pick": {"reason": data.pick.reason, "sides": pick_sides},
+        "pick": {"reason": pick.reason, "sides": pick_sides} if pick else None,
         "motw": pick_facts,
         "game_changer": {"award": game_changer, "team": teams[game_changer.roster_id].name} if game_changer else None,
         "awards": [_tile(bundle, key, teams) for key in TILE_KEYS],
@@ -175,7 +239,8 @@ def build_context(
         "blurbs": text,
         "avatars": avatars,
         "headshots": headshots,
-        "summary": f"Week {data.week} · {data.dates} · {pick_sides[0]['team'].name} vs {pick_sides[1]['team'].name}",
+        "summary": _summary(data.week, data.dates, pick_sides, data.brackets),
+        **(_playoff(bundle, data.brackets, teams, text) if data.brackets is not None else {}),
     }
 
 

@@ -17,8 +17,9 @@ from cornerstone.topic_blocks import (
     recap_block,
     schedule_block,
 )
+from league.bracket import BRACKET_NAMES, game_name, next_game_waits, page_brackets
 from league.files import write_bytes_atomic
-from league.models import Week
+from league.models import Kind, Week
 from league.numbers import ordinal
 from league.paths import site_week_dir
 from sim.published import SIM_FILE
@@ -27,6 +28,8 @@ from sim.published import SIM_FILE
 # Version 2 adds the optional `block` of each Answer. The site still reads version 1, with no block.
 TOPICS_SCHEMA_VERSION = 2
 TOPICS_FILE = "topics.json"
+# The edition of a playoff week in page.json. It has the brackets, and no rankings and no odds.
+PLAYOFF_EDITION = "playoff"
 
 log = logging.getLogger(__name__)
 
@@ -77,9 +80,12 @@ def _points(value: float) -> str:
     return f"{value:g}"
 
 
-def _week_recap(rid: int, page: dict) -> TopicAnswer:
+def _week_recap(rid: int, page: dict) -> TopicAnswer | None:
+    """The recap of the week of one team. A team with no game, such as a bye in the playoffs, has none."""
     scores = sorted((side["score"] for m in page["matchups"] for side in m["sides"]), reverse=True)
-    mine = next(side["score"] for m in page["matchups"] for side in m["sides"] if side["team"]["roster_id"] == rid)
+    mine = next((side["score"] for m in page["matchups"] for side in m["sides"] if side["team"]["roster_id"] == rid), None)
+    if mine is None:
+        return None
     place = f"{ordinal(scores.index(mine) + 1)} of {len(scores)}"
     stats = [Stat(label="Your score", value=_points(mine)), Stat(label="Place", value=place)]
     if page.get("median"):
@@ -104,13 +110,13 @@ def _last_matchup(rid: int, page: dict, league_week: Week | None) -> TopicAnswer
                 roster_id=s["team"]["roster_id"], you=s is mine) for s in game["sides"]]
     return TopicAnswer(topic="last_matchup", fact=f"{word} {_points(mine['score'])} to {_points(other['score'])}",
                        rows=rows, text=[game["recap"]] if game.get("recap") else [],
-                       block=last_matchup_block(rid, league_week) if league_week else None)
+                       block=last_matchup_block(rid, league_week, page) if league_week else None)
 
 
 def _next_matchup(rid: int, page: dict, league_week: Week | None) -> TopicAnswer | None:
     pair = next((p for p in page["next"] if rid in (p["a"]["roster_id"], p["b"]["roster_id"])), None)
     if pair is None:
-        return None
+        return _no_next_game(rid, page) if page.get("edition") == PLAYOFF_EDITION else None
     mine, other = (pair["a"], pair["b"]) if pair["a"]["roster_id"] == rid else (pair["b"], pair["a"])
     rows = [Row(label=t["name"], value=f"{t['wins']}-{t['losses']}",
                 note=("Bye: " + ", ".join(b["name"] for b in t["byes"])) if t.get("byes") else None,
@@ -119,6 +125,96 @@ def _next_matchup(rid: int, page: dict, league_week: Week | None) -> TopicAnswer
     return TopicAnswer(topic="next_matchup", fact=f"Next: {other['name']}, {other['wins']}-{other['losses']}",
                        rows=rows, text=[blurb] if blurb else [],
                        block=next_matchup_block(rid, league_week) if league_week else None)
+
+
+def _no_next_game(rid: int, page: dict) -> TopicAnswer:
+    """The next matchup of a team with no set game next week in a playoff week. After the last week the season is over."""
+    name = page["teams"][str(rid)]["name"]
+    if next_game_waits(page_brackets(page["bracket"]), page["week"], rid):
+        return TopicAnswer(topic="next_matchup", fact="Next game waits for Sleeper",
+                           text=[f"The next game of {name} waits for a result from Sleeper."])
+    if page.get("places"):
+        return TopicAnswer(topic="next_matchup", fact="The season is over",
+                           text=[f"The season is over, so {name} has no next game."])
+    week = page["week"] + 1
+    return TopicAnswer(topic="next_matchup", fact=f"No game in week {week}", text=[f"{name} has no game in week {week}."])
+
+
+def _sides(game: dict) -> list[dict]:
+    return [side for side in (game["a"], game["b"]) if side is not None]
+
+
+def _bracket_spot(rid: int, page: dict) -> tuple[Kind, int] | None:
+    """The bracket of a team in the page.json of a playoff week, "winners" or "losers", and its seed. None for a team
+    in no bracket."""
+    for kind in BRACKET_NAMES:
+        for rnd in page["bracket"][kind]:
+            for side in [*rnd["byes"], *(side for game in rnd["games"] for side in _sides(game))]:
+                if side["team"]["roster_id"] == rid:
+                    return kind, side["seed"]
+    return None
+
+
+def _game_name(game: dict, kind: Kind, rounds: list[dict], teams: int) -> str:
+    final_round = next((r["round"] for r in rounds for g in r["games"] if g["place"] == 1), 0)
+    return game_name(kind, game["round"], game["place"], final_round, teams)
+
+
+def _final_place(rid: int, page: dict, kind: Kind, teams: int) -> int | None:
+    """The final place of the team: from the final places of the last week, or from a place game with a result."""
+    place = next((p["place"] for p in page.get("places") or [] if p["team"]["roster_id"] == rid), None)
+    if place is not None:
+        return place
+    for rnd in page["bracket"][kind]:
+        for game in rnd["games"]:
+            played = {s["team"]["roster_id"] for s in _sides(game)}
+            if game["place"] is None or game["goes_on"] is None or rid not in played:
+                continue
+            if kind == "winners":
+                return game["place"] if game["goes_on"] == rid else game["place"] + 1
+            return teams + 1 - game["place"] if game["goes_on"] == rid else teams - game["place"]
+    return None
+
+
+def _playoffs(rid: int, page: dict) -> TopicAnswer | None:
+    """The Answer of Playoffs in a playoff week: the seed and the bracket of the team, its bye of this week, and its
+    final place or its game of next week, with the fee it owes in a client with fees. It has no odds."""
+    spot = _bracket_spot(rid, page)
+    if spot is None:
+        return None
+    kind, seed = spot
+    name, teams, week = page["teams"][str(rid)]["name"], len(page["teams"]), page["week"]
+    rounds = page["bracket"][kind]
+    sentences = [f"{name} has the {seed} seed in the {BRACKET_NAMES[kind]}."]
+    stats = [Stat(label="Seed", value=str(seed)), Stat(label="Bracket", value=BRACKET_NAMES[kind].capitalize())]
+    rows: list[Row] = []
+    if any(bye["team"]["roster_id"] == rid for r in rounds if r["week"] == week for bye in r["byes"]):
+        sentences.append(f"It had a bye in week {week}.")
+    place = _final_place(rid, page, kind, teams)
+    game = next((g for r in rounds if r["week"] == week + 1 for g in r["games"]
+                 if len(_sides(g)) == 2 and rid in (s["team"]["roster_id"] for s in _sides(g))), None)
+    if place is not None:
+        sentences.append("It won the title." if place == 1 else f"It finished {ordinal(place)}.")
+        stats.append(Stat(label="Final place", value=ordinal(place)))
+        fact = "Won the title" if place == 1 else f"Finished {ordinal(place)}"
+    elif game is not None:
+        other = next(s for s in _sides(game) if s["team"]["roster_id"] != rid)
+        name_of_game = _game_name(game, kind, rounds, teams)
+        sentences.append(f"It plays {other['team']['name']} in {name_of_game} of week {week + 1}.")
+        rows = [Row(label=s["team"]["name"], value=f"Seed {s['seed']}", roster_id=s["team"]["roster_id"],
+                    you=s["team"]["roster_id"] == rid) for s in _sides(game)]
+        fact = f"Week {week + 1}: {name_of_game.removeprefix('the ')}"
+    elif next_game_waits(page_brackets(page["bracket"]), week, rid):
+        sentences.append("Its next game waits for a result from Sleeper.")
+        fact = "Next game waits for Sleeper"
+    else:
+        sentences.append(f"It has no game in week {week + 1}.")
+        fact = f"{seed} seed, no game in week {week + 1}"
+    owed = next((o for o in (page.get("fees") or {}).get("owed", []) if o["team"]["roster_id"] == rid), None)
+    if owed is not None:
+        sentences.append(f"It pays ${owed['amount']}." if owed["final"] else f"It owes at least ${owed['amount']}.")
+        stats.append(Stat(label="Fee", value=f"${owed['amount']}" if owed["final"] else f"At least ${owed['amount']}"))
+    return TopicAnswer(topic="playoff_race", fact=fact, stats=stats, rows=rows, text=[" ".join(sentences)])
 
 
 def _rankings_week(rankings: dict | None, week: int) -> dict | None:
@@ -160,16 +256,20 @@ def _playoff_race(rid: int, ranked: dict | None, page: dict, sim: dict | None) -
     if row is None:
         return None
     odds = row["odds"]
-    fact = {"in": f"Clinched, seed {odds['seed']}", "out": f"Out, {odds['playoff']}% playoff odds"}.get(
+    seed = odds["seed"]
+    clinched = "Clinched" if seed is None else f"Clinched, seed {seed}"
+    fact = {"in": clinched, "out": f"Out, {odds['playoff']}% playoff odds"}.get(
         odds["status"], f"{odds['playoff']}% playoff odds")
-    stats = [Stat(label="Playoff odds", value=f"{odds['playoff']}%"), Stat(label="Bye odds", value=f"{odds['bye']}%"),
-             Stat(label="Seed", value=str(odds["seed"]))]
-    standing = next((t["standing"] for t in page["table"] if t["team"]["roster_id"] == rid), None)
+    stats = [Stat(label="Playoff odds", value=f"{odds['playoff']}%"), Stat(label="Bye odds", value=f"{odds['bye']}%")]
+    if seed is not None:
+        stats.append(Stat(label="Seed", value=str(seed)))
+    standing = next((t["standing"] for t in page.get("table") or [] if t["team"]["roster_id"] == rid), None)
     if standing is not None:
         stats.append(Stat(label="Games from the cut", value=f"{standing['games_from_cut']:+d}"))
     at = with_odds.index(row)
     near = with_odds[max(at - 1, 0):at + 2]
-    rows = [Row(label=r["name"], value=f"{r['odds']['playoff']}%", note=f"Seed {r['odds']['seed']}",
+    rows = [Row(label=r["name"], value=f"{r['odds']['playoff']}%",
+                note=None if r["odds"]["seed"] is None else f"Seed {r['odds']['seed']}",
                 roster_id=r["roster_id"], you=r is row) for r in near]
     sim_page = (sim or {}).get("pages", {}).get(str(rid))
     return TopicAnswer(topic="playoff_race", fact=fact, stats=stats, rows=rows,
@@ -177,10 +277,11 @@ def _playoff_race(rid: int, ranked: dict | None, page: dict, sim: dict | None) -
 
 
 def _your_season(rid: int, page: dict, managers: dict | None, league_week: Week | None) -> TopicAnswer | None:
-    entry = next((t for t in page["table"] if t["team"]["roster_id"] == rid), None)
+    table = page.get("table") or []
+    entry = next((t for t in table if t["team"]["roster_id"] == rid), None)
     if entry is None:
         return None
-    standing, count = entry["standing"], len(page["table"])
+    standing, count = entry["standing"], len(table)
     record = f"{standing['wins']}-{standing['losses']}"
     stats = [Stat(label="Record", value=record), Stat(label="Standing", value=f"{ordinal(standing['rank'])} of {count}"),
              Stat(label="Points", value=_points(standing["points_for"]))]
@@ -223,8 +324,9 @@ def team_answers(rid: int, page: dict, rankings: dict | None, managers: dict | N
     The race Answer reads the Finishes and the pill from `sim`, the week-NN/sim.json of the week, when it exists."""
     ranked = _rankings_week(rankings, page["week"])
     answers = [_week_recap(rid, page), _last_matchup(rid, page, league_week), _next_matchup(rid, page, league_week),
-               _power_rankings(rid, ranked), _playoff_race(rid, ranked, page, sim), _your_season(rid, page, managers, league_week),
-               _leaders_trades(rid, page)]
+               _power_rankings(rid, ranked),
+               _playoffs(rid, page) if page.get("edition") == PLAYOFF_EDITION else _playoff_race(rid, ranked, page, sim),
+               _your_season(rid, page, managers, league_week), _leaders_trades(rid, page)]
     return [answer for answer in answers if answer is not None]
 
 

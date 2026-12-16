@@ -1,0 +1,4 @@
+$ git status --short scripts/
+--- stdout
+--- stderr
+exit code: 0

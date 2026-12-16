@@ -29,6 +29,12 @@ def _season_root(client: Path, season: int) -> Path:
     return client / "data" / str(season)
 
 
+def saved_raw_weeks(client: Path, season: int) -> list[int]:
+    """The weeks of `season` with saved raw data in the client folder `client`, in order."""
+    return sorted(week_from_label(state.parents[1].name)
+                  for state in _season_root(client, season).glob(f"{_WEEK_PREFIX}[0-9][0-9]/raw/state.json"))
+
+
 def league_file(client: Path, season: int) -> Path:
     """The provider league file of the season. The League settings of the season come from it."""
     return _season_root(client, season) / "league.json"
@@ -76,6 +82,11 @@ def build_dir(client: Path) -> Path:
     return client / "build"
 
 
+def published_dir(client: Path, season: int) -> Path:
+    """The published folder of the season: the files of the client that the site serves."""
+    return client / "published" / str(season)
+
+
 def season_dir(site: Path, season: int) -> Path:
     return site / str(season)
 
@@ -98,17 +109,18 @@ def nflverse_cache_dir(nfl: Path) -> Path:
     return _cache_dir(nfl) / "nflverse"
 
 
-def charts_dir(nfl: Path, chart: str) -> Path:
-    """The cache of the chart `chart`. Clients that read different charts share data/nfl, so each chart has its own dir."""
-    return _cache_dir(nfl) / "charts" / chart
+def charts_dir(nfl: Path, chart: str, season: int) -> Path:
+    """The cache of the chart `chart` in the season. Clients that read different charts share data/nfl, so each chart
+    has its own dir. Each season has its own dir under it, so week N of one season never reads week N of another."""
+    return _cache_dir(nfl) / "charts" / chart / str(season)
 
 
-def chart_image(nfl: Path, chart: str, week: int) -> Path:
-    return charts_dir(nfl, chart) / f"{week_label(week)}.png"
+def chart_image(nfl: Path, chart: str, season: int, week: int) -> Path:
+    return charts_dir(nfl, chart, season) / f"{week_label(week)}.png"
 
 
-def chart_read(nfl: Path, chart: str, week: int) -> Path:
-    return charts_dir(nfl, chart) / f"{week_label(week)}.json"
+def chart_read(nfl: Path, chart: str, season: int, week: int) -> Path:
+    return charts_dir(nfl, chart, season) / f"{week_label(week)}.json"
 
 
 def results_cache_dir(root: Path) -> Path:

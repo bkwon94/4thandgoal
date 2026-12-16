@@ -1,0 +1,5 @@
+$ sh -c 'ps eww -o pid=,command= -p 54660 | tr '\'' '\'' '\''\n'\'' | grep -E '\''^CORNERSTONE_REPO='\'''
+--- stdout
+CORNERSTONE_REPO=/var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-past-season-hrvaDC
+--- stderr
+exit code: 0

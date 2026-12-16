@@ -1,0 +1,3002 @@
+{
+  "schema_version": 1,
+  "week": 14,
+  "built": "2026-12-15T12:49:21.161088-05:00",
+  "buckets": {
+    "best_adds": [
+      {
+        "player_id": "7562",
+        "name": "Tutu Atwell",
+        "position": "WR",
+        "team": "LAR",
+        "week_projection": 1.25,
+        "ros_projection": 3.25,
+        "scores": {
+          "usage": 1.0,
+          "environment": 0.9355,
+          "projection": 0.7759
+        },
+        "board_score": 0.9358,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.7562",
+            "text": "Tutu Atwell played 56% of snaps and took 5 targets last week, up from 9% and 1.",
+            "numbers": [
+              "56",
+              "5",
+              "9",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Tutu Atwell"
+            ]
+          },
+          {
+            "id": "W.env.7562",
+            "text": "LAR runs the 3rd fastest offense and passes on 56% of neutral downs.",
+            "numbers": [
+              "56",
+              "3"
+            ],
+            "teams": [],
+            "players": [
+              "Tutu Atwell"
+            ]
+          },
+          {
+            "id": "WV.research.7562.1",
+            "text": "CBS Sports reports Atwell caught 3 passes for 48 yards on 5 targets and led the Rams in receiving in a 27-12 loss to the 49ers. Source: CBS Sports, https://www.cbssports.com/fantasy/football/news/rams-tutu-atwell-leads-team-in-receiving-in-loss/",
+            "numbers": [
+              "3",
+              "48",
+              "5",
+              "27-12",
+              "27",
+              "12",
+              "49"
+            ],
+            "teams": [],
+            "players": [
+              "Tutu Atwell"
+            ]
+          },
+          {
+            "id": "WV.research.7562.2",
+            "text": "Atwell missed Wednesday practice with an illness but was a full participant on Thursday, per CBS Sports. Source: CBS Sports, https://www.cbssports.com/fantasy/football/news/rams-tutu-atwell-logs-full-practice-thursday/",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Tutu Atwell"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 17,
+          "fact": {
+            "id": "waiver_price_7562",
+            "text": "Bid $17 to win Tutu Atwell. The top bid of another manager is about $11.12, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $16.",
+            "numbers": [
+              "17",
+              "11.12",
+              "99",
+              "3",
+              "16"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Tutu Atwell"
+            ]
+          },
+          "last_like": {
+            "player_id": "13285",
+            "name": "Malachi Fields",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 16
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "CBS Sports reports Atwell caught 3 passes for 48 yards on 5 targets and led the Rams in receiving in a 27-12 loss to the 49ers.",
+            "url": "https://www.cbssports.com/fantasy/football/news/rams-tutu-atwell-leads-team-in-receiving-in-loss/",
+            "source": "CBS Sports",
+            "date": "2026-12-14",
+            "stance": "backs"
+          },
+          {
+            "text": "Atwell missed Wednesday practice with an illness but was a full participant on Thursday, per CBS Sports.",
+            "url": "https://www.cbssports.com/fantasy/football/news/rams-tutu-atwell-logs-full-practice-thursday/",
+            "source": "CBS Sports",
+            "date": "2026-12-10",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11168",
+        "name": "Xavier Smith",
+        "position": "WR",
+        "team": "LAR",
+        "week_projection": 2.33,
+        "ros_projection": 6.22,
+        "scores": {
+          "usage": 0.9615,
+          "environment": 0.9355,
+          "projection": 0.8423
+        },
+        "board_score": 0.9299,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.11168",
+            "text": "Xavier Smith played 68% of snaps and took 2 targets last week, up from 15% and 1.",
+            "numbers": [
+              "68",
+              "2",
+              "15",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Xavier Smith"
+            ]
+          },
+          {
+            "id": "W.env.11168",
+            "text": "LAR runs the 3rd fastest offense and passes on 56% of neutral downs.",
+            "numbers": [
+              "56",
+              "3"
+            ],
+            "teams": [],
+            "players": [
+              "Xavier Smith"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 17,
+          "fact": {
+            "id": "waiver_price_11168",
+            "text": "Bid $17 to win Xavier Smith. The top bid of another manager is about $11.05, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $16.",
+            "numbers": [
+              "17",
+              "11.05",
+              "99",
+              "3",
+              "16"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Xavier Smith"
+            ]
+          },
+          "last_like": {
+            "player_id": "13285",
+            "name": "Malachi Fields",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 16
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": []
+      },
+      {
+        "player_id": "7694",
+        "name": "Tommy Tremble",
+        "position": "TE",
+        "team": "CAR",
+        "week_projection": 5.98,
+        "ros_projection": 16.59,
+        "scores": {
+          "usage": 0.8846,
+          "environment": 0.8226,
+          "projection": 0.9529
+        },
+        "board_score": 0.8797,
+        "trending_count": 228272,
+        "facts": [
+          {
+            "id": "W.usage.7694",
+            "text": "Tommy Tremble played 91% of snaps and took 7 targets last week, up from 78% and 5.",
+            "numbers": [
+              "91",
+              "7",
+              "78",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Tommy Tremble"
+            ]
+          },
+          {
+            "id": "W.env.7694",
+            "text": "CAR runs the 5th fastest offense and passes on 53% of neutral downs.",
+            "numbers": [
+              "53",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Tommy Tremble"
+            ]
+          },
+          {
+            "id": "WV.trending.7694",
+            "text": "Tommy Tremble was added in 228272 Sleeper leagues in the last day.",
+            "numbers": [
+              "228272"
+            ],
+            "teams": [],
+            "players": [
+              "Tommy Tremble"
+            ]
+          },
+          {
+            "id": "WV.research.7694.1",
+            "text": "RotoBaller's Craig listed Tommy Tremble as the top tight end pickup for Week 15, noting a 58-yard touchdown that was his 2nd score of the game. Source: RotoBaller, https://www.rotoballer.com/tight-end-te-waiver-wire-pickups-fantasy-football-week-15-2026/2020826",
+            "numbers": [
+              "15",
+              "58",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Tommy Tremble"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 14,
+          "fact": {
+            "id": "waiver_price_7694",
+            "text": "Bid $14 to win Tommy Tremble. The top bid of another manager is about $10.45, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
+            "numbers": [
+              "14",
+              "10.45",
+              "99",
+              "3",
+              "13"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Tommy Tremble"
+            ]
+          },
+          "last_like": {
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 5,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "RotoBaller's Craig listed Tommy Tremble as the top tight end pickup for Week 15, noting a 58-yard touchdown that was his 2nd score of the game.",
+            "url": "https://www.rotoballer.com/tight-end-te-waiver-wire-pickups-fantasy-football-week-15-2026/2020826",
+            "source": "RotoBaller",
+            "date": "2026-12-15",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11563",
+        "name": "Bo Nix",
+        "position": "QB",
+        "team": "DEN",
+        "week_projection": 17.69,
+        "ros_projection": 49.46,
+        "scores": {
+          "usage": 1.0,
+          "environment": 0.5968,
+          "projection": 1.0
+        },
+        "board_score": 0.879,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.11563",
+            "text": "Bo Nix played 100% of snaps and took 2 carries last week, up from 84% and 1.",
+            "numbers": [
+              "100",
+              "2",
+              "84",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Bo Nix"
+            ]
+          },
+          {
+            "id": "W.env.11563",
+            "text": "DEN runs the 21st fastest offense and passes on 53% of neutral downs.",
+            "numbers": [
+              "53",
+              "21"
+            ],
+            "teams": [],
+            "players": [
+              "Bo Nix"
+            ]
+          },
+          {
+            "id": "WV.research.11563.1",
+            "text": "CBS Sports reports Bo Nix completed 24 of 37 passes for 314 yards, 1 touchdown and 1 interception and ran 5 times for 6 yards in Sunday's 24-22 win over the Jets, which is more carries than the engine's count of 2. Source: CBS Sports, https://www.cbssports.com/fantasy/football/news/broncos-bo-nix-leads-14th-career-fourth-quarter-comeback/",
+            "numbers": [
+              "24",
+              "37",
+              "314",
+              "1",
+              "1",
+              "5",
+              "6",
+              "24-22",
+              "24",
+              "22",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Bo Nix"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 11,
+          "fact": {
+            "id": "waiver_price_11563",
+            "text": "Bid $11 to win Bo Nix. The top bid of another manager is about $10.44, from puurdygood with $99 left. The last winning QB claim in the last 3 weeks is $3.",
+            "numbers": [
+              "11",
+              "10.44",
+              "99",
+              "3",
+              "3"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Bo Nix"
+            ]
+          },
+          "last_like": {
+            "player_id": "4943",
+            "name": "Sam Darnold",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 3
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 9,
+            "27": 9,
+            "49": 9,
+            "58": 9,
+            "65": 9,
+            "69": 9,
+            "89": 9,
+            "92": 9,
+            "99": 9
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "CBS Sports reports Bo Nix completed 24 of 37 passes for 314 yards, 1 touchdown and 1 interception and ran 5 times for 6 yards in Sunday's 24-22 win over the Jets, which is more carries than the engine's count of 2.",
+            "url": "https://www.cbssports.com/fantasy/football/news/broncos-bo-nix-leads-14th-career-fourth-quarter-comeback/",
+            "source": "CBS Sports",
+            "date": "2026-12-13",
+            "stance": "disputes"
+          }
+        ]
+      },
+      {
+        "player_id": "4144",
+        "name": "Jonnu Smith",
+        "position": "TE",
+        "team": "GB",
+        "week_projection": 5.3,
+        "ros_projection": 20.12,
+        "scores": {
+          "usage": 1.0,
+          "environment": 0.5645,
+          "projection": 0.9706
+        },
+        "board_score": 0.8635,
+        "trending_count": 60354,
+        "facts": [
+          {
+            "id": "W.usage.4144",
+            "text": "Jonnu Smith played 59% of snaps and took 1 targets last week, up from 12% and 0.",
+            "numbers": [
+              "59",
+              "1",
+              "12",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          {
+            "id": "W.env.4144",
+            "text": "GB runs the 24th fastest offense and passes on 54% of neutral downs.",
+            "numbers": [
+              "54",
+              "24"
+            ],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          {
+            "id": "WV.trending.4144",
+            "text": "Jonnu Smith was added in 60354 Sleeper leagues in the last day.",
+            "numbers": [
+              "60354"
+            ],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          {
+            "id": "WV.research.4144.1",
+            "text": "Sports Illustrated lists Jonnu Smith as a deep tight end option, saying he would be next in line for snaps at tight end if Tucker Kraft misses time with the knee injury he suffered in Week 14. Source: Sports Illustrated, https://www.si.com/fantasy/week-15-fantasy-waiver-wire-targets",
+            "numbers": [
+              "14"
+            ],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 14,
+          "fact": {
+            "id": "waiver_price_4144",
+            "text": "Bid $14 to win Jonnu Smith. The top bid of another manager is about $10.26, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
+            "numbers": [
+              "14",
+              "10.26",
+              "99",
+              "3",
+              "13"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          "last_like": {
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Sports Illustrated lists Jonnu Smith as a deep tight end option, saying he would be next in line for snaps at tight end if Tucker Kraft misses time with the knee injury he suffered in Week 14.",
+            "url": "https://www.si.com/fantasy/week-15-fantasy-waiver-wire-targets",
+            "source": "Sports Illustrated",
+            "date": "2026-12-15",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "12473",
+        "name": "Mitchell Evans",
+        "position": "TE",
+        "team": "CAR",
+        "week_projection": 5.69,
+        "ros_projection": 15.91,
+        "scores": {
+          "usage": 0.8462,
+          "environment": 0.8226,
+          "projection": 0.9471
+        },
+        "board_score": 0.8593,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.12473",
+            "text": "Mitchell Evans played 63% of snaps and took 1 targets last week, up from 38% and 2.",
+            "numbers": [
+              "63",
+              "1",
+              "38",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Mitchell Evans"
+            ]
+          },
+          {
+            "id": "W.env.12473",
+            "text": "CAR runs the 5th fastest offense and passes on 53% of neutral downs.",
+            "numbers": [
+              "53",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Mitchell Evans"
+            ]
+          },
+          {
+            "id": "WV.research.12473.1",
+            "text": "RotoBaller says Mitchell Evans ran 10 routes last week, well behind Tommy Tremble's 25, as Tremble worked as the clear starting tight end with Darren Waller out. Source: RotoBaller, https://www.rotoballer.com/faab-waiver-wire-advice-week-15-fantasy-pickups-2026/2021620",
+            "numbers": [
+              "10",
+              "25"
+            ],
+            "teams": [],
+            "players": [
+              "Mitchell Evans"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 14,
+          "fact": {
+            "id": "waiver_price_12473",
+            "text": "Bid $14 to win Mitchell Evans. The top bid of another manager is about $10.21, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
+            "numbers": [
+              "14",
+              "10.21",
+              "99",
+              "3",
+              "13"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Mitchell Evans"
+            ]
+          },
+          "last_like": {
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 5,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "RotoBaller says Mitchell Evans ran 10 routes last week, well behind Tommy Tremble's 25, as Tremble worked as the clear starting tight end with Darren Waller out.",
+            "url": "https://www.rotoballer.com/faab-waiver-wire-advice-week-15-fantasy-pickups-2026/2021620",
+            "source": "RotoBaller",
+            "date": "2026-12-15",
+            "stance": "disputes"
+          }
+        ]
+      },
+      {
+        "player_id": "11157",
+        "name": "Brycen Tremayne",
+        "position": "WR",
+        "team": "CAR",
+        "week_projection": 0.33,
+        "ros_projection": 0.9,
+        "scores": {
+          "usage": 0.8846,
+          "environment": 0.8226,
+          "projection": 0.6598
+        },
+        "board_score": 0.821,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.11157",
+            "text": "Brycen Tremayne played 41% of snaps and took 1 targets last week, up from 7% and 1.",
+            "numbers": [
+              "41",
+              "1",
+              "7",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Brycen Tremayne"
+            ]
+          },
+          {
+            "id": "W.env.11157",
+            "text": "CAR runs the 5th fastest offense and passes on 53% of neutral downs.",
+            "numbers": [
+              "53",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Brycen Tremayne"
+            ]
+          },
+          {
+            "id": "WV.research.11157.1",
+            "text": "CBS Sports reported that Tremayne played 4 of Carolina's 58 offensive snaps in Week 13, a season low, and did not catch his only target in the 30-17 loss to the Vikings. Source: CBS Sports, https://www.cbssports.com/fantasy/football/news/panthers-brycen-tremayne-season-low-four-snaps-in-week-13/",
+            "numbers": [
+              "4",
+              "58",
+              "13",
+              "30-17",
+              "30",
+              "17"
+            ],
+            "teams": [],
+            "players": [
+              "Brycen Tremayne"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 17,
+          "fact": {
+            "id": "waiver_price_11157",
+            "text": "Bid $17 to win Brycen Tremayne. The top bid of another manager is about $9.75, from puurdygood with $99 left. The last winning WR claim in the last 3 weeks is $16.",
+            "numbers": [
+              "17",
+              "9.75",
+              "99",
+              "3",
+              "16"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Brycen Tremayne"
+            ]
+          },
+          "last_like": {
+            "player_id": "13285",
+            "name": "Malachi Fields",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 16
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 5,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "CBS Sports reported that Tremayne played 4 of Carolina's 58 offensive snaps in Week 13, a season low, and did not catch his only target in the 30-17 loss to the Vikings.",
+            "url": "https://www.cbssports.com/fantasy/football/news/panthers-brycen-tremayne-season-low-four-snaps-in-week-13/",
+            "source": "CBS Sports",
+            "date": "2026-12-08",
+            "stance": "backs"
+          }
+        ]
+      },
+      {
+        "player_id": "6918",
+        "name": "Salvon Ahmed",
+        "position": "RB",
+        "team": "CHI",
+        "week_projection": 2.18,
+        "ros_projection": 6.76,
+        "scores": {
+          "usage": 0.7,
+          "environment": 0.7581,
+          "projection": 0.9231
+        },
+        "board_score": 0.7621,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.6918",
+            "text": "Salvon Ahmed played 15% of snaps and took 4 carries last week, up from 12% and 0.",
+            "numbers": [
+              "15",
+              "4",
+              "12",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Salvon Ahmed"
+            ]
+          },
+          {
+            "id": "W.env.6918",
+            "text": "CHI runs the 1st fastest offense and succeeds on 42% of runs.",
+            "numbers": [
+              "42",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Salvon Ahmed"
+            ]
+          },
+          {
+            "id": "WV.research.6918.1",
+            "text": "Justin Boone's Week 15 Yahoo waiver column lists Salvon Ahmed, who is 1% rostered, as a dart-throw flex option for the game at BUF if the starter is out. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "numbers": [
+              "15",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Salvon Ahmed"
+            ]
+          },
+          {
+            "id": "WV.research.6918.2",
+            "text": "Yahoo's Week 15 injury report says Kyle Monangai took 84% of the Bears' running back carries and that backups Ahmed and Roschon Johnson are not playable based on Week 14 usage. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-15-latest-news-updates-for-jahmyr-gibbs-patrick-mahomes-trevor-lawrence-and-more-for-fantasy-football-playoffs-133818976.html",
+            "numbers": [
+              "15",
+              "84",
+              "14"
+            ],
+            "teams": [],
+            "players": [
+              "Salvon Ahmed"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 10,
+          "fact": {
+            "id": "waiver_price_6918",
+            "text": "Bid $10 to win Salvon Ahmed. The top bid of another manager is about $9.05, from puurdygood with $99 left.",
+            "numbers": [
+              "10",
+              "9.05",
+              "99"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Salvon Ahmed"
+            ]
+          },
+          "last_like": {
+            "player_id": "8408",
+            "name": "Jordan Mason",
+            "roster_id": 2,
+            "team": "VarsityBlue2",
+            "week": 11,
+            "bid": 11
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 9,
+            "27": 9,
+            "49": 9,
+            "58": 9,
+            "65": 9,
+            "69": 9,
+            "89": 9,
+            "92": 9,
+            "99": 9
+          }
+        },
+        "drop": null,
+        "reason": "board_score",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Justin Boone's Week 15 Yahoo waiver column lists Salvon Ahmed, who is 1% rostered, as a dart-throw flex option for the game at BUF if the starter is out.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-15",
+            "stance": "news"
+          },
+          {
+            "text": "Yahoo's Week 15 injury report says Kyle Monangai took 84% of the Bears' running back carries and that backups Ahmed and Roschon Johnson are not playable based on Week 14 usage.",
+            "url": "https://sports.yahoo.com/fantasy/article/nfl-injury-report-week-15-latest-news-updates-for-jahmyr-gibbs-patrick-mahomes-trevor-lawrence-and-more-for-fantasy-football-playoffs-133818976.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-15",
+            "stance": "news"
+          }
+        ]
+      }
+    ],
+    "trending": [
+      {
+        "player_id": "7694",
+        "name": "Tommy Tremble",
+        "position": "TE",
+        "team": "CAR",
+        "week_projection": 5.98,
+        "ros_projection": 16.59,
+        "scores": {
+          "usage": 0.8846,
+          "environment": 0.8226,
+          "projection": 0.9529
+        },
+        "board_score": 0.8797,
+        "trending_count": 228272,
+        "facts": [
+          {
+            "id": "W.usage.7694",
+            "text": "Tommy Tremble played 91% of snaps and took 7 targets last week, up from 78% and 5.",
+            "numbers": [
+              "91",
+              "7",
+              "78",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Tommy Tremble"
+            ]
+          },
+          {
+            "id": "W.env.7694",
+            "text": "CAR runs the 5th fastest offense and passes on 53% of neutral downs.",
+            "numbers": [
+              "53",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Tommy Tremble"
+            ]
+          },
+          {
+            "id": "WV.trending.7694",
+            "text": "Tommy Tremble was added in 228272 Sleeper leagues in the last day.",
+            "numbers": [
+              "228272"
+            ],
+            "teams": [],
+            "players": [
+              "Tommy Tremble"
+            ]
+          },
+          {
+            "id": "WV.research.7694.1",
+            "text": "RotoBaller's Craig listed Tommy Tremble as the top tight end pickup for Week 15, noting a 58-yard touchdown that was his 2nd score of the game. Source: RotoBaller, https://www.rotoballer.com/tight-end-te-waiver-wire-pickups-fantasy-football-week-15-2026/2020826",
+            "numbers": [
+              "15",
+              "58",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Tommy Tremble"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 14,
+          "fact": {
+            "id": "waiver_price_7694",
+            "text": "Bid $14 to win Tommy Tremble. The top bid of another manager is about $10.45, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
+            "numbers": [
+              "14",
+              "10.45",
+              "99",
+              "3",
+              "13"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Tommy Tremble"
+            ]
+          },
+          "last_like": {
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 5,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "RotoBaller's Craig listed Tommy Tremble as the top tight end pickup for Week 15, noting a 58-yard touchdown that was his 2nd score of the game.",
+            "url": "https://www.rotoballer.com/tight-end-te-waiver-wire-pickups-fantasy-football-week-15-2026/2020826",
+            "source": "RotoBaller",
+            "date": "2026-12-15",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "12787",
+        "name": "Josh Williams",
+        "position": "RB",
+        "team": "TB",
+        "week_projection": 3.35,
+        "ros_projection": 7.06,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.6613,
+          "projection": 0.9316
+        },
+        "board_score": 0.3847,
+        "trending_count": 102096,
+        "facts": [
+          {
+            "id": "W.usage.12787",
+            "text": "Josh Williams played 21% of snaps and took 0 carries last week, down from 28% and 0.",
+            "numbers": [
+              "21",
+              "0",
+              "28",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Josh Williams"
+            ]
+          },
+          {
+            "id": "W.env.12787",
+            "text": "TB runs the 8th fastest offense and succeeds on 42% of runs.",
+            "numbers": [
+              "42",
+              "8"
+            ],
+            "teams": [],
+            "players": [
+              "Josh Williams"
+            ]
+          },
+          {
+            "id": "WV.trending.12787",
+            "text": "Josh Williams was added in 102096 Sleeper leagues in the last day.",
+            "numbers": [
+              "102096"
+            ],
+            "teams": [],
+            "players": [
+              "Josh Williams"
+            ]
+          },
+          {
+            "id": "WV.research.12787.1",
+            "text": "Justin Boone put Josh Williams on his Week 15 waiver wire list of running backs, where he was 0% rostered on Yahoo. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "numbers": [
+              "15",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Josh Williams"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 5,
+          "fact": {
+            "id": "waiver_price_12787",
+            "text": "Bid $5 to win Josh Williams. The top bid of another manager is about $4.57, from puurdygood with $99 left.",
+            "numbers": [
+              "5",
+              "4.57",
+              "99"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Josh Williams"
+            ]
+          },
+          "last_like": {
+            "player_id": "8408",
+            "name": "Jordan Mason",
+            "roster_id": 2,
+            "team": "VarsityBlue2",
+            "week": 11,
+            "bid": 11
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 9,
+            "27": 9,
+            "49": 9,
+            "58": 9,
+            "65": 9,
+            "69": 9,
+            "89": 9,
+            "92": 9,
+            "99": 9
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Justin Boone put Josh Williams on his Week 15 waiver wire list of running backs, where he was 0% rostered on Yahoo.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-15",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "12524",
+        "name": "Shedeur Sanders",
+        "position": "QB",
+        "team": "CLE",
+        "week_projection": 13.72,
+        "ros_projection": 46.18,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.6935,
+          "projection": 0.9792
+        },
+        "board_score": 0.4039,
+        "trending_count": 80184,
+        "facts": [
+          {
+            "id": "W.usage.12524",
+            "text": "Shedeur Sanders played 100% of snaps and took 2 carries last week, level with 100% and 4.",
+            "numbers": [
+              "100",
+              "2",
+              "100",
+              "4"
+            ],
+            "teams": [],
+            "players": [
+              "Shedeur Sanders"
+            ]
+          },
+          {
+            "id": "W.env.12524",
+            "text": "CLE runs the 14th fastest offense and passes on 53% of neutral downs.",
+            "numbers": [
+              "53",
+              "14"
+            ],
+            "teams": [],
+            "players": [
+              "Shedeur Sanders"
+            ]
+          },
+          {
+            "id": "WV.trending.12524",
+            "text": "Shedeur Sanders was added in 80184 Sleeper leagues in the last day.",
+            "numbers": [
+              "80184"
+            ],
+            "teams": [],
+            "players": [
+              "Shedeur Sanders"
+            ]
+          },
+          {
+            "id": "WV.research.12524.1",
+            "text": "Yahoo Fantasy's Matt Harmon and Justin Boone said managers should consider picking up Shedeur Sanders for Week 15. Source: Yahoo Fantasy, https://sports.yahoo.com/video/week-15-waiver-wire-shedeur-sanders-225255294.html",
+            "numbers": [
+              "15"
+            ],
+            "teams": [],
+            "players": [
+              "Shedeur Sanders"
+            ]
+          },
+          {
+            "id": "WV.research.12524.2",
+            "text": "FantasyPros calls Sanders a reasonable Week 15 option against a Giants defense that has given up the third-most fantasy points per game to quarterbacks. Source: FantasyPros, https://www.fantasypros.com/2026/12/fantasy-football-waiver-wire-advice-players-to-add-stash-drop-week-15-2026/",
+            "numbers": [
+              "15"
+            ],
+            "teams": [],
+            "players": [
+              "Shedeur Sanders"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 5,
+          "fact": {
+            "id": "waiver_price_12524",
+            "text": "Bid $5 to win Shedeur Sanders. The top bid of another manager is about $4.8, from puurdygood with $99 left. The last winning QB claim in the last 3 weeks is $3.",
+            "numbers": [
+              "5",
+              "4.8",
+              "99",
+              "3",
+              "3"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Shedeur Sanders"
+            ]
+          },
+          "last_like": {
+            "player_id": "4943",
+            "name": "Sam Darnold",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 3
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 9,
+            "27": 9,
+            "49": 9,
+            "58": 9,
+            "65": 9,
+            "69": 9,
+            "89": 9,
+            "92": 9,
+            "99": 9
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Yahoo Fantasy's Matt Harmon and Justin Boone said managers should consider picking up Shedeur Sanders for Week 15.",
+            "url": "https://sports.yahoo.com/video/week-15-waiver-wire-shedeur-sanders-225255294.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-14",
+            "stance": "news"
+          },
+          {
+            "text": "FantasyPros calls Sanders a reasonable Week 15 option against a Giants defense that has given up the third-most fantasy points per game to quarterbacks.",
+            "url": "https://www.fantasypros.com/2026/12/fantasy-football-waiver-wire-advice-players-to-add-stash-drop-week-15-2026/",
+            "source": "FantasyPros",
+            "date": "2026-12-15",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11562",
+        "name": "Spencer Rattler",
+        "position": "QB",
+        "team": "NO",
+        "week_projection": 13.38,
+        "ros_projection": 44.17,
+        "scores": {
+          "usage": 0.6667,
+          "environment": 0.7581,
+          "projection": 0.9479
+        },
+        "board_score": 0.7504,
+        "trending_count": 62368,
+        "facts": [
+          {
+            "id": "W.usage.11562",
+            "text": "Spencer Rattler played 100% of snaps and took 2 carries last week, level with 100% and 2.",
+            "numbers": [
+              "100",
+              "2",
+              "100",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "W.env.11562",
+            "text": "NO runs the 2nd fastest offense and passes on 51% of neutral downs.",
+            "numbers": [
+              "51",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.trending.11562",
+            "text": "Spencer Rattler was added in 62368 Sleeper leagues in the last day.",
+            "numbers": [
+              "62368"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.research.11562.1",
+            "text": "Yahoo Fantasy's Week 15 waiver column lists Spencer Rattler at TB as a streaming quarterback option and says he is 5% rostered. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "numbers": [
+              "15",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.research.11562.2",
+            "text": "PFF says Rattler, filling in for the injured Tyler Shough, completed 24 of 35 passes for 327 yards and 2 touchdowns and ran for 2 more scores on 4 carries, which adds up to 32.8 fantasy points. Source: PFF, https://www.pff.com/news/fantasy-football-waiver-wire-targets-2026",
+            "numbers": [
+              "24",
+              "35",
+              "327",
+              "2",
+              "2",
+              "4",
+              "32.8"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 9,
+          "fact": {
+            "id": "waiver_price_11562",
+            "text": "Bid $9 to win Spencer Rattler. The top bid of another manager is about $8.91, from puurdygood with $99 left. The last winning QB claim in the last 3 weeks is $3.",
+            "numbers": [
+              "9",
+              "8.91",
+              "99",
+              "3",
+              "3"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          "last_like": {
+            "player_id": "4943",
+            "name": "Sam Darnold",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 3
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 9,
+            "27": 9,
+            "49": 9,
+            "58": 9,
+            "65": 9,
+            "69": 9,
+            "89": 9,
+            "92": 9,
+            "99": 9
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Yahoo Fantasy's Week 15 waiver column lists Spencer Rattler at TB as a streaming quarterback option and says he is 5% rostered.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-15",
+            "stance": "news"
+          },
+          {
+            "text": "PFF says Rattler, filling in for the injured Tyler Shough, completed 24 of 35 passes for 327 yards and 2 touchdowns and ran for 2 more scores on 4 carries, which adds up to 32.8 fantasy points.",
+            "url": "https://www.pff.com/news/fantasy-football-waiver-wire-targets-2026",
+            "source": "PFF",
+            "date": "2026-12-14",
+            "stance": "disputes"
+          }
+        ]
+      },
+      {
+        "player_id": "4144",
+        "name": "Jonnu Smith",
+        "position": "TE",
+        "team": "GB",
+        "week_projection": 5.3,
+        "ros_projection": 20.12,
+        "scores": {
+          "usage": 1.0,
+          "environment": 0.5645,
+          "projection": 0.9706
+        },
+        "board_score": 0.8635,
+        "trending_count": 60354,
+        "facts": [
+          {
+            "id": "W.usage.4144",
+            "text": "Jonnu Smith played 59% of snaps and took 1 targets last week, up from 12% and 0.",
+            "numbers": [
+              "59",
+              "1",
+              "12",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          {
+            "id": "W.env.4144",
+            "text": "GB runs the 24th fastest offense and passes on 54% of neutral downs.",
+            "numbers": [
+              "54",
+              "24"
+            ],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          {
+            "id": "WV.trending.4144",
+            "text": "Jonnu Smith was added in 60354 Sleeper leagues in the last day.",
+            "numbers": [
+              "60354"
+            ],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          {
+            "id": "WV.research.4144.1",
+            "text": "Sports Illustrated lists Jonnu Smith as a deep tight end option, saying he would be next in line for snaps at tight end if Tucker Kraft misses time with the knee injury he suffered in Week 14. Source: Sports Illustrated, https://www.si.com/fantasy/week-15-fantasy-waiver-wire-targets",
+            "numbers": [
+              "14"
+            ],
+            "teams": [],
+            "players": [
+              "Jonnu Smith"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 14,
+          "fact": {
+            "id": "waiver_price_4144",
+            "text": "Bid $14 to win Jonnu Smith. The top bid of another manager is about $10.26, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
+            "numbers": [
+              "14",
+              "10.26",
+              "99",
+              "3",
+              "13"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Jonnu Smith"
+            ]
+          },
+          "last_like": {
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Sports Illustrated lists Jonnu Smith as a deep tight end option, saying he would be next in line for snaps at tight end if Tucker Kraft misses time with the knee injury he suffered in Week 14.",
+            "url": "https://www.si.com/fantasy/week-15-fantasy-waiver-wire-targets",
+            "source": "Sports Illustrated",
+            "date": "2026-12-15",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "12502",
+        "name": "Gunnar Helm",
+        "position": "TE",
+        "team": "TEN",
+        "week_projection": 7.49,
+        "ros_projection": 22.37,
+        "scores": {
+          "usage": 0.7308,
+          "environment": 0.2581,
+          "projection": 0.9941
+        },
+        "board_score": 0.6417,
+        "trending_count": 44737,
+        "facts": [
+          {
+            "id": "W.usage.12502",
+            "text": "Gunnar Helm played 84% of snaps and took 10 targets last week, down from 94% and 1.",
+            "numbers": [
+              "84",
+              "10",
+              "94",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Gunnar Helm"
+            ]
+          },
+          {
+            "id": "W.env.12502",
+            "text": "TEN runs the 23rd fastest offense and passes on 47% of neutral downs.",
+            "numbers": [
+              "47",
+              "23"
+            ],
+            "teams": [],
+            "players": [
+              "Gunnar Helm"
+            ]
+          },
+          {
+            "id": "WV.trending.12502",
+            "text": "Gunnar Helm was added in 44737 Sleeper leagues in the last day.",
+            "numbers": [
+              "44737"
+            ],
+            "teams": [],
+            "players": [
+              "Gunnar Helm"
+            ]
+          },
+          {
+            "id": "WV.research.12502.1",
+            "text": "Justin Boone's Week 15 Yahoo waiver column lists Gunnar Helm as a streaming tight end option for his game against JAX, with Helm 44% rostered. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "numbers": [
+              "15",
+              "44"
+            ],
+            "teams": [],
+            "players": [
+              "Gunnar Helm"
+            ]
+          },
+          {
+            "id": "WV.research.12502.2",
+            "text": "Wolf Trelles-Heard of PlayerProfiler says Helm saw a career-high 10 targets last week and caught 8 for 63 yards, which makes him a dart throw in deeper leagues. Source: PlayerProfiler, https://www.playerprofiler.com/article/week-15-waiver-wire-top-fantasy-football-pickups-2026/",
+            "numbers": [
+              "10",
+              "8",
+              "63"
+            ],
+            "teams": [],
+            "players": [
+              "Gunnar Helm"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 14,
+          "fact": {
+            "id": "waiver_price_12502",
+            "text": "Bid $14 to win Gunnar Helm. The top bid of another manager is about $7.62, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
+            "numbers": [
+              "14",
+              "7.62",
+              "99",
+              "3",
+              "13"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Gunnar Helm"
+            ]
+          },
+          "last_like": {
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 9,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Justin Boone's Week 15 Yahoo waiver column lists Gunnar Helm as a streaming tight end option for his game against JAX, with Helm 44% rostered.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-15",
+            "stance": "news"
+          },
+          {
+            "text": "Wolf Trelles-Heard of PlayerProfiler says Helm saw a career-high 10 targets last week and caught 8 for 63 yards, which makes him a dart throw in deeper leagues.",
+            "url": "https://www.playerprofiler.com/article/week-15-waiver-wire-top-fantasy-football-pickups-2026/",
+            "source": "PlayerProfiler",
+            "date": "2026-12-15",
+            "stance": "backs"
+          }
+        ]
+      },
+      {
+        "player_id": "4943",
+        "name": "Sam Darnold",
+        "position": "QB",
+        "team": "SEA",
+        "week_projection": 17.13,
+        "ros_projection": 46.86,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.2258,
+          "projection": 0.9896
+        },
+        "board_score": 0.2657,
+        "trending_count": 30426,
+        "facts": [
+          {
+            "id": "W.usage.4943",
+            "text": "Sam Darnold played 80% of snaps and took 0 carries last week, down from 100% and 0.",
+            "numbers": [
+              "80",
+              "0",
+              "100",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Darnold"
+            ]
+          },
+          {
+            "id": "W.env.4943",
+            "text": "SEA runs the 20th fastest offense and passes on 43% of neutral downs.",
+            "numbers": [
+              "43",
+              "20"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Darnold"
+            ]
+          },
+          {
+            "id": "WV.trending.4943",
+            "text": "Sam Darnold was added in 30426 Sleeper leagues in the last day.",
+            "numbers": [
+              "30426"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Darnold"
+            ]
+          },
+          {
+            "id": "WV.research.4943.1",
+            "text": "Sam Darnold threw for 234 yards and 5 touchdowns in Seattle's 38-10 win over the Giants on Sunday. Source: KIRO 7, https://www.kiro7.com/news/local/seahawks-dominate-giants-38-10-sam-darnold-throws-five-touchdowns-keep-playoff-hopes-alive/3QL5DX2MVFARPAX3WEINKOVIX4/",
+            "numbers": [
+              "234",
+              "5",
+              "38-10",
+              "38",
+              "10",
+              "7"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Darnold"
+            ]
+          },
+          {
+            "id": "WV.research.4943.2",
+            "text": "Darnold tied his career high with 5 touchdown passes and posted a perfect 158.3 passer rating against the Giants. Source: FOX 13 Seattle, https://www.fox13seattle.com/sports/takeaways-from-seahawks-38-10-win-over-giants",
+            "numbers": [
+              "5",
+              "158.3",
+              "13"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Darnold"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 4,
+          "fact": {
+            "id": "waiver_price_4943",
+            "text": "Bid $4 to win Sam Darnold. The top bid of another manager is about $3.16, from puurdygood with $99 left. The last winning QB claim in the last 3 weeks is $3.",
+            "numbers": [
+              "4",
+              "3.16",
+              "99",
+              "3",
+              "3"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Sam Darnold"
+            ]
+          },
+          "last_like": {
+            "player_id": "4943",
+            "name": "Sam Darnold",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 3
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 9,
+            "27": 9,
+            "49": 9,
+            "58": 9,
+            "65": 9,
+            "69": 9,
+            "89": 9,
+            "92": 9,
+            "99": 9
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Sam Darnold threw for 234 yards and 5 touchdowns in Seattle's 38-10 win over the Giants on Sunday.",
+            "url": "https://www.kiro7.com/news/local/seahawks-dominate-giants-38-10-sam-darnold-throws-five-touchdowns-keep-playoff-hopes-alive/3QL5DX2MVFARPAX3WEINKOVIX4/",
+            "source": "KIRO 7",
+            "date": "2026-12-14",
+            "stance": "news"
+          },
+          {
+            "text": "Darnold tied his career high with 5 touchdown passes and posted a perfect 158.3 passer rating against the Giants.",
+            "url": "https://www.fox13seattle.com/sports/takeaways-from-seahawks-38-10-win-over-giants",
+            "source": "FOX 13 Seattle",
+            "date": "2026-12-14",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "2359",
+        "name": "Ameer Abdullah",
+        "position": "RB",
+        "team": "JAX",
+        "week_projection": 0.66,
+        "ros_projection": 5.23,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.5645,
+          "projection": 0.8974
+        },
+        "board_score": 0.3488,
+        "trending_count": 28062,
+        "facts": [
+          {
+            "id": "W.usage.2359",
+            "text": "Ameer Abdullah played 2% of snaps and took 0 carries last week, down from 48% and 12.",
+            "numbers": [
+              "2",
+              "0",
+              "48",
+              "12"
+            ],
+            "teams": [],
+            "players": [
+              "Ameer Abdullah"
+            ]
+          },
+          {
+            "id": "W.env.2359",
+            "text": "JAX runs the 17th fastest offense and succeeds on 43% of runs.",
+            "numbers": [
+              "43",
+              "17"
+            ],
+            "teams": [],
+            "players": [
+              "Ameer Abdullah"
+            ]
+          },
+          {
+            "id": "WV.trending.2359",
+            "text": "Ameer Abdullah was added in 28062 Sleeper leagues in the last day.",
+            "numbers": [
+              "28062"
+            ],
+            "teams": [],
+            "players": [
+              "Ameer Abdullah"
+            ]
+          },
+          {
+            "id": "WV.research.2359.1",
+            "text": "FantasyPros said Ameer Abdullah would likely be a better fantasy option than Rodriguez against a Steelers defense that has allowed the most receptions to running backs. Source: FantasyPros, https://www.fantasypros.com/2026/12/fantasy-football-waiver-wire-advice-players-to-add-stash-drop-week-14-2026/",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Ameer Abdullah"
+            ]
+          },
+          {
+            "id": "WV.research.2359.2",
+            "text": "FanDuel Research listed Ameer Abdullah among its Week 14 waiver wire adds. Source: FanDuel Research, https://www.fanduel.com/research/fantasy-football-waiver-wire-adds-pickups-for-nfl-week-14",
+            "numbers": [
+              "14"
+            ],
+            "teams": [],
+            "players": [
+              "Ameer Abdullah"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 5,
+          "fact": {
+            "id": "waiver_price_2359",
+            "text": "Bid $5 to win Ameer Abdullah. The top bid of another manager is about $4.14, from puurdygood with $99 left.",
+            "numbers": [
+              "5",
+              "4.14",
+              "99"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Ameer Abdullah"
+            ]
+          },
+          "last_like": {
+            "player_id": "8408",
+            "name": "Jordan Mason",
+            "roster_id": 2,
+            "team": "VarsityBlue2",
+            "week": 11,
+            "bid": 11
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 9,
+            "27": 9,
+            "49": 9,
+            "58": 9,
+            "65": 9,
+            "69": 9,
+            "89": 9,
+            "92": 9,
+            "99": 9
+          }
+        },
+        "drop": null,
+        "reason": "trending",
+        "bye": 7,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "FantasyPros said Ameer Abdullah would likely be a better fantasy option than Rodriguez against a Steelers defense that has allowed the most receptions to running backs.",
+            "url": "https://www.fantasypros.com/2026/12/fantasy-football-waiver-wire-advice-players-to-add-stash-drop-week-14-2026/",
+            "source": "FantasyPros",
+            "date": "2026-12-08",
+            "stance": "news"
+          },
+          {
+            "text": "FanDuel Research listed Ameer Abdullah among its Week 14 waiver wire adds.",
+            "url": "https://www.fanduel.com/research/fantasy-football-waiver-wire-adds-pickups-for-nfl-week-14",
+            "source": "FanDuel Research",
+            "date": "2026-12-09",
+            "stance": "news"
+          }
+        ]
+      }
+    ],
+    "sneaky": [
+      {
+        "player_id": "1339",
+        "name": "Zach Ertz",
+        "position": "TE",
+        "team": "PHI",
+        "week_projection": 1.04,
+        "ros_projection": 3.6,
+        "scores": {
+          "usage": 0.9615,
+          "environment": 0.3065,
+          "projection": 0.7588
+        },
+        "board_score": 0.7245,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.1339",
+            "text": "Zach Ertz played 33% of snaps and took 6 targets last week, up from 17% and 0.",
+            "numbers": [
+              "33",
+              "6",
+              "17",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Zach Ertz"
+            ]
+          },
+          {
+            "id": "W.env.1339",
+            "text": "PHI runs the 32nd fastest offense and passes on 51% of neutral downs.",
+            "numbers": [
+              "51",
+              "32"
+            ],
+            "teams": [],
+            "players": [
+              "Zach Ertz"
+            ]
+          },
+          {
+            "id": "WV.story.1339",
+            "text": "Dallas Goedert is out, and Zach Ertz is next on the depth chart.",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Zach Ertz",
+              "Dallas Goedert"
+            ]
+          },
+          {
+            "id": "WV.research.1339.1",
+            "text": "NBC Sports Rotoworld wrote that Zach Ertz caught 5 passes in garbage time last week. Source: NBC Sports, https://www.nbcsports.com/fantasy/football/player-news/2026-12-13/zach-ertz-uses-garbage-time-to-catch-five-passes",
+            "numbers": [
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Zach Ertz"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 14,
+          "fact": {
+            "id": "waiver_price_1339",
+            "text": "Bid $14 to win Zach Ertz. The top bid of another manager is about $8.61, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
+            "numbers": [
+              "14",
+              "8.61",
+              "99",
+              "3",
+              "13"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Zach Ertz"
+            ]
+          },
+          "last_like": {
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "behind_injury",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "NBC Sports Rotoworld wrote that Zach Ertz caught 5 passes in garbage time last week.",
+            "url": "https://www.nbcsports.com/fantasy/football/player-news/2026-12-13/zach-ertz-uses-garbage-time-to-catch-five-passes",
+            "source": "NBC Sports",
+            "date": "2026-12-13",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "13322",
+        "name": "Sam Roush",
+        "position": "TE",
+        "team": "CHI",
+        "week_projection": 5.17,
+        "ros_projection": 13.15,
+        "scores": {
+          "usage": 0.7308,
+          "environment": 0.8387,
+          "projection": 0.9235
+        },
+        "board_score": 0.8017,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.13322",
+            "text": "Sam Roush played 93% of snaps and took 1 targets last week, up from 78% and 2.",
+            "numbers": [
+              "93",
+              "1",
+              "78",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          {
+            "id": "W.env.13322",
+            "text": "CHI runs the 1st fastest offense and passes on 52% of neutral downs.",
+            "numbers": [
+              "52",
+              "1"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          {
+            "id": "WV.story.13322",
+            "text": "Colston Loveland is out, and Sam Roush is next on the depth chart.",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Sam Roush",
+              "Colston Loveland"
+            ]
+          },
+          {
+            "id": "WV.research.13322.1",
+            "text": "Justin Boone named Sam Roush, who is 6% rostered, as a streaming tight end option for Week 15 at BUF. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "numbers": [
+              "6",
+              "15"
+            ],
+            "teams": [],
+            "players": [
+              "Sam Roush"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 14,
+          "fact": {
+            "id": "waiver_price_13322",
+            "text": "Bid $14 to win Sam Roush. The top bid of another manager is about $9.52, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
+            "numbers": [
+              "14",
+              "9.52",
+              "99",
+              "3",
+              "13"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Sam Roush"
+            ]
+          },
+          "last_like": {
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "behind_injury",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Justin Boone named Sam Roush, who is 6% rostered, as a streaming tight end option for Week 15 at BUF.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-15",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11562",
+        "name": "Spencer Rattler",
+        "position": "QB",
+        "team": "NO",
+        "week_projection": 13.38,
+        "ros_projection": 44.17,
+        "scores": {
+          "usage": 0.6667,
+          "environment": 0.7581,
+          "projection": 0.9479
+        },
+        "board_score": 0.7504,
+        "trending_count": 62368,
+        "facts": [
+          {
+            "id": "W.usage.11562",
+            "text": "Spencer Rattler played 100% of snaps and took 2 carries last week, level with 100% and 2.",
+            "numbers": [
+              "100",
+              "2",
+              "100",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "W.env.11562",
+            "text": "NO runs the 2nd fastest offense and passes on 51% of neutral downs.",
+            "numbers": [
+              "51",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.trending.11562",
+            "text": "Spencer Rattler was added in 62368 Sleeper leagues in the last day.",
+            "numbers": [
+              "62368"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.story.11562",
+            "text": "Tyler Shough is out, and Spencer Rattler is next on the depth chart.",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Spencer Rattler",
+              "Tyler Shough"
+            ]
+          },
+          {
+            "id": "WV.research.11562.1",
+            "text": "Yahoo Fantasy's Week 15 waiver column lists Spencer Rattler at TB as a streaming quarterback option and says he is 5% rostered. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "numbers": [
+              "15",
+              "5"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          {
+            "id": "WV.research.11562.2",
+            "text": "PFF says Rattler, filling in for the injured Tyler Shough, completed 24 of 35 passes for 327 yards and 2 touchdowns and ran for 2 more scores on 4 carries, which adds up to 32.8 fantasy points. Source: PFF, https://www.pff.com/news/fantasy-football-waiver-wire-targets-2026",
+            "numbers": [
+              "24",
+              "35",
+              "327",
+              "2",
+              "2",
+              "4",
+              "32.8"
+            ],
+            "teams": [],
+            "players": [
+              "Spencer Rattler"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 9,
+          "fact": {
+            "id": "waiver_price_11562",
+            "text": "Bid $9 to win Spencer Rattler. The top bid of another manager is about $8.91, from puurdygood with $99 left. The last winning QB claim in the last 3 weeks is $3.",
+            "numbers": [
+              "9",
+              "8.91",
+              "99",
+              "3",
+              "3"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Spencer Rattler"
+            ]
+          },
+          "last_like": {
+            "player_id": "4943",
+            "name": "Sam Darnold",
+            "roster_id": 7,
+            "team": "Bo Girds",
+            "week": 12,
+            "bid": 3
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 9,
+            "27": 9,
+            "49": 9,
+            "58": 9,
+            "65": 9,
+            "69": 9,
+            "89": 9,
+            "92": 9,
+            "99": 9
+          }
+        },
+        "drop": null,
+        "reason": "behind_injury",
+        "bye": 8,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Yahoo Fantasy's Week 15 waiver column lists Spencer Rattler at TB as a streaming quarterback option and says he is 5% rostered.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-leads-pickups-for-the-first-week-of-the-playoffs-185528524.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-15",
+            "stance": "news"
+          },
+          {
+            "text": "PFF says Rattler, filling in for the injured Tyler Shough, completed 24 of 35 passes for 327 yards and 2 touchdowns and ran for 2 more scores on 4 carries, which adds up to 32.8 fantasy points.",
+            "url": "https://www.pff.com/news/fantasy-football-waiver-wire-targets-2026",
+            "source": "PFF",
+            "date": "2026-12-14",
+            "stance": "disputes"
+          }
+        ]
+      },
+      {
+        "player_id": "11593",
+        "name": "Brevyn Spann-Ford",
+        "position": "TE",
+        "team": "DAL",
+        "week_projection": 1.12,
+        "ros_projection": 3.47,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.6613,
+          "projection": 0.7412
+        },
+        "board_score": 0.3466,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.env.11593",
+            "text": "DAL runs the 3rd fastest offense and passes on 49% of neutral downs.",
+            "numbers": [
+              "49",
+              "3"
+            ],
+            "teams": [],
+            "players": [
+              "Brevyn Spann-Ford"
+            ]
+          },
+          {
+            "id": "WV.story.11593",
+            "text": "Jake Ferguson is out, and Brevyn Spann-Ford is next on the depth chart.",
+            "numbers": [],
+            "teams": [],
+            "players": [
+              "Brevyn Spann-Ford",
+              "Jake Ferguson"
+            ]
+          },
+          {
+            "id": "WV.research.11593.1",
+            "text": "Yahoo Sports' Week 15 injury report says Spann-Ford is in line to handle the main tight end duties while Jake Ferguson is out, but it does not recommend streaming him outside the deepest leagues. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/articles/nfl-week-15-injury-report-170945051.html",
+            "numbers": [
+              "15"
+            ],
+            "teams": [],
+            "players": [
+              "Brevyn Spann-Ford"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 14,
+          "fact": {
+            "id": "waiver_price_11593",
+            "text": "Bid $14 to win Brevyn Spann-Ford. The top bid of another manager is about $4.12, from puurdygood with $99 left. The last winning TE claim in the last 3 weeks is $13.",
+            "numbers": [
+              "14",
+              "4.12",
+              "99",
+              "3",
+              "13"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Brevyn Spann-Ford"
+            ]
+          },
+          "last_like": {
+            "player_id": "13322",
+            "name": "Sam Roush",
+            "roster_id": 3,
+            "team": "BobBuckstein",
+            "week": 12,
+            "bid": 13
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 8,
+            "27": 8,
+            "49": 8,
+            "58": 8,
+            "65": 8,
+            "69": 8,
+            "89": 8,
+            "92": 8,
+            "99": 8
+          }
+        },
+        "drop": null,
+        "reason": "behind_injury",
+        "bye": 14,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "Yahoo Sports' Week 15 injury report says Spann-Ford is in line to handle the main tight end duties while Jake Ferguson is out, but it does not recommend streaming him outside the deepest leagues.",
+            "url": "https://sports.yahoo.com/fantasy/articles/nfl-week-15-injury-report-170945051.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-15",
+            "stance": "backs"
+          }
+        ]
+      }
+    ],
+    "stashes": [
+      {
+        "player_id": "6039",
+        "name": "Ty Johnson",
+        "position": "RB",
+        "team": "BUF",
+        "week_projection": 5.41,
+        "ros_projection": 15.83,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.7903,
+          "projection": 0.9915
+        },
+        "board_score": 0.4354,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.6039",
+            "text": "Ty Johnson played 31% of snaps and took 1 carries last week, up from 28% and 2.",
+            "numbers": [
+              "31",
+              "1",
+              "28",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Ty Johnson"
+            ]
+          },
+          {
+            "id": "W.env.6039",
+            "text": "BUF runs the 11th fastest offense and succeeds on 47% of runs.",
+            "numbers": [
+              "47",
+              "11"
+            ],
+            "teams": [],
+            "players": [
+              "Ty Johnson"
+            ]
+          },
+          {
+            "id": "WV.research.6039.1",
+            "text": "RotoBaller lists Ty Johnson as a Week 15 handcuff who could work as a PPR flex if James Cook is out, and says he leads the Bills backfield with 31 targets, 29 catches and 292 receiving yards. Source: RotoBaller, https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-15-2026/2016185",
+            "numbers": [
+              "15",
+              "31",
+              "29",
+              "292"
+            ],
+            "teams": [],
+            "players": [
+              "Ty Johnson"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 6,
+          "fact": {
+            "id": "waiver_price_6039",
+            "text": "Bid $6 to win Ty Johnson. The top bid of another manager is about $5.17, from puurdygood with $99 left.",
+            "numbers": [
+              "6",
+              "5.17",
+              "99"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Ty Johnson"
+            ]
+          },
+          "last_like": {
+            "player_id": "8408",
+            "name": "Jordan Mason",
+            "roster_id": 2,
+            "team": "VarsityBlue2",
+            "week": 11,
+            "bid": 11
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 9,
+            "27": 9,
+            "49": 9,
+            "58": 9,
+            "65": 9,
+            "69": 9,
+            "89": 9,
+            "92": 9,
+            "99": 9
+          }
+        },
+        "drop": null,
+        "reason": "handcuff",
+        "bye": 7,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "RotoBaller lists Ty Johnson as a Week 15 handcuff who could work as a PPR flex if James Cook is out, and says he leads the Bills backfield with 31 targets, 29 catches and 292 receiving yards.",
+            "url": "https://www.rotoballer.com/running-back-waiver-wire-pickups-fantasy-football-week-15-2026/2016185",
+            "source": "RotoBaller",
+            "date": "2026-12-15",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "11370",
+        "name": "Chris Brooks",
+        "position": "RB",
+        "team": "GB",
+        "week_projection": 4.16,
+        "ros_projection": 11.97,
+        "scores": {
+          "usage": 0.8,
+          "environment": 0.2097,
+          "projection": 0.9829
+        },
+        "board_score": 0.6595,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.usage.11370",
+            "text": "Chris Brooks played 51% of snaps and took 1 carries last week, up from 25% and 2.",
+            "numbers": [
+              "51",
+              "1",
+              "25",
+              "2"
+            ],
+            "teams": [],
+            "players": [
+              "Chris Brooks"
+            ]
+          },
+          {
+            "id": "W.env.11370",
+            "text": "GB runs the 24th fastest offense and succeeds on 39% of runs.",
+            "numbers": [
+              "39",
+              "24"
+            ],
+            "teams": [],
+            "players": [
+              "Chris Brooks"
+            ]
+          },
+          {
+            "id": "WV.research.11370.1",
+            "text": "In his Week 15 waiver column, Justin Boone lists Chris Brooks as a deeper-league running back option against MIA and notes he is 0% rostered. Source: Yahoo Fantasy, https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-anthony-richardson-sr-headline-pickups-as-playoffs-open-162622608.html",
+            "numbers": [
+              "15",
+              "0"
+            ],
+            "teams": [],
+            "players": [
+              "Chris Brooks"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 8,
+          "fact": {
+            "id": "waiver_price_11370",
+            "text": "Bid $8 to win Chris Brooks. The top bid of another manager is about $7.83, from puurdygood with $99 left.",
+            "numbers": [
+              "8",
+              "7.83",
+              "99"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Chris Brooks"
+            ]
+          },
+          "last_like": {
+            "player_id": "8408",
+            "name": "Jordan Mason",
+            "roster_id": 2,
+            "team": "VarsityBlue2",
+            "week": 11,
+            "bid": 11
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 9,
+            "27": 9,
+            "49": 9,
+            "58": 9,
+            "65": 9,
+            "69": 9,
+            "89": 9,
+            "92": 9,
+            "99": 9
+          }
+        },
+        "drop": null,
+        "reason": "handcuff",
+        "bye": 11,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "In his Week 15 waiver column, Justin Boone lists Chris Brooks as a deeper-league running back option against MIA and notes he is 0% rostered.",
+            "url": "https://sports.yahoo.com/fantasy/article/week-15-fantasy-football-waiver-wire-ted-hurst-iii-anthony-richardson-sr-headline-pickups-as-playoffs-open-162622608.html",
+            "source": "Yahoo Fantasy",
+            "date": "2026-12-15",
+            "stance": "news"
+          }
+        ]
+      },
+      {
+        "player_id": "9225",
+        "name": "Tank Bigsby",
+        "position": "RB",
+        "team": "PHI",
+        "week_projection": 2.48,
+        "ros_projection": 8.75,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.0645,
+          "projection": 0.9658
+        },
+        "board_score": 0.2125,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "W.env.9225",
+            "text": "PHI runs the 32nd fastest offense and succeeds on 37% of runs.",
+            "numbers": [
+              "37",
+              "32"
+            ],
+            "teams": [],
+            "players": [
+              "Tank Bigsby"
+            ]
+          },
+          {
+            "id": "WV.research.9225.1",
+            "text": "CBS Sports says Bigsby ran 2 times for 5 yards in the 27-0 loss to the Colts, his first game back after 8 games on injured reserve with an abdominal injury, and he should get more touches in Week 15 against the Seahawks. Source: CBS Sports, https://www.cbssports.com/fantasy/football/news/eagles-tank-bigsby-two-carries-in-return-to-action/",
+            "numbers": [
+              "2",
+              "5",
+              "27-0",
+              "27",
+              "0",
+              "8",
+              "15"
+            ],
+            "teams": [],
+            "players": [
+              "Tank Bigsby"
+            ]
+          },
+          {
+            "id": "WV.research.9225.2",
+            "text": "RotoBaller expects Bigsby to be the main backup to Saquon Barkley from now on and calls him a possible handcuff stash for Week 15. Source: RotoBaller, https://www.rotoballer.com/player-news/tank-bigsby-is-potential-handcuff-stash/2021638",
+            "numbers": [
+              "15"
+            ],
+            "teams": [],
+            "players": [
+              "Tank Bigsby"
+            ]
+          }
+        ],
+        "price": {
+          "bid": 3,
+          "fact": {
+            "id": "waiver_price_9225",
+            "text": "Bid $3 to win Tank Bigsby. The top bid of another manager is about $2.52, from puurdygood with $99 left.",
+            "numbers": [
+              "3",
+              "2.52",
+              "99"
+            ],
+            "teams": [
+              "puurdygood"
+            ],
+            "players": [
+              "Tank Bigsby"
+            ]
+          },
+          "last_like": {
+            "player_id": "8408",
+            "name": "Jordan Mason",
+            "roster_id": 2,
+            "team": "VarsityBlue2",
+            "week": 11,
+            "bid": 11
+          },
+          "outbid": {
+            "0": 10,
+            "14": 9,
+            "25": 9,
+            "27": 9,
+            "49": 9,
+            "58": 9,
+            "65": 9,
+            "69": 9,
+            "89": 9,
+            "92": 9,
+            "99": 9
+          }
+        },
+        "drop": null,
+        "reason": "handcuff",
+        "bye": 10,
+        "injury_status": null,
+        "return_week": null,
+        "research": [
+          {
+            "text": "CBS Sports says Bigsby ran 2 times for 5 yards in the 27-0 loss to the Colts, his first game back after 8 games on injured reserve with an abdominal injury, and he should get more touches in Week 15 against the Seahawks.",
+            "url": "https://www.cbssports.com/fantasy/football/news/eagles-tank-bigsby-two-carries-in-return-to-action/",
+            "source": "CBS Sports",
+            "date": "2026-12-13",
+            "stance": "news"
+          },
+          {
+            "text": "RotoBaller expects Bigsby to be the main backup to Saquon Barkley from now on and calls him a possible handcuff stash for Week 15.",
+            "url": "https://www.rotoballer.com/player-news/tank-bigsby-is-potential-handcuff-stash/2021638",
+            "source": "RotoBaller",
+            "date": "2026-12-15",
+            "stance": "news"
+          }
+        ]
+      }
+    ],
+    "drops": [
+      {
+        "player_id": "13150",
+        "name": "Darius Cooper",
+        "position": "WR",
+        "team": "PHI",
+        "week_projection": 4.37,
+        "ros_projection": 15.33,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.0,
+          "projection": 0.0
+        },
+        "board_score": 0.0,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "WV.drop.13150",
+            "text": "The Mean Machine holds Darius Cooper, and Harrison Wallace III projects 4.5 points a week higher.",
+            "numbers": [
+              "4.5"
+            ],
+            "teams": [
+              "The Mean Machine"
+            ],
+            "players": [
+              "Darius Cooper",
+              "Harrison Wallace III"
+            ]
+          }
+        ],
+        "price": null,
+        "drop": {
+          "roster_id": 4,
+          "holder": "The Mean Machine",
+          "reason": "three_falls",
+          "beaten_by": "13670",
+          "beaten_by_name": "Harrison Wallace III",
+          "margin": 4.5
+        },
+        "reason": null,
+        "bye": null,
+        "injury_status": null,
+        "return_week": null,
+        "research": []
+      },
+      {
+        "player_id": "4147",
+        "name": "Samaje Perine",
+        "position": "RB",
+        "team": "CIN",
+        "week_projection": 10.84,
+        "ros_projection": 30.86,
+        "scores": {
+          "usage": 0.0,
+          "environment": 0.0,
+          "projection": 0.0
+        },
+        "board_score": 0.0,
+        "trending_count": 0,
+        "facts": [
+          {
+            "id": "WV.drop.4147",
+            "text": "BobBuckstein holds Samaje Perine, and Jawhar Jordan projects 0.1 points a week higher.",
+            "numbers": [
+              "0.1"
+            ],
+            "teams": [
+              "BobBuckstein"
+            ],
+            "players": [
+              "Samaje Perine",
+              "Jawhar Jordan"
+            ]
+          }
+        ],
+        "price": null,
+        "drop": {
+          "roster_id": 3,
+          "holder": "BobBuckstein",
+          "reason": "three_falls",
+          "beaten_by": "11588",
+          "beaten_by_name": "Jawhar Jordan",
+          "margin": 0.1
+        },
+        "reason": null,
+        "bye": null,
+        "injury_status": null,
+        "return_week": null,
+        "research": []
+      }
+    ]
+  },
+  "budgets": [
+    {
+      "roster_id": 1,
+      "budget_left": 99,
+      "waiver_order": 10
+    },
+    {
+      "roster_id": 2,
+      "budget_left": 27,
+      "waiver_order": 5
+    },
+    {
+      "roster_id": 3,
+      "budget_left": 0,
+      "waiver_order": 7
+    },
+    {
+      "roster_id": 4,
+      "budget_left": 58,
+      "waiver_order": 11
+    },
+    {
+      "roster_id": 5,
+      "budget_left": 25,
+      "waiver_order": 8
+    },
+    {
+      "roster_id": 6,
+      "budget_left": 92,
+      "waiver_order": 1
+    },
+    {
+      "roster_id": 7,
+      "budget_left": 0,
+      "waiver_order": 9
+    },
+    {
+      "roster_id": 8,
+      "budget_left": 49,
+      "waiver_order": 6
+    },
+    {
+      "roster_id": 9,
+      "budget_left": 89,
+      "waiver_order": 2
+    },
+    {
+      "roster_id": 10,
+      "budget_left": 65,
+      "waiver_order": 12
+    },
+    {
+      "roster_id": 11,
+      "budget_left": 14,
+      "waiver_order": 3
+    },
+    {
+      "roster_id": 12,
+      "budget_left": 69,
+      "waiver_order": 4
+    }
+  ],
+  "experts_missing": false
+}

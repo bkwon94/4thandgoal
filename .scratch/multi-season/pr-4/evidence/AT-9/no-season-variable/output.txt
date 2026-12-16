@@ -1,0 +1,4 @@
+$ rg CORNERSTONE_SEASON .github
+--- stdout
+--- stderr
+exit code: 1

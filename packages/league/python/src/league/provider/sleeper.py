@@ -15,6 +15,7 @@ from league.files import write_bytes_atomic
 from league.league_settings import BENCH_SLOTS, LeagueSettings, bracket_byes, star_ranks
 from league.provider.raw import (
     RawAheadWeek,
+    RawBracketMatch,
     RawDraft,
     RawLeague,
     RawPastWeek,
@@ -53,6 +54,7 @@ PROJECTIONS_AHEAD_FILE = "projections_ahead.json"
 # The adds of each player across all Sleeper leagues in the last day. Past weeks have no such file,
 # so load_raw reads it only when it exists.
 TRENDING_FILE = "trending.json"
+LOSERS_BRACKET_FILE = "losers_bracket.json"
 # The bucket holds 8, and the pool filter and the position filter drop some of the top adds, so 50 leaves room.
 TRENDING_PARAMS = {"lookback_hours": 24, "limit": 50}
 # The players file in the cache dir of the adapter. It is about 5 MB, so the adapter keeps one copy for every league.
@@ -64,6 +66,13 @@ FETCH_POSITIONS = ("QB", "RB", "WR", "TE", "K", "DEF")
 # picks.
 DRAFT_FILE = "draft.json"
 PICKS_FILE = "picks.json"
+
+
+class SeasonLeft(ValueError):
+    """Sleeper is in another season than the fetch asks for, so its rosters and its state are not of that season."""
+
+    def __init__(self, sleeper_season: int, season: int):
+        super().__init__(f"Sleeper is in season {sleeper_season}, not {season}.")
 
 
 def _position_params() -> list[tuple[str, str]]:
@@ -237,21 +246,28 @@ def fetch_week(
 
     The schedule runs to `last_regular_week`. The projections ahead run to `last_season_week`, because the waiver
     board reads the fantasy playoffs too. They hold the projection at `points_key` of the League settings.
+    It raises SeasonLeft and writes no file when Sleeper is in another season than `season`.
     """
     league = f"{OFFICIAL_URL}/league/{league_id}"
     with httpx.Client(timeout=TIMEOUT_SECONDS, transport=transport) as client:
+        state = _get(client, f"{OFFICIAL_URL}/state/nfl")
+        if int(state["season"]) != season:
+            raise SeasonLeft(int(state["season"]), season)
         # Week N-1 comes first, so the fetch time below is later than both calls.
         previous = _get(client, f"{league}/transactions/{week - 1}") if week > 1 else None
         transactions = _get(client, f"{league}/transactions/{week}")
         # The code takes the time right after the call returns. The page shows it and the history keeps it.
         fetched = datetime.now(tz)
-        data = _league_raw(client, league, season, week, players_cache, {"transactions": transactions})
+        data = _league_raw(client, league, season, week, players_cache,
+                           {"state": state, "transactions": transactions})
         schedule = _schedule(client, league, week, last_regular_week)
         projections_ahead = _projections_ahead(client, season, week, last_season_week, points_key)
         trending = _trending(client)
+        losers = _losers_bracket(client, league_id)
     raw_dir.mkdir(parents=True, exist_ok=True)
     for name in RAW_FILES:
         _write_json(raw_dir / f"{name}.json", data[name])
+    _write_json(raw_dir / LOSERS_BRACKET_FILE, losers)
     _write_json(raw_dir / SCHEDULE_FILE, schedule)
     _write_json(raw_dir / PROJECTIONS_AHEAD_FILE, projections_ahead)
     _write_json(raw_dir / TRENDING_FILE, trending)
@@ -305,6 +321,17 @@ def fetch_current_transactions(
     return leg, [RawTransaction.model_validate(each) for each in answer]
 
 
+def fetch_losers_bracket(league_id: str, transport: httpx.BaseTransport | None = None) -> list[RawBracketMatch]:
+    """The losers bracket of the league. Each game of a round counts, so a playoff week pairs each team by its game."""
+    with httpx.Client(timeout=TIMEOUT_SECONDS, transport=transport) as client:
+        answer = _losers_bracket(client, league_id)
+    return [RawBracketMatch.model_validate(each) for each in answer]
+
+
+def _losers_bracket(client: httpx.Client, league_id: str) -> list[dict]:
+    return _get(client, f"{OFFICIAL_URL}/league/{league_id}/losers_bracket")
+
+
 def fetch_past_week(
         league_id: str, season: int, week: int, out_dir: Path, transport: httpx.BaseTransport | None = None,
 ) -> RawPastWeek:
@@ -355,6 +382,7 @@ def load_raw(raw_dir: Path) -> RawWeek:
     _read_if_exists(raw, "schedule", raw_dir / SCHEDULE_FILE)
     _read_if_exists(raw, "projections_ahead", raw_dir / PROJECTIONS_AHEAD_FILE)
     _read_if_exists(raw, "trending", raw_dir / TRENDING_FILE)
+    _read_if_exists(raw, "losers_bracket", raw_dir / LOSERS_BRACKET_FILE)
     return RawWeek.model_validate(raw)
 
 

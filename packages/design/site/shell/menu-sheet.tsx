@@ -1,6 +1,7 @@
 /**
  * The menu button of the top band and the sheet of pages that it opens, below the desktop tier on every page.
- * The sheet drops from under the band with one row per page, the week row, and "Past weeks". From the desktop tier the pill bar takes its place.
+ * The sheet drops from under the band with one row per page, the week row, "Past weeks", and the link of each past season.
+ * From the desktop tier the pill bar takes its place.
  */
 "use client";
 
@@ -9,6 +10,7 @@ import {
   CalendarDaysIcon,
   CheckIcon,
   ChevronDownIcon,
+  ChevronRightIcon,
   DicesIcon,
   HouseIcon,
   MenuIcon,
@@ -28,7 +30,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "../ui/sheet";
-import { weekChipLabel, type NavItem, type NavKind, type WeekLink } from "./nav";
+import { weekChipLabel, type Destination, type NavItem, type NavKind, type WeekLink } from "./nav";
 
 type SheetKind = Exclude<NavKind, "midseason">;
 
@@ -67,8 +69,10 @@ const NOTES: Record<SheetKind, string> = {
 
 type MenuSheetProps = {
   items: NavItem[];
-  // The published weeks, newest first.
+  // The published weeks of the season of the page, newest first.
   weeks: WeekLink[];
+  // The season page of each past season, newest first. A client with one season passes none.
+  seasons?: Destination[];
   // The href of the item to mark, from currentHref.
   current?: string;
   // The href of the open page.
@@ -79,7 +83,14 @@ type MenuSheetProps = {
 
 /* The sheet drops from the top edge, rests at the height of its rows, and moves on the default iOS spring of the
    Drawer, with no tune (decision 08). Under reduced motion the Drawer fades it and does not slide it (ADR 0034). */
-export function MenuSheet({ items: all, weeks, current, pageHref, foot }: MenuSheetProps) {
+export function MenuSheet({
+  items: all,
+  weeks,
+  seasons = [],
+  current,
+  pageHref,
+  foot,
+}: MenuSheetProps) {
   const items = all.filter(
     (item): item is NavItem & { kind: SheetKind } => item.kind !== "midseason",
   );
@@ -212,13 +223,19 @@ export function MenuSheet({ items: all, weeks, current, pageHref, foot }: MenuSh
                       />
                     )}
                   </a>
-                  {item === week && past.length > 0 && (
-                    <PastWeeks
-                      weeks={past}
-                      pageHref={pageHref}
-                      open={pastOpen}
-                      onToggle={() => setPastOpen((was) => !was)}
-                    />
+                  {item === week && (past.length > 0 || seasons.length > 0) && (
+                    // oxlint-disable-next-line design/no-arbitrary-value -- the rows line up under the label, past the 44 px icon and one step
+                    <div className="pl-[calc(var(--spacing-touch)+var(--spacing-sp-5))]">
+                      {past.length > 0 && (
+                        <PastWeeks
+                          weeks={past}
+                          pageHref={pageHref}
+                          open={pastOpen}
+                          onToggle={() => setPastOpen((was) => !was)}
+                        />
+                      )}
+                      {seasons.length > 0 && <PastSeasons seasons={seasons} pageHref={pageHref} />}
+                    </div>
                   )}
                 </li>
               );
@@ -243,12 +260,7 @@ type PastWeeksProps = { weeks: WeekLink[]; pageHref?: string; open: boolean; onT
    grid rows of the grow panel, so it pushes the rows under it down and never covers them. */
 function PastWeeks({ weeks, pageHref, open, onToggle }: PastWeeksProps) {
   return (
-    <Collapsible
-      open={open}
-      onOpenChange={onToggle}
-      // oxlint-disable-next-line design/no-arbitrary-value -- the chips line up under the label, past the 44 px icon and one step
-      className="pl-[calc(var(--spacing-touch)+var(--spacing-sp-5))]"
-    >
+    <Collapsible open={open} onOpenChange={onToggle}>
       <CollapsibleTrigger className="press min-h-touch gap-sp-1 text-meta text-ink-2 hover-fine:text-ink flex items-center font-semibold">
         Past weeks
         <ChevronDownIcon
@@ -274,5 +286,27 @@ function PastWeeks({ weeks, pageHref, open, onToggle }: PastWeeksProps) {
         </ul>
       </CollapsiblePanel>
     </Collapsible>
+  );
+}
+
+type PastSeasonsProps = { seasons: Destination[]; pageHref?: string };
+
+/* The link to the season page of each past season, under "Past weeks" and in its type, so the two read as one group. */
+function PastSeasons({ seasons, pageHref }: PastSeasonsProps) {
+  return (
+    <ul aria-label="Past seasons" className="m-0 list-none p-0">
+      {seasons.map((season) => (
+        <li key={season.href}>
+          <a
+            href={season.href}
+            aria-current={season.href === pageHref ? "page" : undefined}
+            className="press min-h-touch gap-sp-1 text-meta text-ink-2 hover-fine:text-ink aria-[current=page]:text-ink flex items-center font-semibold no-underline"
+          >
+            {season.label}
+            <ChevronRightIcon aria-hidden className="size-sp-4" />
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }

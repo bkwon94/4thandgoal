@@ -23,6 +23,14 @@ _Avoid_: Tab bar, nav bar, link row
 The control in the top band that shows the current week and opens the strip of the weeks of the season.
 _Avoid_: Week picker, week dropdown, week selector
 
+**Season page**:
+The page of one season at `/<season>/`. It links each page that the season has, such as the power rankings and the managers, and lists each week of the season. The menu links the season page of each past season, as "2026 season".
+_Avoid_: Archive, season index, year page
+
+**Past season**:
+A season with a published week that is not the current season. A client with one season has no past season.
+_Avoid_: Old season, archive season
+
 **Page column**:
 The centered column that holds every page's content.
 _Avoid_: Container, wrapper, main column
@@ -38,6 +46,10 @@ _Avoid_: Sidebar, table of contents, TOC, outline
 **Chapter**:
 One part of a page under its heading, such as Awards of the week page. "Card" names a plain surface, and "Tile" names a small card with one number.
 _Avoid_: Section, block, panel, black chapter, dark chapter
+
+**Edition**:
+The ordered list of the chapters of one weekly report. The page and the chapter rail read the same list, and the pipeline writes facts and text only for its chapters. The regular edition is the page of a regular week. The playoff edition is the page of a week after the last regular week: the brackets, the awards, the position leaders, next week, and in the last week the champion and the final places. A `page.json` with no `edition` key is regular. The code names one entry of the list a section (ADR 0047).
+_Avoid_: Layout, template, variant, mode
 
 **Sheet**:
 The panel that moves in from an edge over the dimmed page, such as the team list, the player picker of the analyzer, and the menu sheet. The pipeline term is "Fact sheet". `Drawer` names the ui-sdk part in code only.
@@ -434,6 +446,31 @@ A team that cannot reach the wins of the last playoff spot with 2 wins every wee
 code and "Out" on the page.
 For a player, the page writes "listed Out" or names the injury.
 _Avoid_: eliminated, dead
+
+**Winners bracket**:
+The playoff bracket of the teams in the playoff spots, from the week after the last regular week. The higher score
+goes on. A tie goes to the higher seed. The top seeds have a bye in round 1. The build takes each game of a playoff
+week from the brackets and never from the Sleeper pairs of that week, because Sleeper corrects them late. With new
+pairs after round 1, the top seed left meets the lowest seed left.
+_Avoid_: playoffs (alone, for the bracket), championship bracket
+
+**Toilet bowl**:
+The losers bracket of the teams outside the playoff spots. The lower score goes on, toward last place, and Sleeper
+marks that team as the winner. A tie waits for the result of Sleeper. With new pairs after round 1, the lowest seed
+meets the best seed left. The code names it the losers bracket.
+_Avoid_: consolation bracket (that is a bracket where the higher score goes on), loser's bracket, win (for the team
+that goes on)
+
+**Place game**:
+A bracket game that decides a final place, such as the game for 3rd place. The final of the winners bracket decides
+1st place, and the final of the toilet bowl decides last place.
+_Avoid_: consolation game, final (alone)
+
+**Final places**:
+The place of each team from 1 to 12 after the last week of the season, from the place games of both brackets. A
+result that Sleeper set wins over the scores, and the build logs the difference. Records, ranks, and the season
+files stop at the last regular week, so no playoff game changes a record.
+_Avoid_: final standings (the standings stop at the last regular week), final rank
 
 ### The page
 
@@ -1072,7 +1109,7 @@ _Avoid_: Snapshot, data file, output, artifact, feed, export
 ### The midseason report
 
 **Midseason report**:
-The one page per season that recaps the season to date for one client: arcs, steals and busts, waiver pickups, trades, schedule luck, and the sim of the weeks left. Brian runs its build by hand for one week, and it does not rebuild each week.
+The one page per season that recaps the season to date for one client: arcs, steals and busts, waiver pickups, trades, schedule luck, and the sim of the weeks left. Brian runs its build by hand for one week, and it does not rebuild each week. The route is `/<season>/midseason/`. The old URL `/midseason/<season>/` answers 301 to it.
 _Avoid_: Season recap, halftime report, mid-year review
 
 **Arc**:
@@ -1156,7 +1193,7 @@ A set of results that a manager sets for Your team in the weeks left: a win or a
 _Avoid_: Scenario, simulation, prediction
 
 **The Race**:
-The name of the sim page on the site, with the short label "Race". Use "sim" in code and "the sim page" in the docs. The route is `/sim/<season>/`.
+The name of the sim page on the site, with the short label "Race". Use "sim" in code and "the sim page" in the docs. The route is `/<season>/sim/`. The old URL `/sim/<season>/` answers 301 to it.
 _Avoid_: The race (lower case), Season sim (the old name), playoff picture, race page
 
 **In the hunt**:
@@ -1267,6 +1304,14 @@ _Avoid_: Plugin, hook, slot, extension point
 The one site package that each client takes: the primitives, the parts, the shell, and the code that applies a brand. It holds no rule of the league, so its name is not a league word.
 _Avoid_: Design system, UI kit, components, parts (alone; a part is one component of it)
 
+**Current season**:
+The one season that a client shows and serves: the newest season of `client.toml` that has a published week. A client with no published week uses its newest season table. A new season table changes nothing until the first week of that season publishes. The site build, each site reader, and the API read it (ADR 0045).
+_Avoid_: Latest season, newest season, active season, this season (in code)
+
+**First season**:
+The oldest season table of `client.toml`. Each value that the browser keeps, such as Your team or the Thread, holds its season, and a value with no season counts as the first season. A read drops a value of another season than the current season.
+_Avoid_: Oldest season, start season
+
 **League settings**:
 The sizes of one season of a league that the provider gives: the team count, the playoff spots, the roster slots, and the weeks of the regular season. The lines and the star ranks derive from them.
 _Avoid_: League config, sizes (alone), league rules
@@ -1288,11 +1333,11 @@ One thing that we deploy, such as the site or the API. An app holds only the bui
 _Avoid_: Shell (that is the frame of a page), service, project
 
 **Deadline week**:
-The event of the trade deadline on the site of one client. It runs from its deploy until the Lock, then it turns off by itself. The value `deadline_week = true` under `[values.analyzer]` turns it on. A Lock alone does not.
+The event of the trade deadline on the site of one client. It runs from its deploy until the Lock, then it turns off by itself. The value `deadline_week = true` in the season table `[seasons.<season>]` turns it on for that season. A Lock alone does not.
 _Avoid_: Deadline event, trade week, promo
 
 **Lock**:
-The time when Sleeper closes trades for the season, as one value in the client config. The Deadline banner counts down to it. Code and config say Lock; site copy says "trade deadline".
+The time when Sleeper closes trades for the season, as the value `lock` of the season table `[seasons.<season>]` in the client config. Each reader takes the Lock of the Current season, so the Lock of one season never closes the next one. The Deadline banner counts down to it. Code and config say Lock; site copy says "trade deadline".
 _Avoid_: Deadline (alone), cutoff, close
 
 **Deadline banner**:
@@ -1300,7 +1345,7 @@ The slim strip under the top band of each page during Deadline week. It counts d
 _Avoid_: Banner (alone), countdown bar, alert, announcement
 
 **Trades closed**:
-The state of a client after its Lock. Each trade tool is closed: the analyzer with its Finder, the Deadline banner and the Trade Wire, and the trade Topics of the front door. The trade history stays. A client with no Lock never has trades closed. Site copy says "The trade deadline has passed."
+The state of a client after the Lock of its Current season. Each trade tool is closed: the analyzer with its Finder, the Deadline banner and the Trade Wire, and the trade Topics of the front door. The trade history stays. A Current season with no Lock never has trades closed. Site copy says "The trade deadline has passed."
 _Avoid_: Trades off, locked, offseason, close (alone)
 
 **Trade Wire**:
@@ -1400,6 +1445,10 @@ _Avoid_: Smoke test, verify step, sanity check, manual test
 **Property run**:
 One run of `bin/verify property-run`: Bombadil explores the built site of one client with random actions for a time limit, and checks each property of `apps/site/properties/spec.ts` in each state. It calls no model and gates no PR (ADR 0044).
 _Avoid_: Fuzz run, monkey test, chaos test
+
+**Upkeep run**:
+One run of `node scripts/upkeep.mjs run`, which the launchd job starts each day at 18:00. Each step runs a pstack upkeep skill headless in its own worktree of the base, `origin/main` by default, only on a signal, such as a stale feature of `bin/verify map stale`. It opens at most one PR per step and never merges (ADR 0046).
+_Avoid_: Cron run, maintenance job, nightly
 
 **Property**:
 A rule of the site that holds in each state, after any order of actions. Each one is an export of `apps/site/properties/spec.ts`, and a property run checks it.

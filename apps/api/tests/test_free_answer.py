@@ -2,6 +2,8 @@
 Tests for the free answer of the ask box at the route seam: the FastAPI test client with FakeJev, a function model of
 Pydantic AI in place of Claude, and the recorded week 6 Sleeper data with its saved weeks 1 to 5.
 """
+import dataclasses
+import itertools
 import json
 import os
 import shutil
@@ -26,14 +28,14 @@ from pydantic_ai.messages import (
 )
 from pydantic_ai.models.function import AgentInfo, DeltaToolCall, DeltaToolCalls, FunctionModel
 from test_nfl_game import CPC_HISTORY, RAW_WEEK_10, def_projections
-from test_start_sit import BEFORE_KICKOFF, espn_scoreboard, sleeper_scores
+from test_start_sit import BEFORE_KICKOFF, PLAYOFF_WEEK, bracket, espn_scoreboard, playoff_raw, sleeper_scores
 from test_start_sit import RECORDED as START_SIT_RECORDED
 
 from cornerstone_api.answer_store import AnswerStore
 from cornerstone_api.app import create_app
 from cornerstone_api.ask import FREE_ROUTE_SECONDS, FreeRoutes
 from cornerstone_api.claude_stream import kept_text
-from cornerstone_api.free_answer import AGENT, NO_READY_BLOCK, FreeDeps, shown_block
+from cornerstone_api.free_answer import AGENT, LIMIT_RESULT, NO_READY_BLOCK, FreeDeps, shown_block
 from cornerstone_api.free_tools import SeasonData
 from cornerstone_api.free_topic import topic_block
 from cornerstone_api.free_wording import INSTRUCTIONS, rewrite_prompt, sentences
@@ -62,6 +64,7 @@ ASK = "/clients/cpc/ask"
 LIL_FRIDGE = 3
 BO_GIRDS = 6
 INTERNAL = ("Jev", "Advisor", "Finder")
+WEEK_6_ERROR = "Week 6 has no saved results. This season holds weeks 1 to 5."
 # The live Sleeper week 10 of cpc, recorded on 2026-11-12 before the games, as Start or sit reads it.
 START_SIT_WEEK_10 = START_SIT_RECORDED / "cpc-week-10"
 
@@ -325,6 +328,18 @@ def test_a_second_failed_claim_ends_with_the_honest_miss_and_a_log_entry(repo, f
     assert (entry.question, entry.team) == ("highest scoring team this season", "Lil Fridge")
 
 
+def _assert_4_calls_read(chunks: list[dict]):
+    """Each call of week `c + 1` that wins the cap reads that week, and the other 2 read nothing. The fixture saves the
+    weeks 1 to 5, so week 6 reads its error."""
+    outputs = {c["toolCallId"]: c["output"] for c in chunks if c["type"] == "tool-output-available"}
+    assert len(outputs) == 6
+    read = {call: output for call, output in outputs.items() if output != LIMIT_RESULT}
+    assert len(read) == 4
+    for call, output in read.items():
+        week = int(call.removeprefix("c")) + 1
+        assert output.get("week", output.get("error")) == (week if week <= 5 else WEEK_6_ERROR)
+
+
 def test_the_fifth_tool_call_reads_nothing_and_says_the_cap_is_used(repo, fixture_raw_dir):
     # The hard cap of 4 tool calls: Claude asks for 6 in one turn, and only 4 read data.
     async def stream(messages: list[ModelMessage], info: AgentInfo) -> AsyncIterator[str | DeltaToolCalls]:
@@ -336,13 +351,24 @@ def test_the_fifth_tool_call_reads_nothing_and_says_the_cap_is_used(repo, fixtur
 
     api = _api(repo, fixture_raw_dir, FakeJev(answer=Checks([True]).answer, choose=_choice),
                FunctionModel(stream_function=stream))
-    chunks = _chunks(_ask(api, "week 1 results"))
-    outputs = [c["output"] for c in chunks if c["type"] == "tool-output-available"]
-    assert len(outputs) == 6
-    capped = [o for o in outputs if "limit of 4 tool calls" in o.get("error", "")]
-    assert len(capped) == 2
-    # The calls run side by side, so any 4 of the 6 read their week.
-    assert len([o for o in outputs if "week" in o]) == 4
+    _assert_4_calls_read(_chunks(_ask(api, "week 1 results")))
+
+
+@pytest.mark.parametrize("winners", list(itertools.combinations(range(6), 4)))
+def test_any_4_of_the_6_tool_calls_that_win_the_cap_give_the_same_result(repo, fixture_raw_dir, winners):
+    # The 4 winners come in the first turn and the other 2 in the second, so each way to win the cap runs.
+    async def stream(messages: list[ModelMessage], info: AgentInfo) -> AsyncIterator[str | DeltaToolCalls]:
+        turns = [winners, [i for i in range(6) if i not in winners]]
+        done = len([m for m in messages if isinstance(m, ModelResponse)])
+        if done < 2:
+            yield {i: DeltaToolCall(name="week_results", json_args=json.dumps({"week": i + 1}), tool_call_id=f"c{i}")
+                   for i in turns[done]}
+            return
+        yield "Weeks 1 to 4 are here, and I could not read more."
+
+    api = _api(repo, fixture_raw_dir, FakeJev(answer=Checks([True]).answer, choose=_choice),
+               FunctionModel(stream_function=stream))
+    _assert_4_calls_read(_chunks(_ask(api, "week 1 results")))
 
 
 def test_the_prompt_is_the_question_and_never_a_message_of_the_client(repo, fixture_raw_dir):
@@ -924,7 +950,8 @@ def topic_data(tmp_path, repo, fixture_raw_dir, fixture_history_root, chart_week
     week = LiveWeek(raw=load_raw(START_SIT_WEEK_10), now=BEFORE_KICKOFF, tz=ET,
                     kickoffs=week_kickoffs(2026, 10, sleeper_scores, espn_scoreboard))
     return SeasonData(season=2026, week=9, teams={BO_GIRDS: "Bo Girds"}, history_root=fixture_history_root,
-                      points_key="pts_half_ppr", median_game=True, fetch_raw=lambda: load_raw(fixture_raw_dir),
+                      points_key="pts_half_ppr", median_game=True, last_regular_week=14,
+                      fetch_raw=lambda: load_raw(fixture_raw_dir),
                       roster_id=BO_GIRDS, client_folder=tmp_path, fetch_personal=live.facts, fetch_week=lambda: week)
 
 
@@ -948,7 +975,8 @@ def test_the_free_answer_shows_a_ready_block_of_each_kind_that_topic_block_does_
     # display tool shows it whole, live and kept.
     block = {"kind": kind, "title": f"A {kind} block", "rows": [{"name": "Bo Girds", "value": "114.07"}]}
     data = SeasonData(season=2026, week=5, teams={BO_GIRDS: "Bo Girds"}, history_root=fixture_history_root,
-                      points_key="pts_half_ppr", median_game=True, fetch_raw=lambda: load_raw(fixture_raw_dir))
+                      points_key="pts_half_ppr", median_game=True, last_regular_week=14,
+                      fetch_raw=lambda: load_raw(fixture_raw_dir))
     deps = FreeDeps(data=data, ready={f"{kind}_read": block})
     _shows(deps, None, f"{kind}_read")
     assert _shown_whole(deps) == block
@@ -971,6 +999,39 @@ def test_the_lineup_and_the_live_card_are_by_projection_with_no_jev_read(topic_d
     assert card["block"]["odds"] is not None and card["block"]["read_at"] and "read_at" not in card["card"]
 
 
+def test_the_free_live_card_of_a_playoff_week_shows_the_bracket_game(topic_data):
+    # Roster 6 meets roster 10 in the losers bracket in week 15, and roster 3 has no game that week.
+    week = LiveWeek(raw=playoff_raw(), now=BEFORE_KICKOFF, tz=ET, losers_bracket=bracket("losers"),
+                    kickoffs=week_kickoffs(2026, 10, sleeper_scores, espn_scoreboard))
+    playoff = dataclasses.replace(topic_data, roster_id=6, fetch_week=lambda: week)
+    assert topic_block(playoff, "next_matchup")["block"]["them"]["roster_id"] == 10
+    no_game = dataclasses.replace(playoff, roster_id=3)
+    assert topic_block(no_game, "next_matchup") == {"error": f"Your team has no game in week {PLAYOFF_WEEK}."}
+
+
+NOT_KNOWN = "The opponent of Your team in week {week} is not known yet."
+
+
+@pytest.mark.parametrize(("week", "roster_id", "losers", "error"), [
+    # Roster 3 has no game of round 1 in either bracket.
+    (PLAYOFF_WEEK, 3, True, "Your team has no game in week 15."),
+    # Roster 6 plays in the losers bracket, and its read failed.
+    (PLAYOFF_WEEK, 6, False, NOT_KNOWN.format(week=15)),
+    # Roster 3 has the game of round 2 in the winners bracket, and its other side is not set before round 1 ends.
+    (PLAYOFF_WEEK + 1, 3, True, NOT_KNOWN.format(week=16)),
+    # Roster 8 plays in round 1, and no game of round 2 names it while a side of round 2 is not set.
+    (PLAYOFF_WEEK + 1, 8, True, NOT_KNOWN.format(week=16)),
+])
+def test_the_free_live_card_says_no_game_only_when_both_brackets_hold_no_game_of_the_team(topic_data, week, roster_id,
+                                                                                          losers, error):
+    raw = playoff_raw()
+    raw.state.display_week = week
+    live = LiveWeek(raw=raw, now=BEFORE_KICKOFF, tz=ET, losers_bracket=bracket("losers") if losers else None,
+                    kickoffs=week_kickoffs(2026, 10, sleeper_scores, espn_scoreboard))
+    data = dataclasses.replace(topic_data, roster_id=roster_id, fetch_week=lambda: live)
+    assert topic_block(data, "next_matchup") == {"error": error}
+
+
 def test_the_grade_blocks_are_the_blocks_of_the_personal_topics(topic_data):
     for topic in ("weak_spots", "stack_up"):
         facts = topic_data.fetch_personal(topic, BO_GIRDS)
@@ -980,7 +1041,8 @@ def test_the_grade_blocks_are_the_blocks_of_the_personal_topics(topic_data):
 
 def test_a_topic_block_with_no_source_or_no_week_says_so(fixture_raw_dir, fixture_history_root, tmp_path):
     data = SeasonData(season=2026, week=9, teams={BO_GIRDS: "Bo Girds"}, history_root=fixture_history_root,
-                      points_key="pts_half_ppr", median_game=True, fetch_raw=lambda: load_raw(fixture_raw_dir),
+                      points_key="pts_half_ppr", median_game=True, last_regular_week=14,
+                      fetch_raw=lambda: load_raw(fixture_raw_dir),
                       roster_id=BO_GIRDS, client_folder=tmp_path)
     assert topic_block(data, "week_recap") == {"error": "No week up to week 9 has the weekly league Topics."}
     assert topic_block(data, "stack_up") == {"error": "The live roster grades are not available."}
@@ -1020,7 +1082,8 @@ def test_a_question_about_the_positions_of_your_roster_shows_the_slot_rank_bars_
 
 def test_a_ready_block_that_no_tool_built_gets_an_error_and_shows_nothing(fixture_raw_dir, fixture_history_root):
     data = SeasonData(season=2026, week=5, teams={BO_GIRDS: "Bo Girds"}, history_root=fixture_history_root,
-                      points_key="pts_half_ppr", median_game=True, fetch_raw=lambda: load_raw(fixture_raw_dir))
+                      points_key="pts_half_ppr", median_game=True, last_regular_week=14,
+                      fetch_raw=lambda: load_raw(fixture_raw_dir))
     deps = FreeDeps(data=data)
     seen: list = []
 
@@ -1112,3 +1175,14 @@ def test_the_real_check_of_a_follow_up_reads_the_earlier_answer_and_no_more(repo
     states = [c["data"]["state"] for c in chunks if c["type"] == "data-check"]
     print(f"\n{reply!r}: route {route['route']}, checks {states}")
     assert states[-1] == ("checked" if passes else "failed"), f"{reply!r} ended with {states}"
+
+
+@pytest.mark.parametrize(("season", "status"), [({"season": 2025}, 422), ({"season": 2026}, 200), ({}, 200)])
+def test_a_free_answer_of_another_season_is_422_with_no_claude_call(repo, fixture_raw_dir, season, status):
+    script = Script("standings", {}, _leader)
+    api = _api(repo, fixture_raw_dir, FakeJev(answer=Checks([True]).answer, choose=_choice), script.model())
+    response = _ask(api, "highest scoring team this season", **season)
+    assert response.status_code == status
+    if status == 422:
+        assert response.json()["detail"] == "The season 2025 is not the current season."
+    assert bool(script.requests) is (status == 200)

@@ -155,9 +155,21 @@ class RawAheadWeek(_Raw):
 
 
 class RawBracketMatch(_Raw):
-    """One match of the winners bracket from bracket.json. A dump must give back the file, so the extras stay."""
+    """One match of the winners bracket from bracket.json, or of the losers bracket. A dump must give back the file, so
+    the extras stay."""
     r: int
     m: int
+    # A team is None until the game before it ends. A place, such as 5 for the game for 5th place, is set on a game
+    # for a final place only.
+    t1: int | None = None
+    t2: int | None = None
+    p: int | None = None
+    # The team that goes on and the other team, once Sleeper sets the result.
+    w: int | None = None
+    l: int | None = None
+    # The game that sends a team, such as {"w": 1} for the team that goes on from game 1.
+    t1_from: dict[Literal["w", "l"], int] | None = None
+    t2_from: dict[Literal["w", "l"], int] | None = None
 
 
 class RawPastWeek(_Raw):
@@ -190,6 +202,8 @@ class RawWeek(RawPastWeek):
     # The players file has about 5 MB of entries in many shapes. Each reader takes the keys it needs.
     players: dict[str, dict]
     bracket: list[RawBracketMatch]
+    # A raw week saved before the fetch read the losers bracket has none.
+    losers_bracket: list[RawBracketMatch] | None = None
     schedule: list[RawScheduleWeek] | None = None
     projections_ahead: list[RawAheadWeek] | None = None
     trending: list[RawTrending] | None = None

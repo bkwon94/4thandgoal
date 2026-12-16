@@ -13,6 +13,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from analyzer.routes import ServedClient
+from cornerstone_api.season import check_season
 from sim.season import SetResult, SimResult, SimStopped, rerun
 
 logger = logging.getLogger(__name__)
@@ -32,12 +33,14 @@ SIM_FILE = "sim.json"
 
 
 class WhatIfRequest(BaseModel):
-    """The body of a What-if: Your team and its set results, at most one for each week left."""
+    """The body of a What-if: Your team, its set results, at most one for each week left, and the season of the build of
+    the page, where None is the current season."""
 
     model_config = ConfigDict(populate_by_name=True)
 
     you: int
     set_results: list[SetResult] = Field(default_factory=list, alias="set")
+    season: int | None = None
 
 
 def latest_week_sim(folder: Path, season: int) -> Path | None:
@@ -64,9 +67,10 @@ def what_if(request: Request, body: WhatIfRequest, served: ServedClient) -> dict
     between blocks of runs if the client went away, and then stops.
     """
     client = served.client
+    check_season(body.season, client.current_season)
     if "sim" not in client.values.packages:
         raise HTTPException(status_code=404, detail=f"The client {client.slug} has no sim.")
-    schema_version, file = _week_file(client.folder, client.values.latest_season)
+    schema_version, file = _week_file(client.folder, client.current_season)
     if body.you not in file.records:
         raise HTTPException(status_code=422, detail=f"Roster {body.you} is not a team of the league.")
 

@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
+from league.chart import match_chart, saved_chart_read
 from league.client import Client
 from league.history import PastLegFetcher, fetch_history, save_raw_to_history
 from league.models import ChartValues, PlayerLine, Week, week_lines
@@ -34,11 +35,18 @@ from league.nflverse import (
 )
 from league.parse import parse_week
 from league.past_seasons import fetch_past_seasons
-from league.paths import history_root, history_week_dir, nflverse_cache_dir, returns_path
+from league.paths import history_root, history_week_dir, nflverse_cache_dir, raw_dir, returns_path, saved_raw_weeks
 from league.provider.raw import RawAheadWeek, RawWeek
-from league.provider.sleeper import fetch_past_week, fetch_projections_ahead
+from league.provider.sleeper import fetch_past_week, fetch_projections_ahead, load_raw
 from league.slow_sources import load_slow_sources
-from league.snapshot import Snapshot, build_snapshot, load_out_for_season, load_returns, saved_chart_before
+from league.snapshot import (
+    Snapshot,
+    build_snapshot,
+    load_out_for_season,
+    load_returns,
+    load_snapshot,
+    saved_chart_before,
+)
 from league.trades import default_cutoff
 from league.tunables import FAST_SOURCES_MAX_AGE_SECONDS, TEAMS_CACHE_SECONDS
 
@@ -48,11 +56,11 @@ logger = logging.getLogger(__name__)
 # It has the shape of Provider.fetch_live. Each fetcher here stays a callable, so a test fakes one fetch, not five.
 SleeperFetcher = Callable[[str], tuple[RawWeek, datetime]]
 class ChartReader(Protocol):
-    """The chart read: the NFL data folder, the season start, the chart week, the player lines, and the chart of the
-    client, the package value `chart` of league."""
+    """The chart read: the NFL data folder, the season start, the chart week, the player lines, the chart of the
+    client, the package value `chart` of league, and the season of the week."""
 
     def __call__(self, nfl: Path, season_start: date, week: int, lines: Iterable[PlayerLine], *,
-                 chart: str) -> ChartValues | None: ...
+                 chart: str, season: int) -> ChartValues | None: ...
 
 
 # The projections fetch takes the season, the raw week, the last regular week, and the points key. It gives the
@@ -117,14 +125,14 @@ def _refresh(
 
 def _read_chart(
         read_chart: ChartReader, nfl: Path, season_start: date, week: int,
-        lines: Iterable[PlayerLine], chart: str) -> tuple[ChartValues | None, bool]:
+        lines: Iterable[PlayerLine], chart: str, season: int) -> tuple[ChartValues | None, bool]:
     """The chart of `week`, and True when the read raised.
 
     The Anthropic client raises TypeError with no API key, so any error must not stop the service.
     The log names only the error type, so it never holds the key or the prompt.
     """
     try:
-        return read_chart(nfl, season_start, week, lines, chart=chart), False
+        return read_chart(nfl, season_start, week, lines, chart=chart, season=season), False
     except Exception as error:  # noqa: BLE001 - the docstring says why: no error may stop the service
         logger.warning("Chart read for week %d failed (%s), so the week has no chart", week, type(error).__name__)
         return None, True
@@ -196,9 +204,57 @@ def fetch_live_week(
     Raises ValueError when Sleeper is not in `season`, because the cache and the history are per season.
     """
     raw, fetched, week = fetch_current_week(client, fetch_sleeper)
+    _check_season(season, week)
+    return raw, fetched, week
+
+
+def _check_season(season: int, week: Week) -> None:
     if week.season != season:
         raise ValueError(f"Sleeper is in season {week.season}, not {season}. Use --week to read a saved week.")
-    return raw, fetched, week
+
+
+def sleeper_left(season: int, week: Week, client: Client) -> bool:
+    """True when Sleeper is in another season than `season`, and `season` is the current season of the client. The
+    client then answers from the last saved week of `season` until the first week of the next season publishes."""
+    return week.season != season and season == client.current_season
+
+
+def _last_saved_week(season: int, client: Client) -> int:
+    weeks = saved_raw_weeks(client.folder, season)
+    if not weeks:
+        raise ValueError(f"No week of {season} has saved raw data.")
+    return weeks[-1]
+
+
+def season_raw(season: int, client: Client, fetch_sleeper: SleeperFetcher) -> RawWeek:
+    """The raw Sleeper data of `season` now, or the raw data of its last saved week when Sleeper has left it.
+
+    Raises ValueError when Sleeper is in another season and `season` is not the current season of the client.
+    """
+    raw, _, week = fetch_current_week(client, fetch_sleeper)
+    if sleeper_left(season, week, client):
+        return load_raw(raw_dir(client.folder, season, _last_saved_week(season, client)))
+    _check_season(season, week)
+    return raw
+
+
+def saved_snapshot(season: int, week: int, *, client: Client) -> Snapshot:
+    """The snapshot of the saved week `week` of `season`, with the saved chart read of the week. It reads only files."""
+    path = raw_dir(client.folder, season, week)
+    raw = load_raw(path)
+    read = saved_chart_read(client.nfl_dir, week, chart=client.chart, season=season) if client.chart is not None else None
+    chart = match_chart(read, week_lines(parse_week(raw))) if read is not None else None
+    history = history_root(client.folder, season)
+    slow = load_slow_sources(nflverse_cache_dir(client.nfl_dir), season, week, history, raw.league.scoring_settings,
+                             client.settings.points_key)
+    return load_snapshot(path, history, chart, slow, client=client,
+                         chart_before=saved_chart_before(client, week, raw, chart))
+
+
+def _left_snapshot(season: int, client: Client) -> Snapshot:
+    """The snapshot of the last saved week of `season`, marked as a snapshot after Sleeper left the season."""
+    return saved_snapshot(season, _last_saved_week(season, client), client=client).model_copy(
+        update={"sleeper_left": True})
 
 
 def refresh_sources(
@@ -230,7 +286,8 @@ def refresh_sources(
     # A failure leaves a gap that the facts skip.
     # The inputs end at the week before the trade week. The raw data of this run gives its own week, so no fetch does.
     try:
-        saved = fetch_history(client.league_id(season), season, min(trade_week, week.week) - 1,
+        saved = fetch_history(client.league_id(season), season,
+                              min(trade_week - 1, week.week - 1, client.settings.last_regular_week),
                               history_root(client.folder, season), fetch=fetch_history_week)
         refreshed.extend(f"history week {saved_week}" for saved_week in saved)
     except httpx.HTTPError as error:
@@ -241,7 +298,7 @@ def refresh_sources(
     chart = None
     if read_chart is not None and client.chart is not None:
         chart, failed = _read_chart(read_chart, client.nfl_dir, week.season_start, trade_week, week_lines(week),
-                                    client.chart)
+                                    client.chart, week.season)
         if failed:
             stale.append("chart")
     return RefreshResult(refreshed=refreshed, stale=stale, trade_week=trade_week, chart=chart)
@@ -282,9 +339,15 @@ def live_snapshot(
     With `read_chart` None, the snapshot has no chart, and the chart is not noted as stale.
     The projections ahead come through `projections`, so a repeat grade in its window fetches none.
 
-    Raises ValueError when Sleeper is not in `season`, because the cache and the history are per season.
+    When Sleeper has left `season` and `season` is the current season of the client, the snapshot is the last saved
+    week of `season`, with no refresh and no fetch of the chart or the projections.
+    Raises ValueError when Sleeper is not in `season` for another season, because the cache and the history are per
+    season.
     """
-    raw, fetched, week = fetch_live_week(season, client, fetch_sleeper)
+    raw, fetched, week = fetch_current_week(client, fetch_sleeper)
+    if sleeper_left(season, week, client):
+        return _left_snapshot(season, client)
+    _check_season(season, week)
     result = refresh_sources(season, now, week, client=client, fetch_nflverse=fetch_nflverse,
                               fetch_history_week=fetch_history_week, read_chart=read_chart,
                               fetch_past=fetch_past)
@@ -296,7 +359,8 @@ def live_snapshot(
     # The weekly build saves the same week later and overwrites these files with the same data.
     # A Sleeper outage gives empty stats, so an empty week is not saved over a good saved copy.
     # A failed write must not stop the request, so the snapshot builds and notes the history as stale.
-    if week.week == trade_week - 1 and raw.stats:
+    # The history stops at the last regular week, because Sleeper pairs every roster in a playoff week.
+    if week.week == trade_week - 1 and raw.stats and week.week <= client.settings.last_regular_week:
         try:
             save_raw_to_history(raw, history_week_dir(root, week.week))
         except OSError as error:
@@ -306,7 +370,9 @@ def live_snapshot(
     # Only the grade reads the projections ahead, so this route fetches them and the rosters route does not.
     # A fetcher that gives them already, as a saved week's raw data does, needs no fetch here.
     if raw.projections_ahead is None:
-        ahead = projections.get_or_fetch(season, week.week, client.settings.last_regular_week,
+        last = (client.settings.last_regular_week if week.week < client.settings.last_regular_week
+                else client.settings.last_season_week)
+        ahead = projections.get_or_fetch(season, week.week, last,
                                          client.settings.points_key, fetch_projections)
         raw = raw.model_copy(update={"projections_ahead": ahead})
     return _build_live(season, raw, fetched, trade_week, result.chart, stale, now, client)
@@ -320,9 +386,12 @@ def live_rosters_snapshot(
     It fetches only Sleeper. It reads the slow sources and the history from the disk as they are. It refreshes
     no source, saves no history week, and reads no chart, so it never waits on a download.
 
-    Raises ValueError when Sleeper is not in `season`, as live_snapshot does.
+    After Sleeper leaves the current season, and on a ValueError, it acts as live_snapshot does.
     """
-    raw, fetched, week = fetch_live_week(season, client, fetch_sleeper)
+    raw, fetched, week = fetch_current_week(client, fetch_sleeper)
+    if sleeper_left(season, week, client):
+        return _left_snapshot(season, client)
+    _check_season(season, week)
     # No refresh ran, so no source goes in the stale list here. The build still notes a gap in the saved history.
     return _build_live(season, raw, fetched, window_week(week.season_start, now, client.tz), None, [],
                        now, client)

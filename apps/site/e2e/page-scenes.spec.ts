@@ -7,8 +7,9 @@ import { DARK_CLASS, THEME_KEY } from "@cpc/design/lib/theme";
 import { midseasonSchema } from "@cpc/midseason/schema/midseason";
 import { rankingsSchema } from "@cpc/rankings/schema/rankings";
 import { expect, test, type Page } from "@playwright/test";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { clientValues } from "../src/generated/client-values";
 import { serveDir } from "./serve";
 
 const OUT = join(process.cwd(), "out");
@@ -16,19 +17,11 @@ const CLIENT = process.env.CLIENT ?? "cpc";
 const CANVAS = "canvas[data-hero-scene]";
 const PHONE = { width: 375, height: 812 };
 
-/* The last season folder of the export, the season of the latest week. */
-function latestSeason(): string {
-  if (!existsSync(OUT))
-    throw new Error(`${OUT} does not exist. Run CLIENT=${CLIENT} pnpm build first.`);
-  const season = readdirSync(OUT)
-    .filter((name) => /^\d{4}$/.test(name))
-    .sort()
-    .at(-1);
-  if (!season) throw new Error(`The export of ${CLIENT} holds no season.`);
-  return season;
-}
+if (!existsSync(OUT))
+  throw new Error(`${OUT} does not exist. Run CLIENT=${CLIENT} pnpm build first.`);
 
-const SEASON = latestSeason();
+/* The current season of the build, the season of the rankings page and the midseason report. */
+const SEASON = String(clientValues.season);
 
 /* A published file of the season, parsed by its schema, or null when the client has not published it. */
 function published<T>(name: string, parse: (json: unknown) => T): T | null {
@@ -110,7 +103,7 @@ test.describe(`the static heroes of ${CLIENT}`, () => {
 
   test("the report has no scene, and its opener is static (AT-35, AT-44)", async ({ page }) => {
     test.skip(!MIDSEASON, `${CLIENT} has no midseason report`);
-    await open(page, `/midseason/${SEASON}/`);
+    await open(page, `/${SEASON}/midseason/`);
     await expectStatic(page, MIDSEASON!.opener.title);
     await expect(page.locator(CANVAS)).toHaveCount(0);
   });

@@ -1,0 +1,10 @@
+$ gh pr diff 186 --name-only
+--- stdout
+.github/workflows/verdict.yml
+AGENTS.md
+scripts/plan_file_rule.py
+scripts/pr-base.mjs
+scripts/pr-base.test.mjs
+scripts/test_plan_file_rule.py
+--- stderr
+exit code: 0

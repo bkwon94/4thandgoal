@@ -1,0 +1,6 @@
+$ bin/verify launch --client cpc --season-state playoff-15
+season state playoff-15: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-playoff-15-m6FYYl
+launch cpc: site http://127.0.0.1:64007, API http://127.0.0.1:64008
+build cpc: 4.2 s
+build cpc: Trades open
+ok: cpc is live in 4.3 s. Site http://127.0.0.1:64007, API http://127.0.0.1:64008

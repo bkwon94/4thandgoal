@@ -3,6 +3,7 @@ Tests the skill text of 4ag:build and 4ag:fix for the smoke run and the proof, a
 Each case reads the real skill files and checks that they name the smoke run of the CLI, its folder, the stop, and the blocks.
 """
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -32,7 +33,7 @@ class BuildSmokeTest(unittest.TestCase):
 
     def test_the_builder_changes_the_feature_file_of_each_feature_that_it_changes(self):
         brief = re.search(r"```text\n(Read <pstack>.+?)```", text(BUILD / "SKILL.md"), re.S).group(1)
-        self.assertRegex(brief, r"Change the feature file in \.claude/plugin/skills/verify/features/ of each feature that the section changes\.")
+        self.assertRegex(brief, r"Change the feature file in verify-map/features/ of each feature that the section changes\.")
         self.assertIn("bin/verify map check", brief)
 
     def test_the_fix_round_names_the_evidence_step_of_the_brief(self):
@@ -114,10 +115,22 @@ class FixSkillTest(unittest.TestCase):
 class OldSmokeCommandTest(unittest.TestCase):
     OLD = re.compile(r"pnpm (--dir apps/site )?(smoke|pick)\b")
 
-    def files(self) -> list[Path]:
-        skills = sorted((REPO / ".claude").rglob("*.md"))
-        agents = sorted(REPO.glob("AGENTS.md")) + sorted((REPO / "apps").glob("*/AGENTS.md"))
-        return skills + agents + sorted((REPO / "docs" / "agents").rglob("*.md"))
+    def files(self, root: Path = REPO) -> list[Path]:
+        claude = root / ".claude"
+        folders = [folder for folder in claude.iterdir() if folder.is_dir() and folder.name != "worktrees"]
+        skills = sorted(claude.glob("*.md")) + sorted(path for folder in folders for path in folder.rglob("*.md"))
+        agents = sorted(root.glob("AGENTS.md")) + sorted((root / "apps").glob("*/AGENTS.md"))
+        return skills + agents + sorted((root / "docs" / "agents").rglob("*.md"))
+
+    def test_the_files_skip_the_other_worktrees_of_the_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skill = root / ".claude" / "plugin" / "skills" / "fix" / "SKILL.md"
+            stale = root / ".claude" / "worktrees" / "x" / ".claude" / "plugin" / "skills" / "fix" / "SKILL.md"
+            for path, line in ((skill, "bin/verify smoke --out"), (stale, "pnpm smoke")):
+                path.parent.mkdir(parents=True)
+                path.write_text(line)
+            self.assertEqual(self.files(root), [skill])
 
     def test_no_skill_file_and_no_agents_file_names_the_pnpm_smoke_or_pick(self):
         found = [f"{path.relative_to(REPO)}:{number}: {line}" for path in self.files()

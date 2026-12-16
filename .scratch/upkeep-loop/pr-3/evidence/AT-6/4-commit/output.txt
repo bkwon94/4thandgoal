@@ -1,0 +1,4 @@
+$ git commit -q -am 'Add one blank line to a source file of The Race'
+--- stdout
+--- stderr
+exit code: 0

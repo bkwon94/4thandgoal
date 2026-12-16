@@ -1,0 +1,6 @@
+$ curl -sS -w '\nstatus: %{http_code}\n' -H 'X-League-Passphrase: localtest' 'http://127.0.0.1:50375/clients/cpc/teams?season=2025'
+--- stdout
+{"detail":"The season 2025 is not in progress."}
+status: 422
+--- stderr
+exit code: 0

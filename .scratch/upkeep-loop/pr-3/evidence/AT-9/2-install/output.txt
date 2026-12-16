@@ -1,0 +1,6 @@
+$ node scripts/upkeep.mjs install --label com.4thandgoal.upkeep-test --run-args --dry-run
+--- stdout
+$ launchctl bootstrap gui/503 /Users/brian.kwon/Library/LaunchAgents/com.4thandgoal.upkeep-test.plist
+ok: the job com.4thandgoal.upkeep-test is loaded, log in /Users/brian.kwon/Library/Logs/4thandgoal/com.4thandgoal.upkeep-test.log
+--- stderr
+exit code: 0

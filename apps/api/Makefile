@@ -9,6 +9,8 @@
 RUN = uv run --exact --package cpc-api
 # The root of the repo. The image builds from it, because the API is a member of the root uv workspace.
 ROOT = $(abspath $(CURDIR)/../..)
+# The root that holds clients/ and data/ for api-evidence: the repo, or a temp root of bin/verify launch --season-state.
+API_REPO ?= $(ROOT)
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-11s %s\n", $$1, $$2}'
@@ -66,8 +68,8 @@ API_ORIGIN ?= http://127.0.0.1:4173
 # The evidence API runs beside the checks of the same checkout. The --exact sync of uv run removes each package that
 # cpc-api does not list, so in the shared .venv it would break a check that runs at the same time. This env is its own.
 # --host 127.0.0.1 makes uvicorn print the exact address, so the start of a run can wait for the line of its own port.
-api-evidence: ## Run the API like api, with a limit of 600 requests per minute, for evidence runs only (API_PORT, API_ORIGIN)
-	$(PASSPHRASES) CORNERSTONE_RATE_LIMIT_PER_MINUTE=600 CORNERSTONE_ALLOWED_ORIGINS=$(API_ORIGIN) CORNERSTONE_REPO=$(ROOT) UV_PROJECT_ENVIRONMENT=$(ROOT)/.venv-api-evidence $(RUN) uvicorn --factory cornerstone_api.app:app_from_env --host 127.0.0.1 --port $(API_PORT)
+api-evidence: ## Run the API like api, with a limit of 600 requests per minute, for evidence runs only (API_PORT, API_ORIGIN, API_REPO)
+	$(PASSPHRASES) CORNERSTONE_RATE_LIMIT_PER_MINUTE=600 CORNERSTONE_ALLOWED_ORIGINS=$(API_ORIGIN) CORNERSTONE_REPO=$(API_REPO) UV_PROJECT_ENVIRONMENT=$(ROOT)/.venv-api-evidence $(RUN) uvicorn --factory cornerstone_api.app:app_from_env --host 127.0.0.1 --port $(API_PORT)
 
 image: ## Build the image of the API with the local Docker
 	docker build -f $(ROOT)/apps/api/Dockerfile -t cpcfantasy-api $(ROOT)

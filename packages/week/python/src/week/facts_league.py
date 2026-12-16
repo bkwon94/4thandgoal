@@ -60,14 +60,16 @@ REASONS = {
 
 def ranks_before(
     week: Week, table: list[Standing], history: History | None = None, *, median_game: bool = True,
+    last_regular_week: int,
 ) -> dict[int, int]:
     """Rank of each roster before this week.
 
     A complete history ranks the records of the weeks before this one, with the median game only when the league
-    scores one. Without it, this removes the week from the totals. Week 1 has no earlier record, so it also subtracts.
+    scores one. The records stop at `last_regular_week`. Without a history, this removes the week from the totals.
+    Week 1 has no earlier record, so it also subtracts.
     """
     if history is not None and history.complete() and week.week > 1:
-        records = season_records(history, week.week - 1, median_game=median_game)
+        records = season_records(history, min(week.week - 1, last_regular_week), median_game=median_game)
         ordered = sorted(records, key=lambda rid: (-records[rid][0], -records[rid][2]))
         return {rid: i + 1 for i, rid in enumerate(ordered)}
 
@@ -135,7 +137,8 @@ def matchup_of_the_week(
     """
     by_roster = {s.roster_id: s for s in table}
     if before is None:
-        before = ranks_before(week, table, median_game=client.settings.median_game)
+        before = ranks_before(week, table, median_game=client.settings.median_game,
+                              last_regular_week=client.settings.last_regular_week)
     max_margin = max(f.margin for f in mfacts)
     signals = []
     for f, m in zip(mfacts, week.matchups):
@@ -265,7 +268,7 @@ def next_week(
     games = []
     for a_id, b_id in week.next_matchups:
         a, b = by_roster[a_id], by_roster[b_id]
-        stories = _storylines(week, a, b, history)
+        stories = _storylines(week, a, b, history, bracket=week.week >= client.settings.last_regular_week)
         if a_id in top and b_id in top:
             stories.append(_story("shootout", totals=(one_decimal(ahead[a_id]), one_decimal(ahead[b_id]))))
         games.append((a, b, _sorted_storylines(stories)))
@@ -290,8 +293,11 @@ def next_week(
     return out
 
 
-def _storylines(week: Week, a: Standing, b: Standing, history: History | None) -> list[Storyline]:
-    """The storylines of one next-week game that read the history and the standings."""
+def _storylines(week: Week, a: Standing, b: Standing, history: History | None, *, bracket: bool) -> list[Storyline]:
+    """The storylines of one next-week game that read the history and the standings.
+
+    A bracket game has no cut storyline, because the regular season is over.
+    """
     out = []
     if history is not None and history.complete():
         for side in (a, b):
@@ -307,7 +313,7 @@ def _storylines(week: Week, a: Standing, b: Standing, history: History | None) -
             if loser is not None:
                 out.append(_story("revenge", roster_id=loser, week=number, margin=margin))
     near = [s.roster_id for s in (a, b) if abs(s.games_from_cut) <= 1]
-    if near:
+    if near and not bracket:
         out.append(_story("cut", teams=near))
     if a.rank <= TABLE_TOP and b.rank <= TABLE_TOP:
         out.append(_story("table"))
@@ -400,7 +406,8 @@ def _located_lines(week: Week) -> list[tuple[PlayerLine, int, int]]:
     ]
 
 
-def awards(week: Week, mfacts: list[MatchupFacts]) -> list[Award]:
+def awards(week: Week, mfacts: list[MatchupFacts], toilet_bowl: frozenset[int] = frozenset()) -> list[Award]:
+    """The awards of the week. `toilet_bowl` holds the id of each toilet bowl game, where the higher score is no win."""
     located = _located_lines(week)
     started = [x for x in located if x[0].started]
     projections_up = any(x[0].projection is not None for x in started)
@@ -430,7 +437,8 @@ def awards(week: Week, mfacts: list[MatchupFacts]) -> list[Award]:
     else:
         gc = sorted(swing, key=lambda i: i[0][0].points, reverse=True)
     rankings.append(
-        ("game_changer", [(loc, _game_changer_reason(loc, f, projections_up)) for loc, f in gc])
+        ("game_changer", [(loc, _game_changer_reason(loc, f, projections_up, f.matchup_id in toilet_bowl))
+                          for loc, f in gc])
     )
 
     rankings.append((
@@ -499,9 +507,10 @@ def awards(week: Week, mfacts: list[MatchupFacts]) -> list[Award]:
     return out
 
 
-def _game_changer_reason(loc, f: MatchupFacts, projections_up: bool) -> str:
+def _game_changer_reason(loc, f: MatchupFacts, projections_up: bool, toilet_bowl: bool = False) -> str:
     line, rid, _ = loc
-    win = f"in a {r2(f.margin)}-point win"
+    win = (f"for the higher score of a toilet bowl game, by {r2(f.margin)}" if toilet_bowl
+           else f"in a {r2(f.margin)}-point win")
     if not projections_up:
         return f"{line.name} scored {line.points} {win}."
     moved = any(
@@ -571,16 +580,24 @@ def season_history(week: Week, history: History | None = None) -> list[SeasonHis
 
 
 def _full_season_history(history: History, through: int) -> list[SeasonHistory]:
-    """Highs, lows, average, trend, and streak over weeks 1 to `through`."""
+    """Highs, lows, average, trend, and streak over weeks 1 to `through`.
+
+    A bracket week counts only the rosters with a game, so a roster with a bye there has no line that week. The
+    average covers the regular season only, and a bracket week has no trend.
+    """
     out = []
+    bracket_week = through in history.bracket_results
     for rid in sorted(history.weeks[through].scores):
+        if not _played(history, rid, through):
+            continue
         # A roster with no score in a week, such as a bye, adds no entry for that week.
         weekly = [
             (number, Decimal(str(history.weeks[number].scores[rid])))
             for number in range(1, through + 1)
-            if rid in history.weeks[number].scores
+            if rid in history.weeks[number].scores and _played(history, rid, number)
         ]
         points = [p for _, p in weekly]
+        regular = [p for number, p in weekly if number not in history.bracket_results]
         earlier, now = points[:-1], points[-1]
         recent = points[-TREND_WEEKS:]
         out.append(
@@ -591,22 +608,35 @@ def _full_season_history(history: History, through: int) -> list[SeasonHistory]:
                 weeks_over={t: sum(p > t for p in points) for t in (100, 110, 120)},
                 new_high=all(now > p for p in earlier),
                 new_low=all(now < p for p in earlier),
-                average=r2(float(sum(points) / len(points))),
-                trend=r2(float(sum(recent) / len(recent))),
+                average=r2(float(sum(regular) / len(regular))),
+                trend=None if bracket_week else r2(float(sum(recent) / len(recent))),
                 streak=streak(history, rid, through),
             )
         )
     return out
 
 
+def _played(history: History, roster_id: int, number: int) -> bool:
+    """True when the roster had a game in the week. Every roster plays each regular week."""
+    return number not in history.bracket_results or any(roster_id in pair for pair in history.weeks[number].pairs)
+
+
 def streak(history: History, roster_id: int, through: int) -> int:
-    """Wins (positive) or losses (negative) in a row, newest week back. Head-to-head only."""
+    """Wins (positive) or losses (negative) in a row, newest week back. Head-to-head only.
+
+    In a bracket week only a game of the winners bracket counts. A bye or a toilet bowl game ends the run there.
+    """
     run = 0
     for number in range(through, 0, -1):
-        game = head_to_head(history.weeks[number], roster_id)
-        if game is None:
-            continue
-        _, result = game
+        if number in history.bracket_results:
+            result = history.bracket_results[number].get(roster_id)
+            if result is None:
+                break
+        else:
+            game = head_to_head(history.weeks[number], roster_id)
+            if game is None:
+                continue
+            _, result = game
         if result == 0 or (run and result != (1 if run > 0 else -1)):
             break
         run += result
