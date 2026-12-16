@@ -162,6 +162,31 @@ class PartialJudgeTest(unittest.TestCase):
             self.assertNotRegex(body, r"(?i)orchestrator writes its reply")
 
 
+class CommentPassTest(unittest.TestCase):
+    STEPS = {BUILD / "SKILL.md": ("## Step 4: the builder", "## Step 5: the smoke run"),
+             FIX / "SKILL.md": ("## Step 2: the builder", "## Step 3: the smoke run")}
+
+    def builder_step(self, skill: Path) -> str:
+        start, end = self.STEPS[skill]
+        return text(skill).split(start, 1)[1].split(end, 1)[0]
+
+    def test_each_skill_starts_the_comment_agent_at_the_end_of_its_builder_step(self):
+        for skill in self.STEPS:
+            with self.subTest(skill=skill.parent.name):
+                step = self.builder_step(skill)
+                self.assertIn("`pstack:comment-sicko`", step)
+                self.assertGreater(step.index("pstack:comment-sicko"), step.index("STUCK"))
+
+    def test_each_comment_pass_keeps_a_docstring_and_a_use_line(self):
+        for skill in self.STEPS:
+            with self.subTest(skill=skill.parent.name):
+                step = self.builder_step(skill)
+                self.assertIn("no-comments", step)
+                self.assertIn("Python docstring", step)
+                self.assertIn("design/use-lines", step)
+                self.assertIn("One round only", step)
+
+
 
 class VerifyReportTest(unittest.TestCase):
     def report(self) -> str:
