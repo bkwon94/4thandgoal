@@ -8,6 +8,7 @@ import { ManagersIndex } from "@cpc/managers/page/managers-index";
 import { PageColumn } from "@cpc/design/parts/page-column";
 import { loadManagers, managersSeasons } from "@/lib/data/manager-data";
 import { latestAvatars } from "@/lib/data/rankings-data";
+import { finalSeeds } from "@/lib/data/season-end";
 import { managersHref } from "@/lib/routes";
 import { shellProps, pageTitle } from "@/app/shell-props";
 
@@ -34,6 +35,7 @@ export default async function ManagersPage({ params }: Props) {
           managers={managers}
           avatars={latestAvatars(managers.season)}
           managersHref={managersHref(season)}
+          seeds={finalSeeds(season)}
         />
       </PageColumn>
     </>

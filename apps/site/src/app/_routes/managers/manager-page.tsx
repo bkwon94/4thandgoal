@@ -13,6 +13,7 @@ import { ChapterRail } from "@cpc/design/parts/chapter-rail";
 import { avatarSrc } from "@cpc/league/images";
 import { loadManagers, managersSeasons, seasonManagersHref } from "@/lib/data/manager-data";
 import { latestAvatars } from "@/lib/data/rankings-data";
+import { finalSeeds } from "@/lib/data/season-end";
 import { managerHref, managersHref } from "@/lib/routes";
 import { shellProps, pageTitle } from "@/app/shell-props";
 
@@ -67,6 +68,7 @@ export default async function ManagerPage({ params }: Props) {
             teams={managers.managers.length}
             through={managers.through}
             scene={managerScene(manager)}
+            finalSeed={finalSeeds(season)?.[manager.roster_id]}
           />
         </div>
         <ManagerChapters

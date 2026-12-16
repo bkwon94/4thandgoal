@@ -1,6 +1,7 @@
 /**
  * The Power Rankings card of the home page: the top three teams of the last week, then a link to all teams.
  * Each row shows the rank, the avatar, the team, the record with the movement, and the playoff odds.
+ * Once the regular season is over, a row shows no odds, as the race is over.
  */
 import { Card } from "@cpc/design/parts/card";
 import { Avatar } from "@cpc/league/avatar";
@@ -18,10 +19,13 @@ export function TopThree({
   week,
   avatars,
   href,
+  final = false,
 }: {
   week: RankingsWeek;
   avatars: AvatarMap;
   href: string;
+  // True once the newest published week is a playoff week.
+  final?: boolean;
 }) {
   return (
     <Card className="py-sp-2">
@@ -39,10 +43,12 @@ export function TopThree({
                 <RecordLine row={row} />
               </span>
             </span>
-            <span className="text-row font-mono font-bold tabular-nums">
-              <span className="sr-only">Playoff odds </span>
-              <PlayoffOdds odds={row.odds} />
-            </span>
+            {!final && (
+              <span className="text-row font-mono font-bold tabular-nums">
+                <span className="sr-only">Playoff odds </span>
+                <PlayoffOdds odds={row.odds} />
+              </span>
+            )}
           </li>
         ))}
       </ol>

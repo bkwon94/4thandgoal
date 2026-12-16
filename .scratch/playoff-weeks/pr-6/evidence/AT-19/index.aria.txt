@@ -1,0 +1,45 @@
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-6/.scratch/playoff-weeks/pr-6/evidence/AT-19/index.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - heading "Managers" [level=1]
+  - text: 12 teams · through week 14
+  - group "Playoff Race":
+    - button "All 12" [pressed]:
+      - text: All
+      - superscript: "12"
+    - button "In 6":
+      - text: In
+      - superscript: "6"
+    - button "Out 6":
+      - text: Out
+      - superscript: "6"
+  - list "Index List":
+    - listitem:
+      - button "1 P u k a c h u Seed 1"
+    - listitem:
+      - button "2 T O P H E A V Y Seed 5"
+    - listitem:
+      - button "3 L i l F r i d g e Seed 6"
+    - listitem:
+      - button "4 T e t 2 H o l i d a y Seed 3"
+    - listitem:
+      - button "5 L i e u t e n a n t D a n ' s L e g s Seed 8"
+    - listitem:
+      - button "6 T o I n f i n i t y a n d B i j a n Seed 2"
+    - listitem:
+      - button "7 W o o d y ' s W o r l d Seed 9"
+    - listitem:
+      - button "8 S u p e r L a m a r i o B r o s Seed 7"
+    - listitem:
+      - button "9 M r . S t e i n f e l d & S o n s Seed 4"
+    - listitem:
+      - button "10 t o o t t o o t Seed 11"
+    - listitem:
+      - button "11 H o o k e d o n B o N i x Seed 12"
+    - listitem:
+      - button "12 W o r s t C h a s e S c e n a r i o Seed 10"
+- alert

@@ -18,6 +18,7 @@ export function RankingsScreen({
   rankings,
   avatars,
   managersHref,
+  finalWeek = null,
   shell,
   pageHref,
 }: {
@@ -25,6 +26,8 @@ export function RankingsScreen({
   rankings: Rankings | null;
   avatars: Readonly<Record<string, string>>;
   managersHref: string | null;
+  // The last week of the regular season once the newest published week is a playoff week.
+  finalWeek?: number | null;
   shell: ShellValues;
   // The href of this page, with the base path.
   pageHref: string;
@@ -47,7 +50,12 @@ export function RankingsScreen({
     <>
       <TopBand {...shell} pageHref={pageHref} />
       <PageColumn>
-        <PowerRankings weeks={rankings.weeks} avatars={avatars} managersHref={managersHref} />
+        <PowerRankings
+          weeks={rankings.weeks}
+          avatars={avatars}
+          managersHref={managersHref}
+          finalWeek={finalWeek}
+        />
       </PageColumn>
     </>
   );

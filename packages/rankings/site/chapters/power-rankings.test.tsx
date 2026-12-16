@@ -321,3 +321,53 @@ describe("Movement", () => {
     expect(document.querySelector("svg")?.dataset.arrow).toBe("down");
   });
 });
+
+describe("The final week", () => {
+  it("labels the last week Final, says the ranking ends with the regular season, and shows no odds", () => {
+    const { container } = render(
+      <PowerRankings weeks={rankings.weeks} avatars={avatars} finalWeek={lastWeek.week} />,
+    );
+    expect(slots()).toEqual([
+      ["eyebrow", `WEEK ${lastWeek.week} // POWER RANKINGS`],
+      ["title", "London Cooking"],
+      ["meta", "9-3 · Up4"],
+      ["stats", "RankingFinal"],
+    ]);
+    expect(screen.getByText("The ranking ends with the regular season.")).toBeTruthy();
+    const ladder = screen.getByRole("tabpanel");
+    expect(ladder.textContent).not.toContain("%");
+    expect(within(ladder).queryByText(/^Playoff/)).toBeNull();
+    expect(container.querySelectorAll("[data-odds-bar]")).toHaveLength(0);
+    expect(screen.queryByText("Odds = playoff")).toBeNull();
+  });
+
+  it("drops the bye and seed odds from an open card of the final week", () => {
+    render(<PowerRankings weeks={rankings.weeks} avatars={avatars} finalWeek={lastWeek.week} />);
+    const button = cardButton(lastWeek.rows[1].name);
+    fireEvent.click(button);
+    const panel = panelOf(button);
+    expect(panel.textContent).not.toMatch(/Bye|Seed/);
+  });
+
+  it("keeps the odds of an earlier week", () => {
+    render(<PowerRankings weeks={rankings.weeks} avatars={avatars} finalWeek={lastWeek.week} />);
+    const earlier = rankings.weeks.at(-2)!.week;
+    fireEvent.click(chip(earlier));
+    expect(slots()[3][1]).toMatch(/^Playoff/);
+    expect(screen.queryByText("The ranking ends with the regular season.")).toBeNull();
+  });
+
+  it("hides the line on the playoff odds on the final week, and an earlier week keeps it", () => {
+    render(<PowerRankings weeks={rankings.weeks} avatars={avatars} finalWeek={lastWeek.week} />);
+    const line = "Playoff odds from 5,000 simulated seasons.";
+    expect(screen.queryByText(line)).toBeNull();
+    fireEvent.click(chip(firstWeek.week));
+    expect(screen.getByText(line)).toBeTruthy();
+  });
+
+  it("shows no Final label while the regular season runs", () => {
+    render(<PowerRankings weeks={rankings.weeks} avatars={avatars} />);
+    expect(screen.queryByText("Final")).toBeNull();
+    expect(screen.queryByText("The ranking ends with the regular season.")).toBeNull();
+  });
+});
