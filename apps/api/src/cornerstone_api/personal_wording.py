@@ -7,8 +7,6 @@ import json
 
 from league.jev_port import ChoiceQuestion, NoulQuestion
 
-# What each fact of the slices means. Claude reads them as rules of INSTRUCTIONS, and the Jev check reads them in its
-# state, so the writer and the check read the same meaning of each fact.
 FACT_MEANINGS = {
     "rank": "A rank in `slot_ranks` or `part_ranks` is the place of the team among the teams of the league, where 1 "
             "is the best.",
@@ -43,7 +41,6 @@ Rules:
 - Call the person who runs another team "the manager" of that team.
 """
 
-# What each Topic asks of the text. The facts of each Topic are in FACT_GROUPS of personal_facts.py.
 TOPIC_ASKS = {
     "weak_spots": "Name the weakest positions of the team and each hole in its lineup, worst first. The weakest "
                   "position is the one with the worst `rank` in `slot_ranks`.",
@@ -64,8 +61,6 @@ TOPIC_ASKS = {
                  "`locked` player, say nothing about that thing.",
 }
 
-# The two Nouls of the Jev read of one free agent, in one request with one state: the team need and his facts. An add
-# and a stash are two judgments, so each has its own Noul, and code keeps a player when either is a yes.
 WAIVER_ADD = {
     "text": "Would {player} be a better start for {team} in week {week} than its starter in a slot that takes him?",
     "yes": "{player} has a real role on his NFL team in week {week}, and he would start for {team} over a weak "
@@ -79,28 +74,20 @@ WAIVER_STASH = {
     "no": "{player} is a backup behind a healthy starter with a small role, so in later weeks he would still sit "
           "behind the starters of {team}."}
 
-# The Choice of one pair of a bench player and a starter whose slot he can fill (decision ticket 07). Its two options are
-# the two players, and the state holds the Fact sheet of each by his name.
 SWAP_QUESTION = ("Which player will score more fantasy points this week in the scoring of this league, as the {slot} "
                  "of {team} in week {week}?")
 SWAP_BENCH = "{player}, on the bench of {team}. His Fact sheet is `players.{player}`."
 SWAP_STARTER = "{player}, the {slot} of {team} by projection. His Fact sheet is `players.{player}`."
-# The option of one player in the Choice of a typed "Start A or B?". The question is the Choice of a Swap, over the same
-# Fact sheets, and the pick is the player with the higher probability.
 COMPARE_OPTION = "{player}, a player of {team}. His Fact sheet is `players.{player}`."
-# What the comparison of two players asks of the text.
 COMPARE_ASK = ("Say which of the two players of `players` to start this week. `pick` is the player to start, from a "
                "read of the two Fact sheets, or null when neither can play. Start with \"Start\" and the full name of "
                "`pick`. Then give the reason in 1 to 3 short sentences from the facts of `facts` that favor him, each "
                "with its number as `facts` shows it, such as 24%. A player in `cannot_play` cannot play this week.")
-# What a Swap means, in the slice of Start or sit, so Claude and the Jev check read the same meaning.
 SWAP_MEANING = ("An entry of `lineup` with `swap_over` is a Swap: its player starts in place of the player named in "
                 "`swap_over`, who has the higher projection and goes to the bench, because a read of the two Fact "
                 "sheets says its player will score more this week. `projected_total_with_swaps` is the projected "
                 "total of the lineup with the Swaps.")
 
-# What each fact of the Fact sheet of a player means, in the slice of Start or sit and in the state of the Jev read, so
-# Claude, the read, and the check read the same meaning.
 FACT_SHEET_MEANINGS = {
     "projection": "The projected fantasy points of the player this week in the scoring of this league, from his "
                   "`projected_stat_line`.",

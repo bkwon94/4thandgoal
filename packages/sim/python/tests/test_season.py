@@ -10,7 +10,6 @@ from sim.published import SIM_FILE, read_sim, read_week_sim, sim_file, week_sim_
 from sim.season import SetResult, SimResult, SimStopped, rerun, season_sim
 
 SEASON = 2026
-# Eight rosters, 6 playoff spots and 2 byes, as in CPC and NorCal. The regular season ends at week 4.
 ROSTERS = range(1, 9)
 
 
@@ -26,8 +25,6 @@ def _flat(levels: dict[int, float], weeks: int = 4) -> dict[int, list[float]]:
     return {rid: [level] * weeks for rid, level in levels.items()}
 
 
-# The seeds follow the roster ID: roster 1 has the most wins. Roster 6, the 6th seed, scores the most each week, so
-# it wins every game it plays. Then roster 5 scores more than roster 4, so seed 5 beats seed 4.
 FINAL_RECORDS = {rid: (9 - rid, rid - 1, 400.0, 380.0) for rid in ROSTERS}
 LEVELS = {1: 100.0, 2: 99.0, 3: 98.0, 4: 90.0, 5: 95.0, 6: 150.0, 7: 80.0, 8: 70.0}
 
@@ -40,7 +37,6 @@ def _bracket_run(reseed: bool):
 
 def test_a_reseeded_bracket_gives_seed_1_the_lowest_seed_left_after_round_1():
     run = _bracket_run(reseed=True)
-    # Round 1: 3 v 6 and 4 v 5. Seeds 6 and 5 win, so seed 1 meets seed 6 and seed 2 meets seed 5.
     assert run.bracket[0] == [(3, 6), (4, 5)]
     assert run.bracket[1] == [(1, 6), (2, 5)]
     assert run.champion == 6
@@ -53,7 +49,6 @@ def test_a_fixed_bracket_gives_seed_1_the_winner_of_4_v_5():
     assert run.champion == 6
 
 
-# A league in its regular season: 2 weeks played, 2 weeks left, real spread, and a median game.
 SCORES = {rid: [100.0 + 7 * rid, 120.0 - 5 * rid] for rid in ROSTERS}
 RECORDS = {rid: (2 + rid % 3, 2 - rid % 3, 220.0 + rid, 200.0 + rid) for rid in ROSTERS}
 REMAINING = {3: [(1, 2), (3, 4), (5, 6), (7, 8)], 4: [(1, 3), (2, 4), (5, 7), (6, 8)]}
@@ -79,7 +74,6 @@ def test_the_counts_add_up_over_all_runs():
     for team in result.teams.values():
         assert sum(team.final_wins.values()) == pytest.approx(100, abs=0.5)
         assert team.title <= team.final
-    # Six seeds per run, each held by one team.
     for seed in range(1, 7):
         assert sum(team.seeds.get(seed, 0) for team in result.teams.values()) == pytest.approx(100, abs=0.5)
 
@@ -91,12 +85,10 @@ def test_the_sample_holds_the_first_runs_and_each_replays_from_its_scores():
     assert result.bracket_weeks == [5, 6, 7]
     for run in result.sample:
         assert all(len(scores) == 5 for scores in run.scores.values())
-        # Replay the regular season from the stored scores: the head-to-head game and the median game.
         wins = {rid: r[0] for rid, r in RECORDS.items()}
         points = {rid: r[2] for rid, r in RECORDS.items()}
         against = {rid: r[3] for rid, r in RECORDS.items()}
         for column, week in enumerate((3, 4)):
-            # A regular week holds a score for every roster. Only a bracket week holds None.
             scores = {rid: float(run.scores[rid][column] or 0.0) for rid in ROSTERS}
             assert all(run.scores[rid][column] is not None for rid in ROSTERS)
             for a, b in REMAINING[week]:
@@ -114,7 +106,6 @@ def test_the_sample_holds_the_first_runs_and_each_replays_from_its_scores():
 
 
 def test_a_tie_on_wins_and_points_for_goes_to_the_higher_points_against():
-    # Rosters 6 and 7 tie on wins and points for. Roster 7 has the higher points against, so it takes the 6th seed.
     records = {**FINAL_RECORDS, 7: (3, 5, 400.0, 390.0)}
     result = season_sim(_flat(LEVELS), records, {}, season=SEASON, week=4, settings=_settings(reseed=True), runs=1,
                         sample=1)
@@ -155,7 +146,6 @@ def test_sim_json_holds_the_names_the_odds_and_the_sample_and_reads_back(tmp_pat
     assert len(data.sample) == 10
     assert data.teams[1].roster_id == 1
     assert write_sim(sim_file(_sim(sample=10), names), tmp_path).read_bytes() == out.read_bytes()
-    # The season file keeps the shape that the midseason replay reads.
     assert b"effective_runs" not in out.read_bytes()
 
 
@@ -176,9 +166,6 @@ def _gap(weighted, reference: dict[int, float]) -> float:
                if weighted.teams[rid].status == "open")
 
 
-# The gaps allow for the noise of the two draws. At 20,000 runs the weighted sim keeps about 8,000 effective runs, so
-# the sample error of a 50 percent number is about 0.75 points for the two draws together. Over 24 seeds the mean gap
-# of each team is under 0.3 points, so the method has no bias.
 GAP = 2.0
 
 
@@ -188,9 +175,7 @@ def test_a_set_result_with_a_median_agrees_with_the_rejection_reference():
     reference, _, kept = rejection_odds(SCORES, RECORDS, REMAINING, _settings(reseed=True, median_game=True), 1,
                                         held, runs=100_000, seed=7)
     assert _gap(result, reference) <= GAP
-    # The weight keeps more of each draw than rejection does.
     assert kept / 100_000 < result.effective_runs / result.runs < 1
-    # Each stored run is a season where the set result holds: roster 1 loses to roster 2 and beats the median.
     for run in result.sample:
         ordered = sorted((_score(run, rid, 0) for rid in ROSTERS), reverse=True)
         assert _score(run, 1, 0) <= _score(run, 2, 0)
@@ -209,7 +194,6 @@ def test_a_set_result_in_a_league_with_no_median_game_agrees_with_the_rejection_
         assert _score(run, 8, 1) > _score(run, 6, 1)
 
 
-# The regular season is over, so the seeds are set: roster 4 meets roster 5 in round 1, in week 5.
 BRACKET_SCORES = {rid: [100.0 + 4 * rid, 112.0 - 3 * rid, 95.0 + rid] for rid in ROSTERS}
 
 
@@ -232,7 +216,6 @@ def test_a_set_bracket_game_agrees_with_the_rejection_reference():
 
 @pytest.mark.parametrize(("you", "week"), [(1, 5), (4, 6)])
 def test_a_bracket_game_whose_teams_are_not_set_raises(you, week):
-    # Roster 1 has a bye in week 5. The opponent of roster 4 in week 6 depends on the other game of round 1.
     with pytest.raises(ValueError, match=f"week {week} has no set teams"):
         season_sim(BRACKET_SCORES, FINAL_RECORDS, {}, season=SEASON, week=4, settings=_settings(reseed=True),
                    runs=200, you=you, set_results=[SetResult(week=week, game="win")])
@@ -265,7 +248,6 @@ def _week_file(tmp_path, **kwargs):
 def test_a_rerun_of_the_week_file_with_no_set_result_gives_the_numbers_of_the_file(tmp_path):
     result, file = _week_file(tmp_path)
     again = rerun(file, pages=[1])
-    # The file leaves out the weeks and the ladder of each page, so the file page equals the dump of the page.
     assert again.pages[1] == result.pages[1]
     assert again.pages[1].model_dump() == file.pages[1].model_dump()
     assert again.teams == result.teams

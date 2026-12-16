@@ -14,7 +14,6 @@ from sim.tunables import CLINCH_WAYS
 Pair = tuple[int, int]
 
 
-# One condition on the results of this week: ("game", winner, loser) or ("median", roster, "above" or "below").
 _Atom = tuple[str, int, int | str]
 
 
@@ -31,7 +30,6 @@ def clinch_lines(
     weight = [0.0] * len(sets)
     for w, winners, above in runs:
         i = index.get((winners, above if median_game else frozenset()))
-        # A tied game fits no set, so its run counts in no chance.
         if i is not None:
             weight[i] += w
     total = sum(w for w, _, _ in runs) or 1.0
@@ -67,7 +65,6 @@ def _every_set(rosters: list[int], pairs: Sequence[Pair], median_game: bool) -> 
     """Each set of results of the week: the winners, and the teams above the median. A winner outscores its loser, so a
     loser above the median has its winner above it too, and exactly half the league is above the line."""
     half = len(rosters) // 2
-    # Each game gives its winner and loser: both above, the winner alone above, or both below.
     sides = [(set(), set())]
     for a, b in pairs:
         grown = []
@@ -117,7 +114,6 @@ def _ways(rid, target, atoms, weight, total, count, pairs, median_game) -> list[
             if way is None:
                 continue
             rule, fit = way
-            # Drop each part that the way does not need, so "any loss" reads as one result.
             game, median, rule, fit = _pruned(game, median, rule, own_game, own_median, atoms, target, left)
             key = (mass(fit & left), (fit & left).bit_count(), -len(rule))
             if best is None or key > best[0]:

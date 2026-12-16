@@ -15,7 +15,6 @@ def remaining_schedule(season: int, week: int, *, client: Client) -> dict[int, l
     raw = load_raw(raw_dir(client.folder, season, week))
     parsed = parse_week(raw, week=week, team_count=client.settings.team_count, points_key=client.settings.points_key)
     last = client.settings.last_regular_week
-    # The next week's pairs sit apart from the schedule of the later weeks in the parsed week.
     pairs = {week + 1: list(parsed.next_matchups)} if week < last else {}
     pairs.update({number: list(games) for number, games in parsed.schedule.items() if week < number <= last})
     return pairs

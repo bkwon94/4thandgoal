@@ -41,14 +41,10 @@ from week.tunables import (
 
 logger = logging.getLogger(__name__)
 
-# A recent move adds this many points to the Game Changer score.
 MOVE_BONUS = 5
 UNDERPERFORMER_MIN_PROJECTION = 10
-# Weights for the Matchup of the Week signals.
 WEIGHTS = {"closeness": 0.4, "upset": 0.25, "table": 0.2, "stakes": 0.15}
-# A team on this many head-to-head wins or losses in a row puts a streak on the line. GLOSSARY.md, "Streak on the line".
 STREAK_ON_THE_LINE = 3
-# Both teams ranked this high or higher in the standings meet at the top of the table.
 TABLE_TOP = 4
 REASONS = {
     "closeness": "Closest Finish",
@@ -84,12 +80,10 @@ def ranks_before(
             losses[roster_id] -= 1
 
     for m in week.matchups:
-        # A tie against the opponent is neither a win nor a loss.
         for side, other in ((m.a, m.b), (m.b, m.a)):
             if side.points != other.points:
                 take_off(side.roster_id, side.points > other.points)
             points[side.roster_id] = sub(points[side.roster_id], side.points)
-    # The records of the table hold the median game only when the league scores one.
     if median_game:
         median = median_facts(week)
         for rid in median.above:
@@ -162,7 +156,6 @@ def matchup_of_the_week(
         if leads:
             top = max(leads, key=lambda k: scores[k])
         else:
-            # Only signals that can lead for a pick may name it.
             open_signals = [k for k in raw if 2 * shared[k] < len(signals)] or list(raw)
             top = max(
                 open_signals,
@@ -170,13 +163,11 @@ def matchup_of_the_week(
             )
         pick = Pick(matchup_id=f.matchup_id, reason=REASONS[top], scores=scores)
         total = sum(WEIGHTS[k] * v for k, v in raw.items())
-        # Highest total wins. A tie in total goes to the smallest margin.
         if best is None or (total, -f.margin) > (best[0], -best[1]):
             best = (total, f.margin, pick)
     return best[2]
 
 
-# A kicker or a defense is never a key starter. GLOSSARY.md, "Key starter".
 KEY_STARTER_POSITIONS = ("QB", "RB", "WR", "TE")
 
 
@@ -224,8 +215,6 @@ def _byes(
     for roster_id, roster in week.rosters.items():
         weeks = [history.weeks[w].starters.get(roster_id, []) for w in completed]
         keys = key_starters(weeks, roster)
-        # The roster players give the name and the NFL team, so a player with no lineup line, such as a player
-        # added after the games, is on the list too. A player with no NFL team the build knows has no bye.
         on_bye = [
             ByePlayer(player_id=pid, name=week.roster_players[pid][0], position=position, key=pid in keys,
                       rank=rank(pid) if rank is not None else None,
@@ -233,7 +222,6 @@ def _byes(
             for pid, position in roster.items()
             if pid in week.roster_players and bye_weeks.get(week.roster_players[pid][1]) == week.week + 1
         ]
-        # Key starters come first, then the rest by position rank, then by name. A player with no rank comes last.
         out[roster_id] = sorted(on_bye, key=lambda p: (not p.key, p.rank is None, p.rank or 0, p.name))
     return out
 
@@ -260,7 +248,6 @@ def next_week(
     byes = _byes(week, history, bye_weeks, rank)
     by_roster = {s.roster_id: s for s in table}
     ahead = {rid: by_week[week.week + 1] for rid, by_week in (projected or {}).items() if week.week + 1 in by_week}
-    # A tie in the total goes to the lower roster id, so the top four is the same on every build.
     top = set(sorted(ahead, key=lambda rid: (-ahead[rid], rid))[:SHOOTOUT_TOP])
     swing = {
         (s.a, s.b): abs(s.a_win - s.a_loss) + abs(s.b_win - s.b_loss) for s in (odds.swings if odds is not None else [])
@@ -272,7 +259,6 @@ def next_week(
         if a_id in top and b_id in top:
             stories.append(_story("shootout", totals=(one_decimal(ahead[a_id]), one_decimal(ahead[b_id]))))
         games.append((a, b, _sorted_storylines(stories)))
-    # sorted() is stable, so a tie in swing, score, and gap keeps the order of the schedule.
     ranked = sorted(
         range(len(games)),
         key=lambda i: (
@@ -301,7 +287,6 @@ def _storylines(week: Week, a: Standing, b: Standing, history: History | None, *
     out = []
     if history is not None and history.complete():
         for side in (a, b):
-            # The streak reads head-to-head games only, so the median game never counts.
             run = streak(history, side.roster_id, week.week)
             if abs(run) >= STREAK_ON_THE_LINE:
                 out.append(_story("streak", roster_id=side.roster_id, length=run))
@@ -309,7 +294,6 @@ def _storylines(week: Week, a: Standing, b: Standing, history: History | None, *
         if met is not None:
             number, winner, loser, margin = met
             out.append(_story("rematch", roster_id=winner, week=number, margin=margin))
-            # A tie has no loser, so it gives no revenge.
             if loser is not None:
                 out.append(_story("revenge", roster_id=loser, week=number, margin=margin))
     near = [s.roster_id for s in (a, b) if abs(s.games_from_cut) <= 1]
@@ -359,15 +343,12 @@ def _reason(week: Week, a: Standing, b: Standing, stories: list[Storyline]) -> s
     if len(clauses) == 1:
         text = " ".join(x for x in clauses[0] if x)
     elif clauses[0][0] is not None and clauses[0][0] == clauses[1][0]:
-        # One team leads both clauses, so the second clause drops its name.
         text = f"{clauses[0][0]} {clauses[0][1]} and {clauses[1][1]}"
     else:
         second = clauses[1]
         if stories[0].kind == stories[1].kind == "streak":
-            # The second streak drops the verb, so two long team names still fit in 25 words.
             second = (second[0], second[1].removeprefix("puts ").removesuffix(" on the line"))
         text = f"{' '.join(x for x in clauses[0] if x)}, and {' '.join(x for x in second if x)}"
-    # A reason that starts with a team name keeps the case of the name.
     if not any(text.startswith(t.name) for t in week.teams.values()):
         text = text[0].upper() + text[1:]
     return text
@@ -412,7 +393,6 @@ def awards(week: Week, mfacts: list[MatchupFacts], toilet_bowl: frozenset[int] =
     started = [x for x in located if x[0].started]
     projections_up = any(x[0].projection is not None for x in started)
 
-    # Each ranking lists (located line, reason) from best to worst.
     rankings: list[tuple[str, list[tuple[tuple[PlayerLine, int, int], str]]]] = []
 
     swing = [
@@ -492,10 +472,6 @@ def awards(week: Week, mfacts: list[MatchupFacts], toilet_bowl: frozenset[int] =
             ],
         ))
 
-    # Each award picks its own winner, so one player can win two awards. A reader expects the top scorer to be
-    # the top scorer, so the Top Scorer tile must stay true.
-    # The cap is AWARDS_PER_PLAYER. The awards pick in list order, and a later award skips a player who holds the
-    # cap and takes the next name. Top Scorer picks second, so the cap never moves it, and its tile stays true.
     awards_held: Counter[str] = Counter()
     out = []
     for key, ranked in rankings:
@@ -590,7 +566,6 @@ def _full_season_history(history: History, through: int) -> list[SeasonHistory]:
     for rid in sorted(history.weeks[through].scores):
         if not _played(history, rid, through):
             continue
-        # A roster with no score in a week, such as a bye, adds no entry for that week.
         weekly = [
             (number, Decimal(str(history.weeks[number].scores[rid])))
             for number in range(1, through + 1)

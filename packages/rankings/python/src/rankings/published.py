@@ -11,9 +11,7 @@ from league.models import Blurb, History, OddsResult, Team
 from league.standings_table import season_records
 from rankings.power_rankings import power_rankings
 
-# The season file has its own version, so a change to one file never breaks the reader of another.
 RANKINGS_SCHEMA_VERSION = 1
-# The keys of the odds object on a rankings row, in the order of the site type.
 RANKINGS_ODDS_KEYS = ("playoff", "bye", "seed", "status")
 
 log = logging.getLogger(__name__)
@@ -24,7 +22,6 @@ def _saved_rankings(path: Path) -> tuple[dict[tuple[int, int], list[dict]], dict
     A row with no odds gives no odds. An unreadable file gives none of either."""
     if not path.exists():
         return {}, {}
-    # A bad last file must not stop the new one. Its past blurbs and odds are lost, and the ranks are rebuilt.
     try:
         body = json.loads(path.read_text(encoding="utf-8"))
         rows = {(w["week"], row["roster_id"]): row for w in body["weeks"] for row in w["rows"]}
@@ -50,12 +47,10 @@ def render_rankings(
     season_dir = site_dir / str(season)
     out = season_dir / "rankings.json"
     saved, saved_odds = _saved_rankings(out)
-    # The engine gives the odds of one week only, so the other weeks keep what the last file has.
     fresh_odds = (
         {rid: t.model_dump(include=set(RANKINGS_ODDS_KEYS)) for rid, t in odds.teams.items()}
         if odds is not None else {}
     )
-    # Each sentence keeps its fact IDs, as the site type asks. The roster tag only picks the row.
     fresh: dict[int, list[dict]] = {}
     for sentence in blurb.sentences if blurb is not None else []:
         if sentence.roster_id is not None:
@@ -64,7 +59,6 @@ def render_rankings(
             )
     weeks = []
     for week, rows in power_rankings(history, history.week, median_game=median_game).items():
-        # The record of each week is the record as of that week, not as of the current one.
         records = season_records(history, week, median_game=median_game)
         weeks.append({"week": week, "rows": [
             {
@@ -82,7 +76,6 @@ def render_rankings(
             }
             for row in rows
         ]})
-        # The odds key is optional on a row, so a row with no odds leaves the key out, not null.
         for row in weeks[-1]["rows"]:
             row_odds = (
                 fresh_odds.get(row["roster_id"]) if week == current and odds is not None

@@ -25,7 +25,6 @@ from league.snapshot import load_snapshot
 PAST = Path(__file__).parent / "fixtures" / "nflverse_past"
 HENRY_GSIS, COLLINS_GSIS = "00-0032764", "00-0036554"
 COLLINS, KINCAID, WILSON = "7569", "10236", "8146"
-# The points for one reception in a half PPR league, as CPC plays.
 HALF_PPR = 0.5
 
 
@@ -42,10 +41,8 @@ def test_a_veteran_has_a_split_for_each_of_the_last_three_seasons(cache):
     assert splits[2].early == Split(points_per_game=12.84, games=7)
     assert splits[2].late == Split(points_per_game=18.83, games=9)
     assert splits[2].cold == Split(points_per_game=21.58, games=5)
-    # One cold game in 2023, and its week 1 to 8 count skips the bye week.
     assert splits[0].cold == Split(points_per_game=17.7, games=1)
     assert splits[0].early.games == 7
-    # He moved from TEN to BAL after 2023.
     assert [s.team for s in splits] == ["TEN", "BAL", "BAL"]
 
 
@@ -68,8 +65,6 @@ def _big_past_file(cache: Path, season: int, copies: int) -> None:
 
 @pytest.mark.serial
 def test_the_splits_of_many_players_read_each_past_season_file_once(cache):
-    # The Finder pick builds a sheet for each shortlist offer, so a full read of each past season file per player
-    # costs seconds. The splits of 20 players must take well under a second after the first read.
     for season in (2023, 2024, 2025):
         _big_past_file(cache, season, copies=200)
     first = season_splits(cache, 2026, HENRY_GSIS, HALF_PPR)
@@ -127,7 +122,6 @@ def test_the_sheet_holds_one_history_fact_with_each_season_and_its_game_count(sn
 
 def test_the_splits_read_the_reception_points_of_the_league(cache):
     half, standard, full = (season_splits(cache, 2026, HENRY_GSIS, points) for points in (HALF_PPR, 0.0, 1.0))
-    # Henry catches passes, so each point for a reception adds to his early split of 2025.
     assert standard[2].early.points_per_game < half[2].early.points_per_game < full[2].early.points_per_game
     assert half[2].early.points_per_game == pytest.approx(
         (standard[2].early.points_per_game + full[2].early.points_per_game) / 2, abs=0.01)
@@ -141,7 +135,6 @@ def test_the_history_fact_names_the_scoring_of_the_client(snap, trade):
 
 
 def test_a_player_with_no_past_season_has_no_history_fact(snap, trade):
-    # Garrett Wilson has no row in the slice, as a rookie has none in a real file. Dalton Kincaid has no gsis id.
     facts = trade_split_facts(trade, snap)
     assert f"{WILSON}.history" not in facts
     assert f"{KINCAID}.history" not in facts
@@ -166,7 +159,6 @@ def test_a_second_press_downloads_no_past_season_file(tmp_path):
     assert fetch_past_seasons(cache, 2026, _serve_from_slice(asked)) == [2023, 2024, 2025]
     assert [url.rsplit("/", 1)[-1] for url in asked] == [
         "stats_player_week_2023.csv.gz", "stats_player_week_2024.csv.gz", "stats_player_week_2025.csv.gz"]
-    # A file a year old is still final, so it never downloads again.
     for path in cache.iterdir():
         os.utime(path, (time.time() - 400 * 24 * 3600,) * 2)
     asked.clear()

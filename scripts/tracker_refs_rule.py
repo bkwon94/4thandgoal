@@ -9,7 +9,6 @@ from pathlib import PurePosixPath
 from tracker_files import CLOSED, Offense, features, in_folder, line_of, report, status
 
 BLOCKED_BY = re.compile(r"^(?:\*\*)?Blocked by:(?:\*\*)?(.*)$", re.MULTILINE)
-# A ticket number has two digits. A PR number such as #13 and a part of a date such as 2026-11-10 are no ticket number.
 NUMBER = re.compile(r"(?<![#\w-])(\d{2})(?![\w-])")
 TICKET_NAME = re.compile(r"^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 

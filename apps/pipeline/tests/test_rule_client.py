@@ -18,5 +18,4 @@ def test_each_client_file_passes_the_check(folder):
 
 
 def test_each_exported_schema_is_fresh():
-    # The kernel schema of league and the values schema of each package.
     check_schema_files(VALUE_MODELS)

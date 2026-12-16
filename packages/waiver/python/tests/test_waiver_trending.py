@@ -13,11 +13,9 @@ from league.provider.sleeper import fetch_week, load_raw
 from waiver.board import waiver_board
 
 BUILT = datetime(2026, 10, 20, 21, 0, tzinfo=ZoneInfo("America/New_York"))
-# The client the builds and fetches of these tests read.
 CLIENT = cpc_client()
 
 TRENDING_URL = "https://api.sleeper.app/v1/players/nfl/trending/add"
-# The league fields that the raw model needs, with no rosters, slots, or scoring.
 EMPTY_LEAGUE = {"roster_positions": [], "scoring_settings": {},
                 "settings": {"last_scored_leg": 0, "reserve_slots": 0, "waiver_budget": 100}}
 
@@ -42,7 +40,6 @@ def test_the_week_fetch_saves_the_trending_file(tmp_path):
                CLIENT.settings.last_season_week, CLIENT.settings.points_key, json_transport(_fake_trending_get(calls)))
     saved = json.loads((tmp_path / "raw" / "trending.json").read_text())
     assert saved == [{"player_id": "4046", "count": 41200}, {"player_id": "NYJ", "count": 9}]
-    # A query value is text on the wire.
     assert [dict(params) for url, params in calls if url == TRENDING_URL] == [{"lookback_hours": "24", "limit": "50"}]
     assert load_raw(tmp_path / "raw").file_json("trending") == saved
 
@@ -69,14 +66,11 @@ def _trending(raw) -> list[str]:
 
 def test_the_trending_bucket_follows_the_counts_and_skips_rostered_players(fixture_raw_dir):
     rostered = load_raw(fixture_raw_dir).rosters[0].players[0]
-    # Eight free agents at four positions, two each, so the per-position cap never stops one.
     positions = ("RB", "WR", "TE", "QB")
     players = {f"8000{i}": _player(positions[i % 4], f"Free Agent {i}") for i in range(8)}
-    # The rostered player looks like a pool player in every other way, so only his roster keeps him out.
     players[rostered] = _player("RB", "Rostered Back")
     counts = {"80003": 900, "80000": 41200, "80006": 75, "80001": 5000, "80004": 300,
               "80007": 12, "80002": 2200, rostered: 99999}
-    # 80005 has no trending row, so seven players have a count and the rostered player is out.
     assert _trending(_raw(fixture_raw_dir, players, counts)) == [
         "80000", "80001", "80002", "80003", "80004", "80006", "80007"]
 

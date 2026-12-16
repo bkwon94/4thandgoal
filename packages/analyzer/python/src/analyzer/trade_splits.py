@@ -19,14 +19,11 @@ from league.snapshot import Snapshot
 
 EARLY_WEEKS = (1, 8)
 LATE_WEEKS = (9, 17)
-# A cold game is outdoors at this temperature in F or below.
 COLD_F = 40
-# The roof values of a game under the open sky. A dome and a closed roof are never cold games.
 OUTDOOR_ROOFS = ("outdoors", "open")
 
 
 COLD_LABEL = "in cold games"
-# The words of the scoring of a league, by its points for one reception.
 SCORING_WORDS = {0.0: "standard", 0.5: "half PPR", 1.0: "full PPR"}
 
 
@@ -39,7 +36,6 @@ class Split(NamedTuple):
 class SeasonSplits(NamedTuple):
     """The splits of one player in one past season. A split with no game is None."""
     season: int
-    # The NFL team of his last regular season game of that season.
     team: str
     early: Split | None
     late: Split | None
@@ -50,8 +46,6 @@ def _split(points: list[float]) -> Split | None:
     return Split(round(sum(points) / len(points), 2), len(points)) if points else None
 
 
-# One regular season game of a player in a past season: the week, the team, the game id, and the standard points and
-# the full PPR points. The cache keeps both, so each league reads the points of its own scoring.
 class _Game(NamedTuple):
     week: int
     team: str
@@ -108,7 +102,6 @@ def season_splits(cache_dir: Path, season: int, gsis: str, reception_points: flo
     The reader counts the regular season games of the file. The schedules file gives the cold games, so with no
     schedules file a season has no cold split.
     """
-    # A cache with no past season file gives no split, so the reader skips the schedules file too.
     pasts = [past for past in past_seasons(season) if past_stats_path(cache_dir, past).exists()]
     if not pasts:
         return []
@@ -118,7 +111,6 @@ def season_splits(cache_dir: Path, season: int, gsis: str, reception_points: flo
     for past in pasts:
         early, late, cold, team = [], [], [], ""
         for game in _season_games(past_stats_path(cache_dir, past)).get(gsis, []):
-            # The rows run in week order, so the last row names the team he ended the season with.
             team = game.team
             points = game.points(reception_points)
             if EARLY_WEEKS[0] <= game.week <= EARLY_WEEKS[1]:

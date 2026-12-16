@@ -14,8 +14,6 @@ from league.values import LeagueValues
 
 ROOT = Path(__file__).resolve().parents[3]
 FIXTURE_LEAGUE = Path(__file__).parent / "fixtures" / "2026" / "week-06" / "raw" / "league.json"
-# The tests of one package run in the env of that package, with no other core package, so the fixture checks only
-# the league table. test_rule_client checks each table of each client.toml with the full list of the pipeline.
 FIXTURE_MODELS = (LeagueValues,)
 
 

@@ -16,13 +16,8 @@ from league.jev import JEV
 from league.jev_port import JevError
 
 QUESTIONS = Path(__file__).parent / "fixtures" / "route-questions.json"
-# The spec asks for at least 35 of 40, a share of 87.5%. The bar keeps that share over the 59 scored questions, rounded
-# up to 52. It asserts no single probability.
 SCORED = 59
 HITS_NEEDED = 52
-# The spec of site-answer asks for at least 20 of the 22 site questions on the site route, each with its right page,
-# and for no one of the 18 traps on the site route. Brian lets one trap reach its page: "show me the power rankings"
-# scored 0.78 to 0.81 on the site Noul, and its Site answer links to the same page as its Topic Answer (PRD item 6).
 SITE_QUESTIONS = 22
 SITE_HITS_NEEDED = 20
 TRAPS = 18
@@ -62,15 +57,13 @@ def _shown(route: Route | str) -> str:
 def test_the_route_eval_hits_at_least_52_of_59():
     data = json.loads(QUESTIONS.read_text())
     teams = data["teams"]
-    # The site sends the pages of the client with each question, so the old bar holds with them in the state.
     pages = _site_pages(data["pages"])
 
     def ask(question: dict) -> Route | str:
         try:
-            # A follow-up case holds the earlier turns of its Thread, as the site sends them.
             turns = [Turn(**turn) for turn in question.get("turns", [])]
             return route_question(JEV, question["text"], teams, data["season"], data["week"], turns, pages)
-        except JevError as error:  # a failed request is an error row, never a hit
+        except JevError as error:
             return f"ERROR {error}"
 
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -106,7 +99,7 @@ def test_the_site_set_routes_20_of_22_site_questions_to_their_page_and_keeps_eac
     def ask(question: dict) -> Route | str:
         try:
             return route_question(JEV, question["text"], data["teams"], site["season"], site["week"], None, pages)
-        except JevError as error:  # a failed request is an error row, never a hit
+        except JevError as error:
             return f"ERROR {error}"
 
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -123,7 +116,6 @@ def test_the_site_set_routes_20_of_22_site_questions_to_their_page_and_keeps_eac
             site_hits += hit
             old = "-"
         else:
-            # A trap keeps its old route when the site row does not take it. The old table under it does not change.
             trap_count += 1
             allowed = TRAP_PAGES.get(question["text"])
             hit = is_route and (route.kind != "site" or (allowed is not None and _hit(allowed, route)))

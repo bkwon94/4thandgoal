@@ -74,24 +74,19 @@ def _last_week_odds(client):
 
 
 def test_a_league_with_no_median_game_counts_one_win_a_week_left_in_the_odds():
-    # One win in the last week takes roster 12 to 9, under the 10 wins of the last spot, so it is out.
     off = _last_week_odds(cpc_client(median_game=False)).teams[12]
     assert (off.status, off.playoff, off.bye) == ("out", 0, 0)
-    # With the median game, two wins take it to 10, level with the last spot, so it is still open.
     assert _last_week_odds(cpc_client()).teams[12].status == "open"
 
 
-# Rosters 5 to 12 score 100 to 107, so the median of a week with rosters 1 to 4 under 100 is 101.5.
 FILLERS = {rid: 95.0 + rid for rid in range(5, 13)}
 PAIRS = [(1, 2), (3, 4), (5, 6), (7, 8), (9, 10), (11, 12)]
 
 
 def test_a_league_with_no_median_game_drops_the_median_weight_from_the_power_form():
-    # Roster 1 beats roster 2, 99 to 90, under the median of 101.5. With no median game, that is its only game.
     week = PastWeek(week=1, scores=FILLERS | {1: 99.0, 2: 90.0, 3: 91.0, 4: 92.0}, pairs=PAIRS, points={},
                     projections={}, stats={}, moves=[])
     row = next(r for r in power_rankings(History(week=1, weeks={1: week}), 1, median_game=False)[1] if r.roster_id == 1)
-    # The streak is one head-to-head win, 2 of a cap of 2 times 3 weeks. The weighted record is 2-0. All-play is 3-8.
     streak = (2 + 6) / 12
     assert row.values["form"] == pytest.approx((streak + 1 + 3 / 11) / 3)
     assert (row.head_to_head, row.median) == ((1, 0), None)
@@ -119,7 +114,6 @@ def test_a_league_with_no_median_game_counts_one_game_a_week_in_the_managers_rec
     published = build(median_game=False)
     managers = _read(published / "managers.json")["managers"]
     assert [m["wins"] + m["losses"] for m in managers] == [WEEKS] * 12
-    # The managers record and the rankings record agree on each team.
     rows = _read(published / "rankings.json")["weeks"][-1]["rows"]
     assert {m["roster_id"]: (m["wins"], m["losses"]) for m in managers} == {
         row["roster_id"]: (row["wins"], row["losses"]) for row in rows}

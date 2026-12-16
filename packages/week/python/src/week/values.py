@@ -14,9 +14,7 @@ class WeekValues(PackageValues):
 
     package: ClassVar[str] = "week"
 
-    # The fee of last place, in dollars. The toilet bowl final decides it.
     last_place_fee: PositiveInt | None = None
-    # The fee of the place before last, in dollars.
     second_last_place_fee: PositiveInt | None = None
 
     @model_validator(mode="after")

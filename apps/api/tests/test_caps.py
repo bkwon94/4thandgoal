@@ -21,14 +21,12 @@ from test_free_answer import (
 
 from cornerstone_api.caps import LEAGUE_LINE, TEAM_LINE, Caps
 
-# The fixture of the free answer tests: a repo with the saved weeks 1 to 5 of the recorded season.
 repo = test_free_answer.repo
 
 ASK = "/clients/cpc/ask"
 LIL_FRIDGE = 3
 BO_GIRDS = 6
 QUESTION = "highest scoring team this season"
-# The words that cap copy never holds: no manager, and no internal name (the copy rules of the spec).
 INNER_NAMES = ("jev", "advisor", "finder", "rival", "brian")
 
 
@@ -53,7 +51,6 @@ def _names(api) -> list[str]:
 
 
 def test_at_25_answers_today_the_route_gives_the_team_line_with_3_closest_topics(repo, fixture_raw_dir, caplog):
-    # AT-37: the store holds 25 Answers of Lil Fridge today, so the route stops before any Claude call.
     api, script, caps = _setup(repo, fixture_raw_dir)
     _fill_team(caps, LIL_FRIDGE, 25)
     with caplog.at_level(logging.INFO, logger="cornerstone_api"):
@@ -63,7 +60,6 @@ def test_at_25_answers_today_the_route_gives_the_team_line_with_3_closest_topics
     assert len(body["closest"]) == 3 and body["closest"][0] == "playoff_race"
     assert script.requests == []
     assert "no Claude call" in caplog.text
-    # The line names no manager and no internal name.
     assert not any(word in body["line"].lower() for word in (*_names(api), *INNER_NAMES))
 
 
@@ -96,7 +92,6 @@ def test_the_team_cap_is_per_team_and_starts_again_the_next_day(repo, fixture_ra
 
 
 def test_an_honest_miss_of_a_free_answer_costs_the_league_but_not_the_team(repo, fixture_raw_dir):
-    # The PRD: an honest miss does not count toward the team cap. Its Claude cost still counts toward the league cap.
     api, _, caps = _setup(repo, fixture_raw_dir, passes=[False, False])
     chunks = _chunks(_ask(api, QUESTION))
     assert any(c["type"] == "data-miss" for c in chunks)
@@ -122,8 +117,6 @@ def _site_choice(key: str, question, state: dict) -> dict[str, float]:
 
 
 def test_a_site_route_makes_no_claude_call_writes_no_miss_and_leaves_each_cap_count(repo, fixture_raw_dir):
-    # AT-18: the site Noul is 0.9 and the page Choice is the analyzer. Lil Fridge sits at the team cap of 25, so a
-    # route that read a cap would give the cap line.
     script = Script("standings", {}, _leader)
     api = _api(repo, fixture_raw_dir, FakeJev(answer=_site_noul, choose=_site_choice), script.model())
     caps = api.app.state.askers["cpc"].caps
@@ -139,7 +132,6 @@ def test_a_site_route_makes_no_claude_call_writes_no_miss_and_leaves_each_cap_co
 
 
 def test_cpc_at_25_dollars_gets_the_league_line_and_norcal_at_0_still_answers(repo, fixture_raw_dir, tmp_path):
-    # AT-38: each league has its own store, so the budget of one never stops the other.
     api, script, caps = _setup(repo, fixture_raw_dir)
     caps.record(None, 25.00, NOW, counts=False)
     body = _route(api).json()
@@ -162,7 +154,6 @@ def test_the_league_cap_starts_again_on_the_first_of_the_month(repo, fixture_raw
 
 
 def test_the_pass_of_20_dollars_logs_one_alert_and_a_later_answer_logs_no_second(repo, fixture_raw_dir, caplog):
-    # AT-39: $19.90 this month, then a free answer of CPC takes the cost past $20.00. The alert sends no email.
     api, _, caps = _setup(repo, fixture_raw_dir, passes=[True, True])
     caps.record(None, 19.90, NOW, counts=False)
     with caplog.at_level(logging.WARNING, logger="cornerstone_api"):
@@ -177,7 +168,6 @@ def test_the_pass_of_20_dollars_logs_one_alert_and_a_later_answer_logs_no_second
 def test_the_alert_holds_across_a_restart(repo, fixture_raw_dir, caplog):
     _, _, caps = _setup(repo, fixture_raw_dir)
     caps.record(None, 20.50, NOW, counts=False)
-    # The first pass logs the alert of the month. A new store on the same file, as after a deploy, logs none.
     caplog.clear()
     again = Caps(caps.path, "cpc")
     with caplog.at_level(logging.WARNING, logger="cornerstone_api"):

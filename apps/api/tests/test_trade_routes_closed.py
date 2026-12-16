@@ -39,7 +39,6 @@ AFTER_CPC_LOCK = datetime(2026, 11, 24, 12, 0, tzinfo=EASTERN)
 CLIENTS = Path(__file__).resolve().parents[3] / "clients"
 FIND = {"season": 2026, "asker": 4, "partner": 5}
 ROSTER = {"roster_id": LIL_FRIDGE}
-# Each trade route with its method and a valid body, as AT-14 lists them.
 ROUTES = [
     ("POST", "analyze", TRADE),
     ("POST", "find", FIND),
@@ -81,7 +80,6 @@ def _api(settings, sources, jev, counts: Counts, slug: str = "cpc") -> TestClien
     cpc = _here(sources, settings)
     client = CLIENT
     if slug != "cpc":
-        # NorCal reads its real client.toml, so it has its real Lock, on the fixture league of cpc.
         client = cpc.client.model_copy(update={"slug": slug, "values": read_client_values(CLIENTS / slug, VALUE_MODELS)})
         cpc = dataclasses.replace(cpc, client=client)
         settings = dataclasses.replace(settings, passphrases={slug: SECOND_HEADERS["X-League-Passphrase"]})
@@ -101,7 +99,6 @@ def _call(api: TestClient, route: str, method: str, body, slug: str = "cpc", hea
 @pytest.mark.parametrize(("method", "route", "body"), ROUTES)
 def test_each_trade_route_of_cpc_answers_410_with_the_closed_body_after_its_lock(settings, sources, jev, monkeypatch,
                                                                                 method, route, body):
-    # AT-14.
     _set_clock(monkeypatch, AFTER_CPC_LOCK)
     response = _call(_api(settings, sources, jev, Counts()), route, method, body)
     assert response.status_code == 410
@@ -123,7 +120,6 @@ def test_the_teams_route_stays_open_after_the_lock(settings, sources, jev, monke
 
 
 def test_a_refused_call_makes_no_jev_call_and_no_claude_call(settings, sources, jev, monkeypatch):
-    # AT-16.
     _set_clock(monkeypatch, AFTER_CPC_LOCK)
     counts = Counts()
     api = _api(settings, sources, jev, counts)
@@ -141,7 +137,6 @@ def test_the_old_path_with_no_client_answers_closed_as_cpc(settings, sources, je
 
 
 def test_the_fair_warm_up_never_warms_a_closed_client(settings, sources, monkeypatch, caplog):
-    # AT-17.
     _set_clock(monkeypatch, AFTER_CPC_LOCK)
     jev = FakeJev()
     cpc = test_api.with_week_9_chart(_here(sources, settings))
@@ -165,7 +160,6 @@ def test_a_press_or_the_trade_wire_never_wakes_the_warm_up_of_a_closed_client(se
 
 
 def test_the_suggestions_of_a_closed_client_hold_no_trade_fact_and_ask_no_sell_read(settings, sources, monkeypatch):
-    # AT-18.
     _publish_topics(settings)
     _set_clock(monkeypatch, AFTER_CPC_LOCK)
     jev = FakeJev()
@@ -178,7 +172,6 @@ def test_the_suggestions_of_a_closed_client_hold_no_trade_fact_and_ask_no_sell_r
 
 
 def test_the_norcal_trade_check_still_grades_the_day_before_its_lock(settings, sources, jev, monkeypatch):
-    # AT-21.
     _set_clock(monkeypatch, datetime(2026, 12, 14, 12, 0, tzinfo=EASTERN))
     api = _api(settings, sources, jev, Counts(), "norcal")
     response = _call(api, "trade-check", "POST", {"question": SURE_TRADE, **ROSTER}, "norcal", SECOND_HEADERS)
@@ -188,7 +181,6 @@ def test_the_norcal_trade_check_still_grades_the_day_before_its_lock(settings, s
 
 
 def test_the_norcal_trade_check_is_410_one_second_after_its_lock(settings, sources, jev, monkeypatch):
-    # AT-22.
     _set_clock(monkeypatch, datetime(2026, 12, 15, 0, 0, 1, tzinfo=EASTERN))
     api = _api(settings, sources, jev, Counts(), "norcal")
     response = _call(api, "trade-check", "POST", {"question": SURE_TRADE, **ROSTER}, "norcal", SECOND_HEADERS)

@@ -8,9 +8,7 @@ from dataclasses import dataclass
 
 from cornerstone_api.free_wording import plain_text
 
-# The kind of the block. The site picks the view of the comparison from it.
 COMPARISON_KIND = "comparison"
-# The positions that gain from a pass-heavy team. A RB gains from a run-heavy team.
 PASS_POSITIONS = frozenset({"QB", "WR", "TE"})
 
 
@@ -44,7 +42,6 @@ def _usage(key: str) -> Callable[[dict], float | None]:
 
 FACTS = [
     Fact("projection", "Projection", lambda sheet: sheet.get("projection"), _points),
-    # More points allowed to his position is a softer matchup for the player.
     Fact("defense", "Defense allows", lambda sheet: (sheet.get("defense_against_position") or {}).get("allowed_per_game"),
          _points),
     Fact("team_points", "Team points", lambda sheet: sheet.get("team_projected_points"), _points),
@@ -78,8 +75,6 @@ def compare_facts(sheets: list[dict]) -> list[dict]:
         rows.append(_row(fact.key, fact.label, values, fact.shown, _winner(values, fact.higher_wins)))
     shares = [sheet.get("team_pass_share") for sheet in sheets]
     if any(share is not None for share in shares):
-        # A pass-heavy team wins this fact for a QB, a WR, or a TE, and a run-heavy team for a RB, so two players who
-        # gain from different tilts have no side that wins it.
         gains = {sheet.get("position") in PASS_POSITIONS for sheet in sheets}
         winner = _winner(shares, gains == {True}) if len(gains) == 1 else None
         rows.append(_row("pass_share", "Team pass share", shares, _percent, winner))

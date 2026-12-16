@@ -16,16 +16,13 @@ PLAYERS = {f"p{rid}": PlayerCard(player_id=f"p{rid}", name=f"Back {rid}", positi
 
 
 def _week(number: int, scores: dict[int, float], pairs: list[tuple[int, int]]) -> PastWeek:
-    # Each team starts one back, who scores the team's points.
     return PastWeek(week=number, scores=scores, pairs=pairs, points={f"p{rid}": s for rid, s in scores.items()},
                     projections={}, stats={}, moves=[], positions={f"p{rid}": "RB" for rid in scores},
                     starters={rid: [f"p{rid}"] for rid in scores}, rosters={rid: [f"p{rid}"] for rid in scores})
 
 
 HISTORY = History(week=2, weeks={
-    # The line is the 2nd back, 100. Back 3 scores 50 over it.
     1: _week(1, {1: 100.0, 2: 99.5, 3: 150.0, 4: 60.0}, [(1, 2), (3, 4)]),
-    # The line is 80. Back 3 scores 10.2 over it. Two and Four tie, so the tie is no loss and no margin.
     2: _week(2, {1: 80.0, 2: 70.0, 3: 90.2, 4: 70.0}, [(1, 3), (2, 4)]),
 })
 
@@ -90,7 +87,6 @@ def test_the_mvp_names_the_player_id_for_the_headshot_and_no_other_award_has_one
 def test_most_active_counts_adds_and_trades_and_set_and_forget_has_the_fewest_moves():
     awards = _awards()
     assert (awards["most-active"].team, awards["most-active"].value) == ("One", 3)
-    # A failed claim is no move, so Three and Four tie at 0, and the name breaks the tie.
     assert (awards["set-and-forget"].team, awards["set-and-forget"].value) == ("Four", 0)
 
 

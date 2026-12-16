@@ -6,9 +6,7 @@ import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-# The suffixes after a last name, such as "Jr." in "Mike Washington Jr.". A question names a player without them.
 SUFFIXES = frozenset({"jr", "sr", "ii", "iii", "iv", "v"})
-# The words of a start question that are never a name, even when a rostered player has that last or first name.
 NOT_NAMES = frozenset({"start", "sit", "or", "and", "the", "a", "i", "my", "me", "who", "should", "this", "week",
                        "flex", "over", "vs", "bench", "play", "in", "at"})
 

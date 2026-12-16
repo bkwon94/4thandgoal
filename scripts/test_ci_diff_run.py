@@ -49,13 +49,11 @@ class TheFirstJob(unittest.TestCase):
                 self.assertIn(f"\n    if: needs.select.outputs.{name} == 'true'\n", "\n" + job)
 
     def test_the_rule_tests_job_needs_the_select_job_and_runs_only_off_a_pull_request(self):
-        # AT-14: on a PR, the jobs rule-tests-python and rule-tests-site run the tests, so no job waits for select.
         job = "\n" + job_text("rule-tests")
         self.assertIn("\n    needs: select\n", job)
         self.assertIn("\n    if: github.event_name != 'pull_request' && needs.select.outputs.rule-tests == 'true'\n", job)
 
     def test_the_select_step_fails_when_the_rule_crashes(self):
-        # The runner starts a run block with "bash -e", so a pipe into tee must not hide the exit code of the rule.
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder) / "scripts").mkdir()
             (Path(folder) / "scripts/ci_select.py").write_text("raise SystemExit(1)\n")
@@ -65,7 +63,6 @@ class TheFirstJob(unittest.TestCase):
         self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_the_scripts_job_waits_for_no_job_and_runs_the_slow_tests_only_off_a_pull_request(self):
-        # AT-14: the job starts beside the select job. Story 17: a PR runs the scripts lane, which leaves out scripts/slow/.
         job = job_text("scripts")
         self.assertNotIn("needs:", job)
         self.assertRegex(job, r"if: github\.event_name != 'pull_request'\n\s+run: make check-scripts\n")
@@ -75,7 +72,6 @@ class TheFirstJob(unittest.TestCase):
     def test_the_make_target_of_the_scripts_lane_runs_the_lane(self):
         target = re.search(r"^check-scripts-lane:.*\n\t(.*)", MAKEFILE, re.M)
         self.assertIsNotNone(target)
-        # AT-14: -v names each test, so the CI log names the tracker rule tests of scripts/.
         self.assertIn("$(scripts-lane) -v", target.group(1))
         self.assertIn("python3 -B scripts/scripts_lane.py scripts", MAKEFILE)
 
@@ -83,7 +79,6 @@ class TheFirstJob(unittest.TestCase):
         self.assertIn("BUN_TEST_BASE: ${{ needs.select.outputs.site-unit-base }}", job_text("site-unit"))
 
     def test_the_rule_tests_job_runs_the_python_tests_and_off_a_pull_request_the_site_tests_of_the_selection(self):
-        # A push, such as a weekly publish, runs its site tests here, so a full run starts no rule-tests-site job.
         job = job_text("rule-tests")
         self.assertIn("${{ needs.select.outputs.python-tests }}", job)
         self.assertIn("${{ needs.select.outputs.site-tests }}", job)
@@ -92,7 +87,6 @@ class TheFirstJob(unittest.TestCase):
             self.assertIn("bun test --isolate $(printf '../../%s ' $SITE_TESTS)", job_text(name))
 
     def test_the_site_rule_tests_job_waits_for_no_job_and_runs_the_select_rule_itself(self):
-        # AT-14: the setup of Node, pnpm, and Bun takes about 12 s, so the job starts beside the select job.
         job = job_text("rule-tests-site")
         self.assertNotIn("needs:", job)
         self.assertIn("\n    if: github.event_name == 'pull_request'\n", "\n" + job)
@@ -101,7 +95,6 @@ class TheFirstJob(unittest.TestCase):
         self.assertIn("${{ steps.select.outputs.site-tests }}", job)
 
     def test_the_python_rule_tests_job_waits_for_no_job_and_runs_the_select_rule_itself(self):
-        # AT-14: a wait for the select job costs one more runner start, about 10 s of the 30 s of a records-only PR.
         job = job_text("rule-tests-python")
         self.assertNotIn("needs:", job)
         self.assertIn("\n    if: github.event_name == 'pull_request'\n", "\n" + job)
@@ -117,12 +110,10 @@ class TheGate(unittest.TestCase):
         self.assertEqual(sorted(needs), sorted(["select", "scripts", "rule-tests", "rule-tests-python", "rule-tests-site", *JOBS]))
 
     def test_the_gate_passes_when_the_rule_skips_a_job(self):
-        # AT-15.
         run = gate("success success skipped skipped success")
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_the_gate_fails_when_a_selected_job_fails_or_is_cancelled(self):
-        # AT-16.
         for result in ("failure", "cancelled"):
             with self.subTest(result=result):
                 run = gate(f"success skipped {result}")
@@ -138,7 +129,6 @@ class TheGate(unittest.TestCase):
         self.assertIn("FULL: ${{ needs.select.outputs.full }}", job_text("check"))
 
     def test_no_step_of_the_gate_reads_the_last_run_on_main(self):
-        # AT-22: a PR can merge while main is red.
         self.assertNotIn("gh ", job_text("check"))
         self.assertNotIn("main_run", WORKFLOW)
 

@@ -6,7 +6,6 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
 
-# The caps of a block. A block fits the Answer card of a phone, so a long table or a long label cannot reach the page.
 ROWS_MAX = 12
 COLUMNS_MAX = 4
 STATS_MAX = 4
@@ -85,12 +84,9 @@ class ReadyBlock(_Shape):
     block_id: Annotated[str, Field(min_length=1, max_length=LABEL_MAX * 2)]
 
 
-# The kind picks the shape, so a bad block fails its validation in the display tool and never reaches the page.
 Block = Annotated[ListBlock | TableBlock | PlayerBlock | ReadyBlock, Field(discriminator="kind")]
 BLOCK = TypeAdapter(Block)
 
-# What a row sentence of the check means. It rides in the check state beside the rows, so the check reads the block
-# as the manager does (ticket 26).
 BLOCK_MEANING = ("Each sentence of `answer` that starts with \"Row\" or \"The player card\", or with a player name and a "
                  "colon, is one row of a block that the site shows under the text, as a plain sentence. A list row "
                  "is its rank, its name, a small tag such as the position or the NFL team, and its value, which the "
@@ -103,7 +99,6 @@ def row_sentences(block: Block | None) -> list[str]:
     """Each row of `block` as one plain sentence, such as "Row 1 of the list "Season points": Kenneth Walker III, RB,
     142.3." A player card gives its head, one sentence per stat, and its note."""
     if block is None or isinstance(block, ReadyBlock):
-        # Code built a ready block from the tool results, so the check reads them and no row sentence.
         return []
     if isinstance(block, ListBlock):
         return [f"Row {row.rank} of the list \"{block.title}\": {row.name}, {row.tag}, {row.value}."

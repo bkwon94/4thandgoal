@@ -9,7 +9,6 @@ from sim.season import SetResult, season_sim
 
 SEASON = 2026
 ROSTERS = range(1, 9)
-# A league in its regular season: 2 weeks played, 2 weeks left, as in test_page.py.
 SCORES = {rid: [100.0 + 7 * rid, 120.0 - 5 * rid] for rid in ROSTERS}
 RECORDS = {rid: (2 + rid % 3, 2 - rid % 3, 220.0 + rid, 200.0 + rid) for rid in ROSTERS}
 REMAINING = {3: [(1, 2), (3, 4), (5, 6), (7, 8)], 4: [(1, 3), (2, 4), (5, 7), (6, 8)]}
@@ -36,7 +35,6 @@ def test_each_finish_list_runs_from_all_wins_to_none_and_sums_to_100(sim):
     for rid, page in sim.pages.items():
         for goal in page.goals:
             finishes = page.finishes[goal]
-            # Two weeks left with a median game: 4-0 down to 0-4.
             assert [f.more_wins for f in finishes] == [4, 3, 2, 1, 0]
             assert sum(f.chance for f in finishes) == pytest.approx(100, abs=1)
             wins, losses = RECORDS[rid][:2]
@@ -70,7 +68,6 @@ def test_each_path_names_1_to_3_other_teams_with_400_runs_and_reaches_90_unless_
             assert path.runs >= 400
             assert path.odds > finish.odds
             assert path.odds >= 90 or len(teams) == 3 or finish.case == "best"
-            # A condition is a final record at most: the team ends at the record or worse.
             for c in path.conditions:
                 wins, losses = RECORDS[c.roster_id][:2]
                 assert c.record[0] - wins + c.record[1] - losses == 4 and c.record[0] - wins < 4
@@ -127,8 +124,6 @@ def test_a_week_plan_has_one_row_per_week_left_and_its_results_add_up_to_its_fin
 
 
 def test_each_row_of_a_week_plan_holds_the_score_to_beat_of_its_result(sim):
-    # AT-12. A win row holds the scores to beat the opponent, and a row above the median holds the scores to beat the
-    # median, as the Score to beat of the page gives them. A loss row and a median miss hold none.
     kinds = set()
     for page, _, _, plan in _plans(sim):
         beat = {s.week: s for s in page.score_to_beat}
@@ -162,7 +157,6 @@ def test_each_game_to_root_for_in_a_plan_is_another_game_of_its_week(sim):
 
 
 def test_a_plan_with_one_order_says_the_order_matters():
-    # A Finish of every win or of no win has one order of results, which holds all its runs.
     plain = _sim(median_game=False, runs=3_000)
     for page in plain.pages.values():
         for finish in page.finishes["seed-1"]:
@@ -185,9 +179,6 @@ def test_a_league_with_no_median_game_has_no_median_score_to_beat():
 
 
 def test_the_try_it_odds_of_a_plan_equal_a_what_if_of_the_plan_within_the_error_of_the_sample():
-    # The plan of the most likely Finish of the spot of each team with a Path. "Try it" reads the runs that follow
-    # the plan, and the What-if draws them with weights, so the two agree within the error of the sample of the plan.
-    # At 30,000 runs a plan holds about 3,000 runs, and 3 points is about 3 standard errors of the gap.
     big = _sim(runs=30_000)
     checked = 0
     for page in big.pages.values():

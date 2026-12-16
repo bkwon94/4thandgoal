@@ -11,13 +11,11 @@ def _week(number: int, scores: dict[int, float], pairs: list[tuple[int, int]]) -
     return PastWeek(week=number, scores=scores, pairs=pairs, points={}, projections={}, stats={}, moves=[])
 
 
-# Four teams over two weeks, with no median game. Team 1 is 2-0, team 2 is 1-1, team 3 is 1-1, and team 4 is 0-2.
 HISTORY = History(week=2, weeks={
     1: _week(1, {1: 100.0, 2: 90.0, 3: 80.0, 4: 70.0}, [(1, 2), (3, 4)]),
     2: _week(2, {1: 100.0, 2: 90.0, 3: 80.0, 4: 70.0}, [(1, 3), (2, 4)]),
 })
 NAMES = {1: "One", 2: "Two", 3: "Three", 4: "Four"}
-# The weeks left: team 4 meets team 1 twice, and team 1 meets team 4 twice.
 SCHEDULE = {3: [(1, 4), (2, 3)], 4: [(4, 1), (3, 2)]}
 
 
@@ -64,7 +62,6 @@ def test_the_facts_name_the_rate_of_each_team_and_the_softest_and_the_hardest_sc
 
 
 def test_teams_that_tie_at_an_end_share_the_softest_or_the_hardest_schedule():
-    # Teams 1 and 2 each face 1 win in 4 games, and teams 3 and 4 each face 3 wins in 4 games.
     facts = {f.id: f.text for f in look_ahead_facts(_look({3: [(1, 4), (2, 3)], 4: [(2, 4), (1, 3)]}))}
     assert facts["LA.1.rate"].endswith(", tied for the softest schedule.")
     assert facts["LA.2.rate"].endswith(", tied for the softest schedule.")

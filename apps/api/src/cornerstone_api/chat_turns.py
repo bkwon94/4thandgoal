@@ -7,22 +7,14 @@ from typing import Annotated, Any
 from pydantic import AfterValidator, BaseModel, BeforeValidator, ConfigDict, Field
 from pydantic_ai.messages import CachePoint, ModelMessage, ModelRequest, ModelResponse, TextPart, UserPromptPart
 
-# The hard limit of the turns of one question: about 8,000 tokens, at about 4 characters per token. A follow-up such as
-# "cant choose mine" needs only the last few turns, and a long Thread must not make each question cost more. The
-# oldest turns drop first, so the newest context always stays.
 TURNS_MAX_CHARS = 32_000
-# The question of a turn is a typed question or a Topic name, so it has the cap of a typed question.
 TURN_QUESTION_MAX = 300
-# The shown answer of a turn is 1 to 4 short sentences. A longer text is not a shown answer, so the API answers 422.
 TURN_ANSWER_MAX = 2_000
-# A guard on the parse only: a list past this count loses its oldest turns before each turn is read.
 TURNS_COUNT_MAX = 100
 
-# The words that tell Jev how to read the turns. The route state adds them only when a question carries turns.
 JEV_TURNS_CONTEXT = ("`earlier_turns` holds the earlier questions of this manager's chat and the answers that the site "
                      "showed, oldest first. Read `manager_question` as the next question of that chat: a short "
                      "follow-up such as 'what about him' or 'not mine' asks what the whole question would ask.")
-# The line that tells Claude how to read the turns. A run adds it to its instructions only when a question carries turns.
 CLAUDE_TURNS_LINE = ("The earlier messages are this manager's chat so far, oldest first, for context only. Read the "
                      "new question as the next message of that chat: a short follow-up asks the last question again "
                      "with its change, so 'not mine' asks it with the manager's own team left out. Take no fact from "
@@ -56,7 +48,6 @@ def cut(turns: list[Turn]) -> list[Turn]:
     return kept[::-1]
 
 
-# The turns field of a request body. The API cuts a longer list from the oldest end, and never answers 422 for it.
 Turns = Annotated[list[Turn], BeforeValidator(_newest_count), AfterValidator(cut)]
 
 

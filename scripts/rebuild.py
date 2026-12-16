@@ -13,14 +13,10 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-# The files of a week that the render writes. The diff compares each one.
 RENDER_FILES = ("page.json", "topics.json", "waiver.json")
-# Every file that the job diffs. The facts-only rebuild adds facts.json to the render files.
 DIFFED_FILES = ("facts.json", *RENDER_FILES)
-# The saved inputs of a week that the facts-only rebuild reads, by their path in the data folder of the week.
 SAVED_INPUTS = ("verify.json", "raw/nflverse.json", "raw/slow_sources.json", "raw/news.json")
 PIPELINE_CLI = Path("apps/pipeline/src/cornerstone/cli.py")
-# The rebuild makes no Claude call and no TypeSafe call, so a run never gets either key, even from a local shell.
 SECRETS = ("ANTHROPIC_API_KEY", "TYPESAFE_API_KEY")
 WEEK_FOLDER = re.compile(r"week-(\d{2})")
 
@@ -56,8 +52,6 @@ class Result:
         return not self.unlisted and not self.unchanged
 
 
-# One approved diff per list line: "- <client> <file> <JSON path>: <reason>". Backticks around each part are optional.
-# The same line shape serves REBUILD.md of a spec and the Rebuild: block of a quick file.
 APPROVED_LINE = re.compile(r"^\s*[-*]\s+`?([\w-]+)`?\s+`?(" + "|".join(map(re.escape, DIFFED_FILES)) + r")`?"
                            r"\s+`?(\$[^`\s]*)`?\s*:\s*(.+?)\s*$")
 
@@ -208,8 +202,6 @@ def main() -> int:
         print("No client has a published week with saved facts. Nothing to diff.")
     changed: list[Change] = []
     for render_week in weeks:
-        # A client with a week that holds every saved input gets the facts diff on that week. Any other client keeps
-        # the render diff of its latest week.
         with_facts_week = facts_week(head, render_week) if base_has_facts else None
         week = with_facts_week or render_week
         with_facts = with_facts_week is not None

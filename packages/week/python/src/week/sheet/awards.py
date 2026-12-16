@@ -56,10 +56,9 @@ def expected_award_facts(c: Context) -> list[Fact]:
 
 
 def _news_facts(c: Context, gc) -> list[Fact]:
-    # News is an unofficial endpoint. A failure must never stop a build.
+    # WARNING: The Sleeper news endpoint is unofficial, so the broad except must stay or a failed fetch stops the build.
     try:
         items = c.news(gc.line.player_id)
-        # Items arrive in no promised order, and "published" is epoch milliseconds as a string.
         newest = max(items, key=lambda i: int(i.get("published") or 0), default={})
     except Exception:
         logger.exception("News fetch failed for %s", gc.line.name)

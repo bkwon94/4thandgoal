@@ -22,7 +22,6 @@ class ThePullRequest(unittest.TestCase):
         self.assertEqual(found["site-unit-base"], "HEAD^1")
 
     def test_a_records_only_pr_selects_no_job_and_runs_the_tracker_rule_tests(self):
-        # AT-14.
         found = outputs(REPO, "pull_request", "refs/pull/9/merge", [".scratch/fast-loop/issues/05-diff-run.md"])
         self.assertEqual([job for job in JOBS if found[job] == "true"], [])
         self.assertEqual(found["rule-tests"], "true")
@@ -51,7 +50,6 @@ class ThePullRequest(unittest.TestCase):
 
 class TheFullRun(unittest.TestCase):
     def test_a_push_to_main_selects_every_job_even_for_a_record(self):
-        # AT-18.
         for files in (["GLOSSARY.md"], ["apps/site/src/lib/config.ts"]):
             with self.subTest(files=files):
                 found = outputs(REPO, "push", MAIN, files)
@@ -64,7 +62,6 @@ class TheFullRun(unittest.TestCase):
                 self.assertEqual(outputs(REPO, event, MAIN, files)["full"], "true")
 
     def test_a_weekly_publish_gets_the_select_rule(self):
-        # AT-9, with the paths of the publish commit 7c0c71ae "Week 11".
         found = outputs(REPO, "push", MAIN, ["clients/norcal/published/2026/week-11/sim.json",
                                              "clients/norcal/published/2026/week-11/topics.json"])
         self.assertEqual(found["full"], "false")
@@ -108,7 +105,6 @@ class TheCommand(unittest.TestCase):
         return dict(line.split("=", 1) for line in output.splitlines())
 
     def test_the_command_prints_one_output_line_per_name_for_a_publish_commit(self):
-        # AT-9: the paths of the publish commit 7c0c71ae "Week 11", which change only files under clients/.
         self.git("init", "-q", "--template=")
         self.commit("README.md")
         self.commit("clients/norcal/published/2026/week-11/sim.json", "clients/norcal/published/2026/week-11/topics.json")

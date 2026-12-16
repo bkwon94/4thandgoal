@@ -8,9 +8,7 @@ from fakes import json_transport
 
 from league.provider.sleeper import RAW_FILES, SeasonLeft, fetch_state, fetch_week, load_raw, read_fetch_time
 
-# The client the fetches of these tests read.
 CLIENT = cpc_client()
-# The league fields that the raw model needs, with no rosters, slots, or scoring.
 EMPTY_LEAGUE = {"roster_positions": [], "scoring_settings": {},
                 "settings": {"last_scored_leg": 0, "reserve_slots": 0, "waiver_budget": 100}}
 
@@ -92,7 +90,6 @@ def test_fetch_week_saves_the_schedule(tmp_path):
     schedule, calls = _fetch_schedule(tmp_path, 6)
     assert [entry["week"] for entry in schedule] == list(range(8, 15))
     assert [url.rsplit("/", 1)[1] for url in calls if "/matchups/" in url] == [str(w) for w in range(6, 15)]
-    # Points and lineups are dropped, so only the pair keys stay.
     assert all(set(row) == {"roster_id", "matchup_id"} for entry in schedule for row in entry["matchups"])
     assert len(schedule[0]["matchups"]) == 12
 
@@ -173,7 +170,6 @@ def _fake_projections_get(calls: list[str]):
             week = int(url.rsplit("/", 1)[1])
             return [
                 {"player_id": "10", "stats": {"pts_half_ppr": 10.0 + week, "pts_ppr": 99.0}},
-                # A rostered player with no half-PPR projection, such as a player on a bye.
                 {"player_id": "11", "stats": {}},
                 {"player_id": "99", "stats": {"pts_half_ppr": 5.0}},
             ]
@@ -195,7 +191,6 @@ def test_fetch_week_saves_the_projections_ahead_of_every_player(tmp_path):
     ahead, calls = _fetch_projections_ahead(tmp_path, 6)
     assert [entry["week"] for entry in ahead] == list(range(7, 18))
     assert [url.rsplit("/", 1)[1] for url in calls if "/projections/nfl/" in url] == [str(w) for w in range(6, 18)]
-    # The unrostered player "99" stays, so the waiver board can rank him. A player with no half-PPR projection drops.
     assert ahead[0] == {"week": 7, "projections": {"10": 17.0, "99": 5.0}}
 
 
@@ -214,7 +209,6 @@ def test_load_raw_without_projections_ahead(fixture_raw_dir, tmp_path):
 
 
 def test_fetch_projections_ahead_stops_at_the_last_regular_week():
-    # The trade grade reads no week after the last regular week, so the live fetch skips those calls.
     from league.provider import sleeper
 
     calls: list[str] = []
@@ -234,7 +228,6 @@ def _live_get(stats):
             return stats
         if url.endswith("/state/nfl"):
             return {"season": "2026", "display_week": 7, "season_start_date": "2026-09-09"}
-        # The players file is a dict by player id. An empty one keeps the raw model valid.
         if url.endswith("/players/nfl"):
             return {}
         return EMPTY_LEAGUE if url.endswith("/league/1") else []
@@ -246,7 +239,6 @@ def test_a_failed_live_stats_fetch_gives_no_stats_and_a_good_empty_one_gives_an_
 
     from league.provider import sleeper
 
-    # The snapshot names the stats as stale only for a failed fetch, so the two cases must differ in the raw.
     failed, _ = sleeper.fetch_live_raw("1", tmp_path / "players.json", json_transport(
         _live_get(httpx.ConnectError("down"))))
     assert failed.stats is None

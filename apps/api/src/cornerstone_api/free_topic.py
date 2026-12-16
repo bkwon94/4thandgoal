@@ -14,13 +14,9 @@ from cornerstone_api.personal_facts import PersonalTopic
 from cornerstone_api.personal_wording import FACT_MEANINGS
 from league.paths import week_label
 
-# The Topics whose block code builds with no Jev read and no analyzer run. The waiver list, the sell list, the trade
-# card, the comparison of two players, and the lineup with its Swaps each need one, so a free answer gives them as text.
 TopicBlock = Literal["week_recap", "last_matchup", "power_rankings", "playoff_race", "your_season", "weak_spots",
                      "stack_up", "start_sit", "next_matchup"]
-# The league Topics, whose block the weekly build writes in topics.json.
 LEAGUE_TOPICS = ("week_recap", "last_matchup", "power_rankings", "playoff_race", "your_season")
-# The personal Topics, whose block the live league gives: the bye grid of weak_spots and the slot rank bars of stack_up.
 GRADE_TOPICS: dict[str, PersonalTopic] = {"weak_spots": "weak_spots", "stack_up": "stack_up"}
 TOPICS_FILE = "topics.json"
 
@@ -44,7 +40,6 @@ def _league(data: SeasonData, topic: str, roster_id: int) -> dict:
         block = answer.get("block")
         result = {"week": week, "fact": answer.get("fact"), "stats": answer.get("stats"), "rows": answer.get("rows"),
                   "text": answer.get("text")}
-        # A week that the weekly build wrote before the blocks has its facts and no block, so the answer is text.
         return result if block is None else {**result, "card": block, "block": block}
     return {"error": f"No week up to week {data.week} has the weekly league Topics."}
 
@@ -78,7 +73,6 @@ def _live(data: SeasonData, topic: str, roster_id: int) -> dict:
             return {"error": f"Your team has no game in week {number}."}
         return {"error": f"The opponent of Your team in week {number} is not known yet."}
     block = card.model_dump(mode="json")
-    # The time of the read changes with each request, so it stays out of the result, and a kept answer still matches.
     shown = {key: value for key, value in block.items() if key != "read_at"}
     return {"week": week.raw.state.display_week, "card": shown, "by_projection": LINEUP_BY_PROJECTION, "block": block}
 

@@ -109,7 +109,6 @@ class TheMergeSweep(unittest.TestCase):
         self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "next")
 
     def test_the_sweep_reads_origin_main_when_it_exists(self):
-        # Brian merged on GitHub: origin/main has 01 done, and the local main is one commit behind.
         self.commit_main()
         self.set_status("issues/01-zz-ready.md", "ready-for-agent", "done")
         self.commit()
@@ -122,7 +121,6 @@ class TheMergeSweep(unittest.TestCase):
         self.set_status("issues/01-zz-ready.md", "ready-for-agent", "done")
         self.commit()
         self.assertIn(["task", "complete", TASK_01], self.sweep({34: MERGED, 16: OPEN, 13: OPEN}))
-        # An origin/main that is behind wins over the local main, so 01 keeps its task.
         self.git("update-ref", "refs/remotes/origin/main", "HEAD~1")
         self.assertNotIn(["task", "complete", TASK_01], self.sweep({34: MERGED, 16: OPEN, 13: OPEN}))
 

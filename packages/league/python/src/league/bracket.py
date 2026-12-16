@@ -160,7 +160,6 @@ def fees_owed(brackets: Brackets, week: int, team_count: int, last_place: int, s
     return [FeeOwed(roster_id=rid, amount=second_last_place, final=False) for rid in sorted((final.t1, final.t2))]
 
 
-# The name of each bracket for a reader.
 BRACKET_NAMES: dict[Kind, str] = {"winners": "winners bracket", "losers": "toilet bowl"}
 
 

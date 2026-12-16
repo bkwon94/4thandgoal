@@ -30,7 +30,6 @@ def drop_candidates(
     remaining = client.settings.last_season_week - week
     candidates = []
     for roster in sorted(raw.rosters, key=lambda r: r.roster_id):
-        # A roster with no players has None in rosters.json.
         for pid in sorted(roster.players or []):
             entry = raw.players.get(pid) or {}
             top = best.get(entry.get("position"))

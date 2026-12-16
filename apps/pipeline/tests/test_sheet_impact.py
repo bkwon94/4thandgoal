@@ -29,23 +29,19 @@ def _impact(raw_dir, history_root, client=CLIENT, history=None):
 
 def test_the_impact_fact_gives_the_standings_place_before_and_after_for_both_teams(hbundle):
     f = hbundle.sheet.facts
-    # Return of T Mac was 9th before week 6 and is 7th after it. Unsolicited Dak Picks went from 7th to 10th.
     assert "Return of T Mac rose from 9th to 7th in the standings" in f["M2.impact"].text
     assert "Unsolicited Dak Picks fell from 7th to 10th in the standings" in f["M2.impact"].text
-    # Lil Fridge was 1st before and after.
     assert "Lil Fridge stayed 1st in the standings" in f["M1.impact"].text
     assert f["M2.impact"].teams == ["Return of T Mac", "Unsolicited Dak Picks"]
 
 
 def test_the_impact_fact_gives_the_median_result_and_the_week_record_of_both_teams(hbundle):
     f = hbundle.sheet.facts
-    # Lil Fridge beat Brock 'N' Roll and beat the median. Brock 'N' Roll lost and missed the median.
     assert "beat the median to go 2-0 this week" in f["M1.impact"].text.split(". ")[1]
     assert "missed the median to go 0-2 this week" in f["M1.impact"].text.split(". ")[0]
 
 
 def test_a_loser_who_beat_the_median_went_1_1(hbundle):
-    # behold the lamb beat Bo Girds, and both scored above the median.
     text = hbundle.sheet.facts["M4.impact"].text
     bo, lamb = text.split(". ")[:2]
     assert bo.startswith("Bo Girds") and "beat the median to go 1-1 this week" in bo
@@ -54,23 +50,18 @@ def test_a_loser_who_beat_the_median_went_1_1(hbundle):
 
 def test_a_game_that_starts_or_extends_a_streak_of_3_names_it(hbundle):
     f = hbundle.sheet.facts
-    # Return of T Mac had won 2 straight and won again. Unsolicited Dak Picks had lost 2 straight and lost again.
     assert "Return of T Mac" in f["M2.impact"].text and "has now won 3 straight" in f["M2.impact"].text
     assert "has now lost 3 straight" in f["M2.impact"].text
-    # London Cooking had won 3 straight and won again.
     assert "London Cooking" in f["M5.impact"].text and "has now won 4 straight" in f["M5.impact"].text
 
 
 def test_a_streak_under_3_is_left_out(hbundle):
-    # Lil Fridge has won 2 straight. Bo Girds has lost 2 straight.
     for mid in (1, 4):
         assert "straight" not in hbundle.sheet.facts[f"M{mid}.impact"].text
         assert "streak" not in hbundle.sheet.facts[f"M{mid}.impact"].text
 
 
 def test_a_game_that_ends_a_streak_of_3_names_it(fixture_raw_dir, fixture_history_root):
-    # behold the lamb won week 3 by 92.26 to 90.02. A score of 89 makes it a loss, so the lamb enters week 6 on 3
-    # straight losses and ends the streak with its win over Bo Girds.
     raw = load_raw(fixture_raw_dir)
     h = load_history(fixture_history_root, raw, week=6)
     w3 = h.weeks[3]
@@ -81,22 +72,17 @@ def test_a_game_that_ends_a_streak_of_3_names_it(fixture_raw_dir, fixture_histor
 
 
 def test_a_team_that_crossed_the_cut_names_it(fixture_raw_dir, fixture_history_root):
-    # With 4 playoff spots, Maye d'force B with U rose from 6th to 4th and crossed into the playoff spots, and
-    # Brock 'N' Roll fell from 4th to 6th and fell out of them.
     impact = _impact(fixture_raw_dir, fixture_history_root, client=cpc_client(playoff_spots=4))
     assert "Maye d'force B with U rose from 6th to 4th in the standings, crossed into the playoff spots" in impact[3]
     assert "Brock ‘N’ Roll fell from 4th to 6th in the standings, fell out of the playoff spots" in impact[1]
 
 
 def test_no_cut_shows_when_the_same_six_teams_hold_the_playoff_spots(hbundle):
-    # The six teams in the playoff spots are the same before and after week 6.
     for mid in range(1, 7):
         assert "playoff spots" not in hbundle.sheet.facts[f"M{mid}.impact"].text
 
 
 def test_a_first_clinch_and_a_first_out_are_named(fixture_raw_dir, fixture_history_root):
-    # With week 7 as the last regular week, one week is left after week 6. The plain check gives Lil Fridge and
-    # London Cooking a clinch and Pukancun on 3 an out. With two weeks left after week 5, no team had either.
     impact = _impact(fixture_raw_dir, fixture_history_root,
                      client=cpc_client(last_regular_week=7))
     assert "Lil Fridge" in impact[1] and "clinched a playoff spot" in impact[1]
@@ -106,8 +92,6 @@ def test_a_first_clinch_and_a_first_out_are_named(fixture_raw_dir, fixture_histo
 
 
 def test_a_clinch_or_an_out_from_an_earlier_week_is_left_out(fixture_raw_dir, fixture_history_root):
-    # With week 6 as the last regular week, Lil Fridge, London Cooking, and Bo Girds clinched after week 5, and
-    # Pukancun on 3 was out after week 5. Maye d'force B with U clinches and Amon-Ra Dawg Your Team is out in week 6.
     impact = _impact(fixture_raw_dir, fixture_history_root,
                      client=cpc_client(last_regular_week=6))
     for mid in (1, 4, 5):
@@ -141,7 +125,6 @@ def test_the_impact_fact_never_says_moved_or_rank(hbundle):
 
 
 def test_a_week_with_no_saved_odds_before_it_has_no_odds_part_and_keeps_the_other_parts(hbundle):
-    # Week 6 is `ODDS_FROM_WEEK`, so no week before it saved odds. Its own odds are in the bundle.
     assert hbundle.odds is not None
     for mid in range(1, 7):
         text = hbundle.sheet.facts[f"M{mid}.impact"].text
@@ -151,14 +134,11 @@ def test_a_week_with_no_saved_odds_before_it_has_no_odds_part_and_keeps_the_othe
 
 @pytest.mark.skipif(not (SAVED / "week-08" / "raw").is_dir(), reason="no saved week 8 data")
 def test_the_impact_fact_gives_the_playoff_odds_before_and_after_the_week(week_8):
-    # The saved week 7 odds give Lil Fridge 99 and Maye d'force B with U 49.
     text = next(f.text for fid, f in week_8.sheet.facts.items() if fid.endswith(".impact") and "Lil Fridge" in f.text)
     fridge, maye = (s for s in text.split(". ") if s.startswith(("Lil Fridge", "Maye")))
     for sentence, rid, before in ((fridge, 3, 99), (maye, 9, 49)):
         after = week_8.odds.teams[rid].playoff
-        # One "about" in the clause, before the first engine number.
         assert f"saw its playoff odds go from about {before}% to {after}% this week" in sentence
-    # The odds part sits after the place and before the median.
     assert fridge.index("in the standings") < fridge.index("playoff odds") < fridge.index("the median")
 
 
@@ -195,7 +175,6 @@ def test_the_build_runs_the_odds_engine_once_per_week(tmp_path, monkeypatch):
 
 
 def test_a_sure_100_or_0_takes_no_about_and_an_engine_number_does(fixture_raw_dir, fixture_history_root, hbundle):
-    # The odds before are the week 6 odds, with Lil Fridge at a sure 100 and Brock 'N' Roll at a sure 0.
     teams = dict(hbundle.odds.teams)
     teams[3] = teams[3].model_copy(update={"playoff": 100, "status": "in"})
     teams[1] = teams[1].model_copy(update={"playoff": 0, "status": "out"})
@@ -208,7 +187,6 @@ def test_a_sure_100_or_0_takes_no_about_and_an_engine_number_does(fixture_raw_di
 
 
 def test_equal_odds_before_and_after_the_week_give_no_odds_part(fixture_raw_dir, fixture_history_root, hbundle):
-    # The odds before are the odds of this week, so no team saw its odds change.
     raw = load_raw(fixture_raw_dir)
     b = build_bundle(parse_week(raw), news=lambda pid: [], history=load_history(fixture_history_root, raw, week=6),
                      odds_before=hbundle.odds, client=CLIENT)

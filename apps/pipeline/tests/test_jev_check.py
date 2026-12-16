@@ -22,7 +22,6 @@ from league.models import Sentence, Verdict, VerifyOut
 from league.paths import week_dir
 from week.median import median_terms
 
-# A sentence line of the verifier prompt, such as "0. Text [ids: X]".
 VERIFY_LINE = re.compile(r"^\d+\. ", re.MULTILINE)
 
 
@@ -50,7 +49,6 @@ def _build(tmp_path, fixture_raw_dir, offline, jev, call=_call):
 
 
 def test_each_checked_attempt_saves_its_sentences_and_one_jev_answer_per_sentence(tmp_path, fixture_raw_dir, offline):
-    # AT-1 and AT-5: one request per attempt that passed the code check, with one question per sentence.
     jev = FakeJev(yes=0.75)
     verify = _build(tmp_path, fixture_raw_dir, offline, jev)
     checked = [r for results in verify.chapters.values() for r in results if not r.code_failures]
@@ -65,7 +63,6 @@ def test_each_checked_attempt_saves_its_sentences_and_one_jev_answer_per_sentenc
 
 
 def test_the_state_holds_every_chapter_fact_and_the_vocabulary_of_the_client(tmp_path, fixture_raw_dir, offline):
-    # AT-6: Jev reads the same facts and the same stat terms that the Claude verifier reads.
     jev = FakeJev()
     verify = _build(tmp_path, fixture_raw_dir, offline, jev)
     client = cpc_client(at=tmp_path)
@@ -81,7 +78,6 @@ def test_the_state_holds_every_chapter_fact_and_the_vocabulary_of_the_client(tmp
 
 
 def test_the_state_holds_the_rule_lines_of_the_vocabulary(tmp_path, fixture_raw_dir, offline):
-    # Story 8: Jev reads the same rules that Claude reads, such as the preamble rule and the banned words.
     jev = FakeJev()
     _build(tmp_path, fixture_raw_dir, offline, jev)
     assert jev.requests
@@ -108,7 +104,6 @@ def _code_failure_first(chapter_title):
 
 
 def test_an_attempt_with_a_code_failure_has_no_jev_check(tmp_path, fixture_raw_dir, offline):
-    # AT-4: a code failure skips the Jev check, as it skips the Claude check. The retry gets its own Jev check.
     shutil.copytree(fixture_raw_dir, week_dir(tmp_path, 2026, 6) / "raw")
     client = cpc_client(at=tmp_path)
     run_build(tmp_path, 2026, 6, _call, fetch=False, **offline, client=client, jev=FakeJev())
@@ -125,7 +120,6 @@ def test_an_attempt_with_a_code_failure_has_no_jev_check(tmp_path, fixture_raw_d
 
 @pytest.mark.parametrize(("supported", "yes"), [(True, 0.0), (False, 1.0)])
 def test_passed_follows_the_claude_verdicts_only(tmp_path, fixture_raw_dir, offline, supported, yes):
-    # AT-2 in a test: a "no" from Jev never fails a blurb, and a "yes" from Jev never passes one.
     def call(system, user, model):
         if model.__name__ == "VerifyOut":
             count = len(VERIFY_LINE.findall(user))
@@ -142,7 +136,6 @@ def test_passed_follows_the_claude_verdicts_only(tmp_path, fixture_raw_dir, offl
 
 def test_a_failed_claude_check_keeps_the_sentences_and_the_jev_answers_of_its_attempt(
         tmp_path, fixture_raw_dir, offline):
-    # A Claude check that raises fails the attempt, and the attempt still keeps its sentences and its Jev answers.
     def call(system, user, model):
         if model.__name__ == "VerifyOut":
             raise RefusalError("refused")
@@ -174,8 +167,6 @@ def _build_into(root, fixture_raw_dir, offline, jev):
 
 def test_a_failed_jev_call_records_its_error_and_leaves_the_build_as_it_is(
         tmp_path, fixture_raw_dir, offline, caplog):
-    # AT-3 in a test: a failed call logs one warning per checked attempt, and the blurbs, `passed`, and the page
-    # are the same as in a build where every Jev call answers.
     page, blurbs, verify = _build_into(tmp_path / "ok", fixture_raw_dir, offline, FakeJev())
     error = JevError("TypeSafeError: No API key was provided.")
     with caplog.at_level(logging.WARNING, logger="facts.verifier"):
@@ -202,7 +193,6 @@ def _jev_lines(caplog):
 
 def test_the_build_log_has_one_jev_line_with_the_checks_the_errors_and_the_tokens(
         tmp_path, fixture_raw_dir, offline, caplog):
-    # AT-7 in a test: the count of checks equals the attempts with a `jev`, and FakeJev counts 100 tokens a question.
     with caplog.at_level(logging.INFO, logger="cornerstone.pipeline"):
         _, _, verify = _build_into(tmp_path / "ok", fixture_raw_dir, offline, FakeJev())
     checks = [r.jev for results in verify.chapters.values() for r in results if r.jev is not None]
@@ -220,7 +210,6 @@ def test_the_jev_line_counts_each_failed_call_as_an_error_with_no_tokens(tmp_pat
 
 
 def test_an_old_verify_file_loads_with_no_sentences_and_no_jev(tmp_path):
-    # AT-8: a file of the shape before the Jev check, and a version 1 file, still load.
     attempt = '{"chapter": "median", "code_failures": [], "verdicts": [], "passed": true}'
     today = tmp_path / "verify.json"
     today.write_text('{"build": {"started": "2026-10-20T11:58:00-04:00", "sources": {"history": true}},'
@@ -233,7 +222,6 @@ def test_an_old_verify_file_loads_with_no_sentences_and_no_jev(tmp_path):
 
 
 def test_the_adapter_with_no_key_raises_the_one_jev_error_and_calls_no_network(monkeypatch):
-    # The SDK reads the key when the adapter makes its client, so a missing key fails before any request.
     monkeypatch.delenv("TYPESAFE_API_KEY", raising=False)
     question = NoulQuestion(instructions="Is the sky blue?", yes="It is blue.", no="It is another color.")
     with pytest.raises(JevError, match="API key"):
@@ -242,7 +230,6 @@ def test_the_adapter_with_no_key_raises_the_one_jev_error_and_calls_no_network(m
 
 @pytest.mark.live
 def test_the_adapter_answers_one_noul_from_the_live_api():
-    # A live test: it calls TypeSafe with TYPESAFE_API_KEY. Run it on purpose with `uv run pytest -m live`.
     question = NoulQuestion(instructions="Does `sky` say the sky is blue?", yes="It says blue.", no="It says gray.")
     answers = TypeSafeJev().ask({"sky": "The sky is blue today."}, {"blue": question})
     assert answers.model.startswith("jev-")
@@ -250,7 +237,6 @@ def test_the_adapter_answers_one_noul_from_the_live_api():
 
 
 def test_only_the_adapter_in_the_league_package_imports_the_sdk():
-    # AT-10: every other module reaches Jev through the port, so a change of vendor touches one file.
     repo = Path(__file__).resolve().parents[3]
     sources = [*repo.glob("apps/*/src/**/*.py"), *repo.glob("packages/*/python/src/**/*.py")]
     importers = []
@@ -265,7 +251,6 @@ def test_only_the_adapter_in_the_league_package_imports_the_sdk():
 
 @pytest.mark.live
 def test_the_adapter_answers_one_choice_and_one_noul_in_one_live_request():
-    # A live test: it calls TypeSafe with TYPESAFE_API_KEY. The route of the front door asks a Choice and Nouls together.
     color = ChoiceQuestion(instructions="Which color does `sky` give the sky?",
                            options={"blue": "The sky is blue.", "gray": "The sky is gray."})
     clear = NoulQuestion(instructions="Does `sky` say the sky is clear?", yes="It says clear.", no="It says cloudy.")

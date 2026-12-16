@@ -16,9 +16,6 @@ from league.points_allowed import most_points_text, opponent_rank
 from league.ranks import RANKED_POSITIONS, _back_in_a_known_game
 from league.snapshot import Snapshot, SnapshotPlayer
 
-# The NFL game statuses of the trade week that make a player out in that week. Sleeper keeps the status of the last
-# game until the new injury reports, so a Sleeper Out or Doubtful with no game status for the trade week never counts.
-# Decision 02 of grade-clarity, rule 4, read for the NFL game status. Questionable never counts.
 OUT_REPORTS = ("Out", "Doubtful")
 
 
@@ -50,7 +47,6 @@ def _text(trade: ProposedTrade, snapshot: Snapshot, roster_id: int, touched: lis
     gets = trade.gets(roster_id)
     before = snapshot.rosters[roster_id]
     after = [pid for pid in before if pid not in gives] + gets
-    # The line names the players at the touched positions, and the opponent of each player the side gets.
     named = [pid for pid in after if snapshot.players[pid].position in touched]
     names = _short_names(snapshot, list(dict.fromkeys(named + gets)))
     sentences = [_count_sentence(snapshot, position, before, after, week) for position in touched]

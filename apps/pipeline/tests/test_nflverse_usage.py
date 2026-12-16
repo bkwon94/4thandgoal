@@ -48,7 +48,6 @@ def _snap(week, pfr, snaps, pct, team="KC"):
 
 
 def test_the_usage_reader_gives_snaps_targets_carries_and_shares_per_week(tmp_path):
-    # Week 6: the receiver takes 2 of 4 targets, one at the 15; the back takes 3 of 3 carries.
     week6 = [_play(6, receiver="00-W", yardline=15), _play(6, receiver="00-W"), _play(6, receiver="00-X"),
              _play(6, receiver="00-X"), _play(6, kind="run", rusher="00-R"), _play(6, kind="run", rusher="00-R"),
              _play(6, kind="run", rusher="00-R", yardline=3)]
@@ -65,12 +64,10 @@ def test_the_usage_reader_gives_snaps_targets_carries_and_shares_per_week(tmp_pa
     assert (receiver[5].snap_share, receiver[5].targets, receiver[5].target_share) == (48, 1, 25)
     back = usage["200"][0]
     assert (back.week, back.carries, back.carry_share, back.red_zone_touches, back.snap_share) == (6, 3, 100, 1, 60)
-    # 00-X has no Sleeper ID in the map, so he is not in the usage.
     assert set(usage) == {"100", "200"}
 
 
 def test_a_two_point_try_is_no_target_no_carry_and_no_red_zone_touch(tmp_path):
-    # nflverse counts a target only on a play with a receiver and no two-point try. Each try is at the 2 or the 1.
     plays = [_play(6, receiver="00-W", yardline=10), _play(6, receiver="00-X"),
              _play(6, receiver="00-W", yardline=2, two_point=1), _play(6, kind="run", rusher="00-R"),
              _play(6, kind="run", rusher="00-R", yardline=2, two_point=1)]
@@ -82,8 +79,6 @@ def test_a_two_point_try_is_no_target_no_carry_and_no_red_zone_touch(tmp_path):
 
 
 def test_the_target_count_equals_the_nflverse_count_for_every_team_week():
-    # The play by play holds every week 6 play of six teams, and the weekly player file holds the nflverse targets
-    # of the same team weeks. Both are cut from the real 2026 files. The DAL week has a two-point pass with a receiver.
     plays = read_plays(FIXTURES / "play_by_play_2026_week6_six_teams.csv.gz", 6)
     receivers = {play["receiver_player_id"] for play in plays if play["receiver_player_id"]}
     usage = read_usage(plays, {}, 6, 6, {gsis: gsis for gsis in receivers})
@@ -92,7 +87,6 @@ def test_the_target_count_equals_the_nflverse_count_for_every_team_week():
         for u in weeks:
             ours[(u.team, u.week)] += u.targets
     theirs = Counter()
-    # The player file also holds other weeks and teams of the week 6 fixture players, so only the cut's teams count.
     teams = {play["posteam"] for play in plays}
     with gzip.open(FIXTURES / "stats_player_week_2026.csv.gz", "rt", encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
@@ -110,11 +104,9 @@ def test_a_week_with_no_play_by_play_rows_gives_no_plays(tmp_path):
 def test_the_environment_reader_counts_plays_neutral_passes_and_rush_successes(tmp_path):
     neutral = [_play(6, receiver="00-W"), _play(6), _play(6, kind="run", rusher="00-R", success=1),
                _play(6, kind="run", rusher="00-R", down=2)]
-    # Each of these plays counts as a play but not as a neutral one.
     other = [_play(6, receiver="00-W", down=3), _play(6, receiver="00-W", score=-8),
              _play(6, receiver="00-W", qtr=2, seconds=1900), _play(6, receiver="00-W", qtr=4, seconds=600),
              _play(6, kind="run", rusher="00-R", success=1, down=4)]
-    # A kick and a kneel are not plays.
     not_plays = [_play(6, kind="field_goal"), _play(6, kind="qb_kneel")]
     pbp = _csv(tmp_path / "pbp.csv", PBP_FIELDS, neutral + other + not_plays + [_play(6, team="BUF")])
     environment = read_environment(read_plays(pbp, 6))
@@ -127,7 +119,6 @@ def test_the_environment_reader_counts_plays_neutral_passes_and_rush_successes(t
 def test_the_environment_reader_sums_epa_and_pass_oe(tmp_path):
     plays = [_play(6, receiver="00-W", epa=1.75, pass_oe=40.0), _play(6, epa=-2.0, pass_oe=10.0),
              _play(6, kind="run", rusher="00-R", epa=0.5, pass_oe=-30.0)]
-    # A two-point try, a kneel, a spike, and a kick add nothing. A try has no down, so its pass_oe is empty.
     not_plays = [_play(6, receiver="00-W", two_point=1, down="", epa=3.0, pass_oe=""),
                  _play(6, kind="run", rusher="00-R", two_point=1, down="", epa=-1.0, pass_oe=""),
                  _play(6, kind="qb_kneel", epa=-0.4, pass_oe=""), _play(6, kind="qb_spike", epa=-0.1, pass_oe=""),
@@ -140,9 +131,6 @@ def test_the_environment_reader_sums_epa_and_pass_oe(tmp_path):
 
 
 def test_the_environment_reader_matches_the_dallas_week_6_sums():
-    # A script outside the reader summed these numbers from the fixture rows: 70 pass and run plays, with the one
-    # two-point pass left out.
-    # The EPA sum is -8.46435826329979 and the pass_oe sum is 357.572077214718.
     plays = read_plays(FIXTURES / "play_by_play_2026_week6_six_teams.csv.gz", 6)
     week = read_environment(plays)["DAL"][0]
     assert (week.week, week.plays, week.passes, week.rushes) == (6, 70, 56, 14)
@@ -151,8 +139,6 @@ def test_the_environment_reader_matches_the_dallas_week_6_sums():
 
 
 def test_the_week_extract_carries_the_usage_and_the_environment(nfl_week6):
-    # Matthew Golden takes all 4 Packers targets of the fixture, one at the 9, and plays 83% of the snaps.
-    # The weekly player file replaces the targets and the target share with its own: 13 at 33%.
     golden = nfl_week6.usage["12501"]
     assert [(u.week, u.team, u.snaps, u.snap_share, u.targets, u.target_share, u.red_zone_touches)
             for u in golden] == [(6, "GB", 52, 83, 13, 33, 1)]
@@ -165,7 +151,6 @@ def _boom(url):
 
 
 def test_the_extract_saves_4_weeks_of_usage(tmp_path):
-    # The play by play holds weeks 2 to 6, so week 2 is one week too old to save.
     with gzip.open(tmp_path / "play_by_play_2026.csv.gz", "wt", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=PBP_FIELDS)
         writer.writeheader()

@@ -16,7 +16,6 @@ from league.slow_sources import load_slow_sources
 from league.snapshot import load_snapshot
 
 CLIENT = cpc_client()
-# Roster 4 gives Nico Collins to roster 12 for Dalton Kincaid and Garrett Wilson. Roster 4 asks.
 COLLINS, KINCAID, WILSON = "7569", "10236", "8146"
 
 
@@ -44,7 +43,6 @@ def test_one_request_asks_if_the_trade_is_fair_who_needs_it_and_if_the_other_man
     four, twelve = snap.teams[4].name, snap.teams[12].name
     fair = request.questions["fair"].instructions
     assert isinstance(fair, str) and four in fair and twelve in fair and "Nico Collins" in fair
-    # Each team in the state names its weak starting slots, so the need question can point at them.
     assert set(request.state["teams"]) == {"asker", "partner"}
     for team in request.state["teams"].values():
         assert isinstance(team["weak_starting_slots"], list)
@@ -52,7 +50,6 @@ def test_one_request_asks_if_the_trade_is_fair_who_needs_it_and_if_the_other_man
     assert set(facts) == {"JEV.fair", "JEV.need.4", "JEV.need.12", "JEV.accept.12"}
     assert facts["JEV.fair"].text.endswith("yes.")
     assert facts["JEV.accept.12"].teams == [twelve]
-    # A fact of a Jev answer holds no number, so no probability reaches the prose.
     assert all(fact.numbers == [] for fact in facts.values())
 
 
@@ -85,11 +82,8 @@ def _with_team_count(snap, team_count: int):
 
 
 def test_the_weak_starting_slots_follow_the_team_count_and_the_lines_of_the_client(snap):
-    # Roster 2 starts Aaron Jones at RB13 and RB21 at RB2, WR31 at FLEX1, and Brenton Strange at TE16.
     slots = {line.partition(":")[0] for line in weak_starting_slots(snap, 2)}
     assert slots == {"RB1", "TE"}
-    # In a league of 10 teams, RB2 is weak past RB20, and a WR at FLEX is weak past the WR line of 30.
-    # Zach Charbonnet is on PUP with no return week, so Wan'Dale Robinson at WR36 fills FLEX2.
     slots = {line.partition(":")[0] for line in weak_starting_slots(_with_team_count(snap, 10), 2)}
     assert slots == {"RB1", "RB2", "TE", "FLEX1", "FLEX2"}
 
@@ -103,7 +97,6 @@ def _on_ir(snap, player_ids: list[str]):
 
 
 def test_a_starter_who_cannot_play_now_leaves_his_slot_empty(snap):
-    # A player on IR cannot start now, so a team whose only QBs are on IR has an empty QB slot.
     qbs = [pid for pid in snap.rosters[2] if snap.players[pid].position == "QB"]
     assert qbs
     assert "QB: empty" in weak_starting_slots(_on_ir(snap, qbs), 2)

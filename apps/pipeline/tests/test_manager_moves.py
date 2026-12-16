@@ -22,7 +22,6 @@ TEAMS = {
               points_for=0.0, is_owner=False)
     for rid in range(1, 13)
 }
-# The record of an entry needs a full week of twelve rosters in six pairs.
 SCORES = {rid: 100.0 + rid for rid in range(1, 13)}
 PAIRS = [(1, 2), (3, 4), (5, 6), (7, 8), (9, 10), (11, 12)]
 
@@ -39,7 +38,6 @@ def _moves(weeks: list[PastWeek], roster_id: int = 1, players=PLAYERS) -> dict:
 
 
 def _trade(week: int) -> Trade:
-    # Roster 1 gives the TE and gets the QB and the RB from roster 2.
     return Trade(transaction_id=f"t{week}", created=datetime(2026, 9, 20, tzinfo=UTC), roster_ids=[1, 2],
                  adds={"400": 1, "200": 1, "300": 2}, drops={"400": 2, "200": 2, "300": 1}, draft_picks=[])
 
@@ -130,5 +128,4 @@ def test_the_drops_come_from_the_saved_transactions(fixture_history_root):
     drops = parse_drops([RawTransaction.model_validate(t) for t in transactions])
     assert expected
     assert {(d.player_id, d.roster_id) for d in drops} == expected
-    # A trade drop is a side of the trade, so the drops leave it out.
     assert {d.week for d in drops} == {2}

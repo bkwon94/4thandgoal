@@ -61,11 +61,7 @@ from league.standings_table import wins_per_week
 from league.tunables import RETURN_WINDOW_WEEKS, SHARE_WEEKS
 
 if TYPE_CHECKING:
-    # The trade module imports this one, so the trade model is a name for the type checker only.
     from analyzer.trade import ProposedTrade
-
-# The Measures run in this order: roster fit, standing, trend and usage, injury, upside, superstar, handcuff, schedule,
-# consolidation, and expected gap when its tunable is on.
 
 
 class MeasureRead(BaseModel):
@@ -73,7 +69,6 @@ class MeasureRead(BaseModel):
 
     name: str
     reason: str
-    # True when the read says nothing new, such as "No player it gets is a handcuff.", so it writes no fact.
     silent: bool = False
 
 
@@ -94,16 +89,11 @@ class Side(BaseModel):
     gets: list[str]
     gives: list[str]
     starters_after: list[str]
-    # The starting slots of the best lineup before and after the trade, each with its player and his position rank.
     slots_before: list[StartingSlot] = []
     slots_after: list[StartingSlot] = []
-    # The best lineup's total after the trade minus the total before.
     lineup_change: Decimal
-    # True when the side gets the single highest-value player in the trade.
     gets_highest_value: bool
-    # True when the side gives that player.
     gives_highest_value: bool
-    # Every handcuff in the trade, whichever side gets him.
     handcuffs: list[str] = []
 
     @property
@@ -197,7 +187,6 @@ def _read_before(snapshot: Snapshot, roster: list[str]) -> tuple[list[StartingSl
 def build_side(snapshot: Snapshot, roster_id: int, gives: list[str], gets: list[str], top: str | None,
                handcuffs: list[str]) -> Side:
     """The read of one side. `top` is the single highest-value player in the trade, or None on a tie."""
-    # The read before the trade depends on the roster as it is now only, so it builds once per roster.
     before, total_before = cast(tuple[list[StartingSlot], Decimal], snapshot.roster_read(roster_id, _read_before))
     after = _with_byes_now(snapshot, roster_id, gets,
                            lineup_slots(_roster_after(snapshot, roster_id, gives, gets), snapshot))
@@ -213,12 +202,10 @@ def build_side(snapshot: Snapshot, roster_id: int, gives: list[str], gets: list[
 
 
 def _has_depth_chart(snapshot: Snapshot) -> bool:
-    # The depth chart lists gsis_ids, so it needs the id map to reach the Sleeper rosters.
     return snapshot.depth_charts is not None and snapshot.id_map is not None
 
 
 def _has_injury_report(snapshot: Snapshot) -> bool:
-    # The injury report lists gsis_ids, so it needs the id map to reach the Sleeper rosters.
     return snapshot.injuries is not None and snapshot.id_map is not None
 
 
@@ -241,7 +228,6 @@ def trade_handcuffs(trade: ProposedTrade, snapshot: Snapshot) -> list[str]:
     """
     if not _has_depth_chart(snapshot):
         return []
-    # Each given player names the roster that gets him, so the test reads that roster after the trade.
     after = {side.roster_id: _roster_after(snapshot, side.roster_id, side.player_ids, trade.gets(side.roster_id))
              for side in trade.sides}
     return [player.player_id for side in trade.sides for player in side.gives
@@ -287,7 +273,6 @@ def _behind_a_starter(snapshot: Snapshot, player_id: str, roster: list[str]) -> 
     return chart[0] in {id_map[pid] for pid in roster if pid in id_map}
 
 
-# The name of each Measure. Its fact names it, so each string lives here only.
 ROSTER_FIT = "roster fit"
 STANDING = "standing"
 TREND = "trend and usage"
@@ -299,7 +284,6 @@ SCHEDULE = "schedule"
 EXPECTED = "expected gap"
 CONSOLIDATION = "consolidation"
 
-# The schedule Measure says this when the schedule map is None.
 NO_SCHEDULES = "The schedule sources are not available."
 
 
@@ -312,7 +296,6 @@ def _fit(snapshot: Snapshot, side: Side) -> MeasureRead:
     counts = _counts(snapshot, side)
     if counts:
         return MeasureRead(name=ROSTER_FIT, reason=f"{counts}{tail}.")
-    # A trade of kickers and defenses has no count, so the tail stands alone, and with no tail the read says nothing.
     tail = tail.removeprefix(", and ").removeprefix(", but ")
     if not tail:
         return MeasureRead(name=ROSTER_FIT, reason="No player in the trade has a line at his position.", silent=True)
@@ -351,7 +334,6 @@ def hole_sentence(snapshot: Snapshot, slot: StartingSlot) -> str:
     A rank that reads a week N game in progress ends with "game in progress", because it can still move.
     A player out with no returns row has no known return, so the sentence names no week, as the roster row does.
     """
-    # The hole fact puts the team name first, as in "For Team, the trade leaves RB2 short:", so the lead is lowercase.
     lead = f"the trade leaves {slot.name} short:"
     if slot.player is None:
         return f"{lead} no player fills it."
@@ -367,7 +349,6 @@ def hole_sentence(snapshot: Snapshot, slot: StartingSlot) -> str:
         return f"{lead} {player.name} is due back in week {week}, and no bench player covers him."
     if slot.rank is None:
         return f"{lead} {player.name} has no position rank."
-    # A player due back ranks by his projection ahead, so his rank reads no game.
     weeks = [] if due_back_week(snapshot, slot.player) is not None else [
         past.week for past in _played_weeks(snapshot, slot.player)]
     label = IN_PROGRESS_LABEL if _reads_a_game_in_progress(snapshot, slot.player, weeks) else ""
@@ -406,8 +387,6 @@ def _fit_tail(snapshot: Snapshot, side: Side) -> str:
 
     The tail starts with a comma, or is empty when the counts say it all. _fit puts the counts in front.
     """
-    # A new hole costs the side on Sunday, so the reason names it first, and a handcuff never hides it.
-    # A lineup gain or the better player stands beside the hole, and the reason names both.
     holes = side.new_holes(snapshot)
     if holes:
         causes = [cause for slot in holes if (cause := _cause(snapshot, slot)) is not None]
@@ -418,14 +397,11 @@ def _fit_tail(snapshot: Snapshot, side: Side) -> str:
             return f", and you get the better player{but}"
         return "".join(f", and {cause}" for cause in causes)
     if side.lineup_loses:
-        # A handcuff is insurance that sits on the bench, so a lineup loss in a trade for him does not count.
         if side.gets_handcuffs:
             handcuffs = _join([_short_name(snapshot, pid) for pid in side.gets_handcuffs])
             are = "is a handcuff" if len(side.gets_handcuffs) == 1 else "are handcuffs"
             return f", and your lineup scores less, but {handcuffs} {are}, so the loss does not count"
         return ", and your lineup scores less"
-    # In a one-for-two-or-more trade, the side that gets the depth must start every player it gets.
-    # Otherwise it pays for a bench player, and the reason says so.
     gets_depth = len(side.gets) > 1 and len(side.gives) == 1
     if gets_depth and not all(pid in side.starters_after for pid in side.gets):
         if side.lineup_gains:
@@ -433,13 +409,11 @@ def _fit_tail(snapshot: Snapshot, side: Side) -> str:
         return ", but you get more players than you can start"
     if side.lineup_gains:
         return ", and your lineup scores more"
-    # A lineup change smaller than the fit threshold is no lineup loss, so the better player still reads.
     if side.gets_highest_value:
         return ", and you get the better player"
     return ""
 
 
-# Where a team stands by record: in a playoff spot, in the race outside a spot, or out of the race.
 RecordRace = Literal["in_spot", "in_race", "out_of_race"]
 
 
@@ -451,8 +425,6 @@ def team_race(snapshot: Snapshot, roster_id: int) -> RecordRace:
     standing = next(s for s in snapshot.standings if s.roster_id == roster_id)
     if standing.in_playoffs:
         return "in_spot"
-    # games_from_cut is the team's wins minus the wins of the team in the last playoff spot. It counts games, so the
-    # gap in weeks turns into games: two a week with the median game, else one.
     out_gap = OUT_OF_RACE_WEEKS * wins_per_week(snapshot.client.settings.median_game)
     if -standing.games_from_cut > out_gap:
         return "out_of_race"
@@ -464,7 +436,6 @@ def _return_bet(snapshot: Snapshot, player_id: str) -> bool:
 
     A player who played in the known games of his return week is back, so he is no return bet.
     """
-    # A player out for the season is never a return bet, even with a stale returns row. ADR 0005.
     return (player_id not in snapshot.out_for_season
             and back_inside(snapshot.returns.get(player_id), snapshot.as_of.completed_through,
                             snapshot.client.settings.return_by_week)
@@ -513,7 +484,6 @@ def _gain_when(snapshot: Snapshot, side: Side) -> str:
     return f" after {names} {returns} in week {week}"
 
 
-# The race and the need of each race, the lead of every standing row.
 IN_SPOT_NEED = "In a playoff spot, so you need points now"
 OUT_OF_RACE_NEED = "Out of the playoff race, so you want the better player for the rest of the season"
 IN_RACE_NEED = "Outside a playoff spot but still in the race, so you need points now"
@@ -615,7 +585,6 @@ def _weeks_text(weeks: list[int]) -> str:
     return "week " + str(weeks[0]) if len(weeks) == 1 else "weeks " + _join([str(week) for week in weeks])
 
 
-# The phrase that ends the sentence of a player whose quoted number reads a week N game in progress.
 IN_PROGRESS_LABEL = ", game in progress"
 
 
@@ -677,8 +646,6 @@ def _red_zone_touches(snapshot: Snapshot, players: list[str]) -> int:
 
 def _due_back(snapshot: Snapshot, player_id: str) -> bool:
     """True when the returns file has the player back after the last completed week, so he is out now."""
-    # The trend and the expected gap read only the returns file, so an out player with no row keeps his use.
-    # A known game shows his use again, so it ends the exemption, as it ends due back in due_back_week.
     week = snapshot.returns.get(player_id)
     return week is not None and week > snapshot.as_of.completed_through and not _back_in_a_known_game(
         snapshot, player_id)
@@ -721,7 +688,6 @@ def _trend(snapshot: Snapshot, side: Side) -> MeasureRead:
         clauses.append(tail)
     if not clauses:
         if direction == 0:
-            # A trade of quarterbacks, kickers, and defenses has no usage line, so the read says nothing.
             return MeasureRead(name=TREND, reason="No player in the trade has a usage line.", silent=True)
         clauses.append("the players you get gain snap or target share, and the players you give lose it" if direction > 0
                        else "the players you get lose snap or target share, and the players you give gain it")
@@ -744,11 +710,9 @@ def _wopr_direction(snapshot: Snapshot, gets: list[str], gives: list[str]) -> in
         return 1
     if got <= {"down"} and gave <= {"up"}:
         return -1
-    # WOPR only breaks a tie, so a WOPR that points both ways leaves the tie to red-zone use.
     return None
 
 
-# The tail of the usage read when every share is flat and a tie break points it one way.
 FLAT = "the shares are flat"
 WOPR_TAILS = {1: f"{FLAT}, and the receivers you get gain WOPR, a mix of target share and air yards share",
               -1: f"{FLAT}, and the receivers you give gain WOPR, a mix of target share and air yards share"}
@@ -760,7 +724,6 @@ def _trend_direction(snapshot: Snapshot, gets: list[str], gives: list[str]) -> t
     """The trend direction, 1, -1, or 0, and the tail of the read when a tie break sets it, else None."""
     got, gave = _directions(snapshot, gets), _directions(snapshot, gives)
     if not got and not gave:
-        # Every share is flat, so the WOPR of a WR or TE decides, and then red-zone use.
         wopr = _wopr_direction(snapshot, gets, gives)
         if wopr is not None:
             return wopr, WOPR_TAILS[wopr]
@@ -769,7 +732,6 @@ def _trend_direction(snapshot: Snapshot, gets: list[str], gives: list[str]) -> t
             direction = 1 if got_rz > gave_rz else -1
             return direction, RED_ZONE_TAILS[direction]
         return 0, None
-    # A player with one share up and one share down puts both in his side's set, so his trade is mixed.
     if got <= {"up"} and gave <= {"down"}:
         return 1, None
     if got <= {"down"} and gave <= {"up"}:
@@ -786,12 +748,10 @@ def _out_with_no_near_return(snapshot: Snapshot, player_id: str) -> bool:
     if snapshot.players[player_id].injury_status not in OUT_STATUSES:
         return False
     week = snapshot.returns.get(player_id)
-    # The PRD's "now" is the trade week N, so the window counts from N, not from the last completed week.
     return week is None or week > snapshot.week + RETURN_WINDOW_WEEKS
 
 
-# The Sleeper statuses that keep a player out for some time. A plain Sleeper "Out" is not one of them: an Out counts
-# only when the NFL game status of the trade week says so.
+# WARNING: Sleeper keeps a stale Out status until the next injury report, so only the NFL game status of the trade week counts.
 LONG_OUT_STATUSES = OUT_STATUSES - {"Out"}
 
 
@@ -820,7 +780,6 @@ def injury_counts(snapshot: Snapshot, player_id: str) -> bool:
         return True
     if report == "Out" or snapshot.players[player_id].injury_status in LONG_OUT_STATUSES:
         week = snapshot.returns.get(player_id)
-        # The PRD's "now" is the trade week N, so the window counts from N, not from the last completed week.
         return week is None or week > snapshot.week + RETURN_WINDOW_WEEKS
     return False
 
@@ -834,8 +793,6 @@ def _report_weeks(snapshot: Snapshot, player_id: str) -> int | None:
     if not _has_injury_report(snapshot) or player_id not in id_map:
         return None
     weeks = injuries.get(id_map[player_id], {})
-    # GLOSSARY.md, "Before the trade": the injury report ends at N-1, the last completed week.
-    # So a report for the trade week itself does not count.
     return sum(1 for week in weeks if week <= snapshot.as_of.completed_through)
 
 
@@ -851,7 +808,6 @@ def _out_sentence(snapshot: Snapshot, player_id: str, name: str) -> str | None:
         return f"{name} is out until week {snapshot.returns[player_id]}."
     if trade_week_report_status(snapshot, player_id) == "Doubtful":
         return f"{name} is doubtful in week {snapshot.week}."
-    # A stale Sleeper Out is no injury that counts, so it gets no sentence. `injury_fact_text` says what is known.
     if snapshot.players[player_id].injury_status in OUT_STATUSES and injury_counts(snapshot, player_id):
         return f"{name} is out with no return week on file."
     return None
@@ -918,7 +874,6 @@ def _injury(snapshot: Snapshot, side: Side) -> MeasureRead:
 
     With no such player, the read still names each player it gets who is out now, because his return week is news.
     """
-    # A star return bet is the upside's credit, so the injury never counts him against the same side. ADR 0005.
     exempt = set(_credited_return_bets(snapshot, side)) | {pid for pid in side.gets if _star_return_bet(snapshot, pid)}
     names = _short_names(snapshot, side.gets)
     for pid in side.gets:
@@ -935,7 +890,6 @@ def _injury(snapshot: Snapshot, side: Side) -> MeasureRead:
         notes.append(named(snapshot, unmapped, "has no injury report count on file.",
                            "have no injury report count on file."))
     reason = " ".join([*out_now, *notes]) or "No player it gets is out for long or often on the injury report."
-    # A count that did not run is a fact the reader needs, so only a full count that finds nothing is silent.
     return MeasureRead(name=INJURY, reason=reason, silent=not out_now and not notes)
 
 
@@ -1012,7 +966,6 @@ def _upside(snapshot: Snapshot, side: Side) -> MeasureRead:
         if teammate is None:
             continue
         if _rising_signal(snapshot, pid) is not None:
-            # _out_with_no_near_return holds the season mark too, so the reason names the plainer cause first.
             out = "out for the season" if teammate in snapshot.out_for_season else "out"
             names = _short_names(snapshot, [pid, teammate])
             return MeasureRead(name=UPSIDE, reason=f"{names[pid]} gets more work while {names[teammate]} is {out}.")
@@ -1045,8 +998,6 @@ def _superstar(snapshot: Snapshot, side: Side) -> MeasureRead:
         return MeasureRead(name=SUPERSTAR, reason="No player it gets is a superstar.", silent=True)
     names = named(snapshot, stars, "is a superstar", "are superstars")
     each = "a" if len(stars) == 1 else "each a"
-    # With no chart this week, the rank comes from the chart of the weeks before, so the reason names that source.
-    # After an outage a chart of an earlier week stands in as the chart, so its week decides the word too.
     when = "this week" if snapshot.chart is not None and snapshot.chart.week == snapshot.week else "last week"
     return MeasureRead(name=SUPERSTAR, reason=f"{names}, {each} top {SUPERSTAR_RANK} player {when}.")
 
@@ -1064,17 +1015,14 @@ def _handcuff(snapshot: Snapshot, side: Side) -> MeasureRead:
     after = _roster_after(snapshot, side.roster_id, side.gives, side.gets)
     parts = [f"{_backs_up(snapshot, pid, after)}." for pid in side.gets_handcuffs]
     freed = [pid for pid in side.gets if pid not in side.handcuffs and _behind_a_starter(snapshot, pid, after)]
-    # The gate compares the exact share. The reason shows it rounded, as every other percent in a reason.
     parts.extend(f"{_backs_up(snapshot, pid, after)}, but he takes {int(round_half_up(_carry_share(snapshot, pid) or 0.0))}% "
                  "of the carries, so he is no handcuff."
                  for pid in freed)
     reason = " ".join(parts) if parts else "No player it gets is a handcuff."
-    # Only a running back can be a handcuff, so only a running back with no gsis_id misses a check.
     unmapped = _not_in_id_map(snapshot, [pid for pid in side.gets if snapshot.players[pid].position == "RB"])
     if unmapped:
         reason += " " + named(snapshot, unmapped, "has no handcuff check on file.",
                                "have no handcuff check on file.")
-    # A check that did not run is a fact the reader needs, so only a full check that finds no handcuff is silent.
     return MeasureRead(name=HANDCUFF, reason=reason, silent=not parts and not unmapped)
 
 
@@ -1163,7 +1111,6 @@ def _series(items: list[str]) -> str:
 
 def _league_points(snapshot: Snapshot, player_id: str) -> dict[int, float]:
     """The league points of the player in each week he played, as recent_points_per_game reads them."""
-    # Sleeper leaves out a stat whose value is 0. A game with no points entry is a game of 0 points.
     return {week: player_points(past, player_id) or 0.0 for week, past in snapshot.stats.weeks.items()
             if (past.stats.get(player_id) or {}).get("gp", 0) > 0}
 
@@ -1209,13 +1156,11 @@ def _expected_gap(snapshot: Snapshot, side: Side) -> MeasureRead:
         games, points = snapshot.expected.players.get(pid, []), _league_points(snapshot, pid)
         gap = window_gap(games, points)
         if gap is not None:
-            # window_gap rounds the gap to cents, so a Decimal of its text compares with EXPECTED_GAP exactly.
             gaps[pid], weeks[pid] = Decimal(str(gap)), [game.week for game in games if game.week in points]
     got = _mean_gap([gaps[pid] for pid in gets if pid in gaps])
     gave = _mean_gap([gaps[pid] for pid in gives if pid in gaps])
     under = "run under their expected points, so their points can rise."
     over = "run over their expected points, so their points can fall."
-    # Each case is a direction and its sentence: buy low and sell high read for, buy high and sell low read against.
     cases = []
     if got is not None and got <= -EXPECTED_GAP:
         cases.append((1, f"The players it gets {under}"))
@@ -1234,10 +1179,8 @@ def _expected_gap(snapshot: Snapshot, side: Side) -> MeasureRead:
     else:
         lead = "No player in the trade has an expected gap."
     names = _short_names(snapshot, list(gaps))
-    # The players it gets come before the players it gives, so the reader can tell the two groups apart.
     sentences = [f"{names[pid]}: {gaps[pid]:+.2f} points per game against expected, over {_weeks_text(weeks[pid])}."
                  for pid in gets + gives if pid in gaps]
-    # A defense or a kicker has no expected points, so the reason names only a QB, RB, WR, or TE with no gap.
     no_gap = [pid for pid in gets + gives
               if pid not in gaps and snapshot.players[pid].position in SKILL_POSITIONS]
     if no_gap:
@@ -1253,10 +1196,8 @@ def measures(expected_on: bool) -> tuple[Callable[[Snapshot, Side], MeasureRead]
             + ((_expected_gap,) if expected_on else ()))
 
 
-# The Measures in order. Each takes the snapshot and one side, and measure_facts runs them in this order.
 MEASURES: tuple[Callable[[Snapshot, Side], MeasureRead], ...] = measures(EXPECTED_MEASURE_ON)
 
-# The short id of each Measure, the last part of its fact id, such as 10.measure.trend.
 MEASURE_IDS = {ROSTER_FIT: "fit", STANDING: "standing", TREND: "trend", INJURY: "injury", UPSIDE: "upside",
                SUPERSTAR: "superstar", HANDCUFF: "handcuff", SCHEDULE: "schedule", CONSOLIDATION: "consolidation",
                EXPECTED: "expected"}

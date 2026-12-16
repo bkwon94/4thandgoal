@@ -24,7 +24,6 @@ sources = test_api.sources
 SELL = "/clients/cpc/sell-high"
 LIL_FRIDGE = 3
 HEADLINE = "Sell him while his last month reads well."
-# The words that site copy never holds (decision 08 and the copy rules of the spec).
 INNER_NAMES = ("jev", "advisor", "finder", "rival", "brian")
 
 
@@ -95,7 +94,6 @@ def _roster(api, roster_id: int = LIL_FRIDGE) -> list[dict]:
 
 
 def test_the_answer_names_a_player_of_lil_fridge_to_sell_with_the_reason(api):
-    # AT-27 at the route seam.
     response = _sell(api)
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/event-stream")
@@ -111,7 +109,6 @@ def test_the_answer_names_a_player_of_lil_fridge_to_sell_with_the_reason(api):
 
 
 def test_the_sheet_puts_the_reads_of_each_player_side_by_side_and_drops_no_player(api, seller):
-    # Code gives facts and the Advisor picks, so every QB, RB, WR, and TE of the roster reaches the call.
     _sell(api)
     [(system, user)] = seller.calls
     listed = re.findall(r"^Player (\S+):", user, re.MULTILINE)
@@ -125,7 +122,6 @@ def test_the_sheet_puts_the_reads_of_each_player_side_by_side_and_drops_no_playe
 
 
 def test_the_injury_fact_gives_the_text_of_the_injury_measure_and_drops_no_injured_player(api, seller):
-    # A player who is out has a low price, so the Advisor reads the injury. Code states it and drops no one (ADR 0030).
     _sell(api)
     [(_, user)] = seller.calls
     injuries = dict(re.findall(r"^- (\d+)\.injury: (.*)$", user, re.MULTILINE))
@@ -135,7 +131,6 @@ def test_the_injury_fact_gives_the_text_of_the_injury_measure_and_drops_no_injur
         if " is out " in lineups[pid] or " is out for the season" in lineups[pid]:
             assert " is out " in text
         else:
-            # A player who is not out has no count of report weeks, only a plain status of the trade week.
             assert " is not out now." in text or " is listed Questionable for week " in text or " from the last game, and " in text
             assert "injury report in" not in text
 
@@ -158,8 +153,6 @@ def _bottom_half_sells(user: str) -> dict:
 
 
 def test_a_bullet_that_cites_a_rank_of_the_bottom_half_passes_the_number_check(settings, sources, jev):
-    # A rank in the bottom half reads from the other end, such as "4th fewest points to RBs". The schedule fact
-    # records the number of that text, so the Bullet that cites it passes with no retry.
     seller = StubSeller(_bottom_half_sells)
     [answer] = _of(_parts(_sell(_app(settings, sources, jev, seller))), "data-answer")
     assert len(seller.calls) == 1
@@ -197,7 +190,6 @@ def test_two_failed_picks_are_an_honest_error_and_never_a_pick(settings, sources
     assert _of(parts, "data-answer") == []
     [error] = _of(parts, "data-error")
     assert error["status"] == 503 and "does not count toward your grades" in error["line"]
-    # A failed pick is not kept, so the next press calls the Advisor again.
     _sell(api)
     assert len(seller.calls) == 4
 
@@ -210,14 +202,12 @@ def test_the_jev_checks_of_the_advisor_read_each_bullet_against_its_fact(api, je
 
 
 def test_the_steps_come_one_by_one_before_the_whole_answer_and_name_no_inner_tool(api):
-    # The steps show before the whole Answer, as in ticket 09.
     parts = _parts(_sell(api))
     kinds = [part["type"] for part in parts]
     assert kinds[0] == "start" and kinds[-1] == "finish"
     steps = _of(parts, "data-step")
     lines = [step["line"] for step in steps]
     ranked = sum(p["position"] in ("QB", "RB", "WR", "TE") for p in _roster(api))
-    # Each stage at work sends its live line first, then its done line takes its place.
     assert [step["line"] for step in steps if step["live"]] == ["Lining up your players",
                                                                 "Checking each number of the picks"]
     assert live_then_done(steps) == [f"Lined up your {ranked} players", "Checked each number of the picks",
@@ -262,7 +252,6 @@ def test_past_the_team_cap_sell_high_gives_the_cap_line_and_no_claude_call(api, 
 
 def test_sell_high_sends_the_key_of_your_roster_and_goes_stale_when_it_changes(settings, sources, jev, seller,
                                                                                fixture_raw_dir, tmp_path):
-    # Story 42: sell high read only the roster of Your team.
     parts = _parts(_sell(_app(settings, sources, jev, seller)))
     kinds = [part["type"] for part in parts]
     assert kinds.index("data-key") < kinds.index("data-answer")
@@ -274,8 +263,6 @@ def test_sell_high_sends_the_key_of_your_roster_and_goes_stale_when_it_changes(s
 
 
 def test_the_stream_carries_the_sell_list_with_the_ranks_the_headline_and_the_bullets_of_each_player(api):
-    # AT-32 at the route seam: one row per player to sell, with his ranks and the headline, and the bullets that open in
-    # place. The block comes before the whole Answer, so the site shows the list from it.
     parts = _parts(_sell(api))
     [block] = _of(parts, "data-block")
     [answer] = _of(parts, "data-answer")
@@ -295,7 +282,6 @@ def test_the_stream_carries_the_sell_list_with_the_ranks_the_headline_and_the_bu
 
 
 def test_a_roster_with_no_clear_sell_gives_a_sell_list_with_the_plain_line(settings, sources, jev):
-    # AT-32: a roster with no clear sell shows its plain line in place of the rows.
     line = "No player of yours reads as a clear sell this week."
     seller = StubSeller(lambda user: {"picks": [], "none_line": line})
     [block] = _of(_parts(_sell(_app(settings, sources, jev, seller))), "data-block")

@@ -19,18 +19,10 @@ from league.models import Sentence, Verdict, VerifyOut, WriterOut
 from league.paths import build_dir, client_dir, history_root, nflverse_cache_dir, week_dir
 from sim.tunables import SIM_RUNS
 
-# The real saved data of CPC 2026. The tests copy it, so no test writes under clients/.
 CPC_DATA = client_dir(ROOT, "cpc") / "data" / "2026"
-# The provider of the report's fetch of each week's transactions: the saved CPC data with the full weeks of Sleeper.
-# The rosters of CPC from Sleeper on 2026-11-05, after the week 9 moves. A manager dropped the Buccaneers DEF by then.
 ROSTERS_NOW = Path(__file__).parent / "fixtures" / "midseason" / "cpc-rosters-now.json"
-# The provider of the report's fetch of each week's transactions: the saved CPC data with the full weeks of Sleeper.
-# Its live fetch gives the rosters now, which Position top 10 reads.
 CPC_PROVIDER = FixtureProvider(raw_dir=CPC_DATA / "week-08" / "raw", history_root=CPC_DATA / "history",
                                transactions=CPC_TRANSACTIONS, rosters_now=ROSTERS_NOW)
-# The count of sim runs of a test build. 500 runs keep each build fast. A test that reads a number of the full count
-# passes SIM_RUNS, the count of the real build. The writer answers of the opener cite the title odds of the full count,
-# so each build with them passes SIM_RUNS too.
 TEST_SIM_RUNS = 500
 
 
@@ -44,9 +36,6 @@ def copy_cpc_week_8(client) -> None:
     prime_nflverse(client.nfl_dir)
 
 
-# The real nflverse injury report of weeks 1 to 9 of 2026, as fetched on 2026-11-05, the rows of the ffverse id map
-# for the drafted players of CPC and NorCal and for each player on a CPC roster, and the ffopportunity expected points
-# cut to the columns that the reader reads.
 NFLVERSE_2026_11_05 = Path(__file__).parent / "fixtures" / "nflverse-2026-11-05"
 
 
@@ -81,7 +70,6 @@ def _passed(count: int) -> VerifyOut:
     return VerifyOut(verdicts=[Verdict(index=i, supported=True, reason="The fact says so.") for i in range(count)])
 
 
-# A blurb of the state of the league that passes the code check on the real CPC week 8 facts.
 STATE_BLURB = WriterOut(sentences=[
     Sentence(text="All You Need Is Love sits at 11-5.", fact_ids=["ST.2.record"]),
     Sentence(text="Nobody saw that coming.", fact_ids=[]),
@@ -89,7 +77,6 @@ STATE_BLURB = WriterOut(sentences=[
 ])
 
 
-# The blurbs of the arcs and of Schedule luck that pass the code check on the real CPC week 8 facts.
 ARCS_BLURB = WriterOut(sentences=[
     Sentence(text="Return of T Mac rode a win streak of 5 and a loss streak of 3.", fact_ids=["ARC.8.roller-coaster"]),
     Sentence(text="Bo Girds has the Collapse arc.", fact_ids=["ARC.6.collapse"]),
@@ -101,7 +88,6 @@ LUCK_BLURB = WriterOut(sentences=[
              fact_ids=["SW.biggest"]),
     Sentence(text="That is cruel.", fact_ids=[]),
 ])
-# The blurbs of the opener and of the look ahead that pass the code check on the real CPC week 8 facts.
 OPENER_BLURB = WriterOut(sentences=[
     Sentence(text="London Cooking leads the race at 16.8% title odds.", fact_ids=["OP.5.title"]),
     Sentence(text="All You Need Is Love leads at 11-5 with 9.7% title odds.", fact_ids=["OP.record", "OP.record.title"]),
@@ -112,16 +98,13 @@ LOOK_BLURB = WriterOut(sentences=[
     Sentence(text="behold the lamb gets the hardest at 0.56.", fact_ids=["LA.10.rate"]),
     Sentence(text="Good luck.", fact_ids=[]),
 ])
-# The writer answers of the opener, which the build writes first.
 OPENER_BUILD = [OPENER_BLURB, _passed(3)]
-# The blurbs of the draft steals and busts, the first chapter of Act II.
 DRAFT_BLURB = WriterOut(sentences=[
     Sentence(text="NFC Least drafted Jalen Coker for $1.", fact_ids=["DV.steal.11646"]),
     Sentence(text="Jalen Coker is the 24th drafted WR by points, with 64.9 points.",
              fact_ids=["DV.steal.11646.points"]),
     Sentence(text="What a bargain.", fact_ids=[]),
 ])
-# The blurbs of the waivers and the trades of Act II, each in the shape that passes the code check.
 WAIVERS_BLURB = WriterOut(sentences=[
     Sentence(text="Ollie Gordon II went to Unsolicited Dak Picks for $40.", fact_ids=["WV.hit.1"]),
     Sentence(text="The Blue Tent bid $36 on him and lost by $4.", fact_ids=["WV.outbid.1", "WV.outbid.1.margin"]),
@@ -132,9 +115,6 @@ TRADES_BLURB = WriterOut(sentences=[
     Sentence(text="The gap is 68.4.", fact_ids=["TR.4"]),
     Sentence(text="Brutal.", fact_ids=[]),
 ])
-# The blurbs of the lineup choices and the record book, the last chapters of Act II. The lineup blurb holds 20 words
-# or fewer, as each part of Quick hits does. The spread rule moved the bench
-# callout to Lil Fridge, so the lineup block may not name the four teams ahead of it.
 LINEUP_BLURB = WriterOut(sentences=[
     Sentence(text="Lil Fridge left 85.02 points on the bench.", fact_ids=["LC.3"]),
     Sentence(text="Painful.", fact_ids=[]),
@@ -145,8 +125,6 @@ RECORDS_BLURB = WriterOut(sentences=[
     Sentence(text="Jahmyr Gibbs has 135.1 points over the line in his starts.", fact_ids=["AW.mvp"]),
     Sentence(text="Wild.", fact_ids=[]),
 ])
-# The blurbs of the injury toll and Position top 10, each in the shape that passes the code
-# check on the real CPC week 8 facts with the rosters now.
 INJURY_BLURB = WriterOut(sentences=[
     Sentence(text="The Blue Tent lost 17 starter games to injury, 1st in the league.", fact_ids=["IT.1"]),
     Sentence(text="Rough.", fact_ids=[]),
@@ -158,11 +136,9 @@ TOP10_BLURB = WriterOut(sentences=[
              fact_ids=["TOP.RB.1"]),
     Sentence(text="Not bad.", fact_ids=[]),
 ])
-# The writer answers of a clean build, in page order: each blurb, then the verdicts that pass it.
 CLEAN_BUILD = [*OPENER_BUILD, STATE_BLURB, _passed(3), ARCS_BLURB, _passed(3), LUCK_BLURB, _passed(3), INJURY_BLURB,
                _passed(3), TOP10_BLURB, _passed(3), DRAFT_BLURB, _passed(3), WAIVERS_BLURB, _passed(3), TRADES_BLURB,
                _passed(3), LINEUP_BLURB, _passed(3), RECORDS_BLURB, _passed(3), LOOK_BLURB, _passed(3)]
-# The verdicts of the recheck of the publish on a clean draft, in page order: one prose block per chapter.
 CLEAN_RECHECK = [_passed(3)] * 12
 
 
@@ -191,7 +167,6 @@ def _state_rows(report: dict) -> dict[str, dict]:
 
 
 def test_the_build_writes_midseason_json_to_the_build_folder_of_the_season_and_nothing_to_published(cpc_midseason):
-    # AT-1: the report goes live only through its own publish.
     client, out = cpc_midseason
     assert out == build_dir(client.folder) / "2026" / "midseason.json"
     report = _report(out)
@@ -201,7 +176,6 @@ def test_the_build_writes_midseason_json_to_the_build_folder_of_the_season_and_n
 
 
 def test_points_for_is_the_sum_of_the_weekly_scores(cpc_midseason):
-    # AT-4: Sleeper says 901.65 after a stat correction. The standings sum says 900.65.
     rows = _state_rows(_report(cpc_midseason[1]))
     assert rows["Maye d'force B with U"]["points_for"] == 900.65
     assert (rows["All You Need Is Love"]["wins"], rows["All You Need Is Love"]["losses"]) == (11, 5)
@@ -210,8 +184,6 @@ def test_points_for_is_the_sum_of_the_weekly_scores(cpc_midseason):
 
 def test_each_row_has_the_playoff_odds_of_the_sim_within_2_points_of_the_week(cpc_midseason_full):
     saved = json.loads((CPC_DATA / "week-08" / "facts.json").read_text(encoding="utf-8"))["odds"]["teams"]
-    # The gap of 2 points holds for the sample error of the full count, so this build runs the sim of the real build:
-    # the fixture builds with sim_runs=SIM_RUNS.
     client, out = cpc_midseason_full
     rows = _state_rows(_report(out))
     sim = json.loads((build_dir(client.folder) / "2026" / "sim.json").read_text(encoding="utf-8"))
@@ -223,7 +195,6 @@ def test_each_row_has_the_playoff_odds_of_the_sim_within_2_points_of_the_week(cp
 
 
 def test_a_rerun_gives_the_same_file(tmp_path, cpc_midseason):
-    # The first file comes from the shared build. The rerun writes into a copy of the shared folder, so the shared folder stays.
     shared, out = cpc_midseason
     shutil.copytree(shared.folder, tmp_path, dirs_exist_ok=True)
     client = cpc_client(at=tmp_path, models=VALUE_MODELS)
@@ -248,7 +219,6 @@ def test_a_week_with_no_saved_facts_stops_the_build_with_the_command_that_builds
 
 
 def test_the_review_file_shows_each_blurb_with_its_prose_block_its_facts_and_the_verifier_result(cpc_midseason_clean):
-    # AT-39.
     client, _, _ = cpc_midseason_clean
     review = (build_dir(client.folder) / "2026" / "midseason-review.md").read_text(encoding="utf-8")
     state = review.split("## state: The State of the League")[1].split("## arcs:")[0]
@@ -273,7 +243,6 @@ def _words(blurb: dict) -> int:
 
 
 def test_each_chapter_has_one_prose_block_of_40_words_or_fewer_and_no_roast_field(cpc_midseason_clean):
-    # AT-52 and AT-61.
     report = _report(cpc_midseason_clean[1])
     chapters = _chapters(report)
     assert len(chapters) == 12
@@ -283,8 +252,6 @@ def test_each_chapter_has_one_prose_block_of_40_words_or_fewer_and_no_roast_fiel
 
 
 def test_each_prose_block_cites_a_fact_even_when_the_writer_gives_a_blurb_with_none(tmp_path):
-    # AT-40. The state block gets two attempts of two reaction sentences each, so the verifier fails both, and the
-    # template of the block cites a fact.
     no_fact = WriterOut(sentences=[Sentence(text="Oh no.", fact_ids=[]), Sentence(text="Truly awful.", fact_ids=[])])
     client = _cpc_week_8(tmp_path)
     call = _call(*OPENER_BUILD, no_fact, no_fact)
@@ -297,7 +264,6 @@ def test_each_prose_block_cites_a_fact_even_when_the_writer_gives_a_blurb_with_n
 
 
 def test_with_no_roast_value_the_build_runs_at_savage_and_the_review_file_names_it(cpc_midseason_clean):
-    # AT-41. The CPC client.toml has no [values.midseason], so the build takes the default.
     client, _, writer = cpc_midseason_clean
     review = (build_dir(client.folder) / "2026" / "midseason-review.md").read_text(encoding="utf-8")
     assert review.splitlines()[2].startswith("Roast: savage.")
@@ -310,7 +276,6 @@ def test_the_writer_of_each_block_hears_the_voice_of_the_roast_setting(tmp_path,
     writer = FakeWriter(list(CLEAN_BUILD))
     report = _report(build_week_8(partial(claude_call, writer=writer), client=client, provider=CPC_PROVIDER,
                                   sim_runs=SIM_RUNS))
-    # One write and one check per block.
     assert len(writer.calls) == 24
     systems = [call.system or "" for call in writer.calls]
     assert all(f"Voice: {roast}." in system and "Never write about life outside fantasy" in system
@@ -332,7 +297,6 @@ def test_act_one_holds_the_state_then_the_arcs_then_schedule_luck(cpc_midseason)
 
 
 def test_the_arcs_of_return_of_t_mac_and_bo_girds(cpc_midseason):
-    # AT-5. Return of T Mac also has an active streak of 5, a Heater, but the 2-arc limit drops it.
     teams = {team["name"]: team for team in _chapter(_report(cpc_midseason[1]), "arcs")["facts"]["teams"]}
     assert len(teams) == 12
     mac = {arc["kind"]: arc for arc in teams["Return of T Mac"]["arcs"]}
@@ -347,7 +311,6 @@ def test_the_arcs_of_return_of_t_mac_and_bo_girds(cpc_midseason):
 
 
 def test_schedule_luck_of_all_you_need_is_love_and_bo_girds_with_points_against_and_close_games(cpc_midseason):
-    # AT-6.
     report = _report(cpc_midseason[1])
     luck = _chapter(report, "luck")["facts"]
     teams = {team["name"]: team for team in luck["teams"]}
@@ -367,7 +330,6 @@ def test_schedule_luck_of_all_you_need_is_love_and_bo_girds_with_points_against_
 
 
 def test_the_schedule_swap_diagonal_is_the_standings_and_bo_girds_is_14_2_with_maye_s_schedule(cpc_midseason):
-    # AT-7.
     report = _report(cpc_midseason[1])
     swap = _chapter(report, "luck")["facts"]["swap"]
     state = _state_rows(report)
@@ -382,13 +344,10 @@ def test_the_schedule_swap_diagonal_is_the_standings_and_bo_girds_is_14_2_with_m
     assert (maye["wins"], maye["losses"]) == (14, 2)
     best = {callout["roster_id"]: callout for callout in swap["best_missed"]}
     assert best[ids["Bo Girds"]]["schedule_of"] == ids["Maye d'force B with U"]
-    # Bo Girds has the most schedules better than its own, 10, but it holds 3 headlines. So the spread rule gives the
-    # callout to the next team that needs one, and the grid still shows each record of Bo Girds.
     assert swap["most_better"] == {"roster_id": ids["London Cooking"], "count": 7, "place": 2}
 
 
 def test_the_swap_gives_bo_girds_a_best_of_14_2_on_maye_s_schedule_and_each_team_a_best_and_a_worst(cpc_midseason):
-    # AT-7 and AT-59.
     report = _report(cpc_midseason[1])
     swap = _chapter(report, "luck")["facts"]["swap"]
     ids = {row["name"]: row["roster_id"] for row in _state_rows(report).values()}
@@ -398,14 +357,12 @@ def test_the_swap_gives_bo_girds_a_best_of_14_2_on_maye_s_schedule_and_each_team
     assert (bo["real"]["wins"], bo["real"]["losses"]) == (9, 7)
     assert (bo["best"]["wins"], bo["best"]["losses"], bo["best"]["schedules"]) == (14, 2, [ids["Maye d'force B with U"]])
     assert (bo["worst"]["wins"], bo["worst"]["losses"]) == (8, 8)
-    # A tie of schedules keeps each one: To Infinity and Bijan is 10-6 with two schedules.
     assert len(rows["To Infinity and Bijan"]["best"]["schedules"]) == 2
     spreads = [row["best"]["wins"] - row["worst"]["wins"] for row in swap["best_and_worst"]]
     assert spreads == sorted(spreads, reverse=True)
 
 
 def test_the_luck_chapter_publishes_the_median_games_and_the_change_of_each_best_and_worst(cpc_midseason):
-    # The site reads these counts, so it computes no fact of its own (ADR 0013).
     report = _report(cpc_midseason[1])
     luck = _chapter(report, "luck")["facts"]
     assert (luck["weeks"], luck["median_games"]) == (8, 8)
@@ -415,7 +372,6 @@ def test_the_luck_chapter_publishes_the_median_games_and_the_change_of_each_best
 
 
 def test_the_luck_card_works_the_example_of_all_you_need_is_love_in_week_3(cpc_midseason):
-    # AT-8.
     report = _report(cpc_midseason[1])
     example = _chapter(report, "luck")["facts"]["example"]
     assert (example["name"], example["week"], example["score"]) == ("All You Need Is Love", 3, 114.33)
@@ -425,7 +381,6 @@ def test_the_luck_card_works_the_example_of_all_you_need_is_love_in_week_3(cpc_m
 
 
 def test_the_look_ahead_has_maye_s_schedule_softest_and_behold_the_lamb_s_hardest(cpc_midseason):
-    # AT-24.
     report = _report(cpc_midseason[1])
     look = _chapter(report, "look-ahead")["facts"]
     teams = {team["name"]: team for team in look["teams"]}
@@ -435,7 +390,6 @@ def test_the_look_ahead_has_maye_s_schedule_softest_and_behold_the_lamb_s_hardes
     assert teams["Maye d'force B with U"]["opponents_rate"] == 0.44
     assert look["hardest"] == ids["behold the lamb"]
     assert teams["behold the lamb"]["opponents_rate"] == 0.56
-    # Each team has the 6 games of weeks 9 to 14, each with the opponent's full record of the standings.
     state = _state_rows(report)
     for team in teams.values():
         assert [game["week"] for game in team["games"]] == list(range(9, 15))
@@ -444,7 +398,6 @@ def test_the_look_ahead_has_maye_s_schedule_softest_and_behold_the_lamb_s_hardes
 
 
 def test_the_opener_is_the_title_race_with_the_leaders_and_all_you_need_is_love_at_11_5(cpc_midseason):
-    # AT-25. The title odds come from the sim, so the opener and the replay give one number.
     client, out = cpc_midseason
     report = _report(out)
     sim = json.loads((build_dir(client.folder) / "2026" / "sim.json").read_text(encoding="utf-8"))["teams"]
@@ -457,7 +410,6 @@ def test_the_opener_is_the_title_race_with_the_leaders_and_all_you_need_is_love_
     leader = race["record_leader"]
     assert (leader["name"], leader["wins"], leader["losses"]) == ("All You Need Is Love", 11, 5)
     assert leader["title_odds"] == title[leader["roster_id"]]
-    # No team owns the title, and the record leader is not the favorite.
     assert race["leaders"][0]["title_odds"] < 50
     assert leader["roster_id"] not in best
 
@@ -466,7 +418,6 @@ def test_the_opener_and_the_look_ahead_have_their_prose_blocks_in_the_review_fil
     client, out, _ = cpc_midseason_clean
     report = _report(out)
     review = (build_dir(client.folder) / "2026" / "midseason-review.md").read_text(encoding="utf-8")
-    # The opener is the top of the page, so its blocks come first in the review file.
     assert review.index("## opener: The Title Race") < review.index("## state:")
     assert "## look-ahead: The Look Ahead" in review
     assert "London Cooking leads the race at 16.8% title odds. [OP.5.title]" in review
@@ -483,9 +434,7 @@ def _cpc_report(cpc_midseason) -> dict:
 
 
 def test_position_top_10_ranks_every_nfl_player_in_the_league_scoring_with_the_manager_now(cpc_midseason):
-    # AT-10.
     boards = {b["position"]: b["players"] for b in _chapter(_cpc_report(cpc_midseason), "top10")["facts"]["positions"]}
-    # CPC starts a DEF and no kicker, so the boards are the positions of its lineup.
     assert list(boards) == ["QB", "RB", "WR", "TE", "DEF"]
     assert all(len(players) == 10 for players in boards.values())
     qb = boards["QB"][0]
@@ -496,7 +445,6 @@ def test_position_top_10_ranks_every_nfl_player_in_the_league_scoring_with_the_m
 
 
 def test_the_report_has_no_players_to_watch_chapter_and_no_watch_facts(cpc_midseason):
-    # AT-23 is retired: decision 15 removed the chapter.
     report = _cpc_report(cpc_midseason)
     assert "watch" not in [chapter["key"] for act in report["acts"] for chapter in act["chapters"]]
     text = json.dumps(report)
@@ -505,7 +453,6 @@ def test_the_report_has_no_players_to_watch_chapter_and_no_watch_facts(cpc_midse
 
 
 def test_the_injury_toll_has_each_team_and_the_blue_tent_lost_the_most_starter_games(cpc_midseason):
-    # AT-9. Quinshon Judkins has no Out row in week 6, so the fallback of the roster status counts his game.
     teams = _chapter(_cpc_report(cpc_midseason), "injuries")["facts"]["teams"]
     assert len(teams) == 12
     assert [(team["name"], team["games"], team["rank"]) for team in teams[:2]] == [
@@ -515,10 +462,6 @@ def test_the_injury_toll_has_each_team_and_the_blue_tent_lost_the_most_starter_g
 
 
 def test_the_blue_tent_loses_each_game_of_price_achane_and_etienne_and_none_of_bowers(cpc_midseason):
-    # Jadarian Price is Out in week 4 and has no snap from week 4 to 8. The Blue Tent drops him in week 7.
-    # De'Von Achane gets hurt in week 3, and the team drops him from week 4. Miami has its bye in week 6, and the
-    # players file of week 8 gives him IR. Brock Bowers is Out in week 1 and has no snap in week 2, before his first
-    # start, so he is no key starter of that absence.
     teams = _chapter(_cpc_report(cpc_midseason), "injuries")["facts"]["teams"]
     tent = next(team for team in teams if team["name"] == "The Blue Tent")
     weeks = {p["name"]: p["weeks"] for p in tent["players"]}
@@ -527,7 +470,6 @@ def test_the_blue_tent_loses_each_game_of_price_achane_and_etienne_and_none_of_b
 
 
 def test_the_acts_hold_the_chapters_in_the_order_of_the_lean_acts(cpc_midseason):
-    # AT-53. Decision 14: Act II ends on Quick hits, which holds the lineup choices and the injury toll.
     report = _cpc_report(cpc_midseason)
     chapters = {act["key"]: [chapter["key"] for chapter in act["chapters"]] for act in report["acts"]}
     assert chapters == {
@@ -548,15 +490,12 @@ def test_a_clean_build_keeps_the_blurb_of_the_writer_for_each_chapter(cpc_midsea
 
 
 def test_the_report_tile_shows_the_title_odds_of_the_title_favorite(cpc_midseason_full):
-    # AT-45. The home tile shows one big fact of the title race: London Cooking leads at 16.8% title odds. The fixture
-    # builds with sim_runs=SIM_RUNS.
     report = cpc_midseason_full[1]
     tile = _report(report)["tile"]
     assert tile == {"label": "Title favorite", "value": "16.8%", "note": "London Cooking"}
 
 
 def test_london_cooking_lost_week_2_by_1_67_with_27_54_points_on_the_bench(cpc_midseason):
-    # AT-18.
     teams = {team["name"]: team for team in _chapter(_cpc_report(cpc_midseason), "lineup")["facts"]["teams"]}
     assert len(teams) == 12
     week = next(week for week in teams["London Cooking"]["lost_with_better"] if week["week"] == 2)
@@ -565,7 +504,6 @@ def test_london_cooking_lost_week_2_by_1_67_with_27_54_points_on_the_bench(cpc_m
 
 
 def test_the_record_book_high_is_maye_in_week_5_and_the_closest_game_is_0_4_in_week_3(cpc_midseason):
-    # AT-19.
     book = _chapter(_cpc_report(cpc_midseason), "records")["facts"]
     assert (book["high"]["score"], book["high"]["team"], book["high"]["week"]) == (158.96, "Maye d'force B with U", 5)
     closest = book["closest"]
@@ -574,31 +512,26 @@ def test_the_record_book_high_is_maye_in_week_5_and_the_closest_game_is_0_4_in_w
 
 
 def test_the_seven_awards_each_have_a_winner_and_a_fact(cpc_midseason):
-    # AT-20.
     awards = {award["key"]: award for award in _chapter(_cpc_report(cpc_midseason), "records")["facts"]["awards"]}
     assert len(awards) == 7 and all(award["team"] and award["fact"] for award in awards.values())
     assert awards["mvp"]["player"] == "Jahmyr Gibbs"
     assert (awards["most-active"]["team"], awards["most-active"]["value"]) == ("Bo Girds", 42)
     assert (awards["set-and-forget"]["team"], awards["set-and-forget"]["value"]) == ("London Cooking", 3)
     assert (awards["bench-crime"]["team"], awards["bench-crime"]["week"]) == ("London Cooking", 2)
-    # Each game of the record book shows once: Heartbreak and Beatdown are its closest game and its biggest margin.
     assert awards["heartbreak"]["in_record_book"] and awards["beatdown"]["in_record_book"]
     assert awards["heartbreak"]["team"] == "The Blue Tent"
 
 
 def test_each_award_has_a_short_fact_with_no_repeat_of_its_winner(cpc_midseason):
-    # The page reads "Title — winner — short fact", so the short fact never names the winner a second time.
     awards = {award["key"]: award for award in _chapter(_cpc_report(cpc_midseason), "records")["facts"]["awards"]}
     assert awards["mvp"]["short_fact"] == "135.1 points over the line in his starts."
     for award in awards.values():
         assert award["short_fact"] and award["team"] not in award["short_fact"]
         assert award["player"] is None or award["player"] not in award["short_fact"]
-    # The long fact of the writer still names the winner.
     assert awards["mvp"]["fact"].startswith("Jahmyr Gibbs of Maye d'force B with U has 135.1 points")
 
 
 def test_the_spread_rule_gives_each_team_1_to_3_headlines_and_moves_both_swap_callouts_off_bo_girds(cpc_midseason):
-    # AT-22.
     client, out = cpc_midseason
     report = _report(out)
     ids = {name: row["roster_id"] for name, row in _state_rows(report).items()}
@@ -613,8 +546,6 @@ def test_the_spread_rule_gives_each_team_1_to_3_headlines_and_moves_both_swap_ca
     for key, field in (("luck.most_better", "most_better"), ("luck.biggest_miss", "biggest_miss")):
         assert swap[field]["roster_id"] != bo
         assert (callouts[key]["roster_id"], callouts[key]["place"]) == (swap[field]["roster_id"], swap[field]["place"])
-    # The prose block of Schedule luck keeps Bo Girds in its scope, and its callout fact says that Bo Girds is not the
-    # headline of the callout.
     sheet = _prose_blocks(client)
     assert "Bo Girds" in sheet["luck"]["scope_teams"]
     note = sheet["facts"]["CO.luck.most_better"]["text"]
@@ -629,7 +560,6 @@ def _prose_blocks(client) -> dict:
 
 
 def test_a_team_moved_off_a_callout_keeps_its_facts_in_the_prose_block(cpc_midseason):
-    # Brian chose the loose rule: the trades block holds both Robberies, and the lineup block names NFC Least.
     client, _ = cpc_midseason
     sheet = _prose_blocks(client)
     robberies = [fid for fid in sheet["trades"]["fact_ids"] if "The Trade result is Robbery" in sheet["facts"][fid]["text"]]

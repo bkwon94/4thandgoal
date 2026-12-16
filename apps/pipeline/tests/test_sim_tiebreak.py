@@ -15,7 +15,6 @@ from league.provider.sleeper import league_settings
 from league.standings_table import season_records, standings_order
 from sim.season import season_sim
 
-# The weeks with a stored Sleeper bracket in the saved data.
 WEEKS = [("cpc", week) for week in range(6, 11)] + [("norcal", week) for week in range(8, 11)]
 
 
@@ -39,7 +38,6 @@ def _seeds(bracket: list[dict]) -> list[int]:
 
 @pytest.mark.parametrize(("slug", "week"), WEEKS)
 def test_the_standings_order_gives_the_sleeper_seeds(slug, week):
-    # AT-1 and AT-2, in the order of the standings table.
     settings, history, seeds = _saved(slug, week)
     records = season_records(history, week, median_game=settings.median_game)
     print(f"{slug} week {week}: standings {standings_order(records)[:6]} sleeper {seeds}")
@@ -48,8 +46,6 @@ def test_the_standings_order_gives_the_sleeper_seeds(slug, week):
 
 @pytest.mark.parametrize(("slug", "week"), WEEKS)
 def test_the_sim_order_gives_the_sleeper_seeds(slug, week):
-    # AT-1 and AT-2, in the seed order of the season draw. No regular week is left, so the table of a run is the
-    # order of the real records.
     settings, history, seeds = _saved(slug, week)
     records = season_records(history, week, median_game=settings.median_game)
     scores = {rid: [history.weeks[w].scores[rid] for w in range(1, week + 1)] for rid in records}

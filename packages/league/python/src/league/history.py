@@ -20,23 +20,18 @@ from league.provider.raw import RawMatchup, RawPastWeek, RawTransaction, RawWeek
 from league.provider.sleeper import PREV_TRANSACTIONS_FILE, fetch_past_week, read_prev_transactions
 from league.tunables import HANDCUFF_CARRY_GAMES, HANDCUFF_MIN_GAMES, SHARE_WEEKS, TREND_WEEKS
 
-# The past leg fetch takes the league id, the season, the week, and the folder, and saves the week there.
-# It has the shape of Provider.fetch_past_leg. The history reads the saved files and not the return, so a fake that
-# gives None fits too.
 PastLegFetcher = Callable[[str, int, int, Path], RawPastWeek | None]
 
 HISTORY_FILES: tuple[str, ...] = ("matchups", "transactions", "stats", "projections")
 UNOFFICIAL_FILES: tuple[str, ...] = ("stats", "projections")
-# Percentage points of change in a share that count as "up" or "down".
 SHARE_SWING = 5
-# A direction needs two windows of SHARE_WEEKS weeks each.
 SHARE_DIRECTION_WEEKS = 2 * SHARE_WEEKS
 
 
 def _is_saved(directory: Path) -> bool:
     if not all((directory / f"{name}.json").exists() for name in HISTORY_FILES):
         return False
-    # The unofficial endpoints return an empty list on an outage, so an empty file is not saved data.
+    # WARNING: The unofficial Sleeper endpoints return an empty list on an outage, so an empty file is no saved data.
     return all(json.loads((directory / f"{name}.json").read_text()) for name in UNOFFICIAL_FILES)
 
 
@@ -59,7 +54,6 @@ def fetch_history(
 
 
 def _read_week(directory: Path) -> RawPastWeek | None:
-    # A week with a missing file is left out, so a gap removes facts and never makes one wrong.
     if not all((directory / f"{name}.json").exists() for name in HISTORY_FILES):
         return None
     return RawPastWeek.model_validate({
@@ -103,7 +97,6 @@ def saved_through(root: Path, week: int) -> int:
 
 def load_history(root: Path, raw: RawWeek, week: int, points_key: str = DEFAULT_POINTS_KEY) -> History:
     weeks = load_saved_weeks(root, week - 1, points_key)
-    # The current week comes from the raw data of this run, not from the cache.
     weeks[week] = parse_past_week(raw, week, points_key)
     return History(week=week, weeks=weeks)
 
@@ -166,8 +159,6 @@ def points_per_game(history: History, player_id: str, through: int) -> tuple[flo
     weeks = scored_weeks(history, player_id, through)
     if not weeks:
         return (0.0, 0)
-    # Sleeper leaves out a stat whose value is 0, so a game with no value at the points key scored 0.
-    # The Decimal start keeps the sum a Decimal for the type checker. The weeks are never empty here.
     total = sum((Decimal(str(player_points(history.weeks[w], player_id) or 0)) for w in weeks), Decimal(0))
     mean = (total / len(weeks)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
     return (float(mean), len(weeks))
@@ -247,9 +238,6 @@ def _team_total(past: PastWeek, player_id: str, stat: str) -> float:
     team = past.nfl_teams.get(player_id)
     if team is None:
         return 0.0
-    # The finder reads a team total for many players of many trades, so the totals of each stat build once per week.
-    # Each team sums its players in the order of nfl_teams from an int 0, as sum() does, so each total is the same.
-    # The cache holds the stats and the teams it read, so a model_copy of the week with other stats starts afresh.
     cached = past._team_totals
     if cached is None or cached[0] is not past.stats or cached[1] is not past.nfl_teams:
         cached = (past.stats, past.nfl_teams, {})

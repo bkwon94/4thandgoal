@@ -5,7 +5,6 @@ the season, and the Lean, the Case, and the top Bullets that the analyzer gives.
 from league.projection import rest_of_season
 from league.snapshot import Snapshot
 
-# The Bullets of Your side that a trade check shows, and of each offer of trade ideas, as the cards before.
 TOP_BULLETS = 3
 TOP_OFFER_BULLETS = 2
 
@@ -37,7 +36,6 @@ def _offer(offer_id: str, sides: list[dict], asker: int, points: dict[str, float
     partner = next((side for side in sides if side["roster_id"] != mine["roster_id"]), None)
     names = ", ".join(p["name"] for p in mine["gives"])
     gets = ", ".join(p["name"] for p in mine["gets"])
-    # Your side leads, so the tug bar reads the same way in every card.
     ordered = [mine, *[side for side in sides if side is not mine]]
     return {"id": offer_id, "partner": partner["team"] if partner else mine["team"],
             "gist": gist or f"{names} for {gets}", "lean": lean, "case": case, "bullets": bullets,

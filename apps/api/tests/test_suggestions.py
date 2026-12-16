@@ -31,17 +31,13 @@ repo = test_api.repo
 settings = test_api.settings
 sources = test_api.sources
 
-# Bo Girds starts no weak player in the recorded week 6 data.
 BO_GIRDS = 6
 SUGGESTIONS = "/clients/cpc/suggestions"
 CURRENT = "/clients/cpc/personal/current"
-# The order of Wednesday on the site: the waivers lead, then the weak spots (topics.ts).
 WEDNESDAY = ["waiver_targets", "weak_spots", "power_rankings", "week_recap", "playoff_race", "last_matchup",
              "next_matchup", "your_season", "leaders_trades", "stack_up", "sell_high", "trade_ideas", "trade_check"]
-# The order of Tuesday on the site: the recap leads.
 TUESDAY = ["week_recap", "last_matchup", "power_rankings", "playoff_race", "next_matchup", "your_season",
            "leaders_trades", "waiver_targets", "stack_up", "weak_spots", "sell_high", "trade_ideas", "trade_check"]
-# A fixed copy of the Topics file of the published week 8 of cpc.
 PUBLISHED_TOPICS = Path(__file__).resolve().parent / "fixtures" / "suggestions" / "cpc-week-08-topics.json"
 
 
@@ -69,7 +65,6 @@ def _suggest(api: TestClient, order: list[str] = WEDNESDAY, opened: dict | None 
 
 
 def test_a_lift_above_the_cutoff_puts_its_topic_first_above_the_order_of_the_day(settings, sources):
-    # AT-6: Jev reads the playoff race of Lil Fridge as urgent, so it leads Wednesday, above the waivers.
     _publish_topics(settings)
     writer = Writer()
     jev = FakeJev(answer=Lifts({"playoff_race": 0.85}).answer)
@@ -78,7 +73,6 @@ def test_a_lift_above_the_cutoff_puts_its_topic_first_above_the_order_of_the_day
     assert body["picks"][0] == "playoff_race"
     assert body["urgent"] == ["playoff_race"]
     assert body["picks"][1:] == ["waiver_targets", "weak_spots"]
-    # One Noul per Topic with a fact, each over the same fact that its Suggestion shows.
     assert set(body["lifts"]) == set(body["facts"])
     [request] = [r for r in jev.requests if any(k.startswith("lift_") for k in r.questions)]
     assert request.state["topics"]["playoff_race"]["fact"] == body["facts"]["playoff_race"] == "86% playoff odds"
@@ -86,7 +80,6 @@ def test_a_lift_above_the_cutoff_puts_its_topic_first_above_the_order_of_the_day
 
 
 def test_an_unsure_lift_is_no_lift_and_the_order_of_the_day_holds(settings, sources):
-    # The cutoff is the hard rule of the spec: 0.7 reads as unsure, so the Topic stays in its place.
     _publish_topics(settings)
     api = _api(settings, _past_the_pin(sources), FakeJev(answer=Lifts({"playoff_race": 0.7}).answer), Writer())
     body = _suggest(api, order=TUESDAY).json()
@@ -99,7 +92,6 @@ def test_the_api_serves_the_live_facts_of_the_personal_topics_and_skips_each_ope
     api = _api(settings, _past_the_pin(sources), FakeJev(answer=Lifts().answer), Writer())
     first = _suggest(api).json()
     assert {"weak_spots", "stack_up", "waiver_targets"} <= set(first["facts"])
-    # A Topic opened at the same fact drops off.
     opened = {"waiver_targets": first["facts"]["waiver_targets"]}
     body = _suggest(api, opened=opened).json()
     assert body["picks"] == ["weak_spots", "power_rankings", "week_recap"]
@@ -123,7 +115,6 @@ def _sell_request(jev: FakeJev):
 
 
 def test_trade_ideas_has_the_first_weak_starter_that_the_finder_fills_as_its_fact(settings, sources):
-    # AT-26: the fact names a weak starting slot that /find reads, so the offers fill the slot the fact names.
     _publish_topics(settings)
     api = _api(settings, sources, FakeJev(answer=Lifts().answer), Writer())
     facts = _suggest(api).json()["facts"]
@@ -133,7 +124,6 @@ def test_trade_ideas_has_the_first_weak_starter_that_the_finder_fills_as_its_fac
 
 
 def test_a_team_with_no_weak_starter_has_no_trade_ideas_fact(settings, sources):
-    # Bo Girds starts no player past the weak rank in the recorded week, so the Finder has no slot to fill.
     _publish_topics(settings)
     api = _api(settings, sources, FakeJev(answer=Lifts().answer), Writer())
     body = _suggest(api, roster_id=BO_GIRDS).json()
@@ -158,7 +148,6 @@ def test_sell_high_asks_one_choice_over_the_players_of_your_team_with_their_fact
     players = request.state["players"]
     assert {player["name"] for player in players.values()} == names
     assert set(request.questions[SELL_CHOICE].options) == set(players)
-    # Each player carries his facts of the sell sheet: the trend and the schedule among them.
     for player in players.values():
         assert any("points per game, against" in text for text in player["facts"])
         assert any("schedule ahead" in text for text in player["facts"])
@@ -173,7 +162,6 @@ def test_a_sure_sell_high_pick_names_the_player_with_his_recent_run_and_his_seas
     fact = _suggest(api).json()["facts"]["sell_high"]
     match = re.fullmatch(rf"{re.escape(name)}: (\d+\.\d) a game over 4 weeks, (\d+\.\d) for the season", fact)
     assert match is not None, fact
-    # The numbers are the numbers of his trend fact, which Jev read.
     [player] = [p for p in _sell_request(jev).state["players"].values() if p["name"] == name]
     [trend] = [text for text in player["facts"] if "points per game, against" in text]
     assert f"scored {match[1]} points per game, against {match[2]} over the season" in trend
@@ -210,7 +198,6 @@ def test_sell_high_asks_its_noul_in_the_same_request_as_its_choice(settings, sou
 
 
 def test_a_clear_sell_high_names_the_top_option_of_a_spread_choice(settings, sources):
-    # F1: the Choice spreads its weight over the roster, so its top is seldom above 0.7. The Noul carries the cutoff.
     _publish_topics(settings)
     snapshot = _here(sources, settings).snapshot(2026)
     name = snapshot.players[sheet_players(snapshot, LIL_FRIDGE)[0]].name
@@ -221,7 +208,6 @@ def test_a_clear_sell_high_names_the_top_option_of_a_spread_choice(settings, sou
 
 
 def test_an_unsure_sell_high_noul_gives_no_fact_and_no_suggestion(settings, sources):
-    # The cutoff is the hard rule: with the Noul at or below 0.7, sell high has no fact, even with a sure Choice.
     _publish_topics(settings)
     snapshot = _here(sources, settings).snapshot(2026)
     name = snapshot.players[sheet_players(snapshot, LIL_FRIDGE)[0]].name
@@ -255,8 +241,6 @@ def test_a_failed_sell_high_choice_is_an_error_never_a_no(settings, sources):
 
 def test_the_head_start_builds_the_top_personal_suggestion_on_open_and_the_tap_gets_it_kept(settings, sources,
                                                                                           caplog):
-    # AT-8: the top Suggestion of Wednesday is waiver targets, a personal Topic, so it builds on open. The tap then
-    # gets the kept Answer at once with no Claude call.
     _publish_topics(settings)
     writer = Writer()
     api = _api(settings, _past_the_pin(sources), FakeJev(answer=Lifts().answer), writer)
@@ -267,14 +251,12 @@ def test_the_head_start_builds_the_top_personal_suggestion_on_open_and_the_tap_g
     assert writer.calls == 1
     assert "head start builds the personal Topic weak_spots on open" in caplog.text
     caps, now = api.app.state.askers["cpc"].caps, api.app.state.askers["cpc"].clock()
-    # The head start costs the league and counts toward no team.
     assert caps.month_usd(now) > 0 and caps.answers_today(LIL_FRIDGE, now) == 0
     with caplog.at_level(logging.INFO, logger="cornerstone_api"):
         tap = _chunks(_ask(api, "weak_spots"))
     assert writer.calls == 1
     assert "came from the store" in caplog.text
     assert _text(tap) and [c["data"]["state"] for c in tap if c["type"] == "data-check"] == ["checked"]
-    # A second open finds the kept Answer, so it builds nothing.
     _suggest(api, order=order)
     assert writer.calls == 1
 
@@ -323,8 +305,6 @@ def _key(chunks: list[dict]) -> str:
 
 def test_the_key_check_reads_a_kept_answer_as_current_until_the_roster_changes(settings, sources, fixture_raw_dir,
                                                                                tmp_path):
-    # AT-34: the weak spots Answer of Lil Fridge is current. Then the roster gains one player, so it is stale, with the
-    # time that the API kept it.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     key = _key(_chunks(_ask(api, "weak_spots")))
@@ -343,7 +323,6 @@ def test_the_key_check_reads_a_kept_answer_as_current_until_the_roster_changes(s
     [stale] = api.post(CURRENT, json={"answers": [item]}, headers=HEADERS).json()["answers"]
     assert stale["key"] == key and stale["current"] is False
     assert stale["kept_at"] is not None and stale["kept_at"].startswith("2026-")
-    # The check costs nothing: no Claude call and no Jev call.
     assert writer.calls == 1
 
 
@@ -359,7 +338,6 @@ def _read_item() -> dict:
 
 
 def test_three_questions_in_a_row_with_their_reads_get_no_429_at_the_default_limit(settings, sources):
-    # H24: each question makes 2 reads and 2 counted requests. The 6 reads must not count toward the limit.
     _publish_topics(settings)
     api = _api(settings, sources, FakeJev(answer=Lifts().answer), Writer())
     for _ in range(3):
@@ -390,7 +368,6 @@ def test_a_read_with_a_wrong_passphrase_is_401_even_past_the_limit(settings, sou
 
 
 def test_the_tap_after_the_open_reads_the_league_of_the_open_and_no_sleeper_data(settings, sources, fixture_raw_dir):
-    # AT-8: the open loads the league once, the head start builds on it, and the tap gets the kept Answer from it.
     _publish_topics(settings)
     fetches = Fetches(fixture_raw_dir)
     writer = Writer()
@@ -405,7 +382,6 @@ def test_the_tap_after_the_open_reads_the_league_of_the_open_and_no_sleeper_data
     assert _text(tap) and not any(c["type"].startswith("tool-") for c in tap)
 
 
-# The order of each day on the site (topics.ts). Start or sit leads Thursday to Sunday, and sits third on Wednesday.
 THURSDAY_ORDER = ["start_sit", "next_matchup", "trade_ideas", "sell_high", "weak_spots", "playoff_race", "week_recap",
                   "last_matchup", "power_rankings", "your_season", "leaders_trades", "waiver_targets", "stack_up",
                   "trade_check"]
@@ -421,9 +397,7 @@ MONDAY_ORDER = ["next_matchup", "playoff_race", "power_rankings", "week_recap", 
 TUESDAY_ORDER = ["week_recap", "last_matchup", "power_rankings", "playoff_race", "next_matchup", "your_season",
                  "leaders_trades", "waiver_targets", "stack_up", "weak_spots", "start_sit", "sell_high", "trade_ideas",
                  "trade_check"]
-# The roster of cpc that starts Travis Etienne Jr. on IR in the recorded live week 10, and no Questionable starter.
 ETIENNE_ON_IR = 1
-# The roster of cpc that starts David Montgomery and Hunter Henry, both Questionable, in the recorded week 10.
 TWO_Q = 4
 
 
@@ -452,7 +426,6 @@ def _live_week_api(settings, sources, fixture_raw_dir, jev: FakeJev, now=BEFORE_
 
 
 def test_start_or_sit_leads_thursday_with_the_next_kickoff_as_its_fact(settings, sources, fixture_raw_dir):
-    # AT-13 and AT-15: Bo Girds starts no player who cannot play and no Q, so the fact is the next kickoff of his lineup.
     api = _live_week_api(settings, _past_the_pin(sources), fixture_raw_dir, FakeJev(answer=Lifts().answer))
     body = _suggest(api, order=THURSDAY_ORDER, roster_id=BO_GIRDS).json()
     assert body["picks"][0] == "start_sit"
@@ -460,7 +433,6 @@ def test_start_or_sit_leads_thursday_with_the_next_kickoff_as_its_fact(settings,
 
 
 def test_start_or_sit_leads_sunday_before_the_early_games(settings, sources, fixture_raw_dir):
-    # AT-13: Sunday 2026-11-15 at noon in New York, before the 1:00 PM games of the lineup of Bo Girds.
     sunday = datetime(2026, 11, 15, 17, 0, tzinfo=UTC)
     api = _live_week_api(settings, _past_the_pin(sources), fixture_raw_dir, FakeJev(answer=Lifts().answer), now=sunday)
     body = _suggest(api, order=SUNDAY_ORDER, roster_id=BO_GIRDS).json()
@@ -469,7 +441,6 @@ def test_start_or_sit_leads_sunday_before_the_early_games(settings, sources, fix
 
 
 def test_start_or_sit_is_third_on_wednesday_after_the_waiver_targets(settings, sources, fixture_raw_dir):
-    # AT-13: the claims come first on Wednesday.
     wednesday = datetime(2026, 11, 11, 17, 0, tzinfo=UTC)
     api = _live_week_api(settings, _past_the_pin(sources), fixture_raw_dir, FakeJev(answer=Lifts().answer), now=wednesday)
     body = _suggest(api, order=WEDNESDAY_ORDER, roster_id=BO_GIRDS).json()
@@ -477,7 +448,6 @@ def test_start_or_sit_is_third_on_wednesday_after_the_waiver_targets(settings, s
 
 
 def test_monday_keeps_the_order_of_today_with_start_or_sit_below_the_top_three(settings, sources, fixture_raw_dir):
-    # AT-13: Monday does not change, so the next matchup, the playoff race, and the power rankings lead.
     monday = datetime(2026, 11, 16, 17, 0, tzinfo=UTC)
     api = _live_week_api(settings, _past_the_pin(sources), fixture_raw_dir, FakeJev(answer=Lifts().answer), now=monday)
     body = _suggest(api, order=MONDAY_ORDER, roster_id=BO_GIRDS).json()
@@ -485,7 +455,6 @@ def test_monday_keeps_the_order_of_today_with_start_or_sit_below_the_top_three(s
 
 
 def test_a_starter_on_ir_lifts_start_or_sit_first_on_a_tuesday(settings, sources, fixture_raw_dir):
-    # AT-14: Etienne starts on IR, so the lift reads "1 can't play" and Start or sit leads the recap day.
     tuesday = datetime(2026, 11, 10, 17, 0, tzinfo=UTC)
     jev = FakeJev(answer=Lifts({"start_sit": 0.9}).answer)
     api = _live_week_api(settings, _past_the_pin(sources), fixture_raw_dir, jev, now=tuesday)
@@ -497,7 +466,6 @@ def test_a_starter_on_ir_lifts_start_or_sit_first_on_a_tuesday(settings, sources
 
 
 def test_the_fact_counts_the_q_starters_and_the_suggestions_ask_jev_nothing_for_it(settings, sources, fixture_raw_dir):
-    # AT-15: Montgomery and Hunter Henry start as Questionable. The fact comes from code, so Jev gets no question of it.
     jev = FakeJev(answer=Lifts().answer)
     api = _live_week_api(settings, sources, fixture_raw_dir, jev)
     body = _suggest(api, order=THURSDAY_ORDER, roster_id=TWO_Q).json()
@@ -508,24 +476,18 @@ def test_the_fact_counts_the_q_starters_and_the_suggestions_ask_jev_nothing_for_
 
 
 def test_the_kickoff_fact_carries_the_kickoff_in_epoch_ms_for_the_browser(settings, sources, fixture_raw_dir):
-    # The site shows the kickoff in the time zone of the browser: Sunday 2026-11-15 at 18:00 UTC.
     api = _live_week_api(settings, sources, fixture_raw_dir, FakeJev(answer=Lifts().answer))
     body = _suggest(api, order=THURSDAY_ORDER, roster_id=BO_GIRDS).json()
     assert body["kickoffs"] == {"start_sit": int(datetime(2026, 11, 15, 18, 0, tzinfo=UTC).timestamp() * 1000)}
 
 
 def test_an_empty_slot_counts_as_a_starter_who_cannot_play(settings, sources, fixture_raw_dir):
-    # Roster 11 of cpc leaves one starting slot empty in the recorded week 10.
     api = _live_week_api(settings, sources, fixture_raw_dir, FakeJev(answer=Lifts().answer))
     assert _suggest(api, order=THURSDAY_ORDER, roster_id=11).json()["facts"]["start_sit"] == "1 can't play"
 
 
-# Roster 11 of cpc in the slot order QB, RB, RB, WR, WR, TE, FLEX, FLEX, DEF. Jacobs is Out, and A.J. Brown and George
-# Pickens are Questionable, in the recorded week 10.
 DAK_PICKS = 11
 JACOBS_BROWN_PICKENS = ["3294", "6813", "5850", "5859", "8137", "7002", "8136", "9500", "NO"]
-# The lineup of roster 11 after the drop of the Saints DEF on 2026-11-12: the WR slot and the DEF slot are empty, and
-# Jacobs, Brown, and Pickens sit on the bench.
 TWO_EMPTY_SLOTS = ["3294", "6813", "12495", "13296", "0", "7002", "8136", "9500", "0"]
 
 
@@ -542,20 +504,16 @@ def _set_lineup(settings, sources, fixture_raw_dir, starters: list[str]) -> Test
 
 
 def test_one_out_starter_and_two_q_starters_give_both_counts(settings, sources, fixture_raw_dir):
-    # AT-15: Jacobs starts Out, and Brown and Pickens start as Questionable, so the fact names both parts.
     api = _set_lineup(settings, sources, fixture_raw_dir, JACOBS_BROWN_PICKENS)
     assert _suggest(api, order=THURSDAY_ORDER, roster_id=DAK_PICKS).json()["facts"]["start_sit"] == "1 can't play, 2 Q"
 
 
 def test_the_fact_counts_the_empty_slots_and_no_player_on_the_bench(settings, sources, fixture_raw_dir):
-    # AT-15: two empty slots are two starters who cannot play. Jacobs, Brown, and Pickens sit on the bench, so they
-    # count in neither part.
     api = _set_lineup(settings, sources, fixture_raw_dir, TWO_EMPTY_SLOTS)
     assert _suggest(api, order=THURSDAY_ORDER, roster_id=DAK_PICKS).json()["facts"]["start_sit"] == "2 can't play"
 
 
 def test_a_live_week_that_does_not_load_drops_only_the_start_or_sit_fact(settings, sources):
-    # The test sources give no kickoffs, as a down source does, so the other Suggestions still show.
     _publish_topics(settings)
     api = _api(settings, sources, FakeJev(answer=Lifts().answer), Writer())
     response = _suggest(api, order=THURSDAY_ORDER)
@@ -565,17 +523,13 @@ def test_a_live_week_that_does_not_load_drops_only_the_start_or_sit_fact(setting
 
 
 def test_the_key_check_reads_a_kept_start_or_sit_answer_from_the_live_week(settings, sources, fixture_raw_dir):
-    # The key of a Start or sit Answer comes from the live Sleeper week, as the tap reads it, not from the live league.
-    # The check of a kept Start or sit Answer is current until the week changes, and never a 500.
     jev = FakeJev(answer=Checks([True]).answer, choose=Edges().choose)
     live = dataclasses.replace(sources, fetch_sleeper=TwoWeeks(fixture_raw_dir).fetch,
                                clock=lambda: BEFORE_KICKOFF.astimezone(CLIENT.tz), fetch_sleeper_scores=sleeper_scores,
                                fetch_espn_scoreboard=espn_scoreboard, fetch_def_projections=def_projections)
     writer = LineupWriter()
     api = _api(settings, live, jev, Writer())
-    # Claude writes one plain line of the lineup, so the check passes and the store keeps the Answer.
     api.app.state.personal_model = FunctionModel(stream_function=writer.stream)
-    # The first load is the live league of the key check, so the tap after it reads the live week 10.
     weak = {"topic": "weak_spots", "roster_id": BO_GIRDS, "team": None, "key": "x"}
     assert api.post(CURRENT, json={"answers": [weak]}, headers=HEADERS).status_code == 200
     key = _key(_chunks(_ask(api, "start_sit", roster_id=BO_GIRDS)))
@@ -604,8 +558,6 @@ def _sources_at_week(sources, week: int):
 
 
 def test_the_race_topic_leads_each_week_of_the_regular_season_above_an_urgent_lift(settings, sources):
-    # AT-24: the race Topic is the first of the 3 Suggestions until week 14 is final (decision 05), even above a Topic
-    # that Jev lifts as urgent, which comes next.
     _publish_topics(settings)
     api = _api(settings, sources, FakeJev(answer=Lifts({"waiver_targets": 0.9}).answer), Writer())
     body = _suggest(api, order=TUESDAY, roster_id=BO_GIRDS).json()
@@ -613,7 +565,6 @@ def test_the_race_topic_leads_each_week_of_the_regular_season_above_an_urgent_li
 
 
 def test_after_week_14_the_race_topic_ranks_as_usual(settings, sources):
-    # AT-25: the league runs as week 15, so week 14 is final and the race Topic keeps its place in the order of the day.
     _publish_topics(settings)
     api = _api(settings, _past_the_pin(sources), FakeJev(answer=Lifts().answer), Writer())
     body = _suggest(api, order=TUESDAY).json()
@@ -622,7 +573,6 @@ def test_after_week_14_the_race_topic_ranks_as_usual(settings, sources):
 
 
 def test_under_the_race_pin_the_head_start_builds_the_top_personal_suggestion_of_the_day(settings, sources):
-    # The race pin is a league Topic, so the head start reads the top pick of the day below it.
     _publish_topics(settings)
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Lifts().answer), writer)

@@ -9,7 +9,6 @@ from pathlib import Path
 
 ENTRYPOINT = Path(__file__).resolve().parents[1] / "deploy" / "entrypoint.sh"
 CHART_MOVE = Path(__file__).resolve().parents[3] / "scripts" / "chart_cache_move.py"
-# The entrypoint runs the chart move with python3, so the PATH holds the folder of a Python.
 PATH = f"{Path(sys.executable).parent}:/usr/bin:/bin"
 
 
@@ -32,7 +31,6 @@ def _old_volume(root: Path) -> Path:
     data = root / "data"
     _write(data / ".seeded", "")
     _write(data / "2026" / "history" / "week-01" / "matchups.json", "[]")
-    # The live path wrote week 7 to the history after the seed.
     _write(data / "2026" / "history" / "week-07" / "matchups.json", '[{"live": true}]')
     _write(data / "2026" / "week-06" / "raw" / "state.json", "{}")
     _write(data / "2026" / "returns.json", '{"5850": 7}')
@@ -62,18 +60,14 @@ def test_an_old_volume_moves_to_the_new_layout_one_time(tmp_path):
     out = _boot(seed, data).stdout
     assert "moves to the client layout" in out
     client = data / "clients" / "cpc" / "data" / "2026"
-    # The data the service wrote after the seed survives the move.
     assert json.loads((client / "history" / "week-07" / "matchups.json").read_text()) == [{"live": True}]
     assert (client / "week-06" / "raw" / "state.json").is_file()
-    # The seed adds the league file of the season, which the old layout had not.
     assert (client / "league.json").is_file()
     assert not (data / "2026").exists()
-    # The NFL caches move to the shared NFL folder. The result cache stays, because fly.toml names its path.
     assert (data / "nfl" / "cache" / "players.json").is_file()
     assert (data / "nfl" / "cache" / "nflverse" / "schedules.csv").is_file()
     assert (data / "nfl" / "cache" / "charts" / "week-07.json").is_file()
     assert json.loads((data / "cache" / "results" / "grade-counts.json").read_text()) == {"count": 3}
-    # The returns file of the image wins, as on every boot.
     assert json.loads((data / "nfl" / "2026" / "returns.json").read_text()) == {"5850": 9}
     assert (data / ".layout-clients").is_file()
 
@@ -92,14 +86,11 @@ def test_a_client_new_to_the_seed_gets_its_data_on_a_seeded_volume(tmp_path):
     seed, data = _seed(tmp_path), tmp_path / "data"
     _boot(seed, data)
     _write(data / "clients" / "cpc" / "data" / "2026" / "history" / "week-08" / "matchups.json", "[]")
-    # A later image holds a second client. The volume has the marker, so the first-boot copy does not run again.
     _write(seed / "clients" / "norcal" / "data" / "2026" / "league.json", '{"league_id": "2"}')
     (seed / "clients" / "empty" / "data").mkdir(parents=True)
     _boot(seed, data)
     assert json.loads((data / "clients" / "norcal" / "data" / "2026" / "league.json").read_text()) == {"league_id": "2"}
-    # A client with no tracked data still gets its folder, so the link of the image to it never dangles.
     assert (data / "clients" / "empty" / "data").is_dir()
-    # The data folder of a client on the volume stays as the service wrote it.
     assert (data / "clients" / "cpc" / "data" / "2026" / "history" / "week-08" / "matchups.json").is_file()
 
 
@@ -115,5 +106,4 @@ def test_a_volume_with_the_old_chart_cache_moves_each_chart_file_under_2026_one_
     assert json.loads((charts / "2026" / "week-06.json").read_text()) == {"week": 6}
     assert (charts / "2026" / "week-06.png").is_file()
     assert not (charts / "week-06.json").exists()
-    # The marker stops the move on each later boot.
     assert "the chart cache moves" not in _boot(seed, data).stdout

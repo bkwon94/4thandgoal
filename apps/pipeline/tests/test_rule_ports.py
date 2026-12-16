@@ -13,13 +13,8 @@ RULE = "no test patches a port, such as the Claude call, the Jev call, or the pr
 FIX = ("pass a FakeWriter, a FakeJev, or a FixtureProvider from tests/fakes.py, or an httpx.MockTransport, in place of"
        " the patch.")
 
-# The modules of the three ports. A patch of a name in one of them, or of a name imported from one, patches a port.
-# league.provider covers league.provider.sleeper.
 PORT_MODULES = ("facts.writer", "league.claude_port", "league.provider", "league.jev_port", "league.jev")
-# The Claude calls, the state fetch, and the three port instances, under any module, such as cli.WRITER.
-# The Provider methods join them from the protocol.
 CALL_NAMES = {"claude_call", "analyzer_call", "parse_call", "_get_client", "fetch_state", "WRITER", "SLEEPER", "JEV"}
-# The provider port lives in the league package, the shared kernel.
 PROVIDER_BASE = ROOT.parent.parent / "packages" / "league" / "python" / "src" / "league" / "provider" / "base.py"
 
 
@@ -41,7 +36,6 @@ def _imported_names(tree: ast.Module) -> dict[str, str]:
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
-                # "import a.b" binds a, and "import a.b as c" binds c to a.b.
                 if alias.asname:
                     names[alias.asname] = alias.name
                 else:
@@ -80,7 +74,6 @@ def _patch_offenses(root: Path, base: Path = PROVIDER_BASE) -> list[Offense]:
                 continue
             target = node.args[0]
             if isinstance(target, ast.Constant) and isinstance(target.value, str):
-                # The string form, monkeypatch.setattr("a.b.name", value), names the module and the attribute.
                 where, attribute, source = target.value, target.value.rpartition(".")[2], target.value
             else:
                 second = node.args[1] if len(node.args) > 1 else None
@@ -97,7 +90,6 @@ def _patch_offenses(root: Path, base: Path = PROVIDER_BASE) -> list[Offense]:
                     adr=ADR,
                     fix=FIX,
                 ))
-    # ast.walk goes by depth, not by line, so the sort puts the report in line order.
     return sorted(offenses, key=lambda offense: (offense.path, offense.line))
 
 
