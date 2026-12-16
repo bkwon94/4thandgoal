@@ -1,0 +1,8 @@
+$ bash -c 'time pnpm --dir apps/site exec knip --no-progress'
+--- stdout
+--- stderr
+
+real	0m0.899s
+user	0m1.298s
+sys	0m0.157s
+exit code: 0

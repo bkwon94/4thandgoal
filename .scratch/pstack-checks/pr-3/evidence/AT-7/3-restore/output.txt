@@ -1,0 +1,5 @@
+$ git checkout apps/site/src/app/site-pages.ts
+--- stdout
+--- stderr
+Updated 1 path from the index
+exit code: 0

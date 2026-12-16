@@ -1,0 +1,7 @@
+$ bash -c 'pnpm --dir apps/site exec knip --no-progress; echo "exit: $?"'
+--- stdout
+Unused exports (1)
+plantedUnused  src/app/site-pages.ts:46:14
+exit: 1
+--- stderr
+exit code: 0
