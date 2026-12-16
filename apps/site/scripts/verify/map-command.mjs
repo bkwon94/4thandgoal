@@ -1,4 +1,3 @@
-/** The commands map check, map drive, map stale, and features of the CLI verify: they read the feature map of the skill verify. */
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -55,8 +54,6 @@ function check(parsed, { cwd, write }) {
   return 1;
 }
 
-/* Runs one command of a recipe as written, with <proof> as the proof folder and <season> as the current season, and gives
-   its exit code and its lines. */
 function runOne(words, { home, write }) {
   return new Promise((done) => {
     const child = spawn(VERIFY, words.slice(1), {

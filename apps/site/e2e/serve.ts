@@ -1,7 +1,3 @@
-/**
- * A small static file server for the readability floor. It serves one folder, such as the static export in out/.
- * next start cannot serve an output: "export" build, and node:http needs no extra package.
- */
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -21,7 +17,6 @@ const TYPES: Record<string, string> = {
   ".txt": "text/plain; charset=utf-8",
 };
 
-/* The file for a path: the file itself, or the index.html of a folder. A path outside the folder gets no file. */
 function fileFor(dir: string, path: string): string | null {
   const file = normalize(join(dir, decodeURIComponent(path)));
   if (!file.startsWith(normalize(dir))) return null;
@@ -30,10 +25,6 @@ function fileFor(dir: string, path: string): string | null {
   return existsSync(index) ? index : null;
 }
 
-/*
- * Serves dir on 127.0.0.1, on port, or on a free port when port is 0. A missing path gets 404.html with the status 404,
- * as the Worker does.
- */
 export async function serveDir(
   dir: string,
   port = 0,

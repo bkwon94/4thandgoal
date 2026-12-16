@@ -9,10 +9,7 @@ import * as React from "react";
 import { Input as InputPrimitive } from "@ui-sdk/react/input";
 import { cn } from "../lib/utils";
 
-// The field keeps text-base, 16px, at every width. iOS Safari zooms the page into a field under 16px, also on an iPad,
-// and it does not zoom back out on blur.
-// variant="plain" is for a field that sits inside a styled box of its own, such as the pill of the ask box, so the
-// border, the height, and the ring of the default look would draw a second box.
+// WARNING: iOS Safari zooms into a field under 16px and never zooms back, so the field keeps text-base at every width.
 function Input({
   className,
   type,

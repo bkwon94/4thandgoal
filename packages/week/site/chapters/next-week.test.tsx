@@ -1,7 +1,3 @@
-/**
- * Tests for Next week. They render the week 8 JSON of CPC and read each game card, the Must Watch reason, and the byes.
- * They check what a reader sees, not the class names.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { playoff15, week8 } from "../fixtures/week-page";

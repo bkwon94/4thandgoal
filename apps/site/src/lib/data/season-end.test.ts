@@ -1,7 +1,3 @@
-/**
- * Tests for the end of the regular season, read from the edition of the newest week page of a season.
- * The playoff pages are the golden pages that the pipeline writes for the 2025 season of cpc.
- */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -19,7 +15,6 @@ afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
-/* A temp public/ folder with a regular week 14 of 2025, then each named golden playoff week, and a regular week 6 of 2026. */
 function publicWith(playoffWeeks: string[]) {
   const root = mkdtempSync(join(tmpdir(), "season-end-"));
   roots.push(root);

@@ -1,7 +1,3 @@
-/**
- * The hero scene of a manager page on the static export in out/ of the current CLIENT, in Chromium.
- * It checks one light per played week, bright for a win and dim for a loss, the dashed median, the label, and the grade popover.
- */
 import { DARK_CLASS, THEME_KEY } from "@cpc/design/lib/theme";
 import {
   type HeroScene,
@@ -21,10 +17,8 @@ const OUT = join(process.cwd(), "out");
 const CLIENT = process.env.CLIENT ?? "cpc";
 const CANVAS = "canvas[data-hero-scene]";
 
-/* Roster 7 is the manager of AT-18 in cpc. A client with no roster 7 takes its first manager. */
 const ROSTER = 7;
 
-/* The route and the scene of the manager page, from the managers file of the latest season of the export. */
 function managerPage(): { route: string; scene: HeroScene; rosterId: number } | null {
   if (!existsSync(OUT))
     throw new Error(`${OUT} does not exist. Run CLIENT=${CLIENT} pnpm build first.`);
@@ -56,7 +50,6 @@ test.afterAll(async () => {
   await server.close();
 });
 
-/* Opens the manager page in the dark theme and waits for the scene at rest. Reduced motion draws the rest at once. */
 async function openManager(page: Page, width: number): Promise<void> {
   await page.setViewportSize({ width, height: 900 });
   await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [
@@ -68,7 +61,6 @@ async function openManager(page: Page, width: number): Promise<void> {
   await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-state", "rest");
 }
 
-/* The size of the canvas in CSS pixels, as the box of the pure math. */
 async function boxOf(page: Page) {
   const size = await page
     .locator(CANVAS)
@@ -76,7 +68,6 @@ async function boxOf(page: Page) {
   return { ...size, padding: SCENE_PADDING };
 }
 
-/* The color and the alpha of the pixel at each point of the canvas, as [r, g, b, a]. */
 function pixelsAt(page: Page, points: ScenePoint[]): Promise<number[][]> {
   return page.locator(CANVAS).evaluate((canvas: HTMLCanvasElement, at) => {
     const ratio = canvas.width / canvas.clientWidth;
@@ -87,7 +78,6 @@ function pixelsAt(page: Page, points: ScenePoint[]): Promise<number[][]> {
   }, points);
 }
 
-/* The on-dark color of the page as [r, g, b]. */
 async function onDarkOf(page: Page): Promise<number[]> {
   const hex = (
     await page.evaluate(() =>
@@ -115,13 +105,10 @@ test.describe(`the scene of a manager page of ${CLIENT}`, () => {
       const onDark = await onDarkOf(page);
       scene.lights.forEach((light, index) => {
         const [r, g, b, a] = pixels[index];
-        // A bright light is the full on-dark color. A dim light draws at part opacity, so the canvas stays part clear.
         if (light.tone === "bright") expect([r, g, b, a], light.label).toEqual([...onDark, 255]);
         else expect(a, light.label).toBeLessThan(255);
       });
 
-      // The median of each week: the samples along the line, away from each light, hit both the dashes and the gaps.
-      // A league with no median game, such as norcal, gets no guide, so it has no line to sample.
       const [guide] = placeGuides(scene, box);
       if (guide !== undefined) {
         const samples: ScenePoint[] = [];
@@ -159,8 +146,6 @@ test.describe(`the scene of a manager page of ${CLIENT}`, () => {
     expect(scene.height).toBeLessThanOrEqual(140);
   });
 
-  /* The export gains a week on each publish, so the test reads only weeks 1 to 8. The label at rest is the label of the
-     last light, and the test of each width above checks it. */
   test("draws weeks 1 to 8 of roster 7 in cpc, with weeks 3, 4, and 8 bright (AT-18)", () => {
     test.skip(
       CLIENT !== "cpc" || found!.rosterId !== ROSTER,
@@ -185,7 +170,6 @@ test.describe(`the scene of a manager page of ${CLIENT}`, () => {
       await expect(page.getByRole("dialog", { name: "How The Grade Reads" })).toBeVisible();
     });
 
-    // The project runs with reduced motion, so the popover opens at once: no CSS transition and no animation runs.
     test(`opens the grade popover with no running animation under reduced motion, at ${width} px (AT-4)`, async ({
       page,
     }) => {

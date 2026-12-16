@@ -1,13 +1,8 @@
-/**
- * Tests for the NFL game card of a free answer: the tug bar of the expected margin, the strip of the 32 defenses with
- * the opponent lit, and the two pass-share bars, from the Bears stream and the Packers block that the API recorded.
- */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, mock } from "bun:test";
 
-/* The test sets the reduced-motion switch for each case, and each test sets it back to off at its end. */
 const motion = { off: false };
 mock.module("@cpc/design/hooks/use-motion-off", () => ({ useMotionOff: () => motion.off }));
 
@@ -16,7 +11,6 @@ const { answerBlockOf, blockText } = await import("./answer-block");
 
 const FIXTURES = join(__dirname, "..", "..", "fixtures", "free-answer");
 
-/* The block of the `data-block` part of the recorded stream of "How does the Bears game look?". */
 function bearsGame() {
   const part = readFileSync(join(FIXTURES, "nfl-game-bears-week-11.sse"), "utf8")
     .split("\n")
@@ -36,7 +30,6 @@ function packersGame() {
   return block;
 }
 
-/* The style of each box of the card that moves, blurs, or scales as it enters. */
 function moved(root: HTMLElement) {
   return [root, ...root.querySelectorAll<HTMLElement>("*")].filter((box) =>
     /blur\((?!0)|translate|scale/.test(`${box.style.filter} ${box.style.transform}`),

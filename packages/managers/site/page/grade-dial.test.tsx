@@ -1,7 +1,3 @@
-/**
- * Tests for the Grade dial. They render the grade of the first fixture entry, and a set of ranks at both ends.
- * They read the accessible name of each arc, the rank text in it, and the count of lit blades.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { managers as fixture } from "../fixtures/managers";
@@ -9,15 +5,12 @@ import { GradeDial } from "./grade-dial";
 
 afterEach(cleanup);
 
-/* The first fixture entry ranks 1st, 4th, and 10th of 12 on the three parts. */
 const parts = fixture.managers[0].grade!.parts;
 
-/* The three arcs, in the order the dial draws them. */
 function arcs() {
   return within(screen.getByRole("list", { name: "Grade Dial" })).getAllByRole("img");
 }
 
-/* The count of lit blades of one arc. */
 function lit(arc: HTMLElement) {
   return arc.querySelectorAll('[data-blade][data-on="true"]').length;
 }

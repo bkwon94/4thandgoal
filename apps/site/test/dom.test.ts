@@ -1,8 +1,3 @@
-/**
- * Tests for the DOM that the preload of `bun test` gives each test file. It must act as a browser does where a test sees it:
- * a canceled animation, the frame rate, the page URL, the storage spies, a short print of each node in a failed expect,
- * and the web stream classes.
- */
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 
 const unhandled: unknown[] = [];
@@ -25,7 +20,6 @@ describe("the DOM of bun test", () => {
 
     box.remove();
     expect(unhandled).toEqual([]);
-    // The promise still rejects for a caller that reads it, as in a browser.
     await expect(animation.finished).rejects.toThrow("The animation was canceled.");
   });
 
@@ -39,7 +33,6 @@ describe("the DOM of bun test", () => {
     requestAnimationFrame(loop);
     await new Promise((resolve) => setTimeout(resolve, 200));
     running = false;
-    // 200 ms is 12 frames at 60 per second. The bounds leave room for a slow timer on a busy machine.
     expect(frames).toBeGreaterThanOrEqual(3);
     expect(frames).toBeLessThanOrEqual(14);
   });
@@ -49,7 +42,6 @@ describe("the DOM of bun test", () => {
     const fake = spyOn(globalThis, "setTimeout").mockImplementation(
       (() => 0) as unknown as typeof setTimeout,
     );
-    // A frame timer on the fake `setTimeout` would never fire, and the frame timer would stay set.
     requestAnimationFrame(() => {});
     fake.mockImplementation(realSetTimeout);
     const frame = new Promise((resolve) => requestAnimationFrame(resolve));
@@ -101,13 +93,11 @@ describe("the DOM of bun test", () => {
       message = (error as Error).message;
     }
     box.remove();
-    // Bun prints each own property of an object, and a happy-dom node reaches the whole window. That print is megabytes.
     expect(message).toContain("<section");
     expect(message.length).toBeLessThan(10_000);
   });
 
   it("pipes a stream through a TransformStream and writes to a WritableStream, as a browser does", async () => {
-    // An Answer streams through `pipeThrough`. Bun's native `pipeThrough` takes only a web TransformStream.
     const piped = new Response("data: hi\n\n")
       .body!.pipeThrough(new TextDecoderStream())
       .pipeThrough(new TransformStream());

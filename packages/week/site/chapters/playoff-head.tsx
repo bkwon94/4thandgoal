@@ -1,7 +1,3 @@
-/**
- * The head of a playoff week with no champion yet: the week, the round of the playoffs as the title, and the dates.
- * It replaces the hero of a regular week, so the bracket starts high on a phone.
- */
 import { stableId } from "@cpc/design/lib/stable-id";
 
 const twoDigits = (week: number) => String(week).padStart(2, "0");

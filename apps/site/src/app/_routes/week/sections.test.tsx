@@ -1,6 +1,3 @@
-/**
- * Tests for the sections of a week edition. The page and the chapter rail read one list, so a move in the list moves both.
- */
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "bun:test";
 import { readFixtureSite } from "@/fixtures/sites";
@@ -66,7 +63,6 @@ describe("EditionColumn", () => {
   });
 });
 
-/* A playoff week as the pipeline writes it: the golden page of the 2025 fixture, with no pick and no motw text. */
 function playoff(json: unknown): SectionContext {
   return { page: weekPageSchema.parse(json), managersHref: null, trends: null };
 }

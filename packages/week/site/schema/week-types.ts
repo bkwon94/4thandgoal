@@ -1,8 +1,3 @@
-/**
- * The types of the week page JSON that the Python build writes beside each week's images.
- * Each type is inferred from its schema in week.ts, which covers the whole file.
- * The JSON turns int keys into strings, so maps take string roster ids.
- */
 import type { z } from "zod";
 import type * as schema from "./week";
 
@@ -31,15 +26,10 @@ export type AvatarMap = z.infer<typeof schema.avatarMapSchema>;
 export type HeadshotMap = z.infer<typeof schema.headshotMapSchema>;
 export type WeekPage = z.infer<typeof schema.weekPageSchema>;
 
-/* One row of the week list. It has no schema, because the pipeline does not publish it. The loader builds it from the page and its folder.
-   The href carries the base path, because every week link is a plain anchor. */
 export type WeekSummary = {
   number: number;
   dates: string;
   href: string;
-  // The two teams of the Matchup of the Week, winner first, as the home page lists them under the dates. A playoff
-  // week has none.
   pickTeams: [string, string] | null;
-  // The round of the playoffs that the week plays, such as "Semifinals". A regular week has none.
   round: string | null;
 };

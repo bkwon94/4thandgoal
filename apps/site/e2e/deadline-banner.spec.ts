@@ -1,8 +1,3 @@
-/**
- * The Deadline banner on the static export in out/ of the current CLIENT, in WebKit, as Safari runs, with a fixed clock.
- * It checks the text of each phase, the band that grows to fit, the even pad, the press, the sheet, and no overlap.
- * Build the export with BUILD_NOW=2026-11-21T09:55:00-05:00, a build clock before the Lock, so the build keeps the banner.
- */
 import { type Page, devices, expect, test } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -11,19 +6,14 @@ import { serveDir } from "./serve";
 
 const OUT = join(process.cwd(), "out");
 const CLIENT = process.env.CLIENT ?? "cpc";
-// The client build writes the hidden /ask/ route only while the flag front_door is off. Then / is the home page.
 const DOOR = existsSync(join(OUT, "ask", "index.html")) ? "/ask/" : "/";
 const BO_GIRDS = "6";
 
-/* The fixed clocks of the acceptance tests, in Eastern time. The Lock of cpc is 00:00 Eastern on Tue 2026-11-24. */
 const OPEN = "2026-11-21T09:55:00-05:00";
 const LAST_HOURS = "2026-11-23T21:18:50-05:00";
 const CLOSED = "2026-11-24T00:00:01-05:00";
 const ENDED = "2026-11-25T00:00:01-05:00";
 
-/* The recorded answers of the Trade Wire route, the fixed inputs of the tests that open the sheet. Week 11 of cpc held
-   no trade when the route read Sleeper leg 11, so the route answered this empty list. The answer of leg 9 holds two
-   real trades, for a test that needs a trade. */
 type WireAnswer = { leg: number; trades: unknown[] };
 const WIRE_EMPTY: WireAnswer = { leg: 11, trades: [] };
 const WIRE_TWO: WireAnswer = JSON.parse(
@@ -48,13 +38,10 @@ const CORS = {
   "access-control-allow-methods": "GET",
 };
 
-// The browser of a file is set at its top, because a group cannot pick the browser. Safari runs on WebKit.
 test.use({ browserName: "webkit", reducedMotion: "no-preference" });
 
-/* The iPhone 15 with no browser of its own, because a group cannot pick the browser. The file runs WebKit. */
 const { defaultBrowserType: _browser, ...IPHONE } = devices["iPhone 15"];
 
-/* The iPhone 15 at 390 by 660, the iPad upright and on its side, and the desktop. */
 const VIEWPORTS = [
   { name: "iPhone 15 390x660", use: { ...IPHONE, viewport: { width: 390, height: 660 } } },
   { name: "iPad 810x980", use: { viewport: { width: 810, height: 980 } } },
@@ -72,12 +59,6 @@ test.afterAll(async () => {
 
 type Rect = { x: number; y: number; width: number; height: number };
 
-/* The front door at the clock `time`, in the theme `theme`. A fixed clock stands still, so a slow load never moves the
-   seconds. A clock that ticks starts at `time` and runs, so a test can move it on. Each call off the test server fails,
-   because the run uses no real API, except the Trade Wire route. That route gives the recorded answer `wire`, or fails
-   when `wire` is "fail". It answers only after `gate` resolves, so a test can look at the banner before the first read.
-   The setup marks the Tour and the Announcement seen, unless the test asks for the
-   Tour, so no card covers the banner. */
 async function openAt(
   page: Page,
   time: string,
@@ -101,7 +82,7 @@ async function openAt(
     (url) => url.hostname !== "127.0.0.1",
     (route) => route.abort(),
   );
-  // A route added later takes the call first, so this one wins over the abort above.
+  // WARNING: Playwright matches the last added route first, so this route must stay after the catch-all abort route.
   await page.route(
     new RegExp(`/deadline/trades\\?season=${clientValues.season}$`),
     async (route) => {
@@ -148,10 +129,7 @@ async function rectOf(page: Page, selector: string): Promise<Rect> {
 const overlap = (a: Rect, b: Rect) =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
-/* No horizontal scroll, the banner inside the band and under its row, and the band height token equal to the band. */
 async function expectFits(page: Page) {
-  // The banner measures itself with a ResizeObserver, which reports after a layout. A change of phase swaps the
-  // placeholder for a banner of another height, so the check tries again until the observer has reported.
   await expect(async () => {
     const fit = await page.evaluate(() => {
       const header = document.querySelector("header")!;
@@ -190,7 +168,6 @@ async function expectFits(page: Page) {
       Math.abs(fit.token - fit.headerHeight),
       "the band height token does not hold the banner",
     ).toBeLessThanOrEqual(0.01);
-    // The banner token keeps the fraction of a pixel, so a part that sticks at the band height sits flush with the band.
     expect(
       Math.abs(fit.bannerToken - fit.stripHeight),
       "the banner token rounds the height of the banner",
@@ -278,7 +255,6 @@ for (const viewport of VIEWPORTS) {
     test("the banner is one button named Open the Trade Wire, and it opens the Trade Wire sheet", async ({
       page,
     }) => {
-      // The route holds its answer until the name before the first read is checked.
       let answer = () => {};
       const gate = new Promise<void>((resolve) => (answer = resolve));
       await openAt(page, OPEN, { gate });
@@ -327,10 +303,7 @@ for (const viewport of VIEWPORTS) {
       const box = await rectOf(page, "[data-deadline-banner] button");
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.down();
-      // The press sets :active at once, but WebKit starts the scale transition only at its next rendering update. A
-      // loaded headless WebKit on Linux can hold that update for more than 700 ms, and the transition stays pending at
-      // scale 1. So the test waits until the transition of the press ends, not for a fixed time. With no press, the
-      // grid has no transition, and the read below gives scale 1.
+      // WARNING: WebKit starts the :active scale transition only at its next rendering update, so read the scale after its animations finish.
       const press = await page.locator("[data-deadline-grid]").evaluate(async (el) => {
         await Promise.all(el.getAnimations().map((animation) => animation.finished));
         const style = getComputedStyle(el);
@@ -344,7 +317,6 @@ for (const viewport of VIEWPORTS) {
       await page.mouse.up();
       console.log(`AT-7 ${viewport.name}: ${JSON.stringify(press)}`);
       expect(press.duration.split(",")[0].trim()).toBe("0.15s");
-      // Tailwind 4 writes the scale with the scale property, so the transform stays none.
       expect(press.scale === "0.98" || press.transform.startsWith("matrix(0.98")).toBe(true);
     });
 

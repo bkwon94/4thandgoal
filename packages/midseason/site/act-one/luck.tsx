@@ -1,7 +1,3 @@
-/**
- * Schedule luck with the Schedule swap, a chapter of Act I: a card that works one real example, the luck table with a
- * word under each luck number, then the swap as one text row per team with its best and its worst schedule.
- */
 import type { ReactNode } from "react";
 import { gap, num } from "@cpc/design/format/format";
 import { cn } from "@cpc/design/lib/utils";
@@ -18,12 +14,9 @@ import type {
 } from "../schema/midseason-types";
 import { stableId, textId } from "@cpc/design/lib/stable-id";
 
-/* The label of the All-play wins. The page never says "All-play", because readers do not know the term (decision ticket 16). */
 const EVERYONE = "Wins if you played everyone";
 
-/* A gap smaller than this many wins reads "even". */
 const EVEN_GAP = 0.5;
-/* At this gap or more, either way, the word of the luck takes the accent color, the lines of decision ticket 06. */
 const LOUD_GAP = 1.5;
 
 const luckWord = (luck: number) =>
@@ -33,17 +26,14 @@ const HEAD =
   "px-sp-2 py-sp-2 text-left font-mono text-meta font-bold tracking-caps text-mute uppercase";
 const CELL = "px-sp-2 py-sp-2 font-mono text-body tabular-nums whitespace-nowrap";
 
-/* The team column stays in place while a phone scrolls the luck table, so each row keeps its name. A long name wraps on a phone. */
 const LUCK_TEAM =
   "sticky left-0 z-10 min-w-[8rem] max-w-[9rem] bg-card md:max-w-none px-sp-2 py-sp-2 text-left text-body leading-tight font-semibold";
 
 const closeText = (team: TeamLuck) =>
   fullRecord(team.close_wins, team.close_losses, team.close_ties);
 
-/* A count with a half, such as 9 or 8.5 teams outscored. */
 const half = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
 
-/* The card above the luck table: the idea in plain words, then one real team worked through, then the gap. */
 function LuckCard({ example, weeks }: { example: LuckExample; weeks: number }) {
   const more = example.schedule_luck >= 0 ? "more" : "fewer";
   const steps = [
@@ -123,14 +113,12 @@ function LuckTable({ teams }: { teams: TeamLuck[] }) {
               </th>
               <td className={cn(CELL, "text-right")}>{num(team.head_to_head_wins)}</td>
               <td className={cn(CELL, "text-right")}>{team.all_play_wins.toFixed(2)}</td>
-              {/* The stable id derives from the roster. Every row has one. */}
               <td
                 data-luck
                 {...stableId("luck", team.roster_id)}
                 className={cn(CELL, "text-right font-bold")}
               >
                 <span className="block">{signedTwo(team.schedule_luck)}</span>
-                {/* The word sits under the number. */}
                 <WordTag
                   tone={Math.abs(team.schedule_luck) >= LOUD_GAP ? "accent" : "mute"}
                   className="ml-0 block"
@@ -151,7 +139,6 @@ function LuckTable({ teams }: { teams: TeamLuck[] }) {
   );
 }
 
-/* The schedules of a best or a worst: one name, "A or B" for 2, and "A and N others" for more. */
 function scheduleNames(end: SwapEnd, names: Map<number, string>) {
   const [first, ...rest] = end.schedules.map((rid) => names.get(rid) ?? "");
   if (rest.length === 0) return first;
@@ -159,12 +146,10 @@ function scheduleNames(end: SwapEnd, names: Map<number, string>) {
   return `${first} and ${rest.length} others`;
 }
 
-/* The change in wins from the real record, as a muted word: "+5", "−1", or "same". */
 const change = (end: SwapEnd) => (end.change === 0 ? "same" : gap(end.change));
 
 const LABEL = "font-mono text-meta font-bold tracking-caps text-mute uppercase";
 
-/* One line of a swap row: the label and the record, then the rest of the line for a best or a worst. */
 function SwapLine({
   label,
   record,
@@ -202,7 +187,6 @@ function SwapEndLine({
   );
 }
 
-/* The swap as one text row per team, sorted by the spread between best and worst. No grid and no bar (decision ticket 16). */
 function SwapRows({ rows }: { rows: BestAndWorst[] }) {
   const names = new Map(rows.map((row) => [row.roster_id, row.name]));
   return (
@@ -226,7 +210,6 @@ const NOTE = "m-0 max-w-measure text-lead leading-tight text-ink-2";
 
 export function Luck({ chapter }: { chapter: LuckChapter }) {
   const { teams, swap, example, weeks, median_games: medians } = chapter.facts;
-  // The swap records hold the median games too, as the standings do.
   const games = weeks + medians;
   return (
     <ReportChapter id={chapter.key} title={chapter.title} blurb={chapter.blurb}>

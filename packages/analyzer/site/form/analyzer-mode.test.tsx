@@ -1,7 +1,3 @@
-/**
- * Tests for the switch of the analyzer hero: the mode of the link, the Find hero, the chips, the disabled switch in a wait,
- * the open of a card, and the deadline eyebrow. fetch is a test stub, and a find answers with a real event stream.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock, setSystemTime, spyOn } from "bun:test";
 import "@cpc/design/ui/sheet-jsdom";
@@ -9,7 +5,6 @@ import { apiTarget, findResponse } from "../lib/fixtures/api";
 import { setPassphrase } from "../lib/passphrase";
 import { Analyzer } from "./analyzer";
 
-/* Twelve teams, as in the league. Roster 6 is the asker of the find tests. */
 const TEAMS = {
   teams: Array.from({ length: 12 }, (_, i) => ({
     roster_id: i + 1,
@@ -20,7 +15,6 @@ const TEAMS = {
   })),
 };
 
-/* The Lock of client cpc: 00:00 Eastern on Tue 2026-11-24. */
 const LOCK = Date.parse("2026-11-24T05:00:00Z");
 
 const fetchStub = mock();
@@ -29,10 +23,8 @@ function answer(status: number, body: unknown) {
   fetchStub.mockResolvedValueOnce(new Response(JSON.stringify(body), { status }));
 }
 
-/* One part of the find stream as a `data:` line. */
 const encoded = (part: unknown) => new TextEncoder().encode(`data: ${JSON.stringify(part)}\n\n`);
 
-/* A find stream that the test feeds part by part. With `doc`, the stream sends the document and ends at once. */
 function findStream(doc?: unknown) {
   let controller!: ReadableStreamDefaultController<Uint8Array>;
   const body = new ReadableStream<Uint8Array>({
@@ -53,7 +45,6 @@ function findStream(doc?: unknown) {
   };
 }
 
-/* The page at the address of a link, with the passphrase stored and the teams answer queued. */
 function open(
   search: string,
   props: { finderOn?: boolean; lock?: number; deadlineWeek?: boolean } = {},
@@ -103,7 +94,6 @@ describe("The analyzer switch", () => {
     await waitFor(() => expect(checked("Find a trade")).toBe(true));
     expect(screen.getByRole("heading", { level: 1, name: "Trade Ideas" })).toBeTruthy();
     expect(screen.getByText("Who has a trade for you?")).toBeTruthy();
-    // The form of the grade hides while Find shows.
     expect(screen.queryByRole("button", { name: "Grade the Trade" })).toBeNull();
   });
 
@@ -119,7 +109,6 @@ describe("The analyzer switch", () => {
     fireEvent.click(half("Find a trade"));
     expect(await screen.findByRole("heading", { level: 1, name: "Trade Ideas" })).toBeTruthy();
     expect(window.location.search).toBe("?mode=find");
-    // The pill of the new hero moves to Find one frame after the swap.
     await waitFor(() => expect(checked("Find a trade")).toBe(true));
     fireEvent.click(half("Grade a trade"));
     expect(await screen.findByRole("heading", { level: 1, name: "Trade Analyzer" })).toBeTruthy();
@@ -171,7 +160,6 @@ describe("Find mode", () => {
     const rows = within(await screen.findByRole("list", { name: "Partners" })).getAllByRole(
       "button",
     );
-    // Every team, then the eleven other teams. The asker is not a partner.
     expect(rows).toHaveLength(12);
     expect(rows[0].textContent).toContain("Every team");
     expect(rows.some((row) => row.textContent?.includes("Bo Girds"))).toBe(false);
@@ -188,7 +176,6 @@ describe("Find mode", () => {
         (screen.getByRole("button", { name: "Find a Trade" }) as HTMLButtonElement).disabled,
       ).toBe(false),
     );
-    // The teams arrive after the first paint, and Find starts again for the asker, so the test reads the chips after them.
     const chips = screen.getByRole("radiogroup", { name: "Position" });
     fireEvent.click(within(chips).getByRole("radio", { name: "RB" }));
     await waitFor(() =>
@@ -240,7 +227,6 @@ describe("Find mode", () => {
 });
 
 describe("The Find wait and the cards", () => {
-  /* Find mode for the asker of the fixture find, ready to find. */
   async function ready() {
     open("?mode=find&team=2");
     await waitFor(() =>
@@ -252,7 +238,6 @@ describe("The Find wait and the cards", () => {
   }
 
   it("keeps the switch on Find and disabled during the wait, and a tap on Grade a trade does not stop it", async () => {
-    // AT-32.
     await ready();
     const stream = findStream();
     fireEvent.click(screen.getByRole("button", { name: "Find a Trade" }));
@@ -274,7 +259,6 @@ describe("The Find wait and the cards", () => {
   });
 
   it("opens a card in Grade mode with its read, and sends no analyze request", async () => {
-    // AT-39. jsdom does no layout and has no scrollIntoView, so the test records the scroll to the read.
     const scrolled = mock();
     Element.prototype.scrollIntoView = scrolled;
     await ready();
@@ -291,7 +275,6 @@ describe("The Find wait and the cards", () => {
     expect(read.textContent).toContain(trade.case!);
     expect(within(read).getByRole("listitem", { current: "step" }).textContent).toBe(trade.lean!);
     await waitFor(() => expect(window.location.search).not.toContain("mode=find"));
-    // The teams and the find stream are the only requests. The read comes from the find.
     expect(fetchStub.mock.calls.map(([url]) => url)).toEqual([
       "https://api.example.test/clients/cpc/teams?season=2026",
       "https://api.example.test/clients/cpc/find-stream",
@@ -302,7 +285,6 @@ describe("The Find wait and the cards", () => {
 });
 
 describe("The way back from a Full Result", () => {
-  /* Find mode with the cards and the near fold shown, for the asker of the fixture find. */
   async function cards() {
     open("?mode=find&team=2");
     await waitFor(() =>
@@ -350,7 +332,6 @@ describe("The way back from a Full Result", () => {
     expect(screen.queryByRole("region", { name: "The Read" })).toBeNull();
     expect(articleLabels()).toEqual(labels);
     expect(nearFold()).not.toBeNull();
-    // The scroll goes to the card that opened.
     const target = scrolled.mock.contexts.find(
       (el) =>
         (el as Element).closest("li")?.querySelector("article") ===
@@ -398,10 +379,8 @@ describe("The way back from a Full Result", () => {
 });
 
 describe("The plain words of the analyzer (AT-12)", () => {
-  // The words that no text of a page holds in Deadline week. "Lock" stays a word of the code and the config only.
   const BANNED = /\b(lock|rosters are locked|deadline board|feed|jev|advisor|finder|brian)\b/i;
 
-  /* The visible text and each accessible name on the page. */
   function pageText(): string {
     const names = [...document.querySelectorAll("[aria-label]")].map((el) =>
       el.getAttribute("aria-label"),
@@ -460,20 +439,17 @@ describe("The plain words of the analyzer (AT-12)", () => {
 });
 
 describe("The deadline eyebrow", () => {
-  /* Only Date is fixed, so the timers of waitFor still run. */
   function at(iso: string) {
     setSystemTime(new Date(iso));
   }
 
   it("reads the countdown during Deadline week", async () => {
-    // 09:55:00 Eastern on Sat 2026-11-21.
     at("2026-11-21T14:55:00Z");
     open("", { lock: LOCK });
     await waitFor(() => expect(eyebrow()).toBe("Trade deadline ~2d 14h 05m"));
   });
 
   it("reads the passed line after the Lock, in both modes", async () => {
-    // 00:00:01 Eastern on Tue 2026-11-24.
     at("2026-11-24T05:00:01Z");
     open("?mode=find", { lock: LOCK });
     await waitFor(() => expect(eyebrow()).toBe("The trade deadline has passed"));
@@ -492,7 +468,6 @@ describe("The deadline eyebrow", () => {
   });
 
   it("shows no eyebrow line for a client with a Lock and no Deadline week", async () => {
-    // 09:55:00 Eastern on Sat 2026-11-21, in the countdown window of the Lock.
     at("2026-11-21T14:55:00Z");
     open("", { lock: LOCK, deadlineWeek: false });
     await waitFor(() => expect(eyebrow()).toBe("Trade Analyzer"));

@@ -1,7 +1,3 @@
-/**
- * The command launch: it builds one client against its own local API, copies the export into the instance folder, and
- * starts a site server on it. The site server and the API stay alive after the command ends. One checkout has one instance.
- */
 import { execFile, spawn } from "node:child_process";
 import {
   appendFileSync,
@@ -80,10 +76,6 @@ async function startSite(dir, port, logFile) {
   throw new Error(`the site server gave no answer on ${url} in ${SITE_START_MS} ms`);
 }
 
-/*
- * startApi of e2e/local-api.ts stops the API when its caller exits. An instance outlives the launch, so the launch drops
- * each exit listener that the start added.
- */
 function keepAfterExit(before) {
   for (const listener of process.listeners("exit"))
     if (!before.includes(listener)) process.off("exit", listener);

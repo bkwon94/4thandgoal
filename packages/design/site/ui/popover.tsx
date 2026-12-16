@@ -25,13 +25,7 @@ function PopoverTrigger({ ...props }: React.ComponentProps<typeof Trigger>) {
   return <Trigger {...props} />;
 }
 
-// The content is a browser popover, so the class drops the margin and the border that a browser gives one.
-// It grows out of its trigger: a fade and a scale from 0.95 over 160 ms on --ease-out, and it leaves along the same path
-// in 100 ms, so a back-out feels instant. Motion is scale and opacity only (ADR 0024). Reduced motion turns each
-// transition off, so the popover opens and closes at once.
-// ui-sdk places the content with CSS anchor positioning and rounds the trigger edge to a whole pixel. When the content
-// flips above its trigger, its fallback `flip-y` sets its bottom edge on that rounded value, so its top can land 1 px off
-// the place that a top rounded as a whole gives. A popover that can flip sets its own fallback, as the grade popover does.
+// WARNING: Browsers give a popover a margin and a border, so m-0 and border-0 stay on the content.
 function PopoverContent({ className, ...props }: React.ComponentProps<typeof Content>) {
   return (
     <Content

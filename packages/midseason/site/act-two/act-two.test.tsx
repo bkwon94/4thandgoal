@@ -1,7 +1,3 @@
-/**
- * Tests for the chapters of Act II on the real build of CPC 2026 week 8 in the package fixture.
- * They read what a manager sees: the steals and busts, the waivers, the trade cards, the lineups, and the record book.
- */
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { sleeperHeadshot } from "@cpc/league/images";
@@ -17,7 +13,6 @@ const SHELL = {
   menu: { items: [{ kind: "home" as const, label: "Home", short: "Home", href: "/" }], weeks: [] },
 };
 
-/* The avatars of the latest week of CPC 2026, week 8, with the week folder in front, as the route passes them in. */
 const AVATARS = Object.fromEntries(
   [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((id) => [
     String(id),
@@ -35,7 +30,6 @@ const renderReport = () =>
     />,
   );
 
-/* A chapter with its own prose: each chapter of an act but Quick hits, and each part of Quick hits. */
 type ProseChapter =
   Exclude<MidseasonChapter, { key: "quick-hits" }> | QuickHitsChapter["chapters"][number];
 
@@ -46,7 +40,6 @@ const proseChapters = (): ProseChapter[] =>
       chapter.key === "quick-hits" ? chapter.chapters : [chapter],
     );
 
-/* The chapter of the fixture with the key `key`, or a part of Quick hits. */
 function chapterOf<K extends ProseChapter["key"]>(key: K): Extract<ProseChapter, { key: K }> {
   const found = proseChapters().find((chapter) => chapter.key === key);
   if (found === undefined) throw new Error(`The fixture has no ${key} chapter`);
@@ -228,7 +221,6 @@ describe("the trade report card", () => {
     expect(list.children).toHaveLength(5);
     const button = chapter.getByRole("button", { name: `Show all ${rest}` });
     expect(button.getAttribute("aria-expanded")).toBe("false");
-    // The list grows in place under a ui-sdk Collapsible, and Show all names the list it opens.
     expect(button.closest("[data-slot='collapsible']")).not.toBeNull();
     expect(button.getAttribute("aria-controls")).toBe(list.id);
     fireEvent.click(button);
@@ -239,7 +231,6 @@ describe("the trade report card", () => {
   });
 
   it("draws Show all as a mono text control with a chevron that turns, and no border", () => {
-    // AT-56. The chevron turns by a CSS transition, so the reduced-motion rule of globals.css stops the turn.
     renderReport();
     const chapter = chapterEl("trades");
     const button = chapter.getByRole("button", { name: /^Show all/ });
@@ -340,7 +331,6 @@ describe("the record book", () => {
       expect(img.parentElement!.className).toMatch(/(^|\s)size-photo(\s|$)/);
     }
     const book = within(chapterEl("records").getByRole("list", { name: "Records" }));
-    // The awards on a game of the book read the same way: title, winner, then short fact.
     expect(book.getByText(/^Lost to/).parentElement!.textContent).toBe(
       "Heartbreak of the year — The Blue Tent — Lost to All You Need Is Love by 0.4 in week 3.",
     );
@@ -359,7 +349,6 @@ describe("the record book", () => {
   });
 
   it("shows team scores with 2 decimal places, with the highest score at 158.96", () => {
-    // AT-58.
     renderReport();
     const book = within(chapterEl("records").getByRole("list", { name: "Records" }));
     const high = book.getAllByRole("listitem")[0];

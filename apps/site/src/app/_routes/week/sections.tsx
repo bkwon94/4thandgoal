@@ -1,7 +1,3 @@
-/**
- * The sections of each week edition. A section has its id, its rail label, its show rule, and its component.
- * An edition is an ordered list of sections, and the page and the chapter rail read the same list.
- */
 import { Fragment, type ReactNode } from "react";
 import { ChapterRail, type RailChapter } from "@cpc/design/parts/chapter-rail";
 import { PageColumn } from "@cpc/design/parts/page-column";
@@ -32,7 +28,6 @@ export type SectionContext = {
   trends: WeekTrends | null;
 };
 
-/* A section with a null label renders on the page and has no rail link, such as the four numbers. */
 export type WeekSection = {
   id: string;
   label: string | null;
@@ -56,7 +51,6 @@ const motw: WeekSection = {
         avatars={page.avatars}
         headshots={page.headshots}
         blurb={page.blurbs.motw ?? ""}
-        // The hero of the Matchup is the first hero of the page, so it draws the scene of the week (decision 07).
         scene={matchupScene({ ...page, pick: page.pick })}
       />
     ),
@@ -167,7 +161,6 @@ const nextWeek: WeekSection = {
   ),
 };
 
-/* The last playoff week has no next week, so its Next week shows only with a game. Each card names its game. */
 const playoffNextWeek: WeekSection = {
   ...nextWeek,
   show: ({ page }) => page.next.length > 0,
@@ -188,7 +181,6 @@ const playoffNextWeek: WeekSection = {
 
 const teamCount = (page: WeekPage) => Object.keys(page.teams).length;
 
-/* The head of a playoff week before its champion: the week and the round as the title of the page. */
 const playoffHead: WeekSection = {
   id: "playoff-head",
   label: null,
@@ -248,7 +240,6 @@ const places: WeekSection = {
     ),
 };
 
-/* The tile of a package, such as the Sim tile, as a section. A week with no data for it has no tile. */
 export function tileSection({
   chapter,
   tile,
@@ -259,7 +250,6 @@ export function tileSection({
   return { id: chapter.id, label: chapter.label, show: always, render: () => tile };
 }
 
-/* The sections of each edition, in the order of the page. The tiles of the packages sit after Standings. */
 export const EDITIONS: Record<Edition, (tiles: WeekSection[]) => WeekSection[]> = {
   regular: (tiles) => [
     motw,
@@ -274,7 +264,6 @@ export const EDITIONS: Record<Edition, (tiles: WeekSection[]) => WeekSection[]> 
     ...tiles,
     nextWeek,
   ],
-  /* Weeks 15 and 16 open with the winners bracket. Week 17 opens with the champion and ends with the final places. */
   playoff: () => [
     playoffHead,
     champion,
@@ -301,8 +290,6 @@ export function EditionColumn({
   const chapters = shown.flatMap(({ id, label }) => (label === null ? [] : [{ id, label }]));
   return (
     <PageColumn rail={<ChapterRail chapters={chapters} />}>
-      {/* The hero and the four numbers rise in on load. Each chapter below rises in once as it enters the view.
-          From the rail tier Next week fills the view under the top band, so a jump to it puts its heading in the band of the rail. */}
       <div className="gap-sp-6 px-gutter pt-sp-4 pb-sp-6 tablet:px-0 rail:[&>#next-week]:min-h-[calc(100dvh-var(--spacing-band-height))] flex flex-col">
         {shown.map((section) => (
           <Fragment key={section.id}>{section.render(context)}</Fragment>

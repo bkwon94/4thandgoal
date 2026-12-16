@@ -1,7 +1,3 @@
-/**
- * Tests for the waiver reader. Each test builds a temp public/ folder with week pages, some with a waiver file.
- * The fixture is the file in the exact shape the pipeline writes, so a change to that shape breaks these tests.
- */
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -9,13 +5,11 @@ import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { weekPageJson } from "@/fixtures/week-page-json";
 import fixture from "@/fixtures/waiver.json";
 
-/* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
-/* A temp public/ folder with one week page per week folder, and the waiver file in the weeks given. */
 async function readerOver(weeks: string[], withWaiver: Record<string, unknown>) {
   const root = mkdtempSync(join(tmpdir(), "waiver-data-"));
   roots.push(root);
@@ -27,7 +21,6 @@ async function readerOver(weeks: string[], withWaiver: Record<string, unknown>) 
     writeFileSync(join(root, "public", "2026", week, "waiver.json"), JSON.stringify(body));
   }
   spyOn(process, "cwd").mockReturnValue(root);
-  // The readers read the working folder on each call, so the spy points them at the temp folder.
   return import("./waiver-data");
 }
 
@@ -67,7 +60,6 @@ describe("loadWaiver", () => {
 
 describe("currentWaiverHref", () => {
   it("links the latest week with a waiver file", async () => {
-    // Week 7 has a page but no waiver file yet, so the link stays on week 6.
     const { currentWaiverHref } = await readerOver(["week-05", "week-06", "week-07"], {
       "week-05": fixture,
       "week-06": fixture,

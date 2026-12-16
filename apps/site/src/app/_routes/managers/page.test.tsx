@@ -1,7 +1,3 @@
-/**
- * Tests for the managers index route. Each test builds a temp public/ folder with a week page, the managers file, and the rankings file.
- * They read the static params, the title, and the Index list of the real week 8 files of CPC and NorCal: the order, the chips, and an open row.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { cpSync, mkdtempSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -15,7 +11,6 @@ import { rankings as rankingsFixture } from "@cpc/rankings/fixtures/rankings";
 import { twoSeasonPublic } from "@/fixtures/two-season-public";
 import { clientValues } from "@/generated/client-values";
 
-/* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -25,7 +20,6 @@ afterEach(() => {
   cleanup();
 });
 
-/* A temp public/ folder with the week 6 page, the rankings file, and the managers file when one is given. */
 async function routeOver(managers?: unknown) {
   const root = mkdtempSync(join(tmpdir(), "managers-index-"));
   roots.push(root);
@@ -38,12 +32,9 @@ async function routeOver(managers?: unknown) {
   if (managers !== undefined)
     writeFileSync(join(root, "public", "2026", "managers.json"), JSON.stringify(managers));
   spyOn(process, "cwd").mockReturnValue(root);
-  // The readers read the working folder on each call, so the spy points them at the temp folder.
   return import("./page");
 }
 
-/* A temp public/ folder with the fixed copy of the published JSON files of one client, as its client build copies them.
-   The images stay out, because the route reads only the JSON files and the copy stays fast. */
 async function routeOfClient(slug: FixtureClient) {
   const root = mkdtempSync(join(tmpdir(), "managers-index-"));
   roots.push(root);
@@ -55,7 +46,6 @@ async function routeOfClient(slug: FixtureClient) {
   return import("./page");
 }
 
-/* Renders the managers index of one client and gives the rows of the ledger and the chips of the race. */
 async function indexOfClient(slug: FixtureClient) {
   const { default: ManagersPage } = await routeOfClient(slug);
   render(await ManagersPage({ params: Promise.resolve({ season: "2026" }) }));
@@ -66,7 +56,6 @@ async function indexOfClient(slug: FixtureClient) {
   return { main, rows, chips };
 }
 
-/* The visible text of a row head: the place, the team name, and the playoff odds. */
 const headOf = (row: HTMLElement) => within(row).getAllByRole("button")[0];
 
 describe("generateStaticParams", () => {
@@ -131,9 +120,7 @@ describe("ManagersIndex", () => {
       "11behold the lamb4%",
       "12NFC Least1%",
     ]);
-    // Each row shows the small avatar of its team, and the row adds nothing more: no letter, no record, no link.
     const blueTent = rows()[4];
-    // The avatar is decorative, with an empty alt, because the name sits next to it.
     expect(headOf(blueTent).querySelector("img")?.getAttribute("src")).toMatch(/avatars\/1\./);
     expect(within(blueTent).queryByRole("link")).toBeNull();
   });
@@ -161,7 +148,6 @@ describe("ManagersIndex", () => {
       "2Teehee61%",
       "4Return of T Mac42%",
     ]);
-    // A tap on the pressed chip clears the filter, so All is pressed again.
     fireEvent.click(bubble);
     expect(chips.getByRole("button", { name: /All/ }).getAttribute("aria-pressed")).toBe("true");
     expect(rows()).toHaveLength(12);
@@ -186,7 +172,6 @@ describe("ManagersIndex", () => {
     const link = panel.getByRole("link");
     expect(link.textContent).toBe("Manager page of The Blue Tent");
     expect(link.getAttribute("href")).toBe("/2026/managers/1/");
-    // One row is open at a time, so the tap on Lil Fridge closes The Blue Tent.
     fireEvent.click(lilFridge);
     expect(lilFridge.getAttribute("aria-expanded")).toBe("true");
     expect(blueTent.getAttribute("aria-expanded")).toBe("false");
@@ -219,7 +204,6 @@ describe("ManagersIndex", () => {
   it("hides the stage under the desktop tier, so a phone and a tablet show only the ledger", async () => {
     const { main } = await indexOfClient("cpc");
     const stage = main.getByRole("region", { name: /^Stage: / });
-    // The stage box is display none under the desktop tier. jsdom reads no media query, so the check reads the classes.
     const box = stage.closest("[data-ix-stage]")!;
     expect(box.className).toMatch(/(^|\s)hidden(\s|$)/);
     expect(box.className).toMatch(/(^|\s)desktop:block(\s|$)/);

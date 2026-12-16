@@ -1,7 +1,3 @@
-/**
- * Tests for the slot rank bars of How you stack up and the bye grid of Weak spots at /. The personal route plays the
- * streams that the API test client recorded for Bo Girds of cpc in week 10, over the recorded week 9 Sleeper data.
- */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -10,8 +6,6 @@ import { stubGlobal } from "../../test/stubs";
 import { readFixtureSite } from "@/fixtures/sites";
 import HomePage from "./front-door/door-page";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
-   sets the folder, and the preload puts the real one back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
 const PASSPHRASE = "cornerstone-test";
@@ -19,7 +13,6 @@ const BO_GIRDS = 6;
 const fetchStub = mock();
 const streams: (() => Response)[] = [];
 
-// The path comes from this file and not from the working folder, because the tests point the working folder at the fixed copy.
 const recorded = (name: string) =>
   readFileSync(join(__dirname, "..", "fixtures", "personal-answer", `${name}.sse`), "utf8");
 
@@ -76,14 +69,11 @@ describe("the blocks of the roster grade of Bo Girds", () => {
       "TE5th of 12",
     ]);
     expect(answer.textContent).not.toMatch(/FLEX|DEF/);
-    // The header holds the grade and its read.
     const head = within(answer).getByRole("group", { name: "Roster grade" });
     expect(head.textContent).toContain("B");
     expect(head.textContent).toContain("Soft at QB. Thin at WR.");
-    // A rank under the league middle leans left, and a rank above it leans right.
     expect(rows[0].querySelector("[data-lean]")?.getAttribute("data-lean")).toBe("worse");
     expect(rows[2].querySelector("[data-lean]")?.getAttribute("data-lean")).toBe("better");
-    // The block takes the place of the stats and the part rows of the rows block.
     expect(answer.textContent).not.toContain("Projection Ahead");
   });
 
@@ -107,14 +97,12 @@ describe("the blocks of the roster grade of Bo Girds", () => {
             cell.textContent === label ? [`${name} ${weeks[index + 1]}`] : [],
           );
         });
-    // The starters of Bo Girds whose NFL team has its bye in the weeks of the grid, from the NFL schedules.
     expect(marked("Starter on a bye").sort()).toEqual([
       "Kyren Williams 11",
       "Matthew Golden 11",
       "Trey McBride 14",
       "Zay Flowers 13",
     ]);
-    // The bench on a bye gets a quiet dot, never the red one.
     expect(marked("Bench on a bye").sort()).toEqual([
       "Blake Corum 11",
       "Lamar Jackson 13",

@@ -1,7 +1,3 @@
-/**
- * Tests for the trade card of the front door at /: the two sides with the points of each player, the tug bar, and the
- * Lean of a Trade check, and the one card of Trade ideas with a row per offer. The streams are real runs with the card.
- */
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import { stubGlobal } from "../../test/stubs";
@@ -11,7 +7,6 @@ import ideasStream from "./front-door/fixtures/trade-ideas-card-stream.json";
 import HomePage from "./front-door/door-page";
 import { pinTradesOpen } from "../../test/trades-open";
 
-/* The readers of public/ read the fixed copy of the cpc data, as in page-trade.test.tsx. */
 beforeEach(() => readFixtureSite("cpc"));
 
 const SURE = "is Courtland Sutton for Kenneth Walker fair";
@@ -59,7 +54,6 @@ async function openTopic(name: string) {
   );
 }
 
-/* The detail under a row button: the region that the button controls. */
 const detailOf = (button: HTMLElement) =>
   document.getElementById(button.getAttribute("aria-controls") ?? "")!;
 
@@ -82,7 +76,6 @@ afterEach(() => {
   for (const list of Object.values(replies)) list.length = 0;
 });
 
-/* The page of these tests has its trades open, whatever the day of the build. */
 pinTradesOpen();
 
 describe("the trade card of a Trade check", () => {
@@ -106,7 +99,6 @@ describe("the trade card of a Trade check", () => {
     expect(tug.getAttribute("aria-label")).toBe(
       "Projected points for the rest of the season: you get 154.1, Bo Girds gets 53.1.",
     );
-    // The Lean is the last line of the card, and the card holds no edge line in points.
     expect(card.lastElementChild?.textContent).toBe("Send it.");
     expect((card.textContent ?? "").toLowerCase()).not.toContain("edge");
   });
@@ -122,7 +114,6 @@ describe("the trade card of a Trade check", () => {
     );
     const why = within(card).getByRole("button", { name: /Why/ });
     expect(why.getAttribute("aria-expanded")).toBe("false");
-    // The Case waits in the closed panel that Why controls.
     expect(detailOf(why).hasAttribute("hidden")).toBe(true);
     fireEvent.click(why);
     expect(why.getAttribute("aria-expanded")).toBe("true");

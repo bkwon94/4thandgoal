@@ -1,8 +1,3 @@
-/**
- * Tests for the front door of a build with Trades closed: no trade Topic in More, no trade chip, the closed line for a
- * typed trade question, a Tour that names no trade, and the Topic of the recent trades that stays. Each test renders the
- * page with the fixed copy of the published data of cpc, and sets the client values to the state after the Lock.
- */
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import { stubPhone } from "../../test/phone";
@@ -10,10 +5,8 @@ import { stubGlobal } from "../../test/stubs";
 import { readFixtureSite } from "@/fixtures/sites";
 import { clientValues } from "@/generated/client-values";
 import HomePage from "./front-door/door-page";
-// The jsdom stand-ins of the browser APIs that the popover and the menu sheet need.
 import "@cpc/design/ui/sheet-jsdom";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. */
 beforeEach(() => readFixtureSite("cpc"));
 beforeEach(stubPhone);
 
@@ -40,7 +33,6 @@ beforeEach(() => {
   stubGlobal("fetch", fetchStub);
   localStorage.setItem("cpc.your-team", "6");
   localStorage.setItem("cpc.passphrase", "cornerstone-test");
-  // Each test starts as a browser that saw the Tour, except the test of the Tour itself.
   localStorage.setItem("cpc.tour-seen", "1");
 });
 

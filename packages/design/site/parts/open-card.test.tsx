@@ -1,7 +1,3 @@
-/**
- * Tests for the Open card, the one part that opens and closes a card in place.
- * They check the toggle states, the closed panel that find-in-page can still find, and the open on a find match.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { OpenCard } from "./open-card";
@@ -32,8 +28,6 @@ describe("OpenCard", () => {
       expect(toggle.getAttribute("aria-expanded")).toBe("false");
       expect(toggle.getAttribute("aria-controls")).toBe("recap-9");
     }
-    // hidden="until-found" keeps the text out of sight and out of the tab order, and find-in-page still finds it.
-    // inert would hide it from find-in-page in Chromium, so the closed panel has no inert.
     expect(panel.getAttribute("hidden")).toBe("until-found");
     expect(panel.hasAttribute("inert")).toBe(false);
     expect(panel.textContent).toContain("Team A won the game late.");
@@ -68,18 +62,15 @@ describe("OpenCard", () => {
 
   it("opens when find-in-page finds a word of the closed panel", () => {
     const { head, panel } = renderCard();
-    // The browser fires beforematch on a hidden="until-found" element before it shows a match inside it.
     act(() => {
       panel.dispatchEvent(new Event("beforematch", { bubbles: true }));
     });
     expect(head.getAttribute("aria-expanded")).toBe("true");
     expect(head.closest(".open-card")?.getAttribute("data-open")).toBe("true");
-    // After beforematch the browser itself drops the hidden attribute. happy-dom does not, so the open-card e2e spec checks it.
   });
 
   it("binds its two toggles and its panel to one open state", () => {
     const { head, panel, chevron } = renderCard();
-    // Both toggles control the one panel, so a tap on either one opens it and sets the state of the other.
     expect(head.getAttribute("aria-controls")).toBe(panel.id);
     expect(chevron.getAttribute("aria-controls")).toBe(panel.id);
     fireEvent.click(chevron);
@@ -95,7 +86,6 @@ describe("OpenCard", () => {
         <p>Grade A</p>
       </OpenCard>,
     );
-    // A row of a ledger stays short, so the head is the only toggle and the chevron row goes.
     const toggles = screen.getAllByRole("button");
     expect(toggles).toHaveLength(1);
     const card = toggles[0].closest<HTMLElement>(".open-card")!;

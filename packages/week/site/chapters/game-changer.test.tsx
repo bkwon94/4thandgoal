@@ -1,7 +1,3 @@
-/**
- * Tests for the Game Changer chapter. They render the week 8 JSON of CPC and read the photo, the name, and the three tiles.
- * They check what a reader sees, not the class names.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { week8 } from "../fixtures/week-page";
@@ -20,7 +16,6 @@ function renderChapter(changer = gameChanger, headshots = week8.headshots) {
   return screen.getByRole("region", { name: "Game Changer" });
 }
 
-/* The text of each tile, label first. */
 function tiles(chapter: HTMLElement) {
   return within(chapter)
     .getAllByRole("listitem")

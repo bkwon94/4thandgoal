@@ -1,7 +1,3 @@
-/**
- * The rank mover list of Power rankings, in the Ledger look: one row per team with its rank, its name, a bar from the
- * center for its move, and an arrow with the number of places. Its schema is in lib/data/blocks/.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -9,8 +5,6 @@ import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { type RankMoversBlock, moveWords } from "@/lib/data/blocks/rank-movers-schema";
 import { SLOW, fadeIn, riseIn, staggerOf } from "./motion";
 
-/* The bar of one move from the center: to the right in the up color for a rise, to the left in the down color for a
-   fall. Its length is the move against the biggest move of the week. */
 function MoveBar({
   move,
   biggest,
@@ -24,7 +18,6 @@ function MoveBar({
 }) {
   const off = useMotionOff();
   const width = biggest > 0 ? (Math.abs(move) / biggest) * 50 : 0;
-  // A bar grows out from the center line, so the eye sees the way of the move before its size.
   const grow = live
     ? {
         initial: off ? { opacity: 0 } : { opacity: 0, scaleX: 0 },
@@ -47,7 +40,6 @@ function MoveBar({
   );
 }
 
-/* The arrow and the number of places, in words for a screen reader through the label of the row. */
 function Move({ move }: { move: number | null }) {
   const way = move === null || move === 0 ? "none" : move > 0 ? "up" : "down";
   const color = way === "up" ? "text-move-up" : way === "down" ? "text-move-down" : "text-mute";
@@ -88,7 +80,6 @@ export function RankMoverList({ block, live }: { block: RankMoversBlock; live: b
               >
                 {row.name}
               </span>
-              {/* "You" names the row of Your team in words, so it never rests on the red alone. */}
               {row.you && (
                 <span className="text-meta tracking-caps text-accent-ink flex-none font-mono leading-tight uppercase">
                   You

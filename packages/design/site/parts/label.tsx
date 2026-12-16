@@ -7,9 +7,6 @@
 import type { ReactNode } from "react";
 import { cn } from "../lib/utils";
 
-/* The red uppercase label that opens a chapter or a card. A label inside a card passes mb-sp-1 to sit close to its content.
-   A chapter's own label passes heading, so it is a level 2 heading and a screen reader can jump from chapter to chapter.
-   The base styles reset a heading's size, weight, and margin, so the heading looks the same as the plain label. */
 export function Label({
   children,
   dark,

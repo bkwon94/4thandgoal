@@ -1,7 +1,3 @@
-/**
- * The sim page in the playoff weeks and after the final: the card of Your team first (its game with two What-if tiles, its bye, the
- * out line, or the champion), the title odds of each team left, and the bracket, from the playoff part of the page block.
- */
 "use client";
 
 import { Trophy } from "lucide-react";
@@ -19,7 +15,6 @@ import { TILE } from "./week-card";
 type Round = Playoffs["rounds"][number];
 type Game = Round["games"][number];
 
-/* The line of Your season under the name: the seed, how the season ended, or the champion. */
 export function seasonLine(playoffs: Playoffs, you: number): string {
   if (playoffs.champion === you) return "Champion";
   if (playoffs.seed === null) return "Out of the playoffs";
@@ -32,15 +27,12 @@ export function seasonLine(playoffs: Playoffs, you: number): string {
   return `Seed ${playoffs.seed} · Out in the ${roundName(lost, playoffs.rounds.length).toLowerCase()}`;
 }
 
-/* The What-if of the game card: the set result of the game, the title odds of the answer once it comes, and the tap. */
 export type GameWhatIf = {
   chosen: SetResult | null;
   title: number | null;
   onChoose: (choice: Choice) => void;
 };
 
-/* `shown` is the playoff part that the page shows: that of the What-if answer, or the file. The game card keeps the game
-   of the file, so its tiles still show the odds of each result, as a set week of the regular season does. */
 export function InPlayoffs({
   sim,
   you,
@@ -74,9 +66,6 @@ export function InPlayoffs({
   );
 }
 
-/* The game of Your team in this round, with the title odds after a win and after a loss. A tap on a tile sets that
-   result as a What-if, and a tap on the set tile clears it. The set tile shows the title odds of the answer, so it agrees
-   with the header. */
 function GameCard({
   sim,
   playoffs,
@@ -131,8 +120,6 @@ function GameCard({
   );
 }
 
-/* One result of the bracket game: the title odds after it, how likely it is, and what it leads to. It has the look and
-   the press of a result tile of the regular weeks. */
 function PlayoffTile({
   value,
   label,
@@ -160,7 +147,6 @@ function PlayoffTile({
   );
 }
 
-/* A bye: Your team plays no game this round, so no result sets yet. */
 function ByeCard({ playoffs }: { playoffs: Playoffs }) {
   const title = useId();
   const week = playoffs.week!;
@@ -174,7 +160,6 @@ function ByeCard({ playoffs }: { playoffs: Playoffs }) {
   );
 }
 
-/* A team out of the playoffs follows the race for the title. */
 function OutCard({ playoffs }: { playoffs: Playoffs }) {
   const title = useId();
   const left = playoffs.teams.filter((team) => team.alive).length;
@@ -188,7 +173,6 @@ function OutCard({ playoffs }: { playoffs: Playoffs }) {
   );
 }
 
-/* After the final: the champion and the score of the final. */
 function ChampionCard({
   sim,
   playoffs,
@@ -227,7 +211,6 @@ function ChampionCard({
   );
 }
 
-/* The title odds of each team left, best first. */
 function TitleOdds({ sim, playoffs, you }: { sim: WeekSim; playoffs: Playoffs; you: number }) {
   const title = useId();
   const left = playoffs.teams
@@ -264,7 +247,6 @@ function TitleOdds({ sim, playoffs, you }: { sim: WeekSim; playoffs: Playoffs; y
   );
 }
 
-/* The bracket: one column per round. A played game shows its scores, an open game the title odds of each set team. */
 function Bracket({ sim, playoffs, you }: { sim: WeekSim; playoffs: Playoffs; you: number }) {
   const title = useId();
   const count = playoffs.rounds.length;

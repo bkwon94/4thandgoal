@@ -1,7 +1,3 @@
-/**
- * Tests for the week card of The Race on the real CPC week 11 and week 12 sim files and the NorCal week 10 file, with Bo Girds as Your
- * team: the Score to beat, the result tiles, the root-for list of each result, the tiebreak gap, and the What-if of a tile.
- */
 import "@cpc/design/ui/sheet-jsdom";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, spyOn } from "bun:test";
@@ -26,7 +22,6 @@ beforeEach(() => {
   );
 });
 
-// Bo Girds is roster 6 in CPC and roster 7 in NorCal. Week 12 of CPC is Bo Girds against roster 5.
 const YOU = 6;
 const NORCAL_YOU = 7;
 const sim = weekElevenSim;
@@ -158,7 +153,6 @@ describe("a tap on a result tile", () => {
         answer.board.map((team) => [String(team.roster_id), String(team.goals.spot.odds)]),
       ),
     );
-    // The pressed tile takes the odds of the answer, and each other tile keeps the odds of the file.
     expect(tile("Lose and miss the median").getAttribute("aria-pressed")).toBe("true");
     expect(tile("Lose and miss the median").textContent).toContain(`${answer.page.playoff}%`);
     expect(tile("Win and beat the median").textContent).toContain(`${card.goals.spot.odds[0]}%`);
@@ -211,7 +205,6 @@ describe("a tap on a result tile", () => {
       expect(within(weekCard()).getByText(/^If you lose and miss the median/)).toBeTruthy(),
     );
     expect(within(rootFor()).getAllByRole("listitem")).toHaveLength(5);
-    // The file holds a game under 1 point for a win over the median, and it shows the gray tag.
     fireEvent.click(tile("Win and beat the median"));
     await waitFor(() =>
       expect(within(weekCard()).getByText(/^If you win and beat the median/)).toBeTruthy(),
@@ -243,7 +236,6 @@ describe("the week card of NorCal", () => {
   });
 
   it("shows the tiebreak gap when another team sits close across the edge of the Goal", () => {
-    // Bo Girds trails roster 11 by 10.2 Points For at the edge of a playoff spot.
     const gap = norcalWeekSim.pages[NORCAL_YOU].week_card!.goals.spot.tiebreak!;
     expect(gap).toEqual({ roster_id: 11, points: -10.2 });
     render(<SimPage sim={norcalWeekSim} you={NORCAL_YOU} />);

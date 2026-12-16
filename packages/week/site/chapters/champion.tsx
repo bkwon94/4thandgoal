@@ -1,7 +1,3 @@
-/**
- * The champion of the last playoff week: the hero of the page, with the team, its seed, the final score, and the road
- * to the title, one row per game.
- */
 import { Hero } from "@cpc/design/parts/hero";
 import { Avatar } from "@cpc/league/avatar";
 import { avatarSrc } from "@cpc/league/images";
@@ -10,7 +6,6 @@ import { score } from "../parts/bracket-model";
 
 const twoDigits = (week: number) => String(week).padStart(2, "0");
 
-/* The game of the road by the round: the final, the semifinal, or round N. The road ends with the final. */
 function roundOf(index: number, count: number, round: number): string {
   if (index === count - 1) return "Final";
   if (index === count - 2 && round > 1) return "Semifinal";

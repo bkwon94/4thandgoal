@@ -1,7 +1,3 @@
-/**
- * The specification of a property run (ADR 0044). Bombadil checks each exported property in each state, and picks each
- * action from the exported action generators. `bin/verify property-run` passes this file to Bombadil.
- */
 import { always, eventually, next, now } from "@antithesishq/bombadil";
 import { actions, extract, registerCustomAction, weighted } from "@antithesishq/bombadil/browser";
 import { defaultActions } from "@antithesishq/bombadil/browser/defaults";

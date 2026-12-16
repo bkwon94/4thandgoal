@@ -1,7 +1,3 @@
-/**
- * The Tour of the front door on the static export in out/ of the current CLIENT, in Chromium. Bo Girds, roster 6 of cpc,
- * is Your team. It checks Stop 1 on load, the aim of Stop 4, each control of the card, the seen key, and the dead page.
- */
 import { type Page, expect, test } from "@playwright/test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -10,7 +6,6 @@ import { clientValues } from "../src/generated/client-values";
 import { serveDir } from "./serve";
 
 const OUT = join(process.cwd(), "out");
-// The client build writes the hidden /ask/ route only while the flag front_door is off. Then / is the home page.
 const DOOR = existsSync(join(OUT, "ask", "index.html")) ? "/ask/" : "/";
 const BO_GIRDS = "6";
 
@@ -24,8 +19,6 @@ test.afterAll(async () => {
 
 type Rect = { x: number; y: number; width: number; height: number };
 
-/* A browser with Your team and a kept passphrase, and with no seen key. Each call off the test server fails, because the
-   run uses no real API. */
 async function openTour(page: Page, width: number, height = 900) {
   await page.route(
     (url) => url.hostname !== "127.0.0.1",
@@ -34,7 +27,6 @@ async function openTour(page: Page, width: number, height = 900) {
   await page.addInitScript((team) => {
     localStorage.setItem("cpc.passphrase", "test");
     localStorage.setItem("cpc.your-team", team);
-    // A kept team lets The Race Announcement open first and cover the page, so the setup marks it seen.
     localStorage.setItem("cpc.announcement.the-race-2026", "seen");
   }, BO_GIRDS);
   await page.setViewportSize({ width, height });
@@ -58,7 +50,6 @@ const inside = (point: { x: number; y: number }, rect: Rect) =>
   point.y >= rect.y &&
   point.y <= rect.y + rect.height;
 
-/* A point on the dim, away from the card and the hole: the first corner of the screen, 4 px in, that is in neither. */
 async function dimPoint(page: Page) {
   const size = page.viewportSize()!;
   const holeRect = await rectOf(page, "[data-tour-hole]");
@@ -89,7 +80,6 @@ test("a browser with Your team and no seen key sees Stop 1 on load, as a modal c
     "Picks for your team right now. Tap one to open it, or tap More for the full list.",
   );
   await expect(stop).toContainText("1 of 4");
-  // The evidence of AT-23, AT-29, and AT-39 shows the read values, so the log prints them.
   console.log(`AT-29, AT-39 accessibility snapshot of the card:\n${await stop.ariaSnapshot()}`);
   console.log(
     `AT-39 role: ${await stop.getAttribute("role")}, aria-modal: ${await stop.getAttribute("aria-modal")}`,
@@ -162,8 +152,6 @@ test("a close request of the browser, as Android Back sends, counts as Skip at S
   await openTour(page, 390, 660);
   await card(page, "Suggestions").getByRole("button", { name: "Next" }).click();
   await expect(card(page, "Ask")).toBeVisible();
-  // Chromium has CloseWatcher and sends a close request on Escape, as Android sends one on Back. The page then hears no
-  // Escape keydown, so only the CloseWatcher of the Stop card, with the reason "back", can end the Tour.
   expect(
     await page.evaluate(() => typeof (globalThis as { CloseWatcher?: unknown }).CloseWatcher),
   ).toBe("function");
@@ -208,7 +196,6 @@ test("a tap on a Topic in the hole opens no Answer and no passphrase sheet, and 
   const sheetsBefore = await page.getByRole("dialog", { name: /passphrase/i }).count();
   await page.mouse.click(chipCenter.x, chipCenter.y);
   await expect(card(page, "Ask")).toBeVisible();
-  // The evidence of AT-13 shows the counts before and after the tap, so the log prints them.
   const answersAfter = await page.getByRole("article").count();
   const sheetsAfter = await page.getByRole("dialog", { name: /passphrase/i }).count();
   console.log(
@@ -238,7 +225,6 @@ test("a second visit after Skip shows no Tour (AT-24)", async ({ page }) => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.goto(`${server.url}${DOOR}`);
   await expect(page.getByRole("group", { name: "Suggestions" })).toBeVisible();
-  // The Tour waits 600 ms for the dock to settle, so the check waits past that.
   await page.waitForTimeout(1200);
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(hole(page)).toHaveCount(0);
@@ -276,7 +262,6 @@ test("Tab moves only between Skip and Next at Stop 2 at 1280 px (AT-30)", async 
   expect(new Set(focused)).toEqual(new Set(["Skip", "Next"]));
 });
 
-/* The copy of the Stops, word for word from the table of the PRD. Each client shows the same copy. */
 const COPY = [
   [
     "Suggestions",
@@ -290,7 +275,6 @@ const COPY = [
   ["Menu", "Every page of the league lives here."],
 ] as const;
 
-/* A browser with a kept passphrase and no Your team, so the team sheet opens first. Bo Girds plays in each client. */
 async function openNew(page: Page) {
   await page.route(
     (url) => url.hostname !== "127.0.0.1",
@@ -301,7 +285,6 @@ async function openNew(page: Page) {
   await page.goto(`${server.url}${DOOR}`);
 }
 
-/* A modal layer of the test itself, as an Announcement is. It joins the page before the Tour can start. */
 async function holdWithLayer(page: Page) {
   await page.addInitScript(() => {
     document.addEventListener("DOMContentLoaded", () => {
@@ -321,7 +304,6 @@ test("a new browser shows no Tour over the team sheet, then Stop 1 on the Sugges
   await openNew(page);
   const sheet = page.getByRole("dialog", { name: "Which team is yours?" });
   await expect(sheet).toBeVisible();
-  // The Tour waits 600 ms for the dock to settle, so the check waits past that.
   await page.waitForTimeout(1200);
   await expect(page.locator("[data-tour-card]")).toHaveCount(0);
   await expect(hole(page)).toHaveCount(0);
@@ -346,9 +328,6 @@ test("a new browser shows no Tour over the team sheet, then Stop 1 on the Sugges
   await expect(page.locator("[data-tour-card]")).toHaveCount(0);
 });
 
-/* A browser with Your team set to Bo Girds, a kept passphrase, and no seen key of the Tour or of the Announcement. From
-   the load, each frame counts whether the Announcement and a Stop card show at the same time. The date of the page is
-   the release day of the Announcement, so it opens on each run, whatever the date of the run. The timers keep running. */
 async function openWithAnnouncement(page: Page) {
   await page.clock.setFixedTime(new Date(`${SIM_ANNOUNCEMENT.release}T12:00:00`));
   await page.route(
@@ -400,8 +379,6 @@ test("on a fresh load The Race Announcement opens first, the Tour waits, and Sto
   await page.waitForTimeout(1200);
   await expect(page.locator("[data-tour-card]")).toHaveCount(0);
   await expect(hole(page)).toHaveCount(0);
-  // The sampler starts before the tap on "Not now". Each frame after the tap counts as an exit frame while the sheet is
-  // on the page with aria-modal. The Announcement slides down, so each line prints its opacity and its transform.
   const sampled = page.evaluate(
     () =>
       new Promise<{
@@ -464,7 +441,6 @@ test("on a fresh load The Race Announcement opens first, the Tour waits, and Sto
         requestAnimationFrame(frame);
       }),
   );
-  // A reader closes the Announcement with its "Not now" button.
   await announcement.getByRole("button", { name: "Not now" }).click();
   const run = await sampled;
   for (const line of run.lines) console.log(line);

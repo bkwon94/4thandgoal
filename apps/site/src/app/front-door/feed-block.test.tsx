@@ -1,19 +1,13 @@
-/**
- * Tests for the transaction feed under reduced motion and with motion on. The feed is the block of a free answer that
- * the API recorded in a live run of week 6, with its trades, its waiver claims, and its free agent moves.
- */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, mock } from "bun:test";
 
-/* The test sets the reduced-motion switch for each case, and each test sets it back to off at its end. */
 const motion = { off: false };
 mock.module("@cpc/design/hooks/use-motion-off", () => ({ useMotionOff: () => motion.off }));
 
 const { FeedView, feedBlockSchema } = await import("./feed-block");
 
-/* The feed of the `data-block` part of the recorded week 6 stream. */
 function recordedFeed() {
   const stream = readFileSync(
     join(__dirname, "..", "..", "fixtures", "free-answer", "moves-feed-week-6.sse"),
@@ -33,7 +27,6 @@ afterEach(() => {
 
 afterEach(cleanup);
 
-/* The style of each box of the feed that moves, blurs, or scales as it enters. */
 function moved(root: HTMLElement) {
   return [root, ...root.querySelectorAll<HTMLElement>("*")].filter((box) =>
     /blur\((?!0)|translate|scale/.test(`${box.style.filter} ${box.style.transform}`),
@@ -59,7 +52,6 @@ describe("the transaction feed", () => {
   it("marks the name of Your team in red with the word You on each of its waiver and free agent rows", () => {
     const { container } = render(<FeedView block={recordedFeed()} live={false} you="Bo Girds" />);
     const yours = [...container.querySelectorAll<HTMLElement>("[data-you]")];
-    // Bo Girds has two waiver claims and two free agent moves in week 6.
     expect(yours).toHaveLength(4);
     for (const name of yours) {
       expect(name.textContent).toMatch(/^Bo Girds/);

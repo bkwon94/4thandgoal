@@ -1,7 +1,3 @@
-/**
- * Tests for the Power Rankings part of the home page, built from a temp public/ folder with the real rankings fixture.
- * The playoff page is the golden week 15 page that the pipeline writes, set in the season of the client.
- */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -20,7 +16,6 @@ afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
-/* A temp public/ folder of the season of the client with the rankings file and a regular week 6, and week 15 when asked. */
 function publicWith({ playoffs }: { playoffs: boolean }) {
   const root = mkdtempSync(join(tmpdir(), "rankings-home-"));
   roots.push(root);

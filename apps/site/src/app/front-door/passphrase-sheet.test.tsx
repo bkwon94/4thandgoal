@@ -1,7 +1,3 @@
-/**
- * Tests for the passphrase sheet of the front door. It is the shared Sheet, so it shows the grip and drags closed.
- * The Drawer lifts its content above the keyboard, and the field keeps the focus.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
@@ -18,7 +14,6 @@ afterEach(() => {
   putBack();
 });
 
-/* A mouse drag down the sheet: press on it, move the pointer down in steps, then let go. */
 function dragDown(element: Element) {
   const pointer = { pointerId: 1, pointerType: "mouse", button: 0 };
   fireEvent.pointerDown(element, { ...pointer, clientX: 100, clientY: 100 });
@@ -61,7 +56,6 @@ describe("the passphrase sheet of the front door", () => {
     render(
       <PassphraseSheet siteName="Test league" wrong={false} onPassphrase={noop} onClose={noop} />,
     );
-    // The Field wires the id of its control, so the field has one even though the sheet sets none.
     expect(screen.getByLabelText("League passphrase").id).not.toBe("");
   });
 
@@ -70,7 +64,6 @@ describe("the passphrase sheet of the front door", () => {
       <PassphraseSheet siteName="Test league" wrong={false} onPassphrase={noop} onClose={noop} />,
     );
     const content = screen.getByRole("dialog", { name: "What is the league passphrase?" });
-    // The Drawer sets the top of the content inline, so a bottom offset would squash the content and push the field off the screen.
     expect(content.style.bottom).toBe("");
     expect(content.parentElement?.style.inset).toContain("var(--keyboard-inset");
   });
@@ -123,7 +116,6 @@ describe("the passphrase sheet of the front door", () => {
     expect(sent).toEqual(["abc"]);
   });
 
-  /* The drag runs last: a click test that runs after a drag in jsdom misses its click. */
   it("closes on a drag down and calls onClose once", async () => {
     const closed: string[] = [];
     function Holder() {

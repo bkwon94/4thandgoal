@@ -7,7 +7,6 @@
 import type { ReactNode } from "react";
 import { cn } from "../lib/utils";
 
-/* A tag after a label sits to its right. A tag on its own line passes ml-0 and its own top margin. */
 export function Tag({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <span

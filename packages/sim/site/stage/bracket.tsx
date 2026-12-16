@@ -1,7 +1,3 @@
-/**
- * Screen 2 and screen 3 of the replay of the sim page: the bracket that shows one round at a time, and the champion
- * that lifts out of it, with one line on where Your team finished.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -14,8 +10,6 @@ import type { Avatars } from "../page/sim-page";
 import type { BracketTeam, ReplayRound, ReplaySeason, Seed } from "../replay/season";
 import { EYEBROW, FLIGHT, MONO, Score } from "./standings";
 
-/* One team of a game or a bye: the seed chip, the avatar, the name, and the score. The name and the avatar carry the
-   shared id of the team, so the team flies in from the table and on from round to round. */
 function TeamLine({
   team,
   decided,
@@ -32,20 +26,16 @@ function TeamLine({
   decided: boolean;
   won: boolean;
   live: boolean;
-  // True for a seed that waits out the round.
   bye: boolean;
-  // The shared id that carries the avatar of the champion out to the champion screen.
   crown?: string;
   you: boolean;
   avatar: string | null;
   off: boolean;
-  // True on the first step of the bracket, when the seed chip fades in behind the flight from the table.
   intro: boolean;
 }) {
   return (
     <motion.div
       initial={false}
-      // A loser dims after the count-up. Framer Motion owns the opacity, so no class sets it.
       animate={{ opacity: decided && !won && !bye ? 0.5 : 1 }}
       transition={{ duration: 0.3, ease: EASE_OUT, delay: decided && live && !off ? 0.7 : 0 }}
       className="h-touch gap-sp-3 px-sp-3 relative flex items-center"
@@ -94,7 +84,6 @@ function TeamLine({
         </span>
       )}
       {decided && won && !bye && (
-        // The red bar sweeps under the winner after the count-up.
         <motion.span
           aria-hidden="true"
           initial={live && !off ? { scaleX: 0 } : live ? { opacity: 0 } : false}
@@ -107,7 +96,6 @@ function TeamLine({
   );
 }
 
-/* The marker of the rounds: each round label, with a red mark under the round on the stage. */
 function RoundMarker({
   rounds,
   round,
@@ -148,8 +136,6 @@ function RoundMarker({
   );
 }
 
-/* The bracket: one round on the stage at a time, full width. When a round has its result, the winners fly on to their
-   seats in the next round, and the marker moves with them. A bye seed waits in its own card until its round. */
 export function BracketScreen({
   season,
   round,
@@ -161,9 +147,7 @@ export function BracketScreen({
 }: {
   season: ReplaySeason;
   round: number;
-  // True when the round `round` has its result.
   decided: boolean;
-  // True after a skip, so no score counts up.
   jumped: boolean;
   avatars: Avatars;
   yourTeam: number;
@@ -173,9 +157,7 @@ export function BracketScreen({
   const rd = rounds[round];
   const last = rounds.length - 1;
   const live = decided && !jumped;
-  // The first step of the bracket, when the seeds fly in from the table.
   const intro = round === 0 && !decided && !jumped && !off;
-  // The frame of each card fades in while its teams fly into it. Under reduced motion it only fades.
   const frame = (i: number) =>
     off
       ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.3 } }
@@ -193,7 +175,7 @@ export function BracketScreen({
       team={team}
       {...extra}
       live={live}
-      // The id is set from the mount of the final seat, because Framer Motion reads a shared id when the part mounts.
+      // WARNING: Framer Motion reads layoutId only at mount, so set the champion id on the final seat when it mounts, never later.
       crown={
         round === last && team.roster_id === champion.roster_id && !off
           ? `champion-${team.roster_id}`
@@ -251,7 +233,6 @@ export function BracketScreen({
 type PathStep =
   { label: string; bye: true } | { label: string; bye: false; them: BracketTeam; score: string };
 
-/* The playoff wins of the champion, round by round, with a bye as its own line. */
 function pathOf(season: ReplaySeason): PathStep[] {
   const rid = season.champion.roster_id;
   return season.rounds.flatMap((round): PathStep[] => {
@@ -272,7 +253,6 @@ function pathOf(season: ReplaySeason): PathStep[] {
   });
 }
 
-/* Where Your team finished, in one line, when it did not win the title. */
 function yourLine(season: ReplaySeason, yourTeam: number): string {
   const final = season.weeks.at(-1)?.standings ?? season.start;
   const row = final.find((r) => r.roster_id === yourTeam);
@@ -294,7 +274,6 @@ function yourLine(season: ReplaySeason, yourTeam: number): string {
   return "";
 }
 
-/* The rays of the big moment: thin wedges of the accent around the avatar. */
 const RAYS =
   "repeating-conic-gradient(from 0deg, var(--color-accent) 0deg 4deg, transparent 4deg 18deg)";
 
@@ -317,7 +296,6 @@ export function ChampionScreen({
   const row = final.find((r) => r.roster_id === champion.roster_id)!;
   const path = pathOf(season);
   const burst = mine && !off && !jumped;
-  // The text waits for the avatar to land from the bracket, then rises in line by line.
   const rise = (i: number) =>
     off
       ? {
@@ -333,7 +311,6 @@ export function ChampionScreen({
   return (
     <div
       className="gap-sp-3 relative flex h-full min-h-0 flex-col items-center justify-center overflow-hidden text-center"
-      // The big moment lights the stage with the glow of the brand red. A loss keeps the plain stage.
       style={
         mine
           ? {

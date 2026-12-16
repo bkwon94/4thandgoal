@@ -1,12 +1,7 @@
-/**
- * Tests for the stage lines: the 12 lines that one trade on the stage gives, and the rules that each list keeps.
- * Trade T is the real trade of the acceptance tests, and the second trade is the real three-side fixture.
- */
 import { describe, expect, it } from "bun:test";
 import { analyzeResponseThree } from "./fixtures/api";
 import { stageLines, type StageTrade } from "./stage-lines";
 
-/* Trade T: Bo Girds gives Kenneth Walker III to Teehee for Tee Higgins and Bhayshul Tuten. */
 const TRADE_T: StageTrade = [
   {
     team: "Pukancun on 3",
@@ -19,7 +14,6 @@ const TRADE_T: StageTrade = [
   { team: "Teehee", manager: "Teehee", gets: [{ name: "Kenneth Walker III", position: "RB" }] },
 ];
 
-/* The sides of the three-side fixture. The fixture has no manager, so the test gives each side one. */
 const MANAGERS = ["Ana", "Ben", "Cy"];
 const TRADE_THREE: StageTrade = analyzeResponseThree.trade.sides.map((side, i) => ({
   team: side.team,

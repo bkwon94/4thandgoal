@@ -1,4 +1,3 @@
-/** The command run: it records one terminal command as an evidence file, output.txt. */
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";

@@ -1,7 +1,3 @@
-/**
- * Proves the property run on a small real page: Bombadil drives the Chromium of Playwright with the spec of the site, and a
- * planted console error gives exit 1 and names its property. Each run stops at the first violation.
- */
 import { expect, test } from "@playwright/test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -9,7 +5,6 @@ import { join } from "node:path";
 import { exploreSite } from "../scripts/verify/explore.mjs";
 import { serveDir } from "./serve";
 
-// Bombadil bundles the spec and starts its own Chromium before the first state.
 test.describe.configure({ timeout: 120_000 });
 
 const roots: string[] = [];
@@ -18,7 +13,6 @@ test.afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true });
 });
 
-/* A temp site with one page at each route, and a temp out folder for the run. */
 function siteOf(pages: Record<string, string>): { dir: string; out: string } {
   const root = mkdtempSync(join(tmpdir(), "property-run-"));
   roots.push(root);
@@ -32,7 +26,6 @@ function siteOf(pages: Record<string, string>): { dir: string; out: string } {
 
 const site = (html: string, route = "/") => siteOf({ [route]: html });
 
-/* Lets Bombadil explore the one page of the site from its route, and gives the code and each line of the run. */
 async function explore(
   dir: string,
   out: string,

@@ -1,7 +1,3 @@
-/**
- * The champion card that ends a replay: it sits above the complete bracket, the avatar scales up on a spring, the trophy
- * drops in, and the rays and a ring burst once. It names the title odds of the team over all runs.
- */
 import { motion } from "framer-motion";
 import { Trophy } from "lucide-react";
 import { thousands } from "@cpc/design/format/format";
@@ -10,7 +6,6 @@ import { enter, type Pace } from "./pace";
 import type { Champion } from "./season";
 import { stableId } from "@cpc/design/lib/stable-id";
 
-/* The rays: thin wedges of the accent around the avatar, as a conic gradient. */
 const RAYS =
   "repeating-conic-gradient(from 0deg, var(--color-accent) 0deg 4deg, transparent 4deg 18deg)";
 
@@ -21,20 +16,16 @@ export function ChampionCard({
   pace,
 }: {
   champion: Champion;
-  // The avatar path of the champion's team, or null for the default.
   avatar: string | null;
-  // The count of all runs of the sim.
   runs: number;
   pace: Pace;
 }) {
-  // The burst moves and scales, so it plays only with full motion and never after a skip.
   const burst = !pace.off && !pace.still;
   return (
     <motion.div
       role="group"
       aria-label="Champion of This Run"
       {...enter(pace, { scale: 0.96 }, { duration: 0.4 })}
-      // The card sits in the flow of the stage above the bracket, so the final state shows both. It clips the rays.
       className="gap-sp-3 px-sp-4 relative flex flex-col items-center overflow-hidden text-center"
     >
       <div className="p-sp-6 relative flex items-center justify-center">
@@ -65,7 +56,6 @@ export function ChampionCard({
         >
           <PhotoFrame src={avatar} name={champion.name} size="lg" decorative />
         </motion.span>
-        {/* The trophy drops in to the top of the box, centered over the avatar. */}
         <motion.span
           data-trophy
           aria-hidden="true"

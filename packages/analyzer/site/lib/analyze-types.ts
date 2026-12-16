@@ -1,7 +1,3 @@
-/**
- * Types for the analyze document that the site API returns from POST /analyze.
- * Each type is inferred from its schema in schemas/api.ts, which holds the comment of each field.
- */
 import type { z } from "zod";
 import type * as schema from "./schemas/api";
 

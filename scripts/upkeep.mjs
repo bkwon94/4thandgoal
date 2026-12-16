@@ -1,18 +1,3 @@
-/**
- * The upkeep job: a launchd job runs `node scripts/upkeep.mjs run` each day at 18:00 (ADR 0046).
- * The map step reads `bin/verify map stale`. On a stale feature it runs the pstack skill maintain-verification-skill
- * headless in a worktree of the base. The rules step reads the brief of `scripts/corrections.mjs`. On a brief with a
- * line it runs the pstack skill correct the same way. The agent of each step opens at most one PR to the base branch.
- * The job never merges.
- *
- * Run `node scripts/upkeep.mjs <run|install|uninstall|status> [<option> ...]`.
- * - run [--dry-run] [--force] [--only map|rules] [--base <ref>]: --dry-run prints each command and calls no model. The
- *   default base is origin/main.
- * - install [--dry-run] [--label <label>] [--run-args "<args>"]: writes and loads the plist.
- * - uninstall [--label <label>] and status [--label <label>].
- * The job of the default label runs the script of the main checkout. A job of another label, such as a test job, runs
- * the script of the checkout that installs it.
- */
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
@@ -310,7 +295,6 @@ const today = () => {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 };
 
-/* One line of the log per event of the stream: each text, each tool call, each tool error, and the result. */
 function streamLines(event) {
   if (event.type === "assistant")
     return (event.message?.content ?? []).flatMap((part) => {
@@ -559,6 +543,13 @@ function statusCommand({ label }, write) {
   return 1;
 }
 
+export const USAGE = [
+  "usage: node scripts/upkeep.mjs <run|install|uninstall|status> [<option> ...]",
+  "  run [--dry-run] [--force] [--only map|rules] [--base <ref>]: --dry-run prints each command and calls no model. The default base is origin/main.",
+  '  install [--dry-run] [--label <label>] [--run-args "<args>"]: writes and loads the plist.',
+  "  uninstall [--label <label>] and status [--label <label>].",
+];
+
 const COMMANDS = {
   run: runCommand,
   install: installCommand,
@@ -592,6 +583,7 @@ export async function main(argv, write = (line) => console.log(line)) {
   const { command, values } = parseCli(argv);
   if (!COMMANDS[command]) {
     write(`fail: the commands are ${Object.keys(COMMANDS).join(", ")}`);
+    USAGE.forEach((line) => write(line));
     return 2;
   }
   return COMMANDS[command](values, write);

@@ -1,9 +1,3 @@
-/**
- * Tests for the manager page route. Each test builds a temp public/ folder with a week page, the managers file, and the rankings file.
- * They read the static params and what a reader sees: the back link, the hero with the grade, the tiles, and the chips, then the chapters.
- * The Roster chapter reads a tile for each slot rank of the grade, then the ranks of the grade parts.
- * The Grade dial test reads the published managers file and rankings file of CPC, week 8.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -16,7 +10,6 @@ import { rankings as rankingsFixture } from "@cpc/rankings/fixtures/rankings";
 import { twoSeasonPublic } from "@/fixtures/two-season-public";
 import { clientValues } from "@/generated/client-values";
 
-/* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -26,8 +19,6 @@ afterEach(() => {
   cleanup();
 });
 
-/* The last week of the rankings fixture, and a week 5 before it where each playoff percent is shifted by the given points.
-   The fixture's own week before week 6 is week 1, which has no odds. */
 function rankingsWithWeek5(shift: (rosterId: number) => number) {
   const last = rankingsFixture.weeks.at(-1)!;
   const rows = last.rows.map((row) => ({
@@ -40,8 +31,6 @@ function rankingsWithWeek5(shift: (rosterId: number) => number) {
   };
 }
 
-/* A temp public/ folder with the week 6 page, the managers file unless managers is false, and the rankings file when given.
-   Managers is the fixture when true, or the given file when it is an object. */
 async function routeOver({
   managers = true,
   rankings,
@@ -61,18 +50,15 @@ async function routeOver({
   if (rankings !== undefined)
     writeFileSync(join(root, "public", "2026", "rankings.json"), JSON.stringify(rankings));
   spyOn(process, "cwd").mockReturnValue(root);
-  // The readers read the working folder on each call, so the spy points them at the temp folder.
   return import("./manager-page");
 }
 
-/* Renders the page of one roster and returns the group of the three hero tiles. */
 async function renderManager(roster: string, options: Parameters<typeof routeOver>[0] = {}) {
   const { default: ManagerPage } = await routeOver(options);
   render(await ManagerPage({ params: Promise.resolve({ season: "2026", roster }) }));
   return screen.getByRole("group", { name: "Hero Numbers" });
 }
 
-/* The label, the number, and the note of each tile, as a reader reads them. */
 function numbersIn(group: HTMLElement) {
   return [...group.children].map((tile) => [...tile.children].map((line) => line.textContent));
 }
@@ -135,7 +121,6 @@ describe("ManagerPage", () => {
     );
     expect(hero.textContent).toContain(fixture.managers[8].team.owner);
     expect(hero.textContent).toContain("7-5 · 4th of 12");
-    // The team name sits next to the avatar, so the image is decorative and has no role to query.
     expect(hero.querySelector("img")?.getAttribute("src")).toBe("/2026/week-06/avatars/9.jpg");
   });
 
@@ -149,7 +134,6 @@ describe("ManagerPage", () => {
   });
 
   it("shows the three hero tiles, Playoff, Bye, and Seed", async () => {
-    // Week 5 sits 9 points under week 6 for this team, so the odds went up 9.
     const group = await renderManager("9", { rankings: rankingsWithWeek5(() => 9) });
     expect(numbersIn(group)).toEqual([
       ["Playoff", "71%", "up 9"],
@@ -159,7 +143,6 @@ describe("ManagerPage", () => {
   });
 
   it("reads a drop in the odds", async () => {
-    // Week 5 sits 4 points over week 6 for London Cooking.
     const group = await renderManager("5", { rankings: rankingsWithWeek5(() => -4) });
     expect(numbersIn(group)[0]).toEqual(["Playoff", "97%", "down 4"]);
   });
@@ -202,7 +185,6 @@ describe("ManagerPage", () => {
       "stats",
     ]);
     const [eyebrow, title, meta, feature, stats] = slots;
-    // The fixture holds an older week than the live file, so the record line differs from the "7-9 · 9th of 12" of AT-1.
     expect(eyebrow.textContent).toBe("4-8 · 11th of 12");
     expect(title.tagName).toBe("H1");
     expect(title.textContent).toBe("To Infinity and Bijan");
@@ -222,7 +204,6 @@ describe("ManagerPage", () => {
   });
 
   it("shows a W or L chip for each week in the hero", async () => {
-    // Maye d'force B with U won weeks 1, 2, 5, and 6, and lost weeks 3 and 4.
     await renderManager("9", { rankings: rankingsFixture });
     const results = screen.getByRole("list", { name: "Results By Week" });
     expect(
@@ -252,7 +233,6 @@ describe("ManagerPage", () => {
   it("shows a tile for each position slot in the Roster chapter, with its rank and its depth, in the file's order", async () => {
     await renderManager("9", { rankings: rankingsFixture });
     const slots = screen.getByRole("list", { name: "Slot Ranks" });
-    // The lines of a tile are the boxes with no box inside: the label, the number, and the note.
     const linesOf = (item: HTMLElement) =>
       [...item.querySelectorAll("div")]
         .filter((box) => box.children.length === 0)
@@ -293,7 +273,6 @@ describe("ManagerPage", () => {
   });
 
   it("shows the moves totals and the weeks newest first, with one line for an empty week", async () => {
-    // London Cooking made two adds, one drop, and one trade, and no move in weeks 6, 5, 3, and 1.
     await renderManager("5", { rankings: rankingsFixture });
     const moves = screen.getByRole("heading", { name: "Moves" }).closest("section")!;
     const totals = within(moves).getByRole("group", { name: "Move Totals" });
@@ -316,7 +295,6 @@ describe("ManagerPage", () => {
   });
 
   it("shows the season so far: the dots, the bench line, and the three season tiles", async () => {
-    // Maye d'force B with U won weeks 1, 2, 5, and 6, and beat the median in weeks 1, 5, and 6.
     await renderManager("9", { rankings: rankingsFixture });
     const line = screen.getByRole("img", { name: "Points per week against the league median" });
     expect(line.querySelectorAll("[data-result]")).toHaveLength(6);
@@ -356,7 +334,6 @@ describe("ManagerPage", () => {
 });
 
 describe("The Grade dial in Season So Far", () => {
-  /* The fixed copy of a published file of CPC, as the build copies it into public/. */
   const published = (name: string) =>
     JSON.parse(readFileSync(fixturePublished("cpc", "2026", name), "utf8"));
 
@@ -383,18 +360,15 @@ describe("The Grade dial in Season So Far", () => {
 });
 
 describe("The Trend tiles of Moves", () => {
-  /* The fixed copy of a published file of CPC, as the build copies it into public/. */
   const published = (name: string) =>
     JSON.parse(readFileSync(fixturePublished("cpc", "2026", name), "utf8"));
 
-  /* The chart of one total tile, found by the tile label. */
   function chartOf(label: string) {
     const totals = screen.getByRole("group", { name: "Move Totals" });
     const tile = within(totals).getByText(label).parentElement!;
     return within(tile).getByRole("img");
   }
 
-  /* The week and the count of each mark of a chart. */
   const marks = (chart: HTMLElement) =>
     [...chart.querySelectorAll("[data-week]")].map((mark) => [
       Number(mark.getAttribute("data-week")),

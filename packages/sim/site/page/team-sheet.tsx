@@ -1,7 +1,3 @@
-/**
- * The sheet of another team of the League board: its record, its odds of the Goal, each way of its Clinch lines this week,
- * its Finish list with the Paths of each Finish, and "Make this Your team". It keeps the last team while it slides out, so its content never goes blank.
- */
 "use client";
 
 import { XIcon } from "lucide-react";
@@ -22,8 +18,6 @@ import { FinishList } from "./finish-list";
 import { LABEL, PRESS, chanceText, nameOf, oddsText, recordText } from "./format";
 import { type GoalKey, goalName, pageGoals } from "./goals";
 
-/* Each stored way of the Clinch lines of the team for the Goal, most likely first, with its chance. The board shows only the
-   first way of a line, so the sheet lists them all (decision 06). A line that clinches takes the second ink. */
 function ClinchWays({ sim, lines }: { sim: WeekSim; lines: ClinchLine[] }) {
   if (lines.length === 0) return null;
   return (

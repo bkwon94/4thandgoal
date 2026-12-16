@@ -10,7 +10,6 @@ import { Reveal } from "./reveal";
 
 type RiseProps = {
   children: ReactNode;
-  // The place of the box in the stagger of the page: 0 rises first.
   step?: number;
   className?: string;
 };

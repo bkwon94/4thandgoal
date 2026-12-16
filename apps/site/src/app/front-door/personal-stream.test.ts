@@ -1,14 +1,9 @@
-/**
- * Tests for the data part of a personal Topic as the Thread reads it. The part is the one that the API recorded in a
- * live run of Weak spots, with and without the `kind` of the block.
- */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { UIMessage } from "ai";
 import { describe, expect, it } from "bun:test";
 import { personalResultSchema, personalViewOf } from "./personal-stream";
 
-/* The data of the `data-block` part of the recorded stream of Weak spots, which predates the kind. */
 function recordedBlock(): Record<string, unknown> {
   const stream = readFileSync(
     join(__dirname, "..", "..", "fixtures", "personal-answer", "weak-spots.sse"),

@@ -1,7 +1,11 @@
 {
   "$schema": "./apps/site/node_modules/oxlint/configuration_schema.json",
   "jsPlugins": [
-    "./packages/design/lint/plugin.mjs"
+    "./packages/design/lint/plugin.mjs",
+    {
+      "name": "landmines",
+      "specifier": "./apps/site/node_modules/@interfere/landmines/dist/plugin.mjs"
+    }
   ],
   "categories": {
     "correctness": "off"
@@ -19,6 +23,7 @@
     "design/no-arbitrary-value": "error",
     "design/no-raw-color": "error",
     "design/no-raw-element": "error",
+    "landmines/no-comments": "error",
     "no-restricted-imports": [
       "error",
       {
@@ -214,6 +219,25 @@
             }
           }
         ]
+      }
+    },
+    {
+      "files": [
+        "packages/design/site/ui/**/*.tsx",
+        "packages/design/site/parts/**/*.tsx",
+        "packages/design/lint/fixtures/**"
+      ],
+      "rules": {
+        "landmines/no-comments": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/design/site/ui/**/*.test.*",
+        "packages/design/site/parts/**/*.test.*"
+      ],
+      "rules": {
+        "landmines/no-comments": "error"
       }
     }
   ]

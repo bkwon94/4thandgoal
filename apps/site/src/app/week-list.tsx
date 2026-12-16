@@ -1,20 +1,13 @@
-/**
- * The card of the Weekly Reports: one row per week, newest first, then one row per past season. The home page and the
- * season page render it, so the two lists look the same.
- */
 import { Card } from "@cpc/design/parts/card";
 import type { WeekSummary } from "@cpc/week/schema/week-types";
 
-/* The week number with two digits, as the week chip writes it: "08". */
 const twoDigits = (week: number) => String(week).padStart(2, "0");
 
-/* The count of the weeks of a season, such as "13 weeks". */
 export const weekCount = (count: number) => (count === 1 ? "1 week" : `${count} weeks`);
 
-/* The season page of a past season, with the count of its weeks, such as "13 weeks". */
 export type SeasonRowLink = { label: string; href: string; note: string };
 
-/* The arrow at the end of each row. It is drawn, because axe cannot read the contrast of a glyph. */
+// WARNING: axe cannot read the contrast of a text glyph, so the arrow is an SVG and not a character.
 function Arrow() {
   return (
     <svg
@@ -34,8 +27,6 @@ function Arrow() {
   );
 }
 
-/* One row of the Weekly Reports card: the week number, the dates with the teams of the Matchup of the Week, and an arrow.
-   The whole row is the link, so it is 44px tall or more. */
 function WeekRow({ week }: { week: WeekSummary }) {
   return (
     <li className="border-rule border-t first:border-t-0">
@@ -62,7 +53,6 @@ function WeekRow({ week }: { week: WeekSummary }) {
   );
 }
 
-/* One row of a past season: its name and the count of its weeks. It has no week number, so it has no number column. */
 function SeasonRow({ season }: { season: SeasonRowLink }) {
   return (
     <li className="border-rule border-t first:border-t-0">

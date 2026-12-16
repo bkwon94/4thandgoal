@@ -1,6 +1,3 @@
-/**
- * Tests the caller of the network leak check: the fast check of the site runs the suite once, through the leak check.
- */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "bun:test";

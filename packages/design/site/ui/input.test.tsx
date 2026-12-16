@@ -1,7 +1,3 @@
-/**
- * Tests for the input wrapper of the ui-sdk Input: a typed value reaches the caller with the reason of the change.
- * Each test finds the field by its role and its name.
- */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { Input } from "./input";

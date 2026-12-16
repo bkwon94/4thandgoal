@@ -13,7 +13,6 @@ import {
   CheckboxIndicator as SdkCheckboxIndicator,
 } from "@ui-sdk/react/checkbox";
 
-// Each checkbox reports its state with aria-checked and data-checked, so the class of a part styles the checked state.
 function CheckboxGroup<T extends string = string>(
   props: React.ComponentProps<typeof SdkCheckboxGroup<T>>,
 ) {

@@ -1,7 +1,3 @@
-/**
- * The types of the season midseason file that the Python build writes beside the week folders.
- * Each type is inferred from its schema in midseason.ts.
- */
 import type { z } from "zod";
 import type * as schema from "./midseason";
 

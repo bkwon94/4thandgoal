@@ -5,7 +5,6 @@ import { join } from "node:path";
 import { gameId } from "@cpc/week/chapters/next-week";
 import { loadFrontDoor } from "./front-door-data";
 
-/* The golden page.json of the playoff weeks of the fixture playoffs-2025 of the pipeline. */
 const GOLDEN = join(
   __dirname,
   "..",
@@ -28,7 +27,6 @@ afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
-/* A temp public/ folder with the golden page.json of one playoff week and a topics.json with three Answers per team. */
 function playoffWeek(week: number) {
   const root = mkdtempSync(join(tmpdir(), "front-door-playoffs-"));
   roots.push(root);
@@ -51,7 +49,6 @@ function playoffWeek(week: number) {
     join(folder, "topics.json"),
     JSON.stringify({ schema_version: 2, season: 2025, week, teams }),
   );
-  // The readers read the working folder on each call. The preload restores the spy after the test.
   spyOn(process, "cwd").mockReturnValue(root);
   const data = loadFrontDoor();
   return (rid: number, topic: string) => data?.answers[rid].find((a) => a.topic === topic)?.href;

@@ -1,7 +1,3 @@
-/**
- * The final places of the season, 1 to 12, at the end of the last playoff week. The last two places of a client with
- * fees show the fee that each pays.
- */
 import { ordinal } from "@cpc/design/format/format";
 import { cn } from "@cpc/design/lib/utils";
 import { Card } from "@cpc/design/parts/card";

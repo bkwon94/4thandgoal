@@ -1,7 +1,3 @@
-/**
- * Tests for the parts of the look: the hero, the card, the tile, the round photo frame, and the rise.
- * They read what a reader sees by role, name, and text, not the class names.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";
 import { Card } from "./card";
@@ -11,8 +7,6 @@ import { Rise } from "./rise";
 import type { HeroScene } from "./scene-math";
 import { Tile } from "./tile";
 
-/* Framer Motion reads matchMedia. The stub matches no query, so each test sees a phone with motion on. The preload
-   restores each spy after each test, so each test sets the stub again. */
 const noMatch = (query: string) =>
   ({
     matches: false,
@@ -31,7 +25,6 @@ beforeEach(() => {
 
 afterEach(() => cleanup());
 
-/* A small scene of two lights, as a page passes it to its first hero. */
 const SCENE: HeroScene = {
   lights: [
     { x: 0, y: 98.88, label: "London Cooking · 98.88", tone: "flare" },
@@ -45,7 +38,6 @@ const SCENE: HeroScene = {
 
 describe("Hero", () => {
   it("takes no free content, and renders a hero with only a title in a region named by its label (AT-14)", () => {
-    // The typecheck proves the rule: if Hero took children, this directive would be unused and tsc would fail.
     // @ts-expect-error Hero takes the seven slots and no children.
     void (<Hero label="Page not found">404</Hero>);
     render(<Hero label="Page not found" title="Page not found" />);
@@ -67,7 +59,6 @@ describe("Hero", () => {
   });
 });
 
-/* The hero slots that a hero renders, in the order of the markup. */
 function slotsOf(container: HTMLElement): (string | null)[] {
   return [...container.querySelectorAll("[data-hero-slot]")].map((element) =>
     element.getAttribute("data-hero-slot"),
@@ -132,7 +123,6 @@ describe("Hero slots", () => {
     render(<Hero label="Week 8" title="The Blue Tent by 1.43" level={2} />);
     const h2 = screen.getByRole("heading", { level: 2, name: "The Blue Tent by 1.43" });
     expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
-    // The level changes the element, not the look.
     expect(h2.className).toBe(h1.className);
   });
   it("draws no scene with no scene, so the hero keeps the static grid", () => {
@@ -171,7 +161,6 @@ describe("Hero slots", () => {
     const band = container.querySelector("canvas")!.closest("[aria-hidden='true']")!.parentElement!;
     expect(band.previousElementSibling?.getAttribute("data-hero-slot")).toBe("meta");
     expect(band.nextElementSibling?.getAttribute("data-hero-slot")).toBe("feature");
-    // No order class moves the band, so a phone shows the words first and the scene under them.
     expect(band.className).not.toMatch(/(^|\s)order-/);
   });
 });

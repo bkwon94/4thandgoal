@@ -1,6 +1,3 @@
-/**
- * Tests for the team picker avatar. A missing avatar and a failed avatar both show the default image.
- */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it } from "bun:test";
@@ -42,7 +39,6 @@ describe("TeamPicker avatar", () => {
   });
 });
 
-/* The parent owns the choice, so the test holds it in state like the trade form does. */
 function ControlledPicker() {
   const [value, setValue] = useState<number | null>(null);
   return (
@@ -62,7 +58,6 @@ describe("TeamPicker radio group", () => {
     const group = screen.getByRole("radiogroup", { name: "My team" });
     const radio = screen.getByRole("radio", { name: /Gridiron Ghosts/ });
     expect(group.contains(radio)).toBe(true);
-    // A native radio has no aria-checked. The ui-sdk Radio is a button that carries it.
     expect(radio.getAttribute("aria-checked")).toBe("false");
     fireEvent.click(radio);
     expect(

@@ -1,7 +1,3 @@
-/**
- * Tests of the season states: each state makes a temp root of a real client, with a second season or a past season, and
- * changes no file under clients/.
- */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -21,7 +17,6 @@ const tablesOf = (root) =>
   Object.keys(parse(readFileSync(join(root, "clients", SLUG, "client.toml"), "utf8")).seasons);
 const listOf = (dir) => (existsSync(dir) ? readdirSync(dir).sort() : null);
 
-/* Each value of a season key in a parsed JSON value, at any depth. */
 function seasonValues(value, found = []) {
   if (Array.isArray(value)) for (const item of value) seasonValues(item, found);
   else if (value && typeof value === "object")
@@ -40,7 +35,6 @@ function jsonFiles(dir) {
     .filter((path) => path.endsWith(".json") && statSync(path).isFile());
 }
 
-/* The season values of each JSON file under the folders, by the path of the file. */
 function seasonsOf(root, dirs) {
   const seasons = new Map();
   for (const dir of dirs)
@@ -59,7 +53,6 @@ const seasonDirs = (season) => [
   join("data", "nfl", season),
 ];
 
-/* The git status of clients/, so a test compares it before and after the states, and an edit of a branch passes. */
 const clientsStatus = () =>
   spawnSync("git", ["status", "--short", "--", "clients/"], {
     cwd: REPO_ROOT,
@@ -79,7 +72,6 @@ function make(state) {
   return root;
 }
 
-/* The site values and the route files of a client build of the root, in a temp site app. */
 function siteBuild(root) {
   const site = mkdtempSync(join(tmpdir(), "season-state-site-"));
   roots.push(site);

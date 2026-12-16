@@ -1,7 +1,3 @@
-/**
- * Tests for the Sim tile of the week page on the real sim files: the odds and the line of more wins of Your team, the
- * league fact with no team, the title odds or the favorite in a playoff week, and the champion after the final.
- */
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { finalWeekSim, playoffsWeekSim, roundTwoWeekSim, weekSim } from "../fixtures/sim";
@@ -12,7 +8,6 @@ afterEach(cleanup);
 
 const HREF = "/2026/sim/";
 
-/* The one link of the tile, which is the whole card. */
 const tileLink = () => screen.getByRole("link");
 
 describe("the Sim tile in the regular season", () => {

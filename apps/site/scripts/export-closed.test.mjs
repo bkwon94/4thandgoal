@@ -1,7 +1,3 @@
-/**
- * Tests that check-export reads the Trades closed value of the build, never the real clock.
- * A build before the Lock expects the analyzer, and a build after the Lock expects the closed page.
- */
 import { describe, expect, it } from "bun:test";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

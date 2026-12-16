@@ -1,11 +1,6 @@
-/**
- * Tests for the popover wrapper: the trigger opens one named dialog in the top layer, and each prop for an agent reaches its element.
- * Each test reads the screen through the roles of the ui-sdk part.
- */
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "bun:test";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "./popover";
-// The jsdom stand-ins of the browser popover API, which the ui-sdk popover uses for the top layer.
 import "./sheet-jsdom";
 
 function Hint() {

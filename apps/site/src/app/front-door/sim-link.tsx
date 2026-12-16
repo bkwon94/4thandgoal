@@ -1,7 +1,3 @@
-/**
- * The link of the sim page for the blocks of the front door, such as the standings ladder of Playoff race.
- * The door page gives it from the Menu link of the sim, so a client or a season with no sim page has no link.
- */
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
@@ -12,5 +8,4 @@ export function SimLinkProvider({ href, children }: { href: string | null; child
   return <SimLink.Provider value={href}>{children}</SimLink.Provider>;
 }
 
-/* The path of the sim page, such as "/2026/sim/", or null with no sim page. */
 export const useSimLink = (): string | null => useContext(SimLink);

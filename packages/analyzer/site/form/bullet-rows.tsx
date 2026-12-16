@@ -1,7 +1,3 @@
-/**
- * The Bullet rows of one side: each row shows its Mark and its claim, and a tap opens the fact under it as an accordion.
- * The rows sit in For, Against, and Even bands. The analyzer result and the Finder card both render the rows from here.
- */
 "use client";
 
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
@@ -11,14 +7,12 @@ import type { Bullet, Mark as MarkKind } from "../lib/analyze-types";
 import { cn } from "@cpc/design/lib/utils";
 import { stableId } from "@cpc/design/lib/stable-id";
 
-/* The Mark of a Bullet. The glyph is decorative, so a screen reader hears the word. Each band heading takes the color of its Mark. */
 const MARKS = {
   for: { symbol: "▲", band: "For", color: "text-accent-ink" },
   against: { symbol: "▼", band: "Against", color: "text-ink" },
   even: { symbol: "–", band: "Even", color: "text-mute" },
 } as const;
 
-/* The band order of decision 05: the good, then the bad, then the even, so the two reads sit apart. */
 const BAND_ORDER: readonly MarkKind[] = ["for", "against", "even"];
 
 function Mark({ mark }: { mark: MarkKind }) {
@@ -31,12 +25,6 @@ function Mark({ mark }: { mark: MarkKind }) {
   );
 }
 
-/* One Bullet as a row. The row is the trigger of a Collapsible, so a tap opens its fact under it.
-   The grow panel grows the height from 0fr to 1fr, the one height method of the site, and the chevron flips with scaleY(-1).
-   The open state and the close state take the same 250 ms, so a tap back feels as quick.
-   The fact fades in from a 2 px blur with the height, so no half-drawn text shows. Reduced motion opens it at once.
-   A closed fact stays hidden in the page, so the reader hears only the open facts.
-   index is the place of the Bullet in its side, so the stable id stays the same in any band order. */
 function BulletRow({
   bullet,
   idBase,
@@ -62,7 +50,6 @@ function BulletRow({
           />
         </CollapsibleTrigger>
         <CollapsiblePanel grow>
-          {/* The padding sits on the inner box, never on the 0fr track, so the closed row keeps no strip of height. */}
           <p className="pr-sp-1 pb-sp-3 pl-sp-6 text-meta text-mute m-0">{bullet.fact_text}</p>
         </CollapsiblePanel>
       </Collapsible>
@@ -70,7 +57,6 @@ function BulletRow({
   );
 }
 
-/* One band: its heading and its rows. The heading names the group, so a screen reader hears "For" before the rows. */
 function Band({
   mark,
   rows,
@@ -103,8 +89,6 @@ function Band({
   );
 }
 
-/* The Bullets of one side in For, Against, and Even bands. A band with no Bullet does not show.
-   idBase names the side in the stable ids, such as the roster id on the analyzer or the pick on the Finder. */
 export function BulletRows({ bullets, idBase }: { bullets: Bullet[]; idBase: string | number }) {
   const indexed = bullets.map((bullet, index) => ({ bullet, index }));
   return (

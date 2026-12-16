@@ -1,12 +1,7 @@
-/**
- * The end of the regular season: the newest published week of a season is a playoff week.
- * The managers file and the rankings file stop at the last regular week, so the pages learn the end from the week page.
- */
 import type { FinalSeed, FinalSeeds } from "@cpc/managers/page/race-group";
 import type { WeekPage } from "@cpc/week/schema/week-types";
 import { listWeeks, loadWeek } from "./week-data";
 
-/* The newest week page of a season, or null when the season has no week. */
 function newestWeek(season: string): WeekPage | null {
   const ref = listWeeks()
     .filter((week) => week.season === season)
@@ -18,7 +13,6 @@ export function regularSeasonOver(season: string): boolean {
   return newestWeek(season)?.edition === "playoff";
 }
 
-/* The seed of each team from the brackets of the newest week, or null while that week is a regular week. */
 export function finalSeeds(season: string): FinalSeeds | null {
   const page = newestWeek(season);
   if (page?.edition !== "playoff") return null;

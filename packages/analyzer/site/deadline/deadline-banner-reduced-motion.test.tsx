@@ -1,7 +1,3 @@
-/**
- * The Trade Wire under reduced motion: a new trade shows at rest at once, with no slide and no blur.
- * Framer Motion reads the media query once per test file, so this file asks for reduced motion before the first render.
- */
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock, setSystemTime, spyOn } from "bun:test";
 import "@cpc/design/ui/sheet-jsdom";
@@ -18,7 +14,6 @@ let body: unknown = {
   trades: WEEK_9.trades.filter((trade) => trade.transaction_id === OTHER),
 };
 
-/* The reader asks the system for reduced motion. The stand-in answers each query of reduced motion with a match. */
 window.matchMedia = (query: string) =>
   ({
     matches: query.includes("prefers-reduced-motion"),
@@ -38,7 +33,6 @@ beforeEach(() => {
   localStorage.setItem("cpc.passphrase", "league-word");
 });
 
-/* The fake clock of the test, so the countdown and the reads of the Trade Wire move only when the test moves them. */
 let clock: ReturnType<typeof fakeClock> | null = null;
 
 afterEach(() => {

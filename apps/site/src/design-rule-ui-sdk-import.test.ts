@@ -1,7 +1,3 @@
-/**
- * Runs the real Oxlint config of the repo root on the fixture files of packages/design/lint/fixtures/, one fixture per case.
- * Each case checks the exit code of the lint and the rule name and the line in its output (ADR 0035, ADR 0038).
- */
 import { describe, expect, it } from "bun:test";
 import { lintFixture } from "./design-rule-lint";
 
@@ -13,7 +9,6 @@ describe("the @ui-sdk import rule", () => {
     expect(status).not.toBe(0);
     expect(output).toContain("top-band.tsx:5:");
     expect(output).toContain("no-restricted-imports");
-    // The message names the fix, so an agent needs no search.
     expect(output).toContain("Import the wrapper in the ui folder of the design package.");
   });
 

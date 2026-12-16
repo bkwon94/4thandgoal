@@ -26,7 +26,7 @@ Run these in `apps/site/`.
 - Launch time probe: `pnpm perf:launch`. It runs `bin/verify launch --client cpc`, then `bin/verify cleanup`, and exits 1 if the launch takes more than 10 s. It exits 2 if an instance is live. No check runs it.
 - Type check: `pnpm typecheck`. It runs `next typegen`, then `bun check --no-script`. The flag stops `bun check` from running the script `check` of this app. It needs Bun 1.4.5 or later.
 - Run one shard of each Playwright run: set `PLAYWRIGHT_SHARD=<i>/<n>`, such as `PLAYWRIGHT_SHARD=2/7 CLIENT=cpc pnpm check:floor`. CI runs the browser check in a matrix of 7 shards. The reporter `scripts/playwright-shard-reporter.mjs` splits the tests by the time of each one in `playwright-timings.json`. Refresh that file with `node scripts/playwright-timings.mjs <run id> ...`, with the ids of green `Check` runs. The project `floor-timing` keeps one worker.
-- Lint: `pnpm lint`. Oxlint runs the config `.oxlintrc.json` of the repo root on all site code. Set `LINT_FILES` to paths from the repo root to lint only those files.
+- Lint: `pnpm lint`. Oxlint runs the config `.oxlintrc.json` of the repo root on all site code and on the root scripts `scripts/*.mjs`. Set `LINT_FILES` to paths from the repo root to lint only those files.
 - Format: `pnpm fmt`. `bun fmt` rewrites all site code and package code. The config is `bunfig.toml` at the repo root. It sorts the Tailwind classes. Set `FMT_FILES` to paths from the repo root to format only those files.
 - Format check: `pnpm fmt:check`. It exits 1 and names each file that is out of format. It takes `FMT_FILES` as well. The hook and CI run it.
 - Bun version: `.bun-version` at the repo root pins it, and CI installs that version. `bun check` and `bun fmt` need 1.4.5 or later.

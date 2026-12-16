@@ -1,7 +1,3 @@
-/**
- * Tests for the home parts of the midseason package on the real build of CPC 2026 week 8 in the package fixture.
- * They read what a manager sees on the home page: the takeover through the end week, then the report tile.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { midseason } from "../fixtures/midseason";
@@ -12,7 +8,6 @@ afterEach(cleanup);
 
 describe("takeoverOn", () => {
   it("holds the takeover through the week of the report, then gives way to the tile", () => {
-    // The report counts week 8, so the takeover ends after week 8 and week 9 has its own home top.
     expect(midseason.takeover_end_week).toBe(8);
     expect([8, 9, 10, 11].map((week) => takeoverOn(midseason, week))).toEqual([
       true,
@@ -28,7 +23,6 @@ describe("Takeover", () => {
     render(<Takeover report={midseason} href="/2026/midseason/" />);
     const takeover = within(screen.getByRole("region", { name: "2026 Midseason Report" }));
     expect(takeover.getByText("2026 Midseason Report // Week 8")).toBeTruthy();
-    // The intro of the home page holds the h1, so the title of the opener is a level 2 heading.
     expect(takeover.getByRole("heading", { level: 2, name: "The Title Race" })).toBeTruthy();
     expect(takeover.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
       "Title odds16.8%London Cooking",
@@ -68,7 +62,6 @@ describe("The takeover hero", () => {
     render(<Takeover report={midseason} href="/2026/midseason/" />);
     const region = screen.getByRole("region", { name: "2026 Midseason Report" });
     expect(region.querySelectorAll("canvas[data-hero-scene]")).toHaveLength(0);
-    // The static hero: the texture layer holds the grid and the glow, and the four brackets sit in the corners.
     expect(region.querySelectorAll("[data-hero-art='texture']")).toHaveLength(1);
     expect(region.querySelectorAll("[data-hero-art='bracket']")).toHaveLength(4);
   });

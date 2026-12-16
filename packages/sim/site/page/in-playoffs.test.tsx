@@ -1,7 +1,3 @@
-/**
- * Tests for the sim page in the playoff weeks and after the final, on the playoff fixtures of CPC (ACCEPTANCE.md): the title odds, the
- * game of the round with its two tiles and their What-if, the bye, the out line, and the bracket of Your team.
- */
 import "@cpc/design/ui/sheet-jsdom";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";
@@ -13,16 +9,13 @@ import { SimPage } from "./sim-page";
 
 afterEach(cleanup);
 
-/* The playoff part of a page. Each team of a fixture has one, and each holds the same bracket. */
 const playoffsOf = (sim: WeekSim, you: number) => sim.pages[you].playoffs!;
 const seed = (sim: WeekSim, n: number) =>
   playoffsOf(sim, sim.sample[0].table[0]).teams[n - 1].roster_id;
-// The 12th team of the table of stored run 1, the last place of the regular season.
 const last = (sim: WeekSim) => sim.sample[0].table[11];
 const header = () => screen.getByRole("region", { name: "Your team" });
 const gameCard = () => screen.getByRole("article", { name: /^Week \d+ vs / });
 const bracket = () => screen.getByRole("region", { name: "Bracket" });
-// The result tiles of the game card, each a toggle button in the group "Results", as in the regular weeks.
 const tiles = () =>
   within(within(gameCard()).getByRole("group", { name: "Results" })).getAllByRole("button");
 const tile = (name: string) =>
@@ -148,7 +141,6 @@ describe("after the final", () => {
     expect(card.textContent).toContain(finalWeekSim.names[champion]);
     noTiles();
     expect(screen.queryByRole("button", { name: /sim/i })).toBeNull();
-    // Each game of each round shows its real score and its winner.
     const playoffs = playoffsOf(finalWeekSim, champion);
     for (const round of playoffs.rounds) {
       for (const game of round.games) {
@@ -176,11 +168,7 @@ describe("after the final", () => {
   });
 });
 
-/* In the week 14 fixture, the 3rd seed plays the 6th seed in week 15, and both teams of the game are set. The one fake
-   of the port holds no answer of a playoff week, so it answers 422, as the route does for a set it cannot hold. */
 describe("the What-if of a bracket game", () => {
-  /* The API is down in each test of this block, as a refused connection makes it, so no test opens a socket. A test
-     that needs an answer passes the one fake of the port. */
   beforeEach(() => {
     spyOn(globalThis, "fetch").mockImplementation((() =>
       Promise.reject(new TypeError("fetch failed"))) as unknown as typeof fetch);
@@ -238,7 +226,6 @@ describe("the What-if of a bracket game", () => {
   });
 
   it("shows the line when the API is down", async () => {
-    // The real client of the port, with the refused call of the beforeEach, as when the API is down.
     render(
       <SimPage
         sim={playoffsWeekSim}
@@ -252,7 +239,6 @@ describe("the What-if of a bracket game", () => {
   });
 });
 
-/* With no regular week left, "Sim the season" replays only the playoffs, so the stage opens on Playoffs. */
 describe("Sim the season in the playoffs", () => {
   it("shows only Sim the season before the final, for a team in and a team out", () => {
     for (const you of [seed(playoffsWeekSim, 3), seed(playoffsWeekSim, 1), last(playoffsWeekSim)]) {

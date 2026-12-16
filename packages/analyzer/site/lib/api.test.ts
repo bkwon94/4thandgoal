@@ -1,6 +1,3 @@
-/**
- * Tests for the API client. fetch is a test stub that returns real Response objects.
- */
 import { waitFor } from "@testing-library/react";
 import { describe, expect, it, mock, spyOn } from "bun:test";
 import {
@@ -15,7 +12,6 @@ import {
 } from "./api";
 import { findResponse } from "./fixtures/api";
 
-// The API of the test. The client slug is not cpc, so a path that drops the slug or fixes it to cpc fails.
 const TARGET: ApiTarget = { url: "https://api.example.test", client: "norcal", season: 2026 };
 
 describe("fetchTeams", () => {
@@ -131,7 +127,6 @@ describe("toErrorLine for a wrong body", () => {
   });
 });
 
-/* A find stream as the API sends it: each part as one `data:` line of an event stream. */
 function streamOf(parts: unknown[]): Response {
   const text = [
     ...parts.map((part) => `data: ${JSON.stringify(part)}\n\n`),

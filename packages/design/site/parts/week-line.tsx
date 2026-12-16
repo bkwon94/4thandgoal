@@ -5,7 +5,6 @@
  * Do not use it when: the page has a hero. Use `Hero`.
  */
 
-/* The big week line under the top band. The number, when given, takes the red accent. */
 export function WeekLine({ label, number }: { label: string; number?: number }) {
   return (
     <div className="text-headline leading-none font-black tracking-tight">
@@ -13,7 +12,6 @@ export function WeekLine({ label, number }: { label: string; number?: number }) 
         label
       ) : (
         <>
-          {/* One string, so React writes one text node and the browser kerns the label as one run. */}
           {`${label} `}
           <span className="text-accent">{number}</span>
         </>

@@ -1,7 +1,3 @@
-/**
- * The week strip of the replay: two labeled groups, the regular season and the playoffs, with a gap between them.
- * The week on the stage takes the brand red, a played week stays bright, and a week still to come is dim.
- */
 import { cn } from "@cpc/design/lib/utils";
 
 function Group({
