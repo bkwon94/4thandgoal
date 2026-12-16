@@ -183,13 +183,13 @@ class TextGuard:
         else:
             self.trade_names = {snapshot.players[pid].name for pid in trade.player_ids} | {
                 snapshot.teams[side.roster_id].name for side in trade.sides}
-        self.names = sorted({p.name for p in snapshot.players.values()} | {t.name for t in snapshot.teams.values()},
-                            key=len, reverse=True)
+        self.names_longest_first = sorted(
+            {p.name for p in snapshot.players.values()} | {t.name for t in snapshot.teams.values()}, key=len, reverse=True)
 
     def text_failures(self, label: str, text: str, cited: list[str]) -> list[str]:
         """The inner words, the names, and the numbers of one text against the facts it cites."""
         failures = inner_word_failures(label, text)
-        found = _names_in(text, self.names)
+        found = _names_in(text, self.names_longest_first)
         allowed = set(self.trade_names)
         for fid in cited:
             allowed |= set(self.facts[fid].players) | set(self.facts[fid].teams)

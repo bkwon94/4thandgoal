@@ -5,6 +5,7 @@ logs one line as it starts and ends, and asks again only after a roster, the cha
 import dataclasses
 import logging
 
+import pytest
 import test_api
 from fakes import FakeJev
 from test_api import _here, with_week_9_chart
@@ -123,3 +124,28 @@ def test_an_api_start_after_a_warm_up_loads_the_file_and_asks_no_question_for_a_
     lines = [record.getMessage() for record in caplog.records if record.name == "cornerstone_api.fair_warm"]
     assert lines[0].endswith(f"12 teams, {held} answers loaded from the file")
     assert jev.requests == []
+
+
+class _StopRun(Exception):
+    pass
+
+
+class _FailedWarmer(FairWarmer):
+    def warm(self, served):
+        raise RuntimeError("sk-ant-secret-key")
+
+
+def test_a_failed_warm_up_logs_the_error_type_and_never_the_error_message(settings, sources, caplog, monkeypatch):
+    jev = FakeJev()
+    app = _app(settings, sources, jev)
+    warmer = _FailedWarmer(app.state.served, app.state.fair_cache, jev)
+
+    def stop(seconds):
+        raise _StopRun
+
+    monkeypatch.setattr(warmer.wake, "wait", stop)
+    with caplog.at_level(logging.WARNING, logger="cornerstone_api.fair_warm"), pytest.raises(_StopRun):
+        warmer.run()
+    lines = [record.getMessage() for record in caplog.records if record.name == "cornerstone_api.fair_warm"]
+    assert lines == ["The fair warm-up of cpc failed (RuntimeError)"]
+    assert "sk-ant-secret-key" not in caplog.text
