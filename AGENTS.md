@@ -8,7 +8,6 @@ This repo holds three apps. The site and the pipeline each have an AGENTS.md wit
 
 The root holds one uv workspace and one pnpm workspace.
 Run `uv sync --all-packages` and `pnpm install` at the root. A member runs with `uv run --exact --package <name>`.
-A new root script under `scripts/` or `bin/` is a `.mjs` file that Node runs, with a `bun:test` test beside it.
 
 ## Style
 
@@ -71,7 +70,7 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 | The feature map of `4ag:verify` in `verify-map/` follows the feature entry contract. | `bin/verify map check` |
 | The copy never says "rival". It says "manager" or "another manager". | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
 | The copy never says an internal name: Jev, Advisor, Finder, or front door. | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
-| A new script under `scripts/` or `bin/` is a `.mjs` file, not Python. | `scripts/python-rule.mjs` |
+| A new script under `scripts/` or `bin/` is a `.mjs` file that Node runs, with a `bun:test` test beside it, not Python. | `scripts/python-rule.mjs` and `scripts/script-test-rule.mjs` |
 | Python code holds no comment. It may hold a lint or type directive, a shebang, and one line "# WARNING: <text>" about an outside tool. | `apps/pipeline/tests/test_rule_comments.py` |
 | Each row of this table names a check that exists. | `scripts/rule-table-rule.mjs` |
 | A PR merges only into `main`. A stacked PR gets its base changed to `main` after its parent merges. | The status verdict fails on a PR to another base: `scripts/pr-base.mjs` in `.github/workflows/verdict.yml` |
@@ -81,10 +80,8 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 ## Flaky tests
 
 A flaky test gets a fix of its cause, or a delete with the reason in the commit. A second run is never the fix.
-Set no retry in a config. `scripts/retry_rule.py` fails on a Playwright `retries` above 0, on a Bun retry in `bunfig.toml`, in a `--retry` flag, or in a per-test `retry` option, and on `pytest-rerunfailures`.
 
 ## Commits
 
 The prek hook runs `make check-fast STAGED=1` before each commit.
-The root script tests always run, and staged paths select which workspace members to check.
 Never commit with `--no-verify`.
