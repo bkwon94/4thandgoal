@@ -51,10 +51,11 @@ block from the tool results of your earlier calls. show_block reads no data.
 TOPIC_BLOCK_TOOL = """\
 The facts and the ready block of one Topic of the site for the team of the manager who asks. `topic` is one of: \
 "week_recap", the recap of the latest week; "last_matchup", the final score of his last game, slot by slot; \
-"power_rankings", the moves of the power rankings; "playoff_race", the standings ladder; "your_season", his schedule \
-of the season; "weak_spots", the bye week of each of his players; "stack_up", the rank of each position of his \
-roster grade; "start_sit", his lineup of the live week by projection; "next_matchup", the live score by projection \
-and the win odds of his next fantasy game. The result has a ready block."""
+"power_rankings", the moves of the power rankings; "playoff_race", the standings ladder, or in the playoffs the seed, \
+the bracket, the next playoff game, and the final place of his team; "your_season", his schedule of the season; \
+"weak_spots", the bye week of each of his players; "stack_up", the rank of each position of his roster grade; \
+"start_sit", his lineup of the live week by projection; "next_matchup", the live score by projection and the win odds \
+of his next fantasy game. The result has a ready block."""
 
 # What each field of a Topic block means, in the tool result, so Claude and the check read the same meaning.
 TOPIC_MEANINGS = {

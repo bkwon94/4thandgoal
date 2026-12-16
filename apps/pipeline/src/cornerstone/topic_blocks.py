@@ -280,9 +280,10 @@ def ladder_block(rid: int, page: dict, ranked: dict | None, sim_page: dict | Non
 def schedule_block(rid: int, page: dict, week: Week) -> ScheduleBlock | None:
     """The schedule strip of one team, from the pairs of the next week and of the weeks after it in the parsed raw
     `week`, and the standings of the table of page.json. A week with no game for the team, such as a bye, has no row.
-    None when no week is left."""
+    A playoff week has no row, so None when no regular week is left."""
     standings = {entry["team"]["roster_id"]: entry["standing"] for entry in page.get("table") or []}
-    weeks = {week.week + 1: week.next_matchups, **week.schedule}
+    weeks = {number: pairs for number, pairs in {week.week + 1: week.next_matchups, **week.schedule}.items()
+             if week.last_regular_week is None or number <= week.last_regular_week}
     rows = []
     for number in sorted(weeks):
         pair = next((p for p in weeks[number] if rid in p), None)

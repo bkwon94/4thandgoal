@@ -208,6 +208,8 @@ class Week(BaseModel):
     next_matchups: list[tuple[int, int]]
     # The rosters with a bye in the bracket round of next week. Empty when next week is a regular week.
     next_byes: list[int] = []
+    # The last week of the regular season, the week before the playoffs. None for a league with no playoff start.
+    last_regular_week: int | None = None
     moves: list[Move]
     last_scored_week: int
     season_start: date

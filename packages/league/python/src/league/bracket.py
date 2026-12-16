@@ -20,6 +20,7 @@ from league.models import (
     Matchup,
     Week,
 )
+from league.numbers import ordinal
 
 log = logging.getLogger(__name__)
 
@@ -156,3 +157,25 @@ def fees_owed(brackets: Brackets, week: int, team_count: int, last_place: int, s
         return [FeeOwed(roster_id=final.goes_on, amount=last_place, final=True),
                 FeeOwed(roster_id=final.other, amount=second_last_place, final=True)]
     return [FeeOwed(roster_id=rid, amount=second_last_place, final=False) for rid in sorted((final.t1, final.t2))]
+
+
+# The name of each bracket for a reader.
+BRACKET_NAMES: dict[Kind, str] = {"winners": "winners bracket", "losers": "toilet bowl"}
+
+
+def game_name(kind: Kind, round_: int, place: int | None, final_round: int, teams: int) -> str:
+    """The name of a bracket game for a reader, such as "the semifinal" or "the last place game". `final_round` is the
+    round of the final of the winners bracket. The final of the toilet bowl decides last place."""
+    if kind == "losers":
+        if place == 1:
+            return "the last place game"
+        if place is not None:
+            return f"the game for {ordinal(teams - place)} place"
+        return f"round {round_} of the toilet bowl"
+    if place == 1:
+        return "the final"
+    if place is not None:
+        return f"the game for {ordinal(place)} place"
+    if round_ == final_round - 1:
+        return "the semifinal"
+    return f"round {round_} of the winners bracket"

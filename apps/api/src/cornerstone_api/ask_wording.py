@@ -17,7 +17,8 @@ TOPICS = {
     "last_matchup": "A team's last matchup: who it played, the score, and what decided it.",
     "next_matchup": "A team's next matchup: the opponent, the projected scores, and the key players.",
     "power_rankings": "The power rankings of all 12 teams this week, with the move of each team since last week.",
-    "playoff_race": "The playoff race: the standings, the playoff odds of each team, and what each team needs.",
+    "playoff_race": "The playoff race: the standings, the playoff odds of each team, and what each team needs. In the "
+                    "playoffs: the seed of a team, its bracket, its next playoff game, its final place, and its fee.",
     "your_season": "A team's season so far: record, points for and against, record against the league median, and "
                    "the trend.",
     "leaders_trades": "The top players at each position this season, and the recent trades in the league.",

@@ -43,10 +43,26 @@ const TOPICS_VERSIONS = [1, 2] as const;
 
 const publicFile = (...parts: string[]) => join(process.cwd(), "public", ...parts);
 
+/* The section of the bracket of one team in a playoff week: the toilet bowl for a team of the losers bracket, else the
+   winners bracket. The playoff edition has these sections in the place of Matchups and The Race. */
+function bracketOf(page: WeekPage, rosterId: number): string {
+  const inLosers = (page.bracket?.losers ?? []).some(
+    (round) =>
+      round.byes.some((bye) => bye.team.roster_id === rosterId) ||
+      round.games.some((game) =>
+        [game.a, game.b].some((side) => side?.team.roster_id === rosterId),
+      ),
+  );
+  return inLosers ? "toilet-bowl" : "winners-bracket";
+}
+
 /* The id of the game of one team in the weekly report: its game of this week, or of next week. A team with no game in
-   the report, such as on a bye, gets the id of the chapter. */
+   the report, such as on a bye, gets the id of the chapter. A playoff week has no Matchups, and its last week has no
+   Next week, so there the team gets the id of its bracket. */
 function gameOf(page: WeekPage, rosterId: number, when: "last" | "next"): string {
+  const playoff = page.edition === "playoff";
   if (when === "last") {
+    if (playoff) return bracketOf(page, rosterId);
     const game = page.matchups.find((matchup) =>
       matchup.sides.some((side) => side.team.roster_id === rosterId),
     );
@@ -57,7 +73,8 @@ function gameOf(page: WeekPage, rosterId: number, when: "last" | "next"): string
   const game = page.next.find(
     (next) => next.a.roster_id === rosterId || next.b.roster_id === rosterId,
   );
-  return game ? gameId("next", game.a.roster_id, game.b.roster_id) : "next-week";
+  if (game) return gameId("next", game.a.roster_id, game.b.roster_id);
+  return playoff ? bracketOf(page, rosterId) : "next-week";
 }
 
 /* The page of each league Topic, as the table of the spec names it. A matchup Topic links to the game of the team in the
@@ -77,6 +94,7 @@ function hrefOf(topic: LeagueTopic, ref: WeekRef, page: WeekPage, rosterId: numb
     case "power_rankings":
       return existsSync(publicFile(ref.season, "rankings.json")) ? rankingsHref() : null;
     case "playoff_race":
+      if (page.edition === "playoff") return `${week}#${bracketOf(page, rosterId)}`;
       return managers ? `${managersHref(ref.season)}#race` : null;
     case "your_season":
       return managers ? managerHref(ref.season, rosterId) : null;

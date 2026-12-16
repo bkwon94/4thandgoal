@@ -22,7 +22,8 @@ def def_projections(season: int, week: int) -> list[dict]:
 
 def _data() -> SeasonData:
     return SeasonData(season=2026, week=9, teams={}, history_root=CPC_HISTORY, points_key="pts_half_ppr",
-                      median_game=True, fetch_raw=lambda: load_raw(RAW_WEEK_10),
+                      median_game=True, last_regular_week=14,
+                      fetch_raw=lambda: load_raw(RAW_WEEK_10),
                       fetch_def_projections=def_projections)
 
 
