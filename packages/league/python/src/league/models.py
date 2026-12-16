@@ -233,14 +233,17 @@ class Week(BaseModel):
     injuries: dict[str, str] = {}
     # The position of each player in the projections file who is on no current roster, by player id.
     pool: dict[str, str] = {}
+    # The side of each roster, by roster id. A playoff week has no matchups here: the bracket step pairs these sides.
+    sides: dict[int, Side] = {}
     # Both playoff brackets of the league. Empty before the provider makes them.
     winners_bracket: list[BracketMatch] = []
     losers_bracket: list[BracketMatch] = []
 
 
 def week_lines(week: Week) -> list[PlayerLine]:
-    """Every lineup line of both sides of every matchup of the week."""
-    return [line for m in week.matchups for side in (m.a, m.b) for line in side.lines]
+    """Every lineup line of both sides of every matchup of the week, or of each side of a playoff week."""
+    sides = [side for m in week.matchups for side in (m.a, m.b)] or list(week.sides.values())
+    return [line for side in sides for line in side.lines]
 
 
 class MatchupFacts(BaseModel):

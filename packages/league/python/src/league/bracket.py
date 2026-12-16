@@ -189,14 +189,13 @@ def playoff_week(
     first = settings.last_regular_week + 1
     scores = {n: history.weeks[n].scores for n in range(first, week.week)
               if history is not None and n in history.weeks}
-    scores[week.week] = {s.roster_id: s.points for m in week.matchups for s in (m.a, m.b)}
+    scores[week.week] = {rid: side.points for rid, side in week.sides.items()}
     brackets = Brackets(**{
         kind: bracket_rounds(slots, kind, seeds=seeds, scores=scores, first_week=first, reseed=settings.reseed)
         for kind, slots in (("winners", week.winners_bracket), ("losers", week.losers_bracket))
     })
-    sides = {s.roster_id: s for m in week.matchups for s in (m.a, m.b)}
     games = [
-        Matchup(matchup_id=g.id, a=sides[min(g.t1, g.t2)], b=sides[max(g.t1, g.t2)])
+        Matchup(matchup_id=g.id, a=week.sides[min(g.t1, g.t2)], b=week.sides[max(g.t1, g.t2)])
         for g in sorted(brackets.games(week.week), key=lambda g: g.id) if g.t1 is not None and g.t2 is not None
     ]
     played = week.model_copy(update={"matchups": games})

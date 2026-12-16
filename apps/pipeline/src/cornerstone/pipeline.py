@@ -55,6 +55,7 @@ from league.models import (
     VerifyFile,
     VerifyResult,
     Week,
+    week_lines,
 )
 from league.nflverse import nflverse_week
 from league.parse import parse_trades, parse_week
@@ -243,7 +244,7 @@ def _played_teams(week: Week) -> set[str]:
     """The NFL teams of the started players with a Sleeper gp above 0. Each one must have a game in nflverse."""
     return {
         line.nfl_team
-        for m in week.matchups for side in (m.a, m.b) for line in side.lines
+        for line in week_lines(week)
         if line.started and line.nfl_team and week.stats.get(line.player_id, {}).get("gp", 0) > 0
     }
 

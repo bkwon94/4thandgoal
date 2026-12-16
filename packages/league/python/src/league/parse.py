@@ -115,22 +115,27 @@ def _side(entry: RawMatchup, roster_positions, projections, players) -> Side:
     return Side(roster_id=entry.roster_id, points=entry.points, lines=lines)
 
 
-def _matchups(raw: RawWeek, points_key: str) -> list[Matchup]:
-    roster_positions = raw.league.roster_positions
+def _sides(raw: RawWeek, points_key: str) -> dict[int, Side]:
+    """The side of each roster, from its raw row by roster id."""
     projections = _projection_map(raw, points_key)
+    return {e.roster_id: _side(e, raw.league.roster_positions, projections, raw.players) for e in raw.matchups}
+
+
+def _matchups(raw: RawWeek, sides: dict[int, Side]) -> list[Matchup]:
     groups = defaultdict(list)
     for entry in raw.matchups:
         if entry.matchup_id is not None:
-            groups[entry.matchup_id].append(entry)
+            groups[entry.matchup_id].append(entry.roster_id)
     matchups = []
     for matchup_id in sorted(groups):
-        first, second = sorted(groups[matchup_id], key=lambda e: e.roster_id)
-        matchups.append(Matchup(
-            matchup_id=matchup_id,
-            a=_side(first, roster_positions, projections, raw.players),
-            b=_side(second, roster_positions, projections, raw.players),
-        ))
+        first, second = sorted(groups[matchup_id])
+        matchups.append(Matchup(matchup_id=matchup_id, a=sides[first], b=sides[second]))
     return matchups
+
+
+def _is_playoff_week(raw: RawWeek, week: int) -> bool:
+    start = raw.league.settings.playoff_week_start
+    return start is not None and week >= start
 
 
 def _pairs(entries: Sequence[RawMatchup | SchedulePair]) -> list[tuple[int, int]]:
@@ -300,11 +305,14 @@ def parse_week(
     state = raw.state
     # state.week is the current NFL week, not the scored week, so use display_week by default.
     number = week if week is not None else state.display_week
+    sides = _sides(raw, points_key)
     return Week(
         season=int(state.season),
         week=number,
         teams=_teams(raw),
-        matchups=_matchups(raw, points_key),
+        # Sleeper corrects the pairs of a playoff week late, so a playoff week takes its games from the brackets.
+        matchups=[] if _is_playoff_week(raw, number) else _matchups(raw, sides),
+        sides=sides,
         next_matchups=_next_matchups(raw, number),
         next_byes=_next_byes(raw, number),
         schedule=_schedule(raw),

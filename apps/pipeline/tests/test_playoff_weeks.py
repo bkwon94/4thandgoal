@@ -3,6 +3,7 @@ Tests of the playoff weeks on the saved weeks 14 to 17 of the finished CPC seaso
 rosters. A playoff week takes its games from both brackets, and no playoff score changes a record or a season file.
 """
 import hashlib
+import json
 import shutil
 import tomllib
 from pathlib import Path
@@ -165,6 +166,38 @@ def test_the_week_15_games_of_2026_come_from_the_live_brackets(slug, tmp_path, c
     assert len(games) == 4
     assert all(a is not None and b is not None for _, a, b in games)
     assert sum(len(teams) for _, teams in byes) == 4
+
+
+def _none(rows: list[dict]) -> list[dict]:
+    return [{**row, "matchup_id": None} for row in rows]
+
+
+def _wrong_pairs(rows: list[dict]) -> list[dict]:
+    """Every roster in a pair, by roster id, as live Sleeper gives a playoff week before it corrects the pairs."""
+    return [{**row, "matchup_id": (row["roster_id"] + 1) // 2} for row in rows]
+
+
+def _half_corrected(rows: list[dict]) -> list[dict]:
+    """A group of 1 row, a group of 3 rows, and pairs for the rest."""
+    groups = {1: 1, 2: 2, 3: 2, 4: 2}
+    return [{**row, "matchup_id": groups.get(row["roster_id"], 3 + row["roster_id"] // 2)} for row in rows]
+
+
+def _facts(client: Client, week: int) -> dict[str, str]:
+    return {fid: f.text for fid, f in _bundle(client, week).sheet.facts.items()}
+
+
+@pytest.mark.parametrize("rows_of", [_none, _wrong_pairs, _half_corrected], ids=lambda f: f.__name__.strip("_"))
+def test_the_matchup_id_of_a_playoff_week_changes_no_fact(client, rows_of, tmp_path):
+    changed = _client(tmp_path)
+    week_15 = [raw_dir(changed.folder, SEASON, 15) / "matchups.json",
+               history_root(changed.folder, SEASON) / "week-15" / "matchups.json"]
+    week_16 = [raw_dir(changed.folder, SEASON, 16) / "matchups.json",
+               history_root(changed.folder, SEASON) / "week-16" / "matchups.json"]
+    for path in week_15 + week_16:
+        path.write_text(json.dumps(rows_of(json.loads(path.read_text(encoding="utf-8")))), encoding="utf-8")
+    assert _facts(changed, 15) == _facts(client, 15)
+    assert _facts(changed, 16) == _facts(client, 16)
 
 
 def _sha1(path: Path) -> str:
