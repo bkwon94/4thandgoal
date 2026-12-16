@@ -31,7 +31,7 @@ function last(dir: string, pattern: RegExp): string {
   return name;
 }
 
-export function latestRaw(client: string): { season: string; raw: string } {
+function latestRaw(client: string): { season: string; raw: string } {
   const data = join(clientDir(client), "data");
   const season = last(data, /^\d{4}$/);
   const week = readdirSync(join(data, season))

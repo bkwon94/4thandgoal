@@ -11,7 +11,7 @@ import type {
 } from "../schema/sim-types";
 import type { WhatIfApi } from "../lib/what-if-api";
 
-export type AnswerRuns = Pick<WhatIfAnswer, "teams" | "sample" | "sample_weights">;
+type AnswerRuns = Pick<WhatIfAnswer, "teams" | "sample" | "sample_weights">;
 
 export type Choice = Pick<SetResult, "game" | "median"> | null;
 
@@ -23,7 +23,7 @@ type State = {
   down: boolean;
 };
 
-export function heldCard(held: WeekCard | null, shown: WeekCard | null): WeekCard | null {
+function heldCard(held: WeekCard | null, shown: WeekCard | null): WeekCard | null {
   if (held === null || shown === null || shown.week !== held.week) return shown ?? held;
   const goals = Object.fromEntries(
     Object.entries(held.goals).map(([key, goal]) => {

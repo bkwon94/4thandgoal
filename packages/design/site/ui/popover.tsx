@@ -1,6 +1,6 @@
 /**
  * Popover primitive built on the ui-sdk Popover: a popup that a trigger opens, placed next to the trigger in the top layer.
- * It renders the root, the trigger, the content with its scale and fade, the title, the description, and the close part.
+ * It renders the root, the trigger, the content with its scale and fade, the title, and the close part.
  * Use it when: a popup opens from a trigger and sits next to it.
  * Do not use it when: the popup is a stop of the Tour. Use `StopCard`.
  */
@@ -11,7 +11,6 @@ import {
   Popover as Root,
   PopoverClose as Close,
   PopoverContent as Content,
-  PopoverDescription as Description,
   PopoverTitle as Title,
   PopoverTrigger as Trigger,
 } from "@ui-sdk/react/popover";
@@ -43,30 +42,8 @@ function PopoverClose({ ...props }: React.ComponentProps<typeof Close>) {
   return <Close {...props} />;
 }
 
-function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="popover-header"
-      className={cn("flex flex-col gap-0.5 text-sm", className)}
-      {...props}
-    />
-  );
-}
-
 function PopoverTitle({ className, ...props }: React.ComponentProps<typeof Title>) {
   return <Title className={cn("font-medium", className)} {...props} />;
 }
 
-function PopoverDescription({ className, ...props }: React.ComponentProps<typeof Description>) {
-  return <Description className={cn("text-muted-foreground", className)} {...props} />;
-}
-
-export {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-};
+export { Popover, PopoverClose, PopoverContent, PopoverTitle, PopoverTrigger };

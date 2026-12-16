@@ -23,7 +23,7 @@ export function readStoredTeams(target: ApiTarget): Team[] | null {
   }
 }
 
-export function storeTeams(target: ApiTarget, teams: Team[]): void {
+function storeTeams(target: ApiTarget, teams: Team[]): void {
   try {
     const entry: StoredTeams = { storedAt: Date.now(), teams };
     sessionStorage.setItem(storageKey(target), JSON.stringify(entry));

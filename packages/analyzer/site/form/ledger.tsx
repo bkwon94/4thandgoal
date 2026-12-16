@@ -24,7 +24,7 @@ export function ledgerOf(offer: Offer, asker: number) {
   };
 }
 
-export function gapLine(giveValue: number | null, getValue: number | null): string | null {
+function gapLine(giveValue: number | null, getValue: number | null): string | null {
   if (giveValue === null || getValue === null || giveValue <= 0 || getValue <= 0) return null;
   const more = Math.round(
     (Math.max(giveValue, getValue) / Math.min(giveValue, getValue) - 1) * 100,

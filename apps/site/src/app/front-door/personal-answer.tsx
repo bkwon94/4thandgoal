@@ -24,7 +24,7 @@ import {
   shownBlock,
 } from "./personal-stream";
 
-export const WRITING_LINE = "Writing";
+const WRITING_LINE = "Writing";
 
 type Shared = {
   name: string;
@@ -62,7 +62,7 @@ function PersonalBody({
   );
 }
 
-export const REFRESH_LABEL = "Refresh";
+const REFRESH_LABEL = "Refresh";
 
 export function StaleLine({ line, onRefresh }: { line: string; onRefresh: () => void }) {
   const off = useMotionOff();

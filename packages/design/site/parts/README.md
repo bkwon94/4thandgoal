@@ -2,7 +2,7 @@
 
 ## Knows
 
-- The chapter, the label, the tag, the blurb, and the team name.
+- The chapter, the label, and the blurb.
 - The page column, which a wide page widens to the top band from the desktop tier, and the chapter rail.
 - The one reveal of the site, the week line of a page with no hero, and the error line.
 - The Announcement, the bottom sheet on the shared Sheet that introduces one new feature: an art slot, an eyebrow, a title, one line, the link, and "Not now". The use fills the art and the copy, and passes the site name.
@@ -19,6 +19,6 @@ The browser storage: `scene-canvas.ts` reads and writes `window.localStorage` fo
 
 - It holds no primitive. The shadcn primitives live in `site/ui/`.
 - It holds no shell or photo. The top band, the menu sheet, and the theme button live in `site/shell/`, and the page passes the src of each avatar and headshot to the photo frame.
-- Most parts serve two or more pages. `tag.tsx` and `error-line.tsx` serve one page today.
+- Most parts serve two or more pages. `error-line.tsx` serves one page today.
 - It builds no route. The page passes each href, and a part only shows it (ADR 0012).
 - It reads no file, no env, and no config, and it calls no loader (ADR 0012).

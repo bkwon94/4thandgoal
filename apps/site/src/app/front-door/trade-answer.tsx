@@ -24,8 +24,8 @@ import { type SellList, SellListView } from "./sell-list";
 import type { SellHigh, TradeAnswer, TradeForm } from "./trade-api";
 import { TradeBlockView, type TradeBlock, type TradeOffer } from "./trade-block";
 
-export const TOP_BULLETS = 3;
-export const TOP_OFFER_BULLETS = 2;
+const TOP_BULLETS = 3;
+const TOP_OFFER_BULLETS = 2;
 
 const SCALE: readonly Lean[] = ["Pass", "Lean no", "Gut call", "Lean yes", "Send it"];
 const LEAN_COLOR: Record<Lean, string> = {
@@ -96,7 +96,7 @@ function PageLink({ href, label, delay = 0.3 }: { href: string; label: string; d
 
 const names = (players: { name: string }[]) => players.map((player) => player.name).join(", ");
 
-export function fairnessLine(doc: AnalyzeResponse): string {
+function fairnessLine(doc: AnalyzeResponse): string {
   const fairness = doc.fairness;
   if (!fairness || fairness.state === "fair") return "A fair trade for both teams.";
   const helped = doc.trade.sides.filter((side) => side.roster_id !== fairness.gives_more);

@@ -1,23 +1,8 @@
 import { AnimatePresence, motion, useIsPresent } from "framer-motion";
-import { useSyncExternalStore } from "react";
 import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { cn } from "@cpc/design/lib/utils";
 
 const TABLET = "(min-width: 40rem)";
-
-function onTierChange(change: () => void): () => void {
-  const query = window.matchMedia(TABLET);
-  query.addEventListener("change", change);
-  return () => query.removeEventListener("change", change);
-}
-
-export function useTabletUp(): boolean {
-  return useSyncExternalStore(
-    onTierChange,
-    () => window.matchMedia(TABLET).matches,
-    () => false,
-  );
-}
 
 export function Bar({ value, className }: { value: number | null; className?: string }) {
   return (

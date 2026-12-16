@@ -118,7 +118,7 @@ function Slots({
   );
 }
 
-export function HeroFrame({
+function HeroFrame({
   label,
   className,
   art,

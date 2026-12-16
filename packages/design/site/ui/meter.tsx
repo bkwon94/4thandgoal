@@ -1,5 +1,5 @@
 /**
- * Meter built on the ui-sdk Meter: the root with the meter role, the track, the fill, the label, and the value.
+ * Meter built on the ui-sdk Meter: the root with the meter role, the track, and the fill.
  * It is the one place the site imports the ui-sdk Meter. The root reads the value, the range, and its name to a screen reader.
  * Use it when: a bar shows one reading within a known range, such as the share of the points of a game.
  * Do not use it when: the bar is a picture of a number that the page writes next to it. Use `BarFill` with `aria-hidden`.
@@ -10,9 +10,7 @@ import * as React from "react";
 import {
   Meter as SdkMeter,
   MeterIndicator as SdkMeterIndicator,
-  MeterLabel as SdkMeterLabel,
   MeterTrack as SdkMeterTrack,
-  MeterValue as SdkMeterValue,
 } from "@ui-sdk/react/meter";
 
 function Meter(props: React.ComponentProps<typeof SdkMeter>) {
@@ -27,12 +25,4 @@ function MeterIndicator(props: React.ComponentProps<typeof SdkMeterIndicator>) {
   return <SdkMeterIndicator {...props} />;
 }
 
-function MeterLabel(props: React.ComponentProps<typeof SdkMeterLabel>) {
-  return <SdkMeterLabel {...props} />;
-}
-
-function MeterValue(props: React.ComponentProps<typeof SdkMeterValue>) {
-  return <SdkMeterValue {...props} />;
-}
-
-export { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue };
+export { Meter, MeterIndicator, MeterTrack };

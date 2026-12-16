@@ -10,7 +10,7 @@ import type { Avatars } from "../page/sim-page";
 import type { ReplayWeek, StandingRow, WeekTeam } from "../replay/season";
 import type { Mark } from "./steps";
 
-export const FLIP: Transition = { type: "spring", bounce: 0, duration: 0.55 };
+const FLIP: Transition = { type: "spring", bounce: 0, duration: 0.55 };
 export const FLIGHT: Transition = { type: "spring", bounce: 0.12, duration: 0.7 };
 const SWAP: Transition = { duration: 0.2, ease: EASE_OUT };
 

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { type ApiTarget, fetchTradeWire, type WireTrade } from "./api";
 import { getPassphrase } from "./passphrase";
 
-export const POLL_MS = 10_000;
+const POLL_MS = 10_000;
 
 export type TradeWire = { trades: WireTrade[] | null; failed: boolean; readAt: number | null };
 

@@ -6,7 +6,6 @@ import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 const HOLD_MS = 2500;
 const SWAP_MS = 150;
 const GAP_MS = 50;
-export const LINE_SWAP_MS = SWAP_MS + GAP_MS;
 const SCROLL_DELAY_MS = 600;
 const SCROLL_MS = 1300;
 

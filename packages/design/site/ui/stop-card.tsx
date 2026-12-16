@@ -87,4 +87,4 @@ function StopCardLine(props: React.ComponentProps<typeof PopoverDescription>) {
 }
 
 export { StopCard, StopCardContent, StopCardLine, StopCardTitle };
-export type { StopCardDismissDetails, StopCardDismissReason };
+export type { StopCardDismissReason };

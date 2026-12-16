@@ -3,7 +3,6 @@ import type * as schema from "./week";
 
 export type ByePlayer = z.infer<typeof schema.byePlayerSchema>;
 export type Team = z.infer<typeof schema.teamSchema>;
-export type PlayerLine = z.infer<typeof schema.playerLineSchema>;
 export type MatchupSide = z.infer<typeof schema.matchupSideSchema>;
 export type Pick = z.infer<typeof schema.pickSchema>;
 export type GameChanger = z.infer<typeof schema.gameChangerSchema>;

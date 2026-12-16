@@ -7,8 +7,8 @@ export const PASSED_TEXT = "The trade deadline has passed";
 const SECOND = 1000;
 const HOUR = 3600 * SECOND;
 const DAY = 24 * HOUR;
-export const LAST_HOURS_MS = 3 * HOUR;
-export const ENDS_AFTER_MS = DAY;
+const LAST_HOURS_MS = 3 * HOUR;
+const ENDS_AFTER_MS = DAY;
 
 const two = (n: number) => String(n).padStart(2, "0");
 

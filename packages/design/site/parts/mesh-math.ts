@@ -45,7 +45,7 @@ export function meshNodes(
   return { cols, rows, x, y };
 }
 
-export const TURN_MS = 1250;
+const TURN_MS = 1250;
 
 export function turnPulls(since: number, count: number, peak: number): number[] {
   const pulls = new Array<number>(count).fill(0);

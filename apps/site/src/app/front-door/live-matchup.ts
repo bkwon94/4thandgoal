@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { type MatchupBlock, matchupBlockSchema } from "@/lib/data/blocks/matchup-schema";
 import { type AskTarget, postClient } from "./ask-api";
 
-export const LIVE_MATCHUP_TOPIC = "next_matchup";
+const LIVE_MATCHUP_TOPIC = "next_matchup";
 
 export function liveMatchupOf(text: string): MatchupBlock | null {
   for (const line of text.split("\n")) {

@@ -26,9 +26,6 @@ export function resultName({ game, median }: Result): string {
 
 export const chanceText = (chance: number) => `${Math.round(chance)}% likely`;
 
-export const winsText = (wins: number) =>
-  wins === 0 ? "No wins" : wins === 1 ? "+1 win" : `+${wins} wins`;
-
 export function roundName(index: number, count: number): string {
   if (index === count - 1) return "Final";
   if (index === count - 2) return "Semifinals";

@@ -8,8 +8,8 @@ import { whatIfAnswerSchema } from "../schema/what-if";
 import type { WhatIfAnswer } from "../schema/sim-types";
 import { WhatIfError, type WhatIfApi, type WhatIfAsk } from "../lib/what-if-api";
 
-export const winAbove = whatIfAnswerSchema.parse(winAboveJson);
-export const lossBelow = whatIfAnswerSchema.parse(lossBelowJson);
+const winAbove = whatIfAnswerSchema.parse(winAboveJson);
+const lossBelow = whatIfAnswerSchema.parse(lossBelowJson);
 export const tryIt = whatIfAnswerSchema.parse(tryItJson);
 export const elevenWinAbove = whatIfAnswerSchema.parse(elevenWinAboveJson);
 export const elevenLossBelow = whatIfAnswerSchema.parse(elevenLossBelowJson);

@@ -80,7 +80,7 @@ type TradeFinderProps = {
   locked?: boolean;
 };
 
-export function findBody(
+function findBody(
   season: number,
   asker: number,
   partner: number | null,
@@ -250,7 +250,7 @@ function waitLine(step: number, line: string): string {
   return `${Math.min(step, FIND_STEPS)} of ${FIND_STEPS} · ${line}`;
 }
 
-export function weighLine(trade: ShortlistTrade): string {
+function weighLine(trade: ShortlistTrade): string {
   const line = (key: "name" | "last") =>
     `Weighing ${trade.gives.map((p) => p[key]).join(", ")} for ${trade.gets.map((p) => p[key]).join(", ")}`;
   const full = line("name");

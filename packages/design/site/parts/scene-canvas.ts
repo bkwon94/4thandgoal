@@ -22,9 +22,9 @@ import {
   settleAt,
 } from "./scene-motion";
 
-export type SceneColors = { accent: string; onDark: string; muted: string };
+type SceneColors = { accent: string; onDark: string; muted: string };
 
-export type SceneState = "idle" | "settle" | "rest" | "drift";
+type SceneState = "idle" | "settle" | "rest" | "drift";
 
 const HINT_KEY = "cpc-scene-hint-seen";
 

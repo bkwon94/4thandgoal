@@ -1,14 +1,14 @@
 import type { SceneBox, ScenePoint } from "./scene-math";
 
 export const SETTLE_MS = 1500;
-export const LINES_MS = 250;
+const LINES_MS = 250;
 export const REST_MS = SETTLE_MS + LINES_MS;
 
 export type ScenePhase = "settle" | "rest";
 
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
-export function easeOut(t: number): number {
+function easeOut(t: number): number {
   return 1 - (1 - clamp01(t)) ** 4;
 }
 

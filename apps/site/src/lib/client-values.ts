@@ -25,7 +25,7 @@ export type ClientValues = {
 
 export type MenuItem = { page: "home"; label?: string } | { package: PackageName; label?: string };
 
-export type ClientMenu = { items: MenuItem[] };
+type ClientMenu = { items: MenuItem[] };
 
 export type MenuLinks = Partial<Record<PackageName, () => Destination | null>>;
 

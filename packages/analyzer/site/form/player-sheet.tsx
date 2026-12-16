@@ -14,10 +14,10 @@ import type { Get } from "../lib/trade";
 import { cn } from "@cpc/design/lib/utils";
 import { Sheet } from "./sheet";
 
-export const POSITIONS = ["All", "QB", "RB", "WR", "TE", "DEF"] as const;
+const POSITIONS = ["All", "QB", "RB", "WR", "TE", "DEF"] as const;
 type Position = (typeof POSITIONS)[number];
 
-export type Source = { sideId: number; team: Team };
+type Source = { sideId: number; team: Team };
 
 type PlayerSheetProps = {
   open: boolean;

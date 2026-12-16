@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const managerTeamSchema = z.object({
+const managerTeamSchema = z.object({
   name: z.string(),
   owner: z.string(),
   avatar_url: z.string().nullable(),
@@ -30,21 +30,21 @@ export const moveWeekSchema = z.object({
   trades: z.array(moveTradeSchema),
 });
 
-export const movesSchema = z.object({
+const movesSchema = z.object({
   adds: z.number(),
   drops: z.number(),
   trades: z.number(),
   weeks: z.array(moveWeekSchema),
 });
 
-export const bestAddSchema = managerPlayerSchema.extend({
+const bestAddSchema = managerPlayerSchema.extend({
   week: z.number(),
   points: z.number(),
   projection: z.number(),
   games: z.number(),
 });
 
-export const topPerformerSchema = managerPlayerSchema.extend({
+const topPerformerSchema = managerPlayerSchema.extend({
   points: z.number(),
   games: z.number(),
   per_game: z.number(),
@@ -57,7 +57,7 @@ export const seasonWeekSchema = z.object({
   won: z.boolean().nullable(),
 });
 
-export const benchWorstSchema = z.object({
+const benchWorstSchema = z.object({
   week: z.number(),
   points: z.number(),
   player_id: z.string(),
@@ -66,14 +66,14 @@ export const benchWorstSchema = z.object({
 
 export const benchSchema = z.object({ total: z.number(), worst: benchWorstSchema.nullable() });
 
-export const awardCountsSchema = z.object({
+const awardCountsSchema = z.object({
   top_scorer: z.number(),
   mvb: z.number(),
   game_changer: z.number(),
   underperformer: z.number(),
 });
 
-export const slotRankSchema = z.object({
+const slotRankSchema = z.object({
   position: z.enum(["QB", "RB", "WR", "TE"]),
   rank: z.number(),
   depth: z.enum(["stacked", "deep", "fine", "thin"]),

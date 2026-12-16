@@ -1,16 +1,7 @@
-export const BASE_ROLES = [
-  "accent",
-  "band",
-  "page",
-  "card",
-  "raised",
-  "text",
-  "muted",
-  "grid",
-] as const;
-export type BaseRole = (typeof BASE_ROLES)[number];
+const BASE_ROLES = ["accent", "band", "page", "card", "raised", "text", "muted", "grid"] as const;
+type BaseRole = (typeof BASE_ROLES)[number];
 
-export const DERIVED_ROLES = [
+const DERIVED_ROLES = [
   "accent_text",
   "accent_ink",
   "accent_glow",
@@ -25,25 +16,23 @@ export const DERIVED_ROLES = [
   "rule_dark",
   "chip_dark",
 ] as const;
-export type DerivedRole = (typeof DERIVED_ROLES)[number];
+type DerivedRole = (typeof DERIVED_ROLES)[number];
 export type Role = BaseRole | DerivedRole;
 
-export const SETS = ["light", "dark"] as const;
+const SETS = ["light", "dark"] as const;
 export type SetName = (typeof SETS)[number];
 
-export type Hex = string;
+type Hex = string;
 
-export type Mix = { mix: Role; percent: number; over: Role | "transparent" };
+type Mix = { mix: Role; percent: number; over: Role | "transparent" };
 
-export type Formula = Hex | { role: Role } | Mix;
+type Formula = Hex | { role: Role } | Mix;
 
 export type ColorSet = Record<BaseRole, Hex> & {
   derived?: Partial<Record<DerivedRole, Hex | Mix>>;
 };
 
 export type BrandFile = { light: ColorSet; dark: ColorSet };
-
-export type CopyFile = { site_name: string; masthead: string; tagline: string };
 
 const TOKEN: Record<Role, string> = {
   accent: "accent",
@@ -83,7 +72,7 @@ export function setsOf(brand: BrandFile): SetName[] {
   return SETS.filter((name) => brand[name] !== undefined);
 }
 
-export function formulasOf(brand: BrandFile, name: SetName): Record<Role, Formula> {
+function formulasOf(brand: BrandFile, name: SetName): Record<Role, Formula> {
   const set = brand[name];
   const formulas = {} as Record<Role, Formula>;
   for (const role of BASE_ROLES) formulas[role] = set[role];
@@ -103,10 +92,7 @@ function cssValue(formula: Formula): string {
   return `color-mix(in srgb, ${cssVar(formula.mix)} ${formula.percent}%, ${cssVar(formula.over)})`;
 }
 
-export const STATUS_TINTS: Record<
-  SetName,
-  Record<"in-tint" | "in-ink" | "out-tint" | "out-ink", Hex>
-> = {
+const STATUS_TINTS: Record<SetName, Record<"in-tint" | "in-ink" | "out-tint" | "out-ink", Hex>> = {
   light: { "in-tint": "#e2f3e7", "in-ink": "#1a6532", "out-tint": "#fbe4e1", "out-ink": "#a52e25" },
   dark: { "in-tint": "#16301f", "in-ink": "#8fd4a4", "out-tint": "#3a1a18", "out-ink": "#f2a59e" },
 };

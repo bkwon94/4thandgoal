@@ -19,7 +19,7 @@ const BLADE_W = SIZE * 0.07;
 const BLADE_H = SIZE * 0.14;
 const BLADE_STAGGER_MS = 22;
 
-export function litCount(rank: number, teams: number): number {
+function litCount(rank: number, teams: number): number {
   return Math.max(0, Math.min(teams, teams + 1 - rank));
 }
 

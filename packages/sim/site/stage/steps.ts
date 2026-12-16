@@ -6,9 +6,7 @@ export type Step =
   | { screen: "champion"; ms: number }
   | { screen: "week"; kind: "before" | "games" | "after"; ms: number };
 
-export type Screen = Step["screen"];
-
-export const HOLD = {
+const HOLD = {
   start: 900,
   week: 1500,
   cut: 1800,

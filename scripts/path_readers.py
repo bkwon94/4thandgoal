@@ -57,6 +57,8 @@ READERS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (f"{SITE}scripts/test-scope.mjs", (SITE_UNIT,)),
     (f"{SITE}scripts/client-build.mjs", (SITE_UNIT, f"{SRC}app/site-pages.test.tsx")),
     (f"{SITE}bun-test-timings.json", (f"{SITE}scripts/test-scope.test.mjs",)),
+    (f"{SITE}knip.json", (f"{SITE}scripts/knip-lane.test.mjs",)),
+    (f"{SRC}app/_routes/**", (f"{SITE}scripts/knip-lane.test.mjs",)),
     (f"{SRC}fixtures/free-answer/**", FREE),
     (f"{SRC}fixtures/personal-answer/**", PERSONAL),
     (f"{SRC}fixtures/suggestions/**", (f"{SRC}app/page-suggestions.test.tsx",)),

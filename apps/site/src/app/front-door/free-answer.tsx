@@ -24,9 +24,9 @@ import { QUICK, SLOW, SMOOTH, STAGGER, VERY_SLOW, fadeIn } from "./motion";
 import { Steps } from "./steps";
 import { TextBlock, textWords } from "./text-block";
 
-export const HOLD_MS = 2 * SLOW * 1000;
+const HOLD_MS = 2 * SLOW * 1000;
 
-export const SETTLE_MS = 2 * SLOW * 1000;
+const SETTLE_MS = 2 * SLOW * 1000;
 
 export function useAnswerStream<V extends FreeView>({
   target,

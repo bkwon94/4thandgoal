@@ -29,7 +29,7 @@ function runsOf(line: string): TextRun[] {
   return runs;
 }
 
-export function textParts(text: string): TextPart[] {
+function textParts(text: string): TextPart[] {
   const parts: TextPart[] = [];
   let lines: string[] = [];
   const endParagraph = () => {

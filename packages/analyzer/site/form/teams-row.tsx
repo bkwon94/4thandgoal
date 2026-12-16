@@ -7,7 +7,7 @@ import { AVATAR_FALLBACK } from "@cpc/league/images";
 import type { Team } from "../lib/api";
 import { MAX_SIDES } from "../lib/trade";
 
-export type Slot = { id: number; title: string; team: Team | undefined };
+type Slot = { id: number; title: string; team: Team | undefined };
 
 type TeamsRowProps = {
   slots: Slot[];

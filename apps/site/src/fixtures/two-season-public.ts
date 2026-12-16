@@ -5,7 +5,7 @@ import { weekPageJson } from "@/fixtures/week-page-json";
 import { managers } from "@cpc/managers/fixtures/managers";
 import { rankings } from "@cpc/rankings/fixtures/rankings";
 
-export const TWO_SEASONS = ["2026", "2027"];
+const TWO_SEASONS = ["2026", "2027"];
 
 export function twoSeasonPublic(): string {
   const root = mkdtempSync(join(tmpdir(), "two-seasons-"));

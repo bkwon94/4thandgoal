@@ -10,7 +10,7 @@ export type Step = { line: string; done: boolean };
 
 export const FIRST_LINE = "Reading the league";
 
-export const INTENT_MS = SLOW * 1000;
+const INTENT_MS = SLOW * 1000;
 
 export function useIntentDelay(ms = INTENT_MS): boolean {
   const [passed, setPassed] = useState(false);

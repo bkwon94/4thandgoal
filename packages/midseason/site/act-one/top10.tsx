@@ -11,7 +11,7 @@ import { ReportChapter } from "../report/report-chapter";
 import type { PositionBoard, Top10Chapter, TopPlayer } from "../schema/midseason-types";
 import { stableId } from "@cpc/design/lib/stable-id";
 
-export const FIRST_POSITION = "RB";
+const FIRST_POSITION = "RB";
 
 // WARNING: The Sleeper CDN has no DEF headshot, because a DEF id is its NFL team, so a DEF frame shows the team initials.
 const DEFENSE = "DEF";

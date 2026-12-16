@@ -30,14 +30,14 @@ type Result = Card["results"][number];
 const keyOf = ({ game, median }: Pick<Result, "game" | "median">) =>
   median === null ? game : `${game}-${median}`;
 
-export function resultWords({ game, median }: Pick<Result, "game" | "median">): string {
+function resultWords({ game, median }: Pick<Result, "game" | "median">): string {
   const win = game === "win";
   if (median === null) return win ? "Win" : "Lose";
   if (median === "above") return win ? "Win and beat the median" : "Lose, but beat the median";
   return win ? "Win, but miss the median" : "Lose and miss the median";
 }
 
-export function tieText(sim: WeekSim, gap: NonNullable<CardGoal["tiebreak"]>): string {
+function tieText(sim: WeekSim, gap: NonNullable<CardGoal["tiebreak"]>): string {
   const side = gap.points >= 0 ? "lead" : "trail";
   return `Points For break a tie. You ${side} ${nameOf(sim, gap.roster_id)} by ${Math.abs(gap.points).toFixed(1)}.`;
 }

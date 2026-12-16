@@ -60,7 +60,7 @@ const STATUS_WORDS: Record<string, string> = {
   DNR: "Did not report",
 };
 
-export function absentText(absent: Absent): string {
+function absentText(absent: Absent): string {
   const status = STATUS_WORDS[absent.status] ?? absent.status;
   const part =
     absent.body_part && absent.status !== "Bye" ? ` (${absent.body_part.toLowerCase()})` : "";
@@ -77,7 +77,7 @@ export function kickoffText(ms: number): string {
   }).format(new Date(ms));
 }
 
-export const swapsLabel = (count: number) => `With ${count} ${count === 1 ? "Swap" : "Swaps"}`;
+const swapsLabel = (count: number) => `With ${count} ${count === 1 ? "Swap" : "Swaps"}`;
 
 export function lineupText(block: LineupBlock): string {
   const rows = block.rows.map(
