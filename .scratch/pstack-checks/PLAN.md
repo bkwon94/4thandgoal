@@ -14,7 +14,7 @@ Seven PRs do the repo work. Each one is independent and branches from `main`.
 | PR-1 | Pyright checks the whole source of each Python member | none | none: it widens a check that exists, and changes no output |
 | PR-2 | A dead code check of the Python source with vulture | none | none: it adds one check and deletes 3 unused names |
 | PR-3 | A dead code check of the site with knip | none | Brian reads it before the merge: it deletes files and exports of the site |
-| PR-4 | A lint rule: a site package imports no app code | none | none: it adds one lint rule with no offense on `main` |
+| PR-4 | The lint stops a site package that imports another package or the app | none | none: it widens a lint rule that exists, with no offense on `main` |
 | PR-5 | A mutation command for the grade and the season sim | none | none: the command is in no check and no hook |
 | PR-6 | A comment step in `4ag:build` and `4ag:fix` | none | Brian reads it before the merge: it sets how each later build runs |
 | PR-7 | The agent text loses each claim that a check holds | none | Brian reads it before the merge: it changes the text that each session loads |
@@ -40,7 +40,7 @@ Facts 1, 3, 4, 6, and 10, and the grade numbers of fact 8, are from `main` at `3
 3. **vulture 2.16 gives 3 findings at 80% confidence and 111 at 60%.** Run: `uvx vulture packages/*/python/src apps/api/src apps/pipeline/src --min-confidence 80`. It takes 1.4 s. The 3 are the unused variable `mtime_ns`: two in `analyzer/trade_splits.py`, one in `league/nflverse.py`. At 60%, 76 of the 111 are "unused variable", which is the usual false alarm on a model field. So the check runs at 80%.
 4. **knip 6.55.0 with no config is not usable, and it is fast.** Run: `pnpm dlx knip` in `apps/site`, 4.1 s. It gives 180 unused files, 110 unused exports, 14 unused types, and 7 unused dependencies. Most of the 180 are entry files that knip does not know: test files, `scripts/*.mjs`, `properties/`, and `e2e/`. With no client build, it also gives an unresolved import for each `@/generated/*` path. So PR-3 starts with a config, and the true count comes after it.
 5. **The Python side already has its import-boundary check.** `apps/pipeline/tests/test_layers.py` reads each import with `ast` against the layer map of ADR 0010. `tests/test_imports.py` of each package imports each module in an env that holds only its allowed packages. So this plan adds no Python boundary check.
-6. **The site side has one gap.** Run: `rg` on each import of `packages/*/site`. Each `@cpc/<name>` import names a package that the `package.json` lists: 0 offenses. 8 lines import `apps/site/src/fixtures/` by a relative path, each for fixture JSON. No lint rule stops a package from an import of app code by a relative path.
+6. **The site side has two gaps.** A test of `component-rule.test.ts` fails on an import of the app through `@/` in each package file. The lint stops a relative import of the app in package test files only. No check stops one site package from an import of another. Run on 2026-12-16: a planted file in `packages/week/site/chapters/` imported `@cpc/sim/x`, `../../../sim/site/x`, and app code by a relative path, and the lint passed. With wider patterns in `no-restricted-imports` of `.oxlintrc.json`, the lint failed on each of the three, and passed an import of `@cpc/design` and of a fixture JSON file. With the planted file gone, the whole site had 0 offenses. The regex of oxlint has no look-ahead, so the relative pattern names each package.
 7. **mutmut 3 runs here, with named test files only.** Run: `uv run --exact --package cpc-sim --with mutmut mutmut run` with `[tool.mutmut]` in the `pyproject.toml`. With the whole `tests/` folder it fails: the rule tests find their modules through a fixed path in `conftest.py`, and the copy under `mutants/` is one level deeper. With one named test file it passes.
 8. **The mutation numbers.** `clinch.py`, `goals.py`, and `percent.py` of sim with `tests/test_clinch.py`: 498 mutants in 69 s, 397 killed, 99 survived, 2 timed out. `managers/grade.py` with `tests/test_properties_grade.py`: 414 mutants in 7 s, 40 killed, 20 survived, and 354 that no test of the package reaches. `sim/season.py` with `tests/test_season.py`: 1535 mutants, and 159 ran in 200 s, so the whole file needs about 32 minutes. So a mutation run is a command on request, never a hook step or a PR gate.
 9. **No script can decide the comment rule.** Run: `git show` of the last 30 merges of `main`. They add 574 comment lines. The source holds 7456 comment lines and 53 suppression lines. The rule keeps a comment that an external dependency forces, and a script cannot tell that one from the rest. So the step is the pstack agent `comment-sicko` on the diff of one PR. A sweep of the whole repo stays out of scope, as in the draft.
@@ -119,26 +119,26 @@ Then: the session record shows that each `expect` command of the recipe passes, 
 
 - [ ] Perf: Metric: the seconds of one knip run. Probe: `time pnpm --dir apps/site exec knip --no-progress`. Baseline, measured on `main` with no config: 4.1 s. It fails when the run takes more than 15 s.
 
-## PR-4: A lint rule: a site package imports no app code
+## PR-4: The lint stops a site package that imports another package or the app
 
 - [ ] Depends on: none
-- [ ] Files: a new rule file and its test in `packages/design/lint/rules/`, `packages/design/lint/plugin.mjs`, the oxlint config of the site, `AGENTS.md` (one row of the rule table).
-- [ ] Change: Add the lint rule `design/no-app-import`. It fails on an import in `packages/*/site` whose path resolves under `apps/`, except a path under `apps/site/src/fixtures/`. The error text says to move the code to a package. Add the row "A site package imports no app code" to the rule table.
-- [ ] Result: A package that imports app code fails the lint. The 8 fixture imports of today pass.
-- [ ] Unit: the test of the rule proves one offense, one fixture import that passes, and one `@cpc/<name>` import that passes. `make check-fast BASE=main` passes.
+- [ ] Files: `.oxlintrc.json`, `apps/site/src/site-test-rule.test.ts` or a new test beside it, fixtures in `packages/design/lint/fixtures/`, `AGENTS.md` (one row of the rule table).
+- [ ] Change: Widen `no-restricted-imports` for each file of `packages/*/site`. A site package imports only itself by a short relative path, `@cpc/design`, and `@cpc/league`. It imports no other package by name or by a relative path, and nothing of the app except `apps/site/src/fixtures/`. Keep the rule on `@ui-sdk` and the error text for package tests as they are. Write no custom rule. A test fails when `packages/` holds a site package that the relative pattern does not name. Add the row "A site package imports only the design and the league packages" to the rule table.
+- [ ] Result: The site side holds the same boundary as the Python side: one feature package never imports another.
+- [ ] Unit: a fixture proves one offense for each of three imports: another package by name, another package by a relative path, and app code by a relative path. It proves a pass for `@cpc/design`, `@cpc/league`, and a fixture JSON file. `make check-fast BASE=main` passes.
 - [ ] Live:
 
-AT-9: The lint passes on the site and its packages with the rule on
+AT-9: The lint passes on the site and its packages
 Flow: none: the test runs the lint command of the site app.
-When: at the root of the PR worktree, run `pnpm --dir apps/site lint`, then `echo "exit: $?"`. Then run `rg -n "no-app-import" packages/design/lint/plugin.mjs`.
-Then: the lint output ends with `exit: 0`. The `rg` output shows one line or more of `plugin.mjs`.
+When: at the root of the PR worktree, run `pnpm --dir apps/site lint`, then `echo "exit: $?"`.
+Then: the output names no file with an error, and it ends with `exit: 0`.
 
-AT-10: An import of app code from a package fails the lint
+AT-10: An import of another package or of app code fails the lint
 Flow: none: the test runs the lint command of the site app.
-When: in the PR worktree, add the line `import "../../../../apps/site/src/app/site-pages";` at the start of `packages/week/site/fixtures/week-page.ts`. Run `pnpm --dir apps/site lint`, then `echo "exit: $?"`. Then run `git checkout packages/week/site/fixtures/week-page.ts`. Do not commit the line.
-Then: the output names `week-page.ts` and the rule `design/no-app-import`, and it ends with an exit code that is not 0.
+When: in the PR worktree, write the file `packages/week/site/chapters/planted.ts` with three lines: `import "@cpc/sim/x";`, then `import "../../../sim/site/x";`, then `import "../../../../apps/site/src/app/site-pages";`. Run `pnpm --dir apps/site lint`, then `echo "exit: $?"`. Then delete the file. Do not commit it.
+Then: the output names `planted.ts` at line 1, line 2, and line 3, each with the rule `no-restricted-imports`. It ends with an exit code that is not 0.
 
-- [ ] Perf: n/a: one more rule in the oxlint run that exists adds no measured time.
+- [ ] Perf: n/a: more patterns in a lint rule that exists add no measured time.
 
 ## PR-5: A mutation command for the grade and the season sim
 
