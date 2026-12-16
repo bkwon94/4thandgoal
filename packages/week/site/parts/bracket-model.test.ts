@@ -14,11 +14,13 @@ import {
   outcomeText,
   pendingName,
   placeGames,
+  pairKey,
   playoffRound,
   roundName,
   score,
   treeRounds,
   weekByes,
+  weekGameNames,
   weekGames,
 } from "./bracket-model";
 
@@ -42,7 +44,7 @@ describe("the names of the rounds and the games", () => {
     expect(losers.map(({ round }) => roundName("losers", round, losers))).toEqual([
       "Round 1",
       "Round 2",
-      "Last place game",
+      "Last place",
     ]);
   });
 
@@ -80,6 +82,28 @@ describe("the names of the rounds and the games", () => {
 
   it("names no round for a regular week", () => {
     expect(playoffRound({ ...playoff15, bracket: undefined })).toBeNull();
+  });
+});
+
+describe("the names of the games of next week", () => {
+  it("names each game of week 16 by its bracket, so the semifinal and the toilet bowl differ", () => {
+    const names = weekGameNames(bracket(playoff15), 16, TEAMS);
+    expect(names).toEqual({
+      [pairKey(1, 4)]: "Semifinal",
+      [pairKey(2, 8)]: "Semifinal",
+      [pairKey(10, 12)]: "5th place",
+      [pairKey(7, 5)]: "Toilet bowl, round 2",
+      [pairKey(3, 11)]: "Toilet bowl, round 2",
+      [pairKey(9, 6)]: "7th place",
+    });
+  });
+
+  it("names the final, the 3rd place game, and the last place game of week 17", () => {
+    const names = weekGameNames(bracket(playoff16), 17, TEAMS);
+    expect(names[pairKey(1, 8)]).toBe("Final");
+    expect(names[pairKey(2, 4)]).toBe("3rd place");
+    expect(names[pairKey(3, 7)]).toBe("Last place game");
+    expect(names[pairKey(5, 11)]).toBe("9th place");
   });
 });
 

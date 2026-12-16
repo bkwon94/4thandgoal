@@ -32,7 +32,7 @@ const isSemifinal = (kind: BracketKind, round: number, rounds: BracketRound[]) =
 
 /* The name of a round of the tree: the last round holds the final or the last place game. */
 export function roundName(kind: BracketKind, round: number, rounds: BracketRound[]): string {
-  if (round === lastRound(rounds)) return kind === "winners" ? "Final" : "Last place game";
+  if (round === lastRound(rounds)) return kind === "winners" ? "Final" : "Last place";
   if (isSemifinal(kind, round, rounds)) return "Semifinals";
   return `Round ${round}`;
 }
@@ -134,6 +134,28 @@ export function feeOf(fees: Fees | undefined, rosterId: number): Owed | null {
 /* A fee that the last place game still decides is the smaller fee at least. */
 export const feeText = (owed: Owed) =>
   owed.final ? `Pays $${owed.amount}` : `Owes at least $${owed.amount}`;
+
+/* The name of each game of a week by its two roster ids, lower id first, such as "Semifinal" or "Toilet bowl, round 2".
+   A card of Next week shows it, so a reader can tell the games of the two brackets apart. */
+export function weekGameNames(
+  bracket: { winners: BracketRound[]; losers: BracketRound[] },
+  week: number,
+  teams: number,
+): Record<string, string> {
+  const names: Record<string, string> = {};
+  for (const kind of ["winners", "losers"] as const)
+    for (const game of weekGames(bracket[kind], week)) {
+      if (game.a === null || game.b === null) continue;
+      const name = gameName(kind, game, bracket[kind], teams);
+      const label =
+        kind === "losers" && game.place === null ? `Toilet bowl, ${name.toLowerCase()}` : name;
+      names[pairKey(game.a.team.roster_id, game.b.team.roster_id)] = label;
+    }
+  return names;
+}
+
+/* The key of a pair of rosters, lower id first. */
+export const pairKey = (a: number, b: number) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 
 /* The round of the winners bracket in the page week, such as "Semifinals", or null for a regular week. */
 export function playoffRound(page: Pick<WeekPage, "week" | "bracket">): string | null {

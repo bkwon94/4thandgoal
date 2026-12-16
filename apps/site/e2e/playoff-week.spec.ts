@@ -32,8 +32,8 @@ const ROUTES = playoffRoutes();
 const THEMES: readonly Theme[] = ["light", "dark"];
 const SIZES = [
   { width: 390, height: 660, browser: "webkit" },
-  { width: 810, height: 980, browser: "chromium" },
-  { width: 1080, height: 740, browser: "chromium" },
+  { width: 810, height: 980, browser: "webkit" },
+  { width: 1080, height: 740, browser: "webkit" },
   { width: 1280, height: 800, browser: "chromium" },
 ] as const;
 
@@ -80,6 +80,72 @@ function layoutFaults(page: Page): Promise<string[]> {
   });
 }
 
+/* Each header of a bracket that breaks onto a second line: a round title, or the header of a place game. */
+function wrappedHeaders(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
+    [...document.querySelectorAll("[data-bracket-header]")].flatMap((header) => {
+      const parts = [...header.children].filter((part) => part.getBoundingClientRect().height > 1);
+      const tops = new Set(parts.map((part) => Math.round(part.getBoundingClientRect().top)));
+      const tall = parts.some(
+        (part) =>
+          part.getBoundingClientRect().height > parseFloat(getComputedStyle(part).lineHeight) * 1.5,
+      );
+      return tops.size > 1 || tall ? [`"${header.textContent}" wraps`] : [];
+    }),
+  );
+}
+
+/* Each line between two rounds that ends in the air, from the tablet tier. The elbow of a pair meets in the middle of
+   the pair, and the line into the fed game starts where the elbow is and at the height of the middle of its box. */
+function looseLines(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const faults: string[] = [];
+    const line = (game: Element, kind: string) => {
+      const el = game.querySelector(`:scope > [data-line="${kind}"]`);
+      const box = el?.getBoundingClientRect();
+      return box && box.width > 0 && box.height > 0 ? box : null;
+    };
+    for (const tree of document.querySelectorAll('ul[aria-label="The tree"]')) {
+      const columns = [...tree.children].map((column) => [
+        ...column.querySelectorAll("[data-tree-game]"),
+      ]);
+      for (let index = 0; index + 1 < columns.length; index++) {
+        const [games, fed] = [columns[index], columns[index + 1]];
+        for (const game of games)
+          if (line(game, "out") === null)
+            faults.push(`a game of column ${index + 1} has no line out`);
+        if (fed.length * 2 !== games.length) continue;
+        for (let pair = 0; pair < fed.length; pair++) {
+          const top = line(games[pair * 2], "elbow");
+          const bottom = line(games[pair * 2 + 1], "elbow");
+          const into = line(fed[pair], "in");
+          const box = fed[pair].firstElementChild!.getBoundingClientRect();
+          const middle = box.top + box.height / 2;
+          if (top === null || bottom === null || into === null) {
+            faults.push(`the elbow into column ${index + 2} is missing`);
+            continue;
+          }
+          if (Math.abs(top.bottom - bottom.top) > 1.5)
+            faults.push(
+              `the elbow of column ${index + 1} has a gap of ${bottom.top - top.bottom}px`,
+            );
+          if (Math.abs(top.bottom - middle) > 1.5)
+            faults.push(
+              `the elbow of column ${index + 1} meets ${top.bottom - middle}px off the middle of the box it feeds`,
+            );
+          if (
+            Math.abs(into.top - middle) > 1.5 ||
+            Math.abs(into.left - top.left) > 1.5 ||
+            Math.abs(into.right - box.left) > 1.5
+          )
+            faults.push(`the line into column ${index + 2} does not join the elbow and the box`);
+        }
+      }
+    }
+    return faults;
+  });
+}
+
 for (const size of SIZES) {
   // The engine of a size is a launch of its own, because a describe group cannot change the browser of its tests.
   test.describe(`playoff week at ${size.width}x${size.height}`, () => {
@@ -109,7 +175,8 @@ for (const size of SIZES) {
             .locator('button[aria-controls^="recap-"]:not([aria-label])')
             .all())
             await head.click();
-          const faults = await layoutFaults(page);
+          const faults = [...(await layoutFaults(page)), ...(await wrappedHeaders(page))];
+          if (size.width >= 640) faults.push(...(await looseLines(page)));
           await context.close();
           expect(faults).toEqual([]);
         });

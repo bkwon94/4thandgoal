@@ -47,11 +47,11 @@ describe("BracketChapter, winners bracket", () => {
     expect(
       within(tree(chapter))
         .getAllByRole("heading")
-        .map((h) => h.textContent),
+        .map((h) => h.firstElementChild!.textContent),
     ).toEqual(["Round 1 · Wk 15", "Semifinals · Wk 16", "Final · Wk 17"]);
     const places = within(chapter).getByRole("list", { name: "Place games" });
-    expect(within(places).getByText("5th place · 16")).toBeTruthy();
-    expect(within(places).getByText("3rd place · 17")).toBeTruthy();
+    expect(within(places).getByText("5th place · Wk 16")).toBeTruthy();
+    expect(within(places).getByText("3rd place · Wk 17")).toBeTruthy();
   });
 
   it("shows the game of Tet2 Holiday as a card with both scores, and opens its recap in place once", () => {
@@ -84,10 +84,19 @@ describe("BracketChapter, winners bracket", () => {
 
   it("marks the final of next week in week 16, Pukachu against Tet2 Holiday", () => {
     const chapter = renderBracket(playoff16, "winners");
-    const final = within(tree(chapter)).getByText("Final · 17").closest("li")!;
+    const final = within(tree(chapter))
+      .getByRole("heading", { name: /^Final · Wk 17/ })
+      .closest("li")!;
     expect(within(final).getByText("Next")).toBeTruthy();
     expect(within(final).getByText("Pukachu")).toBeTruthy();
     expect(within(final).getByText("Tet2 Holiday")).toBeTruthy();
+  });
+
+  it("names the week once: in the title of each round, and in the header of each place game", () => {
+    const chapter = renderBracket(playoff16, "winners");
+    expect(within(tree(chapter)).queryByText(/· \d+$/)).toBeNull();
+    for (const header of chapter.querySelectorAll("[data-bracket-header]"))
+      expect(header.firstElementChild!.textContent).toMatch(/ · Wk \d+$/);
   });
 
   it("gives the champion and the 2nd place in the final of week 17", () => {
@@ -136,6 +145,20 @@ describe("BracketChapter, toilet bowl", () => {
       within(chapter).getByText(/toot toot pays \$50, and Hooked on BoNix pays \$25\./),
     ).toBeTruthy();
     expect(within(cardOf(chapter, 17, "toot toot")).getByText("Last place")).toBeTruthy();
+  });
+
+  it("shows no amount in the tree before the last place game has a result", () => {
+    const chapter = renderBracket(playoff16, "losers");
+    expect(tree(chapter).textContent).not.toContain("$");
+  });
+
+  it("shows the fee of each team in the tree once the last place game has its result", () => {
+    const chapter = renderBracket(playoff17, "losers");
+    const last = within(tree(chapter))
+      .getByRole("heading", { name: /^Last place · Wk 17/ })
+      .closest("li")!;
+    expect(within(last).getByText("$50")).toBeTruthy();
+    expect(within(last).getByText("$25")).toBeTruthy();
   });
 
   it("names no fee for a client with no fees", () => {

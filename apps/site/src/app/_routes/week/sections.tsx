@@ -20,7 +20,7 @@ import { Standings } from "@cpc/week/chapters/standings";
 import { Trades } from "@cpc/week/chapters/trades";
 import { WeekNumbers } from "@cpc/week/chapters/week-numbers";
 import type { WeekTrends } from "@cpc/week/chapters/week-trends";
-import { playoffRound } from "@cpc/week/parts/bracket-model";
+import { playoffRound, weekGameNames } from "@cpc/week/parts/bracket-model";
 import { matchupScene } from "@cpc/week/parts/matchup-scene";
 import type { WeekPage } from "@cpc/week/schema/week-types";
 
@@ -167,8 +167,24 @@ const nextWeek: WeekSection = {
   ),
 };
 
-/* The last playoff week has no next week, so its Next week shows only with a game. */
-const playoffNextWeek: WeekSection = { ...nextWeek, show: ({ page }) => page.next.length > 0 };
+/* The last playoff week has no next week, so its Next week shows only with a game. Each card names its game. */
+const playoffNextWeek: WeekSection = {
+  ...nextWeek,
+  show: ({ page }) => page.next.length > 0,
+  render: ({ page }) => (
+    <NextWeek
+      week={page.week}
+      games={page.next}
+      avatars={page.avatars}
+      blurb={page.blurbs.next_week}
+      gameNames={
+        page.bracket
+          ? weekGameNames(page.bracket, page.week + 1, Object.keys(page.teams).length)
+          : {}
+      }
+    />
+  ),
+};
 
 const teamCount = (page: WeekPage) => Object.keys(page.teams).length;
 

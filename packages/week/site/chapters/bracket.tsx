@@ -58,10 +58,62 @@ const COLUMNS: Record<number, string> = {
   4: "tablet:grid-cols-4",
 };
 
-/* The tick from a game of the tree to the round after it: down on a phone, right from the tablet tier. It spans the gap
-   between two rounds. */
-const CONNECTOR =
-  "after:bg-divider after:absolute after:top-full after:left-1/2 after:h-sp-4 after:w-px tablet:after:top-1/2 tablet:after:left-full tablet:after:h-px tablet:after:w-sp-4";
+/* The rows of each column from the tablet tier: one row per game of the widest round, so the centers of a pair of games
+   and of the game that they feed line up across the columns. */
+const ROWS: Record<number, string> = {
+  1: "tablet:grid-rows-1",
+  2: "tablet:grid-rows-2",
+  4: "tablet:grid-rows-4",
+};
+const SPANS: Record<number, string> = {
+  1: "tablet:row-span-1",
+  2: "tablet:row-span-2",
+  4: "tablet:row-span-4",
+};
+
+/* The lines between two rounds, from the tablet tier. A game that feeds one game of the same count draws a line right
+   across the gap. A pair of games that feeds one game draws an elbow: a line right to the middle of the gap, then a line
+   to the middle of the pair. The fed game draws the last line from the middle of the gap into its box. The column gap is
+   sp-4 and the row gap is sp-2, so the middle of the gap is sp-2 out and the middle of the pair is sp-1 past each cell.
+   Each line is an element, not a pseudo element, because axe cannot read the color behind a text over a pseudo element. */
+const LINE = "tablet:block bg-divider pointer-events-none absolute hidden";
+const LINES = {
+  straight: [{ line: "out", className: "top-1/2 left-full h-px w-sp-4" }],
+  top: [
+    { line: "out", className: "top-1/2 left-full h-px w-sp-2" },
+    // oxlint-disable-next-line design/no-arbitrary-value -- half the cell and half the row gap, to the middle of the pair
+    {
+      line: "elbow",
+      className: "ml-sp-2 top-1/2 left-full h-[calc(50%+var(--spacing-sp-1))] w-px",
+    },
+  ],
+  bottom: [
+    { line: "out", className: "top-1/2 left-full h-px w-sp-2" },
+    // oxlint-disable-next-line design/no-arbitrary-value -- half the cell and half the row gap, to the middle of the pair
+    {
+      line: "elbow",
+      className: "ml-sp-2 bottom-1/2 left-full h-[calc(50%+var(--spacing-sp-1))] w-px",
+    },
+  ],
+  fed: [{ line: "in", className: "top-1/2 right-full h-px w-sp-2" }],
+} as const;
+
+function linesOf(
+  count: number,
+  before: number | undefined,
+  after: number | undefined,
+  index: number,
+) {
+  const out =
+    after === count
+      ? LINES.straight
+      : after !== undefined && after * 2 === count
+        ? index % 2 === 0
+          ? LINES.top
+          : LINES.bottom
+        : [];
+  return [...out, ...(before !== undefined && before === count * 2 ? LINES.fed : [])];
+}
 
 const LABEL = "text-meta tracking-caps font-mono leading-tight uppercase";
 
@@ -130,8 +182,10 @@ function Pill({ children, tone }: { children: string; tone: string }) {
   );
 }
 
-/* One side of a game of the tree: the seed, the name in two lines at most, and the score. A side with no team yet
-   names the team that it waits for. */
+/* One side of a game of the tree: the seed, the name, and the score. On a phone the score sits under the name, and the
+   name clamps at two lines. From the tablet tier the score floats right, so the name wraps under it and takes two full
+   lines before it cuts. A side with no team yet names the team that it waits for. A fee shows only once the game has its
+   result: before it, the cards and the text under the heading say what each team owes at least. */
 function TreeSide({
   kind,
   game,
@@ -147,27 +201,26 @@ function TreeSide({
   teams: number;
   fees?: Fees;
 }) {
-  // On a phone the score sits under the name, so a name of two words keeps each word whole in the narrow box.
   const row =
-    "gap-x-sp-2 px-sp-2 py-sp-1 border-rule min-h-touch tablet:grid-cols-[auto_minmax(0,1fr)_auto] grid grid-cols-[auto_minmax(0,1fr)] items-center border-t first:border-t-0";
+    "gap-x-sp-2 px-sp-2 py-sp-1 border-rule min-h-touch grid grid-cols-[auto_minmax(0,1fr)] items-center border-t first:border-t-0";
   if (side === null)
     return (
-      <div className={row}>
+      <div className={row} data-tree-side>
         <span className="text-row text-mute col-span-2 leading-tight italic">
           {pendingName(kind, game, rounds)}
-        </span>
-        <span aria-hidden="true" className="text-row text-mute max-tablet:hidden font-mono">
-          –
         </span>
       </div>
     );
   const outcome = outcomeOf(kind, game, side, teams);
-  // The last place game decides the fee, so only its box names the amount. A narrow box of an earlier round has no room.
-  const owed = kind === "losers" && game.place === 1 ? feeOf(fees, side.team.roster_id) : null;
+  const owed =
+    kind === "losers" && game.place === 1 && game.goes_on !== null
+      ? feeOf(fees, side.team.roster_id)
+      : null;
   const lead = game.goes_on === side.team.roster_id;
   const text = outcomeText(outcome, teams);
   return (
     <div
+      data-tree-side
       className={cn(
         row,
         outcome?.kind === "closer" || (outcome?.kind === "place" && outcome.place === teams)
@@ -183,25 +236,28 @@ function TreeSide({
         <span className="sr-only">Seed </span>
         {side.seed}
       </span>
-      <span className="text-row line-clamp-2 leading-tight break-words">{side.team.name}</span>
-      <span
-        className={cn(
-          "gap-sp-1 text-row tablet:col-start-auto col-start-2 inline-flex items-center justify-self-end font-mono tabular-nums",
-          side.score === null && owed === null && "max-tablet:hidden",
+      {/* oxlint-disable-next-line design/no-arbitrary-value -- two lines of the name, the clamp of the float layout */}
+      <div className="gap-sp-1 text-row tablet:block tablet:max-h-[2lh] tablet:overflow-hidden flex min-w-0 flex-col-reverse leading-tight">
+        {side.score !== null && (
+          <span className="gap-sp-1 tablet:float-right tablet:ml-sp-2 inline-flex items-center self-end font-mono tabular-nums">
+            {owed && <span className="text-meta">{`$${owed.amount}`}</span>}
+            {outcome?.kind === "safe" && <SafeMark />}
+            {outcome?.kind === "closer" && <DownMark />}
+            {score(side.score)}
+            {text && <span className="sr-only">{`, ${text}`}</span>}
+          </span>
         )}
-      >
-        {owed && <span className="text-meta">{`$${owed.amount}`}</span>}
-        {outcome?.kind === "safe" && <SafeMark />}
-        {outcome?.kind === "closer" && <DownMark />}
-        {side.score === null ? <span aria-hidden="true">–</span> : score(side.score)}
-        {text && <span className="sr-only">{`, ${text}`}</span>}
-      </span>
+        <span data-tree-name className="max-tablet:line-clamp-2 break-words">
+          {side.team.name}
+        </span>
+      </div>
     </div>
   );
 }
 
-/* One game box of the tree or of the place games. The game of the page week takes the brand edge, and a game of the
-   next week says Next. */
+/* One game box of the tree or of the place games. The game of the page week takes the brand edge. A box of the tree has
+   no header, because the title of its round names it and its week. A place game sits outside the rounds, so its header
+   names the game and its week, and says Next for a game of next week. */
 function TreeGame({
   kind,
   game,
@@ -209,6 +265,7 @@ function TreeGame({
   week,
   teams,
   fees,
+  header,
 }: {
   kind: BracketKind;
   game: BracketGame;
@@ -216,22 +273,26 @@ function TreeGame({
   week: number;
   teams: number;
   fees?: Fees;
+  header: boolean;
 }) {
   const current = game.week === week;
   return (
     <div
       {...stableId("bracket-game", game.id)}
       className={cn(
-        "rounded-tile bg-page overflow-hidden border",
+        "rounded-tile bg-page w-full overflow-hidden border",
         current ? "border-accent" : "border-rule",
       )}
     >
-      <div
-        className={cn(LABEL, "bg-raised px-sp-2 py-sp-1 text-mute gap-sp-2 flex justify-between")}
-      >
-        <span>{`${gameName(kind, game, rounds, teams)} · ${game.week}`}</span>
-        {game.week === week + 1 && <span className="text-ink-2 font-bold">Next</span>}
-      </div>
+      {header && (
+        <div
+          data-bracket-header
+          className={cn(LABEL, "bg-raised px-sp-2 py-sp-1 text-mute gap-sp-2 flex justify-between")}
+        >
+          <span>{`${gameName(kind, game, rounds, teams)} · Wk ${game.week}`}</span>
+          {game.week === week + 1 && <span className="text-ink-2 font-bold">Next</span>}
+        </div>
+      )}
       {[game.a, game.b].map((side, index) => (
         <TreeSide
           key={side?.team.roster_id ?? `open-${index}`}
@@ -255,40 +316,67 @@ function Tree(props: {
   fees?: Fees;
 }) {
   const tree = treeRounds(props.rounds).filter((round) => round.games.length > 0);
+  const rows = Math.max(...tree.map((round) => round.games.length));
   return (
     <ul
       aria-label="The tree"
       className={cn("gap-sp-4 tablet:grid m-0 flex list-none flex-col p-0", COLUMNS[tree.length])}
     >
-      {tree.map((round, index) => (
-        <li key={round.round} className="gap-sp-2 flex flex-col">
-          {/* A phone names the round in each game box, so the round heading shows from the tablet tier only. */}
-          <h3 className={cn(LABEL, "text-mute tablet:not-sr-only sr-only m-0")}>
-            {`${roundName(props.kind, round.round, props.rounds)} · Wk ${round.week}`}
-          </h3>
-          <ul className="gap-sp-2 tablet:flex tablet:grow tablet:flex-col tablet:justify-around m-0 grid list-none grid-cols-2 p-0">
-            {round.games.map((game) => (
-              <li
-                key={game.id}
-                className={cn(
-                  "relative",
-                  round.games.length === 1 && "col-span-2",
-                  index < tree.length - 1 && CONNECTOR,
-                )}
-              >
-                <TreeGame
-                  kind={props.kind}
-                  game={game}
-                  rounds={props.rounds}
-                  week={props.week}
-                  teams={props.teams}
-                  fees={props.fees}
-                />
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))}
+      {tree.map((round, index) => {
+        const before = tree[index - 1]?.games.length;
+        const after = tree[index + 1]?.games.length;
+        return (
+          <li key={round.round} className="gap-sp-2 flex flex-col">
+            <h3
+              data-bracket-header
+              className={cn(LABEL, "text-mute gap-sp-2 m-0 flex tracking-normal")}
+            >
+              <span>{`${roundName(props.kind, round.round, props.rounds)} · Wk ${round.week}`}</span>
+              {round.week === props.week + 1 && (
+                <span className="text-accent-ink font-bold">Next</span>
+              )}
+            </h3>
+            <ul
+              className={cn(
+                "gap-sp-2 tablet:grow tablet:grid-cols-1 m-0 grid list-none grid-cols-2 p-0",
+                ROWS[rows],
+              )}
+            >
+              {round.games.map((game, gameIndex) => (
+                <li
+                  key={game.id}
+                  data-tree-game={round.round}
+                  className={cn(
+                    "tablet:flex tablet:items-center relative",
+                    round.games.length === 1 && "col-span-2",
+                    SPANS[rows / round.games.length],
+                  )}
+                >
+                  <TreeGame
+                    kind={props.kind}
+                    game={game}
+                    rounds={props.rounds}
+                    week={props.week}
+                    teams={props.teams}
+                    fees={props.fees}
+                    header={false}
+                  />
+                  {linesOf(round.games.length, before, after, gameIndex).map(
+                    ({ line, className }) => (
+                      <span
+                        key={line}
+                        aria-hidden="true"
+                        data-line={line}
+                        className={cn(LINE, className)}
+                      />
+                    ),
+                  )}
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -318,6 +406,7 @@ function PlaceGames(props: {
               week={props.week}
               teams={props.teams}
               fees={props.fees}
+              header
             />
           </li>
         ))}
