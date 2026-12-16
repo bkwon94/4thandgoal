@@ -110,6 +110,23 @@ Run the smoke run of each section before its Judge. Run one smoke run at a time.
 Skip the smoke run when the diff has no change under `apps/site/` or `apps/api/` and each test says `Flow: none`.
 A red smoke run gets one fix round. A red smoke run after the fix round stops the section before the Judge. Tell Brian the log.
 
+Then run the property run of the section, after its smoke run and before its Judge (ADR 0049). Run one property run at a time.
+
+1. Run `git diff --name-only <base>...HEAD -- apps/site 'packages/*/site' apps/api` in the worktree. An empty output skips the property run.
+2. Make a temp folder `<tmp>` outside the repo. One trace is 20 to 30 MB.
+3. Run `bin/verify property-run --out <tmp>/desktop --time 3m`.
+4. Then run `bin/verify property-run --out <tmp>/phone --time 3m --width 390 --height 660`.
+5. A clean run prints `Property run: <N> states, 0 violations`, then a last line that starts with `ok:`.
+6. Copy each `run.log` to `.scratch/<run>/evidence/property/desktop.log` and `phone.log`, and commit them. Never commit a `run.trace`.
+
+A red property run stops the section before the Judge and the PR. Read the trace with `bombadil browser inspect <tmp>/<size>/run.trace`
+from `apps/site`. Follow the same actions on `main`.
+
+- If the diff caused the fault, a fresh builder fixes it and adds one fixed test. A property run after the fix proves the fix.
+- If `main` has the same fault, file it in the queue section `Bugs` with `python3 scripts/queue.py add`, and tell Brian.
+
+A second property run with no fix is never the answer to a red run. No CI job runs it, because a run has no seed (ADR 0049).
+
 ## Step 6: the Judge
 
 1. Run `git hash-object .scratch/<feature>/PLAN.md` for the SHA.
