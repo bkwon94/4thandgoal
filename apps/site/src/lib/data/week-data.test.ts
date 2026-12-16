@@ -1,7 +1,3 @@
-/**
- * Tests for the week data loader against the real public/ folder.
- * The week 6 JSON is the fixture, so these tests break if the publish layout changes.
- */
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -10,7 +6,6 @@ import { weekPageJson } from "@/fixtures/week-page-json";
 import { playoff15, playoff16, playoff17 } from "@cpc/week/fixtures/week-page";
 import { listWeeks, listWeekSummaries, loadWeek } from "./week-data";
 
-/* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -34,7 +29,6 @@ describe("loadWeek", () => {
 
 describe("loadWeek schema check", () => {
   it("throws when the schema version is not 2", async () => {
-    // A temp public/ folder holds a page at the old version.
     const root = mkdtempSync(join(tmpdir(), "week-data-"));
     roots.push(root);
     mkdirSync(join(root, "public", "2026", "week-01"), { recursive: true });
@@ -43,7 +37,6 @@ describe("loadWeek schema check", () => {
       JSON.stringify({ schema_version: 1 }),
     );
     spyOn(process, "cwd").mockReturnValue(root);
-    // The module reads the working folder on each call, so the spy points it at the temp folder.
     const { loadWeek: load } = await import("./week-data");
     expect(() => load("2026", "week-01")).toThrow(/schema_version 1/);
   });
@@ -91,7 +84,6 @@ describe("listWeekSummaries", () => {
   });
 
   it("sorts by season, then by week, as numbers", async () => {
-    // A temp public/ folder holds weeks 2 and 10 of 2026 and week 1 of 2027.
     const root = mkdtempSync(join(tmpdir(), "week-data-"));
     roots.push(root);
     for (const [season, week, number] of [

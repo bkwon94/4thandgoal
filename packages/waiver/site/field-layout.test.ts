@@ -1,11 +1,6 @@
-/**
- * Tests for the drift field layout table. They are pure: they read the six slots and the field box, and no React renders.
- * A slot box holds the headshot, the price tag, the name label, and the full drift, so no headshot covers another at 390.
- */
 import { describe, expect, it } from "bun:test";
 import { FIELD, fieldScale, scaleSlot, SLOTS, slotBox } from "./field-layout";
 
-/* The page column at 390 pixels, less the two 16 pixel gutters. */
 const PHONE_FIELD = 390 - 16 * 2;
 
 describe("the field layout", () => {
@@ -55,7 +50,6 @@ describe("the field scale", () => {
   it("keeps the table size at 358 and wider, and shrinks it under 358", () => {
     expect(fieldScale(358)).toBe(1);
     expect(fieldScale(448)).toBe(1);
-    // A 360 phone has 328 pixels inside the gutters.
     expect(fieldScale(328)).toBeCloseTo(328 / 358);
   });
 

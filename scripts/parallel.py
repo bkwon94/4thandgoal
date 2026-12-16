@@ -10,7 +10,6 @@ import time
 
 def run_job(name: str, command: str, done: list, ended: threading.Condition) -> None:
     start = time.monotonic()
-    # stderr joins stdout, so a block keeps the order of the lines of its command.
     result = subprocess.run(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     with ended:
         done.append((name, result.returncode, result.stdout, time.monotonic() - start))
@@ -22,14 +21,12 @@ def main(args: list[str]) -> int:
         print("usage: parallel.py NAME COMMAND [NAME COMMAND ...]", file=sys.stderr)
         return 2
     jobs = list(zip(args[0::2], args[1::2]))
-    # A list and a condition hold the ended jobs, not the queue module, because scripts/queue.py shadows that module
-    # when Python runs a file of this folder.
+    # WARNING: scripts/queue.py shadows the stdlib queue module here, so an import of queue breaks this script.
     done: list = []
     ended = threading.Condition()
     for name, command in jobs:
         threading.Thread(target=run_job, args=(name, command, done, ended), daemon=True).start()
     failed = False
-    # Each block prints whole when its job ends, so the lines of two jobs never mix.
     for _ in jobs:
         with ended:
             ended.wait_for(lambda: done)

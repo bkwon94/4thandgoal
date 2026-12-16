@@ -25,7 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-# Git reads the patterns in order, and the last match wins. Only the non-cone mode takes a pattern that starts with "!".
+# WARNING: git sparse-checkout reads the patterns in order with the last match winning, and only the non-cone mode accepts a "!" pattern.
 DROP_EVIDENCE = ["/*", "!/.scratch/*/evidence/", "!/.scratch/*/pr-*/evidence/"]
 RUN_SUFFIX = re.compile(r"-(\d{2}|fix-[a-z]|flags|pr-\d+)$")
 INSTALLS = (("pnpm-lock.yaml", ["pnpm", "install", "--frozen-lockfile"]), ("uv.lock", ["uv", "sync", "--all-packages"]))

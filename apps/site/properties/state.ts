@@ -1,16 +1,10 @@
 import type { Action } from "@antithesishq/bombadil/browser";
 import { pathOf } from "./text.ts";
 
-/** A click on a close control of a `role=dialog`, and whether that dialog still shows. */
 export type CloseClick = { control: string; open: boolean };
 
-/**
- * The team of the reader: the roster id that `cpc.your-team` keeps, the name of each roster id that the team pick
- * listed, and each visible text that shows the team of the reader.
- */
 export type TeamView = { kept: string | null; names: Record<string, string>; shown: string[] };
 
-/** The state of one page, as the extractor of properties/spec.ts reads it. Each busy part and each dialog is a short text. */
 export type PageState = {
   url: string;
   busy: string[];
@@ -32,7 +26,6 @@ export const shownTeams = (team: TeamView): string[] => {
   return team.shown.map((text) => names.find((name) => text.includes(name)) ?? text);
 };
 
-/** The roster id of the stored value of `cpc.your-team`: a bare roster id, or the team of {"season":2027,"team":3}. */
 export const keptRosterId = (raw: string | null): string | null => {
   if (raw === null || /^\d+$/.test(raw)) return raw;
   try {

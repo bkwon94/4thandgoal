@@ -1,7 +1,3 @@
-/**
- * Tests for the power rankings page of one season at /<season>/rankings/. Each test builds a temp public/ folder of two
- * seasons, where 2027 is the current season, and reads the page of the older season.
- */
 import { render, screen, within } from "@testing-library/react";
 import { rmSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";

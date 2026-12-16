@@ -1,7 +1,3 @@
-/**
- * Tests for the standings. They render the week 8 JSON of CPC and read each team row, the playoff ticks, and the cut.
- * They check what a reader sees, not the class names.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { week8 } from "../fixtures/week-page";

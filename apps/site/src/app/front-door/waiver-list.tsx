@@ -1,33 +1,25 @@
-/**
- * The waiver list block: one row per free agent worth a claim, with his position, his NFL team, his projection, and
- * the slot he fills. The why of each row opens in place.
- */
 "use client";
 
 import { useId } from "react";
 import { z } from "zod";
 import { LedgerLabel, LedgerRow } from "./ledger-row";
 
-/* The slot of a free agent who fills no starting slot now, such as a stash who is out. */
 const BENCH = "Bench";
 
 export const waiverListSchema = z.object({
   kind: z.literal("waiver_list"),
-  // The one line over the rows, such as "2 free agents worth a claim".
   fact: z.string(),
   rows: z.array(
     z.object({
       name: z.string(),
       position: z.string(),
       nfl_team: z.string().nullable(),
-      // The projection of the week.
       projection: z.number(),
       slot: z.string(),
       kind: z.enum(["add", "stash"]),
       why: z.array(z.string()),
     }),
   ),
-  // The plain line of a list with no free agent worth a claim.
   empty: z.string().nullable(),
 });
 export type WaiverList = z.infer<typeof waiverListSchema>;
@@ -36,7 +28,6 @@ type WaiverRow = WaiverList["rows"][number];
 const slotWord = (slot: string) => (slot === BENCH ? BENCH : `${slot} slot`);
 const points = (projection: number) => projection.toFixed(1);
 
-/* The list as one short line of plain text, so a turn of the Thread carries it. */
 export function waiverListText(block: WaiverList): string {
   if (block.rows.length === 0) return block.empty ?? block.fact;
   const rows = block.rows.map((row) =>
@@ -53,8 +44,6 @@ export function waiverListText(block: WaiverList): string {
   return `${block.fact}: ${rows.join("; ")}.`;
 }
 
-/* The head of one free agent: the slot he fills leads in red for a claim of this week, as the side of Your team, and in
-   gray for a stash. The projection sits right, in tabular figures, so the rows line up. */
 function WaiverHead({ row }: { row: WaiverRow }) {
   return (
     <span className="gap-x-sp-3 grid grid-cols-[minmax(0,1fr)_auto] items-center">
@@ -78,7 +67,6 @@ function WaiverHead({ row }: { row: WaiverRow }) {
   );
 }
 
-/* The why of one free agent: the first line says the kind of the claim, and the facts follow it. */
 function Why({ why }: { why: string[] }) {
   const [lead, ...rest] = why;
   return (

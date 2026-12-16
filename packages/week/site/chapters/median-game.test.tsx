@@ -1,7 +1,3 @@
-/**
- * Tests for the median game. They render the week 8 JSON of CPC and read a bar for each team against the median line.
- * A copy with no median game checks that the chapter is left out.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { week8 } from "../fixtures/week-page";

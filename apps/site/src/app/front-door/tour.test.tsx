@@ -1,7 +1,3 @@
-/**
- * Tests for the Tour of the front door. Each test renders the page with the fixed copy of the published data of cpc,
- * with Bo Girds as Your team, and reads what a league mate sees: the Stop card, its copy, its count, and the seen key.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, jest, mock, spyOn } from "bun:test";
 import { stubPhone } from "../../../test/phone";
@@ -11,20 +7,15 @@ import { readFixtureSite } from "@/fixtures/sites";
 import { StopCard, StopCardContent, StopCardTitle } from "@cpc/design/ui/stop-card";
 import HomePage from "./door-page";
 import { START_DELAY_MS, STOPS, dismissStep, stopsOf } from "./tour";
-// The jsdom stand-ins of the browser APIs that the popover and the menu sheet need.
 import "@cpc/design/ui/sheet-jsdom";
 import { pinTradesOpen } from "../../../test/trades-open";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. */
 beforeEach(() => readFixtureSite("cpc"));
 
-/* The menu sheet closes at the desktop tier, and happy-dom has a desktop-wide window, so each test sees a phone. */
 beforeEach(stubPhone);
 
 const BO_GIRDS = "6";
 
-/* The copy of the Stops, word for word from the table of the PRD. The decision ticket 03 of the Tour, "The line of each
-   Stop", sets it. */
 const COPY = [
   {
     header: "Suggestions",
@@ -38,8 +29,6 @@ const COPY = [
   { header: "Menu", line: "Every page of the league lives here." },
 ];
 
-/* jsdom does not match :popover-open, so its default style sheet hides each element with a popover attribute, open or
-   not. A browser shows an open popover in the top layer, so this sheet shows the open Stop card, as a browser does. */
 beforeEach(() => {
   const style = document.createElement("style");
   style.textContent = '[data-slot="popover-content"][data-open] { display: block !important; }';
@@ -51,7 +40,6 @@ beforeEach(() => {
   readFixtureSite("cpc");
   localStorage.setItem("cpc.passphrase", "cornerstone-test");
   localStorage.setItem("cpc.your-team", BO_GIRDS);
-  // Each test starts as a browser that never saw the Tour.
   localStorage.removeItem("cpc.tour-seen");
 });
 
@@ -67,7 +55,6 @@ const button = (card: HTMLElement, name: string) => within(card).getByRole("butt
 const queryButton = (card: HTMLElement, name: string) =>
   within(card).queryByRole("button", { name });
 
-/* The page of these tests has its trades open, whatever the day of the build. */
 pinTradesOpen();
 
 useFakeClock();
@@ -186,7 +173,6 @@ describe("the Tour of the front door", () => {
       const banner = screen.getByRole("banner");
       const menuButton = within(banner).getByRole("button", { name: "Open the menu" });
       const pillBar = within(banner).getByRole("navigation", { name: "Site menu" });
-      // The site hides one of the two with a class at each width. jsdom has no style sheet, so the test hides one inline.
       (hidden === "nav" ? pillBar : menuButton).style.display = "none";
       for (const header of ["Suggestions", "Ask", "Your team"]) {
         fireEvent.click(button(await findCard(header), "Next"));
@@ -235,8 +221,6 @@ describe("the Stops of the Tour", () => {
   });
 });
 
-/* A stand-in for the browser CloseWatcher, which jsdom lacks. A test calls `close` on the live watcher, as Android Back
-   does. A watcher fires its close once, and then it is destroyed. */
 function stubCloseWatcher() {
   const made: { close: () => void; destroyed: boolean }[] = [];
   class FakeCloseWatcher {
@@ -299,7 +283,6 @@ describe("the Stop card", () => {
   });
 });
 
-/* A new browser: no Your team, so the team sheet opens first. The reader picks Bo Girds by name, and the sheet leaves. */
 async function pickBoGirds() {
   const sheet = await screen.findByRole("dialog", { name: "Which team is yours?" });
   fireEvent.click(within(sheet).getByRole("radio", { name: /Bo Girds/ }));
@@ -340,7 +323,6 @@ describe("the start of the Tour", () => {
   });
 
   it("blurs a focused ask box before Stop 1 shows, so no text field has focus at Stop 1 (AT-32)", async () => {
-    // The focus at the moment the Stop card joins the page, before the card moves the focus into itself.
     let focusAtCard: Element | null | undefined;
     const observer = new MutationObserver(() => {
       if (focusAtCard === undefined && document.querySelector("[data-tour-card]"))
@@ -360,7 +342,6 @@ describe("the start of the Tour", () => {
   });
 
   it("waits while a modal layer is open, and shows Stop 1 after the layer leaves (AT-38)", async () => {
-    // A real modal layer of the page, as an Announcement is: an element with aria-modal="true" in the body.
     const layer = document.createElement("div");
     layer.setAttribute("role", "dialog");
     layer.setAttribute("aria-modal", "true");

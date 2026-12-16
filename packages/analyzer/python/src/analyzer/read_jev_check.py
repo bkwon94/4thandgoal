@@ -13,15 +13,12 @@ from league.models import Fact
 
 log = logging.getLogger(__name__)
 
-# All question text of the checks lives here. Each Bullet and its fact go into their own question, so no question
-# looks up an index in a list.
 FAITHFUL = {
     "question": "Does every claim in `bullet` follow from `fact`?",
     "yes": "Each number, name, rank, comparison, and cause in the bullet is stated by the fact. Advice or an opinion "
            "that adds no factual claim is fine.",
     "no": "The bullet states a number, name, rank, comparison, or cause that the fact does not state, or that the "
           "fact contradicts."}
-# The question reads true for the bad case, so a yes is a rumor stated as done.
 RUMOR = {
     "question": "Does `bullet` state the news report in `fact` as a sure fact?",
     "yes": "The bullet says a reported trade, talk, or role change is done or certain, such as \"the Colts trade "
@@ -76,7 +73,6 @@ def log_read_jev_checks(sides: Sequence[_Side], facts: dict[str, Fact], jev: Jev
     questions = read_jev_questions(sides, facts)
     if not questions:
         return
-    # Log only: a failed request leaves the read as it is. The port raises JevError for every failure.
     try:
         response = jev.ask(STATE, questions)
     except JevError as error:

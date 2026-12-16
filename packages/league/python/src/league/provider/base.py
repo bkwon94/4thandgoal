@@ -11,13 +11,8 @@ from league.league_settings import LeagueSettings
 from league.provider.raw import RawAheadWeek, RawDraft, RawPastWeek, RawWeek
 
 
-# runtime_checkable lets a test check a fake with isinstance. It checks only that the seven names exist.
-# Each fetch takes the league id and not the client, because the provider sits under the client. Its one model import
-# is the League settings, which the adapter maps into. The caller reads the id from the client. The last regular week
-# the last season week, and the points key come the same way, as plain values from the League settings.
 @runtime_checkable
 class Provider(Protocol):
-    # An adapter takes its cache dir in its constructor, so no fetch takes a cache argument.
     def fetch_week(
             self, league_id: str, season: int, week: int, raw_dir: Path, tz: ZoneInfo,
             last_regular_week: int, last_season_week: int, points_key: str) -> RawWeek:

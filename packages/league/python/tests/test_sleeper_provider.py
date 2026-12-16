@@ -53,11 +53,9 @@ def _projections_transport() -> httpx.MockTransport:
 def test_the_projections_ahead_take_the_points_key_of_the_league(tmp_path: Path):
     provider = SleeperProvider(tmp_path, transport=_projections_transport())
     ahead = provider.fetch_projections(2026, 8, 9, "pts_ppr")
-    # A player with no value at the key has no entry, as a player with no projection has none.
     assert [(entry.week, entry.projections) for entry in ahead] == [(9, {"6794": 14.0})]
 
 
-# The real CPC draft of 2026, as Sleeper sent it on 2026-11-05.
 CPC_DRAFT = Path(__file__).resolve().parents[4] / "apps" / "pipeline" / "tests" / "fixtures" / "2026" / "draft" / "cpc"
 CPC_LEAGUE_ID = "1386167364424318976"
 CPC_DRAFT_ID = "1386167364436901888"
@@ -105,7 +103,6 @@ def test_the_current_transactions_read_the_leg_of_the_state_with_a_query_string_
 
 
 def test_a_transaction_keeps_status_updated_as_an_extra_and_the_trade_takes_its_accept_time_from_it():
-    # The move feed and the waiver rules read `status_updated` from the extras, so a declared field would hide it.
     trade = json.loads(Path(__file__).parents[4].joinpath(
         "apps/api/tests/fixtures/trade-wire/cpc-week-9-transactions.json").read_text())
     raw = [RawTransaction.model_validate(each) for each in trade]
@@ -117,6 +114,5 @@ def test_a_transaction_keeps_status_updated_as_an_extra_and_the_trade_takes_its_
 
 
 def test_the_lock_at_00_00_eastern_on_2026_11_24_falls_in_week_11():
-    # Week 1 of 2026 starts on Thursday 2026-09-10, so the Monday night games of week 11 end on 2026-11-24.
     lock = datetime(2026, 11, 24, 0, 0, tzinfo=ZoneInfo("America/New_York"))
     assert week_of(lock, date(2026, 9, 10)) == 11

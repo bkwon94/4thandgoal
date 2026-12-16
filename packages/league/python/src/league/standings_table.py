@@ -13,7 +13,6 @@ from league.numbers import r2
 
 logger = logging.getLogger(__name__)
 
-# A week has two games, the head-to-head game and the median game, so a roster wins at most 2 a week.
 MAX_WINS_PER_WEEK = 2
 
 
@@ -25,9 +24,6 @@ def wins_per_week(median_game: bool) -> int:
 def week_median(week: PastWeek) -> Decimal:
     """The exact median score of one week, the line of the median game."""
     ordered = sorted((Decimal(str(p)) for p in week.scores.values()), reverse=True)
-    # The same median as median_facts: the mean of the 6th and 7th scores.
-    # A past week holds no client, so the two middle ranks come from the count of scores. A league has an even team
-    # count, because every team plays a game each week.
     middle = len(ordered) // 2
     return (ordered[middle - 1] + ordered[middle]) / 2
 
@@ -87,13 +83,11 @@ def standings(week: Week, history: History | None = None, *, client: Client) -> 
         if history is not None:
             logger.warning("history incomplete: standings from rosters.json")
         records = {
-            # rosters.json of the week holds no points against that the build reads, so a tie here falls to the roster ID.
             t.roster_id: (t.wins, t.losses, t.points_for, 0.0) for t in week.teams.values()
         }
     ordered = standings_order(records)
     cut_wins = records[ordered[client.settings.playoff_spots - 1]][0]
     strength = {rid: _schedule_strength(week, rid, records) for rid in ordered}
-    # Rank the highest strength first. A team with no next matchup has no rank.
     by_strength = sorted(
         (rid for rid, s in strength.items() if s is not None),
         key=lambda rid: -strength[rid],

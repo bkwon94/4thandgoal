@@ -9,7 +9,6 @@ from league.season_inputs import SeasonInputs
 from managers.entries import managers
 from managers.season import saved_awards
 
-# One QB, two RB, two WR, and a FLEX start. The bench slots do not start.
 SLOTS = ["QB", "RB", "WR", "FLEX", "BN", "BN"]
 POSITIONS = {"q1": "QB", "r1": "RB", "r2": "RB", "w1": "WR", "w2": "WR"}
 PLAYERS = {
@@ -44,7 +43,6 @@ def _entry(history: History, **season):
 
 
 def test_a_week_with_a_known_best_lineup_counts_the_bench_points():
-    # The best FLEX is r2 with 12.0, but w2 with 3.0 started there, so the bench cost 9.0.
     points = {"q1": 20.0, "r1": 15.0, "r2": 12.0, "w1": 10.0, "w2": 3.0}
     history = History(week=1, weeks={1: _week(1, points, ["q1", "r1", "w1", "w2"])})
     entry = _entry(history, roster_slots=SLOTS, players=PLAYERS)
@@ -62,7 +60,6 @@ def test_a_week_with_no_bench_gain_has_no_worst_week():
 
 def test_the_worst_week_is_the_week_the_bench_cost_most_and_a_missing_name_is_the_id():
     week_1 = _week(1, {"q1": 20.0, "r1": 15.0, "r2": 5.0, "w1": 10.0, "w2": 3.0}, ["q1", "r1", "w1", "w2"])
-    # In week 2, w2 sat on the bench with 14.0 while r2 started the FLEX with 1.0.
     week_2 = _week(2, {"q1": 20.0, "r1": 15.0, "r2": 1.0, "w1": 10.0, "w2": 14.0}, ["q1", "r1", "w1", "r2"])
     history = History(week=2, weeks={1: week_1, 2: week_2})
     entry = _entry(history, roster_slots=SLOTS, players=PLAYERS)
@@ -76,7 +73,6 @@ def test_each_week_carries_the_points_the_median_and_the_head_to_head_result():
     week_1 = _week(1, points, ["q1", "r1", "w1", "w2"], score=40.0)
     week_2 = _week(2, points, ["q1", "r1", "w1", "w2"], score=99.5)
     entry = _entry(History(week=2, weeks={1: week_1, 2: week_2}))
-    # The sorted scores put 57.0 and 56.0 at 6th and 7th in week 1, and 58.0 and 57.0 in week 2.
     assert [w.model_dump() for w in entry.weeks] == [
         {"week": 1, "points": 40.0, "median": 56.5, "won": False},
         {"week": 2, "points": 99.5, "median": 57.5, "won": True},
@@ -94,7 +90,6 @@ def test_the_history_and_the_teams_alone_give_no_bench_and_zero_awards():
 def test_a_season_with_no_awards_counts_zero(tmp_path):
     points = {"q1": 20.0, "r1": 15.0, "r2": 12.0, "w1": 10.0, "w2": 3.0}
     history = History(week=1, weeks={1: _week(1, points, ["q1", "r1", "w1", "w2"])})
-    # Week 1 had no report, so no facts file exists.
     entry = _entry(history, week_awards=saved_awards({1: tmp_path / "week-01" / "facts.json"}))
     assert entry.awards.model_dump() == {"top_scorer": 0, "mvb": 0, "game_changer": 0, "underperformer": 0}
 

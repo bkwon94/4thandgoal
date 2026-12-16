@@ -76,7 +76,6 @@ def main(args: list[str]) -> int:
         print("usage: heavy_run.py NAME -- COMMAND [ARG ...]", file=sys.stderr)
         return 2
     name, command = args[0], args[2:]
-    # A heavy run inside a heavy run uses the slot of the outer run, so two outer runs never wait on each other.
     if os.environ.get("HEAVY_RUN_HELD"):
         os.execvp(command[0], command)
 
@@ -86,7 +85,7 @@ def main(args: list[str]) -> int:
     def forward(number: int, _frame) -> None:
         if child is None:
             sys.exit(128 + number)
-        # Playwright skips its cleanup on a second signal, and a key press reaches the whole process group.
+        # WARNING: Playwright skips its cleanup on a second signal, and a key press reaches the whole process group, so forward each signal once.
         if number not in forwarded:
             forwarded.add(number)
             child.send_signal(number)

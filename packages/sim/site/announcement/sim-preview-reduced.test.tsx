@@ -1,7 +1,3 @@
-/**
- * Tests for the art of The Race Announcement with the reduced-motion media query on: the rows, the bars, and the odds show
- * at rest on the first frame. matchMedia is a stub that must exist before Framer Motion first reads it.
- */
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, spyOn } from "bun:test";
 import { weekElevenSim } from "../fixtures/sim";
@@ -10,7 +6,7 @@ import { SimPreview } from "./sim-preview";
 
 const matchMediaStub = (query: string) =>
   ({
-    // Framer Motion asks for "(prefers-reduced-motion)" with no value, so the stub matches the feature name.
+    // WARNING: Framer Motion queries "(prefers-reduced-motion)" with no value, so the stub matches the feature name, not the full query.
     matches: query.includes("prefers-reduced-motion"),
     media: query,
     onchange: null,

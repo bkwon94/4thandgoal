@@ -1,7 +1,3 @@
-/**
- * Tests for the compact stage of the analyzer hero: one row per side, the count of idle, the headshot tokens with "+N", and the initials of a failed headshot.
- * The sides are trade B and trade T of the spec, real cpc trades of 2026, and each test reads the screen.
- */
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { TradeOnStage, type StageSide } from "./trade-on-stage";
@@ -10,7 +6,6 @@ const headshot = (id: string) => `https://sleepercdn.com/content/nfl/players/${i
 const players = (list: [string, string][]) =>
   list.map(([id, name]) => ({ id, name, headshot: headshot(id) }));
 
-/* Trade B: The Blue Tent gets 5 from Lil Fridge, All You Need Is Love gets 2, and Lil Fridge gets 3. */
 const TRADE_B: StageSide[] = [
   {
     id: 0,
@@ -45,7 +40,6 @@ const TRADE_B: StageSide[] = [
   },
 ];
 
-/* Trade T: Bo Girds gets Tee Higgins and Bhayshul Tuten, and Teehee gets Kenneth Walker III. */
 const TRADE_T: StageSide[] = [
   {
     id: 0,
@@ -59,7 +53,6 @@ const TRADE_T: StageSide[] = [
   { id: 1, team: "Teehee", avatar: null, players: players([["8151", "Kenneth Walker III"]]) },
 ];
 
-/* The row of a team on the stage, and the headshot images in it. The team avatar is not a headshot. */
 const rowOf = (container: HTMLElement, team: string) =>
   within(container).getByText(team).closest("li") as HTMLElement;
 const headshotsIn = (el: HTMLElement) =>
@@ -78,7 +71,6 @@ describe("TradeOnStage", () => {
       "Lil Fridge",
     ]);
     for (const row of rows) expect(within(row).getByText("gets")).toBeTruthy();
-    // Each row is the place of its side, so the mesh dips under the right row.
     expect(container.querySelectorAll("[data-mesh-anchor]")).toHaveLength(3);
   });
 
@@ -91,7 +83,6 @@ describe("TradeOnStage", () => {
       headshot("2449"),
     ]);
     expect(within(tent).getByText("+2")).toBeTruthy();
-    // A side of 3 or fewer shows each headshot and no count.
     expect(headshotsIn(rowOf(container, "Lil Fridge"))).toHaveLength(3);
     expect(within(rowOf(container, "Lil Fridge")).queryByText(/^\+/)).toBeNull();
   });
@@ -119,7 +110,6 @@ describe("TradeOnStage", () => {
     const teehee = rowOf(container, "Teehee");
     fireEvent.error(headshotsIn(teehee)[0]);
     expect(headshotsIn(teehee)).toHaveLength(0);
-    // The suffix of a name is not an initial, so Kenneth Walker III reads KW.
     expect(within(teehee).getByText("KW")).toBeTruthy();
   });
 
@@ -134,7 +124,6 @@ describe("TradeOnStage", () => {
 
   it("names each player of a token for the eye, and hides the stage from a screen reader", () => {
     const { container } = render(<TradeOnStage sides={TRADE_T} show="tokens" />);
-    // The cards of the form say the same trade to a screen reader, so the stage is art.
     expect(container.querySelector("ul")?.getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector('[title="Kenneth Walker III"]')).not.toBeNull();
   });

@@ -1,7 +1,3 @@
-/**
- * Holds the site code to the rule of ADR 0016: no comment silences a rule of the type checker or a linter.
- * It reads src/, scripts/, and the root config files. A line that must stay goes in the allow list, with its reason.
- */
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, relative } from "node:path";
@@ -12,21 +8,14 @@ const ROOT = process.cwd();
 const TREES = ["src", "scripts"].map((dir) => join(ROOT, dir));
 const ROOT_FILES = ["next.config.ts", "postcss.config.mjs"].map((file) => join(ROOT, file));
 
-/* The test builds each pattern from two parts, so this file holds no match and the test never skips its own file. */
 const TS = "@" + "ts-";
 const PATTERNS = [TS + "expect-error", TS + "ignore", TS + "nocheck", "eslint" + "-disable"];
 
-/*
- * The allow list is the only place a suppression may live. The key is the path and the line text, and the value is the reason.
- * The key holds the text, not the line number, so the entry does not go stale when a line above it moves.
- * An entry with no match fails the test.
- */
 const ALLOW = new Map<string, string>();
 
 const RULE = "no comment silences a rule";
 const ADR = "docs/adr/0016-the-rules-are-checks.md";
 
-/* Every source file under a tree, tests too. */
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
@@ -43,7 +32,6 @@ function allowKey(path: string, line: string): string {
   return `${path}: ${line.trim()}`;
 }
 
-/* Each suppression line with its allow key, before the allow list applies. */
 function suppressions(path: string, source: string): { key: string; offense: Offense }[] {
   const name = basename(path);
   return source.split("\n").flatMap((line, index) =>
@@ -62,14 +50,12 @@ function suppressions(path: string, source: string): { key: string; offense: Off
   );
 }
 
-/* The rule takes the path and the source apart from the disk, so a test can run it on one string. */
 function offenses(path: string, source: string, allow = ALLOW): Offense[] {
   return suppressions(path, source)
     .filter(({ key }) => !allow.has(key))
     .map(({ offense }) => offense);
 }
 
-/* An entry that matches no line is stale, and a stale entry cannot stay. The path is the part of the key before the line text. */
 function staleEntries(files: { path: string; source: string }[], allow = ALLOW): Offense[] {
   const keys = new Set(
     files.flatMap(({ path, source }) => suppressions(path, source).map(({ key }) => key)),
@@ -93,7 +79,6 @@ function readSite(file: string): { path: string; source: string } {
 
 describe("the suppression rule", () => {
   it("finds the site code and the root config files", () => {
-    // An empty list would pass with no file read.
     const paths = siteFiles().map((file) => relative(ROOT, file));
     expect(paths).toContain("scripts/check-export.mjs");
     expect(paths).toContain("src/suppression-rule.test.ts");
@@ -136,7 +121,6 @@ describe("the suppression rule", () => {
   });
 
   it("finds one offense in a file on disk with a suppression comment", () => {
-    // The file goes through the same disk path as the real tree, so a break in the read also fails here.
     const dir = mkdtempSync(join(tmpdir(), "suppression-rule-"));
     try {
       writeFileSync(join(dir, "week.mjs"), `// ${"eslint" + "-disable"}-next-line\nconst a = 1;\n`);

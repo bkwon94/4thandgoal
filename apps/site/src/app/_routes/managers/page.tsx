@@ -1,7 +1,3 @@
-/**
- * The managers index at /<season>/managers/, read from the season managers file at build time.
- * The client build writes its route file only when the client takes managers and a season has a managers file.
- */
 import type { Metadata } from "next";
 import { TopBand } from "@cpc/design/shell/top-band";
 import { ManagersIndex } from "@cpc/managers/page/managers-index";
@@ -24,12 +20,10 @@ export const metadata: Metadata = {
 
 export default async function ManagersPage({ params }: Props) {
   const { season } = await params;
-  // The route only builds with the file, so the loader gives the managers here.
   const managers = loadManagers(season)!;
   return (
     <>
       <TopBand {...shellProps(season)} pageHref={managersHref(season)} />
-      {/* The page is wide from the desktop tier, so the stage of the Index list sits beside the ledger. */}
       <PageColumn wide>
         <ManagersIndex
           managers={managers}

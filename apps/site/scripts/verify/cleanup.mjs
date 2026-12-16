@@ -1,7 +1,3 @@
-/**
- * The command cleanup: it stops only what the CLI started, the browser session, the site server, and the API, by the
- * pids of the instance folder. It checks each port, and removes the files of the instance. It never removes a proof file.
- */
 import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { send } from "./browser.mjs";

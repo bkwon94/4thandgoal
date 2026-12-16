@@ -14,13 +14,10 @@ from pathlib import Path
 TEST_FOLDERS = ("apps/pipeline/tests", "apps/api/tests", "packages/*/python/tests")
 LIVE_FOLDERS = {"published", "data", "build"}
 FIX = "Read a fixed copy under tests/fixtures/. A publish rewrites the live files."
-# Only a file with a quoted live folder name and a mark of a client folder can build a live path, so the rest go
-# unparsed. A file that names a client path of a helper module, such as SAVED of conftest.py, is parsed too.
 FOLDER_MARK = re.compile(r"""["'](?:[^"'\n]*/)?(?:published|data|build)(?:/[^"'\n]*)?["']""")
 CLIENT_MARK = re.compile(r"""["']clients["'/]|client_dir|\.folder\b""")
 SHAPE = "checks the shape of each live file, pins no value"
 PINS = "pins a value"
-# Each file that reads live data now, with its kind and its reason. A later fix moves each PINS file to a fixed copy.
 LIVE_READERS: dict[str, tuple[str, str]] = {
     "apps/pipeline/tests/conftest.py": (PINS, "SAVED and saved_repo give saved cpc data to tests that pin it."),
     "apps/pipeline/tests/test_facts_league.py": (PINS, "It pins the names and scores of saved weeks 7 and 13."),
@@ -118,7 +115,6 @@ def check_live_data(root: Path, known: dict[str, tuple[str, str]] = LIVE_READERS
     files = sorted(path for folder in TEST_FOLDERS for path in root.glob(f"{folder}/**/*.py"))
     trees = {path: ast.parse(path.read_text(errors="replace")) for path in files if not path.name.startswith("test_")}
     exported: dict[str, dict[str, str]] = {}
-    # A helper imports from another helper, such as conftest.py from cpc.py, so the second pass sees each name.
     for _ in range(2):
         for path, tree in trees.items():
             exported.setdefault(path.stem, {}).update(bind(tree.body, module_names(tree, exported)))

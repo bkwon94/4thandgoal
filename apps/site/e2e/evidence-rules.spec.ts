@@ -1,8 +1,3 @@
-/**
- * Proves the full-page shot of takeShot, which the shot --full of the CLI verify takes: a section that reveals on scroll
- * shows, a shot after a scroll shows the page at its scroll position, and a page taller than the WebKit limit gives one
- * image. It also proves the env of a build against a local API.
- */
 import { BOOT_SCRIPT, DARK_CLASS } from "@cpc/design/lib/theme";
 import {
   chromium,
@@ -20,10 +15,8 @@ import { inflateSync } from "node:zlib";
 import { buildEnv, takeShot } from "./evidence";
 import { serveDir } from "./serve";
 
-// The shot --full turns motion on, so the scroll pass, not reduced motion, is what shows a section that reveals on scroll.
 test.use({ reducedMotion: "no-preference" });
 
-/* A page in the shape of the site: dark by default, the shipped boot script, and a light and a dark color set. */
 function sitePage(body: string): string {
   return `<html class="${DARK_CLASS}"><head><script>${BOOT_SCRIPT}</script><style>
     body { margin: 0; background: #ffffff; color: #111111; }
@@ -31,7 +24,6 @@ function sitePage(body: string): string {
   </style></head><body>${body}</body></html>`;
 }
 
-/* A section far below the fold that fades in when it enters the viewport, as the Reveal of the site does. */
 const REVEAL_PAGE = sitePage(`<main style="height:3000px">Home</main>
   <section id="late" style="height:400px;background:#ff0000;opacity:0;transition:opacity 0.2s">Late section</section>
   <script>
@@ -40,14 +32,12 @@ const REVEAL_PAGE = sitePage(`<main style="height:3000px">Home</main>
     }).observe(document.getElementById("late"));
   </script>`);
 
-/* The temp roots of the running test. The hook below removes them, so no test cleans up for itself. */
 const roots: string[] = [];
 
 test.afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true });
 });
 
-/* A temp site with one page at the route of each entry, and a folder for the shots. */
 async function siteOf(pages: Record<string, string>) {
   const root = mkdtempSync(join(tmpdir(), "evidence-"));
   roots.push(root);
@@ -58,7 +48,6 @@ async function siteOf(pages: Record<string, string>) {
   return { root, server: await serveDir(join(root, "site")) };
 }
 
-/* The color of one pixel of a PNG as [r, g, b]. The browser decodes the file, so the test needs no image package. */
 async function pixel(
   page: import("@playwright/test").Page,
   file: string,
@@ -92,14 +81,9 @@ test("a section that reveals on scroll shows in the full-page shot", async ({ br
     await shooter.close();
     await server.close();
   }
-  // The late section sits at 3000px to 3400px. Shown, it is red; hidden, the page background shows through.
   expect(await pixel(page, join(root, "shot.png"), 100, 3200)).toEqual([255, 0, 0]);
 });
 
-/*
- * A page with a fixed band, as the sticky dock and the chapter rail of the site. The band reads window.scrollY on each
- * scroll: it is red at the top, with "Top", and blue below the top, with "Scrolled".
- */
 const STICKY_PAGE =
   sitePage(`<div id="band" style="position:fixed;top:0;left:0;right:0;height:100px;background:#ff0000">Top</div>
   <main style="height:4000px"></main>
@@ -127,7 +111,6 @@ test("a shot after a scroll shows the page at its scroll position, not at the to
     await server.close();
   }
   const band = async (name: string) => {
-    // The full-page shot draws the fixed band where the viewport sits. The band is 100px high, so a row every 100px meets it.
     const rows = [];
     for (let y = 50; y < 4000; y += 100) rows.push(await pixel(page, join(root, name), 300, y));
     return rows;
@@ -150,15 +133,12 @@ test("the evidence build calls the API of its run, even when the caller env name
   });
 });
 
-/* WebKit refuses a screenshot whose bitmap is over this many px on one side. */
 const SHOT_LIMIT = 32767;
 
-/* The top band is red. The bottom band is blue. Both ends of the shot must keep that color. */
 const BAND = 100;
 const TOP = [255, 0, 0];
 const BOTTOM = [0, 0, 255];
 
-/* A page of cssHeight px. The top band is red and the bottom band is blue. */
 function tallPage(cssHeight: number): string {
   const middle = cssHeight - BAND * 2;
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;padding:0}</style></head><body>
@@ -180,7 +160,6 @@ function paeth(left: number, up: number, upLeft: number): number {
   return upLeft;
 }
 
-/* Rebuilds one PNG row. The bytes of row change in place. prior is the row above, or zeros. */
 function unfilter(filter: number, row: Buffer, prior: Buffer, channels: number): void {
   if (filter === 0) return;
   for (let index = 0; index < row.length; index += 1) {
@@ -199,7 +178,6 @@ function unfilter(filter: number, row: Buffer, prior: Buffer, channels: number):
 
 type Raster = { width: number; height: number; data: Buffer };
 
-/* The pixels of one PNG. Playwright shots are 8-bit RGB or RGBA, with no interlace. */
 function rasterOf(file: string): Raster {
   const buf = readFileSync(file);
   if (buf.toString("ascii", 12, 16) !== "IHDR") throw new Error(`${file} is not a png`);
@@ -253,11 +231,6 @@ function rgbAt(raster: Raster, x: number, y: number): number[] {
 
 const { defaultBrowserType: _phoneBrowser, ...phone } = devices["iPhone 15"];
 
-/*
- * Opens one tall page, calls takeShot, and checks the one image.
- * above: the CSS height is over the WebKit limit. below: the CSS height is under it.
- * scale is the device scale of the context. The bitmap side is the CSS size times scale.
- */
 async function expectFullPageShot(
   browser: Browser,
   url: string,

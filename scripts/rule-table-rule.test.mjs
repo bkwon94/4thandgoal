@@ -31,6 +31,17 @@ describe("the rule table check", () => {
     expect(check(table("The lint rule `design/e2e-no-fixed-wait`")).offenses).toEqual([]);
   });
 
+  it("passes a row that names a rule of an npm plugin of .oxlintrc.json", () => {
+    expect(check(table("The lint rule `landmines/no-comments`")).offenses).toEqual([]);
+  });
+
+  it("fails a row that names a rule of an npm plugin that .oxlintrc.json does not turn on", () => {
+    const { offenses } = check(table("The lint rule `landmines/no-such-rule`"));
+    expect(offenses).toEqual([
+      expect.stringMatching(/^AGENTS\.md:7: landmines\/no-such-rule: no such lint rule/),
+    ]);
+  });
+
   it("fails a row that names a lint rule that does not exist", () => {
     const { offenses } = check(table("The lint rule `design/no-such-rule`"));
     expect(offenses).toEqual([

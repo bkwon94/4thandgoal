@@ -70,7 +70,6 @@ class TheRuleTest(unittest.TestCase):
         self.assertEqual(offenses(sources), [])
 
     def test_a_new_site_test_that_reads_a_new_file_names_the_test_and_the_path(self):
-        # AT-10, on the text of a new test file.
         path = "apps/site/src/app/new-data.test.ts"
         source = 'import { readFileSync } from "node:fs";\nconst data = readFileSync(\n  join(__dirname, "new-data.txt"));\n'
         found = offenses({path: source})
@@ -102,7 +101,6 @@ class TheRuleTest(unittest.TestCase):
         self.assertIn(SITE_UNIT, select(REPO, ["packages/league/site/package.json"]).groups)
 
     def test_each_script_of_the_browser_runs_selects_the_site_browser_group(self):
-        # ADR 0041: only a path that the browser tests own selects the group.
         sources = [path for path in self.files if path.startswith("apps/site/e2e/")] + ["apps/site/playwright.config.ts"]
         named_scripts = {name for path in sources for name in re.findall(r"scripts/([\w.-]+\.mjs)", (REPO / path).read_text())}
         package = (REPO / "apps/site/package.json").read_text()

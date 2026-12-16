@@ -14,7 +14,7 @@ decided that each rule that a script can hold moves into a script, and its prose
   Python standard library, starts no subagent, and calls no harness tool. Exit code 0 means done. Exit code 1 means an
   Offense or a gap, and the output gives the fix.
 
-The reason for each rule lives in the docstring of its script, not in the text.
+The reason for each rule lives in its script, not in the text. A Python script keeps it in its docstring. A `.mjs` script holds no comment, so it gives the reason in the rule and fix text that it prints.
 
 ## The full delete
 

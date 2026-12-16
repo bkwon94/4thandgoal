@@ -1,7 +1,3 @@
-/**
- * Tests of the pick of the verify skill on the real pick list: the globs of a diff pick the features.
- * A diff of one app folder picks its feature, a diff of the pipeline picks none, and a shared part picks each feature.
- */
 import { afterAll, describe, expect, it } from "bun:test";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -22,8 +18,6 @@ const ALL = [
 ];
 const CLIENTS = join(PICK_LIST, "..", "..", "clients");
 
-/* Each package of a client builds the page of its folder of src/app/_routes/, the week package builds the season folder,
-   and the flag front_door off builds the ask folder. */
 function builtFolders() {
   const built = new Set();
   for (const slug of readdirSync(CLIENTS)) {
@@ -40,7 +34,6 @@ afterAll(() => {
   for (const dir of dirs) rmSync(dir, { recursive: true, force: true });
 });
 
-/* A temp pick list with the given features. */
 function pickFile(list) {
   const dir = mkdtempSync(join(tmpdir(), "pick-"));
   dirs.push(dir);

@@ -36,21 +36,14 @@ sources = test_api.sources
 PERSONAL = "/clients/cpc/personal"
 LIL_FRIDGE = 3
 BO_GIRDS = 6
-# The words that site copy never holds (decision 08 and the copy rules of the spec).
 INNER_NAMES = ("jev", "advisor", "finder", "rival", "brian")
-# The recorded data of the cpc build of week 9, fetched on the Tuesday after the games: the rosters, the players file
-# with its injury report, the projections ahead, the trending adds, and the history of weeks 1 to 9.
 CPC_2026 = Path(__file__).resolve().parents[3] / "clients" / "cpc" / "data" / "2026"
 WEEK_9_RAW = CPC_2026 / "week-09" / "raw"
-# The nflverse files of the week 9 build: the id map of 2026-11-03, the injury report of 2026-11-05, and the newest
-# scrape of the depth chart on 2026-11-10, the morning of the build.
 FIXTURES = Path(__file__).resolve().parents[2] / "pipeline" / "tests" / "fixtures"
 NFLVERSE_WEEK_9 = (FIXTURES / "nflverse-2026-11-03", FIXTURES / "nflverse-2026-11-05", FIXTURES / "nflverse-2026-11-10")
 RETURNS_2026 = Path(__file__).resolve().parents[3] / "data" / "nfl" / "2026" / "returns.json"
-# Wednesday of week 10, after the cutoff, so the trade week is 10 and the stats run through week 9.
 WEEK_10_NOW = datetime(2026, 11, 11, 12, 0, tzinfo=test_api.ET)
 WEEK_9_FETCHED = datetime(2026, 11, 10, 8, 0, tzinfo=test_api.ET)
-# The free agents that Brian saw on the weak list of the published week 9 file.
 WEAK_ADDS = ("Drew Sample", "Camden Brown", "Van Jefferson")
 COREY_KINER = "Corey Kiner"
 
@@ -120,7 +113,6 @@ def _ask(api: TestClient, topic: str, roster_id: int = LIL_FRIDGE, **extra):
 
 
 def test_a_tap_on_weak_spots_streams_the_data_block_before_the_text_then_the_check(settings, sources):
-    # AT-18 and AT-20: the block from code first, then the words of Claude, then "checking" and "checked".
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     response = _ask(api, "weak_spots")
@@ -138,7 +130,6 @@ def test_a_tap_on_weak_spots_streams_the_data_block_before_the_text_then_the_che
     assert _text(chunks) == f"Your weakest spot is {worst['label']}, which ranks {worst['value'].replace(' of ', ' of ')}."
     checks = [(i, c["data"]["state"]) for i, c in enumerate(chunks) if c["type"] == "data-check"]
     assert [state for _, state in checks] == ["checking", "checked"]
-    # The text waits for its check, then comes whole before "checked" (H10).
     texts = [i for i, kind in enumerate(kinds) if kind.startswith("text-")]
     assert checks[0][0] < min(texts) and max(texts) < checks[1][0]
     assert kinds[-1] == "finish"
@@ -146,7 +137,6 @@ def test_a_tap_on_weak_spots_streams_the_data_block_before_the_text_then_the_che
 
 
 def test_a_second_ask_with_the_same_facts_returns_the_kept_answer_with_no_claude_call(settings, sources):
-    # AT-29: the same facts give the same key, and the kept text comes back with its check and no Claude call.
     writer = Writer()
     checks = Checks([True])
     api = _api(settings, sources, FakeJev(answer=checks.answer), writer)
@@ -164,7 +154,6 @@ def test_a_second_ask_with_the_same_facts_returns_the_kept_answer_with_no_claude
 
 def test_a_changed_roster_changes_the_key_and_claude_writes_a_fresh_answer(settings, sources, fixture_raw_dir,
                                                                           tmp_path):
-    # Decision 11: a waiver claim or a trade changes the facts, so the kept Answer of the old roster stays unused.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     first = _chunks(_ask(api, "weak_spots"))
@@ -174,7 +163,6 @@ def test_a_changed_roster_changes_the_key_and_claude_writes_a_fresh_answer(setti
     mine = next(roster for roster in rosters if roster["roster_id"] == LIL_FRIDGE)
     mine["players"] = mine["players"][1:]
     (raw / "rosters.json").write_text(json.dumps(rosters))
-    # A second app over the same store, as after a restart, reads the roster after the drop.
     changed = dataclasses.replace(sources, fetch_sleeper=lambda league_id: (load_raw(raw), test_api.FETCHED))
     api = _api(settings, changed, FakeJev(answer=Checks([True]).answer), writer)
     second = _chunks(_ask(api, "weak_spots"))
@@ -184,7 +172,6 @@ def test_a_changed_roster_changes_the_key_and_claude_writes_a_fresh_answer(setti
 
 
 def test_one_failed_claim_fades_the_text_and_streams_a_second_checked_text(settings, sources):
-    # AT-21: the first text fails one claim, "fixing" and the fix part come, and the rewrite streams with "checked".
     writer = Writer()
     checks = Checks([False, True])
     api = _api(settings, sources, FakeJev(answer=checks.answer), writer)
@@ -192,20 +179,16 @@ def test_one_failed_claim_fades_the_text_and_streams_a_second_checked_text(setti
     states = [c["data"]["state"] for c in chunks if c["type"] == "data-check"]
     assert states == ["checking", "fixing", "checking", "checked"]
     kinds = [c["type"] for c in chunks]
-    # The failed first text never leaves the API: each text part comes after the fix part, before "checked" (H10).
     texts = [i for i, kind in enumerate(kinds) if kind.startswith("text-")]
     assert kinds.index("data-fix") < min(texts)
     assert kinds.count("text-start") == 1
     assert writer.calls == 2
-    # The rewrite reads the failed sentence, so Claude knows what to fix.
     rewrite = [part.content for part in writer.requests[1][-1].parts if isinstance(part, UserPromptPart)]
     assert "do not follow from the facts" in rewrite[0]
-    # The check reads the slice of the Topic as the evidence, and the team of the manager who asks.
     assert checks.states[0]["tool_results"]["team_facts"]["team"] == checks.states[0]["manager_team"]
 
 
 def test_a_second_failed_claim_ends_with_the_honest_miss_and_keeps_nothing(settings, sources):
-    # Story 29: a bad Answer never stays, so a second fail gives the closest Topics, and a repeat asks Claude again.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([False, False, False]).answer), writer)
     chunks = _chunks(_ask(api, "weak_spots"))
@@ -218,7 +201,6 @@ def test_a_second_failed_claim_ends_with_the_honest_miss_and_keeps_nothing(setti
 
 
 def test_the_check_reads_the_fact_meanings_of_the_instructions(settings, sources):
-    # H17: the check reads what `hole`, `can_play_now`, and `weak_starting_slots` mean, from the same dict as Claude.
     writer = Writer()
     checks = Checks([True])
     api = _api(settings, sources, FakeJev(answer=checks.answer), writer)
@@ -229,18 +211,15 @@ def test_the_check_reads_the_fact_meanings_of_the_instructions(settings, sources
 
 
 def test_the_instructions_say_nothing_about_a_thing_the_facts_do_not_have():
-    # B2: the check failed "No Swap entries came with your lineup" at 0.14 to 0.70, so the Answer became the honest miss.
     assert "Say nothing about a thing that the facts do not have" in INSTRUCTIONS
     assert "If the lineup has no Swap, no Questionable starter, or no `locked` player, say nothing" in TOPIC_ASKS["start_sit"]
 
 
 def test_the_personal_instructions_ask_for_only_the_final_answer_with_no_self_correction():
-    # C: a personal Answer shipped "... where you rank 11th of 12 teams... wait, that is not right: you".
     assert "Write only the final answer. Never correct yourself in the text" in INSTRUCTIONS
 
 
 def test_a_failed_check_logs_each_failed_sentence_with_its_noul(settings, sources, caplog):
-    # H17: the log shows which sentence failed and how sure the check was.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([False, True]).answer), writer)
     with caplog.at_level("INFO", logger="cornerstone_api.claude_stream"):
@@ -253,8 +232,6 @@ TYPED = "how can i improve my roster"
 
 
 def test_how_you_stack_up_says_the_grade_is_live_as_of_today(settings, sources):
-    # H19: the grade of this Topic reads the live league, and the grade of the managers page reads the weekly build, so
-    # the two can differ. The block and the slice both say "today", and the meaning of the field rides in the instructions.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     block = _block(_chunks(_ask(api, "stack_up")))
@@ -276,7 +253,6 @@ def _prompt(messages: list[ModelMessage]) -> str:
 
 
 def test_a_typed_question_reaches_the_prompt_and_the_check_of_its_personal_topic(settings, sources):
-    # H17: a typed question that routes to weak spots gets an Answer to that question, checked against that question.
     writer = Writer()
     checks = Checks([True])
     api = _api(settings, sources, FakeJev(answer=checks.answer), writer)
@@ -295,7 +271,6 @@ def test_a_tap_reads_no_typed_question_and_checks_against_the_topic_name(setting
 
 
 def test_a_typed_question_reads_no_kept_answer_and_keeps_none(settings, sources):
-    # A tap keeps its Answer. A typed question never reads it and never replaces it, so each typed question gets its own.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     _ask(api, "weak_spots")
@@ -328,9 +303,6 @@ def _block(chunks: list[dict]) -> dict:
 @pytest.mark.parametrize(("topic", "kind"), [("weak_spots", "rows"), ("stack_up", "rows"),
                                              ("waiver_targets", "waiver_list")])
 def test_the_data_part_of_each_personal_topic_carries_a_kind(settings, sources, topic, kind):
-    # The block contract of the front door: every data block on the stream names its kind, so the site picks its view
-    # from the kind alone. The stats and rows of a personal Topic are the kind "rows", and the waiver targets show the
-    # waiver list.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     block = _block(_chunks(_ask(api, topic)))
@@ -349,8 +321,6 @@ class MarkedWriter(Writer):
 
 
 def test_the_jev_check_reads_the_text_with_no_markdown_marks(settings, sources):
-    # The text block shows the marks, so Jev reads the same plain sentences that the manager reads (decision 09).
-    # The manager still gets the text with its marks.
     writer = MarkedWriter()
     checks = Checks([True])
     api = _api(settings, sources, FakeJev(answer=checks.answer), writer)
@@ -361,8 +331,6 @@ def test_the_jev_check_reads_the_text_with_no_markdown_marks(settings, sources):
 
 
 def test_how_you_stack_up_shows_the_four_parts_of_the_roster_grade_with_their_ranks(settings, sources):
-    # The Topic reads the roster grade of the managers page, with no new formula: its letter, its four part ranks,
-    # and its slot ranks. Claude gets the parts and the slots, and nothing else of the grade.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     block = _block(_chunks(_ask(api, "stack_up")))
@@ -400,17 +368,12 @@ def test_weak_spots_name_each_hole_of_the_lineup_in_the_slice(settings, sources)
     starters = _facts(writer.requests[0])["starters"]
     assert starters and all({"slot", "player", "position", "projected_rank_at_position", "starter_line", "hole"}
                             <= set(s) for s in starters)
-    # A hole is a slot with no player, or a starter below the line of his position (GLOSSARY.md, "Hole").
-    # A starter who cannot play now, such as a player on IR, is a hole too.
     for s in starters:
         below = s["projected_rank_at_position"] is None or s["projected_rank_at_position"] > s["starter_line"]
         assert s["hole"] == (s["player"] is None or below or not s["can_play_now"])
 
 
 def test_each_weak_starting_slot_of_weak_spots_is_a_row(settings, sources, fixture_raw_dir, tmp_path):
-    # H17: a row names the slot, the player, his position, and his rank, so the check reads no "QB50" string.
-    # Bryce Young and Caleb Williams of Lil Fridge are on IR, so Jameis Winston plays the QB slot as a weak stand-in,
-    # and the slice holds a row with a player.
     writer = Writer()
     raw = _on_ir(fixture_raw_dir, tmp_path, {"Bryce Young", "Caleb Williams"})
     on_ir = dataclasses.replace(sources, fetch_sleeper=lambda league_id: (load_raw(raw), test_api.FETCHED))
@@ -434,8 +397,6 @@ def _on_ir(fixture_raw_dir: Path, tmp_path: Path, names: set[str]) -> Path:
 
 
 def test_weak_spots_slice_has_one_hole_scale(settings, sources):
-    # Ticket 44: `starters` holds the projected rank of the roster grade, so a weak row repeats no starter on a second
-    # scale. Each weak row with a player names a stand-in that `starters` does not show.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     for roster_id in range(1, 13):
@@ -460,8 +421,6 @@ def _qbs_on_ir(fixture_raw_dir: Path, tmp_path: Path, roster_id: int) -> Path:
 
 
 def test_weak_spots_read_a_starter_on_ir_as_out_now_as_trade_ideas_do(settings, sources, fixture_raw_dir, tmp_path):
-    # H12: Bo Girds has every QB on IR, so the lineup now has an empty QB slot. Weak spots names it the weakest
-    # spot and a hole, as the weak starting slots of `/find` do, though the roster grade still ranks the QB.
     raw = _qbs_on_ir(fixture_raw_dir, tmp_path, BO_GIRDS)
     on_ir = dataclasses.replace(sources, fetch_sleeper=lambda league_id: (load_raw(raw), test_api.FETCHED))
     writer = Writer()
@@ -510,8 +469,6 @@ def _caps(api: TestClient):
 
 
 def test_past_the_team_cap_a_personal_topic_makes_no_claude_call_and_gives_the_cap_line(settings, sources):
-    # AT-37 for a personal Topic: the store holds 25 Answers of Lil Fridge today, so no Claude call runs. The block
-    # from code still shows, and the cap line comes with 3 closest Topics, as for the other Topics.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     caps, now = _caps(api)
@@ -528,7 +485,6 @@ def test_past_the_team_cap_a_personal_topic_makes_no_claude_call_and_gives_the_c
 
 
 def test_a_kept_answer_still_comes_back_past_the_cap(settings, sources):
-    # Story 48: a kept Answer costs nothing, so it works past a cap and records nothing.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([True]).answer), writer)
     first = _text(_chunks(_ask(api, "weak_spots")))
@@ -542,7 +498,6 @@ def test_a_kept_answer_still_comes_back_past_the_cap(settings, sources):
 
 
 def test_one_checked_answer_counts_once_and_costs_the_league(settings, sources):
-    # Decision 04: a checked Claude Answer is one Answer of the team, and its cost goes to the league month.
     writer = Writer()
     api = _api(settings, sources, FakeJev(answer=Checks([False, True]).answer), writer)
     _chunks(_ask(api, "weak_spots"))
@@ -582,7 +537,6 @@ class Fetches:
 
 
 def test_a_kept_answer_within_the_live_window_reads_no_sleeper_data(settings, sources, fixture_raw_dir):
-    # AT-8: the tap on a kept Answer must not wait on a second live load, so the site shows no step line before it.
     fetches = Fetches(fixture_raw_dir)
     writer = Writer()
     api = _api(settings, dataclasses.replace(sources, fetch_sleeper=fetches.fetch),
@@ -593,12 +547,10 @@ def test_a_kept_answer_within_the_live_window_reads_no_sleeper_data(settings, so
     tap = _chunks(_ask(api, "weak_spots"))
     assert fetches.calls == loads
     assert writer.calls == 1
-    # A kept Answer sends no tool part, so the site has no step to show before the text.
     assert not any(c["type"].startswith("tool-") for c in tap)
 
 
 def test_past_the_live_window_a_tap_loads_the_league_again(settings, sources, fixture_raw_dir):
-    # A waiver claim or a trade must reach the key, so the cached league lasts only its window.
     fetches = Fetches(fixture_raw_dir)
     api = _api(settings, dataclasses.replace(sources, fetch_sleeper=fetches.fetch),
                FakeJev(answer=Checks([True]).answer), Writer())
@@ -679,7 +631,6 @@ def test_waiver_targets_read_each_free_agent_by_hard_rules_only_with_one_jev_req
     names = {pid: (entry.get("full_name") or "") for pid, entry in week_9_raw.players.items()}
     read = _reads(jev)
     assert read and len(read) == len(reads.players)
-    # One run stays under about 60 Jev requests: the cap of the candidates and the claim check.
     assert len(read) <= TOP_BY_ADDS + 4 * (TOP_BY_WEEK_PER_POSITION + TOP_BY_REST_PER_POSITION)
     assert len(jev.requests) <= 60
     rostered_names = {names[pid] for pid in rostered}
@@ -687,13 +638,11 @@ def test_waiver_targets_read_each_free_agent_by_hard_rules_only_with_one_jev_req
         assert name not in rostered_names
         assert player["position"] in ("QB", "RB", "WR", "TE")
         assert player["week_projection"] > 0 or player["rest_of_season_projection"] > 0
-    # Each request asks the two Nouls of one player, with the need of the team in the state.
     assert all(set(request.questions) == {"add", "stash"} for request in read)
     assert reads.need is not None and reads.need["name"] == "Bo Girds"
 
 
 def test_the_facts_of_a_free_agent_say_why_he_trends_from_the_depth_chart_and_the_sleeper_adds(week_9_repo, sources):
-    # Corey Kiner is third on the chart of the Patriots, and both backs above him are out, so his role is open.
     reads = Reads()
     _ask(_week_9_api(week_9_repo, sources, FakeJev(answer=reads.answer), Writer()), "waiver_targets",
          roster_id=BO_GIRDS)
@@ -707,7 +656,6 @@ def test_the_facts_of_a_free_agent_say_why_he_trends_from_the_depth_chart_and_th
 
 
 def test_the_team_need_names_the_empty_qb_slot_when_the_only_healthy_qb_leaves(week_9_repo, sources, week_9_raw):
-    # Bo Girds holds Lamar Jackson on IR. Without Malik Willis, no QB can play now, so the QB slot is empty.
     mine = next(roster for roster in week_9_raw.rosters if roster.roster_id == BO_GIRDS)
     willis = next(pid for pid in mine.players or [] if week_9_raw.players[pid].get("full_name") == "Malik Willis")
     mine.players = [pid for pid in mine.players or [] if pid != willis]
@@ -749,8 +697,6 @@ def _slot_he_fills(need: dict, player: dict) -> str:
 
 
 def test_waiver_targets_stream_the_waiver_list_with_the_slot_and_the_why_of_each_kept_player(week_9_repo, sources):
-    # AT-29: one row per free agent that the read kept, with the position, the NFL team, the projection, and the slot
-    # he fills, and the why that opens in place.
     reads = Reads(add={COREY_KINER: 0.92}, stash={"Kyler Murray": 0.81})
     block = _block(_chunks(_ask(_week_9_api(week_9_repo, sources, FakeJev(answer=reads.answer), Writer()),
                                 "waiver_targets", roster_id=BO_GIRDS)))
@@ -767,7 +713,6 @@ def test_waiver_targets_stream_the_waiver_list_with_the_slot_and_the_why_of_each
         assert not any(name in line.lower() for line in row["why"] for name in INNER_NAMES)
     kiner, murray = block["rows"]
     assert (kiner["kind"], murray["kind"]) == ("add", "stash")
-    # The why of Kiner says his role is open: both backs above him on the chart are out.
     assert any("depth chart" in line for line in kiner["why"])
 
 
@@ -780,7 +725,6 @@ def test_with_no_player_above_the_yes_line_the_answer_says_no_free_agent_beats_t
     assert block["rows"] == [] and block["empty"] == "No free agent beats the starters this week"
     assert _facts(writer.requests[0])["kept_players"] == []
     assert "no free agent beats the starters" in _prompt(writer.requests[0])
-    # It is a real Answer, checked and kept, not the honest miss.
     assert [c["data"]["state"] for c in chunks if c["type"] == "data-check"][-1] == "checked"
 
 
@@ -790,7 +734,6 @@ def test_a_kept_waiver_answer_comes_back_with_its_block_and_no_jev_read(week_9_r
     writer = Writer()
     api = _week_9_api(week_9_repo, sources, jev, writer)
     first = _chunks(_ask(api, "waiver_targets", roster_id=BO_GIRDS))
-    # The first tap reads each free agent, and its block lists the player that the read kept.
     assert _reads(jev)
     assert [row["name"] for row in _block(first)["rows"]] == [COREY_KINER]
     asked = len(jev.requests)
@@ -802,7 +745,6 @@ def test_a_kept_waiver_answer_comes_back_with_its_block_and_no_jev_read(week_9_r
 
 
 def test_a_new_injury_of_a_free_agent_changes_the_waiver_key(week_9_repo, sources, week_9_raw):
-    # AT-8: the key covers the facts of each candidate, so a new injury gives a fresh Answer.
     writer = Writer()
     jev = FakeJev(answer=Reads().answer)
     first = _chunks(_ask(_week_9_api(week_9_repo, sources, jev, writer), "waiver_targets", roster_id=BO_GIRDS))
@@ -861,7 +803,6 @@ def test_the_trending_list_serves_its_window_then_loads_again():
 
 
 def test_a_row_with_a_hole_never_reads_a_depth_word_of_spare_players(settings, sources, fixture_raw_dir, tmp_path):
-    # Bo Girds has every QB on IR, so the QB row has a hole. The row reads "thin", the depth word of a hole, not "fine".
     raw = _qbs_on_ir(fixture_raw_dir, tmp_path, BO_GIRDS)
     on_ir = dataclasses.replace(sources, fetch_sleeper=lambda league_id: (load_raw(raw), test_api.FETCHED))
     api = _api(settings, on_ir, FakeJev(answer=Checks([True]).answer), Writer())
@@ -872,8 +813,6 @@ def test_a_row_with_a_hole_never_reads_a_depth_word_of_spare_players(settings, s
 
 
 def test_how_you_stack_up_carries_the_slot_rank_bars_with_four_rows_only(week_9_repo, sources):
-    # AT-30: the block of How you stack up holds the slot rank bars: QB, RB, WR, and TE of the roster grade, each with
-    # its rank in the league, and the grade with its read in the header. No FLEX rank and no DEF rank (decision 11).
     writer = Writer()
     block = _block(_chunks(_ask(_week_9_api(week_9_repo, sources, FakeJev(answer=Checks([True]).answer), writer),
                                 "stack_up", roster_id=BO_GIRDS)))
@@ -889,14 +828,11 @@ def test_how_you_stack_up_carries_the_slot_rank_bars_with_four_rows_only(week_9_
 
 
 def test_weak_spots_carries_the_bye_grid_with_the_bye_weeks_of_the_nfl_schedules(week_9_repo, sources):
-    # AT-31: the block of Weak spots holds the bye grid: the starters, then the bench, against the next weeks, each with
-    # the bye week of his NFL team. The site draws a red dot where a starter meets his bye week.
     writer = Writer()
     block = _block(_chunks(_ask(_week_9_api(week_9_repo, sources, FakeJev(answer=Checks([True]).answer), writer),
                                 "weak_spots", roster_id=BO_GIRDS)))
     grid = block["block"]
     assert grid["kind"] == "bye_grid"
-    # The live week is 10, and the regular season of cpc ends in week 14.
     assert grid["weeks"] == [10, 11, 12, 13, 14]
     byes = {team: s.bye_week for team, s in read_schedules(FIXTURES / "nflverse" / "games.csv", 2026).items()}
     week_9 = load_raw(WEEK_9_RAW)
@@ -905,12 +841,9 @@ def test_weak_spots_carries_the_bye_grid_with_the_bye_weeks_of_the_nfl_schedules
     for player in grid["players"]:
         assert player["bye"] == byes.get(player["nfl_team"])
     starters = [player for player in grid["players"] if player["starter"]]
-    # The skill starters are the starters of the slice, and the cpc lineup starts a DEF too, so his bye counts.
     assert [p["name"] for p in starters if p["slot"] != "DEF"] == [
         s["player"] for s in _facts(writer.requests[0])["starters"] if s["player"] is not None]
     assert [p["name"] for p in starters if p["slot"] == "DEF"] == ["Jacksonville Jaguars"]
-    # Bo Girds starts players whose NFL team has a bye in the weeks of the grid, so the grid has red dots to show:
-    # Kyren Williams and Matthew Golden in week 11, Zay Flowers in week 13, and Trey McBride in week 14.
     assert sorted((p["bye"], p["name"]) for p in starters if p["bye"] in grid["weeks"]) == [
         (11, "Kyren Williams"), (11, "Matthew Golden"), (13, "Zay Flowers"), (14, "Trey McBride")]
 

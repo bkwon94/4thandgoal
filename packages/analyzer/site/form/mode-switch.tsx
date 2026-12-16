@@ -1,7 +1,3 @@
-/**
- * The switch at the top of the analyzer hero: Grade a trade and Find a trade, in two equal halves across the hero.
- * It is the segmented control wrapper on the dark tone, so the lit pill slides between the halves.
- */
 "use client";
 
 import { useEffect, useState } from "react";
@@ -18,9 +14,6 @@ const MODES: { value: AnalyzerMode; label: string }[] = [
   { value: "find", label: "Find a trade" },
 ];
 
-/* Each mode has its own hero, so a tap mounts a new switch in the new hero. `from` is the mode that the old switch
-   showed: the new switch paints on it first, then moves to `value` one frame later, so the pill slides across as in
-   one control. With no change of mode, `from` equals `value` and nothing moves. */
 export function ModeSwitch({
   value,
   from = value,
@@ -34,14 +27,13 @@ export function ModeSwitch({
 }) {
   const [shown, setShown] = useState(from);
   const [controller] = useState(() => createSegmentedControlController<AnalyzerMode>());
-  // The old switch left the page with its hero, and focus with it. A keyboard reader keeps focus on the new switch.
   const [moved] = useState(from !== value);
   useEffect(() => {
     if (moved && shown === value && document.activeElement === document.body) controller.focus();
   }, [moved, shown, value, controller]);
   useEffect(() => {
     if (shown === value) return;
-    // Two frames: the first paints the pill at `from`, so the move to `value` runs as a transition.
+    // WARNING: The browser must paint the pill at from before the move, so two requestAnimationFrame calls are needed; one frame skips the transition.
     let id = requestAnimationFrame(() => {
       id = requestAnimationFrame(() => setShown(value));
     });

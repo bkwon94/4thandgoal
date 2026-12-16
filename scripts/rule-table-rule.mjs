@@ -1,7 +1,3 @@
-/**
- * The rule table check: each row of the table "Rules and their checks" of AGENTS.md names a check that exists.
- * Run `node scripts/rule-table-rule.mjs`. The exit code is 1 on an offense.
- */
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,6 +21,11 @@ function rows(text) {
   return found;
 }
 
+function npmPluginRuleIsOn(plugin, rule) {
+  const { jsPlugins, rules } = JSON.parse(readFileSync(join(ROOT, ".oxlintrc.json"), "utf8"));
+  return jsPlugins.some((item) => item.name === plugin) && rules[`${plugin}/${rule}`] === "error";
+}
+
 function isVerifyCommand(name) {
   const [, command, action] = name.split(/\s+/);
   const spec = COMMANDS[command];
@@ -43,7 +44,10 @@ const KINDS = [
     matches: (name) => /^[a-z]+\/[a-z0-9-]+$/.test(name),
     exists: (name) => {
       const [plugin, rule] = name.split("/");
-      return existsSync(join(ROOT, "packages", plugin, "lint/rules", `${rule}.mjs`));
+      return (
+        existsSync(join(ROOT, "packages", plugin, "lint/rules", `${rule}.mjs`)) ||
+        npmPluginRuleIsOn(plugin, rule)
+      );
     },
   },
   {

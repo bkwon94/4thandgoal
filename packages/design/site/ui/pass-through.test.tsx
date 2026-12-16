@@ -1,10 +1,5 @@
-/**
- * Tests that each Wrapper of the ui folder passes `aria-label` and `data-agent-test` to the element with the role.
- * A later agent spec reads both, so each Wrapper has one test here.
- */
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
-// The jsdom stand-ins that the Drawer and the popover need.
 import "./sheet-jsdom";
 import { BarChart, BarChartBar } from "./bar-chart";
 import { Checkbox, CheckboxGroup } from "./checkbox";
@@ -36,7 +31,6 @@ describe("the pass-through of each Wrapper", () => {
         Passphrase
       </Label>,
     );
-    // A label has no ARIA role, so the test reads the label element itself.
     expectPassThrough(screen.getByText("Passphrase").closest("label")!, "Passphrase label");
   });
 
@@ -72,7 +66,6 @@ describe("the pass-through of each Wrapper", () => {
         <Input />
       </Field>,
     );
-    // A field has no ARIA role, so the test reads the root of the field around the named textbox.
     const field = screen
       .getByRole("textbox", { name: "Passphrase" })
       .closest('[data-slot="field"]');
@@ -120,7 +113,6 @@ describe("the pass-through of each Wrapper", () => {
         </SheetContent>
       </Sheet>,
     );
-    // The title names the dialog through aria-labelledby, which wins over aria-label, so the test finds it by its title.
     expectPassThrough(screen.getByRole("dialog", { name: "Menu" }), "Site menu");
   });
 

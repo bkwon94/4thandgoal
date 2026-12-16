@@ -37,7 +37,6 @@ class RecordedProvider(FixtureProvider):
 
 
 def _no_claude(system, user, model):
-    # Every attempt fails, so every chapter gets its template blurb and the build makes no Claude call.
     raise WriterError("this build makes no Claude call")
 
 

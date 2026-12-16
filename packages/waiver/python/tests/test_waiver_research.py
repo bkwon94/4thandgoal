@@ -98,7 +98,6 @@ def test_each_claim_lands_in_the_facts_with_its_url_as_the_citation():
     first = facts["WV.research.7.1"]
     assert first.text == f"He ran 31 routes. Source: Yahoo Fantasy, {URL}"
     assert first.players == ["Tre Tucker"]
-    # Every digit outside the URL is in the numbers. The URL digits are the citation, not a claim.
     assert set(NUMBER_TOKEN.findall(without_urls(first.text))) == set(first.numbers) == {"31"}
 
 

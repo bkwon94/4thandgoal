@@ -1,11 +1,6 @@
-/**
- * Tests for the spring sampler of the Open card. It turns a damped spring into a CSS linear() curve.
- * They check the curve that a browser reads: its start, its end, and its small overshoot.
- */
 import { describe, expect, it } from "bun:test";
 import { springCurve } from "./spring";
 
-/* The stops of a linear() curve, as numbers. */
 function stops(curve: string): number[] {
   const inner = /^linear\((.*)\)$/.exec(curve)?.[1];
   if (inner === undefined) throw new Error(`not a linear() curve: ${curve}`);

@@ -1,7 +1,3 @@
-/**
- * Tests for the Announcement, the general sheet that introduces a feature once. They render it with a test art slot and
- * test copy (AT-60), and close it each way: "Not now", Escape, a tap on the dim, a drag down, and a press of the link.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
@@ -26,7 +22,6 @@ const COPY = {
   dismiss: "Not now",
 };
 
-/* The host keeps the open state, as a use of the Announcement does, and logs each close and each follow. */
 function Host({ log, startOpen = true }: { log: string[]; startOpen?: boolean }) {
   const [open, setOpen] = useState(startOpen);
   return (
@@ -48,8 +43,6 @@ function Host({ log, startOpen = true }: { log: string[]; startOpen?: boolean })
 
 const dialog = () => screen.queryByRole("dialog", { name: "A test title" });
 
-/* A mouse drag down the sheet: press on it, move the pointer down in steps, then let go. A browser then fires a click,
-   which the Drawer swallows after a drag, so the helper fires it too and the next test starts clean. */
 function dragDown(element: Element) {
   const pointer = { pointerId: 1, pointerType: "mouse", button: 0 };
   fireEvent.pointerDown(element, { ...pointer, clientX: 100, clientY: 100 });
@@ -132,7 +125,6 @@ describe("the Announcement (AT-60)", () => {
     const log: string[] = [];
     render(<Host log={log} />);
     const link = within(dialog()!).getByRole("link", { name: "Open the test" });
-    // jsdom does not follow a link, so the test only reads the report.
     fireEvent.click(link);
     expect(log[0]).toBe("follow");
   });

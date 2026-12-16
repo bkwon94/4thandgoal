@@ -12,8 +12,6 @@ from league.models import (
 from league.numbers import r2
 from week.sheet.base import Context
 
-# The phrase for a team with the wins of the last playoff spot, keyed by its place against that spot.
-# A team below it fills in its spots below the last playoff spot as a digit, such as "2 spots".
 CUT_PHRASES = {
     "above": "level with the last playoff spot",
     "at": "in the last playoff spot",
@@ -70,8 +68,6 @@ def standings_facts(c: Context) -> list[Fact]:
         team = c.team(s.roster_id)
         gap = abs(s.games_from_cut)
         games = "game" if gap == 1 else "games"
-        # "0 games at the cut" lets the writer say "still on the outside" for one tied team and "right at the cut"
-        # for the next, and a reader sees a contradiction. One fixed phrase per spot keeps every chapter on one wording.
         if s.games_from_cut == 0:
             place = cut_phrase(s.rank, last_spot, n)
         else:
@@ -91,7 +87,6 @@ def median_facts_sheet(c: Context) -> list[Fact]:
         return []
     n = Nums()
     out = [fact("MED.value", f"The league median this week was {n(m.median)}.", n, [], [])]
-    # Gaps use the exact median, as median_facts does, so a rounded median never shifts a gap.
     ordered = sorted(c.scores.values(), reverse=True)
     exact = (Decimal(str(ordered[5])) + Decimal(str(ordered[6]))) / 2
     for kind, rosters, word in (("above", m.above, "above"), ("below", m.below, "below")):

@@ -1,9 +1,3 @@
-/**
- * The power rankings Ladder: the hero for the team at rank 1, the week chips, one card for each other team, and the note on the four parts.
- * Each card is an Open card. A tap opens the ranks of Stand, Form, Sched, and Pts, the move, the bye and seed odds, the blurb, and a link to the manager page.
- * Every part number is a rank, never a score. The cards and the chips hold state, so this file is a client component.
- * Once the regular season is over, its last week is Final: it shows the label and no odds, as the race is over.
- */
 "use client";
 
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@cpc/design/ui/tabs";
@@ -25,7 +19,6 @@ import { cn } from "@cpc/design/lib/utils";
 import { useWeekChoice } from "./week-choice";
 import { stableId, stableKey, textId } from "@cpc/design/lib/stable-id";
 
-/* The order and the names of the four part ranks. */
 const COMPONENTS: { key: keyof Components; name: string }[] = [
   { key: "standing", name: "Stand" },
   { key: "form", name: "Form" },
@@ -33,16 +26,11 @@ const COMPONENTS: { key: keyof Components; name: string }[] = [
   { key: "scoring", name: "Pts" },
 ];
 
-/* The avatar of each roster id, with paths relative to the week folder, as the week page file holds them. */
 type AvatarMap = Readonly<Record<string, string>>;
 
-/* The rank in two digits, such as "02". The cards use the same width, so the ranks line up. */
 const twoDigits = (rank: number) => String(rank).padStart(2, "0");
 
-/* The arrow carries the direction in its shape, and the screen reader text names it, so the color is never the only sign.
-   The count stays in the text color. No movement, and no last week in week 1, show a dash.
-   The arrow is a drawn triangle, not a text glyph: axe cannot read the contrast of a glyph with no letters, and the floor
-   fails on that incomplete result. A graphic needs 3 to 1, and both arrow colors pass it on the card and the hero. */
+// WARNING: axe gives no contrast verdict on a glyph with no letters and the floor fails, so the arrow is a drawn triangle.
 export function Movement({ movement }: { movement: number | null }) {
   if (movement === null || movement === 0) {
     return (
@@ -72,7 +60,6 @@ export function Movement({ movement }: { movement: number | null }) {
   );
 }
 
-/* A dash with its screen reader text, for a value the file does not hold. */
 function Missing({ what }: { what: string }) {
   return (
     <>
@@ -82,8 +69,6 @@ function Missing({ what }: { what: string }) {
   );
 }
 
-/* The playoff odds read the percent while the race is open, and a word once the team has clinched or is out.
-   A row from a week before the odds engine ran has no odds, so it shows a dash. */
 function playoffText(odds: Odds | undefined): ReactNode {
   if (!odds) return <Missing what="No odds" />;
   if (odds.status === "in") return "In";
@@ -91,19 +76,16 @@ function playoffText(odds: Odds | undefined): ReactNode {
   return `${odds.playoff}%`;
 }
 
-/* The playoff odds as a component, so a server part such as the top three of the home page can render them. */
 export function PlayoffOdds({ odds }: { odds: Odds | undefined }) {
   return <>{playoffText(odds)}</>;
 }
 
-/* The part of the bar that the playoff odds fill: all of it for a clinched team, none of it for a team that is out. */
 function playoffFill(odds: Odds): number {
   if (odds.status === "in") return 100;
   if (odds.status === "out") return 0;
   return odds.playoff;
 }
 
-/* The record and the movement on one line, as "9-3 · ▲4". */
 export function RecordLine({ row }: { row: RankingsRow }) {
   return (
     <>
@@ -114,14 +96,8 @@ export function RecordLine({ row }: { row: RankingsRow }) {
   );
 }
 
-/* The sentences join in their order in the file, as plain text. The fact IDs are for the checks, not the reader. */
 const blurbText = (row: RankingsRow) => row.blurb.map((sentence) => sentence.text).join(" ");
 
-/* The hero: the team at rank 1 of the chosen week, in the hero slots. The week is the eyebrow, the team name the title,
-   and the record line the meta. The tiles take the hero tone, so they sit on the raised surface of the hero.
-   The hero keeps the static grid: the Ladder under it already shows the race, so a scene would say it twice.
-   The Ladder starts at rank 2, so the action slot holds the manager link of rank 1, the link that its card would hold.
-   With no managers href the hero has no link and no action slot. */
 function TopHero({
   row,
   week,
@@ -176,7 +152,6 @@ function TopHero({
       action={
         href === null ? undefined : (
           <Rise step={2}>
-            {/* A full pill and a 44px tap target in the brand color, as the buttons of the 404 page. */}
             <a
               href={href}
               className="press min-h-touch rounded-pill bg-accent px-sp-6 text-body text-on-dark inline-flex items-center justify-center font-bold no-underline"
@@ -190,11 +165,9 @@ function TopHero({
   );
 }
 
-/* The chips of an open card: the four part ranks, the move, and the bye and seed odds. A week with no odds shows a dash. */
 function chipsOf(row: RankingsRow, final: boolean): ReactNode[] {
   const odds = row.odds;
   const parts = [
-    // Each part of the rank takes the same id as the tile of the ladder before it.
     ...COMPONENTS.map(({ key, name }) => (
       <span {...stableId("ladder", row.roster_id, name)}>{`${name} ${row.components[key]}`}</span>
     )),
@@ -222,9 +195,6 @@ function chipsOf(row: RankingsRow, final: boolean): ReactNode[] {
   ];
 }
 
-/* One card of the ladder on the Open card, in the full Showcase shell. The head is the button, so the whole head is the tap target.
-   The rank sits large in a plain raised panel, the media of the shell. The team, the record, the move, the playoff chip, and the odds bar sit under it.
-   The open panel holds the overview line, the chips, the blurb, and the manager link. */
 function LadderCard({
   row,
   avatars,
@@ -240,15 +210,11 @@ function LadderCard({
 }) {
   const href = managerHrefOrNull(managersHref, row.roster_id);
   return (
-    // Each card reveals once with the capped stagger, so a card low in the list never shows late.
     <Reveal delay={stagger(index + 1)}>
       <OpenCard
         as="div"
-        // The id names the team, so a check can open the card of one team by its control.
         panelId={`ladder-${row.roster_id}`}
-        // The blurb takes an id from its text.
         textMarks={row.blurb.length > 0 ? textId("blurb", blurbText(row)) : undefined}
-        // The head takes the inset of the panel, so the rank panel and the open panel line up, as in the shell of the item.
         headClassName="p-sp-2 pb-0"
         head={
           <>
@@ -306,17 +272,11 @@ function LadderCard({
   );
 }
 
-/* One chip per week in the file. The chosen chip paints ink on the page color, so it is black on white in the light theme and white on black in the dark theme.
-   The off chip paints the grey, which re-points one step off the page in the dark theme.
-   aria-selected names the chosen chip, so the fill is never the only sign.
-   The chips switch the week, so they are tabs: one Tab stop, and the arrow keys between the chips.
-   The chips keep one row. A season longer than the width scrolls inside the row, so the page never scrolls sideways.
-   The 4px inset keeps the focus ring inside the row, because a box that scrolls clips what passes its edge. */
+// WARNING: Browsers clip the focus ring at the edge of a scroll box, so the 4px padding and negative margin keep it visible.
 function WeekChips({ weeks, chosen }: { weeks: RankingsWeek[]; chosen: number }) {
   const row = useRef<HTMLDivElement>(null);
 
-  // The chosen week, the latest on load, can sit past the right edge of a phone. The row scrolls to show it in full.
-  // Only the row scrolls, so the page keeps its place. The row is relative, so it is the offset parent of each chip.
+  // WARNING: The row must stay relative so it is the offsetParent of each chip, or offsetLeft reads from the wrong box.
   useEffect(() => {
     const box = row.current;
     const chip = box?.querySelector<HTMLElement>('[aria-selected="true"]');
@@ -350,8 +310,6 @@ function WeekChips({ weeks, chosen }: { weeks: RankingsWeek[]; chosen: number })
   );
 }
 
-/* The Ladder of the chosen week. The hero and the cards read the same choice, so a chip moves both.
-   The managers href is the managers index of the season. With null the cards show no manager link. */
 export function PowerRankings({
   weeks,
   avatars,
@@ -361,7 +319,6 @@ export function PowerRankings({
   weeks: RankingsWeek[];
   avatars: AvatarMap;
   managersHref?: string | null;
-  // The last week of the regular season once the newest published week is a playoff week, or null while it runs.
   finalWeek?: number | null;
 }) {
   const { week, choose } = useWeekChoice(weeks);
@@ -369,7 +326,6 @@ export function PowerRankings({
   const final = week.week === finalWeek;
   return (
     <>
-      {/* On a phone the chapters fill the width, so the hero takes the gutter. From the tablet tier the main spaces it as a card. */}
       <div className="px-gutter pt-sp-5 tablet:px-0">
         <TopHero key={week.week} row={top} week={week} managersHref={managersHref} final={final} />
         {final && (
@@ -377,7 +333,6 @@ export function PowerRankings({
             The ranking ends with the regular season.
           </p>
         )}
-        {/* The blurb of rank 1 sits directly under the hero, outside its frame, so the hero stays as short as the others. */}
         {top.blurb.length > 0 && (
           <p
             className="mt-sp-4 max-w-measure text-lead leading-body text-ink-2 mb-0"
@@ -387,7 +342,6 @@ export function PowerRankings({
           </p>
         )}
       </div>
-      {/* The root adds no box, so the chapter spaces the chips and the cards as its own children. */}
       <Tabs
         value={String(week.week)}
         onValueChange={(next) => next !== null && choose(Number(next))}
@@ -407,8 +361,6 @@ export function PowerRankings({
             </div>
             <WeekChips weeks={weeks} chosen={week.week} />
           </Reveal>
-          {/* One panel takes the value of the chosen week and holds its cards.
-            The key starts each week with closed cards, so an open card of one week never carries into the next. */}
           <TabsPanel value={String(week.week)}>
             <ol key={week.week} className="gap-sp-2 m-0 flex list-none flex-col p-0">
               {rest.map((row, index) => (

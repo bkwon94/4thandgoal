@@ -1,4 +1,3 @@
-/** The command browser: it opens a browser session, sends one action to it, or closes it. */
 import { spawn } from "node:child_process";
 import { closeSync, existsSync, openSync, readFileSync, rmSync } from "node:fs";
 import { request } from "node:http";
@@ -26,10 +25,8 @@ const DEFAULT_BROWSER = {
   desktop: "chromium",
 };
 
-/* The actions that change the page. A recorded session adds the ARIA snapshot of the page after each one. */
 const PAGE_ACTIONS = ["click", "fill", "press", "scroll", "reload"];
 
-/* Sends one action to the session, and gives its reply. */
 export function send(session, message, timeout = 30_000) {
   return new Promise((done, failed) => {
     const call = request(
@@ -49,13 +46,11 @@ export function send(session, message, timeout = 30_000) {
   });
 }
 
-/* The open session, or null. A session file of a dead process counts as no session. */
 export function liveSession(home) {
   const session = readSession(home);
   return session && isAlive(session.pid) ? session : null;
 }
 
-/* The ARIA snapshot of the page of the session, as the record shows the state after a command. */
 async function stateOf(session) {
   const reply = await send(session, { action: "snapshot", flags: {} });
   if (reply.code !== 0) return null;
@@ -139,7 +134,6 @@ async function openSession({ positionals, flags }, { home, write, record, shownR
   );
 }
 
-/* The command note: one unreachable: line in the record of the session, after a failed command. */
 function note({ flags }, { write, argv }, session) {
   if (!session.record)
     throw new CliError(2, "the browser session has no record", {

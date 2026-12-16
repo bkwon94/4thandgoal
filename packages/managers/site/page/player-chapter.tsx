@@ -1,7 +1,3 @@
-/**
- * A chapter of a manager page that lists players: the label, then one player row per item.
- * The Best Adds and the Top Performers chapters share it and differ only in their words and their rows.
- */
 import type { ComponentProps } from "react";
 import { Chapter } from "@cpc/design/parts/chapter";
 import { Label } from "@cpc/design/parts/label";
@@ -23,7 +19,6 @@ export function PlayerChapter({
 }) {
   return (
     <Chapter reveal id={id}>
-      {/* The meta size keeps the heading over the text floor of 11px on a phone. */}
       <Label heading className="text-meta">
         {title}
       </Label>

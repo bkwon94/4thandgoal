@@ -1,7 +1,3 @@
-/**
- * The look of the Tour of the front door on the static export in out/ of the current CLIENT, in WebKit, as Safari runs.
- * It checks the pad and the shape of the hole, the place and the height of the card, the scroll into view, and the follow.
- */
 import { type Page, devices, expect, test } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -11,12 +7,10 @@ import { findOverlap } from "./smoke";
 import { skipTour } from "./tour";
 
 const OUT = join(process.cwd(), "out");
-// The client build writes the hidden /ask/ route only while the flag front_door is off. Then / is the home page.
 const DOOR = existsSync(join(OUT, "ask", "index.html")) ? "/ask/" : "/";
 const BO_GIRDS = "6";
 const HEADERS = ["Suggestions", "Ask", "Your team", "Menu"];
 
-// The browser of a file is set at its top, because a group cannot pick the browser. Safari runs on WebKit.
 test.use({ browserName: "webkit" });
 
 let server: { url: string; close: () => Promise<void> };
@@ -29,8 +23,6 @@ test.afterAll(async () => {
 
 type Rect = { x: number; y: number; width: number; height: number };
 
-/* A browser with Your team, a kept passphrase, and no seen key. Each call off the test server fails, because the run
-   uses no real API. */
 async function openTour(page: Page, theme?: "light" | "dark") {
   await page.route(
     (url) => url.hostname !== "127.0.0.1",
@@ -40,7 +32,6 @@ async function openTour(page: Page, theme?: "light" | "dark") {
     ({ team, theme }) => {
       localStorage.setItem("cpc.passphrase", "test");
       localStorage.setItem("cpc.your-team", team);
-      // A kept team lets The Race Announcement open first and cover the page, so the setup marks it seen.
       localStorage.setItem("cpc.announcement.the-race-2026", "seen");
       if (theme) localStorage.setItem("cpc.theme", theme);
     },
@@ -50,7 +41,6 @@ async function openTour(page: Page, theme?: "light" | "dark") {
   await expect(card(page, "Suggestions")).toBeVisible();
 }
 
-/* The stream of a free answer that the API recorded. */
 const FREE = readFileSync(join(process.cwd(), "src", "fixtures", "free-answer", "fix.sse"), "utf8");
 const CORS = {
   "access-control-allow-origin": "*",
@@ -58,8 +48,6 @@ const CORS = {
   "access-control-allow-methods": "POST",
 };
 
-/* A browser with Your team, a kept passphrase, and the seen key, so the Tour shows only on a replay. The fake of the API
-   port routes each question to a free answer and sends the recorded stream, so the run needs no key of Claude. */
 async function openDoorWithFreeAnswer(page: Page) {
   await page.route(
     (url) => url.hostname !== "127.0.0.1",
@@ -112,7 +100,6 @@ async function rectOf(page: Page, selector: string): Promise<Rect> {
   });
 }
 
-/* The hole, read once it rests: two reads one frame apart that agree. */
 async function restingHole(page: Page) {
   const read = () =>
     page.locator("[data-tour-hole]").evaluate((el) => {
@@ -140,9 +127,6 @@ async function restingHole(page: Page) {
   return last;
 }
 
-/* The part of the control of each Stop that the eye sees, by the rule of the decision ticket 02 of the Tour, "What a Stop
-   looks like". The ask box has its own fill and border, so it counts whole. The Suggestions row counts its chips, inside
-   the screen less 8 px. The team switch counts its avatar, its name, and its mark. The menu button counts only its icon. The pill bar counts its links. */
 async function visualBox(page: Page, header: string): Promise<Rect> {
   return page.evaluate((header) => {
     const union = (rects: DOMRect[]) => {
@@ -166,8 +150,6 @@ async function visualBox(page: Page, header: string): Promise<Rect> {
     }
     if (header === "Your team") {
       const button = document.querySelector('button[aria-label^="Your team:"]')!;
-      /* The root of the avatar Picture has display: contents, so it has no box of its own, and checkVisibility is false
-         for it. Its image still draws in the row, so the check takes the children of each such root in its place. */
       const boxes = (el: Element): Element[] =>
         getComputedStyle(el).display === "contents" ? [...el.children].flatMap(boxes) : [el];
       return union(
@@ -192,7 +174,6 @@ async function goTo(page: Page, header: string) {
   await expect(card(page, header)).toBeVisible();
 }
 
-/* Each Stop in order: run the check on the Stop, then tap Next to go on. Stop 4 shows Done, so the walk ends there. */
 async function eachStop(page: Page, check: (header: string) => Promise<void>) {
   for (const [index, header] of HEADERS.entries()) {
     await expect(card(page, header)).toBeVisible();
@@ -221,7 +202,6 @@ for (const width of [375, 1280]) {
         right: hole.x + hole.width - (box.x + box.width),
         bottom: hole.y + hole.height - (box.y + box.height),
       };
-      // The evidence of AT-14 is the measured rect of each control and each hole, so the log prints them.
       console.log(
         `AT-14 ${width} px ${header}: control ${JSON.stringify(box)}, hole ${JSON.stringify(hole)}, pads ${JSON.stringify(sides)}, expected pad ${pad}`,
       );
@@ -261,7 +241,6 @@ for (const width of [375, 1280]) {
   });
 }
 
-/* The four viewports of the iPhone rule: an iPhone in Safari, an iPad in portrait and in landscape, and a desktop. */
 const VIEWPORTS = [
   {
     name: "iPhone 390x660",
@@ -291,11 +270,9 @@ for (const viewport of VIEWPORTS) {
         await restingHole(page);
         const cardRect = await rectOf(page, "[data-tour-card]");
         const control = await rectOf(page, "[data-tour-target]");
-        // The evidence of AT-16 is the rects and a screenshot of each Stop on each viewport, so the test logs and saves them.
         console.log(
           `AT-16 ${viewport.name} ${header}: card ${JSON.stringify(cardRect)}, control ${JSON.stringify(control)}, overlap ${overlap(cardRect, control)}`,
         );
-        // The copy of the card cross-fades after the hole rests, so the shot waits for the swap to end.
         await page.waitForTimeout(1000);
         await page.screenshot({
           path: test
@@ -344,7 +321,6 @@ test.describe("iPhone 390x660", () => {
         control.y + control.height,
         `${header}: bottom edge in ${view.height}`,
       ).toBeLessThanOrEqual(view.height + 1);
-      // The Suggestions row bleeds to both edges and scrolls sideways, so its box is the width of the screen.
       expect(
         control.x + control.width,
         `${header}: right edge in ${view.width}`,
@@ -367,7 +343,6 @@ test.describe("iPhone 390x660", () => {
     await page.getByRole("button", { name: "Open the menu" }).click();
     await page.getByRole("button", { name: "Show the tour" }).click();
     await eachStop(page, async (header) => {
-      // The copy of the card cross-fades after the hole rests, so the check polls until the fade ends.
       await expect
         .poll(() => findOverlap(page), { message: `${header}: the overlap check of the smoke run` })
         .toBeNull();
@@ -379,7 +354,6 @@ test.describe("iPhone 390x660", () => {
   }) => {
     await openTour(page);
     await goTo(page, "Ask");
-    // The evidence of AT-19 is the rects before and after, and a screenshot at each size, so the test logs and saves them.
     console.log(
       `AT-19 before at 390x660: hole ${JSON.stringify(await restingHole(page))}, ask box ${JSON.stringify(await rectOf(page, 'form[aria-label="Ask"]'))}`,
     );
@@ -411,7 +385,6 @@ for (const theme of ["light", "dark"] as const) {
     await page.setViewportSize({ width: 390, height: 660 });
     await page.emulateMedia({ colorScheme: theme });
     await openTour(page, theme);
-    // The token colors, read from a probe that paints each token, so the check compares two computed colors.
     const tokens = await page.evaluate(() => {
       const probe = document.createElement("div");
       probe.style.backgroundColor = "var(--color-accent)";
@@ -429,7 +402,6 @@ for (const theme of ["light", "dark"] as const) {
           fill: getComputedStyle(el).backgroundColor,
           text: getComputedStyle(el).color,
         }));
-    // The evidence of AT-22 is the computed colors in each theme, so the log prints them.
     const next = await colorsOf("Suggestions", "Next");
     console.log(
       `AT-22 ${theme}: tokens accent and on-dark ${JSON.stringify(tokens)}, Next ${JSON.stringify(next)}`,

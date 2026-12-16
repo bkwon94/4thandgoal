@@ -1,7 +1,3 @@
-/**
- * Tests for the team sheet of the front door. They drag the sheet with a mouse pointer and read the role of the dialog.
- * A drag down closes the sheet on a change of team, and the sheet of the first visit has no close of any kind.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import "@cpc/design/ui/sheet-jsdom";
@@ -23,7 +19,6 @@ const TEAMS: DoorTeam[] = [
   { id: 2, name: "Beta", avatar: null, wins: 3, losses: 4, rank: 2 },
 ];
 
-/* A mouse drag down the sheet: press on it, move the pointer down in steps, then let go. */
 function dragDown(element: Element) {
   const pointer = { pointerId: 1, pointerType: "mouse", button: 0 };
   fireEvent.pointerDown(element, { ...pointer, clientX: 100, clientY: 100 });
@@ -74,7 +69,6 @@ describe("the team sheet", () => {
     fireEvent.click(beta);
     expect(beta.getAttribute("aria-checked")).toBe("true");
     expect(screen.getByRole("radio", { name: /Alpha/ }).getAttribute("aria-checked")).toBe("false");
-    // The check mark is the indicator of the radio, so it carries the checked state of its row.
     expect(beta.querySelector("svg")?.closest("[data-checked]")).toBeTruthy();
     await waitFor(() => expect(picked).toEqual([2]));
   });

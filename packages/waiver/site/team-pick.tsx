@@ -1,7 +1,3 @@
-/**
- * The team pick of the waiver page: the team list of the picker port with no pick, and a chip with the team and its budget after a pick.
- * The War chest owns the pick, so the ring, the sheet, and the drops read the same roster id.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -14,7 +10,6 @@ import { teamName } from "./format";
 
 const LABEL = "Your team";
 
-/* The picker wants the team shape of the port. The waiver page has no rosters to show, so each team has no players. */
 function pickerTeams(budgets: BudgetRow[], teams: TeamNames, avatars: AvatarMap): PickerTeam[] {
   return [...budgets]
     .sort((a, b) => a.roster_id - b.roster_id)
@@ -27,9 +22,6 @@ function pickerTeams(budgets: BudgetRow[], teams: TeamNames, avatars: AvatarMap)
     }));
 }
 
-/* The picked team as one row: the avatar, the name, the budget left, and a Change link that opens the list again.
-   The picker has its own collapsed row, but it opens on every mount and has no budget line. A change to it changes the analyzer,
-   so the waiver page keeps this second chip. */
 function PickChip({
   name,
   avatar,
@@ -81,7 +73,6 @@ export function TeamPick({
 }) {
   const [changing, setChanging] = useState(false);
   const list = useRef<HTMLDivElement>(null);
-  // The Change link leaves the page when the list opens, so focus moves to the picked radio and not to the body.
   const focusAfterOpen = useRef(false);
 
   useEffect(() => {

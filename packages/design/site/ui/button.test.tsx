@@ -1,12 +1,7 @@
-/**
- * Tests for the button, the wrapper of the ui-sdk Button.
- * They read the role, the name, and the state attributes that a reader, a screen reader, and an agent get.
- */
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "bun:test";
 import { Button } from "./button";
 
-/* A press that stays open until the test calls the returned function. */
 function openPress() {
   let finish = () => {};
   const press = () => new Promise<void>((resolve) => (finish = resolve));
@@ -64,7 +59,6 @@ describe("the button", () => {
     );
     const button = screen.getByRole("button", { name: "Grade the Trade" });
     button.focus();
-    // A keyboard tap on a native button is a click.
     fireEvent.click(button);
     await waitFor(() => expect(button.getAttribute("aria-busy")).toBe("true"));
     expect(button.hasAttribute("data-pending")).toBe(true);

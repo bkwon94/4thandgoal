@@ -21,7 +21,6 @@ def _value_fact(snapshot: Snapshot, pid: str) -> Fact:
     name = snapshot.players[pid].name
     values = snapshot.chart.values
     if pid in values:
-        # The place counts every player on the chart, over all positions, with a higher value.
         place = 1 + sum(1 for v in values.values() if v > values[pid])
         text = f"{name} is {n.ord(place)} on the chart of week {n(snapshot.chart.week)}, at {n(values[pid])}."
     else:

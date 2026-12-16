@@ -1,7 +1,3 @@
-/**
- * Tests for the bar chart part: one named group with one tab stop, the arrow keys between its bars, and the press of a bar.
- * Each test reads the screen through the roles of the part.
- */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it } from "bun:test";

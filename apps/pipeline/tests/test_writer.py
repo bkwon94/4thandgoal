@@ -34,7 +34,6 @@ def _chapter(sheet, key):
 
 
 def test_the_writer_reads_the_voice_of_the_client_and_the_default_rules(tmp_path, fixture_raw_dir):
-    # A client prompts/ folder replaces only the voice. The rule prompt writer.md always comes from the default.
     for name in ("vocabulary.md", "tone.md", "writer.md"):
         (tmp_path / name).write_text(f"League {name} from the temp folder.\n", encoding="utf-8")
     sheet = _sheet(fixture_raw_dir)
@@ -211,7 +210,6 @@ def test_tone_gives_each_banned_pattern_an_example(fixture_raw_dir):
     for pattern in ('The ", which is X" tail', '"one of the problems"', '"the entire point"',
                     '"a lot to hang on"', '"a polite way to say"', "explains the joke it just made"):
         line = next(line for line in lines if pattern in line)
-        # The example is a quoted sentence after the pattern name, not the name alone.
         assert re.search(r'"[^"]+\."', line.split(pattern, 1)[1]), pattern
 
 
@@ -232,7 +230,6 @@ def test_tone_examples_hold_every_picked_sentence(fixture_raw_dir):
     system, _ = build_writer_prompt(_chapter(sheet, "median"), sheet, None, prompts_dir=PROMPTS)
     section = system.split("## Examples", 1)[1].split("\n## ", 1)[0]
     passed = section.split("Passed review:", 1)[1].split("Failed review:", 1)[0]
-    # Brian picked these sentences from the week 6 candidates. A prompt edit that drops one fails here.
     for sentence in (
         '"Brutal pickup."',
         '"Not even close."',
@@ -332,7 +329,6 @@ def test_the_analyzer_call_alone_sets_the_one_hour_lifetime():
         "text": "analyzer system",
         "cache_control": {"type": "ephemeral", "ttl": "1h"},
     }]
-    # The writer and the verifier share claude_call. They keep five minutes, no ttl.
     claude_call("writer system", "user text", WriterOut, writer=writer)
     assert sent["system"][0]["cache_control"] == {"type": "ephemeral"}
 
@@ -349,8 +345,6 @@ def test_the_analyzer_call_alone_runs_at_medium_effort():
 
 
 def test_the_finder_pick_call_runs_on_sonnet_and_the_read_call_on_opus():
-    # The pick reads 10 offers in one call, so it must end in 35 s and cost $0.15 or less (AT-33). Sonnet costs half
-    # of Opus per token. The read of one trade keeps the Opus model and the medium effort of prototype 04.
     from analyzer.advisor import AdvisorOut
     from analyzer.finder_pick import FinderPickOut
     from facts.writer import analyzer_call, finder_pick_call
@@ -398,7 +392,6 @@ def _streamed_writer(chunks):
 
 
 def test_the_finder_pick_call_with_on_text_streams_the_text_as_it_grows():
-    # Decision 20: the pick streams its answer, so each trade card can show as soon as it stands.
     from analyzer.finder_pick import FinderPickOut
     from facts.writer import finder_pick_call
 
@@ -413,8 +406,6 @@ def test_the_finder_pick_call_with_on_text_streams_the_text_as_it_grows():
 
 
 def test_the_finder_repair_call_runs_on_sonnet_at_low_effort():
-    # A repair fixes the text of one pick on one sheet, so it is a small call. Low effort keeps it short, so the
-    # repairs of a press stay within the time and the cost of AT-33.
     from analyzer.finder_pick import PickOut
     from facts.writer import finder_repair_call
 
@@ -425,7 +416,6 @@ def test_the_finder_repair_call_runs_on_sonnet_at_low_effort():
     assert sent["system"][0]["cache_control"] == {"type": "ephemeral", "ttl": "1h"}
 
 
-# The API calls `read_trade` and `pick_trades` with no `call` argument, so these defaults are the API's calls.
 def test_the_advisor_read_uses_the_analyzer_call_and_the_finder_pick_its_own_call_by_default():
     import inspect
 
@@ -447,7 +437,6 @@ def test_parse_call_logs_the_kind_the_usage_counts_the_model_the_effort_and_the_
     writer, _ = _stub_writer(output_tokens=7)
     with caplog.at_level(logging.INFO, logger="facts.writer"):
         parse_call("user text", WriterOut, "system text", writer=writer, effort="medium", model="claude-sonnet-5-5")
-    # The output tokens and the time show where a slow call spends its time.
     [line] = [message for message in caplog.messages if message.startswith("WriterOut call:")]
     assert re.fullmatch(
         r"WriterOut call: cache_creation_input_tokens=0 cache_read_input_tokens=0 input_tokens=1 output_tokens=7"
@@ -490,10 +479,8 @@ def test_a_metered_press_adds_up_the_calls_and_the_dollars_of_each_claude_call_i
     with metered_press() as meter:
         parse_call("user text", WriterOut, "system text", writer=writer)
         parse_call("user text", WriterOut, "system text", writer=writer, model=FINDER_PICK_MODEL)
-    # The stub usage reads 1 input token: $4 per million on Opus, $2 per million on Sonnet.
     assert meter.calls == 2
     assert meter.usd == pytest.approx(6 / 1_000_000)
-    # A call after the press counts on no meter.
     parse_call("user text", WriterOut, "system text", writer=writer)
     assert meter.calls == 2
 
@@ -506,7 +493,6 @@ def test_a_metered_press_inside_another_adds_each_call_to_both_meters():
         parse_call("user text", WriterOut, "system text", writer=writer)
         with metered_press() as inner:
             parse_call("user text", WriterOut, "system text", writer=writer)
-    # The inner press sees its own call, and the caller of the press sees both calls.
     assert inner.calls == 1 and inner.usd == pytest.approx(4 / 1_000_000)
     assert outer.calls == 2 and outer.usd == pytest.approx(8 / 1_000_000)
 
@@ -578,7 +564,6 @@ def test_vocabulary_gives_a_plain_phrase_for_each_stat_term(fixture_raw_dir):
     driver = next(line for line in lines if line.startswith("- **margin driver**"))
     assert 'Plain phrase for "margin driver" or "decider":' in driver
     assert "A plain phrase needs the same cited fact as its term." in system
-    # The plain phrases are examples. The gated words keep their marker rule.
     gated = {word for words, _ in GATED_WORDS for word in words}
     assert {"decider", "decided", "upset", "recent add", "lucky"} <= gated
 
@@ -591,14 +576,12 @@ def test_vocabulary_has_one_rule_line_for_the_unlucky_and_lucky_awards(fixture_r
             "Say \"unlucky\" only in a sentence that cites `AW.unlucky`.") in system
     assert ("- **Lucky**: the starter with the largest gap above his expected points, at least 5 over. "
             "Say \"lucky\" for it only in a sentence that cites `AW.lucky`.") in system
-    # The prose names the award and says in plain words what it measures.
     assert '- **Lucky award in prose**: name it "the Lucky award", never a bare "Lucky".' in system
     assert '- **Unlucky award in prose**: name it "the Unlucky award", never a bare "Unlucky".' in system
     assert 'Plain phrase: "what his stat line usually scores".' in system
 
 
 def test_the_game_changer_and_awards_get_the_motw_note_when_the_game_changer_is_in_it(hbundle):
-    # With the history, the Game Changer is Germie Bernard of behold the lamb, a Matchup of the Week team.
     sheet = hbundle.sheet
     for key in ("game_changer", "awards"):
         _, user = build_writer_prompt(_chapter(sheet, key), sheet, None, prompts_dir=PROMPTS)
@@ -609,7 +592,6 @@ def test_the_game_changer_and_awards_get_the_motw_note_when_the_game_changer_is_
 
 
 def test_no_motw_note_when_the_game_changer_is_outside_it(fixture_raw_dir):
-    # With no history, the Game Changer is Tre Tucker of All You Need Is Love, outside the Matchup of the Week.
     sheet = _sheet(fixture_raw_dir)
     assert set(_chapter(sheet, "game_changer").scope_teams) != set(_chapter(sheet, "motw").scope_teams)
     for key in ("game_changer", "awards"):
@@ -622,9 +604,7 @@ def test_tone_bans_the_and_thats_closer(fixture_raw_dir):
     system, _ = build_writer_prompt(_chapter(sheet, "median"), sheet, None, prompts_dir=PROMPTS)
     section = system.split("## Banned patterns", 1)[1].split("\n## ", 1)[0]
     assert '- The ", and that\'s X" closer.' in section
-    # The closer is banned outright, so no line allows one per page.
     assert "per page" not in section
-    # The examples and the opener line no longer show the closer as the good shape.
     passed = system.split("Passed review:", 1)[1].split("Failed review:", 1)[0]
     openers = system.split("## Openers", 1)[1].split("\n## ", 1)[0]
     assert "and that's" not in passed and "and that's" not in openers
@@ -638,7 +618,6 @@ def test_rankings_rule_asks_for_its_own_openers_numberless_rows_and_no_form(fixt
     assert "Never start the first sentences of 2 teams with the same 3 words." in rule
     assert "At least 4 teams get a sentence with no number." in rule
     assert '"form" is a component name. Write "results over the last 3 weeks" in its place.' in rule
-    # Rule 15 is the no-number rule that rule 22 replaces for the rankings chapter.
     assert "At least one sentence per blurb carries no number." in system.split("\n15. ", 1)[1].split("\n16. ", 1)[0]
 
 
@@ -663,7 +642,6 @@ def test_rankings_rule_cites_the_why_facts_past_the_tunable_thresholds(fixture_r
     assert f"Cite it also for a team over .500 with odds under {WHY_ODDS_AT}%." in rule
     assert "Either why may serve any other team when it helps." in rule
     assert "A team's odds why counts as its odds line under rule 23." in rule
-    # The raised cap leaves room for a why sentence beside the team's opener.
     assert "Give every team 1 to 3 sentences." in system
 
 
@@ -750,8 +728,6 @@ def test_writer_asks_for_one_concrete_detail_and_allows_a_light_joke(fixture_raw
 
 
 def test_the_prompt_keeps_the_banned_words_four_number_rules_and_the_listed_out_line(fixture_raw_dir):
-    # Rule 30 loosens the voice. These asserts show that the banned words, the banned phrases, four number rules,
-    # and the "listed Out" line stay in the prompt word for word, and that rule 30 says they still hold.
     sheet = _sheet(fixture_raw_dir)
     system, _ = build_writer_prompt(_chapter(sheet, "median"), sheet, None, prompts_dir=PROMPTS)
     assert "Never write these words: best, star, carried, hero, MVP, clutch, exploded, cooked, WOPR." in system
@@ -790,17 +766,14 @@ def test_each_matchup_blurb_of_week_8_gets_the_impact_rule_and_its_impact_fact(w
     for n, key in enumerate(["recap_1", "recap_2", "recap_3", "recap_4", "recap_5", "recap_6"], start=1):
         system, user = build_writer_prompt(_chapter(sheet, key), sheet, None, prompts_dir=PROMPTS)
         assert f"- M{n}.impact: {sheet.facts[f'M{n}.impact'].text}" in user
-    # The Matchup of the Week of week 8 is matchup 3, The Blue Tent against London Cooking.
     _, user = build_writer_prompt(_chapter(sheet, "motw"), sheet, None, prompts_dir=PROMPTS)
     assert f"- M3.impact: {sheet.facts['M3.impact'].text}" in user
     rule = system.split("\n32. ", 1)[1]
     assert rule.startswith("In the Matchup of the Week chapter and each recap chapter, an `M<n>.impact` fact gives "
                            "what this week did to both teams.")
     assert "Cite it, and say what the week did to both teams. Choose the parts that matter most." in rule
-    # The impact fact, not rule 23, gives the odds of a matchup blurb, and the odds keep their kind and their week.
     assert ('Take an odds number in these chapters from the impact fact. Keep "playoff odds" and "this week" in its '
             "sentence. Rule 23 still governs the odds of the other chapters.") in rule
-    # Rule 10 asks for the `.upset` fact with a rank change, and most matchups have no upset.
     assert "A standings place from the impact fact needs no `.upset` fact under rule 10." in rule
     assert "Six recaps of one page must not tell the impact the same way." in rule
     assert "In the Matchup of the Week chapter, name the upset in one sentence only." in rule

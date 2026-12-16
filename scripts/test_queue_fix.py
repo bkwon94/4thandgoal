@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# The script is queue.py, and the standard library has a module named queue. A load by path keeps the two apart.
+# WARNING: The stdlib has a queue module, so a plain import of queue loads the wrong module; load the script by path.
 _spec = importlib.util.spec_from_file_location("queue_script", HERE / "queue.py")
 queue_script = importlib.util.module_from_spec(_spec)
 sys.modules["queue_script"] = queue_script

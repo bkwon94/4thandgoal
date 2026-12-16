@@ -1,9 +1,3 @@
-/**
- * Tests for the Suggestion chips of the dock: quiet placeholder chips hold the place of the chips until the browser
- * reads the day, so the dock never jumps when the chips land. A chip shows only a short name of its Topic: a first tap
- * shows the full name and the fact in the strip, and a second tap opens the Topic (decision 02). A press keeps the focus
- * in the ask box (ticket 37).
- */
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, mock } from "bun:test";
 import { Suggestions } from "./suggestions";
@@ -60,7 +54,6 @@ describe("Suggestions", () => {
     const [more, ...chips] = within(group).getAllByRole("button");
     expect(more.textContent).toBe("More");
     expect(chips.map((chip) => chip.textContent)).toEqual(["Recap", "Ranks"]);
-    // A screen reader still hears the full name of the Topic and its fact.
     expect(chips[0].getAttribute("aria-label")).toBe("Week recap: You scored 80.11, 12th of 12");
   });
 
@@ -83,7 +76,6 @@ describe("Suggestions", () => {
     expect(strip.textContent).toContain("Week recap");
     expect(strip.textContent).toContain("You scored 80.11, 12th of 12");
     expect(strip.textContent).toContain("Open →");
-    // The strip opens in the panel that the chip controls.
     const panel = document.getElementById(chip.getAttribute("aria-controls")!)!;
     expect(panel.contains(strip)).toBe(true);
     expect(panel.hasAttribute("hidden")).toBe(false);
@@ -137,7 +129,6 @@ describe("Suggestions", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Week recap/ }));
     expect(screen.getByRole("button", { name: "Open Week recap" })).toBeTruthy();
     rerender(<Suggestions picks={["week_recap"]} {...props} facts={FACTS} moreOpen />);
-    // The strip fades out on --duration-quick, then leaves.
     await waitFor(() =>
       expect(screen.queryByRole("button", { name: "Open Week recap" })).toBeNull(),
     );
@@ -162,8 +153,6 @@ describe("Suggestions", () => {
     expect(group.getAttribute("aria-busy")).toBeNull();
   });
 
-  /* A press that takes the focus blurs the ask box. The keyboard closes, the dock moves, and the click lands on the page,
-     so the first tap would do nothing (ticket 37). fireEvent returns false when a handler cancels the default. */
   it("keeps the focus in the ask box while the thumb presses a chip, More, or a row of More", () => {
     render(
       <Suggestions
@@ -222,7 +211,6 @@ describe("Suggestions", () => {
     });
     field.focus();
     fireEvent.click(chip);
-    // The first tap only shows the fact, so the keyboard stays open, as it does for More.
     expect(document.activeElement).toBe(field);
     fireEvent.click(chip);
     expect(document.activeElement, "the field gives up the focus").not.toBe(field);

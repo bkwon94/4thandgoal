@@ -1,7 +1,3 @@
-/**
- * Tests that the site holds no push notification (AT-55 of playoff-paths): no code of the site or of a package site
- * folder names a service worker, `Notification`, or `PushManager`.
- */
 import { describe, expect, it } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -9,7 +5,6 @@ import { join, relative } from "node:path";
 const repo = join(import.meta.dir, "..", "..", "..");
 const site = join(repo, "apps", "site");
 const packages = join(repo, "packages");
-// The folders of installed, built, or test output, which hold no code of the repo.
 const SKIP = new Set([
   "node_modules",
   ".next",

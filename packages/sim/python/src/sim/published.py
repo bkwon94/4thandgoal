@@ -14,7 +14,6 @@ from sim.goals import BoardTeam
 from sim.page import SimPage, playoff_fact
 from sim.season import SimResult
 
-# The season file has its own version, so a change to one file never breaks the reader of another.
 SIM_SCHEMA_VERSION = 1
 WEEK_SIM_SCHEMA_VERSION = 1
 SIM_FILE = "sim.json"
@@ -24,8 +23,6 @@ class SimFile(SimResult):
     """The whole of sim.json: the sim result and the name of each team."""
     schema_version: int = SIM_SCHEMA_VERSION
     names: dict[int, str]
-    # The season file keeps the shape that the midseason replay reads, so it leaves out the effective runs, the run
-    # weights, the pages, the league fact, and the League board.
     effective_runs: int | None = Field(default=None, exclude=True)
     sample_weights: list[float] = Field(default_factory=list, exclude=True)
     pages: dict[int, SimPage] = Field(default_factory=dict, exclude=True)

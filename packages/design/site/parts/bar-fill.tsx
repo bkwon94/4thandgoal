@@ -14,18 +14,13 @@ import { cn } from "../lib/utils";
 import { VIEW_MARGIN } from "./reveal";
 
 type BarFillProps = Omit<ComponentProps<"span">, "style"> & {
-  // The fill in percent of its track.
   pct: number;
-  // "x" fills from the left, for a flat bar. "y" fills from the bottom, for a standing bar.
   axis?: "x" | "y";
 };
 
 export function BarFill({ pct, axis = "x", className, ...rest }: BarFillProps) {
   const off = useMotionOff();
   const ref = useRef<HTMLSpanElement>(null);
-  // The static HTML holds the fill at rest, with no scale, so a page with no script shows the full bar.
-  // Only a running script with motion allowed sets the fill to 0 and grows it, once, when it enters the viewport.
-  // A browser with no IntersectionObserver never reports the viewport, so the fill grows on mount and never stays at 0.
   useEffect(() => {
     const fill = ref.current;
     if (off || !fill) return;
@@ -41,8 +36,7 @@ export function BarFill({ pct, axis = "x", className, ...rest }: BarFillProps) {
       stop = () => growth.stop();
     };
     let unwatch = () => {};
-    // The watch is on the track, because a fill at scale 0 has no area to enter the viewport.
-    // The callback returns nothing, so inView stops the watch after the first entry, and the fill grows once.
+    // WARNING: IntersectionObserver never reports a fill at scale 0 because it has no area, so the watch sits on the track.
     if (typeof IntersectionObserver === "undefined") grow();
     else unwatch = inView(fill.parentElement ?? fill, grow, { margin: VIEW_MARGIN });
     return () => {

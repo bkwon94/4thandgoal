@@ -1,7 +1,3 @@
-/**
- * The pick of the verify skill: the globs of the diff since the merge base pick the features of the pick list pick.json.
- * bin/verify pick prints one picked feature per line, or why it picks none. The smoke run drives the recipe of each one.
- */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -11,13 +7,8 @@ import { gitEnv } from "./verify/source.mjs";
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..", "..");
 export const PICK_LIST = join(ROOT, "verify-map", "pick.json");
 
-/* The keys of one feature of the pick list. Any other key, such as steps, is an error: the recipe holds the steps. */
 export const PICK_KEYS = ["name", "globs", "claude", "layout"];
 
-/*
- * The shared parts of the site. A change to one of them can break each page, so it picks each feature.
- * The smoke run, the skill verify, and its map are shared too, because a change to them changes each recipe.
- */
 export const SHARED_GLOBS = [
   "packages/design/site/**",
   "packages/league/site/**",
@@ -40,10 +31,8 @@ export const SHARED_GLOBS = [
   "verify-map/**",
 ];
 
-/* The folders of the pipeline. A diff of these only picks no feature, because the base and head rebuild covers it. */
 const PIPELINE_GLOBS = ["apps/pipeline/**", "packages/*/python/**"];
 
-/* A glob as a RegExp: "**" matches any run of folders, "*" matches within one name, and each other character matches itself. */
 function globRegExp(glob) {
   let source = "";
   for (let index = 0; index < glob.length; index += 1) {
@@ -64,7 +53,6 @@ function globRegExp(glob) {
 
 const matchesAny = (file, globs) => globs.some((glob) => globRegExp(glob).test(file));
 
-/* Reads the pick list and checks each feature. The error names the file, the feature, and the key. */
 export function readPick(file) {
   const list = JSON.parse(readFileSync(file, "utf8"));
   if (!Array.isArray(list)) throw new Error(`${file}: the file must hold a list of features`);
@@ -92,10 +80,6 @@ export function readPick(file) {
   });
 }
 
-/*
- * Picks the features of a diff, in the order of the pick list. A file of a shared part picks each feature.
- * The result keeps whether the diff touches the pipeline only, so the output can say why it picks no feature.
- */
 export function pickFeatures(features, files) {
   const shared = files.some((file) => matchesAny(file, SHARED_GLOBS));
   const picked = features.filter(
@@ -105,7 +89,6 @@ export function pickFeatures(features, files) {
   return { features: picked.map((feature) => feature.name), pipelineOnly };
 }
 
-/* The output of the pick: one feature name per line, or one line that says why the pick is empty. */
 export function describePick(pick) {
   if (pick.features.length > 0) return pick.features.join("\n");
   if (pick.pipelineOnly)
@@ -113,7 +96,6 @@ export function describePick(pick) {
   return "No feature: no file of the diff matches a glob of the pick list.";
 }
 
-/* The files of the diff since the merge base of the ref and HEAD: the commits, the changes of the worktree, and the new files. */
 export function diffFiles(base) {
   const git = (...args) =>
     execFileSync("git", args, { cwd: ROOT, env: gitEnv(), encoding: "utf8" })

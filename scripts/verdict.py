@@ -29,18 +29,12 @@ import pr_record
 ADR = "docs/adr/0026-the-judge-gives-the-test-verdicts.md"
 RULE = "every acceptance test has a PASS Test verdict from the Judge and no FAIL from Brian"
 HEADING = "test verdicts"
-# Each PR comment that a cpc skill writes ends with this line. The gh CLI of the agent and Brian share one
-# account, so the marker is the only sign that an agent wrote a comment. A marked comment never counts.
 AGENT_MARKER = "<!-- cpc:agent -->"
 WORDS = {"PASS", "FAIL", "BLOCKED"}
 
-# A test line of ACCEPTANCE.md starts with its id, such as "AT-1: The title". The Trace lines start with "Story".
 TEST_LINE = re.compile(r"^AT-(\d+):\s*(.*)$")
-# A verdict line may sit in a list: "- AT-1: PASS the note".
 VERDICT_LINE = re.compile(r"^\s*(?:[-*]\s+)?AT-(\d+)\s*:\s*(\S*)\s*(.*)$")
-# A SHA line of VERDICTS.md names one file that the Judge read: "EVIDENCE.md: <blob SHA>".
 SHA_LINE = re.compile(r"^\s*(?:[-*]\s+)?`?(ACCEPTANCE\.md|EVIDENCE\.md|PLAN\.md)`?\s*:\s*`?([0-9a-f]{40})`?\s*$")
-# Each file that the Judge read, and the rule id of a stale copy.
 READ_FILES = {"ACCEPTANCE.md": "verdict/stale-acceptance", "EVIDENCE.md": "verdict/stale-evidence"}
 PLAN = "PLAN.md"
 PLAN_READ_FILES = {PLAN: "verdict/stale-plan"}
@@ -305,8 +299,6 @@ def main(argv: list[str]) -> int:
     parser.add_argument("acceptance", help="the path of ACCEPTANCE.md, or of PLAN.md for a plan feature")
     parser.add_argument("--verdicts", required=True, help="the path of VERDICTS.md, which the Judge writes")
     parser.add_argument("--evidence", help="the path of EVIDENCE.md")
-    # verdict.yml gives the blob SHAs at the PR head from the contents API. Without them, the script computes the
-    # SHA of each local file.
     parser.add_argument("--acceptance-sha", help="the blob SHA of ACCEPTANCE.md or PLAN.md at the PR head")
     parser.add_argument("--evidence-sha", help="the blob SHA of EVIDENCE.md at the PR head, or empty if it has none")
     source = parser.add_mutually_exclusive_group()

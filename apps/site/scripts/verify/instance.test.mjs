@@ -1,4 +1,3 @@
-/** Tests of the instance file of the CLI verify, in a temp instance folder. */
 import { afterAll, describe, expect, it } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

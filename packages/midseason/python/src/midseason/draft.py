@@ -15,15 +15,9 @@ from league.numbers import r2
 from league.provider.raw import DraftType
 
 InjuryTag = Literal["hurt", "just bad"]
-# A bust was drafted as a starter, and a steal plays like a starter now: the top 12 at QB and TE, the top 24 at RB
-# and WR. Kickers and defenses are out. Decision ticket 02.
 STARTER_RANK: dict[str, int] = {"QB": 12, "TE": 12, "RB": 24, "WR": 24}
-# The page shows the top 5 steals and the top 5 busts per league.
 LIST_SIZE = 5
-# A bust who missed this many games with an injury is "hurt". The tag changes the roast, not the rank.
 HURT_GAMES = 2
-# A letdown has a price in the top 10 of the whole draft, and no week in the top 17 of his position in his last 4 weeks
-# played. Ticket 20.
 LETDOWN_PRICE_RANK = 10
 LETDOWN_WEEK_RANK = 17
 LETDOWN_WEEKS = 4
@@ -34,10 +28,8 @@ class DraftPick(BaseModel):
     player_id: str
     name: str
     position: str
-    # The drafter. The drafter owns the label of the pick, after a trade or a drop too.
     roster_id: int
     pick_no: int
-    # The auction price in dollars. None in a snake or a linear draft.
     price: int | None
 
 
@@ -48,25 +40,18 @@ class DraftRow(BaseModel):
     name: str
     position: str
     roster_id: int
-    # The name of the drafter's team.
     team: str
-    # The price in dollars in an auction, the pick number in a snake.
     cost: int
     cost_rank: int
-    # The player's points of weeks 1 to the report week, on any roster or none.
     points: float
     points_rank: int
-    # The cost rank minus the points rank. A steal has a high swing, and a bust has a low one.
     swing: int
-    # The injury tag of a bust. None on a steal, and None on a bust when the build has no injury report.
     tag: InjuryTag | None = None
 
 
 class Letdown(DraftRow):
     """A dear pick that is not a bust, with no top week of late. `points_rank` is his season rank at the position."""
-    # The rank of the price among all picks of the draft, the top price first. In a snake it is the pick number.
     price_rank: int
-    # The last week of weeks 1 to the report week in the top 17 of his position. None when he has no such week.
     last_top_week: int | None
 
 
@@ -79,7 +64,6 @@ class DraftValue(BaseModel):
 
 
 def _season_points(history: History, player_id: str, through: int) -> float:
-    # Exact decimals, so a sum of many weeks never drifts. A week with no points for the player adds 0.
     total = sum((Decimal(str(player_points(history.weeks[w], player_id) or 0)) for w in range(1, through + 1)),
                 Decimal(0))
     return r2(float(total))
@@ -132,12 +116,10 @@ def draft_value(
                 cost=pick.price if draft_type == "auction" and pick.price is not None else pick.pick_no,
                 cost_rank=cost_rank, points=points[pick.player_id], points_rank=points_rank,
                 swing=cost_rank - points_rank))
-    # A tie in swing goes to the cheaper pick for a steal and to the dearer pick for a bust.
     steals = sorted((row for row in rows if row.swing > 0 and row.points_rank <= STARTER_RANK[row.position]),
                     key=lambda row: (-row.swing, -row.cost_rank))[:LIST_SIZE]
     busts = sorted((row for row in rows if row.swing < 0 and row.cost_rank <= STARTER_RANK[row.position]),
                    key=lambda row: (row.swing, row.cost_rank))[:LIST_SIZE]
-    # The price rank counts every pick of the draft, kickers and defenses too, by the order of the cost rank.
     by_price = sorted(picks, key=lambda pick: (-(pick.price or 0) if draft_type == "auction" else 0, pick.pick_no))
     price_ranks = {pick.player_id: rank for rank, pick in enumerate(by_price, start=1)}
     bust_ids = {row.player_id for row in busts}
@@ -185,7 +167,6 @@ def draft_facts(draft: DraftValue) -> list[Fact]:
         prefix = f"DV.letdown.{row.player_id}"
         n = Nums()
         cost = _cost_text(draft, row, n)
-        # A snake pick number is its price rank already, so only an auction names the rank.
         rank = f", the {n.ord(row.price_rank)} price of the draft" if draft.draft_type == "auction" else ""
         facts.append(fact(prefix, f"{row.team} drafted {row.name} {cost}{rank}.", n, [row.team],
                           [row.name]))

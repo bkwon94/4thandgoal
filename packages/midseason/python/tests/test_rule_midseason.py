@@ -9,11 +9,8 @@ import test_rule_suppressions as suppressions
 from rule_report import report
 
 ROOT = Path(__file__).resolve().parent.parent
-# The repo root holds packages/, which the package README rule reads.
 REPO = ROOT.parents[2]
 
-# The allow list of the midseason package, in the shape of the allow list of the pipeline. The key is the path from
-# packages/midseason/python. The package silences no rule, so the list is empty.
 ALLOW: dict[tuple[str, str], str] = {}
 
 
@@ -23,7 +20,6 @@ def test_no_comment_in_the_midseason_package_silences_a_rule():
 
 
 def test_each_readme_of_the_midseason_package_has_the_three_headings_and_is_short():
-    # The package README sits at packages/midseason/README.md, so the folder src/midseason holds none of its own.
     offenses = readmes._heading_offenses(ROOT) + readmes._length_offenses(ROOT)
     assert not offenses, report(offenses)
 
@@ -31,6 +27,5 @@ def test_each_readme_of_the_midseason_package_has_the_three_headings_and_is_shor
 def test_the_midseason_package_has_a_readme_with_the_three_headings():
     offenses = [offense for offense in readmes._package_readme_offenses(REPO)
                 if offense.path.startswith("packages/midseason")]
-    # The rule reads every package under the repo root, so the midseason package must be one of them.
     assert (REPO / "packages" / "midseason" / "README.md").is_file()
     assert not offenses, report(offenses)

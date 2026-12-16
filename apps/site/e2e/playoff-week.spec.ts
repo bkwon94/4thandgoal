@@ -1,8 +1,3 @@
-/**
- * The layout of each playoff week of the static export in out/ of the current CLIENT: no two texts overlap and the page
- * has no sideways scroll, at the phone, the two tablet, and the desktop sizes, in both themes. The phone runs in WebKit.
- * It also holds the size probe of a playoff week page. An export with no playoff week skips each test.
- */
 import { THEME_KEY, type Theme } from "@cpc/design/lib/theme";
 import { type Browser, chromium, expect, test, type Page, webkit } from "@playwright/test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -12,7 +7,6 @@ import { serveDir } from "./serve";
 
 const OUT = join(process.cwd(), "out");
 
-/* The route of each week page of the export with the playoff edition. */
 function playoffRoutes(): string[] {
   if (!existsSync(OUT)) return [];
   return readdirSync(OUT)
@@ -37,7 +31,6 @@ const SIZES = [
   { width: 1280, height: 800, browser: "chromium" },
 ] as const;
 
-/* The size limit of a week page: the gzip -9 size of its HTML. The week 14 page of cpc is 26.2 KB. */
 const PAGE_LIMIT_KB = 35;
 
 let server: { url: string; close: () => Promise<void> };
@@ -48,8 +41,6 @@ test.afterAll(async () => {
   await server?.close();
 });
 
-/* Each pair of visible text boxes of the page that overlap, and each text box past the right edge of the view. A text
-   box is an element with its own text. A box inside another, such as a name inside its row, is not a pair. */
 function layoutFaults(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const boxes: { el: Element; rect: DOMRect; text: string }[] = [];
@@ -80,7 +71,6 @@ function layoutFaults(page: Page): Promise<string[]> {
   });
 }
 
-/* Each header of a bracket that breaks onto a second line: a round title, or the header of a place game. */
 function wrappedHeaders(page: Page): Promise<string[]> {
   return page.evaluate(() =>
     [...document.querySelectorAll("[data-bracket-header]")].flatMap((header) => {
@@ -95,8 +85,6 @@ function wrappedHeaders(page: Page): Promise<string[]> {
   );
 }
 
-/* Each line between two rounds that ends in the air, from the tablet tier. The elbow of a pair meets in the middle of
-   the pair, and the line into the fed game starts where the elbow is and at the height of the middle of its box. */
 function looseLines(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const faults: string[] = [];
@@ -147,7 +135,6 @@ function looseLines(page: Page): Promise<string[]> {
 }
 
 for (const size of SIZES) {
-  // The engine of a size is a launch of its own, because a describe group cannot change the browser of its tests.
   test.describe(`playoff week at ${size.width}x${size.height}`, () => {
     let browser: Browser;
     test.beforeAll(async () => {
@@ -170,7 +157,6 @@ for (const size of SIZES) {
           ] as const);
           await page.goto(server.url + route);
           await expect(page.getByRole("region", { name: "Winners bracket" })).toBeVisible();
-          // Each card with a recap opens, so the open panels count too.
           for (const head of await page
             .locator('button[aria-controls^="recap-"]:not([aria-label])')
             .all())

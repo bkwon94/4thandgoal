@@ -19,7 +19,6 @@ from league.provider.sleeper import league_settings
 NORCAL_DATA = client_dir(ROOT, "norcal") / "data" / "2026"
 NORCAL_PROVIDER = FixtureProvider(raw_dir=NORCAL_DATA / "week-08" / "raw", history_root=NORCAL_DATA / "history",
                                   draft_dir=NORCAL_DRAFT_FIXTURES)
-# A bust was drafted as a starter, and a steal plays like a starter now. Decision ticket 02.
 STARTER_RANK = {"QB": 12, "TE": 12, "RB": 24, "WR": 24}
 
 
@@ -51,7 +50,6 @@ def _cpc_draft(cpc_midseason) -> dict:
 
 
 def test_a_cpc_steal_is_matthew_golden_at_2_dollars_and_a_bust_is_aj_brown_at_39_and_just_bad(cpc_midseason):
-    # AT-12.
     draft = _cpc_draft(cpc_midseason)
     assert draft["draft_type"] == "auction"
     golden = _by_name(draft["steals"])["Matthew Golden"]
@@ -61,22 +59,17 @@ def test_a_cpc_steal_is_matthew_golden_at_2_dollars_and_a_bust_is_aj_brown_at_39
 
 
 def test_a_bust_who_missed_games_out_with_an_injury_is_hurt(cpc_midseason):
-    # Saquon Barkley sat out weeks 5 to 7 with a hamstring: Out rows in weeks 5 and 6, and no snap in week 7.
     barkley = _by_name(_cpc_draft(cpc_midseason)["busts"])["Saquon Barkley"]
     assert (barkley["cost"], barkley["tag"]) == (58, "hurt")
 
 
 def test_the_hurt_tag_reads_the_missed_game_rule_of_the_injury_toll(cpc_midseason):
-    # Jadarian Price has an Out row of the injury report in week 4 and no snap from week 4 to 8, so he missed 5 games.
-    # De'Von Achane has no nflverse row and no snap from week 4. The players file of week 8 gives him IR, so his
-    # absence is an injury, and his bust is "hurt".
     busts = _by_name(_cpc_draft(cpc_midseason)["busts"])
     assert (busts["Jadarian Price"]["cost"], busts["Jadarian Price"]["tag"]) == (20, "hurt")
     assert busts["De'Von Achane"]["tag"] == "hurt"
 
 
 def test_a_steal_has_no_one_that_got_away_line(cpc_midseason):
-    # AT-14 is retired: decision 15 removed the line. Tyler Allgeier left Bo Girds, and his row has no line.
     steals = _by_name(_cpc_draft(cpc_midseason)["steals"])
     assert steals["Tyler Allgeier"]["team"] == "Bo Girds"
     assert all("line" not in row for row in steals.values())
@@ -97,7 +90,6 @@ def test_the_lists_hold_the_top_5_by_swing_with_starters_only_and_no_kicker_or_d
 
 
 def test_in_norcal_each_pick_cost_is_its_pick_number_and_no_pick_shows_a_dollar_amount(tmp_path):
-    # AT-13.
     client = _norcal_week_8(tmp_path)
     out = build_week_8(_call(), client=client, provider=NORCAL_PROVIDER)
     draft = _draft(_report(out))
@@ -127,8 +119,6 @@ def test_the_draft_has_one_prose_block_in_the_review_file(cpc_midseason):
 
 
 def test_a_cpc_letdown_is_bijan_robinson_at_81_dollars_with_no_top_17_rb_week_since_week_4(cpc_midseason):
-    # AT-65. He cost $81, the top price of the draft, and he is RB3 for the season. His RB ranks of weeks 5 to 8 are
-    # 18, 31, 19, and 28 by the half PPR points of CPC, so his last week in the top 17 is week 4, at RB5.
     draft = _cpc_draft(cpc_midseason)
     bijan = _by_name(draft["letdowns"])["Bijan Robinson"]
     assert (bijan["cost"], bijan["price_rank"], bijan["position"], bijan["points_rank"], bijan["last_top_week"]) == (
@@ -137,16 +127,12 @@ def test_a_cpc_letdown_is_bijan_robinson_at_81_dollars_with_no_top_17_rb_week_si
 
 
 def test_a_dear_pick_with_a_top_17_week_in_his_last_4_weeks_played_is_not_a_letdown(cpc_midseason):
-    # Jahmyr Gibbs cost $80, the second price of the draft, and he is not a bust. He had a bye in week 6, so his last 4
-    # weeks played are weeks 4, 5, 7, and 8, at RB14, RB1, RB18, and RB5.
     draft = _cpc_draft(cpc_midseason)
     assert "Jahmyr Gibbs" not in _by_name(draft["busts"])
     assert "Jahmyr Gibbs" not in _by_name(draft["letdowns"])
 
 
 def test_no_player_is_both_a_bust_and_a_letdown(cpc_midseason):
-    # Saquon Barkley cost $58, the seventh price, and his RB ranks of his last 4 weeks played are 26, 73, 20, and 21.
-    # He has no top 17 week there, but he is a bust, so he is not a letdown.
     draft = _cpc_draft(cpc_midseason)
     assert "Saquon Barkley" in _by_name(draft["busts"])
     assert not set(_by_name(draft["busts"])) & set(_by_name(draft["letdowns"]))

@@ -33,9 +33,7 @@ from midseason.top10 import PositionTop10, position_top10
 
 log = logging.getLogger(__name__)
 
-# The nflverse files the two chapters read, by the name the stop line gives.
 NFLVERSE_FILES = {"injuries": INJURIES_URL, "id map": FFIDS_URL, "schedules": SCHEDULES_URL}
-# The Sleeper status of each week sits beside the history of that week. GLOSSARY.md, "Injury toll".
 SAVED_STATUS_FILE = "injuries.json"
 
 
@@ -45,11 +43,8 @@ class ChaptersStopped(Exception):
 
 class InjuryPorts(BaseModel):
     """The ports of the missed-game rule of the injury toll, as `injury_toll` and `missed_games` take them."""
-    # The weeks the nflverse injury report lists each player Out, by Sleeper ID.
     report_out: dict[str, set[int]]
-    # The players with a Sleeper status of out, by week.
     roster_out: dict[int, set[str]]
-    # The weeks each NFL team plays.
     team_weeks: dict[str, set[int]]
 
 
@@ -72,7 +67,6 @@ def _nflverse(client: Client, season: int) -> dict[str, Path]:
     cache = nflverse_cache_dir(client.nfl_dir)
     paths = {}
     for name, url in NFLVERSE_FILES.items():
-        # Some URLs hold the season field, so the fetch fills it in, as the cache name does.
         path = download(url.format(season=season), cache_path(cache, url, season))
         if path is None:
             raise ChaptersStopped(f"The nflverse {name} file is not in {cache} and the fetch failed. "
@@ -114,7 +108,6 @@ def report_chapters(
     files = _nflverse(client, season)
     id_map = read_id_map(files["id map"])
     sleeper_of_gsis = {gsis: pid for pid, gsis in sorted(id_map.items())}
-    # A Sleeper player with a gsis ID in the players file but none in the id map still joins the injury report.
     for pid in raw.players:
         gsis = gsis_id(pid, raw.players, id_map)
         if gsis is not None:
@@ -127,8 +120,6 @@ def report_chapters(
     schedules = read_schedules(files["schedules"], season) or {}
     team_weeks = {team: set(schedule.games) for team, schedule in schedules.items()}
     roster_out = _roster_out(client, season, week)
-    # The saved status file holds only rostered players. The players file of the report week holds the status of each
-    # player, so a key starter that a team dropped while he is out still has an out status, such as De'Von Achane.
     roster_out.setdefault(week, set()).update(
         pid for pid, entry in raw.players.items() if entry.get("injury_status") in OUT_STATUSES)
     ports = InjuryPorts(report_out=report_out, roster_out=roster_out, team_weeks=team_weeks)

@@ -15,8 +15,6 @@ import {
   TabsTab as SdkTabsTab,
 } from "@ui-sdk/react/tabs";
 
-// Each part reports its state with aria-selected and data-selected, so the class of a part styles the chosen tab.
-// The indicator reads its box from the --active-tab-* variables. A part passes no style of its own here.
 function Tabs<T extends string = string>(props: React.ComponentProps<typeof SdkTabs<T>>) {
   return <SdkTabs<T> {...props} />;
 }

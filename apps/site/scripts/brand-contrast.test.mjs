@@ -1,17 +1,11 @@
-/**
- * The contrast test of the brands (AT-17). It reads each brand.toml under clients/ and lists each text pair of each set.
- * Each pair must reach 4.5 to 1 (WCAG AA). Each brand gives both sets, so each pair runs in the light and the dark set.
- */
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "bun:test";
 import { setsOf, TEXT_PAIRS, textPairsOf } from "@cpc/design/brand/brand.ts";
 import { readBrand, REPO_ROOT } from "./client-build.mjs";
 
-/* WCAG AA for body text. */
 const AA = 4.5;
 
-/* Each client folder under `root` with a brand.toml. A new client, such as norcal, joins the test when its folder exists. */
 function brandSlugs(root) {
   const clients = join(root, "clients");
   return readdirSync(clients)
@@ -19,7 +13,6 @@ function brandSlugs(root) {
     .sort();
 }
 
-/* One line per text pair of each set of the brand: the slug, the set, the pair, and the ratio. */
 function pairLines(root, slug) {
   const brand = readBrand(root, slug);
   return setsOf(brand).flatMap((set) =>
@@ -39,14 +32,11 @@ describe("the contrast of each text pair of each brand (AT-17)", () => {
 
   it.each(slugs)("lists each text pair of %s at 4.5 or more", (slug) => {
     const pairs = pairLines(REPO_ROOT, slug);
-    // The output lists each pair, so the evidence of AT-17 is the command and its output.
     console.log(pairs.map(({ line }) => line).join("\n"));
     expect(pairs.length).toBe(TEXT_PAIRS.length * 2);
     expect(pairs.filter(({ ratio }) => ratio < AA).map(({ line }) => line)).toEqual([]);
   });
 
-  /* The pairs of the look: the text on the raised surface and the accent text on the card, and the hero pairs on the
-     band, which stays dark in both themes. */
   const LOOK_PAIRS = [
     "text on raised",
     "ink_2 on raised",

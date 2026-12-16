@@ -11,8 +11,6 @@ from rule_report import Offense, report
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# The allow list of the waiver package, in the shape of the allow list of the pipeline. The key is the path from
-# packages/waiver/python. The package silences no rule, so the list is empty.
 ALLOW: dict[tuple[str, str], str] = {}
 
 
@@ -22,7 +20,6 @@ def test_no_comment_in_the_waiver_package_silences_a_rule():
 
 
 def test_each_readme_of_the_waiver_package_has_the_three_headings_and_is_short():
-    # The package README sits at packages/waiver/README.md, so the folder src/waiver holds none of its own.
     offenses = readmes._heading_offenses(ROOT) + readmes._length_offenses(ROOT)
     assert not offenses, report(offenses)
 
@@ -33,8 +30,6 @@ def test_the_waiver_package_has_a_readme_with_the_three_headings():
     assert not offenses, report(offenses)
 
 
-# The house rule of the copy: never "rival". The copy says "manager" or "another manager". The rule reads the
-# code and the site side of the package, so a name in the code cannot reach the page.
 NOT_IN_COPY = re.compile(r"\brivals?\b", re.IGNORECASE)
 
 

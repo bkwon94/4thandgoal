@@ -88,7 +88,6 @@ def _live_week_15() -> LiveWeek:
 
 
 def test_the_start_or_sit_fact_of_a_team_with_no_game_names_no_kickoff():
-    # Roster 3 has no game of round 1 in either bracket, and roster 6 plays in the losers bracket.
     week = _live_week_15()
     assert start_sit_fact(week, 3) is None
     assert start_sit_fact(week, 6) is not None

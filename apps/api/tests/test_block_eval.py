@@ -19,8 +19,6 @@ PASS = {"X-League-Passphrase": PASSPHRASE}
 ASKER = "Bo Girds"
 HITS_NEEDED = 17
 
-# Five loose phrasings per kind. A question that should get text expects no block. The words differ from the rules of
-# the free answer on purpose, so a hit comes from the shape of the answer, not from the words of the ask.
 CASES: list[tuple[str, str | None]] = [
     ("tell me my top players", "list"),
     ("who are my best guys", "list"),
@@ -58,7 +56,6 @@ def test_the_block_eval_hits_at_least_17_of_20(tmp_path):
     app = create_app(settings, clients)
     api = TestClient(app)
     season = clients[0].current_season
-    # The latest saved week, as the site sends it.
     week = max(int(path.name.removeprefix("week-")) for path in (clients[0].folder / "data" / str(season)).glob("week-*"))
     roster_id = next(rid for rid, name in app.state.askers["cpc"].rosters().items() if name == ASKER)
 

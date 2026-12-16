@@ -15,10 +15,8 @@ from league.snapshot import load_snapshot
 
 CPC = cpc_client()
 NORCAL = CPC.model_copy(update={"slug": "norcal", "folder": client_dir(ROOT, "norcal")})
-# The tips of decision 01 that the cpc Playbook must hold, each as a phrase of the file.
 CPC_TIPS = ["half PPR", "QBs and TEs are worth the least", "firms up its lineup", "takes more risk",
             "consensus top 3 to 5 player", "recent points", "trend of usage"]
-# A claim about one league: its format, its season, or its managers. A general tip holds none of them.
 LEAGUE_CLAIMS = ["half PPR", "this season", "this league", "in this league", "managers here", "RBs are scarce",
                  "2026"]
 
@@ -30,7 +28,6 @@ def test_each_client_folder_has_a_playbook_in_its_voice_folder():
 
 
 def test_the_cpc_playbook_holds_the_tips_of_the_league():
-    # The file wraps its lines, so the test reads it as one line of words.
     playbook = " ".join(load_playbook(CPC).split())
     for tip in CPC_TIPS:
         assert tip in playbook, tip
@@ -69,5 +66,4 @@ def test_the_advisor_prompt_carries_the_playbook_of_the_client(snap, trade):
     norcal_system, _ = build_advisor_prompt(trade, snap.model_copy(update={"client": NORCAL}), {}, None)
     assert load_playbook(CPC) in cpc_system
     assert load_playbook(NORCAL) in norcal_system
-    # The cpc tips live in the cpc Playbook only, so the prompt of NorCal never claims half PPR for its league.
     assert "consensus top 3 to 5 player" not in norcal_system

@@ -28,20 +28,13 @@ from league.provider.sleeper import DRAFT_FILE, PICKS_FILE, fetch_news, league_s
 NFLVERSE_FIXTURES = Path(__file__).parent / "fixtures" / "nflverse"
 RAW_FIXTURES = Path(__file__).parent / "fixtures" / "2026" / "week-06" / "raw"
 HISTORY_FIXTURES = Path(__file__).parent / "fixtures" / "2026" / "history"
-# The real drafts of 2026 as Sleeper sent them on 2026-11-05: the CPC auction and the NorCal snake.
 CPC_DRAFT_FIXTURES = Path(__file__).parent / "fixtures" / "2026" / "draft" / "cpc"
 NORCAL_DRAFT_FIXTURES = Path(__file__).parent / "fixtures" / "2026" / "draft" / "norcal"
-# The full transactions of CPC weeks 1 to 8, as Sleeper gave them on 2026-11-05, after the waiver run of each week.
 CPC_TRANSACTIONS = Path(__file__).parent / "fixtures" / "2026" / "cpc-transactions"
-# The full transactions of NorCal weeks 1 to 8, as Sleeper gave them on 2026-11-05.
 NORCAL_TRANSACTIONS = Path(__file__).parent / "fixtures" / "2026" / "norcal-transactions"
-# The recorded week 6 has no fetch time, so the live fetch gives this one.
 FIXTURE_FETCHED = datetime(2026, 10, 21, 9, 30, tzinfo=ZoneInfo("America/New_York"))
-# The real Sleeper news feeds by player id, as Sleeper gave them at NEWS_RECORDED. 6813 is Jonathan Taylor, one day
-# before the trade deadline of 2026.
 NEWS_FIXTURES = Path(__file__).parent / "fixtures" / "news"
 NEWS_RECORDED = datetime(2026, 11, 9, 22, 45, tzinfo=ZoneInfo("UTC"))
-# The count of runs of the week sim in a test build. The full count of the real build costs about 10 s per build.
 TEST_SIM_RUNS = 500
 
 
@@ -147,7 +140,6 @@ class FixtureProvider:
         return load_draft(out_dir)
 
 
-# The annotation makes pyright prove that the fake has the seven fetches of the protocol, with the same types.
 FIXTURE_PROVIDER: Provider = FixtureProvider()
 
 
@@ -181,14 +173,12 @@ class FakeWriter:
         if not self.answers:
             raise WriterError(f"the fake writer has no answer left for {output_model.__name__}")
         answer = self.answers.pop(0)
-        # A test that queues the wrong model fails here with a plain message, not later on a missing field.
         if not isinstance(answer, output_model):
             raise TypeError(
                 f"the next answer is a {type(answer).__name__}, and the call asks for {output_model.__name__}")
         return answer
 
 
-# The annotation makes pyright prove that the fake has the method of the Writer protocol, with the same types.
 FAKE_WRITER: Writer = FakeWriter()
 
 
@@ -234,5 +224,4 @@ class FakeJev:
         return JevResponse(model=self.MODEL, nouls=nouls, input_tokens=100 * len(questions), choices=choices)
 
 
-# The annotation makes pyright prove that the fake has the method of the Jev protocol, with the same types.
 FAKE_JEV: Jev = FakeJev()

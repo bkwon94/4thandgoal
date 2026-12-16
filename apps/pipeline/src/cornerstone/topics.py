@@ -24,11 +24,8 @@ from league.numbers import ordinal
 from league.paths import site_week_dir
 from sim.published import SIM_FILE
 
-# The Topics file has its own version, so a change to it never breaks the reader of another file.
-# Version 2 adds the optional `block` of each Answer. The site still reads version 1, with no block.
 TOPICS_SCHEMA_VERSION = 2
 TOPICS_FILE = "topics.json"
-# The edition of a playoff week in page.json. It has the brackets, and no rankings and no odds.
 PLAYOFF_EDITION = "playoff"
 
 log = logging.getLogger(__name__)
@@ -66,7 +63,6 @@ class TopicsFile(BaseModel):
     schema_version: int = TOPICS_SCHEMA_VERSION
     season: int
     week: int
-    # The Answers of each team, keyed by roster id as text, as the other published files key their maps.
     teams: dict[str, list[TopicAnswer]]
 
 
@@ -94,7 +90,6 @@ def _week_recap(rid: int, page: dict) -> TopicAnswer | None:
             for a in page["awards"] if not a["missing"]]
     blurbs = page["blurbs"]
     return TopicAnswer(topic="week_recap", fact=f"You scored {_points(mine)}, {place}", stats=stats, rows=rows,
-                       # The awards show as rows, so the text is the matchup of the week alone and stays short.
                        text=[blurbs["motw"]] if blurbs.get("motw") else [], block=recap_block(rid, page))
 
 
@@ -235,7 +230,6 @@ def _power_rankings(rid: int, ranked: dict | None) -> TopicAnswer | None:
     row = next((r for r in rows_by_rank if r["roster_id"] == rid), None)
     if row is None:
         return None
-    # The team and the team on each side of it, so the Answer shows the gap above and below.
     at = rows_by_rank.index(row)
     near = rows_by_rank[max(at - 1, 0):at + 2]
     rows = [Row(label=r["name"], value=ordinal(r["rank"]), note=f"{r['wins']}-{r['losses']}",
@@ -304,11 +298,8 @@ def _leaders_trades(rid: int, page: dict) -> TopicAnswer:
     trades = page["trades"]
     mine = sorted(((row, group["position"]) for group in page["leaders"] for row in group["rows"]
                    if row["team"] == name), key=lambda pair: pair[0]["rank"])
-    # A leader of Your team makes the fact. With none, the count of trades does.
     fact = (f"{mine[0][0]['player']}, {ordinal(mine[0][0]['rank'])} at {mine[0][1]}" if mine
             else f"{len(trades)} {'trade' if len(trades) == 1 else 'trades'} this week")
-    # The Topic has no block and no stats, because the stats row counts as a block. Its text opens with a markdown list of the top scorer at each position, which the text
-    # block of the site draws as a list, so the list takes the place of the rows and the leaders show once.
     leaders = "\n".join(f"- **{group['position']}** {group['rows'][0]['player']}, "
                          f"{_points(group['rows'][0]['points'])}, {group['rows'][0]['team']}"
                          for group in page["leaders"] if group["rows"])
@@ -339,7 +330,6 @@ def write_topics(site_dir: Path, season: int, week: int, league_week: Week | Non
         return None
     rankings = _read(site_dir / str(season) / "rankings.json")
     managers = _read(site_dir / str(season) / "managers.json")
-    # The sim step writes sim.json before this step, and a client with no sim package has none.
     sim = _read(folder / SIM_FILE)
     body = TopicsFile(season=season, week=week, teams={
         key: team_answers(int(key), page, rankings, managers, league_week, sim)

@@ -7,7 +7,6 @@ from league.provider.raw import RawTransaction
 from midseason.players import PlayerCard
 from midseason.waivers import waiver_facts
 
-# The line is the 2nd RB, so a small pool of 3 RBs sets it each week.
 LINES = {"RB": 2}
 NAMES = {1: "One", 2: "Two"}
 PLAYERS = {pid: PlayerCard(player_id=pid, name=f"Back {pid}", position="RB") for pid in ("10", "11", "12", "20", "21", "22")}
@@ -27,7 +26,6 @@ def _add(pid: str, roster_id: int, leg: int, *, bid: int | None, kind: str = "wa
         "settings": None if bid is None else {"waiver_bid": bid}, "metadata": {"notes": note}})
 
 
-# Week 1: the line is 10. Week 2: the line is 10.
 HISTORY = History(week=2, weeks={
     1: _week(1, {1: ["10", "11"], 2: ["20", "21"]}, {1: ["10"], 2: ["20"]},
              {"10": 30.0, "11": 5.0, "12": 10.0, "20": 8.0, "21": 0.0, "22": 1.0}, {1: 30.0, 2: 8.0}),
@@ -46,19 +44,16 @@ def _facts(*rows: RawTransaction):
 def test_a_hit_ranks_by_points_over_the_line_of_its_starts_and_counts_a_swung_win():
     facts = _facts(_add("10", 1, 1, bid=5), _add("20", 2, 1, bid=60))
     assert [(hit.player_id, hit.points_over_line, hit.starts) for hit in facts.hits] == [("10", 30.0, 2)]
-    # Team One won week 1 by 22 and week 2 by 16, and Back 10 scored more than each margin.
     assert facts.hits[0].swung_wins == 2
 
 
 def test_a_zero_dollar_add_is_never_a_miss():
-    # Back 11 sat on the bench both weeks, so a paid claim on him is a miss, but a free add or a $0 claim is not.
     assert [miss.player_id for miss in _facts(_add("11", 1, 1, bid=30)).misses] == ["11"]
     assert _facts(_add("11", 1, 1, bid=None, kind="free_agent")).misses == []
     assert _facts(_add("11", 1, 1, bid=0)).misses == []
 
 
 def test_a_claim_with_no_game_after_it_is_never_a_miss():
-    # Back 12 was never on a roster in a week of the report, so the claim of week 2 came after the last game.
     facts = _facts(_add("12", 2, 2, bid=80))
     assert facts.misses == []
 
@@ -68,7 +63,6 @@ def test_a_bid_under_a_tenth_of_the_budget_is_never_a_miss():
 
 
 def test_a_miss_with_starts_needs_points_over_the_line_below_zero():
-    # Back 20 started both weeks for Team Two, under the line each week.
     facts = _facts(_add("20", 2, 1, bid=60))
     assert [(miss.player_id, miss.starts, miss.points_over_line) for miss in facts.misses] == [("20", 2, -8.0)]
 

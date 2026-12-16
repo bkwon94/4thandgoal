@@ -95,7 +95,6 @@ def injury_facts_nfl(c: Context) -> list[Fact]:
         n = Nums()
         if week in weeks:
             text = f"{line.name} has been on the NFL injury report {weeks_text(sum(w <= week for w in weeks), n)}."
-        # A return claim needs proof of play: nflverse only lists the injured, so a gap alone is not a return.
         elif week - 1 in weeks and c.week.stats.get(pid, {}).get("gp", 0) > 0:
             earlier = weeks_text(sum(w < week for w in weeks), n, "earlier ")
             text = f"{line.name} was on the NFL injury report in {earlier} this season and plays this week."

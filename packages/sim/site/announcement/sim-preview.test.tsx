@@ -1,7 +1,3 @@
-/**
- * Tests for the art of The Race Announcement on the real week 11 file of CPC: the League board rows around Your team in
- * odds order of a playoff spot, with the "You" tag, the odds of Your team, and a pill for a team that is Clinched or Out.
- */
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "bun:test";
 import { weekElevenSim } from "../fixtures/sim";
@@ -20,7 +16,6 @@ const rows = () =>
 const rowNames = () => rows().map((row) => row.querySelector("[data-team]")?.textContent);
 const pills = () => rows().map((row) => row.querySelector("[data-pill]")?.textContent ?? null);
 
-/* The week 11 file with each Goal of one team set to `status` for the Goals in `goals`. */
 function withStatus(sim: WeekSim, id: number, goals: string[]): WeekSim {
   return {
     ...sim,

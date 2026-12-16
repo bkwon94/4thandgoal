@@ -1,7 +1,3 @@
-/**
- * The Moves chapter of a manager page: the season totals of adds, drops, and trades, then the moves of each week.
- * The weeks come newest first, in the order of the managers file. A week with no moves reads one quiet line.
- */
 import { Fragment } from "react";
 import { Chapter } from "@cpc/design/parts/chapter";
 import { Label } from "@cpc/design/parts/label";
@@ -20,22 +16,17 @@ import { Headshot } from "@cpc/league/headshot";
 import { sleeperHeadshot } from "@cpc/league/images";
 import { stableId, stableKey } from "@cpc/design/lib/stable-id";
 
-/* The quiet label of a group: small, uppercase, and mute, as the Gets label of the week page trade card. */
 const QUIET_LABEL = "text-meta leading-tight font-bold tracking-wide text-mute uppercase";
 
-/* The position, then the detail. The players file can lack a player, so a null position drops out of the line.
-   A trade row has no detail past the position, so an empty detail drops out too. */
 function moveMetaLine(position: string | null, detail: string) {
   return [position, detail].filter(Boolean).join(" · ");
 }
 
-/* A free agent pickup has no bid. A waiver claim with no saved bid reads as a plain waiver claim. */
 function addDetail(add: MoveAdd) {
   if (add.kind === "free_agent") return "Free agent";
   return add.bid === null ? "Waiver" : `$${add.bid} bid`;
 }
 
-/* One player row: the headshot, the name as the one emphasis, and one quiet line under it. */
 function PlayerRow({
   player,
   detail,
@@ -61,7 +52,6 @@ function PlayerRow({
   );
 }
 
-/* One side of a trade: the quiet label, then the players with their positions. */
 function TradeSide({
   label,
   week,
@@ -88,9 +78,6 @@ function TradeSide({
   );
 }
 
-/* The name of the other team of a trade, as a link to its manager page when the season has one.
-   The link is a full tap target, so it stands in a line of its own height and keeps the color of the label.
-   The touch width keeps a short name, such as two emoji, at the tap floor of 44px across too. */
 function TradeTeam({ name, href }: { name: string; href: string | null }) {
   if (href === null) return name;
   return (
@@ -103,9 +90,6 @@ function TradeTeam({ name, href }: { name: string; href: string | null }) {
   );
 }
 
-/* A trade as a grey card with both sides, as the week page trade card sets it.
-   The file carries the roster ids of the other sides, so the card looks each id up in the managers of the season.
-   It names each team and links the name to its manager page. The group label is the same text as the visible one. */
 function TradeRow({
   trade,
   week,
@@ -143,7 +127,6 @@ function TradeRow({
   );
 }
 
-/* One week: the quiet label, then the adds, the drops, and the trades in that order. */
 function Week({
   week,
   first,
@@ -195,15 +178,12 @@ function Week({
   );
 }
 
-/* The weeks as a list for a sentence: "week 7", "week 1 and week 4", or "week 1, week 4, and week 6". */
 function weekList(weeks: number[]) {
   const names = weeks.map((week) => `week ${week}`);
   if (names.length <= 2) return names.join(" and ");
   return `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
 }
 
-/* One count of each week from week 1 to the newest week of the file. The file holds a week with no moves as empty
-   lists, and a week it lacks counts as zero, so each chart has one slot per week. */
 function weekCounts(weeks: MoveWeek[], count: (week: MoveWeek) => number): TrendPoint[] {
   const newest = Math.max(0, ...weeks.map((week) => week.week));
   return Array.from({ length: newest }, (_, index) => {
@@ -212,7 +192,6 @@ function weekCounts(weeks: MoveWeek[], count: (week: MoveWeek) => number): Trend
   });
 }
 
-/* Bars of the adds or the drops of each week. The text names the busiest week, the news of a run of moves. */
 function barsTrend(points: TrendPoint[], noun: string): TileTrend {
   const high = Math.max(0, ...points.map((point) => point.value));
   const text =
@@ -222,7 +201,6 @@ function barsTrend(points: TrendPoint[], noun: string): TileTrend {
   return { points, week: points.length, kind: "bars", text };
 }
 
-/* A dot for each week with a trade. A trade is rare, so the text names each week that had one. */
 function dotsTrend(points: TrendPoint[]): TileTrend {
   const weeks = points.filter((point) => point.value > 0).map((point) => point.week);
   const text =
@@ -232,8 +210,6 @@ function dotsTrend(points: TrendPoint[]): TileTrend {
   return { points, week: points.length, kind: "dots", text };
 }
 
-/* The three season totals, a tile each, in one row. A zero is a count too, so it shows as a plain 0.
-   Each tile is a Trend tile of its count in each week. A file with no weeks has no trend. */
 function Totals({ moves }: { moves: Manager["moves"] }) {
   const trend = (make: () => TileTrend) => (moves.weeks.length === 0 ? undefined : make());
   return (
@@ -267,7 +243,6 @@ function Totals({ moves }: { moves: Manager["moves"] }) {
   );
 }
 
-/* The chapter stays whole, so a long season lists every week with no collapse. */
 export function Moves({
   manager,
   managers,
@@ -280,7 +255,6 @@ export function Moves({
   const { moves } = manager;
   return (
     <Chapter reveal id="moves">
-      {/* The meta size keeps the heading over the text floor of 11px on a phone. */}
       <Label heading className="text-meta">
         Moves
       </Label>

@@ -9,7 +9,6 @@ from league.files import write_bytes_atomic
 from league.models import Bundle
 from league.paths import site_week_dir
 
-# The waiver file has its own version, so the site reads a week with or without it.
 WAIVER_SCHEMA_VERSION = 1
 
 

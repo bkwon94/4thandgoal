@@ -1,7 +1,3 @@
-/**
- * Tests for the rules of The Race Announcement on the home page, with the real week 11 file of CPC and real local storage.
- * Each render is one page load. It opens 0.7 s after load, once per browser, and never over a sheet or with no team.
- */
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, jest, setSystemTime } from "bun:test";
 import "@cpc/design/ui/sheet-jsdom";
@@ -15,12 +11,10 @@ import { SIM_ANNOUNCEMENT, SimAnnouncement } from "./announcement";
 
 const DATA = previewOf(weekElevenSim);
 const BO_GIRDS = 6;
-// A day of the week after the release, before the stop date.
 const IN_THE_WEEK = new Date(`${SIM_ANNOUNCEMENT.stops}T12:00:00`).getTime() - 3 * 86_400_000;
 
 let putBack = () => {};
 beforeEach(() => {
-  // Bun fakes each timer and `Date` together. It has no choice of which ones to fake.
   jest.useFakeTimers();
   setSystemTime(IN_THE_WEEK);
   putBack = standInForAnimate();
@@ -35,7 +29,6 @@ afterEach(() => {
 
 const title = () => screen.queryByRole("dialog", { name: "The Race is on" });
 
-/* One page load of the home page: mount the Announcement, then let the load beat pass. Unmount it before the next load. */
 function load() {
   const page = render(<SimAnnouncement data={DATA} siteName="Test League" href="/2026/sim/" />);
   act(() => jest.advanceTimersByTime(LOAD_BEAT_MS));
@@ -59,7 +52,6 @@ describe("The Race Announcement on the home page", () => {
     ]) {
       expect(sheet.textContent).toContain(copy);
     }
-    // The art shows the League board rows around Bo Girds.
     expect(sheet.textContent).toContain("Bengals Buddies");
     expect(sheet.textContent).toContain("Omarion Himpton");
     expect(sheet.textContent).toContain("League board");

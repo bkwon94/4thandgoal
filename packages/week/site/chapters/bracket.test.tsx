@@ -1,7 +1,3 @@
-/**
- * Tests for the bracket chapter. They render the golden playoff weeks of the cpc 2025 fixture and read what a reader
- * sees: the tree, the games of the week with the recap in place, the byes, the outcome of each side, and the fees.
- */
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "bun:test";
 import { playoff15, playoff16, playoff17 } from "../fixtures/week-page";

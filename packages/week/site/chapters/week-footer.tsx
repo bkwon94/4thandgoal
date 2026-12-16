@@ -1,11 +1,6 @@
-/**
- * The week footer: the last row of the week page, with a card link to the prior week on the left and the next week on the right.
- * It is a server component. The page finds both weeks at build time, so a new week needs no code change.
- */
 import { cn } from "@cpc/design/lib/utils";
 import type { WeekSummary } from "../schema/week-types";
 
-/* A plain anchor, so the week href carries the base path with scripts off. The whole card is the link, 44px or more tall. */
 function WeekLink({ week, rel }: { week: WeekSummary; rel: "prev" | "next" }) {
   return (
     <a
@@ -25,7 +20,6 @@ function WeekLink({ week, rel }: { week: WeekSummary; rel: "prev" | "next" }) {
   );
 }
 
-/* Each side is a slot of a two-column list. A missing week leaves its slot empty, so the other link keeps its side. */
 export function WeekFooter({
   prior,
   next,

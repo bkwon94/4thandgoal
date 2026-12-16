@@ -1,7 +1,3 @@
-/**
- * The user actions of a browser session, on one page. A handle is a role and an accessible name, a text, or a Playwright
- * selector. A failed action returns in 5 s or less, with the ARIA snapshot of the page.
- */
 import { expect } from "@playwright/test";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -27,7 +23,6 @@ export function handleOf({ role, name, text, selector }) {
 export const ariaSnapshotOf = (page, timeout = SNAPSHOT_MS) =>
   page.locator("body").ariaSnapshot({ timeout });
 
-/* The width and the height of a PNG, from its header. */
 const pngSize = (buffer) => `${buffer.readUInt32BE(16)}x${buffer.readUInt32BE(20)}`;
 
 const frames = (page) =>
@@ -40,7 +35,6 @@ function writeFile(path, content) {
   writeFileSync(path, content);
 }
 
-/* Runs one action, and gives the lines of its result. The last line says ok: for a pass. */
 async function run(page, action, flags) {
   const target = () => locatorOf(page, flags).first();
   const handle = handleOf(flags);
@@ -123,7 +117,6 @@ async function run(page, action, flags) {
   }
 }
 
-/* Runs one action. A failure gives the error, the call log, the ARIA snapshot of the page, and a fail: line, with exit 1. */
 export async function act(page, action, flags) {
   try {
     return { code: 0, lines: await run(page, action, flags) };

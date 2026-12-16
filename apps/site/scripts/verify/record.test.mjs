@@ -1,4 +1,3 @@
-/** Tests of the session record: the header, the result and the state of each command, the unreachable line, and the ids. */
 import { afterAll, describe, expect, it } from "bun:test";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

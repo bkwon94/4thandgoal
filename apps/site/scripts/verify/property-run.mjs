@@ -1,9 +1,3 @@
-/**
- * The command property-run: Bombadil explores the built site of one client with random actions for a time limit, and
- * checks each property of properties/spec.ts in each state. The command launches its own instance in a temp folder, with
- * no model key in the env of its API, and stops it at the end. It never uses the live instance, because that API can
- * hold the keys (ADR 0044).
- */
 import {
   appendFileSync,
   copyFileSync,
@@ -31,7 +25,6 @@ function pixels(flags, name, fallback) {
   return Number(value);
 }
 
-/* The options of one property run, with the defaults: 3m, cpc, /, 1024, 768, and no grade. */
 export function propertyOptions(flags) {
   const time = flags.time ?? "3m";
   if (!/^[1-9]\d*[smhd]$/.test(time))
@@ -53,7 +46,6 @@ export function propertyOptions(flags) {
 const REEXPORTED = /^export \{([^}]*)\} from "[^"]*\/properties";/gm;
 const PROPERTY = /^export const (\w+) = always\(/gm;
 
-/* The name of each property that the spec exports, in the order of the file. */
 export function propertyNames(spec = join(SITE, "properties", "spec.ts")) {
   const source = readFileSync(spec, "utf8");
   const reexported = [...source.matchAll(REEXPORTED)].flatMap(([, names]) =>
@@ -65,7 +57,6 @@ export function propertyNames(spec = join(SITE, "properties", "spec.ts")) {
   return [...reexported, ...[...source.matchAll(PROPERTY)].map(([, name]) => name)];
 }
 
-/* Removes each model key from the env, so the API of the run cannot call a model. */
 export function withoutModelKeys(env) {
   for (const key of MODEL_KEYS) delete env[key];
   return env;

@@ -179,7 +179,6 @@ def _storyline_text(
             "so next week is a chance at revenge.")
 
 
-# The writer reads one number to pick a shootout, so a long list of names adds no value past this cap.
 SHOOTOUT_NAMES_MAX = 8
 
 
@@ -188,14 +187,12 @@ def _last_games(count: int, n: Nums) -> str:
 
 
 def _note_decimal(x: float, n: Nums) -> str:
-    # The text form lives in `numbers`. This wrapper records the number, so the check of the numbers still sees it.
     s = one_decimal_text(x)
     n.seen.append(s)
     return s
 
 
 def _note_count(count: int, word: str, n: Nums) -> str:
-    # The wording lives in `numbers`. This wrapper records the count, so the check of the numbers still sees it.
     n.seen.append(str(count))
     return count_noun(count, word)
 
@@ -208,7 +205,6 @@ def shootout_facts(c: Context) -> list[Fact]:
     out = []
     for s in shootouts(c.nfl):
         n = Nums()
-        # Short sentences, and the unit once, so the writer cannot turn the rate into a percent.
         text = (
             f"{s.away} at {s.home} next week is a shootout. {s.away}'s pass rate over expected is "
             f"{_note_decimal(s.away_rate, n)} percentage points over {_last_games(s.away_games, n)}. "

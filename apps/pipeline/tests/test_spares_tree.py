@@ -49,7 +49,6 @@ def test_each_listed_player_fits_a_weak_slot_and_has_a_backup_above_the_line_who
             backups = [pid for pid in snap.rosters[giver] if pid != spare.player_id
                        and snap.players[pid].position == position and _can_cover(snap, pid)]
             assert backups, (giver, receiver, snap.players[spare.player_id].name)
-    # The literal reading of decision 12 lists a player for most pairs, so the Finder is not starved.
     assert listed_pairs > len(pairs) // 2
 
 
@@ -81,11 +80,9 @@ def test_a_starter_whose_only_backup_is_out_is_not_listed(snap):
     giver = next(rid for rid in sorted(snap.rosters) if rid != receiver)
     healthy, first, second = _test_roster(snap, giver, receiver)
     listed = {spare.player_id for spare in spare_list(healthy, giver, receiver)}
-    # Each RB has the other as a backup above the line who can play now, so both are listed.
     assert {first, second} <= listed
     hurt, first, second = _test_roster(snap, giver, receiver, out=second)
     listed = {spare.player_id for spare in spare_list(hurt, giver, receiver)}
-    # The only backup of the first RB is Out, so he is no cover, and no RB of the giver is listed.
     assert first not in listed and second not in listed
     assert not any(hurt.players[pid].position == "RB" for pid in listed)
 
@@ -119,7 +116,6 @@ def test_one_unsure_answer_among_clear_noes_passes_the_side(snap):
     first = spare_list(snap, asker, partner)[0].player_id
 
     def answer(key, question, state):
-        # The first player of the asker reads unsure, each other player of the asker a clear no.
         if key.startswith(f"spare:{asker}:"):
             return 0.5 if key == f"spare:{asker}:{first}" else 0.2
         return 0.9
@@ -137,7 +133,6 @@ def test_a_failed_jev_call_is_an_error_and_never_a_stop(snap):
 def test_a_side_that_lists_no_player_stops_with_no_question_for_it(snap):
     receiver = _receiver_with_weak_rb(snap)
     giver = next(rid for rid in sorted(snap.rosters) if rid != receiver)
-    # The giver keeps only one RB and no other trade position, so he can spare no one.
     healthy, first, _ = _test_roster(snap, giver, receiver)
     rosters = {**healthy.rosters, giver: [first]}
     lone = healthy.model_copy(update={"rosters": rosters})

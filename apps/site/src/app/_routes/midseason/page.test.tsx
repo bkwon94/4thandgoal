@@ -1,7 +1,3 @@
-/**
- * Tests for the midseason report route. Each test builds a temp public/ folder, with or without the midseason file.
- * They read what a reader sees: a static param per season with the file, and the report of that season.
- */
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import fixture from "@cpc/midseason/fixtures/midseason.json";
@@ -13,8 +9,6 @@ afterEach(() => {
   removePublics();
 });
 
-/* The route over a temp public/ folder with the weeks to week 8, and the midseason file and the sim file when each
-   is given. */
 async function routeOver(report?: unknown, sim?: unknown) {
   publicOver({ report, sim });
   return import("./page");
@@ -38,7 +32,6 @@ describe("the midseason route", () => {
     publicOver({ report: fixture, avatars: { "8": "avatars/8.webp" } });
     const route = await import("./page");
     render(await route.default({ params: Promise.resolve({ season: "2026" }) }));
-    // Return of T Mac, roster 8, is the Streaming king of the fixture.
     expect(screen.getByRole("img", { name: "Return of T Mac" }).getAttribute("src")).toBe(
       "/2026/week-08/avatars/8.webp",
     );
@@ -52,7 +45,6 @@ describe("the midseason route", () => {
   });
 
   it("ends the last act on the sim replay when the season has the sim file", async () => {
-    // AT-29: the sim is the last chapter of the report.
     const route = await routeOver(fixture, simFixture);
     render(await route.default({ params: Promise.resolve({ season: "2026" }) }));
     const last = document.getElementById(fixture.acts.at(-1)!.key)!;

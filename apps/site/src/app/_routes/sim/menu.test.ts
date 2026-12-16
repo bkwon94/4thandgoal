@@ -1,7 +1,3 @@
-/**
- * Tests for the menu link of the sim package and the read of the latest week sim file. Each test builds a temp public/
- * folder from the real week pages, with the real CPC week 10 sim file in the given week folders.
- */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "bun:test";
@@ -10,7 +6,6 @@ import { publicOver, removePublics } from "../midseason/temp-public";
 
 afterEach(removePublics);
 
-/* A temp public/ with the weeks up to `latest`, and the week sim file in each week of `simWeeks`. */
 function publicWithSims(latest: number, simWeeks: number[]) {
   publicOver({ latest });
   for (const week of simWeeks) {

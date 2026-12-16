@@ -10,8 +10,6 @@ from rule_report import report
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# The allow list of the facts package, in the shape of the allow list of the pipeline. The key is the path from
-# packages/facts/python. The package silences no rule, so the list is empty.
 ALLOW: dict[tuple[str, str], str] = {}
 
 
@@ -21,7 +19,6 @@ def test_no_comment_in_the_facts_package_silences_a_rule():
 
 
 def test_each_readme_of_the_facts_package_has_the_three_headings_and_is_short():
-    # The package README sits at packages/facts/README.md, so the folder src/facts holds none of its own.
     offenses = readmes._heading_offenses(ROOT) + readmes._length_offenses(ROOT)
     assert not offenses, report(offenses)
 

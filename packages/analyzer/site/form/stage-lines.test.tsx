@@ -1,21 +1,14 @@
-/**
- * Tests for the stage lines part: one line shows, the line changes every 2.5 s, the list loops from line 2, a screen reader hears none of it,
- * and a line wider than its box scrolls once to its end. Fake timers drive the clock, and each test reads the screen.
- */
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, jest } from "bun:test";
 import { StageLines } from "./stage-lines";
 
 const LINES = ["Line one", "Line two", "Line three", "Line four"];
 
-// The width of the box in px, and the width of one character of a line. jsdom lays out nothing, so the test gives the
-// geometry that a browser would measure: a line of 30 characters is 300 px wide and fills the box exactly.
 const BOX_PX = 300;
 const CHAR_PX = 10;
 const FITS = "A line that fits in the box";
 const LONG = "Checking Bhayshul Tuten's depth at running back";
 
-/* Gives the box and each line the widths of a real layout, and puts back the real values after the test. */
 function layOut() {
   const client = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "clientWidth")!;
   const scroll = Object.getOwnPropertyDescriptor(Element.prototype, "scrollWidth")!;
@@ -39,13 +32,11 @@ function layOut() {
   };
 }
 
-/* The live line, which is the last line in the part. */
 function live(container: HTMLElement): HTMLElement {
   const texts = container.querySelectorAll<HTMLElement>(".t-think-text");
   return texts[texts.length - 1];
 }
 
-/* The text of the live line, which is the last line in the part. An outgoing line is still in the part for a moment. */
 function shown(container: HTMLElement): string {
   const texts = container.querySelectorAll(".t-think-text");
   return texts[texts.length - 1].textContent ?? "";
@@ -122,7 +113,6 @@ describe("StageLines", () => {
       const { container } = render(<StageLines lines={[LONG, FITS]} />);
       const line = live(container);
       expect(line.classList.contains("is-scroll")).toBe(true);
-      // The line is 470 px wide, so it moves 170 px to the left, and its last character rests at the right edge.
       expect(line.style.getPropertyValue("--think-scroll")).toBe("-170px");
     });
 
@@ -131,7 +121,6 @@ describe("StageLines", () => {
       const line = live(container);
       const delay = parseInt(line.style.getPropertyValue("--think-scroll-delay"), 10);
       const time = parseInt(line.style.getPropertyValue("--think-scroll-time"), 10);
-      // The start shows first, so the reader sees where the line begins. The end then rests for at least 0.5 s.
       expect(delay).toBeGreaterThanOrEqual(400);
       expect(delay + time).toBeLessThanOrEqual(2500 - 500);
     });
@@ -173,7 +162,6 @@ describe("StageLines", () => {
         <StageLines lines={["1 of 5 · Reading every team"]} />,
       );
       rerender(<StageLines lines={["2 of 5 · Looking for players who fit"]} />);
-      // The old line leaves and the new line starts in its enter state, as a timed swap does.
       expect(container.querySelector(".t-think-text.is-exit")?.textContent).toBe(
         "1 of 5 · Reading every team",
       );

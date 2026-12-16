@@ -1,7 +1,3 @@
-/**
- * The Trades chapter: one card for each trade, with each side and the players it gets, each in a round photo frame.
- * Two sides face each other across the swap arrows. Three or four sides sit two per row with no arrows.
- */
 import { Fragment } from "react";
 import { cn } from "@cpc/design/lib/utils";
 import { Card } from "@cpc/design/parts/card";
@@ -12,7 +8,6 @@ import { avatarSrc } from "@cpc/league/images";
 import { managerHrefOrNull } from "@cpc/league/hrefs";
 import { WeekChapter } from "../parts/week-chapter";
 
-/* The team row of a side. With a managers file the whole row is the link, so the tap target is 44px or more. */
 function TeamRow({
   side,
   avatars,
@@ -61,8 +56,6 @@ function Side({
         aria-label={`${side.team.name} gets`}
         className="gap-sp-2 m-0 flex list-none flex-col p-0"
       >
-        {/* The name keeps its longest word whole: it starts at the width of that word, so a word that does not fit
-            beside the photo moves the name under the photo instead of splitting, such as "Montgomery" in a pair card. */}
         {side.players.map((player) => (
           <li key={player.name} className="gap-sp-2 flex min-w-0 flex-wrap items-center">
             <PhotoFrame src={player.headshot} name={player.name} size="md" decorative />
@@ -81,7 +74,6 @@ function Side({
   );
 }
 
-/* The swap arrows between the two sides of a pair. They are a graphic, so a screen reader skips them. */
 function Swap() {
   return (
     <div aria-hidden="true" className="text-mute flex justify-center self-center">
@@ -110,7 +102,6 @@ function TradeCard({
   avatars: AvatarMap;
   managersHref: string | null;
 }) {
-  // Three or four sides have no single other side, so only a pair gets the swap arrows.
   const pair = trade.sides.length === 2;
   return (
     <Card
@@ -132,8 +123,6 @@ function TradeCard({
   );
 }
 
-/* A week with no trades has no trades chapter. The managers href is the managers index of the season.
-   With null the team names are plain text. */
 export function Trades({
   trades,
   avatars,
@@ -146,7 +135,6 @@ export function Trades({
   if (trades.length === 0) return null;
   return (
     <WeekChapter id="trades" title="Trades" note={`${trades.length} this week`}>
-      {/* Two cards per row start at the desktop tier. At the tablet tier a pair card is too narrow for a name such as "McConkey". */}
       <div className="gap-sp-2 desktop:grid-cols-2 grid grid-cols-1">
         {trades.map((trade, index) => (
           <TradeCard key={index} trade={trade} avatars={avatars} managersHref={managersHref} />

@@ -1,6 +1,3 @@
-/**
- * Tests for the list of the Weekly Reports. A playoff week names its round in place of the Matchup of the Week.
- */
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "bun:test";
 import { WeekList } from "./week-list";

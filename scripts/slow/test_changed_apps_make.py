@@ -19,8 +19,6 @@ from test_changed_apps import HERE, REPO, copy_selection, workspace, write  # no
 
 class TheCommand(unittest.TestCase):
     def test_the_command_prints_the_apps_on_one_line(self):
-        # HEAD against HEAD has no committed change, so only the files of the work tree count. Git reads each file of
-        # the work tree of a fresh clone, so the case sits here.
         out = subprocess.run(["python3", "-B", str(HERE / "changed_apps.py"), "HEAD"], cwd=REPO,
                              check=True, capture_output=True, text=True).stdout
         self.assertEqual(len(out.splitlines()), 1 if out else 0)
@@ -49,7 +47,6 @@ class TheStagedCheck(unittest.TestCase):
             write(root, "README.md", "Unstaged root change\n")
             write(root, "apps/site/untracked.ts", "// Untracked site file\n")
 
-            # Dry-run the Make command from the hook so this test does not run every member suite.
             config = (REPO / ".pre-commit-config.yaml").read_text()
             entry = next(line.split(":", 1)[1] for line in config.splitlines() if line.lstrip().startswith("entry:"))
             output = subprocess.check_output([*shlex.split(entry), "-n"], cwd=root, env=env, text=True)
@@ -64,8 +61,6 @@ class TheSiteTestSelection(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.root = Path(cls.tmp.name)
-        # A hook run of Make passes STAGED=1 to its children, in MAKEFLAGS and in the environment, and git sets its
-        # GIT_* variables. This dry run sets its own options and uses its own repo.
         skipped = ["MAKEFLAGS", "MFLAGS", "MAKELEVEL", "STAGED", "BASE"]
         cls.env = {key: value for key, value in clean_env().items() if key not in skipped}
         workspace(cls.root)
@@ -147,7 +142,6 @@ class TheHookEnv(unittest.TestCase):
             make_env = {key: value for key, value in env.items() if key not in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL")}
             plan = subprocess.check_output(["make", "-n", "check-fast", "STAGED=1"], cwd=root, env=make_env, text=True)
             line = next(line for line in plan.splitlines() if "check:fast" in line)
-            # The site command is one quoted lane of scripts/parallel.py on the line.
             lane = next(word for word in shlex.split(line) if "check:fast" in word)
             command = lane[lane.index("LINT_FILES="):]
             probe = command.replace("pnpm --dir apps/site check:fast", "git diff --name-only HEAD")

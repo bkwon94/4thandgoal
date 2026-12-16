@@ -26,6 +26,8 @@ import {
   parseStale,
   plistText,
   queuePlan,
+  main,
+  USAGE,
 } from "./upkeep.mjs";
 
 const JOB = {
@@ -386,5 +388,13 @@ describe("the queue task of a blocked step", () => {
     const plan = queuePlan("rules", "time limit", { dryRun: true, force: false });
     expect(plan.send).toBe(false);
     expect(plan.line).toStartWith("$ python3 -B scripts/queue.py add Bugs");
+  });
+});
+
+describe("a bad command", () => {
+  it("prints the commands and the usage, and exits 2", async () => {
+    const lines = [];
+    expect(await main(["bogus"], (line) => lines.push(line))).toBe(2);
+    expect(lines).toEqual(["fail: the commands are run, install, uninstall, status", ...USAGE]);
   });
 });

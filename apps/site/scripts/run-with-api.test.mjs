@@ -1,7 +1,3 @@
-/**
- * Tests of the wrapper of a run that starts its own processes: a smoke run or an evidence run.
- * Each test runs a real stand-in run through the real lock, and reads the process list and the ports after it.
- */
 import { afterEach, describe, expect, it, setDefaultTimeout } from "bun:test";
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -46,7 +42,6 @@ async function portFree(port) {
   return free;
 }
 
-/* A node script that holds a free port of 127.0.0.1 until it is stopped, and writes the port into a file. */
 function holder(root, name) {
   const script = join(root, `${name}.mjs`);
   writeFileSync(
@@ -71,10 +66,6 @@ async function readWhenThere(file) {
   throw new Error(`${file} never showed`);
 }
 
-/*
- * A stand-in run: it starts a child that holds a port and outlives the run, names the port in the ports file of the
- * run, writes the pid of the child, and exits with the code.
- */
 function standInRun(root, out, code) {
   const child = holder(root, "left-behind");
   const run = join(root, "run.mjs");

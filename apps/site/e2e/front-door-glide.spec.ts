@@ -1,7 +1,3 @@
-/**
- * The glide of the ask box of the front door at 375 px, on the static export in out/ of the current CLIENT, with motion
- * on. On the first question the ask box glides from the center to the bottom in one move, and never rises (ticket 46).
- */
 import { expect, test } from "@playwright/test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -9,11 +5,9 @@ import { askQuestion, openDoor, samplesWhenStill, startSamples } from "./door-mo
 import { serveDir } from "./serve";
 import { skipTour } from "./tour";
 
-/* Each test starts as a league mate who already saw the Tour, so the Tour never covers the front door that it checks. */
 test.beforeEach(({ page }) => skipTour(page));
 
 const OUT = join(process.cwd(), "out");
-// The client build writes the hidden /ask/ route only while the flag front_door is off. Then / is the home page.
 const DOOR = existsSync(join(OUT, "ask", "index.html")) ? "/ask/" : "/";
 
 let server: { url: string; close: () => Promise<void> };
@@ -31,7 +25,6 @@ test("the ask box glides to the bottom in one move on the first question (ticket
 }) => {
   await openDoor(page, `${server.url}${DOOR}`);
   const box = page.getByRole("form", { name: "Ask" });
-  // The entrance of the empty Thread settles first, so each sample is the move of the send.
   await startSamples(page, () =>
     Math.round(document.querySelector('form[aria-label="Ask"]')!.getBoundingClientRect().top),
   );

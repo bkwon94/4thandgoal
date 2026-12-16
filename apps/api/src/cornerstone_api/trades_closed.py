@@ -6,11 +6,8 @@ from datetime import UTC, datetime
 
 from league.client import Client
 
-# The line of the closed reply. The site shows the same words, so a change here changes the page.
 CLOSED_LINE = "The trade deadline has passed. Trades open again next season."
 CLOSED_BODY = {"closed": True, "line": CLOSED_LINE}
-# The routes that grade, find, or list trades, as the path under /clients/<slug>. A client that is closed refuses each
-# of them with the closed reply. /teams stays open, because the pages still list the teams.
 TRADE_ROUTES = frozenset({"/analyze", "/find", "/trade-check", "/trade-ideas", "/find-stream", "/sell-high",
                           "/deadline/trades"})
 

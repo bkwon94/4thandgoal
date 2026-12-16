@@ -12,17 +12,13 @@ from league.provider.raw import RawTransaction
 from midseason.moves import line_scores, stint
 from midseason.players import PlayerCard
 
-# Decision ticket 03. The hits list reads these positions. QB, K, and DEF adds feed the streaming king.
 HIT_POSITIONS = ("RB", "WR", "TE")
 STREAM_POSITIONS = ("QB", "K", "DEF")
 HIT_COUNT = 5
 MISS_COUNT = 5
 OUTBID_COUNT = 3
-# A miss cost this share of the FAAB budget or more.
 MISS_BUDGET_SHARE = 0.10
-# A miss gave back this count of starts or fewer, or Points over the line below zero.
 MISS_MAX_STARTS = 1
-# The note of a failed claim that another roster won. Sleeper gives other notes for a roster too full to add.
 LOST_NOTE = "claimed by another owner"
 
 
@@ -33,16 +29,12 @@ class Pickup(BaseModel):
     position: str
     roster_id: int
     team: str
-    # The week of the add, the leg of the transaction.
     week: int
-    # 0 for a free agent add, which has no bid.
     bid: int
     starts: int
     points: float
-    # None for a position with no line.
     points_over_line: float | None
     swung_wins: int
-    # False when the player sat on the roster in no week of the report, so no game came after the add.
     played: bool
 
 
@@ -74,7 +66,6 @@ class WaiverFacts(BaseModel):
     hits: list[Pickup]
     misses: list[Pickup]
     outbid: list[Outbid]
-    # Each team with a started stream, most points first. The first is the streaming king.
     streamers: list[Streamer]
 
 
@@ -183,7 +174,6 @@ def _streamers(pickups: Sequence[Pickup]) -> list[Streamer]:
 def waiver_prose_facts(facts: WaiverFacts) -> list[Fact]:
     """The facts that the waiver prose block cites: each hit, each miss, each outbid claim, and the streaming king."""
     out = []
-    # Each move is a few facts, so each fact holds two numbers at most, as a sentence of the writer may.
     for place, hit in enumerate(facts.hits, start=1):
         n = Nums()
         out.append(fact(f"WV.hit.{place}", f"{hit.player} went to {hit.team} for ${n(hit.bid)} in week {n(hit.week)}.",

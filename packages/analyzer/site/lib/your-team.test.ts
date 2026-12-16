@@ -1,7 +1,3 @@
-/**
- * Tests for Your team in local storage. The stored value holds its season, so a team of another season reads as no
- * pick. A value from before the season was stored counts as the first season of the client.
- */
 import { beforeEach, describe, expect, it, spyOn } from "bun:test";
 import { getYourTeam, setYourTeam, YOUR_TEAM_KEY } from "./your-team";
 

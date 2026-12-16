@@ -1,4 +1,3 @@
-/** Tests of the option parse, the help, and the env of the launch of the command property-run of the CLI verify. */
 import { afterAll, describe, expect, it } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";

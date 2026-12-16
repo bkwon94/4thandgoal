@@ -51,16 +51,11 @@ from league.snapshot import SnapshotPlayer
 from league.tunables import TEAMS_CACHE_SECONDS
 
 ET = ZoneInfo("America/New_York")
-# The client the builds and fetches of these tests read.
-# The models of the API, so the client holds the package values that the real start reads.
 CLIENT = cpc_client(models=VALUE_MODELS)
 FETCHED = datetime(2026, 10, 19, 9, 30, tzinfo=ET)
-# Monday night before the week 7 cutoff, so the trade week and the chart week are 6.
 NOW = datetime(2026, 10, 19, 12, 0, tzinfo=ET)
 PASSPHRASE = "cornerstone-test"
-# The response fixture shared with the site repo. The route's output must keep its shape.
 RESPONSE_FIXTURE = Path(__file__).parent / "fixtures" / "api" / "analyze-response.json"
-# The finder response fixture shared with the site repo, with three trades.
 FIND_FIXTURE = Path(__file__).parent / "fixtures" / "api" / "find-response.json"
 HEADERS = {"X-League-Passphrase": PASSPHRASE}
 
@@ -120,8 +115,6 @@ def sources(fixture_raw_dir, chart_week6):
     return recorded_sources(fixture_raw_dir, chart_week6)
 
 
-# The real read of the week 9 chart. The week 6 chart holds only 25 values, too few for the Value screen of the Finder
-# to build offers for each team.
 WEEK_9_READ = Path(__file__).resolve().parents[2] / "pipeline" / "tests" / "fixtures" / "charts" / "read-week-09.json"
 
 
@@ -136,7 +129,6 @@ def settings(repo):
     return Settings(passphrases={"cpc": PASSPHRASE}, repo=repo, result_cache_dir=repo / "results")
 
 
-# The Case of the stub Advisor. It names no player and no number, so it passes the guards of any trade.
 CASE = ("If you believe the role of the player you get holds, this is worth it. You give up a known starter. "
         "The other manager gets the steadier piece now. Push for it only if your lineup needs the help.")
 
@@ -146,7 +138,6 @@ def passing_read(user: str, **changes) -> dict:
     rosters = [int(r) for r in re.findall(r"^Side: roster (\d+),", user, re.MULTILINE)]
     bullets = [{"text": "The trade lands in the middle of the season.", "mark": mark, "fact_id": "trade.week"}
                for mark in ("for", "against", "even")]
-    # A week with no chart has the trade.chart fact, and the guard then needs the Case to say the chart is missing.
     case = CASE + " The chart of this week is missing." if "trade.chart" in user else CASE
     out = {"lean": "Lean yes", "case": case, "fairness": "fair", "gives_more": None,
            "sides": [{"roster_id": rid, "gains": "It gets help where it needs it.", "bullets": bullets}
@@ -203,7 +194,6 @@ def _drop_store(app):
         app.state.served[slug] = dataclasses.replace(served, cache=NoStore(served.cache.directory))
 
 
-# Nico Collins for Dalton Kincaid and Garrett Wilson, asked by roster 4.
 def _sides(four_gives: list[str], twelve_gives: list[str]) -> list[dict]:
     """The sides of a trade of roster 4 and roster 12, each given player sent to the other side."""
     return [{"roster_id": 4, "gives": [{"player_id": pid, "to": 12} for pid in four_gives]},
@@ -257,14 +247,12 @@ def test_teams_lists_each_roster_with_its_players_for_the_form(settings, sources
     assert len(body["teams"]) == 12
     four = _team(body, 4)
     assert four["team"] and four["manager"]
-    # Roster 4's user has no metadata avatar, so the fixture gives the thumb URL.
     assert four["avatar"] == (
         "https://sleepercdn.com/avatars/thumbs/578c6b253dd7b4bab45382e1af102204"
     )
     nico = next(p for p in four["players"] if p["player_id"] == "7569")
     assert nico == {"player_id": "7569", "name": "Nico Collins", "position": "WR", "nfl_team": "HOU",
                     "headshot": "https://sleepercdn.com/content/nfl/players/7569.jpg"}
-    # A team defense has no headshot, so the form shows the team logo.
     chiefs = next(p for p in four["players"] if p["player_id"] == "KC")
     assert chiefs["headshot"] == "https://sleepercdn.com/images/team_logos/nfl/kc.png"
 
@@ -345,7 +333,6 @@ def test_two_first_teams_requests_make_one_build(settings, sources, fixture_raw_
 
 
 def test_the_teams_build_fetches_no_slow_source_and_no_history(settings, sources):
-    # Every nflverse file is two days old, so a slow-source refresh would fetch each one again.
     old = time.time() - 2 * 24 * 3600
     for cached in (settings.repo / "data" / "cache" / "nflverse").iterdir():
         os.utime(cached, (old, old))
@@ -364,7 +351,6 @@ def test_a_trade_input_error_from_analyze_clears_the_teams_of_its_season(setting
     sleeper = CountingSleeper(fixture_raw_dir)
     client = _client(settings, dataclasses.replace(sources, fetch_sleeper=sleeper), StubAnalyzer())
     client.get("/teams", params={"season": 2026}, headers=HEADERS)
-    # Garrett Wilson is on roster 12, not roster 4, so the form showed a roster that Sleeper no longer has.
     trade = {**TRADE, "sides": _sides(["8146"], ["10236"])}
     assert client.post("/analyze", json=trade, headers=HEADERS).status_code == 422
     assert sleeper.calls == 2
@@ -388,7 +374,6 @@ def test_the_start_up_refresh_refreshes_the_current_season_once(settings, source
     app = create_app(settings, [CLIENT], sources=_cpc(_here(dataclasses.replace(sources, fetch_sleeper=sleeper), settings)),
                      refresh_on_start=True)
     app.state.refresh_thread.join(timeout=10)
-    # The refresh keeps the normal max age, so it fetches only the files older than a day.
     assert calls == [(2026, CACHE_MAX_AGE_SECONDS)]
     assert sleeper.calls == 1
 
@@ -415,7 +400,6 @@ def test_a_start_up_refresh_that_raises_logs_and_the_app_still_answers(settings,
 
 
 def test_a_chart_read_that_raises_grades_the_trade_with_no_chart(settings, sources):
-    # A chart read that raises gives no chart, and a week with no chart reads the other facts alone.
     analyzer = StubAnalyzer()
     chart = RaisingChart()
     response = _client(settings, dataclasses.replace(sources, read_chart=chart), analyzer).post(
@@ -459,10 +443,8 @@ def test_each_analyze_press_logs_one_line_with_its_time_and_its_cost(settings, s
     caplog.set_level("INFO", logger="analyzer.routes")
     client = _client(settings, sources, MeteredAnalyzer())
     assert client.post("/analyze", json=TRADE, headers=HEADERS).status_code == 200
-    # 1,000 input tokens at $4 per million and 100 output tokens at $20 per million on Opus.
     [line] = _press_lines(caplog, "analyze")
     assert re.search(r"time=\d+\.\ds cost=\$0\.0060 claude_calls=1$", line)
-    # A cached repeat logs its own line, at no cost.
     assert client.post("/analyze", json=TRADE, headers=HEADERS).status_code == 200
     assert _press_lines(caplog, "analyze")[1].endswith("cost=$0.0000 claude_calls=0")
 
@@ -484,11 +466,8 @@ def test_a_good_request_returns_the_read_of_the_advisor(settings, sources):
     assert [p["name"] for p in four["gives"]] == ["Nico Collins"]
     assert [p["name"] for p in four["gets"]] == ["Dalton Kincaid", "Garrett Wilson"]
     assert twelve["gets"][0]["headshot"] == "https://sleepercdn.com/content/nfl/players/7569.jpg"
-    # Each traded player carries his Season rank. A Recent rank 12 spots or more off it shows, else it is null.
-    # Kincaid is TE10 by total points and TE39 by points per game over the last 4 weeks, so his Recent rank shows.
     assert [(p["season_rank"], p["recent_rank"]) for p in four["gives"] + four["gets"]] == [
         ("WR20", None), ("TE10", "TE39"), ("WR11", None)]
-    # The document leads with the Lean and the Case, then the fairness, then the Bullets of each side.
     assert list(doc)[:5] == ["trade", "lean", "case", "fairness", "sides"]
     assert doc["lean"] == "Lean yes"
     assert doc["case"] == CASE
@@ -502,15 +481,12 @@ def test_a_good_request_returns_the_read_of_the_advisor(settings, sources):
     assert first["fact_id"] == "trade.week"
     assert first["fact_text"].startswith("The trade is in week 6 of the 2026 season.")
     assert [b["mark"] for b in doc["sides"][0]["bullets"]] == ["for", "against", "even"]
-    # The fetch on Monday holds the week 6 stat lines, so the player stats read the 14 known games of week 6.
-    # The fixture player file has week 6 rows for 6 of those games, so the usage of 8 games is pending.
     assert doc["as_of"] == {"chart_week": 6, "stats_through": 6, "completed_through": 5,
                             "rosters_fetched": "2026-10-19T09:30:00-04:00",
                             "known_games": {"week": 6, "games": 14, "in_progress": 0, "pending": {"usage": 8}},
                             "no_chart": False, "no_chart_note": None}
 
 
-# The words a key of the read must never hold: a letter, a factor, a decision, or an answer.
 OLD_KEYS = ("letter", "factor", "decision", "answer")
 
 
@@ -539,7 +515,6 @@ def test_a_lopsided_read_names_the_side_that_gives_more(settings, sources):
 def test_the_advisor_reads_the_jev_answers_of_the_trade(settings, sources):
     advisor, jev = StubAdvisor(), FakeJev()
     _client(settings, sources, StubAnalyzer(advisor, jev)).post("/analyze", json=TRADE, headers=HEADERS)
-    # The first request asks the questions of the trade. The second holds the log-only checks of the read.
     assert len(jev.requests) == 2
     assert "fair" in jev.requests[0].questions
     _, user = advisor.calls[0]
@@ -601,7 +576,6 @@ def test_a_read_that_fails_a_guard_retries_once_and_the_second_read_stands(setti
     assert doc["sides"][0]["bullets"][0]["text"] == "The trade lands in the middle of the season."
 
 
-# The plain error of a failed read. The page shows it with Try Again.
 ADVISOR_ERROR = ("The read of this trade did not come through. Try again in a minute. "
                  "This try does not count toward your grades.")
 
@@ -615,10 +589,8 @@ def test_two_failed_reads_give_an_honest_error_that_costs_no_grade(settings, sou
     assert response.json() == {"detail": {"message": ADVISOR_ERROR}}
     assert len(advisor.calls) == 2
     assert "advisor attempt 2 failed" in caplog.text
-    # The count file holds no grade of the address, so a failure costs the manager nothing.
     path = settings.result_cache_dir / "cpc" / GRADE_COUNTS_FILE
     assert json.loads(path.read_text())["counts"].get("testclient", 0) == 0
-    # A failed read is not stored, so the next press calls the Advisor again.
     client.post("/analyze", json=TRADE, headers=HEADERS)
     assert analyzer.calls == 2
 
@@ -693,8 +665,6 @@ def test_a_fifth_side_is_422_with_a_plain_message(settings, sources):
     assert analyzer.calls == 0
 
 
-# Roster 4 sends Nico Collins to roster 12, roster 12 sends Kincaid to roster 4 and Wilson to roster 7,
-# and roster 7 sends Marvin Harrison Jr. to roster 4.
 THREE = {"season": 2026, "asker": 4, "sides": [
     {"roster_id": 4, "gives": _gives([("7569", 12)])},
     {"roster_id": 12, "gives": _gives([("10236", 4), ("8146", 7)])},
@@ -713,12 +683,10 @@ def test_a_three_side_request_grades_with_every_side_in_the_order_of_the_request
     assert [(p["player_id"], p["from"]) for p in four["gets"]] == [("10236", 12), ("11628", 7)]
     assert [(p["player_id"], p["to"]) for p in twelve["gives"]] == [("10236", 4), ("8146", 7)]
     assert [(p["player_id"], p["from"]) for p in seven["gets"]] == [("8146", 12)]
-    # Each side has its own Bullets, so a trade of three sides reads one list per side.
     assert all(len(side["bullets"]) == 3 for side in doc["sides"])
 
 
 def test_the_same_gives_with_other_destinations_is_another_cache_key(settings, sources):
-    # In a three-side trade the destinations change what each side gets, so they are part of the key.
     swapped = {**THREE, "sides": [
         {"roster_id": 4, "gives": _gives([("7569", 7)])},
         {"roster_id": 12, "gives": _gives([("10236", 4), ("8146", 4)])},
@@ -730,7 +698,6 @@ def test_the_same_gives_with_other_destinations_is_another_cache_key(settings, s
 
 def test_the_document_holds_no_trade_value_sum_or_ratio(settings, sources):
     text = _client(settings, sources, StubAnalyzer()).post("/analyze", json=TRADE, headers=HEADERS).text
-    # The trade values of the three players, the sum of the two, and the ratios never appear.
     for number in ("46.5", "31.5", "27.5", "59", "1.27", "0.78"):
         assert number not in text
     for word in ("value", "ratio", "chart_name"):
@@ -739,7 +706,6 @@ def test_the_document_holds_no_trade_value_sum_or_ratio(settings, sources):
 
 def test_a_player_not_on_the_giving_roster_is_422_with_the_names_and_the_id(settings, sources):
     analyzer = StubAnalyzer()
-    # Garrett Wilson is on roster 12, not roster 4.
     trade = {**TRADE, "sides": _sides(["8146"], ["10236"])}
     response = _client(settings, sources, analyzer).post("/analyze", json=trade, headers=HEADERS)
     assert response.status_code == 422
@@ -756,7 +722,6 @@ def _no_chart_sources(fixture_raw_dir):
 
 
 def test_a_week_with_no_chart_still_reads_and_says_so(settings, fixture_raw_dir):
-    # The chart posts hours after the trade week starts, so the grade runs in that window with no chart.
     analyzer = StubAnalyzer()
     response = _client(settings, _no_chart_sources(fixture_raw_dir), analyzer).post(
         "/analyze", json=TRADE, headers=HEADERS)
@@ -771,7 +736,6 @@ def test_a_week_with_no_chart_still_reads_and_says_so(settings, fixture_raw_dir)
 
 
 def test_a_grade_with_no_chart_and_a_grade_with_the_chart_have_different_keys(settings, sources, fixture_raw_dir):
-    # The first chart post of the week must give a fresh grade, not the stored grade with no chart.
     trade = ProposedTrade.model_validate(TRADE)
     with_chart = _here(sources, settings).snapshot(trade.season)
     no_chart = _here(_no_chart_sources(fixture_raw_dir), settings).snapshot(trade.season)
@@ -803,7 +767,6 @@ def test_the_cache_key_changes_with_the_document_version(settings, sources, monk
 
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
-    # A shape change bumps the version, so a document stored in the old shape never serves again.
     key = cache_key(trade, snapshot)
     monkeypatch.setattr(cache_module, "DOCUMENT_VERSION", cache_module.DOCUMENT_VERSION + 1)
     assert cache_key(trade, snapshot) != key
@@ -826,7 +789,6 @@ def test_the_cache_key_changes_with_a_rostered_return_week(settings, sources):
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     rostered = snapshot.rosters[4][0]
-    # A new returns file moves a return week inside the week, so the stored grade must miss.
     key = cache_key(trade, _with_week_rows(snapshot, {rostered: 8}, {}))
     assert cache_key(trade, _with_week_rows(snapshot, {rostered: 9}, {})) != key
     assert finder_cache_key(2026, 4, 12, _with_week_rows(snapshot, {rostered: 8}, {})) != finder_cache_key(
@@ -838,16 +800,13 @@ def _graded_at(snapshot, at: datetime):
 
 
 def test_the_cache_key_does_not_change_with_the_day_of_the_week_of_the_grade(settings, sources):
-    # The Week line reads the NFL game status of the trade week, so it says the same on each day of the week.
     trade = ProposedTrade.model_validate(TRADE)
-    # The age of the depth chart changes the key too, so this snapshot holds no chart time and only the day counts.
     snapshot = _here(sources, settings).snapshot(trade.season).model_copy(update={"depth_chart_dt": None})
     days = [datetime(2026, 10, day, 12, 0, tzinfo=ET) for day in (20, 21, 22, 23)]
     assert len({cache_key(trade, _graded_at(snapshot, day)) for day in days}) == 1
 
 
 def test_the_cache_key_changes_with_a_team_in_progress(settings, sources):
-    # A grade cached while a game is on says "game in progress", so the final game must miss that grade.
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     on = snapshot.model_copy(update={"in_progress_teams": {"CHI", "ATL"}})
@@ -860,7 +819,6 @@ def test_the_cache_key_changes_with_a_projection_ahead_of_a_rostered_player_due_
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     rostered = snapshot.rosters[4][0]
-    # The lineup value of a player due back is his projection from the return week on, so a change there must miss.
     key = cache_key(trade, _with_week_rows(snapshot, {rostered: 8}, {rostered: {8: 12.5}}))
     assert cache_key(trade, _with_week_rows(snapshot, {rostered: 8}, {rostered: {8: 13.5}})) != key
     assert finder_cache_key(2026, 4, 12, _with_week_rows(snapshot, {rostered: 8}, {rostered: {8: 12.5}})) != (
@@ -876,16 +834,12 @@ def test_the_cache_key_changes_when_a_rostered_player_moves_into_the_out_set(set
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     rostered = next(player for player in snapshot.rosters[4] if snapshot.players[player].injury_status is None)
-    # A player out with no return week counts for his projection ahead from week 14, so the grade reads new rows.
     healthy = _with_week_rows(snapshot, {}, {rostered: {14: 12.5}})
     out = _with_status(healthy, rostered, "Out")
     assert cache_key(trade, out) != cache_key(trade, healthy)
     assert finder_cache_key(2026, 4, 12, out) != finder_cache_key(2026, 4, 12, healthy)
-    # A move between two statuses outside the out set keeps the hit.
     assert cache_key(trade, _with_status(healthy, rostered, "Questionable")) == cache_key(trade, healthy)
-    # His rows from week 14 on reach the grade now, so a change to them must miss.
     assert cache_key(trade, _with_week_rows(out, {}, {rostered: {14: 13.5}})) != cache_key(trade, out)
-    # A returns row of week 14 gives the same week, but the reason says he is due back, so the key must miss.
     assert cache_key(trade, _with_week_rows(out, {rostered: 14}, {rostered: {14: 12.5}})) != cache_key(trade, out)
 
 
@@ -894,7 +848,6 @@ def test_the_cache_key_changes_with_a_season_mark_on_any_roster(settings, source
     snapshot = _here(sources, settings).snapshot(trade.season)
     rostered = snapshot.rosters[4][0]
     outside = _outside_player(snapshot, [4, 12])
-    # A season mark zeroes a chart value or opens an opportunity for a teammate, so each mark must miss.
     for player in (rostered, outside):
         marked = snapshot.model_copy(update={"out_for_season": {player}})
         assert cache_key(trade, marked) != cache_key(trade, snapshot)
@@ -905,10 +858,8 @@ def test_the_cache_key_ignores_the_projection_rows_the_grade_never_reads(setting
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     rostered = snapshot.rosters[4][0]
-    # Sleeper moves projections daily. A player not due back keeps his recent points, so his rows never reach the grade.
     key = cache_key(trade, _with_week_rows(snapshot, {}, {rostered: {8: 12.5}}))
     assert cache_key(trade, _with_week_rows(snapshot, {}, {rostered: {8: 13.5}})) == key
-    # The weeks before the return week are outside the mean too.
     key = cache_key(trade, _with_week_rows(snapshot, {rostered: 9}, {rostered: {8: 12.5}}))
     assert cache_key(trade, _with_week_rows(snapshot, {rostered: 9}, {rostered: {8: 13.5}})) == key
 
@@ -917,9 +868,7 @@ def test_the_cache_key_ignores_the_projection_rows_of_a_player_already_back(sett
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     rostered = snapshot.rosters[4][0]
-    # A return week at the last completed week is past. The player stat bound can be the trade week itself.
     past = snapshot.as_of.completed_through
-    # The returns file keeps a past return week, but a player already back keeps his recent points.
     key = cache_key(trade, _with_week_rows(snapshot, {rostered: past}, {rostered: {past + 1: 12.5}}))
     assert cache_key(trade, _with_week_rows(snapshot, {rostered: past}, {rostered: {past + 1: 13.5}})) == key
     assert finder_cache_key(2026, 4, 12, _with_week_rows(snapshot, {rostered: past}, {rostered: {past + 1: 12.5}})) == (
@@ -930,7 +879,6 @@ def test_the_cache_key_tells_no_projections_file_from_no_rostered_rows(settings,
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     rostered = snapshot.rosters[4][0]
-    # With no projections file every player keeps his recent points, so the grade differs from an empty file.
     assert cache_key(trade, _with_week_rows(snapshot, {rostered: 8}, None)) != cache_key(
         trade, _with_week_rows(snapshot, {rostered: 8}, {}))
 
@@ -939,7 +887,6 @@ def test_the_cache_key_ignores_a_player_on_neither_roster(settings, sources):
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     outside = _outside_player(snapshot, [4, 12])
-    # The rows of a player on neither roster never reach the grade, so a change to them keeps the hit.
     key = cache_key(trade, _with_week_rows(snapshot, {outside: 8}, {outside: {7: 12.5}}))
     assert cache_key(trade, _with_week_rows(snapshot, {outside: 9}, {outside: {7: 13.5}})) == key
     assert finder_cache_key(2026, 4, 12, _with_week_rows(snapshot, {outside: 8}, {outside: {7: 12.5}})) == (
@@ -972,7 +919,6 @@ def test_a_changed_stat_line_of_an_unrostered_rb_changes_the_grade_key_and_the_f
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     back = _unrostered_with_a_game(snapshot, "RB")
-    # The position rank pool holds every back with a stat line, so his points can move the rank of a traded back.
     assert cache_key(trade, _with_points(snapshot, back, 30.0)) != cache_key(trade, _with_points(snapshot, back, 3.0))
     assert finder_cache_key(2026, 4, 12, _with_points(snapshot, back, 30.0)) != finder_cache_key(
         2026, 4, 12, _with_points(snapshot, back, 3.0))
@@ -981,9 +927,7 @@ def test_a_changed_stat_line_of_an_unrostered_rb_changes_the_grade_key_and_the_f
 def test_a_changed_stat_line_of_an_unrostered_k_changes_neither_key(settings, sources):
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
-    # The fixture has no K line, so the test adds one for a kicker on no roster.
     kicker = "unrostered-kicker"
-    # K has no position rank, so no grade reads his line.
     assert cache_key(trade, _with_points(snapshot, kicker, 30.0, "K")) == cache_key(
         trade, _with_points(snapshot, kicker, 3.0, "K"))
     assert finder_cache_key(2026, 4, 12, _with_points(snapshot, kicker, 30.0, "K")) == finder_cache_key(
@@ -995,8 +939,6 @@ def test_a_new_free_agent_at_rb_changes_the_grade_key_and_the_finder_key(setting
     snapshot = _here(sources, settings).snapshot(trade.season)
     bigsby = SnapshotPlayer(player_id="9225", name="Tank Bigsby", position="RB", nfl_team="PHI")
     added = snapshot.model_copy(update={"free_agents": {**snapshot.free_agents, "RB": [bigsby]}})
-    # His stat line is in the rank pool either way, so only the free agents tell the two keys apart. The hole fact
-    # names the best free agent, so a new one must miss.
     assert added.rank_table() == snapshot.rank_table()
     assert cache_key(trade, added) != cache_key(trade, snapshot)
     assert finder_cache_key(2026, 4, 12, added) != finder_cache_key(2026, 4, 12, snapshot)
@@ -1013,7 +955,6 @@ def _strings(value):
 
 def test_the_fixture_document_names_no_letter():
     fixture = json.loads(RESPONSE_FIXTURE.read_text(encoding="utf-8"))
-    # A letter grade on its own, as in "C", or the word "letter". Neither may reach the document.
     found = [text for text in _strings(fixture)
              if re.search(r"\b[A-F]\b", text) or re.search(r"\bletters?\b", text, re.IGNORECASE)]
     assert found == []
@@ -1030,7 +971,6 @@ def _at(fixture_raw_dir, chart, fetched):
 def test_a_repeat_is_a_cache_hit_with_one_claude_call(settings, fixture_raw_dir, chart_week6):
     analyzer = StubAnalyzer()
     first = _client(settings, _at(fixture_raw_dir, chart_week6, FETCHED), analyzer)
-    # The rosters fetch time moves on every request, but a repeat on unchanged rosters is the same trade.
     later = _client(settings, _at(fixture_raw_dir, chart_week6, FETCHED.replace(minute=55)), analyzer)
     swapped = {**TRADE, "sides": _sides(["7569"], ["8146", "10236"])}
     one = first.post("/analyze", json=TRADE, headers=HEADERS).json()
@@ -1086,7 +1026,6 @@ def test_a_changed_roster_or_another_asker_misses_the_cache(settings, fixture_ra
 def test_past_the_rate_limit_the_route_is_429_with_a_retry_after(settings, sources):
     client = _client(settings, sources)
     for _ in range(RATE_LIMIT_PER_MINUTE):
-        # Wrong guesses count too, so a stranger cannot loop through passphrases.
         assert client.get("/teams", params={"season": 2026}).status_code == 401
     response = client.get("/teams", params={"season": 2026}, headers=HEADERS)
     assert response.status_code == 429
@@ -1118,7 +1057,6 @@ def test_a_bad_rate_limit_value_stops_the_start_and_names_the_env_value(monkeypa
 
 def test_each_fly_client_address_has_its_own_rate_limit(settings, sources):
     client = _client(settings, sources)
-    # Behind the Fly proxy every request shares one peer address, so the header tells the clients apart.
     for _ in range(RATE_LIMIT_PER_MINUTE):
         client.get("/teams", params={"season": 2026}, headers={**HEADERS, "Fly-Client-IP": "203.0.113.1"})
     over = client.get("/teams", params={"season": 2026}, headers={**HEADERS, "Fly-Client-IP": "203.0.113.1"})
@@ -1144,7 +1082,6 @@ def _graded_client(settings, sources, clock, analyzer):
     """A client whose grade limit and general limit both read the moving clock."""
     client = _client(settings, sources, analyzer)
     client.app.state.served["cpc"].grade_limiter.clock = clock
-    # The general limit reads the same clock, so a test can make more than its 30 requests in one real minute.
     client.app.state.limiter.clock = lambda: clock().timestamp()
     return client
 
@@ -1164,7 +1101,6 @@ def test_the_sixth_grade_in_a_minute_is_429_with_the_minute_text(settings, sourc
     assert response.status_code == 429
     assert response.json() == {"detail": "Too many grades this minute. Try again later."}
     assert 1 <= int(response.headers["Retry-After"]) <= 60
-    # The teams route keeps the general limit, so the form still loads.
     assert client.get("/teams", params={"season": 2026}, headers=HEADERS).status_code == 200
 
 
@@ -1174,7 +1110,6 @@ def test_the_twenty_first_grade_in_a_day_is_429_across_a_restart(settings, sourc
     clock = MovingClock(NOW)
     first = _graded_client(settings, sources, clock, _uncached())
     for _ in range(GRADES_PER_DAY):
-        # Past the minute window each time, so only the day limit can stop a grade.
         clock.advance(seconds=61)
         assert first.post("/analyze", json=TRADE, headers=HEADERS).status_code == 200
     clock.advance(seconds=61)
@@ -1186,7 +1121,6 @@ def test_the_twenty_first_grade_in_a_day_is_429_across_a_restart(settings, sourc
     assert 1 <= retry_after <= 86400
     midnight = datetime(2026, 10, 20, 0, 0, tzinfo=ET)
     assert retry_after == math.ceil((midnight - clock()).total_seconds())
-    # The next calendar day in Eastern time starts at zero.
     clock.now = midnight
     assert restarted.post("/analyze", json=TRADE, headers=HEADERS).status_code == 200
 
@@ -1236,7 +1170,6 @@ def test_each_fly_client_address_has_its_own_grade_limit(settings, sources):
 def test_grades_at_once_on_many_threads_never_pass_the_day_limit(tmp_path):
     from analyzer.tunables import GRADES_PER_DAY, GRADES_PER_MINUTE
 
-    # Each read of the clock is 61 seconds on, so only the day limit can stop a grade.
     ticks = itertools.count()
     limiter = GradeLimiter(GRADES_PER_MINUTE, GRADES_PER_DAY, tmp_path / GRADE_COUNTS_FILE, CLIENT.tz,
                            clock=lambda: NOW + timedelta(seconds=61 * next(ticks)))
@@ -1248,7 +1181,6 @@ def test_grades_at_once_on_many_threads_never_pass_the_day_limit(tmp_path):
 
 
 def test_the_seconds_to_midnight_count_the_extra_hour_when_the_clocks_go_back():
-    # On 2026-11-01 the clocks go back at 2:00, so 00:30 to midnight is 24.5 real hours.
     assert seconds_to_midnight(datetime(2026, 11, 1, 0, 30, tzinfo=ET)) == 88200
 
 
@@ -1275,7 +1207,6 @@ def test_a_failed_count_write_keeps_the_count_in_memory_and_the_grade_runs(setti
 def test_a_bad_trade_does_not_count_as_a_grade(settings, sources):
     from analyzer.tunables import GRADES_PER_MINUTE
 
-    # Garrett Wilson is on roster 12, not roster 4.
     bad = {**TRADE, "sides": _sides(["8146"], ["10236"])}
     bad_client = _graded_client(settings, sources, MovingClock(NOW), _uncached())
     for _ in range(GRADES_PER_MINUTE + 1):
@@ -1325,21 +1256,15 @@ def _same_shape(actual, expected):
 def test_a_good_request_returns_the_document_in_the_fixture_shape(settings, sources):
     doc = _client(settings, sources, StubAnalyzer()).post("/analyze", json=TRADE, headers=HEADERS).json()
     fixture = json.loads(RESPONSE_FIXTURE.read_text(encoding="utf-8"))
-    # The fixture's empty lists, such as stale, match any list, because a live run may fill them.
     assert _same_shape(doc, _shape(fixture))
-    # Every item of a list has the shape of the fixture's first item, so no side or Bullet drops a key.
     for side in doc["sides"]:
         assert _shape(side) == _shape(fixture["sides"][0])
         for bullet in side["bullets"]:
             assert _shape(bullet) == _shape(fixture["sides"][0]["bullets"][0])
 
 
-# The keys whose numbers are ids, weeks, the season, or the stamp. No other number may appear in the document.
-# The fairness block's gives_more is a roster id, and so are the to and from of each traded player.
 NUMBER_KEYS = {"roster_id", "asker", "for_roster", "gives_more", "chart_week", "stats_through", "completed_through",
                "season", "week", "games", "in_progress", "snaps", "usage", "to", "from", "trade_value"}
-# The strings that may hold digits: ids, URLs, the stamp, and the names that managers and Sleeper set.
-# A Season rank and a Recent rank, such as WR60, hold the rank as digits. The offer id of a Finder trade holds ids.
 DIGIT_STRING_KEYS = {"player_id", "headshot", "rosters_fetched", "team", "name", "season_rank", "recent_rank",
                      "offer_id"}
 
@@ -1348,14 +1273,10 @@ def _digits_outside_ids(value, key=None):
     """The numbers and the strings with digits under any key that may not hold them."""
     if isinstance(value, dict):
         if set(value) == {"week", "text"}:
-            # The code writes the Week line with its weeks, its counts, its top N, and the rank of each opponent.
             value = {"week": value["week"]}
         if set(value) == {"text", "mark", "fact_id", "fact_text"}:
-            # A Bullet holds only the numbers of its fact, and the guards of the Advisor check that. The fact text is
-            # code, with its own numbers, and the fact id names a player id.
             return []
         if set(value) == {"roster_id", "reason"}:
-            # A fairness side gives what the side gains, in the words of the Advisor, whose guards check its numbers.
             value = {"roster_id": value["roster_id"]}
         return [found for k, item in value.items() for found in _digits_outside_ids(item, k)]
     if isinstance(value, list):
@@ -1381,7 +1302,6 @@ def test_a_season_that_is_not_in_progress_is_422(settings, sources):
 def test_settings_from_the_environment_need_a_passphrase_for_each_client(monkeypatch, tmp_path):
     monkeypatch.delenv("CORNERSTONE_PASSPHRASE_CPC", raising=False)
     monkeypatch.delenv("CORNERSTONE_PASSPHRASE_NORCAL", raising=False)
-    # No passphrase is shared, so the old shared value counts for no client.
     monkeypatch.setenv("CORNERSTONE_PASSPHRASE", "shared")
     with pytest.raises(RuntimeError, match="Set CORNERSTONE_PASSPHRASE_CPC before the API starts."):
         Settings.from_env(["cpc"])
@@ -1397,7 +1317,6 @@ def test_settings_from_the_environment_need_a_passphrase_for_each_client(monkeyp
     assert "https://cpc.4thandgoal.app" in settings.allowed_origins
 
 
-# Every source that the refresh fetches, in the order of the refresh.
 ALL_SOURCES = ["schedules", "depth charts", "id map", "injuries", "expected points", "player weeks", "team stats"]
 
 
@@ -1442,7 +1361,6 @@ def _aged(repo, url, seconds=2 * 24 * 60 * 60):
 
 
 def test_a_refresh_fetches_a_source_one_hour_old(settings, sources, fixture_nflverse_dir):
-    # The cron can start late, so a file 23 hours old must still refresh at 06:00.
     path = _aged(settings.repo, SCHEDULES_URL, 60 * 60)
     asked = []
     refreshing = dataclasses.replace(sources, fetch_nflverse=_fixture_fetch(fixture_nflverse_dir, asked))
@@ -1488,10 +1406,7 @@ def test_a_refresh_needs_the_passphrase(settings, sources):
     assert response.content == b""
 
 
-# The find route. The Finder search runs with FakeJev at the Jev port, and the stub Advisor makes the pick, so the
-# sheets, the guards, the retry, and the fallback of the pick run with no network.
 FIND = {"season": 2026, "asker": 2, "partner": 3}
-# The Case of each passing pick: at most 3 sentences, the condition first, and no number.
 PICK_CASE = "If the other manager wants depth, this swap fits both lineups."
 
 
@@ -1519,7 +1434,6 @@ class StubPicker:
     def __init__(self, *builders):
         self.builders = list(builders) or [passing_pick]
         self.calls: list[tuple[str, str]] = []
-        # The shortlist of each search of the client, so a test maps a label of the message back to its offer id.
         self.shortlists: list = []
 
     def offer_ids(self, labels) -> list[str]:
@@ -1532,12 +1446,9 @@ class StubPicker:
         self.calls.append((system, user))
         build = self.builders[min(len(self.calls), len(self.builders)) - 1]
         out = build(user)
-        # The schema needs the count first, so a real answer always starts with it. A builder with no count gets the
-        # count of its picks.
         if "count" not in out:
             out = {"count": len(out["picks"]), **out}
         if on_text is not None:
-            # A streamed call gives the JSON text as it grows, as the stream of the Claude API does.
             for snapshot in streamed_snapshots(json.dumps(out)):
                 on_text(snapshot)
         return FinderPickOut.model_validate(out)
@@ -1610,7 +1521,6 @@ def test_the_bullets_of_each_pick_get_the_jev_checks_and_they_only_log(settings,
     doc = _find_client(settings, sources, jev=jev).post("/find", json={"season": 2026, "asker": 2},
                                                         headers=HEADERS).json()
     checks = [r for r in jev.requests if r.questions and all(k.startswith(("faithful.", "rumor.")) for k in r.questions)]
-    # One request per pick, with one faithfulness question per Bullet of that pick.
     assert [sum(k.startswith("faithful.") for k in r.questions) for r in checks] == [
         len(item["bullets"]) for item in doc["trades"]]
     assert caplog.text.count("Jev checks of the read, log only") == len(doc["trades"])
@@ -1621,7 +1531,6 @@ def _is_check(request) -> bool:
 
 
 def test_the_log_only_jev_checks_of_the_picks_wait_until_the_caller_runs_them(settings, sources):
-    # Ticket 06: the checks run after the Answer goes out, so they add no time to the press.
     jev = FakeJev()
     snapshot = _find_client(settings, sources, jev=jev).app.state.served["cpc"].sources.snapshot(2026)
     shortlist = search(2, None, snapshot, jev)
@@ -1670,7 +1579,6 @@ def _streamed(settings, sources, picker, repair=None, ends=None, counts=None):
 
 
 def test_the_press_sends_the_count_of_the_pick_as_soon_as_it_closes_before_the_first_trade(settings, sources):
-    # V1 and AT-72: the count line shows the real count from the first card. The pick states 3 before its picks.
     picker = CountedPicker()
     counts = []
     picks, sent, _ = _streamed(settings, sources, picker, counts=counts)
@@ -1678,7 +1586,6 @@ def test_the_press_sends_the_count_of_the_pick_as_soon_as_it_closes_before_the_f
     [(count, fed)] = counts
     assert count == 3
     assert fed < sent[0][1]
-    # Each trade carries the count, so the site counts the trades still to come from 3, not from 5.
     assert {most for _, _, most in sent} == {3}
 
 
@@ -1689,13 +1596,11 @@ def test_the_count_goes_down_when_a_pick_fails_its_repair_and_drops(settings, so
     picks, sent, _ = _streamed(settings, sources, picker, repair, counts=counts)
     assert len(picks.picks) == 2
     assert [count for count, _ in counts] == [3, 2]
-    # The drop of the first pick comes before the first trade goes out, so each trade carries the count of 2.
     assert counts[1][1] <= sent[0][1]
     assert {most for _, _, most in sent} == {2}
 
 
 def test_the_count_goes_up_when_the_pick_writes_more_trades_than_it_stated(settings, sources):
-    # The answer stays the truth: a pick that states 2 and writes 3 sends 3 trades, and the count follows them.
     picker = CountedPicker(lambda user: passing_pick(user) | {"count": 2})
     counts = []
     picks, sent, _ = _streamed(settings, sources, picker, counts=counts)
@@ -1705,21 +1610,16 @@ def test_the_count_goes_up_when_the_pick_writes_more_trades_than_it_stated(setti
 
 
 def test_each_pick_is_sent_as_soon_as_it_stands_while_the_call_still_streams(settings, sources):
-    # Decision 20 and AT-72: the first card shows long before the last.
     picker = CountedPicker()
     picks, sent, _ = _streamed(settings, sources, picker)
     assert len(picks.picks) == 3
     assert [pick for pick, _, _ in sent] == picks.picks
-    # The first pick goes out while the rest of the answer still streams, not at its end.
     assert sent[0][1] < picker.total
     assert [fed for _, fed, _ in sent] == sorted(fed for _, fed, _ in sent)
-    # The pick states that it keeps 3 of the 5 it can keep, so the count of the trades still to come starts at 3.
     assert {most for _, _, most in sent} == {3}
 
 
 def test_the_press_says_the_pick_has_no_more_trades_as_soon_as_the_picks_list_closes(settings, sources):
-    # Ticket 17: the count line goes when the last card shows. The pick keeps 3 of 5, so the press says so as soon as
-    # the streamed JSON closes the picks list, while the call still writes its near ideas.
     picker = CountedPicker()
     ends = []
     picks, sent, _ = _streamed(settings, sources, picker, ends=ends)
@@ -1755,8 +1655,6 @@ def test_a_pick_that_fails_its_repair_is_never_sent(settings, sources):
 
 
 def test_a_failed_attempt_never_waits_for_its_repairs_and_drops_those_not_started(settings, sources):
-    # Each answer has 5 bad picks and too many near ideas, so both attempts fail. The 5 repairs of the first attempt
-    # hold the workers, so the 5 repairs of the second attempt wait in the queue, and they never start.
     def bad_five(user):
         labels = re.findall(r"^Offer (\S+)$", user, re.MULTILINE)
         bad = {"text": "The trade lands in week 9.", "mark": "for", "fact_id": "trade.week"}
@@ -1780,14 +1678,11 @@ def test_a_failed_attempt_never_waits_for_its_repairs_and_drops_those_not_starte
     finally:
         released.set()
     assert len(picker.calls) == 2
-    # The fifth repair of the first attempt can still wait for its worker when the attempt fails, so it can drop too.
-    # No repair of the second attempt ever starts.
     assert 1 <= len(repair.calls) <= 5
     assert picks.fallback and not sent
 
 
 def test_a_retried_pick_call_never_sends_one_trade_twice(settings, sources):
-    # The first answer picks offer A twice, so the whole call runs again. Offer A went out once already.
     picker = CountedPicker(lambda user: passing_pick(user) | {"picks": passing_pick(user)["picks"][:1] * 2},
                            passing_pick)
     picks, sent, offers = _streamed(settings, sources, picker)
@@ -1797,7 +1692,6 @@ def test_a_retried_pick_call_never_sends_one_trade_twice(settings, sources):
 
 
 def test_only_send_it_lean_yes_and_gut_call_come_back_as_trades(settings, sources):
-    # Ticket 06: a pick that reads Lean no or Pass, and still does after its repair, never comes back.
     def leans(user):
         out = passing_pick(user)
         for pick, lean in zip(out["picks"], ["Lean no", "Pass", "Gut call"], strict=True):
@@ -1815,7 +1709,6 @@ def test_only_send_it_lean_yes_and_gut_call_come_back_as_trades(settings, source
 
 
 def test_a_pick_that_writes_offer_before_its_label_maps_to_its_offer_with_no_retry(settings, sources):
-    # Decision 02: the Advisor copied the "Offer " of the prompt into the id, and the whole call ran again.
     picker = StubPicker(lambda user: passing_pick(user) | {
         "picks": [pick | {"label": f"Offer {pick['label']}"} for pick in passing_pick(user)["picks"]]})
     doc = _find_client(settings, sources, picker).post("/find", json={"season": 2026, "asker": 2},
@@ -1851,19 +1744,15 @@ def test_find_with_no_partner_gives_up_to_five_picks_each_with_a_lean_a_case_and
     for item in doc["trades"]:
         assert item["lean"] == "Lean yes" and item["case"] == PICK_CASE
         assert 2 <= len(item["bullets"]) <= 3
-        # Each Bullet carries the text of its fact, so a tap on the card opens the fact.
         for bullet in item["bullets"]:
             assert set(bullet) == {"text", "mark", "fact_id", "fact_text"}
             assert bullet["fact_text"].startswith("The trade is in week")
         assert item["fact_lines"] == []
-        # The asker's side comes first, as in the analyze document.
         assert item["sides"][0]["roster_id"] == 2
-    # The find client reads the week 9 chart, so the Value screen has values to sum.
     assert doc["as_of"]["chart_week"] == 9
 
 
 def test_a_pick_of_five_offers_and_three_near_ideas_stands_from_one_pick_call(settings, sources):
-    # AT-41 and decision 17: the pick call picks up to 5 trades and up to 3 near ideas, across every partner.
     def five_and_three(user):
         labels = re.findall(r"^Offer (\S+)$", user, re.MULTILINE)
         near = [{"label": label, "reason": "The trade lands in the middle of the season.", "fact_id": "trade.week"}
@@ -1881,7 +1770,6 @@ def test_a_pick_of_five_offers_and_three_near_ideas_stands_from_one_pick_call(se
 
 
 def test_a_pick_of_fewer_than_five_carries_its_short_line_in_the_document_and_the_log(settings, sources, caplog):
-    # The pick keeps 5 trades unless an offer is clearly bad, and it says why in one plain line when it keeps fewer.
     caplog.set_level("INFO", logger="analyzer.finder_pick")
     line = "Two offers give up your only reliable RB, so they stay off the list."
     picker = StubPicker(lambda user: passing_pick(user) | {"short_line": line})
@@ -1902,8 +1790,6 @@ def test_a_pick_of_five_has_no_short_line(settings, sources):
 
 
 def test_each_trade_and_near_idea_holds_the_trade_value_total_of_each_side_and_each_player_line(settings, sources):
-    # Decision 17: the Ledger card shows a trade value total under each column, and a row per player with the
-    # position, the NFL team, and the rank, so the site needs no second call.
     def picks_and_near(user):
         labels = re.findall(r"^Offer (\S+)$", user, re.MULTILINE)
         near = [{"label": label, "reason": "The trade lands in the middle of the season.", "fact_id": "trade.week"}
@@ -1919,12 +1805,10 @@ def test_each_trade_and_near_idea_holds_the_trade_value_total_of_each_side_and_e
         assert [total["roster_id"] for total in item["totals"]] == [side["roster_id"] for side in item["sides"]]
         for total, side in zip(item["totals"], item["sides"], strict=True):
             players = side["gives"]
-            # Each player row carries what the Ledger shows: the position, the NFL team, and the Season rank.
             for player in players:
                 assert player["position"] in {"QB", "RB", "WR", "TE"} and player["nfl_team"]
                 assert re.fullmatch(rf"{player['position']}\d+", player["season_rank"] or player["position"] + "0")
             assert total["trade_value"] == round(sum(_week_9_value(chart, p) for p in players), 1)
-        # The Value screen keeps each side within 125% of the other, so the two totals sit close together.
         low, high = sorted(total["trade_value"] for total in item["totals"])
         assert 0 < low <= high <= 1.25 * low
     assert _digits_outside_ids(doc) == []
@@ -1944,7 +1828,6 @@ def test_find_with_no_partner_runs_the_spares_tree_on_every_other_team(settings,
         response = client.post("/find", json={"season": 2026, "asker": 2}, headers=HEADERS)
     assert response.status_code == 200
     doc = response.json()
-    # Each trade names its own partner in its sides, so the pair has no partner.
     assert doc["trade_pair"]["asker"]["roster_id"] == 2
     assert doc["trade_pair"]["partner"] is None
     filtered = {r.state["teams"]["partner"]["roster_id"] for r in jev.requests
@@ -1956,8 +1839,6 @@ def test_find_with_no_partner_runs_the_spares_tree_on_every_other_team(settings,
 def test_find_with_a_partner_asks_one_spares_tree_request_and_keeps_every_pick_to_that_partner(settings, sources):
     jev = FakeJev(answer=_no_partner)
     doc = _find_client(settings, sources, jev=jev).post("/find", json=FIND, headers=HEADERS).json()
-    # The Spares tree runs once for the pair. A clear no for each listed player is a reason, never a gate, so every
-    # pick to the partner stays (decision 16).
     spares = [r for r in jev.requests if r.questions and all(key.startswith("spare:") for key in r.questions)]
     assert [r.state["teams"]["partner"]["roster_id"] for r in spares] == [3]
     assert doc["trade_pair"]["partner"]["roster_id"] == 3
@@ -1970,7 +1851,6 @@ def test_a_find_with_no_partner_and_one_with_a_partner_have_two_cache_keys(setti
     assert finder_cache_key(2026, 2, None, snapshot) != finder_cache_key(2026, 2, 3, snapshot)
 
 
-# A limit that keeps every position, so the Value screen builds no offer.
 KEEP_ALL = {"keep_positions": ["QB", "RB", "WR", "TE"]}
 
 
@@ -1979,12 +1859,9 @@ def test_an_empty_shortlist_gives_the_empty_line_and_makes_no_claude_call(settin
     doc = _find_client(settings, sources, picker, jev=FakeJev(answer=_no_partner)).post(
         "/find", json={"season": 2026, "asker": 2, "limit": KEEP_ALL}, headers=HEADERS).json()
     assert doc["trades"] == [] and doc["near"] == []
-    # Each Spares tree answer is a clear no, but the Spares tree gives reasons, never a gate (decision 16). So the line
-    # says that no player fits the ask, not that no team can spare one.
     assert doc["empty"] == NO_OFFER
     assert doc["fallback"] is False
     assert picker.calls == []
-    # The finder reads the same bounds and the same known games as the grade.
     assert doc["as_of"]["stats_through"] == 6
     assert doc["as_of"]["completed_through"] == 5
     assert doc["as_of"]["known_games"] == {"week": 6, "games": 14, "in_progress": 0, "pending": {"usage": 8}}
@@ -1993,9 +1870,7 @@ def test_an_empty_shortlist_gives_the_empty_line_and_makes_no_claude_call(settin
 def test_a_picked_partner_with_a_clear_no_on_each_spare_gets_its_offers_and_the_no_offer_line(settings, sources):
     jev = FakeJev(answer=_no_partner)
     client = _find_client(settings, sources, StubPicker(), jev=jev)
-    # A clear no on each Spares tree answer drops no offer of the partner, so the pick still gets trades.
     assert client.post("/find", json=FIND, headers=HEADERS).json()["trades"]
-    # With no offer left by the limit, the empty line is NO_OFFER, never a line about spares.
     doc = client.post("/find", json={**FIND, "limit": KEEP_ALL}, headers=HEADERS).json()
     assert doc["trades"] == [] and doc["empty"] == NO_OFFER
 
@@ -2016,7 +1891,6 @@ def test_a_find_in_a_week_with_no_chart_answers_and_says_so(settings, fixture_ra
         "/find", json=FIND, headers=HEADERS)
     assert response.status_code == 200
     doc = response.json()
-    # A player with no chart value never enters a Value offer, so a week with no chart has no trade (ADR 0038).
     assert doc["trades"] == [] and doc["near"] == []
     assert doc["as_of"]["no_chart"] is True
     assert doc["as_of"]["no_chart_note"] == "This week's player values are not out yet."
@@ -2042,7 +1916,6 @@ def test_find_with_the_same_roster_twice_or_a_roster_not_in_the_league_is_422(se
 def test_a_find_with_a_trade_block_sends_a_block_player_in_each_offer_and_trade(settings, sources):
     picker = StubPicker()
     client = _find_client(settings, sources, picker)
-    # The week 9 chart gives the values of the Value screen, so the block player is a pool player with a value.
     snapshot = _here(with_week_9_chart(sources), settings).snapshot(2026)
     block = [max(pid for pid in snapshot.rosters[2]
                  if in_pool(snapshot, pid, 2) and chart_value(snapshot, pid) is not None)]
@@ -2050,7 +1923,6 @@ def test_a_find_with_a_trade_block_sends_a_block_player_in_each_offer_and_trade(
     assert response.status_code == 200
     shortlist = picker.shortlists[-1]
     assert shortlist.offers and all(block[0] in trade.sides[0].player_ids for trade in shortlist.offers)
-    # The offer id names the asker's side first, such as "2:7569+8148-3:10236", so each trade shows what 2 sends.
     trades = response.json()["trades"]
     assert trades and all(block[0] in item["offer_id"].split("-")[0].split(":")[1].split("+") for item in trades)
 
@@ -2059,13 +1931,11 @@ def test_a_find_with_an_empty_trade_block_is_the_plain_find(settings, sources):
     picker = StubPicker()
     client = _find_client(settings, sources, picker)
     first = client.post("/find", json={"season": 2026, "asker": 2, "trade_block": []}, headers=HEADERS).json()
-    # The empty block shares the key of the plain find, so the plain find is a cached repeat.
     assert client.post("/find", json={"season": 2026, "asker": 2}, headers=HEADERS).json() == first
     assert len(picker.calls) == 1
 
 
 def test_find_takes_no_anchor_on_the_side_gives(settings, sources):
-    # A player that the asker gives goes on the Trade block, so the anchor holds only the side "gets".
     snapshot = _here(sources, settings).snapshot(2026)
     mine = min(snapshot.rosters[2])
     response = _find_client(settings, sources).post(
@@ -2091,7 +1961,6 @@ def test_find_with_a_bad_trade_block_is_422_with_a_plain_reason(settings, source
         "/find", json={"season": 2026, "asker": 2, "trade_block": block}, headers=HEADERS)
     assert response.status_code == 422
     assert response.json() == {"detail": {"message": message}}
-    # A bad block runs no search, so it costs no grade.
     assert not (settings.result_cache_dir / "cpc" / GRADE_COUNTS_FILE).exists()
     print(f"{bad}: {response.status_code} {message}")
 
@@ -2100,7 +1969,6 @@ def test_the_sixth_find_in_a_minute_is_429_with_the_minute_text(settings, source
     from analyzer.tunables import GRADES_PER_MINUTE
 
     client = _find_client(settings, sources, clock=MovingClock(NOW))
-    # A new partner each time, so no request is a cached repeat and each one counts as one grade.
     for partner in range(3, 3 + GRADES_PER_MINUTE):
         assert client.post("/find", json={**FIND, "partner": partner}, headers=HEADERS).status_code == 200
     response = client.post("/find", json={**FIND, "partner": 3 + GRADES_PER_MINUTE}, headers=HEADERS)
@@ -2140,12 +2008,9 @@ def _with_as_of(snapshot, **update):
 def test_the_find_cache_key_is_the_ordered_pair_and_the_chart_week(settings, sources):
     snapshot = _here(sources, settings).snapshot(2026)
     key = finder_cache_key(2026, 2, 3, snapshot)
-    # The rosters fetch time moves on every request, so it is not in the key.
     assert finder_cache_key(2026, 2, 3, _with_as_of(snapshot, rosters_fetched=FETCHED.replace(minute=55))) == key
-    # The asker's side comes first, so the other order is another key.
     assert finder_cache_key(2026, 3, 2, snapshot) != key
     assert finder_cache_key(2026, 2, 3, _with_as_of(snapshot, chart_week=7)) != key
-    # A finder key never equals the key of a trade in the shared result directory.
     assert key != cache_key(ProposedTrade.model_validate(TRADE), snapshot)
 
 
@@ -2171,11 +2036,8 @@ def test_the_find_cache_key_holds_the_sorted_trade_block(settings, sources):
     snapshot = _here(sources, settings).snapshot(2026)
     first, second = _block_pair(snapshot)
     plain = finder_cache_key(2026, 2, None, snapshot)
-    # An empty block and a missing block are the same search, so they share one key.
     assert finder_cache_key(2026, 2, None, snapshot, trade_block=[]) == plain
-    # A search with a block never serves the plain list.
     assert finder_cache_key(2026, 2, None, snapshot, trade_block=[first]) != plain
-    # The order of the taps is not part of the search, so two orders give one key.
     assert finder_cache_key(2026, 2, None, snapshot, trade_block=[first, second]) == finder_cache_key(
         2026, 2, None, snapshot, trade_block=[second, first])
     print(f"plain {plain[:12]}, block {finder_cache_key(2026, 2, None, snapshot, trade_block=[first])[:12]}")
@@ -2222,7 +2084,6 @@ def _bad_pick(change):
     return build
 
 
-# Plain Bullets on the week fact, each one a separate claim, so a pick of any count passes each other guard.
 PLAIN_BULLETS = ["The trade lands in the middle of the season.", "The other manager gets help where he needs it.",
                  "Your bench gets deeper at the spot you need.", "Your lineup keeps its best players.",
                  "The other team gets a starter for the rest of the year."]
@@ -2262,7 +2123,6 @@ def _news_pick(user):
      "pick 1 case: the first sentence must hold the condition"),
     (lambda user: passing_pick(user) | {"picks": [passing_pick(user)["picks"][0] | {"case": PICK_CASE + " It helps. It fits. It works."}]},
      "pick 1 case: it has 4 sentences; the most is 3"),
-    # A pick that the Advisor would read as Lean no alone is no pick, so the analyzer and the Finder agree.
     (lambda user: passing_pick(user) | {"picks": [passing_pick(user)["picks"][0] | {"lean": "Lean no"}]},
      "pick 1: its Lean is Lean no; pick only an offer you would read as Send it, Lean yes, or Gut call"),
 ])
@@ -2285,7 +2145,6 @@ def test_a_pick_that_fails_a_guard_gets_one_repair_call_and_the_repaired_pick_st
     (lambda user: passing_pick(user) | {"picks": passing_pick(user)["picks"][:1] * 6}, "the response has 6 picks"),
     (lambda user: {"picks": [], "near": near_ideas(user), "none_line": None},
      "a response with no pick needs a none_line"),
-    # An idea is an idea: a list with offers always shows at least one, so no pick and no near idea retries.
     (lambda user: {"picks": [], "near": [], "none_line": "No offer helps enough."},
      "a response with no pick needs at least one near idea"),
     (lambda user: passing_pick(user) | {"near": near_ideas(user, start=3, count=4)},
@@ -2309,7 +2168,6 @@ def test_one_bad_pick_of_three_gets_one_repair_call_and_the_document_holds_all_t
     picked = re.findall(r"^Offer (\S+)$", picker.calls[0][1], re.MULTILINE)[:3]
     assert len(picked) == 3
     assert len(picker.calls) == 1
-    # The repair asks for the bad pick only, so the two good picks cost no second call.
     assert [list(_offers_in(user)) for _, user in repair.calls] == [picked[:1]]
     assert [item["offer_id"] for item in doc["trades"]] == picker.offer_ids(picked)
     assert doc["fallback"] is False
@@ -2324,9 +2182,7 @@ def test_the_repair_call_sends_the_one_sheet_of_its_offer_only(settings, sources
     [(offer, fids)] = _offers_in(user).items()
     assert offer == next(iter(pick_offers))
     assert fids == pick_offers[offer]
-    # The repair sheet gives each fact in full, as it reads alone.
     assert SAME_FACT not in user
-    # The failed text and its failures go with it, so the Advisor fixes only what failed.
     assert "fact ID NO.such is not on the sheet of offer" in user
     assert "The trade lands in the middle of the season." in user
     assert "Aim for 3 Bullets, and never write more than 4." in " ".join(system.split())
@@ -2380,8 +2236,6 @@ def test_the_find_press_line_counts_the_repair_calls_in_its_cost(settings, sourc
     client = _find_client(settings, sources, picker, repair=MeteredRepair())
     assert client.post("/find", json={"season": 2026, "asker": 2}, headers=HEADERS).status_code == 200
     [line] = _press_lines(caplog, "find")
-    # The repairs run in threads of the press. Each one is 1,000 input tokens at $2 per million and 100 output
-    # tokens at $10 per million on Sonnet. The stub pick makes no metered call.
     count = len(re.findall(r"^Offer (\S+)$", picker.calls[0][1], re.MULTILINE)[:3])
     assert line.endswith(f"cost=${0.003 * count:.4f} claude_calls={count}")
 
@@ -2418,12 +2272,10 @@ def test_no_good_offer_gives_the_plain_line_of_the_advisor_and_the_near_ideas(se
     assert doc["trades"] == []
     assert doc["empty"] == line
     assert doc["fallback"] is False
-    # An idea is an idea, so the offers that the pick weighed still show, each with why it fell short.
     assert [item["reason"] for item in doc["near"]] == [NEAR_REASON] * 2
     assert [item["offer_id"] for item in doc["near"]] == picker.offer_ids(list(_offers_in(picker.calls[0][1]))[:2])
 
 
-# The near ideas: the offers that the pick weighed and would not send, each with the one reason it fell short.
 NEAR_REASON = "The trade lands in the middle of the season, when your starters count most."
 
 
@@ -2443,7 +2295,6 @@ def test_the_picks_come_with_up_to_three_near_ideas_each_with_its_reason(setting
     for item in doc["near"]:
         assert set(item) == {"offer_id", "sides", "totals", "reason"}
         assert item["reason"] == NEAR_REASON
-        # The asker's side comes first, as in each trade.
         assert item["sides"][0]["roster_id"] == 2
 
 
@@ -2461,7 +2312,6 @@ def test_a_near_idea_that_fails_a_guard_drops_and_the_others_stand(settings, sou
     doc = _find_client(settings, sources, picker, repair=repair).post("/find", json={"season": 2026, "asker": 2},
                                                                       headers=HEADERS).json()
     offers = list(_offers_in(picker.calls[0][1]))
-    # A near idea is no advice to send, so it gets no repair call. It drops, and the log says why.
     assert len(picker.calls) == 1 and repair.calls == []
     assert [item["offer_id"] for item in doc["near"]] == picker.offer_ids(offers[4:6])
     assert failure in caplog.text
@@ -2498,7 +2348,6 @@ def test_the_reason_of_each_near_idea_gets_the_jev_check_and_it_only_logs(settin
     doc = _find_client(settings, sources, picker, jev=jev).post("/find", json={"season": 2026, "asker": 2},
                                                                 headers=HEADERS).json()
     checks = [r for r in jev.requests if r.questions and all(k.startswith(("faithful.", "rumor.")) for k in r.questions)]
-    # One request per pick and one per near idea, each with one faithfulness question per claim.
     assert len(checks) == len(doc["trades"]) + 2
     assert [r.questions[next(iter(r.questions))].instructions["bullet"] for r in checks[-2:]] == [NEAR_REASON] * 2
 
@@ -2517,7 +2366,6 @@ def _assert_the_shortlist_fallback(doc, user):
     """The document of a fallback: every offer of the pick message, each with fact lines and no Lean or Case."""
     assert doc["fallback"] is True
     assert doc["empty"] is None
-    # The message labels the offers A, B, and so on in the order of the shortlist, and the fallback keeps that order.
     labels = list(_offers_in(user))
     assert labels == list(LABELS[:len(labels)])
     assert len(doc["trades"]) == len(labels)
@@ -2525,7 +2373,6 @@ def _assert_the_shortlist_fallback(doc, user):
         assert item["lean"] is None and item["case"] is None and "headline" not in item
         assert item["bullets"] == []
         players = [player["name"] for side in item["sides"] for player in side["gives"]]
-        # One plain line per traded player, from his fact on the sheet, in the order of the sides.
         assert len(item["fact_lines"]) == len(players)
         assert all(line.startswith(name) for line, name in zip(item["fact_lines"], players))
 
@@ -2537,7 +2384,6 @@ def test_two_failed_responses_give_the_shortlist_with_fact_lines_and_the_fallbac
     assert len(picker.calls) == 2
     assert "finder pick attempt 2 failed" in caplog.text
     _assert_the_shortlist_fallback(doc, picker.calls[0][1])
-    # A fallback is not stored, so a repeat tries the Claude call again.
     client.post("/find", json={"season": 2026, "asker": 2}, headers=HEADERS)
     assert len(picker.calls) == 4
 
@@ -2573,16 +2419,12 @@ def test_the_pick_reads_news_only_of_the_shortlist_players_and_asks_jev_no_new_q
     ids = picker.offer_ids(list(offers))
     players = {pid for offer in ids for side in offer.split("-") for pid in side.partition(":")[2].split("+")}
     assert set(fetched) == players
-    # Each player is fetched once, though he is on more than one offer.
     assert len(fetched) == len(players)
-    # The sheet holds the Jev answers of the shortlist, so no request asks the accept question of one trade.
     assert all(fids.count("JEV.fair") == 1 for fids in offers.values())
     assert not any(key.startswith("accept.") for request in jev.requests for key in request.questions)
 
 
 def test_the_pick_sheet_quotes_the_fair_question_of_step_one_and_holds_the_gain_answer_of_each_side(settings, sources):
-    # The fair fact holds the step 1 mean, so it quotes the step 1 question by chart value, not the old trade question.
-    # The gain answers of step 2 are reasons for the Case (decision 16), so each side has one on the sheet.
     picker = StubPicker()
     _find_client(settings, sources, picker).post("/find", json={"season": 2026, "asker": 2}, headers=HEADERS)
     user = picker.calls[0][1]
@@ -2604,7 +2446,6 @@ def test_the_pick_message_gives_each_fact_text_once(settings, sources):
     user = picker.calls[0][1]
     full = [line for line in user.splitlines() if line.startswith("- ") and not line.endswith(SAME_FACT)]
     assert len(full) == len(set(full))
-    # A fact that an earlier offer gave in full keeps its id on the later offer, so a Bullet there may cite it.
     repeated = [line for line in user.splitlines() if line.endswith(SAME_FACT)]
     assert repeated
     assert all(f"- {line[2:].split(': ', 1)[0]}: " in user.split(line)[0] for line in repeated)
@@ -2634,10 +2475,8 @@ def test_a_good_find_returns_the_document_in_the_fixture_shape(settings, sources
     fixture = json.loads(FIND_FIXTURE.read_text(encoding="utf-8"))
     assert len(fixture["trades"]) == 3
     assert _same_shape(doc, _shape(fixture))
-    # Every trade has the shape of the fixture's first, so no item drops a key.
     for item in doc["trades"]:
         assert _shape(item) == _shape(fixture["trades"][0])
-    # The sides and the Bullets of a pick have the shape of the analyze document, so the site renders them once.
     analyze_fixture = json.loads(RESPONSE_FIXTURE.read_text(encoding="utf-8"))
     assert _shape(fixture["trades"][0]["sides"]) == _shape(analyze_fixture["trade"]["sides"])
     assert _shape(fixture["trades"][0]["bullets"]) == _shape(analyze_fixture["sides"][0]["bullets"])
@@ -2679,7 +2518,6 @@ def test_the_cache_key_changes_with_a_week_n_line_of_a_rostered_player(settings,
     assert snapshot.as_of.stats_through > snapshot.as_of.completed_through
     rostered = snapshot.rosters[4][0]
     points = snapshot.stats.weeks[snapshot.as_of.stats_through].stats.get(rostered, {}).get("pts_half_ppr", 0.0)
-    # Six more points is a new fetch with a new number, so the stored grade must miss.
     scored = _with_week_n_line(snapshot, rostered, pts_half_ppr=points + 6)
     assert cache_key(trade, scored) != cache_key(trade, snapshot)
     assert finder_cache_key(2026, 4, 12, scored) != finder_cache_key(2026, 4, 12, snapshot)
@@ -2695,11 +2533,9 @@ def test_the_cache_key_reads_a_first_known_game_after_a_return_through_the_due_b
     assert week_n > snapshot.as_of.completed_through
     rostered = next(player for player in snapshot.rosters[4]
                     if snapshot.stats.weeks[week_n].stats.get(player, {}).get("gp", 0) <= 0)
-    # Due back in week N with no game yet, he counts for his projection ahead, so a change to its rows must miss.
     due = _with_week_rows(snapshot, {rostered: week_n}, {rostered: {week_n: 12.5}})
     assert cache_key(trade, _with_week_rows(due, {rostered: week_n}, {rostered: {week_n: 13.5}})) != cache_key(
         trade, due)
-    # His first week N game ends due back, so the key misses, and his projection rows no longer reach the grade.
     played = _with_week_n_line(due, rostered, gp=1.0, pts_half_ppr=14.0)
     assert _both_keys(trade, played) != _both_keys(trade, due)
     moved = _with_week_n_line(_with_week_rows(due, {rostered: week_n}, {rostered: {week_n: 13.5}}),
@@ -2720,13 +2556,10 @@ def test_a_third_roster_line_that_moves_a_traded_players_rank_changes_the_key(se
     snapshot = _here(sources, settings).snapshot(trade.season)
     collins = "7569"
     week_n = snapshot.stats.weeks[snapshot.as_of.stats_through].stats
-    # A healthy receiver who played in week N, so he is not due back and his recent points read the week N line.
     receiver = next(player for roster_id, players in sorted(snapshot.rosters.items()) if roster_id not in (4, 12)
                     for player in players if snapshot.players[player].position == "WR"
                     and snapshot.players[player].injury_status is None and week_n.get(player, {}).get("gp", 0) > 0
                     and snapshot.position_rank(player) > snapshot.position_rank(collins))
-    # 200 points in his week N game lift the receiver above Collins, so Collins drops one rank.
-    # The roster points of a rostered player come before his stat line, so both change.
     lined = _with_week_n_line(snapshot, receiver, gp=1.0, pts_half_ppr=200.0)
     week = lined.stats.weeks[lined.as_of.stats_through]
     weeks = {**lined.stats.weeks, week.week: week.model_copy(update={"points": {**week.points, receiver: 200.0}})}
@@ -2750,7 +2583,6 @@ def test_the_cache_key_tells_empty_week_n_lines_from_any_line(settings, sources)
     rostered = snapshot.rosters[4][0]
     outside = _outside_player(snapshot, [4, 12])
     empty = _with_week_n_stats(snapshot, {})
-    # An empty line of a rostered player reads as no line.
     assert _both_keys(trade, _with_week_n_stats(snapshot, {rostered: {}})) == _both_keys(trade, empty)
     assert _both_keys(trade, _with_week_n_stats(snapshot, {outside: {"gp": 1.0}})) == _both_keys(trade, empty)
     assert cache_key(trade, _with_week_n_line(empty, rostered, gp=1.0)) != cache_key(trade, empty)
@@ -2761,7 +2593,6 @@ def test_the_cache_key_tells_empty_week_n_lines_from_any_line(settings, sources)
 def test_the_cache_key_of_a_week_with_no_known_games_adds_no_week_n_line(settings, sources):
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
-    # With no week N in the player stats the bound is the completed week, and the key adds nothing.
     completed = snapshot.as_of.completed_through
     weeks = {week: past for week, past in snapshot.stats.weeks.items() if week <= completed}
     past = _with_as_of(snapshot.model_copy(update={"stats": snapshot.stats.model_copy(update={"weeks": weeks})}),
@@ -2771,7 +2602,6 @@ def test_the_cache_key_of_a_week_with_no_known_games_adds_no_week_n_line(setting
 
 
 def test_the_cache_key_changes_with_the_known_games_block(settings, sources):
-    # The document shows the block, so a stored grade must not show an old pending count.
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     known = snapshot.as_of.known_games
@@ -2784,7 +2614,6 @@ def test_the_cache_key_changes_with_the_known_games_block(settings, sources):
 
 
 def test_the_cache_key_changes_when_the_stats_are_stale(settings, sources):
-    # A failed week N fetch on a Sunday must not serve the document from before the games.
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     assert "stats" not in snapshot.stale
@@ -2794,7 +2623,6 @@ def test_the_cache_key_changes_when_the_stats_are_stale(settings, sources):
 
 
 def test_the_cache_key_changes_with_a_week_n_wopr_row_of_a_rostered_player(settings, sources):
-    # The trend step reads the week N row when the player file brings it in.
     trade = ProposedTrade.model_validate(TRADE)
     snapshot = _here(sources, settings).snapshot(trade.season)
     week = snapshot.as_of.stats_through
@@ -2813,37 +2641,10 @@ def test_the_cache_key_changes_with_a_week_n_wopr_row_of_a_rostered_player(setti
 def test_the_document_version_is_26():
     import analyzer.cache as cache_module
 
-    # The position rank enters the facts, so a document stored before it must never serve.
-    # The as-of block says when the week has no chart, so a document stored before that must never serve.
-    # A bye is no longer a hole, so a grade stored under the old hole rule must never serve.
-    # A grade of three or four sides and the zero rule for a player out for the season change the shape and the rules.
-    # The bullets and the deal row take the place of the analysis and the chart block, so the shape changes.
-    # Each traded player carries his Season rank and his Recent rank, so the shape changes.
-    # A silent row hides, and the roster and standing rows read in plain words, so a stored row must never serve.
-    # The usage, injury, upside, handcuff, and schedule rows and the fairness reasons read in plain words too.
-    # Each side carries its Week lines, so the shape changes.
-    # A Week line names each player who steps up, so a stored Week line must never serve.
-    # The injury and handcuff rows name no id map, so a stored row must never serve.
-    # The read of the Advisor takes the place of the decision and the factor rows, so no old result serves.
-    # The Finder pick takes the place of the fairness and the reason of each finder trade, so no old list serves.
-    # A fact text names a race group, not an old race word, so no stored fact text of the old words serves.
-    # A player who cannot play now fills no slot of the Finder lineup, so no list stored under the old fill serves.
-    # The finder key holds the anchor of a search around one player, so the key changes shape.
-    # The finder key holds the limit of the manager, so the key changes shape again.
-    # The pick sheet holds the lineup now of the asker, and an anchored search skips the partner filter, so no list
-    # stored before either serves.
-    # The finder document holds the near ideas, so no list stored before them serves.
-    # A search with no offer runs the wider pass, so no empty list stored before it serves.
-    # Each finder trade holds the Lean and the Case of the pick, so no list stored with a headline serves.
     assert cache_module.DOCUMENT_VERSION == 28
 
 
-# The API over more than one client: the routes at /clients/<slug>/, the old paths as cpc, the grade limit per
-# client, the points key of each client in the cache key, and the start over each folder under clients/.
-
-# The second client of these tests. Its folder lives only in the temp folder of a test, never under clients/.
 SECOND = "norcal"
-# The second client has its own passphrase, so the passphrase of cpc opens none of its routes.
 SECOND_HEADERS = {"X-League-Passphrase": "norcal-test"}
 
 
@@ -2857,7 +2658,6 @@ def _two_clients(settings, sources, analyzer=None):
         _drop_store(app)
     for served in app.state.served.values():
         served.grade_limiter.clock = MovingClock(NOW)
-    # The general limit counts every request of the address, so the test moves it past the minute with no wait.
     app.state.limiter.limit = 1000
     return TestClient(app)
 
@@ -2876,7 +2676,6 @@ def test_each_route_of_a_client_answers_at_its_path(settings, sources):
     client = _two_clients(settings, sources, StubAnalyzer())
     assert client.post(f"/clients/{SECOND}/analyze", json=TRADE, headers=SECOND_HEADERS).status_code == 200
     find = {"season": 2026, "asker": 4, "partner": 4}
-    # The same roster twice is 422 from the find route itself, so the path reached the route.
     assert client.post(f"/clients/{SECOND}/find", json=find, headers=SECOND_HEADERS).status_code == 422
     refreshed = []
 
@@ -2896,8 +2695,6 @@ def test_each_route_of_a_client_answers_at_its_path(settings, sources):
 def test_each_client_checks_its_own_passphrase(settings, sources):
     client = _two_clients(settings, sources, StubAnalyzer())
     find = {"season": 2026, "asker": 4, "partner": 12}
-    # The passphrase of cpc opens no route of the second client, and the passphrase of the second client opens no route
-    # of cpc. The wrong passphrase is 401 with no body, as before.
     for path, body in ((f"/clients/{SECOND}/analyze", TRADE), (f"/clients/{SECOND}/find", find)):
         response = client.post(path, json=body, headers=HEADERS)
         assert (response.status_code, response.content) == (401, b""), path
@@ -2908,7 +2705,6 @@ def test_each_client_checks_its_own_passphrase(settings, sources):
 
 
 def test_an_app_with_a_client_that_has_no_passphrase_does_not_build(settings, sources):
-    # A client with no passphrase would run open, so the app refuses it before any route exists.
     second = CLIENT.model_copy(update={"slug": SECOND})
     with pytest.raises(ValueError, match="CORNERSTONE_PASSPHRASE_NORCAL"):
         create_app(settings, [CLIENT, second], sources=_cpc(_here(sources, settings)))
@@ -2934,15 +2730,12 @@ def test_the_health_route_stays_at_the_root(settings, sources):
 
 
 def test_the_grade_limit_counts_per_client_and_per_address(settings, sources):
-    # The app keeps no result, so each repeat is a new grade.
     client = _two_clients(settings, sources, _uncached())
     for _ in range(GRADES_PER_MINUTE):
         assert client.post("/clients/cpc/analyze", json=TRADE, headers=HEADERS).status_code == 200
     assert client.post("/clients/cpc/analyze", json=TRADE, headers=HEADERS).status_code == 429
-    # The old path is cpc, so it shares the limit of cpc.
     assert client.post("/analyze", json=TRADE, headers=HEADERS).status_code == 429
     assert client.post(f"/clients/{SECOND}/analyze", json=TRADE, headers=SECOND_HEADERS).status_code == 200
-    # Another address in the same client has its own count.
     other = {**HEADERS, "Fly-Client-IP": "203.0.113.7"}
     assert client.post("/clients/cpc/analyze", json=TRADE, headers=other).status_code == 200
 
@@ -2953,7 +2746,6 @@ def test_each_client_keeps_its_own_result_cache(settings, sources):
     client.post("/clients/cpc/analyze", json=TRADE, headers=HEADERS)
     client.post("/clients/cpc/analyze", json=TRADE, headers=HEADERS)
     assert analyzer.calls == 1
-    # The same roster ids in another league are another trade, so the stored grade of cpc never serves it.
     client.post(f"/clients/{SECOND}/analyze", json=TRADE, headers=SECOND_HEADERS)
     assert analyzer.calls == 2
     assert (settings.result_cache_dir / "cpc").is_dir()
@@ -2976,12 +2768,10 @@ def test_the_cache_key_reads_the_points_key_of_the_client(settings, sources):
         update={"settings": client.settings.model_copy(update={"reception_points": 1.0})})})
     assert full.client.settings.points_key == "pts_ppr"
     player = half.rosters[4][0]
-    # A full PPR league grades on pts_ppr, so a new pts_ppr number misses and a new pts_half_ppr number keeps the hit.
     assert cache_key(trade, _with_week_n_points(full, player, "pts_ppr", 77.0)) != cache_key(trade, full)
     assert cache_key(trade, _with_week_n_points(full, player, "pts_half_ppr", 77.0)) == cache_key(trade, full)
     assert finder_cache_key(2026, 4, 12, _with_week_n_points(full, player, "pts_ppr", 77.0)) != finder_cache_key(
         2026, 4, 12, full)
-    # The half PPR league of cpc reads pts_half_ppr, as before.
     assert cache_key(trade, _with_week_n_points(half, player, "pts_half_ppr", 77.0)) != cache_key(trade, half)
 
 

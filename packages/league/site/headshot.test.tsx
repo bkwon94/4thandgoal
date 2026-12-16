@@ -1,20 +1,13 @@
-/**
- * Tests for the Headshot part: the src, the silent and the named headshot, a size in pixels, the lazy load, and the default headshot on an error.
- * Tests for the lookups: the map of the week, the Sleeper CDN URL, and the default headshot at the site root.
- * They read only the attributes of the image, never a class name.
- */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { Headshot } from "./headshot";
 import { HEADSHOT_FALLBACK, headshotSrc, sleeperHeadshot } from "./images";
 
-/* The image of the src, which is on the page from the start. */
 function renderHeadshot(element: React.ReactElement) {
   const { container } = render(element);
   return container.querySelector("img:not([src$='headshot-default.svg'])") as HTMLImageElement;
 }
 
-/* The default headshot, when it is on the page. */
 const fallbackImage = () =>
   document.querySelector(`img[src="${HEADSHOT_FALLBACK}"]`) as HTMLImageElement | null;
 

@@ -1,7 +1,3 @@
-/**
- * Tests for the Suggestions that the API serves at /, and for the stale personal Answers of the Thread. Each test renders
- * the page with the fixed copy of the published data of cpc, and the API plays responses that it gave in a live run.
- */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -22,11 +18,8 @@ import { TOPICS, dayOrder } from "./front-door/topics";
 import HomePage from "./front-door/door-page";
 import { pinTradesOpen } from "../../test/trades-open";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
-   sets the folder, and the preload puts the real one back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
-/* The tests of a stale Answer wait up to 8 s for a stream on a loaded CPU, so each test of the file gets 15 s. */
 setDefaultTimeout(15_000);
 
 const PASSPHRASE = "cornerstone-test";
@@ -34,21 +27,13 @@ const LIL_FRIDGE = 3;
 const fetchStub = mock();
 const streams: (() => Response)[] = [];
 
-// The path comes from this file and not from the working folder, because the tests point the working folder at the fixed copy.
 const fixture = (...parts: string[]) =>
   readFileSync(join(__dirname, "..", "fixtures", ...parts), "utf8");
-// The Suggestions of Lil Fridge on Wednesday of week 9 from a live run with the real Jev: power rankings and the week
-// recap lift above 0.7.
 const SUGGESTIONS = JSON.parse(fixture("suggestions", "lil-fridge-wednesday.json"));
-// The Suggestions of Lil Fridge on Thursday of week 10 from a live run with the real Jev: trade ideas has the weakest
-// slot of weak spots as its fact. The sell high pick of Jev was under 0.7, so sell high has no fact.
 const THURSDAY = JSON.parse(fixture("suggestions", "lil-fridge-thursday.json"));
-// The key check of a live run: the key of the kept weak spots Answer of ticket 06 is stale, and the fresh key is current.
 const CURRENT = JSON.parse(fixture("suggestions", "current-lil-fridge.json")) as {
   answers: { key: string; current: boolean; kept_at: string | null }[];
 };
-// A live sell high stream of the API with the key of the rosters it read, and the key check of a live run: that key is
-// current, and an old key, sent as a sell high key, is stale.
 const SELL_KEYED = JSON.parse(
   fixture("..", "app", "front-door", "fixtures", "sell-high-keyed-stream.json"),
 ) as { type: string; data?: { key?: string; at?: string } }[];
@@ -62,7 +47,6 @@ function sse(body: string): Response {
   });
 }
 
-/* The kept weak spots Answer of Lil Fridge, from the recorded stream of a kept Answer: its block, its text, its key. */
 function keptWeakSpots() {
   const parts = fixture("personal-answer", "weak-spots-kept.sse")
     .split("\n\n")
@@ -86,13 +70,10 @@ function keepThread(entries: unknown[]) {
   );
 }
 
-/* The clock of a test: 2026-11-12 is a Thursday. `setSystemTime` of `bun:test` fixes only `Date`, so each timer of the
-   page still runs. */
 function onThursday() {
   setSystemTime(new Date("2026-11-12T12:00:00"));
 }
 
-/* The clock of a test: 2026-11-11 is a Wednesday. */
 function onWednesday() {
   setSystemTime(new Date("2026-11-11T12:00:00"));
 }
@@ -102,7 +83,6 @@ async function suggestionChips() {
   return within(row).getAllByRole("button");
 }
 
-/* Opens a Topic from its chip: the first tap shows its fact in the strip, and the second tap opens it (decision 02). */
 function openChip(label: string) {
   const chip = screen.getByRole("button", { name: label });
   fireEvent.click(chip);
@@ -114,7 +94,6 @@ beforeEach(() => {
     const path = String(url);
     if (path.endsWith("/suggestions")) return Response.json(SUGGESTIONS);
     if (path.endsWith("/personal/current")) {
-      // The API answers each key that the site sends, as the live run answered it.
       const { answers } = JSON.parse(String(init?.body)) as {
         answers: { topic: string; key: string }[];
       };
@@ -147,7 +126,6 @@ afterEach(() => {
   setSystemTime();
 });
 
-/* The page of these tests has its trades open, whatever the day of the build. */
 pinTradesOpen();
 
 describe("the Suggestions that the API serves", () => {
@@ -162,7 +140,6 @@ describe("the Suggestions that the API serves", () => {
         "Waiver targets: 19 free agents on the list",
       ]);
     });
-    // The site sends the order of Wednesday, where the waivers lead, and the passphrase.
     const [, init] = callsTo("/suggestions")[0];
     const body = JSON.parse(String(init?.body));
     expect(body).toMatchObject({ roster_id: LIL_FRIDGE, opened: {} });
@@ -222,7 +199,6 @@ describe("the layout of the Suggestions row", () => {
       expect(row.className).not.toContain("flex-wrap");
       const [more, ...chips] = await suggestionChips();
       expect(more.textContent).toBe("More");
-      // Each chip shows only a short name of its Topic: no number of a fact shows on the row.
       for (const each of chips) {
         const topic = TOPICS.find(
           (one) => one.name === each.getAttribute("aria-label")!.split(":")[0],
@@ -292,7 +268,6 @@ describe("the trade Topics as Suggestions", () => {
       ),
     );
     openChip(chip);
-    // The tap runs the Topic as "More" does: the trade ideas route with Your team and no partner.
     await waitFor(() => expect(callsTo("/trade-ideas")).toHaveLength(1));
     expect(JSON.parse(String(callsTo("/trade-ideas")[0][1]?.body))).toEqual({
       roster_id: LIL_FRIDGE,
@@ -313,8 +288,6 @@ describe("the trade Topics as Suggestions", () => {
 });
 
 describe("Start or sit in the Suggestions", () => {
-  // The Thursday Suggestions of Lil Fridge with the Start or sit fact of the recorded live week 10, as the API test of
-  // the kickoff fact serves it: no starter who cannot play, no Q, and the next kickoff at 2026-11-15T18:00Z.
   const KICKOFF = Date.UTC(2026, 10, 15, 18, 0);
   const WITH_START_SIT = {
     ...THURSDAY,
@@ -336,7 +309,6 @@ describe("Start or sit in the Suggestions", () => {
   });
 
   it("shows the next kickoff in the time zone of the browser (AT-15)", async () => {
-    // A browser in Los Angeles reads the 1:00 PM kickoff of New York as 10:00 AM.
     stubEnv("TZ", "America/Los_Angeles");
     onThursday();
     fetchStub.mockImplementation(async (url: string) =>
@@ -376,8 +348,6 @@ describe("Start or sit in the Suggestions", () => {
   });
 });
 
-/* A Refresh streams a fresh Answer, and a loaded CPU can take seconds for the renders of the stream. So each wait of
-   this block gets 8 s, inside the test limit of 15 s of this file. */
 const STALE_WAIT = { timeout: 8000 };
 
 describe("a stale personal Answer of the Thread", () => {
@@ -401,7 +371,6 @@ describe("a stale personal Answer of the Thread", () => {
     expect(answer.hasAttribute("data-stale")).toBe(true);
     expect(answer.textContent).not.toContain("Checked");
     expect(within(answer).getByRole("button", { name: "Refresh" })).toBeTruthy();
-    // The key check sends the key of the kept Answer, and it costs no stream.
     const [, init] = callsTo("/personal/current")[0];
     expect(JSON.parse(String(init?.body)).answers).toEqual([
       { topic: "weak_spots", roster_id: LIL_FRIDGE, team: null, key: keptWeakSpots().key },
@@ -459,7 +428,6 @@ describe("a stale personal Answer of the Thread", () => {
       roster_id: LIL_FRIDGE,
       team: null,
     });
-    // Only one Answer of weak spots stays in the Thread, with the fresh key.
     await waitFor(
       () =>
         expect(localStorage.getItem("cpc.thread")).toContain(
@@ -471,7 +439,6 @@ describe("a stale personal Answer of the Thread", () => {
   });
 });
 
-/* The kept sell high Answer of Lil Fridge, from the live stream: its document, and the key and the time of its read. */
 function keptSell(read: { key: string; at: string } | undefined) {
   const answer = SELL_KEYED.find((part) => part.type === "data-answer")!.data;
   return {
@@ -498,7 +465,6 @@ describe("a stale trade Answer of the Thread", () => {
     await waitFor(() => expect(answer.textContent).toContain("Your roster changed since Tuesday."));
     expect(answer.hasAttribute("data-stale")).toBe(true);
     expect(within(answer).getByRole("button", { name: "Refresh" })).toBeTruthy();
-    // The key check sends the key of the trade Answer with its Topic, and it costs no stream.
     const [, init] = callsTo("/personal/current")[0];
     expect(JSON.parse(String(init?.body)).answers).toEqual([
       { topic: "sell_high", roster_id: LIL_FRIDGE, team: null, key: STALE_SELL },

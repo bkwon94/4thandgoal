@@ -1,7 +1,3 @@
-/**
- * Smoke test of the config module. It checks the env defaults, the env overrides, and the values of the client build.
- * The fast check builds the cpc client first, so the client values are the values of clients/cpc/client.toml.
- */
 import { afterEach, describe, expect, it } from "bun:test";
 import { resetModules } from "../../test/reset-modules";
 import { stubEnv } from "../../test/stubs";

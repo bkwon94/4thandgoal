@@ -89,8 +89,6 @@ class ABusyLane(ALaneRun):
 
 
 class TheLaneWithJobs(ALaneRun):
-    # AT-14: CI runs the files on the 4 CPUs of a runner, so the scripts job of a records-only PR ends sooner.
-    # A limit of 0 makes each file an offense, so the case burns no CPU time to show that an offense comes back.
     files = {"test_fail.py": FAIL, "test_pid_a.py": PID, "test_pid_b.py": PID}
     jobs = 2
     limit = "0"

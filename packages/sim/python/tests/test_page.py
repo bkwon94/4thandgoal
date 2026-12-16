@@ -13,7 +13,6 @@ from sim.season import SetResult, SimResult, rerun, season_sim
 
 SEASON = 2026
 ROSTERS = range(1, 9)
-# A league in its regular season: 2 weeks played, 2 weeks left. The records put roster 5 at 4-0 and roster 3 at 0-4.
 SCORES = {rid: [100.0 + 7 * rid, 120.0 - 5 * rid] for rid in ROSTERS}
 RECORDS = {rid: (2 + rid % 3, 2 - rid % 3, 220.0 + rid, 200.0 + rid) for rid in ROSTERS}
 REMAINING = {3: [(1, 2), (3, 4), (5, 6), (7, 8)], 4: [(1, 3), (2, 4), (5, 7), (6, 8)]}
@@ -47,7 +46,6 @@ def test_the_sim_gives_one_page_for_each_asked_team_and_none_by_default(sim):
 
 def test_the_ladder_lists_each_count_of_more_wins_with_the_chance_of_the_final_win_total(sim):
     for rid, page in sim.pages.items():
-        # Two weeks left with a median game: 0 to 4 more wins.
         assert [step.more_wins for step in page.ladder] == [0, 1, 2, 3, 4]
         assert page.wins_left == 4 and page.weeks_left == 2
         final_wins = sim.teams[rid].final_wins
@@ -73,7 +71,6 @@ def test_each_week_has_four_results_with_wins_added_of_2_1_1_and_0(sim):
     assert [(r.game, r.median, r.wins_added) for r in week.results] == [
         ("win", "above", 2), ("win", "below", 1), ("loss", "above", 1), ("loss", "below", 0)]
     assert sum(r.chance for r in week.results) == pytest.approx(100, abs=0.2)
-    # A win and the median each add a win, so the result with two more wins gives the best odds.
     odds = [r.playoff for r in week.results]
     assert odds[0] >= max(odds[1:]) and odds[3] <= min(odds[:3])
 
@@ -86,9 +83,6 @@ def test_a_league_with_no_median_game_has_two_results():
 
 
 def test_the_odds_after_a_loss_match_the_loss_side_of_the_swing(sim):
-    # The swing and the page split the same runs on the next-week game, so both give the odds after a loss. The
-    # page counts an exact tie as a loss, as a set result does, and the swing leaves it out, so the two can differ
-    # by 1 point.
     swings = {(s.a, s.b): s for s in sim.swings}
     for a, b in REMAINING[3]:
         assert abs(sim.pages[a].weeks[0].loss_playoff - swings[(a, b)].a_loss) <= 1
@@ -132,7 +126,6 @@ def test_the_reason_names_the_gap_in_real_wins_to_the_loser(sim):
                 assert row.reason == _true_reason(rid, row.loser, RECORDS, 4)
 
 
-# A spread of real wins from 1 to 8, so some losers sit 3 or more wins from roster 1 and roster 8.
 WIDE = {rid: (rid, 8 - rid, 220.0 + rid, 200.0 + rid) for rid in ROSTERS}
 
 
@@ -184,7 +177,6 @@ def test_each_page_holds_the_odds_and_the_status_of_the_spot_the_bye_and_each_se
             else:
                 assert goal.odds == expected
         statuses |= {goal.status for goal in page.goals.values()}
-    # With 1 win in each week left, roster 8 at 8 wins is sure of a spot. With 2, no team is sure of a Goal.
     assert statuses == ({"out", "open"} if median_game else {"in", "out", "open"})
 
 
@@ -222,7 +214,6 @@ def test_the_race_reason_goes_only_to_a_loser_near_the_last_playoff_spot():
     assert race > 0
 
 
-# The week 10 sim file of CPC, a saved copy of a real sim step that the What-if tests of the API read.
 CPC_WEEK_10 = Path(__file__).resolve().parents[4] / "apps" / "api" / "tests" / "fixtures" / "sim" / "cpc-week-10-sim.json"
 
 
@@ -231,7 +222,6 @@ def test_each_reason_of_the_real_cpc_week_10_file_is_true():
     sim = json.loads(CPC_WEEK_10.read_text(encoding="utf-8"))
     records = {int(rid): tuple(record) for rid, record in sim["records"].items()}
     spots = sim["parameters"]["playoff_spots"]
-    # The file leaves out the weeks of each page, so the sim runs again on the numbers of its draw to give them.
     pages = rerun(SimResult.model_validate(sim), pages=[int(rid) for rid in sim["pages"]]).pages
     rows = [(you, row.model_dump()) for you, page in pages.items() for week in page.weeks for row in week.root_for]
     assert rows
@@ -245,7 +235,6 @@ def test_a_result_is_about_when_its_chance_times_the_effective_runs_is_under_400
             for r in week.results:
                 assert r.about == (r.chance / 100 * sim.effective_runs < 400)
                 flagged += r.about
-    # At 4,000 runs a result under 10 percent is about, so the fixture league has both cases.
     assert 0 < flagged < sum(len(w.results) for p in sim.pages.values() for w in p.weeks)
 
 
@@ -282,7 +271,6 @@ def test_the_week_file_holds_the_pages_and_the_season_file_keeps_its_shape(sim, 
     data = json.loads(out.read_text(encoding="utf-8"))
     assert {"schema_version", "effective_runs", "sample", "sample_weights", "pages", "fact", "names"} <= set(data)
     assert sorted(data["pages"]) == [str(rid) for rid in ROSTERS]
-    # The file leaves out the weeks and the ladder of each page, so the file reads back as the dump of the result.
     assert all("weeks" not in page and "ladder" not in page for page in data["pages"].values())
     assert read_week_sim(out).model_dump() == week_sim_file(sim, names).model_dump()
     season = write_sim(sim_file(sim, names), tmp_path).read_text(encoding="utf-8")
@@ -291,7 +279,6 @@ def test_the_week_file_holds_the_pages_and_the_season_file_keeps_its_shape(sim, 
 
 
 def test_the_sentence_after_a_set_result_counts_only_the_wins_still_open():
-    # Week 3 holds a win over the opponent and the median, so 2 of the 4 wins left are set and 2 stay open.
     sim = _sim(you=1, set_results=[SetResult(week=3, game="win", median="above")], runs=2_000)
     page = sim.pages[1]
     assert page.need is not None and page.need >= 2
@@ -299,7 +286,6 @@ def test_the_sentence_after_a_set_result_counts_only_the_wins_still_open():
     if page.status == "open":
         assert page.sentence == (f"Win {open_need} of the 2 left and you're in." if open_need
                                  else "You're in at 90% or better even with no more wins.")
-    # The page of another team holds no set result, so its sentence counts all 4 wins left.
     other = sim.pages[2]
     if other.status == "open" and other.need:
         assert other.sentence == f"Win {other.need} of the 4 left and you're in."
@@ -312,8 +298,6 @@ def test_the_sentence_with_every_week_left_set_says_so():
         assert sim.pages[1].sentence == "Every week left is set."
 
 
-# The same league after its regular season: no regular week left, and a bracket of 4 in weeks 5 and 6. The records
-# set the seeds: roster 8 first, then 7, 6, and 5. Roster 1 is out.
 FINAL_RECORDS = {rid: (rid, 8 - rid, 400.0 + rid, 380.0 + rid) for rid in ROSTERS}
 
 
@@ -351,7 +335,6 @@ def test_a_team_out_of_the_playoffs_gets_the_bracket_with_the_title_odds_of_each
     assert [(t.roster_id, t.seed, t.alive) for t in out.teams] == [(8, 1, True), (7, 2, True), (6, 3, True),
                                                                     (5, 4, True)]
     assert all(_near(t.title, sim.teams[t.roster_id].title) for t in out.teams)
-    # Round 1 has its two games set. The final has no set side, so it offers no result.
     first, final = out.rounds
     assert (first.week, first.played, final.week, final.played) == (5, False, 6, False)
     assert sorted(g.teams for g in first.games) == [(7, 6), (8, 5)]
@@ -370,7 +353,6 @@ def test_a_played_round_shows_its_scores_and_winners_and_sets_the_game_of_the_ne
     assert (games[(7, 6)].scores, games[(7, 6)].winner) == ((90.0, 110.0), 6)
     assert [g.teams for g in final.games] == [(8, 6)]
     assert page.game is not None and (page.game.week, page.game.opponent) == (6, 6)
-    # A team that lost a played game is out, with title odds of 0.
     lost = sim.pages[7].playoffs
     assert lost is not None and (lost.seed, lost.alive, lost.title, lost.game) == (2, False, 0, None)
     assert [t.roster_id for t in page.teams if t.alive] == [8, 6]
@@ -399,7 +381,6 @@ def test_a_top_seed_with_a_bye_has_no_game_and_no_result_until_its_opponent_is_s
     top = sim.pages[8].playoffs
     assert top is not None
     assert (top.seed, top.alive, top.bye, top.week, top.game) == (1, True, True, 5, None)
-    # The bye team sits in round 2 with an open side, so no later round offers a result.
     second = top.rounds[1]
     assert any(g.teams[0] == 8 and g.teams[1] is None for g in second.games)
     third = sim.pages[6].playoffs

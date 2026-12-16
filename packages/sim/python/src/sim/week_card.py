@@ -46,13 +46,8 @@ class TieGap(BaseModel):
 
 class CardGoal(BaseModel):
     """The week card for one Goal. Each list follows the order of `WeekCard.results`."""
-    # The odds of the Goal after each result. None when no run has the result, as after a What-if of the week.
     odds: list[int | None]
-    # For each result, every other head-to-head game of the week, by the lift, then by the standings place of the
-    # loser. Empty for a seed and for a Goal that is not open, to keep sim.json small, as the Paths are (decision 03).
     root_for: list[list[CardRoot]] = []
-    # For each result, the 1 or MEDIAN_ROWS other teams whose median miss lifts the odds most. Empty when `root_for`
-    # is, and with no median game.
     median_root: list[list[CardMedian]] = []
     tiebreak: TieGap | None = None
 
@@ -89,7 +84,6 @@ def week_card(
     place = {rid: n for n, rid in enumerate(standings, start=1)}
 
     def about(mass: float) -> bool:
-        # The flag reads the chance as the page shows it, as in the page block.
         return tenths(mass, total) / 100 * effective_runs < ABOUT_RUNS
 
     chances = [bits.mass(runs) for _, runs in results]

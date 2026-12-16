@@ -1,7 +1,3 @@
-/**
- * Tests for the read of a finder card: the analyze document that the analyzer shows when a card opens, with no second grade.
- * The input is the shared finder fixture, the document that the find route sends.
- */
 import { describe, expect, it } from "bun:test";
 import { findResponse } from "./fixtures/api";
 import { analyzeResponseSchema } from "./schemas/api";
@@ -22,7 +18,6 @@ describe("finderRead", () => {
 
   it("puts the Bullets of the card on the side of the asker, because each Bullet speaks to the asker", () => {
     const read = finderRead(trade, findResponse)!;
-    // The partner side has no Bullet, but it stays, so the trade on the stage shows both teams.
     expect(read.sides).toEqual([
       { roster_id: 2, bullets: trade.bullets, week_lines: [] },
       { roster_id: 10, bullets: [], week_lines: [] },
