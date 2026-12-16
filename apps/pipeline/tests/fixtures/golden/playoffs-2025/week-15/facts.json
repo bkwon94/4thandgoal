@@ -7415,6 +7415,13 @@
         "key": "next_week",
         "title": "Next Week",
         "fact_ids": [
+          "NX.3",
+          "NX.4",
+          "NX.5",
+          "NX.103",
+          "NX.104",
+          "NX.105",
+          "FEE.rule",
           "S.1",
           "S.2",
           "S.3",
@@ -7426,14 +7433,7 @@
           "S.9",
           "S.10",
           "S.11",
-          "S.12",
-          "NX.3",
-          "NX.4",
-          "NX.5",
-          "NX.103",
-          "NX.104",
-          "NX.105",
-          "FEE.rule"
+          "S.12"
         ],
         "scope_teams": [
           "Pukachu",

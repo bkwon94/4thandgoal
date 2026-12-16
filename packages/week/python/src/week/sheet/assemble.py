@@ -208,7 +208,8 @@ def chapters(c: Context, facts: dict[str, Fact]) -> list[Chapter]:
         return [make("places", "Final Places", _with_prefix(facts, "PL.", "FEE."), all_rosters, "places", players=[])]
 
     def bracket_next_week() -> list[Chapter]:
-        ids = _with_prefix(facts, "NX.", "S.", "FEE.")
+        # The games come first, so the fallback text opens on a game of next week.
+        ids = _with_prefix(facts, "NX.") + _with_prefix(facts, "FEE.") + _with_prefix(facts, "S.")
         if not any(fid.startswith("NX.") for fid in ids):
             return []
         return [make("next_week", "Next Week", ids, all_rosters, "next_week", players=players_of(all_rosters))]
