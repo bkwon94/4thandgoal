@@ -1,0 +1,255 @@
+browser webkit: start
+browser chromium: start
+ok: The Race 390x660 webkit: Start on another page at /rankings/
+ok: The Race 390x660 webkit: Open the page (phone, tablet) at /2026/sim/
+skipped: The Race 390x660 webkit: Open the page (tablet-wide, desktop): the size is phone
+ok: The Race 390x660 webkit: Pick a team at /2026/sim/
+ok: The Race 390x660 webkit: Proof of the odds at /2026/sim/
+  error: locator.click: Timeout 3000ms exceeded.
+  log:   - waiting for getByRole('button', { name: 'Sim week 14', exact: true }).first()
+  The ARIA snapshot of http://127.0.0.1:59240/2026/sim/:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Your team":
+      - heading "💿 🐑" [level=1]
+      - paragraph: 18-10 · Seed 4
+      - text: 12% Title odds
+    - article "Week 15 vs The Blue Tent":
+      - text: Round 1
+      - heading "Week 15 vs The Blue Tent" [level=2]
+      - paragraph: Win and you reach the semifinals. 25% to win it all.
+      - group "Results":
+        - button "Win 25% Title odds 47% likely · To the semifinals"
+        - button "Lose 0% Title odds 53% likely · Season over"
+    - region "Title odds":
+      - heading "Title odds" [level=2]
+      - list:
+        - listitem: 2 Chili's Baby Back Gibbs 27%
+        - listitem: 1 Lil Fridge 25%
+        - listitem: 5 The Blue Tent 15%
+        - listitem: 3 Teez Nuts 13%
+        - listitem: 4 💿 🐑 12%
+        - listitem: 6 Bengals Buddies 8%
+    - region "Bracket":
+      - heading "Bracket" [level=2]
+      - heading "Round 1 · Week 15" [level=3]
+      - list:
+        - listitem: 3 Teez Nuts 13%
+        - listitem: 6 Bengals Buddies 8%
+      - list:
+        - listitem: 4 💿 🐑 12%
+        - listitem: 5 The Blue Tent 15%
+      - heading "Semifinals · Week 16" [level=3]
+      - list:
+        - listitem: 1 Lil Fridge 25%
+        - listitem: Winner of week 15
+      - list:
+        - listitem: 2 Chili's Baby Back Gibbs 27%
+        - listitem: Winner of week 15
+      - heading "Final · Week 17" [level=3]
+      - list:
+        - listitem: Winner of week 16
+        - listitem: Winner of week 16
+    - button "Sim the season"
+  - alert
+  fail: click role button "Sim week 14" failed
+FAIL The Race 390x660 webkit: Sim the next week: bin/verify browser click --role button --name "Sim week 14" exited 1
+ok: The Race 810x980 webkit: Start on another page at /rankings/
+ok: The Race 810x980 webkit: Open the page (phone, tablet) at /2026/sim/
+skipped: The Race 810x980 webkit: Open the page (tablet-wide, desktop): the size is tablet
+ok: The Race 810x980 webkit: Pick a team at /2026/sim/
+ok: The Race 810x980 webkit: Proof of the odds at /2026/sim/
+  error: locator.click: Timeout 3000ms exceeded.
+  log:   - waiting for getByRole('button', { name: 'Sim week 14', exact: true }).first()
+  The ARIA snapshot of http://127.0.0.1:59240/2026/sim/:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Your team":
+      - heading "💿 🐑" [level=1]
+      - paragraph: 18-10 · Seed 4
+      - text: 12% Title odds
+    - article "Week 15 vs The Blue Tent":
+      - text: Round 1
+      - heading "Week 15 vs The Blue Tent" [level=2]
+      - paragraph: Win and you reach the semifinals. 25% to win it all.
+      - group "Results":
+        - button "Win 25% Title odds 47% likely · To the semifinals"
+        - button "Lose 0% Title odds 53% likely · Season over"
+    - region "Title odds":
+      - heading "Title odds" [level=2]
+      - list:
+        - listitem: 2 Chili's Baby Back Gibbs 27%
+        - listitem: 1 Lil Fridge 25%
+        - listitem: 5 The Blue Tent 15%
+        - listitem: 3 Teez Nuts 13%
+        - listitem: 4 💿 🐑 12%
+        - listitem: 6 Bengals Buddies 8%
+    - region "Bracket":
+      - heading "Bracket" [level=2]
+      - heading "Round 1 · Week 15" [level=3]
+      - list:
+        - listitem: 3 Teez Nuts 13%
+        - listitem: 6 Bengals Buddies 8%
+      - list:
+        - listitem: 4 💿 🐑 12%
+        - listitem: 5 The Blue Tent 15%
+      - heading "Semifinals · Week 16" [level=3]
+      - list:
+        - listitem: 1 Lil Fridge 25%
+        - listitem: Winner of week 15
+      - list:
+        - listitem: 2 Chili's Baby Back Gibbs 27%
+        - listitem: Winner of week 15
+      - heading "Final · Week 17" [level=3]
+      - list:
+        - listitem: Winner of week 16
+        - listitem: Winner of week 16
+    - button "Sim the season"
+  - alert
+  fail: click role button "Sim week 14" failed
+FAIL The Race 810x980 webkit: Sim the next week: bin/verify browser click --role button --name "Sim week 14" exited 1
+ok: The Race 1080x740 webkit: Start on another page at /rankings/
+skipped: The Race 1080x740 webkit: Open the page (phone, tablet): the size is tablet-wide
+ok: The Race 1080x740 webkit: Open the page (tablet-wide, desktop) at /2026/sim/
+ok: The Race 1080x740 webkit: Pick a team at /2026/sim/
+ok: The Race 1080x740 webkit: Proof of the odds at /2026/sim/
+  error: locator.click: Timeout 3000ms exceeded.
+  log:   - waiting for getByRole('button', { name: 'Sim week 14', exact: true }).first()
+  The ARIA snapshot of http://127.0.0.1:59240/2026/sim/:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 14":
+        - /url: /2026/week-14/
+      - link "Power Rankings":
+        - /url: /rankings/
+      - link "The Race":
+        - /url: /2026/sim/
+      - link "Managers":
+        - /url: /2026/managers/
+    - button "Switch to dark theme"
+  - main:
+    - region "Your team":
+      - heading "💿 🐑" [level=1]
+      - paragraph: 18-10 · Seed 4
+      - text: 12% Title odds
+    - article "Week 15 vs The Blue Tent":
+      - text: Round 1
+      - heading "Week 15 vs The Blue Tent" [level=2]
+      - paragraph: Win and you reach the semifinals. 25% to win it all.
+      - group "Results":
+        - button "Win 25% Title odds 47% likely · To the semifinals"
+        - button "Lose 0% Title odds 53% likely · Season over"
+    - region "Title odds":
+      - heading "Title odds" [level=2]
+      - list:
+        - listitem: 2 Chili's Baby Back Gibbs 27%
+        - listitem: 1 Lil Fridge 25%
+        - listitem: 5 The Blue Tent 15%
+        - listitem: 3 Teez Nuts 13%
+        - listitem: 4 💿 🐑 12%
+        - listitem: 6 Bengals Buddies 8%
+    - region "Bracket":
+      - heading "Bracket" [level=2]
+      - heading "Round 1 · Week 15" [level=3]
+      - list:
+        - listitem: 3 Teez Nuts 13%
+        - listitem: 6 Bengals Buddies 8%
+      - list:
+        - listitem: 4 💿 🐑 12%
+        - listitem: 5 The Blue Tent 15%
+      - heading "Semifinals · Week 16" [level=3]
+      - list:
+        - listitem: 1 Lil Fridge 25%
+        - listitem: Winner of week 15
+      - list:
+        - listitem: 2 Chili's Baby Back Gibbs 27%
+        - listitem: Winner of week 15
+      - heading "Final · Week 17" [level=3]
+      - list:
+        - listitem: Winner of week 16
+        - listitem: Winner of week 16
+    - button "Sim the season"
+  - alert
+  fail: click role button "Sim week 14" failed
+FAIL The Race 1080x740 webkit: Sim the next week: bin/verify browser click --role button --name "Sim week 14" exited 1
+ok: The Race 1280x800 chromium: Start on another page at /rankings/
+skipped: The Race 1280x800 chromium: Open the page (phone, tablet): the size is desktop
+ok: The Race 1280x800 chromium: Open the page (tablet-wide, desktop) at /2026/sim/
+ok: The Race 1280x800 chromium: Pick a team at /2026/sim/
+ok: The Race 1280x800 chromium: Proof of the odds at /2026/sim/
+  error: locator.click: Timeout 3000ms exceeded.
+  log:   - waiting for getByRole('button', { name: 'Sim week 14', exact: true }).first()
+  The ARIA snapshot of http://127.0.0.1:59240/2026/sim/:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 14":
+        - /url: /2026/week-14/
+      - link "Power Rankings":
+        - /url: /rankings/
+      - link "The Race":
+        - /url: /2026/sim/
+      - link "Managers":
+        - /url: /2026/managers/
+    - button "Switch to dark theme"
+  - main:
+    - region "Your team":
+      - heading "💿 🐑" [level=1]
+      - paragraph: 18-10 · Seed 4
+      - text: 12% Title odds
+    - article "Week 15 vs The Blue Tent":
+      - text: Round 1
+      - heading "Week 15 vs The Blue Tent" [level=2]
+      - paragraph: Win and you reach the semifinals. 25% to win it all.
+      - group "Results":
+        - button "Win 25% Title odds 47% likely · To the semifinals"
+        - button "Lose 0% Title odds 53% likely · Season over"
+    - region "Title odds":
+      - heading "Title odds" [level=2]
+      - list:
+        - listitem: 2 Chili's Baby Back Gibbs 27%
+        - listitem: 1 Lil Fridge 25%
+        - listitem: 5 The Blue Tent 15%
+        - listitem: 3 Teez Nuts 13%
+        - listitem: 4 💿 🐑 12%
+        - listitem: 6 Bengals Buddies 8%
+    - region "Bracket":
+      - heading "Bracket" [level=2]
+      - heading "Round 1 · Week 15" [level=3]
+      - list:
+        - listitem: 3 Teez Nuts 13%
+        - listitem: 6 Bengals Buddies 8%
+      - list:
+        - listitem: 4 💿 🐑 12%
+        - listitem: 5 The Blue Tent 15%
+      - heading "Semifinals · Week 16" [level=3]
+      - list:
+        - listitem: 1 Lil Fridge 25%
+        - listitem: Winner of week 15
+      - list:
+        - listitem: 2 Chili's Baby Back Gibbs 27%
+        - listitem: Winner of week 15
+      - heading "Final · Week 17" [level=3]
+      - list:
+        - listitem: Winner of week 16
+        - listitem: Winner of week 16
+    - button "Sim the season"
+  - alert
+  fail: click role button "Sim week 14" failed
+FAIL The Race 1280x800 chromium: Sim the next week: bin/verify browser click --role button --name "Sim week 14" exited 1
+Smoke run: 1 feature, 0 passed, 1 failed
