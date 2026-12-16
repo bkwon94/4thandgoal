@@ -1,0 +1,13 @@
+$ git worktree list
+--- stdout
+/Users/brian.kwon/repos/4thandgoal                                            e9f26ae56 [main]
+/Users/brian.kwon/repos/4thandgoal-oracles                                    cb20228fb [oracles-explore]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/pstack-checks            9eadc6999 [pstack-checks]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/pstack-checks-pr-1       1846f0d4a [pstack-checks-pr-1]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/pstack-checks-pr-2       9473045af [pstack-checks-pr-2]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/pstack-checks-pr-3       bf5db5749 [pstack-checks-pr-3]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/pstack-checks-pr-4       9eadc6999 [pstack-checks-pr-4]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/pstack-checks-pr-6       c8f5b97b7 [pstack-checks-pr-6]
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/upkeep-rules-2026-12-15  fb59bb37c [upkeep-rules-2026-12-15]
+--- stderr
+exit code: 0

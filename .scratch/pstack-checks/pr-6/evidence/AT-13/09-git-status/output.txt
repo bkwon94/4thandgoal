@@ -1,0 +1,6 @@
+$ git status --short
+--- stdout
+AM scripts/planted.mjs
+AM scripts/planted.mk
+--- stderr
+exit code: 0

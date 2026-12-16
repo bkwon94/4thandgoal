@@ -1,0 +1,6 @@
+$ rg -n comment-sicko .claude/plugin/skills/build/SKILL.md .claude/plugin/skills/fix/SKILL.md
+--- stdout
+.claude/plugin/skills/build/SKILL.md:102:1. Start the pstack agent `pstack:comment-sicko` with the Agent tool, `subagent_type: pstack:comment-sicko`, in the worktree.
+.claude/plugin/skills/fix/SKILL.md:69:1. Start the pstack agent `pstack:comment-sicko` with the Agent tool, `subagent_type: pstack:comment-sicko`, in the worktree.
+--- stderr
+exit code: 0

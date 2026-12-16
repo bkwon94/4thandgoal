@@ -1,0 +1,21 @@
+$ env -u ANTHROPIC_API_KEY claude -p --agent pstack:comment-sicko --permission-mode acceptEdits 'The scope is the staged diff of this worktree against HEAD: scripts/planted.mjs and scripts/planted.mk. Keep each Python docstring.'
+--- stdout
+**Touched files**
+- `scripts/planted.mjs`
+- `scripts/planted.mk`
+
+**Deletions: 2 comments.** Both edits are unstaged. Run `git add` on both files to stage them.
+- `scripts/planted.mjs:3`: `// WARNING: do not remove, the count starts at zero and goes up by one`. It names no outside tool. The code below it already says all of it.
+- `scripts/planted.mk:4`: `# print the word planted`. The target says the same.
+
+**MUST KILL**
+- `next` in `scripts/planted.mjs`: the name hides that it adds one to the module-level `count`. Rename it, for example to `incrementCount`.
+
+**Skips**
+- `scripts/planted.mk:1-2`: the copyright line and the SPDX line are a license header. They crawl away.
+- Python docstrings: the scope has no Python file.
+
+I changed no application code and ran no tests.
+--- stderr
+Warning: Code Mode (experimental) isn't available: claude -p and Agent SDK apps get it only when CLAUDE_CODE_EXPERIMENTAL_CODE_MODE is in the env block of --settings (the SDK's settings option). Starting with the ordinary tools.
+exit code: 0

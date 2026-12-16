@@ -1,0 +1,11 @@
+$ cat scripts/planted.mjs
+--- stdout
+let count = 0;
+
+// WARNING: do not remove, the count starts at zero and goes up by one
+export function next() {
+  count += 1;
+  return count;
+}
+--- stderr
+exit code: 0

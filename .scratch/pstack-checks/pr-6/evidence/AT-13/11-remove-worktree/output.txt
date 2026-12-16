@@ -1,0 +1,5 @@
+$ python3 scripts/worktree.py --remove pstack-checks-at13 --force
+--- stdout
+Removed /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/pstack-checks-at13.
+--- stderr
+exit code: 0
