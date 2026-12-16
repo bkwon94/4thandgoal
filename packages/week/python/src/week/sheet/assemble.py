@@ -22,7 +22,7 @@ from league.models import (
 )
 from league.provider.sleeper import fetch_news
 from league.snapshot import Snapshot
-from week.sheet import awards, drops, leaders, matchups, next_week, standings, week
+from week.sheet import awards, bracket, drops, leaders, matchups, next_week, standings, week
 from week.sheet.base import EDITION_CHAPTERS, Context, sentence_range, week_dates
 from week.sheet.port import ChapterSource
 
@@ -31,6 +31,7 @@ from week.sheet.port import ChapterSource
 # needs no file and no clock. Every group takes the client, so the assembly calls each group the same way.
 FACT_GROUPS: tuple[Callable[[Context, Client], list[Fact]], ...] = (
     week.facts, standings.facts, matchups.facts, awards.facts, next_week.facts, leaders.facts, drops.facts,
+    bracket.facts,
 )
 # A chapter cites at most this many facts with an ID that starts with "H." or "P.", so the writer
 # stays focused. The cap does not cover the position-rank facts.
@@ -99,13 +100,16 @@ def chapters(c: Context, facts: dict[str, Fact]) -> list[Chapter]:
         return [f"S.{c.by_rank[r].rank}" for r in rosters]
 
     def motw() -> list[Chapter]:
-        pair = roster_ids[c.pick.matchup_id]
+        pick = c.pick
+        if pick is None:
+            return []
+        pair = roster_ids[pick.matchup_id]
         return [make(
             "motw", "Matchup of the Week",
-            _with_prefix(facts, f"M{c.pick.matchup_id}.") + ["PICK"] + standings_ids(pair)
+            _with_prefix(facts, f"M{pick.matchup_id}.") + ["PICK"] + standings_ids(pair)
             + [f"RANK.{p}" for p in started_ids(pair)]
             + _history_ids(facts, pair, HISTORY_KINDS, started_ids(pair))
-            + drop_ids(lambda d: d.matchup_id == c.pick.matchup_id) + injury_ids(started_ids(pair)),
+            + drop_ids(lambda d: d.matchup_id == pick.matchup_id) + injury_ids(started_ids(pair)),
             pair, "motw",
         )]
 
@@ -151,11 +155,16 @@ def chapters(c: Context, facts: dict[str, Fact]) -> list[Chapter]:
             players=[leader.line.name for leader in c.leaders],
         )]
 
+    def fee_ids(rosters) -> list[str]:
+        # The fee rule and the fee of each team of `rosters` that owes one. A client with no fees has no FEE facts.
+        return [fid for fid in ["FEE.rule", *(f"FEE.{r}" for r in rosters)] if fid in facts]
+
     def recaps() -> list[Chapter]:
         return [
             make(
                 f"recap_{mid}", " vs ".join(c.team(r) for r in pair),
                 _with_prefix(facts, f"M{mid}.") + standings_ids(pair)
+                + (fee_ids(pair) if mid in c.toilet_bowl else [])
                 + _history_ids(facts, pair, HISTORY_KINDS, started_ids(pair))
                 + drop_ids(lambda d, mid=mid: d.matchup_id == mid) + injury_ids(started_ids(pair)),
                 pair, "recap",
@@ -186,6 +195,24 @@ def chapters(c: Context, facts: dict[str, Fact]) -> list[Chapter]:
             all_rosters, "next_week", players=players_of(all_rosters) + bye_players,
         )]
 
+    def champion() -> list[Chapter]:
+        if "BR.champion" not in facts:
+            return []
+        rosters = [r for r in all_rosters if c.team(r) in facts["BR.champion"].teams]
+        final = [f"M{mid}.result" for mid, pair in roster_ids.items() if set(pair) <= set(rosters)]
+        return [make("champion", "Champion", ["BR.champion", "PL.1", "PL.2", *final], rosters, "champion", players=[])]
+
+    def places() -> list[Chapter]:
+        if c.places is None:
+            return []
+        return [make("places", "Final Places", _with_prefix(facts, "PL.", "FEE."), all_rosters, "places", players=[])]
+
+    def bracket_next_week() -> list[Chapter]:
+        ids = _with_prefix(facts, "NX.", "S.", "FEE.")
+        if not any(fid.startswith("NX.") for fid in ids):
+            return []
+        return [make("next_week", "Next Week", ids, all_rosters, "next_week", players=players_of(all_rosters))]
+
     builders: dict[str, Callable[[], list[Chapter]]] = {
         "motw": motw,
         "game_changer": game_changer,
@@ -193,7 +220,9 @@ def chapters(c: Context, facts: dict[str, Fact]) -> list[Chapter]:
         "position_leaders": position_leaders,
         "recap": recaps,
         "median": median,
-        "next_week": next_week_chapter,
+        "next_week": next_week_chapter if c.brackets is None else bracket_next_week,
+        "champion": champion,
+        "places": places,
     }
     out = [chapter for key in EDITION_CHAPTERS[c.edition] for chapter in builders[key]()]
     # Each chapter source of the chapter port adds its chapter last, such as the rankings chapter.
@@ -241,6 +270,9 @@ def build_bundle(
         trade_players={pid: c.lines[pid].name for t in c.trades for pid in t.adds if pid in c.lines},
         drops=c.drops,
         drop_source=("nflverse" if c.nfl_up else "sleeper") if c.drops else "none",
+        brackets=c.brackets,
+        places=c.places,
+        fees=c.fees,
     )
     return Bundle(data=data, sheet=FactSheet(facts=facts, chapters=chapters(c, facts)), odds=c.odds)
 

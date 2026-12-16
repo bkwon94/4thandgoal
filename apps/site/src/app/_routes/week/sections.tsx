@@ -40,20 +40,21 @@ const always = () => true;
 const motw: WeekSection = {
   id: "motw",
   label: "Matchup of the Week",
-  show: always,
-  render: ({ page }) => (
-    <MatchupOfTheWeek
-      week={page.week}
-      dates={page.dates}
-      publishDate={page.publish_date}
-      pick={page.pick}
-      avatars={page.avatars}
-      headshots={page.headshots}
-      blurb={page.blurbs.motw}
-      // The hero of the Matchup is the first hero of the page, so it draws the scene of the week (decision 07).
-      scene={matchupScene(page)}
-    />
-  ),
+  show: ({ page }) => page.pick !== null,
+  render: ({ page }) =>
+    page.pick && (
+      <MatchupOfTheWeek
+        week={page.week}
+        dates={page.dates}
+        publishDate={page.publish_date}
+        pick={page.pick}
+        avatars={page.avatars}
+        headshots={page.headshots}
+        blurb={page.blurbs.motw ?? ""}
+        // The hero of the Matchup is the first hero of the page, so it draws the scene of the week (decision 07).
+        scene={matchupScene({ ...page, pick: page.pick })}
+      />
+    ),
 };
 
 const numbers: WeekSection = {
@@ -139,7 +140,7 @@ const standings: WeekSection = {
   show: always,
   render: ({ page, managersHref }) => (
     <Standings
-      table={page.table}
+      table={page.table ?? []}
       avatars={page.avatars}
       managersHref={managersHref}
       hasMedianGame={page.median !== null}
@@ -160,6 +161,9 @@ const nextWeek: WeekSection = {
     />
   ),
 };
+
+/* The last playoff week has no next week, so its Next week shows only with a game. */
+const playoffNextWeek: WeekSection = { ...nextWeek, show: ({ page }) => page.next.length > 0 };
 
 /* The tile of a package, such as the Sim tile, as a section. A week with no data for it has no tile. */
 export function tileSection({
@@ -187,6 +191,9 @@ export const EDITIONS: Record<Edition, (tiles: WeekSection[]) => WeekSection[]> 
     ...tiles,
     nextWeek,
   ],
+  /* The bracket, the champion, and the final places come in their own sections. Until then the playoff week shows the
+     sections of the regular week that hold for it, in the order of the playoff edition. */
+  playoff: () => [gameChanger, awards, leaders, playoffNextWeek],
 };
 
 export function EditionColumn({

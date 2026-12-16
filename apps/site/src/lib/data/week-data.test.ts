@@ -26,7 +26,7 @@ describe("loadWeek", () => {
     const page = loadWeek("2026", "week-06");
     expect(page.week).toBe(6);
     expect(page.season).toBe(2026);
-    expect(page.pick.sides[0].team.name).toBe("behold the lamb");
+    expect(page.pick?.sides[0].team.name).toBe("behold the lamb");
     expect(page.avatars["10"]).toBe("avatars/10.jpg");
   });
 });

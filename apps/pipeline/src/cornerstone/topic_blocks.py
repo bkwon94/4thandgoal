@@ -174,13 +174,18 @@ def _starters(lines: list[PlayerLine]) -> list[tuple[str, MatchupPlayer]]:
     return [(line.slot, _played(line)) for line in started if line.slot]
 
 
-def last_matchup_block(rid: int, week: Week) -> MatchupBlock | None:
-    """The matchup card of the played game of one team, with the final scores, from the parsed raw week.
-    None when the team had no game."""
-    game = next((m for m in week.matchups if rid in (m.a.roster_id, m.b.roster_id)), None)
+def last_matchup_block(rid: int, week: Week, page: dict) -> MatchupBlock | None:
+    """The matchup card of the played game of one team, with the final scores. The pairs come from the games of
+    page.json, which in a playoff week are the bracket games, and the lineups from the parsed raw week. None when the
+    team had no game."""
+    game = next((m for m in page["matchups"] if any(s["team"]["roster_id"] == rid for s in m["sides"])), None)
     if game is None:
         return None
-    mine, other = (game.a, game.b) if game.a.roster_id == rid else (game.b, game.a)
+    them = next((s["team"]["roster_id"] for s in game["sides"] if s["team"]["roster_id"] != rid), None)
+    sides = week.sides or {s.roster_id: s for m in week.matchups for s in (m.a, m.b)}
+    if them is None or rid not in sides or them not in sides:
+        return None
+    mine, other = sides[rid], sides[them]
     return MatchupBlock(
         final=True,
         you=MatchupTeam(roster_id=mine.roster_id, name=week.teams[mine.roster_id].name, score=mine.points),
@@ -260,8 +265,9 @@ def ladder_block(rid: int, page: dict, ranked: dict | None, sim_page: dict | Non
     is the playoff line. `sim_page` is the page of the team in week-NN/sim.json, which gives the Finishes and the
     pill. None, as for a client with no sim package, gives neither."""
     odds = {r["roster_id"]: r["odds"]["playoff"] for r in (ranked or {}).get("rows", []) if r.get("odds")}
-    standings = sorted((entry["standing"] for entry in page["table"]), key=lambda s: s["rank"])
-    names = {entry["team"]["roster_id"]: entry["team"]["name"] for entry in page["table"]}
+    table = page.get("table") or []
+    standings = sorted((entry["standing"] for entry in table), key=lambda s: s["rank"])
+    names = {entry["team"]["roster_id"]: entry["team"]["name"] for entry in table}
     return LadderBlock(
         playoff_teams=sum(1 for s in standings if s["in_playoffs"]),
         rows=[LadderRow(roster_id=s["roster_id"], name=names[s["roster_id"]], rank=s["rank"],
@@ -275,7 +281,7 @@ def schedule_block(rid: int, page: dict, week: Week) -> ScheduleBlock | None:
     """The schedule strip of one team, from the pairs of the next week and of the weeks after it in the parsed raw
     `week`, and the standings of the table of page.json. A week with no game for the team, such as a bye, has no row.
     None when no week is left."""
-    standings = {entry["team"]["roster_id"]: entry["standing"] for entry in page["table"]}
+    standings = {entry["team"]["roster_id"]: entry["standing"] for entry in page.get("table") or []}
     weeks = {week.week + 1: week.next_matchups, **week.schedule}
     rows = []
     for number in sorted(weeks):

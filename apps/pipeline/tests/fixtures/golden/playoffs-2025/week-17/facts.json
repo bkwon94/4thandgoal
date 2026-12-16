@@ -1,0 +1,7726 @@
+{
+  "data": {
+    "season": 2025,
+    "week": 17,
+    "edition": "playoff",
+    "dates": "Dec 26 – Dec 30, 2025",
+    "publish_date": "Tue Dec 15, 2026",
+    "teams": {
+      "1": {
+        "roster_id": 1,
+        "name": "Pukachu",
+        "owner": "manager-1",
+        "avatar_url": null,
+        "wins": 9,
+        "losses": 5,
+        "points_for": 1622.8
+      },
+      "2": {
+        "roster_id": 2,
+        "name": "To Infinity and Bijan",
+        "owner": "manager-2",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1535.18
+      },
+      "3": {
+        "roster_id": 3,
+        "name": "toot toot",
+        "owner": "manager-3",
+        "avatar_url": null,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1356.3
+      },
+      "4": {
+        "roster_id": 4,
+        "name": "Mr. Steinfeld & Sons",
+        "owner": "manager-4",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1523.28
+      },
+      "5": {
+        "roster_id": 5,
+        "name": "Lieutenant Dan's Legs",
+        "owner": "manager-5",
+        "avatar_url": null,
+        "wins": 7,
+        "losses": 7,
+        "points_for": 1447.12
+      },
+      "6": {
+        "roster_id": 6,
+        "name": "Super Lamario Bros",
+        "owner": "manager-6",
+        "avatar_url": null,
+        "wins": 7,
+        "losses": 7,
+        "points_for": 1502.54
+      },
+      "7": {
+        "roster_id": 7,
+        "name": "Hooked on BoNix",
+        "owner": "manager-7",
+        "avatar_url": null,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1292.46
+      },
+      "8": {
+        "roster_id": 8,
+        "name": "Tet2 Holiday",
+        "owner": "manager-8",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1524.3
+      },
+      "9": {
+        "roster_id": 9,
+        "name": "Woody's World",
+        "owner": "manager-9",
+        "avatar_url": null,
+        "wins": 6,
+        "losses": 8,
+        "points_for": 1521.52
+      },
+      "10": {
+        "roster_id": 10,
+        "name": "TOP HEAVY",
+        "owner": "manager-10",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1427.14
+      },
+      "11": {
+        "roster_id": 11,
+        "name": "Worst Chase Scenario",
+        "owner": "manager-11",
+        "avatar_url": null,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1374.04
+      },
+      "12": {
+        "roster_id": 12,
+        "name": "Lil Fridge",
+        "owner": "manager-12",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1335.6
+      }
+    },
+    "matchups": [
+      {
+        "matchup_id": 6,
+        "winner": 8,
+        "loser": 1,
+        "score_w": 143.92,
+        "score_l": 80.04,
+        "margin": 63.88,
+        "top_scorer": {
+          "1": {
+            "player_id": "4892",
+            "name": "Baker Mayfield",
+            "position": "QB",
+            "nfl_team": "TB",
+            "points": 19.44,
+            "projection": 21.29,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "8": {
+            "player_id": "8183",
+            "name": "Brock Purdy",
+            "position": "QB",
+            "nfl_team": "SF",
+            "points": 37.92,
+            "projection": 23.24,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          }
+        },
+        "drivers": [],
+        "swing": [],
+        "bench_regret": [],
+        "recent_moves": [
+          {
+            "player_id": "9480",
+            "roster_id": 1,
+            "kind": "waiver",
+            "week": 16,
+            "bid": 40
+          }
+        ]
+      },
+      {
+        "matchup_id": 7,
+        "winner": 2,
+        "loser": 4,
+        "score_w": 127.18,
+        "score_l": 77.58,
+        "margin": 49.6,
+        "top_scorer": {
+          "2": {
+            "player_id": "9509",
+            "name": "Bijan Robinson",
+            "position": "RB",
+            "nfl_team": "ATL",
+            "points": 37.4,
+            "projection": 17.94,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "4": {
+            "player_id": "4984",
+            "name": "Josh Allen",
+            "position": "QB",
+            "nfl_team": "BUF",
+            "points": 23.18,
+            "projection": 23.58,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          }
+        },
+        "drivers": [],
+        "swing": [],
+        "bench_regret": [],
+        "recent_moves": [
+          {
+            "player_id": "PIT",
+            "roster_id": 2,
+            "kind": "free_agent",
+            "week": 17,
+            "bid": null
+          },
+          {
+            "player_id": "CIN",
+            "roster_id": 4,
+            "kind": "free_agent",
+            "week": 16,
+            "bid": null
+          }
+        ]
+      },
+      {
+        "matchup_id": 106,
+        "winner": 7,
+        "loser": 3,
+        "score_w": 102.9,
+        "score_l": 66.5,
+        "margin": 36.4,
+        "top_scorer": {
+          "3": {
+            "player_id": "8150",
+            "name": "Kyren Williams",
+            "position": "RB",
+            "nfl_team": "LAR",
+            "points": 14.5,
+            "projection": 12.42,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "7": {
+            "player_id": "11560",
+            "name": "Caleb Williams",
+            "position": "QB",
+            "nfl_team": "CHI",
+            "points": 23.0,
+            "projection": 18.71,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          }
+        },
+        "drivers": [],
+        "swing": [],
+        "bench_regret": [],
+        "recent_moves": [
+          {
+            "player_id": "NE",
+            "roster_id": 7,
+            "kind": "waiver",
+            "week": 16,
+            "bid": 0
+          },
+          {
+            "player_id": "4147",
+            "roster_id": 7,
+            "kind": "free_agent",
+            "week": 16,
+            "bid": null
+          }
+        ]
+      },
+      {
+        "matchup_id": 107,
+        "winner": 11,
+        "loser": 5,
+        "score_w": 94.94,
+        "score_l": 88.26,
+        "margin": 6.68,
+        "top_scorer": {
+          "5": {
+            "player_id": "421",
+            "name": "Matthew Stafford",
+            "position": "QB",
+            "nfl_team": "LAR",
+            "points": 15.76,
+            "projection": 21.4,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "11": {
+            "player_id": "11564",
+            "name": "Drake Maye",
+            "position": "QB",
+            "nfl_team": "NE",
+            "points": 32.44,
+            "projection": 22.91,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": "Out",
+            "injury_body_part": "Ankle"
+          }
+        },
+        "drivers": [
+          {
+            "player_id": "11564",
+            "name": "Drake Maye",
+            "position": "QB",
+            "nfl_team": "NE",
+            "points": 32.44,
+            "projection": 22.91,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": "Out",
+            "injury_body_part": "Ankle"
+          },
+          {
+            "player_id": "GB",
+            "name": "Green Bay Packers",
+            "position": "DEF",
+            "nfl_team": "GB",
+            "points": -3.0,
+            "projection": 6.3,
+            "season_avg": null,
+            "started": true,
+            "slot": "DEF",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          {
+            "player_id": "PHI",
+            "name": "Philadelphia Eagles",
+            "position": "DEF",
+            "nfl_team": "PHI",
+            "points": 14.0,
+            "projection": 5.7,
+            "season_avg": null,
+            "started": true,
+            "slot": "DEF",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          {
+            "player_id": "8676",
+            "name": "Rashid Shaheed",
+            "position": "WR",
+            "nfl_team": "SEA",
+            "points": 1.3,
+            "projection": 8.65,
+            "season_avg": null,
+            "started": true,
+            "slot": "FLEX",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          {
+            "player_id": "8148",
+            "name": "Jameson Williams",
+            "position": "WR",
+            "nfl_team": "DET",
+            "points": 4.7,
+            "projection": 11.43,
+            "season_avg": null,
+            "started": true,
+            "slot": "FLEX",
+            "injury_status": null,
+            "injury_body_part": null
+          }
+        ],
+        "swing": [
+          {
+            "player_id": "11564",
+            "name": "Drake Maye",
+            "position": "QB",
+            "nfl_team": "NE",
+            "points": 32.44,
+            "projection": 22.91,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": "Out",
+            "injury_body_part": "Ankle"
+          },
+          {
+            "player_id": "7564",
+            "name": "Ja'Marr Chase",
+            "position": "WR",
+            "nfl_team": "CIN",
+            "points": 21.5,
+            "projection": 16.43,
+            "season_avg": null,
+            "started": true,
+            "slot": "WR",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          {
+            "player_id": "12489",
+            "name": "RJ Harvey",
+            "position": "RB",
+            "nfl_team": "DEN",
+            "points": 16.1,
+            "projection": 12.38,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          {
+            "player_id": "8137",
+            "name": "George Pickens",
+            "position": "WR",
+            "nfl_team": "DAL",
+            "points": 9.8,
+            "projection": 14.72,
+            "season_avg": null,
+            "started": true,
+            "slot": "WR",
+            "injury_status": null,
+            "injury_body_part": null
+          }
+        ],
+        "bench_regret": [
+          [
+            {
+              "player_id": "12533",
+              "name": "Jacory Croskey-Merritt",
+              "position": "RB",
+              "nfl_team": "WAS",
+              "points": 22.5,
+              "projection": 11.69,
+              "season_avg": null,
+              "started": false,
+              "slot": null,
+              "injury_status": null,
+              "injury_body_part": null
+            },
+            {
+              "player_id": "7567",
+              "name": "Kenny Gainwell",
+              "position": "RB",
+              "nfl_team": "TB",
+              "points": 5.3,
+              "projection": 10.72,
+              "season_avg": null,
+              "started": true,
+              "slot": "RB",
+              "injury_status": "IR",
+              "injury_body_part": "Shoulder"
+            }
+          ]
+        ],
+        "recent_moves": []
+      }
+    ],
+    "median": null,
+    "table": [
+      {
+        "rank": 1,
+        "roster_id": 1,
+        "wins": 9,
+        "losses": 5,
+        "points_for": 1622.8,
+        "in_playoffs": true,
+        "games_from_cut": 1,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      {
+        "rank": 2,
+        "roster_id": 2,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1535.18,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      {
+        "rank": 3,
+        "roster_id": 8,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1524.3,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      {
+        "rank": 4,
+        "roster_id": 4,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1523.28,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      {
+        "rank": 5,
+        "roster_id": 10,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1427.14,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      {
+        "rank": 6,
+        "roster_id": 12,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1335.6,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      {
+        "rank": 7,
+        "roster_id": 6,
+        "wins": 7,
+        "losses": 7,
+        "points_for": 1502.54,
+        "in_playoffs": false,
+        "games_from_cut": -1,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      {
+        "rank": 8,
+        "roster_id": 5,
+        "wins": 7,
+        "losses": 7,
+        "points_for": 1447.12,
+        "in_playoffs": false,
+        "games_from_cut": -1,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      {
+        "rank": 9,
+        "roster_id": 9,
+        "wins": 6,
+        "losses": 8,
+        "points_for": 1521.52,
+        "in_playoffs": false,
+        "games_from_cut": -2,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      {
+        "rank": 10,
+        "roster_id": 11,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1374.04,
+        "in_playoffs": false,
+        "games_from_cut": -3,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      {
+        "rank": 11,
+        "roster_id": 3,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1356.3,
+        "in_playoffs": false,
+        "games_from_cut": -3,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      {
+        "rank": 12,
+        "roster_id": 7,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1292.46,
+        "in_playoffs": false,
+        "games_from_cut": -3,
+        "schedule_strength": null,
+        "strength_rank": null
+      }
+    ],
+    "awards": [
+      {
+        "key": "game_changer",
+        "line": {
+          "player_id": "11564",
+          "name": "Drake Maye",
+          "position": "QB",
+          "nfl_team": "NE",
+          "points": 32.44,
+          "projection": 22.91,
+          "season_avg": null,
+          "started": true,
+          "slot": "QB",
+          "injury_status": "Out",
+          "injury_body_part": "Ankle"
+        },
+        "roster_id": 11,
+        "matchup_id": 107,
+        "reason": "Drake Maye scored 32.44 on a 22.91 projection, 9.53 over, for the higher score of a toilet bowl game, by 6.68."
+      },
+      {
+        "key": "top_scorer",
+        "line": {
+          "player_id": "8183",
+          "name": "Brock Purdy",
+          "position": "QB",
+          "nfl_team": "SF",
+          "points": 37.92,
+          "projection": 23.24,
+          "season_avg": null,
+          "started": true,
+          "slot": "QB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "roster_id": 8,
+        "matchup_id": 6,
+        "reason": "Brock Purdy scored 37.92, the most of any starter this week."
+      },
+      {
+        "key": "mvb",
+        "line": {
+          "player_id": "12533",
+          "name": "Jacory Croskey-Merritt",
+          "position": "RB",
+          "nfl_team": "WAS",
+          "points": 22.5,
+          "projection": 11.69,
+          "season_avg": null,
+          "started": false,
+          "slot": null,
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "roster_id": 5,
+        "matchup_id": 107,
+        "reason": "Jacory Croskey-Merritt scored 22.5 on the bench, the most of any bench player this week."
+      },
+      {
+        "key": "underperformer",
+        "line": {
+          "player_id": "3163",
+          "name": "Jared Goff",
+          "position": "QB",
+          "nfl_team": "DET",
+          "points": 4.08,
+          "projection": 18.99,
+          "season_avg": null,
+          "started": true,
+          "slot": "QB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "roster_id": 2,
+        "matchup_id": 7,
+        "reason": "Jared Goff scored 4.08 on a 18.99 projection, 14.91 under."
+      },
+      {
+        "key": "overachiever",
+        "line": {
+          "player_id": "9509",
+          "name": "Bijan Robinson",
+          "position": "RB",
+          "nfl_team": "ATL",
+          "points": 37.4,
+          "projection": 17.94,
+          "season_avg": null,
+          "started": true,
+          "slot": "RB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "roster_id": 2,
+        "matchup_id": 7,
+        "reason": "Bijan Robinson scored 37.4 on a 17.94 projection, 19.46 over."
+      }
+    ],
+    "pick": null,
+    "next": [],
+    "history": [
+      {
+        "roster_id": 1,
+        "high": 162.1,
+        "low": 77.54,
+        "weeks_over": {
+          "100": 12,
+          "110": 10,
+          "120": 6
+        },
+        "new_high": false,
+        "new_low": false,
+        "average": 115.91,
+        "trend": null,
+        "streak": -1
+      },
+      {
+        "roster_id": 2,
+        "high": 148.62,
+        "low": 59.7,
+        "weeks_over": {
+          "100": 11,
+          "110": 8,
+          "120": 6
+        },
+        "new_high": false,
+        "new_low": false,
+        "average": 109.66,
+        "trend": null,
+        "streak": 1
+      },
+      {
+        "roster_id": 3,
+        "high": 121.02,
+        "low": 63.42,
+        "weeks_over": {
+          "100": 6,
+          "110": 5,
+          "120": 2
+        },
+        "new_high": false,
+        "new_low": false,
+        "average": 96.88,
+        "trend": null,
+        "streak": 0
+      },
+      {
+        "roster_id": 4,
+        "high": 129.34,
+        "low": 64.22,
+        "weeks_over": {
+          "100": 12,
+          "110": 8,
+          "120": 4
+        },
+        "new_high": false,
+        "new_low": false,
+        "average": 108.81,
+        "trend": null,
+        "streak": -2
+      },
+      {
+        "roster_id": 5,
+        "high": 141.74,
+        "low": 62.22,
+        "weeks_over": {
+          "100": 9,
+          "110": 6,
+          "120": 5
+        },
+        "new_high": false,
+        "new_low": false,
+        "average": 103.37,
+        "trend": null,
+        "streak": 0
+      },
+      {
+        "roster_id": 7,
+        "high": 136.54,
+        "low": 58.8,
+        "weeks_over": {
+          "100": 6,
+          "110": 2,
+          "120": 1
+        },
+        "new_high": false,
+        "new_low": false,
+        "average": 92.32,
+        "trend": null,
+        "streak": 0
+      },
+      {
+        "roster_id": 8,
+        "high": 174.28,
+        "low": 78.72,
+        "weeks_over": {
+          "100": 14,
+          "110": 9,
+          "120": 6
+        },
+        "new_high": false,
+        "new_low": false,
+        "average": 108.88,
+        "trend": null,
+        "streak": 4
+      },
+      {
+        "roster_id": 11,
+        "high": 119.08,
+        "low": 72.72,
+        "weeks_over": {
+          "100": 10,
+          "110": 2,
+          "120": 0
+        },
+        "new_high": false,
+        "new_low": false,
+        "average": 98.15,
+        "trend": null,
+        "streak": 0
+      }
+    ],
+    "ranks": [
+      {
+        "player_id": "9509",
+        "position": "RB",
+        "rank": 1,
+        "of": 21
+      },
+      {
+        "player_id": "9753",
+        "position": "RB",
+        "rank": 2,
+        "of": 21
+      },
+      {
+        "player_id": "6790",
+        "position": "RB",
+        "rank": 3,
+        "of": 21
+      },
+      {
+        "player_id": "8155",
+        "position": "RB",
+        "rank": 4,
+        "of": 21
+      },
+      {
+        "player_id": "12489",
+        "position": "RB",
+        "rank": 5,
+        "of": 21
+      },
+      {
+        "player_id": "12507",
+        "position": "RB",
+        "rank": 6,
+        "of": 21
+      },
+      {
+        "player_id": "6813",
+        "position": "RB",
+        "rank": 7,
+        "of": 21
+      },
+      {
+        "player_id": "8150",
+        "position": "RB",
+        "rank": 8,
+        "of": 21
+      },
+      {
+        "player_id": "4199",
+        "position": "RB",
+        "rank": 9,
+        "of": 21
+      },
+      {
+        "player_id": "9226",
+        "position": "RB",
+        "rank": 10,
+        "of": 21
+      },
+      {
+        "player_id": "7588",
+        "position": "RB",
+        "rank": 11,
+        "of": 21
+      },
+      {
+        "player_id": "5967",
+        "position": "RB",
+        "rank": 12,
+        "of": 21
+      },
+      {
+        "player_id": "7543",
+        "position": "RB",
+        "rank": 13,
+        "of": 21
+      },
+      {
+        "player_id": "4147",
+        "position": "RB",
+        "rank": 14,
+        "of": 21
+      },
+      {
+        "player_id": "8228",
+        "position": "RB",
+        "rank": 15,
+        "of": 21
+      },
+      {
+        "player_id": "11584",
+        "position": "RB",
+        "rank": 16,
+        "of": 21
+      },
+      {
+        "player_id": "7567",
+        "position": "RB",
+        "rank": 17,
+        "of": 21
+      },
+      {
+        "player_id": "7607",
+        "position": "RB",
+        "rank": 18,
+        "of": 21
+      },
+      {
+        "player_id": "5892",
+        "position": "RB",
+        "rank": 19,
+        "of": 21
+      },
+      {
+        "player_id": "8132",
+        "position": "RB",
+        "rank": 20,
+        "of": 21
+      },
+      {
+        "player_id": "5850",
+        "position": "RB",
+        "rank": 21,
+        "of": 21
+      },
+      {
+        "player_id": "8183",
+        "position": "QB",
+        "rank": 1,
+        "of": 8
+      },
+      {
+        "player_id": "11564",
+        "position": "QB",
+        "rank": 2,
+        "of": 8
+      },
+      {
+        "player_id": "4984",
+        "position": "QB",
+        "rank": 3,
+        "of": 8
+      },
+      {
+        "player_id": "11560",
+        "position": "QB",
+        "rank": 4,
+        "of": 8
+      },
+      {
+        "player_id": "4892",
+        "position": "QB",
+        "rank": 5,
+        "of": 8
+      },
+      {
+        "player_id": "421",
+        "position": "QB",
+        "rank": 6,
+        "of": 8
+      },
+      {
+        "player_id": "3163",
+        "position": "QB",
+        "rank": 7,
+        "of": 8
+      },
+      {
+        "player_id": "5870",
+        "position": "QB",
+        "rank": 8,
+        "of": 8
+      },
+      {
+        "player_id": "12519",
+        "position": "WR",
+        "rank": 1,
+        "of": 27
+      },
+      {
+        "player_id": "7564",
+        "position": "WR",
+        "rank": 2,
+        "of": 27
+      },
+      {
+        "player_id": "8126",
+        "position": "WR",
+        "rank": 3,
+        "of": 27
+      },
+      {
+        "player_id": "9487",
+        "position": "WR",
+        "rank": 4,
+        "of": 27
+      },
+      {
+        "player_id": "9493",
+        "position": "WR",
+        "rank": 5,
+        "of": 27
+      },
+      {
+        "player_id": "9488",
+        "position": "WR",
+        "rank": 6,
+        "of": 27
+      },
+      {
+        "player_id": "9997",
+        "position": "WR",
+        "rank": 7,
+        "of": 27
+      },
+      {
+        "player_id": "2216",
+        "position": "WR",
+        "rank": 8,
+        "of": 27
+      },
+      {
+        "player_id": "5872",
+        "position": "WR",
+        "rank": 9,
+        "of": 27
+      },
+      {
+        "player_id": "8137",
+        "position": "WR",
+        "rank": 10,
+        "of": 27
+      },
+      {
+        "player_id": "5859",
+        "position": "WR",
+        "rank": 11,
+        "of": 27
+      },
+      {
+        "player_id": "6801",
+        "position": "WR",
+        "rank": 12,
+        "of": 27
+      },
+      {
+        "player_id": "10213",
+        "position": "WR",
+        "rank": 13,
+        "of": 27
+      },
+      {
+        "player_id": "6786",
+        "position": "WR",
+        "rank": 14,
+        "of": 27
+      },
+      {
+        "player_id": "8134",
+        "position": "WR",
+        "rank": 15,
+        "of": 27
+      },
+      {
+        "player_id": "11631",
+        "position": "WR",
+        "rank": 16,
+        "of": 27
+      },
+      {
+        "player_id": "6794",
+        "position": "WR",
+        "rank": 17,
+        "of": 27
+      },
+      {
+        "player_id": "5947",
+        "position": "WR",
+        "rank": 18,
+        "of": 27
+      },
+      {
+        "player_id": "8148",
+        "position": "WR",
+        "rank": 19,
+        "of": 27
+      },
+      {
+        "player_id": "9500",
+        "position": "WR",
+        "rank": 20,
+        "of": 27
+      },
+      {
+        "player_id": "7525",
+        "position": "WR",
+        "rank": 21,
+        "of": 27
+      },
+      {
+        "player_id": "6819",
+        "position": "WR",
+        "rank": 22,
+        "of": 27
+      },
+      {
+        "player_id": "8676",
+        "position": "WR",
+        "rank": 23,
+        "of": 27
+      },
+      {
+        "player_id": "12526",
+        "position": "WR",
+        "rank": 24,
+        "of": 27
+      },
+      {
+        "player_id": "8112",
+        "position": "WR",
+        "rank": 25,
+        "of": 27
+      },
+      {
+        "player_id": "7526",
+        "position": "WR",
+        "rank": 26,
+        "of": 27
+      },
+      {
+        "player_id": "8142",
+        "position": "WR",
+        "rank": 27,
+        "of": 27
+      },
+      {
+        "player_id": "8130",
+        "position": "TE",
+        "rank": 1,
+        "of": 8
+      },
+      {
+        "player_id": "3214",
+        "position": "TE",
+        "rank": 2,
+        "of": 8
+      },
+      {
+        "player_id": "7002",
+        "position": "TE",
+        "rank": 3,
+        "of": 8
+      },
+      {
+        "player_id": "12493",
+        "position": "TE",
+        "rank": 4,
+        "of": 8
+      },
+      {
+        "player_id": "12506",
+        "position": "TE",
+        "rank": 5,
+        "of": 8
+      },
+      {
+        "player_id": "5022",
+        "position": "TE",
+        "rank": 6,
+        "of": 8
+      },
+      {
+        "player_id": "9480",
+        "position": "TE",
+        "rank": 7,
+        "of": 8
+      },
+      {
+        "player_id": "1466",
+        "position": "TE",
+        "rank": 8,
+        "of": 8
+      },
+      {
+        "player_id": "PHI",
+        "position": "DEF",
+        "rank": 1,
+        "of": 8
+      },
+      {
+        "player_id": "SEA",
+        "position": "DEF",
+        "rank": 2,
+        "of": 8
+      },
+      {
+        "player_id": "PIT",
+        "position": "DEF",
+        "rank": 3,
+        "of": 8
+      },
+      {
+        "player_id": "HOU",
+        "position": "DEF",
+        "rank": 4,
+        "of": 8
+      },
+      {
+        "player_id": "LAR",
+        "position": "DEF",
+        "rank": 5,
+        "of": 8
+      },
+      {
+        "player_id": "NE",
+        "position": "DEF",
+        "rank": 6,
+        "of": 8
+      },
+      {
+        "player_id": "CIN",
+        "position": "DEF",
+        "rank": 7,
+        "of": 8
+      },
+      {
+        "player_id": "GB",
+        "position": "DEF",
+        "rank": 8,
+        "of": 8
+      }
+    ],
+    "leaders": [
+      {
+        "line": {
+          "player_id": "8183",
+          "name": "Brock Purdy",
+          "position": "QB",
+          "nfl_team": "SF",
+          "points": 37.92,
+          "projection": 23.24,
+          "season_avg": null,
+          "started": true,
+          "slot": "QB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "QB",
+        "rank": 1,
+        "of": 8,
+        "roster_id": 8
+      },
+      {
+        "line": {
+          "player_id": "11564",
+          "name": "Drake Maye",
+          "position": "QB",
+          "nfl_team": "NE",
+          "points": 32.44,
+          "projection": 22.91,
+          "season_avg": null,
+          "started": true,
+          "slot": "QB",
+          "injury_status": "Out",
+          "injury_body_part": "Ankle"
+        },
+        "position": "QB",
+        "rank": 2,
+        "of": 8,
+        "roster_id": 11
+      },
+      {
+        "line": {
+          "player_id": "4984",
+          "name": "Josh Allen",
+          "position": "QB",
+          "nfl_team": "BUF",
+          "points": 23.18,
+          "projection": 23.58,
+          "season_avg": null,
+          "started": true,
+          "slot": "QB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "QB",
+        "rank": 3,
+        "of": 8,
+        "roster_id": 4
+      },
+      {
+        "line": {
+          "player_id": "11560",
+          "name": "Caleb Williams",
+          "position": "QB",
+          "nfl_team": "CHI",
+          "points": 23.0,
+          "projection": 18.71,
+          "season_avg": null,
+          "started": true,
+          "slot": "QB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "QB",
+        "rank": 4,
+        "of": 8,
+        "roster_id": 7
+      },
+      {
+        "line": {
+          "player_id": "4892",
+          "name": "Baker Mayfield",
+          "position": "QB",
+          "nfl_team": "TB",
+          "points": 19.44,
+          "projection": 21.29,
+          "season_avg": null,
+          "started": true,
+          "slot": "QB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "QB",
+        "rank": 5,
+        "of": 8,
+        "roster_id": 1
+      },
+      {
+        "line": {
+          "player_id": "9509",
+          "name": "Bijan Robinson",
+          "position": "RB",
+          "nfl_team": "ATL",
+          "points": 37.4,
+          "projection": 17.94,
+          "season_avg": null,
+          "started": true,
+          "slot": "RB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "RB",
+        "rank": 1,
+        "of": 21,
+        "roster_id": 2
+      },
+      {
+        "line": {
+          "player_id": "9753",
+          "name": "Zach Charbonnet",
+          "position": "RB",
+          "nfl_team": "SEA",
+          "points": 25.2,
+          "projection": 8.73,
+          "season_avg": null,
+          "started": true,
+          "slot": "FLEX",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "RB",
+        "rank": 2,
+        "of": 21,
+        "roster_id": 2
+      },
+      {
+        "line": {
+          "player_id": "6790",
+          "name": "D'Andre Swift",
+          "position": "RB",
+          "nfl_team": "CHI",
+          "points": 20.9,
+          "projection": 10.98,
+          "season_avg": null,
+          "started": true,
+          "slot": "RB",
+          "injury_status": "Out",
+          "injury_body_part": "Knee"
+        },
+        "position": "RB",
+        "rank": 3,
+        "of": 21,
+        "roster_id": 7
+      },
+      {
+        "line": {
+          "player_id": "8155",
+          "name": "Breece Hall",
+          "position": "RB",
+          "nfl_team": "NYJ",
+          "points": 19.9,
+          "projection": 11.94,
+          "season_avg": null,
+          "started": true,
+          "slot": "RB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "RB",
+        "rank": 4,
+        "of": 21,
+        "roster_id": 2
+      },
+      {
+        "line": {
+          "player_id": "12489",
+          "name": "RJ Harvey",
+          "position": "RB",
+          "nfl_team": "DEN",
+          "points": 16.1,
+          "projection": 12.38,
+          "season_avg": null,
+          "started": true,
+          "slot": "RB",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "RB",
+        "rank": 5,
+        "of": 21,
+        "roster_id": 11
+      },
+      {
+        "line": {
+          "player_id": "12519",
+          "name": "Luther Burden III",
+          "position": "WR",
+          "nfl_team": "CHI",
+          "points": 23.8,
+          "projection": 8.01,
+          "season_avg": null,
+          "started": true,
+          "slot": "FLEX",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "WR",
+        "rank": 1,
+        "of": 27,
+        "roster_id": 8
+      },
+      {
+        "line": {
+          "player_id": "7564",
+          "name": "Ja'Marr Chase",
+          "position": "WR",
+          "nfl_team": "CIN",
+          "points": 21.5,
+          "projection": 16.43,
+          "season_avg": null,
+          "started": true,
+          "slot": "WR",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "WR",
+        "rank": 2,
+        "of": 27,
+        "roster_id": 11
+      },
+      {
+        "line": {
+          "player_id": "8126",
+          "name": "Wan'Dale Robinson",
+          "position": "WR",
+          "nfl_team": "TEN",
+          "points": 16.8,
+          "projection": 10.62,
+          "season_avg": null,
+          "started": true,
+          "slot": "FLEX",
+          "injury_status": "IR",
+          "injury_body_part": "Ankle"
+        },
+        "position": "WR",
+        "rank": 3,
+        "of": 27,
+        "roster_id": 7
+      },
+      {
+        "line": {
+          "player_id": "9487",
+          "name": "Parker Washington",
+          "position": "WR",
+          "nfl_team": "JAX",
+          "points": 15.0,
+          "projection": 7.61,
+          "season_avg": null,
+          "started": true,
+          "slot": "FLEX",
+          "injury_status": "Out",
+          "injury_body_part": "Shoulder - AC Joint"
+        },
+        "position": "WR",
+        "rank": 4,
+        "of": 27,
+        "roster_id": 7
+      },
+      {
+        "line": {
+          "player_id": "9493",
+          "name": "Puka Nacua",
+          "position": "WR",
+          "nfl_team": "LAR",
+          "points": 13.2,
+          "projection": 19.67,
+          "season_avg": null,
+          "started": true,
+          "slot": "FLEX",
+          "injury_status": "IR",
+          "injury_body_part": "Knee - MCL"
+        },
+        "position": "WR",
+        "rank": 5,
+        "of": 27,
+        "roster_id": 1
+      },
+      {
+        "line": {
+          "player_id": "8130",
+          "name": "Trey McBride",
+          "position": "TE",
+          "nfl_team": "ARI",
+          "points": 18.6,
+          "projection": 15.69,
+          "season_avg": null,
+          "started": true,
+          "slot": "TE",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "TE",
+        "rank": 1,
+        "of": 8,
+        "roster_id": 8
+      },
+      {
+        "line": {
+          "player_id": "3214",
+          "name": "Hunter Henry",
+          "position": "TE",
+          "nfl_team": "NE",
+          "points": 12.4,
+          "projection": 9.24,
+          "season_avg": null,
+          "started": true,
+          "slot": "TE",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "TE",
+        "rank": 2,
+        "of": 8,
+        "roster_id": 2
+      },
+      {
+        "line": {
+          "player_id": "7002",
+          "name": "Juwan Johnson",
+          "position": "TE",
+          "nfl_team": "NO",
+          "points": 11.5,
+          "projection": 8.99,
+          "season_avg": null,
+          "started": true,
+          "slot": "TE",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "TE",
+        "rank": 3,
+        "of": 8,
+        "roster_id": 7
+      },
+      {
+        "line": {
+          "player_id": "12493",
+          "name": "Oronde Gadsden",
+          "position": "TE",
+          "nfl_team": "LAC",
+          "points": 10.7,
+          "projection": 6.79,
+          "season_avg": null,
+          "started": true,
+          "slot": "TE",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "TE",
+        "rank": 4,
+        "of": 8,
+        "roster_id": 3
+      },
+      {
+        "line": {
+          "player_id": "12506",
+          "name": "Harold Fannin Jr.",
+          "position": "TE",
+          "nfl_team": "CLE",
+          "points": 10.0,
+          "projection": 10.95,
+          "season_avg": null,
+          "started": true,
+          "slot": "TE",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "TE",
+        "rank": 5,
+        "of": 8,
+        "roster_id": 5
+      },
+      {
+        "line": {
+          "player_id": "PHI",
+          "name": "Philadelphia Eagles",
+          "position": "DEF",
+          "nfl_team": "PHI",
+          "points": 14.0,
+          "projection": 5.7,
+          "season_avg": null,
+          "started": true,
+          "slot": "DEF",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "DEF",
+        "rank": 1,
+        "of": 8,
+        "roster_id": 5
+      },
+      {
+        "line": {
+          "player_id": "SEA",
+          "name": "Seattle Seahawks",
+          "position": "DEF",
+          "nfl_team": "SEA",
+          "points": 11.0,
+          "projection": 7.74,
+          "season_avg": null,
+          "started": true,
+          "slot": "DEF",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "DEF",
+        "rank": 2,
+        "of": 8,
+        "roster_id": 1
+      },
+      {
+        "line": {
+          "player_id": "PIT",
+          "name": "Pittsburgh Steelers",
+          "position": "DEF",
+          "nfl_team": "PIT",
+          "points": 10.0,
+          "projection": 7.59,
+          "season_avg": null,
+          "started": true,
+          "slot": "DEF",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "DEF",
+        "rank": 3,
+        "of": 8,
+        "roster_id": 2
+      },
+      {
+        "line": {
+          "player_id": "HOU",
+          "name": "Houston Texans",
+          "position": "DEF",
+          "nfl_team": "HOU",
+          "points": 9.0,
+          "projection": 6.43,
+          "season_avg": null,
+          "started": true,
+          "slot": "DEF",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "DEF",
+        "rank": 4,
+        "of": 8,
+        "roster_id": 8
+      },
+      {
+        "line": {
+          "player_id": "LAR",
+          "name": "Los Angeles Rams",
+          "position": "DEF",
+          "nfl_team": "LAR",
+          "points": 8.0,
+          "projection": 7.45,
+          "season_avg": null,
+          "started": true,
+          "slot": "DEF",
+          "injury_status": null,
+          "injury_body_part": null
+        },
+        "position": "DEF",
+        "rank": 5,
+        "of": 8,
+        "roster_id": 3
+      }
+    ],
+    "trades": [],
+    "trade_players": {},
+    "drops": [
+      {
+        "player_id": "12493",
+        "roster_id": 3,
+        "matchup_id": 106,
+        "drops": 2,
+        "targets": 6,
+        "value": null,
+        "end_zone": null
+      },
+      {
+        "player_id": "6786",
+        "roster_id": 3,
+        "matchup_id": 106,
+        "drops": 1,
+        "targets": 10,
+        "value": null,
+        "end_zone": null
+      },
+      {
+        "player_id": "5022",
+        "roster_id": 4,
+        "matchup_id": 7,
+        "drops": 1,
+        "targets": 6,
+        "value": null,
+        "end_zone": null
+      },
+      {
+        "player_id": "7525",
+        "roster_id": 4,
+        "matchup_id": 7,
+        "drops": 1,
+        "targets": 5,
+        "value": null,
+        "end_zone": null
+      },
+      {
+        "player_id": "9488",
+        "roster_id": 1,
+        "matchup_id": 6,
+        "drops": 1,
+        "targets": 12,
+        "value": null,
+        "end_zone": null
+      },
+      {
+        "player_id": "9500",
+        "roster_id": 4,
+        "matchup_id": 7,
+        "drops": 1,
+        "targets": 5,
+        "value": null,
+        "end_zone": null
+      },
+      {
+        "player_id": "7567",
+        "roster_id": 5,
+        "matchup_id": 107,
+        "drops": 1,
+        "targets": 4,
+        "value": null,
+        "end_zone": null
+      },
+      {
+        "player_id": "12519",
+        "roster_id": 8,
+        "matchup_id": 6,
+        "drops": 1,
+        "targets": 9,
+        "value": null,
+        "end_zone": null
+      },
+      {
+        "player_id": "9487",
+        "roster_id": 7,
+        "matchup_id": 106,
+        "drops": 1,
+        "targets": 10,
+        "value": null,
+        "end_zone": null
+      },
+      {
+        "player_id": "9493",
+        "roster_id": 1,
+        "matchup_id": 6,
+        "drops": 1,
+        "targets": 10,
+        "value": null,
+        "end_zone": null
+      },
+      {
+        "player_id": "12489",
+        "roster_id": 11,
+        "matchup_id": 107,
+        "drops": 1,
+        "targets": 6,
+        "value": null,
+        "end_zone": null
+      }
+    ],
+    "drop_source": "sleeper",
+    "brackets": {
+      "winners": [
+        {
+          "kind": "winners",
+          "round": 1,
+          "week": 15,
+          "byes": [
+            1,
+            2
+          ],
+          "games": [
+            {
+              "kind": "winners",
+              "round": 1,
+              "week": 15,
+              "match": 1,
+              "place": null,
+              "t1": 4,
+              "t2": 10,
+              "score1": 98.12,
+              "score2": 69.26,
+              "goes_on": 4,
+              "source": "provider"
+            },
+            {
+              "kind": "winners",
+              "round": 1,
+              "week": 15,
+              "match": 2,
+              "place": null,
+              "t1": 12,
+              "t2": 8,
+              "score1": 80.8,
+              "score2": 115.8,
+              "goes_on": 8,
+              "source": "provider"
+            }
+          ]
+        },
+        {
+          "kind": "winners",
+          "round": 2,
+          "week": 16,
+          "byes": [],
+          "games": [
+            {
+              "kind": "winners",
+              "round": 2,
+              "week": 16,
+              "match": 3,
+              "place": null,
+              "t1": 1,
+              "t2": 4,
+              "score1": 162.1,
+              "score2": 80.3,
+              "goes_on": 1,
+              "source": "provider"
+            },
+            {
+              "kind": "winners",
+              "round": 2,
+              "week": 16,
+              "match": 4,
+              "place": null,
+              "t1": 2,
+              "t2": 8,
+              "score1": 106.96,
+              "score2": 124.5,
+              "goes_on": 8,
+              "source": "provider"
+            },
+            {
+              "kind": "winners",
+              "round": 2,
+              "week": 16,
+              "match": 5,
+              "place": 5,
+              "t1": 10,
+              "t2": 12,
+              "score1": 142.46,
+              "score2": 132.3,
+              "goes_on": 10,
+              "source": "provider"
+            }
+          ]
+        },
+        {
+          "kind": "winners",
+          "round": 3,
+          "week": 17,
+          "byes": [],
+          "games": [
+            {
+              "kind": "winners",
+              "round": 3,
+              "week": 17,
+              "match": 6,
+              "place": 1,
+              "t1": 1,
+              "t2": 8,
+              "score1": 80.04,
+              "score2": 143.92,
+              "goes_on": 8,
+              "source": "provider"
+            },
+            {
+              "kind": "winners",
+              "round": 3,
+              "week": 17,
+              "match": 7,
+              "place": 3,
+              "t1": 4,
+              "t2": 2,
+              "score1": 77.58,
+              "score2": 127.18,
+              "goes_on": 2,
+              "source": "provider"
+            }
+          ]
+        }
+      ],
+      "losers": [
+        {
+          "kind": "losers",
+          "round": 1,
+          "week": 15,
+          "byes": [
+            3,
+            7
+          ],
+          "games": [
+            {
+              "kind": "losers",
+              "round": 1,
+              "week": 15,
+              "match": 1,
+              "place": null,
+              "t1": 9,
+              "t2": 5,
+              "score1": 158.9,
+              "score2": 137.92,
+              "goes_on": 5,
+              "source": "provider"
+            },
+            {
+              "kind": "losers",
+              "round": 1,
+              "week": 15,
+              "match": 2,
+              "place": null,
+              "t1": 6,
+              "t2": 11,
+              "score1": 142.8,
+              "score2": 101.4,
+              "goes_on": 11,
+              "source": "provider"
+            }
+          ]
+        },
+        {
+          "kind": "losers",
+          "round": 2,
+          "week": 16,
+          "byes": [],
+          "games": [
+            {
+              "kind": "losers",
+              "round": 2,
+              "week": 16,
+              "match": 3,
+              "place": null,
+              "t1": 7,
+              "t2": 5,
+              "score1": 89.08,
+              "score2": 126.28,
+              "goes_on": 7,
+              "source": "provider"
+            },
+            {
+              "kind": "losers",
+              "round": 2,
+              "week": 16,
+              "match": 4,
+              "place": null,
+              "t1": 3,
+              "t2": 11,
+              "score1": 70.0,
+              "score2": 102.5,
+              "goes_on": 3,
+              "source": "provider"
+            },
+            {
+              "kind": "losers",
+              "round": 2,
+              "week": 16,
+              "match": 5,
+              "place": 5,
+              "t1": 9,
+              "t2": 6,
+              "score1": 137.96,
+              "score2": 94.54,
+              "goes_on": 6,
+              "source": "provider"
+            }
+          ]
+        },
+        {
+          "kind": "losers",
+          "round": 3,
+          "week": 17,
+          "byes": [],
+          "games": [
+            {
+              "kind": "losers",
+              "round": 3,
+              "week": 17,
+              "match": 6,
+              "place": 1,
+              "t1": 7,
+              "t2": 3,
+              "score1": 102.9,
+              "score2": 66.5,
+              "goes_on": 3,
+              "source": "provider"
+            },
+            {
+              "kind": "losers",
+              "round": 3,
+              "week": 17,
+              "match": 7,
+              "place": 3,
+              "t1": 5,
+              "t2": 11,
+              "score1": 88.26,
+              "score2": 94.94,
+              "goes_on": 5,
+              "source": "provider"
+            }
+          ]
+        }
+      ]
+    },
+    "places": {
+      "10": 5,
+      "12": 6,
+      "8": 1,
+      "1": 2,
+      "2": 3,
+      "4": 4,
+      "6": 8,
+      "9": 7,
+      "3": 12,
+      "7": 11,
+      "5": 10,
+      "11": 9
+    },
+    "fees": {
+      "last_place": 50,
+      "second_last_place": 25,
+      "owed": [
+        {
+          "roster_id": 3,
+          "amount": 50,
+          "final": true
+        },
+        {
+          "roster_id": 7,
+          "amount": 25,
+          "final": true
+        }
+      ]
+    }
+  },
+  "sheet": {
+    "facts": {
+      "W.week": {
+        "id": "W.week",
+        "text": "This is week 17 of the 2025 season, Dec 26 – Dec 30, 2025.",
+        "numbers": [
+          "17",
+          "2025",
+          "26",
+          "30",
+          "2025"
+        ],
+        "teams": [],
+        "players": []
+      },
+      "W.publish": {
+        "id": "W.publish",
+        "text": "The report was published on Tue Dec 15, 2026.",
+        "numbers": [
+          "15",
+          "2026"
+        ],
+        "teams": [],
+        "players": []
+      },
+      "W.adds": {
+        "id": "W.adds",
+        "text": "The top recent adds who started: Pittsburgh Steelers (DEF, PIT) for To Infinity and Bijan, a free agent add in week 17, scored 10 on a 7.59 projection, 2.41 over; Samaje Perine (RB, CIN) for Hooked on BoNix, a free agent add in week 16, scored 7.8 on a 8.39 projection, 0.59 under; New England Patriots (DEF, NE) for Hooked on BoNix, a waiver add in week 16, scored 7 on a 7.92 projection, 0.92 under.",
+        "numbers": [
+          "17",
+          "10",
+          "7.59",
+          "2.41",
+          "16",
+          "7.8",
+          "8.39",
+          "0.59",
+          "16",
+          "7",
+          "7.92",
+          "0.92"
+        ],
+        "teams": [
+          "Hooked on BoNix",
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Pittsburgh Steelers",
+          "Samaje Perine",
+          "New England Patriots"
+        ]
+      },
+      "W.injured": {
+        "id": "W.injured",
+        "text": "Now on the injury report after this week's games: Puka Nacua (Pukachu, IR); Mike Evans (To Infinity and Bijan, Questionable); Dallas Goedert (Mr. Steinfeld & Sons, Out); Deebo Samuel Sr. (Mr. Steinfeld & Sons, Questionable); De'Von Achane (Mr. Steinfeld & Sons, IR); CeeDee Lamb (toot toot, Questionable); D'Andre Swift (Hooked on BoNix, Out); Wan'Dale Robinson (Hooked on BoNix, IR); Alec Pierce (Hooked on BoNix, IR); Parker Washington (Hooked on BoNix, Out); A.J. Brown (Lieutenant Dan's Legs, IR); Kenny Gainwell (Lieutenant Dan's Legs, IR); Javonte Williams (Lieutenant Dan's Legs, Questionable); Drake Maye (Worst Chase Scenario, Out); David Montgomery (Worst Chase Scenario, IR).",
+        "numbers": [],
+        "teams": [
+          "Hooked on BoNix",
+          "Lieutenant Dan's Legs",
+          "Mr. Steinfeld & Sons",
+          "Pukachu",
+          "To Infinity and Bijan",
+          "Worst Chase Scenario",
+          "toot toot"
+        ],
+        "players": [
+          "Puka Nacua",
+          "Mike Evans",
+          "Dallas Goedert",
+          "Deebo Samuel Sr.",
+          "De'Von Achane",
+          "CeeDee Lamb",
+          "D'Andre Swift",
+          "Wan'Dale Robinson",
+          "Alec Pierce",
+          "Parker Washington",
+          "A.J. Brown",
+          "Kenny Gainwell",
+          "Javonte Williams",
+          "Drake Maye",
+          "David Montgomery"
+        ]
+      },
+      "S.1": {
+        "id": "S.1",
+        "text": "Pukachu is the 1 seed with a 9-5 record and 1622.8 points for, with a bye in round 1.",
+        "numbers": [
+          "9",
+          "5",
+          "9-5",
+          "1622.8",
+          "1",
+          "1"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": []
+      },
+      "S.2": {
+        "id": "S.2",
+        "text": "To Infinity and Bijan is the 2 seed with a 8-6 record and 1535.18 points for, with a bye in round 1.",
+        "numbers": [
+          "8",
+          "6",
+          "8-6",
+          "1535.18",
+          "2",
+          "1"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": []
+      },
+      "S.3": {
+        "id": "S.3",
+        "text": "Tet2 Holiday is the 3 seed with a 8-6 record and 1524.3 points for.",
+        "numbers": [
+          "8",
+          "6",
+          "8-6",
+          "1524.3",
+          "3"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": []
+      },
+      "S.4": {
+        "id": "S.4",
+        "text": "Mr. Steinfeld & Sons is the 4 seed with a 8-6 record and 1523.28 points for.",
+        "numbers": [
+          "8",
+          "6",
+          "8-6",
+          "1523.28",
+          "4"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": []
+      },
+      "S.5": {
+        "id": "S.5",
+        "text": "TOP HEAVY is the 5 seed with a 8-6 record and 1427.14 points for.",
+        "numbers": [
+          "8",
+          "6",
+          "8-6",
+          "1427.14",
+          "5"
+        ],
+        "teams": [
+          "TOP HEAVY"
+        ],
+        "players": []
+      },
+      "S.6": {
+        "id": "S.6",
+        "text": "Lil Fridge is the 6 seed with a 8-6 record and 1335.6 points for.",
+        "numbers": [
+          "8",
+          "6",
+          "8-6",
+          "1335.6",
+          "6"
+        ],
+        "teams": [
+          "Lil Fridge"
+        ],
+        "players": []
+      },
+      "S.7": {
+        "id": "S.7",
+        "text": "Super Lamario Bros is 7th with a 7-7 record and 1502.54 points for, and missed the playoffs.",
+        "numbers": [
+          "7",
+          "7",
+          "7-7",
+          "1502.54",
+          "7"
+        ],
+        "teams": [
+          "Super Lamario Bros"
+        ],
+        "players": []
+      },
+      "S.8": {
+        "id": "S.8",
+        "text": "Lieutenant Dan's Legs is 8th with a 7-7 record and 1447.12 points for, and missed the playoffs.",
+        "numbers": [
+          "7",
+          "7",
+          "7-7",
+          "1447.12",
+          "8"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": []
+      },
+      "S.9": {
+        "id": "S.9",
+        "text": "Woody's World is 9th with a 6-8 record and 1521.52 points for, and missed the playoffs.",
+        "numbers": [
+          "6",
+          "8",
+          "6-8",
+          "1521.52",
+          "9"
+        ],
+        "teams": [
+          "Woody's World"
+        ],
+        "players": []
+      },
+      "S.10": {
+        "id": "S.10",
+        "text": "Worst Chase Scenario is 10th with a 5-9 record and 1374.04 points for, and missed the playoffs.",
+        "numbers": [
+          "5",
+          "9",
+          "5-9",
+          "1374.04",
+          "10"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": []
+      },
+      "S.11": {
+        "id": "S.11",
+        "text": "toot toot is 11th with a 5-9 record and 1356.3 points for, and missed the playoffs.",
+        "numbers": [
+          "5",
+          "9",
+          "5-9",
+          "1356.3",
+          "11"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": []
+      },
+      "S.12": {
+        "id": "S.12",
+        "text": "Hooked on BoNix is 12th with a 5-9 record and 1292.46 points for, and missed the playoffs.",
+        "numbers": [
+          "5",
+          "9",
+          "5-9",
+          "1292.46",
+          "12"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": []
+      },
+      "M6.result": {
+        "id": "M6.result",
+        "text": "Tet2 Holiday beat Pukachu 143.92 to 80.04 in the final and wins the title.",
+        "numbers": [
+          "143.92",
+          "80.04"
+        ],
+        "teams": [
+          "Pukachu",
+          "Tet2 Holiday"
+        ],
+        "players": []
+      },
+      "M6.top.1": {
+        "id": "M6.top.1",
+        "text": "Baker Mayfield (QB, TB) was the top scorer for Pukachu with 19.44.",
+        "numbers": [
+          "19.44"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Baker Mayfield"
+        ]
+      },
+      "M6.top.8": {
+        "id": "M6.top.8",
+        "text": "Brock Purdy (QB, SF) was the top scorer for Tet2 Holiday with 37.92.",
+        "numbers": [
+          "37.92"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Brock Purdy"
+        ]
+      },
+      "M6.starter.1.11584": {
+        "id": "M6.starter.1.11584",
+        "text": "Bucky Irving (RB, TB) started for Pukachu and scored 5.8 on a 13.5 projection, 7.7 under.",
+        "numbers": [
+          "5.8",
+          "13.5",
+          "7.7"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Bucky Irving"
+        ]
+      },
+      "M6.starter.1.4892": {
+        "id": "M6.starter.1.4892",
+        "text": "Baker Mayfield (QB, TB) started for Pukachu and scored 19.44 on a 21.29 projection, 1.85 under.",
+        "numbers": [
+          "19.44",
+          "21.29",
+          "1.85"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Baker Mayfield"
+        ]
+      },
+      "M6.starter.1.5850": {
+        "id": "M6.starter.1.5850",
+        "text": "Josh Jacobs (RB, GB) started for Pukachu and scored 0.8 on a 12.9 projection, 12.1 under.",
+        "numbers": [
+          "0.8",
+          "12.9",
+          "12.1"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Josh Jacobs"
+        ]
+      },
+      "M6.starter.1.5967": {
+        "id": "M6.starter.1.5967",
+        "text": "Tony Pollard (RB, TEN) started for Pukachu and scored 10.5 on a 9 projection, 1.5 over.",
+        "numbers": [
+          "10.5",
+          "9",
+          "1.5"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Tony Pollard"
+        ]
+      },
+      "M6.starter.1.7526": {
+        "id": "M6.starter.1.7526",
+        "text": "Jaylen Waddle (WR, DEN) started for Pukachu and scored 0.7 on a 13 projection, 12.3 under.",
+        "numbers": [
+          "0.7",
+          "13",
+          "12.3"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Jaylen Waddle"
+        ]
+      },
+      "M6.starter.1.9480": {
+        "id": "M6.starter.1.9480",
+        "text": "Brenton Strange (TE, JAX) started for Pukachu and scored 6.9 on a 8.1 projection, 1.2 under.",
+        "numbers": [
+          "6.9",
+          "8.1",
+          "1.2"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Brenton Strange"
+        ]
+      },
+      "M6.starter.1.9488": {
+        "id": "M6.starter.1.9488",
+        "text": "Jaxon Smith-Njigba (WR, SEA) started for Pukachu and scored 11.7 on a 16.97 projection, 5.27 under.",
+        "numbers": [
+          "11.7",
+          "16.97",
+          "5.27"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Jaxon Smith-Njigba"
+        ]
+      },
+      "M6.starter.1.9493": {
+        "id": "M6.starter.1.9493",
+        "text": "Puka Nacua (WR, LAR) started for Pukachu and scored 13.2 on a 19.67 projection, 6.47 under.",
+        "numbers": [
+          "13.2",
+          "19.67",
+          "6.47"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Puka Nacua"
+        ]
+      },
+      "M6.starter.1.SEA": {
+        "id": "M6.starter.1.SEA",
+        "text": "Seattle Seahawks (DEF, SEA) started for Pukachu and scored 11 on a 7.74 projection, 3.26 over.",
+        "numbers": [
+          "11",
+          "7.74",
+          "3.26"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Seattle Seahawks"
+        ]
+      },
+      "M6.starter.8.12507": {
+        "id": "M6.starter.8.12507",
+        "text": "Omarion Hampton (RB, LAC) started for Tet2 Holiday and scored 16 on a 14.13 projection, 1.87 over.",
+        "numbers": [
+          "16",
+          "14.13",
+          "1.87"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Omarion Hampton"
+        ]
+      },
+      "M6.starter.8.12519": {
+        "id": "M6.starter.8.12519",
+        "text": "Luther Burden III (WR, CHI) started for Tet2 Holiday and scored 23.8 on a 8.01 projection, 15.79 over.",
+        "numbers": [
+          "23.8",
+          "8.01",
+          "15.79"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Luther Burden III"
+        ]
+      },
+      "M6.starter.8.12526": {
+        "id": "M6.starter.8.12526",
+        "text": "Tetairoa McMillan (WR, CAR) started for Tet2 Holiday and scored 1 on a 11.09 projection, 10.09 under.",
+        "numbers": [
+          "1",
+          "11.09",
+          "10.09"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Tetairoa McMillan"
+        ]
+      },
+      "M6.starter.8.4199": {
+        "id": "M6.starter.8.4199",
+        "text": "Aaron Jones Sr. (RB, MIN) started for Tet2 Holiday and scored 13.8 on a 12.12 projection, 1.68 over.",
+        "numbers": [
+          "13.8",
+          "12.12",
+          "1.68"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Aaron Jones Sr."
+        ]
+      },
+      "M6.starter.8.6801": {
+        "id": "M6.starter.8.6801",
+        "text": "Tee Higgins (WR, CIN) started for Tet2 Holiday and scored 7.9 on a 13.04 projection, 5.14 under.",
+        "numbers": [
+          "7.9",
+          "13.04",
+          "5.14"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Tee Higgins"
+        ]
+      },
+      "M6.starter.8.6813": {
+        "id": "M6.starter.8.6813",
+        "text": "Jonathan Taylor (RB, IND) started for Tet2 Holiday and scored 15.9 on a 19.75 projection, 3.85 under.",
+        "numbers": [
+          "15.9",
+          "19.75",
+          "3.85"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Jonathan Taylor"
+        ]
+      },
+      "M6.starter.8.8130": {
+        "id": "M6.starter.8.8130",
+        "text": "Trey McBride (TE, ARI) started for Tet2 Holiday and scored 18.6 on a 15.69 projection, 2.91 over.",
+        "numbers": [
+          "18.6",
+          "15.69",
+          "2.91"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Trey McBride"
+        ]
+      },
+      "M6.starter.8.8183": {
+        "id": "M6.starter.8.8183",
+        "text": "Brock Purdy (QB, SF) started for Tet2 Holiday and scored 37.92 on a 23.24 projection, 14.68 over.",
+        "numbers": [
+          "37.92",
+          "23.24",
+          "14.68"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Brock Purdy"
+        ]
+      },
+      "M6.starter.8.HOU": {
+        "id": "M6.starter.8.HOU",
+        "text": "Houston Texans (DEF, HOU) started for Tet2 Holiday and scored 9 on a 6.43 projection, 2.57 over.",
+        "numbers": [
+          "9",
+          "6.43",
+          "2.57"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Houston Texans"
+        ]
+      },
+      "M6.move.9480": {
+        "id": "M6.move.9480",
+        "text": "Brenton Strange is a recent add: Brenton Strange started for Pukachu after a waiver add in week 16 and scored 6.9 on a 8.1 projection, 1.2 under.",
+        "numbers": [
+          "16",
+          "6.9",
+          "8.1",
+          "1.2"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Brenton Strange"
+        ]
+      },
+      "M6.inj.9493": {
+        "id": "M6.inj.9493",
+        "text": "Puka Nacua is now listed IR (Knee - MCL) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Puka Nacua"
+        ]
+      },
+      "M6.snaps.9493": {
+        "id": "M6.snaps.9493",
+        "text": "Puka Nacua played 48 of 65 offensive snaps for LAR.",
+        "numbers": [
+          "48",
+          "65"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Puka Nacua"
+        ]
+      },
+      "M7.result": {
+        "id": "M7.result",
+        "text": "To Infinity and Bijan beat Mr. Steinfeld & Sons 127.18 to 77.58 in the game for 3rd place, so To Infinity and Bijan finishes 3rd and Mr. Steinfeld & Sons finishes 4th.",
+        "numbers": [
+          "3",
+          "127.18",
+          "77.58",
+          "3",
+          "4"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons",
+          "To Infinity and Bijan"
+        ],
+        "players": []
+      },
+      "M7.top.2": {
+        "id": "M7.top.2",
+        "text": "Bijan Robinson (RB, ATL) was the top scorer for To Infinity and Bijan with 37.4.",
+        "numbers": [
+          "37.4"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Bijan Robinson"
+        ]
+      },
+      "M7.top.4": {
+        "id": "M7.top.4",
+        "text": "Josh Allen (QB, BUF) was the top scorer for Mr. Steinfeld & Sons with 23.18.",
+        "numbers": [
+          "23.18"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Josh Allen"
+        ]
+      },
+      "M7.starter.2.2216": {
+        "id": "M7.starter.2.2216",
+        "text": "Mike Evans (WR, SF) started for To Infinity and Bijan and scored 10.6 on a 12.54 projection, 1.94 under.",
+        "numbers": [
+          "10.6",
+          "12.54",
+          "1.94"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Mike Evans"
+        ]
+      },
+      "M7.starter.2.3163": {
+        "id": "M7.starter.2.3163",
+        "text": "Jared Goff (QB, DET) started for To Infinity and Bijan and scored 4.08 on a 18.99 projection, 14.91 under.",
+        "numbers": [
+          "4.08",
+          "18.99",
+          "14.91"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Jared Goff"
+        ]
+      },
+      "M7.starter.2.3214": {
+        "id": "M7.starter.2.3214",
+        "text": "Hunter Henry (TE, NE) started for To Infinity and Bijan and scored 12.4 on a 9.24 projection, 3.16 over.",
+        "numbers": [
+          "12.4",
+          "9.24",
+          "3.16"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Hunter Henry"
+        ]
+      },
+      "M7.starter.2.6794": {
+        "id": "M7.starter.2.6794",
+        "text": "Justin Jefferson (WR, MIN) started for To Infinity and Bijan and scored 5 on a 10.78 projection, 5.78 under.",
+        "numbers": [
+          "5",
+          "10.78",
+          "5.78"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Justin Jefferson"
+        ]
+      },
+      "M7.starter.2.6819": {
+        "id": "M7.starter.2.6819",
+        "text": "Michael Pittman Jr. (WR, PIT) started for To Infinity and Bijan and scored 2.6 on a 9.31 projection, 6.71 under.",
+        "numbers": [
+          "2.6",
+          "9.31",
+          "6.71"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Michael Pittman Jr."
+        ]
+      },
+      "M7.starter.2.8155": {
+        "id": "M7.starter.2.8155",
+        "text": "Breece Hall (RB, NYJ) started for To Infinity and Bijan and scored 19.9 on a 11.94 projection, 7.96 over.",
+        "numbers": [
+          "19.9",
+          "11.94",
+          "7.96"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Breece Hall"
+        ]
+      },
+      "M7.starter.2.9509": {
+        "id": "M7.starter.2.9509",
+        "text": "Bijan Robinson (RB, ATL) started for To Infinity and Bijan and scored 37.4 on a 17.94 projection, 19.46 over.",
+        "numbers": [
+          "37.4",
+          "17.94",
+          "19.46"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Bijan Robinson"
+        ]
+      },
+      "M7.starter.2.9753": {
+        "id": "M7.starter.2.9753",
+        "text": "Zach Charbonnet (RB, SEA) started for To Infinity and Bijan and scored 25.2 on a 8.73 projection, 16.47 over.",
+        "numbers": [
+          "25.2",
+          "8.73",
+          "16.47"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Zach Charbonnet"
+        ]
+      },
+      "M7.starter.2.PIT": {
+        "id": "M7.starter.2.PIT",
+        "text": "Pittsburgh Steelers (DEF, PIT) started for To Infinity and Bijan and scored 10 on a 7.59 projection, 2.41 over.",
+        "numbers": [
+          "10",
+          "7.59",
+          "2.41"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Pittsburgh Steelers"
+        ]
+      },
+      "M7.starter.4.4984": {
+        "id": "M7.starter.4.4984",
+        "text": "Josh Allen (QB, BUF) started for Mr. Steinfeld & Sons and scored 23.18 on a 23.58 projection, 0.4 under.",
+        "numbers": [
+          "23.18",
+          "23.58",
+          "0.4"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Josh Allen"
+        ]
+      },
+      "M7.starter.4.5022": {
+        "id": "M7.starter.4.5022",
+        "text": "Dallas Goedert (TE, PHI) started for Mr. Steinfeld & Sons and scored 8.3 on a 8.03 projection, 0.27 over.",
+        "numbers": [
+          "8.3",
+          "8.03",
+          "0.27"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Dallas Goedert"
+        ]
+      },
+      "M7.starter.4.5872": {
+        "id": "M7.starter.4.5872",
+        "text": "Deebo Samuel Sr. (WR, SF) started for Mr. Steinfeld & Sons and scored 10.3 on a 9.26 projection, 1.04 over.",
+        "numbers": [
+          "10.3",
+          "9.26",
+          "1.04"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Deebo Samuel Sr."
+        ]
+      },
+      "M7.starter.4.5947": {
+        "id": "M7.starter.4.5947",
+        "text": "Jakobi Meyers (WR, JAX) started for Mr. Steinfeld & Sons and scored 4.9 on a 10.31 projection, 5.41 under.",
+        "numbers": [
+          "4.9",
+          "10.31",
+          "5.41"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Jakobi Meyers"
+        ]
+      },
+      "M7.starter.4.7525": {
+        "id": "M7.starter.4.7525",
+        "text": "DeVonta Smith (WR, PHI) started for Mr. Steinfeld & Sons and scored 3.5 on a 10.69 projection, 7.19 under.",
+        "numbers": [
+          "3.5",
+          "10.69",
+          "7.19"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "DeVonta Smith"
+        ]
+      },
+      "M7.starter.4.7607": {
+        "id": "M7.starter.4.7607",
+        "text": "Michael Carter (RB, TEN) started for Mr. Steinfeld & Sons and scored 5.3 on a 9.03 projection, 3.73 under.",
+        "numbers": [
+          "5.3",
+          "9.03",
+          "3.73"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Michael Carter"
+        ]
+      },
+      "M7.starter.4.9226": {
+        "id": "M7.starter.4.9226",
+        "text": "De'Von Achane (RB, MIA) started for Mr. Steinfeld & Sons and scored 12.7 on a 18.11 projection, 5.41 under.",
+        "numbers": [
+          "12.7",
+          "18.11",
+          "5.41"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "De'Von Achane"
+        ]
+      },
+      "M7.starter.4.9500": {
+        "id": "M7.starter.4.9500",
+        "text": "Josh Downs (WR, KC) started for Mr. Steinfeld & Sons and scored 4.4 on a 8.1 projection, 3.7 under.",
+        "numbers": [
+          "4.4",
+          "8.1",
+          "3.7"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Josh Downs"
+        ]
+      },
+      "M7.starter.4.CIN": {
+        "id": "M7.starter.4.CIN",
+        "text": "Cincinnati Bengals (DEF, CIN) started for Mr. Steinfeld & Sons and scored 5 on a 6.57 projection, 1.57 under.",
+        "numbers": [
+          "5",
+          "6.57",
+          "1.57"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Cincinnati Bengals"
+        ]
+      },
+      "M7.move.PIT": {
+        "id": "M7.move.PIT",
+        "text": "Pittsburgh Steelers is a recent add: Pittsburgh Steelers started for To Infinity and Bijan after a free agent add in week 17 and scored 10 on a 7.59 projection, 2.41 over.",
+        "numbers": [
+          "17",
+          "10",
+          "7.59",
+          "2.41"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Pittsburgh Steelers"
+        ]
+      },
+      "M7.move.CIN": {
+        "id": "M7.move.CIN",
+        "text": "Cincinnati Bengals is a recent add: Cincinnati Bengals started for Mr. Steinfeld & Sons after a free agent add in week 16 and scored 5 on a 6.57 projection, 1.57 under.",
+        "numbers": [
+          "16",
+          "5",
+          "6.57",
+          "1.57"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Cincinnati Bengals"
+        ]
+      },
+      "M7.inj.2216": {
+        "id": "M7.inj.2216",
+        "text": "Mike Evans is now listed Questionable (Achilles) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Mike Evans"
+        ]
+      },
+      "M7.inj.5022": {
+        "id": "M7.inj.5022",
+        "text": "Dallas Goedert is now listed Out (Shoulder) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Dallas Goedert"
+        ]
+      },
+      "M7.inj.5872": {
+        "id": "M7.inj.5872",
+        "text": "Deebo Samuel Sr. is now listed Questionable (Shoulder) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Deebo Samuel Sr."
+        ]
+      },
+      "M7.inj.9226": {
+        "id": "M7.inj.9226",
+        "text": "De'Von Achane is now listed IR (Knee - ACL) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "De'Von Achane"
+        ]
+      },
+      "M7.snaps.2216": {
+        "id": "M7.snaps.2216",
+        "text": "Mike Evans played 50 of 67 offensive snaps for SF.",
+        "numbers": [
+          "50",
+          "67"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Mike Evans"
+        ]
+      },
+      "M7.snaps.5022": {
+        "id": "M7.snaps.5022",
+        "text": "Dallas Goedert played 43 of 54 offensive snaps for PHI.",
+        "numbers": [
+          "43",
+          "54"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Dallas Goedert"
+        ]
+      },
+      "M7.snaps.5872": {
+        "id": "M7.snaps.5872",
+        "text": "Deebo Samuel Sr. played 36 of 44 offensive snaps for SF.",
+        "numbers": [
+          "36",
+          "44"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Deebo Samuel Sr."
+        ]
+      },
+      "M7.snaps.9226": {
+        "id": "M7.snaps.9226",
+        "text": "De'Von Achane played 41 of 55 offensive snaps for MIA.",
+        "numbers": [
+          "41",
+          "55"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "De'Von Achane"
+        ]
+      },
+      "M106.result": {
+        "id": "M106.result",
+        "text": "toot toot scored 66.5 to 102.9 for Hooked on BoNix in the toilet bowl final, so Hooked on BoNix finishes 11th and toot toot finishes 12th.",
+        "numbers": [
+          "66.5",
+          "102.9",
+          "11",
+          "12"
+        ],
+        "teams": [
+          "Hooked on BoNix",
+          "toot toot"
+        ],
+        "players": []
+      },
+      "M106.top.3": {
+        "id": "M106.top.3",
+        "text": "Kyren Williams (RB, LAR) was the top scorer for toot toot with 14.5.",
+        "numbers": [
+          "14.5"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Kyren Williams"
+        ]
+      },
+      "M106.top.7": {
+        "id": "M106.top.7",
+        "text": "Caleb Williams (QB, CHI) was the top scorer for Hooked on BoNix with 23.",
+        "numbers": [
+          "23"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Caleb Williams"
+        ]
+      },
+      "M106.starter.3.10213": {
+        "id": "M106.starter.3.10213",
+        "text": "Tre Tucker (WR, LV) started for toot toot and scored 7.4 on a 8.96 projection, 1.56 under.",
+        "numbers": [
+          "7.4",
+          "8.96",
+          "1.56"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Tre Tucker"
+        ]
+      },
+      "M106.starter.3.11631": {
+        "id": "M106.starter.3.11631",
+        "text": "Brian Thomas Jr. (WR, JAX) started for toot toot and scored 5.9 on a 9.07 projection, 3.17 under.",
+        "numbers": [
+          "5.9",
+          "9.07",
+          "3.17"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Brian Thomas Jr."
+        ]
+      },
+      "M106.starter.3.12493": {
+        "id": "M106.starter.3.12493",
+        "text": "Oronde Gadsden (TE, LAC) started for toot toot and scored 10.7 on a 6.79 projection, 3.91 over.",
+        "numbers": [
+          "10.7",
+          "6.79",
+          "3.91"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Oronde Gadsden"
+        ]
+      },
+      "M106.starter.3.5870": {
+        "id": "M106.starter.3.5870",
+        "text": "Daniel Jones (QB, ATL) started for toot toot and scored 0 with no projection.",
+        "numbers": [
+          "0"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Daniel Jones"
+        ]
+      },
+      "M106.starter.3.6786": {
+        "id": "M106.starter.3.6786",
+        "text": "CeeDee Lamb (WR, DAL) started for toot toot and scored 7.1 on a 15.96 projection, 8.86 under.",
+        "numbers": [
+          "7.1",
+          "15.96",
+          "8.86"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "CeeDee Lamb"
+        ]
+      },
+      "M106.starter.3.8134": {
+        "id": "M106.starter.3.8134",
+        "text": "Khalil Shakir (WR, BUF) started for toot toot and scored 6.5 on a 8.53 projection, 2.03 under.",
+        "numbers": [
+          "6.5",
+          "8.53",
+          "2.03"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Khalil Shakir"
+        ]
+      },
+      "M106.starter.3.8150": {
+        "id": "M106.starter.3.8150",
+        "text": "Kyren Williams (RB, LAR) started for toot toot and scored 14.5 on a 12.42 projection, 2.08 over.",
+        "numbers": [
+          "14.5",
+          "12.42",
+          "2.08"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Kyren Williams"
+        ]
+      },
+      "M106.starter.3.8228": {
+        "id": "M106.starter.3.8228",
+        "text": "Jaylen Warren (RB, PIT) started for toot toot and scored 6.4 on a 12.78 projection, 6.38 under.",
+        "numbers": [
+          "6.4",
+          "12.78",
+          "6.38"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Jaylen Warren"
+        ]
+      },
+      "M106.starter.3.LAR": {
+        "id": "M106.starter.3.LAR",
+        "text": "Los Angeles Rams (DEF, LAR) started for toot toot and scored 8 on a 7.45 projection, 0.55 over.",
+        "numbers": [
+          "8",
+          "7.45",
+          "0.55"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Los Angeles Rams"
+        ]
+      },
+      "M106.starter.7.11560": {
+        "id": "M106.starter.7.11560",
+        "text": "Caleb Williams (QB, CHI) started for Hooked on BoNix and scored 23 on a 18.71 projection, 4.29 over.",
+        "numbers": [
+          "23",
+          "18.71",
+          "4.29"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Caleb Williams"
+        ]
+      },
+      "M106.starter.7.4147": {
+        "id": "M106.starter.7.4147",
+        "text": "Samaje Perine (RB, CIN) started for Hooked on BoNix and scored 7.8 on a 8.39 projection, 0.59 under.",
+        "numbers": [
+          "7.8",
+          "8.39",
+          "0.59"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Samaje Perine"
+        ]
+      },
+      "M106.starter.7.6790": {
+        "id": "M106.starter.7.6790",
+        "text": "D'Andre Swift (RB, CHI) started for Hooked on BoNix and scored 20.9 on a 10.98 projection, 9.92 over.",
+        "numbers": [
+          "20.9",
+          "10.98",
+          "9.92"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "D'Andre Swift"
+        ]
+      },
+      "M106.starter.7.7002": {
+        "id": "M106.starter.7.7002",
+        "text": "Juwan Johnson (TE, NO) started for Hooked on BoNix and scored 11.5 on a 8.99 projection, 2.51 over.",
+        "numbers": [
+          "11.5",
+          "8.99",
+          "2.51"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Juwan Johnson"
+        ]
+      },
+      "M106.starter.7.8112": {
+        "id": "M106.starter.7.8112",
+        "text": "Drake London (WR, ATL) started for Hooked on BoNix and scored 0.9 on a 13.3 projection, 12.4 under.",
+        "numbers": [
+          "0.9",
+          "13.3",
+          "12.4"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Drake London"
+        ]
+      },
+      "M106.starter.7.8126": {
+        "id": "M106.starter.7.8126",
+        "text": "Wan'Dale Robinson (WR, TEN) started for Hooked on BoNix and scored 16.8 on a 10.62 projection, 6.18 over.",
+        "numbers": [
+          "16.8",
+          "10.62",
+          "6.18"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Wan'Dale Robinson"
+        ]
+      },
+      "M106.starter.7.8142": {
+        "id": "M106.starter.7.8142",
+        "text": "Alec Pierce (WR, IND) started for Hooked on BoNix and scored 0 on a 9.02 projection, 9.02 under.",
+        "numbers": [
+          "0",
+          "9.02",
+          "9.02"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Alec Pierce"
+        ]
+      },
+      "M106.starter.7.9487": {
+        "id": "M106.starter.7.9487",
+        "text": "Parker Washington (WR, JAX) started for Hooked on BoNix and scored 15 on a 7.61 projection, 7.39 over.",
+        "numbers": [
+          "15",
+          "7.61",
+          "7.39"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Parker Washington"
+        ]
+      },
+      "M106.starter.7.NE": {
+        "id": "M106.starter.7.NE",
+        "text": "New England Patriots (DEF, NE) started for Hooked on BoNix and scored 7 on a 7.92 projection, 0.92 under.",
+        "numbers": [
+          "7",
+          "7.92",
+          "0.92"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "New England Patriots"
+        ]
+      },
+      "M106.move.NE": {
+        "id": "M106.move.NE",
+        "text": "New England Patriots is a recent add: New England Patriots started for Hooked on BoNix after a waiver add in week 16 and scored 7 on a 7.92 projection, 0.92 under.",
+        "numbers": [
+          "16",
+          "7",
+          "7.92",
+          "0.92"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "New England Patriots"
+        ]
+      },
+      "M106.move.4147": {
+        "id": "M106.move.4147",
+        "text": "Samaje Perine is a recent add: Samaje Perine started for Hooked on BoNix after a free agent add in week 16 and scored 7.8 on a 8.39 projection, 0.59 under.",
+        "numbers": [
+          "16",
+          "7.8",
+          "8.39",
+          "0.59"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Samaje Perine"
+        ]
+      },
+      "M106.inj.6786": {
+        "id": "M106.inj.6786",
+        "text": "CeeDee Lamb is now listed Questionable (Ankle) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "CeeDee Lamb"
+        ]
+      },
+      "M106.inj.6790": {
+        "id": "M106.inj.6790",
+        "text": "D'Andre Swift is now listed Out (Knee) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "D'Andre Swift"
+        ]
+      },
+      "M106.inj.8126": {
+        "id": "M106.inj.8126",
+        "text": "Wan'Dale Robinson is now listed IR (Ankle) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Wan'Dale Robinson"
+        ]
+      },
+      "M106.inj.8142": {
+        "id": "M106.inj.8142",
+        "text": "Alec Pierce is now listed IR (Heel) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Alec Pierce"
+        ]
+      },
+      "M106.inj.9487": {
+        "id": "M106.inj.9487",
+        "text": "Parker Washington is now listed Out (Shoulder - AC Joint) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Parker Washington"
+        ]
+      },
+      "M106.snaps.6786": {
+        "id": "M106.snaps.6786",
+        "text": "CeeDee Lamb played 80 of 92 offensive snaps for DAL.",
+        "numbers": [
+          "80",
+          "92"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "CeeDee Lamb"
+        ]
+      },
+      "M106.snaps.6790": {
+        "id": "M106.snaps.6790",
+        "text": "D'Andre Swift played 39 of 66 offensive snaps for CHI.",
+        "numbers": [
+          "39",
+          "66"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "D'Andre Swift"
+        ]
+      },
+      "M106.snaps.8126": {
+        "id": "M106.snaps.8126",
+        "text": "Wan'Dale Robinson played 48 of 64 offensive snaps for TEN.",
+        "numbers": [
+          "48",
+          "64"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Wan'Dale Robinson"
+        ]
+      },
+      "M106.snaps.8142": {
+        "id": "M106.snaps.8142",
+        "text": "Alec Pierce played 52 of 57 offensive snaps for IND.",
+        "numbers": [
+          "52",
+          "57"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Alec Pierce"
+        ]
+      },
+      "M106.snaps.9487": {
+        "id": "M106.snaps.9487",
+        "text": "Parker Washington played 56 of 69 offensive snaps for JAX.",
+        "numbers": [
+          "56",
+          "69"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Parker Washington"
+        ]
+      },
+      "M107.result": {
+        "id": "M107.result",
+        "text": "Lieutenant Dan's Legs scored 88.26 to 94.94 for Worst Chase Scenario in the toilet bowl game for 9th and 10th place, so Worst Chase Scenario finishes 9th and Lieutenant Dan's Legs finishes 10th.",
+        "numbers": [
+          "9",
+          "10",
+          "88.26",
+          "94.94",
+          "9",
+          "10"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs",
+          "Worst Chase Scenario"
+        ],
+        "players": []
+      },
+      "M107.top.5": {
+        "id": "M107.top.5",
+        "text": "Matthew Stafford (QB, LAR) was the top scorer for Lieutenant Dan's Legs with 15.76.",
+        "numbers": [
+          "15.76"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Matthew Stafford"
+        ]
+      },
+      "M107.top.11": {
+        "id": "M107.top.11",
+        "text": "Drake Maye (QB, NE) was the top scorer for Worst Chase Scenario with 32.44.",
+        "numbers": [
+          "32.44"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Drake Maye"
+        ]
+      },
+      "M107.starter.5.12506": {
+        "id": "M107.starter.5.12506",
+        "text": "Harold Fannin Jr. (TE, CLE) started for Lieutenant Dan's Legs and scored 10 on a 10.95 projection, 0.95 under.",
+        "numbers": [
+          "10",
+          "10.95",
+          "0.95"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Harold Fannin Jr."
+        ]
+      },
+      "M107.starter.5.421": {
+        "id": "M107.starter.5.421",
+        "text": "Matthew Stafford (QB, LAR) started for Lieutenant Dan's Legs and scored 15.76 on a 21.4 projection, 5.64 under.",
+        "numbers": [
+          "15.76",
+          "21.4",
+          "5.64"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Matthew Stafford"
+        ]
+      },
+      "M107.starter.5.5859": {
+        "id": "M107.starter.5.5859",
+        "text": "A.J. Brown (WR, NE) started for Lieutenant Dan's Legs and scored 9.3 on a 10.99 projection, 1.69 under.",
+        "numbers": [
+          "9.3",
+          "10.99",
+          "1.69"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "A.J. Brown"
+        ]
+      },
+      "M107.starter.5.7543": {
+        "id": "M107.starter.5.7543",
+        "text": "Travis Etienne Jr. (RB, NO) started for Lieutenant Dan's Legs and scored 10.2 on a 14.92 projection, 4.72 under.",
+        "numbers": [
+          "10.2",
+          "14.92",
+          "4.72"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Travis Etienne Jr."
+        ]
+      },
+      "M107.starter.5.7567": {
+        "id": "M107.starter.5.7567",
+        "text": "Kenny Gainwell (RB, TB) started for Lieutenant Dan's Legs and scored 5.3 on a 10.72 projection, 5.42 under.",
+        "numbers": [
+          "5.3",
+          "10.72",
+          "5.42"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Kenny Gainwell"
+        ]
+      },
+      "M107.starter.5.7588": {
+        "id": "M107.starter.5.7588",
+        "text": "Javonte Williams (RB, DAL) started for Lieutenant Dan's Legs and scored 11.4 on a 14.17 projection, 2.77 under.",
+        "numbers": [
+          "11.4",
+          "14.17",
+          "2.77"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Javonte Williams"
+        ]
+      },
+      "M107.starter.5.8676": {
+        "id": "M107.starter.5.8676",
+        "text": "Rashid Shaheed (WR, SEA) started for Lieutenant Dan's Legs and scored 1.3 on a 8.65 projection, 7.35 under.",
+        "numbers": [
+          "1.3",
+          "8.65",
+          "7.35"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Rashid Shaheed"
+        ]
+      },
+      "M107.starter.5.9997": {
+        "id": "M107.starter.5.9997",
+        "text": "Zay Flowers (WR, BAL) started for Lieutenant Dan's Legs and scored 11 on a 11.22 projection, 0.22 under.",
+        "numbers": [
+          "11",
+          "11.22",
+          "0.22"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Zay Flowers"
+        ]
+      },
+      "M107.starter.5.PHI": {
+        "id": "M107.starter.5.PHI",
+        "text": "Philadelphia Eagles (DEF, PHI) started for Lieutenant Dan's Legs and scored 14 on a 5.7 projection, 8.3 over.",
+        "numbers": [
+          "14",
+          "5.7",
+          "8.3"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Philadelphia Eagles"
+        ]
+      },
+      "M107.starter.11.11564": {
+        "id": "M107.starter.11.11564",
+        "text": "Drake Maye (QB, NE) started for Worst Chase Scenario and scored 32.44 on a 22.91 projection, 9.53 over.",
+        "numbers": [
+          "32.44",
+          "22.91",
+          "9.53"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Drake Maye"
+        ]
+      },
+      "M107.starter.11.12489": {
+        "id": "M107.starter.11.12489",
+        "text": "RJ Harvey (RB, DEN) started for Worst Chase Scenario and scored 16.1 on a 12.38 projection, 3.72 over.",
+        "numbers": [
+          "16.1",
+          "12.38",
+          "3.72"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "RJ Harvey"
+        ]
+      },
+      "M107.starter.11.1466": {
+        "id": "M107.starter.11.1466",
+        "text": "Travis Kelce (TE, KC) started for Worst Chase Scenario and scored 6.1 on a 6.93 projection, 0.83 under.",
+        "numbers": [
+          "6.1",
+          "6.93",
+          "0.83"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Travis Kelce"
+        ]
+      },
+      "M107.starter.11.5892": {
+        "id": "M107.starter.11.5892",
+        "text": "David Montgomery (RB, HOU) started for Worst Chase Scenario and scored 5 on a 7.91 projection, 2.91 under.",
+        "numbers": [
+          "5",
+          "7.91",
+          "2.91"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "David Montgomery"
+        ]
+      },
+      "M107.starter.11.7564": {
+        "id": "M107.starter.11.7564",
+        "text": "Ja'Marr Chase (WR, CIN) started for Worst Chase Scenario and scored 21.5 on a 16.43 projection, 5.07 over.",
+        "numbers": [
+          "21.5",
+          "16.43",
+          "5.07"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Ja'Marr Chase"
+        ]
+      },
+      "M107.starter.11.8132": {
+        "id": "M107.starter.11.8132",
+        "text": "Tyler Allgeier (RB, ARI) started for Worst Chase Scenario and scored 2.3 on a 5.33 projection, 3.03 under.",
+        "numbers": [
+          "2.3",
+          "5.33",
+          "3.03"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Tyler Allgeier"
+        ]
+      },
+      "M107.starter.11.8137": {
+        "id": "M107.starter.11.8137",
+        "text": "George Pickens (WR, DAL) started for Worst Chase Scenario and scored 9.8 on a 14.72 projection, 4.92 under.",
+        "numbers": [
+          "9.8",
+          "14.72",
+          "4.92"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "George Pickens"
+        ]
+      },
+      "M107.starter.11.8148": {
+        "id": "M107.starter.11.8148",
+        "text": "Jameson Williams (WR, DET) started for Worst Chase Scenario and scored 4.7 on a 11.43 projection, 6.73 under.",
+        "numbers": [
+          "4.7",
+          "11.43",
+          "6.73"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Jameson Williams"
+        ]
+      },
+      "M107.starter.11.GB": {
+        "id": "M107.starter.11.GB",
+        "text": "Green Bay Packers (DEF, GB) started for Worst Chase Scenario and scored -3 on a 6.3 projection, 9.3 under.",
+        "numbers": [
+          "-3",
+          "6.3",
+          "9.3"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Green Bay Packers"
+        ]
+      },
+      "M107.driver.11564": {
+        "id": "M107.driver.11564",
+        "text": "Drake Maye (Worst Chase Scenario) is a margin driver: 32.44 on a 22.91 projection, a gap of 9.53 against a margin of 6.68.",
+        "numbers": [
+          "32.44",
+          "22.91",
+          "9.53",
+          "6.68"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Drake Maye"
+        ]
+      },
+      "M107.driver.GB": {
+        "id": "M107.driver.GB",
+        "text": "Green Bay Packers (Worst Chase Scenario) is a margin driver: -3 on a 6.3 projection, a gap of 9.3 against a margin of 6.68.",
+        "numbers": [
+          "-3",
+          "6.3",
+          "9.3",
+          "6.68"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Green Bay Packers"
+        ]
+      },
+      "M107.driver.PHI": {
+        "id": "M107.driver.PHI",
+        "text": "Philadelphia Eagles (Lieutenant Dan's Legs) is a margin driver: 14 on a 5.7 projection, a gap of 8.3 against a margin of 6.68.",
+        "numbers": [
+          "14",
+          "5.7",
+          "8.3",
+          "6.68"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Philadelphia Eagles"
+        ]
+      },
+      "M107.driver.8676": {
+        "id": "M107.driver.8676",
+        "text": "Rashid Shaheed (Lieutenant Dan's Legs) is a margin driver: 1.3 on a 8.65 projection, a gap of 7.35 against a margin of 6.68.",
+        "numbers": [
+          "1.3",
+          "8.65",
+          "7.35",
+          "6.68"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Rashid Shaheed"
+        ]
+      },
+      "M107.driver.8148": {
+        "id": "M107.driver.8148",
+        "text": "Jameson Williams (Worst Chase Scenario) is a margin driver: 4.7 on a 11.43 projection, a gap of 6.73 against a margin of 6.68.",
+        "numbers": [
+          "4.7",
+          "11.43",
+          "6.73",
+          "6.68"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Jameson Williams"
+        ]
+      },
+      "M107.swing.11564": {
+        "id": "M107.swing.11564",
+        "text": "Drake Maye is a swing player for Worst Chase Scenario: 32.44 exceeded the margin of 6.68.",
+        "numbers": [
+          "32.44",
+          "6.68"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Drake Maye"
+        ]
+      },
+      "M107.swing.7564": {
+        "id": "M107.swing.7564",
+        "text": "Ja'Marr Chase is a swing player for Worst Chase Scenario: 21.5 exceeded the margin of 6.68.",
+        "numbers": [
+          "21.5",
+          "6.68"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Ja'Marr Chase"
+        ]
+      },
+      "M107.swing.12489": {
+        "id": "M107.swing.12489",
+        "text": "RJ Harvey is a swing player for Worst Chase Scenario: 16.1 exceeded the margin of 6.68.",
+        "numbers": [
+          "16.1",
+          "6.68"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "RJ Harvey"
+        ]
+      },
+      "M107.swing.8137": {
+        "id": "M107.swing.8137",
+        "text": "George Pickens is a swing player for Worst Chase Scenario: 9.8 exceeded the margin of 6.68.",
+        "numbers": [
+          "9.8",
+          "6.68"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "George Pickens"
+        ]
+      },
+      "M107.regret.12533": {
+        "id": "M107.regret.12533",
+        "text": "Lieutenant Dan's Legs left Jacory Croskey-Merritt (22.5) on the bench behind Kenny Gainwell (5.3); the swap would have flipped the result.",
+        "numbers": [
+          "22.5",
+          "5.3"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Jacory Croskey-Merritt",
+          "Kenny Gainwell"
+        ]
+      },
+      "M107.inj.5859": {
+        "id": "M107.inj.5859",
+        "text": "A.J. Brown is now listed IR (Hamstring) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "A.J. Brown"
+        ]
+      },
+      "M107.inj.7567": {
+        "id": "M107.inj.7567",
+        "text": "Kenny Gainwell is now listed IR (Shoulder) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Kenny Gainwell"
+        ]
+      },
+      "M107.inj.7588": {
+        "id": "M107.inj.7588",
+        "text": "Javonte Williams is now listed Questionable (Ankle) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Javonte Williams"
+        ]
+      },
+      "M107.inj.11564": {
+        "id": "M107.inj.11564",
+        "text": "Drake Maye is now listed Out (Ankle) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Drake Maye"
+        ]
+      },
+      "M107.inj.5892": {
+        "id": "M107.inj.5892",
+        "text": "David Montgomery is now listed IR (Foot) on Sleeper as of the Tuesday after this week's games. The status may have come from this game.",
+        "numbers": [],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "David Montgomery"
+        ]
+      },
+      "M107.snaps.5859": {
+        "id": "M107.snaps.5859",
+        "text": "A.J. Brown played 48 of 54 offensive snaps for NE.",
+        "numbers": [
+          "48",
+          "54"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "A.J. Brown"
+        ]
+      },
+      "M107.snaps.7567": {
+        "id": "M107.snaps.7567",
+        "text": "Kenny Gainwell played 45 of 66 offensive snaps for TB.",
+        "numbers": [
+          "45",
+          "66"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Kenny Gainwell"
+        ]
+      },
+      "M107.snaps.7588": {
+        "id": "M107.snaps.7588",
+        "text": "Javonte Williams played 25 of 92 offensive snaps for DAL.",
+        "numbers": [
+          "25",
+          "92"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Javonte Williams"
+        ]
+      },
+      "M107.snaps.11564": {
+        "id": "M107.snaps.11564",
+        "text": "Drake Maye played 52 of 66 offensive snaps for NE.",
+        "numbers": [
+          "52",
+          "66"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Drake Maye"
+        ]
+      },
+      "M107.snaps.5892": {
+        "id": "M107.snaps.5892",
+        "text": "David Montgomery played 22 of 64 offensive snaps for HOU.",
+        "numbers": [
+          "22",
+          "64"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "David Montgomery"
+        ]
+      },
+      "AW.game_changer": {
+        "id": "AW.game_changer",
+        "text": "Game Changer: Drake Maye (QB, NE), Worst Chase Scenario. Drake Maye scored 32.44 on a 22.91 projection, 9.53 over, for the higher score of a toilet bowl game, by 6.68.",
+        "numbers": [
+          "32.44",
+          "22.91",
+          "9.53",
+          "6.68"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Drake Maye"
+        ]
+      },
+      "AW.top_scorer": {
+        "id": "AW.top_scorer",
+        "text": "Top Scorer: Brock Purdy (QB, SF), Tet2 Holiday. Brock Purdy scored 37.92, the most of any starter this week.",
+        "numbers": [
+          "37.92"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Brock Purdy"
+        ]
+      },
+      "AW.mvb": {
+        "id": "AW.mvb",
+        "text": "MVB: Jacory Croskey-Merritt (RB, WAS), Lieutenant Dan's Legs. Jacory Croskey-Merritt scored 22.5 on the bench, the most of any bench player this week.",
+        "numbers": [
+          "22.5"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Jacory Croskey-Merritt"
+        ]
+      },
+      "AW.underperformer": {
+        "id": "AW.underperformer",
+        "text": "Underperformer: Jared Goff (QB, DET), To Infinity and Bijan. Jared Goff scored 4.08 on a 18.99 projection, 14.91 under.",
+        "numbers": [
+          "4.08",
+          "18.99",
+          "14.91"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Jared Goff"
+        ]
+      },
+      "AW.overachiever": {
+        "id": "AW.overachiever",
+        "text": "Overachiever: Bijan Robinson (RB, ATL), To Infinity and Bijan. Bijan Robinson scored 37.4 on a 17.94 projection, 19.46 over.",
+        "numbers": [
+          "37.4",
+          "17.94",
+          "19.46"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Bijan Robinson"
+        ]
+      },
+      "RANK.9509": {
+        "id": "RANK.9509",
+        "text": "Bijan Robinson ranked 1 of 21 among started RBs this week, for To Infinity and Bijan.",
+        "numbers": [
+          "1",
+          "21"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Bijan Robinson"
+        ]
+      },
+      "RANK.9753": {
+        "id": "RANK.9753",
+        "text": "Zach Charbonnet ranked 2 of 21 among started RBs this week, for To Infinity and Bijan.",
+        "numbers": [
+          "2",
+          "21"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Zach Charbonnet"
+        ]
+      },
+      "RANK.6790": {
+        "id": "RANK.6790",
+        "text": "D'Andre Swift ranked 3 of 21 among started RBs this week, for Hooked on BoNix.",
+        "numbers": [
+          "3",
+          "21"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "D'Andre Swift"
+        ]
+      },
+      "RANK.8155": {
+        "id": "RANK.8155",
+        "text": "Breece Hall ranked 4 of 21 among started RBs this week, for To Infinity and Bijan.",
+        "numbers": [
+          "4",
+          "21"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Breece Hall"
+        ]
+      },
+      "RANK.12489": {
+        "id": "RANK.12489",
+        "text": "RJ Harvey ranked 5 of 21 among started RBs this week, for Worst Chase Scenario.",
+        "numbers": [
+          "5",
+          "21"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "RJ Harvey"
+        ]
+      },
+      "RANK.12507": {
+        "id": "RANK.12507",
+        "text": "Omarion Hampton ranked 6 of 21 among started RBs this week, for Tet2 Holiday.",
+        "numbers": [
+          "6",
+          "21"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Omarion Hampton"
+        ]
+      },
+      "RANK.6813": {
+        "id": "RANK.6813",
+        "text": "Jonathan Taylor ranked 7 of 21 among started RBs this week, for Tet2 Holiday.",
+        "numbers": [
+          "7",
+          "21"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Jonathan Taylor"
+        ]
+      },
+      "RANK.8150": {
+        "id": "RANK.8150",
+        "text": "Kyren Williams ranked 8 of 21 among started RBs this week, for toot toot.",
+        "numbers": [
+          "8",
+          "21"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Kyren Williams"
+        ]
+      },
+      "RANK.4199": {
+        "id": "RANK.4199",
+        "text": "Aaron Jones Sr. ranked 9 of 21 among started RBs this week, for Tet2 Holiday.",
+        "numbers": [
+          "9",
+          "21"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Aaron Jones Sr."
+        ]
+      },
+      "RANK.9226": {
+        "id": "RANK.9226",
+        "text": "De'Von Achane ranked 10 of 21 among started RBs this week, for Mr. Steinfeld & Sons.",
+        "numbers": [
+          "10",
+          "21"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "De'Von Achane"
+        ]
+      },
+      "RANK.7588": {
+        "id": "RANK.7588",
+        "text": "Javonte Williams ranked 11 of 21 among started RBs this week, for Lieutenant Dan's Legs.",
+        "numbers": [
+          "11",
+          "21"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Javonte Williams"
+        ]
+      },
+      "RANK.5967": {
+        "id": "RANK.5967",
+        "text": "Tony Pollard ranked 12 of 21 among started RBs this week, for Pukachu.",
+        "numbers": [
+          "12",
+          "21"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Tony Pollard"
+        ]
+      },
+      "RANK.7543": {
+        "id": "RANK.7543",
+        "text": "Travis Etienne Jr. ranked 13 of 21 among started RBs this week, for Lieutenant Dan's Legs.",
+        "numbers": [
+          "13",
+          "21"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Travis Etienne Jr."
+        ]
+      },
+      "RANK.4147": {
+        "id": "RANK.4147",
+        "text": "Samaje Perine ranked 14 of 21 among started RBs this week, for Hooked on BoNix.",
+        "numbers": [
+          "14",
+          "21"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Samaje Perine"
+        ]
+      },
+      "RANK.8228": {
+        "id": "RANK.8228",
+        "text": "Jaylen Warren ranked 15 of 21 among started RBs this week, for toot toot.",
+        "numbers": [
+          "15",
+          "21"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Jaylen Warren"
+        ]
+      },
+      "RANK.11584": {
+        "id": "RANK.11584",
+        "text": "Bucky Irving ranked 16 of 21 among started RBs this week, for Pukachu.",
+        "numbers": [
+          "16",
+          "21"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Bucky Irving"
+        ]
+      },
+      "RANK.7567": {
+        "id": "RANK.7567",
+        "text": "Kenny Gainwell ranked 17 of 21 among started RBs this week, for Lieutenant Dan's Legs.",
+        "numbers": [
+          "17",
+          "21"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Kenny Gainwell"
+        ]
+      },
+      "RANK.7607": {
+        "id": "RANK.7607",
+        "text": "Michael Carter ranked 18 of 21 among started RBs this week, for Mr. Steinfeld & Sons.",
+        "numbers": [
+          "18",
+          "21"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Michael Carter"
+        ]
+      },
+      "RANK.5892": {
+        "id": "RANK.5892",
+        "text": "David Montgomery ranked 19 of 21 among started RBs this week, for Worst Chase Scenario.",
+        "numbers": [
+          "19",
+          "21"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "David Montgomery"
+        ]
+      },
+      "RANK.8132": {
+        "id": "RANK.8132",
+        "text": "Tyler Allgeier ranked 20 of 21 among started RBs this week, for Worst Chase Scenario.",
+        "numbers": [
+          "20",
+          "21"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Tyler Allgeier"
+        ]
+      },
+      "RANK.5850": {
+        "id": "RANK.5850",
+        "text": "Josh Jacobs ranked 21 of 21 among started RBs this week, for Pukachu.",
+        "numbers": [
+          "21",
+          "21"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Josh Jacobs"
+        ]
+      },
+      "RANK.8183": {
+        "id": "RANK.8183",
+        "text": "Brock Purdy ranked 1 of 8 among started QBs this week, for Tet2 Holiday.",
+        "numbers": [
+          "1",
+          "8"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Brock Purdy"
+        ]
+      },
+      "RANK.11564": {
+        "id": "RANK.11564",
+        "text": "Drake Maye ranked 2 of 8 among started QBs this week, for Worst Chase Scenario.",
+        "numbers": [
+          "2",
+          "8"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Drake Maye"
+        ]
+      },
+      "RANK.4984": {
+        "id": "RANK.4984",
+        "text": "Josh Allen ranked 3 of 8 among started QBs this week, for Mr. Steinfeld & Sons.",
+        "numbers": [
+          "3",
+          "8"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Josh Allen"
+        ]
+      },
+      "RANK.11560": {
+        "id": "RANK.11560",
+        "text": "Caleb Williams ranked 4 of 8 among started QBs this week, for Hooked on BoNix.",
+        "numbers": [
+          "4",
+          "8"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Caleb Williams"
+        ]
+      },
+      "RANK.4892": {
+        "id": "RANK.4892",
+        "text": "Baker Mayfield ranked 5 of 8 among started QBs this week, for Pukachu.",
+        "numbers": [
+          "5",
+          "8"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Baker Mayfield"
+        ]
+      },
+      "RANK.421": {
+        "id": "RANK.421",
+        "text": "Matthew Stafford ranked 6 of 8 among started QBs this week, for Lieutenant Dan's Legs.",
+        "numbers": [
+          "6",
+          "8"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Matthew Stafford"
+        ]
+      },
+      "RANK.3163": {
+        "id": "RANK.3163",
+        "text": "Jared Goff ranked 7 of 8 among started QBs this week, for To Infinity and Bijan.",
+        "numbers": [
+          "7",
+          "8"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Jared Goff"
+        ]
+      },
+      "RANK.5870": {
+        "id": "RANK.5870",
+        "text": "Daniel Jones ranked 8 of 8 among started QBs this week, for toot toot.",
+        "numbers": [
+          "8",
+          "8"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Daniel Jones"
+        ]
+      },
+      "RANK.12519": {
+        "id": "RANK.12519",
+        "text": "Luther Burden III ranked 1 of 27 among started WRs this week, for Tet2 Holiday.",
+        "numbers": [
+          "1",
+          "27"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Luther Burden III"
+        ]
+      },
+      "RANK.7564": {
+        "id": "RANK.7564",
+        "text": "Ja'Marr Chase ranked 2 of 27 among started WRs this week, for Worst Chase Scenario.",
+        "numbers": [
+          "2",
+          "27"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Ja'Marr Chase"
+        ]
+      },
+      "RANK.8126": {
+        "id": "RANK.8126",
+        "text": "Wan'Dale Robinson ranked 3 of 27 among started WRs this week, for Hooked on BoNix.",
+        "numbers": [
+          "3",
+          "27"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Wan'Dale Robinson"
+        ]
+      },
+      "RANK.9487": {
+        "id": "RANK.9487",
+        "text": "Parker Washington ranked 4 of 27 among started WRs this week, for Hooked on BoNix.",
+        "numbers": [
+          "4",
+          "27"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Parker Washington"
+        ]
+      },
+      "RANK.9493": {
+        "id": "RANK.9493",
+        "text": "Puka Nacua ranked 5 of 27 among started WRs this week, for Pukachu.",
+        "numbers": [
+          "5",
+          "27"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Puka Nacua"
+        ]
+      },
+      "RANK.9488": {
+        "id": "RANK.9488",
+        "text": "Jaxon Smith-Njigba ranked 6 of 27 among started WRs this week, for Pukachu.",
+        "numbers": [
+          "6",
+          "27"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Jaxon Smith-Njigba"
+        ]
+      },
+      "RANK.9997": {
+        "id": "RANK.9997",
+        "text": "Zay Flowers ranked 7 of 27 among started WRs this week, for Lieutenant Dan's Legs.",
+        "numbers": [
+          "7",
+          "27"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Zay Flowers"
+        ]
+      },
+      "RANK.2216": {
+        "id": "RANK.2216",
+        "text": "Mike Evans ranked 8 of 27 among started WRs this week, for To Infinity and Bijan.",
+        "numbers": [
+          "8",
+          "27"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Mike Evans"
+        ]
+      },
+      "RANK.5872": {
+        "id": "RANK.5872",
+        "text": "Deebo Samuel Sr. ranked 9 of 27 among started WRs this week, for Mr. Steinfeld & Sons.",
+        "numbers": [
+          "9",
+          "27"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Deebo Samuel Sr."
+        ]
+      },
+      "RANK.8137": {
+        "id": "RANK.8137",
+        "text": "George Pickens ranked 10 of 27 among started WRs this week, for Worst Chase Scenario.",
+        "numbers": [
+          "10",
+          "27"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "George Pickens"
+        ]
+      },
+      "RANK.5859": {
+        "id": "RANK.5859",
+        "text": "A.J. Brown ranked 11 of 27 among started WRs this week, for Lieutenant Dan's Legs.",
+        "numbers": [
+          "11",
+          "27"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "A.J. Brown"
+        ]
+      },
+      "RANK.6801": {
+        "id": "RANK.6801",
+        "text": "Tee Higgins ranked 12 of 27 among started WRs this week, for Tet2 Holiday.",
+        "numbers": [
+          "12",
+          "27"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Tee Higgins"
+        ]
+      },
+      "RANK.10213": {
+        "id": "RANK.10213",
+        "text": "Tre Tucker ranked 13 of 27 among started WRs this week, for toot toot.",
+        "numbers": [
+          "13",
+          "27"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Tre Tucker"
+        ]
+      },
+      "RANK.6786": {
+        "id": "RANK.6786",
+        "text": "CeeDee Lamb ranked 14 of 27 among started WRs this week, for toot toot.",
+        "numbers": [
+          "14",
+          "27"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "CeeDee Lamb"
+        ]
+      },
+      "RANK.8134": {
+        "id": "RANK.8134",
+        "text": "Khalil Shakir ranked 15 of 27 among started WRs this week, for toot toot.",
+        "numbers": [
+          "15",
+          "27"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Khalil Shakir"
+        ]
+      },
+      "RANK.11631": {
+        "id": "RANK.11631",
+        "text": "Brian Thomas Jr. ranked 16 of 27 among started WRs this week, for toot toot.",
+        "numbers": [
+          "16",
+          "27"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Brian Thomas Jr."
+        ]
+      },
+      "RANK.6794": {
+        "id": "RANK.6794",
+        "text": "Justin Jefferson ranked 17 of 27 among started WRs this week, for To Infinity and Bijan.",
+        "numbers": [
+          "17",
+          "27"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Justin Jefferson"
+        ]
+      },
+      "RANK.5947": {
+        "id": "RANK.5947",
+        "text": "Jakobi Meyers ranked 18 of 27 among started WRs this week, for Mr. Steinfeld & Sons.",
+        "numbers": [
+          "18",
+          "27"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Jakobi Meyers"
+        ]
+      },
+      "RANK.8148": {
+        "id": "RANK.8148",
+        "text": "Jameson Williams ranked 19 of 27 among started WRs this week, for Worst Chase Scenario.",
+        "numbers": [
+          "19",
+          "27"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Jameson Williams"
+        ]
+      },
+      "RANK.9500": {
+        "id": "RANK.9500",
+        "text": "Josh Downs ranked 20 of 27 among started WRs this week, for Mr. Steinfeld & Sons.",
+        "numbers": [
+          "20",
+          "27"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Josh Downs"
+        ]
+      },
+      "RANK.7525": {
+        "id": "RANK.7525",
+        "text": "DeVonta Smith ranked 21 of 27 among started WRs this week, for Mr. Steinfeld & Sons.",
+        "numbers": [
+          "21",
+          "27"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "DeVonta Smith"
+        ]
+      },
+      "RANK.6819": {
+        "id": "RANK.6819",
+        "text": "Michael Pittman Jr. ranked 22 of 27 among started WRs this week, for To Infinity and Bijan.",
+        "numbers": [
+          "22",
+          "27"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Michael Pittman Jr."
+        ]
+      },
+      "RANK.8676": {
+        "id": "RANK.8676",
+        "text": "Rashid Shaheed ranked 23 of 27 among started WRs this week, for Lieutenant Dan's Legs.",
+        "numbers": [
+          "23",
+          "27"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Rashid Shaheed"
+        ]
+      },
+      "RANK.12526": {
+        "id": "RANK.12526",
+        "text": "Tetairoa McMillan ranked 24 of 27 among started WRs this week, for Tet2 Holiday.",
+        "numbers": [
+          "24",
+          "27"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Tetairoa McMillan"
+        ]
+      },
+      "RANK.8112": {
+        "id": "RANK.8112",
+        "text": "Drake London ranked 25 of 27 among started WRs this week, for Hooked on BoNix.",
+        "numbers": [
+          "25",
+          "27"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Drake London"
+        ]
+      },
+      "RANK.7526": {
+        "id": "RANK.7526",
+        "text": "Jaylen Waddle ranked 26 of 27 among started WRs this week, for Pukachu.",
+        "numbers": [
+          "26",
+          "27"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Jaylen Waddle"
+        ]
+      },
+      "RANK.8142": {
+        "id": "RANK.8142",
+        "text": "Alec Pierce ranked 27 of 27 among started WRs this week, for Hooked on BoNix.",
+        "numbers": [
+          "27",
+          "27"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Alec Pierce"
+        ]
+      },
+      "RANK.8130": {
+        "id": "RANK.8130",
+        "text": "Trey McBride ranked 1 of 8 among started TEs this week, for Tet2 Holiday.",
+        "numbers": [
+          "1",
+          "8"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Trey McBride"
+        ]
+      },
+      "RANK.3214": {
+        "id": "RANK.3214",
+        "text": "Hunter Henry ranked 2 of 8 among started TEs this week, for To Infinity and Bijan.",
+        "numbers": [
+          "2",
+          "8"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Hunter Henry"
+        ]
+      },
+      "RANK.7002": {
+        "id": "RANK.7002",
+        "text": "Juwan Johnson ranked 3 of 8 among started TEs this week, for Hooked on BoNix.",
+        "numbers": [
+          "3",
+          "8"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Juwan Johnson"
+        ]
+      },
+      "RANK.12493": {
+        "id": "RANK.12493",
+        "text": "Oronde Gadsden ranked 4 of 8 among started TEs this week, for toot toot.",
+        "numbers": [
+          "4",
+          "8"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Oronde Gadsden"
+        ]
+      },
+      "RANK.12506": {
+        "id": "RANK.12506",
+        "text": "Harold Fannin Jr. ranked 5 of 8 among started TEs this week, for Lieutenant Dan's Legs.",
+        "numbers": [
+          "5",
+          "8"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Harold Fannin Jr."
+        ]
+      },
+      "RANK.5022": {
+        "id": "RANK.5022",
+        "text": "Dallas Goedert ranked 6 of 8 among started TEs this week, for Mr. Steinfeld & Sons.",
+        "numbers": [
+          "6",
+          "8"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Dallas Goedert"
+        ]
+      },
+      "RANK.9480": {
+        "id": "RANK.9480",
+        "text": "Brenton Strange ranked 7 of 8 among started TEs this week, for Pukachu.",
+        "numbers": [
+          "7",
+          "8"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Brenton Strange"
+        ]
+      },
+      "RANK.1466": {
+        "id": "RANK.1466",
+        "text": "Travis Kelce ranked 8 of 8 among started TEs this week, for Worst Chase Scenario.",
+        "numbers": [
+          "8",
+          "8"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Travis Kelce"
+        ]
+      },
+      "RANK.PHI": {
+        "id": "RANK.PHI",
+        "text": "Philadelphia Eagles ranked 1 of 8 among started DEFs this week, for Lieutenant Dan's Legs.",
+        "numbers": [
+          "1",
+          "8"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Philadelphia Eagles"
+        ]
+      },
+      "RANK.SEA": {
+        "id": "RANK.SEA",
+        "text": "Seattle Seahawks ranked 2 of 8 among started DEFs this week, for Pukachu.",
+        "numbers": [
+          "2",
+          "8"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Seattle Seahawks"
+        ]
+      },
+      "RANK.PIT": {
+        "id": "RANK.PIT",
+        "text": "Pittsburgh Steelers ranked 3 of 8 among started DEFs this week, for To Infinity and Bijan.",
+        "numbers": [
+          "3",
+          "8"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Pittsburgh Steelers"
+        ]
+      },
+      "RANK.HOU": {
+        "id": "RANK.HOU",
+        "text": "Houston Texans ranked 4 of 8 among started DEFs this week, for Tet2 Holiday.",
+        "numbers": [
+          "4",
+          "8"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Houston Texans"
+        ]
+      },
+      "RANK.LAR": {
+        "id": "RANK.LAR",
+        "text": "Los Angeles Rams ranked 5 of 8 among started DEFs this week, for toot toot.",
+        "numbers": [
+          "5",
+          "8"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Los Angeles Rams"
+        ]
+      },
+      "RANK.NE": {
+        "id": "RANK.NE",
+        "text": "New England Patriots ranked 6 of 8 among started DEFs this week, for Hooked on BoNix.",
+        "numbers": [
+          "6",
+          "8"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "New England Patriots"
+        ]
+      },
+      "RANK.CIN": {
+        "id": "RANK.CIN",
+        "text": "Cincinnati Bengals ranked 7 of 8 among started DEFs this week, for Mr. Steinfeld & Sons.",
+        "numbers": [
+          "7",
+          "8"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Cincinnati Bengals"
+        ]
+      },
+      "RANK.GB": {
+        "id": "RANK.GB",
+        "text": "Green Bay Packers ranked 8 of 8 among started DEFs this week, for Worst Chase Scenario.",
+        "numbers": [
+          "8",
+          "8"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Green Bay Packers"
+        ]
+      },
+      "LEAD.QB.1": {
+        "id": "LEAD.QB.1",
+        "text": "Brock Purdy (QB, SF) scored 37.92 for Tet2 Holiday, 1st of 8 among started QBs this week.",
+        "numbers": [
+          "37.92",
+          "1",
+          "8"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Brock Purdy"
+        ]
+      },
+      "LEAD.QB.2": {
+        "id": "LEAD.QB.2",
+        "text": "Drake Maye (QB, NE) scored 32.44 for Worst Chase Scenario, 2nd of 8 among started QBs this week.",
+        "numbers": [
+          "32.44",
+          "2",
+          "8"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Drake Maye"
+        ]
+      },
+      "LEAD.QB.3": {
+        "id": "LEAD.QB.3",
+        "text": "Josh Allen (QB, BUF) scored 23.18 for Mr. Steinfeld & Sons, 3rd of 8 among started QBs this week.",
+        "numbers": [
+          "23.18",
+          "3",
+          "8"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Josh Allen"
+        ]
+      },
+      "LEAD.QB.4": {
+        "id": "LEAD.QB.4",
+        "text": "Caleb Williams (QB, CHI) scored 23 for Hooked on BoNix, 4th of 8 among started QBs this week.",
+        "numbers": [
+          "23",
+          "4",
+          "8"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Caleb Williams"
+        ]
+      },
+      "LEAD.QB.5": {
+        "id": "LEAD.QB.5",
+        "text": "Baker Mayfield (QB, TB) scored 19.44 for Pukachu, 5th of 8 among started QBs this week.",
+        "numbers": [
+          "19.44",
+          "5",
+          "8"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Baker Mayfield"
+        ]
+      },
+      "LEAD.RB.1": {
+        "id": "LEAD.RB.1",
+        "text": "Bijan Robinson (RB, ATL) scored 37.4 for To Infinity and Bijan, 1st of 21 among started RBs this week.",
+        "numbers": [
+          "37.4",
+          "1",
+          "21"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Bijan Robinson"
+        ]
+      },
+      "LEAD.RB.2": {
+        "id": "LEAD.RB.2",
+        "text": "Zach Charbonnet (RB, SEA) scored 25.2 for To Infinity and Bijan, 2nd of 21 among started RBs this week.",
+        "numbers": [
+          "25.2",
+          "2",
+          "21"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Zach Charbonnet"
+        ]
+      },
+      "LEAD.RB.3": {
+        "id": "LEAD.RB.3",
+        "text": "D'Andre Swift (RB, CHI) scored 20.9 for Hooked on BoNix, 3rd of 21 among started RBs this week.",
+        "numbers": [
+          "20.9",
+          "3",
+          "21"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "D'Andre Swift"
+        ]
+      },
+      "LEAD.RB.4": {
+        "id": "LEAD.RB.4",
+        "text": "Breece Hall (RB, NYJ) scored 19.9 for To Infinity and Bijan, 4th of 21 among started RBs this week.",
+        "numbers": [
+          "19.9",
+          "4",
+          "21"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Breece Hall"
+        ]
+      },
+      "LEAD.RB.5": {
+        "id": "LEAD.RB.5",
+        "text": "RJ Harvey (RB, DEN) scored 16.1 for Worst Chase Scenario, 5th of 21 among started RBs this week.",
+        "numbers": [
+          "16.1",
+          "5",
+          "21"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "RJ Harvey"
+        ]
+      },
+      "LEAD.WR.1": {
+        "id": "LEAD.WR.1",
+        "text": "Luther Burden III (WR, CHI) scored 23.8 for Tet2 Holiday, 1st of 27 among started WRs this week.",
+        "numbers": [
+          "23.8",
+          "1",
+          "27"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Luther Burden III"
+        ]
+      },
+      "LEAD.WR.2": {
+        "id": "LEAD.WR.2",
+        "text": "Ja'Marr Chase (WR, CIN) scored 21.5 for Worst Chase Scenario, 2nd of 27 among started WRs this week.",
+        "numbers": [
+          "21.5",
+          "2",
+          "27"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "Ja'Marr Chase"
+        ]
+      },
+      "LEAD.WR.3": {
+        "id": "LEAD.WR.3",
+        "text": "Wan'Dale Robinson (WR, TEN) scored 16.8 for Hooked on BoNix, 3rd of 27 among started WRs this week.",
+        "numbers": [
+          "16.8",
+          "3",
+          "27"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Wan'Dale Robinson"
+        ]
+      },
+      "LEAD.WR.4": {
+        "id": "LEAD.WR.4",
+        "text": "Parker Washington (WR, JAX) scored 15 for Hooked on BoNix, 4th of 27 among started WRs this week.",
+        "numbers": [
+          "15",
+          "4",
+          "27"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Parker Washington"
+        ]
+      },
+      "LEAD.WR.5": {
+        "id": "LEAD.WR.5",
+        "text": "Puka Nacua (WR, LAR) scored 13.2 for Pukachu, 5th of 27 among started WRs this week.",
+        "numbers": [
+          "13.2",
+          "5",
+          "27"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Puka Nacua"
+        ]
+      },
+      "LEAD.TE.1": {
+        "id": "LEAD.TE.1",
+        "text": "Trey McBride (TE, ARI) scored 18.6 for Tet2 Holiday, 1st of 8 among started TEs this week.",
+        "numbers": [
+          "18.6",
+          "1",
+          "8"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Trey McBride"
+        ]
+      },
+      "LEAD.TE.2": {
+        "id": "LEAD.TE.2",
+        "text": "Hunter Henry (TE, NE) scored 12.4 for To Infinity and Bijan, 2nd of 8 among started TEs this week.",
+        "numbers": [
+          "12.4",
+          "2",
+          "8"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Hunter Henry"
+        ]
+      },
+      "LEAD.TE.3": {
+        "id": "LEAD.TE.3",
+        "text": "Juwan Johnson (TE, NO) scored 11.5 for Hooked on BoNix, 3rd of 8 among started TEs this week.",
+        "numbers": [
+          "11.5",
+          "3",
+          "8"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Juwan Johnson"
+        ]
+      },
+      "LEAD.TE.4": {
+        "id": "LEAD.TE.4",
+        "text": "Oronde Gadsden (TE, LAC) scored 10.7 for toot toot, 4th of 8 among started TEs this week.",
+        "numbers": [
+          "10.7",
+          "4",
+          "8"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Oronde Gadsden"
+        ]
+      },
+      "LEAD.TE.5": {
+        "id": "LEAD.TE.5",
+        "text": "Harold Fannin Jr. (TE, CLE) scored 10 for Lieutenant Dan's Legs, 5th of 8 among started TEs this week.",
+        "numbers": [
+          "10",
+          "5",
+          "8"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Harold Fannin Jr."
+        ]
+      },
+      "LEAD.DEF.1": {
+        "id": "LEAD.DEF.1",
+        "text": "Philadelphia Eagles (DEF, PHI) scored 14 for Lieutenant Dan's Legs, 1st of 8 among started DEFs this week.",
+        "numbers": [
+          "14",
+          "1",
+          "8"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Philadelphia Eagles"
+        ]
+      },
+      "LEAD.DEF.2": {
+        "id": "LEAD.DEF.2",
+        "text": "Seattle Seahawks (DEF, SEA) scored 11 for Pukachu, 2nd of 8 among started DEFs this week.",
+        "numbers": [
+          "11",
+          "2",
+          "8"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Seattle Seahawks"
+        ]
+      },
+      "LEAD.DEF.3": {
+        "id": "LEAD.DEF.3",
+        "text": "Pittsburgh Steelers (DEF, PIT) scored 10 for To Infinity and Bijan, 3rd of 8 among started DEFs this week.",
+        "numbers": [
+          "10",
+          "3",
+          "8"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": [
+          "Pittsburgh Steelers"
+        ]
+      },
+      "LEAD.DEF.4": {
+        "id": "LEAD.DEF.4",
+        "text": "Houston Texans (DEF, HOU) scored 9 for Tet2 Holiday, 4th of 8 among started DEFs this week.",
+        "numbers": [
+          "9",
+          "4",
+          "8"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Houston Texans"
+        ]
+      },
+      "LEAD.DEF.5": {
+        "id": "LEAD.DEF.5",
+        "text": "Los Angeles Rams (DEF, LAR) scored 8 for toot toot, 5th of 8 among started DEFs this week.",
+        "numbers": [
+          "8",
+          "5",
+          "8"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Los Angeles Rams"
+        ]
+      },
+      "H.1.avg": {
+        "id": "H.1.avg",
+        "text": "Pukachu averages 115.91 per week this season.",
+        "numbers": [
+          "115.91"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": []
+      },
+      "H.2.avg": {
+        "id": "H.2.avg",
+        "text": "To Infinity and Bijan averages 109.66 per week this season.",
+        "numbers": [
+          "109.66"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": []
+      },
+      "H.3.avg": {
+        "id": "H.3.avg",
+        "text": "toot toot averages 96.88 per week this season.",
+        "numbers": [
+          "96.88"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": []
+      },
+      "H.4.streak": {
+        "id": "H.4.streak",
+        "text": "Mr. Steinfeld & Sons has lost 2 straight.",
+        "numbers": [
+          "2"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": []
+      },
+      "H.4.avg": {
+        "id": "H.4.avg",
+        "text": "Mr. Steinfeld & Sons averages 108.81 per week this season.",
+        "numbers": [
+          "108.81"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": []
+      },
+      "H.5.avg": {
+        "id": "H.5.avg",
+        "text": "Lieutenant Dan's Legs averages 103.37 per week this season.",
+        "numbers": [
+          "103.37"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": []
+      },
+      "H.7.avg": {
+        "id": "H.7.avg",
+        "text": "Hooked on BoNix averages 92.32 per week this season.",
+        "numbers": [
+          "92.32"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": []
+      },
+      "H.8.streak": {
+        "id": "H.8.streak",
+        "text": "Tet2 Holiday has won 4 straight.",
+        "numbers": [
+          "4"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": []
+      },
+      "H.8.avg": {
+        "id": "H.8.avg",
+        "text": "Tet2 Holiday averages 108.88 per week this season.",
+        "numbers": [
+          "108.88"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": []
+      },
+      "H.11.avg": {
+        "id": "H.11.avg",
+        "text": "Worst Chase Scenario averages 98.15 per week this season.",
+        "numbers": [
+          "98.15"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": []
+      },
+      "P.11584.trend": {
+        "id": "P.11584.trend",
+        "text": "Bucky Irving has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Bucky Irving"
+        ]
+      },
+      "P.4892.trend": {
+        "id": "P.4892.trend",
+        "text": "Baker Mayfield has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Baker Mayfield"
+        ]
+      },
+      "P.5850.trend": {
+        "id": "P.5850.trend",
+        "text": "Josh Jacobs has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Josh Jacobs"
+        ]
+      },
+      "P.5967.trend": {
+        "id": "P.5967.trend",
+        "text": "Tony Pollard has beaten projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Tony Pollard"
+        ]
+      },
+      "P.7526.trend": {
+        "id": "P.7526.trend",
+        "text": "Jaylen Waddle has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Jaylen Waddle"
+        ]
+      },
+      "P.9480.trend": {
+        "id": "P.9480.trend",
+        "text": "Brenton Strange has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Brenton Strange"
+        ]
+      },
+      "P.9488.trend": {
+        "id": "P.9488.trend",
+        "text": "Jaxon Smith-Njigba has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Jaxon Smith-Njigba"
+        ]
+      },
+      "P.9493.trend": {
+        "id": "P.9493.trend",
+        "text": "Puka Nacua has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Puka Nacua"
+        ]
+      },
+      "P.SEA.trend": {
+        "id": "P.SEA.trend",
+        "text": "Seattle Seahawks has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Seattle Seahawks"
+        ]
+      },
+      "P.12507.trend": {
+        "id": "P.12507.trend",
+        "text": "Omarion Hampton has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Omarion Hampton"
+        ]
+      },
+      "P.12526.trend": {
+        "id": "P.12526.trend",
+        "text": "Tetairoa McMillan has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Tetairoa McMillan"
+        ]
+      },
+      "P.4199.trend": {
+        "id": "P.4199.trend",
+        "text": "Aaron Jones Sr. has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Aaron Jones Sr."
+        ]
+      },
+      "P.6813.trend": {
+        "id": "P.6813.trend",
+        "text": "Jonathan Taylor has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Jonathan Taylor"
+        ]
+      },
+      "P.8130.trend": {
+        "id": "P.8130.trend",
+        "text": "Trey McBride has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Trey McBride"
+        ]
+      },
+      "P.8183.trend": {
+        "id": "P.8183.trend",
+        "text": "Brock Purdy has beaten projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Brock Purdy"
+        ]
+      },
+      "P.HOU.trend": {
+        "id": "P.HOU.trend",
+        "text": "Houston Texans has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Houston Texans"
+        ]
+      },
+      "P.2216.trend": {
+        "id": "P.2216.trend",
+        "text": "Mike Evans has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Mike Evans"
+        ]
+      },
+      "P.3163.trend": {
+        "id": "P.3163.trend",
+        "text": "Jared Goff has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Jared Goff"
+        ]
+      },
+      "P.3214.trend": {
+        "id": "P.3214.trend",
+        "text": "Hunter Henry has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Hunter Henry"
+        ]
+      },
+      "P.6794.trend": {
+        "id": "P.6794.trend",
+        "text": "Justin Jefferson has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Justin Jefferson"
+        ]
+      },
+      "P.6819.trend": {
+        "id": "P.6819.trend",
+        "text": "Michael Pittman Jr. has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Michael Pittman Jr."
+        ]
+      },
+      "P.8155.trend": {
+        "id": "P.8155.trend",
+        "text": "Breece Hall has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Breece Hall"
+        ]
+      },
+      "P.9509.trend": {
+        "id": "P.9509.trend",
+        "text": "Bijan Robinson has beaten projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Bijan Robinson"
+        ]
+      },
+      "P.9753.trend": {
+        "id": "P.9753.trend",
+        "text": "Zach Charbonnet has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Zach Charbonnet"
+        ]
+      },
+      "P.PIT.trend": {
+        "id": "P.PIT.trend",
+        "text": "Pittsburgh Steelers has beaten projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Pittsburgh Steelers"
+        ]
+      },
+      "P.4984.trend": {
+        "id": "P.4984.trend",
+        "text": "Josh Allen has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Josh Allen"
+        ]
+      },
+      "P.5022.trend": {
+        "id": "P.5022.trend",
+        "text": "Dallas Goedert has beaten projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Dallas Goedert"
+        ]
+      },
+      "P.5872.trend": {
+        "id": "P.5872.trend",
+        "text": "Deebo Samuel Sr. has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Deebo Samuel Sr."
+        ]
+      },
+      "P.5947.trend": {
+        "id": "P.5947.trend",
+        "text": "Jakobi Meyers has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Jakobi Meyers"
+        ]
+      },
+      "P.7525.trend": {
+        "id": "P.7525.trend",
+        "text": "DeVonta Smith has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "DeVonta Smith"
+        ]
+      },
+      "P.7607.trend": {
+        "id": "P.7607.trend",
+        "text": "Michael Carter has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Michael Carter"
+        ]
+      },
+      "P.9226.trend": {
+        "id": "P.9226.trend",
+        "text": "De'Von Achane has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "De'Von Achane"
+        ]
+      },
+      "P.9500.trend": {
+        "id": "P.9500.trend",
+        "text": "Josh Downs has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Josh Downs"
+        ]
+      },
+      "P.CIN.trend": {
+        "id": "P.CIN.trend",
+        "text": "Cincinnati Bengals has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Cincinnati Bengals"
+        ]
+      },
+      "P.10213.trend": {
+        "id": "P.10213.trend",
+        "text": "Tre Tucker has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Tre Tucker"
+        ]
+      },
+      "P.11631.trend": {
+        "id": "P.11631.trend",
+        "text": "Brian Thomas Jr. has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Brian Thomas Jr."
+        ]
+      },
+      "P.12493.trend": {
+        "id": "P.12493.trend",
+        "text": "Oronde Gadsden has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Oronde Gadsden"
+        ]
+      },
+      "P.6786.trend": {
+        "id": "P.6786.trend",
+        "text": "CeeDee Lamb has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "CeeDee Lamb"
+        ]
+      },
+      "P.8134.trend": {
+        "id": "P.8134.trend",
+        "text": "Khalil Shakir has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Khalil Shakir"
+        ]
+      },
+      "P.8150.trend": {
+        "id": "P.8150.trend",
+        "text": "Kyren Williams has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Kyren Williams"
+        ]
+      },
+      "P.8228.trend": {
+        "id": "P.8228.trend",
+        "text": "Jaylen Warren has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Jaylen Warren"
+        ]
+      },
+      "P.LAR.trend": {
+        "id": "P.LAR.trend",
+        "text": "Los Angeles Rams has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Los Angeles Rams"
+        ]
+      },
+      "P.11560.trend": {
+        "id": "P.11560.trend",
+        "text": "Caleb Williams has beaten projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Caleb Williams"
+        ]
+      },
+      "P.4147.trend": {
+        "id": "P.4147.trend",
+        "text": "Samaje Perine has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Samaje Perine"
+        ]
+      },
+      "P.6790.trend": {
+        "id": "P.6790.trend",
+        "text": "D'Andre Swift has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "D'Andre Swift"
+        ]
+      },
+      "P.7002.trend": {
+        "id": "P.7002.trend",
+        "text": "Juwan Johnson has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Juwan Johnson"
+        ]
+      },
+      "P.8126.trend": {
+        "id": "P.8126.trend",
+        "text": "Wan'Dale Robinson has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Wan'Dale Robinson"
+        ]
+      },
+      "P.8142.trend": {
+        "id": "P.8142.trend",
+        "text": "Alec Pierce has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Alec Pierce"
+        ]
+      },
+      "P.9487.trend": {
+        "id": "P.9487.trend",
+        "text": "Parker Washington has beaten projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Parker Washington"
+        ]
+      },
+      "P.NE.trend": {
+        "id": "P.NE.trend",
+        "text": "New England Patriots has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "New England Patriots"
+        ]
+      },
+      "P.12506.trend": {
+        "id": "P.12506.trend",
+        "text": "Harold Fannin Jr. has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Harold Fannin Jr."
+        ]
+      },
+      "P.421.trend": {
+        "id": "P.421.trend",
+        "text": "Matthew Stafford has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Matthew Stafford"
+        ]
+      },
+      "P.5859.trend": {
+        "id": "P.5859.trend",
+        "text": "A.J. Brown has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "A.J. Brown"
+        ]
+      },
+      "P.7543.trend": {
+        "id": "P.7543.trend",
+        "text": "Travis Etienne Jr. has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Travis Etienne Jr."
+        ]
+      },
+      "P.7567.trend": {
+        "id": "P.7567.trend",
+        "text": "Kenny Gainwell has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Kenny Gainwell"
+        ]
+      },
+      "P.7588.trend": {
+        "id": "P.7588.trend",
+        "text": "Javonte Williams has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Javonte Williams"
+        ]
+      },
+      "P.8676.trend": {
+        "id": "P.8676.trend",
+        "text": "Rashid Shaheed has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Rashid Shaheed"
+        ]
+      },
+      "P.9997.trend": {
+        "id": "P.9997.trend",
+        "text": "Zay Flowers has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Zay Flowers"
+        ]
+      },
+      "P.PHI.trend": {
+        "id": "P.PHI.trend",
+        "text": "Philadelphia Eagles has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Philadelphia Eagles"
+        ]
+      },
+      "P.11564.trend": {
+        "id": "P.11564.trend",
+        "text": "Drake Maye has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Drake Maye"
+        ]
+      },
+      "P.12489.trend": {
+        "id": "P.12489.trend",
+        "text": "RJ Harvey has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "RJ Harvey"
+        ]
+      },
+      "P.1466.trend": {
+        "id": "P.1466.trend",
+        "text": "Travis Kelce has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Travis Kelce"
+        ]
+      },
+      "P.5892.trend": {
+        "id": "P.5892.trend",
+        "text": "David Montgomery has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "David Montgomery"
+        ]
+      },
+      "P.7564.trend": {
+        "id": "P.7564.trend",
+        "text": "Ja'Marr Chase has beaten projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Ja'Marr Chase"
+        ]
+      },
+      "P.8132.trend": {
+        "id": "P.8132.trend",
+        "text": "Tyler Allgeier has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Tyler Allgeier"
+        ]
+      },
+      "P.8137.trend": {
+        "id": "P.8137.trend",
+        "text": "George Pickens has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "George Pickens"
+        ]
+      },
+      "P.8148.trend": {
+        "id": "P.8148.trend",
+        "text": "Jameson Williams has missed projection in 2 of the last 3 weeks.",
+        "numbers": [
+          "2",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Jameson Williams"
+        ]
+      },
+      "P.GB.trend": {
+        "id": "P.GB.trend",
+        "text": "Green Bay Packers has missed projection in 3 of the last 3 weeks.",
+        "numbers": [
+          "3",
+          "3"
+        ],
+        "teams": [],
+        "players": [
+          "Green Bay Packers"
+        ]
+      },
+      "D.12493": {
+        "id": "D.12493",
+        "text": "Oronde Gadsden dropped 2 of 6 targets this week.",
+        "numbers": [
+          "2",
+          "6"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "Oronde Gadsden"
+        ]
+      },
+      "D.6786": {
+        "id": "D.6786",
+        "text": "CeeDee Lamb dropped 1 of 10 targets this week.",
+        "numbers": [
+          "1",
+          "10"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": [
+          "CeeDee Lamb"
+        ]
+      },
+      "D.5022": {
+        "id": "D.5022",
+        "text": "Dallas Goedert dropped 1 of 6 targets this week.",
+        "numbers": [
+          "1",
+          "6"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Dallas Goedert"
+        ]
+      },
+      "D.7525": {
+        "id": "D.7525",
+        "text": "DeVonta Smith dropped 1 of 5 targets this week.",
+        "numbers": [
+          "1",
+          "5"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "DeVonta Smith"
+        ]
+      },
+      "D.9488": {
+        "id": "D.9488",
+        "text": "Jaxon Smith-Njigba dropped 1 of 12 targets this week.",
+        "numbers": [
+          "1",
+          "12"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Jaxon Smith-Njigba"
+        ]
+      },
+      "D.9500": {
+        "id": "D.9500",
+        "text": "Josh Downs dropped 1 of 5 targets this week.",
+        "numbers": [
+          "1",
+          "5"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Josh Downs"
+        ]
+      },
+      "D.7567": {
+        "id": "D.7567",
+        "text": "Kenny Gainwell dropped 1 of 4 targets this week.",
+        "numbers": [
+          "1",
+          "4"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": [
+          "Kenny Gainwell"
+        ]
+      },
+      "D.12519": {
+        "id": "D.12519",
+        "text": "Luther Burden III dropped 1 of 9 targets this week.",
+        "numbers": [
+          "1",
+          "9"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": [
+          "Luther Burden III"
+        ]
+      },
+      "D.9487": {
+        "id": "D.9487",
+        "text": "Parker Washington dropped 1 of 10 targets this week.",
+        "numbers": [
+          "1",
+          "10"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": [
+          "Parker Washington"
+        ]
+      },
+      "D.9493": {
+        "id": "D.9493",
+        "text": "Puka Nacua dropped 1 of 10 targets this week.",
+        "numbers": [
+          "1",
+          "10"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": [
+          "Puka Nacua"
+        ]
+      },
+      "D.12489": {
+        "id": "D.12489",
+        "text": "RJ Harvey dropped 1 of 6 targets this week.",
+        "numbers": [
+          "1",
+          "6"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": [
+          "RJ Harvey"
+        ]
+      },
+      "W.drops": {
+        "id": "W.drops",
+        "text": "Most drops this week: Oronde Gadsden (toot toot), 2 drops; CeeDee Lamb (toot toot), 1 drop; Dallas Goedert (Mr. Steinfeld & Sons), 1 drop.",
+        "numbers": [
+          "2",
+          "1",
+          "1"
+        ],
+        "teams": [
+          "toot toot",
+          "toot toot",
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": [
+          "Oronde Gadsden",
+          "CeeDee Lamb",
+          "Dallas Goedert"
+        ]
+      },
+      "FEE.rule": {
+        "id": "FEE.rule",
+        "text": "The two teams of the toilet bowl final pay a fee: last place pays $50, and 11th place pays $25.",
+        "numbers": [
+          "50",
+          "11",
+          "25"
+        ],
+        "teams": [],
+        "players": []
+      },
+      "FEE.3": {
+        "id": "FEE.3",
+        "text": "toot toot finishes last, in 12th place, and pays $50.",
+        "numbers": [
+          "12",
+          "50"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": []
+      },
+      "FEE.7": {
+        "id": "FEE.7",
+        "text": "Hooked on BoNix finishes 11th and pays $25.",
+        "numbers": [
+          "11",
+          "25"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": []
+      },
+      "PL.1": {
+        "id": "PL.1",
+        "text": "Tet2 Holiday finishes 1st.",
+        "numbers": [
+          "1"
+        ],
+        "teams": [
+          "Tet2 Holiday"
+        ],
+        "players": []
+      },
+      "PL.2": {
+        "id": "PL.2",
+        "text": "Pukachu finishes 2nd.",
+        "numbers": [
+          "2"
+        ],
+        "teams": [
+          "Pukachu"
+        ],
+        "players": []
+      },
+      "PL.3": {
+        "id": "PL.3",
+        "text": "To Infinity and Bijan finishes 3rd.",
+        "numbers": [
+          "3"
+        ],
+        "teams": [
+          "To Infinity and Bijan"
+        ],
+        "players": []
+      },
+      "PL.4": {
+        "id": "PL.4",
+        "text": "Mr. Steinfeld & Sons finishes 4th.",
+        "numbers": [
+          "4"
+        ],
+        "teams": [
+          "Mr. Steinfeld & Sons"
+        ],
+        "players": []
+      },
+      "PL.5": {
+        "id": "PL.5",
+        "text": "TOP HEAVY finishes 5th.",
+        "numbers": [
+          "5"
+        ],
+        "teams": [
+          "TOP HEAVY"
+        ],
+        "players": []
+      },
+      "PL.6": {
+        "id": "PL.6",
+        "text": "Lil Fridge finishes 6th.",
+        "numbers": [
+          "6"
+        ],
+        "teams": [
+          "Lil Fridge"
+        ],
+        "players": []
+      },
+      "PL.7": {
+        "id": "PL.7",
+        "text": "Woody's World finishes 7th.",
+        "numbers": [
+          "7"
+        ],
+        "teams": [
+          "Woody's World"
+        ],
+        "players": []
+      },
+      "PL.8": {
+        "id": "PL.8",
+        "text": "Super Lamario Bros finishes 8th.",
+        "numbers": [
+          "8"
+        ],
+        "teams": [
+          "Super Lamario Bros"
+        ],
+        "players": []
+      },
+      "PL.9": {
+        "id": "PL.9",
+        "text": "Worst Chase Scenario finishes 9th.",
+        "numbers": [
+          "9"
+        ],
+        "teams": [
+          "Worst Chase Scenario"
+        ],
+        "players": []
+      },
+      "PL.10": {
+        "id": "PL.10",
+        "text": "Lieutenant Dan's Legs finishes 10th.",
+        "numbers": [
+          "10"
+        ],
+        "teams": [
+          "Lieutenant Dan's Legs"
+        ],
+        "players": []
+      },
+      "PL.11": {
+        "id": "PL.11",
+        "text": "Hooked on BoNix finishes 11th.",
+        "numbers": [
+          "11"
+        ],
+        "teams": [
+          "Hooked on BoNix"
+        ],
+        "players": []
+      },
+      "PL.12": {
+        "id": "PL.12",
+        "text": "toot toot finishes 12th.",
+        "numbers": [
+          "12"
+        ],
+        "teams": [
+          "toot toot"
+        ],
+        "players": []
+      },
+      "BR.champion": {
+        "id": "BR.champion",
+        "text": "Tet2 Holiday (the 3 seed) wins the title. It beat Lil Fridge in round 1 of the winners bracket, To Infinity and Bijan in the semifinal, and Pukachu in the final. The final ended 143.92 to 80.04.",
+        "numbers": [
+          "1",
+          "3",
+          "143.92",
+          "80.04"
+        ],
+        "teams": [
+          "Tet2 Holiday",
+          "Lil Fridge",
+          "To Infinity and Bijan",
+          "Pukachu"
+        ],
+        "players": []
+      }
+    },
+    "chapters": [
+      {
+        "key": "champion",
+        "title": "Champion",
+        "fact_ids": [
+          "BR.champion",
+          "PL.1",
+          "PL.2",
+          "M6.result"
+        ],
+        "scope_teams": [
+          "Pukachu",
+          "To Infinity and Bijan",
+          "Tet2 Holiday",
+          "Lil Fridge"
+        ],
+        "scope_players": [],
+        "min_sentences": 2,
+        "max_sentences": 4,
+        "required": [],
+        "max_reactions": 1,
+        "max_words": null,
+        "callback_ids": []
+      },
+      {
+        "key": "recap_6",
+        "title": "Pukachu vs Tet2 Holiday",
+        "fact_ids": [
+          "M6.result",
+          "M6.top.1",
+          "M6.top.8",
+          "M6.starter.1.11584",
+          "M6.starter.1.4892",
+          "M6.starter.1.5850",
+          "M6.starter.1.5967",
+          "M6.starter.1.7526",
+          "M6.starter.1.9480",
+          "M6.starter.1.9488",
+          "M6.starter.1.9493",
+          "M6.starter.1.SEA",
+          "M6.starter.8.12507",
+          "M6.starter.8.12519",
+          "M6.starter.8.12526",
+          "M6.starter.8.4199",
+          "M6.starter.8.6801",
+          "M6.starter.8.6813",
+          "M6.starter.8.8130",
+          "M6.starter.8.8183",
+          "M6.starter.8.HOU",
+          "M6.move.9480",
+          "M6.inj.9493",
+          "M6.snaps.9493",
+          "S.1",
+          "S.3",
+          "H.8.streak",
+          "H.1.avg",
+          "H.8.avg",
+          "P.11584.trend",
+          "P.4892.trend",
+          "D.9488",
+          "D.12519",
+          "D.9493"
+        ],
+        "scope_teams": [
+          "Pukachu",
+          "Tet2 Holiday"
+        ],
+        "scope_players": [
+          "Chris Rodriguez Jr.",
+          "Rashee Rice",
+          "Bucky Irving",
+          "Tyler Shough",
+          "Kyle Williams",
+          "George Kittle",
+          "Baker Mayfield",
+          "Josh Jacobs",
+          "Tony Pollard",
+          "Justin Herbert",
+          "Jaylen Waddle",
+          "Brenton Strange",
+          "Jaxon Smith-Njigba",
+          "Puka Nacua",
+          "Seattle Seahawks",
+          "Audric Estime",
+          "Blake Corum",
+          "Jalen Coker",
+          "Omarion Hampton",
+          "Luther Burden III",
+          "Tetairoa McMillan",
+          "Aaron Jones Sr.",
+          "Taysom Hill",
+          "Tee Higgins",
+          "Jonathan Taylor",
+          "Trey McBride",
+          "Brock Purdy",
+          "Houston Texans"
+        ],
+        "min_sentences": 2,
+        "max_sentences": 3,
+        "required": [],
+        "max_reactions": 1,
+        "max_words": null,
+        "callback_ids": []
+      },
+      {
+        "key": "recap_7",
+        "title": "To Infinity and Bijan vs Mr. Steinfeld & Sons",
+        "fact_ids": [
+          "M7.result",
+          "M7.top.2",
+          "M7.top.4",
+          "M7.starter.2.2216",
+          "M7.starter.2.3163",
+          "M7.starter.2.3214",
+          "M7.starter.2.6794",
+          "M7.starter.2.6819",
+          "M7.starter.2.8155",
+          "M7.starter.2.9509",
+          "M7.starter.2.9753",
+          "M7.starter.2.PIT",
+          "M7.starter.4.4984",
+          "M7.starter.4.5022",
+          "M7.starter.4.5872",
+          "M7.starter.4.5947",
+          "M7.starter.4.7525",
+          "M7.starter.4.7607",
+          "M7.starter.4.9226",
+          "M7.starter.4.9500",
+          "M7.starter.4.CIN",
+          "M7.move.PIT",
+          "M7.move.CIN",
+          "M7.inj.2216",
+          "M7.inj.5022",
+          "M7.inj.5872",
+          "M7.inj.9226",
+          "M7.snaps.2216",
+          "M7.snaps.5022",
+          "M7.snaps.5872",
+          "M7.snaps.9226",
+          "S.2",
+          "S.4",
+          "H.4.streak",
+          "H.2.avg",
+          "H.4.avg",
+          "P.2216.trend",
+          "P.3163.trend",
+          "D.5022",
+          "D.7525",
+          "D.9500"
+        ],
+        "scope_teams": [
+          "To Infinity and Bijan",
+          "Mr. Steinfeld & Sons"
+        ],
+        "scope_players": [
+          "Jayden Higgins",
+          "Colston Loveland",
+          "Konata Mumpfield",
+          "Davante Adams",
+          "Mike Evans",
+          "Jared Goff",
+          "Hunter Henry",
+          "Justin Jefferson",
+          "Michael Pittman Jr.",
+          "Breece Hall",
+          "Bijan Robinson",
+          "Zach Charbonnet",
+          "Jacksonville Jaguars",
+          "Pittsburgh Steelers",
+          "Sam LaPorta",
+          "Kimani Vidal",
+          "Keenan Allen",
+          "Alvin Kamara",
+          "Josh Allen",
+          "Dallas Goedert",
+          "Deebo Samuel Sr.",
+          "Jakobi Meyers",
+          "Jerry Jeudy",
+          "DeVonta Smith",
+          "Chuba Hubbard",
+          "Michael Carter",
+          "De'Von Achane",
+          "Josh Downs",
+          "Cincinnati Bengals"
+        ],
+        "min_sentences": 2,
+        "max_sentences": 3,
+        "required": [],
+        "max_reactions": 1,
+        "max_words": null,
+        "callback_ids": []
+      },
+      {
+        "key": "recap_106",
+        "title": "toot toot vs Hooked on BoNix",
+        "fact_ids": [
+          "M106.result",
+          "M106.top.3",
+          "M106.top.7",
+          "M106.starter.3.10213",
+          "M106.starter.3.11631",
+          "M106.starter.3.12493",
+          "M106.starter.3.5870",
+          "M106.starter.3.6786",
+          "M106.starter.3.8134",
+          "M106.starter.3.8150",
+          "M106.starter.3.8228",
+          "M106.starter.3.LAR",
+          "M106.starter.7.11560",
+          "M106.starter.7.4147",
+          "M106.starter.7.6790",
+          "M106.starter.7.7002",
+          "M106.starter.7.8112",
+          "M106.starter.7.8126",
+          "M106.starter.7.8142",
+          "M106.starter.7.9487",
+          "M106.starter.7.NE",
+          "M106.move.NE",
+          "M106.move.4147",
+          "M106.inj.6786",
+          "M106.inj.6790",
+          "M106.inj.8126",
+          "M106.inj.8142",
+          "M106.inj.9487",
+          "M106.snaps.6786",
+          "M106.snaps.6790",
+          "M106.snaps.8126",
+          "M106.snaps.8142",
+          "M106.snaps.9487",
+          "S.11",
+          "S.12",
+          "FEE.rule",
+          "FEE.3",
+          "FEE.7",
+          "H.3.avg",
+          "H.7.avg",
+          "P.10213.trend",
+          "P.11631.trend",
+          "D.12493",
+          "D.6786",
+          "D.9487"
+        ],
+        "scope_teams": [
+          "toot toot",
+          "Hooked on BoNix"
+        ],
+        "scope_players": [
+          "Tre Tucker",
+          "AJ Barner",
+          "Brian Thomas Jr.",
+          "Oronde Gadsden",
+          "Daniel Jones",
+          "CeeDee Lamb",
+          "Rico Dowdle",
+          "Jauan Jennings",
+          "Khalil Shakir",
+          "Kyren Williams",
+          "Jaylen Warren",
+          "Tank Bigsby",
+          "Jordan Addison",
+          "Los Angeles Rams",
+          "Caleb Williams",
+          "Bo Nix",
+          "Cooper Kupp",
+          "Samaje Perine",
+          "Mack Hollins",
+          "D'Andre Swift",
+          "Juwan Johnson",
+          "Drake London",
+          "Wan'Dale Robinson",
+          "Alec Pierce",
+          "Garrett Wilson",
+          "John Metchie III",
+          "Parker Washington",
+          "New England Patriots"
+        ],
+        "min_sentences": 2,
+        "max_sentences": 3,
+        "required": [],
+        "max_reactions": 1,
+        "max_words": null,
+        "callback_ids": []
+      },
+      {
+        "key": "recap_107",
+        "title": "Lieutenant Dan's Legs vs Worst Chase Scenario",
+        "fact_ids": [
+          "M107.result",
+          "M107.top.5",
+          "M107.top.11",
+          "M107.starter.5.12506",
+          "M107.starter.5.421",
+          "M107.starter.5.5859",
+          "M107.starter.5.7543",
+          "M107.starter.5.7567",
+          "M107.starter.5.7588",
+          "M107.starter.5.8676",
+          "M107.starter.5.9997",
+          "M107.starter.5.PHI",
+          "M107.starter.11.11564",
+          "M107.starter.11.12489",
+          "M107.starter.11.1466",
+          "M107.starter.11.5892",
+          "M107.starter.11.7564",
+          "M107.starter.11.8132",
+          "M107.starter.11.8137",
+          "M107.starter.11.8148",
+          "M107.starter.11.GB",
+          "M107.driver.11564",
+          "M107.driver.GB",
+          "M107.driver.PHI",
+          "M107.driver.8676",
+          "M107.driver.8148",
+          "M107.swing.11564",
+          "M107.swing.7564",
+          "M107.swing.12489",
+          "M107.swing.8137",
+          "M107.regret.12533",
+          "M107.inj.5859",
+          "M107.inj.7567",
+          "M107.inj.7588",
+          "M107.inj.11564",
+          "M107.inj.5892",
+          "M107.snaps.5859",
+          "M107.snaps.7567",
+          "M107.snaps.7588",
+          "M107.snaps.11564",
+          "M107.snaps.5892",
+          "S.8",
+          "S.10",
+          "FEE.rule",
+          "H.5.avg",
+          "H.11.avg",
+          "P.12506.trend",
+          "P.421.trend",
+          "D.7567",
+          "D.12489"
+        ],
+        "scope_teams": [
+          "Lieutenant Dan's Legs",
+          "Worst Chase Scenario"
+        ],
+        "scope_players": [
+          "Dalton Kincaid",
+          "Harold Fannin Jr.",
+          "Jacory Croskey-Merritt",
+          "Matthew Stafford",
+          "Nick Chubb",
+          "A.J. Brown",
+          "Colby Parkinson",
+          "Travis Etienne Jr.",
+          "Kenny Gainwell",
+          "Javonte Williams",
+          "Rashid Shaheed",
+          "Malik Davis",
+          "Zay Flowers",
+          "Philadelphia Eagles",
+          "Drake Maye",
+          "Xavier Worthy",
+          "Tez Johnson",
+          "RJ Harvey",
+          "Travis Kelce",
+          "Evan Engram",
+          "David Montgomery",
+          "Jordan Love",
+          "Ja'Marr Chase",
+          "Tyler Allgeier",
+          "George Pickens",
+          "Jameson Williams",
+          "Jordan Mason",
+          "Green Bay Packers"
+        ],
+        "min_sentences": 2,
+        "max_sentences": 3,
+        "required": [],
+        "max_reactions": 1,
+        "max_words": null,
+        "callback_ids": []
+      },
+      {
+        "key": "game_changer",
+        "title": "Game Changer",
+        "fact_ids": [
+          "AW.game_changer",
+          "M107.result",
+          "M107.starter.11.11564",
+          "M107.driver.11564",
+          "M107.swing.11564",
+          "M107.inj.11564",
+          "M107.snaps.11564",
+          "RANK.11564",
+          "P.11564.trend"
+        ],
+        "scope_teams": [
+          "Lieutenant Dan's Legs",
+          "Worst Chase Scenario"
+        ],
+        "scope_players": [
+          "Drake Maye"
+        ],
+        "min_sentences": 3,
+        "max_sentences": 5,
+        "required": [],
+        "max_reactions": 1,
+        "max_words": null,
+        "callback_ids": []
+      },
+      {
+        "key": "awards",
+        "title": "Awards",
+        "fact_ids": [
+          "AW.game_changer",
+          "AW.top_scorer",
+          "AW.mvb",
+          "AW.underperformer",
+          "AW.overachiever",
+          "W.adds",
+          "W.injured",
+          "RANK.11564",
+          "RANK.8183",
+          "RANK.3163",
+          "RANK.9509",
+          "M6.result",
+          "M7.result",
+          "M106.result",
+          "M107.result",
+          "P.11564.trend",
+          "P.8183.trend",
+          "W.drops"
+        ],
+        "scope_teams": [
+          "Pukachu",
+          "To Infinity and Bijan",
+          "toot toot",
+          "Mr. Steinfeld & Sons",
+          "Lieutenant Dan's Legs",
+          "Super Lamario Bros",
+          "Hooked on BoNix",
+          "Tet2 Holiday",
+          "Woody's World",
+          "TOP HEAVY",
+          "Worst Chase Scenario",
+          "Lil Fridge"
+        ],
+        "scope_players": [
+          "Chris Rodriguez Jr.",
+          "Rashee Rice",
+          "Bucky Irving",
+          "Tyler Shough",
+          "Kyle Williams",
+          "George Kittle",
+          "Baker Mayfield",
+          "Josh Jacobs",
+          "Tony Pollard",
+          "Justin Herbert",
+          "Jaylen Waddle",
+          "Brenton Strange",
+          "Jaxon Smith-Njigba",
+          "Puka Nacua",
+          "Seattle Seahawks",
+          "Audric Estime",
+          "Blake Corum",
+          "Jalen Coker",
+          "Omarion Hampton",
+          "Luther Burden III",
+          "Tetairoa McMillan",
+          "Aaron Jones Sr.",
+          "Taysom Hill",
+          "Tee Higgins",
+          "Jonathan Taylor",
+          "Trey McBride",
+          "Brock Purdy",
+          "Houston Texans",
+          "Jayden Higgins",
+          "Colston Loveland",
+          "Konata Mumpfield",
+          "Davante Adams",
+          "Mike Evans",
+          "Jared Goff",
+          "Hunter Henry",
+          "Justin Jefferson",
+          "Michael Pittman Jr.",
+          "Breece Hall",
+          "Bijan Robinson",
+          "Zach Charbonnet",
+          "Jacksonville Jaguars",
+          "Pittsburgh Steelers",
+          "Sam LaPorta",
+          "Kimani Vidal",
+          "Keenan Allen",
+          "Alvin Kamara",
+          "Josh Allen",
+          "Dallas Goedert",
+          "Deebo Samuel Sr.",
+          "Jakobi Meyers",
+          "Jerry Jeudy",
+          "DeVonta Smith",
+          "Chuba Hubbard",
+          "Michael Carter",
+          "De'Von Achane",
+          "Josh Downs",
+          "Cincinnati Bengals",
+          "Tre Tucker",
+          "AJ Barner",
+          "Brian Thomas Jr.",
+          "Oronde Gadsden",
+          "Daniel Jones",
+          "CeeDee Lamb",
+          "Rico Dowdle",
+          "Jauan Jennings",
+          "Khalil Shakir",
+          "Kyren Williams",
+          "Jaylen Warren",
+          "Tank Bigsby",
+          "Jordan Addison",
+          "Los Angeles Rams",
+          "Caleb Williams",
+          "Bo Nix",
+          "Cooper Kupp",
+          "Samaje Perine",
+          "Mack Hollins",
+          "D'Andre Swift",
+          "Juwan Johnson",
+          "Drake London",
+          "Wan'Dale Robinson",
+          "Alec Pierce",
+          "Garrett Wilson",
+          "John Metchie III",
+          "Parker Washington",
+          "New England Patriots",
+          "Dalton Kincaid",
+          "Harold Fannin Jr.",
+          "Jacory Croskey-Merritt",
+          "Matthew Stafford",
+          "Nick Chubb",
+          "A.J. Brown",
+          "Colby Parkinson",
+          "Travis Etienne Jr.",
+          "Kenny Gainwell",
+          "Javonte Williams",
+          "Rashid Shaheed",
+          "Malik Davis",
+          "Zay Flowers",
+          "Philadelphia Eagles",
+          "Drake Maye",
+          "Xavier Worthy",
+          "Tez Johnson",
+          "RJ Harvey",
+          "Travis Kelce",
+          "Evan Engram",
+          "David Montgomery",
+          "Jordan Love",
+          "Ja'Marr Chase",
+          "Tyler Allgeier",
+          "George Pickens",
+          "Jameson Williams",
+          "Jordan Mason",
+          "Green Bay Packers"
+        ],
+        "min_sentences": 2,
+        "max_sentences": 4,
+        "required": [],
+        "max_reactions": 1,
+        "max_words": null,
+        "callback_ids": []
+      },
+      {
+        "key": "position_leaders",
+        "title": "Position Leaders",
+        "fact_ids": [
+          "LEAD.QB.1",
+          "LEAD.QB.2",
+          "LEAD.QB.3",
+          "LEAD.QB.4",
+          "LEAD.QB.5",
+          "LEAD.RB.1",
+          "LEAD.RB.2",
+          "LEAD.RB.3",
+          "LEAD.RB.4",
+          "LEAD.RB.5",
+          "LEAD.WR.1",
+          "LEAD.WR.2",
+          "LEAD.WR.3",
+          "LEAD.WR.4",
+          "LEAD.WR.5",
+          "LEAD.TE.1",
+          "LEAD.TE.2",
+          "LEAD.TE.3",
+          "LEAD.TE.4",
+          "LEAD.TE.5",
+          "LEAD.DEF.1",
+          "LEAD.DEF.2",
+          "LEAD.DEF.3",
+          "LEAD.DEF.4",
+          "LEAD.DEF.5"
+        ],
+        "scope_teams": [
+          "Pukachu",
+          "To Infinity and Bijan",
+          "toot toot",
+          "Mr. Steinfeld & Sons",
+          "Lieutenant Dan's Legs",
+          "Super Lamario Bros",
+          "Hooked on BoNix",
+          "Tet2 Holiday",
+          "Woody's World",
+          "TOP HEAVY",
+          "Worst Chase Scenario",
+          "Lil Fridge"
+        ],
+        "scope_players": [
+          "Brock Purdy",
+          "Drake Maye",
+          "Josh Allen",
+          "Caleb Williams",
+          "Baker Mayfield",
+          "Bijan Robinson",
+          "Zach Charbonnet",
+          "D'Andre Swift",
+          "Breece Hall",
+          "RJ Harvey",
+          "Luther Burden III",
+          "Ja'Marr Chase",
+          "Wan'Dale Robinson",
+          "Parker Washington",
+          "Puka Nacua",
+          "Trey McBride",
+          "Hunter Henry",
+          "Juwan Johnson",
+          "Oronde Gadsden",
+          "Harold Fannin Jr.",
+          "Philadelphia Eagles",
+          "Seattle Seahawks",
+          "Pittsburgh Steelers",
+          "Houston Texans",
+          "Los Angeles Rams"
+        ],
+        "min_sentences": 2,
+        "max_sentences": 4,
+        "required": [],
+        "max_reactions": 1,
+        "max_words": null,
+        "callback_ids": []
+      },
+      {
+        "key": "places",
+        "title": "Final Places",
+        "fact_ids": [
+          "FEE.rule",
+          "FEE.3",
+          "FEE.7",
+          "PL.1",
+          "PL.2",
+          "PL.3",
+          "PL.4",
+          "PL.5",
+          "PL.6",
+          "PL.7",
+          "PL.8",
+          "PL.9",
+          "PL.10",
+          "PL.11",
+          "PL.12"
+        ],
+        "scope_teams": [
+          "Pukachu",
+          "To Infinity and Bijan",
+          "toot toot",
+          "Mr. Steinfeld & Sons",
+          "Lieutenant Dan's Legs",
+          "Super Lamario Bros",
+          "Hooked on BoNix",
+          "Tet2 Holiday",
+          "Woody's World",
+          "TOP HEAVY",
+          "Worst Chase Scenario",
+          "Lil Fridge"
+        ],
+        "scope_players": [],
+        "min_sentences": 2,
+        "max_sentences": 4,
+        "required": [],
+        "max_reactions": 1,
+        "max_words": null,
+        "callback_ids": []
+      }
+    ]
+  },
+  "odds": null,
+  "waiver": {
+    "week": 17,
+    "built": "2026-12-15T17:12:37.107545-05:00",
+    "buckets": {
+      "best_adds": [],
+      "trending": [],
+      "sneaky": [],
+      "stashes": [],
+      "drops": []
+    },
+    "budgets": [
+      {
+        "roster_id": 1,
+        "budget_left": 22,
+        "waiver_order": 10
+      },
+      {
+        "roster_id": 2,
+        "budget_left": 6,
+        "waiver_order": 6
+      },
+      {
+        "roster_id": 3,
+        "budget_left": 30,
+        "waiver_order": 1
+      },
+      {
+        "roster_id": 4,
+        "budget_left": 0,
+        "waiver_order": 2
+      },
+      {
+        "roster_id": 5,
+        "budget_left": 0,
+        "waiver_order": 8
+      },
+      {
+        "roster_id": 6,
+        "budget_left": 4,
+        "waiver_order": 3
+      },
+      {
+        "roster_id": 7,
+        "budget_left": 0,
+        "waiver_order": 12
+      },
+      {
+        "roster_id": 8,
+        "budget_left": 0,
+        "waiver_order": 11
+      },
+      {
+        "roster_id": 9,
+        "budget_left": 0,
+        "waiver_order": 9
+      },
+      {
+        "roster_id": 10,
+        "budget_left": 14,
+        "waiver_order": 5
+      },
+      {
+        "roster_id": 11,
+        "budget_left": 0,
+        "waiver_order": 4
+      },
+      {
+        "roster_id": 12,
+        "budget_left": 40,
+        "waiver_order": 7
+      }
+    ],
+    "experts_missing": false
+  }
+}

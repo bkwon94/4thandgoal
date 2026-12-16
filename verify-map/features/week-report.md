@@ -1,6 +1,6 @@
 # Week report
 
-The week report is the page of one published week: the Matchup of the Week, the numbers, each game with its recap, the awards, the standings, and next week. A reader reaches the latest week from the menu, and each past week from the menu or the page. The smoke run drives this recipe as `Week report`.
+The week report is the page of one published week: the Matchup of the Week, the numbers, each game with its recap, the awards, the standings, and next week. A playoff week is the playoff edition: it has no Matchup of the Week, no numbers, no median game, no Standings, and no Trades. A reader reaches the latest week from the menu, and each past week from the menu or the page. The smoke run drives this recipe as `Week report`.
 
 ## Sub-features
 
@@ -11,6 +11,7 @@ The week report is the page of one published week: the Matchup of the Week, the 
 - `week-recap` opens the recap of one game.
 - `week-past` opens a past week from the menu list "Past weeks".
 - `week-previous` opens the week before from the link at the end of the page.
+- `week-playoff` opens the latest week of a season in the playoffs, with no Matchup of the Week and no Standings.
 
 ## How to get to it (user POV)
 
@@ -18,6 +19,7 @@ The week report is the page of one published week: the Matchup of the Week, the 
 - Choose `Open the menu`, then `Past weeks`, then a link such as `WK 12`.
 - Open the route `/<season>/week-13/`.
 - Choose the link `Previous` at the end of a week report.
+- On the season state `playoff-15`, choose `Open the menu`, then the link `Week 15 Scores and recaps`.
 
 ## Driving it with verify
 
@@ -49,3 +51,4 @@ Preconditions:
 - The first week of a season has no `Previous` link.
 - "Past weeks" lists only the weeks of the season of the page. A page with no season, such as `/`, lists the current season.
 - On a page of a past season, the week row names the season year and the week, with a dot between them. With `--season-state two-seasons`, the menu adds the link of the season before under "Past weeks". The data of `cpc` has one season, so it shows no season link.
+- A playoff week shows only after `bin/verify launch --client cpc --season-state playoff-15`, or `playoff-16` or `playoff-17`. Each text of those weeks is the fallback text. This recipe drives a regular week, so it fails on those states: it looks for the Matchup of the Week and the Standings.

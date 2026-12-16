@@ -24,8 +24,11 @@ from week.sheet.base import Context
 def facts(context: Context, client: Client) -> list[Fact]:
     """The pick, the next matchups, the storylines, the byes, and the shootouts.
 
-    The Matchup of the Week chapter reads the pick. The next week chapter reads the rest.
+    The Matchup of the Week chapter reads the pick. The next week chapter reads the rest. A playoff week has no pick,
+    and the bracket facts give its games of next week, so it keeps only the shootouts, and only with a next week.
     """
+    if context.brackets is not None:
+        return shootout_facts(context) if context.next else []
     return pick_facts(context) + next_facts(context) + shootout_facts(context)
 
 

@@ -21,6 +21,11 @@ export type Matchup = z.infer<typeof schema.matchupSchema>;
 export type Median = z.infer<typeof schema.medianSchema>;
 export type TableRow = z.infer<typeof schema.tableRowSchema>;
 export type NextGame = z.infer<typeof schema.nextGameSchema>;
+export type BracketGame = z.infer<typeof schema.bracketGameSchema>;
+export type BracketRound = z.infer<typeof schema.bracketRoundSchema>;
+export type Place = z.infer<typeof schema.placeSchema>;
+export type Champion = z.infer<typeof schema.championSchema>;
+export type Fees = z.infer<typeof schema.feesSchema>;
 export type Blurbs = z.infer<typeof schema.blurbsSchema>;
 export type AvatarMap = z.infer<typeof schema.avatarMapSchema>;
 export type HeadshotMap = z.infer<typeof schema.headshotMapSchema>;
@@ -32,6 +37,7 @@ export type WeekSummary = {
   number: number;
   dates: string;
   href: string;
-  // The two teams of the Matchup of the Week, winner first, as the home page lists them under the dates.
-  pickTeams: [string, string];
+  // The two teams of the Matchup of the Week, winner first, as the home page lists them under the dates. A playoff
+  // week has none.
+  pickTeams: [string, string] | null;
 };

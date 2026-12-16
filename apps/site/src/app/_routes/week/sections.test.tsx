@@ -6,6 +6,9 @@ import { beforeEach, describe, expect, it } from "bun:test";
 import { readFixtureSite } from "@/fixtures/sites";
 import { seasonManagersHref } from "@/lib/data/manager-data";
 import { loadWeek } from "@/lib/data/week-data";
+import { weekPageSchema } from "@cpc/week/schema/week";
+import week15 from "../../../../../pipeline/tests/fixtures/golden/playoffs-2025/week-15/page.json";
+import week17 from "../../../../../pipeline/tests/fixtures/golden/playoffs-2025/week-17/page.json";
 import { EDITIONS, EditionColumn, type SectionContext } from "./sections";
 
 beforeEach(() => readFixtureSite("cpc"));
@@ -60,5 +63,38 @@ describe("EditionColumn", () => {
       "next-week",
     ]);
     expect(pageIds(railIds())).toEqual(railIds());
+  });
+});
+
+/* A playoff week as the pipeline writes it: the golden page of the 2025 fixture, with no pick and no motw text. */
+function playoff(json: unknown): SectionContext {
+  return { page: weekPageSchema.parse(json), managersHref: null, trends: null };
+}
+
+describe("the playoff edition", () => {
+  it("renders the sections that hold for a playoff week in the order of the plan, with no pick and no standings", () => {
+    const context = playoff(week15);
+    expect(context.page.pick).toBeNull();
+    render(<EditionColumn sections={EDITIONS.playoff([])} context={context} footer={null} />);
+    expect(railIds()).toEqual(["game-changer", "awards", "leaders", "next-week"]);
+    expect(pageIds(railIds())).toEqual(railIds());
+  });
+
+  it("has no Next week in the last playoff week", () => {
+    render(
+      <EditionColumn sections={EDITIONS.playoff([])} context={playoff(week17)} footer={null} />,
+    );
+    expect(railIds()).toEqual(["game-changer", "awards", "leaders"]);
+  });
+
+  it("shows no Matchup of the Week and no standings for a page with a null pick and no table", () => {
+    const { page } = playoff(week15);
+    const context = {
+      ...week7(),
+      page: { ...page, edition: "regular" as const, table: undefined },
+    };
+    render(<EditionColumn sections={EDITIONS.regular([])} context={context} footer={null} />);
+    expect(railIds()).not.toContain("motw");
+    expect(screen.getByRole("heading", { name: "Standings" })).toBeTruthy();
   });
 });

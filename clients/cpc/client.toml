@@ -21,6 +21,11 @@ deadline_week = true
 [values.league]
 chart = "1QB0.5PPR4pt"
 
+# The two teams of the toilet bowl final pay: last place pays the first fee, and 11th place the second. In dollars.
+[values.week]
+last_place_fee = 50
+second_last_place_fee = 25
+
 # midseason takes its default roast, "savage", so the file has no [values.midseason].
 
 # The Race is off after the regular season. Set page = true to show it again.

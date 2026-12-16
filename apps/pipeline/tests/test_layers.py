@@ -150,6 +150,7 @@ LAYER_OF: dict[str, str] = {
     "week.sheet.assemble": "facts",
     "week.sheet.awards": "facts",
     "week.sheet.base": "facts",
+    "week.sheet.bracket": "facts",
     "week.sheet.drops": "facts",
     "week.sheet.leaders": "facts",
     "week.sheet.matchups": "facts",

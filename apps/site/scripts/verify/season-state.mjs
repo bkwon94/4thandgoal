@@ -7,7 +7,10 @@
  * - table-only: a table of the next season, a copy of the table of the season, and an empty published folder of it.
  * - two-seasons: that table, with weeks 06 and 07 and the season files of the season copied as the next season.
  * - past-season: each season folder, the season table, and each season value named as the season before.
+ * - playoff-15, playoff-16, and playoff-17: cpc with the season 2025 alone, built by the pipeline from the fixture
+ *   playoffs-2025 from week 14 to that week and published, as the weekly build and the publish leave it.
  */
+import { spawnSync } from "node:child_process";
 import {
   constants,
   cpSync,
@@ -16,6 +19,7 @@ import {
   readdirSync,
   readFileSync,
   renameSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
@@ -88,6 +92,40 @@ function renamePastSeason(values, root, slug, season, past) {
   }
 }
 
+const PLAYOFF_STATE = /^playoff-(\d+)$/;
+const PLAYOFF_FIXTURE = join(REPO_ROOT, "apps", "pipeline", "tests", "fixtures", "playoffs-2025");
+const PLAYOFF_BUILD = join(REPO_ROOT, "apps", "pipeline", "tests", "playoffs.py");
+
+/* The season of the fixture alone: each season folder of the client goes, and the table names the fixture league. Then
+   the pipeline builds weeks 14 to `week` with no Claude call and no network call, and publishes them. */
+function playoffSeason(values, root, slug, week) {
+  if (slug !== "cpc")
+    throw new CliError(2, `the playoff states hold the fixture of cpc, not ${slug}`, {
+      next: `bin/verify launch --client cpc --season-state playoff-${week}`,
+    });
+  const league = JSON.parse(readFileSync(join(PLAYOFF_FIXTURE, "league.json"), "utf8"));
+  for (const season of Object.keys(values.seasons))
+    for (const parent of seasonParents(root, slug).slice(0, 3))
+      rmSync(join(parent, season), { recursive: true, force: true });
+  values.seasons = { [league.season]: { provider: "sleeper", league_id: league.league_id } };
+  writeFileSync(join(root, "clients", slug, "client.toml"), stringify(values));
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(
+      ([key]) => !key.startsWith("GIT_") && key !== "ANTHROPIC_API_KEY",
+    ),
+  );
+  const run = spawnSync(
+    "uv",
+    ["run", "--exact", "--package", "cornerstone", "python", PLAYOFF_BUILD, root, String(week)],
+    { cwd: REPO_ROOT, encoding: "utf8", env },
+  );
+  if (run.status !== 0)
+    throw new CliError(
+      1,
+      `the pipeline build of the state playoff-${week} failed: ${(run.stderr ?? "").trim().split("\n").at(-1)}`,
+    );
+}
+
 /* Makes the temp root of the state for the client `slug`, and gives its path. The caller removes it. */
 export function seasonRoot(state, slug = "cpc") {
   if (!SEASON_STATES.includes(state))
@@ -113,6 +151,8 @@ export function seasonRoot(state, slug = "cpc") {
   } else if (state === "two-seasons") {
     addNextTable(values, season, next);
     copyNextSeason(root, slug, season, next);
+  } else if (PLAYOFF_STATE.test(state)) {
+    playoffSeason(values, root, slug, Number(PLAYOFF_STATE.exec(state)[1]));
   } else {
     renamePastSeason(values, root, slug, season, String(Number(season) - 1));
   }

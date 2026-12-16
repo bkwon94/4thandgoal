@@ -77,9 +77,12 @@ def _points(value: float) -> str:
     return f"{value:g}"
 
 
-def _week_recap(rid: int, page: dict) -> TopicAnswer:
+def _week_recap(rid: int, page: dict) -> TopicAnswer | None:
+    """The recap of the week of one team. A team with no game, such as a bye in the playoffs, has none."""
     scores = sorted((side["score"] for m in page["matchups"] for side in m["sides"]), reverse=True)
-    mine = next(side["score"] for m in page["matchups"] for side in m["sides"] if side["team"]["roster_id"] == rid)
+    mine = next((side["score"] for m in page["matchups"] for side in m["sides"] if side["team"]["roster_id"] == rid), None)
+    if mine is None:
+        return None
     place = f"{ordinal(scores.index(mine) + 1)} of {len(scores)}"
     stats = [Stat(label="Your score", value=_points(mine)), Stat(label="Place", value=place)]
     if page.get("median"):
@@ -104,7 +107,7 @@ def _last_matchup(rid: int, page: dict, league_week: Week | None) -> TopicAnswer
                 roster_id=s["team"]["roster_id"], you=s is mine) for s in game["sides"]]
     return TopicAnswer(topic="last_matchup", fact=f"{word} {_points(mine['score'])} to {_points(other['score'])}",
                        rows=rows, text=[game["recap"]] if game.get("recap") else [],
-                       block=last_matchup_block(rid, league_week) if league_week else None)
+                       block=last_matchup_block(rid, league_week, page) if league_week else None)
 
 
 def _next_matchup(rid: int, page: dict, league_week: Week | None) -> TopicAnswer | None:
@@ -167,7 +170,7 @@ def _playoff_race(rid: int, ranked: dict | None, page: dict, sim: dict | None) -
     stats = [Stat(label="Playoff odds", value=f"{odds['playoff']}%"), Stat(label="Bye odds", value=f"{odds['bye']}%")]
     if seed is not None:
         stats.append(Stat(label="Seed", value=str(seed)))
-    standing = next((t["standing"] for t in page["table"] if t["team"]["roster_id"] == rid), None)
+    standing = next((t["standing"] for t in page.get("table") or [] if t["team"]["roster_id"] == rid), None)
     if standing is not None:
         stats.append(Stat(label="Games from the cut", value=f"{standing['games_from_cut']:+d}"))
     at = with_odds.index(row)
@@ -181,10 +184,11 @@ def _playoff_race(rid: int, ranked: dict | None, page: dict, sim: dict | None) -
 
 
 def _your_season(rid: int, page: dict, managers: dict | None, league_week: Week | None) -> TopicAnswer | None:
-    entry = next((t for t in page["table"] if t["team"]["roster_id"] == rid), None)
+    table = page.get("table") or []
+    entry = next((t for t in table if t["team"]["roster_id"] == rid), None)
     if entry is None:
         return None
-    standing, count = entry["standing"], len(page["table"])
+    standing, count = entry["standing"], len(table)
     record = f"{standing['wins']}-{standing['losses']}"
     stats = [Stat(label="Record", value=record), Stat(label="Standing", value=f"{ordinal(standing['rank'])} of {count}"),
              Stat(label="Points", value=_points(standing["points_for"]))]

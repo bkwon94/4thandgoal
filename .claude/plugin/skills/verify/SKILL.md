@@ -36,6 +36,7 @@ newest season table of `client.toml`, such as 2026.
 | `table-only` | the table of the next season, a copy of the table of the season, and an empty `published/<next>/` |
 | `two-seasons` | that table, with weeks 06 and 07, `managers.json`, `rankings.json`, and `league.json` of the season copied as the next season |
 | `past-season` | each season folder, the season table, and each `season` value named as the season before, such as 2025 |
+| `playoff-15`, `playoff-16`, `playoff-17` | cpc only, with the season 2025 alone as the current season: the fixture `playoffs-2025` of the pipeline through that week in `data/2025/`, with `league.json`. The pipeline builds weeks 14 to that week with no Claude call, so each text is the fallback text. `published/2025/` holds each week from 14 with its `page.json` and `topics.json`, and `rankings.json` and `managers.json` of week 14, as a real weekly build and its publish leave them |
 
 The launch log names the root on the line `season state <state>: <root>`. `bin/verify cleanup` removes the root. Run
 `bin/verify season-root --state <state>` to make a root with no launch. It prints the path, and the caller removes the root.
