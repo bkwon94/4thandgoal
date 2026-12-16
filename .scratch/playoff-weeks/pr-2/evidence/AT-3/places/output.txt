@@ -15,7 +15,7 @@ place from the scores only      from the Sleeper results
 11    Hooked on BoNix           Hooked on BoNix
 12    toot toot                 toot toot
 .                                                                        [100%]
-1 passed, 7 deselected in 0.14s
+1 passed, 10 deselected in 0.15s
 --- stderr
-Installed 12 packages in 8ms
+Installed 12 packages in 7ms
 exit code: 0

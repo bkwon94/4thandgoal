@@ -17,6 +17,6 @@ norcal 2026 week 15, by roster id, from the live brackets:
   byes of the winners bracket: 1, 9
   byes of the losers bracket: 12, 4
 .                                                                       [100%]
-2 passed, 6 deselected in 1.43s
+2 passed, 9 deselected in 1.53s
 --- stderr
 exit code: 0
