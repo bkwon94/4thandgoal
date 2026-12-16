@@ -16,7 +16,7 @@ Seven PRs do the repo work. Each one is independent and branches from `main`.
 | PR-3 | A dead code check of the site with knip | none | Brian reads it before the merge: it deletes files and exports of the site |
 | PR-4 | The lint stops a site package that imports another package or the app | none | none: it widens a lint rule that exists, with no offense on `main` |
 | PR-5 | A mutation command for the grade and the season sim | none | none: the command is in no check and no hook |
-| PR-6 | A comment step in `4ag:build` and `4ag:fix` | none | Brian reads it before the merge: it sets how each later build runs |
+| PR-6 | A lint on new comments of the site, and a comment step in `4ag:build` and `4ag:fix` | none | Brian reads it before the merge: it sets how each later build runs |
 | PR-7 | The agent text loses each claim that a check holds | none | Brian reads it before the merge: it changes the text that each session loads |
 
 Rules for each PR:
@@ -43,7 +43,7 @@ Facts 1, 3, 4, 6, and 10, and the grade numbers of fact 8, are from `main` at `3
 6. **The site side has two gaps.** A test of `component-rule.test.ts` fails on an import of the app through `@/` in each package file. The lint stops a relative import of the app in package test files only. No check stops one site package from an import of another. Run on 2026-12-16: a planted file in `packages/week/site/chapters/` imported `@cpc/sim/x`, `../../../sim/site/x`, and app code by a relative path, and the lint passed. With wider patterns in `no-restricted-imports` of `.oxlintrc.json`, the lint failed on each of the three, and passed an import of `@cpc/design` and of a fixture JSON file. With the planted file gone, the whole site had 0 offenses. The regex of oxlint has no look-ahead, so the relative pattern names each package.
 7. **mutmut 3 runs here, with named test files only.** Run: `uv run --exact --package cpc-sim --with mutmut mutmut run` with `[tool.mutmut]` in the `pyproject.toml`. With the whole `tests/` folder it fails: the rule tests find their modules through a fixed path in `conftest.py`, and the copy under `mutants/` is one level deeper. With one named test file it passes.
 8. **The mutation numbers.** `clinch.py`, `goals.py`, and `percent.py` of sim with `tests/test_clinch.py`: 498 mutants in 69 s, 397 killed, 99 survived, 2 timed out. `managers/grade.py` with `tests/test_properties_grade.py`: 414 mutants in 7 s, 40 killed, 20 survived, and 354 that no test of the package reaches. `sim/season.py` with `tests/test_season.py`: 1535 mutants, and 159 ran in 200 s, so the whole file needs about 32 minutes. So a mutation run is a command on request, never a hook step or a PR gate.
-9. **No script can decide the comment rule.** Run: `git show` of the last 30 merges of `main`. They add 574 comment lines. The source holds 7456 comment lines and 53 suppression lines. The rule keeps a comment that an external dependency forces, and a script cannot tell that one from the rest. So the step is the pstack agent `comment-sicko` on the diff of one PR. A sweep of the whole repo stays out of scope, as in the draft.
+9. **A lint can hold most of the comment rule on new lines of the site, and an agent holds the rest.** The rule `no-comments` of `@interfere/landmines` 0.4.0 keeps a license header, a tool directive, a `// WARNING:` line, and a doc comment on an exported name. Run on 2026-12-16 with oxlint 1.94.0 on `apps/site` and `packages/*/site`: 6022 hits in 713 of 722 files, in about 1 s. So the lint reads only the lines that a change adds. A prototype joined the JSON output of oxlint with `git diff -M -U0`. It gave 22 new comments for the last merge of `main` (#199), and 105 for the 6 playoff PRs. landmines reads JS and TS only, so Python has only the agent. A sweep of the whole repo stays out of scope, as in the draft.
 10. **`/pstack:no-prose` has a part that cannot run here.** Its step 3 needs a judge model from another vendor, and this setup has only Claude models. Its steps 1 and 2 need no model from another vendor. The three `AGENTS.md` files have 22591 bytes: the root 6325, the pipeline 2720, the site 13546.
 
 ## PR-1: Pyright checks the whole source of each Python member
@@ -161,13 +161,13 @@ Then: the last progress line of the output shows a total of 490 mutants or more,
 
 - [ ] Perf: Metric: the seconds of each `make mutation`. Probe: `time make -C <package> mutation`. Baseline, measured on `main` in the spike: 7 s for managers and 69 s for sim. It fails when one takes more than 300 s.
 
-## PR-6: A comment step in `4ag:build` and `4ag:fix`
+## PR-6: A lint on new comments, and a comment step in `4ag:build` and `4ag:fix`
 
 - [ ] Depends on: none
-- [ ] Files: `.claude/plugin/skills/build/SKILL.md`, `.claude/plugin/skills/fix/SKILL.md`, `scripts/test_skill_smoke.py`, `docs/adr/` (one ADR that amends ADR 0042), `docs/adr/README.md`, `AGENTS.md` (one row of the rule table).
-- [ ] Change: After the builder commits and before the smoke run, each skill starts the pstack agent `pstack:comment-sicko` on the diff of the branch against its base. The orchestrator accepts or rejects each finding by the rules of the pstack skill `no-comments`. A fresh builder fixes each accepted `MUST KILL` flag inside the Files box. `make check-fast` runs again, and the changes go in one commit. One round only. An open flag goes in the PR body. The step asks Brian nothing. The smoke test of the skills fails when a skill does not name the agent. The rule table gets the row "A diff adds no comment that code can express".
-- [ ] Result: Each PR of `4ag:build` and `4ag:fix` gets one comment pass on its own diff before its evidence run. No pass reads a file outside the diff.
-- [ ] Unit: `scripts/test_skill_smoke.py` passes, and it fails when the line of the step is gone from one of the two skills. `make check-fast BASE=main` passes.
+- [ ] Files: `scripts/new-comments.mjs` and its `bun:test` file, `apps/site/package.json`, `pnpm-lock.yaml`, `Makefile`, `.github/workflows/check.yml`, `apps/site/src/readme-rule.test.ts`, `.claude/plugin/skills/build/SKILL.md`, `.claude/plugin/skills/fix/SKILL.md`, `scripts/test_skill_smoke.py`, `docs/adr/` (one ADR that amends ADR 0042), `docs/adr/README.md`, `AGENTS.md` (one row of the rule table).
+- [ ] Change: Two parts. First, the lint. Add `@interfere/landmines` at the exact version 0.4.0 as a dev dependency of the site, and turn on only its rule `no-comments`, in a config of its own. `scripts/new-comments.mjs` runs that lint on the changed files of `apps/site`, `packages/*/site`, and the `.mjs` files of `scripts/`. It fails on each hit whose first line the change adds, and it skips each other hit. A renamed file counts only its changed lines. The hook runs it on the commit index, and CI runs it on the PR against its merge base. A comment on a behavior that an external dependency forces starts with `// WARNING:`. The fix text of `readme-rule.test.ts` no longer tells the reader to move text into header comments. Second, the agent step. After the builder commits and before the smoke run, each skill starts the pstack agent `pstack:comment-sicko` on the diff of the branch against its base. The orchestrator accepts or rejects each finding by the rules of the pstack skill `no-comments`. A fresh builder fixes each accepted `MUST KILL` flag inside the Files box. `make check-fast` runs again, and the changes go in one commit. One round only. An open flag goes in the PR body. The step asks Brian nothing. The smoke test of the skills fails when a skill does not name the agent. The rule table gets the row "A diff of the site adds no comment that code can express", with `scripts/new-comments.mjs` as its check.
+- [ ] Result: A new comment in the site code fails the hook and CI, and the comments of today pass. Each PR of `4ag:build` and `4ag:fix` gets one comment pass on its own diff before its evidence run. No pass reads a file outside the diff.
+- [ ] Unit: the `bun:test` file of `new-comments.mjs` uses a temp git repo. It proves one offense for a new comment, and a pass for each of: an old comment in a changed file, a renamed file, a license header, and a `// WARNING:` line. `scripts/test_skill_smoke.py` passes, and it fails when the line of the step is gone from one of the two skills. `make check-fast BASE=main` passes.
 - [ ] Live:
 
 AT-13: The comment step removes a planted comment and keeps a license header
@@ -179,6 +179,11 @@ AT-14: Each of the two skills names the step, and the smoke test holds it
 Flow: none: the test runs a root test file.
 When: at the root of the PR worktree, run `rg -n "comment-sicko" .claude/plugin/skills/build/SKILL.md .claude/plugin/skills/fix/SKILL.md`. Then run `python3 -B -m unittest scripts/test_skill_smoke.py -v`.
 Then: the `rg` output shows one line or more for each of the two files. The test output ends with `OK`, and it lists a passed test whose name holds the word `comment`.
+
+AT-17: The hook blocks a new comment in the site code and passes the old ones
+Flow: none: the test runs the commit check, not a page of the site.
+When: in a temp worktree of the PR branch, add the line `// planted comment` at the end of `apps/site/src/app/site-pages.ts`. Run `git add apps/site/src/app/site-pages.ts`, then `make check-fast STAGED=1`, then `echo "exit: $?"`. Change the line to `// WARNING: planted comment`, and run the three commands again. Remove the temp worktree. Do not commit the line.
+Then: the first output names `site-pages.ts` and the rule `no-comments` one time, and it ends with an exit code that is not 0. The second output ends with `exit: 0`.
 
 - [ ] Perf: Metric: the minutes that the step adds to one section. Probe: the start time and the end time of the step in AT-13. Baseline: 0 minutes, because `main` has no such step. It fails when the step takes more than 5 minutes on the diff of AT-13.
 
@@ -207,6 +212,7 @@ Then: the answer names `4ag:plan`, `4ag:build`, and a merge by Brian. It names `
 
 - The count of real knip findings. The run had no config, so the 110 exports and the 180 files hold false alarms. PR-3 finds the true count. If the deletes pass 60 files, the builder stops and tells Brian.
 - The cost of the 189 Pyright fixes. No fix ran. An error that needs a change of behavior stops PR-1 for that module, and the builder tells Brian.
+- How `new-comments.mjs` behaves in the hook. The prototype read two commits, not the commit index. landmines is at 0.x, so its version stays exact.
 - The time and the token cost of `comment-sicko` on a real diff. No run was made. AT-13 measures one small diff.
 - How many of the 354 grade mutants a package test can reach. Tests of the grade also sit in `apps/pipeline/tests`, and the spike did not run them.
 - A mutation run of `sim/season.py`. It needs about 32 minutes, so PR-5 leaves it out.
