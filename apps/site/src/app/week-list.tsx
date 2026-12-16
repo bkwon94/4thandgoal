@@ -52,6 +52,9 @@ function WeekRow({ week }: { week: WeekSummary }) {
           {week.pickTeams && (
             <span className="text-meta text-mute leading-tight">{`${week.pickTeams[0]} vs ${week.pickTeams[1]}`}</span>
           )}
+          {week.round && (
+            <span className="text-meta text-mute leading-tight">{`Playoffs · ${week.round}`}</span>
+          )}
         </span>
         <Arrow />
       </a>

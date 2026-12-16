@@ -40,4 +40,6 @@ export type WeekSummary = {
   // The two teams of the Matchup of the Week, winner first, as the home page lists them under the dates. A playoff
   // week has none.
   pickTeams: [string, string] | null;
+  // The round of the playoffs that the week plays, such as "Semifinals". A regular week has none.
+  round: string | null;
 };

@@ -7,15 +7,20 @@ import { ChapterRail, type RailChapter } from "@cpc/design/parts/chapter-rail";
 import { PageColumn } from "@cpc/design/parts/page-column";
 import { AllMatchups } from "@cpc/week/chapters/all-matchups";
 import { Awards } from "@cpc/week/chapters/awards";
+import { BracketChapter, bracketChapterId } from "@cpc/week/chapters/bracket";
+import { Champion } from "@cpc/week/chapters/champion";
+import { FinalPlaces } from "@cpc/week/chapters/final-places";
 import { GameChanger } from "@cpc/week/chapters/game-changer";
 import { MatchupOfTheWeek } from "@cpc/week/chapters/matchup-of-the-week";
 import { MedianGame } from "@cpc/week/chapters/median-game";
 import { NextWeek } from "@cpc/week/chapters/next-week";
+import { PlayoffHead } from "@cpc/week/chapters/playoff-head";
 import { PositionLeaders } from "@cpc/week/chapters/position-leaders";
 import { Standings } from "@cpc/week/chapters/standings";
 import { Trades } from "@cpc/week/chapters/trades";
 import { WeekNumbers } from "@cpc/week/chapters/week-numbers";
 import type { WeekTrends } from "@cpc/week/chapters/week-trends";
+import { playoffRound } from "@cpc/week/parts/bracket-model";
 import { matchupScene } from "@cpc/week/parts/matchup-scene";
 import type { WeekPage } from "@cpc/week/schema/week-types";
 
@@ -165,6 +170,68 @@ const nextWeek: WeekSection = {
 /* The last playoff week has no next week, so its Next week shows only with a game. */
 const playoffNextWeek: WeekSection = { ...nextWeek, show: ({ page }) => page.next.length > 0 };
 
+const teamCount = (page: WeekPage) => Object.keys(page.teams).length;
+
+/* The head of a playoff week before its champion: the week and the round as the title of the page. */
+const playoffHead: WeekSection = {
+  id: "playoff-head",
+  label: null,
+  show: ({ page }) => !page.champion && playoffRound(page) !== null,
+  render: ({ page }) => (
+    <PlayoffHead week={page.week} dates={page.dates} round={playoffRound(page) ?? ""} />
+  ),
+};
+
+const champion: WeekSection = {
+  id: "champion",
+  label: "Champion",
+  show: ({ page }) => Boolean(page.champion),
+  render: ({ page }) =>
+    page.champion && (
+      <Champion
+        season={page.season}
+        week={page.week}
+        champion={page.champion}
+        avatars={page.avatars}
+      />
+    ),
+};
+
+function bracketSection(kind: "winners" | "losers"): WeekSection {
+  return {
+    id: bracketChapterId(kind),
+    label: kind === "winners" ? "Winners bracket" : "Toilet bowl",
+    show: ({ page }) => (page.bracket?.[kind].length ?? 0) > 0,
+    render: ({ page }) =>
+      page.bracket && (
+        <BracketChapter
+          kind={kind}
+          rounds={page.bracket[kind]}
+          week={page.week}
+          teams={teamCount(page)}
+          avatars={page.avatars}
+          matchups={page.matchups}
+          fees={kind === "losers" ? page.fees : undefined}
+        />
+      ),
+  };
+}
+
+const places: WeekSection = {
+  id: "places",
+  label: "Final places",
+  show: ({ page }) => (page.places?.length ?? 0) > 0,
+  render: ({ page }) =>
+    page.places && (
+      <FinalPlaces
+        season={page.season}
+        places={page.places}
+        avatars={page.avatars}
+        fees={page.fees}
+      />
+    ),
+};
+
 /* The tile of a package, such as the Sim tile, as a section. A week with no data for it has no tile. */
 export function tileSection({
   chapter,
@@ -191,9 +258,18 @@ export const EDITIONS: Record<Edition, (tiles: WeekSection[]) => WeekSection[]> 
     ...tiles,
     nextWeek,
   ],
-  /* The bracket, the champion, and the final places come in their own sections. Until then the playoff week shows the
-     sections of the regular week that hold for it, in the order of the playoff edition. */
-  playoff: () => [gameChanger, awards, leaders, playoffNextWeek],
+  /* Weeks 15 and 16 open with the winners bracket. Week 17 opens with the champion and ends with the final places. */
+  playoff: () => [
+    playoffHead,
+    champion,
+    bracketSection("winners"),
+    bracketSection("losers"),
+    gameChanger,
+    awards,
+    leaders,
+    playoffNextWeek,
+    places,
+  ],
 };
 
 export function EditionColumn({

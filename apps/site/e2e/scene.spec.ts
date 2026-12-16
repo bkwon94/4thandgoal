@@ -19,7 +19,8 @@ import { serveDir } from "./serve";
 const OUT = join(process.cwd(), "out");
 const CLIENT = process.env.CLIENT ?? "cpc";
 
-/* The route and the page.json of the latest week of the export: the last season, then the last week folder. */
+/* The route and the page.json of the latest regular week of the export: the last season, then the last week folder
+   with a Matchup of the Week. A playoff week has no Matchup, so it has no hero scene. */
 function latestWeek(): { route: string; scene: HeroScene } {
   if (!existsSync(OUT))
     throw new Error(`${OUT} does not exist. Run CLIENT=${CLIENT} pnpm build first.`);
@@ -29,14 +30,14 @@ function latestWeek(): { route: string; scene: HeroScene } {
   for (const season of seasons.reverse()) {
     const weeks = readdirSync(join(OUT, season))
       .filter((name) => /^week-\d{2}$/.test(name))
-      .sort();
-    const week = weeks.at(-1);
-    if (week) {
+      .sort()
+      .reverse();
+    for (const week of weeks) {
       const page = JSON.parse(readFileSync(join(OUT, season, week, "page.json"), "utf8"));
-      return { route: `/${season}/${week}/`, scene: matchupScene(page) };
+      if (page.pick) return { route: `/${season}/${week}/`, scene: matchupScene(page) };
     }
   }
-  throw new Error(`The export of ${CLIENT} holds no week page.`);
+  throw new Error(`The export of ${CLIENT} holds no week page with a Matchup of the Week.`);
 }
 
 const { route: WEEK, scene: SCENE } = latestWeek();
