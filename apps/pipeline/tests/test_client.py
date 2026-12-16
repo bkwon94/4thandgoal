@@ -143,7 +143,19 @@ def test_a_table_of_a_package_off_the_list_fails_with_the_table(tmp_path):
 
 def test_a_package_of_the_list_with_no_table_takes_the_defaults_of_its_model():
     values = read_client_values(CPC, VALUE_MODELS)
-    assert values.package(WeekValues) == WeekValues()
+    assert values.package(MidseasonValues) == MidseasonValues()
+
+
+def test_cpc_sets_both_fees_of_the_toilet_bowl():
+    assert read_client_values(CPC, VALUE_MODELS).package(WeekValues) == WeekValues(
+        last_place_fee=50, second_last_place_fee=25)
+
+
+def test_one_fee_with_no_other_fails(tmp_path):
+    folder = _copy(tmp_path, "second_last_place_fee = 25\n", "")
+    with pytest.raises(ClientError) as err:
+        read_client_values(folder, VALUE_MODELS)
+    assert "Set both last_place_fee and second_last_place_fee, or neither." in str(err.value)
 
 
 def test_the_pipeline_has_one_values_model_for_each_package():

@@ -82,7 +82,9 @@ export function listWeekSummaries(season?: string): WeekSummary[] {
         number: page.week,
         dates: page.dates,
         href: weekHref(season, week),
-        pickTeams: [page.pick.sides[0].team.name, page.pick.sides[1].team.name] as [string, string],
+        pickTeams: page.pick
+          ? ([page.pick.sides[0].team.name, page.pick.sides[1].team.name] as [string, string])
+          : null,
       };
     });
 }

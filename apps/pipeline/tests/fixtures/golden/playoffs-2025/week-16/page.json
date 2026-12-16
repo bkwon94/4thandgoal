@@ -1,0 +1,1817 @@
+{
+  "schema_version": 2,
+  "season": 2025,
+  "week": 16,
+  "edition": "playoff",
+  "dates": "Dec 19 – Dec 23, 2025",
+  "publish_date": "Tue Dec 15, 2026",
+  "teams": {
+    "1": {
+      "roster_id": 1,
+      "name": "Pukachu",
+      "owner": "manager-1",
+      "avatar_url": null,
+      "wins": 9,
+      "losses": 5,
+      "points_for": 1622.8
+    },
+    "2": {
+      "roster_id": 2,
+      "name": "To Infinity and Bijan",
+      "owner": "manager-2",
+      "avatar_url": null,
+      "wins": 8,
+      "losses": 6,
+      "points_for": 1535.18
+    },
+    "3": {
+      "roster_id": 3,
+      "name": "toot toot",
+      "owner": "manager-3",
+      "avatar_url": null,
+      "wins": 5,
+      "losses": 9,
+      "points_for": 1356.3
+    },
+    "4": {
+      "roster_id": 4,
+      "name": "Mr. Steinfeld & Sons",
+      "owner": "manager-4",
+      "avatar_url": null,
+      "wins": 8,
+      "losses": 6,
+      "points_for": 1523.28
+    },
+    "5": {
+      "roster_id": 5,
+      "name": "Lieutenant Dan's Legs",
+      "owner": "manager-5",
+      "avatar_url": null,
+      "wins": 7,
+      "losses": 7,
+      "points_for": 1447.12
+    },
+    "6": {
+      "roster_id": 6,
+      "name": "Super Lamario Bros",
+      "owner": "manager-6",
+      "avatar_url": null,
+      "wins": 7,
+      "losses": 7,
+      "points_for": 1502.54
+    },
+    "7": {
+      "roster_id": 7,
+      "name": "Hooked on BoNix",
+      "owner": "manager-7",
+      "avatar_url": null,
+      "wins": 5,
+      "losses": 9,
+      "points_for": 1292.46
+    },
+    "8": {
+      "roster_id": 8,
+      "name": "Tet2 Holiday",
+      "owner": "manager-8",
+      "avatar_url": null,
+      "wins": 8,
+      "losses": 6,
+      "points_for": 1524.3
+    },
+    "9": {
+      "roster_id": 9,
+      "name": "Woody's World",
+      "owner": "manager-9",
+      "avatar_url": null,
+      "wins": 6,
+      "losses": 8,
+      "points_for": 1521.52
+    },
+    "10": {
+      "roster_id": 10,
+      "name": "TOP HEAVY",
+      "owner": "manager-10",
+      "avatar_url": null,
+      "wins": 8,
+      "losses": 6,
+      "points_for": 1427.14
+    },
+    "11": {
+      "roster_id": 11,
+      "name": "Worst Chase Scenario",
+      "owner": "manager-11",
+      "avatar_url": null,
+      "wins": 5,
+      "losses": 9,
+      "points_for": 1374.04
+    },
+    "12": {
+      "roster_id": 12,
+      "name": "Lil Fridge",
+      "owner": "manager-12",
+      "avatar_url": null,
+      "wins": 8,
+      "losses": 6,
+      "points_for": 1335.6
+    }
+  },
+  "pick": null,
+  "motw": null,
+  "game_changer": {
+    "award": {
+      "key": "game_changer",
+      "line": {
+        "player_id": "9224",
+        "name": "Chase Brown",
+        "position": "RB",
+        "nfl_team": "CIN",
+        "points": 30.9,
+        "projection": 12.08,
+        "season_avg": null,
+        "started": true,
+        "slot": "RB",
+        "injury_status": null,
+        "injury_body_part": null
+      },
+      "roster_id": 10,
+      "matchup_id": 5,
+      "reason": "Chase Brown scored 30.9 on a 12.08 projection, 18.82 over, in a 10.16-point win."
+    },
+    "team": "TOP HEAVY"
+  },
+  "awards": [
+    {
+      "title": "Top Scorer",
+      "missing": false,
+      "player": "Puka Nacua",
+      "player_id": "9493",
+      "points": 40.5,
+      "team": "Pukachu",
+      "projection": null
+    },
+    {
+      "title": "MVB · Most Valuable Benchwarmer",
+      "missing": false,
+      "player": "Joe Burrow",
+      "player_id": "6770",
+      "points": 28.96,
+      "team": "Super Lamario Bros",
+      "projection": null
+    },
+    {
+      "title": "Underperformer",
+      "missing": false,
+      "player": "Josh Allen",
+      "player_id": "4984",
+      "points": 6.9,
+      "team": "Mr. Steinfeld & Sons",
+      "projection": 24.66
+    },
+    {
+      "title": "Overachiever",
+      "missing": false,
+      "player": "Puka Nacua",
+      "player_id": "9493",
+      "points": 40.5,
+      "team": "Pukachu",
+      "projection": 17.26
+    }
+  ],
+  "leaders": [
+    {
+      "position": "QB",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Brock Purdy",
+          "player_id": "8183",
+          "nfl_team": "SF",
+          "points": 31.9,
+          "team": "Tet2 Holiday"
+        },
+        {
+          "rank": 2,
+          "player": "Trevor Lawrence",
+          "player_id": "7523",
+          "nfl_team": "JAX",
+          "points": 31.16,
+          "team": "Woody's World"
+        },
+        {
+          "rank": 3,
+          "player": "Matthew Stafford",
+          "player_id": "421",
+          "nfl_team": "LAR",
+          "points": 30.88,
+          "team": "Lieutenant Dan's Legs"
+        },
+        {
+          "rank": 4,
+          "player": "Justin Herbert",
+          "player_id": "6797",
+          "nfl_team": "LAC",
+          "points": 30.2,
+          "team": "Pukachu"
+        },
+        {
+          "rank": 5,
+          "player": "Jared Goff",
+          "player_id": "3163",
+          "nfl_team": "DET",
+          "points": 26.46,
+          "team": "To Infinity and Bijan"
+        }
+      ]
+    },
+    {
+      "position": "RB",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Ashton Jeanty",
+          "player_id": "12527",
+          "nfl_team": "LV",
+          "points": 31.3,
+          "team": "Lil Fridge"
+        },
+        {
+          "rank": 2,
+          "player": "Chase Brown",
+          "player_id": "9224",
+          "nfl_team": "CIN",
+          "points": 30.9,
+          "team": "TOP HEAVY"
+        },
+        {
+          "rank": 3,
+          "player": "Christian McCaffrey",
+          "player_id": "4034",
+          "nfl_team": "SF",
+          "points": 29.6,
+          "team": "Woody's World"
+        },
+        {
+          "rank": 4,
+          "player": "Jaylen Warren",
+          "player_id": "8228",
+          "nfl_team": "PIT",
+          "points": 28.1,
+          "team": "toot toot"
+        },
+        {
+          "rank": 5,
+          "player": "Bijan Robinson",
+          "player_id": "9509",
+          "nfl_team": "ATL",
+          "points": 26.3,
+          "team": "To Infinity and Bijan"
+        }
+      ]
+    },
+    {
+      "position": "WR",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Puka Nacua",
+          "player_id": "9493",
+          "nfl_team": "LAR",
+          "points": 40.5,
+          "team": "Pukachu"
+        },
+        {
+          "rank": 2,
+          "player": "Chris Olave",
+          "player_id": "8144",
+          "nfl_team": "NO",
+          "points": 31.8,
+          "team": "Super Lamario Bros"
+        },
+        {
+          "rank": 3,
+          "player": "Alec Pierce",
+          "player_id": "8142",
+          "nfl_team": "IND",
+          "points": 22.6,
+          "team": "Hooked on BoNix"
+        },
+        {
+          "rank": 4,
+          "player": "George Pickens",
+          "player_id": "8137",
+          "nfl_team": "DAL",
+          "points": 22.5,
+          "team": "Worst Chase Scenario"
+        },
+        {
+          "rank": 5,
+          "player": "Jaxon Smith-Njigba",
+          "player_id": "9488",
+          "nfl_team": "SEA",
+          "points": 19.6,
+          "team": "Pukachu"
+        }
+      ]
+    },
+    {
+      "position": "TE",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "George Kittle",
+          "player_id": "4217",
+          "nfl_team": "SF",
+          "points": 21.0,
+          "team": "Pukachu"
+        },
+        {
+          "rank": 2,
+          "player": "Harold Fannin Jr.",
+          "player_id": "12506",
+          "nfl_team": "CLE",
+          "points": 17.5,
+          "team": "Lieutenant Dan's Legs"
+        },
+        {
+          "rank": 3,
+          "player": "Kyle Pitts Sr.",
+          "player_id": "7553",
+          "nfl_team": "ATL",
+          "points": 15.2,
+          "team": "Woody's World"
+        },
+        {
+          "rank": 4,
+          "player": "Juwan Johnson",
+          "player_id": "7002",
+          "nfl_team": "NO",
+          "points": 12.9,
+          "team": "Hooked on BoNix"
+        },
+        {
+          "rank": 5,
+          "player": "Brock Bowers",
+          "player_id": "11604",
+          "nfl_team": "LV",
+          "points": 11.8,
+          "team": "Lil Fridge"
+        }
+      ]
+    },
+    {
+      "position": "DEF",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "New Orleans Saints",
+          "player_id": "NO",
+          "nfl_team": "NO",
+          "points": 20.0,
+          "team": "Pukachu"
+        },
+        {
+          "rank": 2,
+          "player": "San Francisco 49ers",
+          "player_id": "SF",
+          "nfl_team": "SF",
+          "points": 13.0,
+          "team": "Lil Fridge"
+        },
+        {
+          "rank": 3,
+          "player": "Houston Texans",
+          "player_id": "HOU",
+          "nfl_team": "HOU",
+          "points": 12.0,
+          "team": "Tet2 Holiday"
+        },
+        {
+          "rank": 4,
+          "player": "Minnesota Vikings",
+          "player_id": "MIN",
+          "nfl_team": "MIN",
+          "points": 11.0,
+          "team": "To Infinity and Bijan"
+        },
+        {
+          "rank": 5,
+          "player": "Buffalo Bills",
+          "player_id": "BUF",
+          "nfl_team": "BUF",
+          "points": 8.0,
+          "team": "Woody's World"
+        }
+      ]
+    }
+  ],
+  "trades": [],
+  "matchups": [
+    {
+      "id": 3,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 1,
+            "name": "Pukachu",
+            "owner": "manager-1",
+            "avatar_url": null,
+            "wins": 9,
+            "losses": 5,
+            "points_for": 1622.8
+          },
+          "score": 162.1,
+          "top": {
+            "player_id": "9493",
+            "name": "Puka Nacua",
+            "position": "WR",
+            "nfl_team": "LAR",
+            "points": 40.5,
+            "projection": 17.26,
+            "season_avg": null,
+            "started": true,
+            "slot": "WR",
+            "injury_status": "IR",
+            "injury_body_part": "Knee - MCL"
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 4,
+            "name": "Mr. Steinfeld & Sons",
+            "owner": "manager-4",
+            "avatar_url": null,
+            "wins": 8,
+            "losses": 6,
+            "points_for": 1523.28
+          },
+          "score": 80.3,
+          "top": {
+            "player_id": "9226",
+            "name": "De'Von Achane",
+            "position": "RB",
+            "nfl_team": "MIA",
+            "points": 16.5,
+            "projection": 17.59,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": "IR",
+            "injury_body_part": "Knee - ACL"
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "Pukachu beat Mr. Steinfeld & Sons 162.1 to 80.3 in the semifinal and goes on to the final."
+    },
+    {
+      "id": 4,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 8,
+            "name": "Tet2 Holiday",
+            "owner": "manager-8",
+            "avatar_url": null,
+            "wins": 8,
+            "losses": 6,
+            "points_for": 1524.3
+          },
+          "score": 124.5,
+          "top": {
+            "player_id": "8183",
+            "name": "Brock Purdy",
+            "position": "QB",
+            "nfl_team": "SF",
+            "points": 31.9,
+            "projection": 22.62,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 2,
+            "name": "To Infinity and Bijan",
+            "owner": "manager-2",
+            "avatar_url": null,
+            "wins": 8,
+            "losses": 6,
+            "points_for": 1535.18
+          },
+          "score": 106.96,
+          "top": {
+            "player_id": "3163",
+            "name": "Jared Goff",
+            "position": "QB",
+            "nfl_team": "DET",
+            "points": 26.46,
+            "projection": 20.01,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "Tet2 Holiday beat To Infinity and Bijan 124.5 to 106.96 in the semifinal and goes on to the final."
+    },
+    {
+      "id": 5,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 10,
+            "name": "TOP HEAVY",
+            "owner": "manager-10",
+            "avatar_url": null,
+            "wins": 8,
+            "losses": 6,
+            "points_for": 1427.14
+          },
+          "score": 142.46,
+          "top": {
+            "player_id": "9224",
+            "name": "Chase Brown",
+            "position": "RB",
+            "nfl_team": "CIN",
+            "points": 30.9,
+            "projection": 12.08,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 12,
+            "name": "Lil Fridge",
+            "owner": "manager-12",
+            "avatar_url": null,
+            "wins": 8,
+            "losses": 6,
+            "points_for": 1335.6
+          },
+          "score": 132.3,
+          "top": {
+            "player_id": "12527",
+            "name": "Ashton Jeanty",
+            "position": "RB",
+            "nfl_team": "LV",
+            "points": 31.3,
+            "projection": 12.28,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "TOP HEAVY beat Lil Fridge 142.46 to 132.3 in the game for 5th place, so TOP HEAVY finishes 5th and Lil Fridge finishes 6th."
+    },
+    {
+      "id": 103,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 5,
+            "name": "Lieutenant Dan's Legs",
+            "owner": "manager-5",
+            "avatar_url": null,
+            "wins": 7,
+            "losses": 7,
+            "points_for": 1447.12
+          },
+          "score": 126.28,
+          "top": {
+            "player_id": "421",
+            "name": "Matthew Stafford",
+            "position": "QB",
+            "nfl_team": "LAR",
+            "points": 30.88,
+            "projection": 18.72,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 7,
+            "name": "Hooked on BoNix",
+            "owner": "manager-7",
+            "avatar_url": null,
+            "wins": 5,
+            "losses": 9,
+            "points_for": 1292.46
+          },
+          "score": 89.08,
+          "top": {
+            "player_id": "8142",
+            "name": "Alec Pierce",
+            "position": "WR",
+            "nfl_team": "IND",
+            "points": 22.6,
+            "projection": 6.82,
+            "season_avg": null,
+            "started": true,
+            "slot": "FLEX",
+            "injury_status": "IR",
+            "injury_body_part": "Heel"
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "Hooked on BoNix scored 89.08 to 126.28 for Lieutenant Dan's Legs in round 2 of the toilet bowl, so Hooked on BoNix goes on toward last place and Lieutenant Dan's Legs is safe."
+    },
+    {
+      "id": 104,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 11,
+            "name": "Worst Chase Scenario",
+            "owner": "manager-11",
+            "avatar_url": null,
+            "wins": 5,
+            "losses": 9,
+            "points_for": 1374.04
+          },
+          "score": 102.5,
+          "top": {
+            "player_id": "11564",
+            "name": "Drake Maye",
+            "position": "QB",
+            "nfl_team": "NE",
+            "points": 24.7,
+            "projection": 21.86,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": "Out",
+            "injury_body_part": "Ankle"
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 3,
+            "name": "toot toot",
+            "owner": "manager-3",
+            "avatar_url": null,
+            "wins": 5,
+            "losses": 9,
+            "points_for": 1356.3
+          },
+          "score": 70.0,
+          "top": {
+            "player_id": "8228",
+            "name": "Jaylen Warren",
+            "position": "RB",
+            "nfl_team": "PIT",
+            "points": 28.1,
+            "projection": 10.36,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "toot toot scored 70 to 102.5 for Worst Chase Scenario in round 2 of the toilet bowl, so toot toot goes on toward last place and Worst Chase Scenario is safe."
+    },
+    {
+      "id": 105,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 9,
+            "name": "Woody's World",
+            "owner": "manager-9",
+            "avatar_url": null,
+            "wins": 6,
+            "losses": 8,
+            "points_for": 1521.52
+          },
+          "score": 137.96,
+          "top": {
+            "player_id": "7523",
+            "name": "Trevor Lawrence",
+            "position": "QB",
+            "nfl_team": "JAX",
+            "points": 31.16,
+            "projection": 20.08,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": "Questionable",
+            "injury_body_part": "Concussion"
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 6,
+            "name": "Super Lamario Bros",
+            "owner": "manager-6",
+            "avatar_url": null,
+            "wins": 7,
+            "losses": 7,
+            "points_for": 1502.54
+          },
+          "score": 94.54,
+          "top": {
+            "player_id": "8144",
+            "name": "Chris Olave",
+            "position": "WR",
+            "nfl_team": "NO",
+            "points": 31.8,
+            "projection": 11.92,
+            "season_avg": null,
+            "started": true,
+            "slot": "FLEX",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "Super Lamario Bros scored 94.54 to 137.96 for Woody's World in the toilet bowl game for 7th and 8th place, so Woody's World finishes 7th and Super Lamario Bros finishes 8th."
+    }
+  ],
+  "median": null,
+  "table": [
+    {
+      "standing": {
+        "rank": 1,
+        "roster_id": 1,
+        "wins": 9,
+        "losses": 5,
+        "points_for": 1622.8,
+        "in_playoffs": true,
+        "games_from_cut": 1,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 1,
+        "name": "Pukachu",
+        "owner": "manager-1",
+        "avatar_url": null,
+        "wins": 9,
+        "losses": 5,
+        "points_for": 1622.8
+      }
+    },
+    {
+      "standing": {
+        "rank": 2,
+        "roster_id": 2,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1535.18,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 2,
+        "name": "To Infinity and Bijan",
+        "owner": "manager-2",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1535.18
+      }
+    },
+    {
+      "standing": {
+        "rank": 3,
+        "roster_id": 8,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1524.3,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 8,
+        "name": "Tet2 Holiday",
+        "owner": "manager-8",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1524.3
+      }
+    },
+    {
+      "standing": {
+        "rank": 4,
+        "roster_id": 4,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1523.28,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 4,
+        "name": "Mr. Steinfeld & Sons",
+        "owner": "manager-4",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1523.28
+      }
+    },
+    {
+      "standing": {
+        "rank": 5,
+        "roster_id": 10,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1427.14,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 10,
+        "name": "TOP HEAVY",
+        "owner": "manager-10",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1427.14
+      }
+    },
+    {
+      "standing": {
+        "rank": 6,
+        "roster_id": 12,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1335.6,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 12,
+        "name": "Lil Fridge",
+        "owner": "manager-12",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1335.6
+      }
+    },
+    {
+      "standing": {
+        "rank": 7,
+        "roster_id": 6,
+        "wins": 7,
+        "losses": 7,
+        "points_for": 1502.54,
+        "in_playoffs": false,
+        "games_from_cut": -1,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 6,
+        "name": "Super Lamario Bros",
+        "owner": "manager-6",
+        "avatar_url": null,
+        "wins": 7,
+        "losses": 7,
+        "points_for": 1502.54
+      }
+    },
+    {
+      "standing": {
+        "rank": 8,
+        "roster_id": 5,
+        "wins": 7,
+        "losses": 7,
+        "points_for": 1447.12,
+        "in_playoffs": false,
+        "games_from_cut": -1,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 5,
+        "name": "Lieutenant Dan's Legs",
+        "owner": "manager-5",
+        "avatar_url": null,
+        "wins": 7,
+        "losses": 7,
+        "points_for": 1447.12
+      }
+    },
+    {
+      "standing": {
+        "rank": 9,
+        "roster_id": 9,
+        "wins": 6,
+        "losses": 8,
+        "points_for": 1521.52,
+        "in_playoffs": false,
+        "games_from_cut": -2,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 9,
+        "name": "Woody's World",
+        "owner": "manager-9",
+        "avatar_url": null,
+        "wins": 6,
+        "losses": 8,
+        "points_for": 1521.52
+      }
+    },
+    {
+      "standing": {
+        "rank": 10,
+        "roster_id": 11,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1374.04,
+        "in_playoffs": false,
+        "games_from_cut": -3,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 11,
+        "name": "Worst Chase Scenario",
+        "owner": "manager-11",
+        "avatar_url": null,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1374.04
+      }
+    },
+    {
+      "standing": {
+        "rank": 11,
+        "roster_id": 3,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1356.3,
+        "in_playoffs": false,
+        "games_from_cut": -3,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 3,
+        "name": "toot toot",
+        "owner": "manager-3",
+        "avatar_url": null,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1356.3
+      }
+    },
+    {
+      "standing": {
+        "rank": 12,
+        "roster_id": 7,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1292.46,
+        "in_playoffs": false,
+        "games_from_cut": -3,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 7,
+        "name": "Hooked on BoNix",
+        "owner": "manager-7",
+        "avatar_url": null,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1292.46
+      }
+    }
+  ],
+  "next": [
+    {
+      "a": {
+        "roster_id": 1,
+        "name": "Pukachu",
+        "owner": "manager-1",
+        "avatar_url": null,
+        "wins": 9,
+        "losses": 5,
+        "points_for": 1622.8,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 8,
+        "name": "Tet2 Holiday",
+        "owner": "manager-8",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1524.3,
+        "byes": []
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 2,
+        "name": "To Infinity and Bijan",
+        "owner": "manager-2",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1535.18,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 4,
+        "name": "Mr. Steinfeld & Sons",
+        "owner": "manager-4",
+        "avatar_url": null,
+        "wins": 8,
+        "losses": 6,
+        "points_for": 1523.28,
+        "byes": []
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 3,
+        "name": "toot toot",
+        "owner": "manager-3",
+        "avatar_url": null,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1356.3,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 7,
+        "name": "Hooked on BoNix",
+        "owner": "manager-7",
+        "avatar_url": null,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1292.46,
+        "byes": []
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 5,
+        "name": "Lieutenant Dan's Legs",
+        "owner": "manager-5",
+        "avatar_url": null,
+        "wins": 7,
+        "losses": 7,
+        "points_for": 1447.12,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 11,
+        "name": "Worst Chase Scenario",
+        "owner": "manager-11",
+        "avatar_url": null,
+        "wins": 5,
+        "losses": 9,
+        "points_for": 1374.04,
+        "byes": []
+      },
+      "must_watch": false,
+      "reason": null
+    }
+  ],
+  "blurbs": {
+    "recap_3": "Pukachu beat Mr. Steinfeld & Sons 162.1 to 80.3 in the semifinal and goes on to the final.",
+    "recap_4": "Tet2 Holiday beat To Infinity and Bijan 124.5 to 106.96 in the semifinal and goes on to the final.",
+    "recap_5": "TOP HEAVY beat Lil Fridge 142.46 to 132.3 in the game for 5th place, so TOP HEAVY finishes 5th and Lil Fridge finishes 6th.",
+    "recap_103": "Hooked on BoNix scored 89.08 to 126.28 for Lieutenant Dan's Legs in round 2 of the toilet bowl, so Hooked on BoNix goes on toward last place and Lieutenant Dan's Legs is safe.",
+    "recap_104": "toot toot scored 70 to 102.5 for Worst Chase Scenario in round 2 of the toilet bowl, so toot toot goes on toward last place and Worst Chase Scenario is safe.",
+    "recap_105": "Super Lamario Bros scored 94.54 to 137.96 for Woody's World in the toilet bowl game for 7th and 8th place, so Woody's World finishes 7th and Super Lamario Bros finishes 8th.",
+    "game_changer": "Game Changer: Chase Brown (RB, CIN), TOP HEAVY. Chase Brown scored 30.9 on a 12.08 projection, 18.82 over, in a 10.16-point win.",
+    "awards": "Game Changer: Chase Brown (RB, CIN), TOP HEAVY. Chase Brown scored 30.9 on a 12.08 projection, 18.82 over, in a 10.16-point win.",
+    "position_leaders": "Brock Purdy (QB, SF) scored 31.9 for Tet2 Holiday, 1st of 12 among started QBs this week.",
+    "next_week": "In the final next week, Pukachu (the 1 seed) plays Tet2 Holiday (the 3 seed) for the title."
+  },
+  "avatars": {
+    "1": "../../images/avatar-default.svg",
+    "2": "../../images/avatar-default.svg",
+    "3": "../../images/avatar-default.svg",
+    "4": "../../images/avatar-default.svg",
+    "5": "../../images/avatar-default.svg",
+    "6": "../../images/avatar-default.svg",
+    "7": "../../images/avatar-default.svg",
+    "8": "../../images/avatar-default.svg",
+    "9": "../../images/avatar-default.svg",
+    "10": "../../images/avatar-default.svg",
+    "11": "../../images/avatar-default.svg",
+    "12": "../../images/avatar-default.svg"
+  },
+  "headshots": {
+    "9224": "../../images/headshot-default.svg",
+    "9493": "../../images/headshot-default.svg",
+    "6770": "../../images/headshot-default.svg",
+    "4984": "../../images/headshot-default.svg",
+    "8183": "../../images/headshot-default.svg",
+    "7523": "../../images/headshot-default.svg",
+    "421": "../../images/headshot-default.svg",
+    "6797": "../../images/headshot-default.svg",
+    "3163": "../../images/headshot-default.svg",
+    "12527": "../../images/headshot-default.svg",
+    "4034": "../../images/headshot-default.svg",
+    "8228": "../../images/headshot-default.svg",
+    "9509": "../../images/headshot-default.svg",
+    "8144": "../../images/headshot-default.svg",
+    "8142": "../../images/headshot-default.svg",
+    "8137": "../../images/headshot-default.svg",
+    "9488": "../../images/headshot-default.svg",
+    "4217": "../../images/headshot-default.svg",
+    "12506": "../../images/headshot-default.svg",
+    "7553": "../../images/headshot-default.svg",
+    "7002": "../../images/headshot-default.svg",
+    "11604": "../../images/headshot-default.svg",
+    "NO": "../../images/headshot-default.svg",
+    "SF": "../../images/headshot-default.svg",
+    "HOU": "../../images/headshot-default.svg",
+    "MIN": "../../images/headshot-default.svg",
+    "BUF": "../../images/headshot-default.svg"
+  },
+  "summary": "Week 16 · Playoffs, round 2",
+  "bracket": {
+    "winners": [
+      {
+        "round": 1,
+        "week": 15,
+        "byes": [
+          {
+            "team": {
+              "roster_id": 1,
+              "name": "Pukachu",
+              "owner": "manager-1",
+              "avatar_url": null,
+              "wins": 9,
+              "losses": 5,
+              "points_for": 1622.8
+            },
+            "seed": 1
+          },
+          {
+            "team": {
+              "roster_id": 2,
+              "name": "To Infinity and Bijan",
+              "owner": "manager-2",
+              "avatar_url": null,
+              "wins": 8,
+              "losses": 6,
+              "points_for": 1535.18
+            },
+            "seed": 2
+          }
+        ],
+        "games": [
+          {
+            "id": 1,
+            "round": 1,
+            "week": 15,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 4,
+                "name": "Mr. Steinfeld & Sons",
+                "owner": "manager-4",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1523.28
+              },
+              "seed": 4,
+              "score": 98.12
+            },
+            "b": {
+              "team": {
+                "roster_id": 10,
+                "name": "TOP HEAVY",
+                "owner": "manager-10",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1427.14
+              },
+              "seed": 5,
+              "score": 69.26
+            },
+            "goes_on": 4,
+            "source": "provider",
+            "recap": null
+          },
+          {
+            "id": 2,
+            "round": 1,
+            "week": 15,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 12,
+                "name": "Lil Fridge",
+                "owner": "manager-12",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1335.6
+              },
+              "seed": 6,
+              "score": 80.8
+            },
+            "b": {
+              "team": {
+                "roster_id": 8,
+                "name": "Tet2 Holiday",
+                "owner": "manager-8",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1524.3
+              },
+              "seed": 3,
+              "score": 115.8
+            },
+            "goes_on": 8,
+            "source": "provider",
+            "recap": null
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "week": 16,
+        "byes": [],
+        "games": [
+          {
+            "id": 3,
+            "round": 2,
+            "week": 16,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 1,
+                "name": "Pukachu",
+                "owner": "manager-1",
+                "avatar_url": null,
+                "wins": 9,
+                "losses": 5,
+                "points_for": 1622.8
+              },
+              "seed": 1,
+              "score": 162.1
+            },
+            "b": {
+              "team": {
+                "roster_id": 4,
+                "name": "Mr. Steinfeld & Sons",
+                "owner": "manager-4",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1523.28
+              },
+              "seed": 4,
+              "score": 80.3
+            },
+            "goes_on": 1,
+            "source": "provider",
+            "recap": "Pukachu beat Mr. Steinfeld & Sons 162.1 to 80.3 in the semifinal and goes on to the final."
+          },
+          {
+            "id": 4,
+            "round": 2,
+            "week": 16,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 2,
+                "name": "To Infinity and Bijan",
+                "owner": "manager-2",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1535.18
+              },
+              "seed": 2,
+              "score": 106.96
+            },
+            "b": {
+              "team": {
+                "roster_id": 8,
+                "name": "Tet2 Holiday",
+                "owner": "manager-8",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1524.3
+              },
+              "seed": 3,
+              "score": 124.5
+            },
+            "goes_on": 8,
+            "source": "provider",
+            "recap": "Tet2 Holiday beat To Infinity and Bijan 124.5 to 106.96 in the semifinal and goes on to the final."
+          },
+          {
+            "id": 5,
+            "round": 2,
+            "week": 16,
+            "place": 5,
+            "a": {
+              "team": {
+                "roster_id": 10,
+                "name": "TOP HEAVY",
+                "owner": "manager-10",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1427.14
+              },
+              "seed": 5,
+              "score": 142.46
+            },
+            "b": {
+              "team": {
+                "roster_id": 12,
+                "name": "Lil Fridge",
+                "owner": "manager-12",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1335.6
+              },
+              "seed": 6,
+              "score": 132.3
+            },
+            "goes_on": 10,
+            "source": "provider",
+            "recap": "TOP HEAVY beat Lil Fridge 142.46 to 132.3 in the game for 5th place, so TOP HEAVY finishes 5th and Lil Fridge finishes 6th."
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "week": 17,
+        "byes": [],
+        "games": [
+          {
+            "id": 6,
+            "round": 3,
+            "week": 17,
+            "place": 1,
+            "a": {
+              "team": {
+                "roster_id": 1,
+                "name": "Pukachu",
+                "owner": "manager-1",
+                "avatar_url": null,
+                "wins": 9,
+                "losses": 5,
+                "points_for": 1622.8
+              },
+              "seed": 1,
+              "score": null
+            },
+            "b": {
+              "team": {
+                "roster_id": 8,
+                "name": "Tet2 Holiday",
+                "owner": "manager-8",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1524.3
+              },
+              "seed": 3,
+              "score": null
+            },
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          },
+          {
+            "id": 7,
+            "round": 3,
+            "week": 17,
+            "place": 3,
+            "a": {
+              "team": {
+                "roster_id": 4,
+                "name": "Mr. Steinfeld & Sons",
+                "owner": "manager-4",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1523.28
+              },
+              "seed": 4,
+              "score": null
+            },
+            "b": {
+              "team": {
+                "roster_id": 2,
+                "name": "To Infinity and Bijan",
+                "owner": "manager-2",
+                "avatar_url": null,
+                "wins": 8,
+                "losses": 6,
+                "points_for": 1535.18
+              },
+              "seed": 2,
+              "score": null
+            },
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          }
+        ]
+      }
+    ],
+    "losers": [
+      {
+        "round": 1,
+        "week": 15,
+        "byes": [
+          {
+            "team": {
+              "roster_id": 3,
+              "name": "toot toot",
+              "owner": "manager-3",
+              "avatar_url": null,
+              "wins": 5,
+              "losses": 9,
+              "points_for": 1356.3
+            },
+            "seed": 11
+          },
+          {
+            "team": {
+              "roster_id": 7,
+              "name": "Hooked on BoNix",
+              "owner": "manager-7",
+              "avatar_url": null,
+              "wins": 5,
+              "losses": 9,
+              "points_for": 1292.46
+            },
+            "seed": 12
+          }
+        ],
+        "games": [
+          {
+            "id": 101,
+            "round": 1,
+            "week": 15,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 9,
+                "name": "Woody's World",
+                "owner": "manager-9",
+                "avatar_url": null,
+                "wins": 6,
+                "losses": 8,
+                "points_for": 1521.52
+              },
+              "seed": 9,
+              "score": 158.9
+            },
+            "b": {
+              "team": {
+                "roster_id": 5,
+                "name": "Lieutenant Dan's Legs",
+                "owner": "manager-5",
+                "avatar_url": null,
+                "wins": 7,
+                "losses": 7,
+                "points_for": 1447.12
+              },
+              "seed": 8,
+              "score": 137.92
+            },
+            "goes_on": 5,
+            "source": "provider",
+            "recap": null
+          },
+          {
+            "id": 102,
+            "round": 1,
+            "week": 15,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 6,
+                "name": "Super Lamario Bros",
+                "owner": "manager-6",
+                "avatar_url": null,
+                "wins": 7,
+                "losses": 7,
+                "points_for": 1502.54
+              },
+              "seed": 7,
+              "score": 142.8
+            },
+            "b": {
+              "team": {
+                "roster_id": 11,
+                "name": "Worst Chase Scenario",
+                "owner": "manager-11",
+                "avatar_url": null,
+                "wins": 5,
+                "losses": 9,
+                "points_for": 1374.04
+              },
+              "seed": 10,
+              "score": 101.4
+            },
+            "goes_on": 11,
+            "source": "provider",
+            "recap": null
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "week": 16,
+        "byes": [],
+        "games": [
+          {
+            "id": 103,
+            "round": 2,
+            "week": 16,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 7,
+                "name": "Hooked on BoNix",
+                "owner": "manager-7",
+                "avatar_url": null,
+                "wins": 5,
+                "losses": 9,
+                "points_for": 1292.46
+              },
+              "seed": 12,
+              "score": 89.08
+            },
+            "b": {
+              "team": {
+                "roster_id": 5,
+                "name": "Lieutenant Dan's Legs",
+                "owner": "manager-5",
+                "avatar_url": null,
+                "wins": 7,
+                "losses": 7,
+                "points_for": 1447.12
+              },
+              "seed": 8,
+              "score": 126.28
+            },
+            "goes_on": 7,
+            "source": "provider",
+            "recap": "Hooked on BoNix scored 89.08 to 126.28 for Lieutenant Dan's Legs in round 2 of the toilet bowl, so Hooked on BoNix goes on toward last place and Lieutenant Dan's Legs is safe."
+          },
+          {
+            "id": 104,
+            "round": 2,
+            "week": 16,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 3,
+                "name": "toot toot",
+                "owner": "manager-3",
+                "avatar_url": null,
+                "wins": 5,
+                "losses": 9,
+                "points_for": 1356.3
+              },
+              "seed": 11,
+              "score": 70.0
+            },
+            "b": {
+              "team": {
+                "roster_id": 11,
+                "name": "Worst Chase Scenario",
+                "owner": "manager-11",
+                "avatar_url": null,
+                "wins": 5,
+                "losses": 9,
+                "points_for": 1374.04
+              },
+              "seed": 10,
+              "score": 102.5
+            },
+            "goes_on": 3,
+            "source": "provider",
+            "recap": "toot toot scored 70 to 102.5 for Worst Chase Scenario in round 2 of the toilet bowl, so toot toot goes on toward last place and Worst Chase Scenario is safe."
+          },
+          {
+            "id": 105,
+            "round": 2,
+            "week": 16,
+            "place": 5,
+            "a": {
+              "team": {
+                "roster_id": 9,
+                "name": "Woody's World",
+                "owner": "manager-9",
+                "avatar_url": null,
+                "wins": 6,
+                "losses": 8,
+                "points_for": 1521.52
+              },
+              "seed": 9,
+              "score": 137.96
+            },
+            "b": {
+              "team": {
+                "roster_id": 6,
+                "name": "Super Lamario Bros",
+                "owner": "manager-6",
+                "avatar_url": null,
+                "wins": 7,
+                "losses": 7,
+                "points_for": 1502.54
+              },
+              "seed": 7,
+              "score": 94.54
+            },
+            "goes_on": 6,
+            "source": "provider",
+            "recap": "Super Lamario Bros scored 94.54 to 137.96 for Woody's World in the toilet bowl game for 7th and 8th place, so Woody's World finishes 7th and Super Lamario Bros finishes 8th."
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "week": 17,
+        "byes": [],
+        "games": [
+          {
+            "id": 106,
+            "round": 3,
+            "week": 17,
+            "place": 1,
+            "a": {
+              "team": {
+                "roster_id": 7,
+                "name": "Hooked on BoNix",
+                "owner": "manager-7",
+                "avatar_url": null,
+                "wins": 5,
+                "losses": 9,
+                "points_for": 1292.46
+              },
+              "seed": 12,
+              "score": null
+            },
+            "b": {
+              "team": {
+                "roster_id": 3,
+                "name": "toot toot",
+                "owner": "manager-3",
+                "avatar_url": null,
+                "wins": 5,
+                "losses": 9,
+                "points_for": 1356.3
+              },
+              "seed": 11,
+              "score": null
+            },
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          },
+          {
+            "id": 107,
+            "round": 3,
+            "week": 17,
+            "place": 3,
+            "a": {
+              "team": {
+                "roster_id": 5,
+                "name": "Lieutenant Dan's Legs",
+                "owner": "manager-5",
+                "avatar_url": null,
+                "wins": 7,
+                "losses": 7,
+                "points_for": 1447.12
+              },
+              "seed": 8,
+              "score": null
+            },
+            "b": {
+              "team": {
+                "roster_id": 11,
+                "name": "Worst Chase Scenario",
+                "owner": "manager-11",
+                "avatar_url": null,
+                "wins": 5,
+                "losses": 9,
+                "points_for": 1374.04
+              },
+              "seed": 10,
+              "score": null
+            },
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          }
+        ]
+      }
+    ]
+  },
+  "fees": {
+    "last_place": 50,
+    "second_last_place": 25,
+    "owed": [
+      {
+        "team": {
+          "roster_id": 3,
+          "name": "toot toot",
+          "owner": "manager-3",
+          "avatar_url": null,
+          "wins": 5,
+          "losses": 9,
+          "points_for": 1356.3
+        },
+        "amount": 25,
+        "final": false
+      },
+      {
+        "team": {
+          "roster_id": 7,
+          "name": "Hooked on BoNix",
+          "owner": "manager-7",
+          "avatar_url": null,
+          "wins": 5,
+          "losses": 9,
+          "points_for": 1292.46
+        },
+        "amount": 25,
+        "final": false
+      }
+    ]
+  }
+}

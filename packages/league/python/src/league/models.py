@@ -441,8 +441,97 @@ class Chapter(BaseModel):
     callback_ids: list[str] = []
 
 
+Kind = Literal["winners", "losers"]
+# "provider" when the provider set the result, "scores" when the scores decide it, "waits" for a tie in the toilet
+# bowl, which only the provider decides, and "open" before the game ends.
+Source = Literal["provider", "scores", "waits", "open"]
+# One week holds the games of both brackets, so the id of a game of the losers bracket adds this to its match number.
+LOSERS_GAME_OFFSET = 100
+
+
+class BracketGame(BaseModel):
+    kind: Kind
+    round: int
+    week: int
+    match: int
+    place: int | None
+    t1: int | None
+    t2: int | None
+    score1: float | None = None
+    score2: float | None = None
+    # The team that goes on: the higher score in the winners bracket, the lower score in the toilet bowl.
+    goes_on: int | None = None
+    source: Source = "open"
+
+    @property
+    def id(self) -> int:
+        return self.match + (LOSERS_GAME_OFFSET if self.kind == "losers" else 0)
+
+    @property
+    def other(self) -> int | None:
+        """The team that does not go on, or None before the game has a result."""
+        if self.goes_on is None:
+            return None
+        return self.t2 if self.goes_on == self.t1 else self.t1
+
+
+class BracketRound(BaseModel):
+    kind: Kind
+    round: int
+    week: int
+    # The seeds that skip the round. Only round 1 has byes.
+    byes: list[int]
+    games: list[BracketGame]
+
+
+class Brackets(BaseModel):
+    winners: list[BracketRound]
+    losers: list[BracketRound]
+
+    def rounds(self, week: int) -> list[BracketRound]:
+        return [r for r in (*self.winners, *self.losers) if r.week == week]
+
+    def games(self, week: int) -> list[BracketGame]:
+        return [g for r in self.rounds(week) for g in r.games]
+
+    def results(self, week: int) -> dict[int, int]:
+        """1 for the team that goes on from a game of the winners bracket in `week`, -1 for the other team."""
+        out = {}
+        for game in self.games(week):
+            if game.kind == "winners" and game.goes_on is not None and game.other is not None:
+                out[game.goes_on], out[game.other] = 1, -1
+        return out
+
+    def places(self, team_count: int) -> dict[int, int]:
+        """The final place of each roster of a decided place game. The toilet bowl final decides last place."""
+        out = {}
+        for game in (g for r in (*self.winners, *self.losers) for g in r.games):
+            if game.place is None or game.goes_on is None or game.other is None:
+                continue
+            if game.kind == "winners":
+                out[game.goes_on], out[game.other] = game.place, game.place + 1
+            else:
+                out[game.goes_on], out[game.other] = team_count + 1 - game.place, team_count - game.place
+        return out
+
+
+class FeeOwed(BaseModel):
+    """A fee of the toilet bowl that a team owes. GLOSSARY.md, "Toilet bowl"."""
+    roster_id: int
+    amount: int
+    # False while the team can still finish in the other fee place, so it owes at least this amount.
+    final: bool
+
+
+class Fees(BaseModel):
+    """The two fees of the toilet bowl final of a client that sets them, and each fee owed so far."""
+    last_place: int
+    second_last_place: int
+    owed: list[FeeOwed] = []
+
+
 # The ordered list of the sections of a weekly report. GLOSSARY.md, "Edition".
-Edition = Literal["regular"]
+Edition = Literal["regular", "playoff"]
 
 
 class WeekData(BaseModel):
@@ -458,7 +547,8 @@ class WeekData(BaseModel):
     median: MedianFacts | None
     table: list[Standing]
     awards: list[Award]
-    pick: Pick
+    # None in a playoff week, which has no Matchup of the Week.
+    pick: Pick | None
     next: list[NextMatchup]
     history: list[SeasonHistory]
     ranks: list[PositionRank]
@@ -472,6 +562,13 @@ class WeekData(BaseModel):
     trade_players: dict[str, str] = {}
     drops: list[DropLine] = []
     drop_source: Literal["nflverse", "sleeper", "none"] = "none"
+    # Both brackets of a playoff week. None in a regular week.
+    # A regular week leaves the three playoff keys out of facts.json, so its file stays as it was.
+    brackets: Brackets | None = Field(default=None, exclude_if=lambda v: v is None)
+    # The final place of each roster, once each place game has a result.
+    places: dict[int, int] | None = Field(default=None, exclude_if=lambda v: v is None)
+    # The fees of the toilet bowl. None for a regular week and for a client with no fees.
+    fees: Fees | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class FactSheet(BaseModel):

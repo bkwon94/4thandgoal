@@ -35,8 +35,9 @@ test-serial: ## Run the tests that measure wall time, alone
 	$(RUN) pytest -q $(DURATIONS) -p no:xdist -m 'serial and not live'
 
 # A golden change must show in review, so commit the rewritten files with the code that changed them.
-golden: ## Rewrite the four golden files from the week 6 fixtures
+golden: ## Rewrite the golden files of the week 6 fixtures and of the playoff weeks of the playoff fixture
 	$(RUN) python tests/golden.py
+	$(RUN) python tests/playoffs.py
 
 lint: ## Check the code style
 	$(RUN) ruff check src tests

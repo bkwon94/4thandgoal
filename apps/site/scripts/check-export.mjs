@@ -63,7 +63,9 @@ for (const file of pages) {
   } catch {
     fail(`${html} is missing`);
   }
-  for (const row of JSON.parse(readFileSync(file, "utf8")).table) {
+  // A playoff week shows no Standings, so only a regular week must name each team of its table.
+  const page = JSON.parse(readFileSync(file, "utf8"));
+  for (const row of page.edition === "playoff" ? [] : (page.table ?? [])) {
     if (!text.includes(escapeHtml(row.team.name)))
       fail(`${html} does not contain the team name ${row.team.name}`);
   }

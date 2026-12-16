@@ -217,10 +217,33 @@ describe("the state past-season", () => {
   });
 });
 
+describe("the state playoff-15", () => {
+  let root;
+  beforeAll(() => {
+    root = make("playoff-15");
+  });
+
+  it("holds the season 2025 of the fixture alone, as the current season", () => {
+    expect(tablesOf(root)).toEqual(["2025"]);
+    expect(listOf(join(root, "clients", SLUG, "published"))).toEqual(["2025"]);
+    expect(recipeSeason({ client: SLUG, season: { state: "playoff-15", root } })).toBe(2025);
+  });
+
+  it("holds weeks 14 and 15 and the season files, as the weekly build and the publish leave them", () => {
+    const published = join(root, "clients", SLUG, "published", "2025");
+    expect(listOf(published)).toEqual(["managers.json", "rankings.json", "week-14", "week-15"]);
+    for (const name of ["page.json", "topics.json"])
+      expect(existsSync(join(published, "week-15", name))).toBe(true);
+    const page = JSON.parse(readFileSync(join(published, "week-15", "page.json"), "utf8"));
+    expect([page.edition, page.pick]).toEqual(["playoff", null]);
+    expect(existsSync(join(root, "clients", SLUG, "data", "2025", "league.json"))).toBe(true);
+  });
+});
+
 describe("a season state", () => {
   it("stops on an unknown state and names the states", () => {
     expect(() => seasonRoot("three-seasons", SLUG)).toThrow(
-      'unknown season state "three-seasons". The states are table-only, two-seasons, and past-season.',
+      'unknown season state "three-seasons". The states are table-only, two-seasons, past-season, playoff-15, playoff-16, and playoff-17.',
     );
   });
 

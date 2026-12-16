@@ -406,7 +406,8 @@ def _located_lines(week: Week) -> list[tuple[PlayerLine, int, int]]:
     ]
 
 
-def awards(week: Week, mfacts: list[MatchupFacts]) -> list[Award]:
+def awards(week: Week, mfacts: list[MatchupFacts], toilet_bowl: frozenset[int] = frozenset()) -> list[Award]:
+    """The awards of the week. `toilet_bowl` holds the id of each toilet bowl game, where the higher score is no win."""
     located = _located_lines(week)
     started = [x for x in located if x[0].started]
     projections_up = any(x[0].projection is not None for x in started)
@@ -436,7 +437,8 @@ def awards(week: Week, mfacts: list[MatchupFacts]) -> list[Award]:
     else:
         gc = sorted(swing, key=lambda i: i[0][0].points, reverse=True)
     rankings.append(
-        ("game_changer", [(loc, _game_changer_reason(loc, f, projections_up)) for loc, f in gc])
+        ("game_changer", [(loc, _game_changer_reason(loc, f, projections_up, f.matchup_id in toilet_bowl))
+                          for loc, f in gc])
     )
 
     rankings.append((
@@ -505,9 +507,10 @@ def awards(week: Week, mfacts: list[MatchupFacts]) -> list[Award]:
     return out
 
 
-def _game_changer_reason(loc, f: MatchupFacts, projections_up: bool) -> str:
+def _game_changer_reason(loc, f: MatchupFacts, projections_up: bool, toilet_bowl: bool = False) -> str:
     line, rid, _ = loc
-    win = f"in a {r2(f.margin)}-point win"
+    win = (f"for the higher score of a toilet bowl game, by {r2(f.margin)}" if toilet_bowl
+           else f"in a {r2(f.margin)}-point win")
     if not projections_up:
         return f"{line.name} scored {line.points} {win}."
     moved = any(

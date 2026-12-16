@@ -7,87 +7,21 @@ roster in a playoff week and corrects those pairs at an unknown time, so the gam
 The losers bracket is a toilet bowl: the lower score goes on, toward last place.
 """
 import logging
-from typing import Literal
-
-from pydantic import BaseModel
 
 from league.league_settings import LeagueSettings
-from league.models import BracketMatch, History, Matchup, Week
+from league.models import (
+    BracketGame,
+    BracketMatch,
+    BracketRound,
+    Brackets,
+    FeeOwed,
+    History,
+    Kind,
+    Matchup,
+    Week,
+)
 
 log = logging.getLogger(__name__)
-
-Kind = Literal["winners", "losers"]
-# "provider" when the provider set the result, "scores" when the scores decide it, "waits" for a tie in the toilet
-# bowl, which only the provider decides, and "open" before the game ends.
-Source = Literal["provider", "scores", "waits", "open"]
-# One week holds the games of both brackets, so the id of a game of the losers bracket adds this to its match number.
-LOSERS_GAME_OFFSET = 100
-
-
-class BracketGame(BaseModel):
-    kind: Kind
-    round: int
-    week: int
-    match: int
-    place: int | None
-    t1: int | None
-    t2: int | None
-    score1: float | None = None
-    score2: float | None = None
-    # The team that goes on: the higher score in the winners bracket, the lower score in the toilet bowl.
-    goes_on: int | None = None
-    source: Source = "open"
-
-    @property
-    def id(self) -> int:
-        return self.match + (LOSERS_GAME_OFFSET if self.kind == "losers" else 0)
-
-    @property
-    def other(self) -> int | None:
-        """The team that does not go on, or None before the game has a result."""
-        if self.goes_on is None:
-            return None
-        return self.t2 if self.goes_on == self.t1 else self.t1
-
-
-class BracketRound(BaseModel):
-    kind: Kind
-    round: int
-    week: int
-    # The seeds that skip the round. Only round 1 has byes.
-    byes: list[int]
-    games: list[BracketGame]
-
-
-class Brackets(BaseModel):
-    winners: list[BracketRound]
-    losers: list[BracketRound]
-
-    def rounds(self, week: int) -> list[BracketRound]:
-        return [r for r in (*self.winners, *self.losers) if r.week == week]
-
-    def games(self, week: int) -> list[BracketGame]:
-        return [g for r in self.rounds(week) for g in r.games]
-
-    def results(self, week: int) -> dict[int, int]:
-        """1 for the team that goes on from a game of the winners bracket in `week`, -1 for the other team."""
-        out = {}
-        for game in self.games(week):
-            if game.kind == "winners" and game.goes_on is not None and game.other is not None:
-                out[game.goes_on], out[game.other] = 1, -1
-        return out
-
-    def places(self, team_count: int) -> dict[int, int]:
-        """The final place of each roster of a decided place game. The toilet bowl final decides last place."""
-        out = {}
-        for game in (g for r in (*self.winners, *self.losers) for g in r.games):
-            if game.place is None or game.goes_on is None or game.other is None:
-                continue
-            if game.kind == "winners":
-                out[game.goes_on], out[game.other] = game.place, game.place + 1
-            else:
-                out[game.goes_on], out[game.other] = team_count + 1 - game.place, team_count - game.place
-        return out
 
 
 def bracket_rounds(
@@ -119,13 +53,14 @@ def bracket_rounds(
 
 
 def _team(given: int | None, source: tuple[str, int] | None, found: dict[int, BracketGame]) -> int | None:
-    """The team of a slot: the one its earlier game sends, else the one the provider set."""
+    """The team of a slot: the one its earlier game sends, or None before that game has a result. A finished season
+    of the provider names each team of each round, so a build of an earlier week must not read them."""
     if source is None:
         return given
     outcome, match = source
     game = found.get(match)
     if game is None or game.goes_on is None:
-        return given
+        return None
     return game.goes_on if outcome == "w" else game.other
 
 
@@ -209,3 +144,15 @@ def playoff_week(
             weeks[n] = weeks[n].model_copy(update={"pairs": pairs})
     results = {n: brackets.results(n) for n in range(first, week.week + 1)}
     return played, history.model_copy(update={"weeks": weeks, "bracket_results": results}), brackets
+
+
+def fees_owed(brackets: Brackets, week: int, team_count: int, last_place: int, second_last_place: int) -> list[FeeOwed]:
+    """The fees owed after `week`. Both teams of the toilet bowl final owe at least the smaller fee once the final is
+    set, and its result gives the larger fee to the team that goes on toward last place."""
+    final = next((g for r in brackets.losers for g in r.games if g.place == 1), None)
+    if final is None or final.t1 is None or final.t2 is None or final.week > week + 1:
+        return []
+    if final.week <= week and final.goes_on is not None and final.other is not None:
+        return [FeeOwed(roster_id=final.goes_on, amount=last_place, final=True),
+                FeeOwed(roster_id=final.other, amount=second_last_place, final=True)]
+    return [FeeOwed(roster_id=rid, amount=second_last_place, final=False) for rid in sorted((final.t1, final.t2))]

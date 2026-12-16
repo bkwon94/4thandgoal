@@ -107,7 +107,7 @@ export function loadFrontDoor(): FrontDoorData | null {
   const page = loadWeek(ref.season, ref.week);
   // The week JSON paths are relative to the week folder, so each avatar gets the folder in front.
   const folder = `/${ref.season}/${ref.week}`;
-  const teams = page.table.map(({ team, standing }) => {
+  const teams = (page.table ?? []).map(({ team, standing }) => {
     const avatar = page.avatars[String(team.roster_id)];
     return {
       id: team.roster_id,

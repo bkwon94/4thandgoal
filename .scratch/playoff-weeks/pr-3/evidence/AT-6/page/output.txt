@@ -1,0 +1,23 @@
+$ python3 -c 'import json, sys
+page = json.load(open(sys.argv[1]))
+week = page["week"]
+print("edition:", page["edition"])
+for kind, title in (("winners", "Winners bracket"), ("losers", "Toilet bowl")):
+    rnd = next(r for r in page["bracket"][kind] if r["week"] == week)
+    print(title + ", round", rnd["round"], "of week", week)
+    for g in rnd["games"]:
+        on = page["teams"][str(g["goes_on"])]["name"]
+        print("  ", g["a"]["team"]["name"], g["a"]["score"], "v", g["b"]["team"]["name"], g["b"]["score"], "| goes on:", on)
+    print("   byes:", ", ".join(b["team"]["name"] for b in rnd["byes"]))' /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-playoff-15-fnL76I/clients/cpc/published/2025/week-15/page.json
+--- stdout
+edition: playoff
+Winners bracket, round 1 of week 15
+   Mr. Steinfeld & Sons 98.12 v TOP HEAVY 69.26 | goes on: Mr. Steinfeld & Sons
+   Lil Fridge 80.8 v Tet2 Holiday 115.8 | goes on: Tet2 Holiday
+   byes: Pukachu, To Infinity and Bijan
+Toilet bowl, round 1 of week 15
+   Woody's World 158.9 v Lieutenant Dan's Legs 137.92 | goes on: Lieutenant Dan's Legs
+   Super Lamario Bros 142.8 v Worst Chase Scenario 101.4 | goes on: Worst Chase Scenario
+   byes: toot toot, Hooked on BoNix
+--- stderr
+exit code: 0

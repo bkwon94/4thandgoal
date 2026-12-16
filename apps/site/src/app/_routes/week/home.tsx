@@ -20,6 +20,9 @@ function latestWeekPart(): HomeSection[] {
   const ref = listWeeks().at(-1);
   if (!ref) return [];
   const page = loadWeek(ref.season, ref.week);
+  // A playoff week has no Matchup of the Week and no four numbers, so it has no hero.
+  const { pick } = page;
+  if (pick === null) return [];
   return [
     {
       place: "top",
@@ -27,12 +30,12 @@ function latestWeekPart(): HomeSection[] {
         <>
           <HomeMatchup
             week={page.week}
-            pick={page.pick}
+            pick={pick}
             avatars={latestAvatars(Number(ref.season))}
-            blurb={page.blurbs.motw}
+            blurb={page.blurbs.motw ?? ""}
             href={weekHref(ref.season, ref.week)}
             // The top part shows only with no takeover, so this hero is then the first hero of the home page.
-            scene={matchupScene(page)}
+            scene={matchupScene({ ...page, pick })}
           />
           {page.matchups.length > 0 && (
             <HomeChapter id="numbers" title={`Week ${page.week} in four numbers`}>

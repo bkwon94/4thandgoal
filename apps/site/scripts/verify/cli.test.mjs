@@ -70,7 +70,7 @@ describe("the argument parse", () => {
     });
     expect(stopOf(["season-root"]).message).toBe("season-root needs --state");
     expect(stopOf(["launch", "--season-state", "two-season"]).message).toBe(
-      '--season-state takes table-only, two-seasons, or past-season, not "two-season". The nearest is "two-seasons".',
+      '--season-state takes table-only, two-seasons, past-season, playoff-15, playoff-16, or playoff-17, not "two-season". The nearest is "two-seasons".',
     );
   });
 

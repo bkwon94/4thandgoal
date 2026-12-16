@@ -55,7 +55,9 @@ def test_week_dates():
 def test_gate_messages():
     assert check_week_is_buildable(6, 6, client=CLIENT) is None
     assert "not final" in check_week_is_buildable(7, 6, client=CLIENT)
-    assert "playoff" in check_week_is_buildable(15, 15, client=CLIENT)
+    assert [check_week_is_buildable(week, week, client=CLIENT) for week in (15, 16, 17)] == [None, None, None]
+    assert "not final" in check_week_is_buildable(16, 15, client=CLIENT)
+    assert "past the season" in check_week_is_buildable(18, 18, client=CLIENT)
 
 
 def test_fmt_keeps_the_shortest_form():

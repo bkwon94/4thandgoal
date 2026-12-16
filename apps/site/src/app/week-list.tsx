@@ -49,7 +49,9 @@ function WeekRow({ week }: { week: WeekSummary }) {
         <span className="gap-sp-0 flex min-w-0 flex-col">
           <b className="text-lead group-hover:text-accent-ink leading-tight">Week {week.number}</b>
           <span className="text-meta text-mute leading-tight tabular-nums">{week.dates}</span>
-          <span className="text-meta text-mute leading-tight">{`${week.pickTeams[0]} vs ${week.pickTeams[1]}`}</span>
+          {week.pickTeams && (
+            <span className="text-meta text-mute leading-tight">{`${week.pickTeams[0]} vs ${week.pickTeams[1]}`}</span>
+          )}
         </span>
         <Arrow />
       </a>
