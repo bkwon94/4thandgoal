@@ -69,7 +69,7 @@ describe("FinalPlaces", () => {
     expect(within(all[10]).getByText("11th")).toBeTruthy();
     expect(within(all[10]).getByText("$25")).toBeTruthy();
     expect(within(all[11]).getByText("toot toot")).toBeTruthy();
-    expect(within(all[11]).getByText("Last place")).toBeTruthy();
+    expect(within(all[11]).getByText("12th · Last place")).toBeTruthy();
     expect(within(all[11]).getByText("$50")).toBeTruthy();
     expect(
       screen.getByText("The last two places pay: last place $50, and 11th place $25."),

@@ -12,7 +12,7 @@ import { WeekChapter } from "../parts/week-chapter";
 
 function placeText(place: number, count: number): string {
   if (place === 1) return "Champion";
-  if (place === count) return "Last place";
+  if (place === count) return `${ordinal(place)} · Last place`;
   return ordinal(place);
 }
 
