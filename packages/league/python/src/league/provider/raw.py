@@ -164,6 +164,12 @@ class RawBracketMatch(_Raw):
     t1: int | None = None
     t2: int | None = None
     p: int | None = None
+    # The team that goes on and the other team, once Sleeper sets the result.
+    w: int | None = None
+    l: int | None = None
+    # The game that sends a team, such as {"w": 1} for the team that goes on from game 1.
+    t1_from: dict[Literal["w", "l"], int] | None = None
+    t2_from: dict[Literal["w", "l"], int] | None = None
 
 
 class RawPastWeek(_Raw):
@@ -196,6 +202,8 @@ class RawWeek(RawPastWeek):
     # The players file has about 5 MB of entries in many shapes. Each reader takes the keys it needs.
     players: dict[str, dict]
     bracket: list[RawBracketMatch]
+    # A raw week saved before the fetch read the losers bracket has none.
+    losers_bracket: list[RawBracketMatch] | None = None
     schedule: list[RawScheduleWeek] | None = None
     projections_ahead: list[RawAheadWeek] | None = None
     trending: list[RawTrending] | None = None

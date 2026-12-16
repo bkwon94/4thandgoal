@@ -28,6 +28,7 @@ from week.facts_league import (
 from week.facts_matchup import matchup_facts
 
 CLIENT = cpc_client()
+LAST_REGULAR = CLIENT.settings.last_regular_week
 
 
 def _setup(d):
@@ -99,7 +100,7 @@ def _motw_with(fixture_raw_dir, margins, before=None, far_from_cut=(), ranks=Non
         for s in standings(wk, client=CLIENT)
     ]
     table = [s.model_copy(update={"rank": (ranks or {}).get(s.roster_id, s.rank)}) for s in table]
-    return matchup_of_the_week(wk, mf, table, {**ranks_before(wk, table), **(before or {})}, client=CLIENT)
+    return matchup_of_the_week(wk, mf, table, {**ranks_before(wk, table, last_regular_week=LAST_REGULAR), **(before or {})}, client=CLIENT)
 
 
 def test_motw_label_is_the_upset_when_the_pick_leads_only_there(fixture_raw_dir):
@@ -164,7 +165,7 @@ def test_position_ranks(fixture_raw_dir):
 
 def test_ranks_before_is_a_permutation(fixture_raw_dir):
     wk, _ = _setup(fixture_raw_dir)
-    before = ranks_before(wk, standings(wk, client=CLIENT))
+    before = ranks_before(wk, standings(wk, client=CLIENT), last_regular_week=LAST_REGULAR)
     assert set(before) == set(wk.teams)
     assert sorted(before.values()) == list(range(1, 13))
 
@@ -189,7 +190,7 @@ def test_ranks_before_take_off_this_week(fixture_raw_dir):
     # Bo Girds 7-3 on 613.54 (2nd), Return of T Mac 4-6 on 498.68 (9th), and
     # Unsolicited Dak Picks 4-6 on 513.44 (7th).
     wk, _ = _setup(fixture_raw_dir)
-    before = ranks_before(wk, standings(wk, client=CLIENT))
+    before = ranks_before(wk, standings(wk, client=CLIENT), last_regular_week=LAST_REGULAR)
     by_name = {wk.teams[rid].name: rank for rid, rank in before.items()}
     assert by_name["behold the lamb"] == 11
     assert by_name["Bo Girds"] == 2
@@ -224,7 +225,7 @@ def test_schedule_strength_comes_from_history(fixture_raw_dir, fixture_history_r
 def test_ranks_before_from_history(fixture_raw_dir, fixture_history_root):
     wk, _ = _setup(fixture_raw_dir)
     h = _history(fixture_raw_dir, fixture_history_root)
-    before = ranks_before(wk, standings(wk, h, client=CLIENT), h)
+    before = ranks_before(wk, standings(wk, h, client=CLIENT), h, last_regular_week=LAST_REGULAR)
     by_name = {wk.teams[rid].name: rank for rid, rank in before.items()}
     assert (by_name["behold the lamb"], by_name["Bo Girds"]) == (11, 2)
     assert (by_name["Return of T Mac"], by_name["Unsolicited Dak Picks"]) == (9, 7)
@@ -248,7 +249,7 @@ def test_motw_week_7_label_is_the_nearest_to_best():
     history = load_history(season_root / "history", raw, 7)
     mf = [matchup_facts(m, wk.moves, 7) for m in wk.matchups]
     table = standings(wk, history, client=CLIENT)
-    pick = matchup_of_the_week(wk, mf, table, ranks_before(wk, table, history), client=CLIENT)
+    pick = matchup_of_the_week(wk, mf, table, ranks_before(wk, table, history, last_regular_week=LAST_REGULAR), client=CLIENT)
     assert pick.matchup_id == 1 and pick.reason == "Top of the Table"
 
 

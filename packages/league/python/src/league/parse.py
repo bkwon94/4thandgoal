@@ -5,9 +5,11 @@ This is the only module that knows the shape of the raw data.
 from collections import defaultdict
 from collections.abc import Sequence
 from datetime import UTC, date, datetime
+from typing import Literal
 
 from league.league_settings import DEFAULT_POINTS_KEY
 from league.models import (
+    BracketMatch,
     DraftPick,
     Drop,
     FaabTransfer,
@@ -25,6 +27,7 @@ from league.provider.raw import RawBracketMatch, RawMatchup, RawPastWeek, RawTra
 
 AVATAR_THUMB_URL = "https://sleepercdn.com/avatars/thumbs/{avatar}"
 MOVE_KINDS = ("waiver", "free_agent", "trade")
+Outcome = Literal["w", "l"]
 
 
 def _avatar_url(user: RawUser) -> str | None:
@@ -112,22 +115,27 @@ def _side(entry: RawMatchup, roster_positions, projections, players) -> Side:
     return Side(roster_id=entry.roster_id, points=entry.points, lines=lines)
 
 
-def _matchups(raw: RawWeek, points_key: str) -> list[Matchup]:
-    roster_positions = raw.league.roster_positions
+def _sides(raw: RawWeek, points_key: str) -> dict[int, Side]:
+    """The side of each roster, from its raw row by roster id."""
     projections = _projection_map(raw, points_key)
+    return {e.roster_id: _side(e, raw.league.roster_positions, projections, raw.players) for e in raw.matchups}
+
+
+def _matchups(raw: RawWeek, sides: dict[int, Side]) -> list[Matchup]:
     groups = defaultdict(list)
     for entry in raw.matchups:
         if entry.matchup_id is not None:
-            groups[entry.matchup_id].append(entry)
+            groups[entry.matchup_id].append(entry.roster_id)
     matchups = []
     for matchup_id in sorted(groups):
-        first, second = sorted(groups[matchup_id], key=lambda e: e.roster_id)
-        matchups.append(Matchup(
-            matchup_id=matchup_id,
-            a=_side(first, roster_positions, projections, raw.players),
-            b=_side(second, roster_positions, projections, raw.players),
-        ))
+        first, second = sorted(groups[matchup_id])
+        matchups.append(Matchup(matchup_id=matchup_id, a=sides[first], b=sides[second]))
     return matchups
+
+
+def _is_playoff_week(raw: RawWeek, week: int) -> bool:
+    start = raw.league.settings.playoff_week_start
+    return start is not None and week >= start
 
 
 def _pairs(entries: Sequence[RawMatchup | SchedulePair]) -> list[tuple[int, int]]:
@@ -166,6 +174,18 @@ def _next_byes(raw: RawWeek, week: int) -> list[int]:
     playing = {t for m in _title_games(raw, round_) for t in (m.t1, m.t2)}
     later = {t for m in _title_games(raw, round_ + 1) for t in (m.t1, m.t2) if t is not None}
     return sorted(later - playing)
+
+
+def _bracket_source(spec: dict[Outcome, int] | None) -> tuple[Outcome, int] | None:
+    return None if not spec else next(iter(spec.items()))
+
+
+def _bracket(games: list[RawBracketMatch]) -> list[BracketMatch]:
+    return [
+        BracketMatch(round=g.r, match=g.m, place=g.p, t1=g.t1, t2=g.t2, goes_on=g.w,
+                     t1_from=_bracket_source(g.t1_from), t2_from=_bracket_source(g.t2_from))
+        for g in games
+    ]
 
 
 def _schedule(raw: RawWeek) -> dict[int, list[tuple[int, int]]]:
@@ -285,11 +305,14 @@ def parse_week(
     state = raw.state
     # state.week is the current NFL week, not the scored week, so use display_week by default.
     number = week if week is not None else state.display_week
+    sides = _sides(raw, points_key)
     return Week(
         season=int(state.season),
         week=number,
         teams=_teams(raw),
-        matchups=_matchups(raw, points_key),
+        # Sleeper corrects the pairs of a playoff week late, so a playoff week takes its games from the brackets.
+        matchups=[] if _is_playoff_week(raw, number) else _matchups(raw, sides),
+        sides=sides,
         next_matchups=_next_matchups(raw, number),
         next_byes=_next_byes(raw, number),
         schedule=_schedule(raw),
@@ -304,6 +327,8 @@ def parse_week(
         roster_players=_roster_players(raw),
         injuries=_injuries(raw),
         pool=_pool(raw),
+        winners_bracket=_bracket(raw.bracket),
+        losers_bracket=_bracket(raw.losers_bracket or []),
         scoring=raw.league.scoring_settings,
         # A failed live stats fetch gives None, and the snapshot names it stale, so the parse reads no lines.
         stats={item.player_id: item.stats for item in raw.stats or []},

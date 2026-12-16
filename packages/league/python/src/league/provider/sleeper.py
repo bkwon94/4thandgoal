@@ -54,6 +54,7 @@ PROJECTIONS_AHEAD_FILE = "projections_ahead.json"
 # The adds of each player across all Sleeper leagues in the last day. Past weeks have no such file,
 # so load_raw reads it only when it exists.
 TRENDING_FILE = "trending.json"
+LOSERS_BRACKET_FILE = "losers_bracket.json"
 # The bucket holds 8, and the pool filter and the position filter drop some of the top adds, so 50 leaves room.
 TRENDING_PARAMS = {"lookback_hours": 24, "limit": 50}
 # The players file in the cache dir of the adapter. It is about 5 MB, so the adapter keeps one copy for every league.
@@ -262,9 +263,11 @@ def fetch_week(
         schedule = _schedule(client, league, week, last_regular_week)
         projections_ahead = _projections_ahead(client, season, week, last_season_week, points_key)
         trending = _trending(client)
+        losers = _losers_bracket(client, league_id)
     raw_dir.mkdir(parents=True, exist_ok=True)
     for name in RAW_FILES:
         _write_json(raw_dir / f"{name}.json", data[name])
+    _write_json(raw_dir / LOSERS_BRACKET_FILE, losers)
     _write_json(raw_dir / SCHEDULE_FILE, schedule)
     _write_json(raw_dir / PROJECTIONS_AHEAD_FILE, projections_ahead)
     _write_json(raw_dir / TRENDING_FILE, trending)
@@ -321,8 +324,12 @@ def fetch_current_transactions(
 def fetch_losers_bracket(league_id: str, transport: httpx.BaseTransport | None = None) -> list[RawBracketMatch]:
     """The losers bracket of the league. Each game of a round counts, so a playoff week pairs each team by its game."""
     with httpx.Client(timeout=TIMEOUT_SECONDS, transport=transport) as client:
-        answer = _get(client, f"{OFFICIAL_URL}/league/{league_id}/losers_bracket")
+        answer = _losers_bracket(client, league_id)
     return [RawBracketMatch.model_validate(each) for each in answer]
+
+
+def _losers_bracket(client: httpx.Client, league_id: str) -> list[dict]:
+    return _get(client, f"{OFFICIAL_URL}/league/{league_id}/losers_bracket")
 
 
 def fetch_past_week(
@@ -375,6 +382,7 @@ def load_raw(raw_dir: Path) -> RawWeek:
     _read_if_exists(raw, "schedule", raw_dir / SCHEDULE_FILE)
     _read_if_exists(raw, "projections_ahead", raw_dir / PROJECTIONS_AHEAD_FILE)
     _read_if_exists(raw, "trending", raw_dir / TRENDING_FILE)
+    _read_if_exists(raw, "losers_bracket", raw_dir / LOSERS_BRACKET_FILE)
     return RawWeek.model_validate(raw)
 
 

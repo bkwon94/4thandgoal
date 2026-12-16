@@ -79,9 +79,10 @@ def standings_order(records: dict[int, tuple[int, int, float, float]]) -> list[i
 
 def standings(week: Week, history: History | None = None, *, client: Client) -> list[Standing]:
     """The table after the week, in standings order. The cut reads the playoff spots of `client`, so it follows the
-    league."""
+    league. The records stop at the last regular week, so a playoff game is no win or loss of the table."""
     if history is not None and history.complete():
-        records = season_records(history, week.week, median_game=client.settings.median_game)
+        records = season_records(history, min(week.week, client.settings.last_regular_week),
+                                 median_game=client.settings.median_game)
     else:
         if history is not None:
             logger.warning("history incomplete: standings from rosters.json")

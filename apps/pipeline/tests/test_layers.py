@@ -78,6 +78,7 @@ LAYER_OF: dict[str, str] = {
     "league.player_ids": "model",
     "league.trades": "model",
     "league.projection": "model",
+    "league.bracket": "model",
     "facts": "model",
     "facts.chapters": "model",
     "facts.names": "model",

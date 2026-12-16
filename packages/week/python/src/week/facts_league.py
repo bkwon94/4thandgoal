@@ -60,14 +60,16 @@ REASONS = {
 
 def ranks_before(
     week: Week, table: list[Standing], history: History | None = None, *, median_game: bool = True,
+    last_regular_week: int,
 ) -> dict[int, int]:
     """Rank of each roster before this week.
 
     A complete history ranks the records of the weeks before this one, with the median game only when the league
-    scores one. Without it, this removes the week from the totals. Week 1 has no earlier record, so it also subtracts.
+    scores one. The records stop at `last_regular_week`. Without a history, this removes the week from the totals.
+    Week 1 has no earlier record, so it also subtracts.
     """
     if history is not None and history.complete() and week.week > 1:
-        records = season_records(history, week.week - 1, median_game=median_game)
+        records = season_records(history, min(week.week - 1, last_regular_week), median_game=median_game)
         ordered = sorted(records, key=lambda rid: (-records[rid][0], -records[rid][2]))
         return {rid: i + 1 for i, rid in enumerate(ordered)}
 
@@ -135,7 +137,8 @@ def matchup_of_the_week(
     """
     by_roster = {s.roster_id: s for s in table}
     if before is None:
-        before = ranks_before(week, table, median_game=client.settings.median_game)
+        before = ranks_before(week, table, median_game=client.settings.median_game,
+                              last_regular_week=client.settings.last_regular_week)
     max_margin = max(f.margin for f in mfacts)
     signals = []
     for f, m in zip(mfacts, week.matchups):
@@ -574,16 +577,24 @@ def season_history(week: Week, history: History | None = None) -> list[SeasonHis
 
 
 def _full_season_history(history: History, through: int) -> list[SeasonHistory]:
-    """Highs, lows, average, trend, and streak over weeks 1 to `through`."""
+    """Highs, lows, average, trend, and streak over weeks 1 to `through`.
+
+    A bracket week counts only the rosters with a game, so a roster with a bye there has no line that week. The
+    average covers the regular season only, and a bracket week has no trend.
+    """
     out = []
+    bracket_week = through in history.bracket_results
     for rid in sorted(history.weeks[through].scores):
+        if not _played(history, rid, through):
+            continue
         # A roster with no score in a week, such as a bye, adds no entry for that week.
         weekly = [
             (number, Decimal(str(history.weeks[number].scores[rid])))
             for number in range(1, through + 1)
-            if rid in history.weeks[number].scores
+            if rid in history.weeks[number].scores and _played(history, rid, number)
         ]
         points = [p for _, p in weekly]
+        regular = [p for number, p in weekly if number not in history.bracket_results]
         earlier, now = points[:-1], points[-1]
         recent = points[-TREND_WEEKS:]
         out.append(
@@ -594,22 +605,35 @@ def _full_season_history(history: History, through: int) -> list[SeasonHistory]:
                 weeks_over={t: sum(p > t for p in points) for t in (100, 110, 120)},
                 new_high=all(now > p for p in earlier),
                 new_low=all(now < p for p in earlier),
-                average=r2(float(sum(points) / len(points))),
-                trend=r2(float(sum(recent) / len(recent))),
+                average=r2(float(sum(regular) / len(regular))),
+                trend=None if bracket_week else r2(float(sum(recent) / len(recent))),
                 streak=streak(history, rid, through),
             )
         )
     return out
 
 
+def _played(history: History, roster_id: int, number: int) -> bool:
+    """True when the roster had a game in the week. Every roster plays each regular week."""
+    return number not in history.bracket_results or any(roster_id in pair for pair in history.weeks[number].pairs)
+
+
 def streak(history: History, roster_id: int, through: int) -> int:
-    """Wins (positive) or losses (negative) in a row, newest week back. Head-to-head only."""
+    """Wins (positive) or losses (negative) in a row, newest week back. Head-to-head only.
+
+    In a bracket week only a game of the winners bracket counts. A bye or a toilet bowl game ends the run there.
+    """
     run = 0
     for number in range(through, 0, -1):
-        game = head_to_head(history.weeks[number], roster_id)
-        if game is None:
-            continue
-        _, result = game
+        if number in history.bracket_results:
+            result = history.bracket_results[number].get(roster_id)
+            if result is None:
+                break
+        else:
+            game = head_to_head(history.weeks[number], roster_id)
+            if game is None:
+                continue
+            _, result = game
         if result == 0 or (run and result != (1 if run > 0 else -1)):
             break
         run += result

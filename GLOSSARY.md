@@ -447,6 +447,31 @@ code and "Out" on the page.
 For a player, the page writes "listed Out" or names the injury.
 _Avoid_: eliminated, dead
 
+**Winners bracket**:
+The playoff bracket of the teams in the playoff spots, from the week after the last regular week. The higher score
+goes on. A tie goes to the higher seed. The top seeds have a bye in round 1. The build takes each game of a playoff
+week from the brackets and never from the Sleeper pairs of that week, because Sleeper corrects them late. With new
+pairs after round 1, the top seed left meets the lowest seed left.
+_Avoid_: playoffs (alone, for the bracket), championship bracket
+
+**Toilet bowl**:
+The losers bracket of the teams outside the playoff spots. The lower score goes on, toward last place, and Sleeper
+marks that team as the winner. A tie waits for the result of Sleeper. With new pairs after round 1, the lowest seed
+meets the best seed left. The code names it the losers bracket.
+_Avoid_: consolation bracket (that is a bracket where the higher score goes on), loser's bracket, win (for the team
+that goes on)
+
+**Place game**:
+A bracket game that decides a final place, such as the game for 3rd place. The final of the winners bracket decides
+1st place, and the final of the toilet bowl decides last place.
+_Avoid_: consolation game, final (alone)
+
+**Final places**:
+The place of each team from 1 to 12 after the last week of the season, from the place games of both brackets. A
+result that Sleeper set wins over the scores, and the build logs the difference. Records, ranks, and the season
+files stop at the last regular week, so no playoff game changes a record.
+_Avoid_: final standings (the standings stop at the last regular week), final rank
+
 ### The page
 
 **Position leader**:
