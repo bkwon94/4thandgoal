@@ -1,0 +1,9 @@
+$ sh -c 'cd /private/tmp/claude-503/s/623252572900/scratchpad/at21.vYTv/base && pnpm install --frozen-lockfile --prefer-offline 2>&1 | tail -5'
+--- stdout
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 387, reused 387, downloaded 0, added 226
+Progress: resolved 387, reused 387, downloaded 0, added 385
+Progress: resolved 387, reused 387, downloaded 0, added 387, done
+Done in 2.9s using pnpm v10.12.4
+--- stderr
+exit code: 0
