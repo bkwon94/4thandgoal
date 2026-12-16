@@ -1,10 +1,13 @@
-import { afterAll, describe, expect, it } from "bun:test";
+import { afterAll, beforeAll, describe, expect, it, setDefaultTimeout } from "bun:test";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ROOT } from "./python-rule.mjs";
 
+setDefaultTimeout(30_000);
+
+const LIMIT_SECONDS = 5;
 const dirs = [];
 afterAll(() => {
   for (const dir of dirs) rmSync(dir, { recursive: true, force: true });
@@ -15,10 +18,10 @@ function deadCode(...options) {
   return { status: run.status, output: run.stdout + run.stderr };
 }
 
-function sourceWith(code) {
+function sourceWith(files) {
   const folder = mkdtempSync(join(tmpdir(), "dead-code-"));
   dirs.push(folder);
-  writeFileSync(join(folder, "planted.py"), code);
+  for (const [name, code] of Object.entries(files)) writeFileSync(join(folder, name), code);
   return folder;
 }
 
@@ -29,27 +32,51 @@ function jobText(workflow, name) {
 }
 
 describe("the dead code check of the Python source", () => {
-  it("passes the source of each Python member", () => {
-    const { status, output } = deadCode();
-    expect(output).not.toContain("confidence)");
-    expect(status, output).toBe(0);
+  it(`passes the source of each Python member with ${LIMIT_SECONDS} s of CPU time or less`, () => {
+    const run = spawnSync("bash", ["-c", "make --no-print-directory dead-code 2>&1; code=$?; times; exit $code"], {
+      cwd: ROOT,
+      encoding: "utf8",
+    });
+    const lines = run.stdout.trim().split("\n");
+    const [user, system] = lines
+      .at(-1)
+      .split(" ")
+      .map((part) => {
+        const [, minutes, seconds] = part.match(/^(\d+)m([\d.]+)s$/);
+        return Number(minutes) * 60 + Number(seconds);
+      });
+    expect(run.stdout).not.toContain("confidence)");
+    expect(run.status, run.stdout).toBe(0);
+    expect(user + system).toBeLessThanOrEqual(LIMIT_SECONDS);
   });
 
-  it("fails code after a return and names the file", () => {
-    const { status, output } = deadCode(`PYTHON_SRC=${sourceWith("def planted():\n    return 1\n    never = 2\n")}`);
-    expect(output).toContain("planted.py:3: unreachable code after 'return'");
-    expect(status).not.toBe(0);
-  });
+  describe("on a planted source folder", () => {
+    let planted;
+    beforeAll(() => {
+      planted = deadCode(
+        `PYTHON_SRC=${sourceWith({
+          "after_return.py": "def planted():\n    return 1\n    never = 2\n",
+          "unused_import.py": "import json\n",
+          "unused_variable.py": "def planted():\n    unused = 1\n    return 2\n",
+        })}`,
+      );
+    });
 
-  it("fails an unused import", () => {
-    const { status, output } = deadCode(`PYTHON_SRC=${sourceWith("import json\n")}`);
-    expect(output).toContain("planted.py:1: unused import 'json'");
-    expect(status).not.toBe(0);
-  });
+    it("fails", () => {
+      expect(planted.status).not.toBe(0);
+    });
 
-  it("passes a plain unused variable, which vulture gives under 80% confidence", () => {
-    const { status, output } = deadCode(`PYTHON_SRC=${sourceWith("def planted():\n    unused = 1\n    return 2\n")}`);
-    expect(status, output).toBe(0);
+    it("names code after a return", () => {
+      expect(planted.output).toContain("after_return.py:3: unreachable code after 'return'");
+    });
+
+    it("names an unused import", () => {
+      expect(planted.output).toContain("unused_import.py:1: unused import 'json'");
+    });
+
+    it("passes a plain unused variable, which vulture gives under 80% confidence", () => {
+      expect(planted.output).not.toContain("unused_variable.py");
+    });
   });
 
   it("runs first in the scripts lane of check-fast and in each check of the root scripts", () => {
