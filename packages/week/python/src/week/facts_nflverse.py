@@ -44,7 +44,7 @@ def drop_value(play: DropPlay, scoring: dict[str, float]) -> float:
 
 def drop_lines(week: Week, nfl: NflverseWeek | None = None) -> list[DropLine]:
     """Started lines with 1 or more drops, most drops first, then most value, then name."""
-    nflverse_up = nfl is not None and nfl.drops is not None
+    drops = nfl.drops if nfl is not None else None
     found = []
     for m in week.matchups:
         for side in (m.a, m.b):
@@ -53,8 +53,8 @@ def drop_lines(week: Week, nfl: NflverseWeek | None = None) -> list[DropLine]:
                     continue
                 stats = week.stats.get(line.player_id, {})
                 targets = stats.get("rec_tgt")
-                if nflverse_up:
-                    plays = nfl.drops.get(line.player_id, [])
+                if drops is not None:
+                    plays = drops.get(line.player_id, [])
                     count = len(plays)
                     value = float(sum((_drop_value(p, week.scoring) for p in plays), Decimal(0)))
                     end_zone = sum(_in_end_zone(p) for p in plays)

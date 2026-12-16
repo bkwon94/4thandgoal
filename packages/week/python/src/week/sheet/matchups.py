@@ -223,7 +223,7 @@ def _game_time_lines(c, m) -> list[tuple[tuple[str, str], list[tuple[int, Player
                 continue
             time = _game_time(kickoff)
             times.setdefault(time, []).append((side.roster_id, line))
-            first[time] = min(first.get(time, kickoff), kickoff)
+            first[time] = min(first[time], kickoff) if time in first else kickoff
     return sorted(times.items(), key=lambda item: first[item[0]])
 
 

@@ -75,7 +75,7 @@ def sell_state(team: str, week: int, players: dict[str, dict]) -> dict:
     return {"context": SELL_CONTEXT, "manager_team": team, "next_week": week, "players": players}
 
 
-def sell_questions(options: dict[str, str]) -> dict[str, ChoiceQuestion]:
+def sell_questions(options: dict[str, str]) -> dict[str, NoulQuestion | ChoiceQuestion]:
     """One Choice over the players of the roster, and one Noul on whether any of them is a clear sell. `options`
     holds the line of each player by his option key. A Choice always picks one and spreads its weight over the
     roster, so code reads its top option only when the Noul is above the cutoff."""

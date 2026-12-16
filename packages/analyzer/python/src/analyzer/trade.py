@@ -134,8 +134,10 @@ def _trade_values(snapshot: Snapshot, handcuffs: list[str]) -> dict[str, float]:
     A player out for the season and off the chart is at zero too. ADR 0005: he counts zero for the side that gets
     him, listed or not, so he is never unlisted. A listed one keeps his chart value for the side that gives him.
     """
-    off_chart_season = {pid: 0.0 for pid in snapshot.out_for_season if pid not in snapshot.chart.values}
-    return {**snapshot.chart.values, **off_chart_season, **{pid: 0.0 for pid in handcuffs}}
+    chart = snapshot.chart
+    assert chart is not None
+    off_chart_season = {pid: 0.0 for pid in snapshot.out_for_season if pid not in chart.values}
+    return {**chart.values, **off_chart_season, **{pid: 0.0 for pid in handcuffs}}
 
 
 def _highest_value_player(trade: ProposedTrade, snapshot: Snapshot, handcuffs: list[str]) -> str | None:

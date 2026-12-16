@@ -326,6 +326,7 @@ def standing_near(out: FinderPickOut, picked: set[str], shortlist: Shortlist, sn
             log.warning("finder %s dropped: %s", label,
                         "; ".join(ANY_NUMBER.sub("#", fail.removeprefix(f"{label}: ")) for fail in failures))
             continue
+        assert offer is not None
         seen.add(offer.offer_id)
         stand.append((near, offer))
     return stand
@@ -350,7 +351,7 @@ def _repair(number: int, pick: PickOut, failures: list[str], label: str, offer: 
     call fails or its answer fails a guard again. No code trims a Bullet or changes the text of a judgment."""
     where = f"pick {number}"
     try:
-        fixed = call(*build_repair_prompt(label, offer, asker, snapshot, sheet, pick, failures), PickOut)
+        fixed = cast(PickOut | None, call(*build_repair_prompt(label, offer, asker, snapshot, sheet, pick, failures), PickOut))
         if fixed is None:
             raise WriterError(f"no parsed output for the repair of {where}")
         if label_of(fixed.label) != label:

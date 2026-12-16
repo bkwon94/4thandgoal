@@ -11,7 +11,7 @@ import threading
 import time
 from collections.abc import AsyncIterator, Callable
 from dataclasses import asdict, dataclass
-from typing import Literal
+from typing import Literal, cast
 
 import anyio
 from fastapi import APIRouter, HTTPException, Request
@@ -249,7 +249,7 @@ def _name(team: dict, player_id: str) -> str:
 
 def _line(error: HTTPException) -> str:
     """The plain line of a failed press: its own message, or the retry line."""
-    detail = error.detail
+    detail = cast(object, error.detail)
     if isinstance(detail, dict) and isinstance(detail.get("message"), str):
         return detail["message"]
     return detail if isinstance(detail, str) else RETRY_LINE

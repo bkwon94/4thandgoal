@@ -7,21 +7,25 @@ import logging
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from decimal import Decimal
+from typing import cast
 
 from league.client import Client
 from league.models import (
     Award,
+    AwardKey,
     ByePlayer,
     History,
     MatchupFacts,
     NextMatchup,
     OddsResult,
     Pick,
+    PickReason,
     PlayerLine,
     PositionLeader,
     PositionRank,
     SeasonHistory,
     Standing,
+    StoryKind,
     Storyline,
     Week,
     sub,
@@ -46,7 +50,7 @@ UNDERPERFORMER_MIN_PROJECTION = 10
 WEIGHTS = {"closeness": 0.4, "upset": 0.25, "table": 0.2, "stakes": 0.15}
 STREAK_ON_THE_LINE = 3
 TABLE_TOP = 4
-REASONS = {
+REASONS: dict[str, PickReason] = {
     "closeness": "Closest Finish",
     "upset": "Upset",
     "table": "Top of the Table",
@@ -141,7 +145,7 @@ def matchup_of_the_week(
             "closeness": 1 - f.margin / max_margin if max_margin else 1.0,
             "upset": (
                 upset_signal(before[f.winner], before[f.loser], client=client)
-                if f.winner is not None
+                if f.winner is not None and f.loser is not None
                 else 0.0
             ),
             "table": _table_signal(a.rank, b.rank, client=client),
@@ -165,6 +169,7 @@ def matchup_of_the_week(
         total = sum(WEIGHTS[k] * v for k, v in raw.items())
         if best is None or (total, -f.margin) > (best[0], -best[1]):
             best = (total, f.margin, pick)
+    assert best is not None
     return best[2]
 
 
@@ -211,6 +216,7 @@ def _byes(
     if len(completed) < KEY_STARTER_SHORT_STARTS:
         logger.warning("history has %d completed weeks: the next-week games have no bye lists", len(completed))
         return {}
+    assert history is not None
     out = {}
     for roster_id, roster in week.rosters.items():
         weeks = [history.weeks[w].starters.get(roster_id, []) for w in completed]
@@ -220,7 +226,7 @@ def _byes(
                       rank=rank(pid) if rank is not None else None,
                       starts=_starts(pid, weeks), weeks=min(len(weeks), KEY_STARTER_WEEKS))
             for pid, position in roster.items()
-            if pid in week.roster_players and bye_weeks.get(week.roster_players[pid][1]) == week.week + 1
+            if pid in week.roster_players and bye_weeks.get(week.roster_players[pid][1] or "") == week.week + 1
         ]
         out[roster_id] = sorted(on_bye, key=lambda p: (not p.key, p.rank is None, p.rank or 0, p.name))
     return out
@@ -330,7 +336,7 @@ def _sorted_storylines(stories: list[Storyline]) -> list[Storyline]:
     return sorted(stories, key=lambda s: (-s.weight, order.index(s.kind)))
 
 
-def _story(kind: str, **fields) -> Storyline:
+def _story(kind: StoryKind, **fields) -> Storyline:
     return Storyline(kind=kind, weight=STORYLINE_WEIGHTS[kind], **fields)
 
 
@@ -358,6 +364,7 @@ def _clause(week: Week, a: Standing, b: Standing, s: Storyline) -> tuple[str | N
     """The subject and the predicate of one storyline in the reason. The subject is a team name or None."""
     name = {rid: t.name for rid, t in week.teams.items()}
     if s.kind == "streak":
+        assert s.roster_id is not None
         kind = "win" if s.length > 0 else "loss"
         return name[s.roster_id], f"puts a {abs(s.length)}-game {kind} streak on the line"
     if s.kind == "cut":
@@ -369,12 +376,19 @@ def _clause(week: Week, a: Standing, b: Standing, s: Storyline) -> tuple[str | N
             return None, f"a week {s.week} rematch that ended in a tie"
         return None, f"a week {s.week} rematch {name[s.roster_id]} won by {s.margin:g}"
     if s.kind == "revenge":
+        assert s.roster_id is not None
         return name[s.roster_id], "seeks revenge"
     if s.kind == "shootout":
+        assert s.totals is not None
         x, y = s.totals
         return None, f"lineups project {x:.1f} and {y:.1f} in a projected shootout"
     hi, lo = sorted((a.rank, b.rank))
     return None, f"{ordinal(hi)} and {ordinal(lo)} meet at the top of the table"
+
+
+def _projection(line: PlayerLine) -> float:
+    assert line.projection is not None
+    return line.projection
 
 
 def _located_lines(week: Week) -> list[tuple[PlayerLine, int, int]]:
@@ -393,10 +407,10 @@ def awards(week: Week, mfacts: list[MatchupFacts], toilet_bowl: frozenset[int] =
     started = [x for x in located if x[0].started]
     projections_up = any(x[0].projection is not None for x in started)
 
-    rankings: list[tuple[str, list[tuple[tuple[PlayerLine, int, int], str]]]] = []
+    rankings: list[tuple[AwardKey, list[tuple[tuple[PlayerLine, int, int], str]]]] = []
 
     swing = [
-        ((line, f.winner, f.matchup_id), f)
+        ((line, cast(int, f.winner), f.matchup_id), f)
         for f in mfacts
         for line in f.swing
     ]
@@ -447,11 +461,11 @@ def awards(week: Week, mfacts: list[MatchupFacts], toilet_bowl: frozenset[int] =
                 (
                     x,
                     (f"{x[0].name} scored {x[0].points} on a {x[0].projection} projection, "
-                     f"{sub(x[0].projection, x[0].points)} under."),
+                     f"{sub(_projection(x[0]), x[0].points)} under."),
                 )
                 for x in sorted(
-                    (x for x in with_projection if x[0].projection >= UNDERPERFORMER_MIN_PROJECTION),
-                    key=lambda x: sub(x[0].projection, x[0].points),
+                    (x for x in with_projection if _projection(x[0]) >= UNDERPERFORMER_MIN_PROJECTION),
+                    key=lambda x: sub(_projection(x[0]), x[0].points),
                     reverse=True,
                 )
             ],
@@ -462,11 +476,11 @@ def awards(week: Week, mfacts: list[MatchupFacts], toilet_bowl: frozenset[int] =
                 (
                     x,
                     (f"{x[0].name} scored {x[0].points} on a {x[0].projection} projection, "
-                     f"{sub(x[0].points, x[0].projection)} over."),
+                     f"{sub(x[0].points, _projection(x[0]))} over."),
                 )
                 for x in sorted(
                     with_projection,
-                    key=lambda x: sub(x[0].points, x[0].projection),
+                    key=lambda x: sub(x[0].points, _projection(x[0])),
                     reverse=True,
                 )
             ],

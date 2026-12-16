@@ -84,6 +84,7 @@ def nfl_game(data: SeasonData, team: str, position: str | None = None) -> dict:
     week, mine, theirs = found
     (name, nickname), (other, other_nickname) = _names(mine), _names(theirs)
     team_points, opponent_points, margin = game_points(mine["stats"]["pts_allow"], theirs["stats"]["pts_allow"])
+    assert margin is not None
     stats = _saved_stats(data)
     strip = defense_strip(stats, position)
     lit = theirs["player_id"]

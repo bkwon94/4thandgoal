@@ -10,7 +10,7 @@ from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from contextvars import ContextVar
 from pathlib import Path
-from typing import Literal, NamedTuple, TypeVar
+from typing import Any, Literal, NamedTuple, TypeVar, cast
 
 import anthropic
 from pydantic import BaseModel, ValidationError
@@ -176,7 +176,7 @@ class ClaudeWriter:
             extra["tools"] = tools
         model = MODEL if model is None else model
         start = time.monotonic()
-        request = dict(model=model, max_tokens=16000, messages=[{"role": "user", "content": content}],
+        request: dict[str, Any] = dict(model=model, max_tokens=16000, messages=[{"role": "user", "content": content}],
                        output_format=output_model, output_config={"effort": effort}, **extra)
         if on_text is None:
             response = self._client.messages.parse(**request)
@@ -298,7 +298,7 @@ def call_with_retry(
     for attempt in (1, 2):
         system, user = prompt(feedback)
         try:
-            out = call(system, user, output_model)
+            out = cast(Out | None, call(system, user, output_model))
             if out is None:
                 raise WriterError(f"no parsed output for the {subject}")
             failures = check(out)
@@ -379,7 +379,7 @@ def write_blurb(
     terms: Sequence[str] = (),
 ) -> Blurb:
     system, user = build_writer_prompt(chapter, sheet, feedback, page_words, prompts_dir=prompts_dir, terms=terms)
-    out = call(system, user, WriterOut)
+    out = cast(WriterOut | None, call(system, user, WriterOut))
     if out is None:
         raise WriterError(f"no parsed output for {chapter.key}")
     return Blurb(

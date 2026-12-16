@@ -13,7 +13,7 @@ from collections.abc import Callable, Iterable
 from datetime import date, datetime
 from functools import partial
 from pathlib import Path
-from typing import NamedTuple
+from typing import NamedTuple, cast
 
 import anthropic
 import httpx
@@ -170,7 +170,7 @@ def read_chart(png: bytes, read: ChartReader) -> ChartRead:
 
     Two rows with one name key and two trade values both stay, so the overlap guard can fail them.
     """
-    parsed = read(cut_strips(png), ChartRead)
+    parsed = cast(ChartRead, read(cut_strips(png), ChartRead))
     seen = set()
     rows = []
     for row in parsed.rows:

@@ -44,8 +44,7 @@ known-first-party = ["facts", "league", "waiver"]
 # Pyright checks only the listed modules in basic mode. Each ticket adds the modules it touches.
 [tool.pyright]
 typeCheckingMode = "basic"
-include = ["src/waiver/__init__.py", "src/waiver/projection.py", "src/waiver/rank_score.py", "src/waiver/render.py",
-           "src/waiver/tunables.py"]
+include = ["src"]
 
 [tool.uv.build-backend]
 module-name = "waiver"

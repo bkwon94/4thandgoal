@@ -47,8 +47,7 @@ known-first-party = ["facts", "league", "week"]
 # leaders.py 1, next_week.py 11, trades.py 2.
 [tool.pyright]
 typeCheckingMode = "basic"
-include = ["src/week/median.py", "src/week/page.py", "src/week/sheet/assemble.py", "src/week/sheet/port.py",
-           "src/week/tunables.py", "tests"]
+include = ["src", "tests"]
 # The tests import the rule modules of the pipeline tests, as tests/conftest.py puts them on the path.
 extraPaths = ["../../../apps/pipeline/tests"]
 

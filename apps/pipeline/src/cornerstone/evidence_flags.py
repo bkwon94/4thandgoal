@@ -102,15 +102,16 @@ def evidence_entries(text: str) -> dict[str, Evidence]:
         elif line.startswith("## "):
             current = None
         elif current is not None and (named := re.match(r"^([A-Z][A-Za-z ]*): (.*)$", line)):
-            key = named.group(1).lower()
+            name: str = named.group(1).lower()
             value = named.group(2).strip()
-            if key in seen:
-                current.keys[key] += f" {value}"
-            elif key in current.keys:
-                current.keys[key] += f"\n{value}"
+            if name in seen:
+                current.keys[name] += f" {value}"
+            elif name in current.keys:
+                current.keys[name] += f"\n{value}"
             else:
-                current.keys[key] = value
-            seen.add(key)
+                current.keys[name] = value
+            seen.add(name)
+            key = name
         elif current is not None and key is not None and line.strip():
             current.keys[key] += "\n" + line.strip()
     for entry in entries.values():

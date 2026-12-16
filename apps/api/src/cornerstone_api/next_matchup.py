@@ -171,6 +171,6 @@ async def next_matchup(body: NextMatchupRequest, asker: ClientAsker, served: Ser
     week = await load_week(served, asker.season)
     if body.roster_id not in week.rosters:
         raise HTTPException(status_code=422, detail="Pick your team again.")
-    spread = league_spread(served.sources.client.folder, asker.season)
+    spread = league_spread(served.client.folder, asker.season)
     card = await anyio.to_thread.run_sync(matchup_card, week, body.roster_id, spread, asker.jev)
     return adapter(AGENT, "").streaming_response(_stream(card))

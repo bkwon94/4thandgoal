@@ -161,6 +161,7 @@ def _hole_fact(snapshot: Snapshot, side: Side, slot: StartingSlot) -> Fact:
                    if before.player in side.gives and before.roster_slot == slot.roster_slot),
                   key=lambda before: before.name != slot.name)
     if left:
+        assert left[0].player is not None
         name = snapshot.players[left[0].player].name
         text += f" {name} held {n.text(left[0].name)} before the trade."
         players.append(name)
@@ -203,7 +204,7 @@ def trade_fact_sheet(trade: ProposedTrade, snapshot: Snapshot) -> dict[str, Fact
     new hole with the best free agent at its position, the depth at each position whose count changes, and the
     strength when its count changes.
     Every player stat ends at the known games. The team facts of team_facts.py hold the record and the race group."""
-    facts = [_week_fact(snapshot)]
+    facts: list[Fact | None] = [_week_fact(snapshot)]
     through = snapshot.as_of.stats_through
     for side in trade.sides:
         for pid in side.player_ids:

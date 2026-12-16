@@ -142,11 +142,11 @@ def _player_of(snapshot: Snapshot, roster_id: int, name: str) -> str:
 
 def _check_trade(mark: Mark, snapshot: Snapshot, jev: Jev) -> MarkResult:
     asker, partner = _roster_of(snapshot, mark.asker or ""), _roster_of(snapshot, mark.partner or "")
-    trade = ProposedTrade(season=snapshot.season, asker=asker, sides=(
+    trade = ProposedTrade(season=snapshot.season, asker=asker, sides=[
         TradeSide(roster_id=asker, gives=[GivenPlayer(player_id=_player_of(snapshot, asker, name), to=partner)
                                           for name in mark.asker_gives]),
         TradeSide(roster_id=partner, gives=[GivenPlayer(player_id=_player_of(snapshot, partner, name), to=asker)
-                                            for name in mark.asker_gets])))
+                                            for name in mark.asker_gets])])
     try:
         answers = step_two_answers(snapshot, trade, jev)
     except JevError as error:

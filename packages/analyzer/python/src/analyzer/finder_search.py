@@ -244,8 +244,8 @@ def value_offers(asker: int, partner: int, snapshot: Snapshot, anchor: Anchor | 
             for gets in combinations(theirs, count_gets):
                 if not in_band([values[pid] for pid in gives], [values[pid] for pid in gets]):
                     continue
-                sides = (TradeSide(roster_id=asker, gives=[GivenPlayer(player_id=pid, to=partner) for pid in gives]),
-                         TradeSide(roster_id=partner, gives=[GivenPlayer(player_id=pid, to=asker) for pid in gets]))
+                sides = [TradeSide(roster_id=asker, gives=[GivenPlayer(player_id=pid, to=partner) for pid in gives]),
+                         TradeSide(roster_id=partner, gives=[GivenPlayer(player_id=pid, to=asker) for pid in gets])]
                 trade = ProposedTrade(season=snapshot.season, asker=asker, sides=sides)
                 if ((anchor is None or _holds(trade, anchor)) and _within(trade, snapshot, limit)
                         and _sends_block(trade, trade_block) and not trade_handcuffs(trade, snapshot)):

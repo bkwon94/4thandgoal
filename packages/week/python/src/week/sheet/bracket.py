@@ -6,7 +6,7 @@ The toilet bowl sends the lower score on, toward last place, so its facts never 
 from facts.tokens import Nums, fact
 from league.bracket import next_game_waits
 from league.client import Client
-from league.models import BracketGame, Fact
+from league.models import BracketGame, Brackets, Fact
 from week.sheet.base import Context
 
 
@@ -17,13 +17,34 @@ def facts(c: Context, client: Client) -> list[Fact]:
     return bye_facts(c) + next_facts(c) + fee_facts(c) + place_facts(c)
 
 
+def _brackets(c: Context) -> Brackets:
+    assert c.brackets is not None
+    return c.brackets
+
+
+def _teams(game: BracketGame) -> tuple[int, int]:
+    assert game.t1 is not None and game.t2 is not None
+    return game.t1, game.t2
+
+
+def _decided(game: BracketGame) -> tuple[int, int]:
+    assert game.goes_on is not None and game.other is not None
+    return game.goes_on, game.other
+
+
+def _scores(game: BracketGame) -> dict[int, float]:
+    t1, t2 = _teams(game)
+    assert game.score1 is not None and game.score2 is not None
+    return {t1: game.score1, t2: game.score2}
+
+
 def _seed(c: Context, rid: int, n: Nums) -> str:
     return f"{c.team(rid)} (the {n(c.by_rank[rid].rank)} seed)"
 
 
 def _is_semifinal(c: Context, game: BracketGame) -> bool:
     """A game that sends its winner to the final."""
-    final = next((g for r in c.brackets.winners for g in r.games if g.place == 1), None)
+    final = next((g for r in _brackets(c).winners for g in r.games if g.place == 1), None)
     return game.kind == "winners" and game.place is None and final is not None and game.round == final.round - 1
 
 
@@ -54,20 +75,21 @@ def _toilet_name(c: Context, game: BracketGame, n: Nums) -> str:
 
 def result_text(c: Context, game: BracketGame, n: Nums) -> str:
     """The result of one bracket game of this week. A tie in the toilet bowl waits for Sleeper."""
-    scores = {game.t1: game.score1, game.t2: game.score2}
+    scores = _scores(game)
     if game.kind == "losers":
         name = _toilet_name(c, game, n)
         if game.goes_on is None:
-            return (f"{c.team(game.t1)} and {c.team(game.t2)} tied at {n(game.score1)} in {name}. "
+            t1, t2 = _teams(game)
+            return (f"{c.team(t1)} and {c.team(t2)} tied at {n(scores[t1])} in {name}. "
                     "The result waits for Sleeper, because Sleeper has no tie rule for the toilet bowl.")
-        low, high = game.goes_on, game.other
+        low, high = _decided(game)
         text = f"{c.team(low)} scored {n(scores[low])} to {n(scores[high])} for {c.team(high)} in {name}, so "
         if game.place is None:
             return text + f"{c.team(low)} goes on toward last place and {c.team(high)} is safe."
         better, worse = _toilet_places(c, game.place)
         return text + f"{c.team(high)} finishes {n.ord(better)} and {c.team(low)} finishes {n.ord(worse)}."
     name = _winners_name(c, game, n)
-    up, down = game.goes_on, game.other
+    up, down = _decided(game)
     if scores[up] == scores[down]:
         text = (f"{c.team(up)} and {c.team(down)} tied at {n(scores[up])} in {name}, "
                 f"and {c.team(up)} goes on as the higher seed")
@@ -85,7 +107,7 @@ def result_text(c: Context, game: BracketGame, n: Nums) -> str:
 def bye_facts(c: Context) -> list[Fact]:
     """One fact per team with a bye this week, id `BR.bye.<roster>`."""
     out = []
-    for rnd in c.brackets.rounds(c.week.week):
+    for rnd in _brackets(c).rounds(c.week.week):
         name = "the winners bracket" if rnd.kind == "winners" else "the toilet bowl"
         for rid in rnd.byes:
             n = Nums()
@@ -101,14 +123,15 @@ def next_facts(c: Context) -> list[Fact]:
     if c.week.week >= c.client.settings.last_season_week:
         return []
     out = []
-    games = [g for g in c.brackets.games(c.week.week + 1) if g.t1 is not None and g.t2 is not None]
+    brackets = _brackets(c)
+    games = [g for g in brackets.games(c.week.week + 1) if g.t1 is not None and g.t2 is not None]
     for game in games:
         n = Nums()
-        out.append(fact(f"NX.{game.id}", _next_text(c, game, n), n, [c.team(game.t1), c.team(game.t2)], []))
-    playing = {t for g in c.brackets.games(c.week.week + 1) for t in (g.t1, g.t2)}
-    decided = c.brackets.places(c.client.settings.team_count)
+        out.append(fact(f"NX.{game.id}", _next_text(c, game, n), n, [c.team(t) for t in _teams(game)], []))
+    playing = {t for g in brackets.games(c.week.week + 1) for t in (g.t1, g.t2)}
+    decided = brackets.places(c.client.settings.team_count)
     for rid in sorted(c.week.teams):
-        if next_game_waits(c.brackets, c.week.week, rid):
+        if next_game_waits(brackets, c.week.week, rid):
             n = Nums()
             out.append(fact(f"NX.wait.{rid}", f"The next game of {c.team(rid)} waits for a result from Sleeper.", n,
                             [c.team(rid)], []))
@@ -124,7 +147,7 @@ def next_facts(c: Context) -> list[Fact]:
 
 
 def _next_text(c: Context, game: BracketGame, n: Nums) -> str:
-    high, low = sorted((game.t1, game.t2), key=lambda rid: c.by_rank[rid].rank)
+    high, low = sorted(_teams(game), key=lambda rid: c.by_rank[rid].rank)
     pair = f"{_seed(c, high, n)} plays {_seed(c, low, n)}"
     if game.kind == "winners":
         if game.place == 1:
@@ -183,13 +206,13 @@ def place_facts(c: Context) -> list[Fact]:
     if champion is None:
         return out
     n = Nums()
-    road = [g for r in c.brackets.winners for g in r.games if g.goes_on == champion and g.other is not None]
-    beaten = [f"{c.team(g.other)} in {_winners_name(c, g, n)}" for g in road]
+    road = [g for r in _brackets(c).winners for g in r.games if g.goes_on == champion and g.other is not None]
+    beaten = [f"{c.team(_decided(g)[1])} in {_winners_name(c, g, n)}" for g in road]
     final = road[-1]
-    scores = {final.t1: final.score1, final.t2: final.score2}
+    scores = _scores(final)
     text = (f"{_seed(c, champion, n)} wins the title. It beat {_join(beaten)}. The final ended "
-            f"{n(scores[champion])} to {n(scores[final.other])}.")
-    out.append(fact("BR.champion", text, n, [c.team(champion)] + [c.team(g.other) for g in road], []))
+            f"{n(scores[champion])} to {n(scores[_decided(final)[1]])}.")
+    out.append(fact("BR.champion", text, n, [c.team(champion)] + [c.team(_decided(g)[1]) for g in road], []))
     return out
 
 

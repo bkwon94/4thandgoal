@@ -4,6 +4,7 @@ holes and the absences, and the bye covers. The week, the managers, the waiver b
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from decimal import Decimal
 from typing import NamedTuple
 
@@ -86,7 +87,7 @@ def pick_lineup(
 
 
 def fill_slots(
-        roster: list[str], slots: list[str], positions: dict[str, str], points: dict[str, Decimal | float]
+        roster: list[str], slots: list[str], positions: dict[str, str], points: Mapping[str, Decimal | float]
     ) -> list[tuple[str, str | None]]:
     """Each starting slot with the player of the best lineup in it, or None when no player can fill it.
 
@@ -226,6 +227,7 @@ def _with_absences(starting: list[StartingSlot], bench: list[str], snapshot: Sna
             marked.append(slot)
             continue
         week = due_back_week(snapshot, slot.player)
+        assert week is not None
         allowed = allowed_positions(slot.roster_slot)
         cover = None if week > _last_window_week(snapshot) else next(
             (pid for pid in free

@@ -69,9 +69,12 @@ def projection_ahead(snapshot: Snapshot, player_id: str) -> Decimal:
 
     A week with no projection row, such as a bye, is no game. With no row in those weeks, he counts for 0.
     """
+    assert snapshot.projections_ahead is not None
     rows = snapshot.projections_ahead.get(player_id, {})
     last = snapshot.client.settings.last_regular_week
-    weeks = [rows[week] for week in range(due_back_week(snapshot, player_id), last + 1) if week in rows]
+    back = due_back_week(snapshot, player_id)
+    assert back is not None
+    weeks = [rows[week] for week in range(back, last + 1) if week in rows]
     if not weeks:
         return Decimal(0)
     return sum((Decimal(str(points)) for points in weeks), Decimal(0)) / len(weeks)

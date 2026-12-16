@@ -230,6 +230,7 @@ def _usage_scores(positions: dict[str, str], usage: dict[str, list[UsageWeek]], 
         if window is None or position not in BUCKET_POSITIONS:
             continue
         before, last = window
+        assert before.snap_share is not None and last.snap_share is not None
         rise = (last.snap_share - before.snap_share
                 + _opportunities(position, last)[1] - _opportunities(position, before)[1])
         if rise > 0:
@@ -302,6 +303,7 @@ def _player_facts(p: WaiverPlayer, rows: list[UsageWeek], teams: dict[str, TeamR
     window = _usage_window(rows, week)
     if window is not None:
         before, last = window
+        assert before.snap_share is not None and last.snap_share is not None
         n = Nums()
         count, _, word = _opportunities(p.position, last)
         before_count = _opportunities(p.position, before)[0]

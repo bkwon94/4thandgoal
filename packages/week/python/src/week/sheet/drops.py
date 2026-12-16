@@ -30,6 +30,7 @@ def _drop_fact(c: Context, d: DropLine) -> list[Fact]:
         text = f"{line.name} dropped {n(d.drops)} of {n(d.targets)} targets this week."
     out = [fact(f"D.{d.player_id}", text, n, [team], [line.name])]
     if d.value is not None:
+        assert d.end_zone is not None
         n = Nums()
         text = (
             f"{line.name}'s drops were worth about {n(d.value)} points by the drop value method, "

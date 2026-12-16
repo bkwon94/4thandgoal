@@ -140,6 +140,7 @@ def _entry(p: WaiverPlayer, reason: str, player_above: PlayerAbove | None) -> Wa
 
 def _story_fact(p: WaiverPlayer, player_above: PlayerAbove) -> Fact:
     """The injury story of a player behind an injured starter. The text holds two names and no number."""
+    assert player_above.status is not None
     text = f"{player_above.name} is {STATUS_WORDS[player_above.status]}, and {p.name} is next on the depth chart."
     return fact(f"WV.story.{p.player_id}", text, Nums(), [], [p.name, player_above.name])
 

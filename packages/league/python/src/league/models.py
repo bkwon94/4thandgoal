@@ -239,8 +239,13 @@ class Standing(BaseModel):
     strength_rank: int | None
 
 
+AwardKey = Literal["game_changer", "top_scorer", "mvb", "underperformer", "overachiever"]
+PickReason = Literal["Closest Finish", "Upset", "Top of the Table", "Playoff Stakes"]
+StoryKind = Literal["streak", "shootout", "rematch", "revenge", "cut", "table"]
+
+
 class Award(BaseModel):
-    key: Literal["game_changer", "top_scorer", "mvb", "underperformer", "overachiever"]
+    key: AwardKey
     line: PlayerLine
     roster_id: int
     matchup_id: int
@@ -269,13 +274,13 @@ class Shootout(BaseModel):
 
 class Pick(BaseModel):
     matchup_id: int
-    reason: Literal["Closest Finish", "Upset", "Top of the Table", "Playoff Stakes"]
+    reason: PickReason
     scores: dict[str, float]
 
 
 class Storyline(BaseModel):
     """One reason a next-week game matters. GLOSSARY.md, "Storyline", has the set of kinds."""
-    kind: Literal["streak", "shootout", "rematch", "revenge", "cut", "table"]
+    kind: StoryKind
     weight: int
     roster_id: int | None = None
     length: int = 0
