@@ -64,20 +64,20 @@ def _stamp(path: Path) -> tuple[str, int]:
 
 
 @lru_cache(maxsize=8)
-def _cold_games_of(path: str, mtime_ns: int) -> frozenset[str]:
-    return frozenset(row["game_id"] for row in _rows(Path(path)) if row["roof"] in OUTDOOR_ROOFS
+def _cold_games_of(stamp: tuple[str, int]) -> frozenset[str]:
+    return frozenset(row["game_id"] for row in _rows(Path(stamp[0])) if row["roof"] in OUTDOOR_ROOFS
                      and row["temp"] not in ("", "NA") and float(row["temp"]) <= COLD_F)
 
 
 def _cold_games(schedules: Path) -> frozenset[str]:
     """The game ids of every outdoor game at COLD_F or below, over every season in the file."""
-    return _cold_games_of(*_stamp(schedules))
+    return _cold_games_of(_stamp(schedules))
 
 
 @lru_cache(maxsize=8)
-def _games_of(path: str, mtime_ns: int) -> dict[str, list[_Game]]:
+def _games_of(stamp: tuple[str, int]) -> dict[str, list[_Game]]:
     games: dict[str, list[_Game]] = {}
-    for row in _rows(Path(path)):
+    for row in _rows(Path(stamp[0])):
         if row["season_type"] != "REG":
             continue
         games.setdefault(row["player_id"], []).append(_Game(
@@ -91,7 +91,7 @@ def _season_games(path: Path) -> dict[str, list[_Game]]:
 
     A Finder press builds a sheet for each shortlist offer, so each file is read once per process, not per player.
     """
-    return _games_of(*_stamp(path))
+    return _games_of(_stamp(path))
 
 
 def season_splits(cache_dir: Path, season: int, gsis: str, reception_points: float) -> list[SeasonSplits]:

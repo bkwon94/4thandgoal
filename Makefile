@@ -2,7 +2,7 @@
 # Run "make help" to list the targets.
 
 .DEFAULT_GOAL := help
-.PHONY: help check check-fast check-scripts check-scripts-lane check-site check-site-unit check-site-browser check-pipeline check-pipeline-parallel check-pipeline-parallel-1 check-pipeline-parallel-2 check-pipeline-parallel-3 check-pipeline-parallel-4 check-pipeline-serial check-api check-api-1 check-api-2 check-api-3 check-packages
+.PHONY: help check check-fast dead-code check-scripts check-scripts-lane check-site check-site-unit check-site-browser check-pipeline check-pipeline-parallel check-pipeline-parallel-1 check-pipeline-parallel-2 check-pipeline-parallel-3 check-pipeline-parallel-4 check-pipeline-serial check-api check-api-1 check-api-2 check-api-3 check-packages
 
 # The command of each app, per target. Each app owns its rules, so the root only calls them.
 site-check = pnpm --dir apps/site check
@@ -38,7 +38,11 @@ package-check = $(if $(wildcard packages/$(1)/python),make -C packages/$(1)/pyth
 # The -B flag writes no __pycache__, so a run leaves the tree clean. unittest discover enters only a folder with an
 # __init__.py, so scripts/slow/__init__.py lets the full check run the slow tests, which the scripts lane leaves out.
 scripts-bun = bun test ./scripts
-scripts-check = $(scripts-bun) && python3 -B -m unittest discover -s scripts -p 'test_*.py'
+# vulture gives a plain unused variable 60% confidence, and a model field often looks like one, so the check reads 80% and up.
+# The --isolated run keeps vulture out of the shared .venv, so it runs beside the Python lane.
+PYTHON_SRC = packages/*/python/src apps/api/src apps/pipeline/src
+dead-code = make --no-print-directory dead-code
+scripts-check = $(dead-code) && $(scripts-bun) && python3 -B -m unittest discover -s scripts -p 'test_*.py'
 
 # With BASE set, only the apps and the packages that a change since the merge base selects run: each changed member,
 # and each member that needs it. A change outside apps/ and packages/, such as a root file, selects every one,
@@ -59,7 +63,7 @@ PIPELINE_TESTS = $(if $(SELECTION),$(eval PIPELINE_TESTS := $(call select,--pipe
 APPS = $(if $(SELECTION),$(filter $(ALL_APPS),$(CHANGED)),$(ALL_APPS))
 PY_APPS = $(filter-out site,$(APPS))
 # The lanes of check-fast. Each lane is one shell command. The scripts lane fails a test file that uses over 1 second of CPU time.
-scripts-lane = echo "==> scripts: check-fast"; $(scripts-bun) && python3 -B scripts/scripts_lane.py scripts
+scripts-lane = echo "==> scripts: check-fast"; $(dead-code) && $(scripts-bun) && python3 -B scripts/scripts_lane.py scripts
 site-lane = echo "==> site: check-fast"; $(site-check-fast)
 # A heavy run takes one of the 2 slots of the Mac, and a third run waits. See scripts/heavy_run.py.
 heavy-run = python3 -B scripts/heavy_run.py
@@ -98,6 +102,9 @@ check: ## Run the full check of every app and package (BASE=<ref> runs only the 
 # The select line names the groups and the test files, so the hook, a BASE run, and the first job of Check compare.
 check-fast: ## Run fast checks (BASE=<ref> selects changes since the merge base, STAGED=1 selects the commit index)
 	@$(node-check); $(if $(SELECTION),python3 -B scripts/changed_apps.py --groups $(SELECTION); )$(if $(strip $(APPS) $(PACKAGES) $(SITE_ENV) $(PIPELINE_TESTS_RUN)),,echo "$(if $(filter 1,$(STAGED)),No staged change selects a test.,No change since $(BASE) selects a test.) Only the scripts lane runs."; )$(heavy-run) check-fast -- python3 -B scripts/parallel.py scripts $(call quote,$(scripts-lane))$(if $(filter site,$(APPS))$(SITE_ENV), site $(call quote,$(site-lane)))$(if $(strip $(PY_APPS) $(PACKAGES) $(PIPELINE_TESTS_RUN)), python $(call quote,$(python-lane)))
+
+dead-code: ## Find dead Python code with vulture: an unused import or argument, or code after a return
+	@uv run --locked --isolated --only-group dead-code vulture $(PYTHON_SRC) --min-confidence 80
 
 # One target per member, for the CI job of that member. Each one runs the full check of its member and ignores BASE,
 # because CI always runs every member. "make check" runs the same commands in sequence.

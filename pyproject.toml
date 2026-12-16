@@ -2,3 +2,6 @@
 # The root holds no project of its own. The check runs each member with "uv run --exact --package <name>" (decision 07).
 [tool.uv.workspace]
 members = ["apps/pipeline", "apps/api", "packages/*/python"]
+
+[dependency-groups]
+dead-code = ["vulture==2.16"]
