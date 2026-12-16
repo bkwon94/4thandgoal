@@ -301,6 +301,15 @@ def test_on_the_tuesday_before_the_roll_the_raw_week_joins_the_history(live_repo
     assert snap.stale == []
 
 
+def test_on_the_tuesday_after_a_playoff_week_the_raw_week_stays_out_of_the_history(live_repo, sleeper, chart_week6):
+    # With week 5 as the last regular week, Sleeper shows the playoff week 6, and its pairs are not the real games.
+    client = cpc_client(at=live_repo, last_regular_week=5)
+    live_snapshot(2026, now=datetime(2026, 10, 20, 9, 0, tzinfo=ET), fetch_sleeper=sleeper,
+                  fetch_history_week=_no_history_fetch, fetch_nflverse=_no_network,
+                  read_chart=ChartRecorder(chart_week6), client=client)
+    assert not (live_repo / "data" / "2026" / "history" / "week-06").exists()
+
+
 def test_a_failed_history_fetch_keeps_the_saved_weeks_and_notes_it(live_repo, sleeper, chart_week6):
     shutil.rmtree(live_repo / "data" / "2026" / "history" / "week-05")
     asked = []

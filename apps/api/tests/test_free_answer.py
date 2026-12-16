@@ -950,7 +950,8 @@ def topic_data(tmp_path, repo, fixture_raw_dir, fixture_history_root, chart_week
     week = LiveWeek(raw=load_raw(START_SIT_WEEK_10), now=BEFORE_KICKOFF, tz=ET,
                     kickoffs=week_kickoffs(2026, 10, sleeper_scores, espn_scoreboard))
     return SeasonData(season=2026, week=9, teams={BO_GIRDS: "Bo Girds"}, history_root=fixture_history_root,
-                      points_key="pts_half_ppr", median_game=True, fetch_raw=lambda: load_raw(fixture_raw_dir),
+                      points_key="pts_half_ppr", median_game=True, last_regular_week=14,
+                      fetch_raw=lambda: load_raw(fixture_raw_dir),
                       roster_id=BO_GIRDS, client_folder=tmp_path, fetch_personal=live.facts, fetch_week=lambda: week)
 
 
@@ -974,7 +975,8 @@ def test_the_free_answer_shows_a_ready_block_of_each_kind_that_topic_block_does_
     # display tool shows it whole, live and kept.
     block = {"kind": kind, "title": f"A {kind} block", "rows": [{"name": "Bo Girds", "value": "114.07"}]}
     data = SeasonData(season=2026, week=5, teams={BO_GIRDS: "Bo Girds"}, history_root=fixture_history_root,
-                      points_key="pts_half_ppr", median_game=True, fetch_raw=lambda: load_raw(fixture_raw_dir))
+                      points_key="pts_half_ppr", median_game=True, last_regular_week=14,
+                      fetch_raw=lambda: load_raw(fixture_raw_dir))
     deps = FreeDeps(data=data, ready={f"{kind}_read": block})
     _shows(deps, None, f"{kind}_read")
     assert _shown_whole(deps) == block
@@ -1039,7 +1041,8 @@ def test_the_grade_blocks_are_the_blocks_of_the_personal_topics(topic_data):
 
 def test_a_topic_block_with_no_source_or_no_week_says_so(fixture_raw_dir, fixture_history_root, tmp_path):
     data = SeasonData(season=2026, week=9, teams={BO_GIRDS: "Bo Girds"}, history_root=fixture_history_root,
-                      points_key="pts_half_ppr", median_game=True, fetch_raw=lambda: load_raw(fixture_raw_dir),
+                      points_key="pts_half_ppr", median_game=True, last_regular_week=14,
+                      fetch_raw=lambda: load_raw(fixture_raw_dir),
                       roster_id=BO_GIRDS, client_folder=tmp_path)
     assert topic_block(data, "week_recap") == {"error": "No week up to week 9 has the weekly league Topics."}
     assert topic_block(data, "stack_up") == {"error": "The live roster grades are not available."}
@@ -1079,7 +1082,8 @@ def test_a_question_about_the_positions_of_your_roster_shows_the_slot_rank_bars_
 
 def test_a_ready_block_that_no_tool_built_gets_an_error_and_shows_nothing(fixture_raw_dir, fixture_history_root):
     data = SeasonData(season=2026, week=5, teams={BO_GIRDS: "Bo Girds"}, history_root=fixture_history_root,
-                      points_key="pts_half_ppr", median_game=True, fetch_raw=lambda: load_raw(fixture_raw_dir))
+                      points_key="pts_half_ppr", median_game=True, last_regular_week=14,
+                      fetch_raw=lambda: load_raw(fixture_raw_dir))
     deps = FreeDeps(data=data)
     seen: list = []
 

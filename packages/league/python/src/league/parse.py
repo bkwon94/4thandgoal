@@ -138,6 +138,11 @@ def _is_playoff_week(raw: RawWeek, week: int) -> bool:
     return start is not None and week >= start
 
 
+def _last_regular_week(raw: RawWeek) -> int | None:
+    start = raw.league.settings.playoff_week_start
+    return start - 1 if start is not None else None
+
+
 def _pairs(entries: Sequence[RawMatchup | SchedulePair]) -> list[tuple[int, int]]:
     groups = defaultdict(list)
     for entry in entries:
@@ -315,6 +320,7 @@ def parse_week(
         sides=sides,
         next_matchups=_next_matchups(raw, number),
         next_byes=_next_byes(raw, number),
+        last_regular_week=_last_regular_week(raw),
         schedule=_schedule(raw),
         projections_ahead=_projections_ahead(raw),
         moves=parse_moves(raw.transactions),

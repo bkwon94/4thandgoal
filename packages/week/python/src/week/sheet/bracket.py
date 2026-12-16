@@ -4,6 +4,7 @@ fees of the toilet bowl, the final places, and the champion. GLOSSARY.md, "Winne
 The toilet bowl sends the lower score on, toward last place, so its facts never call a score a win.
 """
 from facts.tokens import Nums, fact
+from league.bracket import next_game_waits
 from league.client import Client
 from league.models import BracketGame, Fact
 from week.sheet.base import Context
@@ -94,8 +95,9 @@ def bye_facts(c: Context) -> list[Fact]:
 
 
 def next_facts(c: Context) -> list[Fact]:
-    """One fact per bracket game of next week with both teams set, id `NX.<game>`, and one per team with no game next
-    week, id `NX.none.<roster>`. The last season week has no next week."""
+    """One fact per bracket game of next week with both teams set, id `NX.<game>`, one per team whose next game waits
+    for a result from Sleeper, id `NX.wait.<roster>`, and one per team with no game next week, id `NX.none.<roster>`.
+    The last season week has no next week."""
     if c.week.week >= c.client.settings.last_season_week:
         return []
     out = []
@@ -106,6 +108,11 @@ def next_facts(c: Context) -> list[Fact]:
     playing = {t for g in c.brackets.games(c.week.week + 1) for t in (g.t1, g.t2)}
     decided = c.brackets.places(c.client.settings.team_count)
     for rid in sorted(c.week.teams):
+        if next_game_waits(c.brackets, c.week.week, rid):
+            n = Nums()
+            out.append(fact(f"NX.wait.{rid}", f"The next game of {c.team(rid)} waits for a result from Sleeper.", n,
+                            [c.team(rid)], []))
+            continue
         if rid in playing:
             continue
         n = Nums()

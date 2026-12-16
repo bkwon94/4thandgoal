@@ -82,6 +82,7 @@ READERS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("packages/*/python/src/*/values.schema.json", (f"{SITE}scripts/client-build.test.mjs",)),
     ("packages/managers/python/src/managers/tunables.py", GRADE),
     ("apps/api/tests/fixtures/text-marks.json", (f"{SRC}app/front-door/text-block.test.tsx",)),
+    ("apps/pipeline/tests/fixtures/golden/playoffs-2025/**", (f"{SRC}lib/data/front-door-playoffs.test.ts",)),
     # The pipeline and the api read client.toml too, and the client build writes it into the generated files.
     ("clients/*/*.toml", (EVERY_GROUP,) + CLIENT_TOML),
     # A weekly publish. The site build copies published/ into public/, and the api and pipeline tests read it.

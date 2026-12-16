@@ -399,9 +399,10 @@ def load_live_week(sources, season: int, *, fact_sheets: bool = True) -> LiveWee
         raise ValueError(f"Sleeper is in season {raw.state.season}, not {season}")
     week = raw.state.display_week
     kickoffs = week_kickoffs(season, week, sources.fetch_sleeper_scores, sources.fetch_espn_scoreboard)
-    if not fact_sheets:
-        return LiveWeek(raw=raw, kickoffs=kickoffs, now=sources.clock(), tz=sources.client.tz)
+    # The fact of Start or sit reads the losers bracket too, so a toilet bowl team with no game gets no kickoff.
     losers = _losers_bracket(sources, raw)
+    if not fact_sheets:
+        return LiveWeek(raw=raw, kickoffs=kickoffs, now=sources.clock(), tz=sources.client.tz, losers_bracket=losers)
     try:
         defenses = sources.fetch_def_projections(season, week)
     except (httpx.HTTPError, ValueError):

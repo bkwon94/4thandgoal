@@ -1,0 +1,149 @@
+browser webkit: start
+browser chromium: start
+ok: Front door 390x660 webkit: Open the front door at /
+ok: Front door 390x660 webkit: Pick a team at /
+ok: Front door 390x660 webkit: Skip the Tour at /
+ok: Front door 390x660 webkit: Ask a question at /
+ok: Front door 390x660 webkit: Send the passphrase at /
+  error: locator.waitFor: Timeout 120000ms exceeded.
+  log:   - waiting for locator('role=article[name="who has the best roster"]').locator('role=status').locator('text=Checked').first() to be visible
+  The ARIA snapshot of http://127.0.0.1:54034/:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - heading "Ask about 💿 🐑" [level=1]
+      - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+      - button "Clear"
+      - article "who has the best roster":
+        - paragraph: who has the best roster
+        - paragraph: The question did not go through. Ask again.
+        - button "Ask again"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Week recap: You scored 112.88, 5th of 12"'
+        - 'button "Your last matchup: Lost 112.88 to 149.94"'
+        - 'button "Power rankings: 3rd, down 1"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+  - alert
+  fail: expect selector role=article[name="who has the best roster"] >> role=status >> text=Checked failed
+FAIL Front door 390x660 webkit: API error: 503 POST http://127.0.0.1:54035/clients/cpc/ask
+FAIL Front door 390x660 webkit: console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+FAIL Front door 390x660 webkit: API error: 503 POST http://127.0.0.1:54035/clients/cpc/suggestions
+FAIL Front door 390x660 webkit: console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+FAIL Front door 390x660 webkit: Read the answer: bin/verify browser expect --selector 'role=article[name="who has the best roster"] >> role=status >> text=Checked' --wait 120 exited 1
+ok: Week report 390x660 webkit: Start on another page at /rankings/
+ok: Week report 390x660 webkit: Open the menu (phone, tablet) at /rankings/
+ok: Week report 390x660 webkit: Open the latest week (phone, tablet) at /2026/week-14/
+skipped: Week report 390x660 webkit: Open the latest week (tablet-wide, desktop): the size is phone
+ok: Week report 390x660 webkit: Proof of the hero at /2026/week-14/
+ok: Week report 390x660 webkit: Read the chapters at /2026/week-14/
+skipped: Week report 390x660 webkit: Jump with the chapter rail (desktop): the size is phone
+ok: Week report 390x660 webkit: Switch the position leaders at /2026/week-14/
+ok: Week report 390x660 webkit: Open a recap at /2026/week-14/
+ok: Week report 390x660 webkit: Open a past week (phone, tablet) at /2026/week-13/
+skipped: Week report 390x660 webkit: Open a past week (tablet-wide, desktop): the size is phone
+ok: Week report 390x660 webkit: Open the week before at /2026/week-12/
+ok: Week report 390x660 webkit: Close at /2026/week-12/
+PASS Week report 390x660 webkit in 7.3 s
+ok: Week report 810x980 webkit: Start on another page at /rankings/
+ok: Week report 810x980 webkit: Open the menu (phone, tablet) at /rankings/
+ok: Week report 810x980 webkit: Open the latest week (phone, tablet) at /2026/week-14/
+skipped: Week report 810x980 webkit: Open the latest week (tablet-wide, desktop): the size is tablet
+ok: Week report 810x980 webkit: Proof of the hero at /2026/week-14/
+ok: Week report 810x980 webkit: Read the chapters at /2026/week-14/
+skipped: Week report 810x980 webkit: Jump with the chapter rail (desktop): the size is tablet
+ok: Week report 810x980 webkit: Switch the position leaders at /2026/week-14/
+ok: Week report 810x980 webkit: Open a recap at /2026/week-14/
+ok: Week report 810x980 webkit: Open a past week (phone, tablet) at /2026/week-13/
+skipped: Week report 810x980 webkit: Open a past week (tablet-wide, desktop): the size is tablet
+ok: Week report 810x980 webkit: Open the week before at /2026/week-12/
+ok: Week report 810x980 webkit: Close at /2026/week-12/
+PASS Week report 810x980 webkit in 7.5 s
+ok: Week report 1080x740 webkit: Start on another page at /rankings/
+skipped: Week report 1080x740 webkit: Open the menu (phone, tablet): the size is tablet-wide
+skipped: Week report 1080x740 webkit: Open the latest week (phone, tablet): the size is tablet-wide
+ok: Week report 1080x740 webkit: Open the latest week (tablet-wide, desktop) at /2026/week-14/
+ok: Week report 1080x740 webkit: Proof of the hero at /2026/week-14/
+ok: Week report 1080x740 webkit: Read the chapters at /2026/week-14/
+skipped: Week report 1080x740 webkit: Jump with the chapter rail (desktop): the size is tablet-wide
+ok: Week report 1080x740 webkit: Switch the position leaders at /2026/week-14/
+ok: Week report 1080x740 webkit: Open a recap at /2026/week-14/
+skipped: Week report 1080x740 webkit: Open a past week (phone, tablet): the size is tablet-wide
+ok: Week report 1080x740 webkit: Open a past week (tablet-wide, desktop) at /2026/week-13/
+ok: Week report 1080x740 webkit: Open the week before at /2026/week-12/
+ok: Week report 1080x740 webkit: Close at /2026/week-12/
+PASS Week report 1080x740 webkit in 6.0 s
+ok: Week report 1280x800 chromium: Start on another page at /rankings/
+skipped: Week report 1280x800 chromium: Open the menu (phone, tablet): the size is desktop
+skipped: Week report 1280x800 chromium: Open the latest week (phone, tablet): the size is desktop
+ok: Week report 1280x800 chromium: Open the latest week (tablet-wide, desktop) at /2026/week-14/
+ok: Week report 1280x800 chromium: Proof of the hero at /2026/week-14/
+ok: Week report 1280x800 chromium: Read the chapters at /2026/week-14/
+ok: Week report 1280x800 chromium: Jump with the chapter rail (desktop) at /2026/week-14/
+ok: Week report 1280x800 chromium: Switch the position leaders at /2026/week-14/
+ok: Week report 1280x800 chromium: Open a recap at /2026/week-14/
+skipped: Week report 1280x800 chromium: Open a past week (phone, tablet): the size is desktop
+ok: Week report 1280x800 chromium: Open a past week (tablet-wide, desktop) at /2026/week-13/
+ok: Week report 1280x800 chromium: Open the week before at /2026/week-12/
+ok: Week report 1280x800 chromium: Close at /2026/week-12/
+PASS Week report 1280x800 chromium in 4.9 s
+ok: Managers 390x660 webkit: Start on another page at /rankings/
+ok: Managers 390x660 webkit: Open the index (phone, tablet) at /2026/managers/
+skipped: Managers 390x660 webkit: Open the index (tablet-wide, desktop): the size is phone
+ok: Managers 390x660 webkit: Proof of the index at /2026/managers/
+ok: Managers 390x660 webkit: Open a card at /2026/managers/
+ok: Managers 390x660 webkit: Proof of the card at /2026/managers/
+ok: Managers 390x660 webkit: Open the manager page at /2026/managers/3/
+ok: Managers 390x660 webkit: Proof of the manager page at /2026/managers/3/
+ok: Managers 390x660 webkit: Close at /2026/managers/3/
+PASS Managers 390x660 webkit in 4.9 s
+ok: Managers 810x980 webkit: Start on another page at /rankings/
+ok: Managers 810x980 webkit: Open the index (phone, tablet) at /2026/managers/
+skipped: Managers 810x980 webkit: Open the index (tablet-wide, desktop): the size is tablet
+ok: Managers 810x980 webkit: Proof of the index at /2026/managers/
+ok: Managers 810x980 webkit: Open a card at /2026/managers/
+ok: Managers 810x980 webkit: Proof of the card at /2026/managers/
+ok: Managers 810x980 webkit: Open the manager page at /2026/managers/3/
+ok: Managers 810x980 webkit: Proof of the manager page at /2026/managers/3/
+ok: Managers 810x980 webkit: Close at /2026/managers/3/
+PASS Managers 810x980 webkit in 4.6 s
+ok: Managers 1080x740 webkit: Start on another page at /rankings/
+skipped: Managers 1080x740 webkit: Open the index (phone, tablet): the size is tablet-wide
+ok: Managers 1080x740 webkit: Open the index (tablet-wide, desktop) at /2026/managers/
+ok: Managers 1080x740 webkit: Proof of the index at /2026/managers/
+ok: Managers 1080x740 webkit: Open a card at /2026/managers/
+ok: Managers 1080x740 webkit: Proof of the card at /2026/managers/
+ok: Managers 1080x740 webkit: Open the manager page at /2026/managers/3/
+ok: Managers 1080x740 webkit: Proof of the manager page at /2026/managers/3/
+ok: Managers 1080x740 webkit: Close at /2026/managers/3/
+PASS Managers 1080x740 webkit in 2.7 s
+ok: Managers 1280x800 chromium: Start on another page at /rankings/
+skipped: Managers 1280x800 chromium: Open the index (phone, tablet): the size is desktop
+ok: Managers 1280x800 chromium: Open the index (tablet-wide, desktop) at /2026/managers/
+ok: Managers 1280x800 chromium: Proof of the index at /2026/managers/
+ok: Managers 1280x800 chromium: Open a card at /2026/managers/
+ok: Managers 1280x800 chromium: Proof of the card at /2026/managers/
+ok: Managers 1280x800 chromium: Open the manager page at /2026/managers/3/
+ok: Managers 1280x800 chromium: Proof of the manager page at /2026/managers/3/
+ok: Managers 1280x800 chromium: Close at /2026/managers/3/
+PASS Managers 1280x800 chromium in 2.2 s
+ok: Analyzer 390x660 webkit: Open the analyzer at /analyze/
+ok: Analyzer 390x660 webkit: See the closed page (Trades closed) at /analyze/
+ok: Analyzer 390x660 webkit: Proof of the closed page (Trades closed) at /analyze/
+skipped: Analyzer 390x660 webkit: Give the passphrase (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Pick your team (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Pick team two (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Add a player to your side (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Add a player to team two (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Grade the trade (Trades open): the build has Trades closed
+skipped: Analyzer 390x660 webkit: Proof of the grade (Trades open): the build has Trades closed
+ok: Analyzer 390x660 webkit: Close at /analyze/
+PASS Analyzer 390x660 webkit in 1.1 s
+Smoke run: 4 features, 3 passed, 1 failed

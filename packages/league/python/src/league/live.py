@@ -286,7 +286,8 @@ def refresh_sources(
     # A failure leaves a gap that the facts skip.
     # The inputs end at the week before the trade week. The raw data of this run gives its own week, so no fetch does.
     try:
-        saved = fetch_history(client.league_id(season), season, min(trade_week, week.week) - 1,
+        saved = fetch_history(client.league_id(season), season,
+                              min(trade_week - 1, week.week - 1, client.settings.last_regular_week),
                               history_root(client.folder, season), fetch=fetch_history_week)
         refreshed.extend(f"history week {saved_week}" for saved_week in saved)
     except httpx.HTTPError as error:
@@ -358,7 +359,8 @@ def live_snapshot(
     # The weekly build saves the same week later and overwrites these files with the same data.
     # A Sleeper outage gives empty stats, so an empty week is not saved over a good saved copy.
     # A failed write must not stop the request, so the snapshot builds and notes the history as stale.
-    if week.week == trade_week - 1 and raw.stats:
+    # The history stops at the last regular week, because Sleeper pairs every roster in a playoff week.
+    if week.week == trade_week - 1 and raw.stats and week.week <= client.settings.last_regular_week:
         try:
             save_raw_to_history(raw, history_week_dir(root, week.week))
         except OSError as error:
