@@ -543,6 +543,13 @@ function statusCommand({ label }, write) {
   return 1;
 }
 
+export const USAGE = [
+  "usage: node scripts/upkeep.mjs <run|install|uninstall|status> [<option> ...]",
+  "  run [--dry-run] [--force] [--only map|rules] [--base <ref>]: --dry-run prints each command and calls no model. The default base is origin/main.",
+  '  install [--dry-run] [--label <label>] [--run-args "<args>"]: writes and loads the plist.',
+  "  uninstall [--label <label>] and status [--label <label>].",
+];
+
 const COMMANDS = {
   run: runCommand,
   install: installCommand,
@@ -576,6 +583,7 @@ export async function main(argv, write = (line) => console.log(line)) {
   const { command, values } = parseCli(argv);
   if (!COMMANDS[command]) {
     write(`fail: the commands are ${Object.keys(COMMANDS).join(", ")}`);
+    USAGE.forEach((line) => write(line));
     return 2;
   }
   return COMMANDS[command](values, write);

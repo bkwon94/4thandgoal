@@ -8,7 +8,7 @@ import { enter, type Pace, SPRING } from "./pace";
 import type { BracketGame, BracketTeam, ReplayRound } from "./season";
 import { stableId } from "@cpc/design/lib/stable-id";
 
-const COUNT = 0.6;
+const COUNT_UP_SECONDS = 0.6;
 
 function Score({ value, live }: { value: number; live: boolean }) {
   const box = useRef<HTMLSpanElement>(null);
@@ -16,7 +16,7 @@ function Score({ value, live }: { value: number; live: boolean }) {
     if (!live || box.current === null) return;
     const node = box.current;
     const controls = animate(0, value, {
-      duration: COUNT,
+      duration: COUNT_UP_SECONDS,
       ease: "easeOut",
       onUpdate: (v) => (node.textContent = oneDecimal(v)),
     });
@@ -89,7 +89,7 @@ function TeamRow({
       {decided && won && (
         <motion.span
           aria-hidden="true"
-          {...enter(pace, { scaleX: 0 }, { duration: 0.5, delay: live ? COUNT : 0 })}
+          {...enter(pace, { scaleX: 0 }, { duration: 0.5, delay: live ? COUNT_UP_SECONDS : 0 })}
           className="bg-accent absolute inset-x-0 bottom-0 h-0.5 origin-left"
         />
       )}

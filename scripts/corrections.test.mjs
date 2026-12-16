@@ -6,9 +6,11 @@ import {
   defaultWindow,
   failCommentLines,
   fixPrLines,
+  main,
   memoryLines,
   parseWindow,
   redMainLines,
+  USAGE,
 } from "./corrections.mjs";
 
 const fixture = (name) => readFileSync(join(import.meta.dir, "fixtures", "corrections", name), "utf8");
@@ -131,5 +133,13 @@ describe("the feedback memories", () => {
 
   it("lists nothing for a folder that does not exist", () => {
     expect(memoryLines(join(folder, "missing"), WEEK)).toEqual([]);
+  });
+});
+
+describe("a bad command", () => {
+  it("prints the usage and exits 2", async () => {
+    const lines = [];
+    expect(await main(["bogus"], (line) => lines.push(line))).toBe(2);
+    expect(lines.slice(1)).toEqual(USAGE);
   });
 });

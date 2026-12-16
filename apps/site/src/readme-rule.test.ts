@@ -80,7 +80,7 @@ function offenses(path: string, source: string | null): Offense[] {
       line: MAX_LINES + 1,
       ruleId: "readme/length",
       what: `${basename(path)} has ${lines.length} lines.`,
-      fix: `cut the README to under ${MAX_LINES + 1} lines, and move the detail into the header comments of the files.`,
+      fix: `cut the README to under ${MAX_LINES + 1} lines, and move the detail into a name, a type, or a test of the package.`,
     });
   }
   return found;

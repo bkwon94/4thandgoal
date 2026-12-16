@@ -3,7 +3,7 @@ import { oneDecimal } from "@cpc/design/format/format";
 import { enter, type Pace } from "./pace";
 import type { ReplayWeek } from "./season";
 
-const CRAWL = 14;
+const CRAWL_PASS_SECONDS = 14;
 
 function Scores({ week }: { week: ReplayWeek }) {
   return (
@@ -49,7 +49,7 @@ export function LowerThird({ week, pace }: { week: ReplayWeek; pace: Pace }) {
           <motion.div
             className="gap-sp-4 text-meta text-on-dark-2 flex w-max font-mono"
             animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: CRAWL, ease: "linear", repeat: Infinity }}
+            transition={{ duration: CRAWL_PASS_SECONDS, ease: "linear", repeat: Infinity }}
           >
             <span className="gap-sp-4 pr-sp-4 flex">
               <Scores week={week} />

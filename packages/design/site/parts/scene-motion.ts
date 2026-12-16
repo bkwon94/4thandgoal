@@ -12,7 +12,7 @@ export function easeOut(t: number): number {
   return 1 - (1 - clamp01(t)) ** 4;
 }
 
-function randomOf(seed: number): () => number {
+function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
   return () => {
     state = (state + 0x6d2b79f5) >>> 0;
@@ -24,7 +24,7 @@ function randomOf(seed: number): () => number {
 }
 
 export function scatterOf(count: number, box: SceneBox, seed: number): ScenePoint[] {
-  const random = randomOf(seed);
+  const random = mulberry32(seed);
   return Array.from({ length: count }, () => ({
     x: box.padding + random() * (box.width - 2 * box.padding),
     y: box.padding + random() * (box.height - 2 * box.padding),
@@ -51,7 +51,7 @@ export function phaseAt(elapsed: number): ScenePhase {
 export type DustPoint = { x: number; y: number; vx: number; vy: number };
 
 export function dustOf(count: number, box: SceneBox, seed: number): DustPoint[] {
-  const random = randomOf(seed);
+  const random = mulberry32(seed);
   return Array.from({ length: Math.max(40, Math.min(80, count)) }, () => ({
     x: random() * box.width,
     y: random() * box.height,

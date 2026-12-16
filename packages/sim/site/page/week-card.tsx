@@ -23,7 +23,7 @@ export const TILE = cn(
   "border-rule bg-page text-ink hover-fine:border-ink-2 data-pressed:border-accent data-pressed:bg-accent data-pressed:text-on-dark hover-fine:data-pressed:border-accent",
 );
 
-const FLAT = 1;
+const FLAT_ODDS_POINTS = 1;
 
 type Result = Card["results"][number];
 
@@ -234,7 +234,7 @@ function RootFor({
                     key={`${row.winner}-${row.loser}`}
                     className="border-rule py-sp-2 gap-sp-0 flex flex-col border-t first:border-t-0"
                   >
-                    {row.odds - row.other < FLAT ? (
+                    {row.odds - row.other < FLAT_ODDS_POINTS ? (
                       <span className="gap-sp-3 text-mute flex items-baseline justify-between">
                         <span className="text-row min-w-0 leading-tight text-pretty">
                           {`${nameOf(sim, row.winner)} vs ${nameOf(sim, row.loser)}`}
