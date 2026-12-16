@@ -5,9 +5,11 @@ This is the only module that knows the shape of the raw data.
 from collections import defaultdict
 from collections.abc import Sequence
 from datetime import UTC, date, datetime
+from typing import Literal
 
 from league.league_settings import DEFAULT_POINTS_KEY
 from league.models import (
+    BracketMatch,
     DraftPick,
     Drop,
     FaabTransfer,
@@ -25,6 +27,7 @@ from league.provider.raw import RawBracketMatch, RawMatchup, RawPastWeek, RawTra
 
 AVATAR_THUMB_URL = "https://sleepercdn.com/avatars/thumbs/{avatar}"
 MOVE_KINDS = ("waiver", "free_agent", "trade")
+Outcome = Literal["w", "l"]
 
 
 def _avatar_url(user: RawUser) -> str | None:
@@ -168,6 +171,18 @@ def _next_byes(raw: RawWeek, week: int) -> list[int]:
     return sorted(later - playing)
 
 
+def _bracket_source(spec: dict[Outcome, int] | None) -> tuple[Outcome, int] | None:
+    return None if not spec else next(iter(spec.items()))
+
+
+def _bracket(games: list[RawBracketMatch]) -> list[BracketMatch]:
+    return [
+        BracketMatch(round=g.r, match=g.m, place=g.p, t1=g.t1, t2=g.t2, goes_on=g.w,
+                     t1_from=_bracket_source(g.t1_from), t2_from=_bracket_source(g.t2_from))
+        for g in games
+    ]
+
+
 def _schedule(raw: RawWeek) -> dict[int, list[tuple[int, int]]]:
     # A cached week can lack the schedule file, so it gives no weeks.
     return {entry.week: _pairs(entry.matchups) for entry in raw.schedule or []}
@@ -304,6 +319,8 @@ def parse_week(
         roster_players=_roster_players(raw),
         injuries=_injuries(raw),
         pool=_pool(raw),
+        winners_bracket=_bracket(raw.bracket),
+        losers_bracket=_bracket(raw.losers_bracket or []),
         scoring=raw.league.scoring_settings,
         # A failed live stats fetch gives None, and the snapshot names it stale, so the parse reads no lines.
         stats={item.player_id: item.stats for item in raw.stats or []},

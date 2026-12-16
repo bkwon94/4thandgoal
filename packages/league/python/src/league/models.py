@@ -175,10 +175,29 @@ class UsageShare(BaseModel):
 class History(BaseModel):
     week: int
     weeks: dict[int, PastWeek]
+    # The result of each roster in each bracket week: 1 when it goes on in the winners bracket, -1 when it goes out
+    # there. A toilet bowl game or a bye has no result, so a streak stops at it. GLOSSARY.md, "Winners bracket".
+    bracket_results: dict[int, dict[int, int]] = {}
 
     def complete(self) -> bool:
         """True when every week from 1 to the current week is present."""
         return all(w in self.weeks for w in range(1, self.week + 1))
+
+
+class BracketMatch(BaseModel):
+    """One game of a playoff bracket as the provider gives it. GLOSSARY.md, "Winners bracket", "Toilet bowl"."""
+    round: int
+    match: int
+    # The place that the game decides, such as 3 for the game for 3rd place. None for a game that sends a team on.
+    place: int | None = None
+    # A team is None until the provider sets it.
+    t1: int | None = None
+    t2: int | None = None
+    # The team that goes on, once the provider sets the result. In a toilet bowl it is the lower score.
+    goes_on: int | None = None
+    # The game that sends each team: ("w", m) is the team that goes on from game m, ("l", m) the other team.
+    t1_from: tuple[Literal["w", "l"], int] | None = None
+    t2_from: tuple[Literal["w", "l"], int] | None = None
 
 
 class Week(BaseModel):
@@ -214,6 +233,9 @@ class Week(BaseModel):
     injuries: dict[str, str] = {}
     # The position of each player in the projections file who is on no current roster, by player id.
     pool: dict[str, str] = {}
+    # Both playoff brackets of the league. Empty before the provider makes them.
+    winners_bracket: list[BracketMatch] = []
+    losers_bracket: list[BracketMatch] = []
 
 
 def week_lines(week: Week) -> list[PlayerLine]:

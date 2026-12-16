@@ -7,6 +7,7 @@ from datetime import date, timedelta
 
 from facts.chapters import RANKINGS_CHAPTER
 from facts.tokens import Nums
+from league.bracket import Brackets, playoff_week
 from league.client import Client
 from league.lineup import allowed_positions, fill_slots
 from league.models import (
@@ -175,6 +176,12 @@ class Context:
         client: Client,
         sources: Sequence[ChapterSource] = (),
     ) -> None:
+        table = standings(week, history, client=client)
+        # A playoff week plays the games of both brackets, seeded by the table of the last regular week.
+        self.brackets: Brackets | None = None
+        if week.week > client.settings.last_regular_week:
+            week, history, self.brackets = playoff_week(
+                week, history, {s.roster_id: s.rank for s in table}, client.settings)
         self.week = week
         self.edition: Edition = "regular"
         # The chapter list and the rankings chapter take only the context, so they read the team count from it.
@@ -191,9 +198,10 @@ class Context:
         if history is not None and week.week - 1 in history.weeks:
             self.moves += history.weeks[week.week - 1].moves
         self.mfacts = [matchup_facts(m, self.moves, week.week) for m in week.matchups]
-        self.table = standings(week, history, client=client)
+        self.table = table
         self.by_rank = {s.roster_id: s for s in self.table}
-        self.before = ranks_before(week, self.table, history, median_game=client.settings.median_game)
+        self.before = ranks_before(week, self.table, history, median_game=client.settings.median_game,
+                                   last_regular_week=client.settings.last_regular_week)
         # A league with no median game has no median line, so no fact, chapter, or clause reads one.
         self.median = median_facts(week) if client.settings.median_game else None
         self.pick = matchup_of_the_week(week, self.mfacts, self.table, self.before, client=client)

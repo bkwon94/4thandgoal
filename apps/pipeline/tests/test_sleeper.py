@@ -25,7 +25,7 @@ def test_fetch_week_writes_every_file(tmp_path):
     fetch_week("1386167364424318976", 2026, 6, tmp_path / "raw", tmp_path / "players.json", CLIENT.tz,
                CLIENT.settings.last_regular_week, CLIENT.settings.last_season_week, CLIENT.settings.points_key)
     assert {p.stem for p in (tmp_path / "raw").glob("*.json")} == {
-        *RAW_FILES, "fetched", "transactions_prev", "schedule", "projections_ahead", "trending"}
+        *RAW_FILES, "fetched", "transactions_prev", "schedule", "projections_ahead", "trending", "losers_bracket"}
 
 
 @pytest.mark.live
@@ -95,6 +95,21 @@ def test_fetch_week_saves_the_schedule(tmp_path):
     # Points and lineups are dropped, so only the pair keys stay.
     assert all(set(row) == {"roster_id", "matchup_id"} for entry in schedule for row in entry["matchups"])
     assert len(schedule[0]["matchups"]) == 12
+
+
+def test_fetch_week_saves_the_losers_bracket(tmp_path):
+    import json
+
+    losers = [{"r": 1, "m": 1, "t1": 9, "t2": 5}]
+    fake = _fake_get([])
+
+    def get(url, params):
+        return losers if url == "https://api.sleeper.app/v1/league/1/losers_bracket" else fake(url, params)
+
+    fetch_week("1", 2026, 15, tmp_path / "raw", tmp_path / "players.json", CLIENT.tz,
+               CLIENT.settings.last_regular_week, CLIENT.settings.last_season_week, CLIENT.settings.points_key,
+               json_transport(get))
+    assert json.loads((tmp_path / "raw" / "losers_bracket.json").read_text()) == losers
 
 
 def test_fetch_week_12_saves_one_schedule_week(tmp_path):

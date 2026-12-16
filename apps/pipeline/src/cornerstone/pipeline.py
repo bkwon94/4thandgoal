@@ -597,6 +597,9 @@ def _write_season_files(client: Client, season: int, week: int, raw_path: Path, 
             save_prev_week_to_history(raw_path, history_dir(client.folder, season, week - 1))
         except OSError as err:
             log.warning("week %d not saved to history: %s", week - 1, err)
+    if week > client.settings.last_regular_week:
+        log.info("week %d is a playoff week: rankings.json and managers.json keep the last regular week", week)
+        return
     # The season file reads the saved history, so it comes after the save. A missing past week never blocks the page.
     # Both season files read the one history load, so a failed load skips both files.
     try:
@@ -678,6 +681,9 @@ def _write_week_sim_or_warn(season: int, week: int, names: dict[int, str], clien
     page is built by now and a sim file never blocks it."""
     if "sim" not in client.values.packages:
         return
+    if week > client.settings.last_regular_week:
+        log.info("week %d is a playoff week: no week sim.json", week)
+        return
     try:
         if run_week_sim(season, week, client=client, names=names, sim_runs=sim_runs) is None:
             log.info("week %d gives the sim no inputs: no week sim.json", week)
@@ -691,10 +697,11 @@ def _takes_managers(client: Client) -> bool:
 
 
 def _season_history(client: Client, season: int, week: int) -> History:
-    """The saved history of weeks 1 to the latest saved week, never less than `week`. It can have a gap."""
+    """The saved history of weeks 1 to the latest saved week, never less than `week`, and no playoff week of a regular
+    week. It can have a gap."""
     root = history_root(client.folder, season)
     # The file holds every week to date. A rebuild of an older week must not cut the later weeks from it.
-    through = saved_through(root, week)
+    through = min(saved_through(root, week), max(week, client.settings.last_regular_week))
     return History(week=through, weeks=load_saved_weeks(root, through, client.settings.points_key))
 
 
