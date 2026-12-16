@@ -21,7 +21,7 @@ Seven PRs do the repo work. Each one is independent and branches from `main`.
 
 Rules for each PR:
 
-- Brian said on 2026-12-12 to avoid Python for new tooling. A new script or a new test of a script is a `.mjs` file with a `bun:test` file beside it. It needs the Bun lane of PR #172 on `main`. If #172 is open, the builder of that section stops and tells Brian.
+- Brian said on 2026-12-12 to avoid Python for new tooling. A new script or a new test of a script is a `.mjs` file with a `bun:test` file beside it. The Bun lane `bun test ./scripts` runs its test. `scripts/python-rule.mjs` fails on a new Python script.
 - A change to a file that exists, such as `scripts/test_skill_smoke.py` or a `pyproject.toml`, stays in its language.
 - No PR changes the output of the pipeline. A PR that would change a page file stops.
 
@@ -33,24 +33,24 @@ Steps by hand, outside the repo. They get no PR section, because their files are
 
 ## Proven before this plan
 
-Each run was in a worktree of `main` at `dbece6b2`, on 2026-12-12. Each run restored its files.
+Facts 1, 3, 4, 6, and 10, and the grade numbers of fact 8, are from `main` at `35fb5012`, on 2026-12-16. The other runs were at `dbece6b2`, on 2026-12-12. Each run restored its files.
 
-1. **Pyright on the whole `src` of each member gives 152 errors in 8 of 11 members.** Run: `pyright src --outputjson` in each member. analyzer 26, facts 45, league 12, managers 4, waiver 9, week 33, `apps/api` 6, `apps/pipeline` 17. midseason, rankings, and sim give 0. 110 of the 152 are `reportArgumentType`. The slowest member takes 2.3 s.
+1. **Pyright on the whole `src` of each member gives 189 errors in 8 of 11 members.** Run: `pyright src --outputjson` in each member. analyzer 26, facts 45, league 13, managers 4, waiver 9, week 69, `apps/api` 6, `apps/pipeline` 17. midseason, rankings, and sim give 0. 142 of the 189 are `reportArgumentType`. The slowest member takes 4.4 s. On 2026-12-12 the count was 152.
 2. **The Pyright baseline is 0 errors on the listed modules.** Run: `pyright --outputjson` in each member. The slowest member, `apps/api`, takes 3.5 s. The sum is 20.5 s.
 3. **vulture 2.16 gives 3 findings at 80% confidence and 111 at 60%.** Run: `uvx vulture packages/*/python/src apps/api/src apps/pipeline/src --min-confidence 80`. It takes 1.4 s. The 3 are the unused variable `mtime_ns`: two in `analyzer/trade_splits.py`, one in `league/nflverse.py`. At 60%, 76 of the 111 are "unused variable", which is the usual false alarm on a model field. So the check runs at 80%.
-4. **knip 6.55.0 with no config is not usable, and it is fast.** Run: `pnpm dlx knip` in `apps/site`, 4.1 s. It gives 180 unused files, 93 unused exports, 16 unused types, 7 unused dependencies, and 11 unresolved imports. Most of the 180 are entry files that knip does not know: test files, `scripts/*.mjs`, `properties/`, and `e2e/`. Each unresolved import is `@/generated/*`, which the client build writes. So PR-3 starts with a config, and the true count comes after it.
+4. **knip 6.55.0 with no config is not usable, and it is fast.** Run: `pnpm dlx knip` in `apps/site`, 4.1 s. It gives 180 unused files, 110 unused exports, 14 unused types, and 7 unused dependencies. Most of the 180 are entry files that knip does not know: test files, `scripts/*.mjs`, `properties/`, and `e2e/`. With no client build, it also gives an unresolved import for each `@/generated/*` path. So PR-3 starts with a config, and the true count comes after it.
 5. **The Python side already has its import-boundary check.** `apps/pipeline/tests/test_layers.py` reads each import with `ast` against the layer map of ADR 0010. `tests/test_imports.py` of each package imports each module in an env that holds only its allowed packages. So this plan adds no Python boundary check.
 6. **The site side has one gap.** Run: `rg` on each import of `packages/*/site`. Each `@cpc/<name>` import names a package that the `package.json` lists: 0 offenses. 8 lines import `apps/site/src/fixtures/` by a relative path, each for fixture JSON. No lint rule stops a package from an import of app code by a relative path.
 7. **mutmut 3 runs here, with named test files only.** Run: `uv run --exact --package cpc-sim --with mutmut mutmut run` with `[tool.mutmut]` in the `pyproject.toml`. With the whole `tests/` folder it fails: the rule tests find their modules through a fixed path in `conftest.py`, and the copy under `mutants/` is one level deeper. With one named test file it passes.
-8. **The mutation numbers.** `clinch.py`, `goals.py`, and `percent.py` of sim with `tests/test_clinch.py`: 498 mutants in 69 s, 397 killed, 99 survived, 2 timed out. `managers/grade.py` with `tests/test_properties_grade.py`: 412 mutants in 7 s, 40 killed, 20 survived, and 352 that no test of the package reaches. `sim/season.py` with `tests/test_season.py`: 1535 mutants, and 159 ran in 200 s, so the whole file needs about 32 minutes. So a mutation run is a command on request, never a hook step or a PR gate.
+8. **The mutation numbers.** `clinch.py`, `goals.py`, and `percent.py` of sim with `tests/test_clinch.py`: 498 mutants in 69 s, 397 killed, 99 survived, 2 timed out. `managers/grade.py` with `tests/test_properties_grade.py`: 414 mutants in 7 s, 40 killed, 20 survived, and 354 that no test of the package reaches. `sim/season.py` with `tests/test_season.py`: 1535 mutants, and 159 ran in 200 s, so the whole file needs about 32 minutes. So a mutation run is a command on request, never a hook step or a PR gate.
 9. **No script can decide the comment rule.** Run: `git show` of the last 30 merges of `main`. They add 574 comment lines. The source holds 7456 comment lines and 53 suppression lines. The rule keeps a comment that an external dependency forces, and a script cannot tell that one from the rest. So the step is the pstack agent `comment-sicko` on the diff of one PR. A sweep of the whole repo stays out of scope, as in the draft.
-10. **`/pstack:no-prose` has a part that cannot run here.** Its step 3 needs a judge model from another vendor, and this setup has only Claude models. Its steps 1 and 2 need no model from another vendor. The three `AGENTS.md` files have 20435 bytes: the root 5025, the pipeline 2720, the site 12690.
+10. **`/pstack:no-prose` has a part that cannot run here.** Its step 3 needs a judge model from another vendor, and this setup has only Claude models. Its steps 1 and 2 need no model from another vendor. The three `AGENTS.md` files have 22591 bytes: the root 6325, the pipeline 2720, the site 13546.
 
 ## PR-1: Pyright checks the whole source of each Python member
 
 - [ ] Depends on: none
 - [ ] Files: the `pyproject.toml` of each of the 11 Python members, and each module under `src/` of analyzer, facts, league, managers, waiver, week, `apps/api`, and `apps/pipeline` that has a type error.
-- [ ] Change: The `include` list of `[tool.pyright]` in each member names `src`, not single modules. Each test path of the list stays as it is. Fix each of the 152 errors with a type, a narrow check that the data already passes, or a cast. Add no `# type: ignore` and no `# pyright: ignore`. Change no behavior.
+- [ ] Change: The `include` list of `[tool.pyright]` in each member names `src`, not single modules. Each test path of the list stays as it is. Fix each of the 189 errors with a type, a narrow check that the data already passes, or a cast. Add no `# type: ignore` and no `# pyright: ignore`. Change no behavior.
 - [ ] Result: A type error in each module of each member fails `make typecheck`, the hook, and CI.
 - [ ] Unit: `make check-fast BASE=main` passes. The tests of each member pass with no change to a test.
 - [ ] Live:
@@ -70,7 +70,7 @@ Flow: none: the test reads the diff of the PR.
 When: at the root of the PR worktree, run `git diff main...HEAD -- apps packages | rg -c '^\+.*(type: ignore|pyright: ignore)'`.
 Then: the command prints no count and its exit code is 1.
 
-- [ ] Perf: Metric: the seconds of Pyright for each member. Probe: `timeInSec` of `pyright --outputjson` in each member. Baseline, measured on `main`: 3.5 s for the slowest member and 20.5 s for the sum of the 11. It fails when one member takes more than 6 s.
+- [ ] Perf: Metric: the seconds of Pyright for each member. Probe: `timeInSec` of `pyright --outputjson` in each member. Baseline, measured on `main`: 3.5 s for the slowest member and 20.5 s for the sum of the 11. It fails when one member takes more than 10 s on the Mac with no other heavy run. No test in CI holds this limit.
 
 ## PR-2: A dead code check of the Python source with vulture
 
@@ -144,7 +144,7 @@ Then: the output names `week-page.ts` and the rule `design/no-app-import`, and i
 
 - [ ] Depends on: none
 - [ ] Files: `packages/managers/python/pyproject.toml`, `packages/managers/python/Makefile`, `packages/sim/python/pyproject.toml`, `packages/sim/python/Makefile`, `uv.lock`, `.gitignore`, the README of each of the two packages, and new tests in `packages/managers/python/tests/` and `packages/sim/python/tests/`.
-- [ ] Change: Add mutmut at one exact version as a dev dependency of managers and sim, with a `[tool.mutmut]` table. The managers table mutates `grade.py` only. The sim table mutates `clinch.py`, `goals.py`, and `percent.py` only. Each table names its test files one by one, and no rule test. Add the target `mutation` to each Makefile. No `check` target, no hook, and no CI job calls it. Ignore `mutants/` in git. Add tests that kill survived mutants of `grade.py`, and tests that reach its 352 mutants that no test reaches now. Each new test states a behavior of the grade, with real values and no mock. Write the measured numbers in each README.
+- [ ] Change: Add mutmut at one exact version as a dev dependency of managers and sim, with a `[tool.mutmut]` table. The managers table mutates `grade.py` only. The sim table mutates `clinch.py`, `goals.py`, and `percent.py` only. Each table names its test files one by one, and no rule test. Add the target `mutation` to each Makefile. No `check` target, no hook, and no CI job calls it. Ignore `mutants/` in git. Add tests that kill survived mutants of `grade.py`, and tests that reach its 354 mutants that no test reaches now. Each new test states a behavior of the grade, with real values and no mock. Write the measured numbers in each README.
 - [ ] Result: `make mutation` shows which changes of the grade code and of the clinch code no test catches. The grade has more tests that fail on a real break.
 - [ ] Unit: `make check-fast BASE=main` passes with the new tests.
 - [ ] Live:
@@ -152,7 +152,7 @@ Then: the output names `week-page.ts` and the rule `design/no-app-import`, and i
 AT-11: The mutation command of the managers package runs and reaches most of the grade code
 Flow: none: the test runs a command of the managers package.
 When: at the root of the PR worktree, run `make -C packages/managers/python mutation`. Do not commit the folder `mutants/`.
-Then: the last progress line of the output shows a total of 400 mutants or more. Its count of mutants with no test is under 100. Its count of killed mutants is 250 or more. On `main` the three counts were 412, 352, and 40.
+Then: the last progress line of the output shows a total of 400 mutants or more. Its count of mutants with no test is under 100. Its count of killed mutants is 250 or more.
 
 AT-12: The mutation command of the sim package runs on the clinch code
 Flow: none: the test runs a command of the sim package.
@@ -194,24 +194,25 @@ Then: the `rg` output shows one line or more for each of the two files. The test
 AT-15: The three files are shorter, and each deleted claim has a holder
 Flow: none: the test reads files of the repo and the PR body.
 When: at the root of the PR worktree, run `wc -c AGENTS.md apps/site/AGENTS.md apps/pipeline/AGENTS.md`. Read the list of deleted claims in the PR body file `.scratch/pstack-checks/pr-7/evidence/AT-15/deleted.md`. For each line of the list, run `ls` on the path of the holder that the line names.
-Then: the total of `wc -c` is under 20435. Each line of `deleted.md` names one holder path, and `ls` finds each one.
+Then: the total of `wc -c` is under 22591. Each line of `deleted.md` names one holder path, and `ls` finds each one.
 
 AT-16: A fresh session still answers the flow question from the shorter text
 Flow: none: the test runs a headless session, not a page of the site.
 When: at the root of the PR worktree, run `env -u ANTHROPIC_API_KEY claude -p "How does an idea reach main in this repo? Who merges? Which command runs before each commit?"`.
 Then: the answer names `4ag:plan`, `4ag:build`, and a merge by Brian. It names `make check-fast`. It names no skill that the repo does not have.
 
-- [ ] Perf: Metric: the bytes of the three files. Probe: `wc -c AGENTS.md apps/site/AGENTS.md apps/pipeline/AGENTS.md`. Baseline, measured on `main`: 20435 bytes. It fails when the total is 20435 or more.
+- [ ] Perf: Metric: the bytes of the three files. Probe: `wc -c AGENTS.md apps/site/AGENTS.md apps/pipeline/AGENTS.md`. Baseline, measured on `main`: 22591 bytes. It fails when the total is 22591 or more.
 
 ## What stays unproven
 
-- The count of real knip findings. The run had no config, so the 93 exports and the 180 files hold false alarms. PR-3 finds the true count. If the deletes pass 60 files, the builder stops and tells Brian.
-- The cost of the 152 Pyright fixes. No fix ran. An error that needs a change of behavior stops PR-1 for that module, and the builder tells Brian.
+- The count of real knip findings. The run had no config, so the 110 exports and the 180 files hold false alarms. PR-3 finds the true count. If the deletes pass 60 files, the builder stops and tells Brian.
+- The cost of the 189 Pyright fixes. No fix ran. An error that needs a change of behavior stops PR-1 for that module, and the builder tells Brian.
 - The time and the token cost of `comment-sicko` on a real diff. No run was made. AT-13 measures one small diff.
-- How many of the 352 grade mutants a package test can reach. Tests of the grade also sit in `apps/pipeline/tests`, and the spike did not run them.
+- How many of the 354 grade mutants a package test can reach. Tests of the grade also sit in `apps/pipeline/tests`, and the spike did not run them.
 - A mutation run of `sim/season.py`. It needs about 32 minutes, so PR-5 leaves it out.
 - Step 3 of `no-prose`, the ablation eval. It needs a judge model from another vendor.
-- The Bun lane of PR #172. A section with a new root script waits on its merge.
+- The When commands of the tests. The spike ran each tool, and not each When line as the plan writes it. The builder runs each one first.
+- The upkeep job of 18:00 can open a PR that changes the rule table of `AGENTS.md`. PR-4, PR-6, and PR-7 can then get a merge conflict.
 - The mode skill of `/pstack:automate-me`. It needs answers from Brian.
 
 ## Comments
