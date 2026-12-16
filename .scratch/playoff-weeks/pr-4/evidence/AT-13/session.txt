@@ -1,8 +1,8 @@
 $ bin/verify browser open /2025/week-17/ --size phone --record /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13 --feature week-playoff --entry 'Open the route of one week under `/<season>/`.'
 feature: week-playoff of week-report.md (Week report)
 entry: Open the route of one week under `/<season>/`.
-ok: opened http://127.0.0.1:54358/2025/week-17/ ("Week 17 · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 35908
-state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the command:
+ok: opened http://127.0.0.1:57463/2025/week-17/ ("Week 17 · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 57643
+state: the ARIA snapshot of http://127.0.0.1:57463/2025/week-17/ after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -26,21 +26,21 @@ state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the comma
         - listitem:
           - heading "Round 1 · Wk 15" [level=3]
           - list:
-            - listitem: Round 1 · 15 Seed 4 Mr. Steinfeld & Sons 98.12 , Goes on Seed 5 TOP HEAVY 69.26 , Out of the title race
-            - listitem: Round 1 · 15 Seed 6 Lil Fridge 80.80 , Out of the title race Seed 3 Tet2 Holiday 115.80 , Goes on
+            - listitem: Seed 4 Mr. Steinfeld & Sons 98.12, Goes on Seed 5 TOP HEAVY 69.26, Out of the title race
+            - listitem: Seed 6 Lil Fridge 80.80, Out of the title race Seed 3 Tet2 Holiday 115.80, Goes on
         - listitem:
           - heading "Semifinals · Wk 16" [level=3]
           - list:
-            - listitem: Semifinal · 16 Seed 1 Pukachu 162.10 , Goes on Seed 4 Mr. Steinfeld & Sons 80.30 , Out of the title race
-            - listitem: Semifinal · 16 Seed 2 To Infinity and Bijan 106.96 , Out of the title race Seed 3 Tet2 Holiday 124.50 , Goes on
+            - listitem: Seed 1 Pukachu 162.10, Goes on Seed 4 Mr. Steinfeld & Sons 80.30, Out of the title race
+            - listitem: Seed 2 To Infinity and Bijan 106.96, Out of the title race Seed 3 Tet2 Holiday 124.50, Goes on
         - listitem:
           - heading "Final · Wk 17" [level=3]
           - list:
-            - listitem: Final · 17 Seed 1 Pukachu 80.04 , Finishes 2nd Seed 3 Tet2 Holiday 143.92 , Champion
+            - listitem: Seed 1 Pukachu 80.04, Finishes 2nd Seed 3 Tet2 Holiday 143.92, Champion
       - heading "Place games" [level=3]
       - list "Place games":
-        - listitem: 5th place · 16 Seed 5 TOP HEAVY 142.46 , Finishes 5th Seed 6 Lil Fridge 132.30 , Finishes 6th
-        - listitem: 3rd place · 17 Seed 4 Mr. Steinfeld & Sons 77.58 , Finishes 4th Seed 2 To Infinity and Bijan 127.18 , Finishes 3rd
+        - listitem: 5th place · Wk 16 Seed 5 TOP HEAVY 142.46, Finishes 5th Seed 6 Lil Fridge 132.30, Finishes 6th
+        - listitem: 3rd place · Wk 17 Seed 4 Mr. Steinfeld & Sons 77.58, Finishes 4th Seed 2 To Infinity and Bijan 127.18, Finishes 3rd
       - heading "Week 17 games" [level=3]
       - list "Week 17 games":
         - listitem:
@@ -58,21 +58,21 @@ state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the comma
         - listitem:
           - heading "Round 1 · Wk 15" [level=3]
           - list:
-            - listitem: Round 1 · 15 Seed 9 Woody's World 158.90 , Safe Seed 8 Lieutenant Dan's Legs 137.92 , One step closer to last
-            - listitem: Round 1 · 15 Seed 7 Super Lamario Bros 142.80 , Safe Seed 10 Worst Chase Scenario 101.40 , One step closer to last
+            - listitem: Seed 9 Woody's World 158.90, Safe Seed 8 Lieutenant Dan's Legs 137.92, One step closer to last
+            - listitem: Seed 7 Super Lamario Bros 142.80, Safe Seed 10 Worst Chase Scenario 101.40, One step closer to last
         - listitem:
           - heading "Round 2 · Wk 16" [level=3]
           - list:
-            - listitem: Round 2 · 16 Seed 12 Hooked on BoNix 89.08 , One step closer to last Seed 8 Lieutenant Dan's Legs 126.28 , Safe
-            - listitem: Round 2 · 16 Seed 11 toot toot 70.00 , One step closer to last Seed 10 Worst Chase Scenario 102.50 , Safe
+            - listitem: Seed 12 Hooked on BoNix 89.08, One step closer to last Seed 8 Lieutenant Dan's Legs 126.28, Safe
+            - listitem: Seed 11 toot toot 70.00, One step closer to last Seed 10 Worst Chase Scenario 102.50, Safe
         - listitem:
-          - heading "Last place game · Wk 17" [level=3]
+          - heading "Last place · Wk 17" [level=3]
           - list:
-            - listitem: Last place game · 17 Seed 12 Hooked on BoNix $25 102.90 , Finishes 11th Seed 11 toot toot $50 66.50 , Last place
+            - listitem: Seed 12 Hooked on BoNix $25, 102.90, Finishes 11th Seed 11 toot toot $50, 66.50, Last place
       - heading "Place games" [level=3]
       - list "Place games":
-        - listitem: 7th place · 16 Seed 9 Woody's World 137.96 , Finishes 7th Seed 7 Super Lamario Bros 94.54 , Finishes 8th
-        - listitem: 9th place · 17 Seed 8 Lieutenant Dan's Legs 88.26 , Finishes 10th Seed 10 Worst Chase Scenario 94.94 , Finishes 9th
+        - listitem: 7th place · Wk 16 Seed 9 Woody's World 137.96, Finishes 7th Seed 7 Super Lamario Bros 94.54, Finishes 8th
+        - listitem: 9th place · Wk 17 Seed 8 Lieutenant Dan's Legs 88.26, Finishes 10th Seed 10 Worst Chase Scenario 94.94, Finishes 9th
       - heading "Week 17 games" [level=3]
       - list "Week 17 games":
         - listitem:
@@ -166,16 +166,16 @@ state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the comma
         - listitem
   - alert
 $ bin/verify browser screenshot --full --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17-full.png
-ok: wrote a 1170x16698 shot of the whole page http://127.0.0.1:54358/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17-full.png
+ok: wrote a 1170x16701 shot of the whole page http://127.0.0.1:57463/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17-full.png
 $ bin/verify browser expect --role region --name Champion
 ok: role region "Champion" is visible
 $ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17.aria.txt
-ok: wrote the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17.aria.txt (162 lines)
+ok: wrote the ARIA snapshot of http://127.0.0.1:57463/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/week-17.aria.txt (162 lines)
 $ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/champion.png
-ok: wrote a 390x660 shot of http://127.0.0.1:54358/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/champion.png
+ok: wrote a 390x660 shot of http://127.0.0.1:57463/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/champion.png
 $ bin/verify browser scroll --role heading --name 'Final places'
 ok: scrolled role heading "Final places" into view
-state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the command:
+state: the ARIA snapshot of http://127.0.0.1:57463/2025/week-17/ after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -199,21 +199,21 @@ state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the comma
         - listitem:
           - heading "Round 1 · Wk 15" [level=3]
           - list:
-            - listitem: Round 1 · 15 Seed 4 Mr. Steinfeld & Sons 98.12 , Goes on Seed 5 TOP HEAVY 69.26 , Out of the title race
-            - listitem: Round 1 · 15 Seed 6 Lil Fridge 80.80 , Out of the title race Seed 3 Tet2 Holiday 115.80 , Goes on
+            - listitem: Seed 4 Mr. Steinfeld & Sons 98.12, Goes on Seed 5 TOP HEAVY 69.26, Out of the title race
+            - listitem: Seed 6 Lil Fridge 80.80, Out of the title race Seed 3 Tet2 Holiday 115.80, Goes on
         - listitem:
           - heading "Semifinals · Wk 16" [level=3]
           - list:
-            - listitem: Semifinal · 16 Seed 1 Pukachu 162.10 , Goes on Seed 4 Mr. Steinfeld & Sons 80.30 , Out of the title race
-            - listitem: Semifinal · 16 Seed 2 To Infinity and Bijan 106.96 , Out of the title race Seed 3 Tet2 Holiday 124.50 , Goes on
+            - listitem: Seed 1 Pukachu 162.10, Goes on Seed 4 Mr. Steinfeld & Sons 80.30, Out of the title race
+            - listitem: Seed 2 To Infinity and Bijan 106.96, Out of the title race Seed 3 Tet2 Holiday 124.50, Goes on
         - listitem:
           - heading "Final · Wk 17" [level=3]
           - list:
-            - listitem: Final · 17 Seed 1 Pukachu 80.04 , Finishes 2nd Seed 3 Tet2 Holiday 143.92 , Champion
+            - listitem: Seed 1 Pukachu 80.04, Finishes 2nd Seed 3 Tet2 Holiday 143.92, Champion
       - heading "Place games" [level=3]
       - list "Place games":
-        - listitem: 5th place · 16 Seed 5 TOP HEAVY 142.46 , Finishes 5th Seed 6 Lil Fridge 132.30 , Finishes 6th
-        - listitem: 3rd place · 17 Seed 4 Mr. Steinfeld & Sons 77.58 , Finishes 4th Seed 2 To Infinity and Bijan 127.18 , Finishes 3rd
+        - listitem: 5th place · Wk 16 Seed 5 TOP HEAVY 142.46, Finishes 5th Seed 6 Lil Fridge 132.30, Finishes 6th
+        - listitem: 3rd place · Wk 17 Seed 4 Mr. Steinfeld & Sons 77.58, Finishes 4th Seed 2 To Infinity and Bijan 127.18, Finishes 3rd
       - heading "Week 17 games" [level=3]
       - list "Week 17 games":
         - listitem:
@@ -231,21 +231,21 @@ state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the comma
         - listitem:
           - heading "Round 1 · Wk 15" [level=3]
           - list:
-            - listitem: Round 1 · 15 Seed 9 Woody's World 158.90 , Safe Seed 8 Lieutenant Dan's Legs 137.92 , One step closer to last
-            - listitem: Round 1 · 15 Seed 7 Super Lamario Bros 142.80 , Safe Seed 10 Worst Chase Scenario 101.40 , One step closer to last
+            - listitem: Seed 9 Woody's World 158.90, Safe Seed 8 Lieutenant Dan's Legs 137.92, One step closer to last
+            - listitem: Seed 7 Super Lamario Bros 142.80, Safe Seed 10 Worst Chase Scenario 101.40, One step closer to last
         - listitem:
           - heading "Round 2 · Wk 16" [level=3]
           - list:
-            - listitem: Round 2 · 16 Seed 12 Hooked on BoNix 89.08 , One step closer to last Seed 8 Lieutenant Dan's Legs 126.28 , Safe
-            - listitem: Round 2 · 16 Seed 11 toot toot 70.00 , One step closer to last Seed 10 Worst Chase Scenario 102.50 , Safe
+            - listitem: Seed 12 Hooked on BoNix 89.08, One step closer to last Seed 8 Lieutenant Dan's Legs 126.28, Safe
+            - listitem: Seed 11 toot toot 70.00, One step closer to last Seed 10 Worst Chase Scenario 102.50, Safe
         - listitem:
-          - heading "Last place game · Wk 17" [level=3]
+          - heading "Last place · Wk 17" [level=3]
           - list:
-            - listitem: Last place game · 17 Seed 12 Hooked on BoNix $25 102.90 , Finishes 11th Seed 11 toot toot $50 66.50 , Last place
+            - listitem: Seed 12 Hooked on BoNix $25, 102.90, Finishes 11th Seed 11 toot toot $50, 66.50, Last place
       - heading "Place games" [level=3]
       - list "Place games":
-        - listitem: 7th place · 16 Seed 9 Woody's World 137.96 , Finishes 7th Seed 7 Super Lamario Bros 94.54 , Finishes 8th
-        - listitem: 9th place · 17 Seed 8 Lieutenant Dan's Legs 88.26 , Finishes 10th Seed 10 Worst Chase Scenario 94.94 , Finishes 9th
+        - listitem: 7th place · Wk 16 Seed 9 Woody's World 137.96, Finishes 7th Seed 7 Super Lamario Bros 94.54, Finishes 8th
+        - listitem: 9th place · Wk 17 Seed 8 Lieutenant Dan's Legs 88.26, Finishes 10th Seed 10 Worst Chase Scenario 94.94, Finishes 9th
       - heading "Week 17 games" [level=3]
       - list "Week 17 games":
         - listitem:
@@ -341,10 +341,10 @@ state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the comma
 $ bin/verify browser expect --role list --name 'Final places'
 ok: role list "Final places" is visible
 $ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/final-places.png
-ok: wrote a 390x660 shot of http://127.0.0.1:54358/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/final-places.png
+ok: wrote a 390x660 shot of http://127.0.0.1:57463/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/final-places.png
 $ bin/verify browser scroll --to end
 ok: scrolled to the end of the page
-state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the command:
+state: the ARIA snapshot of http://127.0.0.1:57463/2025/week-17/ after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -368,21 +368,21 @@ state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the comma
         - listitem:
           - heading "Round 1 · Wk 15" [level=3]
           - list:
-            - listitem: Round 1 · 15 Seed 4 Mr. Steinfeld & Sons 98.12 , Goes on Seed 5 TOP HEAVY 69.26 , Out of the title race
-            - listitem: Round 1 · 15 Seed 6 Lil Fridge 80.80 , Out of the title race Seed 3 Tet2 Holiday 115.80 , Goes on
+            - listitem: Seed 4 Mr. Steinfeld & Sons 98.12, Goes on Seed 5 TOP HEAVY 69.26, Out of the title race
+            - listitem: Seed 6 Lil Fridge 80.80, Out of the title race Seed 3 Tet2 Holiday 115.80, Goes on
         - listitem:
           - heading "Semifinals · Wk 16" [level=3]
           - list:
-            - listitem: Semifinal · 16 Seed 1 Pukachu 162.10 , Goes on Seed 4 Mr. Steinfeld & Sons 80.30 , Out of the title race
-            - listitem: Semifinal · 16 Seed 2 To Infinity and Bijan 106.96 , Out of the title race Seed 3 Tet2 Holiday 124.50 , Goes on
+            - listitem: Seed 1 Pukachu 162.10, Goes on Seed 4 Mr. Steinfeld & Sons 80.30, Out of the title race
+            - listitem: Seed 2 To Infinity and Bijan 106.96, Out of the title race Seed 3 Tet2 Holiday 124.50, Goes on
         - listitem:
           - heading "Final · Wk 17" [level=3]
           - list:
-            - listitem: Final · 17 Seed 1 Pukachu 80.04 , Finishes 2nd Seed 3 Tet2 Holiday 143.92 , Champion
+            - listitem: Seed 1 Pukachu 80.04, Finishes 2nd Seed 3 Tet2 Holiday 143.92, Champion
       - heading "Place games" [level=3]
       - list "Place games":
-        - listitem: 5th place · 16 Seed 5 TOP HEAVY 142.46 , Finishes 5th Seed 6 Lil Fridge 132.30 , Finishes 6th
-        - listitem: 3rd place · 17 Seed 4 Mr. Steinfeld & Sons 77.58 , Finishes 4th Seed 2 To Infinity and Bijan 127.18 , Finishes 3rd
+        - listitem: 5th place · Wk 16 Seed 5 TOP HEAVY 142.46, Finishes 5th Seed 6 Lil Fridge 132.30, Finishes 6th
+        - listitem: 3rd place · Wk 17 Seed 4 Mr. Steinfeld & Sons 77.58, Finishes 4th Seed 2 To Infinity and Bijan 127.18, Finishes 3rd
       - heading "Week 17 games" [level=3]
       - list "Week 17 games":
         - listitem:
@@ -400,21 +400,21 @@ state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the comma
         - listitem:
           - heading "Round 1 · Wk 15" [level=3]
           - list:
-            - listitem: Round 1 · 15 Seed 9 Woody's World 158.90 , Safe Seed 8 Lieutenant Dan's Legs 137.92 , One step closer to last
-            - listitem: Round 1 · 15 Seed 7 Super Lamario Bros 142.80 , Safe Seed 10 Worst Chase Scenario 101.40 , One step closer to last
+            - listitem: Seed 9 Woody's World 158.90, Safe Seed 8 Lieutenant Dan's Legs 137.92, One step closer to last
+            - listitem: Seed 7 Super Lamario Bros 142.80, Safe Seed 10 Worst Chase Scenario 101.40, One step closer to last
         - listitem:
           - heading "Round 2 · Wk 16" [level=3]
           - list:
-            - listitem: Round 2 · 16 Seed 12 Hooked on BoNix 89.08 , One step closer to last Seed 8 Lieutenant Dan's Legs 126.28 , Safe
-            - listitem: Round 2 · 16 Seed 11 toot toot 70.00 , One step closer to last Seed 10 Worst Chase Scenario 102.50 , Safe
+            - listitem: Seed 12 Hooked on BoNix 89.08, One step closer to last Seed 8 Lieutenant Dan's Legs 126.28, Safe
+            - listitem: Seed 11 toot toot 70.00, One step closer to last Seed 10 Worst Chase Scenario 102.50, Safe
         - listitem:
-          - heading "Last place game · Wk 17" [level=3]
+          - heading "Last place · Wk 17" [level=3]
           - list:
-            - listitem: Last place game · 17 Seed 12 Hooked on BoNix $25 102.90 , Finishes 11th Seed 11 toot toot $50 66.50 , Last place
+            - listitem: Seed 12 Hooked on BoNix $25, 102.90, Finishes 11th Seed 11 toot toot $50, 66.50, Last place
       - heading "Place games" [level=3]
       - list "Place games":
-        - listitem: 7th place · 16 Seed 9 Woody's World 137.96 , Finishes 7th Seed 7 Super Lamario Bros 94.54 , Finishes 8th
-        - listitem: 9th place · 17 Seed 8 Lieutenant Dan's Legs 88.26 , Finishes 10th Seed 10 Worst Chase Scenario 94.94 , Finishes 9th
+        - listitem: 7th place · Wk 16 Seed 9 Woody's World 137.96, Finishes 7th Seed 7 Super Lamario Bros 94.54, Finishes 8th
+        - listitem: 9th place · Wk 17 Seed 8 Lieutenant Dan's Legs 88.26, Finishes 10th Seed 10 Worst Chase Scenario 94.94, Finishes 9th
       - heading "Week 17 games" [level=3]
       - list "Week 17 games":
         - listitem:
@@ -508,6 +508,6 @@ state: the ARIA snapshot of http://127.0.0.1:54358/2025/week-17/ after the comma
         - listitem
   - alert
 $ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/final-places-end.png
-ok: wrote a 390x660 shot of http://127.0.0.1:54358/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/final-places-end.png
+ok: wrote a 390x660 shot of http://127.0.0.1:57463/2025/week-17/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-13/final-places-end.png
 $ bin/verify browser close
-ok: closed the webkit session at http://127.0.0.1:54358/2025/week-17/
+ok: closed the webkit session at http://127.0.0.1:57463/2025/week-17/
