@@ -1,0 +1,5 @@
+$ sh -c 'tr '\''\r'\'' '\''\n'\'' < .scratch/pstack-checks/pr-5/evidence/AT-12/2-mutation/output.txt | grep -E '\''[0-9]+/[0-9]+ '\'' | tail -1'
+--- stdout
+⠇ 498/498  🎉 397 🫥 0  ⏰ 2  🤔 0  🙁 99  🔇 0  🧙 0
+--- stderr
+exit code: 0
