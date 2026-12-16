@@ -433,9 +433,11 @@ export function PowerRankings({
           game at half the weight, and the all-play record, and it carries 60 percent of the score.
           Pts ranks scoring: points for and the all-play record.
         </p>
-        <p className="mt-sp-3 text-lead leading-body text-mute mb-0">
-          Playoff odds from 5,000 simulated seasons.
-        </p>
+        {!final && (
+          <p className="mt-sp-3 text-lead leading-body text-mute mb-0">
+            Playoff odds from 5,000 simulated seasons.
+          </p>
+        )}
       </Chapter>
     </>
   );

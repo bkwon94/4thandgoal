@@ -357,6 +357,14 @@ describe("The final week", () => {
     expect(screen.queryByText("The ranking ends with the regular season.")).toBeNull();
   });
 
+  it("hides the line on the playoff odds on the final week, and an earlier week keeps it", () => {
+    render(<PowerRankings weeks={rankings.weeks} avatars={avatars} finalWeek={lastWeek.week} />);
+    const line = "Playoff odds from 5,000 simulated seasons.";
+    expect(screen.queryByText(line)).toBeNull();
+    fireEvent.click(chip(firstWeek.week));
+    expect(screen.getByText(line)).toBeTruthy();
+  });
+
   it("shows no Final label while the regular season runs", () => {
     render(<PowerRankings weeks={rankings.weeks} avatars={avatars} />);
     expect(screen.queryByText("Final")).toBeNull();
