@@ -154,6 +154,8 @@ export const weekPageSchema = z.object({
   schema_version: z.literal(2),
   season: z.number(),
   week: z.number(),
+  /* The edition names the sections of the page. A file with no edition is regular. */
+  edition: z.enum(["regular"]).optional(),
   dates: z.string(),
   publish_date: z.string(),
   summary: z.string(),

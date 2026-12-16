@@ -150,6 +150,7 @@ def build_context(
     return {
         "season": data.season,
         "week": data.week,
+        "edition": data.edition,
         "dates": data.dates,
         "publish_date": data.publish_date,
         "teams": teams,

@@ -416,9 +416,15 @@ class Chapter(BaseModel):
     callback_ids: list[str] = []
 
 
+# The ordered list of the sections of a weekly report. GLOSSARY.md, "Edition".
+Edition = Literal["regular"]
+
+
 class WeekData(BaseModel):
     season: int
     week: int
+    # A facts file with no edition key is regular.
+    edition: Edition = "regular"
     dates: str
     publish_date: str
     teams: dict[int, Team]

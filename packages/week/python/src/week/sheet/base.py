@@ -11,6 +11,7 @@ from league.client import Client
 from league.lineup import allowed_positions, fill_slots
 from league.models import (
     ChartValues,
+    Edition,
     History,
     NflverseWeek,
     OddsResult,
@@ -56,6 +57,12 @@ SENTENCE_RANGES = {
     "median": (2, 4),
     # The third sentence leaves room for the swing of the Must Watch games. The byes next week need up to three more.
     "next_week": (2, 6),
+}
+
+# The chapters that get facts and text in each edition, in their order. "recap" stands for the recap of each game.
+# The chapters of the chapter port come after them.
+EDITION_CHAPTERS: dict[Edition, tuple[str, ...]] = {
+    "regular": ("motw", "game_changer", "awards", "position_leaders", "recap", "median", "next_week"),
 }
 
 
@@ -169,6 +176,7 @@ class Context:
         sources: Sequence[ChapterSource] = (),
     ) -> None:
         self.week = week
+        self.edition: Edition = "regular"
         # The chapter list and the rankings chapter take only the context, so they read the team count from it.
         self.client = client
         # The chapters that other packages give the week, through the chapter port. The odds come from them too.
