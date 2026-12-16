@@ -32,7 +32,7 @@ def test_parse_week_lines_have_projection(fixture_raw_dir):
 
 def test_unknown_player_falls_back_to_id(fixture_raw_dir):
     raw = load_raw(fixture_raw_dir)
-    raw.players.pop("8183")  # Brock Purdy
+    raw.players.pop("8183")
     wk = parse_week(raw)
     lines = [line for m in wk.matchups for s in (m.a, m.b) for line in s.lines]
     purdy = next(line for line in lines if line.player_id == "8183")
@@ -144,20 +144,17 @@ def test_the_injuries_hold_each_rostered_player_with_an_injury_status(fixture_ra
 
 def test_the_pool_is_the_projected_players_on_no_roster_with_a_position(fixture_raw_dir):
     raw = load_raw(fixture_raw_dir)
-    # The recorded projections file holds only rostered players, so the pool is the players added here.
     assert raw.projections_ahead is not None
     raw.projections_ahead[0].projections.update({"fa1": 12.0, "no_position": 8.0})
     raw.players.update({"fa1": {"position": "QB"}, "no_position": {}})
     assert parse_week(raw).pool == {"fa1": "QB"}
 
 
-# Jaxon Smith-Njigba starts in week 6. Sleeper projects him 15.82 standard, 19.15 half-PPR, and 22.48 full PPR.
 JSN = "9488"
 
 
 @pytest.mark.parametrize(("key", "projection"), [("pts_std", 15.82), ("pts_half_ppr", 19.15), ("pts_ppr", 22.48)])
 def test_the_points_key_of_the_league_chooses_the_projection_of_a_line(fixture_raw_dir, key, projection):
-    # AT-14: a full PPR league reads the pts_ppr projection of a WR.
     wk = parse_week(load_raw(fixture_raw_dir), points_key=key)
     assert next(line for line in week_lines(wk) if line.player_id == JSN).projection == projection
 
@@ -169,10 +166,8 @@ def test_the_points_key_of_the_league_chooses_the_projections_of_a_past_week(fix
 
 
 def test_a_team_name_loses_the_spaces_around_it_where_the_league_reads_it():
-    # NorCal has the Sleeper team name "Skol Daddy " with a trailing space.
     user = RawUser.model_validate({"user_id": "1", "display_name": " owner ", "metadata": {"team_name": "Skol Daddy "}})
     assert team_name(user) == "Skol Daddy"
     assert team_name(user.model_copy(update={"metadata": None})) == "owner"
-    # A saved facts file of an older build holds the name with the space, and the load strips it too.
     saved = Team(roster_id=1, name="Skol Daddy ", owner="o", avatar_url=None, wins=3, losses=5, points_for=1.0)
     assert saved.name == "Skol Daddy"

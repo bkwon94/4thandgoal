@@ -10,7 +10,6 @@ from cornerstone_api.start_sit import LiveWeek
 from cornerstone_api.week_lineup import CANNOT_PLAY_STATUSES, QUESTIONABLE
 from league.lineup import BENCH_SLOTS
 
-# The id that Sleeper gives an empty starting slot.
 EMPTY_SLOT = "0"
 
 

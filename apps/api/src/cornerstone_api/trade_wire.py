@@ -13,8 +13,6 @@ from league.parse import parse_trades
 
 router = APIRouter()
 
-# All phones share one Sleeper read in each window. At the dinner the phones poll every 10 s, so the window keeps the
-# reads of Sleeper at 12 a minute, far under its limit of 1000.
 TRADE_WIRE_CACHE_SECONDS = 5
 
 
@@ -40,15 +38,12 @@ def _team(roster_id: int, trade: Trade, teams: dict[int, dict], players: dict[st
 
 
 def _build(sources: Sources, served: analyzer_routes.Served, season: int) -> dict:
-    # Sleeper moves to the next leg before the banner ends, one day after the Lock, so the Lock caps the leg.
     lock = served.client.lock
     leg, transactions = sources.fetch_transactions(served.client.current_league_id, until=lock)
-    # Sleeper gives one leg, but a transaction of another leg never belongs in the list of this one.
     trades = sorted(parse_trades([each for each in transactions if each.leg == leg]),
                     key=lambda trade: trade.accepted or trade.created, reverse=True)
     roster_teams = analyzer_routes.teams(season, served)["teams"]
     teams = {team["roster_id"]: team for team in roster_teams}
-    # Every player of a trade is on a roster before or after it, so the cached rosters name each one.
     players = {player["player_id"]: player for team in roster_teams for player in team["players"]}
     return {"leg": leg, "trades": [
         {
@@ -69,6 +64,5 @@ def trades(request: Request, served: analyzer_routes.ServedClient, season: int |
     check_season(season, current)
     wire = request.app.state.trade_wires[slug].get_or_build(
         current, lambda: _build(request.app.state.sources[slug], served, current))
-    # A new trade moves players, so the fair warm-up asks the fair questions of the offers that hold them (decision 19).
     request.app.state.fair_warmer.trades_seen(slug, [trade["transaction_id"] for trade in wire["trades"]])
     return wire

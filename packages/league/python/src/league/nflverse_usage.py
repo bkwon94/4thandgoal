@@ -10,17 +10,12 @@ from league.models import TeamWeek, UsageWeek
 from league.nflverse_rows import _number, _rows, _sleeper_team, _yardline
 from league.numbers import round_half_up
 
-# The play types of an offensive play. A kneel, a spike, a penalty with no play, and a kick are not plays.
 PLAY_TYPES = ("pass", "run")
-# The play by play columns the two readers use. A play keeps only these, so the plays of a season fit in memory.
 PLAY_COLUMNS = ("week", "posteam", "two_point_attempt", "pass", "rush", "receiver_player_id", "rusher_player_id",
                 "yardline_100", "success", "down", "score_differential", "qtr", "game_seconds_remaining", "epa",
                 "pass_oe")
-# A target or a carry at this yard line or closer to the end zone is a red zone touch.
 RED_ZONE_YARDS = 20
-# A neutral down: the score is within this many points either way.
 NEUTRAL_SCORE = 7
-# Game seconds left at the two-minute warning of the first half.
 HALF_TWO_MINUTES_SECONDS = 1800 + 120
 
 
@@ -66,7 +61,6 @@ def read_snaps(
         row_week = _regular_week(row, "game_type")
         pid = sleeper_of_pfr.get(row["pfr_player_id"])
         if row_week is not None and pid is not None and first_week <= row_week <= week:
-            # nflverse writes the snap share as a fraction, such as 0.71.
             out[(pid, row_week)] = SnapWeek(snaps=int(_number(row["offense_snaps"])),
                                             share=int(round_half_up(100 * _number(row["offense_pct"]))),
                                             team=_sleeper_team(row["team"]))

@@ -15,16 +15,15 @@ PIPELINE = ["pipeline-parallel", "pipeline-serial"]
 TRACKER = ["apps/pipeline/tests/test_rule_tracker.py", "apps/site/src/tracker-rule.test.ts"]
 README = ["apps/pipeline/tests/test_rule_readmes.py", "apps/site/src/readme-rule.test.ts"]
 HARNESS = ["apps/pipeline/tests/test_rule_harness.py"]
+COMMENTS = "apps/pipeline/tests/test_rule_comments.py"
 
 
 class TheRecords(unittest.TestCase):
     def test_a_scratch_file_selects_only_the_tracker_and_readme_rule_tests(self):
-        # AT-7.
         selection = select(REPO, [".scratch/fast-loop/MAP.md"])
         self.assertEqual((selection.groups, selection.tests, selection.full), ([], sorted(TRACKER + README), False))
 
     def test_the_glossary_and_an_adr_select_no_test_and_the_evidence_checks_call_them_records(self):
-        # AT-8 and AT-42.
         for path in ("GLOSSARY.md", "docs/adr/0033-quick-runs.md"):
             with self.subTest(path=path):
                 selection = select(REPO, [path])
@@ -45,12 +44,21 @@ class TheRecords(unittest.TestCase):
         selection = select(REPO, ["apps/api/AGENTS.md"])
         self.assertEqual((selection.groups, selection.tests), (["api"], sorted(README + HARNESS)))
 
+    def test_a_python_file_outside_the_pipeline_selects_the_comment_rule_test(self):
+        for path in ("apps/api/src/cornerstone_api/app.py", "packages/week/python/src/week/writer.py",
+                     "scripts/select_rule.py"):
+            with self.subTest(path=path):
+                self.assertIn(COMMENTS, select(REPO, [path]).tests)
+
+    def test_a_python_file_under_scratch_selects_no_comment_rule_test(self):
+        self.assertNotIn(COMMENTS, select(REPO, [".scratch/a/probe.py"]).tests)
+
     def test_a_record_beside_a_member_file_adds_its_readers(self):
         selection = select(REPO, [".scratch/a.md", "GLOSSARY.md", "apps/api/src/cornerstone_api/app.py"])
-        self.assertEqual((selection.groups, selection.tests), (["api"], sorted(TRACKER + README)))
+        self.assertEqual((selection.groups, selection.tests), (["api"], sorted(TRACKER + README + [COMMENTS])))
 
     def test_each_test_file_of_the_rule_exists(self):
-        for path in TRACKER + README + HARNESS:
+        for path in TRACKER + README + HARNESS + [COMMENTS]:
             with self.subTest(path=path):
                 self.assertTrue((REPO / path).is_file())
 
@@ -58,7 +66,7 @@ class TheRecords(unittest.TestCase):
 class TheMembers(unittest.TestCase):
     def test_a_pipeline_file_selects_the_pipeline_groups_and_the_api_that_needs_it(self):
         selection = select(REPO, ["apps/pipeline/src/cornerstone/cli.py"])
-        self.assertEqual((selection.groups, selection.tests, selection.full), (PIPELINE + ["api"], [], False))
+        self.assertEqual((selection.groups, selection.tests, selection.full), (PIPELINE + ["api"], [COMMENTS], False))
 
 
     def test_a_site_file_selects_the_site_unit_group_only(self):
@@ -88,7 +96,6 @@ class TheFullSet(unittest.TestCase):
         return SITE + PIPELINE + ["api"] + packages
 
     def test_each_shared_file_selects_every_group(self):
-        # AT-6, plus a root path of code that no rule knows, so the rule fails safe.
         for path in ("pnpm-lock.yaml", "uv.lock", ".github/workflows/check.yml", "Makefile", "apps/site/bunfig.toml",
                      "apps/site/test/preload.ts", "packages/design/site/tokens.css", "scripts/scope.py",
                      ".claude/plugin/skills/fix/SKILL.md", "clients/cpc/brand.toml"):
@@ -98,7 +105,6 @@ class TheFullSet(unittest.TestCase):
                 self.assertEqual(selection.groups, self.every_group())
 
     def test_a_shared_test_helper_selects_each_package_whose_tests_import_it(self):
-        # AT-3. The api tests and the package tests reach apps/pipeline/tests through sys.path.
         selection = select(REPO, ["apps/pipeline/tests/fakes.py"])
         self.assertTrue(selection.full)
         for package in ("waiver", "league", "facts", "sim", "week"):
@@ -112,7 +118,6 @@ class TheFullSet(unittest.TestCase):
 
 class TheSitePaths(unittest.TestCase):
     def test_a_site_source_file_selects_the_site_unit_group_with_a_changed_base_and_no_other_group(self):
-        # AT-1. The full run on main runs the browser tests (ADR 0041).
         selection = select(REPO, ["apps/site/src/lib/config.ts"])
         self.assertEqual((selection.groups, selection.site_unit, selection.full), (["site-unit"], "changed", False))
         self.assertIn("apps/site/src/readme-rule.test.ts", selection.tests)
@@ -136,19 +141,16 @@ class TheSitePaths(unittest.TestCase):
         self.assertTrue(select(REPO, [".claude/plugin/skills/verify/flows.json"]).full)
 
     def test_a_fixture_that_a_site_test_reads_with_fs_selects_that_test(self):
-        # AT-4.
         selection = select(REPO, ["apps/site/src/fixtures/free-answer/block-list.sse"])
         self.assertIn("apps/site/src/app/front-door/answer-block.test.ts", selection.tests)
         self.assertEqual(selection.site_unit, "changed")
 
     def test_a_client_toml_file_selects_the_site_tests_that_read_it(self):
-        # AT-5. The pipeline and the api read client.toml too, and the client build writes it into the generated files.
         selection = select(REPO, ["clients/cpc/brand.toml"])
         self.assertIn("apps/site/src/app/brand-tokens.test.ts", selection.tests)
         self.assertTrue(selection.full)
 
     def test_a_weekly_publish_selects_the_client_data_tests_and_the_site_build_and_not_every_group(self):
-        # AT-9, with the paths of the publish commit 7c0c71ae "Week 11".
         selection = select(REPO, ["clients/norcal/published/2026/week-11/sim.json",
                                   "clients/norcal/published/2026/week-11/topics.json"])
         self.assertFalse(selection.full)
@@ -156,7 +158,6 @@ class TheSitePaths(unittest.TestCase):
         self.assertIn("apps/site/src/lib/data/published-files.test.ts", selection.tests)
 
     def test_a_publish_that_writes_build_selects_the_pipeline_and_not_every_group(self):
-        # P1: a weekly publish commits files under clients/<slug>/build/ too.
         selection = select(REPO, ["clients/cpc/build/2026/week-13/page.json"])
         self.assertFalse(selection.full)
         self.assertEqual(selection.groups, PIPELINE)

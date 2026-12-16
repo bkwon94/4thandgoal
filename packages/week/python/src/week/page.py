@@ -19,13 +19,10 @@ from week.sheet.base import AWARD_TITLES
 
 DEFAULT_AVATAR = "images/avatar-default.svg"
 DEFAULT_HEADSHOT = "images/headshot-default.svg"
-# The week folder sits two folders below the site root, so it reaches the default silhouette with this path.
 DEFAULT_AVATAR_PATH = f"../../{DEFAULT_AVATAR}"
 DEFAULT_HEADSHOT_PATH = f"../../{DEFAULT_HEADSHOT}"
 AVATAR_TIMEOUT = 10
-# The order of the four tiles on the page.
 TILE_KEYS = ("top_scorer", "mvb", "underperformer", "overachiever")
-# Bump this when a key in page.json changes meaning or leaves. A new key does not need a bump.
 PAGE_SCHEMA_VERSION = 2
 
 log = logging.getLogger(__name__)
@@ -46,7 +43,6 @@ def _sides(f: MatchupFacts, teams: dict) -> list[dict]:
 
 
 def _tile(bundle: Bundle, key: str, teams: dict) -> dict:
-    # A reader may not know the acronym, so the tile spells out MVB.
     title = "MVB · Most Valuable Benchwarmer" if key == "mvb" else AWARD_TITLES[key]
     award = next((a for a in bundle.data.awards if a.key == key), None)
     if award is None:
@@ -96,7 +92,6 @@ def _trades(bundle: Bundle, teams: dict, headshots: dict[str, str]) -> list[dict
                 if owner != rid:
                     continue
                 players.append({
-                    # A player with no lineup line has no name in the week data, so he shows under a plain label.
                     "name": bundle.data.trade_players.get(pid, "An unlisted player"),
                     "headshot": headshots.get(pid, DEFAULT_HEADSHOT_PATH),
                 })
@@ -108,7 +103,6 @@ def _trades(bundle: Bundle, teams: dict, headshots: dict[str, str]) -> list[dict
 
 def _leaders(bundle: Bundle, teams: dict) -> list[dict]:
     """One board per position, in lineup order, each with its leaders from first to fifth."""
-    # A board shows for each position the league starts, even when no one started at it.
     boards = {position: {"position": position, "rows": []} for position in bundle.data.leader_positions}
     for lead in bundle.data.leaders:
         boards[lead.position]["rows"].append({
@@ -193,8 +187,6 @@ def build_context(
     pick = data.pick
     pick_id = pick.matchup_id if pick is not None else None
     pick_facts = next((f for f in data.matchups if f.matchup_id == pick_id), None)
-    # Each chapter is written and checked alone, so the matchup of the week can fall back while the recap of
-    # the same game passes. The page then shows the passed recap, not one dull template line. The blurbs keep the fallback record.
     recap = blurbs.get(f"recap_{pick_id}")
     if "motw" in blurbs and blurbs["motw"].fallback and recap and not recap.fallback:
         text["motw"] = text[f"recap_{pick_id}"]
@@ -228,7 +220,6 @@ def build_context(
         "table": [{"standing": s, "team": teams[s.roster_id]} for s in data.table],
         "next": [
             {
-                # Each side is its team plus the players on bye next week. The site draws the bye line from them.
                 "a": {**teams[n.a].model_dump(), "byes": n.a_byes},
                 "b": {**teams[n.b].model_dump(), "byes": n.b_byes},
                 "must_watch": n.must_watch,
@@ -280,7 +271,6 @@ def _headshot_players(bundle: Bundle) -> list[tuple[str, bool]]:
     lines = [a.line for a in data.awards if a.key == "game_changer" or a.key in TILE_KEYS]
     lines += [lead.line for lead in data.leaders]
     players = [(line.player_id, is_def(line.player_id)) for line in lines]
-    # A trade holds player IDs and no lineup lines, so the ID alone tells a DEF apart.
     players += [(pid, is_def(pid)) for trade in data.trades for pid in trade.adds]
     return players
 
@@ -292,14 +282,13 @@ def _download_headshots(
     A failed download falls back to the default silhouette."""
     paths = {}
     for player_id, is_defense in _headshot_players(bundle):
-        # A player can hold an award, a leader row, and a trade chip, so each player is fetched once.
         if player_id in paths:
             continue
         paths[player_id] = DEFAULT_HEADSHOT_PATH
         content = fetch_bytes(headshot_url(player_id, is_defense))
         if content is None:
             continue
-        # The CDN serves PNG bytes, even under the .jpg name of a player URL.
+        # WARNING: The Sleeper CDN serves PNG bytes under a .jpg URL, so a .jpg file name breaks the image type.
         headshot_dir.mkdir(parents=True, exist_ok=True)
         write_bytes_atomic(headshot_dir / f"{player_id}.png", content)
         paths[player_id] = f"headshots/{player_id}.png"
@@ -332,8 +321,6 @@ def week_site_dir(site_dir: Path, bundle: Bundle) -> Path:
 
 def _write_page_json(context: dict, week_dir: Path) -> Path:
     """Write the render context as page.json, with the schema version first."""
-    # The context holds Pydantic models and dates. TypeAdapter(dict) turns them into plain values.
-    # The int keys of the teams and avatars become strings, as JSON needs.
     plain = TypeAdapter(dict).dump_python(context, mode="json")
     body = {"schema_version": PAGE_SCHEMA_VERSION, **plain}
     out = week_dir / "page.json"

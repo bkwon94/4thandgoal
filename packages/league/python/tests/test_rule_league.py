@@ -11,8 +11,6 @@ from rule_report import report
 ROOT = Path(__file__).resolve().parent.parent
 MARKER = suppressions.MARKER
 
-# The allow list of the league package, in the shape of the allow list of the pipeline. The key is the path from
-# packages/league/python.
 ALLOW: dict[tuple[str, str], str] = {
     ("src/league/live.py",
      f"except Exception as error:  # {MARKER}: BLE001 - the docstring says why: no error may stop the service"):
@@ -31,6 +29,5 @@ def test_the_allow_list_of_the_league_package_names_only_lines_that_exist():
 
 
 def test_each_readme_of_the_league_package_has_the_three_headings_and_is_short():
-    # The package README sits at packages/league/README.md, so the folder src/league holds none of its own.
     offenses = readmes._heading_offenses(ROOT) + readmes._length_offenses(ROOT)
     assert not offenses, report(offenses)

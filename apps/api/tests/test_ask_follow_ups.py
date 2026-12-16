@@ -12,11 +12,9 @@ from cornerstone_api.chat_turns import Turn
 from league.jev import JEV
 
 QUESTIONS = Path(__file__).parent / "fixtures" / "route-questions.json"
-# The turns of a start or sit answer, as the site sends them after "Start Golden or Mumpfield?".
 START_SIT_TURNS = [Turn(question="Start Golden or Mumpfield?",
                         answer="Start Konata Mumpfield. His 6.8 projection trails, but the read of his matchup is "
                                "better. Start the rest of your lineup by projection.")]
-# Each question, and whether its route must be a miss.
 CASES = [("you sure?", False), ("thank you", False), ("write me a poem", True)]
 
 

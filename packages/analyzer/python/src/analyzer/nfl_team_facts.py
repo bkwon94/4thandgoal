@@ -9,9 +9,7 @@ from league.nfl_teams import team_name
 from league.numbers import plural
 from league.snapshot import Snapshot
 
-# The positions that start on an offense. A defense or a kicker does not rise or fall with its offense.
 OFFENSE_POSITIONS = ("QB", "RB", "WR", "TE")
-# The text shows expected points per 100 plays, because per play the number is a hundredth and reads as zero.
 PLAYS = 100
 
 

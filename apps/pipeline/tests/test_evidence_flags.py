@@ -14,8 +14,6 @@ from cornerstone import cli, evidence_flags
 from cornerstone.evidence_questions import QUESTIONS, in_flow
 from league.jev_port import JevError, JevImage
 
-# The real files of deadline-week AT-37 at the commit 98d79f98: six still shots and one log. Its Then line asks that
-# the avatars light up one after another, and the real run of evidence-flags gave it a (b) flag.
 AT_37 = Path(__file__).parent / "fixtures" / "evidence_flags" / "deadline-week"
 
 ACCEPTANCE = """# Demo: acceptance tests
@@ -140,10 +138,8 @@ def test_every_real_shot_of_a_test_goes_to_jev_as_tiles_that_fit(tmp_path, capsy
     assert list(evidence["screenshots"]) == listed
     for path, tiles in evidence["screenshots"].items():
         sizes = _sizes(tiles)
-        # The list of each shot with its tile count and sizes is evidence of AT-10, so the run with -s prints it.
         print(path, len(tiles), sizes)
         assert sizes and all(_in_range(size) for size in sizes)
-    # Each text file goes in full.
     log = (AT_37 / "evidence" / "AT-37" / "measure.jsonl").read_text(encoding="utf-8")
     assert evidence["text_files"]["evidence/AT-37/measure.jsonl"] == log
 
@@ -180,7 +176,6 @@ def test_a_tall_wide_or_small_shot_is_scaled_and_cut_into_tiles_that_fit(tmp_pat
 
     shots = jev.requests[0].state["evidence"]["screenshots"]
     assert all(_in_range(size) for tiles in shots.values() for size in _sizes(tiles))
-    # 4000 px cuts at 1568 and 3136, and the last 864 px make a third tile.
     assert _sizes(shots["evidence/AT-1/tall.png"]) == [(375, 1568), (375, 1568), (375, 864)]
     assert _sizes(shots["evidence/AT-1/wide.png"]) == [(1568, 1102)]
     assert _sizes(shots["evidence/AT-1/small.png"]) == [(280, 280)]
@@ -207,8 +202,6 @@ def test_a_state_over_32_mib_sends_the_shots_that_fit_in_the_order_of_files_and_
 
 def test_a_state_over_the_token_limit_sends_the_shots_that_fit_in_the_order_of_files_and_logs_the_cut(
         tmp_path, capsys):
-    # Plain shots compress to a few KiB, so eight desktop tiles stay far under 32 MiB. At about one token per 380 px,
-    # each 1280 x 1568 tile costs about 5300 tokens, so eight of them pass the 32k tokens of one question.
     names = [f"shot-{n}.png" for n in range(1, 9)]
     folder = _one_test(tmp_path, ["steps.txt", *names])
     (folder / "evidence" / "AT-1" / "steps.txt").write_text("1. Open the page.\n", encoding="utf-8")
@@ -231,7 +224,6 @@ def test_a_state_over_the_token_limit_sends_the_shots_that_fit_in_the_order_of_f
 
 def test_a_text_state_over_the_limit_sends_the_text_files_that_fit_in_the_order_of_files_and_logs_the_cut(
         tmp_path, capsys):
-    # The token budget is 28,000 tokens at 3 bytes each, so the first log fits and the second passes the budget.
     folder = _one_test(tmp_path, ["first.txt", "second.txt", "third.txt"])
     (folder / "evidence" / "AT-1" / "first.txt").write_text("1. Open the page.\n" * 1000, encoding="utf-8")
     (folder / "evidence" / "AT-1" / "second.txt").write_text("x" * 100_000, encoding="utf-8")
@@ -349,7 +341,6 @@ def test_an_observation_of_three_sentences_gets_one_d_question_per_sentence(tmp_
         "Observation: At 00:40 ET the check answered no match.", f"Observation: {THREE_SENTENCES}"))
 
     def answer(key, question, state):
-        # Each sentence reports a result. Only the third one is in no file.
         if key.startswith("d_shown_"):
             return 0.05 if "17 s" in str(question.instructions) else 0.95
         return 0.95 if key.startswith(("a_", "d_rel_")) else 0.05
@@ -384,7 +375,6 @@ def test_the_command_asks_only_the_questions_in_the_flow(tmp_path, capsys):
 
 
 def test_a_shot_with_the_then_text_cut_off_gets_a_c_flag_with_one_question_per_shot(tmp_path, capsys, monkeypatch):
-    # (c) may be out of the flow after the eval, so the test asks every question of the module.
     monkeypatch.setattr(evidence_flags, "in_flow", lambda: QUESTIONS)
     names = ["tuesday-375-light.png", "tuesday-1280-light.png"]
     folder = _one_test(tmp_path, names)
@@ -392,7 +382,6 @@ def test_a_shot_with_the_then_text_cut_off_gets_a_c_flag_with_one_question_per_s
         _png(folder / "evidence" / "AT-1" / name, 375, 600)
 
     def answer(key, question, state):
-        # Only the phone shot cuts the text of the Then line.
         if key.startswith("c_"):
             return 0.95 if "375" in str(question.instructions) else 0.05
         return 0.95 if key.startswith(("a_", "d_shown")) else 0.05

@@ -25,20 +25,14 @@ from league.ranks import OUT_STATUSES, STATUS_WORDS
 from league.standings_table import season_records, standings_order, week_median
 from managers.grade import ManagerGrade
 
-# The time zone of a season with no league time zone, such as in a test.
 UTC_ZONE = ZoneInfo("UTC")
-# The stat keys of a game log line, by the plain name that the tool shows. A key missing from a line is a zero.
 GAME_STATS = {
     "pass_yards": "pass_yd", "pass_tds": "pass_td", "interceptions": "pass_int", "rush_attempts": "rush_att",
     "rush_yards": "rush_yd", "rush_tds": "rush_td", "targets": "rec_tgt", "receptions": "rec", "rec_yards": "rec_yd",
     "rec_tds": "rec_td", "fumbles_lost": "fum_lost",
 }
-# A player search lists at most this many names, so a short query gives a short pick.
 PLAYER_MATCHES = 5
-# A query word, such as "bijan" of "Bijan Robinson".
 WORD = re.compile(r"[a-z0-9']+")
-# What each field of the roster grades means. The meanings ride in the tool result, so Claude and the check of each
-# sentence read the same meaning beside the same numbers. A meaning only in the instructions never reaches the check.
 GRADE_MEANINGS = {
     "grade": "The roster grade letter of the team, the same grade as the managers page. A is the best letter, then B, "
              "C, and D. More than one team can hold the same letter.",
@@ -51,9 +45,6 @@ GRADE_MEANINGS = {
              "managers page is from the last week of the weekly build, so it can differ.",
 }
 
-# What the rank fields of the standings mean. A standings result holds two ranks, and the teams come in the order of
-# the standings, so without these meanings a row of a list by points reads against the wrong rank (H29). The order by
-# points rides as its own field too, so the check never sorts close totals by eye.
 STANDINGS_MEANINGS = {
     "rank": "The place of the team in the standings, by record, from 1 to 12. The teams are in this order.",
     "points_for": "The fantasy points that the team scored this season, through `through_week`.",
@@ -63,7 +54,6 @@ STANDINGS_MEANINGS = {
 }
 
 
-# What the fields of the results of a playoff week mean.
 PLAYOFF_MEANINGS = {
     "bracket": "The winners bracket plays for the title. The toilet bowl plays for last place.",
     "goes_on": "The team that goes on from the game. In the winners bracket the higher score goes on. In the toilet "
@@ -74,7 +64,6 @@ PLAYOFF_MEANINGS = {
 OTHER_TEAM_WAITS = "The other team of this game waits for a result from Sleeper."
 
 
-# What the status fields of a player mean, in the tool result, so the check reads "cannot play now" beside the field.
 STATUS_MEANINGS = {
     "status": "The status of the player on the injury report now, such as \"out\" or \"on IR\". \"healthy\" means "
               "the report lists no status.",
@@ -112,20 +101,11 @@ class SeasonData:
     history_root: Path
     points_key: str
     median_game: bool
-    # The last week of the regular season. The records stop there, and each later week is a playoff week.
     last_regular_week: int
     fetch_raw: Callable[[], RawWeek]
-    # The live roster grades, as stack_up reads them. They load only when a tool reads them, because the live league
-    # costs a snapshot load.
     fetch_grades: Callable[[], LeagueGrades] | None = None
-    # The Sleeper DEF projections of one week of a season, which the NFL game card reads. None in a test that reads no
-    # NFL game.
     fetch_def_projections: Callable[[int, int], list[dict]] | None = None
-    # The time zone of the league, so a day of the moves reads as the managers read it.
     tz: ZoneInfo = UTC_ZONE
-    # Your team, the folder of the client with its published weeks, the facts of a personal Topic of a roster from the
-    # live league that stack_up reads, and the live week of Start or sit. The Topic blocks of free_topic read them, and
-    # None in a test that reads no Topic block.
     roster_id: int | None = None
     client_folder: Path | None = None
     fetch_personal: Callable[[PersonalTopic, int], PersonalFacts] | None = None
@@ -170,8 +150,6 @@ def _no_week(data: SeasonData, week: int) -> dict:
 def standings(data: SeasonData) -> dict:
     """The record, the points for with its rank, and the points against of each team over the saved weeks, in the
     order of the standings."""
-    # The records need every week from 1, so a gap in the saved weeks ends the table before it. No playoff game
-    # changes a record, so the table ends at the last regular week.
     through = 0
     while through + 1 in data.history.weeks and through < data.last_regular_week:
         through += 1
@@ -190,7 +168,6 @@ def standings(data: SeasonData) -> dict:
                 elif week.scores[mine] < week.scores[theirs]:
                     head[mine][1] += 1
     order = standings_order(records)
-    # The rank by points for is its own field, so "third in points" reads from the data and not from a sort by eye.
     by_points = {rid: rank for rank, rid in enumerate(sorted(records, key=lambda r: -records[r][2]), start=1)}
     return {
         "through_week": through,
@@ -271,7 +248,7 @@ def week_moves(data: SeasonData, week: int) -> dict:
         {"teams": [_team(data, rid) for rid in trade.roster_ids],
          "players_moved": [{"player": data.name(pid), "to": _team(data, to), "from": _team(data, trade.drops.get(pid, to))}
                            for pid, to in trade.adds.items()],
-         # Sleeper keeps the first owner of a pick in roster_id, and the roster that receives it in owner_id.
+         # WARNING: Sleeper keeps the original owner of a traded pick in roster_id and the receiver in owner_id; roster_id names the wrong team.
          "draft_picks": [f"{pick.season} round {pick.round} to {_team(data, pick.owner_id)}" for pick in trade.draft_picks]}
         for trade in past.trades
     ]
@@ -337,7 +314,6 @@ def player_log(data: SeasonData, player: str) -> dict:
     """The game log of one NFL player over the saved weeks: the fantasy points and the main stats of each week, and the
     team of the league that held him each week."""
     found = _matches(data, player)
-    # A player with a stat line this season comes first, so "Josh Allen" finds the quarterback who plays.
     found.sort(key=lambda pid: -_season_points(data, pid))
     if not found:
         return {"error": f"No NFL player is named {player}."}

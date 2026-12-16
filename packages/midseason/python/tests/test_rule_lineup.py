@@ -18,17 +18,14 @@ def _week(number: int, points: dict[str, float], starters: dict[int, list[str]])
 
 
 HISTORY = History(week=2, weeks={
-    # One starts r2 and w1 over r1: 10 + 5 + 4 = 19 against 20, but q1, r1, and w1 make 10 + 12 + 5 = 27.
     1: _week(1, {"q1": 10, "r1": 12, "r2": 4, "w1": 5, "q2": 8, "r3": 6, "w2": 6},
              {1: ["q1", "r2", "w1"], 2: ["q2", "r3", "w2"]}),
-    # One starts its best lineup and wins, so the week has no Bench points.
     2: _week(2, {"q1": 10, "r1": 12, "r2": 4, "w1": 5, "q2": 8, "r3": 6, "w2": 6},
              {1: ["q1", "r1", "w1"], 2: ["q2", "r3", "w2"]}),
 })
 
 
 def _teams():
-    # The history holds no positions, so the positions of the players file stand in.
     return {team.roster_id: team for team in lineup_choices(HISTORY, 2, NAMES, SLOTS, POSITIONS).teams}
 
 

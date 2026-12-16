@@ -37,14 +37,12 @@ class SellPickOut(BaseModel):
 
     player_id: str
     headline: str
-    # The count sits in the description, so the model reads it in the schema. The guard checks it and retries.
     bullets: list[Bullet] = Field(description=f"{MIN_BULLETS} to {MAX_BULLETS} Bullets")
 
 
 class SellHighOut(BaseModel):
     """The structured output of the sell high call: up to 3 picks, or no pick and a plain line that says why."""
 
-    # The count is a description only, as with the Bullets: the guard checks it.
     picks: list[SellPickOut] = Field(description=f"Up to {MAX_PICKS} picks, best first")
     none_line: str | None
 
@@ -152,8 +150,6 @@ def pick_sells(roster_id: int, snapshot: Snapshot, *, jev: Jev, news: NewsFeed, 
     if out is None:
         raise SellHighFailed("The Advisor gave no sell high pick that passed the guards in two calls.")
     stage("Checked each number of the picks")
-    # The Jev checks run on every Bullet in one request, as on the read of one trade. They only log, so no answer and
-    # no failure ever blocks a pick.
     log_read_jev_checks([_PickSide(roster_id=roster_id, bullets=[b for pick in out.picks for b in pick.bullets])],
                         facts, jev)
     picks = [SellPick(player_id=pick.player_id, headline=pick.headline, bullets=read_bullets(pick.bullets, facts))

@@ -32,15 +32,12 @@ from week.sheet.assemble import read_bundle
 
 FIXTURE = Path(__file__).parent / "fixtures" / "playoffs-2025"
 SEASON = 2025
-# The final places of CPC 2025 on Sleeper, from 1st to 12th.
 FINAL_PLACES = [
     "Tet2 Holiday", "Pukachu", "To Infinity and Bijan", "Mr. Steinfeld & Sons", "TOP HEAVY", "Lil Fridge",
     "Woody's World", "Super Lamario Bros", "Worst Chase Scenario", "Lieutenant Dan's Legs", "Hooked on BoNix",
     "toot toot",
 ]
-# The rosters with a bye in round 1 of each bracket: Pukachu, To Infinity and Bijan, toot toot, and Hooked on BoNix.
 WEEK_15_BYES = {1, 2, 3, 7}
-# The toilet bowl teams of round 1.
 WEEK_15_TOILET_BOWL = {5, 6, 9, 11}
 
 
@@ -134,7 +131,6 @@ def test_a_streak_stops_at_a_toilet_bowl_game_and_at_a_bye(client):
     week_15 = {h.roster_id: h.streak for h in _bundle(client, 15).data.history}
     assert {rid: week_15[rid] for rid in WEEK_15_TOILET_BOWL} == dict.fromkeys(WEEK_15_TOILET_BOWL, 0)
     week_16 = {h.roster_id: h.streak for h in _bundle(client, 16).data.history}
-    # Pukachu won its semifinal after its bye, and To Infinity and Bijan lost its semifinal after its bye.
     assert (week_16[1], week_16[2]) == (1, -1)
     assert (week_16[3], week_16[7]) == (0, 0)
 
@@ -363,7 +359,6 @@ def test_a_client_with_no_fees_gets_the_three_weeks_with_no_fee_anywhere(tmp_pat
 def test_a_tie_in_the_toilet_bowl_waits_for_sleeper(tmp_path):
     client = playoffs.fixture_client(tmp_path, tmp_path / "nfl", ROOT / "clients" / "cpc")
     shutil.copytree(FIXTURE, tmp_path / "data" / str(SEASON))
-    # toot toot (3) ties Worst Chase Scenario (11) in game 4 of the toilet bowl, and Sleeper has set no result.
     raw = raw_dir(client.folder, SEASON, 16)
     rows = json.loads((raw / "matchups.json").read_text(encoding="utf-8"))
     (raw / "matchups.json").write_text(json.dumps(

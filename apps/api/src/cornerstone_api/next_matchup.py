@@ -30,7 +30,6 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 NEXT_MATCHUP = "next_matchup"
-# The season file of the sim, with the league spread in its parameters.
 SIM_FILE = "sim.json"
 
 
@@ -64,7 +63,6 @@ def league_spread(folder: Path, season: int) -> float | None:
 
 
 def _side(lineup: WeekLineup) -> list[tuple[str, MatchupPlayer]]:
-    # A starter with no projection row counts 0, as he does in the total of the lineup.
     return [(row.slot, MatchupPlayer(name=row.player.name, position=row.player.position, nfl_team=row.player.nfl_team,
                                      points=round(row.player.projection or 0.0, 1)))
             for row in lineup.rows if row.player is not None]
@@ -86,7 +84,6 @@ def _your_side(week: LiveWeek, jev: Jev | None, roster_id: int) -> tuple[list[tu
         logger.warning("The Swap read of the live matchup card failed (%s), so Your side is by projection",
                        type(error).__name__)
         return _side(by_projection), by_projection.shown_total
-    # Each row of the block shows the player of the lineup with the Swaps, and `swap_total` is its shown total.
     slots = [(row["slot"], MatchupPlayer(name=row["player"], position=row["position"], nfl_team=row["nfl_team"],
                                          points=row["projection"] or 0.0))
              for row in block["rows"] if row["player"] is not None]

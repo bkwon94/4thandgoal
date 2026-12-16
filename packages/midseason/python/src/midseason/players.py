@@ -9,7 +9,6 @@ from pydantic import BaseModel
 
 from league.numbers import r2
 
-# The positions of the Key starter rule and of the expected gap. GLOSSARY.md, "Key starter" and "Due to rise".
 SKILL_POSITIONS = ("QB", "RB", "WR", "TE")
 
 
@@ -18,7 +17,6 @@ class PlayerCard(BaseModel):
     player_id: str
     name: str
     position: str
-    # None for a free agent of the NFL.
     nfl_team: str | None = None
 
 

@@ -11,14 +11,11 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
-# The GraphQL endpoint of the sleeper.com web app. It needs no key, and it has no docs, so Sleeper can change it.
 SLEEPER_GRAPHQL_URL = "https://sleeper.com/graphql"
-# The public scoreboard of ESPN. It needs no key either, and it has no docs.
 ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 TIMEOUT_SECONDS = 10
 SCORES_QUERY = ("query batch_scores {{ scores(sport: \"nfl\", season_type: \"regular\", season: \"{season}\", "
                 "week: {week}) {{ date game_id metadata season season_type sport status week start_time }} }}")
-# The ESPN codes that differ from the Sleeper codes. Every other team has the same code in both.
 ESPN_TO_SLEEPER = {"WSH": "WAS"}
 
 ScoresFetcher = Callable[[int, int], dict]

@@ -25,7 +25,6 @@ PLAYERS = {"a": {"full_name": "Al Adds", "position": "WR"}, "b": {"full_name": "
 
 
 def test_a_short_stint_add_still_ranks():
-    # "a" plays one week for roster 1, then moves on. One big week is enough to rank.
     history = _history(
         _week(1, {"a": 30.0}, {1: ["a"]}, moves=[_add("a", 1, 1)], projections={"a": 12.0}),
         _week(2, {"a": 5.0}, {2: ["a"]}, projections={"a": 11.0}),
@@ -45,7 +44,6 @@ def test_a_dropped_and_re_added_player_counts_from_the_last_add():
         _week(4, {"a": 4.0}, {1: ["a"]}, projections={"a": 6.0}),
     )
     (add,) = best_adds(history, 1, PLAYERS)
-    # A week with no projection counts 0.
     assert (add.week, add.points, add.projection, add.games) == (3, 11.0, 6.0, 2)
 
 
@@ -81,7 +79,6 @@ def test_a_traded_away_player_keeps_his_starts():
     history = _history(
         _week(1, {"a": 20.0}, {1: ["a"]}, starters={1: ["a"]}),
         _week(2, {"a": 15.0}, {1: ["a"]}, starters={1: ["a"]}),
-        # "a" goes to roster 2. His starts there count for roster 2 only.
         _week(3, {"a": 40.0}, {2: ["a"]}, starters={2: ["a"]}),
     )
     (one,) = top_performers(history, 1, PLAYERS)
@@ -102,7 +99,6 @@ def test_top_performers_keep_five_in_points_order():
     history = _history(_week(1, pts, {1: list(pts)}, starters={1: list(pts)}))
     performers = top_performers(history, 1, PLAYERS)
     assert [p.player_id for p in performers] == ["p2", "p4", "p6", "p3", "p1"]
-    # The per game number rounds to one decimal.
     history = _history(
         _week(1, {"a": 10.0}, {1: ["a"]}, starters={1: ["a"]}),
         _week(2, {"a": 10.0}, {1: ["a"]}, starters={1: ["a"]}),

@@ -13,9 +13,7 @@ from midseason.players import PlayerCard
 from midseason.trades import trade_facts, trade_result, trade_week
 
 ET = ZoneInfo("America/New_York")
-# The cutoff of week 2 is 6 days after the start: the Tuesday 2026-09-15 at 08:00 Eastern.
 SEASON_START = date(2026, 9, 9)
-# The line is the 4th RB, Back 99, who scores 0 each week.
 LINES = {"RB": 4}
 NAMES = {1: "One", 2: "Two", 3: "Three"}
 PLAYERS = {pid: PlayerCard(player_id=pid, name=f"Back {pid}", position="RB") for pid in ("10", "20", "30", "99")}
@@ -34,7 +32,6 @@ def test_a_trade_belongs_to_the_week_of_its_trade_window():
 
 
 def _week(number: int, rosters: dict[int, list[str]], points: dict[str, float]) -> PastWeek:
-    # Each roster starts each of its players. Back 99 sits on no roster and sets the line at 0.
     return PastWeek(week=number, scores={1: 0.0, 2: 0.0, 3: 0.0}, pairs=[(1, 2)], points=points, projections={},
                     stats={}, moves=[], positions={pid: "RB" for pid in points}, starters=rosters, rosters=rosters)
 
@@ -46,7 +43,6 @@ def _trade(adds: dict[str, int], drops: dict[str, int], when: datetime) -> RawTr
         "drops": drops})
 
 
-# The trade of week 1 sends Back 10 to Two and Back 20 to One. Two flips Back 10 to Three for week 3.
 HISTORY = History(week=3, weeks={
     1: _week(1, {1: ["20"], 2: ["10"], 3: ["30"]}, {"10": 50.0, "20": 10.0, "30": 5.0, "99": 0.0}),
     2: _week(2, {1: ["20"], 2: ["10"], 3: ["30"]}, {"10": 60.0, "20": 10.0, "30": 5.0, "99": 0.0}),
@@ -62,7 +58,6 @@ def _cards(*rows: RawTransaction, history: History = HISTORY):
 def test_each_side_nets_what_it_started_minus_what_the_other_side_started_and_a_flip_ends_the_stint():
     [card] = _cards(_trade({"10": 2, "20": 1}, {"10": 1, "20": 2}, datetime(2026, 9, 12, tzinfo=UTC)))
     nets = {side.team: side.net for side in card.sides}
-    # Two counts Back 10 for weeks 1 and 2 only, before the flip: 50 + 60 over a line of 0, less Back 20's 30.
     assert nets == {"One": -80.0, "Two": 80.0}
     assert (card.gap, card.result, card.winner, card.weeks_since) == (160.0, "Robbery", "Two", 3)
 
@@ -73,7 +68,6 @@ def test_a_three_team_trade_takes_its_gap_from_the_best_side_to_the_worst_side()
         for number in (1, 2)})
     [card] = _cards(_trade({"10": 2, "20": 3, "30": 1}, {"10": 1, "20": 2, "30": 3},
                            datetime(2026, 9, 12, tzinfo=UTC)), history=history)
-    # One got 10 and gave 100. Two got 100 and gave 20. Three got 20 and gave 10.
     assert {side.team: side.net for side in card.sides} == {"One": -90.0, "Two": 80.0, "Three": 10.0}
     assert (card.gap, card.result, card.winner) == (170.0, "Robbery", "Two")
 

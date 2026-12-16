@@ -32,7 +32,6 @@ from league.chart import (
 from league.models import ChartRead, ChartRow, PlayerLine
 from league.paths import charts_dir
 
-# The chart that CPC sets under [values.league] of its client.toml.
 CHART = "1QB0.5PPR4pt"
 
 
@@ -63,7 +62,6 @@ def test_match_needs_the_same_position():
 
 
 def _letters(i):
-    # The name key drops digits, so each made-up name spells its number in letters to stay unique.
     return "".join(chr(ord("a") + int(d)) for d in str(i))
 
 
@@ -162,7 +160,6 @@ def test_overlap_rows_that_agree_dedupe_and_pass():
 
 
 SEASON_START = date(2026, 9, 9)
-# The season of SEASON_START. Each chart file sits in the folder of its season.
 SEASON = 2026
 
 
@@ -190,7 +187,6 @@ def _down(url):
 
 
 def test_the_fetch_searches_and_picks_the_chart_of_the_client(tmp_path):
-    # A full PPR league reads another chart. Its files have its own name, and a file of the CPC chart never matches.
     calls = []
     listing = [{"date": "2026-10-14T08:27:47", "source_url": _url("20261013")},
                {"date": "2026-10-14T08:27:47", "source_url": _url("20261014").replace("1QB0.5PPR4pt", "1QB1.0PPR4pt")}]
@@ -208,7 +204,6 @@ def test_the_fetch_searches_and_picks_the_chart_of_the_client(tmp_path):
 
 
 def test_two_charts_of_one_week_keep_their_own_cache(tmp_path):
-    # Two clients that read two charts share data/nfl, so the cache of one chart never answers for the other.
     full = "1QB1.0PPR4pt"
     listing = [{"date": "2026-10-14T08:27:47", "source_url": _url("20261013")},
                {"date": "2026-10-14T08:27:47", "source_url": _url("20261013").replace(CHART, full)}]
@@ -356,7 +351,6 @@ def test_a_newer_png_with_the_same_hash_is_not_read_again(tmp_path):
     png.write_bytes(_png(1500))
     first = _Reader(_padded((50.0, "A", "RB")))
     assert load_chart(tmp_path, SEASON_START, 6, _down, read=first, chart=CHART, season=SEASON) == (6, first.result)
-    # A touch gives the PNG a newer file time. Its bytes, and so its hash, stay the same.
     os.utime(saved, (1_000_000, 1_000_000))
     png.touch()
     second = _Reader(None)
@@ -371,7 +365,6 @@ def test_a_png_with_a_changed_hash_is_read_again(tmp_path):
     png.write_bytes(_png(1500))
     first = _Reader(_padded((50.0, "A", "RB")))
     assert load_chart(tmp_path, SEASON_START, 6, _down, read=first, chart=CHART, season=SEASON) == (6, first.result)
-    # A later PNG drop, by hand, with other bytes must beat the saved read of the old image.
     png.write_bytes(_png(1501))
     second = _Reader(_padded((60.0, "A", "RB")))
     assert load_chart(tmp_path, SEASON_START, 6, _down, read=second, chart=CHART, season=SEASON) == (6, second.result)

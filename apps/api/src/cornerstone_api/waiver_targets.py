@@ -18,19 +18,11 @@ from league.snapshot import Snapshot, SnapshotPlayer
 
 log = logging.getLogger(__name__)
 
-# The cost cap of the candidates, not a judgment: each candidate is one Jev request, and one run must stay under about
-# 60 requests with the claim check. So the pool takes the most added free agents of the day, then the best week
-# projections at each position, then the best rest of season projections at each position, for a stash who is out now.
-# The union holds at most 16 + 4 x (6 + 2) = 48 players.
 TOP_BY_ADDS = 16
 TOP_BY_WEEK_PER_POSITION = 6
 TOP_BY_REST_PER_POSITION = 2
-# The weeks of the usage facts of each candidate, the last weeks with stats, so Jev sees a role grow or shrink.
 RECENT_WEEKS = 3
-# The weeks from the trade week on in which a starter on bye leaves a slot that a free agent can fill.
 BYE_WEEKS_AHEAD = 3
-# The rows of the block and the players that Claude reads, best first by the Jev score. The Answer is 2 to 4
-# sentences, so it cannot name more, and the card stays one screen on a phone.
 KEPT_MAX = 8
 
 
@@ -166,7 +158,6 @@ def team_need(snapshot: Snapshot, roster_id: int) -> dict:
     starters = _starters(snapshot, roster_id, by_week)
     weakest: dict[str, dict | None] = {}
     for position in TRADE_POSITIONS:
-        # A slot of his own position with no player who can play now is the weakest start there.
         empty = next((s for s in starters if s["player"] is None and s["allows"] == [position]), None)
         at = [s for s in starters if s["player"] is not None and s["position"] == position]
         weakest[position] = (
@@ -246,7 +237,6 @@ def judge(jev: Jev, week: int, need: dict, players: list[dict]) -> Judged:
     scored.sort(key=lambda item: (-item[0], item[1]["name"]))
     log.info("The waiver read: %d requests, %d input tokens, %d of %d kept", len(requests), tokens, len(scored),
              len(players))
-    # The add and the stash answer of each player read, so a run shows why a free agent stayed or left.
     log.info("The waiver answers, add/stash: %s", "; ".join(read))
     return Judged(kept=[player for _, player in scored[:KEPT_MAX]], requests=len(requests), input_tokens=tokens)
 
@@ -256,9 +246,7 @@ def _shown(player: dict) -> dict:
     return {key: value for key, value in player.items() if key != "player_id"}
 
 
-# The kind of the data block of the waiver targets: one row per kept free agent, and his why opens in place.
 WAIVER_LIST_KIND = "waiver_list"
-# The slot of a free agent who beats no starter and fits no empty slot, such as a stash who is out now.
 BENCH = "Bench"
 
 

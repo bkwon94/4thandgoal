@@ -10,13 +10,9 @@ def _week(number: int, scores: dict[int, float], pairs: list[tuple[int, int]]) -
     return PastWeek(week=number, scores=scores, pairs=pairs, points={}, projections={}, stats={}, moves=[])
 
 
-# Four teams over three weeks. The median of each week is the mean of the 2nd and 3rd scores.
 HISTORY = History(week=3, weeks={
-    # Median 95: 1 beats 2 and the median, 3 ties 4 and both lose to the median.
     1: _week(1, {1: 120.25, 2: 100.5, 3: 89.5, 4: 89.5}, [(1, 2), (3, 4)]),
-    # Median 100: 1 beats 3, 2 beats 4.
     2: _week(2, {1: 110.0, 2: 105.0, 3: 95.0, 4: 80.0}, [(1, 3), (2, 4)]),
-    # Median 100: 4 beats 1, 2 beats 3.
     3: _week(3, {1: 90.0, 2: 130.0, 3: 70.0, 4: 110.0}, [(1, 4), (2, 3)]),
 })
 NAMES = {1: "One", 2: "Two", 3: "Three", 4: "Four"}
@@ -51,7 +47,6 @@ def test_the_streak_is_head_to_head_only_newest_week_back_and_a_tie_ends_it():
     assert rows[2].streak == Streak(kind="W", length=2)
     assert rows[1].streak == Streak(kind="L", length=1)
     assert rows[3].streak == Streak(kind="L", length=2)
-    # Team 4 won week 3, lost week 2, and tied week 1, so its streak is one win.
     assert rows[4].streak == Streak(kind="W", length=1)
 
 
@@ -69,7 +64,6 @@ def test_the_rows_are_in_standings_order_most_wins_then_most_points_for():
 def test_each_row_takes_the_playoff_odds_that_the_app_hands_in():
     rows = _rows(playoff_odds={1: 88, 2: 97, 3: 2})
     assert (rows[1].playoff_odds, rows[2].playoff_odds, rows[3].playoff_odds) == (88, 97, 2)
-    # A team with no odds in hand has none, not a 0.
     assert rows[4].playoff_odds is None
 
 

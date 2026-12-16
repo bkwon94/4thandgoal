@@ -16,7 +16,6 @@ def _no_nflverse(season, week, player_ids, players):
 
 
 def test_help_lists_commands():
-    # The test asserts the return code itself.
     out = subprocess.run(["uv", "run", "cornerstone", "--help"], capture_output=True, text=True, check=False)
     assert out.returncode == 0
     for cmd in ("build", "publish", "rewrite", "history", "advisor-eval"):
@@ -24,7 +23,6 @@ def test_help_lists_commands():
 
 
 def test_the_cli_has_no_command_that_grades_a_trade_with_code():
-    # The Advisor makes the call (ADR 0030), so no command prints a code grade of a trade.
     from cornerstone import cli
 
     commands = cli.build_parser()._subparsers._group_actions[0].choices
@@ -46,7 +44,6 @@ def test_build_stops_when_week_is_not_final(tmp_path, fixture_raw_dir, monkeypat
 
     assert code == 2
     assert "not final" in capsys.readouterr().out
-    # The gate must stop the build before any Claude call.
     assert fake_writer.calls == []
 
 
@@ -61,7 +58,6 @@ def test_build_with_week_reads_saved_raw(tmp_path, fixture_raw_dir, monkeypatch,
     def no_fetch(request):
         raise AssertionError("saved raw data must not be fetched again")
 
-    # The gate stops this build first. The patch keeps any later build off the network.
     monkeypatch.setattr(pipeline, "fetch_nflverse", lambda repo: _no_nflverse)
     cli_root(tmp_path)
     shutil.copytree(fixture_raw_dir, tmp_path / "clients" / "cpc" / "data" / "2026" / "week-07" / "raw")
@@ -73,7 +69,6 @@ def test_build_with_week_reads_saved_raw(tmp_path, fixture_raw_dir, monkeypatch,
 
     assert code == 2
     assert "not final" in capsys.readouterr().out
-    # The gate must stop the build before any Claude call.
     assert fake_writer.calls == []
 
 
@@ -89,7 +84,6 @@ def test_rewrite_without_facts_exits_plainly(tmp_path, monkeypatch, capsys, fake
     assert code == 2
     assert out.startswith("Missing file ") and "facts.json" in out
     assert len(out.strip().splitlines()) == 1 and "Traceback" not in out
-    # The rewrite must not call Claude.
     assert fake_writer.calls == []
 
 
@@ -140,7 +134,6 @@ def _chart_repo(tmp_path, fixture_raw_dir, monkeypatch):
 def _pad_rows(value):
     from league.models import ChartRow
 
-    # The name key drops digits, so each pad name spells its number in letters to stay unique.
     return [ChartRow(value=value, name="Pad " + "".join(chr(ord("a") + int(d)) for d in str(i)), position="TE")
             for i in range(100)]
 
@@ -148,10 +141,8 @@ def _pad_rows(value):
 def _save_chart(tmp_path, parsed):
     from league.paths import charts_dir
 
-    # The chart of the cpc client in its client.toml.
     charts = charts_dir(tmp_path / "data" / "nfl", "1QB0.5PPR4pt", 2026)
     charts.mkdir(parents=True)
-    # A saved parse means the command makes no fetch and no Claude call.
     (charts / "week-06.json").write_text(parsed.model_dump_json())
 
 
@@ -230,7 +221,6 @@ def test_chart_prints_the_table_the_guards_and_the_matches(tmp_path, fixture_raw
 
 
 def test_a_build_with_no_client_slug_exits_and_names_the_slug(tmp_path, monkeypatch, capsys, fake_writer):
-    # AT-19: no build ships the wrong league.
     from cornerstone import cli
 
     cli_root(tmp_path)
@@ -260,7 +250,6 @@ def test_the_check_client_command_passes_the_cpc_client(capsys):
 
 
 def test_the_check_client_command_names_an_unknown_key_and_the_file(tmp_path, capsys):
-    # AT-20, the pipeline side: a copy of the CPC file with a typo under [values.analyzer].
     from cornerstone import cli
 
     cli_root(tmp_path)
@@ -272,13 +261,11 @@ def test_the_check_client_command_names_an_unknown_key_and_the_file(tmp_path, ca
 
 
 def test_the_check_client_command_names_sim_for_a_client_with_midseason_and_no_sim(tmp_path, capsys):
-    # AT-48, on a copy of the CPC file, so the real file never changes.
     from cornerstone import cli
 
     cli_root(tmp_path)
     path = tmp_path / "clients" / "cpc" / "client.toml"
     path.write_text(path.read_text(encoding="utf-8").replace('"midseason", "sim"]', '"midseason"]', 1))
-    # The menu items for sim go too, so only the midseason rule fails.
     path.write_text(path.read_text(encoding="utf-8").replace('  { package = "sim" },\n', ""))
     assert cli.main(["check-client", str(path.parent)]) == 2
     out = capsys.readouterr().out
@@ -325,7 +312,6 @@ def test_the_settings_command_prints_the_derived_sizes(tmp_path, monkeypatch, ca
 
 
 def test_the_sim_fixtures_command_reads_cpc_week_10_of_2026_by_default():
-    # The fixtures of the sim page tests pin one saved week, so the Makefile names no season.
     from cornerstone import cli
 
     args = cli.build_parser().parse_args(["sim-fixtures", "--client", "cpc", "--out", "fixtures"])
@@ -333,7 +319,6 @@ def test_the_sim_fixtures_command_reads_cpc_week_10_of_2026_by_default():
 
 
 def test_the_cli_has_no_egg_command_and_publish_takes_no_egg_file(capsys):
-    # A parse of an unknown command or an unknown option exits with 2 and names it, through the public parser.
     from cornerstone import cli
 
     for command in ("egg-draft", "egg-drop"):
@@ -349,7 +334,6 @@ def test_the_cli_has_no_egg_command_and_publish_takes_no_egg_file(capsys):
 
 
 def test_the_last_step_of_the_publish_is_the_publish_itself(tmp_path, monkeypatch, capsys):
-    # The publish ends with the push of the week. No step follows it.
     from cornerstone import cli
 
     cli_root(tmp_path)
@@ -380,7 +364,6 @@ def test_chart_reads_a_placed_png_once_and_prints_the_row_count(tmp_path, monkey
     out = io.BytesIO()
     Image.new("RGB", (40, 40), "white").save(out, format="PNG")
     (charts / "week-06.png").write_bytes(out.getvalue())
-    # The saved read names the hash of the placed PNG, so the command reads no image and calls no Claude.
     saved = parsed.model_dump(mode="json") | {"png_sha256": hashlib.sha256(out.getvalue()).hexdigest()}
     (charts / "week-06.json").write_text(json.dumps(saved))
 

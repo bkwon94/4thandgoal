@@ -8,15 +8,12 @@ from pathlib import Path
 from rule_report import Offense, report
 
 REPO = Path(__file__).resolve().parents[4]
-# The code and the copy of the analyzer and the Finder: the package, its site side, and the callers in the apps.
 ROOTS = ("packages/analyzer/python/src", "packages/analyzer/site/form", "packages/analyzer/site/lib",
          "apps/pipeline/src/cornerstone", "apps/api/src")
 SUFFIXES = {".py", ".md", ".ts", ".tsx", ".json"}
-# The words of the old way.
 OLD_WORDS = re.compile(
     r"rubric|start.letters?|final.letters?|side.letters?|\bLetters?\b|breakdowns?|adjusters?|verdict"
     r"|\bfactors?\b|STEP_WORDS|contenders?|sellers?|middle.team", re.IGNORECASE)
-# The letter type of the old way had a capital, so only "Letter" with a capital counts. The plain word stays free.
 CASED = re.compile(r"\bLetters?\b")
 
 
@@ -54,8 +51,6 @@ def test_no_code_and_no_copy_of_the_analyzer_holds_a_word_of_the_old_way():
     assert not offenses, report(offenses)
 
 
-# The copy of the analyzer page and the Finder cards. The house rules: never "rival", and never the name of the
-# commissioner (decision 59 of the spec).
 COPY_ROOTS = ("packages/analyzer/site/form", "packages/analyzer/site/lib")
 NOT_IN_COPY = re.compile(r"\brivals?\b|\bbrian\b", re.IGNORECASE)
 

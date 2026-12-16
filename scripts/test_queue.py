@@ -18,8 +18,7 @@ from pathlib import Path
 from git_env import clean_env
 
 HERE = Path(__file__).resolve().parent
-# The script is queue.py, and the standard library has a module named queue. A load by path under its own name keeps
-# the two apart.
+# WARNING: The stdlib has a queue module, so a plain import of queue loads the wrong module; load the script by path.
 _spec = importlib.util.spec_from_file_location("queue_script", HERE / "queue.py")
 queue_script = importlib.util.module_from_spec(_spec)
 sys.modules["queue_script"] = queue_script
@@ -108,7 +107,6 @@ class APullOfTheTriageOfBrian(unittest.TestCase):
                          [(f"{ZZ}/issues/01-zz-ready.md", "ready-for-human")])
 
     def test_a_closed_ticket_keeps_its_status(self):
-        # A done ticket keeps its status label until the merge sweep, and only the flow reopens a closed ticket.
         for line in ("**Status:** done", "**Status:** wontfix", "**Status:** Done.", "Status: done"):
             with self.subTest(line):
                 self.status_line(line)
@@ -135,7 +133,6 @@ class APullOfTheTriageOfBrian(unittest.TestCase):
         self.assertEqual(self.pull("tasks-zz-triaged.json"), [])
 
     def test_a_flow_label_and_a_decision_ticket_change_nothing(self):
-        # 02 is blocked in the file and in the queue. Brian set both decision tasks to a triage label.
         plan = self.pull("tasks-zz-triaged.json")
         self.assertNotIn("02-zz-blocked.md", str(plan))
         self.assertNotIn("decisions", str(plan))
@@ -292,7 +289,6 @@ class AQuickFile(unittest.TestCase):
         ])
 
     def test_a_sweep_reads_the_feature_from_main_when_the_checkout_lacks_it(self):
-        # Brian merged on GitHub: origin/main holds the done quick file, and the checkout was never pulled.
         self.quick_file("bugs", "fix-the-draw", status="done")
         self.commit_main()
         subprocess.run(["git", "-C", str(self.root), "update-ref", "refs/remotes/origin/main", "HEAD"], check=True,
@@ -314,7 +310,6 @@ class AQuickFile(unittest.TestCase):
         self.assertEqual(plan, [["task", "complete", f"id:{task['id']}"], ["task", "complete", f"id:{wait['id']}"]])
 
     def test_a_spec_section_odds_still_archives(self):
-        # A spec feature keeps its slug as its section name, and a merged PR archives it once every task is complete.
         ticket = self.root / ".scratch" / "odds" / "issues" / "01-odds-ticket.md"
         ticket.parent.mkdir(parents=True)
         ticket.write_text("# 01: Odds ticket\n\n**Blocked by:** none\n\n**Status:** done\n")

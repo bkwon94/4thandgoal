@@ -25,9 +25,7 @@ ROUND_LIMIT = 2
 FIELDS = ("App:", "Then:", "Files:", "Observation:")
 ACTIONS = ("recorded again", "fix group", "disagree:")
 VERDICT_WORD = re.compile(r"\b(PASS|FAIL|BLOCKED)\b")
-# A quote of a file or a log may hold a verdict word, so the check skips text in backticks or double quotes.
 QUOTED = re.compile(r'`[^`]*`|"[^"]*"')
-# A Files entry with one of these characters names a set of files, not one file.
 PATTERN = re.compile(r"[*{}<>|]|^/")
 DATED = re.compile(r"\d{4}-\d{2}-\d{2}")
 

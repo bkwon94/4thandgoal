@@ -9,13 +9,9 @@ from cornerstone_api.game_lock import Kickoff
 from league.lineup import BENCH_SLOTS, allowed_positions, fill_slots
 from league.provider.raw import RawWeek
 
-# The injury statuses of Sleeper with which a player cannot play: Out, IR, suspended, the PUP list, not active, and did
-# not report. Questionable and Doubtful players can still play, so they keep their slot.
 CANNOT_PLAY_STATUSES = frozenset({"Out", "IR", "Sus", "PUP", "NA", "DNR"})
 QUESTIONABLE = "Questionable"
-# The Q tag before the first practice report of the week, when `practice_participation` is null for every player.
 NO_PRACTICE_REPORT = "No practice report yet"
-# The status of a player whose NFL team has no game this week, and of a player with no NFL team.
 BYE = "Bye"
 NO_TEAM = "No team"
 
@@ -32,9 +28,7 @@ class Player:
     injury_status: str | None
     body_part: str | None
     practice: str | None
-    # The projection in the points of the league, or None with no projection row.
     projection: float | None
-    # The projected stat line, only the stats that the league scores.
     stat_line: dict[str, float]
 
 
@@ -168,14 +162,12 @@ def week_lineup(raw: RawWeek, roster_id: int, kickoffs: list[Kickoff], now: date
         return team in games and games[team][1].locked(now)
 
     absent = {pid: status for pid in ids if (status := _status(players[pid], games)) is not None}
-    # A locked starter stays in his Sleeper slot, so each slot index he holds is pinned to him.
     pinned = {index: held[index] for index in range(min(len(held), len(slots)))
               if held[index] in players and locked(held[index])}
     free = [pid for pid in ids if pid not in absent and not locked(pid)]
     open_slots = [slots[index] for index in range(len(slots)) if index not in pinned]
     filled = fill_slots(free, open_slots, {pid: players[pid].position for pid in free},
                         {pid: players[pid].projection or 0.0 for pid in free})
-    # fill_slots gives the fixed slots first, so each open slot takes the next pick of its own slot name.
     picks: dict[str, list[str | None]] = {}
     for slot, pid in filled:
         picks.setdefault(slot, []).append(pid)
@@ -209,6 +201,5 @@ def _pivot(starter: Player, slot: str, bench: list[Player]) -> str:
     if not fits:
         return f"Start {starter.short_name} if he is active."
     best = max(fits, key=lambda player: (player.projection or 0.0, player.player_id))
-    # A name such as "K. Pitts Sr." ends the sentence with its own period.
     end = "" if best.short_name.endswith(".") else "."
     return f"Start {starter.short_name} if he is active. If he is ruled out, start {best.short_name}{end}"

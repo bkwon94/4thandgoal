@@ -8,8 +8,6 @@ from dataclasses import dataclass
 
 from league.jev_port import NoulQuestion
 
-# The bar of a question on the eval run: it catches at least half of the past gaps of its kind, and it flags 10% or
-# fewer of the PASS tests. The in-flow mark of each question follows that run. A cut changes only after a new eval run.
 BAR_HIT_RATE = 0.5
 BAR_FALSE_FLAG_RATE = 0.10
 
@@ -33,7 +31,6 @@ class Question:
     flag: Callable[[dict[str, float], dict], tuple[float, str]]
 
 
-# Question (a): one Noul for each sentence of the Then line, because each sentence is one fact.
 FACT_SHOWN = "Do the files in `evidence` show this fact from the Then line of `test`: \"{fact}\"?"
 FACT_SHOWN_YES = (
     "A file in `evidence.text_files` or a shot in `evidence.screenshots` shows the fact itself: "
@@ -77,9 +74,6 @@ def _fact_flag(answers: dict[str, float], state: dict) -> tuple[float, str]:
 FACTS = Question(key="a", name="the facts", kind="fact", cut=0.7, in_flow=True, nouls=_fact_nouls,
                  flag=_fact_flag)
 
-# Question (b): code first looks for a video or timed frames among the files, and then asks nothing. Jev judges only
-# whether the Then line asks for motion and whether a text log holds animation values. A question about change over
-# time in the files reads any timed log line, such as a request time, as motion.
 ASKS_MOTION = "Does the Then line of `test` describe something that moves or animates on the screen over time?"
 ASKS_MOTION_YES = (
     "The Then line names a change a person sees as it happens, such as a pulse, a spring, a crack, a slide, or a fade in."
@@ -98,7 +92,6 @@ LOGS_MOTION_NO = (
     "The logs hold only end states, counts, request times, or one computed style, "
     "with no value of an animated property over time."
 )
-# A timed frame names its time in ms anywhere in the file name, such as frame-400ms-375-dark.png.
 FRAME_NAME = re.compile(r"\d+ms[-_.].*\.(png|jpe?g)$", re.IGNORECASE)
 
 
@@ -129,9 +122,6 @@ def _motion_flag(answers: dict[str, float], state: dict) -> tuple[float, str]:
 MOTION = Question(key="b", name="motion", kind="motion", cut=0.7, in_flow=True, nouls=_motion_nouls,
                   flag=_motion_flag)
 
-# Question (c): one Noul per shot, scoped to the text that the Then line names. A question about any text of the page
-# flags a design ellipsis or a fixed bar over text that the test does not name, and the Judge does not fail a test
-# for that.
 THEN_TEXT_CUT = (
     "In the screenshot `evidence.screenshots[\"{path}\"]`, is the text that the Then line of `test` names "
     "cut off or too big for its space?"
@@ -161,14 +151,9 @@ def _cut_text_flag(answers: dict[str, float], state: dict) -> tuple[float, str]:
     return answers[key], f"The shot `{path}` may show the text of the Then line cut off or too big for its space."
 
 
-# The eval run found no past gap of the kind cut-text. With no gap
-# of its kind, the eval cannot show that (c) meets the bar, so it stays out of the flow.
 CUT_TEXT = Question(key="c", name="cut-off text", kind="cut-text", cut=0.9, in_flow=False, nouls=_cut_text_nouls,
                     flag=_cut_text_flag)
 
-# Question (d): two Nouls per sentence of the Observation. The first asks if the files show it. The second asks if it
-# reports a result that the Then line asks for. The first Noul alone flags true but harmless gaps, such as a note on
-# a first run or a commit.
 OBS_SHOWN = "Do the files in `evidence` show this statement of `agent_observation`: \"{sentence}\"?"
 OBS_SHOWN_YES = (
     "A text file or a screenshot holds the statement with the same values, "
@@ -221,7 +206,6 @@ def _observation_flag(answers: dict[str, float], state: dict) -> tuple[float, st
 OBSERVATION = Question(key="d", name="the Observation", kind="observation", cut=0.7, in_flow=True,
                        nouls=_observation_nouls, flag=_observation_flag)
 
-# Every question of the module, in the order that FLAGS.md lists them.
 QUESTIONS: tuple[Question, ...] = (FACTS, MOTION, CUT_TEXT, OBSERVATION)
 
 

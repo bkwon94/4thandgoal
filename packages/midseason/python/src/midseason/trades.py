@@ -20,11 +20,8 @@ from midseason.moves import line_scores, stint
 from midseason.players import PlayerCard
 
 TradeResult = Literal["Robbery", "Clear win", "Slight edge", "Even", "Too soon"]
-# The tunables of the Trade result, PRD "The report: chapters and rules". A gap at or above a line takes its label.
-# On the CPC week 8 data, they give 2 Robberies and 2 Clear wins.
 RESULT_LINES: tuple[tuple[float, TradeResult], ...] = (
     (90, "Robbery"), (60, "Clear win"), (10, "Slight edge"))
-# A trade with fewer weeks than this since it is Too soon.
 TOO_SOON_WEEKS = 2
 
 
@@ -34,9 +31,7 @@ class TradePlayer(BaseModel):
     player: str
     position: str
     starts: int
-    # None for a position with no line, such as K and DEF.
     points_over_line: float | None
-    # True when he missed his NFL team's game in the first week after the trade.
     hurt_on_arrival: bool
 
 
@@ -50,22 +45,17 @@ class TradeSide(BaseModel):
     roster_id: int
     team: str
     got: list[TradePlayer]
-    # What it got and started, minus what it gave away as the other team started those players.
     net: float
-    # The record of the team since the trade, as context. It does not count in the result.
     since: Record
 
 
 class TradeCard(BaseModel):
     transaction_id: str
-    # The week of the Trade window of the trade. Its games are the first that count.
     week: int
     weeks_since: int
     sides: list[TradeSide]
-    # The net of the best side minus the net of the worst side.
     gap: float
     result: TradeResult
-    # The team of the best side. None for an Even trade or Too soon.
     winner: str | None
 
 
@@ -108,7 +98,6 @@ def _record(history: History, roster_id: int, start: int, through: int, median_g
         past = history.weeks[number]
         if roster_id not in past.scores:
             continue
-        # Exact decimals, as the standings compare them.
         mine = Decimal(str(past.scores[roster_id]))
         for a, b in past.pairs:
             if roster_id in (a, b):

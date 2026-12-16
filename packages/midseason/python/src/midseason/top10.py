@@ -14,7 +14,6 @@ from league.numbers import r2
 from midseason.players import PlayerCard, league_points
 
 BOARD_SIZE = 10
-# The tag of a player on no roster now, in place of a manager. Decision 10, "Position top 10".
 FREE_AGENT = "Free agent"
 
 
@@ -26,10 +25,8 @@ class TopPlayer(BaseModel):
     position: str
     nfl_team: str | None
     points: float
-    # The weeks with a game played. A bye or a missed game is no game.
     games: int
     points_per_game: float
-    # The team that rosters him now. None, with the tag, for a free agent.
     roster_id: int | None
     manager: str | None
     tag: str | None
@@ -97,7 +94,6 @@ def position_top10(
     return PositionTop10(positions=boards)
 
 
-# The writer reads the top 3 of each board. The table on the page shows all 10.
 PROSE_RANKS = 3
 
 

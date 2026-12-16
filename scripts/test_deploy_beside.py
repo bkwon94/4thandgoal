@@ -10,7 +10,6 @@ from pathlib import Path
 
 WORKFLOWS = Path(__file__).resolve().parent.parent / ".github/workflows"
 CHECKOUT = "uses: actions/checkout@"
-# The build job in check.yml and the upload command of each deploy workflow.
 DEPLOYS = {
     "deploy-sites.yml": ("deploy-sites-build", "wrangler@"),
     "deploy-api.yml": ("deploy-api-build", "flyctl deploy --config"),

@@ -42,7 +42,6 @@ def test_a_warm_up_fills_the_cache_and_logs_one_line_as_it_starts_and_ends(setti
     held = len(app.state.fair_cache)
     assert held > 1000 and len(jev.requests) > 0
     assert lines[1].startswith(f"Fair warm-up of cpc ended: {held} questions, {held} asked, 0 held, about ")
-    # The same rosters and chart week again: no line and no request.
     sent = len(jev.requests)
     caplog.clear()
     with caplog.at_level(logging.INFO, logger="cornerstone_api.fair_warm"):
@@ -116,7 +115,6 @@ def test_an_api_start_after_a_warm_up_loads_the_file_and_asks_no_question_for_a_
     FairWarmer(first.state.served, first.state.fair_cache, first_jev).warm(first.state.served[SLUG])
     held = len(first.state.fair_cache)
     assert held > 1000 and (settings.result_cache_dir.parent / "fair" / f"{SLUG}.json").is_file()
-    # A second app on the same data folder is an API start after a deploy.
     jev = FakeJev()
     second = _app(settings, sources, jev)
     assert len(second.state.fair_cache) == held

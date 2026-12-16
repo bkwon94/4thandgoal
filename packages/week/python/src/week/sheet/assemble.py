@@ -26,19 +26,12 @@ from week.sheet import awards, bracket, drops, leaders, matchups, next_week, sta
 from week.sheet.base import EDITION_CHAPTERS, Context, sentence_range, week_dates
 from week.sheet.port import ChapterSource
 
-# The fact groups of the week, in the order the sheet lists their facts. The facts of each chapter source of the
-# chapter port come after them, in the order of the sources. A group reads only the context and the client, so it
-# needs no file and no clock. Every group takes the client, so the assembly calls each group the same way.
 FACT_GROUPS: tuple[Callable[[Context, Client], list[Fact]], ...] = (
     week.facts, standings.facts, matchups.facts, awards.facts, next_week.facts, leaders.facts, drops.facts,
     bracket.facts,
 )
-# A chapter cites at most this many facts with an ID that starts with "H." or "P.", so the writer
-# stays focused. The cap does not cover the position-rank facts.
 HISTORY_FACTS_MAX = 6
-# Slots kept for player trends, so the team facts cannot crowd them out of a chapter.
 PLAYER_TREND_MAX = 2
-# Most telling first: a chapter over the cap keeps the front of this order.
 HISTORY_KINDS = ("streak", "high", "trend", "avg")
 
 
@@ -119,11 +112,6 @@ def chapters(c: Context, facts: dict[str, Fact]) -> list[Chapter]:
             return []
         pair = roster_ids[gc.matchup_id]
         gc_pid = gc.line.player_id
-        # The chapter is about one player and what his points did for his team. From the matchup it keeps the
-        # result and the upset, plus each fact whose id ends in his player id: .starter.<rid>.<pid>,
-        # .driver.<pid>, .swing.<pid>, .regret.<pid>, .move.<pid>, .inj.<pid>, .hurt.<pid>, and .snaps.<pid>.
-        # Every other matchup fact names an opponent or a teammate, so the writer never sees those names. The scope
-        # lists only him, so the code check fails a sentence that names any other player.
         matchup_ids = [
             fid for fid in _with_prefix(facts, f"M{gc.matchup_id}.")
             if fid in (f"M{gc.matchup_id}.result", f"M{gc.matchup_id}.upset") or fid.endswith(f".{gc_pid}")
@@ -156,7 +144,6 @@ def chapters(c: Context, facts: dict[str, Fact]) -> list[Chapter]:
         )]
 
     def fee_ids(rosters) -> list[str]:
-        # The fee rule and the fee of each team of `rosters` that owes one. A client with no fees has no FEE facts.
         return [fid for fid in ["FEE.rule", *(f"FEE.{r}" for r in rosters)] if fid in facts]
 
     def recaps() -> list[Chapter]:
@@ -173,12 +160,10 @@ def chapters(c: Context, facts: dict[str, Fact]) -> list[Chapter]:
         ]
 
     def median() -> list[Chapter]:
-        # A league with no median game has no Median Game chapter.
         if c.median is None:
             return []
         return [make(
             "median", "The Median Game",
-            # The odds why belongs to the rankings chapter alone, so the median lists only the odds.
             _with_prefix(facts, "MED.") + _with_prefix(facts, "S.")
             + [fid for fid in _with_prefix(facts, "ODDS.") if not fid.endswith(".why")]
             + _history_ids(facts, all_rosters, ("high",)),
@@ -186,7 +171,6 @@ def chapters(c: Context, facts: dict[str, Fact]) -> list[Chapter]:
         )]
 
     def next_week_chapter() -> list[Chapter]:
-        # The bye facts name players on the rosters now, such as a bye cover, so the scope adds them to the lineup names.
         bye_players = [p for fid in _with_prefix(facts, BYE_FACT_PREFIX) for p in facts[fid].players]
         return [make(
             "next_week", "Next Week",
@@ -208,7 +192,6 @@ def chapters(c: Context, facts: dict[str, Fact]) -> list[Chapter]:
         return [make("places", "Final Places", _with_prefix(facts, "PL.", "FEE."), all_rosters, "places", players=[])]
 
     def bracket_next_week() -> list[Chapter]:
-        # The games come first, so the fallback text opens on a game of next week.
         ids = _with_prefix(facts, "NX.") + _with_prefix(facts, "FEE.") + _with_prefix(facts, "S.")
         if not any(fid.startswith("NX.") for fid in ids):
             return []
@@ -226,7 +209,6 @@ def chapters(c: Context, facts: dict[str, Fact]) -> list[Chapter]:
         "places": places,
     }
     out = [chapter for key in EDITION_CHAPTERS[c.edition] for chapter in builders[key]()]
-    # Each chapter source of the chapter port adds its chapter last, such as the rankings chapter.
     out += [chapter for source in c.sources if (chapter := source.chapter(c, facts)) is not None]
     return out
 

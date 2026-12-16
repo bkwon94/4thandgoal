@@ -20,7 +20,6 @@ from managers.grade import (
 from managers.tunables import GRADE_BANDS, GRADE_WEIGHTS
 
 unit = st.floats(min_value=0.0, max_value=1.0)
-# A whole score is a likely edge of a band, so the draw mixes whole scores with any float.
 scores = st.one_of(st.integers(min_value=0, max_value=100).map(float), st.floats(min_value=0.0, max_value=100.0))
 totals = st.dictionaries(st.integers(min_value=1, max_value=12), st.integers(min_value=-1000, max_value=1000),
                          min_size=1, max_size=12)
@@ -36,9 +35,6 @@ def test_the_score_stays_in_0_to_100_when_each_part_is_in_0_to_1(projection, pro
     assert 0 <= score <= 100
 
 
-# A band edge sits on a whole score, so one step of 1 from a whole score reaches each edge from below. The examples
-# hit each cut, the score just below it, and the two ends in every run, so a bug at a cut never hides behind a draw.
-# Each whole score from 0 to 99 is an example too, because a bug may sit on a score that is not a cut.
 def _each_cut_and_end():
     cuts = [float(lowest) for _, lowest in GRADE_BANDS]
     return [*cuts, *(cut - 1.0 for cut in cuts), 0.0, 100.0, *(float(whole) for whole in range(100))]

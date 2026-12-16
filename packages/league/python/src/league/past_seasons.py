@@ -10,9 +10,7 @@ from league.nflverse import STATS_PLAYER_URL, cache_path, download
 
 logger = logging.getLogger(__name__)
 
-# The history claims read this many complete seasons before the season of the trade.
 PAST_SEASON_COUNT = 3
-# A past file is final, so no age makes it stale. One trillion seconds is longer than any file lives.
 NEVER_STALE_SECONDS = 10**12
 
 

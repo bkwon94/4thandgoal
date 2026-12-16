@@ -21,21 +21,16 @@ class LostWeek(BaseModel):
     opponent_roster_id: int
     opponent: str
     score: float
-    # The points of the best lineup of the week, from the real points.
     best: float
     bench_points: float
-    # The points the team lost by.
     margin: float
 
 
 class TeamLineup(BaseModel):
     roster_id: int
     name: str
-    # The place by Bench points, most first. A tie keeps the order of the names.
     rank: int
-    # The Bench points of weeks 1 to the report week.
     bench_points: float
-    # The losses that the best lineup would have won, oldest first.
     lost_with_better: list[LostWeek]
 
 
@@ -103,7 +98,6 @@ def lineup_facts(choices: LineupChoices) -> list[Fact]:
                           f"{n.ord(team.rank)} most in the league.", n, [team.name], []))
         for week in team.lost_with_better:
             n = Nums()
-            # The loss and its bench are two facts, so each holds two numbers at most, as a sentence may.
             facts.append(fact(f"LC.{team.roster_id}.{week.week}",
                               f"{team.name} lost to {week.opponent} by {n(week.margin)} in week {n(week.week)}, and a "
                               f"better lineup from its bench would have won.", n, [team.name, week.opponent], []))

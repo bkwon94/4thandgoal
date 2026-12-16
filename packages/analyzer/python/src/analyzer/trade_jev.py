@@ -16,7 +16,6 @@ from league.snapshot import Snapshot
 
 log = logging.getLogger(__name__)
 
-# This wording of the fairness and the need questions won a live probe against other wordings of the same questions.
 FAIR = {
     "text": "Is this trade close to fair for {who}: {gives}?",
     "yes": "Each team gives about as much as it gets, by points, rank, and trade value.",
@@ -30,10 +29,7 @@ ACCEPT = {
     "yes": "The manager of {other}, who looks a lot at recent points, sees the trade as good for his team.",
     "no": "The manager of {other} sees the trade as a loss for his team."}
 
-# The positions a trade may hold. A kicker and a defense are never in a Finder offer (a hard rule), and no question
-# of a trade reads their slots.
 TRADE_POSITIONS = ("QB", "RB", "WR", "TE")
-# The TypeSafe default thresholds of a Noul: above 0.7 reads as yes, below 0.3 as no, and the band between as unsure.
 YES_AT, NO_AT = 0.7, 0.3
 FACT_PREFIX = "JEV."
 
@@ -171,7 +167,6 @@ def jev_answer_facts(trade: ProposedTrade, snapshot: Snapshot, questions: dict[s
         _, _, rid = key.partition(".")
         teams = [snapshot.teams[int(rid)].name] if rid else []
         asked = str(questions[key].instructions)
-        # The question names players, so the fact lists them, and a Bullet that cites it may name them.
         named = [snapshot.players[pid].name for pid in trade.player_ids if snapshot.players[pid].name in asked]
         text = f"A quick yes or no read of a small model on \"{asked}\": {_word(p)}."
         facts[f"{FACT_PREFIX}{key}"] = fact(f"{FACT_PREFIX}{key}", text, Nums(), teams, named)

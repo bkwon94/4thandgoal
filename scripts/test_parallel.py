@@ -19,14 +19,12 @@ class TheParallelRunner(unittest.TestCase):
         start = time.monotonic()
         result = run("one", "sleep 1", "two", "sleep 1")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        # In sequence the two jobs take 2 s. At the same time they take about 1 s.
         self.assertLess(time.monotonic() - start, 1.9)
 
     def test_each_output_prints_as_one_block_with_its_name(self):
         result = run("slow", "echo a1; sleep 0.4; echo a2", "fast", "echo b1; sleep 0.1; echo b2")
         self.assertEqual(result.returncode, 0)
         lines = result.stdout.splitlines()
-        # The fast job ends first, so its block prints first, and no line of the slow job sits inside it.
         fast = next(i for i, line in enumerate(lines) if line.startswith("==> fast: ok"))
         slow = next(i for i, line in enumerate(lines) if line.startswith("==> slow: ok"))
         self.assertLess(fast, slow)

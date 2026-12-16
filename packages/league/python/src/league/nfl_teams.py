@@ -3,7 +3,6 @@ The nickname of each NFL team by its Sleeper code, such as "Titans" for TEN.
 The text of the grade names a team this way, as in "on the Titans depth chart".
 """
 
-# The Sleeper codes and the last names of the 32 team defenses in the Sleeper players file.
 NFL_TEAM_NAMES: dict[str, str] = {
     "ARI": "Cardinals", "ATL": "Falcons", "BAL": "Ravens", "BUF": "Bills", "CAR": "Panthers", "CHI": "Bears",
     "CIN": "Bengals", "CLE": "Browns", "DAL": "Cowboys", "DEN": "Broncos", "DET": "Lions", "GB": "Packers",

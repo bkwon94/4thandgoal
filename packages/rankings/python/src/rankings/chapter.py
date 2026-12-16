@@ -28,12 +28,8 @@ from rankings.tunables import SWING_FLAT, WHY_MOVE_AT, WHY_ODDS_AT
 
 logger = logging.getLogger(__name__)
 
-# The first week whose sheet holds the odds facts. Week 6 is the first week the tool builds. Its 6 scores
-# per team are the fewest scores the engine reads for a team level. A week before it gets no odds.
 ODDS_FROM_WEEK = 6
 
-# The form component is a streak, a record, and an all-play rate. The word "results" keeps the writer from
-# reading it as scoring, which the .trend fact covers.
 COMPONENT_WORDS = {
     "standing": "standing", "form": f"results over the last {TREND_WEEKS} weeks", "schedule_played": "schedule played",
     "scoring": "scoring",
@@ -84,17 +80,12 @@ def odds_inputs(
     """The season scores and the remaining pairs that the season sim takes, or None where the sheet gives no odds."""
     if week.week < ODDS_FROM_WEEK or history is None or not history.complete():
         return None
-    # A roster with no score in a week, such as a bye, adds no score for that week.
     scores = {
         rid: [history.weeks[n].scores[rid] for n in range(1, week.week + 1) if rid in history.weeks[n].scores]
         for rid in week.teams
     }
-    # The engine reads the first remaining week as week N+1. After the last regular week, the next pairs are
-    # playoff games, and the engine stops at the seeds, so they stay out.
     remaining = {week.week + 1: week.next_matchups} if week.week < client.settings.last_regular_week else {}
     remaining.update(week.schedule)
-    # A cached week can lack the schedule file. The engine would then end the season early and could
-    # call a team clinched or out by mistake, so the sheet gives no odds.
     if set(remaining) != set(range(week.week + 1, client.settings.last_regular_week + 1)):
         logger.warning("week %d has no full remaining schedule: no odds facts", week.week)
         return None
@@ -145,7 +136,6 @@ def odds_facts(odds: OddsResult | None, team: Callable[[int], str]) -> list[Fact
             text = f"{name} is out of the playoff race."
         else:
             text = f"{name} makes the playoffs in about {n(t.playoff)}% of runs, with a bye in {n(t.bye)}%"
-            # The sim gives no seed below its SEED_SHOW_AT, so the clause drops there.
             text += f", most often as the {n.ord(t.seed)} seed." if t.seed is not None else "."
         out.append(fact(f"ODDS.{rid}", text, n, [name], []))
     return out
@@ -164,28 +154,23 @@ def odds_why_facts(
     """
     if odds is None:
         return []
-    # The schedule rank uses the exact paces. A rounded pace would tie teams that differ by a fraction.
     pace = {rid: sum(s) / len(s) for rid, s in scores.items() if s}
     faced: dict[int, list[float]] = {rid: [] for rid in scores}
     for pairs in remaining.values():
         for a, b in pairs:
             faced[a].append(pace[b])
             faced[b].append(pace[a])
-    # Rank 1 is the easiest: the lowest mean pace of the opponents left. A tie goes to the lower roster ID.
     order = sorted((rid for rid in faced if faced[rid]), key=lambda rid: (sum(faced[rid]) / len(faced[rid]), rid))
     rank = {rid: i for i, rid in enumerate(order, 1)}
     out = []
     for rid in scores:
         ahead = list(projected.get(rid, {}).values())
-        # A team with no projected totals has no projected pace, so the why has nothing to compare.
         if not ahead or rid not in pace or rid not in rank:
             continue
         n = Nums()
         name = team(rid)
         season = int(round_half_up(pace[rid]))
-        # A pace read aloud as "eighty" or "eleven" takes "an", so the sentence reads right at any score.
         article = "an" if 80 <= season < 90 or season in (8, 11, 18) else "a"
-        # The two ends read as words, so "1st easiest" and "12th easiest" never appear.
         if rank[rid] == 1:
             schedule = "the easiest"
         elif rank[rid] == len(order):
@@ -211,13 +196,10 @@ def swing_facts(odds: OddsResult | None, pairs: list[tuple[int, int]], team: Cal
 
     def side(rid: int, win: int, loss: int, n: Nums) -> str:
         t = odds.teams[rid]
-        # A clinched or out side cannot move, so its sentence holds no digit.
         if t.status != "open":
             return f"{team(rid)} is {t.status} either way."
-        # A gap under SWING_FLAT is noise, so the side reads as flat.
         if abs(win - loss) < SWING_FLAT:
             return f"The playoff odds of {team(rid)} stay near {n(t.playoff)}% either way."
-        # No possessive: a team name that ends in s, such as Bo Girds, breaks the "'s" form.
         return f"A win puts the playoff odds of {team(rid)} at {n(win)}%, a loss at {n(loss)}%."
 
     out = []
@@ -249,13 +231,9 @@ def power_facts(rows: list[PowerRow], team: Callable[[int], str]) -> list[Fact]:
             places = "place" if abs(row.movement) == 1 else "places"
             side = "up" if row.movement > 0 else "down"
             move = f"{side} {n(abs(row.movement))} {places} from last week"
-        # A component word may hold a number, such as the 3 of "the last 3 weeks", so Nums records it too.
         components = ", ".join(
             f"{n.ord(row.ranks[key])} in {n.text(word)}" for key, word in COMPONENT_WORDS.items()
         )
-        # The form component weighs both games of a week, so the fact names both records for the writer to quote.
-        # A league with no median game has the head-to-head record only.
-        # Nums records each number in text order, so the records come before the count of weeks.
         head_to_head = f"{n.record(*row.head_to_head)} head-to-head"
         median = f" and {n.record(*row.median)} at the median" if row.median is not None else ""
         window = "the last week" if row.form_weeks == 1 else f"the last {n(row.form_weeks)} weeks"
@@ -280,7 +258,6 @@ def rank_why_facts(
         return []
     w = history.week
     played = history.weeks[w]
-    # Context keeps only week N of the rankings, so week N-1 comes from a second call on the same history.
     last = {row.roster_id: row for row in power_rankings(history, w - 1, median_game=median_game)[w - 1]}
     out = []
     for row in rows:
@@ -288,7 +265,6 @@ def rank_why_facts(
         name = team(row.roster_id)
         teams = [name]
         if not row.movement:
-            # max and min keep the first of equal ranks, so a tie goes to the first in component order.
             best = min(COMPONENT_WORDS, key=lambda k: row.ranks[k])
             worst = max(COMPONENT_WORDS, key=lambda k: row.ranks[k])
             text = (
@@ -300,13 +276,11 @@ def rank_why_facts(
             places = "place" if abs(row.movement) == 1 else "places"
             text = f"{name} moved {side} {n(abs(row.movement))} {places}"
             game = head_to_head(played, row.roster_id)
-            # A bye week has no head-to-head game, so the text names no game.
             if game is not None:
                 opponent_id, result = game
                 opponent = team(opponent_id)
                 teams.append(opponent)
                 margin = round(abs(played.scores[row.roster_id] - played.scores[opponent_id]))
-                # A margin under half a point rounds to 0, and "a 0-point win" reads as a tie.
                 size = f"{n(margin)}-point" if margin else "narrow"
                 if result == 0:
                     game_text = f"a tie with {opponent}"
@@ -317,7 +291,6 @@ def rank_why_facts(
                 text += f" after {game_text}, the {n.ord(before[opponent_id])}-place team"
             last_ranks = last[row.roster_id].ranks
             key = max(COMPONENT_WORDS, key=lambda k: abs(last_ranks[k] - row.ranks[k]))
-            # The power score can move while every component rank holds. The text then names no component.
             if last_ranks[key] != row.ranks[key]:
                 verb = "rose" if row.ranks[key] < last_ranks[key] else "fell"
                 text += (
@@ -380,7 +353,6 @@ def rankings_chapter(
         title="Power rankings",
         fact_ids=[fid for fid in ids if fid in facts],
         scope_teams=[team(row.roster_id) for row in rows],
-        # No fact in the chapter names a player, so a player name in the blurb is an unsupported claim.
         scope_players=[],
         min_sentences=low,
         max_sentences=high,
@@ -402,8 +374,6 @@ def saved_chapter(bundle: Bundle, history: History, client: Client) -> Chapter:
     def team(roster_id: int) -> str:
         return bundle.data.teams[roster_id].name
 
-    # A saved week has no Week for ranks_before. With a complete history, ranks_before ranks the records
-    # through week N-1 in standings order, the same as here.
     before = (
         {rid: i + 1 for i, rid in enumerate(standings_order(season_records(history, history.week - 1, median_game=median_game)))}
         if history.week > 1 else {}

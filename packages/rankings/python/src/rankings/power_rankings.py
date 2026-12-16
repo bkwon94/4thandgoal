@@ -9,10 +9,7 @@ from league.standings_table import head_to_head, season_records, standings_order
 from league.tunables import TREND_WEEKS
 from rankings.tunables import FORM_HEAD_TO_HEAD_WEIGHT, FORM_MEDIAN_WEIGHT, POWER_WEIGHTS
 
-# A quality win is a win against a team in this many top places of the standings.
 QUALITY_TOP = 4
-# The neutral half of a rate with no game behind it,
-# so the formula does not punish a team for a schedule it did not choose.
 NEUTRAL = 0.5
 
 
@@ -103,7 +100,6 @@ def _head_to_head_record(weeks: list[PastWeek], roster_id: int) -> tuple[int, in
 
 def _median_result(week: PastWeek, roster_id: int) -> int:
     """The result of the median game: 1 is a win, -1 a loss, 0 a tie."""
-    # Decimal, as season_records settles it, so a float never flips a game at the median.
     mine, median = Decimal(str(week.scores[roster_id])), week_median(week)
     return (mine > median) - (mine < median)
 
@@ -165,9 +161,7 @@ def _schedule_played(weeks: list[PastWeek], standing: list[int]) -> dict[int, fl
     out = {}
     for rid in standing:
         games = [g for g in (head_to_head(w, rid) for w in weeks) if g is not None]
-        # The mean is per game, not per opponent: a team played twice is twice the schedule.
         opponents = sum(rate[o] for o, _ in games) / len(games) if games else NEUTRAL
-        # The quality rate counts a tie as a game and not a win, per the spec: wins over games.
         quality = [result for o, result in games if o in top]
         quality_rate = quality.count(1) / len(quality) if quality else NEUTRAL
         out[rid] = opponents / 2 + quality_rate / 2

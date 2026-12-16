@@ -14,7 +14,6 @@ from league.numbers import r2
 from league.standings_table import week_median
 from midseason.state import LeagueState
 
-# A head-to-head margin under this many points is a close game. Decision ticket 06.
 CLOSE_GAME_MARGIN = Decimal(5)
 
 
@@ -23,12 +22,8 @@ class TeamLuck(BaseModel):
     roster_id: int
     name: str
     head_to_head_wins: float
-    # The sum of the weekly all-play win rates. GLOSSARY.md, "All-play wins".
     all_play_wins: float
-    # Head-to-head wins minus All-play wins. The median game stays out, because its result depends only on the
-    # team's own score.
     schedule_luck: float
-    # The two context lines. Neither feeds a measure, an arc, or a rank. The rank puts the most points against first.
     points_against: float
     points_against_rank: int
     close_wins: int
@@ -64,8 +59,6 @@ class MostBetter(BaseModel):
     """The callout of the team with the most schedules that give it a better record than its own, and the count."""
     roster_id: int
     count: int
-    # The place of the team in the ranking. The spread rule gives the callout to the next team when the #1 team holds
-    # 3 headlines, so the place is then 2 or more.
     place: int = 1
 
 
@@ -73,7 +66,6 @@ class BiggestMiss(BaseModel):
     """The callout of the team with the most wins to gain from the best schedule that it missed."""
     roster_id: int
     schedule_of: int
-    # The wins of the best schedule minus the real wins. A tie counts half.
     gain: float
     place: int = 1
 
@@ -88,7 +80,6 @@ class SwapEnd(SwapRecord):
     """The best or the worst record of one team with the 11 other schedules, and each schedule that gives it. A tie
     keeps each schedule, in standings order."""
     schedules: list[int]
-    # The wins of this end minus the real wins. A tie counts half.
     change: float = 0
 
 
@@ -107,9 +98,7 @@ class ScheduleSwap(BaseModel):
     rows: list[SwapRow]
     best_missed: list[BestMissed]
     most_better: MostBetter | None
-    # None when no team gains a win from another schedule.
     biggest_miss: BiggestMiss | None = None
-    # The most spread between the best and the worst first. sorted is stable, so a tie keeps the standings order.
     best_and_worst: list[BestAndWorst] = []
 
 
@@ -121,9 +110,7 @@ class LuckExample(BaseModel):
     week: int
     score: float
     outscored: float
-    # The count of the other teams with a score that week.
     others: int
-    # The all-play win rate of the week: outscored over others.
     week_wins: float
     season_outscored: float
     season_games: int
@@ -136,11 +123,8 @@ class ScheduleLuck(BaseModel):
     """The facts of the Schedule luck chapter: the table, most luck first, the swap, and the worked example."""
     teams: list[TeamLuck]
     swap: ScheduleSwap
-    # None only when no week gives the luckiest team another team.
     example: LuckExample | None = None
-    # The count of weeks played through the report week: each team's count of head-to-head games.
     weeks: int = 0
-    # The count of median games of each team: one a week in a league with a median game, else 0.
     median_games: int = 0
 
 
@@ -215,7 +199,6 @@ def _swap(history: History, through: int, state: LeagueState, median_game: bool)
     best_missed = []
     for row in rows:
         others = [cell for cell in row.cells if cell.schedule_of != row.roster_id]
-        # max keeps the first of a tie, and the cells are in standings order, so the higher place wins a tie.
         best = max(others, key=_rate)
         best_missed.append(BestMissed(roster_id=row.roster_id, schedule_of=best.schedule_of, wins=best.wins,
                                       losses=best.losses, ties=best.ties))
@@ -302,7 +285,6 @@ def schedule_luck(history: History, through: int, state: LeagueState, *, median_
             all_play_wins=r2(float(all_play[rid])),
             schedule_luck=r2(float(h2h[rid] - all_play[rid])),
             points_against=r2(float(against[rid])),
-            # A shared total shares the rank, and the next rank skips.
             points_against_rank=1 + sum(1 for other in against.values() if other > against[rid]),
             close_wins=close[rid][1],
             close_losses=close[rid][-1],
@@ -310,7 +292,6 @@ def schedule_luck(history: History, through: int, state: LeagueState, *, median_
         )
         for rid in h2h
     ]
-    # sorted is stable, so a tie keeps the standings order.
     teams.sort(key=lambda team: -team.schedule_luck)
     example = _example(history, through, teams[0]) if teams else None
     weeks = sum(1 for _ in _weeks(history, through))
@@ -331,7 +312,6 @@ def _example(history: History, through: int, team: TeamLuck) -> LuckExample | No
         weeks.append((week.week, mine, outscored, len(others)))
     if not weeks:
         return None
-    # max keeps the first of a tie, so the first week wins a tie.
     number, score, outscored, others = max(weeks, key=lambda week: week[2])
     return LuckExample(roster_id=team.roster_id, name=team.name, week=number, score=float(score),
                        outscored=float(outscored), others=others, week_wins=r2(float(outscored / others)),
@@ -352,8 +332,6 @@ def luck_facts(luck: ScheduleLuck) -> list[Fact]:
     for team in luck.teams:
         prefix = f"SL.{team.roster_id}"
         n = Nums()
-        # The luck and its two parts are two facts, so each holds two numbers at most, as a sentence may. The page
-        # never says "All-play", so the facts say "wins if it played everyone" (decision ticket 16).
         facts.append(fact(f"{prefix}.luck",
                           f"{team.name} has a Schedule luck of {n.text(f'{team.schedule_luck:+.2f}')}, its "
                           f"head-to-head wins minus its wins if it played everyone each week.", n, [team.name], []))

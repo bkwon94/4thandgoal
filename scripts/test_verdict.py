@@ -15,7 +15,6 @@ from verdict import blob_sha, check_verdicts, latest_verdict_comment
 HERE = Path(__file__).resolve().parent
 FIXTURES = HERE / "fixtures" / "verdict"
 ACCEPTANCE = (FIXTURES / "ACCEPTANCE.md").read_text()
-# The files of a spec that the Judge read: ACCEPTANCE.md, EVIDENCE.md, and the VERDICTS.md it wrote.
 JUDGE = FIXTURES / "judge"
 
 
@@ -70,7 +69,6 @@ class TheVerdictRule(unittest.TestCase):
         self.assertEqual(rule_ids(result), ["verdict/no-verdicts"])
 
     def test_a_retired_test_needs_no_line(self):
-        # AT-3 of the fixture is retired, and all-pass.md gives it no line.
         self.assertTrue(check_verdicts(ACCEPTANCE, comment("all-pass.md")).passed)
 
     def test_two_lines_for_one_test_fail(self):
@@ -81,7 +79,6 @@ class TheVerdictRule(unittest.TestCase):
 class TheLatestComment(unittest.TestCase):
     def test_the_latest_owner_comment_with_the_heading_counts(self):
         comments = json.loads((FIXTURES / "comments.json").read_text())
-        # Comment 2 has the agent marker, comment 3 is not by the owner, and comment 5 has no heading.
         picked = latest_verdict_comment(comments, "bkwon94")
         self.assertEqual(picked["id"], 4)
 
@@ -143,7 +140,6 @@ class TheJudgeRecord(unittest.TestCase):
         self.assertIn("AT-3 has FAIL", result.stdout)
 
     def test_at_12_a_fail_of_brian_overrides_a_pass_of_the_judge(self):
-        # Comment 12 has PASS and the agent marker, so it does not clear the FAIL of comment 11.
         result = self.run_check(JUDGE, "--comments", str(JUDGE / "comments-fail.json"), "--owner", "bkwon94")
         self.assertEqual(result.returncode, 1, result.stdout)
         self.assertIn("verdict/brian-fail", result.stdout)
@@ -193,7 +189,6 @@ class TheJudgeRecord(unittest.TestCase):
         self.assertEqual(blob_sha(data), git.stdout.decode().strip())
 
     def test_the_sha_of_the_api_counts_over_the_file(self):
-        # verdict.yml gives the blob SHAs that the contents API returns. They name the file at the PR head.
         result = self.run_check(JUDGE, "--evidence-sha", "0" * 40)
         self.assertEqual(result.returncode, 1, result.stdout)
         self.assertIn("verdict/stale-evidence", result.stdout)

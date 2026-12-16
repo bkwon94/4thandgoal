@@ -13,7 +13,6 @@ from managers.moves import Moves, roster_moves
 from managers.players import BestAdd, TopPerformer, best_adds, top_performers
 from managers.season import AwardCounts, Bench, SeasonWeek, award_counts, bench_points, season_weeks
 
-# Under two saved weeks a manager page has too little to show, so the file waits for the second week.
 MIN_WEEKS = 2
 
 
@@ -28,20 +27,15 @@ class ManagerEntry(BaseModel):
     """One roster in the managers file. A later field goes at the end, so the keys that exist keep their meaning."""
     roster_id: int
     team: ManagerTeam
-    # The record counts the head-to-head game and the median game of each week, as the rankings rows do.
     wins: int
     losses: int
     points_for: float
     moves: Moves
     best_adds: list[BestAdd]
     top_performers: list[TopPerformer]
-    # The season so far: the points per saved week, the bench points, and the awards shelf.
-    # The bench is None when the caller gives no roster slots.
     weeks: list[SeasonWeek]
     bench: Bench | None
     awards: AwardCounts
-    # The roster grade from the current rosters, the projections ahead, and the season points. None when
-    # the build has no snapshot or no projections ahead.
     grade: ManagerGrade | None = None
 
 
@@ -54,11 +48,9 @@ def managers(
     entry holds a median, so the points line draws no median line, and the record counts one game a week."""
     history = inputs.history
     records = season_records(history, history.week, median_game=median_game)
-    # The raw players file of the current week names the players. Without it, a player reads as his id.
     players = players or {}
     names = {pid: player_name(pid, entry) for pid, entry in players.items()}
     grades = roster_grades(inputs) if inputs.snapshot is not None and inputs.projections_ahead else {}
-    # The site joins the entry to the rankings row on the roster id, so a stable order helps a reader of the file only.
     return [
         ManagerEntry(
             roster_id=rid,

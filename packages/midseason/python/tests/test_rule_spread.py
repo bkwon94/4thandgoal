@@ -53,7 +53,6 @@ def test_a_team_with_no_headline_takes_the_callout_where_it_ranks_best_from_a_te
     callouts = [Callout(key="injuries.toll", chapter="injuries", ranking=[1, 2, 3, 4]),
                 Callout(key="draft.steal", chapter="draft", ranking=[2, 4, 1, 3])]
     headlines = spread_rule(fixed, callouts, TEAMS)
-    # Team 4 ranks 2nd for the steal and 4th for the toll, so it takes the steal from team 2.
     assert _holders(headlines) == {"injuries.toll": 1, "draft.steal": 4}
     assert all(1 <= count <= 3 for count in _counts(headlines).values())
     assert moved_off(headlines, callouts) == {"draft": {2}}
@@ -64,8 +63,6 @@ def test_a_team_with_no_headline_takes_a_callout_from_a_holder_with_1_that_takes
     callouts = [Callout(key="draft.steal", chapter="draft", ranking=[2, 3]),
                 Callout(key="waivers.hit", chapter="waivers", ranking=[1, 2])]
     headlines = spread_rule(fixed, callouts, [1, 2, 3])
-    # Team 3 ranks only for the steal, and team 2 holds only the steal. Team 2 takes the waiver hit from team 1, which
-    # keeps its 2 arcs, so team 3 takes the steal.
     assert _holders(headlines) == {"draft.steal": 3, "waivers.hit": 2}
     assert {h.key: h.place for h in headlines if h.kind == "callout"} == {"draft.steal": 2, "waivers.hit": 2}
     assert spread_warnings(headlines, [1, 2, 3], NAMES) == []

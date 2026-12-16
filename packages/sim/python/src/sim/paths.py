@@ -28,15 +28,10 @@ from sim.tunables import (
     SURE_FINISH,
 )
 
-# The case of a Finish, which sets its copy (decision 06). "sure" is 99.5% or more, "none" is under 0.5%, "paths" has
-# Paths that reach PATH_ODDS, "best" has one best Path below it, and "open" has no Path to show.
 FinishCase = Literal["sure", "paths", "best", "open", "none"]
-# The Goals whose Finishes hold Paths. A seed holds its Finish list only, to keep sim.json small (decision 03).
 PATH_GOALS = ("spot", "bye")
 Pair = tuple[int, int]
-# The code of one result of a team in one week: 2 for a win of its game, plus 1 for a score above the median.
 _WIN, _ABOVE = 2, 1
-# The code of one game in one week: the first team of the pair won, the second won, or a tie.
 _FIRST, _SECOND, _TIE = 0, 1, 2
 
 
@@ -54,16 +49,10 @@ class RunTable:
     weights: list[float] = field(default_factory=list)
     more: dict[int, bytearray] = field(default_factory=dict)
     seat: dict[int, bytearray] = field(default_factory=dict)
-    # The code of each game, by week and pair: _FIRST, _SECOND, or _TIE.
     games: list[list[bytearray]] = field(default_factory=list)
-    # The code of the result of each team of `pages` in each week: _WIN plus _ABOVE.
     results: dict[int, list[bytearray]] = field(default_factory=dict)
-    # The drawn score of each opponent of a team of `pages`, by week and roster ID.
     scores: dict[int, dict[int, array]] = field(default_factory=dict)
-    # The score that a team of `pages` must pass in each week to beat the median: the k-th highest of the other scores.
     lines: dict[int, list[array]] = field(default_factory=dict)
-    # For each team, 1 when it scores above the median in the first regular week left, else 0. The median rooting of
-    # the week card reads it for every team, so a What-if of one page still holds it.
     aboves: dict[int, bytearray] = field(default_factory=dict)
 
     def add(
@@ -91,8 +80,6 @@ class RunTable:
         if drawn is None or not self.pages:
             return
         if not self.scores:
-            # The Score to beat reads the scores of the opponents of the teams of `pages` only, which keeps the loop of
-            # a What-if short.
             self._opponents = [sorted({b if a == rid else a for a, b in pairs for rid in self.pages if rid in (a, b)})
                                for pairs in self.pairs]
             self.scores = {i: {rid: array("f") for rid in opponents} for i, opponents in enumerate(self._opponents)}
@@ -106,7 +93,6 @@ class RunTable:
             k = len(ordered) // 2
             top, below = ordered[k - 1], ordered[k]
             for rid in self.pages:
-                # Without the team itself, the k-th highest score moves up one place when the team is in the top k.
                 self.lines[rid][i].append(below if drawn[rid][i] >= top else top)
 
 
@@ -130,12 +116,8 @@ class PlanWeek(BaseModel):
     week: int
     opponent: int
     game: Literal["win", "loss"]
-    # Above or below the median in a league with a median game. None with none.
     median: Literal["above", "below"] | None
     root_for: list[PlanGame]
-    # The Score to beat of the result, as the ScoreToBeat of the week gives it. A loss needs no score against the
-    # opponent, so a loss row holds None for win and win_sure (PRD story 26). A median miss, or a league with no
-    # median game, holds None for the median scores. None too in a file written before the row held its scores.
     win: int | None = None
     win_sure: int | None = None
     median_score: int | None = None
@@ -146,11 +128,7 @@ class WeekPlan(BaseModel):
     """The results of Your team week by week on one Path or one Finish, in the most common order of its runs.
     GLOSSARY.md, "Week plan"."""
     weeks: list[PlanWeek]
-    # True when the most common order holds under ANY_ORDER_SHARE of the runs, so other orders of the same wins work.
     any_order: bool
-    # The odds of "Try it": the odds of the Goal over every run where the results of Your team follow the plan, by
-    # the rule of the shown odds. A What-if of the plan draws the same runs with weights, so it gives the same odds
-    # within the error of the sample.
     odds: int
 
 
@@ -161,7 +139,6 @@ class ScoreToBeat(BaseModel):
     opponent: int
     win: int
     win_sure: int
-    # None in a league with no median game.
     median: int | None
     median_sure: int | None
 
@@ -169,30 +146,21 @@ class ScoreToBeat(BaseModel):
 class Path(BaseModel):
     """A set of 1 to PATH_TEAMS conditions on other teams at one Finish. GLOSSARY.md, "Path"."""
     conditions: list[Condition]
-    # How often the Path happens at its Finish, in percent of the runs of the Finish, with one decimal.
     chance: float
-    # The odds of the Goal over the runs of the Finish where the Path happens, in whole percent.
     odds: int
-    # The count of runs of the Finish where the Path happens. It is PATH_RUNS or more.
     runs: int
-    # The Week plan of the Path. None in a file written before the Week plans.
     plan: WeekPlan | None = None
 
 
 class Finish(BaseModel):
     """One count of more wins in the weeks left, with the median results counted. GLOSSARY.md, "Finish"."""
     more_wins: int
-    # The final record at this Finish: the record now plus the wins and the losses of the Finish.
     record: tuple[int, int]
-    # The chance of the Finish in percent of all runs, with one decimal.
     chance: float
-    # The odds of the Goal over the runs of the Finish.
     odds: int
     about: bool
     case: FinishCase
     paths: list[Path] = []
-    # The Week plan of a Finish of a seed Goal, which holds no Path (decision 03). None for the spot and the bye, and
-    # for a Finish with no way in.
     plan: WeekPlan | None = None
 
 
@@ -202,7 +170,6 @@ class _Bits:
     def __init__(self, table: RunTable) -> None:
         self.table = table
         self.size = len(table.weights)
-        # With equal weights a popcount gives each sum. A What-if has unequal weights, so a sum reads each weight.
         self.even = len(set(table.weights)) <= 1
         self.unit = table.weights[0] if table.weights else 0.0
         self._sums: list[list[float]] | None = None
@@ -225,12 +192,10 @@ class _Bits:
         if self._sums is None:
             weights = self.table.weights
             count = (self.size + 7) // 8
-            # Run i is bit i from the top, so the top byte holds the pad bits above run 0.
             pad = count * 8 - self.size
             self._sums = []
             for j in range(count):
                 runs = [j * 8 + k - pad for k in range(8)]
-                # Bit 7 - k of the byte is run runs[k]. Each value adds the weight of its lowest bit to the value without it.
                 weight = [weights[runs[7 - b]] if runs[7 - b] >= 0 else 0.0 for b in range(8)]
                 sums = [0.0] * 256
                 for value in range(1, 256):
@@ -255,7 +220,6 @@ def finish_lists(
     every = (1 << bits.size) - 1
     total = bits.mass(every)
     finish_bits = {k: bits.of(table.more[you], lambda code, k=k: code == k) for k in range(wins_left + 1)}
-    # "Ends at k more wins or fewer" of each other team, for k below the most it can win.
     at_most = {rid: [bits.of(table.more[rid], lambda code, k=k: code <= k) for k in range(wins_left)]
                for rid in sorted(table.more) if rid != you}
     wins, losses = records[you][:2]
@@ -359,7 +323,6 @@ def _cover(
             if rid in used:
                 continue
             for k, limit in enumerate(limits):
-                # A condition true in most runs of the Finish says almost nothing.
                 if (runs & limit).bit_count() > PATH_SKIP_SHARE * size:
                     continue
                 part = held & limit
@@ -388,14 +351,11 @@ class _Planner:
         self.bits = bits
         self.you = you
         self.weeks = weeks
-        # The Score to beat of each week left, so each row of a plan holds the scores of its result.
         self.beat = scores_to_beat(you, table, weeks)
         codes = (_WIN + _ABOVE, _WIN, _ABOVE, 0) if table.median_game else (_WIN, 0)
-        # The runs of each result code of Your team in each week, best result first.
         self.results = [[(code, bits.of(week, lambda c, code=code: c == code)) for code in codes]
                         for week in table.results[you]]
         self.pairs = table.pairs
-        # The runs where each side of each game of each week wins, by week and pair.
         self.sides = [[(bits.of(game, lambda c: c == _FIRST), bits.of(game, lambda c: c == _SECOND))
                        for game in games] for games in table.games]
 
@@ -458,7 +418,6 @@ class _Planner:
         rows.sort(key=lambda row: -row[0])
         games = [PlanGame(winner=winner, loser=loser, odds=shown("open", bits.mass(part & reach), bits.mass(part), 1))
                  for _, winner, loser, part in rows[:PLAN_ROOT_FOR]]
-        # A table with no score draws gives no Score to beat, so its rows hold no score.
         beat = self.beat[i] if i < len(self.beat) else None
         win = beat if code & _WIN else None
         above = beat if median == "above" else None

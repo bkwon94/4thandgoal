@@ -8,8 +8,6 @@ from typing import Literal
 from pydantic import BaseModel
 
 from league.lineup import fill_slots
-
-# The model of the matchup card lives in league.matchup_card, because the live card of the API shares it.
 from league.matchup_card import (
     MatchupBlock,
     MatchupPlayer,
@@ -19,7 +17,6 @@ from league.matchup_card import (
 )
 from league.models import PlayerLine, Week
 
-# The count of Finishes in the race Answer (decision 05 of playoff-paths). The full Finish list lives on The Race.
 RACE_FINISHES = 3
 
 
@@ -128,10 +125,8 @@ class ScheduleBlock(BaseModel):
     rows: list[ScheduleRow]
 
 
-# The block of one league Topic. A new kind joins this union with its model above and its builder below.
 TopicBlock = RecapBlock | MatchupBlock | RankMoversBlock | LadderBlock | ScheduleBlock
 
-# A sentence ends at a stop followed by a space and a capital letter, so "III" or "49.5" never cut it short.
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
 
 
@@ -152,7 +147,6 @@ def recap_block(rid: int, page: dict) -> RecapBlock:
     side = next(s for s in game["sides"] if s["team"]["roster_id"] == rid)
     other = next((s for s in game["sides"] if s["team"]["roster_id"] != rid), None)
     top = side.get("top")
-    # Ties share the higher place, as the place of the stats does.
     place = [mark.score for mark in strip].index(mine.score) + 1
     return RecapBlock(
         score=mine.score, place=place, teams=len(strip),
@@ -168,8 +162,6 @@ def _played(line: PlayerLine) -> MatchupPlayer:
 
 
 def _starters(lines: list[PlayerLine]) -> list[tuple[str, MatchupPlayer]]:
-    # The parse keeps the slot of each starter but not his place among the slots of the same name, so the most
-    # points lead within a slot.
     started = sorted((line for line in lines if line.started and line.slot), key=lambda line: -line.points)
     return [(line.slot, _played(line)) for line in started if line.slot]
 

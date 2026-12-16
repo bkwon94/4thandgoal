@@ -9,7 +9,6 @@ from league.parse import player_name
 
 BEST_ADDS = 3
 TOP_PERFORMERS = 5
-# A trade is a move, but not an add: the Best Adds chapter reads pickups only.
 ADD_KINDS = {"waiver", "free_agent"}
 
 
@@ -47,7 +46,6 @@ def _name_and_position(history: History, player_id: str, players: dict[str, dict
 
 def best_adds(history: History, roster_id: int, players: dict[str, dict]) -> list[BestAdd]:
     """The top three adds of the roster by points for it since the add. Ties go to the earlier add."""
-    # A later add of the same player overwrites the earlier one, so a drop and a re-add counts from the last add.
     last_add: dict[str, int] = {}
     for w in sorted(history.weeks):
         for move in history.weeks[w].moves:
@@ -55,7 +53,6 @@ def best_adds(history: History, roster_id: int, players: dict[str, dict]) -> lis
                 last_add[move.player_id] = move.week
     adds = []
     for pid, added in last_add.items():
-        # The span counts only the weeks the player is on the roster, so a short stint ends where he leaves.
         span = [history.weeks[w] for w in sorted(history.weeks)
                 if added <= w <= history.week and pid in history.weeks[w].rosters.get(roster_id, [])]
         name, position = _name_and_position(history, pid, players)
@@ -65,13 +62,11 @@ def best_adds(history: History, roster_id: int, players: dict[str, dict]) -> lis
             projection=round(sum(p.projections.get(pid, 0.0) for p in span), 2),
             games=len(span),
         ))
-    # The sort is stable, so two adds of the same week and points keep the order of the moves.
     return sorted(adds, key=lambda a: (-a.points, a.week))[:BEST_ADDS]
 
 
 def top_performers(history: History, roster_id: int, players: dict[str, dict]) -> list[TopPerformer]:
     """The top five players of the roster by points while started for it, year to date."""
-    # The starts read the roster of each week, so a player traded away keeps the starts he made here.
     points: dict[str, float] = {}
     games: dict[str, int] = {}
     for w in sorted(history.weeks):
@@ -81,7 +76,6 @@ def top_performers(history: History, roster_id: int, players: dict[str, dict]) -
         for pid in past.starters.get(roster_id, []):
             points[pid] = points.get(pid, 0.0) + past.points.get(pid, 0.0)
             games[pid] = games.get(pid, 0) + 1
-    # The player id breaks a tie on points, so the order of the file does not change between builds.
     ranked = sorted(points, key=lambda pid: (-points[pid], pid))[:TOP_PERFORMERS]
     performers = []
     for pid in ranked:

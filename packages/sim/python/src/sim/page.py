@@ -19,14 +19,9 @@ from sim.week_card import WeekCard
 Pair = tuple[int, int]
 Reason = Literal["2 wins ahead of you", "1 win ahead of you", "Level with you", "1 win behind you",
                  "In the race for the last spot"]
-# The reason of a root-for row by the gap in real wins from the loser to Your team.
 _REASONS: dict[int, Reason] = {2: "2 wins ahead of you", 1: "1 win ahead of you", 0: "Level with you",
                                -1: "1 win behind you"}
 _RACE: Reason = "In the race for the last spot"
-# A loser of any other gap gets the race reason only when its real wins sit within this count of the real wins of the
-# team that holds the last playoff spot. One win is the gap that one result closes, so the loser can take the spot or
-# lose it this week, and the reason stays true. A loser further away gets no reason, and its row drops, because the PRD
-# gives a row one of the five reasons only.
 RACE_GAP = 1
 
 
@@ -38,7 +33,6 @@ class RunRecord:
     wins: dict[int, int]
     made: frozenset[int]
     weeks: list[tuple[frozenset[int], frozenset[int]]]
-    # The seeds in seed order, the games of each bracket round, and the champion of the run.
     seeds: tuple[int, ...] = ()
     rounds: tuple[tuple[Pair, ...], ...] = ()
     champion: int | None = None
@@ -47,9 +41,7 @@ class RunRecord:
 class LadderStep(BaseModel):
     """One count of more wins in the weeks left. A head-to-head win and a win over the median each count one."""
     more_wins: int
-    # The playoff odds over the runs with this count. None when no run has it.
     playoff: int | None
-    # The chance of the count in percent of all runs, with one decimal.
     chance: float
     about: bool
 
@@ -59,7 +51,6 @@ class WeekResult(BaseModel):
     game: Literal["win", "loss"]
     median: Literal["above", "below"] | None
     wins_added: int
-    # The playoff odds after the result. None when no run has it.
     playoff: int | None
     chance: float
     about: bool
@@ -70,7 +61,6 @@ class RootFor(BaseModel):
     winner: int
     loser: int
     reason: Reason
-    # The playoff odds after a loss of Your team and this result, in whole points.
     playoff: int
     about: bool
 
@@ -79,19 +69,15 @@ class PageWeek(BaseModel):
     """One regular week left, for Your team."""
     week: int
     opponent: int
-    # Four results with a median game, best first: win above, win below, loss above, loss below. Two with none.
     results: list[WeekResult]
-    # The playoff odds over all runs where Your team loses its game. A tie is a loss, as in a set result.
     loss_playoff: int | None
     loss_about: bool
-    # At most ROOT_FOR_ROWS rows, by the lift, then by the standings place of the loser.
     root_for: list[RootFor]
 
 
 class PlayoffResult(BaseModel):
     """One result of Your team in its bracket game of this round, with the title odds after it."""
     game: Literal["win", "loss"]
-    # The title odds after the result, in whole percent. None when no run has it. A loss ends the season, so it is 0.
     title: int | None
     chance: float
     about: bool
@@ -101,17 +87,13 @@ class PlayoffGame(BaseModel):
     """The bracket game of Your team in this round. It exists only when both of its teams are set."""
     week: int
     opponent: int
-    # Two results: a win, then a loss.
     results: list[PlayoffResult]
 
 
 class BracketGame(BaseModel):
     """One game of a bracket round. A side is None while the runs do not agree on it, so its team is not set."""
-    # The higher seed first.
     teams: tuple[int | None, int | None]
-    # The real scores of a played game, in the order of `teams`. None before the game.
     scores: tuple[float, float] | None
-    # The winner of a played game. A tie goes to the higher seed.
     winner: int | None
 
 
@@ -133,19 +115,14 @@ class BracketTeam(BaseModel):
 class Playoffs(BaseModel):
     """The playoff part of the page block, with no regular week left. Your team first: its seed, whether it is still
     in, its title odds, and its game of this round. Then the bracket with the title odds of each seed."""
-    # The seed of Your team. None when Your team is not in the bracket.
     seed: int | None
     alive: bool
     title: int
-    # The week of the round to play. None after the final.
     week: int | None
-    # True when Your team is alive and has no game in this round.
     bye: bool
-    # The game of Your team in this round. None with a bye, for a team that is out, and after the final.
     game: PlayoffGame | None
     teams: list[BracketTeam]
     rounds: list[BracketRound]
-    # The champion after the final. None before it.
     champion: int | None
 
 
@@ -154,33 +131,18 @@ class SimPage(BaseModel):
     you: int
     playoff: int
     status: OddsStatus
-    # The real wins and losses at the start of the sim. The median game counts in both.
     record: tuple[int, int]
     weeks_left: int
-    # The most more wins the weeks left can give.
     wins_left: int
-    # The smallest count of more wins with playoff odds of IN_ODDS or more. None when no count reaches it.
     need: int | None
     sentence: str
-    # The ladder feeds the sentence, and the weeks hold the results of each regular week left. The page has no week
-    # switch and reads the week card, so the dump leaves both out to keep the week file small. A file read back has none.
     ladder: list[LadderStep] = Field(default_factory=list, exclude=True)
     weeks: list[PageWeek] = Field(default_factory=list, exclude=True)
-    # The playoff part, with no regular week left. None in the regular season.
     playoffs: Playoffs | None = None
-    # The odds and the status of each Goal of The Race, by its key: "spot", "bye", and "seed-1" to the last seed.
-    # Empty with no regular week left. A file written before The Race has none.
     goals: dict[str, GoalOdds] = {}
-    # The Goal the page opens on. None with no Goal.
     open_goal: str | None = None
-    # The Finish list of each Goal by its key, best Finish first. The spot and the bye hold the Paths of each Finish.
-    # Empty with no regular week left. A file written before the Finish lists has none.
     finishes: dict[str, list[Finish]] = {}
-    # The Score to beat of each regular week left, in week order. The Week plans and the week card read it. A file
-    # written before the Week plans has none.
     score_to_beat: list[ScoreToBeat] = []
-    # The week card of the next regular week: the results, the root-for list, and the tiebreak gap of each Goal. None
-    # with no regular week left, and in a file written before the week card.
     week_card: WeekCard | None = None
 
 
@@ -233,7 +195,6 @@ def team_page(
         return shown(status, part[1], part[0], weeks_left) if part[0] else None
 
     def about(part: float) -> bool:
-        # The flag reads the chance as the page shows it, so a reader of the file gets the same flag from its numbers.
         return tenths(part, total) / 100 * effective_runs < ABOUT_RUNS
 
     steps = [LadderStep(more_wins=k, playoff=odds(part), chance=tenths(part[0], total), about=about(part[0]))
@@ -241,7 +202,6 @@ def team_page(
     need = next((s.more_wins for s in steps if s.playoff is not None and s.playoff >= IN_ODDS), None)
     table = sorted(records, key=lambda rid: (-records[rid][0], -records[rid][2], -records[rid][3], rid))
     place = {rid: n for n, rid in enumerate(table, start=1)}
-    # Each run puts the same count of teams in the playoffs, so the first run gives the count of playoff spots.
     spots = len(runs[0].made) if runs else 0
     last_wins = records[table[min(spots, len(table)) - 1]][0] if spots else None
     combos: list[tuple[bool, bool, Literal["win", "loss"], Literal["above", "below"] | None]] = (
@@ -411,13 +371,11 @@ def _sentence(status: OddsStatus, need: int | None, wins_left: int, ladder: list
     wins_left -= set_left
     if not wins_left:
         return "Every week left is set."
-    # No run of a What-if has fewer more wins than its set wins, so `need` is never under `set_wins`.
     need = None if need is None else need - set_wins
     if need == 0:
         return f"You're in at {IN_ODDS}% or better even with no more wins."
     if need is not None:
         return f"Win {need} of the {wins_left} left and you're in."
-    # The best case wins every open win on top of the set wins.
     best = ladder[set_wins + wins_left].playoff
     return f"Win all {wins_left} left for a {best}% shot." if best is not None else "No run gives you a playoff spot."
 

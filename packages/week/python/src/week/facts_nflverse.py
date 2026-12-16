@@ -11,8 +11,6 @@ from league.models import DropLine, DropPlay, NflverseWeek, PlayerLine, Shootout
 from league.numbers import round_half_up
 from week.tunables import AWARDS_PER_PLAYER
 
-# The fewest points a starter must score under or over his expected points to win the unlucky or lucky award.
-# A smaller gap in one game is noise, so a quiet week gives no award. The commissioner tunes it.
 EXPECTED_AWARD_FLOOR = 5.0
 
 
@@ -24,22 +22,18 @@ class GapLine(NamedTuple):
     gap: float
 
 
-# A shootout reads the last 3 games a team played, so one odd game does not decide the rate. A team with fewer
-# games uses all of them.
 SHOOTOUT_GAMES = 3
 
 
 def _drop_value(play: DropPlay, scoring: dict[str, float]) -> Decimal:
-    # Decimal keeps the sum exact: float sums drift, and the page shows two decimals.
+    # WARNING: Python float sums drift, so a float in place of Decimal breaks the two-decimal value of the page.
     value = Decimal(str(scoring["rec"])) + Decimal(str(max(play.air_yards, 0))) * Decimal(str(scoring["rec_yd"]))
-    # Negative air yards count as 0, but the end zone test uses the raw number.
     if _in_end_zone(play):
         value += Decimal(str(scoring["rec_td"]))
     return value
 
 
 def _in_end_zone(play: DropPlay) -> bool:
-    # A play with no yard line has no proof that the throw reached the end zone.
     return play.yardline_100 is not None and play.air_yards >= play.yardline_100
 
 
@@ -102,7 +96,6 @@ def expected_awards(
                 if line.started and game is not None and not capped:
                     gaps.append(GapLine(line, side.roster_id, game.expected, sub(line.points, game.expected)))
     out = {}
-    # A tie goes to the first name, so a rebuild names the same player.
     unlucky = min(gaps, key=lambda g: (g.gap, g.line.name), default=None)
     if unlucky is not None and unlucky.gap <= -EXPECTED_AWARD_FLOOR:
         out["unlucky"] = unlucky
@@ -118,8 +111,6 @@ def _recent_rate(weeks: list[TeamWeek]) -> tuple[float, int] | None:
     plays = sum(w.plays for w in recent)
     if not plays:
         return None
-    # The sums weigh each play the same, so a week with few plays does not count as much as a full one.
-    # The fact shows one decimal, so the check reads the same value and never calls a "0.0" rate positive.
     return round_half_up(sum(w.pass_oe for w in recent) / plays, 1), len(recent)
 
 
@@ -136,7 +127,6 @@ def shootouts(nfl: NflverseWeek | None) -> list[Shootout]:
     return found
 
 
-# The usage field that measures a leader's volume at each position. A QB, a K, or a DEF has none.
 VOLUME_FIELDS = {"RB": "carry_share", "WR": "wopr", "TE": "wopr"}
 
 
@@ -161,5 +151,4 @@ def volume_ranks(week: Week, nfl: NflverseWeek | None, position: str) -> dict[st
                 if value is not None:
                     found.append((-value, line.name, line.player_id, value))
     found.sort()
-    # Standard competition rank: a player's rank is one more than the count of players with a higher volume.
     return {pid: (value, 1 + sum(other > value for *_, other in found)) for _, _, pid, value in found}

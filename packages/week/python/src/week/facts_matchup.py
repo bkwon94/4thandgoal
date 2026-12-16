@@ -29,8 +29,6 @@ def matchup_facts(m: Matchup, moves: list[Move], week: int) -> MatchupFacts:
     all_lines = [line for side in sides for line in side.lines]
     gap = lambda line: abs(sub(line.points, line.projection))
 
-    # A line with no projection has no gap, so it can never drive the result.
-    # A bench line decides nothing, and a tie has no result to drive.
     drivers = (
         sorted(
             (
@@ -60,7 +58,6 @@ def matchup_facts(m: Matchup, moves: list[Move], week: int) -> MatchupFacts:
         score_w=(winner_side or m.a).points,
         score_l=(loser_side or m.b).points,
         margin=margin,
-        # max() returns the first maximum, so a tie goes to the first in roster order.
         top_scorer={
             s.roster_id: max((line for line in s.lines if line.started), key=lambda line: line.points)
             for s in sides
@@ -77,7 +74,6 @@ def _bench_regret(
 ) -> list[tuple[PlayerLine, PlayerLine]]:
     """Pair each losing-side bench line with the weakest started line at its position when the swap flips the result."""
     if winner is None or loser is None:
-        # A tie has no result to flip. A winner cannot regret a win.
         return []
     lead = Decimal(str(winner.points)) - Decimal(str(loser.points))
     pairs = []
@@ -89,7 +85,6 @@ def _bench_regret(
             continue
         starter = min(same_position, key=lambda line: line.points)
         gain = Decimal(str(bench.points)) - Decimal(str(starter.points))
-        # A gain equal to the lead gives a tie, not a flip.
         if gain > lead:
             pairs.append((bench, starter))
     return pairs
@@ -110,11 +105,9 @@ def median_facts(week: Week) -> MedianFacts:
     ordered = sorted((p for _, p in scored), reverse=True)
     exact = (Decimal(str(ordered[5])) + Decimal(str(ordered[6]))) / 2
 
-    # Gaps use the exact median, not the rounded one. A rounded median shifts a gap by a cent.
     def gap(points: float) -> float:
         return r2(float(Decimal(str(points)) - exact))
 
-    # A score equal to the median is in neither list.
     above = [(r, gap(p)) for r, p in scored if Decimal(str(p)) > exact]
     below = [(r, -gap(p)) for r, p in scored if Decimal(str(p)) < exact]
     return MedianFacts(

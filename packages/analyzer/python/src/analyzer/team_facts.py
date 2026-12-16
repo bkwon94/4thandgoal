@@ -17,9 +17,7 @@ from league.snapshot import Snapshot
 
 log = logging.getLogger(__name__)
 
-# The RB room is a fact on every sheet, because the Advisor must never tell a side to give up its last reliable RB.
 ALWAYS = ("RB",)
-# The lowest playoff odds of In and of Bubble, in whole percents, as the race group of the site reads them.
 IN_FROM, BUBBLE_FROM = 75, 25
 
 
@@ -76,10 +74,7 @@ def _depth_fact(snapshot: Snapshot, side: Side, position: str) -> Fact:
     n = Nums()
     team = snapshot.teams[side.roster_id].name
     line = snapshot.client.settings.lines[position]
-    # One shape for every count, so "go from 2 to 2" says plainly that the trade leaves the room as it is.
     text = f"For {team}, the {position}s in the top {n(line)} go from {n(before)} to {n(after)}."
-    # A player on IR counts in the depth, so a second count shows who can play now when the two differ. The roster
-    # fit reads the season ahead, and this count keeps "0 who play now" in view beside it.
     now = side.depth(snapshot, position, now=True)
     if now != (before, after):
         text += f" Of them, the {position}s who can play now go from {n(now[0])} to {n(now[1])}."

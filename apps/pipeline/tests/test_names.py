@@ -25,12 +25,10 @@ def test_last_name_is_one_word_without_a_particle():
 
 
 def test_a_particle_as_a_first_name_is_not_part_of_the_last_name():
-    # "Van" is a first name here, so the last name is one word.
     assert last_name("Van Jefferson") == "Jefferson"
 
 
 def test_a_short_last_word_after_a_particle_still_has_no_last_name():
-    # The particle does not lift the gate on a short last word.
     assert last_name("Kyle Van Noy") is None
 
 
