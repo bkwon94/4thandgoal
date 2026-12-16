@@ -10,6 +10,7 @@ import logging
 
 from league.league_settings import LeagueSettings
 from league.models import (
+    LOSERS_GAME_OFFSET,
     BracketGame,
     BracketMatch,
     BracketRound,
@@ -179,3 +180,29 @@ def game_name(kind: Kind, round_: int, place: int | None, final_round: int, team
     if round_ == final_round - 1:
         return "the semifinal"
     return f"round {round_} of the winners bracket"
+
+
+def next_game_waits(brackets: Brackets, week: int, rid: int) -> bool:
+    """True when the team has a game after `week` that is not set yet: its game of next week lacks a side, or its game
+    of `week` waits for a result and sends both teams on. A place game sends no team on."""
+    later = brackets.games(week + 1)
+    if any(rid in (g.t1, g.t2) and None in (g.t1, g.t2) for g in later):
+        return True
+    return bool(later) and any(rid in (g.t1, g.t2) and g.place is None and g.source == "waits"
+                               for g in brackets.games(week))
+
+
+def page_brackets(bracket: dict) -> Brackets:
+    """The brackets of the `bracket` key of a page.json of a playoff week."""
+    def side(game: dict, key: str) -> int | None:
+        return game[key]["team"]["roster_id"] if game[key] is not None else None
+
+    def game(kind: Kind, g: dict) -> BracketGame:
+        return BracketGame(kind=kind, round=g["round"], week=g["week"],
+                           match=g["id"] - (LOSERS_GAME_OFFSET if kind == "losers" else 0), place=g["place"],
+                           t1=side(g, "a"), t2=side(g, "b"), goes_on=g["goes_on"], source=g["source"])
+
+    return Brackets(**{kind: [BracketRound(kind=kind, round=r["round"], week=r["week"],
+                                           byes=[b["team"]["roster_id"] for b in r["byes"]],
+                                           games=[game(kind, g) for g in r["games"]]) for r in bracket[kind]]
+                       for kind in ("winners", "losers")})

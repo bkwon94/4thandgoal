@@ -69,7 +69,9 @@ PLAYOFF_MEANINGS = {
     "goes_on": "The team that goes on from the game. In the winners bracket the higher score goes on. In the toilet "
                "bowl the lower score goes on, toward last place. None while the game waits for a result.",
     "byes": "The teams with no game this week.",
+    "other_team": "Only a game with one set team has it: its other team is not known yet.",
 }
+OTHER_TEAM_WAITS = "The other team of this game waits for a result from Sleeper."
 
 
 # What the status fields of a player mean, in the tool result, so the check reads "cannot play now" beside the field.
@@ -226,7 +228,8 @@ def _playoff_results(data: SeasonData, week: int) -> dict:
                 games.append({"bracket": BRACKET_NAMES[kind],
                               "game": game_name(kind, game["round"], game["place"], final_round, teams),
                               "teams": [{"team": side["team"]["name"], "score": side["score"]} for side in sides],
-                              "goes_on": names.get(game["goes_on"])})
+                              "goes_on": names.get(game["goes_on"]),
+                              **({"other_team": OTHER_TEAM_WAITS} if len(sides) < 2 else {})})
     ranked = sorted(scores, key=lambda name: -scores[name])
     return {"week": week, "what_each_field_means": PLAYOFF_MEANINGS, "games": games, "byes": byes,
             **({"high_score": {"team": ranked[0], "score": scores[ranked[0]]},

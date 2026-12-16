@@ -17,7 +17,7 @@ from cornerstone.topic_blocks import (
     recap_block,
     schedule_block,
 )
-from league.bracket import BRACKET_NAMES, game_name
+from league.bracket import BRACKET_NAMES, game_name, next_game_waits, page_brackets
 from league.files import write_bytes_atomic
 from league.models import Kind, Week
 from league.numbers import ordinal
@@ -128,8 +128,11 @@ def _next_matchup(rid: int, page: dict, league_week: Week | None) -> TopicAnswer
 
 
 def _no_next_game(rid: int, page: dict) -> TopicAnswer:
-    """The next matchup of a team with no game next week in a playoff week. After the last week the season is over."""
+    """The next matchup of a team with no set game next week in a playoff week. After the last week the season is over."""
     name = page["teams"][str(rid)]["name"]
+    if next_game_waits(page_brackets(page["bracket"]), page["week"], rid):
+        return TopicAnswer(topic="next_matchup", fact="Next game waits for Sleeper",
+                           text=[f"The next game of {name} waits for a result from Sleeper."])
     if page.get("places"):
         return TopicAnswer(topic="next_matchup", fact="The season is over",
                            text=[f"The season is over, so {name} has no next game."])
@@ -201,6 +204,9 @@ def _playoffs(rid: int, page: dict) -> TopicAnswer | None:
         rows = [Row(label=s["team"]["name"], value=f"Seed {s['seed']}", roster_id=s["team"]["roster_id"],
                     you=s["team"]["roster_id"] == rid) for s in _sides(game)]
         fact = f"Week {week + 1}: {name_of_game.removeprefix('the ')}"
+    elif next_game_waits(page_brackets(page["bracket"]), week, rid):
+        sentences.append("Its next game waits for a result from Sleeper.")
+        fact = "Next game waits for Sleeper"
     else:
         sentences.append(f"It has no game in week {week + 1}.")
         fact = f"{seed} seed, no game in week {week + 1}"

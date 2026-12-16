@@ -3,6 +3,7 @@ Tests of the free data tools and the Start or sit fact in the playoffs. The stan
 the finished CPC season 2025 of the pipeline fixture playoffs-2025, and the week results read its golden page.json of
 week 15. The Start or sit fact reads the recorded live week 15 of cpc 2026.
 """
+import json
 import shutil
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -58,6 +59,19 @@ def test_the_results_of_a_playoff_week_name_the_bracket_and_the_team_that_goes_o
     assert (toilet["bracket"], toilet["goes_on"]) == ("toilet bowl", "Lieutenant Dan's Legs")
     assert results["byes"] == ["Pukachu", "To Infinity and Bijan", "toot toot", "Hooked on BoNix"]
     assert results["high_score"] == {"team": "Woody's World", "score": 158.9}
+
+
+def test_a_game_with_a_side_that_waits_for_sleeper_names_only_the_set_team_and_says_the_other_waits(tmp_path):
+    folder = _published_week_15(tmp_path)
+    path = site_week_dir(folder / "published", 2025, 15) / "page.json"
+    page = json.loads(path.read_text())
+    game = next(g for r in page["bracket"]["losers"] if r["week"] == 15 for g in r["games"] if g["id"] == 102)
+    game.update({"b": None, "goes_on": None, "source": "open"})
+    path.write_text(json.dumps(page))
+    results = week_results(_data(15, folder), 15)
+    waiting = next(g for g in results["games"] if g["teams"] == [{"team": "Super Lamario Bros", "score": 142.8}])
+    assert waiting["goes_on"] is None
+    assert waiting["other_team"] == "The other team of this game waits for a result from Sleeper."
 
 
 def test_a_playoff_week_with_no_published_report_has_no_results(tmp_path):
