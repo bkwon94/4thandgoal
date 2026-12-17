@@ -9,37 +9,49 @@ Wrapped is a deck of cards that plays over the site, like the stories of a socia
 
 The build reads the whole season live from the Sleeper API: the league, the draft with each price or pick, each transaction with its bid, each matchup with its bench points, both brackets, and the Sleeper projection of each player for each week. It keeps no copy of the raw data. The saved weekly files of the pipeline stay as they are, and Wrapped does not read them.
 
-The league deck has about 12 cards:
+Each card has one theme. Each card shows one set of data in one visual form. The forms are: a big number, a ranked list, a game row with two teams and a score, a player tile with a headshot, a chart of the weekly scores, and a bracket path.
 
-1. The season in numbers: games, points, moves, and dollars bid.
-2. The champion and the road to the title.
-3. Points for and points against: the most and the least.
-4. The most bad breaks: the most losses with a score above the median of the week.
-5. The biggest upset: the largest gap of projected points that the favorite lost.
-6. The closest game and the biggest blowout.
-7. The most moves, the most trades, and the biggest bid.
-8. The best pickup and the worst pickup.
-9. The draft steals and the draft busts.
-10. The surprises and the letdowns against their projections.
-11. The trade of the year.
-12. Last place and the toilet bowl, with the two fees in cpc.
+The league deck has 13 cards, about 80 seconds:
 
-Each manager deck has about 12 cards:
+| Card | Theme | Data | Form |
+| --- | --- | --- | --- |
+| L1 | The season in numbers | Games, total points, moves, and dollars bid | Big numbers |
+| L2 | The champion | The team, the final score, and each playoff game | Bracket path |
+| L3 | Points | The most and the least points for, and the most points against | Ranked list |
+| L4 | Bad breaks | The team with the most bad breaks, and the worst bad break of the season | Game row |
+| L5 | The upset of the year | The favorite, the gap of projected points, the final score, and the player of the underdog who beat his average the most | Game row and player tile |
+| L6 | The closest game and the biggest blowout | Both games with their margins | Two game rows |
+| L7 | The busiest managers | The most moves, the most trades, and the biggest bid with its player | Ranked list |
+| L8 | The waiver wire | The best pickup by starter points after the add, and the worst pickup by dollars per point | Two player tiles |
+| L9 | The draft | Three steals and three busts, by the price or the pick against the points rank at the position | Player tiles |
+| L10 | Surprises and letdowns | The players most above and most below the sum of their weekly projections | Ranked list |
+| L11 | The trade of the year | Both sides, and the points of each side after the trade | Two columns |
+| L12 | The bottom | Last place, the toilet bowl, and the two fees in cpc | Bracket path |
+| L13 | The awards | One title for each manager, and a button to the deck of Your team | List |
 
-1. Your season: the record, the final place, and the rank of points for.
-2. Your best week and your worst week.
-3. Close calls: narrow wins, narrow losses, and blowouts.
-4. Luck: the record against all teams each week, the rank of points against, and the bad breaks.
-5. The game that swung your season: the loss whose flip moves your final seed the most.
-6. What could have been: the record with the best lineup each week, and the points on the bench.
-7. Your draft: the best pick, the worst pick, and the points per dollar or per round.
-8. Your moves: adds, bids won and lost, the average winning bid, the best pickup, and the drop that scored most after it left.
-9. Your trades: the points each side scored after the trade.
-10. Your ride or die: the player on your roster the most weeks, and your most valuable player.
-11. Your playoffs: each game and where you finished.
-12. Your title: one line that sums up the season.
+Each manager deck has 13 cards, about 80 seconds:
 
-The prose of each card comes from the writer and the verifier of the midseason report, in the roast voice of the client. The roast is about football calls only.
+| Card | Theme | Data | Form |
+| --- | --- | --- | --- |
+| M1 | Your season | The record, the final place, and the rank of points for | Big numbers |
+| M2 | Highs and lows | The best week and the worst week, with each score of the season | Chart of the weekly scores |
+| M3 | Close calls | Narrow wins, narrow losses, blowout wins, and blowout losses | Big numbers |
+| M4 | Luck | The record against all teams each week, the rank of points against, and the record with the best and the worst schedule of another team | Big numbers |
+| M5 | Bad breaks | Each loss by 2 points or less, each Monday collapse, and each loss with a score above the median | Game rows |
+| M6 | The swing game | The loss whose flip moves the final seed the most, and the seed it gives | Game row |
+| M7 | What could have been | The record with the best lineup each week, the points on the bench, and the bench player who would have won a loss | Big number and player tile |
+| M8 | Your draft | The best pick and the worst pick | Two player tiles |
+| M9 | Your moves | Adds, bids won and lost, the average winning bid, the best pickup, and the drop that scored the most after it left | Big numbers and player tiles |
+| M10 | Your trades | The points of each side after each trade | Two columns |
+| M11 | Ride or die | The player on the roster the most weeks, and the player with the most starter points | Two player tiles |
+| M12 | Your playoffs | Each playoff game and the final place | Bracket path |
+| M13 | Your title | One line that sums up the season | Big text |
+
+A card with no data for a manager, such as Your trades with no trade, drops out of that deck.
+
+The text of each card is short and sounds like a sharp manager of the league in the group chat. The text of the midseason report read stiff and forced, so Wrapped does not take its prompt. Wrapped keeps only the fact check of the verifier: each number and each name must be in the facts. Wrapped drops the style bans of the midseason notes, such as the limit of 2 numbers per sentence and the ban on "because" and "best". The prompt gives good and bad sample cards. The roast is about football calls only.
+
+The design of the cards and the voice of the text are open until the prototype round. The prototype round runs before the go. It uses the real 2025 facts of cpc, and its results go into "Proven before this plan".
 
 | PR | Title | Depends on | Review gate |
 | --- | --- | --- | --- |
@@ -59,12 +71,13 @@ The release:
 
 Choices that Brian can reverse at the go:
 
-1. A narrow win or loss is a margin of 5 points or less. A blowout is a margin of 30 points or more.
-2. A bad break is a loss with a score above the median score of that week.
-3. The favorite of a game has the larger sum of the Sleeper projections of its starters.
-4. A card shows for 6 seconds.
-5. Each deck is public to anyone with the link, like the manager pages. No deck is private.
-6. The voice is the roast of the client, now "savage" for both clients.
+1. A narrow win or loss is a margin of less than 10 points. A blowout is a margin of 20 points or more. Brian set both on 2026-12-17.
+2. A bad break is one of these losses: a loss by 2 points or less, a Monday collapse, a loss as the favorite, or a loss with a score above the median of the week.
+3. A Monday collapse is a loss after a lead at the end of the Sunday games. The card shows the lead and the projection of the Monday players of each team. It shows no win chance, because Sleeper keeps no win chance of a past game.
+4. The favorite of a game has the larger sum of the Sleeper projections of its starters.
+5. A card shows for 6 seconds.
+6. Each deck is public to anyone with the link, like the manager pages. No deck is private.
+7. The voice is the roast of the client, now "savage" for both clients.
 
 Not in this plan:
 
@@ -85,7 +98,8 @@ Each run was on 2026-12-17. No run called a Claude model, and no run changed a f
 7. The upset finder gives real stories. Run: in weeks 1 to 14 of cpc 2025, 33 games went to the team with the smaller projection. The largest gap is week 9: bjpicard96 beat dkim475, 101.5 to 101.4.
 8. The midseason rules take any end week. Run: a read of `packages/midseason/python/src/midseason/`. Each rule loops to its `through` week. Draft value, waivers, trades, luck, records, and the best lineup of `lineups.py` are reusable.
 9. Each page of the site is public. Run: a read of `wrangler.jsonc`. The site is a static export, and the passphrase guards only the API.
-10. The midseason fact sheet of cpc week 8 is 283,964 bytes, and of norcal 213,207 bytes. Run: `wc -c` on `midseason-facts.json`.
+10. A Monday collapse can be found. Run: the Sleeper schedule gives the date of each NFL game, so the score of each team splits into the points before Monday and the Monday points. In weeks 1 to 14 of cpc 2025, 11 teams led after the Sunday games and lost. In week 5, bjpicard96 led markim93 by 17.6 points with no player left, and lost 108.64 to 113.64. Four games ended by 2 points or less.
+11. The midseason fact sheet of cpc week 8 is 283,964 bytes, and of norcal 213,207 bytes. Run: `wc -c` on `midseason-facts.json`.
 
 ## PR-1: The live season fetch and the league facts
 
@@ -112,20 +126,20 @@ Then: the command ends with exit 0. The draft card names a round and a pick for 
 
 - [ ] Depends on: PR-1
 - [ ] Files: `packages/wrapped/python/src/wrapped/manager_facts.py` and its tests; `packages/wrapped/python/src/wrapped/season.py`; `apps/pipeline/src/cornerstone/pipeline.py`.
-- [ ] Change: `manager_facts.py` gives the facts of the 12 cards of each roster. Close calls use the 5-point and the 30-point margins. The swing game is the regular-season loss whose flip moves the final seed the most. What could have been uses `best_score` of `lineups.py` for each week. The ride or die counts the weeks a player is in the roster of the matchups. The drop that scored most after it left counts the points of that player for each team after the drop. `wrapped-facts.json` gets one entry per roster.
+- [ ] Change: `manager_facts.py` gives the facts of the 12 cards of each roster. Close calls use a margin under 10 points and a margin of 20 points or more. The bad breaks follow the rule of "What changes". The Monday collapse reads the Sleeper schedule of the season for the day of each game. The swing game is the regular-season loss whose flip moves the final seed the most. What could have been uses `best_score` of `lineups.py` for each week. The ride or die counts the weeks a player is in the roster of the matchups. The drop that scored most after it left counts the points of that player for each team after the drop. `wrapped-facts.json` gets one entry per roster.
 - [ ] Result: the same command gives the facts of each manager next to the league facts.
-- [ ] Unit: Tests read the saved Sleeper sample. They check the margins at exactly 5 and 30 points, a team with no regular-season loss, a flip that moves no seed, and a player who was dropped and added again.
+- [ ] Unit: Tests read the saved Sleeper sample. They check the margins at 9.99, 10, 19.99, and 20 points, a lead at the end of Sunday with no Monday player, a team with no regular-season loss, a flip that moves no seed, and a player who was dropped and added again.
 - [ ] Live:
 
 AT-3: The facts of dkim475 in cpc 2025
 Flow: none: the test runs a pipeline command and reads its output.
 When: run `make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=2025`. Read the entry of the roster of dkim475 in `clients/cpc/build/2025/wrapped-facts.json`. Do not commit the output.
-Then: the record is 6-8, with 1521.52 points for and 1486.50 points against. The close calls are 0 narrow wins, 2 narrow losses, and 3 blowout wins. The upset list has the loss of week 9 to bjpicard96 as a favorite. The swing game, the record with the best lineup, and the ride or die each have a value.
+Then: the record is 6-8, with 1521.52 points for and 1486.50 points against. The close calls are 1 narrow win, 3 narrow losses, 4 blowout wins, and 3 blowout losses. The bad breaks hold the loss of week 9 to bjpicard96 by 0.14 points. The upset list has the loss of week 9 to bjpicard96 as a favorite. The swing game, the record with the best lineup, and the ride or die each have a value.
 
 AT-4: Each manager of norcal 2026 has all 12 cards
 Flow: none: the test runs a pipeline command and reads its output.
 When: run `make -C apps/pipeline wrapped-facts CLIENT=norcal SEASON=2026`. Count the card facts of each roster. Do not commit the output.
-Then: the output lists 12 rosters, and each roster has 12 cards with facts.
+Then: the output lists 12 rosters. Each roster has facts for M1 to M8 and M13.
 
 - [ ] Perf: n/a: the facts are sums in memory over the data that PR-1 fetches.
 
@@ -133,15 +147,15 @@ Then: the output lists 12 rosters, and each roster has 12 cards with facts.
 
 - [ ] Depends on: PR-2
 - [ ] Files: `packages/wrapped/python/src/wrapped/prose.py`, `published.py`, `prompts/notes.md`, and `prompts/voice.md`; `packages/facts/python/src/facts/`, only for a shared writer part; `apps/pipeline/src/cornerstone/cli.py`, `pipeline.py`, `publish.py`, and `Makefile`; the tests of each.
-- [ ] Change: The command `cornerstone wrapped --client <slug> --season <year>` builds the facts, then writes each card with `write_and_verify`. Each card has a title of 6 words or fewer and a text of 30 words or fewer. With no model key, a card takes its template text, and `wrapped-review.md` names each template card. The build prints the size in characters of each prompt and the cost of the meter. The command refuses a season that Sleeper has not marked `complete`, and names the last scored week. It writes `clients/<slug>/build/<year>/wrapped.json` and `wrapped-review.md`. `wrapped-publish` copies `wrapped.json` to `published/<year>/`, then commits and pushes. The copy says "manager", never "rival", and never names an internal name or Brian.
+- [ ] Change: The command `cornerstone wrapped --client <slug> --season <year>` builds the facts, then writes each card with `write_and_verify`. Each card has a title of 6 words or fewer and a text of 30 words or fewer. The prompt follows the voice that Brian picks in the prototype round. With no model key, a card takes its template text, and `wrapped-review.md` names each template card. The build prints the size in characters of each prompt and the cost of the meter. The command refuses a season that Sleeper has not marked `complete`, and names the last scored week. It writes `clients/<slug>/build/<year>/wrapped.json` and `wrapped-review.md`. `wrapped-publish` copies `wrapped.json` to `published/<year>/`, then commits and pushes. The copy says "manager", never "rival", and never names an internal name or Brian.
 - [ ] Result: one command makes both decks of a finished season, and one command publishes them.
-- [ ] Unit: Tests use the writer test seam of `apps/pipeline/tests/fakes.py`. They check the word limits, the template text with no key, the refusal of an unfinished season, and the schema of `wrapped.json`.
+- [ ] Unit: Tests use the writer test seam of `apps/pipeline/tests/fakes.py`. They check the word limits, that each number and name of a text is in the facts, the template text with no key, the refusal of an unfinished season, and the schema of `wrapped.json`.
 - [ ] Live:
 
 AT-5: The decks of cpc 2025 build with no model key
 Flow: none: the test runs a pipeline command and reads its output.
 When: run `env -u ANTHROPIC_API_KEY make -C apps/pipeline wrapped CLIENT=cpc SEASON=2025`. Save `wrapped.json` and `wrapped-review.md`. Do not commit the output.
-Then: `wrapped.json` has 1 league deck and 12 manager decks. The review lists each card as a template card. No title has more than 6 words, and no text has more than 30 words.
+Then: `wrapped.json` has 1 league deck of 13 cards and 12 manager decks. The review lists each card as a template card. No title has more than 6 words, and no text has more than 30 words.
 
 AT-6: The build refuses the unfinished 2026 season
 Flow: none: the test runs a pipeline command and reads its output.
@@ -154,7 +168,7 @@ Then: the command ends with a non-zero exit code. The message says that the seas
 
 - [ ] Depends on: PR-3
 - [ ] Files: a new site part `packages/wrapped/site/` with the player, its cards, and the zod schema; `apps/site/src/app/front-page.tsx` and `apps/site/src/lib/data/`, for the data; `apps/site/scripts/client-build.mjs`; `clients/cpc/client.toml` and `clients/norcal/client.toml`; `verify-map/pick.json` and the feature file of Front door; the 2025 cpc `wrapped.json` of AT-5 in the season state `playoff-17` of `bin/verify`; tests beside each file.
-- [ ] Change: The player is a full-screen layer on the ui-sdk dialog, through its wrapper. The address `/?wrapped=league` opens the league deck, and `/?wrapped=<roster_id>` opens the deck of that roster. The player follows the rules of "What changes". On a tablet and a desktop the deck is a 9:16 card in the middle of a dim backdrop. Each card type has its own layout and its own entry motion. With reduced motion, a card fades and nothing moves. The player loads only when a deck opens. The package imports only the design and the league packages. The builder uses the skills of the design bar: `transitions-dev`, `transitions-polish`, `apple-design`, `animate`, `emil-design-eng`, `make-interfaces-feel-better`, `critique`, and `polish`.
+- [ ] Change: The player follows the design that Brian picks in the prototype round. The player is a full-screen layer on the ui-sdk dialog, through its wrapper. The address `/?wrapped=league` opens the league deck, and `/?wrapped=<roster_id>` opens the deck of that roster. The player follows the rules of "What changes". On a tablet and a desktop the deck is a 9:16 card in the middle of a dim backdrop. Each card type has its own layout and its own entry motion. With reduced motion, a card fades and nothing moves. The player loads only when a deck opens. The package imports only the design and the league packages. The builder uses the skills of the design bar: `transitions-dev`, `transitions-polish`, `apple-design`, `animate`, `emil-design-eng`, `make-interfaces-feel-better`, `critique`, and `polish`.
 - [ ] Result: a reader with the link plays a deck to its end, or moves through it by tap, key, or swipe.
 - [ ] Unit: Tests check the time of a card, the next and the back tap, the pause on a press, the close by Esc, the last card, reduced motion, and an unknown roster id.
 - [ ] Live:
