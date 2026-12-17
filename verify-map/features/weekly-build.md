@@ -34,4 +34,5 @@ Preconditions:
 - `uv run --exact` syncs the shared `.venv` to the pipeline. A test of another member that runs at the same time can lose a package.
 - The full weekly build fetches live data and calls the writer. This recipe does not prove that part.
 - A client folder with no saved inputs for the week fails the rebuild of the facts.
-- The rebuild reads the saved chart read of the week from `data/nfl/cache/charts/<chart>/<season>/`. A chart file beside the season folders is of the old layout and gives no trade values. Run `python3 scripts/chart_cache_move.py <season>` one time, with the season of those files, to move it.
+- The rebuild reads no chart, so it needs no folder `data/nfl/cache/charts/`.
+- The make call prints the absolute path of each written file. The recipe checks only its end.
