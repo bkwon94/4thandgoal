@@ -5,7 +5,15 @@ import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { main } from "./cli.mjs";
 import { ROOT } from "./instance.mjs";
-import { checkMap, conditionOf, featureOfTitle, MAP, splitWords, staleMap } from "./map.mjs";
+import {
+  checkMap,
+  conditionOf,
+  featureOfTitle,
+  fillWord,
+  MAP,
+  splitWords,
+  staleMap,
+} from "./map.mjs";
 import { gitEnv } from "./source.mjs";
 
 const README = `# Fixture verification map
@@ -218,6 +226,36 @@ describe("the check of the map", () => {
     );
   });
 
+  it("names each week number of a feature file and of the README by its line", () => {
+    const feature = FEATURE.replace(
+      '--name "The Ladder"',
+      '--name "Week 13"` and `bin/verify browser click --role link --name "WK 12"',
+    ).replace(
+      "## Gotchas\n",
+      "## Gotchas\n\n- Open `/<season>/week-13/`, with WEEK=13 and week 13.\n",
+    );
+    const readme = README.replace("- Prefer", "- The data is WEEK 14.\n- Prefer");
+    expect(messages(fixture({ feature, readme }))).toEqual([
+      'README.md:11 names the week "WEEK 14". Write <week>, <week-1>, or <week-2> in its place.',
+      'power-rankings.md:20 names the week "Week 13". Write <week>, <week-1>, or <week-2> in its place.',
+      'power-rankings.md:20 names the week "WK 12". Write <week>, <week-1>, or <week-2> in its place.',
+      'power-rankings.md:26 names the week "week-13". Write <week>, <week-1>, or <week-2> in its place.',
+      'power-rankings.md:26 names the week "WEEK=13". Write <week>, <week-1>, or <week-2> in its place.',
+      'power-rankings.md:26 names the week "week 13". Write <week>, <week-1>, or <week-2> in its place.',
+    ]);
+  });
+
+  it("passes each week placeholder, a plural, and a week word with no number", () => {
+    const feature = FEATURE.replace(
+      '--name "The Ladder"',
+      '--name "Week <week>"` and `bin/verify browser click --role link --name "WK <week-2:02>"',
+    ).replace(
+      "## Gotchas\n",
+      "## Gotchas\n\n- Open `/<season>/week-<week-1:02>/` with WEEK=<week-1>. Weeks 06 and 07 stay. The week report opens.\n",
+    );
+    expect(messages(fixture({ feature }))).toEqual([]);
+  });
+
   it("names a second paragraph before the first H2", () => {
     const feature = FEATURE.replace(
       "`Power rankings`.\n",
@@ -253,6 +291,25 @@ describe("the split of a command into words", () => {
       "--selector",
       'role=list[name="Index List"] >> role=button',
     ]);
+  });
+});
+
+describe("the fill of a word of a recipe", () => {
+  const values = { proof: "/tmp/proof", season: 2026, week: 9 };
+
+  it("puts the proof folder, the season, and the week in place of each placeholder", () => {
+    expect(fillWord("<proof>/week-<week:02>.png", values)).toBe("/tmp/proof/week-09.png");
+    expect(fillWord("/<season>/week-<week-1:02>/", values)).toBe("/2026/week-08/");
+    expect(fillWord("Week <week> Scores and recaps", values)).toBe("Week 9 Scores and recaps");
+    expect(fillWord("WK <week-2:02>", values)).toBe("WK 07");
+    expect(fillWord("WEEK=<week-1>", values)).toBe("WEEK=8");
+    expect(fillWord("Week <week-2>", { ...values, week: 14 })).toBe("Week 12");
+  });
+
+  it("keeps a week placeholder when the season has no published week", () => {
+    expect(fillWord("/<season>/week-<week:02>/", { ...values, week: null })).toBe(
+      "/2026/week-<week:02>/",
+    );
   });
 });
 

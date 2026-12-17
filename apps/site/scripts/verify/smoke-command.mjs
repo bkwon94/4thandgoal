@@ -8,7 +8,7 @@ import { readInstance, ROOT } from "./instance.mjs";
 import { launchCommand } from "./launch.mjs";
 import { featureOfTitle, MAP, pickOf } from "./map.mjs";
 import { CliError, nearest, shownPath } from "./output.mjs";
-import { recipeSeason } from "./season-state.mjs";
+import { recipeSeason, recipeWeek } from "./season-state.mjs";
 import { runSmoke } from "./smoke.mjs";
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -115,6 +115,7 @@ export async function smokeCommand({ flags, positionals }, { home, cwd, write })
       out,
       tradesClosed: instance.tradesClosed === true,
       season: recipeSeason(instance),
+      week: recipeWeek(instance),
       log: write,
     }));
   } finally {

@@ -48,7 +48,7 @@ Preconditions:
 ## Gotchas
 
 - The recipe names no week number, so a publish of a new week, a regular or a playoff week, does not break it. The latest week can be a playoff week, so each step on it checks only what both editions have: the eyebrow, the Position leaders, and a recap.
-- The oldest published week of a season is a regular week, so the steps of the Matchup of the Week and the Standings run there. It has no `Previous` link. In the data of `cpc`, it is week 6, not week 1.
+- The oldest published week of a season is a regular week, so the steps of the Matchup of the Week and the Standings run there. It has no `Previous` link. In the data of `cpc`, it is not the first week of the season.
 - The eyebrow of a regular week reads "Week" with two digits, then "// Matchup of the Week". The eyebrow of a playoff week reads "// Playoffs", or "// <season> Champion" in the last week.
 - The chapter rail shows only from a width of 1152 px. A phone shows no rail.
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place. It has the link of the latest week and no list "Past weeks", so a past week opens from the link `Previous`.

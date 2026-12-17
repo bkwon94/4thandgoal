@@ -18,6 +18,19 @@ export const PROOF = "<proof>";
 
 export const SEASON = "<season>";
 
+export const WEEK = /<week(-[12])?(:02)?>/g;
+
+export function fillWord(word, { proof, season, week }) {
+  return word
+    .replaceAll(PROOF, proof)
+    .replaceAll(SEASON, String(season))
+    .replace(WEEK, (token, back, digits) => {
+      if (week === null) return token;
+      const number = String(week + Number(back ?? 0));
+      return digits ? number.padStart(2, "0") : number;
+    });
+}
+
 export function splitWords(command) {
   const words = [];
   let word = null;
@@ -147,14 +160,14 @@ const MAP_ACTIONS = {
   check: {
     usage: "bin/verify map check [--map <features folder>]",
     about:
-      "Checks that each file of the feature map follows the feature entry contract, and that each feature of pick.json has a feature file of that title. Exit 1 on an offense.",
+      "Checks that each file of the feature map follows the feature entry contract, that each feature of pick.json has a feature file of that title, and that no file of the map names a week number. Exit 1 on an offense.",
     example: "bin/verify map check",
     flags: { map: "value" },
   },
   drive: {
     usage: "bin/verify map drive <feature> --out <proof folder> [--map <features folder>]",
     about:
-      "Runs each bin/verify command of the recipe of one feature in order, with <proof> as the proof folder. It stops at the first failed command, and skips a bullet whose condition differs from the build.",
+      "Runs each bin/verify command of the recipe of one feature in order, with <proof> as the proof folder, <season> as the current season, and <week>, <week-1>, and <week-2> as its latest published week and the two weeks before it. <week:02> gives two digits. It stops at the first failed command, and skips a bullet whose condition differs from the build.",
     example: "bin/verify map drive power-rankings --out evidence/power-rankings",
     flags: { map: "value", out: "value" },
     required: ["out"],

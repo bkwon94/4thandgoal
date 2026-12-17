@@ -10,8 +10,8 @@ The weekly build of the pipeline turns the saved inputs of one week into the fac
 
 ## How to get to it (user POV)
 
-- Run `make -C apps/pipeline facts CLIENT=cpc SEASON=<season> WEEK=13` in a terminal.
-- Run `make -C apps/pipeline page-json CLIENT=cpc SEASON=<season> WEEK=13` in a terminal.
+- Run `make -C apps/pipeline facts CLIENT=cpc SEASON=<season> WEEK=<week-1>` in a terminal.
+- Run `make -C apps/pipeline page-json CLIENT=cpc SEASON=<season> WEEK=<week-1>` in a terminal.
 - Run `make -C apps/pipeline help` for the list of the targets.
 
 ## Driving it with verify
@@ -22,14 +22,14 @@ Preconditions:
 - `git status --short clients/` prints nothing, so the restore loses no change.
 - No instance is needed.
 
-- **Rebuild the facts.** Rebuild the facts of cpc week 13. Run `bin/verify run --out <proof>/facts -- make -C apps/pipeline facts CLIENT=cpc SEASON=<season> WEEK=13`. The output ends with `clients/cpc/data/<season>/week-13/facts.json` and `exit code: 0`.
-- **Write the page data.** Write `page.json` of cpc week 13. Run `bin/verify run --out <proof>/page-json -- make -C apps/pipeline page-json CLIENT=cpc SEASON=<season> WEEK=13`. The output ends with `clients/cpc/build/<season>/week-13/page.json` and `exit code: 0`.
-- **Read the week back.** Read the season and the week of the written file. Run `bin/verify run --out <proof>/read -- python3 -c "import json, sys; page = json.load(open(sys.argv[1])); print(sys.argv[1], {key: page[key] for key in sys.argv[2:]})" clients/cpc/build/<season>/week-13/page.json season week`. The stdout reads `clients/cpc/build/<season>/week-13/page.json {'season': <season>, 'week': 13}`, with the current season in place of `<season>`.
-- **Restore the files.** Put back each file that the rebuild wrote. Run `bin/verify run --out <proof>/restore -- git checkout -- clients/cpc/data/<season>/week-13 clients/cpc/build/<season>/week-13`. The output ends with `exit code: 0`, and `git status --short clients/` prints nothing.
+- **Rebuild the facts.** Rebuild the facts of the week before the latest week of cpc. Run `bin/verify run --out <proof>/facts -- make -C apps/pipeline facts CLIENT=cpc SEASON=<season> WEEK=<week-1>`. The output ends with `clients/cpc/data/<season>/week-<week-1:02>/facts.json` and `exit code: 0`.
+- **Write the page data.** Write `page.json` of the same week. Run `bin/verify run --out <proof>/page-json -- make -C apps/pipeline page-json CLIENT=cpc SEASON=<season> WEEK=<week-1>`. The output ends with `clients/cpc/build/<season>/week-<week-1:02>/page.json` and `exit code: 0`.
+- **Read the week back.** Read the season and the week of the written file. Run `bin/verify run --out <proof>/read -- python3 -c "import json, sys; page = json.load(open(sys.argv[1])); print(sys.argv[1], {key: page[key] for key in sys.argv[2:]})" clients/cpc/build/<season>/week-<week-1:02>/page.json season week`. The stdout reads `clients/cpc/build/<season>/week-<week-1:02>/page.json {'season': <season>, 'week': <week-1>}`, with the current season and the week in place of the placeholders.
+- **Restore the files.** Put back each file that the rebuild wrote. Run `bin/verify run --out <proof>/restore -- git checkout -- clients/cpc/data/<season>/week-<week-1:02> clients/cpc/build/<season>/week-<week-1:02>`. The output ends with `exit code: 0`, and `git status --short clients/` prints nothing.
 
 ## Gotchas
 
-- The rebuild rewrites `facts.json`, `page.json`, `waiver.json`, and `topics.json` of week 13. Never commit them. The last bullet restores them.
+- The rebuild rewrites `facts.json`, `page.json`, `waiver.json`, and `topics.json` of the week before the latest week. Never commit them. The last bullet restores them.
 - With no `SEASON`, the CLI asks Sleeper for its season, so the rebuild reads a live source. Between seasons, Sleeper can name a season other than the season of the saved week. Each make call of this recipe sets `SEASON=<season>`.
 - `uv run --exact` syncs the shared `.venv` to the pipeline. A test of another member that runs at the same time can lose a package.
 - The full weekly build fetches live data and calls the writer. This recipe does not prove that part.

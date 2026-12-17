@@ -154,6 +154,19 @@ export function recipeSeason(instance) {
   );
 }
 
+const WEEK_FOLDER = /^week-(\d{2})$/;
+
+export function recipeWeek(instance) {
+  const root = instance?.season?.root ?? REPO_ROOT;
+  const slug = instance?.client ?? "cpc";
+  const season = join(root, "clients", slug, "published", String(recipeSeason(instance)));
+  if (!existsSync(season)) return null;
+  const weeks = readdirSync(season)
+    .filter((name) => WEEK_FOLDER.test(name) && existsSync(join(season, name, "page.json")))
+    .map((name) => Number(WEEK_FOLDER.exec(name)[1]));
+  return weeks.length > 0 ? Math.max(...weeks) : null;
+}
+
 export async function seasonRootCommand({ flags }, { write }) {
   const client = flags.client ?? "cpc";
   const root = seasonRoot(flags.state, client);

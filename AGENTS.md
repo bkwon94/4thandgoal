@@ -67,6 +67,7 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 | Each route folder that a client builds has a flow. | `apps/site/scripts/flow-pick.test.mjs` |
 | No config sets a retry. | `scripts/retry_rule.py` |
 | No Makefile, workflow, or recipe of the verify map names a season year. `docs/agents/new-season.md` lists the steps of a new season. | `scripts/season_year_rule.py` |
+| A recipe of the verify map names no week number. It uses `<week>`, `<week-1>`, or `<week-2>`. | `bin/verify map check` |
 | The feature map of `4ag:verify` in `verify-map/` follows the feature entry contract. | `bin/verify map check` |
 | The copy never says "rival". It says "manager" or "another manager". | The property `noRivalOrInternalNameText` of `bin/verify property-run` |
 | The copy never says an internal name: Jev, Advisor, Finder, or front door. | The property `noRivalOrInternalNameText` of `bin/verify property-run` |

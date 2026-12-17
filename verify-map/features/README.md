@@ -8,7 +8,7 @@ This folder is the maintained source to prove each user-facing feature of the 4t
 - Launch one instance of the client `cpc` with `bin/verify launch --client cpc`. A recipe that calls Claude needs `ANTHROPIC_API_KEY` and `TYPESAFE_API_KEY` in the shell of the launch, so source `~/.secrets` first. Never print a key.
 - Run `bin/verify doctor`. Each line starts with `ok`, and the last line is `ok: 8 of 8 checks pass`.
 - Open no browser session before a recipe. `bin/verify browser close` closes one.
-- The data of `cpc` is the published week 14 of the current season, with Trades closed. A publish changes the names, the counts, and the week numbers in the recipes.
+- The data of `cpc` is the latest published week of the current season, with Trades closed. A publish changes the names and the counts in the recipes. The week placeholders follow it.
 - Never drive an instance that this checkout did not launch. One checkout has one instance.
 
 ## Driving conventions
@@ -17,6 +17,7 @@ This folder is the maintained source to prove each user-facing feature of the 4t
 - Run the commands of a bullet in order, as written. Keep each quoted name and each flag.
 - Replace `<proof>` with the proof folder of the run. `bin/verify map drive <feature> --out <folder>` does it for you.
 - Write `<season>` for the season in a route or a path, never a year. `<season>` is the current season of the instance, or of `cpc` with no instance (ADR 0045). `map drive` and the smoke run put it in its place, so a new season needs no edit of a recipe. `scripts/season_year_rule.py` fails on a year in this folder.
+- Write `<week>` for the latest published week of that season, never a number. Write `<week-1>` for the week before it, and `<week-2>` for the week before that. `<week>` is the newest published week, also in the playoffs. The ladder of the power rankings ends with the regular season, so its recipe picks a tab by its place, not by `<week>`. Each placeholder gives the number with no leading zero, such as `WEEK=<week-1>`. Add `:02` for two digits, such as `<week-1:02>`: a route `/<season>/week-<week:02>/` and a folder `week-<week-1:02>` need it. `map drive` and the smoke run put each in its place from the published week folders. `bin/verify map check` fails on a week number in this folder.
 - Run each browser action through `bin/verify browser`, and each terminal command through `bin/verify run --out <proof>/<step> -- <command>`.
 - Prefer a role and an accessible name. A `--selector` handle appears only where the name holds data that changes each week, such as a team name.
 - A label that ends with `(Trades open)` or `(Trades closed)` applies only to a build in that state. `map drive` skips it on the other build and prints a `skipped:` line.

@@ -2,9 +2,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { readPick } from "../flow-pick.mjs";
-import { parseCommand, PROOF, SEASON, SIZES, splitWords } from "./commands.mjs";
+import { fillWord, parseCommand, PROOF, SEASON, SIZES, splitWords } from "./commands.mjs";
 
-export { PROOF, SEASON, splitWords };
+export { fillWord, PROOF, SEASON, splitWords };
 import { ROOT } from "./instance.mjs";
 import { gitEnv } from "./source.mjs";
 
@@ -33,6 +33,18 @@ const COMMAND = /`(bin\/verify [^`]+)`/g;
 const SUB_FEATURE = /^- `([a-z0-9-]+)` \S/;
 const CONDITION = /^(.*) \(([^)]+)\)$/;
 const LINK = /\]\(\.\/([^)]+\.md)\)/g;
+const WEEK_NUMBER = /(?<!<)\b(?:week|wk)[ =-]?\d+\b/gi;
+
+function weekOffenses(file, text) {
+  return text
+    .split("\n")
+    .flatMap((line, index) =>
+      [...line.matchAll(WEEK_NUMBER)].map(
+        ([number]) =>
+          `${file}:${index + 1} names the week "${number}". Write <week>, <week-1>, or <week-2> in its place.`,
+      ),
+    );
+}
 
 function sectionsOf(text) {
   const lines = text.split("\n");
@@ -161,15 +173,16 @@ export function readFeature(path) {
     title: title?.text.replace(/^# /, "").trim() ?? "",
     ids,
     bullets: recipe.bullets,
-    offenses: [...offenses, ...recipe.offenses],
+    offenses: [...offenses, ...recipe.offenses, ...weekOffenses(file, text)],
   };
 }
 
 function readmeOffenses(dir, files) {
   const path = join(dir, "README.md");
   if (!existsSync(path)) return [`${dir} has no README.md`];
-  const { head, sections } = sectionsOf(readFileSync(path, "utf8"));
-  const offenses = [];
+  const text = readFileSync(path, "utf8");
+  const { head, sections } = sectionsOf(text);
+  const offenses = weekOffenses("README.md", text);
   if (!head.find((line) => line.text.trim() !== "")?.text.startsWith("# "))
     offenses.push("README.md does not start with an H1");
   const headings = sections.map((section) => section.heading);

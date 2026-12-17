@@ -5,7 +5,7 @@ import { LOCAL_API, startBrowser, writePageShot } from "../../e2e/evidence.ts";
 import { openPage } from "../../e2e/floor.ts";
 import { findOverlap, sizesOf, slugOf, THEME, watchPage } from "../../e2e/smoke.ts";
 import { act } from "./actions.mjs";
-import { parseCommand, PROOF, SEASON, splitWords } from "./commands.mjs";
+import { fillWord, parseCommand, splitWords } from "./commands.mjs";
 
 const LOAD_MS = 10_000;
 
@@ -16,12 +16,12 @@ async function open(page, url) {
   await page.waitForLoadState("networkidle", { timeout: LOAD_MS }).catch(() => undefined);
 }
 
-async function driveBullet(page, bullet, { url, proof, season, log }) {
+async function driveBullet(page, bullet, { url, proof, season, week, log }) {
   for (const command of bullet.commands) {
     const parsed = parseCommand(
       splitWords(command)
         .slice(1)
-        .map((word) => word.replaceAll(PROOF, proof).replaceAll(SEASON, String(season))),
+        .map((word) => fillWord(word, { proof, season, week })),
     );
     if (parsed.command !== "browser")
       return `${command}: the smoke run drives only the command bin/verify browser`;
@@ -104,7 +104,7 @@ function skipOf(bullet, size, build) {
 }
 
 async function driveSize(browser, size, feature, options) {
-  const { url, api, out, build, season, log } = options;
+  const { url, api, out, build, season, week, log } = options;
   const where = `${feature.name} ${size.name} ${size.browser}`;
   const folder = join(out, slugOf(feature.name));
   const proof = join(folder, size.name);
@@ -121,7 +121,7 @@ async function driveSize(browser, size, feature, options) {
         log(`skipped: ${where}: ${bullet.label}: ${skip}`);
         continue;
       }
-      const failed = await driveBullet(page, bullet, { url, proof, season, log });
+      const failed = await driveBullet(page, bullet, { url, proof, season, week, log });
       if (failed) {
         causes.push(`${bullet.label}: ${failed}`);
         drove = false;
@@ -149,6 +149,7 @@ export async function runSmoke({
   out,
   tradesClosed = false,
   season,
+  week = null,
   log: report,
 }) {
   mkdirSync(out, { recursive: true });
@@ -175,6 +176,7 @@ export async function runSmoke({
           out,
           build,
           season,
+          week,
           log,
         });
         const where = `${feature.name} ${size.name} ${size.browser}`;

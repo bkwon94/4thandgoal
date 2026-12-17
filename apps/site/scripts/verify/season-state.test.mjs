@@ -5,7 +5,7 @@ import { join, relative } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, setDefaultTimeout } from "bun:test";
 import { parse } from "smol-toml";
 import { buildClient, REPO_ROOT } from "../client-build.mjs";
-import { recipeSeason, seasonRoot } from "./season-state.mjs";
+import { recipeSeason, recipeWeek, seasonRoot } from "./season-state.mjs";
 
 setDefaultTimeout(120_000);
 
@@ -258,5 +258,34 @@ describe("the season of a recipe", () => {
       ["past-season", repoSeason - 1],
     ])
       expect(recipeSeason({ client: SLUG, season: { state, root: make(state) } })).toBe(season);
+  });
+});
+
+describe("the week of a recipe", () => {
+  const repoSeason = Math.max(...tablesOf(REPO_ROOT).map(Number));
+  const published = join(REPO_CLIENT, "published", String(repoSeason));
+  const repoWeek = Math.max(
+    ...readdirSync(published)
+      .filter((name) => /^week-\d{2}$/.test(name) && existsSync(join(published, name, "page.json")))
+      .map((name) => Number(name.slice("week-".length))),
+  );
+
+  it("is the newest published week of the current season of the repo client with no instance", () => {
+    expect(recipeWeek(null)).toBe(repoWeek);
+  });
+
+  it("is the newest published week of the current season of the season state of the instance", () => {
+    for (const [state, week] of [
+      ["table-only", repoWeek],
+      ["two-seasons", 7],
+      ["past-season", repoWeek],
+    ])
+      expect(recipeWeek({ client: SLUG, season: { state, root: make(state) } })).toBe(week);
+  });
+
+  it("is null for a season with no published week", () => {
+    const root = make("table-only");
+    rmSync(join(root, "clients", SLUG, "published", String(repoSeason)), { recursive: true });
+    expect(recipeWeek({ client: SLUG, season: { state: "table-only", root } })).toBeNull();
   });
 });
