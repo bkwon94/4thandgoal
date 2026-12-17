@@ -117,7 +117,6 @@ midseason: need-client need-week ## Write the midseason report of a saved week (
 midseason-publish: need-client need-week ## Check the midseason draft, then commit it to published and push it (CLIENT and WEEK required)
 	$(RUN) cornerstone midseason-publish --client $(CLIENT)$(SEASON_FLAG) --week $(WEEK)
 
-# It reads the whole season live from Sleeper and keeps no raw copy (ADR 0050). It writes only the build folder.
 wrapped-facts: need-client need-season ## Write the facts of the league deck of Wrapped of a season (CLIENT and SEASON required)
 	$(RUN) cornerstone wrapped-facts --client $(CLIENT) --season $(SEASON)
 

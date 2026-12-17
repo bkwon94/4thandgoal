@@ -1,5 +1,3 @@
-# The Python side of the wrapped package: the live read of one finished season and the facts of each card of its decks.
-# It lists the league and the midseason packages, so "uv run --exact --package cpc-wrapped" fails an import of an app.
 [project]
 name = "cpc-wrapped"
 version = "0.1.0"

@@ -64,8 +64,6 @@ addopts = "-m 'not live'"
 [tool.ruff]
 line-length = 120
 
-# The pipeline imports the league, the facts, the analyzer, the managers, the midseason, the rankings, the sim, the
-# waiver, the week, and the wrapped packages as its own code, so each sorts as first party in one block.
 [tool.ruff.lint.isort]
 known-first-party = ["analyzer", "cornerstone", "facts", "league", "managers", "midseason", "rankings", "sim", "waiver",
                      "week", "wrapped"]
