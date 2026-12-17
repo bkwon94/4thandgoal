@@ -11,7 +11,7 @@ The build reads the whole season live from the Sleeper API: the league, the draf
 
 Each card has one theme. Each card shows one set of data in one visual form. The forms are: a big number, a ranked list, a game row with two teams and a score, a player tile with a headshot, a chart of the weekly scores, and a bracket path.
 
-The league deck has 13 cards, about 80 seconds:
+The league deck has 13 cards, about 105 seconds:
 
 | Card | Theme | Data | Form |
 | --- | --- | --- | --- |
@@ -23,13 +23,13 @@ The league deck has 13 cards, about 80 seconds:
 | L6 | The closest game and the biggest blowout | Both games with their margins | Two game rows |
 | L7 | The busiest managers | The most moves, the most trades, and the biggest bid with its player | Ranked list |
 | L8 | The waiver wire | The best pickup by starter points after the add, and the worst pickup by dollars per point | Two player tiles |
-| L9 | The draft | Three steals and three busts, by the price or the pick against the points rank at the position | Player tiles |
+| L9 | The draft | Three steals and three busts, by the price or the pick against the points rank at the position. Each shows his fate: stayed, traded, or dropped | Player tiles |
 | L10 | Surprises and letdowns | The players most above and most below the sum of their weekly projections | Ranked list |
 | L11 | Trades | The trade of the year, and the most lopsided trade by starter points after it | Two columns |
 | L12 | The bottom | Last place, the toilet bowl, and the two fees in cpc | Bracket path |
 | L13 | The awards | One title for each manager, and a button to the deck of Your team | List |
 
-Each manager deck has 13 cards, about 80 seconds:
+Each manager deck has 13 cards, about 105 seconds:
 
 | Card | Theme | Data | Form |
 | --- | --- | --- | --- |
@@ -40,14 +40,21 @@ Each manager deck has 13 cards, about 80 seconds:
 | M5 | Bad breaks | Each loss by 2 points or less, each collapse, each loss with a score above the median, and each early exit with its knock-on | Game rows |
 | M6 | The swing game | The loss whose flip moves the final seed the most, and the seed it gives | Game row |
 | M7 | What could have been | The record with the best lineup each week, the points on the bench, and the bench player who would have won a loss | Big number and player tile |
-| M8 | Your draft | The best pick and the worst pick | Two player tiles |
+| M8 | Your draft | The three best and the three worst picks. A best pick ranks by his starter points for your team. Each pick shows his fate: stayed, traded, or dropped | Player tiles |
 | M9 | Your moves | Adds, bids won and lost, the average winning bid, the best pickup, and the drop that scored the most after it left | Big numbers and player tiles |
 | M10 | Your trades | The starter points of each side after each trade, and the trade that hurt the most | Two columns |
 | M11 | Ride or die | The player on the roster the most weeks, and the player with the most starter points | Two player tiles |
 | M12 | Your playoffs | Each playoff game and the final place | Bracket path |
 | M13 | Your title | One line that sums up the season | Big text |
 
-A card with no data for a manager, such as Your trades with no trade, drops out of that deck.
+Each card has a show rule. A card shows only when its story fits that manager. Otherwise it drops out of that deck. Examples:
+
+- Your trades needs at least one trade.
+- The swing game needs a flip that moves the team into or out of the playoffs, or into or out of a bye. A champion with no such loss gets no swing game card.
+- Bad breaks needs at least one bad break.
+- What could have been needs at least one loss that the best lineup wins.
+
+Each bad-breaks card shows a key: each kind of bad break, its count, and a plain label. The big number counts losses, and one loss can be more than one kind.
 
 The voice and the style of the text are new, written from scratch. Wrapped takes no prompt, no notes, and no voice of the midseason report. Each card text is short and reads like a person wrote it. The one rule that stays is the fact check: each number and each name of a text must be in the facts. The roast is about football calls only.
 
@@ -77,7 +84,7 @@ Choices that Brian can reverse at the go:
 4. A trade that hurt is a trade where the other side got more starter points after it, through week 17. The card shows the starter points of each side. Defenses count as players in each card.
 5. A collapse is a loss after a win chance of 90% or more at any kickoff of the matchup. A big lead alone is not a collapse when the other team still has strong players to play. At each kickoff, the win chance takes the lead, the projections of the players of each team left to play, and the spread of the season between a projection and a score. Sleeper keeps no win chance of a past game, so the build makes this estimate. The card shows the peak win chance, its kickoff, the lead, and the players left to play.
 6. The favorite of a game has the larger sum of the Sleeper projections of its starters.
-7. A card shows for 6 seconds.
+7. A card shows for 8 seconds. Brian set it on 2026-12-17.
 8. Each deck is public to anyone with the link, like the manager pages. No deck is private.
 9. The writer is Claude through the API key when the env has one. With no key, the writer is `claude -p` on the subscription of Brian, at no API cost. Brian agreed on 2026-12-17.
 
@@ -104,7 +111,8 @@ Each run was on 2026-12-17. No run called a Claude model, and no run changed a f
 11. `claude -p` runs on the subscription with no key. Run: a read of ADR 0046 and `scripts/upkeep.mjs`. The daily upkeep job runs `claude -p` with no `ANTHROPIC_API_KEY`, at no API cost.
 12. An early exit can be found. Run: the Sleeper stats of each week hold `off_snp` and `tm_off_snp`. In weeks 1 to 14 of cpc 2026, 14 starters with a projection of 10 or more played less than 25% of the snaps and scored less than 5. In week 8, Lamar Jackson of bkwon played 2% of the snaps and scored 0.0 against 20.5. Zay Flowers of the same NFL team and the same roster scored 0.0 against 15.6.
 13. A trade that hurt can be found. Run: in week 6 of cpc 2026, bkwon got Lamar Jackson, and bjpicard96 got Patrick Mahomes and Brian Robinson Jr. Lamar Jackson started one time for bkwon, in week 8, for 0.0 points, before a trade away in week 11. Patrick Mahomes scored 148.06 starter points for bjpicard96 in weeks 6 to 14.
-14. The midseason fact sheet of cpc week 8 is 283,964 bytes, and of norcal 213,207 bytes. Run: `wc -c` on `midseason-facts.json`.
+14. The prototype round, with the real facts of cpc 2025. Run: a throwaway deck of the league and 3 managers, in 3 styles and 3 voices, checked at the 4 sizes in WebKit on 312 cards with no overlap. Brian picked the style "Front Page" on 2026-12-17: one full field of brand red, paper, or ink per card, a large title, and a wipe between cards. Brian liked the card Ride or die. A swing game card for the champion read badly, so each card got a show rule. The bad-breaks number needed a key of its kinds. The prototype sits in the session scratchpad and is throwaway.
+15. The midseason fact sheet of cpc week 8 is 283,964 bytes, and of norcal 213,207 bytes. Run: `wc -c` on `midseason-facts.json`.
 
 ## PR-1: The live season fetch and the league facts
 
