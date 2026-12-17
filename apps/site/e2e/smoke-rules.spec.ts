@@ -15,6 +15,24 @@ const WEEK_PAGE = `<html><body style="margin:0;background:#fff;color:#111">
   <nav aria-label="Chapters"><a href="#motw">Matchup of the Week</a></nav>
 </body></html>`;
 
+const SHEET_PAGE = `<html><body style="margin:0;background:#fff;color:#111">
+  <h1 style="margin:16px;font-size:32px">Week 10</h1>
+  <button id="open" style="margin:16px">Open the menu</button>
+  <nav id="sheet" aria-label="Pages" hidden style="position:fixed;top:0;left:0;right:0;padding:16px;background:#eee">
+    <a href="#ladder">Power Rankings</a>
+  </nav>
+  <script>
+    document.getElementById("open").addEventListener("click", () => {
+      const sheet = document.getElementById("sheet");
+      sheet.hidden = false;
+      sheet.animate({ translate: ["0 -100%", "0 0"] }, { duration: 4000, easing: "ease-out" });
+    });
+    document.querySelector("#sheet a").addEventListener("click", () => {
+      document.getElementById("sheet").hidden = true;
+    });
+  </script>
+</body></html>`;
+
 const roots: string[] = [];
 
 test.afterEach(() => {
@@ -511,4 +529,18 @@ test("the build value of Trades closed comes from the generated client values, n
   expect(tradesClosedOf(file)).toBe(false);
   writeFileSync(file, "export const clientValues = {};\n");
   expect(() => tradesClosedOf(file)).toThrow(/no tradesClosed value/);
+});
+
+test("a click that opens a sheet ends with the sheet at rest, so a click on a link of the sheet fits the 3 s of the next action", async () => {
+  const menu = bullet(
+    "Open the menu",
+    [
+      'bin/verify browser click --role button --name "Open the menu"',
+      'bin/verify browser click --role link --name "Power Rankings"',
+    ],
+    { sizes: ["phone"] },
+  );
+  const { result, lines } = await smoke({ week: SHEET_PAGE }, [week([menu])]);
+  expect(lines).toContain("ok: Week report 390x660 webkit: Open the menu at /week/");
+  expect(result.failures).toEqual([]);
 });

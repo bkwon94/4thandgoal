@@ -61,7 +61,8 @@ const ACTIONS = {
   },
   click: {
     usage: `bin/verify browser click ${HANDLE_USAGE}`,
-    about: "Clicks the first element of the handle. A handle is a role and an accessible name.",
+    about:
+      "Clicks the first element of the handle. A handle is a role and an accessible name. The click ends when each animation that it starts ends, or after 5 s.",
     example: 'bin/verify browser click --role tab --name "Week 12"',
     flags: HANDLE,
     handle: "required",
