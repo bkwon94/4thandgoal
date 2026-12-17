@@ -1,0 +1,7 @@
+$ python3 -c 'import json, re, sys; w = json.load(open(sys.argv[1])); cards = w['\''league'\'']['\''cards'\''] + [c for d in w['\''managers'\''] for c in d['\''cards'\'']]; copy = '\'' '\''.join(c['\''title'\''] + '\'' '\'' + c['\''text'\''] for c in cards); print('\''rival:'\'', len(re.findall(r'\''(?i)\brival'\'', copy))); print('\''Brian, not in a player name:'\'', len(re.findall(r'\''\bBrian\b(?! Robinson)'\'', copy))); print('\''Jev, Advisor, Finder, front door:'\'', len(re.findall(r'\''(?i)\b(jev|advisor|finder|front door)\b'\'', copy)))' clients/cpc/build/2025/wrapped.json
+--- stdout
+rival: 0
+Brian, not in a player name: 0
+Jev, Advisor, Finder, front door: 0
+--- stderr
+exit code: 0

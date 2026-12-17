@@ -1,0 +1,22 @@
+$ python3 -c 'import json, sys
+w = json.load(open(sys.argv[1]))
+print('\''league decks: 1, league cards:'\'', len(w['\''league'\'']['\''cards'\'']), [c['\''id'\''] for c in w['\''league'\'']['\''cards'\'']])
+print('\''manager decks:'\'', len(w['\''managers'\'']))
+cards = w['\''league'\'']['\''cards'\''] + [c for d in w['\''managers'\''] for c in d['\''cards'\'']]
+print('\''cards in all:'\'', len(cards))
+print('\''template cards in wrapped.json:'\'', sum(c['\''template'\''] for c in cards))
+print('\''most words in a title:'\'', max(len(c['\''title'\''].split()) for c in cards))
+print('\''most words in a text:'\'', max(len(c['\''text'\''].split()) for c in cards))
+print('\''titles over 6 words:'\'', [c['\''title'\''] for c in cards if len(c['\''title'\''].split()) > 6])
+print('\''texts over 30 words:'\'', [c['\''text'\''] for c in cards if len(c['\''text'\''].split()) > 30])' clients/cpc/build/2025/wrapped.json
+--- stdout
+league decks: 1, league cards: 13 ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13']
+manager decks: 12
+cards in all: 174
+template cards in wrapped.json: 0
+most words in a title: 6
+most words in a text: 30
+titles over 6 words: []
+texts over 30 words: []
+--- stderr
+exit code: 0

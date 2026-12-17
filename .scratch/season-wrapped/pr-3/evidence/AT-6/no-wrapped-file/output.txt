@@ -1,0 +1,4 @@
+$ test '!' -e clients/cpc/build/2026/wrapped.json
+--- stdout
+--- stderr
+exit code: 0
