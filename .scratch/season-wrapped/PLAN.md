@@ -1,0 +1,212 @@
+# Season wrapped
+
+Status: in-progress
+Outcome: After the final, each manager can play a story deck of their own 2026 season, and anyone can play a deck of the whole league, so that each manager can relive the ups, the downs, the close calls, and the mistakes of the season.
+
+## What changes
+
+Wrapped is a deck of cards that plays over the site, like the stories of a social app. One deck covers the league. One deck covers each manager. Bars at the top show each card and its time. A card moves on by itself after its time. A tap on the right half goes to the next card, a tap on the left half goes back, and a press pauses. A swipe down, the close button, or Esc closes the deck.
+
+The build reads the whole season live from the Sleeper API: the league, the draft with each price or pick, each transaction with its bid, each matchup with its bench points, both brackets, and the Sleeper projection of each player for each week. It keeps no copy of the raw data. The saved weekly files of the pipeline stay as they are, and Wrapped does not read them.
+
+The league deck has about 12 cards:
+
+1. The season in numbers: games, points, moves, and dollars bid.
+2. The champion and the road to the title.
+3. Points for and points against: the most and the least.
+4. The most bad breaks: the most losses with a score above the median of the week.
+5. The biggest upset: the largest gap of projected points that the favorite lost.
+6. The closest game and the biggest blowout.
+7. The most moves, the most trades, and the biggest bid.
+8. The best pickup and the worst pickup.
+9. The draft steals and the draft busts.
+10. The surprises and the letdowns against their projections.
+11. The trade of the year.
+12. Last place and the toilet bowl, with the two fees in cpc.
+
+Each manager deck has about 12 cards:
+
+1. Your season: the record, the final place, and the rank of points for.
+2. Your best week and your worst week.
+3. Close calls: narrow wins, narrow losses, and blowouts.
+4. Luck: the record against all teams each week, the rank of points against, and the bad breaks.
+5. The game that swung your season: the loss whose flip moves your final seed the most.
+6. What could have been: the record with the best lineup each week, and the points on the bench.
+7. Your draft: the best pick, the worst pick, and the points per dollar or per round.
+8. Your moves: adds, bids won and lost, the average winning bid, the best pickup, and the drop that scored most after it left.
+9. Your trades: the points each side scored after the trade.
+10. Your ride or die: the player on your roster the most weeks, and your most valuable player.
+11. Your playoffs: each game and where you finished.
+12. Your title: one line that sums up the season.
+
+The prose of each card comes from the writer and the verifier of the midseason report, in the roast voice of the client. The roast is about football calls only.
+
+| PR | Title | Depends on | Review gate |
+| --- | --- | --- | --- |
+| PR-1 | The live season fetch and the league facts | none | Brian reads the ADR before the merge: it sets the live fetch rule for Wrapped |
+| PR-2 | The facts of each manager | PR-1 | none: no page shows the facts |
+| PR-3 | The text of each deck and the publish command | PR-2 | none: no page shows the decks yet |
+| PR-4 | The story player | PR-3 | Brian reads it before the merge: it adds a new interaction |
+| PR-5 | The way in: the home banner, the Announcement, and the manager page | PR-4 | Brian reads it before the merge: it changes the home page |
+
+The five PRs are one stack. Each PR uses the code of the PR before it.
+
+The release:
+
+1. The publish is one time, after the final of week 17. Brian decided this on 2026-12-17.
+2. Sleeper scores week 17 on about Monday 2027-01-04. `make -C apps/pipeline wrapped-publish CLIENT=<slug> SEASON=2026` then builds and publishes each client. The weekly build does not start it.
+3. The build refuses a season that Sleeper has not finished. So no test waits for 2027-01-04: each test runs on the finished 2025 season of cpc.
+
+Choices that Brian can reverse at the go:
+
+1. A narrow win or loss is a margin of 5 points or less. A blowout is a margin of 30 points or more.
+2. A bad break is a loss with a score above the median score of that week.
+3. The favorite of a game has the larger sum of the Sleeper projections of its starters.
+4. A card shows for 6 seconds.
+5. Each deck is public to anyone with the link, like the manager pages. No deck is private.
+6. The voice is the roast of the client, now "savage" for both clients.
+
+Not in this plan:
+
+- A share image of a card. A screenshot works.
+- A deck of a past season other than 2025 for the tests.
+- A private deck behind the passphrase.
+
+## Proven before this plan
+
+Each run was on 2026-12-17. No run called a Claude model, and no run changed a file under `clients/`. The scripts sit in the session scratchpad and are throwaway.
+
+1. Sleeper gives the whole season live. Run: one fetch of the league, the draft, the transactions of weeks 1 to 17, the matchups of weeks 1 to 17, and both brackets took 1.3 s for cpc 2026 and 1.1 s for norcal 2026.
+2. The draft holds the price in cpc and the pick in norcal. Run: cpc is an auction of 168 picks, with $58 on the first pick. norcal is a snake draft of 180 picks with no price.
+3. Each bid is in the data, also of a lost claim. Run: cpc 2026 has 192 won and 231 failed waiver claims, with 423 bids. norcal 2026 has 79 won and 91 failed, with 170 bids.
+4. Each matchup holds the points of the bench. Run: `players_points` holds each player of the roster, more than the starters.
+5. The 2025 season of cpc is finished and is the test season. Run: the 2026 league names it as `previous_league_id` 1221493709036584960. Its status is `complete`, and weeks 1 to 17 have scores. In the final, Tet2 Holiday of jkwak03 beat Pukachu of tjhong0104, 143.92 to 80.04.
+6. Sleeper gives the projections of a past week. Run: the projections of 2026 week 3 and 2025 week 12 each gave 3117 rows with `pts_half_ppr`, in 0.5 s each.
+7. The upset finder gives real stories. Run: in weeks 1 to 14 of cpc 2025, 33 games went to the team with the smaller projection. The largest gap is week 9: bjpicard96 beat dkim475, 101.5 to 101.4.
+8. The midseason rules take any end week. Run: a read of `packages/midseason/python/src/midseason/`. Each rule loops to its `through` week. Draft value, waivers, trades, luck, records, and the best lineup of `lineups.py` are reusable.
+9. Each page of the site is public. Run: a read of `wrangler.jsonc`. The site is a static export, and the passphrase guards only the API.
+10. The midseason fact sheet of cpc week 8 is 283,964 bytes, and of norcal 213,207 bytes. Run: `wc -c` on `midseason-facts.json`.
+
+## PR-1: The live season fetch and the league facts
+
+- [ ] Depends on: none
+- [ ] Files: a new package `packages/wrapped/python/` with `season.py` (the fetch) and `league_facts.py`; `packages/league/python/src/league/provider/sleeper.py`; the root `pyproject.toml`; `apps/pipeline/src/cornerstone/cli.py`, `pipeline.py`, and `Makefile`; new tests and a saved Sleeper sample of cpc 2025 in `packages/wrapped/python/tests/fixtures/`; `GLOSSARY.md`; a new ADR in `docs/adr/`.
+- [ ] Change: `season.py` reads one season from Sleeper: the league, the users, the rosters, the draft and its picks, the transactions and matchups of each week, both brackets, and the projections of each week. A season with no league id in `client.toml` follows `previous_league_id` back from the newest season. `league_facts.py` gives the facts of the 12 league cards. It reuses the midseason rules for draft value, waivers, trades, luck, and records. Playoff games come from `league/bracket.py`. The command `cornerstone wrapped-facts --client <slug> --season <year>` writes `clients/<slug>/build/<year>/wrapped-facts.json` and prints one line per card. The ADR records that Wrapped reads the season live at build time and keeps no raw copy. The glossary gets the terms Wrapped, Deck, and Card.
+- [ ] Result: one command gives each league fact of a finished season from live Sleeper data.
+- [ ] Unit: Tests read the saved Sleeper sample, not the network. They check each card fact, the back step of `previous_league_id`, a team with a bye in the playoffs, and a snake draft with no price.
+- [ ] Live:
+
+AT-1: The league facts of cpc 2025 come from live Sleeper data
+Flow: none: the test runs a pipeline command and reads its output.
+When: run `make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=2025`. Save the printed lines and `clients/cpc/build/2025/wrapped-facts.json`. Do not commit the output.
+Then: the champion is Tet2 Holiday, which beat Pukachu 143.92 to 80.04. The most points for are 1622.80 by tjhong0104. The most points against are 1526.04 by markim93. The most moves are 60 by bjpicard96. The biggest bid is $61 by dkim475 in week 8. The biggest upset is week 9, where bjpicard96 beat dkim475 101.5 to 101.4.
+
+AT-2: The league facts of norcal 2026 read a snake draft
+Flow: none: the test runs a pipeline command and reads its output.
+When: run `make -C apps/pipeline wrapped-facts CLIENT=norcal SEASON=2026`. Do not commit the output.
+Then: the command ends with exit 0. The draft card names a round and a pick for each steal and each bust, and no dollar amount. The trade card counts 4 trades.
+
+- [ ] Perf: The metric is the wall time of `make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=2025`. The probe is `/usr/bin/time`. The baseline is the raw fetch of the plan probe: 1.3 s for the league data and 0.5 s per week of projections. A wall time over 60 s fails.
+
+## PR-2: The facts of each manager
+
+- [ ] Depends on: PR-1
+- [ ] Files: `packages/wrapped/python/src/wrapped/manager_facts.py` and its tests; `packages/wrapped/python/src/wrapped/season.py`; `apps/pipeline/src/cornerstone/pipeline.py`.
+- [ ] Change: `manager_facts.py` gives the facts of the 12 cards of each roster. Close calls use the 5-point and the 30-point margins. The swing game is the regular-season loss whose flip moves the final seed the most. What could have been uses `best_score` of `lineups.py` for each week. The ride or die counts the weeks a player is in the roster of the matchups. The drop that scored most after it left counts the points of that player for each team after the drop. `wrapped-facts.json` gets one entry per roster.
+- [ ] Result: the same command gives the facts of each manager next to the league facts.
+- [ ] Unit: Tests read the saved Sleeper sample. They check the margins at exactly 5 and 30 points, a team with no regular-season loss, a flip that moves no seed, and a player who was dropped and added again.
+- [ ] Live:
+
+AT-3: The facts of dkim475 in cpc 2025
+Flow: none: the test runs a pipeline command and reads its output.
+When: run `make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=2025`. Read the entry of the roster of dkim475 in `clients/cpc/build/2025/wrapped-facts.json`. Do not commit the output.
+Then: the record is 6-8, with 1521.52 points for and 1486.50 points against. The close calls are 0 narrow wins, 2 narrow losses, and 3 blowout wins. The upset list has the loss of week 9 to bjpicard96 as a favorite. The swing game, the record with the best lineup, and the ride or die each have a value.
+
+AT-4: Each manager of norcal 2026 has all 12 cards
+Flow: none: the test runs a pipeline command and reads its output.
+When: run `make -C apps/pipeline wrapped-facts CLIENT=norcal SEASON=2026`. Count the card facts of each roster. Do not commit the output.
+Then: the output lists 12 rosters, and each roster has 12 cards with facts.
+
+- [ ] Perf: n/a: the facts are sums in memory over the data that PR-1 fetches.
+
+## PR-3: The text of each deck and the publish command
+
+- [ ] Depends on: PR-2
+- [ ] Files: `packages/wrapped/python/src/wrapped/prose.py`, `published.py`, `prompts/notes.md`, and `prompts/voice.md`; `packages/facts/python/src/facts/`, only for a shared writer part; `apps/pipeline/src/cornerstone/cli.py`, `pipeline.py`, `publish.py`, and `Makefile`; the tests of each.
+- [ ] Change: The command `cornerstone wrapped --client <slug> --season <year>` builds the facts, then writes each card with `write_and_verify`. Each card has a title of 6 words or fewer and a text of 30 words or fewer. With no model key, a card takes its template text, and `wrapped-review.md` names each template card. The build prints the size in characters of each prompt and the cost of the meter. The command refuses a season that Sleeper has not marked `complete`, and names the last scored week. It writes `clients/<slug>/build/<year>/wrapped.json` and `wrapped-review.md`. `wrapped-publish` copies `wrapped.json` to `published/<year>/`, then commits and pushes. The copy says "manager", never "rival", and never names an internal name or Brian.
+- [ ] Result: one command makes both decks of a finished season, and one command publishes them.
+- [ ] Unit: Tests use the writer test seam of `apps/pipeline/tests/fakes.py`. They check the word limits, the template text with no key, the refusal of an unfinished season, and the schema of `wrapped.json`.
+- [ ] Live:
+
+AT-5: The decks of cpc 2025 build with no model key
+Flow: none: the test runs a pipeline command and reads its output.
+When: run `env -u ANTHROPIC_API_KEY make -C apps/pipeline wrapped CLIENT=cpc SEASON=2025`. Save `wrapped.json` and `wrapped-review.md`. Do not commit the output.
+Then: `wrapped.json` has 1 league deck and 12 manager decks. The review lists each card as a template card. No title has more than 6 words, and no text has more than 30 words.
+
+AT-6: The build refuses the unfinished 2026 season
+Flow: none: the test runs a pipeline command and reads its output.
+When: run `env -u ANTHROPIC_API_KEY make -C apps/pipeline wrapped CLIENT=cpc SEASON=2026`.
+Then: the command ends with a non-zero exit code. The message says that the season is not finished and names week 14 as the last scored week. No `wrapped.json` is written for 2026.
+
+- [ ] Perf: The metric is the size of the largest prompt of a deck, in characters. The probe is the line that the build prints. The baseline is the midseason fact sheet of cpc week 8, 283,964 bytes. A prompt over 120,000 characters fails.
+
+## PR-4: The story player
+
+- [ ] Depends on: PR-3
+- [ ] Files: a new site part `packages/wrapped/site/` with the player, its cards, and the zod schema; `apps/site/src/app/front-page.tsx` and `apps/site/src/lib/data/`, for the data; `apps/site/scripts/client-build.mjs`; `clients/cpc/client.toml` and `clients/norcal/client.toml`; `verify-map/pick.json` and the feature file of Front door; the 2025 cpc `wrapped.json` of AT-5 in the season state `playoff-17` of `bin/verify`; tests beside each file.
+- [ ] Change: The player is a full-screen layer on the ui-sdk dialog, through its wrapper. The address `/?wrapped=league` opens the league deck, and `/?wrapped=<roster_id>` opens the deck of that roster. The player follows the rules of "What changes". On a tablet and a desktop the deck is a 9:16 card in the middle of a dim backdrop. Each card type has its own layout and its own entry motion. With reduced motion, a card fades and nothing moves. The player loads only when a deck opens. The package imports only the design and the league packages. The builder uses the skills of the design bar: `transitions-dev`, `transitions-polish`, `apple-design`, `animate`, `emil-design-eng`, `make-interfaces-feel-better`, `critique`, and `polish`.
+- [ ] Result: a reader with the link plays a deck to its end, or moves through it by tap, key, or swipe.
+- [ ] Unit: Tests check the time of a card, the next and the back tap, the pause on a press, the close by Esc, the last card, reduced motion, and an unknown roster id.
+- [ ] Live:
+
+AT-7: The league deck of cpc 2025 plays on a phone
+Flow: Front door
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/?wrapped=league` at the size phone. Wait for two cards to end, then tap the right half once.
+Then: the top shows one bar per card, and the first three bars are full. The fourth card shows. The champion card earlier showed Tet2 Holiday and the score 143.92 to 80.04.
+
+AT-8: The deck of dkim475 moves back, pauses, and closes on a desktop
+Flow: Front door
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/?wrapped=<roster_id of dkim475>` at the size desktop. Press the right arrow key twice, then the left arrow key once. Hold the pointer down on the card for 8 seconds. Press Esc.
+Then: after the keys the second card shows. During the hold the bar of the card does not move. After Esc the deck is gone and the home page shows.
+
+AT-9: The deck fits a tablet
+Flow: Front door
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/?wrapped=league` at the size tablet. Step through each card with a tap on the right half.
+Then: on each card no text box overlaps another, and no text leaves the card.
+
+- [ ] Perf: The metric is the gzip size of the JavaScript that `/` loads before a deck opens. The probe is the network log of `bin/verify` at the size phone. The baseline is the same size on main, measured first. A growth over 5 KB fails.
+
+## PR-5: The way in: the home banner, the Announcement, and the manager page
+
+- [ ] Depends on: PR-4
+- [ ] Files: `apps/site/src/app/front-page.tsx` and the home of the front door; `apps/site/src/app/use-announcement.ts`; `apps/site/src/app/_routes/managers/manager-page.tsx`; `packages/wrapped/site/`; tests beside each file.
+- [ ] Change: When the published season has `wrapped.json`, the home page shows a banner with two buttons: "Your 2026 Wrapped" and "League Wrapped". "Your 2026 Wrapped" opens the deck of Your team. With no Your team, the team picker opens first. The Announcement opens once per browser with the same two buttons. Each manager page gets the button "Play the 2026 Wrapped", which opens the deck of that manager. The last card of the league deck offers the deck of Your team. The banner stays until the first week of the next season publishes.
+- [ ] Result: a manager finds the deck from the home page, from the Announcement, or from a manager page.
+- [ ] Unit: Tests check the banner with and without `wrapped.json`, the team picker with no Your team, the Announcement once per browser, and the button of the manager page.
+- [ ] Live:
+
+AT-10: Your team opens its own deck from the home banner
+Flow: Front door
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/` at the size phone. Close the Announcement. Pick the team of dkim475 as Your team. Tap "Your 2026 Wrapped".
+Then: the first card names the team of dkim475 and the record 6-8.
+
+AT-11: A manager page opens the deck of its manager
+Flow: Managers
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open the manager page of jkwak03 at the size tablet-wide. Tap "Play the 2026 Wrapped".
+Then: the deck opens, and its playoffs card shows the title win, 143.92 to 80.04.
+
+AT-12: The Announcement shows once
+Flow: Front door
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/` at the size desktop. Close the Announcement. Load `/` again.
+Then: the first load shows the Announcement with "Your 2026 Wrapped" and "League Wrapped". The second load shows the home banner and no Announcement.
+
+- [ ] Perf: The metric and the probe are those of PR-4. The baseline is the size of PR-4. A growth over 3 KB fails.
+
+## What stays unproven
+
+1. The real prose. Each test runs with no model key, so each card has its template text. Brian can run `make -C apps/pipeline wrapped CLIENT=cpc SEASON=2025` with the key on before PR-3 merges, to read real cards. The estimate is about $5 to $10 per client, from the price of the writer and about 26 decks per client with a verifier call each. The build prints the real cost.
+2. The real 2026 decks. Week 17 ends about 2027-01-04, and the test season is 2025. The weeks 15 to 17 of 2026 have no score yet.
+3. The test season reads 2025 player teams of today, so no test checks a team name of a player.
+4. The feel of the motion on a real iPhone. `bin/verify` drives WebKit at the phone size, but Brian checks the first real deck on his phone.
+
+## Comments
