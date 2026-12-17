@@ -74,6 +74,7 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 | A new script under `scripts/` or `bin/` is a `.mjs` file, not Python. | `scripts/python-rule.mjs` |
 | Python code holds no comment. It may hold a lint or type directive, a shebang, and one line "# WARNING: <text>" about an outside tool. | `apps/pipeline/tests/test_rule_comments.py` |
 | Each row of this table names a check that exists. | `scripts/rule-table-rule.mjs` |
+| A site package imports only the design and the league packages. | `apps/site/src/package-boundary-rule.test.ts` |
 | A PR merges only into `main`. A stacked PR gets its base changed to `main` after its parent merges. | The status verdict fails on a PR to another base: `scripts/pr-base.mjs` in `.github/workflows/verdict.yml` |
 | Site code and root `.mjs` scripts hold no comment, except a one-line `// WARNING:` about an outside tool. | The lint rule `landmines/no-comments` |
 | A Then line of a plan test that says what `main` does has a When line that records `evidence/AT-<n>/main/`. | The rule plan/main-evidence of `scripts/plan_file_rule.py` |

@@ -4,7 +4,7 @@ The waiver board reads both: the usage trend of each player and the offense arou
 """
 from collections import Counter
 from pathlib import Path
-from typing import NamedTuple
+from typing import NamedTuple, cast
 
 from league.models import TeamWeek, UsageWeek
 from league.nflverse_rows import _number, _rows, _sleeper_team, _yardline
@@ -101,7 +101,10 @@ def read_usage(plays: list[dict[str, str]], snaps: dict[tuple[str, int], SnapWee
     for key in sorted(set(counts) | {k for k in snaps if first_week <= k[1] <= week}):
         pid, usage_week = key
         player, snap = counts.get(key, Counter()), snaps.get(key)
-        team = teams.get(key) or snap.team
+        team = teams.get(key)
+        if not team:
+            assert snap is not None
+            team = snap.team
         totals = team_totals.get((team, usage_week), Counter())
         usage.setdefault(pid, []).append(UsageWeek(
             week=usage_week, team=team, snaps=snap.snaps if snap else None, snap_share=snap.share if snap else None,
@@ -134,7 +137,7 @@ def read_environment(plays: list[dict[str, str]]) -> dict[str, list[TeamWeek]]:
     for play in plays:
         if _number(play["two_point_attempt"]) == 1:
             continue
-        team = counts.setdefault((_sleeper_team(play["posteam"]), int(play["week"])), Counter())
+        team = cast(dict[str, float], counts.setdefault((_sleeper_team(play["posteam"]), int(play["week"])), Counter()))
         passed, rushed = bool(_number(play["pass"])), bool(_number(play["rush"]))
         team["plays"] += 1
         team["passes"] += passed

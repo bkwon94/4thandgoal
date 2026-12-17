@@ -1,0 +1,9 @@
+$ rg -n -A4 '^include' apps/pipeline/pyproject.toml
+--- stdout
+77:include = ["src", "tests/fakes.py", "tests/rule_report.py", "tests/test_advisor_eval.py", "tests/test_layers.py",
+78-           "tests/test_offense_report.py", "tests/test_provider.py", "tests/test_rule_ports.py",
+79-           "tests/test_rule_readmes.py", "tests/test_rule_suppressions.py", "tests/test_rule_tracker.py"]
+80-
+81-[tool.uv.build-backend]
+--- stderr
+exit code: 0

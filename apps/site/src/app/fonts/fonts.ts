@@ -2,7 +2,7 @@ import localFont from "next/font/local";
 import "./fallback.css";
 
 // WARNING: The next/font Arial fallback reflows text and breaks mono columns, so fallback.css holds sized faces and adjustFontFallback stays false.
-export const spaceGrotesk = localFont({
+const spaceGrotesk = localFont({
   src: "./space-grotesk/space-grotesk-latin-variable.woff2",
   weight: "300 700",
   display: "swap",
@@ -12,7 +12,7 @@ export const spaceGrotesk = localFont({
   variable: "--font-space-grotesk",
 });
 
-export const jetbrainsMono = localFont({
+const jetbrainsMono = localFont({
   src: "./jetbrains-mono/jetbrains-mono-latin-variable.woff2",
   weight: "500 800",
   display: "swap",

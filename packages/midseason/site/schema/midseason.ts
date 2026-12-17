@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const sentenceSchema = z.object({
+const sentenceSchema = z.object({
   text: z.string(),
   fact_ids: z.array(z.string()),
   roster_id: z.number().nullable().optional(),
@@ -15,13 +15,13 @@ export const blurbSchema = z.object({
 
 const prose = { blurb: blurbSchema.nullable() };
 
-export const titleLeaderSchema = z.object({
+const titleLeaderSchema = z.object({
   roster_id: z.number(),
   name: z.string(),
   title_odds: z.number(),
 });
 
-export const recordLeaderSchema = z.object({
+const recordLeaderSchema = z.object({
   roster_id: z.number(),
   name: z.string(),
   wins: z.number(),
@@ -84,7 +84,7 @@ export const arcSchema = z.object({
   schedule_luck: z.number().nullable(),
 });
 
-export const teamArcsSchema = z.object({
+const teamArcsSchema = z.object({
   roster_id: z.number(),
   name: z.string(),
   arcs: z.array(arcSchema),
@@ -110,22 +110,22 @@ export const teamLuckSchema = z.object({
   close_ties: z.number(),
 });
 
-export const swapCellSchema = z.object({
+const swapCellSchema = z.object({
   schedule_of: z.number(),
   wins: z.number(),
   losses: z.number(),
   ties: z.number(),
 });
 
-export const swapRowSchema = z.object({
+const swapRowSchema = z.object({
   roster_id: z.number(),
   name: z.string(),
   cells: z.array(swapCellSchema),
 });
 
-export const bestMissedSchema = swapCellSchema.extend({ roster_id: z.number() });
+const bestMissedSchema = swapCellSchema.extend({ roster_id: z.number() });
 
-export const swapRecordSchema = z.object({
+const swapRecordSchema = z.object({
   wins: z.number(),
   losses: z.number(),
   ties: z.number(),
@@ -144,7 +144,7 @@ export const bestAndWorstSchema = z.object({
   worst: swapEndSchema,
 });
 
-export const scheduleSwapSchema = z.object({
+const scheduleSwapSchema = z.object({
   rows: z.array(swapRowSchema),
   best_missed: z.array(bestMissedSchema),
   most_better: z.object({ roster_id: z.number(), count: z.number() }).nullable(),
@@ -179,7 +179,7 @@ export const luckChapterSchema = z.object({
   ...prose,
 });
 
-export const injuredStarterSchema = z.object({
+const injuredStarterSchema = z.object({
   player_id: z.string(),
   name: z.string(),
   position: z.string(),
@@ -187,7 +187,7 @@ export const injuredStarterSchema = z.object({
   weeks: z.array(z.number()),
 });
 
-export const teamInjuryTollSchema = z.object({
+const teamInjuryTollSchema = z.object({
   roster_id: z.number(),
   name: z.string(),
   rank: z.number(),
@@ -274,7 +274,7 @@ export const pickupSchema = z.object({
   played: z.boolean(),
 });
 
-export const outbidSchema = z.object({
+const outbidSchema = z.object({
   player_id: z.string(),
   player: z.string(),
   roster_id: z.number(),
@@ -287,7 +287,7 @@ export const outbidSchema = z.object({
   winner_points_over_line: z.number(),
 });
 
-export const streamerSchema = z.object({
+const streamerSchema = z.object({
   roster_id: z.number(),
   team: z.string(),
   players: z.number(),
@@ -307,7 +307,7 @@ export const waiversChapterSchema = z.object({
   ...prose,
 });
 
-export const tradePlayerSchema = z.object({
+const tradePlayerSchema = z.object({
   player_id: z.string(),
   player: z.string(),
   position: z.string(),
@@ -316,7 +316,7 @@ export const tradePlayerSchema = z.object({
   hurt_on_arrival: z.boolean(),
 });
 
-export const tradeSideSchema = z.object({
+const tradeSideSchema = z.object({
   roster_id: z.number(),
   team: z.string(),
   got: z.array(tradePlayerSchema),
@@ -341,7 +341,7 @@ export const tradesChapterSchema = z.object({
   ...prose,
 });
 
-export const lostWeekSchema = z.object({
+const lostWeekSchema = z.object({
   week: z.number(),
   opponent_roster_id: z.number(),
   opponent: z.string(),
@@ -366,14 +366,14 @@ export const lineupChapterSchema = z.object({
   ...prose,
 });
 
-export const teamScoreSchema = z.object({
+const teamScoreSchema = z.object({
   week: z.number(),
   roster_id: z.number(),
   team: z.string(),
   score: z.number(),
 });
 
-export const gameSchema = z.object({
+const gameSchema = z.object({
   week: z.number(),
   winner_roster_id: z.number(),
   winner: z.string(),
@@ -419,7 +419,7 @@ export const recordsChapterSchema = z.object({
   ...prose,
 });
 
-export const gameLeftSchema = z.object({
+const gameLeftSchema = z.object({
   week: z.number(),
   opponent: z.number(),
   name: z.string(),
@@ -471,7 +471,7 @@ export const actSchema = z.object({
   chapters: z.array(chapterSchema),
 });
 
-export const reportTileSchema = z.object({
+const reportTileSchema = z.object({
   label: z.string(),
   value: z.string(),
   note: z.string(),

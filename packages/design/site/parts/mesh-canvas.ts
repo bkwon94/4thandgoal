@@ -8,9 +8,9 @@ import {
   turnPulls,
 } from "./mesh-math";
 
-export type MeshPoint = { x: number; y: number };
+type MeshPoint = { x: number; y: number };
 
-export type MeshAnchor = MeshPoint & { w: number; h: number };
+type MeshAnchor = MeshPoint & { w: number; h: number };
 
 export type MeshDrive = (
   now: number,
@@ -23,7 +23,7 @@ export type MeshDrive = (
   lightIn?: MeshAnchor;
 };
 
-export const IDLE_DRIVE: MeshDrive = () => ({ weights: [], busy: false });
+const IDLE_DRIVE: MeshDrive = () => ({ weights: [], busy: false });
 
 const WAIT_PULL = 0.5;
 

@@ -19,12 +19,14 @@ def _value_fact(snapshot: Snapshot, pid: str) -> Fact:
     """
     n = Nums()
     name = snapshot.players[pid].name
-    values = snapshot.chart.values
+    chart = snapshot.chart
+    assert chart is not None
+    values = chart.values
     if pid in values:
         place = 1 + sum(1 for v in values.values() if v > values[pid])
-        text = f"{name} is {n.ord(place)} on the chart of week {n(snapshot.chart.week)}, at {n(values[pid])}."
+        text = f"{name} is {n.ord(place)} on the chart of week {n(chart.week)}, at {n(values[pid])}."
     else:
-        text = f"{name} is not on the chart of week {n(snapshot.chart.week)}."
+        text = f"{name} is not on the chart of week {n(chart.week)}."
     return fact(f"{pid}.value", text, n, [], [name])
 
 

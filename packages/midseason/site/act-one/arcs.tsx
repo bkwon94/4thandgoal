@@ -7,7 +7,7 @@ import type { Arc, ArcsChapter, WindowRecord } from "../schema/midseason-types";
 const windowText = (label: string, window: WindowRecord) =>
   `${label} weeks ${window.first_week} to ${window.last_week}: ${fullRecord(window.wins, window.losses, window.ties)}`;
 
-export function arcNumbers(arc: Arc): string[] {
+function arcNumbers(arc: Arc): string[] {
   const lines: string[] = [];
   if (arc.start) lines.push(windowText("Start,", arc.start));
   if (arc.now) lines.push(windowText("Now,", arc.now));

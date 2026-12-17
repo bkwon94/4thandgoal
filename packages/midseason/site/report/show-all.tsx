@@ -4,7 +4,7 @@ import { Collapsible, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "@cpc/design/lib/utils";
 
-export const FIRST_ROWS = 5;
+const FIRST_ROWS = 5;
 
 export function ShowAll({
   label,

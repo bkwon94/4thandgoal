@@ -1,0 +1,5 @@
+$ git checkout packages/sim/python/src/sim/percent.py
+--- stdout
+--- stderr
+Updated 1 path from the index
+exit code: 0

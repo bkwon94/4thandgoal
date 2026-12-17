@@ -22,8 +22,8 @@ export const byeGridBlockSchema = z.object({
 export type ByeGridBlock = z.infer<typeof byeGridBlockSchema>;
 type ByePlayer = ByeGridBlock["players"][number];
 
-export const STARTER_BYE = "Starter on a bye";
-export const BENCH_BYE = "Bench on a bye";
+const STARTER_BYE = "Starter on a bye";
+const BENCH_BYE = "Bench on a bye";
 
 const weekSpan = (weeks: number[]) =>
   weeks.length > 1 ? `weeks ${weeks[0]} to ${weeks[weeks.length - 1]}` : `week ${weeks[0]}`;

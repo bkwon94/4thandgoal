@@ -1,0 +1,13 @@
+$ bash -c 'pnpm --dir apps/site lint; echo "exit: $?"'
+--- stdout
+
+> 4thandgoal-site@0.1.0 lint /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/pstack-checks-pr-4/apps/site
+> cd ../.. && apps/site/node_modules/.bin/oxlint --deny-warnings --no-error-on-unmatched-pattern ${LINT_FILES:-apps/site packages/*/site packages/design/lint/plugin.mjs packages/design/lint/rules/*.mjs scripts/*.mjs}
+
+packages/week/site/chapters/planted.ts:1:1: error eslint(no-restricted-imports): '@cpc/sim/x' import is restricted from being used by a pattern. help: A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package.
+packages/week/site/chapters/planted.ts:3:1: error eslint(no-restricted-imports): '../../../../apps/site/src/app/site-pages' import is restricted from being used by a pattern. help: A site package imports nothing from the app except apps/site/src/fixtures/.
+packages/week/site/chapters/planted.ts:2:1: error eslint(no-restricted-imports): '../../../sim/site/x' import is restricted from being used by a pattern. help: A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package.
+ ELIFECYCLE  Command failed with exit code 1.
+exit: 1
+--- stderr
+exit code: 0

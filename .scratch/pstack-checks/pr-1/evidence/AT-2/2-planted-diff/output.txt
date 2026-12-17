@@ -1,0 +1,13 @@
+$ git diff -- packages/week/python/src/week/facts_league.py
+--- stdout
+diff --git a/packages/week/python/src/week/facts_league.py b/packages/week/python/src/week/facts_league.py
+index e0552b134..7c7310be6 100644
+--- a/packages/week/python/src/week/facts_league.py
++++ b/packages/week/python/src/week/facts_league.py
+@@ -630,3 +630,4 @@ def streak(history: History, roster_id: int, through: int) -> int:
+             break
+         run += result
+     return run
++BROKEN: int = "text"
+--- stderr
+exit code: 0

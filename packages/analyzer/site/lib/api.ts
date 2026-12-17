@@ -111,9 +111,9 @@ export async function fetchTradeWire(target: ApiTarget, passphrase: string): Pro
   return parseBody(tradeWireResponseSchema, await response.json(), "/deadline/trades").trades;
 }
 
-export type AnalyzeGive = { player_id: string; to: number };
+type AnalyzeGive = { player_id: string; to: number };
 
-export type AnalyzeSide = { roster_id: number; gives: AnalyzeGive[] };
+type AnalyzeSide = { roster_id: number; gives: AnalyzeGive[] };
 
 export type AnalyzeRequest = {
   season: number;

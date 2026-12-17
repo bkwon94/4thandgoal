@@ -16,7 +16,7 @@ const WHEN = new Intl.DateTimeFormat("en-US", {
   minute: "2-digit",
   timeZone: "America/New_York",
 });
-export function whenOf(trade: WireTrade): string {
+function whenOf(trade: WireTrade): string {
   return WHEN.format(new Date(trade.accepted_at)).replace(/ /g, " ");
 }
 

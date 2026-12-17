@@ -280,7 +280,7 @@ def _nflverse_for_week(
         rostered = sorted({pid for entry in raw.matchups for pid in entry.players or [] if pid != "0"})
         nfl = nflverse(season, week, rostered, raw.players, teams, raw.league.scoring_settings)
         complete = all(nfl.sources.get(key) for key in NFLVERSE_SOURCES)
-        if missing:
+        if missing and saved is not None:
             nfl = _with_saved(nfl, saved)
         if complete or not missing:
             _save_nflverse(raw_path / NFLVERSE_FILE, nfl)
@@ -332,7 +332,7 @@ def make_bundle(
     nflverse: NflverseFetcher | None = None,
     *,
     client: Client,
-    raw: dict | None = None,
+    raw: RawWeek | None = None,
     slow: SlowSources | None = None,
     save_inputs: bool = False,
 ) -> tuple[Bundle, BuildRecord]:
@@ -649,7 +649,7 @@ def _season_history(client: Client, season: int, week: int) -> History:
 
 
 def _season_inputs(
-        season: int, week: int, raw: dict | None, history: History, client: Client) -> SeasonInputs:
+        season: int, week: int, raw: RawWeek | None, history: History, client: Client) -> SeasonInputs:
     """The inputs of the season files, from one load of the `raw` week and the saved `history`. None for `raw` means
     the week has no raw data, so the managers file goes out with no grade."""
     raw_path = raw_dir(client.folder, season, week)
@@ -733,7 +733,7 @@ def _season_raw(raw_path: Path) -> tuple[list[str] | None, dict[str, dict] | Non
 
 
 def _managers_snapshot(
-        season: int, week: int, raw: dict | None, client: Client) -> Snapshot | None:
+        season: int, week: int, raw: RawWeek | None, client: Client) -> Snapshot | None:
     """The analyzer's snapshot of the week for the roster grade. None, with one log line, when the week has no raw
     data."""
     if raw is None:
@@ -742,7 +742,7 @@ def _managers_snapshot(
     return week_snapshot(raw, history_root(client.folder, season), week, client=client)
 
 
-def _raw_for_season_files(client: Client, season: int, week: int) -> dict | None:
+def _raw_for_season_files(client: Client, season: int, week: int) -> RawWeek | None:
     """The raw week of a saved week, or None when the week has no raw data."""
     raw_path = raw_dir(client.folder, season, week)
     return load_raw(raw_path) if raw_path.exists() else None

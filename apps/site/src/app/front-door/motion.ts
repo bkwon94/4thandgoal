@@ -2,8 +2,6 @@ import type { Transition } from "framer-motion";
 
 export const SMOOTH = [0.22, 1, 0.36, 1] as const;
 
-export const SHEET_SPRING: Transition = { type: "spring", bounce: 0.12, duration: 0.45 };
-
 export const GLIDE: Transition = { type: "spring", bounce: 0, duration: 0.45 };
 
 export const morphId = (key: string) => `suggestion-${key}`;

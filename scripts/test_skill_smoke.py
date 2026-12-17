@@ -203,5 +203,76 @@ class VerifyReportTest(unittest.TestCase):
         self.assertRegex(report, r"(?i)no other context")
 
 
+class PropertyRunStepTest:
+    CONDITION = "git diff --name-only <base>...HEAD -- apps/site 'packages/*/site' apps/api"
+
+    def step(self) -> str:
+        raise NotImplementedError
+
+    def property_lines(self) -> list[str]:
+        return [line for line in self.step().splitlines() if "bin/verify property-run" in line]
+
+    def test_the_step_runs_the_property_run_at_the_desktop_size_and_at_the_phone_size(self):
+        lines = self.property_lines()
+        phone = [line for line in lines if "--width 390 --height 660" in line]
+        desktop = [line for line in lines if "--time 3m" in line and "--width" not in line]
+        self.assertEqual(len(phone), 1, lines)
+        self.assertEqual(len(desktop), 1, lines)
+        self.assertLess(self.step().index(desktop[0]), self.step().index(phone[0]))
+
+    def test_the_property_run_comes_after_the_smoke_run(self):
+        step = self.step()
+        self.assertLess(step.index("bin/verify smoke --out"), step.index("bin/verify property-run"))
+
+    def test_the_property_run_skips_a_diff_with_no_change_of_the_site_or_the_api(self):
+        self.assertIn(self.CONDITION.replace("<base>", self.base), self.step())
+
+    def test_a_red_property_run_is_never_run_again_with_no_fix(self):
+        step = self.step()
+        self.assertIn("bombadil browser inspect", step)
+        self.assertRegex(step, r"(?i)second property run with no fix")
+        self.assertIn("`Bugs`", step)
+
+    def test_no_trace_of_a_property_run_goes_in_the_repo(self):
+        self.assertRegex(self.step(), r"Never commit [^\n]*run\.trace")
+
+
+class BuildPropertyRunTest(PropertyRunStepTest, unittest.TestCase):
+    base = "<base>"
+
+    def step(self) -> str:
+        return text(BUILD / "SKILL.md").split("## Step 5: the smoke run", 1)[1].split("\n## ", 1)[0]
+
+    def test_a_red_property_run_stops_the_section_before_the_judge(self):
+        self.assertRegex(self.step(), r"(?i)red property run stops the section before the Judge")
+
+    def test_the_build_commits_each_run_log_of_the_property_run(self):
+        self.assertIn(".scratch/<run>/evidence/property/", self.step())
+
+
+class FixPropertyRunTest(PropertyRunStepTest, unittest.TestCase):
+    base = "main"
+
+    def step(self) -> str:
+        return text(FIX / "SKILL.md").split("## Step 3: the smoke run", 1)[1].split("\n## ", 1)[0]
+
+    def test_a_red_property_run_stops_the_run_before_the_pr(self):
+        self.assertRegex(self.step(), r"(?i)red property run stops the run before the PR")
+
+    def test_the_pr_body_gets_only_the_last_line_of_each_property_run(self):
+        pr = text(FIX / "SKILL.md").split("## Step 4: the PR", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("Property run:", pr)
+        self.assertRegex(pr, r"last line of each property run")
+
+
+class VerifyPropertyRunTest(unittest.TestCase):
+    def test_the_verify_skill_names_the_property_run_as_a_step_of_build_and_fix(self):
+        section = text(VERIFY / "SKILL.md").split("## Property run", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("ADR 0049", section)
+        self.assertIn("`4ag:build`", section)
+        self.assertIn("`4ag:fix`", section)
+        self.assertNotIn("Run it by hand", section)
+
+
 if __name__ == "__main__":
     unittest.main()

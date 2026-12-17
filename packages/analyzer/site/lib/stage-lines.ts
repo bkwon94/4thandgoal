@@ -1,4 +1,4 @@
-export type StageSide = {
+type StageSide = {
   team: string;
   manager: string;
   gets: { name: string; position: string }[];

@@ -94,7 +94,7 @@ class Caps:
         finally:
             db.close()
 
-    def answers_today(self, roster_id: int, now: datetime) -> int:
+    def answers_today(self, roster_id: int | None, now: datetime) -> int:
         """The Claude Answers of the team today, in the timezone of `now`."""
         with self._connect() as db:
             row = db.execute("SELECT COUNT(*) FROM spend WHERE roster_id = ? AND day = ? AND counts = 1",
@@ -107,7 +107,7 @@ class Caps:
             row = db.execute("SELECT COALESCE(SUM(usd), 0) FROM spend WHERE month = ?", (_month(now),)).fetchone()
         return float(row[0])
 
-    def check(self, roster_id: int, now: datetime) -> CapHit | None:
+    def check(self, roster_id: int | None, now: datetime) -> CapHit | None:
         """The cap that stops a new Claude Answer of the team, or None. Ask it before each Claude call.
 
         The league cap comes first, because it lasts longer and its line says when it ends.

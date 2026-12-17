@@ -1,0 +1,27 @@
+$ bash -c 'python3 -B -m unittest scripts/test_skill_smoke.py; echo "exit: $?"'
+--- stdout
+exit: 1
+--- stderr
+...................E.F...............
+======================================================================
+ERROR: test_the_property_run_comes_after_the_smoke_run (scripts.test_skill_smoke.FixPropertyRunTest.test_the_property_run_comes_after_the_smoke_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/pstack-checks-pr-8/scripts/test_skill_smoke.py", line 200, in test_the_property_run_comes_after_the_smoke_run
+    self.assertLess(step.index("bin/verify smoke --out"), step.index("bin/verify property-run"))
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+======================================================================
+FAIL: test_the_step_runs_the_property_run_at_the_desktop_size_and_at_the_phone_size (scripts.test_skill_smoke.FixPropertyRunTest.test_the_step_runs_the_property_run_at_the_desktop_size_and_at_the_phone_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/pstack-checks-pr-8/scripts/test_skill_smoke.py", line 194, in test_the_step_runs_the_property_run_at_the_desktop_size_and_at_the_phone_size
+    self.assertEqual(len(phone), 1, lines)
+AssertionError: 0 != 1 : []
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.008s
+
+FAILED (failures=1, errors=1)
+exit code: 0

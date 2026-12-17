@@ -6,7 +6,7 @@ export function sceneGuideScore(points: number): string {
   return points.toFixed(2);
 }
 
-export type SceneTone = "flare" | "bright" | "dim";
+type SceneTone = "flare" | "bright" | "dim";
 
 export type SceneLight = { x: number; y: number; label: string; tone: SceneTone };
 
@@ -16,7 +16,7 @@ export type SceneGuide = { label: string; points: ScenePoint[] };
 
 export type SceneMargin = { from: number; to: number; text: string };
 
-export type SceneMode = "settle" | "drift";
+type SceneMode = "settle" | "drift";
 
 export type HeroScene = {
   lights: SceneLight[];
@@ -84,7 +84,7 @@ export type SceneRect = { x: number; y: number; width: number; height: number };
 
 export type LabelSide = "right" | "left";
 
-export const LABEL_GAP = 8;
+const LABEL_GAP = 8;
 
 function clamp(value: number, low: number, high: number): number {
   return Math.max(low, Math.min(value, high));

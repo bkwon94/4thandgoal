@@ -23,7 +23,7 @@ const OPEN_CARD_DURATION = 0.45;
 
 const SPRING = springCurve();
 
-export type OpenCardAction = { href: string; label: string; hiddenLabel?: string };
+type OpenCardAction = { href: string; label: string; hiddenLabel?: string };
 
 type Marks = Record<`data-${string}`, string>;
 

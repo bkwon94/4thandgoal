@@ -115,6 +115,13 @@ jobs:
         with:
           bun-version-file: .bun-version
 
+      # Both steps below run the dead code check of the Python source, and vulture runs with uv.
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
       - name: Run the check of the root scripts
         if: github.event_name != 'pull_request'
         run: make check-scripts

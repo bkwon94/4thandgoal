@@ -11,7 +11,7 @@ import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { cn } from "@cpc/design/lib/utils";
 import type { TeamPlayer } from "../lib/api";
 
-export const BLOCK_MAX = 3;
+const BLOCK_MAX = 3;
 
 const BLOCK_FULL = `Your block holds ${BLOCK_MAX} players. Take one off to add another.`;
 const BLOCK_EMPTY = "No one on the block. The search can offer any of your players.";
@@ -22,7 +22,7 @@ const SHAKE = [0, -6, 6, -4, 4, 0];
 
 const PIN_SPRING = { type: "spring", duration: 0.4, bounce: 0 } as const;
 
-export function blockRoster(players: TeamPlayer[]): TeamPlayer[] {
+function blockRoster(players: TeamPlayer[]): TeamPlayer[] {
   return players
     .filter((player) => POSITIONS.includes(player.position))
     .sort(

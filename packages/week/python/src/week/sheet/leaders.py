@@ -74,7 +74,7 @@ def _volume_fact(c: Context, fid: str, position: str, line: PlayerLine, team: st
 def strength_facts(c: Context, client: Client) -> list[Fact]:
     out = []
     for s in c.table:
-        if s.schedule_strength is None:
+        if s.schedule_strength is None or s.strength_rank is None:
             continue
         n = Nums()
         team = c.team(s.roster_id)

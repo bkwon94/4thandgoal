@@ -22,7 +22,7 @@ export const teamSimSchema = z.object({
   mean_wins: z.number(),
 });
 
-export const simParametersSchema = z.object({
+const simParametersSchema = z.object({
   playoff_spots: z.number(),
   bye_count: z.number(),
   median_game: z.boolean(),
@@ -48,32 +48,32 @@ const gameSchema = z.enum(["win", "loss"]);
 const medianSchema = z.enum(["above", "below"]).nullable();
 const oddsSchema = z.number().int().nullable();
 
-export const playoffResultSchema = z.object({
+const playoffResultSchema = z.object({
   game: gameSchema,
   title: oddsSchema,
   chance: z.number(),
   about: z.boolean(),
 });
 
-export const playoffGameSchema = z.object({
+const playoffGameSchema = z.object({
   week: z.number(),
   opponent: z.number(),
   results: z.array(playoffResultSchema),
 });
 
-export const bracketGameSchema = z.object({
+const bracketGameSchema = z.object({
   teams: z.tuple([z.number().nullable(), z.number().nullable()]),
   scores: z.tuple([z.number(), z.number()]).nullable(),
   winner: z.number().nullable(),
 });
 
-export const bracketRoundSchema = z.object({
+const bracketRoundSchema = z.object({
   week: z.number(),
   played: z.boolean(),
   games: z.array(bracketGameSchema),
 });
 
-export const bracketTeamSchema = z.object({
+const bracketTeamSchema = z.object({
   roster_id: z.number(),
   seed: z.number().int(),
   title: z.number().int(),
@@ -127,12 +127,12 @@ export const boardTeamSchema = z.object({
   clinch: z.array(clinchLineSchema).default([]),
 });
 
-export const conditionSchema = z.object({
+const conditionSchema = z.object({
   roster_id: z.number(),
   record: z.tuple([z.number(), z.number()]),
 });
 
-export const planGameSchema = z.object({
+const planGameSchema = z.object({
   winner: z.number(),
   loser: z.number(),
   odds: z.number().int(),
@@ -173,7 +173,7 @@ export const pathSchema = z.object({
   plan: weekPlanSchema.nullable().default(null),
 });
 
-export const finishCaseSchema = z.enum(["sure", "paths", "best", "open", "none"]);
+const finishCaseSchema = z.enum(["sure", "paths", "best", "open", "none"]);
 
 export const finishSchema = z.object({
   more_wins: z.number().int(),
@@ -186,26 +186,26 @@ export const finishSchema = z.object({
   plan: weekPlanSchema.nullable().default(null),
 });
 
-export const cardRootSchema = z.object({
+const cardRootSchema = z.object({
   winner: z.number(),
   loser: z.number(),
   odds: z.number().int(),
   other: z.number().int(),
 });
 
-export const cardMedianSchema = z.object({
+const cardMedianSchema = z.object({
   roster_id: z.number(),
   odds: z.number().int(),
 });
 
-export const cardResultSchema = z.object({
+const cardResultSchema = z.object({
   game: gameSchema,
   median: medianSchema,
   chance: z.number(),
   about: z.boolean(),
 });
 
-export const tieGapSchema = z.object({
+const tieGapSchema = z.object({
   roster_id: z.number(),
   points: z.number(),
 });

@@ -35,7 +35,7 @@ export function useCloseMenuSheet() {
   return useContext(CloseMenuSheet);
 }
 
-export const ICONS: Record<Exclude<NavKind, "midseason">, LucideIcon> = {
+const ICONS: Record<Exclude<NavKind, "midseason">, LucideIcon> = {
   home: HouseIcon,
   week: CalendarDaysIcon,
   rankings: TrophyIcon,

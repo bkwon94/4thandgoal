@@ -1,0 +1,8 @@
+$ bash -c 'make dead-code; echo "exit: $?"'
+--- stdout
+packages/sim/python/src/sim/percent.py:30: unreachable code after 'return' (100% confidence)
+exit: 2
+--- stderr
+Installed 1 package in 4ms
+make: *** [dead-code] Error 3
+exit code: 0

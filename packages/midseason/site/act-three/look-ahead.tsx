@@ -7,7 +7,7 @@ import { WordTag } from "../report/word-tag";
 import type { LookAheadChapter, TeamLookAhead } from "../schema/midseason-types";
 import { stableId } from "@cpc/design/lib/stable-id";
 
-export const rateText = (rate: number) =>
+const rateText = (rate: number) =>
   rate >= 1 ? "1.000" : `.${String(Math.round(rate * 1000)).padStart(3, "0")}`;
 
 function Row({ team, end }: { team: TeamLookAhead; end: "Softest" | "Hardest" | null }) {

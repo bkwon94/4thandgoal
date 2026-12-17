@@ -11,7 +11,7 @@ import type { Turn } from "./chat-turns";
 import { type SellList, sellListSchema } from "./sell-list";
 import { tradeBlockSchema } from "./trade-block";
 
-export const tradeFormSchema = z.object({
+const tradeFormSchema = z.object({
   asker: z.number(),
   partner: z.number().nullable(),
   gives: z.array(z.string()),
@@ -19,7 +19,7 @@ export const tradeFormSchema = z.object({
 });
 export type TradeForm = z.infer<typeof tradeFormSchema>;
 
-export const sellHighSchema = z.object({
+const sellHighSchema = z.object({
   season: z.number(),
   team: z.object({ roster_id: z.number(), team: z.string() }),
   picks: z.array(
@@ -46,7 +46,7 @@ export const tradeAnswerSchema = z.discriminatedUnion("kind", [
 ]);
 export type TradeAnswer = z.infer<typeof tradeAnswerSchema>;
 
-export const tradeReadSchema = z.object({ key: z.string(), at: z.string() });
+const tradeReadSchema = z.object({ key: z.string(), at: z.string() });
 export type TradeRead = z.infer<typeof tradeReadSchema>;
 
 const partSchema = z.discriminatedUnion("type", [

@@ -5,7 +5,7 @@ import { rankMoversBlockSchema } from "./blocks/rank-movers-schema";
 import { recapBlockSchema } from "./blocks/recap-schema";
 import { scheduleBlockSchema } from "./blocks/schedule-schema";
 
-export const LEAGUE_TOPICS = [
+const LEAGUE_TOPICS = [
   "week_recap",
   "last_matchup",
   "next_matchup",
@@ -15,7 +15,7 @@ export const LEAGUE_TOPICS = [
   "leaders_trades",
 ] as const;
 
-export const leagueTopicSchema = z.enum(LEAGUE_TOPICS);
+const leagueTopicSchema = z.enum(LEAGUE_TOPICS);
 
 export const topicStatSchema = z.object({ label: z.string(), value: z.string() });
 
@@ -27,7 +27,7 @@ export const topicRowSchema = z.object({
   you: z.boolean(),
 });
 
-export const topicBlockSchema = z.discriminatedUnion("kind", [
+const topicBlockSchema = z.discriminatedUnion("kind", [
   recapBlockSchema,
   matchupBlockSchema,
   rankMoversBlockSchema,
@@ -35,7 +35,7 @@ export const topicBlockSchema = z.discriminatedUnion("kind", [
   scheduleBlockSchema,
 ]);
 
-export const topicAnswerSchema = z.object({
+const topicAnswerSchema = z.object({
   topic: leagueTopicSchema,
   fact: z.string(),
   stats: z.array(topicStatSchema),
@@ -54,6 +54,4 @@ export const topicsFileSchema = z.object({
 export type LeagueTopic = z.infer<typeof leagueTopicSchema>;
 export type TopicStat = z.infer<typeof topicStatSchema>;
 export type TopicRow = z.infer<typeof topicRowSchema>;
-export type TopicBlock = z.infer<typeof topicBlockSchema>;
 export type TopicAnswer = z.infer<typeof topicAnswerSchema>;
-export type TopicsFile = z.infer<typeof topicsFileSchema>;

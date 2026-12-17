@@ -5,6 +5,8 @@ reaches. A UI bug that no fixed test covers can reach a merge. Brian decided in 
 `.scratch/bombadil-property-tests/PLAN.md` to add a property run with Bombadil 0.8.1, the npm package
 `@antithesishq/bombadil`.
 
+Decision 3 is replaced by ADR 0049: `4ag:build` and `4ag:fix` run two property runs after the smoke run, and a red run stops the section.
+
 ## The facts
 
 - Bombadil drives Chromium with random clicks, scrolls, text, back, forward, and reloads, and checks each exported property in each state. It has no seed option, so a run cannot repeat.
