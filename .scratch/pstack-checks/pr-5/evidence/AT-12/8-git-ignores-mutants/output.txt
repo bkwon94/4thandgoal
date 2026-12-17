@@ -1,0 +1,5 @@
+$ git check-ignore -v packages/sim/python/mutants
+--- stdout
+.gitignore:36:mutants/	packages/sim/python/mutants
+--- stderr
+exit code: 0

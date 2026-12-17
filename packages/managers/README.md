@@ -6,6 +6,7 @@
 - The writer of `managers.json` in `render.py`. The pipeline calls it only when the client takes the managers package.
 - A league with no median game has no median in any week of an entry, so the points line has no median line.
 - The tunables of the roster grade in `tunables.py`: the weights, the hole cost, the depth spares, and the letter bands.
+- `make mutation` runs mutmut on `grade.py` with the test files in `[tool.mutmut]`, on request only. On 2026-12-16 with `JOBS=4`: 414 mutants, 400 killed, 14 survived, 0 with no test, in about 25 s. Before `tests/test_grade.py`, 354 had no test.
 - The manager page, the managers index, the schema and the types of `managers.json`, and its fixture (`@cpc/managers`).
 - Package values: it has no values.
 

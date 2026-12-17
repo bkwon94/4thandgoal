@@ -2,7 +2,7 @@
 # Run "make help" to list the targets. The root Makefile runs check and check-fast for each selected package.
 
 .DEFAULT_GOAL := help
-.PHONY: help install test lint typecheck rules check check-fast schema
+.PHONY: help install test lint typecheck rules check check-fast schema mutation
 
 # Each command runs in the env of this member only. --exact removes each package it does not list,
 # so an import of an app fails here (decision 07).
@@ -37,3 +37,9 @@ check-fast: lint typecheck test ## Run lint, typecheck, and the tests
 # The site build checks [values.sim] of client.toml with this file, so commit it with the model change that rewrote it.
 schema: ## Rewrite the exported JSON Schema of the package values
 	$(RUN) python -c "from league.client import write_schema_file; from sim.values import SimValues; print(write_schema_file(SimValues))"
+
+# A mutation run takes from seconds to minutes, so no check target, no hook, and no CI job runs it.
+# [tool.mutmut] of pyproject.toml names the code and the test files. JOBS=<n> limits the child processes.
+mutation: ## Run mutmut on the clinch code and list each mutant that no test kills
+	$(RUN) mutmut run $(if $(JOBS),--max-children $(JOBS))
+	$(RUN) mutmut results

@@ -1,0 +1,16 @@
+$ grep -n -A11 '^emoji_by_status' .venv/lib/python3.11/site-packages/mutmut/stats.py
+--- stdout
+41:emoji_by_status = {
+42-    "survived": "🙁",
+43-    "no tests": "🫥",
+44-    "timeout": "⏰",
+45-    "suspicious": "🤔",
+46-    "skipped": "🔇",
+47-    "caught by type check": "🧙",
+48-    "check was interrupted by user": "🛑",
+49-    "not checked": "?",
+50-    "killed": "🎉",
+51-    "segfault": "💥",
+52-}
+--- stderr
+exit code: 0
