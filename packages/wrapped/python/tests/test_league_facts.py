@@ -65,11 +65,12 @@ def test_the_points_card_names_the_most_and_least_for_and_the_most_against(seaso
 def test_the_bad_breaks_card_counts_losses_and_keys_each_kind(season: Season):
     card = bad_breaks(season)
     assert card is not None
-    assert (card.team.manager, card.count) == ("justinjjoo", 6)
-    assert [(k.kind, k.count) for k in card.key] == [("lost_as_favorite", 3), ("above_median_loss", 4)]
-    assert (card.worst.week, card.worst.team.manager, card.worst.opponent.manager) == (9, "dkim475", "bjpicard96")
-    assert card.worst.margin == -0.14
-    assert card.worst.kinds == ["one_score_loss", "lost_as_favorite"]
+    assert (card.team.manager, card.count) == ("dkim475", 7)
+    assert [(k.kind, k.count) for k in card.key] == [
+        ("one_score_loss", 1), ("collapse", 1), ("lost_as_favorite", 5), ("above_median_loss", 2), ("early_exit", 1)]
+    assert (card.worst.week, card.worst.team.manager, card.worst.opponent.manager) == (12, "tjhong0104", "steveekimm")
+    assert card.worst.kinds == ["one_score_loss", "collapse", "lost_as_favorite"]
+    assert not card.worst.won
 
 
 def test_the_upset_of_the_year_has_the_largest_gap_of_projections(season: Season):

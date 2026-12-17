@@ -1,12 +1,14 @@
 # Wrapped facts
 
-The pipeline reads one whole season of a league live from Sleeper and writes the facts of the league deck of Wrapped. It prints one line per card and writes `wrapped-facts.json` into the build folder of the season. It keeps no copy of the raw data and calls no model. No page shows the facts yet.
+The pipeline reads one whole season of a league live from Sleeper, with the kickoffs of the nflverse schedule, and writes the facts of the league deck and of the deck of each manager of Wrapped. It prints one line per league card and one line per manager, and writes `wrapped-facts.json` into the build folder of the season. It keeps no copy of the raw data and calls no model. No page shows the facts yet.
 
 ## Sub-features
 
 - `wrapped-facts-lines` prints one line per data card of the league deck, from L1 to L12.
 - `wrapped-facts-file` writes `wrapped-facts.json` of the season into the build folder.
+- `wrapped-facts-managers` prints one line per manager with the record, the seed, the title, and the cards with a story.
 - `wrapped-facts-read` reads the season and the last week back from the written file.
+- `wrapped-facts-manager-read` reads the count of managers and the cards of one manager back from the written file.
 
 ## How to get to it (user POV)
 
@@ -18,12 +20,13 @@ The pipeline reads one whole season of a league live from Sleeper and writes the
 Preconditions:
 
 - `uv` is on PATH, and `uv sync --all-packages` ran at the root.
-- The network reaches `api.sleeper.app`.
+- The network reaches `api.sleeper.app` and `github.com` for the nflverse schedule.
 - `clients/cpc/build/<season>/wrapped-facts.json` does not exist, so the last bullet removes only the file of this run.
 - No instance is needed.
 
-- **Write the league facts.** Read the season of cpc live and write its facts. Run `bin/verify run --out <proof>/facts -- make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=<season>`. The stdout has one line for each card from `L1 The season in numbers:` to `L12 The bottom:`. The output ends with `clients/cpc/build/<season>/wrapped-facts.json` and `exit code: 0`.
+- **Write the league facts.** Read the season of cpc live and write its facts. Run `bin/verify run --out <proof>/facts -- make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=<season>`. The stdout has one line for each card from `L1 The season in numbers:` to `L12 The bottom:`, then one line per manager that ends with `Cards: M1 M2` and the other cards with a story. The output ends with `clients/cpc/build/<season>/wrapped-facts.json` and `exit code: 0`.
 - **Read the facts back.** Read the season, the last week, and the count of games of the written file. Run `bin/verify run --out <proof>/read -- python3 -c "import json, sys; league = json.load(open(sys.argv[1]))['league']; print(sys.argv[1], league['season'], league['last_week'], league['numbers']['games'])" clients/cpc/build/<season>/wrapped-facts.json`. The stdout reads `clients/cpc/build/<season>/wrapped-facts.json <season>`, then the last scored week and the count of games.
+- **Read the facts of the managers.** Read the count of managers and the cards of the first manager of the written file. Run `bin/verify run --out <proof>/managers -- python3 -c "import json, sys; managers = json.load(open(sys.argv[1]))['managers']; first = next(iter(managers.values())); print(len(managers), first['team']['manager'], first['season']['wins'], first['season']['losses'], sorted(key for key, value in first.items() if value is not None))" clients/cpc/build/<season>/wrapped-facts.json`. The stdout starts with the count of rosters, `12` in cpc, then the manager, the wins, the losses, and the names of the facts with a value.
 - **Remove the file.** Remove the file that the run wrote. Run `bin/verify run --out <proof>/restore -- rm clients/cpc/build/<season>/wrapped-facts.json`. The output ends with `exit code: 0`, and `git status --short clients/` prints nothing.
 
 ## Gotchas
@@ -32,4 +35,6 @@ Preconditions:
 - A season of the past needs no table in `client.toml`: the fetch steps back from the newest league through `previous_league_id`. The tests of a plan pass the year of a finished season of cpc.
 - A season in progress gives the facts up to its last scored week, with no champion and no bottom card.
 - Never commit `wrapped-facts.json`. The last bullet removes it.
+- The read downloads the nflverse schedule into `data/nfl/cache/nflverse/games.csv` when that copy is older than one day. With no network and no copy, the command stops and names the schedule.
+- A season in progress has no final place for each manager, and a card with no story yet drops out.
 - The read takes a few seconds and fetches the players file again when its cache under `data/nfl/cache/` is older than one day.

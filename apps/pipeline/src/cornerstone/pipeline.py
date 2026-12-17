@@ -125,7 +125,9 @@ from waiver.research import SearchCall, research_board, saved_research, search_c
 from week.median import median_terms
 from week.page import download_bytes, render_page_json
 from week.values import WeekValues
+from wrapped.kickoff import Kickoffs
 from wrapped.league_facts import card_lines, league_facts
+from wrapped.manager_facts import manager_facts, manager_lines
 from wrapped.season import season_of
 
 log = logging.getLogger(__name__)
@@ -979,6 +981,7 @@ def _held(headlines: list[Headline], key: str) -> tuple[int, int] | None:
 
 
 SeasonFetch = Callable[[str, int], RawSeason]
+KickoffFetch = Callable[[int], Kickoffs]
 WRAPPED_FACTS_FILE = "wrapped-facts.json"
 
 
@@ -992,19 +995,26 @@ def _toilet_bowl_fees(client: Client) -> tuple[int, int] | None:
     return values.last_place_fee, values.second_last_place_fee
 
 
-def run_wrapped_facts(season: int, *, client: Client, fetch: SeasonFetch) -> tuple[Path, list[str]]:
-    """Write the facts of the league deck of Wrapped of `season` into the build folder of the season, and give the path
-    and one line per card.
+def run_wrapped_facts(season: int, *, client: Client, fetch: SeasonFetch,
+                      kickoffs: KickoffFetch) -> tuple[Path, list[str]]:
+    """Write the facts of the league deck and of the deck of each manager of Wrapped of `season` into the build folder
+    of the season, and give the path, one line per league card, and one line per manager.
 
     `fetch` reads the whole season live from the newest league id of the client, back through the chain of seasons,
-    so a past season needs no table in client.toml. It saves no raw file. ADR 0050.
+    so a past season needs no table in client.toml. It saves no raw file. ADR 0050. `kickoffs` gives the kickoff of
+    each NFL game of the season, which the collapse of a bad break reads.
     """
     newest = client.values.seasons[max(client.values.seasons)].league_id
-    facts = league_facts(season_of(fetch(newest, season)), fees=_toilet_bowl_fees(client))
+    read = season_of(fetch(newest, season), kickoffs(season))
+    facts = league_facts(read, fees=_toilet_bowl_fees(client))
+    managers = manager_facts(read)
     out = build_dir(client.folder) / str(season) / WRAPPED_FACTS_FILE
     out.parent.mkdir(parents=True, exist_ok=True)
-    write_bytes_atomic(out, json.dumps({"league": facts.model_dump(mode="json")}, indent=2).encode("utf-8"))
-    return out, card_lines(facts)
+    write_bytes_atomic(out, json.dumps({
+        "league": facts.model_dump(mode="json"),
+        "managers": {str(rid): entry.model_dump(mode="json") for rid, entry in managers.items()},
+    }, indent=2).encode("utf-8"))
+    return out, card_lines(facts) + manager_lines(managers)
 
 
 def run_history(season: int, through: int, force: bool = False, *, client: Client) -> list[int]:

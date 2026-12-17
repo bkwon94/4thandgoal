@@ -58,4 +58,4 @@ Keep the details of the code out of the map. Name only the user paths, the stabl
 - [Midseason report](./midseason-report.md) covers the three acts of the report and its season sim.
 - [The Race](./the-race.md) covers the team pick, the odds of one team, and the sim of the next week.
 - [Weekly build](./weekly-build.md) covers the rebuild of the facts and the page data of a saved week of the pipeline.
-- [Wrapped facts](./wrapped-facts.md) covers the live read of one season and the facts of the league deck of Wrapped.
+- [Wrapped facts](./wrapped-facts.md) covers the live read of one season and the facts of the league deck and of the deck of each manager of Wrapped.

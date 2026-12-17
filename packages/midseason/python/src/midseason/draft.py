@@ -90,18 +90,14 @@ def _letdown(row: DraftRow, price_rank: int, history: History, through: int) -> 
     return Letdown(**row.model_dump(), price_rank=price_rank, last_top_week=top_weeks[-1] if top_weeks else None)
 
 
-def draft_value(
+def draft_rows(
     picks: Sequence[DraftPick], draft_type: DraftType, history: History, through: int, names: Mapping[int, str],
-    injured_games: Mapping[str, int] | None,
-) -> DraftValue:
-    """The top steals, the top busts, and the letdowns of the draft over weeks 1 to `through` of `history`.
+) -> list[DraftRow]:
+    """The cost rank and the points rank of each pick of the QB, RB, WR, and TE positions over weeks 1 to `through`.
 
     The cost rank orders the picks of a position by price, high first, in an auction, and by pick number in a snake.
     A tie in price breaks by the order of sale, as a snake breaks by the pick number, so each pick has its own cost
     rank. The points rank counts the drafted players of the position with more points, plus one.
-    A letdown is a pick of a top 10 price of the whole draft, not a bust, with no week in the top 17 of his position
-    in his last 4 weeks played. The weekly rank reads the points of the league scoring.
-    `injured_games` is the count of games each player missed with an injury. None means the build has no injury report.
     """
     rows: list[DraftRow] = []
     for position in STARTER_RANK:
@@ -116,6 +112,21 @@ def draft_value(
                 cost=pick.price if draft_type == "auction" and pick.price is not None else pick.pick_no,
                 cost_rank=cost_rank, points=points[pick.player_id], points_rank=points_rank,
                 swing=cost_rank - points_rank))
+    return rows
+
+
+def draft_value(
+    picks: Sequence[DraftPick], draft_type: DraftType, history: History, through: int, names: Mapping[int, str],
+    injured_games: Mapping[str, int] | None,
+) -> DraftValue:
+    """The top steals, the top busts, and the letdowns of the draft over weeks 1 to `through` of `history`.
+
+    The ranks come from `draft_rows`.
+    A letdown is a pick of a top 10 price of the whole draft, not a bust, with no week in the top 17 of his position
+    in his last 4 weeks played. The weekly rank reads the points of the league scoring.
+    `injured_games` is the count of games each player missed with an injury. None means the build has no injury report.
+    """
+    rows = draft_rows(picks, draft_type, history, through, names)
     steals = sorted((row for row in rows if row.swing > 0 and row.points_rank <= STARTER_RANK[row.position]),
                     key=lambda row: (-row.swing, -row.cost_rank))[:LIST_SIZE]
     busts = sorted((row for row in rows if row.swing < 0 and row.cost_rank <= STARTER_RANK[row.position]),

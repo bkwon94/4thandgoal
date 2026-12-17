@@ -1263,8 +1263,20 @@ One page of a deck with one theme, one set of data, and one visual form, such as
 _Avoid_: Slide, chapter (that is a part of the week report), tile (that is one player on a card)
 
 **Bad break**:
-A loss of the regular season of one of these kinds: a loss by 2 points or less, a loss as the favorite, or a loss with a score above the median of the week. One loss can be more than one kind, so the count of bad breaks counts losses.
+A game of the regular season with one of these kinds: a loss by 2 points or less, a collapse, a loss as the favorite, a loss with a score above the median of the week, or an early exit. An early exit is a bad break in a win too. One loss can be more than one kind, so the count of bad breaks counts losses.
 _Avoid_: Bad beat, unlucky loss, heartbreak (that is an award of the record book)
+
+**Collapse**:
+A loss after a win chance of 90% or more at a kickoff of the game after the first. The win chance takes the lead, the projections of the starters of each team left to play, and the spread of a score around its projection, fitted on the season. The kickoffs come from the nflverse schedule.
+_Avoid_: Choke, blown lead (a big lead alone is no collapse)
+
+**Early exit**:
+A starter with a projection of 10 points or more who played less than 25% of the offensive snaps of his NFL team and scored less than 5 points. Its knock-on is a starter of any roster from the same NFL team in the same week who scored less than half of his projection.
+_Avoid_: Injury (the early exit reads the snaps, not the injury report), dud
+
+**Swing game**:
+The loss of the regular season of a manager whose flip to a win moves the final seed the most, into the playoffs or into a bye. A team with no such loss has no swing game.
+_Avoid_: Must-win game, turning point
 
 **Favorite**:
 The team of a game with the larger sum of the Sleeper projections of its starters. An upset is a win of the other team.

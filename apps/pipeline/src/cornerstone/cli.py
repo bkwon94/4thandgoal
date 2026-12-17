@@ -22,6 +22,7 @@ from cornerstone.pipeline import (
     SIM_FIXTURE_SEASON,
     SIM_FIXTURE_WEEK,
     BuildStopped,
+    KickoffFetch,
     SeasonFetch,
     has_raw,
     preview,
@@ -54,6 +55,7 @@ from league.provider.raw import RawState, RawWeek
 from league.provider.sleeper import SleeperProvider, fetch_state, load_raw
 from league.slow_sources import load_slow_sources
 from league.snapshot import Snapshot, load_snapshot, saved_chart_before
+from wrapped.kickoff import fetch_kickoffs as wrapped_kickoffs
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -366,10 +368,10 @@ def find_scratch_root(start: Path) -> Path | None:
 def main(
         argv: list[str] | None = None, *, writer: Writer | None = None, provider: Provider | None = None,
         fetch_state: Callable[[], RawState] = fetch_state, jev: Jev | None = None,
-        fetch_season: SeasonFetch | None = None,
+        fetch_season: SeasonFetch | None = None, fetch_kickoffs: KickoffFetch | None = None,
 ) -> int:
-    """Run one command. The writer, the provider, the state fetch, the Jev, and the season fetch are seams, so a test
-    passes the fakes.
+    """Run one command. The writer, the provider, the state fetch, the Jev, the season fetch, and the kickoff fetch are
+    seams, so a test passes the fakes.
 
     A provider of None is the Sleeper adapter with the shared NFL cache dir under the repo root.
 
@@ -416,7 +418,8 @@ def main(
             return 0
         if args.command == "wrapped-facts":
             fetch = fetch_season or SleeperProvider(provider_cache_dir(nfl_dir(root))).fetch_season
-            path, lines = run_wrapped_facts(args.season, client=load(None), fetch=fetch)
+            kickoffs = fetch_kickoffs or partial(wrapped_kickoffs, nflverse_cache_dir(nfl_dir(root)))
+            path, lines = run_wrapped_facts(args.season, client=load(None), fetch=fetch, kickoffs=kickoffs)
             print("\n".join(lines))
             print(path)
             return 0
