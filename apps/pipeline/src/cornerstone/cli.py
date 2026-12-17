@@ -1,11 +1,13 @@
 """
 Command line entry point for Cornerstone Weekly.
-It defines the build, publish, rewrite, page-json, rankings, sim, midseason, midseason-publish, wrapped-facts, history,
+It defines the build, publish, rewrite, page-json, rankings, sim, midseason, midseason-publish, wrapped-facts, wrapped,
+wrapped-publish, history,
 chart, advisor-eval, spares-list, backtest, check-client, evidence-flags, and evidence-flags-eval
 subcommands.
 """
 import argparse
 import logging
+import os
 import subprocess
 from collections.abc import Callable
 from datetime import date
@@ -36,11 +38,13 @@ from cornerstone.pipeline import (
     run_rewrite,
     run_sim_fixtures,
     run_week_sim,
+    run_wrapped,
     run_wrapped_facts,
 )
-from cornerstone.publish import PublishError, run_midseason_publish, run_publish, site_page_url
+from cornerstone.publish import PublishError, run_midseason_publish, run_publish, run_wrapped_publish, site_page_url
 from cornerstone.value_models import VALUE_MODELS
-from facts.writer import ClaudeWriter, analyzer_call, claude_call, parse_call
+from facts.claude_code import pick_writer
+from facts.writer import MODEL, ClaudeWriter, PressMeter, analyzer_call, claude_call, parse_call
 from league.chart import check_chart, claude_reader, match_chart, saved_chart_read
 from league.claude_port import Writer
 from league.client import CLIENT_FILE, Client, ClientError, check_schema_files, load_client, read_client_values
@@ -118,6 +122,17 @@ def build_parser() -> argparse.ArgumentParser:
         "wrapped-facts", parents=[named],
         help="read a whole season live from Sleeper and write the facts of the league deck of Wrapped to the build folder")
     wrapped_facts.add_argument("--season", type=int, required=True)
+
+    wrapped = sub.add_parser(
+        "wrapped", parents=[named],
+        help="write the facts and the text of each deck of Wrapped of a finished season, with wrapped.json and "
+             "wrapped-review.md, to the build folder")
+    wrapped.add_argument("--season", type=int, required=True)
+
+    wrapped_publish = sub.add_parser(
+        "wrapped-publish", parents=[named],
+        help="copy wrapped.json of a season to the published folder, then commit it and push")
+    wrapped_publish.add_argument("--season", type=int, required=True)
 
     history = sub.add_parser("history", parents=[named], help="fetch and cache past weeks")
     history.add_argument("--season", type=int)
@@ -422,6 +437,26 @@ def main(
             path, lines = run_wrapped_facts(args.season, client=load(None), fetch=fetch, kickoffs=kickoffs)
             print("\n".join(lines))
             print(path)
+            return 0
+        if args.command == "wrapped":
+            fetch = fetch_season or SleeperProvider(provider_cache_dir(nfl_dir(root))).fetch_season
+            kickoffs = fetch_kickoffs or partial(wrapped_kickoffs, nflverse_cache_dir(nfl_dir(root)))
+            meter = PressMeter()
+            name, chosen = (pick_writer(os.environ, on_usage=partial(meter.add, MODEL)) if writer is None
+                            else (type(writer).__name__, writer))
+            lines = run_wrapped(args.season, client=load(None), fetch=fetch, kickoffs=kickoffs,
+                                call=partial(claude_call, writer=chosen), writer=name)
+            print("\n".join(lines))
+            print(f"Meter: {meter.calls} calls, ${meter.usd:.2f}.")
+            return 0
+        if args.command == "wrapped-publish":
+            client = load(None)
+            answer = input(f"Publish Wrapped {args.season} of {client.slug}? [y/N] ")
+            if answer not in ("y", "Y"):
+                print("Not published.")
+                return 0
+            print(run_wrapped_publish(repo, args.season, client=client))
+            print("Committed and pushed. Wrapped is live after the site deploys.")
             return 0
         if args.command in ("spares-list", "backtest"):
             season = args.season if args.season is not None else int(fetch_state().season)

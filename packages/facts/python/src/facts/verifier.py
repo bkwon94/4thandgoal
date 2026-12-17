@@ -18,6 +18,8 @@ from facts.names import last_name
 from facts.tokens import NUMBER_TOKEN
 from facts.writer import (
     CHECK_ERRORS,
+    DEFAULT_PROMPTS,
+    PROMPT_FILES,
     ClaudeCall,
     RefusalError,
     WriterError,
@@ -538,9 +540,11 @@ def _feedback(result: VerifyResult) -> str:
 
 def write_and_verify(
     chapter: Chapter, sheet: FactSheet, call: ClaudeCall, used_words: Collection[str] = frozenset(), *,
-    prompts_dir: Path, terms: Sequence[str] = (), jev: Jev | None = None,
+    prompts_dir: Path, terms: Sequence[str] = (), jev: Jev | None = None, files: Sequence[str] = PROMPT_FILES,
+    rules_dir: Path = DEFAULT_PROMPTS,
 ) -> tuple[Blurb, list[VerifyResult]]:
-    """Write one blurb and check it, with one retry. `terms` are the extra vocabulary of a core package.
+    """Write one blurb and check it, with one retry. `terms` are the extra vocabulary of a core package. `files` and
+    `rules_dir` name the prompt files of the writer, as `build_writer_prompt` reads them.
 
     With `jev`, each attempt that passes the code check gets a Jev check too. It logs only. A `jev` of None runs no
     Jev check. The weekly build passes the real adapter.
@@ -551,7 +555,7 @@ def write_and_verify(
     for attempt in (1, 2):
         try:
             blurb = write_blurb(chapter, sheet, call, feedback, page_words, attempt, prompts_dir=prompts_dir,
-                                terms=terms)
+                                terms=terms, files=files, rules_dir=rules_dir)
         except (RefusalError, WriterError, ValidationError, anthropic.AnthropicError) as err:
             log.warning("writer failed for %s: %s", chapter.key, err)
             result = VerifyResult(

@@ -126,9 +126,13 @@ from week.median import median_terms
 from week.page import download_bytes, render_page_json
 from week.values import WeekValues
 from wrapped.kickoff import Kickoffs
-from wrapped.league_facts import card_lines, league_facts
-from wrapped.manager_facts import manager_facts, manager_lines
-from wrapped.season import season_of
+from wrapped.league_facts import LeagueFacts, card_lines, league_facts
+from wrapped.manager_facts import ManagerFacts, manager_facts, manager_lines
+from wrapped.prose import DECK_WORKERS, write_decks
+from wrapped.published import deck_name, template_cards, wrapped_of, write_wrapped
+from wrapped.published import review_text as wrapped_review_text
+from wrapped.published import write_review as write_wrapped_review
+from wrapped.season import Season, season_of
 
 log = logging.getLogger(__name__)
 
@@ -995,6 +999,21 @@ def _toilet_bowl_fees(client: Client) -> tuple[int, int] | None:
     return values.last_place_fee, values.second_last_place_fee
 
 
+def _wrapped_season(season: int, client: Client, fetch: SeasonFetch, kickoffs: KickoffFetch) -> Season:
+    newest = client.values.seasons[max(client.values.seasons)].league_id
+    return season_of(fetch(newest, season), kickoffs(season))
+
+
+def _write_wrapped_facts(season_build: Path, facts: LeagueFacts, managers: dict[int, ManagerFacts]) -> Path:
+    out = season_build / WRAPPED_FACTS_FILE
+    out.parent.mkdir(parents=True, exist_ok=True)
+    write_bytes_atomic(out, json.dumps({
+        "league": facts.model_dump(mode="json"),
+        "managers": {str(rid): entry.model_dump(mode="json") for rid, entry in managers.items()},
+    }, indent=2).encode("utf-8"))
+    return out
+
+
 def run_wrapped_facts(season: int, *, client: Client, fetch: SeasonFetch,
                       kickoffs: KickoffFetch) -> tuple[Path, list[str]]:
     """Write the facts of the league deck and of the deck of each manager of Wrapped of `season` into the build folder
@@ -1004,17 +1023,43 @@ def run_wrapped_facts(season: int, *, client: Client, fetch: SeasonFetch,
     so a past season needs no table in client.toml. It saves no raw file. ADR 0050. `kickoffs` gives the kickoff of
     each NFL game of the season, which the collapse of a bad break reads.
     """
-    newest = client.values.seasons[max(client.values.seasons)].league_id
-    read = season_of(fetch(newest, season), kickoffs(season))
+    read = _wrapped_season(season, client, fetch, kickoffs)
     facts = league_facts(read, fees=_toilet_bowl_fees(client))
     managers = manager_facts(read)
-    out = build_dir(client.folder) / str(season) / WRAPPED_FACTS_FILE
-    out.parent.mkdir(parents=True, exist_ok=True)
-    write_bytes_atomic(out, json.dumps({
-        "league": facts.model_dump(mode="json"),
-        "managers": {str(rid): entry.model_dump(mode="json") for rid, entry in managers.items()},
-    }, indent=2).encode("utf-8"))
+    out = _write_wrapped_facts(build_dir(client.folder) / str(season), facts, managers)
     return out, card_lines(facts) + manager_lines(managers)
+
+
+def run_wrapped(season: int, *, client: Client, fetch: SeasonFetch, kickoffs: KickoffFetch, call: ClaudeCall,
+                writer: str, workers: int = DECK_WORKERS) -> list[str]:
+    """Write the facts and the text of each deck of Wrapped of a finished `season` into the build folder of the season:
+    wrapped-facts.json, wrapped.json, and wrapped-review.md. Give one line per deck with the size of its largest
+    prompt, one line per template card, and the paths. `writer` names the writer of `call` in the review.
+
+    It refuses a season that Sleeper has not marked complete, and names its last scored week, so no deck tells half a
+    season.
+    """
+    read = _wrapped_season(season, client, fetch, kickoffs)
+    if not read.complete:
+        raise BuildStopped(f"The {season} season of {client.slug} is not finished: Sleeper has not marked it complete. "
+                           f"The last scored week is week {read.last_week}. Build Wrapped after the final.")
+    facts = league_facts(read, fees=_toilet_bowl_fees(client))
+    managers = manager_facts(read)
+    season_build = build_dir(client.folder) / str(season)
+    _write_wrapped_facts(season_build, facts, managers)
+    league, decks = write_decks(facts, managers, call, workers=workers)
+    wrapped = wrapped_of(season, facts.league_name, league, decks)
+    runs = [league, *decks]
+    command = f"make wrapped-publish CLIENT={client.slug} SEASON={season}"
+    review = write_wrapped_review(wrapped_review_text(wrapped, runs, writer, command), season_build)
+    out = write_wrapped(wrapped, season_build)
+    templates = template_cards(runs)
+    return [f"Writer: {writer}.",
+            *(f"Prompt size of {deck_name(run)}: {run.largest_prompt} characters, the largest of "
+              f"{len(run.cards)} cards." for run in runs),
+            f"Largest prompt of a deck: {max(run.largest_prompt for run in runs)} characters.",
+            f"Template cards: {len(templates)}.", *(f"- {line}" for line in templates),
+            str(review), str(out)]
 
 
 def run_history(season: int, through: int, force: bool = False, *, client: Client) -> list[int]:

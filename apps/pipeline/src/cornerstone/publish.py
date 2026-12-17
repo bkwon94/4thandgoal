@@ -2,6 +2,7 @@
 Publish a built week into the published data of its client, clients/<slug>/published/, in the same repo.
 It commits the season folders of the build and the data, copies the week folder and the season files, then commits the published season folder and pushes.
 The publish of the midseason report checks each blurb of the draft again, then commits midseason.json and sim.json and pushes.
+The publish of Wrapped commits wrapped.json of a finished season and pushes.
 """
 import logging
 import shutil
@@ -14,6 +15,7 @@ from league.paths import build_dir, season_dir, site_week_dir, week_label
 from midseason.prose import read_draft_facts, recheck_prose
 from midseason.published import MIDSEASON_FILE, read_midseason, report_blurbs
 from sim.published import SIM_FILE
+from wrapped.published import WRAPPED_FILE, read_wrapped
 
 SITE_DOMAIN = "4thandgoal.app"
 
@@ -142,3 +144,37 @@ def run_midseason_publish(
     if push:
         _push(site_repo)
     return midseason_page_url(client.slug, season)
+
+
+def wrapped_page_url(slug: str) -> str:
+    """The public URL of the home of the client `slug`, where Wrapped plays after the season."""
+    return f"https://{slug}.{SITE_DOMAIN}/"
+
+
+def run_wrapped_publish(
+        repo: Path, season: int, *, client: Client, site_repo: Path | None = None, push: bool = True) -> str:
+    """Publish wrapped.json of `season`: copy it to the published season folder, commit only that file, and push.
+
+    The build checked each card, and a card that failed took its template text, so the publish checks only that the
+    file is the build of this season.
+    """
+    season_build = season_dir(build_dir(client.folder), season)
+    if not (season_build / WRAPPED_FILE).exists():
+        raise PublishError(f"{season_build} has no {WRAPPED_FILE}. "
+                           f"Run make wrapped CLIENT={client.slug} SEASON={season} first.")
+    built = read_wrapped(season_build)
+    if built.season != season:
+        raise PublishError(f"{WRAPPED_FILE} in {season_build} is the build of {built.season}, not {season}.")
+    if site_repo is None:
+        site_repo = _repo_root(repo)
+    if not (site_repo / ".git").exists():
+        raise PublishError(f"{site_repo} is not a git checkout.")
+    public_dir = site_repo / "clients" / client.slug / "published" / str(season)
+    public_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(season_build / WRAPPED_FILE, public_dir / WRAPPED_FILE)
+    path = str((public_dir / WRAPPED_FILE).relative_to(site_repo))
+    _git(site_repo, "add", "--", path)
+    _commit_if_staged(site_repo, f"Wrapped {season}", path)
+    if push:
+        _push(site_repo)
+    return wrapped_page_url(client.slug)

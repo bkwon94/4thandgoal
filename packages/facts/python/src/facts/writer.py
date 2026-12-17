@@ -331,12 +331,17 @@ def with_terms(vocabulary: str, terms: Sequence[str]) -> str:
 
 def build_writer_prompt(
     chapter: Chapter, sheet: FactSheet, feedback: str | None, page_words: str | None = None, *, prompts_dir: Path,
-    terms: Sequence[str] = (),
+    terms: Sequence[str] = (), files: Sequence[str] = PROMPT_FILES, rules_dir: Path = DEFAULT_PROMPTS,
 ) -> tuple[str, str]:
-    """The system and the user prompt of one chapter. `terms` go right after the vocabulary."""
+    """The system and the user prompt of one chapter. `terms` go right after the vocabulary.
+
+    `files` names the prompt files of the system prompt, in order, and `rules_dir` holds each rule file among them, so
+    a package with a voice and rules of its own, such as Wrapped, writes with no weekly prompt.
+    """
     system = "\n\n".join(
-        with_terms(load_prompt(prompts_dir, name), terms) if name == "vocabulary.md" else load_prompt(prompts_dir, name)
-        for name in PROMPT_FILES
+        with_terms(load_prompt(prompts_dir, name, rules_dir), terms) if name == "vocabulary.md"
+        else load_prompt(prompts_dir, name, rules_dir)
+        for name in files
     )
     lines = [
         f"Chapter: {chapter.title}",
@@ -377,8 +382,11 @@ def write_blurb(
     *,
     prompts_dir: Path,
     terms: Sequence[str] = (),
+    files: Sequence[str] = PROMPT_FILES,
+    rules_dir: Path = DEFAULT_PROMPTS,
 ) -> Blurb:
-    system, user = build_writer_prompt(chapter, sheet, feedback, page_words, prompts_dir=prompts_dir, terms=terms)
+    system, user = build_writer_prompt(chapter, sheet, feedback, page_words, prompts_dir=prompts_dir, terms=terms,
+                                       files=files, rules_dir=rules_dir)
     out = cast(WriterOut | None, call(system, user, WriterOut))
     if out is None:
         raise WriterError(f"no parsed output for {chapter.key}")
