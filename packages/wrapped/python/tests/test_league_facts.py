@@ -1,0 +1,183 @@
+"""
+Tests of the facts of each data card of the league deck, on the saved Sleeper sample of the finished cpc 2025 season.
+"""
+from league.provider.raw import RawSeason
+from wrapped.league_facts import (
+    Pickup,
+    Player,
+    bad_breaks,
+    bottom,
+    busiest,
+    card_lines,
+    champion,
+    draft,
+    has_bye,
+    league_facts,
+    margins,
+    playoff_games,
+    points,
+    projections,
+    season_numbers,
+    trades,
+    upset,
+    waiver_wire,
+    worst_key,
+)
+from wrapped.season import Season, Team, season_of
+
+
+def test_the_season_in_numbers_counts_each_game_move_and_bid(season: Season):
+    numbers = season_numbers(season)
+    assert (numbers.games, numbers.regular_games, numbers.playoff_games) == (98, 84, 14)
+    assert numbers.total_points == 20517.58
+    assert (numbers.transactions, numbers.trades) == (451, 21)
+    assert (numbers.bids_won, numbers.bids_lost, numbers.dollars_won, numbers.dollars_bid) == (160, 155, 1084, 1872)
+
+
+def test_the_champion_won_the_final_143_92_to_80_04(season: Season):
+    title = champion(season)
+    assert title is not None
+    assert (title.team.team, title.seed, title.bye) == ("Tet2 Holiday", 3, False)
+    assert (title.final.loser.team, title.final.winner_score, title.final.loser_score) == ("Pukachu", 143.92, 80.04)
+    assert [(g.round, g.won) for g in title.games] == [(1, True), (2, True), (3, True)]
+
+
+def test_a_team_with_a_bye_plays_its_first_game_in_round_2(season: Season):
+    assert has_bye(season, 1)
+    assert [(g.round, g.opponent.manager, g.won) for g in playoff_games(season, 1)] == [
+        (2, "justinjjoo", True), (3, "jkwak03", False)]
+    assert not has_bye(season, 8)
+
+
+def test_a_season_with_no_final_result_has_no_champion_and_no_bottom(sample: RawSeason):
+    unfinished = season_of(sample.model_copy(update={"weeks": {n: w for n, w in sample.weeks.items() if n <= 15}}))
+    assert champion(unfinished) is None
+    assert bottom(unfinished, (50, 25)) is None
+
+
+def test_the_points_card_names_the_most_and_least_for_and_the_most_against(season: Season):
+    card = points(season)
+    assert (card.most_for.team.manager, card.most_for.points) == ("tjhong0104", 1622.8)
+    assert (card.least_for.team.manager, card.least_for.points) == ("bjpicard96", 1292.46)
+    assert (card.most_against.team.manager, card.most_against.points) == ("markim93", 1526.04)
+
+
+def test_the_bad_breaks_card_counts_losses_and_keys_each_kind(season: Season):
+    card = bad_breaks(season)
+    assert card is not None
+    assert (card.team.manager, card.count) == ("justinjjoo", 6)
+    assert [(k.kind, k.count) for k in card.key] == [("lost_as_favorite", 3), ("above_median_loss", 4)]
+    assert (card.worst.week, card.worst.team.manager, card.worst.opponent.manager) == (9, "dkim475", "bjpicard96")
+    assert card.worst.margin == -0.14
+    assert card.worst.kinds == ["one_score_loss", "lost_as_favorite"]
+
+
+def test_the_upset_of_the_year_has_the_largest_gap_of_projections(season: Season):
+    card = upset(season)
+    assert card is not None
+    assert (card.week, card.underdog.manager, card.favorite.manager) == (9, "bjpicard96", "dkim475")
+    assert (card.score, card.opponent_score, card.gap, card.upsets) == (101.52, 101.38, 29.94, 33)
+    assert card.hero is not None
+    assert (card.hero.player.name, card.hero.points, card.hero.above_average) == ("Drake London", 34.3, 17.97)
+
+
+def test_the_margins_card_has_the_closest_game_and_the_biggest_blowout(season: Season):
+    card = margins(season)
+    assert (card.closest.week, card.closest.margin) == (9, 0.14)
+    assert (card.biggest.week, card.biggest.winner.manager, card.biggest.margin) == (10, "jkwak03", 97.04)
+
+
+def test_the_busiest_card_ranks_the_transaction_count_with_each_drop(season: Season):
+    card = busiest(season)
+    assert (card.most_transactions.team.manager, card.most_transactions.count) == ("bjpicard96", 60)
+    assert (card.most_trades.team.manager, card.most_trades.count) == ("bkwon", 9)
+    assert (card.biggest_bid.team.manager, card.biggest_bid.bid, card.biggest_bid.week) == ("dkim475", 61, 8)
+    assert card.biggest_bid.player.name == "Tyrone Tracy Jr."
+
+
+def test_the_waiver_wire_ranks_the_best_by_starter_points_and_the_worst_by_dollars_per_point(season: Season):
+    card = waiver_wire(season)
+    assert [(p.player.name, p.starter_points) for p in card.best] == [
+        ("Rico Dowdle", 150.0), ("Trevor Lawrence", 140.6), ("Justin Herbert", 137.54)]
+    worst = card.worst[0]
+    assert (worst.player.name, worst.bid, worst.starts, worst.dollars_per_point) == ("Jaylen Wright", 41, 0, None)
+
+
+def test_a_player_who_never_started_ranks_at_his_full_bid():
+    team = Team(roster_id=1, team="A", manager="a")
+
+    def pickup(bid: int, scored: float) -> Pickup:
+        return Pickup(team=team, player=Player(player_id="1", name="P", position="RB"), week=3, bid=bid,
+                      starts=0 if scored == 0 else 1, starter_points=scored,
+                      dollars_per_point=None if scored == 0 else bid / scored)
+
+    assert worst_key(pickup(41, 0.0)) == 41
+    assert worst_key(pickup(40, 2.0)) == 20
+    assert worst_key(pickup(1, 0.0)) < worst_key(pickup(40, 2.0))
+
+
+def test_the_auction_draft_names_the_price_and_the_fate_of_each_pick(season: Season):
+    card = draft(season)
+    assert card.draft_type == "auction"
+    assert [(t.player.name, t.price, t.fate) for t in card.steals] == [
+        ("Chris Olave", 3, "traded"), ("Stefon Diggs", 1, "stayed"), ("Javonte Williams", 2, "traded")]
+    assert [(t.player.name, t.price, t.fate) for t in card.busts] == [
+        ("Malik Nabers", 48, "traded"), ("Tyreek Hill", 30, "traded"), ("Calvin Ridley", 19, "dropped")]
+
+
+def test_a_snake_draft_with_no_price_names_the_round_and_the_pick(sample: RawSeason):
+    snake = sample.draft.model_copy(update={"type": "snake", "picks": [
+        p.model_copy(update={"metadata": p.metadata.model_copy(update={"amount": None})}) for p in sample.draft.picks]})
+    season = season_of(sample.model_copy(update={"draft": snake}))
+    card = draft(season)
+    assert card.draft_type == "snake"
+    tiles = card.steals + card.busts
+    assert tiles and all(t.price is None for t in tiles)
+    by_id = {p.player_id: p for p in snake.picks}
+    assert all(t.round == by_id[t.player.player_id].round for t in tiles)
+    assert all(1 <= t.pick <= 12 and (t.round - 1) * 12 + t.pick == by_id[t.player.player_id].pick_no for t in tiles)
+    line = card_lines(league_facts(season))[8]
+    assert line.startswith("L9 The draft (snake)") and "round" in line and "$" not in line
+
+
+def test_the_projections_card_has_the_surprises_and_the_letdowns(season: Season):
+    card = projections(season)
+    assert [(g.player.name, g.gap) for g in card.surprises] == [
+        ("Seattle Seahawks", 59.88), ("Parker Washington", 51.54), ("Ryan Flournoy", 50.04)]
+    assert [(g.player.name, g.gap) for g in card.letdowns] == [
+        ("Lamar Jackson", -89.43), ("Baker Mayfield", -73.84), ("Jalen Hurts", -66.42)]
+
+
+def test_the_trades_card_has_the_trade_of_the_year_and_the_most_lopsided_trade(season: Season):
+    card = trades(season)
+    assert card is not None
+    assert card.count == 21
+    assert [(s.team.manager, s.starter_points) for s in card.trade_of_the_year.sides] == [
+        ("dkim475", 471.3), ("TeamJu", 348.7)]
+    assert [(s.team.manager, s.starter_points) for s in card.most_lopsided.sides] == [
+        ("justinjjoo", 479.2), ("jkwak03", 109.3)]
+    assert card.most_lopsided.gap == 369.9
+
+
+def test_the_bottom_card_reads_last_place_from_the_toilet_bowl_final(season: Season):
+    card = bottom(season, (50, 25))
+    assert card is not None
+    assert (card.last.manager, card.second_last.manager) == ("heyyitsjk", "bjpicard96")
+    assert [(f.team.manager, f.amount) for f in card.fees] == [("heyyitsjk", 50), ("bjpicard96", 25)]
+    assert [(g.week, g.place, g.won) for g in card.toilet_bowl] == [(16, None, False), (17, 1, False)]
+    no_fees = bottom(season, None)
+    assert no_fees is not None and no_fees.fees == []
+
+
+def test_the_final_places_7_to_12_come_from_the_losers_bracket(season: Season):
+    places = season.brackets.places(12)
+    assert {season.teams[rid].manager: place for rid, place in places.items() if place >= 7} == {
+        "dkim475": 7, "bkwon": 8, "markim93": 9, "DumpsterFiresRUs": 10, "bjpicard96": 11, "heyyitsjk": 12}
+
+
+def test_the_card_lines_give_one_line_per_card_in_deck_order(season: Season):
+    lines = card_lines(league_facts(season, fees=(50, 25)))
+    assert [line.split(" ")[0] for line in lines] == [f"L{n}" for n in range(1, 13)]
+    assert "Tet2 Holiday (jkwak03), seed 3, week 17, Tet2 Holiday (jkwak03) beat Pukachu (tjhong0104) 143.92 to 80.04" \
+        in lines[1]
+    assert "the most points for are 1622.80 by Pukachu (tjhong0104)" in lines[2]

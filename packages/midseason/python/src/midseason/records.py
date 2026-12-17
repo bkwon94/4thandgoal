@@ -86,7 +86,7 @@ class RecordsChapter(BaseModel):
     blurb: Blurb | None = None
 
 
-def _games(history: History, through: int, names: Mapping[int, str]) -> list[Game]:
+def head_to_head_games(history: History, through: int, names: Mapping[int, str]) -> list[Game]:
     """Every head-to-head game with a winner, oldest first. A tie has no winner, so it is in no record."""
     games = []
     for number in range(1, through + 1):
@@ -157,7 +157,7 @@ def record_book(
     """The record book of weeks 1 to `through`. A tie of a record goes to the earlier week, and a tie of a season
     award goes to the name that sorts first. An award with no candidate, such as a league with no streamer, is out."""
     scores = _scores(history, through, names)
-    games = _games(history, through, names)
+    games = head_to_head_games(history, through, names)
     high = min(scores, key=lambda s: (-s.score, s.week, s.team))
     low = min(scores, key=lambda s: (s.score, s.week, s.team))
     closest = min(games, key=lambda g: (g.margin, g.week, g.loser))

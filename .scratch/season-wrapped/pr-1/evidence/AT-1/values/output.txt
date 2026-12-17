@@ -1,0 +1,10 @@
+$ python3 -c 'import json, sys; f = json.load(open(sys.argv[1]))['\''league'\'']; c = f['\''champion'\'']; p = f['\''points'\'']; b = f['\''busiest'\'']; u = f['\''upset'\'']; print('\''champion:'\'', c['\''team'\'']['\''team'\''], '\''beat'\'', c['\''final'\'']['\''loser'\'']['\''team'\''], c['\''final'\'']['\''winner_score'\''], '\''to'\'', c['\''final'\'']['\''loser_score'\'']); print('\''most points for:'\'', format(p['\''most_for'\'']['\''points'\''], '\''.2f'\''), '\''by'\'', p['\''most_for'\'']['\''team'\'']['\''manager'\'']); print('\''most points against:'\'', format(p['\''most_against'\'']['\''points'\''], '\''.2f'\''), '\''by'\'', p['\''most_against'\'']['\''team'\'']['\''manager'\'']); print('\''most moves:'\'', b['\''most_transactions'\'']['\''count'\''], '\''by'\'', b['\''most_transactions'\'']['\''team'\'']['\''manager'\'']); print('\''biggest bid:'\'', '\''$'\'' + str(b['\''biggest_bid'\'']['\''bid'\'']), '\''by'\'', b['\''biggest_bid'\'']['\''team'\'']['\''manager'\''], '\''in week'\'', b['\''biggest_bid'\'']['\''week'\'']); print('\''biggest upset: week'\'', u['\''week'\''], u['\''underdog'\'']['\''manager'\''], '\''beat'\'', u['\''favorite'\'']['\''manager'\''], format(u['\''score'\''], '\''.1f'\''), '\''to'\'', format(u['\''opponent_score'\''], '\''.1f'\''), '\''('\'' + str(u['\''score'\'']), '\''to'\'', str(u['\''opponent_score'\'']) + '\'')'\'')' clients/cpc/build/2025/wrapped-facts.json
+--- stdout
+champion: Tet2 Holiday beat Pukachu 143.92 to 80.04
+most points for: 1622.80 by tjhong0104
+most points against: 1526.04 by markim93
+most moves: 60 by bjpicard96
+biggest bid: $61 by dkim475 in week 8
+biggest upset: week 9 bjpicard96 beat dkim475 101.5 to 101.4 (101.52 to 101.38)
+--- stderr
+exit code: 0

@@ -1,7 +1,7 @@
 """
 Command line entry point for Cornerstone Weekly.
-It defines the build, publish, rewrite, page-json, rankings, sim, midseason, midseason-publish, history, chart,
-advisor-eval, spares-list, backtest, check-client, evidence-flags, and evidence-flags-eval
+It defines the build, publish, rewrite, page-json, rankings, sim, midseason, midseason-publish, wrapped-facts, history,
+chart, advisor-eval, spares-list, backtest, check-client, evidence-flags, and evidence-flags-eval
 subcommands.
 """
 import argparse
@@ -22,6 +22,7 @@ from cornerstone.pipeline import (
     SIM_FIXTURE_SEASON,
     SIM_FIXTURE_WEEK,
     BuildStopped,
+    SeasonFetch,
     has_raw,
     preview,
     resolve_week,
@@ -34,6 +35,7 @@ from cornerstone.pipeline import (
     run_rewrite,
     run_sim_fixtures,
     run_week_sim,
+    run_wrapped_facts,
 )
 from cornerstone.publish import PublishError, run_midseason_publish, run_publish, site_page_url
 from cornerstone.value_models import VALUE_MODELS
@@ -109,6 +111,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="check each blurb of the midseason draft again, then commit and push midseason.json and sim.json")
     midseason_publish.add_argument("--week", type=int)
     midseason_publish.add_argument("--season", type=int)
+
+    wrapped_facts = sub.add_parser(
+        "wrapped-facts", parents=[named],
+        help="read a whole season live from Sleeper and write the facts of the league deck of Wrapped to the build folder")
+    wrapped_facts.add_argument("--season", type=int, required=True)
 
     history = sub.add_parser("history", parents=[named], help="fetch and cache past weeks")
     history.add_argument("--season", type=int)
@@ -359,8 +366,10 @@ def find_scratch_root(start: Path) -> Path | None:
 def main(
         argv: list[str] | None = None, *, writer: Writer | None = None, provider: Provider | None = None,
         fetch_state: Callable[[], RawState] = fetch_state, jev: Jev | None = None,
+        fetch_season: SeasonFetch | None = None,
 ) -> int:
-    """Run one command. The writer, the provider, the state fetch, and the Jev are seams, so a test passes the fakes.
+    """Run one command. The writer, the provider, the state fetch, the Jev, and the season fetch are seams, so a test
+    passes the fakes.
 
     A provider of None is the Sleeper adapter with the shared NFL cache dir under the repo root.
 
@@ -393,7 +402,7 @@ def main(
     provider = provider or SleeperProvider(provider_cache_dir(nfl_dir(root)))
     call = partial(claude_call, writer=writer)
 
-    def load(season: int) -> Client:
+    def load(season: int | None) -> Client:
         return load_client(root, args.client, season, provider.fetch_settings, VALUE_MODELS)
 
     try:
@@ -404,6 +413,12 @@ def main(
                 return run_settings(client, season)
             weeks = run_history(season, args.through, force=args.force, client=client)
             print(("Fetched weeks: " + ", ".join(str(w) for w in weeks)) if weeks else "Nothing to fetch")
+            return 0
+        if args.command == "wrapped-facts":
+            fetch = fetch_season or SleeperProvider(provider_cache_dir(nfl_dir(root))).fetch_season
+            path, lines = run_wrapped_facts(args.season, client=load(None), fetch=fetch)
+            print("\n".join(lines))
+            print(path)
             return 0
         if args.command in ("spares-list", "backtest"):
             season = args.season if args.season is not None else int(fetch_state().season)

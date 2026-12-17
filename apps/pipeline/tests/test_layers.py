@@ -3,7 +3,7 @@ Checks that each module imports only from its own layer or a lower one, by the s
 that a module outside the week sheet imports only week.sheet or week.sheet.base, that the league package imports no
 app, that the facts package imports only itself and the league package, and that the analyzer, the managers, the
 waiver, the week, the rankings, the sim, and the midseason packages each import only itself, the league package, and
-the facts package.
+the facts package, and that the wrapped package imports only itself, the league, the facts, and the midseason packages.
 It reads the import lines with ast and imports no pipeline code.
 """
 import ast
@@ -23,6 +23,7 @@ WAIVER_SRC = SRC.parent.parent.parent / "packages" / "waiver" / "python" / "src"
 RANKINGS_SRC = SRC.parent.parent.parent / "packages" / "rankings" / "python" / "src"
 SIM_SRC = SRC.parent.parent.parent / "packages" / "sim" / "python" / "src"
 MIDSEASON_SRC = SRC.parent.parent.parent / "packages" / "midseason" / "python" / "src"
+WRAPPED_SRC = SRC.parent.parent.parent / "packages" / "wrapped" / "python" / "src"
 PACKAGE = "cornerstone"
 API = "cornerstone_api"
 LEAGUE = "league"
@@ -34,10 +35,11 @@ WAIVER = "waiver"
 RANKINGS = "rankings"
 SIM = "sim"
 MIDSEASON = "midseason"
+WRAPPED = "wrapped"
 PACKAGE_IMPORTS = {LEAGUE: {LEAGUE}, FACTS: {LEAGUE, FACTS}, ANALYZER: {LEAGUE, FACTS, ANALYZER},
                    WEEK: {LEAGUE, FACTS, WEEK}, MANAGERS: {LEAGUE, FACTS, MANAGERS}, WAIVER: {LEAGUE, FACTS, WAIVER},
                    RANKINGS: {LEAGUE, FACTS, RANKINGS}, SIM: {LEAGUE, FACTS, SIM},
-                   MIDSEASON: {LEAGUE, FACTS, MIDSEASON}}
+                   MIDSEASON: {LEAGUE, FACTS, MIDSEASON}, WRAPPED: {LEAGUE, FACTS, MIDSEASON, WRAPPED}}
 
 LAYERS = ["model", "provider", "load", "facts", "write", "output"]
 
@@ -89,6 +91,7 @@ LAYER_OF: dict[str, str] = {
     "sim.week_card": "model",
     "midseason": "model",
     "midseason.values": "model",
+    "wrapped": "model",
     "league.provider": "provider",
     "league.provider.base": "provider",
     "league.provider.raw": "provider",
@@ -120,6 +123,7 @@ LAYER_OF: dict[str, str] = {
     "league.lineup": "load",
     "league.matchup_card": "load",
     "season_schedule": "load",
+    "wrapped.season": "load",
     "sheet": "facts",
     "rankings.chapter": "facts",
     "week.sheet": "facts",
@@ -164,6 +168,7 @@ LAYER_OF: dict[str, str] = {
     "midseason.spread": "facts",
     "midseason.opener": "facts",
     "midseason.look_ahead": "facts",
+    "wrapped.league_facts": "facts",
     "analyzer.trade_facts": "facts",
     "analyzer.team_facts": "facts",
     "analyzer.measures": "facts",
@@ -234,6 +239,8 @@ PACKAGE_RULES = {
          "core package",
     MIDSEASON: "the midseason package imports only the league package, the facts package, and itself, never an app, "
                "the sim package, or another core package",
+    WRAPPED: "the wrapped package imports only the league package, the facts package, the midseason package, and "
+             "itself, never an app or another core package",
 }
 SHEET = f"{WEEK}.sheet"
 SHEET_ENTRIES = {SHEET, f"{SHEET}.base"}
@@ -253,7 +260,7 @@ def _modules(src: Path, api_src: Path | None = None, league_src: Path | None = N
              facts_src: Path | None = None, analyzer_src: Path | None = None,
              week_src: Path | None = None, managers_src: Path | None = None,
              waiver_src: Path | None = None, rankings_src: Path | None = None, sim_src: Path | None = None,
-             midseason_src: Path | None = None) -> dict[str, Path]:
+             midseason_src: Path | None = None, wrapped_src: Path | None = None) -> dict[str, Path]:
     """Every module of the pipeline package, the API package, and each package, by name.
 
     The API package sits under api_src, the league package under league_src, the facts package under facts_src, the
@@ -264,7 +271,7 @@ def _modules(src: Path, api_src: Path | None = None, league_src: Path | None = N
     roots = [(src, PACKAGE), (api_src or src, API), (league_src or src, LEAGUE), (facts_src or src, FACTS),
              (analyzer_src or src, ANALYZER), (week_src or src, WEEK), (managers_src or src, MANAGERS),
              (waiver_src or src, WAIVER), (rankings_src or src, RANKINGS), (sim_src or src, SIM),
-             (midseason_src or src, MIDSEASON)]
+             (midseason_src or src, MIDSEASON), (wrapped_src or src, WRAPPED)]
     return {_module_name(path, base): path for base, root in roots for path in sorted((base / root).rglob("*.py"))}
 
 
@@ -360,13 +367,13 @@ def _layer_of_lines() -> dict[str, int]:
 
 def _layered(name: str) -> bool:
     """True for a module of the pipeline or of a package, the ones that LAYER_OF maps."""
-    return name.split(".")[0] in (PACKAGE, LEAGUE, FACTS, ANALYZER, WEEK, MANAGERS, WAIVER, RANKINGS, SIM, MIDSEASON)
+    return name.split(".")[0] in (PACKAGE, LEAGUE, FACTS, ANALYZER, WEEK, MANAGERS, WAIVER, RANKINGS, SIM, MIDSEASON, WRAPPED)
 
 
 def _src_of(name: str, src: Path, api_src: Path | None, league_src: Path | None,
             facts_src: Path | None = None, analyzer_src: Path | None = None, week_src: Path | None = None,
             managers_src: Path | None = None, waiver_src: Path | None = None, rankings_src: Path | None = None,
-            sim_src: Path | None = None, midseason_src: Path | None = None) -> Path:
+            sim_src: Path | None = None, midseason_src: Path | None = None, wrapped_src: Path | None = None) -> Path:
     """The src folder that holds the module, so the report names a path from its own app or package."""
     top = name.split(".")[0]
     if top == API:
@@ -389,6 +396,8 @@ def _src_of(name: str, src: Path, api_src: Path | None, league_src: Path | None,
         return sim_src or src
     if top == MIDSEASON:
         return midseason_src or src
+    if top == WRAPPED:
+        return wrapped_src or src
     return src
 
 
@@ -396,10 +405,10 @@ def _no_layer_offenses(src: Path, league_src: Path | None = None, facts_src: Pat
                        analyzer_src: Path | None = None, week_src: Path | None = None,
                        managers_src: Path | None = None, waiver_src: Path | None = None,
                        rankings_src: Path | None = None, sim_src: Path | None = None,
-                       midseason_src: Path | None = None) -> list[Offense]:
+                       midseason_src: Path | None = None, wrapped_src: Path | None = None) -> list[Offense]:
     return [Offense(
         path=_repo_path(path, _src_of(name, src, None, league_src, facts_src, analyzer_src, week_src, managers_src,
-                                      waiver_src, rankings_src, sim_src, midseason_src)),
+                                      waiver_src, rankings_src, sim_src, midseason_src, wrapped_src)),
         line=1,
         rule_id="layers/no-layer",
         what=f"{name} has no layer in LAYER_OF.",
@@ -408,7 +417,7 @@ def _no_layer_offenses(src: Path, league_src: Path | None = None, facts_src: Pat
         fix=f'add "{_short(name)}" to LAYER_OF in tests/test_layers.py, in the lowest layer its imports allow.',
     ) for name, path in _modules(src, league_src=league_src, facts_src=facts_src, analyzer_src=analyzer_src,
                                  week_src=week_src, managers_src=managers_src, waiver_src=waiver_src,
-                                 rankings_src=rankings_src, sim_src=sim_src, midseason_src=midseason_src).items()
+                                 rankings_src=rankings_src, sim_src=sim_src, midseason_src=midseason_src, wrapped_src=wrapped_src).items()
         if _layered(name) and _short(name) not in LAYER_OF]
 
 
@@ -416,10 +425,10 @@ def _stale_entry_offenses(src: Path, layer_of: dict[str, str] = LAYER_OF, league
                           facts_src: Path | None = None, analyzer_src: Path | None = None,
                           week_src: Path | None = None, managers_src: Path | None = None,
                           waiver_src: Path | None = None, rankings_src: Path | None = None,
-                          sim_src: Path | None = None, midseason_src: Path | None = None) -> list[Offense]:
+                          sim_src: Path | None = None, midseason_src: Path | None = None, wrapped_src: Path | None = None) -> list[Offense]:
     modules = _modules(src, league_src=league_src, facts_src=facts_src, analyzer_src=analyzer_src, week_src=week_src,
                        managers_src=managers_src, waiver_src=waiver_src, rankings_src=rankings_src, sim_src=sim_src,
-                       midseason_src=midseason_src)
+                       midseason_src=midseason_src, wrapped_src=wrapped_src)
     names = {_short(name) for name in modules if _layered(name)}
     lines = _layer_of_lines()
     return [Offense(
@@ -437,16 +446,16 @@ def _import_offenses(src: Path, api_src: Path | None = None, league_src: Path | 
                      facts_src: Path | None = None, analyzer_src: Path | None = None,
                      week_src: Path | None = None, managers_src: Path | None = None,
                      waiver_src: Path | None = None, rankings_src: Path | None = None,
-                     sim_src: Path | None = None, midseason_src: Path | None = None) -> list[Offense]:
+                     sim_src: Path | None = None, midseason_src: Path | None = None, wrapped_src: Path | None = None) -> list[Offense]:
     """The upward imports, the imports of the API package from the pipeline package, and the imports of each package
     that PACKAGE_IMPORTS does not allow."""
     modules = _modules(src, api_src, league_src, facts_src, analyzer_src, week_src, managers_src, waiver_src,
-                       rankings_src, sim_src, midseason_src)
+                       rankings_src, sim_src, midseason_src, wrapped_src)
     offenses: list[Offense] = []
     for name, path in modules.items():
         is_api = name.split(".")[0] == API
         app_src = _src_of(name, src, api_src, league_src, facts_src, analyzer_src, week_src, managers_src, waiver_src,
-                          rankings_src, sim_src, midseason_src)
+                          rankings_src, sim_src, midseason_src, wrapped_src)
         if not is_api and _short(name) not in LAYER_OF:
             continue
         own = API_TOP_LAYER if is_api else LAYER_OF[_short(name)]
@@ -523,20 +532,20 @@ def _sheet_entry_offenses(src: Path, week_src: Path | None = None) -> list[Offen
 
 def test_every_module_has_a_layer():
     offenses = _no_layer_offenses(SRC, LEAGUE_SRC, FACTS_SRC, ANALYZER_SRC, WEEK_SRC, MANAGERS_SRC, WAIVER_SRC,
-                                  RANKINGS_SRC, SIM_SRC, MIDSEASON_SRC)
+                                  RANKINGS_SRC, SIM_SRC, MIDSEASON_SRC, WRAPPED_SRC)
     assert not offenses, report(offenses)
 
 
 def test_the_map_names_only_modules_that_exist():
     offenses = _stale_entry_offenses(SRC, league_src=LEAGUE_SRC, facts_src=FACTS_SRC, analyzer_src=ANALYZER_SRC,
                                      week_src=WEEK_SRC, managers_src=MANAGERS_SRC, waiver_src=WAIVER_SRC,
-                                     rankings_src=RANKINGS_SRC, sim_src=SIM_SRC, midseason_src=MIDSEASON_SRC)
+                                     rankings_src=RANKINGS_SRC, sim_src=SIM_SRC, midseason_src=MIDSEASON_SRC, wrapped_src=WRAPPED_SRC)
     assert not offenses, report(offenses)
 
 
 def test_no_module_imports_from_a_higher_layer():
     offenses = _import_offenses(SRC, API_SRC, LEAGUE_SRC, FACTS_SRC, ANALYZER_SRC, WEEK_SRC, MANAGERS_SRC,
-                                WAIVER_SRC, RANKINGS_SRC, SIM_SRC, MIDSEASON_SRC)
+                                WAIVER_SRC, RANKINGS_SRC, SIM_SRC, MIDSEASON_SRC, WRAPPED_SRC)
     assert not offenses, report(offenses)
 
 

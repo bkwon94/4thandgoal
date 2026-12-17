@@ -1,0 +1,806 @@
+$ cat clients/cpc/build/2025/wrapped-facts.json
+--- stdout
+{
+  "league": {
+    "season": 2025,
+    "league_name": "Cornerstone League",
+    "last_week": 17,
+    "complete": true,
+    "numbers": {
+      "games": 98,
+      "regular_games": 84,
+      "playoff_games": 14,
+      "total_points": 20517.58,
+      "transactions": 451,
+      "trades": 21,
+      "bids_won": 160,
+      "bids_lost": 155,
+      "dollars_won": 1084,
+      "dollars_bid": 1872
+    },
+    "champion": {
+      "team": {
+        "roster_id": 8,
+        "team": "Tet2 Holiday",
+        "manager": "jkwak03"
+      },
+      "seed": 3,
+      "bye": false,
+      "games": [
+        {
+          "week": 15,
+          "round": 1,
+          "place": null,
+          "opponent": {
+            "roster_id": 12,
+            "team": "Lil Fridge",
+            "manager": "TeamJu"
+          },
+          "score": 115.8,
+          "opponent_score": 80.8,
+          "won": true
+        },
+        {
+          "week": 16,
+          "round": 2,
+          "place": null,
+          "opponent": {
+            "roster_id": 2,
+            "team": "To Infinity and Bijan",
+            "manager": "wsh5022"
+          },
+          "score": 124.5,
+          "opponent_score": 106.96,
+          "won": true
+        },
+        {
+          "week": 17,
+          "round": 3,
+          "place": 1,
+          "opponent": {
+            "roster_id": 1,
+            "team": "Pukachu",
+            "manager": "tjhong0104"
+          },
+          "score": 143.92,
+          "opponent_score": 80.04,
+          "won": true
+        }
+      ],
+      "final": {
+        "week": 17,
+        "winner": {
+          "roster_id": 8,
+          "team": "Tet2 Holiday",
+          "manager": "jkwak03"
+        },
+        "loser": {
+          "roster_id": 1,
+          "team": "Pukachu",
+          "manager": "tjhong0104"
+        },
+        "winner_score": 143.92,
+        "loser_score": 80.04,
+        "margin": 63.88
+      }
+    },
+    "points": {
+      "most_for": {
+        "team": {
+          "roster_id": 1,
+          "team": "Pukachu",
+          "manager": "tjhong0104"
+        },
+        "points": 1622.8
+      },
+      "least_for": {
+        "team": {
+          "roster_id": 7,
+          "team": "Hooked on BoNix",
+          "manager": "bjpicard96"
+        },
+        "points": 1292.46
+      },
+      "most_against": {
+        "team": {
+          "roster_id": 11,
+          "team": "Worst Chase Scenario",
+          "manager": "markim93"
+        },
+        "points": 1526.04
+      }
+    },
+    "bad_breaks": {
+      "team": {
+        "roster_id": 4,
+        "team": "Mr. Steinfeld & Sons",
+        "manager": "justinjjoo"
+      },
+      "count": 6,
+      "key": [
+        {
+          "kind": "lost_as_favorite",
+          "label": "Lost as the favorite",
+          "count": 3
+        },
+        {
+          "kind": "above_median_loss",
+          "label": "Lost with a score above the median",
+          "count": 4
+        }
+      ],
+      "worst": {
+        "week": 9,
+        "team": {
+          "roster_id": 9,
+          "team": "Woody's World",
+          "manager": "dkim475"
+        },
+        "opponent": {
+          "roster_id": 7,
+          "team": "Hooked on BoNix",
+          "manager": "bjpicard96"
+        },
+        "score": 101.38,
+        "opponent_score": 101.52,
+        "margin": -0.14,
+        "projection": 123.27,
+        "opponent_projection": 93.33,
+        "week_median": 101.45,
+        "kinds": [
+          "one_score_loss",
+          "lost_as_favorite"
+        ]
+      }
+    },
+    "upset": {
+      "week": 9,
+      "underdog": {
+        "roster_id": 7,
+        "team": "Hooked on BoNix",
+        "manager": "bjpicard96"
+      },
+      "favorite": {
+        "roster_id": 9,
+        "team": "Woody's World",
+        "manager": "dkim475"
+      },
+      "underdog_projection": 93.33,
+      "favorite_projection": 123.27,
+      "gap": 29.94,
+      "score": 101.52,
+      "opponent_score": 101.38,
+      "hero": {
+        "player": {
+          "player_id": "8112",
+          "name": "Drake London",
+          "position": "WR",
+          "nfl_team": "ATL"
+        },
+        "points": 34.3,
+        "average": 16.33,
+        "above_average": 17.97
+      },
+      "upsets": 33
+    },
+    "margins": {
+      "closest": {
+        "week": 9,
+        "winner": {
+          "roster_id": 7,
+          "team": "Hooked on BoNix",
+          "manager": "bjpicard96"
+        },
+        "loser": {
+          "roster_id": 9,
+          "team": "Woody's World",
+          "manager": "dkim475"
+        },
+        "winner_score": 101.52,
+        "loser_score": 101.38,
+        "margin": 0.14
+      },
+      "biggest": {
+        "week": 10,
+        "winner": {
+          "roster_id": 8,
+          "team": "Tet2 Holiday",
+          "manager": "jkwak03"
+        },
+        "loser": {
+          "roster_id": 10,
+          "team": "TOP HEAVY",
+          "manager": "steveekimm"
+        },
+        "winner_score": 174.28,
+        "loser_score": 77.24,
+        "margin": 97.04
+      }
+    },
+    "busiest": {
+      "most_transactions": {
+        "team": {
+          "roster_id": 7,
+          "team": "Hooked on BoNix",
+          "manager": "bjpicard96"
+        },
+        "count": 60
+      },
+      "most_trades": {
+        "team": {
+          "roster_id": 6,
+          "team": "Super Lamario Bros",
+          "manager": "bkwon"
+        },
+        "count": 9
+      },
+      "biggest_bid": {
+        "team": {
+          "roster_id": 9,
+          "team": "Woody's World",
+          "manager": "dkim475"
+        },
+        "player": {
+          "player_id": "11655",
+          "name": "Tyrone Tracy Jr.",
+          "position": "RB",
+          "nfl_team": "NYG"
+        },
+        "bid": 61,
+        "week": 8
+      }
+    },
+    "waiver_wire": {
+      "best": [
+        {
+          "team": {
+            "roster_id": 3,
+            "team": "toot toot",
+            "manager": "heyyitsjk"
+          },
+          "player": {
+            "player_id": "7021",
+            "name": "Rico Dowdle",
+            "position": "RB",
+            "nfl_team": "PIT"
+          },
+          "week": 5,
+          "bid": 1,
+          "starts": 9,
+          "starter_points": 150.0,
+          "dollars_per_point": 0.01
+        },
+        {
+          "team": {
+            "roster_id": 9,
+            "team": "Woody's World",
+            "manager": "dkim475"
+          },
+          "player": {
+            "player_id": "7523",
+            "name": "Trevor Lawrence",
+            "position": "QB",
+            "nfl_team": "JAX"
+          },
+          "week": 12,
+          "bid": 1,
+          "starts": 5,
+          "starter_points": 140.6,
+          "dollars_per_point": 0.01
+        },
+        {
+          "team": {
+            "roster_id": 1,
+            "team": "Pukachu",
+            "manager": "tjhong0104"
+          },
+          "player": {
+            "player_id": "6797",
+            "name": "Justin Herbert",
+            "position": "QB",
+            "nfl_team": "LAC"
+          },
+          "week": 1,
+          "bid": 3,
+          "starts": 8,
+          "starter_points": 137.54,
+          "dollars_per_point": 0.02
+        }
+      ],
+      "worst": [
+        {
+          "team": {
+            "roster_id": 2,
+            "team": "To Infinity and Bijan",
+            "manager": "wsh5022"
+          },
+          "player": {
+            "player_id": "11643",
+            "name": "Jaylen Wright",
+            "position": "RB",
+            "nfl_team": "MIA"
+          },
+          "week": 14,
+          "bid": 41,
+          "starts": 0,
+          "starter_points": 0.0,
+          "dollars_per_point": null
+        },
+        {
+          "team": {
+            "roster_id": 6,
+            "team": "Super Lamario Bros",
+            "manager": "bkwon"
+          },
+          "player": {
+            "player_id": "11566",
+            "name": "Jayden Daniels",
+            "position": "QB",
+            "nfl_team": "WAS"
+          },
+          "week": 8,
+          "bid": 29,
+          "starts": 0,
+          "starter_points": 0.0,
+          "dollars_per_point": null
+        },
+        {
+          "team": {
+            "roster_id": 8,
+            "team": "Tet2 Holiday",
+            "manager": "jkwak03"
+          },
+          "player": {
+            "player_id": "7049",
+            "name": "Jauan Jennings",
+            "position": "WR",
+            "nfl_team": null
+          },
+          "week": 2,
+          "bid": 26,
+          "starts": 0,
+          "starter_points": 0.0,
+          "dollars_per_point": null
+        }
+      ]
+    },
+    "draft": {
+      "draft_type": "auction",
+      "steals": [
+        {
+          "team": {
+            "roster_id": 4,
+            "team": "Mr. Steinfeld & Sons",
+            "manager": "justinjjoo"
+          },
+          "player": {
+            "player_id": "8144",
+            "name": "Chris Olave",
+            "position": "WR",
+            "nfl_team": "NO"
+          },
+          "round": 8,
+          "pick": 9,
+          "price": 3,
+          "cost_rank": 40,
+          "points": 219.0,
+          "points_rank": 6,
+          "fate": "traded"
+        },
+        {
+          "team": {
+            "roster_id": 12,
+            "team": "Lil Fridge",
+            "manager": "TeamJu"
+          },
+          "player": {
+            "player_id": "2449",
+            "name": "Stefon Diggs",
+            "position": "WR",
+            "nfl_team": "WAS"
+          },
+          "round": 9,
+          "pick": 8,
+          "price": 1,
+          "cost_rank": 48,
+          "points": 162.0,
+          "points_rank": 18,
+          "fate": "stayed"
+        },
+        {
+          "team": {
+            "roster_id": 2,
+            "team": "To Infinity and Bijan",
+            "manager": "wsh5022"
+          },
+          "player": {
+            "player_id": "7588",
+            "name": "Javonte Williams",
+            "position": "RB",
+            "nfl_team": "DAL"
+          },
+          "round": 10,
+          "pick": 12,
+          "price": 2,
+          "cost_rank": 41,
+          "points": 225.3,
+          "points_rank": 11,
+          "fate": "traded"
+        }
+      ],
+      "busts": [
+        {
+          "team": {
+            "roster_id": 4,
+            "team": "Mr. Steinfeld & Sons",
+            "manager": "justinjjoo"
+          },
+          "player": {
+            "player_id": "11632",
+            "name": "Malik Nabers",
+            "position": "WR",
+            "nfl_team": "NYG"
+          },
+          "round": 1,
+          "pick": 10,
+          "price": 48,
+          "cost_rank": 7,
+          "points": 48.1,
+          "points_rank": 56,
+          "fate": "traded"
+        },
+        {
+          "team": {
+            "roster_id": 2,
+            "team": "To Infinity and Bijan",
+            "manager": "wsh5022"
+          },
+          "player": {
+            "player_id": "3321",
+            "name": "Tyreek Hill",
+            "position": "WR",
+            "nfl_team": null
+          },
+          "round": 2,
+          "pick": 7,
+          "price": 30,
+          "cost_rank": 12,
+          "points": 43.0,
+          "points_rank": 61,
+          "fate": "traded"
+        },
+        {
+          "team": {
+            "roster_id": 3,
+            "team": "toot toot",
+            "manager": "heyyitsjk"
+          },
+          "player": {
+            "player_id": "4981",
+            "name": "Calvin Ridley",
+            "position": "WR",
+            "nfl_team": "TEN"
+          },
+          "round": 6,
+          "pick": 7,
+          "price": 19,
+          "cost_rank": 20,
+          "points": 38.8,
+          "points_rank": 64,
+          "fate": "dropped"
+        }
+      ]
+    },
+    "projections": {
+      "surprises": [
+        {
+          "player": {
+            "player_id": "SEA",
+            "name": "Seattle Seahawks",
+            "position": "DEF",
+            "nfl_team": "SEA"
+          },
+          "points": 174.0,
+          "projection": 114.12,
+          "gap": 59.88,
+          "games": 16
+        },
+        {
+          "player": {
+            "player_id": "9487",
+            "name": "Parker Washington",
+            "position": "WR",
+            "nfl_team": "JAX"
+          },
+          "points": 138.5,
+          "projection": 86.96,
+          "gap": 51.54,
+          "games": 15
+        },
+        {
+          "player": {
+            "player_id": "11783",
+            "name": "Ryan Flournoy",
+            "position": "WR",
+            "nfl_team": "DAL"
+          },
+          "points": 84.7,
+          "projection": 34.66,
+          "gap": 50.04,
+          "games": 15
+        }
+      ],
+      "letdowns": [
+        {
+          "player": {
+            "player_id": "4881",
+            "name": "Lamar Jackson",
+            "position": "QB",
+            "nfl_team": "BAL"
+          },
+          "points": 200.44,
+          "projection": 289.87,
+          "gap": -89.43,
+          "games": 12
+        },
+        {
+          "player": {
+            "player_id": "4892",
+            "name": "Baker Mayfield",
+            "position": "QB",
+            "nfl_team": "TB"
+          },
+          "points": 268.7,
+          "projection": 342.54,
+          "gap": -73.84,
+          "games": 16
+        },
+        {
+          "player": {
+            "player_id": "6904",
+            "name": "Jalen Hurts",
+            "position": "QB",
+            "nfl_team": "PHI"
+          },
+          "points": 305.06,
+          "projection": 371.48,
+          "gap": -66.42,
+          "games": 16
+        }
+      ]
+    },
+    "trades": {
+      "count": 21,
+      "trade_of_the_year": {
+        "week": 4,
+        "sides": [
+          {
+            "team": {
+              "roster_id": 9,
+              "team": "Woody's World",
+              "manager": "dkim475"
+            },
+            "got": [
+              {
+                "player": {
+                  "player_id": "11635",
+                  "name": "Ladd McConkey",
+                  "position": "WR",
+                  "nfl_team": "LAC"
+                },
+                "starter_points": 118.9
+              },
+              {
+                "player": {
+                  "player_id": "7553",
+                  "name": "Kyle Pitts Sr.",
+                  "position": "TE",
+                  "nfl_team": "ATL"
+                },
+                "starter_points": 111.8
+              },
+              {
+                "player": {
+                  "player_id": "9221",
+                  "name": "Jahmyr Gibbs",
+                  "position": "RB",
+                  "nfl_team": "DET"
+                },
+                "starter_points": 240.6
+              }
+            ],
+            "picks": 0,
+            "dollars": 0,
+            "starter_points": 471.3
+          },
+          {
+            "team": {
+              "roster_id": 12,
+              "team": "Lil Fridge",
+              "manager": "TeamJu"
+            },
+            "got": [
+              {
+                "player": {
+                  "player_id": "3198",
+                  "name": "Derrick Henry",
+                  "position": "RB",
+                  "nfl_team": "BAL"
+                },
+                "starter_points": 211.4
+              },
+              {
+                "player": {
+                  "player_id": "5846",
+                  "name": "DK Metcalf",
+                  "position": "WR",
+                  "nfl_team": "PIT"
+                },
+                "starter_points": 87.8
+              },
+              {
+                "player": {
+                  "player_id": "7543",
+                  "name": "Travis Etienne Jr.",
+                  "position": "RB",
+                  "nfl_team": "NO"
+                },
+                "starter_points": 49.5
+              }
+            ],
+            "picks": 0,
+            "dollars": 0,
+            "starter_points": 348.7
+          }
+        ],
+        "total": 820.0,
+        "gap": 122.6
+      },
+      "most_lopsided": {
+        "week": 4,
+        "sides": [
+          {
+            "team": {
+              "roster_id": 4,
+              "team": "Mr. Steinfeld & Sons",
+              "manager": "justinjjoo"
+            },
+            "got": [
+              {
+                "player": {
+                  "player_id": "5872",
+                  "name": "Deebo Samuel Sr.",
+                  "position": "WR",
+                  "nfl_team": "SF"
+                },
+                "starter_points": 109.5
+              },
+              {
+                "player": {
+                  "player_id": "7525",
+                  "name": "DeVonta Smith",
+                  "position": "WR",
+                  "nfl_team": "PHI"
+                },
+                "starter_points": 130.2
+              },
+              {
+                "player": {
+                  "player_id": "9226",
+                  "name": "De'Von Achane",
+                  "position": "RB",
+                  "nfl_team": "MIA"
+                },
+                "starter_points": 239.5
+              }
+            ],
+            "picks": 0,
+            "dollars": 0,
+            "starter_points": 479.2
+          },
+          {
+            "team": {
+              "roster_id": 8,
+              "team": "Tet2 Holiday",
+              "manager": "jkwak03"
+            },
+            "got": [
+              {
+                "player": {
+                  "player_id": "11620",
+                  "name": "Rome Odunze",
+                  "position": "WR",
+                  "nfl_team": "CHI"
+                },
+                "starter_points": 69.4
+              },
+              {
+                "player": {
+                  "player_id": "11632",
+                  "name": "Malik Nabers",
+                  "position": "WR",
+                  "nfl_team": "NYG"
+                },
+                "starter_points": 3.0
+              },
+              {
+                "player": {
+                  "player_id": "4035",
+                  "name": "Alvin Kamara",
+                  "position": "RB",
+                  "nfl_team": "NO"
+                },
+                "starter_points": 36.9
+              }
+            ],
+            "picks": 0,
+            "dollars": 0,
+            "starter_points": 109.3
+          }
+        ],
+        "total": 588.5,
+        "gap": 369.9
+      }
+    },
+    "bottom": {
+      "last": {
+        "roster_id": 3,
+        "team": "toot toot",
+        "manager": "heyyitsjk"
+      },
+      "second_last": {
+        "roster_id": 7,
+        "team": "Hooked on BoNix",
+        "manager": "bjpicard96"
+      },
+      "toilet_bowl": [
+        {
+          "week": 16,
+          "round": 2,
+          "place": null,
+          "opponent": {
+            "roster_id": 11,
+            "team": "Worst Chase Scenario",
+            "manager": "markim93"
+          },
+          "score": 70.0,
+          "opponent_score": 102.5,
+          "won": false
+        },
+        {
+          "week": 17,
+          "round": 3,
+          "place": 1,
+          "opponent": {
+            "roster_id": 7,
+            "team": "Hooked on BoNix",
+            "manager": "bjpicard96"
+          },
+          "score": 66.5,
+          "opponent_score": 102.9,
+          "won": false
+        }
+      ],
+      "fees": [
+        {
+          "team": {
+            "roster_id": 3,
+            "team": "toot toot",
+            "manager": "heyyitsjk"
+          },
+          "amount": 50
+        },
+        {
+          "team": {
+            "roster_id": 7,
+            "team": "Hooked on BoNix",
+            "manager": "bjpicard96"
+          },
+          "amount": 25
+        }
+      ]
+    }
+  }
+}
+--- stderr
+exit code: 0
