@@ -160,6 +160,7 @@ def roster_grades(inputs: SeasonInputs) -> dict[int, ManagerGrade]:
              for position in SLOT_POSITIONS}
     parts = {rid: read.parts(league) for rid, read, league in reads}
     part_ranks = {key: _ranks({rid: getattr(parts[rid], key) for rid in parts}) for key in GRADE_WEIGHTS}
+    assert inputs.snapshot is not None
     grades = {}
     for rid, read, _ in reads:
         slots = [SlotRank(position=position, rank=ranks[position][rid], depth=read.depth_word(position))
@@ -318,5 +319,7 @@ class _RosterRead:
         """The starter against the line: 1 at rank 1, down to 1 / line at the line, and 0 below it or with no player."""
         if slot.player is None or slot.rank is None:
             return 0.0
-        line = self.snapshot.client.settings.lines[self._position(slot)]
+        position = self._position(slot)
+        assert position is not None
+        line = self.snapshot.client.settings.lines[position]
         return max(0.0, (line + 1 - slot.rank) / line)

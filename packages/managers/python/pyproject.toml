@@ -44,7 +44,7 @@ known-first-party = ["facts", "league", "managers"]
 # Pyright checks only the listed modules in basic mode. Each ticket adds the modules it touches.
 [tool.pyright]
 typeCheckingMode = "basic"
-include = ["src/managers/entries.py", "src/managers/render.py", "src/managers/tunables.py", "tests"]
+include = ["src", "tests"]
 # The tests import the rule modules of the pipeline tests, as tests/conftest.py puts them on the path.
 extraPaths = ["../../../apps/pipeline/tests"]
 

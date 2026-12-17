@@ -127,9 +127,10 @@ def playoff_week(
     scores = {n: history.weeks[n].scores for n in range(first, week.week)
               if history is not None and n in history.weeks}
     scores[week.week] = {rid: side.points for rid, side in week.sides.items()}
+    kinds: tuple[Kind, Kind] = ("winners", "losers")
     brackets = Brackets(**{
         kind: bracket_rounds(slots, kind, seeds=seeds, scores=scores, first_week=first, reseed=settings.reseed)
-        for kind, slots in (("winners", week.winners_bracket), ("losers", week.losers_bracket))
+        for kind, slots in zip(kinds, (week.winners_bracket, week.losers_bracket))
     })
     games = [
         Matchup(matchup_id=g.id, a=week.sides[min(g.t1, g.t2)], b=week.sides[max(g.t1, g.t2)])

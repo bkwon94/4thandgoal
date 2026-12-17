@@ -88,10 +88,8 @@ def standings(week: Week, history: History | None = None, *, client: Client) -> 
     ordered = standings_order(records)
     cut_wins = records[ordered[client.settings.playoff_spots - 1]][0]
     strength = {rid: _schedule_strength(week, rid, records) for rid in ordered}
-    by_strength = sorted(
-        (rid for rid, s in strength.items() if s is not None),
-        key=lambda rid: -strength[rid],
-    )
+    known = {rid: s for rid, s in strength.items() if s is not None}
+    by_strength = sorted(known, key=lambda rid: -known[rid])
     strength_rank = {rid: i + 1 for i, rid in enumerate(by_strength)}
     return [
         Standing(

@@ -107,7 +107,7 @@ def _game_text(snapshot: Snapshot, pid: str, week: int, n: Nums) -> str:
     where = f"{game.opponent} at home" if game.home else f"at {game.opponent}"
     rank = None if snapshot.points_allowed is None else opponent_rank(snapshot.points_allowed, game.opponent,
                                                                       player.position)
-    if rank is None:
+    if rank is None or snapshot.points_allowed is None:
         return f"week {n(week)} {where}"
     teams = len(snapshot.points_allowed)
     return f"week {n(week)} {where}, {n.text(most_points_text(rank, player.position, teams))}"

@@ -16,12 +16,14 @@ PLAYS = 100
 def _team_fact(snapshot: Snapshot, pid: str) -> Fact | None:
     """The offense of the NFL team of a player, or None when he has no team or the team has no stats."""
     player = snapshot.players[pid]
-    offense = (snapshot.team_stats or {}).get(player.nfl_team or "")
+    team_stats = snapshot.team_stats or {}
+    offense = team_stats.get(player.nfl_team or "")
     if player.position not in OFFENSE_POSITIONS or offense is None:
         return None
     n = Nums()
-    text = (f"{player.name}'s NFL team, the {team_name(player.nfl_team)}, ranks {n.ord(offense.rank)} of "
-            f"{n(len(snapshot.team_stats))} on offense: {n(PLAYS * offense.epa_per_play)} expected points added per "
+    nfl_team = team_name(player.nfl_team or "")
+    text = (f"{player.name}'s NFL team, the {nfl_team}, ranks {n.ord(offense.rank)} of "
+            f"{n(len(team_stats))} on offense: {n(PLAYS * offense.epa_per_play)} expected points added per "
             f"{n(PLAYS)} plays over {n(offense.games)} {plural(offense.games, 'game', 'games')} before the trade.")
     return fact(f"{pid}.nfl_team", text, n, [], [player.name])
 

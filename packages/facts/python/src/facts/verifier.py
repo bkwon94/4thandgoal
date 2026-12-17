@@ -7,6 +7,7 @@ import re
 import string
 from collections.abc import Collection, Sequence
 from pathlib import Path
+from typing import cast
 
 import anthropic
 from pydantic import ValidationError
@@ -195,7 +196,7 @@ def _week_numbers(sheet: FactSheet) -> set[str]:
     return {str(number), str(number + 1)}
 
 
-def reaction_failures(text: str, scope_names: list[str], scope_last: set[str]) -> list[str]:
+def reaction_failures(text: str, scope_names: list[str], scope_last: set[str | None]) -> list[str]:
     """The limits on a reaction sentence: no digit, no scope name, and fewer than 8 words."""
     failures = []
     if re.search(r"\d", text):
@@ -368,7 +369,7 @@ def code_check(
             last = last_name(player)
             skip = (not last or last in in_scope_last or last in in_scope_last_words
                     or last.lower() in scope_team_words or last.lower() in defense_words)
-            if player in bare or (not skip and whole_word(last, bare)):
+            if player in bare or (last and not skip and whole_word(last, bare)):
                 failures.append(f"[{i}] player {player} is not on a team in this chapter")
 
         for word in banned:
@@ -467,7 +468,7 @@ def claude_verify(
     terms: Sequence[str] = (),
 ) -> list[Verdict]:
     system, user = build_verifier_prompt(blurb, chapter, sheet, prompts_dir=prompts_dir, terms=terms)
-    verdicts = call(system, user, VerifyOut).verdicts
+    verdicts = cast(VerifyOut, call(system, user, VerifyOut)).verdicts
     n, m = len(verdicts), len(blurb.sentences)
     if n != m:
         reason = f"verifier returned {n} verdicts for {m} sentences"

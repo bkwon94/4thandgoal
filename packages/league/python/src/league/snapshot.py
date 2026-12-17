@@ -118,6 +118,7 @@ class Snapshot(BaseModel):
     def position_rank(self, player_id: str) -> int | None:
         """The player's position rank, or None for a K, a DEF, or a player outside the rank pool."""
         self.rank_table()
+        assert self._position_ranks is not None
         return self._position_ranks.get(player_id)
 
     def lineup_value(self, player_id: str) -> Decimal:
@@ -256,7 +257,8 @@ def _ahead_on_chart(entries: dict[str, dict], slow: SlowSources | None) -> dict[
             for first, second in pairwise(chart):
                 pid, ahead_pid = sleeper_of_gsis.get(second), sleeper_of_gsis.get(first)
                 entry = entries.get(pid or "") or {}
-                if ahead_pid is not None and entry.get("team") == team and entry.get("position") == position:
+                if (pid is not None and ahead_pid is not None and entry.get("team") == team
+                        and entry.get("position") == position):
                     ahead[pid] = _snapshot_player(ahead_pid, entries.get(ahead_pid) or {})
     return ahead
 

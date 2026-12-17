@@ -9,7 +9,7 @@ import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
-from typing import Annotated, Protocol
+from typing import Annotated, Any, Protocol
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel
@@ -437,14 +437,14 @@ def _find(request: Request, pair: FindRequest, served: Served, stage: Stage | No
     if cached is not None:
         return cached
     _count_grade(request, served)
-    search_args = {} if pair.anchor is None else {"anchor": pair.anchor}
+    search_args: dict[str, Any] = {} if pair.anchor is None else {"anchor": pair.anchor}
     if pair.limit is not None:
         search_args["limit"] = pair.limit
     if pair.trade_block:
         search_args["trade_block"] = pair.trade_block
     staged = {} if stage is None else {"stage": stage}
     reads = {} if read is None else {"read": read}
-    deferred = {} if defer is None else {"defer": defer}
+    deferred: dict[str, Any] = {} if defer is None else {"defer": defer}
     if trade is not None:
         deferred["on_pick"] = lambda pick, most: trade(finder_trade(pick, snapshot), most)
         if trades_done is not None:

@@ -5,6 +5,7 @@ The search call is a parameter, so a test injects a fake and the build passes th
 import logging
 from collections.abc import Callable
 from pathlib import Path
+from typing import cast
 
 import anthropic
 from pydantic import ValidationError
@@ -32,7 +33,8 @@ def search_call(system: str, user: str, *, writer: Writer | None = None) -> Rese
 
     A writer of None is the one ClaudeWriter of the process. A test passes a ClaudeWriter with a stub client.
     """
-    return parse_call(user, ResearchOut, system, effort=RESEARCH_EFFORT, tools=[WEB_SEARCH_TOOL], writer=writer)
+    return cast(ResearchOut, parse_call(user, ResearchOut, system, effort=RESEARCH_EFFORT, tools=[WEB_SEARCH_TOOL],
+                                        writer=writer))
 
 
 def research_players(board: WaiverBoard) -> list[WaiverPlayer]:

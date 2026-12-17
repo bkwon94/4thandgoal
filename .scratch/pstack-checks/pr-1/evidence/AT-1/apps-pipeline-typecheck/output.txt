@@ -1,0 +1,8 @@
+$ make -C apps/pipeline typecheck
+--- stdout
+uv run --exact --package cornerstone pyright
+0 errors, 0 warnings, 0 informations
+--- stderr
+Uninstalled 8 packages in 47ms
+Installed 3 packages in 3ms
+exit code: 0

@@ -1,0 +1,37 @@
+browser webkit: start
+browser chromium: start
+ok: Front door 390x660 webkit: Open the front door at /
+ok: Front door 390x660 webkit: Pick a team at /
+ok: Front door 390x660 webkit: Skip the Tour at /
+ok: Front door 390x660 webkit: Ask a question at /
+ok: Front door 390x660 webkit: Send the passphrase at /
+  error: locator.waitFor: Timeout 120000ms exceeded.
+  log:   - waiting for locator('role=article[name="who has the best roster"]').locator('role=status').locator('text=Checked').first() to be visible
+  The ARIA snapshot of http://127.0.0.1:56783/:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - heading "Ask about 💿 🐑" [level=1]
+      - 'button "Your team: 💿 🐑. Change the team"': 💿 🐑
+      - button "Clear"
+      - article "who has the best roster":
+        - paragraph: who has the best roster
+        - paragraph: The question did not go through. Ask again.
+        - button "Ask again"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Weak spots: RB ranks 11th of 12"'
+        - 'button "How you stack up: Grade A, RB ranks 11th of 12"'
+        - 'button "Waiver targets: Free agents to stash"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+  - alert
+  fail: expect selector role=article[name="who has the best roster"] >> role=status >> text=Checked failed
+FAIL Front door 390x660 webkit: Read the answer: bin/verify browser expect --selector 'role=article[name="who has the best roster"] >> role=status >> text=Checked' --wait 120 exited 1
+Smoke run: 1 feature, 0 passed, 1 failed

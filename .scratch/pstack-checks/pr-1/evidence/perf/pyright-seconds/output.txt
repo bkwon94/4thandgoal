@@ -1,0 +1,15 @@
+$ sh -c 'for d in apps/api apps/pipeline packages/analyzer/python packages/facts/python packages/league/python packages/managers/python packages/midseason/python packages/rankings/python packages/sim/python packages/waiver/python packages/week/python; do p=$(sed -n '\''s/^name = "\(.*\)"/\1/p'\'' $d/pyproject.toml | head -1); t=$(cd $d && uv run --exact --package $p pyright --outputjson 2>/dev/null | grep -o '\''"timeInSec": [0-9.]*'\''); echo "$d $t"; done'
+--- stdout
+apps/api "timeInSec": 3.013
+apps/pipeline "timeInSec": 3.229
+packages/analyzer/python "timeInSec": 2.885
+packages/facts/python "timeInSec": 1.063
+packages/league/python "timeInSec": 1.561
+packages/managers/python "timeInSec": 0.847
+packages/midseason/python "timeInSec": 1.133
+packages/rankings/python "timeInSec": 0.707
+packages/sim/python "timeInSec": 1.267
+packages/waiver/python "timeInSec": 0.741
+packages/week/python "timeInSec": 1.255
+--- stderr
+exit code: 0

@@ -149,6 +149,7 @@ class JevWaves:
                     answers[key] = None
                 else:
                     answers[key] = result
+                    assert result.input_tokens is not None
                     self.input_tokens += result.input_tokens
         return answers
 
