@@ -1,0 +1,4 @@
+$ git add scripts/planted.mjs scripts/planted.mk
+--- stdout
+--- stderr
+exit code: 0

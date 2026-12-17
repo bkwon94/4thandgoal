@@ -97,6 +97,21 @@ Code, technical names, and quoted output are exempt. Refer to Brian by name.
 
 A `STUCK` reply stops the section and each section stacked on it. Tell Brian the reason.
 
+After the builder commits, and before the smoke run, run one comment pass on the diff of the branch against `<base>`:
+
+1. Start the pstack agent `pstack:comment-sicko` with the Agent tool, `subagent_type: pstack:comment-sicko`, in the worktree.
+   Give it this scope: "The scope is the diff of this worktree against <base>: <the files of git diff --name-only <base>...HEAD>. Judge only the comment lines that the diff adds. Keep each Python docstring."
+   The agent reads no file outside the diff. Reject a delete of a comment line that the diff does not add.
+2. Accept or reject each finding by step 2 of the pstack skill `no-comments`, at `<pstack>/skills/no-comments/SKILL.md`.
+   Reject a delete of a Python docstring. Reject a delete of the "Use it when:" and "Do not use it when:" lines that the lint rule `design/use-lines` needs.
+   Put back each rejected delete with an edit of its file.
+3. If the pass leaves a change or an accepted `MUST KILL` flag, start a fresh builder as in this step.
+   Give it the accepted flags, the files of the Files box, and the base. It fixes each flag inside the Files box only.
+   If its fix changes code, it records again the evidence of each test that the code touches, as step 5 of the brief says.
+   It runs `make check-fast BASE=<base>`, and it commits the deletes and the fixes in one commit.
+
+One round only. Each open flag goes in the PR body. The pass asks Brian nothing.
+
 ## Step 5: the smoke run
 
 Run the smoke run of each section before its Judge. Run one smoke run at a time.

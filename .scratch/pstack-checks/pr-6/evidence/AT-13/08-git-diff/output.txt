@@ -1,0 +1,26 @@
+$ git diff
+--- stdout
+diff --git a/scripts/planted.mjs b/scripts/planted.mjs
+index d5f930d4f..4f82b9274 100644
+--- a/scripts/planted.mjs
++++ b/scripts/planted.mjs
+@@ -1,6 +1,5 @@
+ let count = 0;
+ 
+-// WARNING: do not remove, the count starts at zero and goes up by one
+ export function next() {
+   count += 1;
+   return count;
+diff --git a/scripts/planted.mk b/scripts/planted.mk
+index 0404d0771..99a326d95 100644
+--- a/scripts/planted.mk
++++ b/scripts/planted.mk
+@@ -1,6 +1,5 @@
+ # Copyright (c) 2026 Planted Author.
+ # SPDX-License-Identifier: MIT
+ 
+-# print the word planted
+ planted:
+ 	echo planted
+--- stderr
+exit code: 0

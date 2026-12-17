@@ -1,0 +1,5 @@
+$ date +%s
+--- stdout
+1797459454
+--- stderr
+exit code: 0
