@@ -214,13 +214,14 @@ class TheRepoWorkspace(unittest.TestCase):
         files = ["packages/league/python/src/league/models.py"]
         self.assertEqual(select_apps(REPO, files), ["site", "pipeline", "api"])
         self.assertEqual(select_packages(REPO, files),
-                         ["analyzer", "facts", "league", "managers", "midseason", "rankings", "sim", "waiver", "week"])
+                         ["analyzer", "facts", "league", "managers", "midseason", "rankings", "sim", "waiver", "week",
+                          "wrapped"])
 
     def test_a_change_in_the_facts_package_of_the_repo_selects_the_apps_that_import_it_and_not_league(self):
         files = ["packages/facts/python/src/facts/writer.py"]
         self.assertEqual(select_apps(REPO, files), ["pipeline", "api"])
         self.assertEqual(select_packages(REPO, files),
-                         ["analyzer", "facts", "managers", "midseason", "rankings", "sim", "waiver", "week"])
+                         ["analyzer", "facts", "managers", "midseason", "rankings", "sim", "waiver", "week", "wrapped"])
 
     def test_a_change_in_the_analyzer_package_of_the_repo_selects_the_apps_that_import_it(self):
         files = ["packages/analyzer/python/src/analyzer/advisor.py"]

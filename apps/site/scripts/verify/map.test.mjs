@@ -314,25 +314,25 @@ describe("the fill of a word of a recipe", () => {
 });
 
 describe("the real map of the skill verify", () => {
-  it("has nine features and no offense", () => {
+  it("has ten features and no offense", () => {
     const { features, offenses } = checkMap(MAP);
     expect(offenses).toEqual([]);
-    expect(features).toHaveLength(9);
+    expect(features).toHaveLength(10);
   });
 
-  it("prints ok: 9 features, 0 offenses through the CLI", async () => {
+  it("prints ok: 10 features, 0 offenses through the CLI", async () => {
     const lines = [];
     const code = await main(["map", "check"], { write: (line) => lines.push(line) });
     expect(code).toBe(0);
-    expect(lines.at(-1)).toBe("ok: 9 features, 0 offenses");
+    expect(lines.at(-1)).toBe("ok: 10 features, 0 offenses");
   });
 
   it("lists each feature with its file and its ids", async () => {
     const lines = [];
     const code = await main(["features"], { write: (line) => lines.push(line) });
     expect(code).toBe(0);
-    expect(lines.filter((line) => line.includes(".md"))).toHaveLength(9);
-    expect(lines.at(-1)).toBe("ok: 9 features");
+    expect(lines.filter((line) => line.includes(".md"))).toHaveLength(10);
+    expect(lines.at(-1)).toBe("ok: 10 features");
   });
 
   it("sits in verify-map/features at the root of the repo, outside .claude", () => {

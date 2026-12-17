@@ -13,7 +13,7 @@ RUN = uv run --exact --package cornerstone
 
 .DEFAULT_GOAL := help
 
-.PHONY: need-week need-client need-main settings spares-list backtest help install test tests test-parallel test-serial golden lint typecheck rules check check-parallel check-parallel-1 check-parallel-2 check-parallel-3 check-parallel-4 check-serial check-fast build publish page-json facts rankings sim sim-fixtures midseason midseason-publish push
+.PHONY: need-week need-client need-main settings spares-list backtest help install test tests test-parallel test-serial golden lint typecheck rules check check-parallel check-parallel-1 check-parallel-2 check-parallel-3 check-parallel-4 check-serial check-fast build publish page-json facts rankings sim sim-fixtures midseason midseason-publish wrapped-facts need-season push
 
 help: ## List the targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-11s %s\n", $$1, $$2}'
@@ -117,6 +117,10 @@ midseason: need-client need-week ## Write the midseason report of a saved week (
 midseason-publish: need-client need-week ## Check the midseason draft, then commit it to published and push it (CLIENT and WEEK required)
 	$(RUN) cornerstone midseason-publish --client $(CLIENT)$(SEASON_FLAG) --week $(WEEK)
 
+# It reads the whole season live from Sleeper and keeps no raw copy (ADR 0050). It writes only the build folder.
+wrapped-facts: need-client need-season ## Write the facts of the league deck of Wrapped of a season (CLIENT and SEASON required)
+	$(RUN) cornerstone wrapped-facts --client $(CLIENT) --season $(SEASON)
+
 settings: need-client ## Print the League settings and the derived sizes of a season (CLIENT required)
 	$(RUN) cornerstone settings --client $(CLIENT)$(SEASON_FLAG)
 
@@ -138,6 +142,9 @@ need-client:
 
 need-week:
 	@test -n "$(WEEK)" || { echo "Set WEEK. Example: make $(MAKECMDGOALS) WEEK=7"; exit 1; }
+
+need-season:
+	@test -n "$(SEASON)" || { echo "Set SEASON to the year of a finished season. Example: make $(MAKECMDGOALS) SEASON=<year>"; exit 1; }
 
 # The guard reads only the tracked files of the pipeline folder. The tracker is the root .scratch, outside it.
 need-main:

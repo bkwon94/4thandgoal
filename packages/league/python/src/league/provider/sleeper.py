@@ -5,6 +5,7 @@ It writes one raw JSON file per endpoint and reads them back.
 import json
 import logging
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -19,6 +20,7 @@ from league.provider.raw import (
     RawDraft,
     RawLeague,
     RawPastWeek,
+    RawSeason,
     RawState,
     RawTransaction,
     RawTrending,
@@ -49,6 +51,8 @@ PLAYERS_FILE = "players.json"
 FETCH_POSITIONS = ("QB", "RB", "WR", "TE", "K", "DEF")
 DRAFT_FILE = "draft.json"
 PICKS_FILE = "picks.json"
+SEASON_WORKERS = 8
+NO_LEAGUE = (None, "", "0")
 
 
 class SeasonLeft(ValueError):
@@ -361,6 +365,68 @@ def _read_if_exists(raw: dict[str, object], key: str, path: Path) -> None:
         raw[key] = json.loads(path.read_text(encoding="utf-8"))
 
 
+def season_league_id(newest_league_id: str, season: int, transport: httpx.BaseTransport | None = None) -> str:
+    """The league id of `season`: the newest league, or the league that its chain of previous_league_id reaches.
+
+    Sleeper gives a league a new id each season, and each league names the league of the season before.
+    """
+    league_id: str | None = newest_league_id
+    with httpx.Client(timeout=TIMEOUT_SECONDS, transport=transport) as client:
+        while league_id not in NO_LEAGUE:
+            league = RawLeague.model_validate(_get(client, f"{OFFICIAL_URL}/league/{league_id}"))
+            if int(league.season) <= season:
+                if int(league.season) == season:
+                    return str(league_id)
+                break
+            league_id = league.previous_league_id
+    raise ValueError(f"No league of season {season} in the chain of league {newest_league_id}.")
+
+
+def fetch_season(league_id: str, players_cache: Path, transport: httpx.BaseTransport | None = None) -> RawSeason:
+    """The whole season of `league_id`, read live and kept in memory: it writes no file.
+
+    The weeks run from 1 to the last week of the fantasy season, or to the last scored week of a season in progress.
+    Each week reads its matchups, its transactions, and the stats and the projections of each NFL player.
+    """
+    league_url = f"{OFFICIAL_URL}/league/{league_id}"
+    with httpx.Client(timeout=TIMEOUT_SECONDS, transport=transport) as client:
+        league = RawLeague.model_validate(_get(client, league_url))
+        last = min(league_settings(league).last_season_week, league.settings.last_scored_leg)
+        draft_id = (league.model_extra or {})["draft_id"]
+        calls = {
+            "users": f"{league_url}/users",
+            "rosters": f"{league_url}/rosters",
+            "draft": f"{OFFICIAL_URL}/draft/{draft_id}",
+            "picks": f"{OFFICIAL_URL}/draft/{draft_id}/picks",
+            "winners_bracket": f"{league_url}/winners_bracket",
+            "losers_bracket": f"{league_url}/losers_bracket",
+        }
+        for week in range(1, last + 1):
+            calls[f"matchups.{week}"] = f"{league_url}/matchups/{week}"
+            calls[f"transactions.{week}"] = f"{league_url}/transactions/{week}"
+            calls[f"stats.{week}"] = f"{UNOFFICIAL_URL}/stats/nfl/{league.season}/{week}"
+            calls[f"projections.{week}"] = f"{UNOFFICIAL_URL}/projections/nfl/{league.season}/{week}"
+
+        def get(url: str):
+            return _get(client, url, None if url.startswith(OFFICIAL_URL) else _position_params())
+
+        with ThreadPoolExecutor(max_workers=SEASON_WORKERS) as pool:
+            answers = dict(zip(calls, pool.map(get, calls.values())))
+        players = _players(client, players_cache)
+    return RawSeason.model_validate({
+        "league": league,
+        "users": answers["users"],
+        "rosters": answers["rosters"],
+        "draft": {**answers["draft"], "picks": answers["picks"]},
+        "weeks": {week: {name: answers[f"{name}.{week}"] for name in ("matchups", "transactions", "stats",
+                                                                     "projections")}
+                  for week in range(1, last + 1)},
+        "winners_bracket": answers["winners_bracket"],
+        "losers_bracket": answers["losers_bracket"],
+        "players": players,
+    })
+
+
 def league_settings(league: RawLeague) -> LeagueSettings:
     """The League settings of a Sleeper league file. GLOSSARY.md, "League settings"."""
     settings = league.settings
@@ -430,3 +496,7 @@ class SleeperProvider:
     def fetch_projections(
             self, season: int, week: int, last_regular_week: int, points_key: str) -> list[RawAheadWeek]:
         return fetch_projections_ahead(season, week, last_regular_week, points_key, self.transport)
+
+    def fetch_season(self, newest_league_id: str, season: int) -> RawSeason:
+        return fetch_season(season_league_id(newest_league_id, season, self.transport), self.players_cache,
+                            self.transport)

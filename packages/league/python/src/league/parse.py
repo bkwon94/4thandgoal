@@ -188,7 +188,8 @@ def _bracket_source(spec: dict[Outcome, int] | None) -> tuple[Outcome, int] | No
     return None if not spec else next(iter(spec.items()))
 
 
-def _bracket(games: list[RawBracketMatch]) -> list[BracketMatch]:
+def parse_bracket(games: list[RawBracketMatch]) -> list[BracketMatch]:
+    """The games of one bracket as the provider gives them."""
     return [
         BracketMatch(round=g.r, match=g.m, place=g.p, t1=g.t1, t2=g.t2, goes_on=g.w,
                      t1_from=_bracket_source(g.t1_from), t2_from=_bracket_source(g.t2_from))
@@ -329,8 +330,8 @@ def parse_week(
         roster_players=_roster_players(raw),
         injuries=_injuries(raw),
         pool=_pool(raw),
-        winners_bracket=_bracket(raw.bracket),
-        losers_bracket=_bracket(raw.losers_bracket or []),
+        winners_bracket=parse_bracket(raw.bracket),
+        losers_bracket=parse_bracket(raw.losers_bracket or []),
         scoring=raw.league.scoring_settings,
         stats={item.player_id: item.stats for item in raw.stats or []},
     )

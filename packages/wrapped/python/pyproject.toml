@@ -1,0 +1,48 @@
+# The Python side of the wrapped package: the live read of one finished season and the facts of each card of its decks.
+# It lists the league and the midseason packages, so "uv run --exact --package cpc-wrapped" fails an import of an app.
+[project]
+name = "cpc-wrapped"
+version = "0.1.0"
+description = "Wrapped: the live read of one finished season and the facts of the cards of its story decks."
+authors = [
+    { name = "Brian Kwon", email = "bkwon94@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "cpc-league",
+    "cpc-midseason",
+    "pydantic>=2.14.1",
+]
+
+[tool.uv.sources]
+cpc-league = { workspace = true }
+cpc-midseason = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.8.18,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.1.1",
+    "ruff==0.17.3",
+]
+
+[tool.pytest.ini_options]
+markers = ["live: calls a real external API"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint.isort]
+known-first-party = ["facts", "league", "midseason", "wrapped"]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+include = ["src", "tests"]
+extraPaths = ["../../../apps/pipeline/tests"]
+
+[tool.uv.build-backend]
+module-name = "wrapped"

@@ -25,6 +25,7 @@ members = [
     "cpc-sim",
     "cpc-waiver",
     "cpc-week",
+    "cpc-wrapped",
 ]
 
 [manifest.dependency-groups]
@@ -135,6 +136,7 @@ packages = [
     { name = "cpc-rankings" },
     { name = "cpc-sim" },
     { name = "cpc-waiver" },
+    { name = "cpc-wrapped" },
 ]
 
 [package.metadata]
@@ -162,6 +164,7 @@ packages = [
     { name = "cpc-rankings", editable = "packages/rankings/python" },
     { name = "cpc-sim", editable = "packages/sim/python" },
     { name = "cpc-waiver", editable = "packages/waiver/python" },
+    { name = "cpc-wrapped", editable = "packages/wrapped/python" },
 ]
 
 [[package]]
@@ -628,6 +631,37 @@ requires-dist = [
     { name = "cpc-facts", editable = "packages/facts/python" },
     { name = "cpc-league", editable = "packages/league/python" },
     { name = "httpx", specifier = ">=0.28.1" },
+    { name = "pydantic", specifier = ">=2.14.1" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pyright", specifier = ">=1.1.414" },
+    { name = "pytest", specifier = ">=9.1.1" },
+    { name = "ruff", specifier = "==0.17.3" },
+]
+
+[[package]]
+name = "cpc-wrapped"
+version = "0.1.0"
+source = { editable = "packages/wrapped/python" }
+dependencies = [
+    { name = "cpc-league" },
+    { name = "cpc-midseason" },
+    { name = "pydantic" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pyright" },
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "cpc-league", editable = "packages/league/python" },
+    { name = "cpc-midseason", editable = "packages/midseason/python" },
     { name = "pydantic", specifier = ">=2.14.1" },
 ]
 

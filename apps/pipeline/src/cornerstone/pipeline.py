@@ -32,6 +32,7 @@ from facts.verifier import page_words, reserved_words, write_and_verify
 from facts.writer import ClaudeCall
 from league.claude_port import Writer
 from league.client import Client
+from league.files import write_bytes_atomic
 from league.history import (
     fetch_history,
     load_history,
@@ -72,7 +73,7 @@ from league.paths import (
     week_from_label,
 )
 from league.provider.base import Provider
-from league.provider.raw import RawLeague, RawState, RawTransaction, RawWeek
+from league.provider.raw import RawLeague, RawSeason, RawState, RawTransaction, RawWeek
 from league.provider.sleeper import (
     PROJECTIONS_AHEAD_FILE,
     SleeperProvider,
@@ -123,6 +124,9 @@ from waiver.render import render_waiver
 from waiver.research import SearchCall, research_board, saved_research, search_call
 from week.median import median_terms
 from week.page import download_bytes, render_page_json
+from week.values import WeekValues
+from wrapped.league_facts import card_lines, league_facts
+from wrapped.season import season_of
 
 log = logging.getLogger(__name__)
 
@@ -972,6 +976,35 @@ def _held(headlines: list[Headline], key: str) -> tuple[int, int] | None:
     """The roster ID and the place of the team that holds the callout `key`, or None when no team holds it."""
     held = next((h for h in headlines if h.key == key), None)
     return None if held is None else (held.roster_id, held.place)
+
+
+SeasonFetch = Callable[[str, int], RawSeason]
+WRAPPED_FACTS_FILE = "wrapped-facts.json"
+
+
+def _toilet_bowl_fees(client: Client) -> tuple[int, int] | None:
+    """The last place fee and the 11th place fee of the client, or None for a client with no fees."""
+    if "week" not in client.values.packages:
+        return None
+    values = client.values.package(WeekValues)
+    if values.last_place_fee is None or values.second_last_place_fee is None:
+        return None
+    return values.last_place_fee, values.second_last_place_fee
+
+
+def run_wrapped_facts(season: int, *, client: Client, fetch: SeasonFetch) -> tuple[Path, list[str]]:
+    """Write the facts of the league deck of Wrapped of `season` into the build folder of the season, and give the path
+    and one line per card.
+
+    `fetch` reads the whole season live from the newest league id of the client, back through the chain of seasons,
+    so a past season needs no table in client.toml. It saves no raw file. ADR 0050.
+    """
+    newest = client.values.seasons[max(client.values.seasons)].league_id
+    facts = league_facts(season_of(fetch(newest, season)), fees=_toilet_bowl_fees(client))
+    out = build_dir(client.folder) / str(season) / WRAPPED_FACTS_FILE
+    out.parent.mkdir(parents=True, exist_ok=True)
+    write_bytes_atomic(out, json.dumps({"league": facts.model_dump(mode="json")}, indent=2).encode("utf-8"))
+    return out, card_lines(facts)
 
 
 def run_history(season: int, through: int, force: bool = False, *, client: Client) -> list[int]:

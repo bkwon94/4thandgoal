@@ -31,10 +31,15 @@ class RawLeagueSettings(_Raw):
 
 
 class RawLeague(_Raw):
-    """The league from league.json: the lineup slots, the settings, and the scoring."""
+    """The league from league.json: the lineup slots, the settings, and the scoring. The season, the status, and the
+    league of the season before name the place of the league in its chain of seasons."""
     roster_positions: list[str]
     settings: RawLeagueSettings
     scoring_settings: dict[str, float]
+    name: str = ""
+    season: str = ""
+    status: str = ""
+    previous_league_id: str | None = None
 
 
 class UserMetadata(_Raw):
@@ -218,3 +223,16 @@ class RawDraft(_Raw):
     type: DraftType
     settings: RawDraftSettings
     picks: list[RawDraftPick]
+
+
+class RawSeason(_Raw):
+    """One whole season of a league, read live: the league, the users, the rosters, the draft, each scored week, both
+    brackets, and the players file. Each week holds its matchups, its transactions, its stats, and its projections."""
+    league: RawLeague
+    users: list[RawUser]
+    rosters: list[RawRoster]
+    draft: RawDraft
+    weeks: dict[int, RawPastWeek]
+    winners_bracket: list[RawBracketMatch]
+    losers_bracket: list[RawBracketMatch]
+    players: dict[str, dict]

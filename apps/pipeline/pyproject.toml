@@ -28,6 +28,7 @@ cpc-rankings = { workspace = true }
 cpc-sim = { workspace = true }
 cpc-waiver = { workspace = true }
 cpc-week = { workspace = true }
+cpc-wrapped = { workspace = true }
 
 [project.scripts]
 cornerstone = "cornerstone.cli:main"
@@ -40,7 +41,7 @@ build-backend = "uv_build"
 # member that lists the pipeline, so the API, whose dev group lists the pipeline for the test fixtures, gets no core
 # package it does not list, and "uv run --exact --package cpc-api" fails an import of one (AT-31).
 [dependency-groups]
-packages = ["cpc-managers", "cpc-midseason", "cpc-rankings", "cpc-sim", "cpc-waiver"]
+packages = ["cpc-managers", "cpc-midseason", "cpc-rankings", "cpc-sim", "cpc-waiver", "cpc-wrapped"]
 dev = [
     "pyright>=1.1.414",
     "pytest>=9.1.1",
@@ -64,10 +65,10 @@ addopts = "-m 'not live'"
 line-length = 120
 
 # The pipeline imports the league, the facts, the analyzer, the managers, the midseason, the rankings, the sim, the
-# waiver, and the week packages as its own code, so each sorts as first party in one block.
+# waiver, the week, and the wrapped packages as its own code, so each sorts as first party in one block.
 [tool.ruff.lint.isort]
 known-first-party = ["analyzer", "cornerstone", "facts", "league", "managers", "midseason", "rankings", "sim", "waiver",
-                     "week"]
+                     "week", "wrapped"]
 
 # Pyright checks only the listed modules in basic mode. Each ticket adds the modules it touches.
 # The modules of the week sheet moved into packages/week/python, which lists them and their backlog.

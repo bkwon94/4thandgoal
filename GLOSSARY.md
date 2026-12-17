@@ -1248,6 +1248,32 @@ _Avoid_: Clutch win, game winner, difference maker
 The midseason report's label for one past trade, from the net Points over the line of each side since the trade: Robbery, Clear win, Slight edge, Even, or Too soon.
 _Avoid_: Grade (that is the analyzer's letter for a proposed trade), hindsight grade, trade score
 
+### Wrapped
+
+**Wrapped**:
+The story of one finished season of a client, told as decks of cards that play over the site after the final. Its build reads the whole season live from the provider and keeps no copy of the raw data (ADR 0050).
+_Avoid_: Recap, year in review, season report (the midseason report is a different page)
+
+**Deck**:
+One ordered set of cards of Wrapped: the league deck of the whole league, or the deck of one manager. A card whose story does not fit the season drops out of its deck.
+_Avoid_: Story (alone), slideshow, carousel
+
+**Card**:
+One page of a deck with one theme, one set of data, and one visual form, such as a big number or a game row. The league deck numbers its cards L1 to L13, and the deck of a manager M1 to M14.
+_Avoid_: Slide, chapter (that is a part of the week report), tile (that is one player on a card)
+
+**Bad break**:
+A loss of the regular season of one of these kinds: a loss by 2 points or less, a loss as the favorite, or a loss with a score above the median of the week. One loss can be more than one kind, so the count of bad breaks counts losses.
+_Avoid_: Bad beat, unlucky loss, heartbreak (that is an award of the record book)
+
+**Favorite**:
+The team of a game with the larger sum of the Sleeper projections of its starters. An upset is a win of the other team.
+_Avoid_: Projected winner, chalk
+
+**Transaction count**:
+The number of complete Sleeper transactions that a team took part in over a season: each trade, each add, and each drop alone. The busiest card of Wrapped ranks it. It differs from a count of Moves, because a drop alone is no Move.
+_Avoid_: Move count, activity
+
 ## Client language
 
 The terms of the structure that both apps share: the clients, the packages, and the apps.
