@@ -7,6 +7,7 @@ import { errorLines } from "./output.mjs";
 const ACTION_MS = 3000;
 const SNAPSHOT_MS = 1000;
 const SHOT_MS = 10_000;
+const REST_MS = 5000;
 
 function locatorOf(page, { role, name, text, selector }) {
   if (role) return page.getByRole(role, name === undefined ? {} : { name, exact: true });
@@ -30,6 +31,29 @@ const frames = (page) =>
     () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
   );
 
+const atRest = (page) =>
+  page
+    .evaluate(
+      (cap) =>
+        Promise.race([
+          new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))).then(() =>
+            Promise.all(
+              document
+                .getAnimations()
+                .filter(
+                  (animation) =>
+                    animation.playState === "running" &&
+                    Number.isFinite(animation.effect?.getComputedTiming().endTime),
+                )
+                .map((animation) => animation.finished.catch(() => undefined)),
+            ),
+          ),
+          new Promise((done) => setTimeout(done, cap)),
+        ]),
+      REST_MS,
+    )
+    .catch(() => undefined);
+
 function writeFile(path, content) {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, content);
@@ -41,6 +65,7 @@ async function run(page, action, flags) {
   switch (action) {
     case "click":
       await target().click({ timeout: ACTION_MS });
+      await atRest(page);
       return [`ok: clicked ${handle}`];
     case "fill":
       await target().fill(flags.value, { timeout: ACTION_MS });
