@@ -216,8 +216,8 @@ Then: on each card no text box overlaps another, and no text leaves the card.
 
 AT-10: Your team opens its own deck from the home banner
 Flow: Front door
-When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/` at the size phone. Close the Announcement. Pick the team of dkim475 as Your team. Tap "Your 2026 Wrapped".
-Then: the first card names the team of dkim475 and the record 6-8.
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/` at the size phone. Close the Announcement. Pick the team of dkim475 as Your team. Tap the button of Your team on the banner.
+Then: the banner hook names a fact of the team of dkim475. The first card names the team of dkim475 and the record 6-8.
 
 AT-11: A manager page opens the deck of its manager
 Flow: Managers
@@ -227,7 +227,7 @@ Then: the deck opens, and its playoffs card shows the title win, 143.92 to 80.04
 AT-12: The Announcement shows once
 Flow: Front door
 When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/` at the size desktop. Close the Announcement. Load `/` again.
-Then: the first load shows the Announcement with "Your 2026 Wrapped" and "League Wrapped". The second load shows the home banner and no Announcement.
+Then: the first load shows the Announcement with a button for Your team and a button for the league. The second load shows the home banner and no Announcement.
 
 - [ ] Perf: The metric and the probe are those of PR-4. The baseline is the size of PR-4. A growth over 3 KB fails.
 
