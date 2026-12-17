@@ -22,7 +22,7 @@ The league deck has 13 cards, about 105 seconds:
 | L5 | The upset of the year | The favorite, the gap of projected points, the final score, and the player of the underdog who beat his average the most | Game row and player tile |
 | L6 | The closest game and the biggest blowout | Both games with their margins | Two game rows |
 | L7 | The busiest managers | The most moves, the most trades, and the biggest bid with its player | Ranked list |
-| L8 | The waiver wire | The best pickup by starter points after the add, and the worst pickup by dollars per point | Two player tiles |
+| L8 | The waiver wire | The three best pickups by starter points after the add, and the three worst by dollars per starter point. The best and the worst of all get the large tile | Player tiles |
 | L9 | The draft | Three steals and three busts, by the price or the pick against the points rank at the position. Each shows his fate: stayed, traded, or dropped | Player tiles |
 | L10 | Surprises and letdowns | The players most above and most below the sum of their weekly projections | Ranked list |
 | L11 | Trades | The trade of the year, and the most lopsided trade by starter points after it | Two columns |
@@ -42,7 +42,7 @@ Each manager deck has 14 cards, about 112 seconds:
 | M7 | The swing game | The loss whose flip moves the final seed the most, and the seed it gives | Game row |
 | M8 | What could have been | The record with the best lineup each week, the points on the bench, and the bench player who would have won a loss | Big number and player tile |
 | M9 | Your draft | The three best and the three worst picks. A best pick ranks by his starter points for your team. Each pick shows his fate: stayed, traded, or dropped | Player tiles |
-| M10 | Your moves | Adds, bids won and lost, the average winning bid, the best pickup, and the drop that scored the most after it left | Big numbers and player tiles |
+| M10 | Your moves | Adds, bids won and lost, and the average winning bid. Your three best pickups and your three worst, with the best and the worst of all on the large tile. The drop that scored the most after it left | Big numbers and player tiles |
 | M11 | Your trades | The starter points of each side after each trade, and the trade that hurt the most | Two columns |
 | M12 | Ride or die | The player on the roster the most weeks, and the player with the most starter points | Two player tiles |
 | M13 | Your playoffs | Each playoff game and the final place | Bracket path |
