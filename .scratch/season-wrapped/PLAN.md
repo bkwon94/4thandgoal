@@ -67,7 +67,9 @@ The design of the cards and the voice of the text are open until the prototype r
 | PR-2 | The facts of each manager | PR-1 | none: no page shows the facts |
 | PR-3 | The text of each deck and the publish command | PR-2 | none: no page shows the decks yet |
 | PR-4 | The story player | PR-3 | Brian reads it before the merge: it adds a new interaction |
-| PR-5 | The way in: the home banner, the Announcement, and the manager page | PR-4 | Brian reads it before the merge: it changes the home page |
+| PR-5 | The Wrapped home replaces the home page after the season | PR-4 | Brian reads it before the merge: it replaces the home page and the menu |
+
+After the publish, the season is over, and most of the site has no more use. So the Wrapped home replaces the home page and the front door until the first week of the next season. The menu keeps only Home, the weekly reports, and Managers. The labels are plain and generic, such as "Your 2026 Wrapped". Brian set this on 2026-12-17.
 
 The five PRs are one stack. Each PR uses the code of the PR before it.
 
@@ -205,29 +207,34 @@ Then: on each card no text box overlaps another, and no text leaves the card.
 
 - [ ] Perf: The metric is the gzip size of the JavaScript that `/` loads before a deck opens. The probe is the network log of `bin/verify` at the size phone. The baseline is the same size on main, measured first. A growth over 5 KB fails.
 
-## PR-5: The way in: the home banner, the Announcement, and the manager page
+## PR-5: The Wrapped home replaces the home page after the season
 
 - [ ] Depends on: PR-4
-- [ ] Files: `apps/site/src/app/front-page.tsx` and the home of the front door; `apps/site/src/app/use-announcement.ts`; `apps/site/src/app/_routes/managers/manager-page.tsx`; `packages/wrapped/site/`; tests beside each file.
-- [ ] Change: When the published season has `wrapped.json`, the home page shows a banner. The banner leads with a hook: one real fact of Your team that makes the reader want to watch, such as the record, a collapse, or the best performance, beside the team avatar. With no Your team, the hook is a fact of the league, such as the champion. The banner has two buttons, one for Your team and one for the league. The site copy never says "deck". The builder writes three versions of the hook and the button labels, and Brian picks one at the review of this PR. The button of Your team opens the deck of Your team. With no Your team, the team picker opens first. The Announcement opens once per browser with the same two buttons. Each manager page gets a Wrapped button, which opens the deck of that manager. Its label follows the pick of Brian. The last card of the league deck offers the deck of Your team. The banner stays until the first week of the next season publishes.
-- [ ] Result: a manager finds the deck from the home page, from the Announcement, or from a manager page.
-- [ ] Unit: Tests check the banner with and without `wrapped.json`, the team picker with no Your team, the Announcement once per browser, and the button of the manager page.
+- [ ] Files: `apps/site/src/app/page.tsx`, `front-page.tsx`, and a new Wrapped home beside them; `apps/site/src/app/site-pages.ts`; `apps/site/scripts/client-build.mjs`, for the menu and the routes; `apps/site/src/app/_routes/managers/manager-page.tsx`; `packages/wrapped/site/`; tests beside each file.
+- [ ] Change: When the current season has `wrapped.json`, `/` is the Wrapped home, and the front door and its ask box do not show. The Wrapped home has two large buttons with plain labels: "Your <season> Wrapped" and "League <season> Wrapped". The button of Your team opens the deck of Your team. With no Your team, the team picker opens first. The menu keeps Home, the weekly reports, and Managers. It drops the front door, the Trade Analyzer, Power Rankings, and The Race. Each manager page gets the button "Your <season> Wrapped" for that manager. The last card of the league deck offers the deck of Your team. The Wrapped home stays until the first week of the next season publishes. Then the current season changes (ADR 0045), and `/` is the front door again. A season with no `wrapped.json` keeps the home and the menu of today.
+- [ ] Result: after the publish, the site opens on the Wrapped home, and each manager is one tap from their own deck.
+- [ ] Unit: Tests check the home with and without `wrapped.json`, the team picker with no Your team, the menu of each state, the button of the manager page, and the return of the front door when a week of the next season publishes.
 - [ ] Live:
 
-AT-10: Your team opens its own deck from the home banner
+AT-10: The Wrapped home opens the deck of Your team
 Flow: Front door
-When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/` at the size phone. Close the Announcement. Pick the team of dkim475 as Your team. Tap the button of Your team on the banner.
-Then: the banner hook names a fact of the team of dkim475. The first card names the team of dkim475 and the record 6-8.
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/` at the size phone. Tap "Your 2025 Wrapped". Pick the team of dkim475 in the team picker.
+Then: the page shows "Your 2025 Wrapped" and "League 2025 Wrapped", and no ask box. After the pick, the first card names the team of dkim475 and the record 6-8.
 
 AT-11: A manager page opens the deck of its manager
 Flow: Managers
-When: run `bin/verify launch --client cpc --season-state playoff-17`. Open the manager page of jkwak03 at the size tablet-wide. Tap the Wrapped button of the page.
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open the manager page of jkwak03 at the size tablet-wide. Tap "Your 2025 Wrapped".
 Then: the deck opens, and its playoffs card shows the title win, 143.92 to 80.04.
 
-AT-12: The Announcement shows once
+AT-12: The menu of the Wrapped home holds only what still has a use
 Flow: Front door
-When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/` at the size desktop. Close the Announcement. Load `/` again.
-Then: the first load shows the Announcement with a button for Your team and a button for the league. The second load shows the home banner and no Announcement.
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/` at the size desktop. Open the menu.
+Then: the menu lists Home, the weekly reports, and Managers. It has no Trade Analyzer, no Power Rankings, and no The Race.
+
+AT-13: A season with no Wrapped keeps the front door
+Flow: Front door
+When: run `bin/verify launch --client cpc`. Open `/` at the size phone.
+Then: the front door shows its ask box, and the page has no Wrapped button.
 
 - [ ] Perf: The metric and the probe are those of PR-4. The baseline is the size of PR-4. A growth over 3 KB fails.
 
