@@ -1,7 +1,3 @@
-/**
- * The browser session: a detached process that holds one page of the instance, and takes one action per HTTP call on a
- * free port of 127.0.0.1. It writes the session file when the page is open, and removes it when it closes.
- */
 import { chromium, webkit } from "@playwright/test";
 import { rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";

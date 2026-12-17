@@ -5,6 +5,7 @@ The search call is a parameter, so a test injects a fake and the build passes th
 import logging
 from collections.abc import Callable
 from pathlib import Path
+from typing import cast
 
 import anthropic
 from pydantic import ValidationError
@@ -20,14 +21,10 @@ from waiver.tunables import CLAIMS_PER_PLAYER, RESEARCH_PLAYERS, RESEARCH_SEARCH
 
 log = logging.getLogger(__name__)
 
-# (system, user) -> the claims on one player. Tests pass a fake in place of Claude.
 SearchCall = Callable[[str, str], ResearchOut]
 
-# The dynamic filter version keeps only the relevant parts of each page in the context, so a call reads fewer
-# tokens. The RESEARCH_SEARCHES searches split as the prompt steps do: one for the Yahoo waiver column, one for
-# the Yahoo author pages, one for the wider web, and one spare for a page that gave nothing.
+# WARNING: The Anthropic web_search_20260209 version filters each page; an older version puts whole pages in the context and raises the token cost.
 WEB_SEARCH_TOOL = {"type": "web_search_20260209", "name": "web_search", "max_uses": RESEARCH_SEARCHES}
-# A research claim is a short lookup, not a deep analysis, so the call trades depth for speed and cost.
 RESEARCH_EFFORT = "low"
 
 
@@ -36,7 +33,8 @@ def search_call(system: str, user: str, *, writer: Writer | None = None) -> Rese
 
     A writer of None is the one ClaudeWriter of the process. A test passes a ClaudeWriter with a stub client.
     """
-    return parse_call(user, ResearchOut, system, effort=RESEARCH_EFFORT, tools=[WEB_SEARCH_TOOL], writer=writer)
+    return cast(ResearchOut, parse_call(user, ResearchOut, system, effort=RESEARCH_EFFORT, tools=[WEB_SEARCH_TOOL],
+                                        writer=writer))
 
 
 def research_players(board: WaiverBoard) -> list[WaiverPlayer]:
@@ -66,7 +64,6 @@ def build_research_prompt(p: WaiverPlayer, board: WaiverBoard, prompts_dir: Path
 
 
 def _claims(out: ResearchOut) -> list[ResearchClaim]:
-    # A claim shows its source by URL, so a claim with no web URL is dropped.
     return [c for c in out.claims if URL.fullmatch(c.url.strip())][:CLAIMS_PER_PLAYER]
 
 
@@ -107,7 +104,6 @@ def research_board(board: WaiverBoard, call: SearchCall, prompts_dir: Path) -> W
     for p in players:
         try:
             out = call(*build_research_prompt(p, board, prompts_dir))
-            # Any call, real or injected, can come back empty. That is a failure for this player.
             if out is None:
                 raise WriterError(f"no parsed output for the research on {p.name}")
             claims[p.player_id] = _claims(out)

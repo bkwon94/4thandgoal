@@ -1,7 +1,3 @@
-/**
- * Tests for the War chest waiver page with the team picker that the route passes. They render the fixture with the week 6 teams and read what a reader sees.
- * jsdom applies no CSS and runs no animation, so the size and the drift tests read an inline style and a data attribute.
- */
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";
@@ -99,7 +95,6 @@ describe("the bucket tabs", () => {
         .getAllByRole("button")
         .map((orb) => orb.getAttribute("aria-label")),
     ).toEqual(["Mark Andrews, $8", "Audric Estime, $6"]);
-    // Courtland Sutton is not a stash, and the sheet still holds him.
     expect(within(sheet()).getByRole("heading", { name: "Courtland Sutton" })).toBeTruthy();
   });
 });
@@ -118,7 +113,6 @@ describe("the drift field", () => {
       "Courtland Sutton, $3",
     ]);
     expect(within(orbs[0]).getByText("$23")).toBeTruthy();
-    // Each headshot loads, so its image takes its size in place of the default image.
     const sizes = orbs.map((orb) => {
       const img = orb.querySelector("img")!;
       fireEvent.load(img);
@@ -130,7 +124,6 @@ describe("the drift field", () => {
   it("marks the orb of the sheet player as a pressed toggle", () => {
     renderBoard();
     const orbs = within(field()).getAllByRole("button");
-    // The sheet opens on the first player of the bucket, so his orb is the one pressed toggle.
     expect(orbs.map((orb) => orb.getAttribute("aria-pressed"))).toEqual([
       "true",
       "false",
@@ -139,7 +132,6 @@ describe("the drift field", () => {
       "false",
       "false",
     ]);
-    // The ui-sdk Toggle sets data-pressed with aria-pressed, so the orb styles its state from the part.
     expect(orbs.map((orb) => orb.hasAttribute("data-pressed"))).toEqual([
       true,
       false,
@@ -196,7 +188,6 @@ describe("the sheet", () => {
     expect(open.getByText("ESPN · Disputes the board")).toBeTruthy();
     expect(open.getByText("$14")).toBeTruthy();
     expect(open.getByText("$14 beats the top bid of another manager, $13")).toBeTruthy();
-    // The last RB to win was Najee Harris himself, for $19 in week 4, by roster 3.
     expect(open.getByText("Last RB won")).toBeTruthy();
     expect(open.getByText("$19")).toBeTruthy();
     expect(open.getByText("Najee Harris, week 4, Lil Fridge")).toBeTruthy();
@@ -255,7 +246,6 @@ describe("the drops bucket", () => {
   it("names the roster that holds each drop on his headshot sheet, with the pool player who beats him", () => {
     renderBoard();
     fireEvent.click(screen.getByRole("tab", { name: "Drops" }));
-    // A drop has no price, so his headshot has no price tag and his name is the whole label.
     fireEvent.click(within(field()).getByRole("button", { name: "Austin Ekeler" }));
     const open = within(sheet());
     expect(open.getByText("On Lil Fridge")).toBeTruthy();
@@ -264,7 +254,6 @@ describe("the drops bucket", () => {
   });
 
   it("names the holder on a drops row after the top six", () => {
-    // Seven drops, so the seventh goes in the list. Each copy gets its own id, so the keys stay unique.
     const ekeler = waiver.buckets.drops[0];
     const drops: WaiverPlayer[] = Array.from({ length: 7 }, (_, index) => ({
       ...ekeler,
@@ -305,14 +294,12 @@ describe("the headshots", () => {
         .getAllByRole("button")[0]
         .querySelector('img[src="/images/headshot-default.svg"]'),
     ).toBeTruthy();
-    // A second error keeps the default, so a missing default file never loops.
     img.setAttribute("src", "broken.svg");
     fireEvent.error(img);
     expect(img.getAttribute("src")).toBe("broken.svg");
   });
 });
 
-/* The pick list, open when there is no pick. */
 function pickList() {
   return screen.queryByRole("group", { name: "Your team" });
 }
@@ -411,7 +398,6 @@ describe("the ring and the sheet with a pick", () => {
     renderBoard();
     const open = within(sheet());
     expect(open.getByText("Can outbid you")).toBeTruthy();
-    // Lil Fridge has $72 and Kenny Gainwell's bid is $23. The outbid map holds 9 at "72".
     expect(open.getByText("9")).toBeTruthy();
     expect(open.getByText("Managers over $23")).toBeTruthy();
   });
@@ -421,7 +407,6 @@ describe("the ring and the sheet with a pick", () => {
     renderBoard();
     fireEvent.click(screen.getByRole("button", { name: "Change your team" }));
     fireEvent.click(within(pickList()!).getByRole("radio", { name: /Maye d'force B with U/ }));
-    // Maye d'force B with U has $19, below the $23 bid. The map holds 10 at "19".
     expect(within(chip()!).getByText("you have $19")).toBeTruthy();
     expect(within(sheet()).getByText("10")).toBeTruthy();
     expect(within(sheet()).getByText("Managers over $19")).toBeTruthy();

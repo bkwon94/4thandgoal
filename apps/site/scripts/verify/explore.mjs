@@ -1,14 +1,9 @@
-/**
- * The Bombadil part of a property run: Bombadil explores one site with properties/spec.ts in the Chromium of Playwright,
- * and the trace gives the count of states and each violation. Playwright loads this file for the rules spec of the property
- * run, so it imports no module of the CLI that reads its own URL.
- */
 import { spawn } from "node:child_process";
 import { createWriteStream, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 
-/* Bombadil exits 0 at the time limit with no violation, and 2 with a violation. */
+// WARNING: Bombadil exits 2 when it finds a violation, so exit 2 is a finished run and not a crash.
 const BOMBADIL_DONE = [0, 2];
 
 const bombadilOf = (site) => join(site, "node_modules", ".bin", "bombadil");
@@ -26,7 +21,6 @@ function runBombadil(bombadil, args, env, logFile) {
   });
 }
 
-/* The count of states of a trace, and each property that it violates at each URL, once. */
 async function readTrace(bombadil, trace) {
   const child = spawn(bombadil, ["trace", "--json", trace], {
     stdio: ["ignore", "pipe", "inherit"],
@@ -36,7 +30,7 @@ async function readTrace(bombadil, trace) {
   for await (const line of createInterface({ input: child.stdout })) {
     if (!line.trim()) continue;
     const { metadata } = JSON.parse(line);
-    // The last entry of a trace can be an action that the time limit cut, with no state.
+    // WARNING: Bombadil can end a trace with an action that its time limit cut, which has no metadata.
     if (!metadata) continue;
     states += 1;
     for (const { name } of metadata.violations ?? []) {
@@ -49,10 +43,6 @@ async function readTrace(bombadil, trace) {
   return { states, violations: [...violations.values()] };
 }
 
-/**
- * Lets Bombadil explore the site at url with the spec, properties/spec.ts of the site app folder by default, in the Chromium of Playwright. It
- * writes run.log and run.trace into out, and logs one violation: line per property and URL, then the line "Property run: N states, V violations".
- */
 export async function exploreSite({
   site,
   spec = join(site, "properties", "spec.ts"),
@@ -82,7 +72,7 @@ export async function exploreSite({
     trace,
     "--output-path-overwrite",
     ...(exitOnViolation ? ["--exit-on-violation"] : []),
-    // Chromium on a Linux runner can have no user namespace for its sandbox.
+    // WARNING: Chromium on a Linux CI runner can lack a user namespace for its sandbox, so it needs --no-sandbox there.
     ...(process.platform === "linux" ? ["--no-sandbox"] : []),
   ];
   const { chromium } = await import("@playwright/test");

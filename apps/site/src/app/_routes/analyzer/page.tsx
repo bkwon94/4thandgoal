@@ -1,8 +1,3 @@
-/**
- * The trade analyzer route at /analyze/.
- * It renders the shell above the Stack of the analyzer, in the column of the page.
- * The grade bar rests inside the Stack, so the column needs no space for it at its end.
- */
 import type { Metadata } from "next";
 import { Analyzer } from "@cpc/analyzer/form/analyzer";
 import { TopBand } from "@cpc/design/shell/top-band";

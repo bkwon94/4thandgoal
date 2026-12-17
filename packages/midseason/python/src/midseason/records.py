@@ -21,7 +21,6 @@ from midseason.state import LeagueState
 from midseason.waivers import WaiverFacts
 
 AwardKey = Literal["mvp", "streaming-king", "bench-crime", "heartbreak", "beatdown", "most-active", "set-and-forget"]
-# The seven awards in page order, with the title of each. Decision ticket 10.
 AWARD_TITLES: dict[AwardKey, str] = {
     "mvp": "MVP",
     "streaming-king": "Streaming king",
@@ -31,9 +30,7 @@ AWARD_TITLES: dict[AwardKey, str] = {
     "most-active": "Most active",
     "set-and-forget": "Set and forget",
 }
-# The positions of the MVP. K and DEF have no line, so they have no Points over the line.
 MVP_POSITIONS = ("QB", "RB", "WR", "TE")
-# The moves that the move count reads: each complete add and each trade.
 ADD_TYPES = ("waiver", "free_agent")
 
 
@@ -63,19 +60,12 @@ class Award(BaseModel):
     title: str
     roster_id: int
     team: str
-    # The number of the fact: the points, the margin, or the count of moves.
     value: float
-    # The player of the MVP. None on any other award.
     player: str | None = None
-    # The player id of the MVP, so the page shows his headshot. None on any other award.
     player_id: str | None = None
-    # The week of a game award. None on a season award.
     week: int | None = None
-    # True for Heartbreak and Beatdown, which the page shows on their game of the record book.
     in_record_book: bool = False
-    # The fact of the writer, which names the winner.
     fact: str = ""
-    # The fact of the page line "Title — winner — short fact", which never names the winner.
     short_fact: str = ""
 
 

@@ -11,8 +11,6 @@ from rule_report import report
 ROOT = Path(__file__).resolve().parent.parent
 MARKER = suppressions.MARKER
 
-# The allow list of the week package, in the shape of the allow list of the pipeline. The key is the path from
-# packages/week/python.
 ALLOW: dict[tuple[str, str], str] = {
     ("src/week/page.py",
      f"except Exception as exc:  # {MARKER}: BLE001 - a build never stops on one avatar"):
@@ -31,7 +29,6 @@ def test_the_allow_list_of_the_week_package_names_only_lines_that_exist():
 
 
 def test_each_readme_of_the_week_package_has_the_three_headings_and_is_short():
-    # The package README sits at packages/week/README.md. The folder src/week/sheet holds its own README too.
     offenses = readmes._heading_offenses(ROOT) + readmes._length_offenses(ROOT)
     assert not offenses, report(offenses)
 

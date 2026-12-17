@@ -34,7 +34,6 @@ def _arcs(history: History, luck: dict[int, float] | None = None, *, median_game
 
 def test_a_bad_start_and_a_good_now_is_a_turnaround_and_the_reverse_is_a_collapse():
     kinds, _ = _arcs(_season("LWLLWWLW"))
-    # Team 1 is 1-3 in weeks 1 to 4 and 3-1 in weeks 5 to 8.
     assert kinds[1] == ["Turnaround"]
     assert kinds[2] == ["Collapse"]
 
@@ -46,8 +45,6 @@ def test_good_in_both_windows_is_wire_to_wire_and_bad_in_both_is_never_got_going
 
 
 def test_a_window_arc_counts_the_median_game_so_it_agrees_with_the_standings():
-    # Team 1 scores 120 each week and goes 2-2 head to head in each window. The median is 105, so with the median
-    # game team 1 is 6-2 in each window.
     weeks = {}
     for number, won in enumerate("WLWLWLWL", start=1):
         scores = {1: 120.0, 2: 110.0 if won == "W" else 130.0, 3: 90.0, 4: 80.0}
@@ -59,7 +56,6 @@ def test_a_window_arc_counts_the_median_game_so_it_agrees_with_the_standings():
 
 
 def test_a_tie_counts_half_a_win_in_a_window():
-    # Team 1 is 2-1-1 in weeks 1 to 4, a rate of 62.5%, so the start is good. A tie as no win would give 50%.
     kinds, _ = _arcs(_season("WTLWLLWL"))
     assert kinds[1] == ["Collapse"]
 
@@ -88,12 +84,10 @@ def test_schedule_luck_of_1_5_or_more_is_smoke_and_mirrors_and_of_minus_1_5_or_l
 
 
 def test_a_team_has_at_most_2_arcs_ordered_by_the_size_of_the_swing():
-    # Team 1 is 0-4 then 4-0, with an active streak of 4 and two streaks of 4: Turnaround, Roller coaster, Heater.
     kinds, arcs = _arcs(_season("LLLLWWWW"))
     assert len(kinds[1]) == 2
     one = next(team for team in arcs.teams if team.roster_id == 1)
     assert [arc.swing for arc in one.arcs] == sorted((arc.swing for arc in one.arcs), reverse=True)
-    # The Turnaround swings from 0% to 100%, and the Roller coaster holds all 8 games in its two streaks.
     assert kinds[1] == ["Turnaround", "Roller coaster"]
 
 
@@ -117,7 +111,6 @@ def test_each_arc_cites_its_numbers():
 
 
 def test_the_now_window_is_the_last_4_weeks_through_the_week_of_the_report():
-    # Through week 10, the now window is weeks 7 to 10.
     _, arcs = _arcs(_season("WWWWLLWWWW"))
     one = next(team for team in arcs.teams if team.roster_id == 1)
     wire = next(arc for arc in one.arcs if arc.kind == "Wire to wire")

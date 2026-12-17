@@ -32,12 +32,9 @@ from waiver.projection import projections_ahead
 from waiver.rank_score import rank_scores
 from waiver.tunables import BOARD_WEIGHTS, BUCKET_POSITIONS, BUCKET_SIZE, PER_POSITION, USAGE_WEEKS
 
-# The positions of the pool are the positions of the League settings. A player at another position, such as a
-# linebacker, or a kicker in a league with no K slot, is never in the pool.
 BEST_ADDS = "best_adds"
 TRENDING = "trending"
 DROPS = "drops"
-# The bucket reasons of best adds and trending. The sneaky and stash reasons live in buckets.py.
 BOARD_SCORE = "board_score"
 TRENDING_REASON = "trending"
 
@@ -78,25 +75,17 @@ def waiver_board(
         if p.position in BUCKET_POSITIONS:
             p.facts = [*p.facts, *_player_facts(p, usage_rows.get(p.player_id, []), teams, week)]
     players = _with_trending(players, _trending_counts(raw))
-    # A player who is out lands in stashes only, so every other bucket skips him.
     healthy = [p for p in players if p.injury_status not in OUT_STATUSES]
-    # Sleeper projects no points in any week left for a player with a rest of season projection of 0, so no add
-    # bucket takes him. A tie at 0 ranks him in the top half of his position, so his board score cannot keep him out.
     addable = [p for p in healthy if p.ros_projection > 0]
     best_adds = _capped(sorted((p.model_copy(update={"reason": BOARD_SCORE})
                                 for p in addable if p.position in BUCKET_POSITIONS), key=_rank_key))
     buckets = {BEST_ADDS: best_adds, TRENDING: _trending_bucket(addable)}
     candidates = sneaky_and_stashes(players, best_adds, inputs)
     buckets |= {key: _capped(ranked) for key, ranked in candidates.items()}
-    # Every bucket but drops carries a price. The drops bucket stays out of this step. A player in two buckets
-    # gets one price, so the price runs once per player.
     ranked = {p.player_id: p for bucket in buckets.values() for p in bucket}
     prices = {p.player_id: p.price for p in price_players(list(ranked.values()), raw, list(claims), week)}
     buckets = {key: [p.model_copy(update={"price": prices[p.player_id]}) for p in bucket]
                for key, bucket in buckets.items()}
-    # Drop candidates come after the price step, so a drop candidate never carries a price. The bucket has no
-    # cap per position, as one roster can hold several fading players at one position.
-    # A player who is out cannot replace a drop candidate this week, so drops compare against the healthy pool.
     buckets[DROPS] = drop_candidates(raw, week, usage_rows, healthy, client)[:BUCKET_SIZE]
     return WaiverBoard(week=week, built=built, buckets=buckets, budgets=_budgets(raw))
 
@@ -125,7 +114,6 @@ def _budgets(raw: RawWeek) -> list[BudgetRow]:
 
 
 def _rostered(raw: RawWeek) -> set[str]:
-    # A roster with no players has None in rosters.json.
     return {pid for roster in raw.rosters for pid in roster.players or []}
 
 
@@ -210,17 +198,12 @@ def _usage_window(rows: list[UsageWeek], week: int) -> tuple[UsageWeek, UsageWee
 
 class PositionKinds(NamedTuple):
     """The touch and the second environment rank that count for one position. The first environment rank is pace."""
-    # The UsageWeek count field. It is also the word of the usage fact.
     touch: str
-    # The UsageWeek share field of the touch.
     touch_share: str
-    # The TeamRanks field of the second environment rank, and the TeamRates field of the environment fact.
     environment: str
     rate: str
 
 
-# A WR or a TE earns targets and gains from passes. An RB earns carries and gains from runs that work.
-# A QB earns carries, as his targets are near none, and gains from passes.
 POSITION_KINDS = {
     "QB": PositionKinds("carries", "carry_share", "neutral_pass", "neutral_pass_rate"),
     "RB": PositionKinds("carries", "carry_share", "rush_success", "rush_success"),
@@ -247,6 +230,7 @@ def _usage_scores(positions: dict[str, str], usage: dict[str, list[UsageWeek]], 
         if window is None or position not in BUCKET_POSITIONS:
             continue
         before, last = window
+        assert before.snap_share is not None and last.snap_share is not None
         rise = (last.snap_share - before.snap_share
                 + _opportunities(position, last)[1] - _opportunities(position, before)[1])
         if rise > 0:
@@ -267,7 +251,6 @@ class TeamRanks(NamedTuple):
     pace: float
     neutral_pass: float
     rush_success: float
-    # 1 for the offense with the most plays per game. The environment fact names it.
     pace_place: int
 
 
@@ -320,6 +303,7 @@ def _player_facts(p: WaiverPlayer, rows: list[UsageWeek], teams: dict[str, TeamR
     window = _usage_window(rows, week)
     if window is not None:
         before, last = window
+        assert before.snap_share is not None and last.snap_share is not None
         n = Nums()
         count, _, word = _opportunities(p.position, last)
         before_count = _opportunities(p.position, before)[0]

@@ -1,14 +1,8 @@
-/**
- * Tests for the 404 page, on the real generated client values of cpc and the fixed copy of the published weeks.
- * They read what a reader sees: the hero, the big 404, the line, the two buttons, and the shell with no item marked.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { readFixtureSite } from "@/fixtures/sites";
 import NotFound from "./not-found";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
-   sets the folder, and the preload puts the real one back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
 afterEach(() => cleanup());
@@ -25,7 +19,6 @@ describe("The 404 page (AT-32)", () => {
     ).toBeTruthy();
   });
 
-  /* AT-12: the title takes the one title style of every hero, and the big "404" is art, not the heading. */
   it("titles the hero Page not found, with the big 404 as art in the feature slot", () => {
     render(<NotFound />);
     const hero = screen.getByRole("region", { name: "Page not found" });

@@ -10,7 +10,6 @@ from golden import GOLDEN_DIR, GOLDEN_FILES, build_golden
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
-    # One build serves the four tests, because a build takes some seconds.
     return build_golden(tmp_path_factory.mktemp("golden"), tmp_path_factory.mktemp("nflverse"))
 
 
@@ -20,9 +19,8 @@ def test_the_build_matches_the_golden_file(built, name):
     assert golden.exists(), f"{golden} is missing. Run make golden."
     want = golden.read_bytes()
     got = built[name].read_bytes()
-    # The check compares bytes, because a text read hides a change of line ends.
+    # WARNING: Python read_text translates line ends, so a compare of text misses a CRLF change in a golden file.
     if got != want:
-        # The diff starts at the first changed line, so the reviewer sees what moved.
         diff = difflib.unified_diff(want.decode("utf-8", "replace").splitlines(keepends=True),
                                     got.decode("utf-8", "replace").splitlines(keepends=True),
                                     f"golden/{name}", f"built/{name}", n=2)

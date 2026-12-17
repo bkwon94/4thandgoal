@@ -9,7 +9,6 @@ import unittest
 from pathlib import Path
 
 WORKFLOWS = Path(__file__).resolve().parent.parent / ".github" / "workflows"
-# Each workflow, its heavy job, the folder of its scripts from main, and the check of scripts/scope.py that it needs.
 SIDE_RUNS = {"rebuild.yml": ("render-diff", "base", "rebuild")}
 
 

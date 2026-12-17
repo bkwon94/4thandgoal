@@ -74,7 +74,6 @@ def test_the_sheet_holds_the_newest_2_reports_of_a_trade_player_from_the_last_7_
 
 
 def test_a_report_older_than_7_days_leaves_the_sheet(snap, trade):
-    # The second item came at 09:46 UTC and the newest at 15:50 UTC, so 7 days and 1 hour after the second keeps one.
     later = datetime(2026, 11, 9, 9, 46, tzinfo=UTC) + timedelta(days=7, hours=1)
     news = news_of(advisor_sheet(trade, snap, FakeJev(), feed(now=later)))
     assert list(news) == [f"NEWS.{TAYLOR}.1"]

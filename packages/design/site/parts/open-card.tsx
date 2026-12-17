@@ -19,45 +19,29 @@ import { springCurve } from "../lib/spring";
 import { cn } from "../lib/utils";
 import { Card } from "./card";
 
-/* Seconds to open or close, the duration of the item. The curve, the chevron, and the rise of the details share it.
-   The ui-sdk Collapsible keeps a closing panel shown until the transitions inside it end, so no timer holds the panel. */
 const OPEN_CARD_DURATION = 0.45;
 
-/* The curve is the same for every card, so the sampler runs once. */
 const SPRING = springCurve();
 
-/* The link at the foot of an open panel. The hidden label reads after the label, for a screen reader only. */
-export type OpenCardAction = { href: string; label: string; hiddenLabel?: string };
+type OpenCardAction = { href: string; label: string; hiddenLabel?: string };
 
-/* Data attributes to spread on an element of the card. */
 type Marks = Record<`data-${string}`, string>;
 
 type OpenCardProps = {
-  // The id of the panel. The toggles name it in aria-controls, and a check can open one card by it.
   panelId: string;
-  // The closed card. It sits inside the toggle button, so it holds plain text and no link.
   head: ReactNode;
-  // The classes of the head button, because the layout of the head is the one part that differs per card.
   headClassName?: string;
   overview?: ReactNode;
   chips?: readonly ReactNode[];
   text?: string | null;
   action?: OpenCardAction | null;
-  // Extra panel content after the text and before the action, such as the Grade dial of an Index list row.
   children?: ReactNode;
-  // Data attributes of the panel and the text, such as their stable ids.
-  // The panel takes its marks only while open, so a closed card shows no mark of its panel.
   panelMarks?: Marks;
   textMarks?: Marks;
-  // The element of the card. A card in a list is an li.
   as?: "li" | "div";
-  // "card" draws the card frame and the chevron row. "row" is a row of a ledger: no frame and no chevron, so a closed row
-  // stays one line high, and the head is the one toggle.
   look?: "card" | "row";
-  // A controlled card takes open and onOpenChange. An uncontrolled card keeps its own state.
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  // A hover or a keyboard focus anywhere on the card, such as a row of the Index list that swaps the stage on desktop.
   onEnter?: () => void;
 };
 
@@ -86,16 +70,12 @@ export function OpenCard({
     onOpenChange?.(next);
   };
 
-  // The Collapsible keeps its own state, and a controller carries the open prop of a controlled card into it.
-  // With the open prop on the Collapsible, a find match opened the card but left the panel hidden="until-found".
+  // WARNING: The ui-sdk Collapsible with an open prop leaves the panel hidden=until-found after a find match, so a controller carries open.
   const [controller] = useState(createCollapsibleController);
   useEffect(() => {
     controller.setOpen(open);
   }, [controller, open]);
 
-  // With motion off, every duration is 0, so the card reaches its end state at once (ADR 0028).
-  // The server cannot read the setting, so the inline duration is the same on the server and the client, and the
-  // hydration matches. The reduced-motion rule of globals.css sets --oc-dur to 0s, before the script runs too.
   const vars = {
     "--oc-dur": `${OPEN_CARD_DURATION}s`,
     "--oc-spring": SPRING,
@@ -121,8 +101,6 @@ export function OpenCard({
         {head}
       </CollapsibleTrigger>
       <div className="oc-body">
-        {/* hidden="until-found" keeps the closed text findable, and a find match opens the card (ADR 0028).
-            The panel drops the fade and rise of the Collapsible wrapper, because the CSS of the Open card owns its motion. */}
         <CollapsiblePanel
           id={panelId}
           hiddenUntilFound
@@ -153,13 +131,11 @@ export function OpenCard({
               </p>
             )}
             {children}
-            {/* The pill has a solid fill under its label, because text on the frosted blur fails the axe floor. */}
             {action && (
               <a
                 href={action.href}
                 className="press min-h-touch rounded-pill bg-ink px-sp-5 text-body text-page inline-flex w-fit items-center font-bold no-underline"
               >
-                {/* On a fine pointer the label rolls up to a copy of itself. The copy is CSS content, so a reader hears the label once. */}
                 <span className="oc-roll" data-label={action.label}>
                   <span>{action.label}</span>
                 </span>
@@ -187,12 +163,10 @@ export function OpenCard({
     </>
   );
 
-  // The card element is the Collapsible root. Its data-open of "true" or "false" turns the chevron and rolls the name of an Index list row.
   return (
     <Collapsible
       defaultOpen={open}
       controller={controller}
-      // A change from the controller only follows the open prop, so it reports nothing back to the owner.
       onOpenChange={(next, details) => {
         if (details.reason !== "imperative") setOpen(next);
       }}

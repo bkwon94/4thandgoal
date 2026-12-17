@@ -1,0 +1,4 @@
+$ git status --short --untracked-files=all -- packages/managers/python
+--- stdout
+--- stderr
+exit code: 0

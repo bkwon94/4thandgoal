@@ -26,7 +26,6 @@ sources = test_api.sources
 
 TRADE_WIRE = "/clients/{slug}/deadline/trades"
 RECORDED = Path(__file__).parent / "fixtures" / "trade-wire" / "cpc-week-9-transactions.json"
-# The trade in which roster 4 sends $5 of FAAB to roster 8, and the roster ids of the other trade of leg 9.
 TRADE_W = "1424578776058155008"
 OTHER_TRADE = "1425209111854747648"
 
@@ -65,7 +64,6 @@ def _trade(trades: list[dict], transaction_id: str) -> dict:
 
 
 def test_trade_w_shows_both_teams_with_their_players_their_positions_and_the_faab(settings, sources):
-    # AT-13: the teams with name and avatar, the players each team gets with positions, $5 of FAAB to roster 8.
     trade = _trade(_trades(_api(settings, sources, Wire())), TRADE_W)
     four, eight = sorted(trade["teams"], key=lambda team: team["roster_id"])
     assert (four["roster_id"], eight["roster_id"]) == (4, 8)
@@ -91,7 +89,6 @@ def _answer_with_odd_trades() -> list[dict]:
 
 
 def test_the_list_has_only_the_complete_trades_of_the_leg_newest_first(settings, sources):
-    # AT-14: no waiver, no pending or vetoed trade, no trade of another leg, in descending order of the accept time.
     trades = _trades(_api(settings, sources, Wire(answer=_answer_with_odd_trades())))
     assert [trade["transaction_id"] for trade in trades] == [OTHER_TRADE, TRADE_W]
     times = [trade["accepted_at"] for trade in trades]
@@ -99,7 +96,6 @@ def test_the_list_has_only_the_complete_trades_of_the_leg_newest_first(settings,
 
 
 def test_the_list_sorts_by_the_accept_time_and_not_by_the_proposal_time(settings, sources):
-    # Trade W was proposed before the other trade and accepted after it, so the sort by the accept time puts it first.
     answer = json.loads(RECORDED.read_text())
     for each in answer:
         if each["transaction_id"] == TRADE_W:
@@ -109,7 +105,6 @@ def test_the_list_sorts_by_the_accept_time_and_not_by_the_proposal_time(settings
 
 
 def test_two_calls_within_5_s_make_one_sleeper_read_and_a_call_after_5_s_makes_a_second(settings, sources):
-    # AT-15: the cache window is 5 s.
     wire, now = Wire(), [1000.0]
     api = _api(settings, sources, wire)
     api.app.state.trade_wires["cpc"].clock = lambda: now[0]
@@ -123,7 +118,6 @@ def test_two_calls_within_5_s_make_one_sleeper_read_and_a_call_after_5_s_makes_a
 
 
 def test_a_call_with_no_passphrase_answers_401_and_40_calls_from_one_address_all_answer_200(settings, sources):
-    # AT-16 and AT-17: the route checks the passphrase and counts none of the 30 requests per minute of the address.
     api = _api(settings, sources, Wire())
     refused = api.get(TRADE_WIRE.format(slug="cpc"))
     assert refused.status_code == 401 and refused.content == b""
@@ -131,7 +125,6 @@ def test_a_call_with_no_passphrase_answers_401_and_40_calls_from_one_address_all
 
 
 def test_the_route_reads_the_leg_of_the_week_of_the_lock_after_sleeper_moves_to_leg_12(settings, sources):
-    # The Lock of cpc is in week 11. Sleeper is in leg 12, one day after the Lock, so the route reads leg 11.
     paths: list[str] = []
     week_11 = [{**each, "leg": 11} for each in json.loads(RECORDED.read_text())]
 

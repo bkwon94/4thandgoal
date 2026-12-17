@@ -13,7 +13,6 @@ from league.numbers import r2
 
 logger = logging.getLogger(__name__)
 
-# A week has two games, the head-to-head game and the median game, so a roster wins at most 2 a week.
 MAX_WINS_PER_WEEK = 2
 
 
@@ -25,9 +24,6 @@ def wins_per_week(median_game: bool) -> int:
 def week_median(week: PastWeek) -> Decimal:
     """The exact median score of one week, the line of the median game."""
     ordered = sorted((Decimal(str(p)) for p in week.scores.values()), reverse=True)
-    # The same median as median_facts: the mean of the 6th and 7th scores.
-    # A past week holds no client, so the two middle ranks come from the count of scores. A league has an even team
-    # count, because every team plays a game each week.
     middle = len(ordered) // 2
     return (ordered[middle - 1] + ordered[middle]) / 2
 
@@ -79,24 +75,21 @@ def standings_order(records: dict[int, tuple[int, int, float, float]]) -> list[i
 
 def standings(week: Week, history: History | None = None, *, client: Client) -> list[Standing]:
     """The table after the week, in standings order. The cut reads the playoff spots of `client`, so it follows the
-    league."""
+    league. The records stop at the last regular week, so a playoff game is no win or loss of the table."""
     if history is not None and history.complete():
-        records = season_records(history, week.week, median_game=client.settings.median_game)
+        records = season_records(history, min(week.week, client.settings.last_regular_week),
+                                 median_game=client.settings.median_game)
     else:
         if history is not None:
             logger.warning("history incomplete: standings from rosters.json")
         records = {
-            # rosters.json of the week holds no points against that the build reads, so a tie here falls to the roster ID.
             t.roster_id: (t.wins, t.losses, t.points_for, 0.0) for t in week.teams.values()
         }
     ordered = standings_order(records)
     cut_wins = records[ordered[client.settings.playoff_spots - 1]][0]
     strength = {rid: _schedule_strength(week, rid, records) for rid in ordered}
-    # Rank the highest strength first. A team with no next matchup has no rank.
-    by_strength = sorted(
-        (rid for rid, s in strength.items() if s is not None),
-        key=lambda rid: -strength[rid],
-    )
+    known = {rid: s for rid, s in strength.items() if s is not None}
+    by_strength = sorted(known, key=lambda rid: -known[rid])
     strength_rank = {rid: i + 1 for i, rid in enumerate(by_strength)}
     return [
         Standing(

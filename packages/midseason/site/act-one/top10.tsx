@@ -1,7 +1,3 @@
-/**
- * Position top 10, a chapter of Act I: the ten best players of one position by total league points, with a switch
- * for each position. It opens on RB. It is a client component, because the chosen position is state.
- */
 "use client";
 
 import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@cpc/design/ui/tabs";
@@ -15,14 +11,11 @@ import { ReportChapter } from "../report/report-chapter";
 import type { PositionBoard, Top10Chapter, TopPlayer } from "../schema/midseason-types";
 import { stableId } from "@cpc/design/lib/stable-id";
 
-/* The board that the chapter opens on (decision ticket 10). A league with no RB board opens on its first board. */
-export const FIRST_POSITION = "RB";
+const FIRST_POSITION = "RB";
 
-/* The Sleeper CDN has no headshot for a DEF, whose id is its NFL team, so a DEF frame shows the initials of the team. */
+// WARNING: The Sleeper CDN has no DEF headshot, because a DEF id is its NFL team, so a DEF frame shows the team initials.
 const DEFENSE = "DEF";
 
-/* One row: the rank, a small headshot, the player over his NFL team and the manager who has him, and the points. A player on the wire
-   has his tag, such as "Free agent", in the second line in place of a manager, as a fact about him (decision ticket 15). */
 function Row({ player }: { player: TopPlayer }) {
   return (
     <li
@@ -81,10 +74,6 @@ export function Top10({ chapter }: { chapter: Top10Chapter }) {
       note="Total league points"
       blurb={chapter.blurb}
     >
-      {/* The switch picks the board, so it is tabs: one Tab stop, and the arrow keys between the segments. Each segment is a
-          44px text tab, and aria-selected tells a screen reader which one is chosen. The 2px accent underline is the indicator
-          of the tabs, and it slides under the chosen one on a transform, so the slide stays on the GPU. It is a CSS transition,
-          so the reduced-motion rule of globals.css stops it, and the first placement does not slide. The root adds no box, so the chapter spaces the switch and the board as its own children. */}
       <Tabs
         value={board?.position ?? null}
         onValueChange={(next) => next !== null && setChosen(next)}
@@ -111,14 +100,11 @@ export function Top10({ chapter }: { chapter: Top10Chapter }) {
             data-underline
             className="h-sp-0 bg-accent ease-rise absolute -bottom-px left-0 transition-transform duration-300 data-[activation-direction=none]:transition-none"
             style={{
-              // The segments share the row in equal parts, so the line is one segment wide and moves on a transform.
-              // A translate percent is of the width of the line. The static page draws it before the tabs measure.
               transform: `translateX(${chosenIndex * 100}%)`,
               width: `${100 / boards.length}%`,
             }}
           />
         </TabsList>
-        {/* One panel takes the value of the chosen position and holds its board. */}
         {board !== undefined && (
           <TabsPanel value={board.position}>
             <ReportCard className="py-sp-1">

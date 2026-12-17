@@ -1,7 +1,3 @@
-/**
- * The sim replay: each press of "Sim the season" plays one stored run of the sim in the Broadcast motion, from week 9
- * to a champion, above the odds of all runs. It reads only the sim file; the reader never picks the winner of a game.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -20,16 +16,13 @@ import { replaySeason, type ReplaySeason } from "./season";
 import { Standings } from "./standings";
 import { WeekStrip } from "./week-strip";
 
-/* The run on the stage. A new press gives a new take, so the stage mounts fresh and no part of the old run stays. */
 type Play = { run: number; take: number; step: number; still: boolean };
 
-/* A random run of the stored runs, so two managers see different endings. */
 const randomRun = (count: number) => Math.floor(Math.random() * count);
 
 const BUTTON =
   "press min-h-touch rounded-report px-sp-4 font-mono text-meta font-bold tracking-caps uppercase";
 
-/* The week of the strip at a beat: the regular week, the last regular week through the split, then the bracket week. */
 function weekAt(season: ReplaySeason, beat: Beat): number {
   if (beat.kind === "week") return season.weeks[beat.index].week;
   if (beat.kind === "split" || beat.kind === "final") return season.weeks.at(-1)!.week;
@@ -37,7 +30,6 @@ function weekAt(season: ReplaySeason, beat: Beat): number {
   return season.rounds[beat.index].week;
 }
 
-/* The line a screen reader hears at each beat. */
 function sayAt(season: ReplaySeason, beat: Beat): string {
   switch (beat.kind) {
     case "week":
@@ -55,8 +47,6 @@ function sayAt(season: ReplaySeason, beat: Beat): string {
   }
 }
 
-/* The red PLAYOFFS band of the split. It wipes in from the left, holds, and wipes off to the right. Only the band
-   scales; its text fades, so the text never stretches. Under reduced motion the band only fades in and out. */
 function PlayoffsBand({ pace }: { pace: Pace }) {
   const times = [0, 0.25, 0.75, 1];
   const band = pace.off
@@ -94,7 +84,6 @@ function Stage({
 }: {
   season: ReplaySeason;
   beat: Beat;
-  // The count of all runs of the sim.
   runs: number;
   pace: Pace;
   avatars: Avatars;
@@ -125,7 +114,6 @@ function Stage({
   }
   const shown = beat.kind === "champion" ? season.rounds.length : beat.index + 1;
   const decided = beat.kind === "draw" ? beat.index : shown;
-  // The final state shows the champion card above the complete bracket, so the card covers no game.
   return (
     <div className="gap-sp-4 flex flex-col">
       {beat.kind === "champion" && (
@@ -147,7 +135,6 @@ function Stage({
   );
 }
 
-// The avatar of each team by roster id, with the base path. The app passes them, so the sim reads no week file.
 export type Avatars = Readonly<Record<string, string>>;
 
 export function SimReplay({
@@ -156,9 +143,7 @@ export function SimReplay({
   avatars = {},
 }: {
   sim: Sim;
-  // The avatar of each team by roster id. A team with none gets the default.
   avatars?: Avatars;
-  // Picks the index of the run to play from the count of stored runs. A test passes its own pick.
   pick?: (count: number) => number;
 }) {
   const off = useMotionOff();
@@ -169,7 +154,6 @@ export function SimReplay({
   const beat = play === null ? null : beats[play.step];
   const running = play !== null && play.step < beats.length - 1;
 
-  // Each beat holds for its time, then the next beat starts. A new take or a skip clears the clock of the old one.
   useEffect(() => {
     if (play === null || play.step >= beats.length - 1) return;
     const timer = setTimeout(() => {
@@ -227,13 +211,9 @@ export function SimReplay({
           </Button>
         )}
       </div>
-      {/* The stage takes the full width of the column at every width, and the odds sit below it. Beside the odds on a
-          laptop, the stage had room for one letter of each team name. */}
       <div className="gap-sp-3 flex flex-col">
         <section
           aria-label="The replay"
-          // The stage keeps a fixed least height, so the page does not jump when the table becomes the bracket. The rounds
-          // stack on a phone, so the stage is taller there than from a tablet up.
           className="tablet:min-h-[40rem] gap-sp-4 rounded-report border-rule-dark bg-band p-sp-4 text-on-dark relative flex min-h-[46rem] flex-col overflow-hidden border"
         >
           <WeekStrip

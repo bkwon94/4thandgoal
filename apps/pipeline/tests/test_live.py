@@ -35,7 +35,6 @@ from league.tunables import TEAMS_CACHE_SECONDS
 from league.values import LeagueValues
 
 ET = ZoneInfo("America/New_York")
-# The client the builds and fetches of these tests read.
 CLIENT = cpc_client()
 FETCHED = datetime(2026, 10, 21, 9, 30, tzinfo=ET)
 DAY = 24 * 60 * 60
@@ -46,7 +45,6 @@ def live_repo(tmp_path, fixture_history_root, fixture_nflverse_dir):
     """A repo with the week 6 history and a fresh nflverse cache."""
     shutil.copytree(fixture_history_root, tmp_path / "data" / "2026" / "history")
     shutil.copytree(fixture_nflverse_dir, tmp_path / "data" / "cache" / "nflverse")
-    # A copy keeps the fixture time, so the cache is made fresh here.
     for cached in (tmp_path / "data" / "cache" / "nflverse").iterdir():
         os.utime(cached)
     return tmp_path
@@ -86,7 +84,6 @@ def _no_history_fetch(league_id, season, week, out_dir):
 
 def test_the_chart_week_is_the_window_week_of_the_latest_past_cutoff(live_repo, sleeper, chart_week6):
     chart = ChartRecorder(chart_week6)
-    # The cutoff of week 7 is Tuesday 2026-10-20 08:00.
     after = live_snapshot(2026, now=datetime(2026, 10, 20, 8, 0, tzinfo=ET),
                           fetch_sleeper=sleeper, fetch_history_week=_no_history_fetch,
                           fetch_nflverse=_no_network, read_chart=chart, client=cpc_client(at=live_repo))
@@ -107,7 +104,6 @@ def test_the_chart_read_takes_the_chart_of_the_client(live_repo, sleeper, chart_
 
 
 def test_a_client_with_no_chart_reads_no_chart_and_notes_none_stale(live_repo, sleeper, chart_week6):
-    # The default of the league package is no chart, and then each chart value is 0: the chart gives no side an edge.
     cpc = cpc_client(at=live_repo)
     values = cpc.values.model_copy(update={"package_values": {**cpc.values.package_values, "league": LeagueValues()}})
     chart = ChartRecorder(chart_week6)
@@ -186,14 +182,12 @@ def test_a_season_that_is_not_in_progress_stops_the_build(live_repo, sleeper):
 
 def test_on_monday_night_the_raw_week_is_the_trade_week_and_its_known_games_stay_out_of_the_saved_history(
         live_repo, sleeper, chart_week6):
-    # Monday 2026-10-19 is before the week 7 cutoff, so the chart week is 6. Sleeper shows week 6 too.
     chart = ChartRecorder(chart_week6)
     snap = live_snapshot(2026, now=datetime(2026, 10, 19, 21, 0, tzinfo=ET), fetch_sleeper=sleeper,
                          fetch_history_week=_no_history_fetch, fetch_nflverse=_no_network, read_chart=chart,
                          client=cpc_client(at=live_repo))
     assert [week for _, week in chart.weeks] == [6]
     assert snap.week == 6
-    # The week 6 stat lines are the known games, so the player stats read them and the standings do not.
     assert snap.as_of.stats_through == 6
     assert snap.as_of.completed_through == 5
     assert snap.as_of.known_games is not None and snap.as_of.known_games.games == 14
@@ -205,7 +199,6 @@ def test_on_monday_night_the_raw_week_is_the_trade_week_and_its_known_games_stay
 
 def test_the_live_snapshot_and_the_saved_snapshot_give_the_same_position_ranks_for_the_same_raw(
         live_repo, fixture_raw_dir, fixture_history_root, chart_week6):
-    # Before the first kickoff of week 6 Sleeper has no week 6 line, so both paths read the saved weeks 1 to 5.
     shutil.copy(fixture_history_root.parent / "returns.json", live_repo / "data" / "2026" / "returns.json")
 
     def before_kickoff(league_id):
@@ -213,7 +206,6 @@ def test_the_live_snapshot_and_the_saved_snapshot_give_the_same_position_ranks_f
         raw.stats = []
         return raw, FETCHED
 
-    # The hand count reads the 4-week measure, so both paths take it.
     live = four_week(live_snapshot(2026, now=datetime(2026, 10, 15, 12, 0, tzinfo=ET), fetch_sleeper=before_kickoff,
                                    fetch_history_week=_no_history_fetch, fetch_nflverse=_no_network,
                                    read_chart=ChartRecorder(chart_week6), client=cpc_client(at=live_repo)))
@@ -222,27 +214,22 @@ def test_the_live_snapshot_and_the_saved_snapshot_give_the_same_position_ranks_f
     pool = {pid for past in saved.stats.weeks.values() for pid in past.positions} | set(saved.players)
     live_ranks = {pid: live.position_rank(pid) for pid in pool}
     assert live_ranks == {pid: saved.position_rank(pid) for pid in pool}
-    # Tuten is RB15 on both paths, as the hand count on the saved weeks gives.
     assert live_ranks["12490"] == 15
 
 
 def test_a_known_game_of_week_n_moves_a_live_position_rank_and_weeks_1_to_n_minus_1_rank_as_the_saved_week(
         live_repo, sleeper, fixture_raw_dir, fixture_history_root, chart_week6):
-    # On Monday night the week 6 stat lines are known games. The saved week 6 never counts its own games.
     shutil.copy(fixture_history_root.parent / "returns.json", live_repo / "data" / "2026" / "returns.json")
-    # The hand count reads the 4-week measure, so both paths take it.
     live = four_week(live_snapshot(2026, now=datetime(2026, 10, 19, 21, 0, tzinfo=ET), fetch_sleeper=sleeper,
                                    fetch_history_week=_no_history_fetch, fetch_nflverse=_no_network,
                                    read_chart=ChartRecorder(chart_week6), client=cpc_client(at=live_repo)))
     saved = four_week(load_snapshot(fixture_raw_dir, fixture_history_root, chart_week6, client=CLIENT))
     assert (live.as_of.stats_through, saved.as_of.stats_through) == (6, 5)
     assert all(live.stats.weeks[week] == saved.stats.weeks[week] for week in range(1, 6))
-    # With the known games cut away, the live table is the saved table, so only week 6 moves a rank.
     cut = live.model_copy(update={
         "stats": live.stats.model_copy(update={"weeks": {w: past for w, past in live.stats.weeks.items() if w < 6}}),
         "as_of": live.as_of.model_copy(update={"stats_through": 5})})
     assert cut.rank_table() == saved.rank_table()
-    # Tuten's week 6 game lifts him from RB15 to RB12.
     assert (saved.position_rank("12490"), live.position_rank("12490")) == (15, 12)
 
 
@@ -260,7 +247,6 @@ def test_the_live_snapshot_and_the_saved_snapshot_give_the_same_free_agents_for_
                          read_chart=ChartRecorder(chart_week6), client=cpc_client(at=live_repo))
     saved = load_snapshot(free_agent_raw_dir, fixture_history_root, chart_week6, client=CLIENT)
     assert live.free_agents == saved.free_agents
-    # Perine, the back with no stat line, and Bigsby, in player id order, as the saved test reads them.
     assert [p.player_id for p in live.free_agents["RB"]] == ["4147", "80001", "9225"]
     assert live.best_free_agent(["RB"]) == saved.best_free_agent(["RB"])
 
@@ -279,7 +265,6 @@ def _with_kickoff(repo, game_id, gametime):
 
 
 def test_on_monday_night_the_clock_of_the_request_puts_the_monday_game_in_progress(live_repo, sleeper, chart_week6):
-    # The Commanders at the 49ers kick off at 8:15 pm Eastern on Monday 2026-10-19, so 9 pm is in the game.
     _with_kickoff(live_repo, "2026_06_WAS_SF", "20:15")
     snap = live_snapshot(2026, now=datetime(2026, 10, 19, 21, 0, tzinfo=ET), fetch_sleeper=sleeper,
                          fetch_history_week=_no_history_fetch, fetch_nflverse=_no_network,
@@ -290,7 +275,6 @@ def test_on_monday_night_the_clock_of_the_request_puts_the_monday_game_in_progre
 
 
 def test_on_the_tuesday_before_the_roll_the_raw_week_joins_the_history(live_repo, sleeper, chart_week6):
-    # Tuesday 2026-10-20 09:00 is after the week 7 cutoff, so the chart week is 7. Sleeper still shows week 6.
     snap = live_snapshot(2026, now=datetime(2026, 10, 20, 9, 0, tzinfo=ET), fetch_sleeper=sleeper,
                          fetch_history_week=_no_history_fetch, fetch_nflverse=_no_network,
                          read_chart=ChartRecorder(chart_week6), client=cpc_client(at=live_repo))
@@ -299,6 +283,14 @@ def test_on_the_tuesday_before_the_roll_the_raw_week_joins_the_history(live_repo
     assert sorted(snap.stats.weeks) == [1, 2, 3, 4, 5, 6]
     assert sum(s.wins + s.losses for s in snap.standings) == 6 * 2 * 12
     assert snap.stale == []
+
+
+def test_on_the_tuesday_after_a_playoff_week_the_raw_week_stays_out_of_the_history(live_repo, sleeper, chart_week6):
+    client = cpc_client(at=live_repo, last_regular_week=5)
+    live_snapshot(2026, now=datetime(2026, 10, 20, 9, 0, tzinfo=ET), fetch_sleeper=sleeper,
+                  fetch_history_week=_no_history_fetch, fetch_nflverse=_no_network,
+                  read_chart=ChartRecorder(chart_week6), client=client)
+    assert not (live_repo / "data" / "2026" / "history" / "week-06").exists()
 
 
 def test_a_failed_history_fetch_keeps_the_saved_weeks_and_notes_it(live_repo, sleeper, chart_week6):
@@ -314,7 +306,6 @@ def test_a_failed_history_fetch_keeps_the_saved_weeks_and_notes_it(live_repo, sl
                          client=cpc_client(at=live_repo))
     assert asked == [5]
     assert snap.stale == ["history"]
-    # A gap at week 5 keeps the week 6 games out too, so the known games never skip a week.
     assert snap.as_of.stats_through == 4
     assert snap.as_of.known_games is None
     assert sorted(snap.stats.weeks) == [1, 2, 3, 4]
@@ -322,7 +313,6 @@ def test_a_failed_history_fetch_keeps_the_saved_weeks_and_notes_it(live_repo, sl
 
 def test_on_the_tuesday_before_the_roll_the_raw_week_is_saved_so_points_allowed_count_it(
         live_repo, sleeper, chart_week6):
-    # The points allowed read weeks 1 to 6 from the history on disk, and only the raw data of this run holds week 6.
     saved = live_repo / "data" / "2026" / "history" / "week-06"
     assert not saved.exists()
     snap = live_snapshot(2026, now=datetime(2026, 10, 20, 9, 0, tzinfo=ET), fetch_sleeper=sleeper,
@@ -335,7 +325,6 @@ def test_on_the_tuesday_before_the_roll_the_raw_week_is_saved_so_points_allowed_
 
 def test_on_the_tuesday_an_empty_stats_raw_week_leaves_a_good_saved_week_untouched(
         live_repo, fixture_raw_dir, chart_week6):
-    # A Sleeper outage gives an empty stats list. The saved copy of week 6 must stay as it is.
     saved = live_repo / "data" / "2026" / "history" / "week-06"
     save_week_to_history(fixture_raw_dir, saved)
     before = (saved / "stats.json").read_bytes()
@@ -353,7 +342,6 @@ def test_on_the_tuesday_an_empty_stats_raw_week_leaves_a_good_saved_week_untouch
 
 def test_on_the_tuesday_a_failed_history_write_marks_history_stale_and_the_snapshot_still_builds(
         live_repo, sleeper, chart_week6):
-    # A file where the week 6 directory goes makes the write fail with an OSError.
     (live_repo / "data" / "2026" / "history" / "week-06").write_text("", encoding="utf-8")
     snap = live_snapshot(2026, now=datetime(2026, 10, 20, 9, 0, tzinfo=ET), fetch_sleeper=sleeper,
                          fetch_history_week=_no_history_fetch, fetch_nflverse=_no_network,
@@ -466,7 +454,7 @@ def test_no_chart_reader_skips_the_chart_and_notes_no_stale_chart(live_repo, sle
 
 def test_a_chart_read_that_raises_gives_no_chart_and_notes_it_stale(live_repo, sleeper):
     def read_chart(repo, season_start, week, lines, *, chart, season):
-        # The Anthropic client raises TypeError when the API key is absent.
+        # WARNING: The Anthropic SDK raises TypeError, not an auth error, when the API key is absent.
         raise TypeError("no api key")
 
     snap = live_snapshot(2026, now=datetime(2026, 10, 19, 12, 0, tzinfo=ET), fetch_sleeper=sleeper,
@@ -486,7 +474,6 @@ def test_the_live_snapshot_carries_the_expected_points_from_the_cache(live_repo,
 
 def test_the_refresh_downloads_a_missing_expected_points_file_and_the_snapshot_carries_it(
         live_repo, sleeper, chart_week6, fixture_nflverse_dir):
-    # On Fly no weekly build fills the cache, so the seed cache has no expected points file.
     path = cache_path(live_repo / "data" / "cache" / "nflverse", FFOPPORTUNITY_URL, 2026)
     path.unlink()
     asked = []
@@ -519,7 +506,6 @@ def test_the_live_snapshot_without_the_expected_points_file_and_a_failed_fetch_s
 
 def test_the_refresh_downloads_a_missing_weekly_player_file_and_the_snapshot_carries_the_wopr(
         live_repo, sleeper, chart_week6, fixture_nflverse_dir):
-    # On Fly no weekly build fills the cache, so the seed cache has no weekly player file.
     path = cache_path(live_repo / "data" / "cache" / "nflverse", STATS_PLAYER_URL, 2026)
     path.unlink()
     asked = []
@@ -533,7 +519,6 @@ def test_the_refresh_downloads_a_missing_weekly_player_file_and_the_snapshot_car
                          read_chart=ChartRecorder(chart_week6), client=cpc_client(at=live_repo))
     assert asked == [STATS_PLAYER_URL.format(season=2026)]
     assert path.exists()
-    # The file has rows of the trade week, so the known games read them.
     assert snap.wopr and all(week <= snap.week for weeks in snap.wopr.values() for week in weeks)
     assert any(snap.week in weeks for weeks in snap.wopr.values())
     assert snap.stale == []
@@ -578,7 +563,6 @@ def test_the_live_snapshot_fetches_the_projections_ahead_once_in_the_cache_windo
     assert snapshot().projections_ahead["5850"][7] == 18.0
     clock.now += TEAMS_CACHE_SECONDS - 1
     snapshot()
-    # The fetch asks for the points key of the League settings: CPC scores half a point per reception.
     assert fetch.calls == [(2026, 6, "pts_half_ppr")]
     clock.now += 1
     snapshot()
@@ -601,7 +585,6 @@ def test_the_live_snapshot_of_the_last_regular_week_fetches_the_projections_thro
 
 
 def test_the_rosters_snapshot_fetches_no_projections_ahead(live_repo, sleeper_now):
-    # The teams route never grades, so it never waits on the projections.
     snap = live_rosters_snapshot(2026, now=datetime(2026, 10, 19, 12, 0, tzinfo=ET),
                                  fetch_sleeper=sleeper_now, client=cpc_client(at=live_repo))
     assert snap.projections_ahead is None
@@ -609,14 +592,12 @@ def test_the_rosters_snapshot_fetches_no_projections_ahead(live_repo, sleeper_no
 
 def test_a_week_with_no_chart_keeps_the_saved_read_of_the_week_before_for_the_superstar_check(live_repo, sleeper):
     client = cpc_client(at=live_repo)
-    # The trade week is 6. The real week 8 read stands in as the saved read of week 5, the week before.
     save_chart_read(client.nfl_dir, 5, Path(__file__).parent / "fixtures" / "charts" / "read-week-08.json")
     snap = live_snapshot(2026, now=datetime(2026, 10, 19, 12, 0, tzinfo=ET), fetch_sleeper=sleeper,
                          fetch_history_week=_no_history_fetch, fetch_nflverse=_no_network,
                          read_chart=lambda nfl, start, week, lines, **_: None, client=client)
     assert snap.week == 6
     assert snap.chart is None
-    # Kenneth Walker is 3rd on the week 8 read.
     assert snap.chart_before is not None and snap.chart_before.values["8151"] == 63.0
 
 

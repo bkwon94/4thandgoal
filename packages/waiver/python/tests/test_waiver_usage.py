@@ -59,8 +59,6 @@ def test_a_rising_snap_share_outranks_a_higher_projection_with_flat_usage(fixtur
 
 
 def test_the_environment_ranks_passers_by_pace_and_neutral_passes_and_backs_by_rush_success(fixture_raw_dir):
-    # FAST runs the most plays and passes the most. GRND runs fewer plays and wins the most runs.
-    # SLOW runs the fewest plays. Every player has the same projection and no usage.
     environment = {"FAST": _team(plays=70, neutral_passes=26, rush_successes=8),
                    "GRND": _team(plays=65, neutral_passes=18, rush_successes=14),
                    "SLOW": _team(plays=60, neutral_passes=22, rush_successes=11)}
@@ -98,7 +96,6 @@ def test_every_digit_of_a_fact_is_in_its_numbers(fixture_raw_dir):
 
 
 def test_a_player_with_no_usage_rows_scores_0_and_has_no_usage_fact(fixture_raw_dir):
-    # A rookie in week 1 or a player on a bye has no row for one of the two weeks.
     players = {"80001": _player("WR"), "80002": _player("WR"), "80003": _player("WR")}
     raw = _raw(fixture_raw_dir, players, {pid: 5.0 for pid in players})
     best = {p.player_id: p for p in _best_adds(raw, _nfl({"80002": [_usage(6, 71, targets=5)]}))}
@@ -109,7 +106,6 @@ def test_a_player_with_no_usage_rows_scores_0_and_has_no_usage_fact(fixture_raw_
 
 
 def test_the_usage_score_reads_the_last_2_of_the_4_saved_weeks(fixture_raw_dir):
-    # The snap share falls from week 3 to week 6, but it rises from week 5 to week 6.
     raw = _raw(fixture_raw_dir, {"80001": _player("WR", name="Riser Guy")}, {"80001": 5.0})
     rows = [_usage(3, 90, targets=6), _usage(4, 80, targets=6), _usage(5, 40, targets=2), _usage(6, 60, targets=4)]
     player = _best_adds(raw, _nfl({"80001": rows}))[0]

@@ -65,7 +65,6 @@ def _published(root: Path) -> Path:
 
 
 def test_a_clean_publish_commits_midseason_json_and_sim_json_and_no_other_path(tmp_path, monkeypatch, cpc_midseason_clean):
-    # AT-43.
     root, pipeline, client = _drafted_repo(tmp_path, monkeypatch, cpc_midseason_clean)
     run_midseason_publish(pipeline, 2026, 8, _call(*CLEAN_RECHECK), client=client)
     assert _git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").split() == [
@@ -73,18 +72,15 @@ def test_a_clean_publish_commits_midseason_json_and_sim_json_and_no_other_path(t
     offenses = _outside_offenses(root, "HEAD")
     assert not offenses, report(offenses)
     assert _git(root, "log", "-1", "--format=%s").strip() == "Midseason report week 8"
-    # The publish pushes, as the weekly publish does, so the commit reaches the remote.
     assert _git(tmp_path / "remote.git", "log", "-1", "--format=%s", "main").strip() == "Midseason report week 8"
     build = build_dir(client.folder) / "2026"
     assert (_published(root) / "midseason.json").read_bytes() == (build / "midseason.json").read_bytes()
     assert (_published(root) / "sim.json").read_bytes() == (build / "sim.json").read_bytes()
-    # The review file and the saved facts stay in the build folder, and the build folder stays out of the commit.
     assert not (_published(root) / "midseason-review.md").exists()
     assert _git(root, "status", "--short", "--", "clients/cpc/build").strip() == "?? clients/cpc/build/"
 
 
 def test_an_edited_blurb_with_an_uncited_number_makes_the_publish_refuse_and_name_the_blurb(tmp_path, monkeypatch, cpc_midseason_clean):
-    # AT-42. The code check fails the edit, so the publish makes no Claude call.
     root, pipeline, client = _drafted_repo(tmp_path, monkeypatch, cpc_midseason_clean)
     draft = build_dir(client.folder) / "2026" / "midseason.json"
     data = json.loads(draft.read_text(encoding="utf-8"))
@@ -102,7 +98,6 @@ def test_a_blurb_that_the_claude_check_rejects_makes_the_publish_refuse(tmp_path
     root, pipeline, client = _drafted_repo(tmp_path, monkeypatch, cpc_midseason_clean)
     rejected = VerifyOut(verdicts=[*_passed(2).verdicts, Verdict(index=2, supported=False, reason="No fact.")])
     with pytest.raises(PublishError, match=r"The blurb state fails the verifier: \[2\] No fact\."):
-        # The block of the opener comes first and passes.
         run_midseason_publish(pipeline, 2026, 8, _call(_passed(3), rejected), client=client)
     assert not _published(root).exists()
 
@@ -116,7 +111,6 @@ def test_the_publish_refuses_a_draft_with_no_sim_json(tmp_path, monkeypatch, cpc
 
 
 def test_a_blurb_that_cites_a_fact_of_another_chapter_passes_the_verifier_and_the_publish(tmp_path, monkeypatch, cpc_midseason_clean):
-    # AT-63. The luck blurb calls back to a lineup fact, and the recheck of the publish passes it.
     root, pipeline, client = _drafted_repo(tmp_path, monkeypatch, cpc_midseason_clean)
     draft = build_dir(client.folder) / "2026" / "midseason.json"
     data = json.loads(draft.read_text(encoding="utf-8"))
@@ -138,7 +132,6 @@ def test_the_publish_refuses_a_draft_of_another_week(tmp_path, monkeypatch, cpc_
 
 
 def test_the_midseason_publish_command_prints_the_refusal_and_names_the_blurb(tmp_path, monkeypatch, capsys):
-    # AT-42 through the command of make midseason-publish.
     from cornerstone import cli
 
     for name in ("GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"):
@@ -161,7 +154,6 @@ def test_the_midseason_publish_command_prints_the_refusal_and_names_the_blurb(tm
     assert cli.main(args, writer=FakeWriter()) == 2
     out = capsys.readouterr().out
     assert "The blurb state fails the verifier" in out and "number 999" in out
-    # The empty fake writer fails the Claude check of the clean arcs blurb, and a failed check is no pass.
     assert "The blurb arcs has no verdict" in out
     assert not (tmp_path / "clients" / "cpc" / "published").exists()
 

@@ -1,7 +1,3 @@
-/**
- * The Trade block strip of Find mode in WebKit, as Safari runs, on the phone, the iPad, and the desktop: the move of a
- * pick to the front with motion on and off, the keyboard, the accessibility tree, and the fit of the strip in the hero.
- */
 import { type Locator, type Page, devices, expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -12,10 +8,6 @@ import { serveDir } from "./serve";
 import { findOverlap } from "./smoke";
 
 const OUT = join(process.cwd(), "out");
-// Run it on the export of NorCal built against the local API URL, as the grade-bar project does:
-// CLIENT=norcal BUILD_NOW=2026-11-21T09:55:00-05:00 NEXT_PUBLIC_API_URL=http://localhost:8080 pnpm build
-// BUILD_NOW is the clock of the build as a test input. It keeps the build before each Lock, so the strip stays in the export.
-// The roster of Bo Girds in cpc, as the teams route sends it, and the teams of a real find for him as the partners.
 const FIXTURES = join(process.cwd(), "..", "..", "packages", "analyzer", "site", "lib", "fixtures");
 const BO_GIRDS = JSON.parse(readFileSync(join(FIXTURES, "team-bo-girds.json"), "utf8")) as {
   roster_id: number;
@@ -47,14 +39,11 @@ const CORS = {
 const WALKER = "Kenneth Walker III, RB";
 const FLOWERS = "Zay Flowers, WR";
 
-// The browser of a file is set at its top, because a group cannot pick the browser. Safari runs on WebKit.
 test.use({ browserName: "webkit", reducedMotion: "reduce" });
 
-/* The iPhone 15 and the iPad Pro 11 with no browser of their own, because a group cannot pick the browser. */
 const { defaultBrowserType: _phone, ...IPHONE } = devices["iPhone 15"];
 const { defaultBrowserType: _tablet, ...IPAD } = devices["iPad Pro 11"];
 
-/* The iPhone 15 at 390 by 660, the screen that Safari leaves under its bars, then the iPad upright and on its side, then the desktop. */
 const VIEWPORTS = [
   { name: "iPhone 15 390x660", use: { ...IPHONE, viewport: { width: 390, height: 660 } } },
   { name: "iPad 810x980", use: { ...IPAD, viewport: { width: 810, height: 980 } } },
@@ -62,7 +51,6 @@ const VIEWPORTS = [
   { name: "desktop 1280x800", use: { viewport: { width: 1280, height: 800 } } },
 ] as const;
 
-/* The sizes of the keyboard shots of AT-26: the iPhone, then 375, 768, and 1280 px wide. */
 const KEY_VIEWPORTS = [
   VIEWPORTS[0],
   { name: "375x812", use: { viewport: { width: 375, height: 812 } } },
@@ -78,7 +66,6 @@ test.afterAll(async () => {
   await server?.close();
 });
 
-/* Opens the analyzer in Find mode with Bo Girds as Your team. The teams route sends his roster; no other request leaves the page. */
 async function openFind(page: Page, theme: Theme) {
   await page.route(
     (url) => !["127.0.0.1", "localhost"].includes(url.hostname),
@@ -107,13 +94,6 @@ async function openFind(page: Page, theme: Theme) {
 const strip = (page: Page) => page.getByRole("group", { name: "Trade block" });
 const toggle = (page: Page, name: string) => strip(page).getByRole("button", { name, exact: true });
 
-/*
- * The glide runs on the clock of the page, and the samples read that clock too. A loaded runner drops
- * frames, so a sample by the wall clock can miss the glide. This init script gives the page a clock of frames:
- * `performance.now` and the time of each frame move by exactly `ms` per frame, whatever the real time between frames.
- * So the test sees the same frames on a fast Mac and on a loaded runner. The callbacks of one frame share one
- * timestamp, so the clock moves once per frame. It is the clock of `front-door-tour-motion.spec.ts`.
- */
 async function frameClock(page: Page, ms = 1000 / 60) {
   await page.addInitScript((step) => {
     const raf = window.requestAnimationFrame.bind(window);
@@ -135,10 +115,6 @@ async function frameClock(page: Page, ms = 1000 / 60) {
   }, ms);
 }
 
-/*
- * Keeps each Web Animation that the page starts through `Element.animate` in `window.recorded`. Framer Motion runs the
- * shake of the reason line as a Web Animation, so the test can find it and set its time.
- */
 async function recordAnimations(page: Page) {
   await page.addInitScript(() => {
     const recorded: Animation[] = [];
@@ -152,10 +128,6 @@ async function recordAnimations(page: Page) {
   });
 }
 
-/*
- * Taps a player of the strip in the page, then reads the left edge of his toggle and of the first place of the strip on
- * each frame after the tap, for `ms`. The click runs in the page, so the first sample is the first frame after the tap.
- */
 async function framesAfterTap(page: Page, name: string, ms: number) {
   return page.evaluate(
     ([label, span]) =>
@@ -164,7 +136,6 @@ async function framesAfterTap(page: Page, name: string, ms: number) {
           '[role="group"][aria-label="Trade block"]',
         ) as HTMLElement;
         const button = group.querySelector(`[aria-label="${label}"]`) as HTMLElement;
-        // The first place of the strip: the left edge of the group plus its left padding.
         const front = () =>
           group.getBoundingClientRect().left + parseFloat(getComputedStyle(group).paddingLeft);
         const samples: { t: number; x: number; front: number }[] = [];
@@ -186,8 +157,6 @@ async function framesAfterTap(page: Page, name: string, ms: number) {
   );
 }
 
-/* No text of the page overlaps another, and the page never scrolls sideways. The fixed and sticky parts sit over
-   content that the reader scrolls past, so the scan hides each one for its run. */
 async function expectNoOverlap(page: Page, name: string) {
   const hidden = await page.evaluate(() => {
     const bars = [...document.querySelectorAll<HTMLElement>("body *")].filter((el) =>
@@ -210,7 +179,6 @@ async function expectNoOverlap(page: Page, name: string) {
   );
 }
 
-/* The fixed and sticky parts of the page that show and cover a part of the screen. */
 async function fixedBars(page: Page) {
   return page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>("body *")]
@@ -229,8 +197,6 @@ async function fixedBars(page: Page) {
   );
 }
 
-/* True when the fixed bar covers a part of the box that shows on the screen. A bar at the top of the screen sits over
-   content that scrolled up past it, which the reader can scroll back. */
 async function covers(
   bar: { top: number; bottom: number; left: number; right: number },
   part: Locator,
@@ -249,7 +215,6 @@ for (const viewport of VIEWPORTS) {
   test.describe(viewport.name, () => {
     test.use(viewport.use);
 
-    // With motion off, a pick lands at the front on the first frame after the tap, with no frame between.
     test("motion off: a pick is at the front one frame after the tap (AT-24)", async ({ page }) => {
       await openFind(page, "light");
       const frames = await framesAfterTap(page, WALKER, 100);
@@ -262,8 +227,6 @@ for (const viewport of VIEWPORTS) {
       await expect(toggle(page, WALKER)).toHaveAttribute("aria-pressed", "true");
     });
 
-    // With motion on, a pick glides to the front with a spring of 0.4 s and no bounce: it starts where it was, never
-    // passes the front, and rests there by the end of the spring.
     test.describe("motion on", () => {
       test.use({ reducedMotion: "no-preference" });
       test("a pick moves to the front with a spring of 0.4 s and no bounce", async ({ page }) => {
@@ -276,26 +239,20 @@ for (const viewport of VIEWPORTS) {
           `${viewport.name} motion on: Walker x=${before} before the tap, the front x=${front}`,
         );
         console.log(frames.map((f) => `${f.t}ms x=${f.x}`).join(", "));
-        // The first frame after the tap still shows Walker near his old place, so the move is a glide and not a jump.
         expect(frames[0].x - front).toBeGreaterThan((before - front) / 2);
-        // No bounce: each frame is at or right of the front, and each frame is at or left of the frame before.
         for (const [i, frame] of frames.entries()) {
           expect(frame.x).toBeGreaterThanOrEqual(front - 1);
           if (i > 0) expect(frame.x).toBeLessThanOrEqual(frames[i - 1].x + 1);
         }
-        // The spring of 0.4 s brings him within a px of the front by 500 ms, which allows one frame of lag.
         const rest = frames.find((frame) => Math.abs(frame.x - front) <= 1)!;
         console.log(`${viewport.name} motion on: Walker rests at the front at ${rest.t} ms`);
         expect(rest.t).toBeGreaterThan(200);
         expect(rest.t).toBeLessThanOrEqual(500);
       });
 
-      // The reader has scrolled the strip to its end. The strip scrolls back as the pick glides, so he leaves the
-      // place under the thumb with no jump and lands at the front.
       test("a pick from the scrolled end glides back to the front with no jump", async ({
         page,
       }) => {
-        // The glide runs on a clock of frames, so a loaded runner that drops frames still sees each frame of it.
         await frameClock(page);
         await openFind(page, "light");
         const tight = await page.evaluate(() => {
@@ -315,7 +272,6 @@ for (const viewport of VIEWPORTS) {
           `${viewport.name} scrolled ${tight} px: Parker Washington x=${before} before the tap, the front x=${front}`,
         );
         console.log(frames.map((f) => `${f.t}ms x=${f.x}`).join(", "));
-        // No jump on the first frame: he is still within 40 px of his old place.
         expect(Math.abs(frames[0].x - before)).toBeLessThanOrEqual(40);
         for (const [i, frame] of frames.entries())
           if (i > 0) expect(frame.x).toBeLessThanOrEqual(frames[i - 1].x + 1);
@@ -323,8 +279,6 @@ for (const viewport of VIEWPORTS) {
       });
     });
 
-    // A refused 4th tap shakes the reason line with motion on, and each refused tap shakes it again. With motion off,
-    // the line shows at once and holds still.
     for (const motion of ["no-preference", "reduce"] as const) {
       test.describe(`reason line, motion ${motion}`, () => {
         test.use({ reducedMotion: motion });
@@ -335,7 +289,6 @@ for (const viewport of VIEWPORTS) {
           await openFind(page, "light");
           for (const name of [WALKER, FLOWERS, "Blake Corum, RB"]) await toggle(page, name).click();
           const reason = page.getByText(/^Your block holds 3 players/);
-          // The animations of the reason line that started after the mark `from`, as an index of the record.
           const shakesSince = (from: number) =>
             page.evaluate(
               (first) =>
@@ -356,7 +309,6 @@ for (const viewport of VIEWPORTS) {
             await expect(reason).toBeVisible();
             let seen: number[];
             if (motion === "reduce") {
-              // With motion off the line holds still on each frame for 600 ms, and no animation starts on it.
               seen = await page.evaluate(
                 () =>
                   new Promise<number[]>((done) => {
@@ -375,11 +327,6 @@ for (const viewport of VIEWPORTS) {
               );
               expect(await shakesSince(from)).toBe(0);
             } else {
-              /* The shake is a Web Animation that Framer Motion starts on the line. The test pauses each animation that
-                 started on the line after the tap, sets its time frame by frame, every 1000/60 ms from the start to the
-                 end, and reads the place of the line at each time. Framer Motion can start more than one, so the test
-                 keeps the samples of the animation that moves the line the most. So the samples do not hang on the
-                 speed of the machine, and each tap must start its own shake. */
               await expect.poll(() => shakesSince(from)).toBeGreaterThanOrEqual(1);
               seen = await page.evaluate((first) => {
                 const shakes = (window as unknown as { recorded: Animation[] }).recorded
@@ -417,7 +364,6 @@ for (const viewport of VIEWPORTS) {
       });
     }
 
-    // A pointer that rests on a player lifts his name to the full ink of a pick. A touch screen has no hover.
     if (viewport.name.startsWith("desktop"))
       test("a pointer on a player lifts his name to full ink", async ({ page }) => {
         await openFind(page, "light");
@@ -435,7 +381,6 @@ for (const viewport of VIEWPORTS) {
         );
       });
 
-    // Each item reads as a toggle with the name and the position, and only a pick has the pressed state.
     test("each item reads as a toggle with the name, the position, and the state (AT-25)", async ({
       page,
     }) => {
@@ -452,7 +397,6 @@ for (const viewport of VIEWPORTS) {
       }
     });
 
-    // The strip fills the width of the hero, and with two picks no text overlaps and no fixed bar covers the controls.
     for (const theme of ["light", "dark"] as const) {
       test(`the strip fits the hero with two picks, ${theme} (AT-27)`, async ({ page }, info) => {
         await openFind(page, theme);
@@ -464,7 +408,6 @@ for (const viewport of VIEWPORTS) {
           fullPage: true,
         });
 
-        // The scroll area of the strip runs from the inner left edge of the hero to its inner right edge.
         const fit = await page.evaluate(() => {
           const hero = document.querySelector(
             'section[aria-label="Trade Ideas"] section[aria-label="Trade Ideas"]',
@@ -490,7 +433,6 @@ for (const viewport of VIEWPORTS) {
 
         await expectNoOverlap(page, `${viewport.name} ${theme}`);
 
-        // No fixed bar covers the strip, the chips, or the find button, at the top of the page or scrolled to them.
         const parts = [
           strip(page),
           page.getByRole("radiogroup", { name: "Position" }),
@@ -513,7 +455,6 @@ for (const viewport of VIEWPORTS) {
   });
 }
 
-// Tab reaches the strip, the arrow keys move to Flowers, and Space puts him on the block.
 for (const viewport of KEY_VIEWPORTS) {
   test.describe(`keyboard ${viewport.name}`, () => {
     test.use(viewport.use);
@@ -522,7 +463,6 @@ for (const viewport of KEY_VIEWPORTS) {
         page,
       }, info) => {
         await openFind(page, theme);
-        // Tab from the Your team button, the control before the strip.
         await page.getByRole("button", { name: /Your team/ }).focus();
         await page.keyboard.press("Tab");
         const focused = () =>
@@ -549,7 +489,6 @@ for (const viewport of KEY_VIEWPORTS) {
         await page.keyboard.press("Space");
         await expect(toggle(page, FLOWERS)).toHaveAttribute("aria-pressed", "true");
         await expect(page.getByText("1 of 3")).toBeVisible();
-        // The focus stays on Flowers at the front, with its ring in view, so the reader can press Space again to undo.
         const ring = await page.evaluate(() => {
           const el = document.activeElement as HTMLElement;
           const style = getComputedStyle(el);

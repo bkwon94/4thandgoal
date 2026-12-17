@@ -30,9 +30,7 @@ from league.provider.raw import RawBracketMatch, RawWeek
 logger = logging.getLogger(__name__)
 
 START_SIT = "start_sit"
-# The kind of the data block of Start or sit. The site picks the view of the lineup block from it.
 LINEUP_KIND = "lineup"
-# The usage of a player reads the last 3 saved weeks before the live week.
 USAGE_WEEKS = 3
 
 
@@ -59,10 +57,7 @@ class LiveWeek:
     tz: ZoneInfo
     defenses: list[dict] = field(default_factory=list)
     stats: dict[int, list[dict]] = field(default_factory=dict)
-    # The losers bracket of a playoff week, or None in a regular week or when its read failed.
     losers_bracket: list[RawBracketMatch] | None = None
-    # A memo of the defense strip of each position and the pass share of each NFL team. Every Fact sheet of a request
-    # reads them, so each one reads the season rows only once.
     _strips: dict[str, list[dict]] = field(default_factory=dict, init=False, repr=False, compare=False)
     _shares: dict[str | None, float | None] = field(default_factory=dict, init=False, repr=False, compare=False)
 
@@ -132,7 +127,6 @@ class LiveWeek:
             probability = response.choices.get(key, {}).get(option[first.player_id])
             if probability is None:
                 raise JevError("the Jev read of the two players gave no answer")
-            # A tie keeps the player with the higher projection.
             pick: int | None = 0 if (probability, first.projection or 0.0) >= (1 - probability, second.projection or 0.0) \
                 else 1
         else:
@@ -322,8 +316,6 @@ def _row(row: Row, swap: Swap | None) -> dict:
             "locked": row.locked,
             "risk": None if row.risk is None else {"tag": "Q", "body_part": row.risk.body_part,
                                                    "practice": row.risk.practice, "pivot": row.risk.pivot},
-            # The starter that a Swap benches, with his projection. Claude writes the reason, so it comes with the
-            # checked text.
             "swap": None if swap is None else {"over": swap.starter.short_name,
                                                "over_projection": round(swap.starter.projection or 0.0, 1),
                                                "reason": None}}
@@ -341,7 +333,6 @@ def _block(roster_id: int, lineup: WeekLineup, swaps: list[Swap], kickoffs: list
                             for absent in lineup.cannot_play]}
 
 
-# The suffixes after a last name, such as "Jr." in "Harold Fannin Jr.". A reason names the player by his last name.
 NAME_SUFFIXES = frozenset({"Jr.", "Sr.", "II", "III", "IV", "V"})
 
 
@@ -399,14 +390,12 @@ def load_live_week(sources, season: int, *, fact_sheets: bool = True) -> LiveWee
         raise ValueError(f"Sleeper is in season {raw.state.season}, not {season}")
     week = raw.state.display_week
     kickoffs = week_kickoffs(season, week, sources.fetch_sleeper_scores, sources.fetch_espn_scoreboard)
-    if not fact_sheets:
-        return LiveWeek(raw=raw, kickoffs=kickoffs, now=sources.clock(), tz=sources.client.tz)
     losers = _losers_bracket(sources, raw)
+    if not fact_sheets:
+        return LiveWeek(raw=raw, kickoffs=kickoffs, now=sources.clock(), tz=sources.client.tz, losers_bracket=losers)
     try:
         defenses = sources.fetch_def_projections(season, week)
     except (httpx.HTTPError, ValueError):
-        # The DEF projections give only facts of the Fact sheet, so the lineup still stands without them, and those
-        # facts read as null.
         defenses = []
     stats = saved_stats(history_root(sources.client.folder, season), list(range(1, week)))
     return LiveWeek(raw=raw, kickoffs=kickoffs, now=sources.clock(), tz=sources.client.tz, defenses=defenses,

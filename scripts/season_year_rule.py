@@ -9,7 +9,6 @@ import re
 import sys
 from pathlib import Path
 
-# Folders of dependencies, builds, data, and notes hold no Makefile of ours. .claude holds the worktrees of the checkout.
 SKIPPED = {"node_modules", ".git", ".venv", ".next", ".scratch", ".pnpm-store", ".claude", "dist", "build", "clients",
            "data", "out"}
 

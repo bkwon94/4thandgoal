@@ -1,8 +1,3 @@
-/**
- * A personal Topic in the Thread: the data block settles first from code, then "Checking", then the checked text
- * sharpens word by word under it as the mark turns to "Checked", and the link to the full page shows. useChat reads
- * the API stream.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -29,20 +24,15 @@ import {
   shownBlock,
 } from "./personal-stream";
 
-/* The step between the data block and the text, while Claude writes the text. */
-export const WRITING_LINE = "Writing";
+const WRITING_LINE = "Writing";
 
 type Shared = {
   name: string;
   href: string | null;
   avatars: Record<number, string | null>;
-  // The id that a tapped Suggestion shares with the question, so the chip morphs into it. A tap always opens the live
-  // card, so only the live card uses it.
   morph?: string;
 };
 
-/* The card of one personal Answer: the data block, then the text and the check, then the link once the text is checked.
-   Under the data block, the Writing step waits until the check comes, so the card never sits still. */
 function PersonalBody({
   block,
   view,
@@ -72,11 +62,8 @@ function PersonalBody({
   );
 }
 
-/* The label of the action that streams a fresh Answer in place of a stale one. */
-export const REFRESH_LABEL = "Refresh";
+const REFRESH_LABEL = "Refresh";
 
-/* The stale line above a dimmed Answer, and Refresh beside it. The line lands with a short rise, and with motion off
-   it only fades in. A stale trade Answer shows the same line. */
 export function StaleLine({ line, onRefresh }: { line: string; onRefresh: () => void }) {
   const off = useMotionOff();
   return (
@@ -100,10 +87,6 @@ export function StaleLine({ line, onRefresh }: { line: string; onRefresh: () => 
   );
 }
 
-/* A personal Answer that the browser kept. It shows as it ended, with no stream and no API call. A stale Answer, whose
-   roster changed since the API kept it, shows dimmed with no "Checked" mark, the stale line, and Refresh (AT-34). It
-   takes the place of the live card when the stream ends, so its parts show at once with no fade, and the card never
-   goes blank (AT-20). A stale line that shows later still rises in. */
 export const PersonalAnswerCard = forwardRef<
   HTMLElement,
   Shared & { result: PersonalResult; stale?: { line: string; onRefresh: () => void } | null }
@@ -113,7 +96,6 @@ export const PersonalAnswerCard = forwardRef<
     first: result.text,
     answerBlock: null,
     second: null,
-    // A stale read is no longer checked against the roster now, so it loses its mark.
     check: stale ? null : "checked",
     suggestion: null,
     closest: null,
@@ -131,10 +113,7 @@ export const PersonalAnswerCard = forwardRef<
         className="scroll-mt-door-under-head gap-sp-3 flex flex-col"
       >
         <QuestionBubble question={name} />
-        {/* The stale line comes before the read it warns about, so the manager sees it first. */}
         {stale && <StaleLine line={stale.line} onRefresh={stale.onRefresh} />}
-        {/* The dim is an opacity change only, so reduced motion keeps it as is. The link to the full page shows only
-              under a "Checked" mark, so a stale read hides it too. */}
         <div
           className={`flex flex-col transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${stale ? "opacity-60" : "opacity-100"}`}
         >
@@ -151,8 +130,6 @@ export const PersonalAnswerCard = forwardRef<
   );
 });
 
-/* A personal Answer as it streams. On the end it hands the Thread a checked result, the closest Topics of an honest
-   miss, the line of a cap, or an error, so the Thread keeps only what ended. */
 export const PersonalAnswerLive = forwardRef<
   HTMLElement,
   Shared & {
@@ -174,7 +151,6 @@ export const PersonalAnswerLive = forwardRef<
   { name, href, avatars, morph, target, passphrase, body, onDone, onMiss, onCap, onError },
   ref,
 ) {
-  // The API reads only the body, so the prompt of Claude comes from the facts and the typed question, if any.
   const { view, busy, kept } = useAnswerStream({
     target,
     passphrase,
@@ -192,7 +168,6 @@ export const PersonalAnswerLive = forwardRef<
         return true;
       }
       if (ended.closest) {
-        // The data block came from code, so the miss keeps it, and only the text gives way to the miss line.
         onMiss(ended.closest, ended.block);
         return true;
       }
@@ -210,11 +185,8 @@ export const PersonalAnswerLive = forwardRef<
     >
       <QuestionBubble question={name} morph={morph} />
       {view.block ? (
-        // A kept Answer of the API shows whole at once, with no stream of its words (AT-8).
         <PersonalBody block={view.block} view={view} live={!kept} href={href} avatars={avatars} />
       ) : (
-        // The first line waits in the card while the API reads the rosters now, as every kind of Answer waits. It shows
-        // only after the intent delay, so a kept Answer of the API shows whole with no step line first (AT-8).
         waited && (
           <Surface>
             <Steps steps={[]} live />

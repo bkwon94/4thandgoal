@@ -3,9 +3,7 @@ The sell list of Sell high or buy low: the data block of the front door, built f
 press. One row per player to sell with his ranks and the headline, and the bullets that open in place.
 """
 
-# The kind of the data block of sell high. Every block on the stream names its kind, so the site picks its view from it.
 SELL_LIST_KIND = "sell_list"
-# The fields of a player to sell that the row shows. A document from before the ranks has none, so they read as None.
 PLAYER_FIELDS = ("player_id", "name", "position", "nfl_team", "headshot")
 
 

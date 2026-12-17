@@ -7,9 +7,6 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 
-# The raw Sleeper shapes. The field names are the Sleeper names, so a reader sees the same key as in the file.
-# Each model holds only the fields the code reads. A field the code does not read stays as an extra, because the
-# raw files are saved as Sleeper sends them and a dump must give the file back.
 class _Raw(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -26,14 +23,10 @@ class RawLeagueSettings(_Raw):
     last_scored_leg: int
     reserve_slots: int
     waiver_budget: int
-    # The sizes of the League settings. A saved file of an old test or fixture can lack them, so each is optional, and
-    # the map into the League settings stops on a missing one.
     num_teams: int | None = None
     playoff_teams: int | None = None
     playoff_week_start: int | None = None
-    # 1 when the league scores a median game each week, else 0.
     league_average_match: int = 0
-    # 1 when the playoff bracket reseeds after each round, else 0 for a fixed bracket.
     playoff_seed_type: int = 0
 
 
@@ -45,7 +38,6 @@ class RawLeague(_Raw):
 
 
 class UserMetadata(_Raw):
-    # A user who set no team name or avatar has no such key.
     team_name: str | None = None
     avatar: str | None = None
 
@@ -61,7 +53,6 @@ class RawUser(_Raw):
 class RosterSettings(_Raw):
     """The settings object of one roster in rosters.json: the record, the points, and the waiver state."""
     fpts: int
-    # Sleeper leaves out the decimal part of a roster with no points.
     fpts_decimal: int = 0
     wins: int
     losses: int
@@ -73,7 +64,6 @@ class RawRoster(_Raw):
     """One roster of the league from rosters.json."""
     roster_id: int
     owner_id: str
-    # A roster with no players has None in rosters.json.
     players: list[str] | None
     settings: RosterSettings
 
@@ -83,7 +73,6 @@ class RawMatchup(_Raw):
     roster_id: int
     matchup_id: int | None
     points: float
-    # A saved past week can lack the lineup lists, so the parse of a past week reads them as empty.
     players: list[str] | None = None
     starters: list[str] | None = None
     players_points: dict[str, float] | None = None
@@ -99,15 +88,12 @@ class RawTransaction(_Raw):
     type: str
     status: str
     leg: int
-    # Milliseconds since the epoch.
     created: int
     roster_ids: list[int]
     adds: dict[str, int] | None
     drops: dict[str, int] | None
     settings: TransactionSettings | None = None
-    # The DraftPick domain model checks each pick, so the raw pick stays a dict.
     draft_picks: list[dict] | None = None
-    # The FAAB of a trade: each entry has the amount, the sender roster id, and the receiver roster id.
     waiver_budget: list[dict] | None = None
 
 
@@ -159,27 +145,26 @@ class RawBracketMatch(_Raw):
     the extras stay."""
     r: int
     m: int
-    # A team is None until the game before it ends. A place, such as 5 for the game for 5th place, is set on a game
-    # for a final place only.
     t1: int | None = None
     t2: int | None = None
     p: int | None = None
+    w: int | None = None
+    l: int | None = None
+    t1_from: dict[Literal["w", "l"], int] | None = None
+    t2_from: dict[Literal["w", "l"], int] | None = None
 
 
 class RawPastWeek(_Raw):
     """The raw files of one past week that the history keeps."""
-    # A test or a caller sets a field with a plain list, so an assignment goes through the model too.
     model_config = ConfigDict(extra="allow", validate_assignment=True)
 
     matchups: list[RawMatchup]
     transactions: list[RawTransaction]
-    # A failed live stats fetch gives None, so the snapshot can name the stats stale.
     stats: list[RawStatLine] | None
     projections: list[RawProjection]
 
     def file_json(self, name: str) -> object:
         """The JSON of the raw file `name`, in the shape Sleeper sent it."""
-        # exclude_unset keeps a default out of the dump, so a key that the file lacks stays absent.
         return self.model_dump(mode="json", exclude_unset=True, include={name})[name]
 
 
@@ -193,15 +178,14 @@ class RawWeek(RawPastWeek):
     users: list[RawUser]
     rosters: list[RawRoster]
     matchups_next: list[RawMatchup]
-    # The players file has about 5 MB of entries in many shapes. Each reader takes the keys it needs.
     players: dict[str, dict]
     bracket: list[RawBracketMatch]
+    losers_bracket: list[RawBracketMatch] | None = None
     schedule: list[RawScheduleWeek] | None = None
     projections_ahead: list[RawAheadWeek] | None = None
     trending: list[RawTrending] | None = None
 
 
-# The draft types of Sleeper. Only an auction has a price, so the cost of a snake or a linear pick is its pick number.
 DraftType = Literal["auction", "snake", "linear"]
 
 
@@ -217,7 +201,6 @@ class RawPickMetadata(_Raw):
     first_name: str
     last_name: str
     position: str
-    # The price in dollars as a string. Only an auction pick has it.
     amount: str | None = None
 
 
@@ -232,7 +215,6 @@ class RawDraftPick(_Raw):
 
 class RawDraft(_Raw):
     """The draft of a season: the type and the settings of draft.json, and the picks of picks.json."""
-    # A type that the rules do not know fails the load, so the build never guesses the cost of a pick.
     type: DraftType
     settings: RawDraftSettings
     picks: list[RawDraftPick]

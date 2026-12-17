@@ -7,6 +7,7 @@ import re
 import string
 from collections.abc import Collection, Sequence
 from pathlib import Path
+from typing import cast
 
 import anthropic
 from pydantic import ValidationError
@@ -39,56 +40,36 @@ from league.models import (
 log = logging.getLogger(__name__)
 
 DECIDED_WORDS = ["decided", "decider", "decide"]
-# Gated words need a cited fact ID that contains one of the markers.
 GATED_WORDS: list[tuple[list[str], tuple[str, ...]]] = [
     (DECIDED_WORDS + ["won it", "blew it"], (".driver",)),
     (["upset"], (".upset",)),
     (["recent add", "waiver add", "free agent add", "new pickup"], (".move.", "W.adds")),
-    # The Lucky award names its own award, so a sentence that cites AW.lucky may say "lucky".
     (["lucky"], (".move.", "W.adds", "AW.lucky")),
     (["unlucky"], ("AW.unlucky",)),
     (["because", "thanks to", "cost", "sank", "carried"], (".driver", ".swing", ".dropswing")),
 ]
-# Each of these words may appear in one sentence of the page only.
 ONCE_PER_PAGE_WORDS = ["lucky", "unlucky"]
-# The awards chapter owns the word of each award the sheet holds, so the awards chapter can always name the award.
 AWARD_WORDS = {"lucky": "AW.lucky", "unlucky": "AW.unlucky"}
 AWARDS_CHAPTER = "awards"
-# A number written as a word escapes the digit check, so it must come from a cited fact's text.
-# "one" is left out: it is too common as a pronoun.
 NUMBER_WORDS = [
     "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
     "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
     "nineteen", "twenty", "dozen",
 ]
-# The tone prompt allows two numbers in a sentence. A record such as 9-7 or a percent such as 87% is one token.
 SENTENCE_NUMBER_LIMIT = 2
-# A game clock such as 3:06 in a hurt fact is one number, but its two parts are two tokens.
 CLOCK = re.compile(r"\d+:\d{2}\b")
-# A reaction sentence cites no fact, so it must be too short to hide a claim.
 REACTION_WORD_LIMIT = 8
-# The comma may have no space or a capital "Which"; the \b keeps "whichever" out.
 WHICH_TAIL = re.compile(r",\s*which\b", re.IGNORECASE)
-# Each chapter is one call, so a page-wide cap on this closer cannot hold. The closer is banned outright.
 AND_THATS_TAIL = re.compile(r",\s*and that(?:'|’)?s\b[^,]*$", re.IGNORECASE)
-# Two rankings teams whose first sentences share this many opening words read as one stock row.
 OPENER_WORDS = 3
-# The writer uses curly quotes and dashes, so the plain ASCII set alone misses them.
 OPENER_PUNCTUATION = string.punctuation + "“”‘’—"
-# A blurb this long needs one sentence with no number, so the prose does not read as a stat sheet.
 NUMBERLESS_MIN_SENTENCES = 3
-# A number that is read with a vowel sound: 8, 8.13, 80 to 89, 800, 11, 18, 11-1.
-# 110 and 180 read "a hundred and ...", so they keep "a".
 VOWEL_SOUND_NUMBER = r"8(?:[\d,.]*\d)?|1[18](?:\.\d+)?(?![\d,])"
 A_BEFORE_VOWEL_NUMBER = re.compile(rf"(?<!\w)a\s+({VOWEL_SOUND_NUMBER})", re.IGNORECASE)
-# A percent in prose, as "63%" or "63 percent". The odds-kind check reads these.
 ODDS_PERCENT = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:%|percent\b)")
-# "an" before any number; the number then must be one read with a vowel sound.
 AN_BEFORE_NUMBER = re.compile(r"(?<!\w)an\s+(\d(?:[\d,.]*\d)?)", re.IGNORECASE)
 
 
-# A web URL in a fact or a sentence is a citation. Its digits are part of the address, not a claim.
-# The last character is not a stop or a bracket, so "(https://a.com/x)." gives "https://a.com/x".
 URL = re.compile(r"https?://[^\s()\[\]<>]*[^\s()\[\]<>.,;:!?'\"]")
 
 
@@ -167,8 +148,6 @@ def page_word_feedback(used_words: Collection[str]) -> str | None:
 
 
 def remove_names(text: str, names: list[str]) -> str:
-    # Longest first, so "Tre Tucker" goes before any shorter name inside it. Whole words only,
-    # so an odd name such as "0" does not remove the digit from "100".
     for name in sorted(names, key=len, reverse=True):
         text = re.sub(_whole_pattern(name), " ", text)
     return text
@@ -217,13 +196,12 @@ def _week_numbers(sheet: FactSheet) -> set[str]:
     return {str(number), str(number + 1)}
 
 
-def reaction_failures(text: str, scope_names: list[str], scope_last: set[str]) -> list[str]:
+def reaction_failures(text: str, scope_names: list[str], scope_last: set[str | None]) -> list[str]:
     """The limits on a reaction sentence: no digit, no scope name, and fewer than 8 words."""
     failures = []
     if re.search(r"\d", text):
         failures.append("a reaction sentence has a digit; cite a fact or drop the number")
     named = [n for n in scope_names if whole_word(n, text)]
-    # A last name alone counts only with its capital, so "that hurts" is not Jalen Hurts.
     named += sorted(last for last in scope_last if last and re.search(_whole_pattern(last), text))
     if named:
         failures.append(f"a reaction sentence names {named[0]}; cite a fact or drop the name")
@@ -232,7 +210,6 @@ def reaction_failures(text: str, scope_names: list[str], scope_last: set[str]) -
     return failures
 
 
-# Digit tokens only, so a number word such as "twelve" is not counted. The number rule checks number words.
 def number_count(bare: str) -> int:
     """The numbers in a sentence. A record such as 9-7, a percent such as 87%, and a clock such as 3:06 count once each."""
     return len(CLOCK.findall(bare)) + len(NUMBER_TOKEN.findall(CLOCK.sub(" ", bare)))
@@ -294,7 +271,6 @@ def roster_tag_failures(blurb: Blurb, chapter: Chapter, sheet: FactSheet) -> lis
     for rid, name in teams.items():
         indexes = by_team[rid]
         if not indexes:
-            # A missing team has no sentence to point at, so the message points at the first, as the count check does.
             failures.append(f"[0] team {name} has no sentence; give every team 1 to 3 sentences")
             continue
         if len(indexes) > 3:
@@ -312,7 +288,6 @@ def opener_failures(blurb: Blurb, chapter: Chapter, sheet: FactSheet) -> list[st
     """
     teams = {int(fid.split(".")[1]): sheet.facts[fid].teams[0] for fid in chapter.fact_ids if fid.startswith("PR.")}
     seen: dict[tuple[str, ...], int] = {}
-    # A team whose opener fails never enters `seen`, so a separate set keeps its later sentences out.
     opened: set[int] = set()
     failures = []
     for i, sentence in enumerate(blurb.sentences):
@@ -320,7 +295,6 @@ def opener_failures(blurb: Blurb, chapter: Chapter, sheet: FactSheet) -> list[st
         if rid not in teams or rid in opened:
             continue
         opened.add(rid)
-        # Case and edge punctuation do not make an opener different: "Despite 2," matches "despite 2".
         words = tuple(w.strip(OPENER_PUNCTUATION) for w in sentence.text.lower().split()[:OPENER_WORDS])
         if words in seen:
             failures.append(
@@ -337,21 +311,15 @@ def code_check(
 ) -> list[str]:
     """The code rules on one blurb. `used_words` are the once-per-page words that another chapter already said."""
     failures: list[str] = []
-    # A callback fact of another chapter is a fact of this blurb too.
     in_chapter = {*chapter.fact_ids, *chapter.callback_ids}
     league_teams = {t for f in sheet.facts.values() for t in f.teams}
     league_players = {p for c in sheet.chapters for p in c.scope_players}
     scope_names = [*chapter.scope_teams, *chapter.scope_players]
     in_scope_last = {last_name(p) for p in chapter.scope_players}
-    # The last word of a two-word last name, such as "Brown" in "St. Brown", is in the blurb with it.
     in_scope_last_words = {last.split()[-1] for last in in_scope_last if last}
-    # Lowercase, because whole_word ignores case.
     scope_team_words = {w.lower() for t in chapter.scope_teams for w in t.split()}
-    # A defense is named for its NFL team, so "Washington" in "the Washington defense" is not Parker Washington.
-    # The position tag "(DEF," in a chapter fact marks a defense.
     defense_words = {w.lower() for p in chapter.scope_players for w in p.split()
                      if any(f"{p} (DEF," in sheet.facts[fid].text for fid in chapter.fact_ids if fid in sheet.facts)}
-    # The banned lists live in the vocabulary prompt, so the writer and the check read the same words.
     banned = _banned(prompts_dir, "## Banned words")
     banned_phrases = _banned(prompts_dir, "## Banned phrases")
     always_allowed = _week_numbers(sheet)
@@ -359,7 +327,6 @@ def code_check(
     bares: list[str] = []
 
     for i, sentence in enumerate(blurb.sentences):
-        # A sentence with no fact IDs is a reaction. A blurb may hold one, or as many as its chapter allows.
         if not sentence.fact_ids:
             reactions += 1
             if reactions > chapter.max_reactions and chapter.max_reactions == 1:
@@ -377,14 +344,11 @@ def code_check(
                 failures.append(f"[{i}] fact ID {fid} is not in this chapter")
         cited = _numbers(valid_ids, sheet)
 
-        # Digits inside a name ("Pukancun on 3") or inside a URL are not numbers.
         bare = remove_names(without_urls(sentence.text), scope_names)
         bares.append(bare)
         cited_text = " ".join(sheet.facts[fid].text for fid in valid_ids)
         ids = ", ".join(sentence.fact_ids)
         for message in number_failures(bare, cited | always_allowed, cited_text):
-            # A digit failure names the cited IDs, so the rewrite sees the facts that the check used.
-            # A reaction sentence cites no IDs, so it gets no suffix.
             suffix = "" if message.startswith("number word") or not ids else f" {ids}"
             failures.append(f"[{i}] {message}{suffix}")
 
@@ -394,7 +358,6 @@ def code_check(
         failures += [f"[{i}] {m}" for m in article_failures(sentence.text)]
         failures += [f"[{i}] {m}" for m in odds_kind_failures(bare, sentence.text, valid_ids, sheet)]
 
-        # A fact ID belongs in fact_ids. Any bracket in the text is a leaked ID or a stray mark.
         if "[" in sentence.text:
             failures.append(f"[{i}] the text has a '[': put fact IDs in fact_ids only")
 
@@ -404,15 +367,11 @@ def code_check(
 
         for player in sorted(league_players - set(chapter.scope_players)):
             last = last_name(player)
-            # A last name shared with an in-scope player is ambiguous, so it passes.
-            # A word of a scope team name, such as "Love" for All You Need Is Love, is not a player match.
-            # A word of a scope defense name, such as "Washington" for Washington Commanders, is not one either.
             skip = (not last or last in in_scope_last or last in in_scope_last_words
                     or last.lower() in scope_team_words or last.lower() in defense_words)
-            if player in bare or (not skip and whole_word(last, bare)):
+            if player in bare or (last and not skip and whole_word(last, bare)):
                 failures.append(f"[{i}] player {player} is not on a team in this chapter")
 
-        # Names are stripped first: a team called "Lucky Lambs" is not the word "lucky".
         for word in banned:
             if whole_word(word, bare):
                 failures.append(f"[{i}] banned word '{word}'")
@@ -428,19 +387,14 @@ def code_check(
                     needs = " or ".join(markers)
                     failures.append(f"[{i}] '{word}' needs a cited {needs} fact")
 
-    # The writer prompt allows "lucky" once per page and "unlucky" once per page. A prompt rule holds most weeks,
-    # but a count holds every week.
-    # The count reads the text with names removed, and the whole-word match keeps "unlucky" out of "lucky".
     for word in ONCE_PER_PAGE_WORDS:
         said = [i for i, bare in enumerate(bares) if word in once_words(bare)]
         if len(said) > 1:
             where = ", ".join(f"[{i}]" for i in said[:-1]) + f" and [{said[-1]}]"
             failures.append(f"[{said[1]}] sentences {where} say '{word}'; a page may say it once")
-        # The build writes the chapters one at a time, so it passes in the words that the other chapters used.
         if said and word in used_words:
             failures.append(f"[{said[0]}] says '{word}', but another chapter of this page already did")
 
-    # The 12-team chapters name many teams, so only a chapter about one or two teams gets this check.
     if two_team_chapter(chapter.key):
         for i, team, mentions in repeated_teams([s.text for s in blurb.sentences], chapter.scope_teams):
             failures.append(repeat_failure(f"[{i}] the blurb", team, mentions))
@@ -449,20 +403,17 @@ def code_check(
         failures += roster_tag_failures(blurb, chapter, sheet)
         failures += opener_failures(blurb, chapter, sheet)
 
-    # The turn is the game story of a recap. Without this check, the Matchup of the Week recap skips it as headline.
     if chapter.key.startswith("recap_"):
         cited_ids = {fid for s in blurb.sentences for fid in s.fact_ids}
         for fid in chapter.fact_ids:
             if fid.endswith(".turn") and fid not in cited_ids:
                 failures.append(f"[0] the chapter holds the turn fact {fid}; cite it and tell the turn")
 
-    # A required ID is a why of one roster, so it counts only in a sentence tagged with that roster.
     for fid in chapter.required:
         rid = int(fid.split(".")[1])
         if not any(fid in s.fact_ids and s.roster_id == rid for s in blurb.sentences):
             failures.append(f"[0] required fact {fid} is not cited")
 
-    # The ", which" tail is the stock joke shape, so a blurb gets one.
     tails = [i for i, s in enumerate(blurb.sentences) if WHICH_TAIL.search(s.text)]
     if len(tails) > 1:
         failures.append(f"[{tails[1]}] {len(tails)} sentences have a ', which' tail; a blurb may hold one")
@@ -471,11 +422,9 @@ def code_check(
         if AND_THATS_TAIL.search(sentence.text):
             failures.append(f"[{i}] the sentence ends in \", and that's X\"; that closer is banned")
 
-    # The rankings chapter is twelve short team rows, and each row opens on a rank, so it skips the mix.
     if chapter.key != RANKINGS_CHAPTER:
         failures += numberless_failures(bares)
 
-    # A chapter with one reaction already needs a cited sentence once it has two. A chapter with more needs this line.
     if chapter.max_reactions > 1 and blurb.sentences and reactions == len(blurb.sentences):
         failures.append("[0] the blurb cites no fact; cite a fact in its first sentence")
 
@@ -494,11 +443,8 @@ def code_check(
 def build_verifier_prompt(
     blurb: Blurb, chapter: Chapter, sheet: FactSheet, *, prompts_dir: Path, terms: Sequence[str] = (),
 ) -> tuple[str, str]:
-    # The vocabulary and its extra terms come first so the verifier judges stat terms by the writer's definitions.
     system = "\n\n".join([with_terms(load_prompt(prompts_dir, "vocabulary.md"), terms),
                            load_prompt(prompts_dir, "verifier.md")])
-    # The verifier sees every chapter fact, cited or not, so a true claim with a missed
-    # citation is not judged false. Facts outside the chapter never reach it.
     lines = [
         f"Chapter: {chapter.title}",
         "",
@@ -522,7 +468,7 @@ def claude_verify(
     terms: Sequence[str] = (),
 ) -> list[Verdict]:
     system, user = build_verifier_prompt(blurb, chapter, sheet, prompts_dir=prompts_dir, terms=terms)
-    verdicts = call(system, user, VerifyOut).verdicts
+    verdicts = cast(VerifyOut, call(system, user, VerifyOut)).verdicts
     n, m = len(verdicts), len(blurb.sentences)
     if n != m:
         reason = f"verifier returned {n} verdicts for {m} sentences"
@@ -563,7 +509,6 @@ def _code_and_jev_check(
     """The attempt before the Claude check: its sentences, its code failures, and its Jev check. It has not passed."""
     sentences = [s.text for s in blurb.sentences]
     failures = code_check(blurb, chapter, sheet, used_words, prompts_dir=prompts_dir)
-    # A code failure is final, so skip the paid Claude call and the Jev check.
     if failures:
         return VerifyResult(chapter=chapter.key, code_failures=failures, verdicts=[], passed=False,
                             sentences=sentences)
@@ -579,7 +524,6 @@ def _with_claude_verdicts(
 ) -> VerifyResult:
     """The attempt with its Claude verdicts. Raises one of CHECK_ERRORS when the Claude check fails."""
     verdicts = claude_verify(blurb, chapter, sheet, call, prompts_dir=prompts_dir, terms=terms)
-    # `passed` reads the Claude verdicts only. A Jev answer passes no check alone (ADR 0029).
     return result.model_copy(update={"verdicts": verdicts, "passed": all(v.supported for v in verdicts)})
 
 
@@ -602,7 +546,6 @@ def write_and_verify(
     Jev check. The weekly build passes the real adapter.
     """
     results: list[VerifyResult] = []
-    # The used words go to every attempt, so a retry for another failure still hears them.
     page_words = page_word_feedback(used_words)
     feedback = None
     for attempt in (1, 2):
@@ -610,7 +553,6 @@ def write_and_verify(
             blurb = write_blurb(chapter, sheet, call, feedback, page_words, attempt, prompts_dir=prompts_dir,
                                 terms=terms)
         except (RefusalError, WriterError, ValidationError, anthropic.AnthropicError) as err:
-            # A writer error is a failed attempt, not a crash of the whole report.
             log.warning("writer failed for %s: %s", chapter.key, err)
             result = VerifyResult(
                 chapter=chapter.key,
@@ -619,7 +561,6 @@ def write_and_verify(
                 passed=False,
             )
         else:
-            # The two steps of verify_blurb, so a failed Claude check keeps the sentences and the Jev check.
             result = _code_and_jev_check(blurb, chapter, sheet, used_words, prompts_dir=prompts_dir, terms=terms,
                                          jev=jev)
             if not result.code_failures:
@@ -627,7 +568,6 @@ def write_and_verify(
                     result = _with_claude_verdicts(result, blurb, chapter, sheet, call, prompts_dir=prompts_dir,
                                                    terms=terms)
                 except CHECK_ERRORS as err:
-                    # One bad verifier response must degrade to the template, not crash the build.
                     log.warning("verifier failed for %s: %s", chapter.key, err)
                     result = result.model_copy(update={"code_failures": [f"verifier error: {err}"]})
             if result.passed:

@@ -47,6 +47,10 @@ _Avoid_: Sidebar, table of contents, TOC, outline
 One part of a page under its heading, such as Awards of the week page. "Card" names a plain surface, and "Tile" names a small card with one number.
 _Avoid_: Section, block, panel, black chapter, dark chapter
 
+**Edition**:
+The ordered list of the chapters of one weekly report. The page and the chapter rail read the same list, and the pipeline writes facts and text only for its chapters. The regular edition is the page of a regular week. The playoff edition is the page of a week after the last regular week: the brackets, the awards, the position leaders, next week, and in the last week the champion and the final places. A `page.json` with no `edition` key is regular. The code names one entry of the list a section (ADR 0047).
+_Avoid_: Layout, template, variant, mode
+
 **Sheet**:
 The panel that moves in from an edge over the dimmed page, such as the team list, the player picker of the analyzer, and the menu sheet. The pipeline term is "Fact sheet". `Drawer` names the ui-sdk part in code only.
 _Avoid_: Drawer, modal, overlay
@@ -442,6 +446,31 @@ A team that cannot reach the wins of the last playoff spot with 2 wins every wee
 code and "Out" on the page.
 For a player, the page writes "listed Out" or names the injury.
 _Avoid_: eliminated, dead
+
+**Winners bracket**:
+The playoff bracket of the teams in the playoff spots, from the week after the last regular week. The higher score
+goes on. A tie goes to the higher seed. The top seeds have a bye in round 1. The build takes each game of a playoff
+week from the brackets and never from the Sleeper pairs of that week, because Sleeper corrects them late. With new
+pairs after round 1, the top seed left meets the lowest seed left.
+_Avoid_: playoffs (alone, for the bracket), championship bracket
+
+**Toilet bowl**:
+The losers bracket of the teams outside the playoff spots. The lower score goes on, toward last place, and Sleeper
+marks that team as the winner. A tie waits for the result of Sleeper. With new pairs after round 1, the lowest seed
+meets the best seed left. The code names it the losers bracket.
+_Avoid_: consolation bracket (that is a bracket where the higher score goes on), loser's bracket, win (for the team
+that goes on)
+
+**Place game**:
+A bracket game that decides a final place, such as the game for 3rd place. The final of the winners bracket decides
+1st place, and the final of the toilet bowl decides last place.
+_Avoid_: consolation game, final (alone)
+
+**Final places**:
+The place of each team from 1 to 12 after the last week of the season, from the place games of both brackets. A
+result that Sleeper set wins over the scores, and the build logs the difference. Records, ranks, and the season
+files stop at the last regular week, so no playoff game changes a record.
+_Avoid_: final standings (the standings stop at the last regular week), final rank
 
 ### The page
 
@@ -1414,7 +1443,7 @@ One run of `bin/verify smoke` that drives the recipe of each feature that a chan
 _Avoid_: Smoke test, verify step, sanity check, manual test
 
 **Property run**:
-One run of `bin/verify property-run`: Bombadil explores the built site of one client with random actions for a time limit, and checks each property of `apps/site/properties/spec.ts` in each state. It calls no model and gates no PR (ADR 0044).
+One run of `bin/verify property-run`: Bombadil explores the built site of one client with random actions for a time limit, and checks each property of `apps/site/properties/spec.ts` in each state. It calls no model. `4ag:build` and `4ag:fix` run it two times after the smoke run of a change to the site or the API, and a red run stops the section. No CI job runs it (ADR 0049).
 _Avoid_: Fuzz run, monkey test, chaos test
 
 **Upkeep run**:

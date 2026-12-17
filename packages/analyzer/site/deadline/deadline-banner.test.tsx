@@ -1,10 +1,5 @@
-/**
- * Tests of the Deadline banner: its text in each phase, its tick, its one button, and the Trade Wire sheet it opens.
- * The clock and the route answer are fixed inputs: the real Lock of CPC and the real answer of leg 9, which holds trade W.
- */
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock, setSystemTime, spyOn } from "bun:test";
-// The jsdom stand-ins that the Drawer of the sheet needs.
 import "@cpc/design/ui/sheet-jsdom";
 import type { ApiTarget } from "../lib/api";
 import { fakeClock } from "../lib/fake-clock";
@@ -15,7 +10,6 @@ const LOCK = Date.parse("2026-11-24T00:00:00-05:00");
 const TARGET: ApiTarget = { url: "https://api.example.test", client: "cpc", season: 2026 };
 const GRADE = "/analyze/?mode=grade";
 const FIND = "/analyze/?mode=find";
-// Trade W, in which roster 4 sends $5 of FAAB to roster 8, and the other trade of leg 9.
 const TRADE_W = "1424578776058155008";
 const OTHER = "1425209111854747648";
 const EMPTY = { leg: 11, trades: [] };
@@ -24,7 +18,6 @@ const onlyOther = {
   trades: WEEK_9.trades.filter((trade) => trade.transaction_id === OTHER),
 };
 
-/* The answer that the route gives now. A test changes it to show a new trade or a failed read. */
 let answer: { status: number; body: unknown };
 let fetchStub: ReturnType<typeof mock>;
 let hidden = false;
@@ -43,7 +36,6 @@ beforeEach(() => {
   localStorage.setItem("cpc.passphrase", "league-word");
 });
 
-/* The fake clock of the test, so the countdown and the reads of the Trade Wire move only when the test moves them. */
 let clock: ReturnType<typeof fakeClock> | null = null;
 
 afterEach(() => {
@@ -53,7 +45,6 @@ afterEach(() => {
   localStorage.clear();
 });
 
-/* Lets the answer of each call that went out reach the page. */
 async function settle() {
   await act(async () => {
     await Promise.resolve();
@@ -63,7 +54,6 @@ async function settle() {
   });
 }
 
-/* The banner at the time `iso`, after its first tick and its first read of the Trade Wire. */
 async function bannerAt(iso: string, findHref: string | null = FIND) {
   clock ??= fakeClock();
   clock.setTime(new Date(iso));
@@ -75,7 +65,6 @@ async function bannerAt(iso: string, findHref: string | null = FIND) {
   return view;
 }
 
-/* Moves the clock on `ms`, and lets each read that went out answer. */
 async function wait(ms: number) {
   act(() => clock!.advance(ms));
   await settle();
@@ -268,7 +257,6 @@ describe("the Trade Wire", () => {
 
   it("counts the seconds from the read, so the line reads 3s at 3 s after a read off the second (AT-21)", async () => {
     await bannerAt("2026-11-21T09:55:00-05:00");
-    // The sheet opens 400 ms after the read, so a tick that starts at the open lags the read by 400 ms.
     await wait(400);
     fireEvent.click(trigger());
     expect(sheet().textContent).toContain("Updated 0s ago");
@@ -278,7 +266,6 @@ describe("the Trade Wire", () => {
     expect(sheet().textContent).toContain("Updated 1s ago");
     await wait(2000);
     expect(sheet().textContent).toContain("Updated 3s ago");
-    // The poll reads again at 10 s, and the count starts again at that read.
     await wait(7000);
     expect(sheet().textContent).toContain("Updated 0s ago");
     await wait(3000);
@@ -302,7 +289,6 @@ describe("the Trade Wire", () => {
 
   it("stops the poll at the Lock (AT-22)", async () => {
     await bannerAt("2026-11-23T23:59:45-05:00");
-    // The first read, then one poll before the trade deadline. The banner leaves at the Lock, and the poll ends with it.
     await wait(10_000);
     await wait(5_000);
     expect(document.querySelector("[data-deadline-banner]")).toBeNull();

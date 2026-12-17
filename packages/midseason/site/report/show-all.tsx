@@ -1,16 +1,10 @@
-/**
- * A long list of the report: its first 5 rows, then a "Show all" control that opens the rest (PRD, "Long lists").
- * It is a client component, because the open list is state. A list of 5 rows or fewer shows no control.
- * The list grows in place, so the Collapsible has no panel, and Show all names the list it opens.
- */
 "use client";
 
 import { Collapsible, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "@cpc/design/lib/utils";
 
-/* The rows that a long list shows before the reader opens it. */
-export const FIRST_ROWS = 5;
+const FIRST_ROWS = 5;
 
 export function ShowAll({
   label,
@@ -29,8 +23,6 @@ export function ShowAll({
       <ol id={listId} aria-label={label} className={cn("m-0 list-none p-0", className)}>
         {open || !long ? rows : rows.slice(0, FIRST_ROWS)}
       </ol>
-      {/* A mono text control with a chevron and no border (decision ticket 15). The chevron turns by a CSS transition,
-          so the reduced-motion rule of globals.css stops the turn. */}
       {long && (
         <CollapsibleTrigger
           aria-controls={listId}

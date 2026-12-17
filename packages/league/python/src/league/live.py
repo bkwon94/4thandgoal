@@ -52,8 +52,6 @@ from league.tunables import FAST_SOURCES_MAX_AGE_SECONDS, TEAMS_CACHE_SECONDS
 
 logger = logging.getLogger(__name__)
 
-# The Sleeper fetch takes the league id. It gives the raw data and the fetch time. The adapter holds its cache dir.
-# It has the shape of Provider.fetch_live. Each fetcher here stays a callable, so a test fakes one fetch, not five.
 SleeperFetcher = Callable[[str], tuple[RawWeek, datetime]]
 class ChartReader(Protocol):
     """The chart read: the NFL data folder, the season start, the chart week, the player lines, the chart of the
@@ -63,21 +61,14 @@ class ChartReader(Protocol):
                  chart: str, season: int) -> ChartValues | None: ...
 
 
-# The projections fetch takes the season, the raw week, the last regular week, and the points key. It gives the
-# projections ahead of that week. It has the shape of Provider.fetch_projections.
 ProjectionsFetcher = Callable[[int, int, int, str], list[RawAheadWeek]]
 
-# The nflverse sources that the grade reads now, with the plain name the snapshot gives each one.
-# The injuries file, the expected points file, the weekly player file, and the team stats file are here because on Fly
-# no weekly build downloads them.
 REFRESHED_SOURCES = (
     ("schedules", SCHEDULES_URL), ("depth charts", DEPTH_CHARTS_URL), ("id map", FFIDS_URL),
     ("injuries", INJURIES_URL), ("expected points", FFOPPORTUNITY_URL), ("player weeks", STATS_PLAYER_URL),
     ("team stats", STATS_TEAM_URL),
 )
-# The fast sources change on game days, so they refresh sooner than the others.
 FAST_SOURCES = ("injuries", "player weeks")
-# The last week of the NFL regular season. No trade window opens after its cutoff.
 LAST_REGULAR_SEASON_WEEK = 18
 
 
@@ -107,15 +98,11 @@ def _refresh(
     refreshed, stale = [], []
     for name, url in REFRESHED_SOURCES:
         path = cache_path(cache_dir, url, season)
-        # A changed time on the file shows a fetch that wrote it. A failed fetch leaves the time as it was.
         before = _mtime(path)
-        # download keeps a fresh file, and on a failure it keeps the stale one, so the old cache stays in place.
         source_max_age = max_age_seconds
         if name in FAST_SOURCES:
             source_max_age = min(max_age_seconds, FAST_SOURCES_MAX_AGE_SECONDS)
         kept = download(url.format(season=season), path, max_age_seconds=source_max_age, fetch=fetch)
-        # The age is of the file on disk, so it uses the clock of the disk and not the `now` of the request.
-        # Stale always means older than a day, so a forced refresh that fails on a newer file is not stale.
         if kept is None or not is_fresh(path):
             stale.append(name)
         elif _mtime(path) != before:
@@ -168,7 +155,6 @@ class ProjectionsCache:
             return ahead
 
 
-# The projections change at most a few times a day, so the window of the teams answer is short enough.
 PROJECTIONS_CACHE = ProjectionsCache(TEAMS_CACHE_SECONDS)
 
 
@@ -176,12 +162,9 @@ PROJECTIONS_CACHE = ProjectionsCache(TEAMS_CACHE_SECONDS)
 class RefreshResult:
     """What one refresh of the slow sources did, and the chart of the trade window that it read."""
 
-    # The sources that the run fetched again, and the history weeks that it saved.
     refreshed: list[str]
-    # The sources that are still older than a day, the history when its fetch failed, or the chart when its read raised.
     stale: list[str]
     trade_week: int
-    # None when the trade window week has no good chart, or when the run skipped the chart.
     chart: ChartValues | None
 
 
@@ -275,25 +258,20 @@ def refresh_sources(
     `fetch_past` downloads the past season player files that the cache lacks, and never downloads one twice. It has no
     default, so a test of another source makes no call. The CLI and the API pass the real download.
     """
-    # The trade week is the chart week of the trade window, not Sleeper's display_week.
-    # On a Monday night they match. On the Tuesday after the cutoff, Sleeper still shows the week before.
+    # WARNING: Sleeper display_week still shows the past week on the Tuesday after the cutoff, so the chart window gives the trade week.
     trade_week = window_week(week.season_start, now, client.tz)
     refreshed, stale = _refresh(nflverse_cache_dir(client.nfl_dir), season, fetch_nflverse, max_age_seconds)
     if fetch_past is not None:
         refreshed.extend(f"past season {past}"
                          for past in fetch_past_seasons(nflverse_cache_dir(client.nfl_dir), season, fetch_past))
-    # Past weeks never change, so the fetch gets only a week that is not saved.
-    # A failure leaves a gap that the facts skip.
-    # The inputs end at the week before the trade week. The raw data of this run gives its own week, so no fetch does.
     try:
-        saved = fetch_history(client.league_id(season), season, min(trade_week, week.week) - 1,
+        saved = fetch_history(client.league_id(season), season,
+                              min(trade_week - 1, week.week - 1, client.settings.last_regular_week),
                               history_root(client.folder, season), fetch=fetch_history_week)
         refreshed.extend(f"history week {saved_week}" for saved_week in saved)
     except httpx.HTTPError as error:
         logger.warning("History refresh failed (%s), so the saved weeks stand", error)
         stale.append("history")
-    # The chart is the one of the trade window, which can be a week ahead of the last scored week.
-    # The chart read caches its result per week, so a refresh before the first request saves that request the read.
     chart = None
     if read_chart is not None and client.chart is not None:
         chart, failed = _read_chart(read_chart, client.nfl_dir, week.season_start, trade_week, week_lines(week),
@@ -353,20 +331,14 @@ def live_snapshot(
     trade_week = result.trade_week
     stale = list(result.stale)
     root = history_root(client.folder, season)
-    # On the Tuesday after the cutoff, Sleeper still shows week N-1, and only this raw data holds it.
-    # The points allowed read the history on disk, so week N-1 goes there before the slow sources load.
-    # The weekly build saves the same week later and overwrites these files with the same data.
-    # A Sleeper outage gives empty stats, so an empty week is not saved over a good saved copy.
-    # A failed write must not stop the request, so the snapshot builds and notes the history as stale.
-    if week.week == trade_week - 1 and raw.stats:
+    # WARNING: A Sleeper outage gives empty stats, so the raw.stats check keeps an empty week off a good saved copy.
+    if week.week == trade_week - 1 and raw.stats and week.week <= client.settings.last_regular_week:
         try:
             save_raw_to_history(raw, history_week_dir(root, week.week))
         except OSError as error:
             logger.warning("Week %d not saved to history (%s), so the saved weeks stand", week.week, error)
             if "history" not in stale:
                 stale.append("history")
-    # Only the grade reads the projections ahead, so this route fetches them and the rosters route does not.
-    # A fetcher that gives them already, as a saved week's raw data does, needs no fetch here.
     if raw.projections_ahead is None:
         last = (client.settings.last_regular_week if week.week < client.settings.last_regular_week
                 else client.settings.last_season_week)
@@ -390,6 +362,5 @@ def live_rosters_snapshot(
     if sleeper_left(season, week, client):
         return _left_snapshot(season, client)
     _check_season(season, week)
-    # No refresh ran, so no source goes in the stale list here. The build still notes a gap in the saved history.
     return _build_live(season, raw, fetched, window_week(week.season_start, now, client.tz), None, [],
                        now, client)

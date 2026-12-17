@@ -1,7 +1,3 @@
-/**
- * Tests of the type check of a Next build.
- * A build skips its type check only when SKIP_BUILD_TYPES says so, so a deploy build always runs it.
- */
 import { beforeEach, describe, expect, it } from "bun:test";
 import { resetModules } from "../test/reset-modules.ts";
 import { stubEnv } from "../test/stubs.ts";

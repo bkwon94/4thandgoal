@@ -30,6 +30,7 @@ def _drop_fact(c: Context, d: DropLine) -> list[Fact]:
         text = f"{line.name} dropped {n(d.drops)} of {n(d.targets)} targets this week."
     out = [fact(f"D.{d.player_id}", text, n, [team], [line.name])]
     if d.value is not None:
+        assert d.end_zone is not None
         n = Nums()
         text = (
             f"{line.name}'s drops were worth about {n(d.value)} points by the drop value method, "
@@ -95,7 +96,6 @@ def injury_facts_nfl(c: Context) -> list[Fact]:
         n = Nums()
         if week in weeks:
             text = f"{line.name} has been on the NFL injury report {weeks_text(sum(w <= week for w in weeks), n)}."
-        # A return claim needs proof of play: nflverse only lists the injured, so a gap alone is not a return.
         elif week - 1 in weeks and c.week.stats.get(pid, {}).get("gp", 0) > 0:
             earlier = weeks_text(sum(w < week for w in weeks), n, "earlier ")
             text = f"{line.name} was on the NFL injury report in {earlier} this season and plays this week."

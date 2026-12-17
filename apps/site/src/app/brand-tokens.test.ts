@@ -1,7 +1,3 @@
-/**
- * Holds the color tokens to their role names and to the CPC values, and the fonts and the radii to the look. The colors come
- * from clients/cpc/brand.toml through the brand CSS of the design package, and globals.css adds the tokens that no brand sets (AT-8).
- */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "smol-toml";
@@ -23,7 +19,6 @@ function declarations(block: string): Map<string, string> {
   return map;
 }
 
-/* The text of each block that starts at the opener, by brace depth. */
 function blocksAt(css: string, opener: RegExp): string[] {
   const blocks: string[] = [];
   for (const match of css.matchAll(new RegExp(opener, "g"))) {
@@ -46,14 +41,12 @@ function resolve(value: string, map: Map<string, string>): string {
   );
 }
 
-/* A short hex such as #fff and its long form #ffffff are one color, so each hex compares in its long form. */
 function longHex(value: string): string {
   return value
     .toLowerCase()
     .replace(/#([0-9a-f])([0-9a-f])([0-9a-f])(?![0-9a-f])/g, "#$1$1$2$2$3$3");
 }
 
-/* The resolved color tokens of one stylesheet, light and dark. The .dark blocks re-point the light set. */
 function themesOf(css: string): (theme: "light" | "dark", token: string) => string {
   let stripped = css.replace(/\/\*[\s\S]*?\*\//g, "");
   for (const block of blocksAt(stripped, /@theme inline/)) stripped = stripped.replace(block, "");
@@ -73,7 +66,6 @@ function themesOf(css: string): (theme: "light" | "dark", token: string) => stri
 
 const value = themesOf(CSS);
 
-/* The resolved value of each color token of CPC, light and dark. The key is the token name. */
 const CPC: Record<string, [string, string]> = {
   accent: ["#b8342a", "#b8342a"],
   band: ["#141414", "#141414"],
@@ -110,7 +102,6 @@ describe("the color tokens of the site", () => {
   });
 });
 
-/* Each client folder with a brand. The scene of the hero reads its colors once at mount, so a client that is added later is held too. */
 const BRAND_CLIENTS = readdirSync(join(ROOT, "clients")).filter((slug) => {
   try {
     readFileSync(join(ROOT, "clients", slug, "brand.toml"));
@@ -122,11 +113,9 @@ const BRAND_CLIENTS = readdirSync(join(ROOT, "clients")).filter((slug) => {
 
 describe("the three colors of the hero scene (decision 03)", () => {
   it("finds the brand of each client", () => {
-    // An empty list would pass with no brand read.
     expect(BRAND_CLIENTS).toEqual(expect.arrayContaining(["cpc", "norcal"]));
   });
 
-  // The canvas reads accent, on-dark, and on-dark-muted once at mount. Equal sets keep that read right after a theme switch.
   it.each(BRAND_CLIENTS)(
     "keeps accent, on-dark, and on-dark-muted equal in the light and the dark set of %s",
     (slug) => {
@@ -141,8 +130,6 @@ describe("the three colors of the hero scene (decision 03)", () => {
   );
 });
 
-/* The look of the front door: the "Night" look of decision 07 in dark, the brand look in light. Each value mixes the
-   roles of the brand of the client, so each client keeps its own accent and surfaces in both themes (AT-45). */
 describe("the look of the front door in the brand of each client (AT-45 of front-door)", () => {
   it.each(BRAND_CLIENTS)(
     "derives the glass, the hairline, the halo, and the team name from the brand of %s",
@@ -155,7 +142,6 @@ describe("the look of the front door in the brand of each client (AT-45 of front
         expect(door(theme, "door-glass"), `${theme} glass`).toContain(door(theme, "card"));
         expect(door(theme, "door-halo"), `${theme} halo`).toContain(door(theme, "accent"));
       }
-      // Light keeps the rule and the ink of the brand. Dark takes a hairline of the ink and the accent ink for the name.
       expect(door("light", "door-hair")).toBe(door("light", "rule"));
       expect(door("dark", "door-hair")).toContain(door("dark", "ink"));
       expect(door("light", "door-name")).toBe(door("light", "ink"));
@@ -177,7 +163,6 @@ describe("the look of the front door in the brand of each client (AT-45 of front
   });
 });
 
-/* The @theme static block of globals.css, where the look keeps its tokens beside the spacing and the type scale. */
 const LOOK = declarations(
   blocksAt(GLOBALS.replace(/\/\*[\s\S]*?\*\//g, ""), /@theme static/)[0] ?? "",
 );
@@ -194,7 +179,6 @@ describe("the fonts and the radii of the look", () => {
     expect(LOOK.get("--radius-card")).toBe("20px");
     expect(LOOK.get("--radius-tile")).toBe("18px");
     expect(LOOK.get("--radius-pill")).toBe("9999px");
-    // rounded-sm paints the tags and the bars, so it takes the pill.
     expect(LOOK.get("--radius-sm")).toBe("var(--radius-pill)");
   });
 
@@ -203,7 +187,6 @@ describe("the fonts and the radii of the look", () => {
   });
 });
 
-/* The text of globals.css with no comments, so a rule in a comment never counts. */
 const RULES = GLOBALS.replace(/\/\*[\s\S]*?\*\//g, "");
 
 describe("the motion of the look (AT-7, AT-8)", () => {
@@ -226,7 +209,6 @@ describe("the motion of the look (AT-7, AT-8)", () => {
   });
 });
 
-/* Lists the files of src with a class or a token of an old color name. The names are built from parts so this file does not match itself. */
 const OLD_NAMES = ["re" + "d", "bl" + "k", "gr" + "y", "wh" + "t"];
 
 describe("the source of the site (AT-8)", () => {
@@ -245,8 +227,6 @@ describe("the source of the site (AT-8)", () => {
   });
 });
 
-/* The site self-hosts its fonts with next/font/local. next/font/google fetches from Google at each build, so it is banned
-   with the outside font hosts and any remote url of a stylesheet. */
 const OUTSIDE_FONT =
   /next\/font\/google|fonts\.googleapis|fonts\.gstatic|use\.typekit|url\(\s*["']?(https?:)?\/\//;
 

@@ -1,0 +1,48 @@
+- Root: a new root script under `scripts/` or `bin/` is a `.mjs` file, not Python. The rule table row holds the rule. `scripts/python-rule.mjs`
+- Root: a new root script has a `bun:test` test beside it. The rule table row holds the rule. `scripts/script-test-rule.mjs`
+- Root: set no retry in a config; `retry_rule.py` fails on a Playwright `retries`, a Bun retry, a `--retry` flag, a `retry` option, and `pytest-rerunfailures`. `scripts/retry_rule.py`
+- Root: the root script tests always run, and staged paths select which workspace members to check. `Makefile`
+- Pipeline: the root `uv.lock` holds the locked versions of the whole uv workspace. `uv.lock`
+- Pipeline: the hook runs `make check-fast` (Commands, Check). `.pre-commit-config.yaml`
+- Pipeline: each league target needs the client slug. `apps/pipeline/Makefile`
+- Pipeline: `docs/agents/state.md` lists each open feature, its next ticket, and its hold (section Where the work sits). `AGENTS.md`
+- Pipeline: `uv run pytest` skips tests marked `live`. `apps/pipeline/pyproject.toml`
+- Pipeline: a test marked `live` calls a real external API. `apps/pipeline/pyproject.toml`
+- Pipeline: the prek hook runs `make check-fast` on each commit (Tests). `.pre-commit-config.yaml`
+- Pipeline: prose follows Simplified Technical English (section House style). `AGENTS.md`
+- Pipeline: the issue tracker is local markdown under `.scratch/<feature>/`, see `docs/agents/issue-tracker.md`. `AGENTS.md`
+- Site: the `prebuild` step checks `client.toml` and writes the generated files. `apps/site/scripts/client-build.mjs`
+- Site: `pnpm test` runs `pnpm test:bun`. `apps/site/package.json`
+- Site: `scripts/bun-test.mjs` runs `bun test --isolate` from `apps/site` on `src/`, `scripts/`, `test/`, `properties/`, and the `site/` folder of each package. `apps/site/scripts/bun-test.mjs`
+- Site: with `--isolate`, each file has its own global, module registry, and window. The happy-dom bullet on `bun test --isolate` holds it. `apps/site/AGENTS.md`
+- Site: the preload `test/preload.ts` gives happy-dom, and `bunfig.toml` of `apps/site` loads it. `apps/site/bunfig.toml`
+- Site: the shard split uses the time of each file in `bun-test-timings.json`. `apps/site/scripts/test-scope.mjs`
+- Site: `BUN_TEST_BASE` adds `bun test --changed=<ref>`, and a diff that names a file of `FULL_SUITE_FILES` runs the full suite. `apps/site/scripts/test-scope.mjs`
+- Site: `check:floor` runs the parallel pass, then the tests tagged `@timing` alone with one worker. `apps/site/scripts/check-floor.mjs`
+- Site: `bin/verify pick` prints the features of `pick.json` that the diff since the merge base picks, with base `main` by default. `apps/site/scripts/verify/commands.mjs`
+- Site: `bin/verify smoke` drives the recipe of each named feature, uses the live instance when Doctor is green, and otherwise launches and stops its own. `apps/site/scripts/verify/commands.mjs`
+- Site: the smoke sizes are 390x660 WebKit and 1280x800 Chromium, a layout feature adds 810x980 and 1080x740, and a Claude feature runs once at 390x660. `apps/site/e2e/smoke.ts`
+- Site: the property run explores with random actions, launches its own instance with no model key, writes `run.log`, `run.trace`, and `api.log`, and `--grade` fills a two-team trade and presses Grade the Trade. `apps/site/scripts/verify/commands.mjs`
+- Site: the property run prints one line `properties:` with the name of each property. `apps/site/scripts/verify/property-run.mjs`
+- Site: a layout property holds when its break ends within 3 seconds. `apps/site/properties/spec.ts`
+- Site: the CLI verify text of launch, `--season-state`, `season-root`, `doctor`, the browser actions, `storage`, `open --record`, `note`, `screenshot --full`, `run`, `map check`, `map drive`, and `features`. `apps/site/scripts/verify/commands.mjs`
+- Site: `pnpm perf:launch` runs launch and cleanup, exits 1 over 10 s, and exits 2 if an instance is live. `apps/site/scripts/launch-time.mjs`
+- Site: `pnpm typecheck` runs `next typegen`, then `bun check --no-script`. `apps/site/package.json`
+- Site: the Playwright shard reporter splits the tests by the time of each one in `playwright-timings.json`. `apps/site/scripts/playwright-shard-reporter.mjs`
+- Site: the project `floor-timing` keeps one worker. `apps/site/scripts/check-floor.mjs`
+- Site: Oxlint runs `.oxlintrc.json` of the repo root on all site code and on `scripts/*.mjs`. `apps/site/package.json`
+- Site: `bun fmt` rewrites all site code and package code. `apps/site/package.json`
+- Site: the hook and CI run `pnpm fmt:check`. `apps/site/package.json`
+- Site: `pnpm check:fast` runs the client build of cpc, then the lint, the format check, typecheck, and the Bun tests at the same time through `scripts/parallel.py`. `apps/site/package.json`
+- Site: `pnpm test:bun` runs 3 worker processes on a local run, and one per CPU core when `CI` is set. `apps/site/scripts/test-scope.mjs`
+- Site: the hook sets 3 Bun test workers, and lints and checks the format of only the staged site files. `Makefile`
+- Site: with a selection, the root `make check-fast` sets `BUN_TEST_BASE`, `BUN_TEST_FILES`, and `BUN_TEST_ONLY_FILES`. `scripts/changed_apps.py`
+- Site: the preload unmounts each React Testing Library render after each test. `apps/site/test/preload.ts`
+- Site: the preload marks the `finished` promise of a canceled animation as handled, so no `AbortError`. `apps/site/test/dom.test.ts`
+- Site: `TransformStream` and `WritableStream` are the web stream classes of Bun. `apps/site/test/dom.test.ts`
+- Site: a failed expect prints a node as its markup. `apps/site/test/dom.test.ts`
+- Site: `requestAnimationFrame` runs about 60 frames each second, with one time per frame, and survives a fake `setTimeout`. `apps/site/test/dom.test.ts`
+- Site: the page URL is `http://localhost:3000/`, so a relative `img` src fires no `error`. `apps/site/test/dom.test.ts`
+- Site: a `spyOn(Storage.prototype, "getItem")` acts after the first call. `apps/site/test/dom.test.ts`
+- Site: a component takes data and returns markup, and reads no file, no env, and no config (ADR 0012). `apps/site/src/component-rule.test.ts`
+- Site: each package folder holds a README with the headings Knows, Ports, and Does not do (ADR 0016). `apps/site/src/readme-rule.test.ts`

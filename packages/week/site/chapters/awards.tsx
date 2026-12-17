@@ -1,7 +1,3 @@
-/**
- * The Awards chapter: a tile for each award with its name, a round photo, the points, the player, and the team, then the blurb.
- * Each tier has two tiles per row, so the awards read in a grid and the longest award name fits its tile whole.
- */
 import { num } from "@cpc/design/format/format";
 import { Card } from "@cpc/design/parts/card";
 import { PhotoFrame } from "@cpc/design/parts/photo-frame";
@@ -10,9 +6,6 @@ import { photoOf } from "../parts/photo";
 import { WeekChapter } from "../parts/week-chapter";
 import { stableId, textId } from "@cpc/design/lib/stable-id";
 
-/* A tile with no projections this week shows a note in place of the player.
-   The name of the award has the full width of the tile, so a long word such as "Underperformer" fits whole.
-   The photo sits beside the points, and the player and the team have the full width under them. */
 function AwardTile({ award, headshots }: { award: Award; headshots: HeadshotMap }) {
   return (
     <li className="min-w-0 list-none" {...stableId("award", award.title)}>

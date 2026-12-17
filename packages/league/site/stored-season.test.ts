@@ -1,7 +1,3 @@
-/**
- * Tests for the season of a value that the browser stores. A value of the season reads, a value of another season
- * drops, and a value with no season counts as the first season of the client.
- */
 import { describe, expect, it } from "bun:test";
 import { inSeason } from "./stored-season";
 

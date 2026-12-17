@@ -55,7 +55,6 @@ def test_read_drops_without_the_week_is_none(fixture_nflverse_dir):
                       fixture_nflverse_dir / "ftn_charting_2026.csv", 7) is None
 
 
-# The 28 Sleeper team codes of the week 6 starters who played. Sleeper writes LAR for the Rams.
 WEEK_6_TEAMS = {
     "ARI", "ATL", "BAL", "BUF", "CAR", "CHI", "CLE", "DAL", "DEN", "GB", "HOU", "IND", "JAX", "KC",
     "LAC", "LAR", "LV", "NE", "NO", "NYG", "NYJ", "PHI", "PIT", "SEA", "SF", "TB", "TEN", "WAS",
@@ -83,14 +82,12 @@ def test_read_drops_with_every_game_and_team(fixture_nflverse_dir):
 
 
 def test_read_drops_with_a_game_missing_from_ftn_is_none(fixture_nflverse_dir, tmp_path):
-    # Play-by-play has 14 games and FTN 13: FTN has not charted the last game yet.
     ftn = _without_game(fixture_nflverse_dir / "ftn_charting_2026.csv", tmp_path / "ftn.csv",
                         "nflverse_game_id", "2026_06_WAS_SF")
     assert read_drops(fixture_nflverse_dir / "play_by_play_2026.csv.gz", ftn, 6) is None
 
 
 def test_read_drops_with_a_team_missing_from_play_by_play_is_none(fixture_nflverse_dir, tmp_path):
-    # The Monday game is not in either file yet, but Sleeper says its starters played.
     pbp = _without_game(fixture_nflverse_dir / "play_by_play_2026.csv.gz", tmp_path / "pbp.csv.gz",
                         "game_id", "2026_06_ARI_LA")
     ftn = _without_game(fixture_nflverse_dir / "ftn_charting_2026.csv", tmp_path / "ftn.csv",
@@ -142,7 +139,6 @@ def test_nflverse_week_from_fixtures(nfl_week6):
     assert all(nfl_week6.sources.values())
     assert len(nfl_week6.drops["12501"]) == 3
     assert nfl_week6.gsis["12501"] == "00-0040667"
-    # The fixture play by play has no injury play, and the fixture schedule has no kickoff time.
     assert nfl_week6.injury_plays == {} and nfl_week6.kickoffs is None
 
 
@@ -167,7 +163,6 @@ def test_read_injury_plays_gives_the_first_injury_play_of_each_carrier(tmp_path)
          "the play. LA-99-A.Donald was injured during the play."},
         {**game, "qtr": "3", "time": "01:00", "posteam": "BAL", "rusher_player_id": "00-1",
          "rusher_player_name": "L.Jackson", "desc": "8-L.Jackson left end. BAL-8-L.Jackson was injured during the play."},
-        # Two Rams carriers share the short name J.Smith, so neither gets the play.
         {**game, "qtr": "2", "time": "05:00", "posteam": "LA", "rusher_player_id": "00-2",
          "rusher_player_name": "J.Smith", "desc": "20-J.Smith up the middle. LA-20-J.Smith was injured during the play."},
         {**game, "qtr": "2", "time": "04:00", "posteam": "LA", "receiver_player_id": "00-3",
@@ -176,7 +171,6 @@ def test_read_injury_plays_gives_the_first_injury_play_of_each_carrier(tmp_path)
          "the play."},
     ])
     plays = read_injury_plays(pbp, 8)
-    # The defender is never a carrier, so he has no id, and the second Jackson play is not the first.
     assert list(plays) == ["00-1"]
     play = plays["00-1"]
     assert (play.quarter, play.clock, play.away, play.home) == (1, "10:04", "BAL", "LAR")
@@ -219,7 +213,6 @@ def test_read_injury_plays_reads_a_name_with_a_space_or_a_hyphen(tmp_path):
 def test_read_injury_plays_skips_a_malformed_row_with_one_log_line(tmp_path, caplog):
     game = {"week": "8", "game_id": "2026_08_BAL_BUF", "away_team": "BAL", "home_team": "BUF", "posteam": "BAL"}
     pbp = _plays(tmp_path / "pbp.csv.gz", [
-        # The quarter is NA, so the row is malformed. The next play of the same carrier is the first good one.
         {**game, "qtr": "NA", "time": "10:04", "passer_player_id": "00-1", "passer_player_name": "L.Jackson",
          "desc": "BAL-8-L.Jackson was injured during the play."},
         {**game, "qtr": "3", "time": "01:00", "rusher_player_id": "00-2", "rusher_player_name": "D.Henry",
@@ -232,7 +225,6 @@ def test_read_injury_plays_skips_a_malformed_row_with_one_log_line(tmp_path, cap
 
 
 def test_nflverse_week_with_no_play_by_play_and_no_schedule_has_no_injury_plays_and_no_kickoffs(tmp_path):
-    # Every download fails and the cache is empty, so the build goes on with no game story inputs.
     nfl = nflverse_week(2026, 8, [], {}, tmp_path, fetch=_boom)
     assert nfl.injury_plays is None and nfl.kickoffs is None
 
@@ -249,7 +241,6 @@ def test_live_download_of_the_play_by_play(tmp_path):
 
 
 def test_read_drops_keeps_a_missing_yardline_as_none(fixture_nflverse_dir, tmp_path):
-    # A drop row with NA for yardline_100 has no field position, so it is never in the end zone.
     src = fixture_nflverse_dir / "play_by_play_2026.csv.gz"
     with gzip.open(src, "rt", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
@@ -272,12 +263,10 @@ def test_read_schedules_gives_the_bye_week_and_the_playoff_opponents(fixture_nfl
 
 
 def test_read_schedules_gives_the_opponent_and_the_home_team_of_each_week(fixture_nflverse_dir):
-    # JAX plays at BAL in week 9 and at TEN in week 10. NYJ plays BUF at home in week 10.
     schedules = read_schedules(fixture_nflverse_dir / "games.csv", 2026)
     assert schedules["JAX"].games[9] == ScheduledGame(opponent="BAL", home=False)
     assert schedules["JAX"].games[10] == ScheduledGame(opponent="TEN", home=False)
     assert schedules["NYJ"].games[10] == ScheduledGame(opponent="BUF", home=True)
-    # A bye week has no game.
     assert 7 not in schedules["JAX"].games
 
 
@@ -320,7 +309,6 @@ def test_read_kickoffs_gives_the_eastern_kickoff_of_each_team_of_the_week(tmp_pa
 
 
 def test_read_kickoffs_of_a_file_with_no_game_time_is_empty(fixture_nflverse_dir):
-    # A row with no kickoff time gives no kickoff, so its game counts as final.
     assert read_kickoffs(fixture_nflverse_dir / "games.csv", 2026, 7) == {}
 
 
@@ -342,7 +330,6 @@ def test_read_depth_charts_uses_only_the_latest_snapshot(tmp_path):
 
 
 def test_read_depth_charts_gives_back_the_newest_dt(fixture_nflverse_dir):
-    # The age rule of the step-up reads the scrape time of the newest snapshot. Decision 02 of grade-clarity.
     path = fixture_nflverse_dir / "depth_charts_2026.csv.gz"
     assert read_depth_charts(path).dt == datetime(2026, 10, 21, 12, 53, 27, tzinfo=ZoneInfo("UTC"))
 
@@ -359,8 +346,6 @@ def test_read_depth_charts_skips_a_row_with_a_bad_rank(tmp_path):
 
 @pytest.mark.serial
 def test_a_second_read_of_the_same_depth_chart_file_takes_no_time(tmp_path):
-    # Each press builds a live snapshot, and the season file holds a snapshot of every day, about 800,000 rows. A
-    # full parse per press cost about 2.4 s of the 30 s of an analyze press (AT-33).
     path = tmp_path / "depth_charts_2026.csv"
     lines = ["dt,team,player_name,gsis_id,pos_abb,pos_slot,pos_rank"]
     lines += [f"2026-10-{day:02d}T12:00:00Z,SF,Back {n},00-{n},RB,11,{n % 5 + 1}"

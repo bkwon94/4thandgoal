@@ -30,7 +30,6 @@ def _check(built, key: str, sentences: list[Sentence]) -> list[str]:
 
 
 CITED = Sentence(text="NFC Least is 3-13, 12th in the standings.", fact_ids=["ST.4.record"])
-# The prose blocks of the report in page order. Each chapter has one block, and no block is a roast block.
 BLOCKS = ["opener", "state", "arcs", "luck", "injuries", "top10", "draft", "waivers", "trades", "lineup", "records",
           "look-ahead"]
 
@@ -45,7 +44,6 @@ def test_each_chapter_has_one_prose_block_of_40_words_or_fewer(built):
 
 
 def test_each_of_the_two_parts_of_quick_hits_has_20_words_or_fewer(built):
-    # P-5. Quick hits holds 40 words in all, so each of its two blocks gets 20.
     draft, _, _ = built
     caps = {chapter.key: chapter.max_words for chapter in draft.sheet.chapters if chapter.key in QUICK_HITS}
     assert caps == {"lineup": 20, "injuries": 20}
@@ -60,7 +58,6 @@ def test_a_block_over_40_words_fails_the_check(built):
 
 
 def test_a_block_allows_two_reaction_sentences_after_a_cited_one(built):
-    # K-2. Two reactions give the voice its punch. The cited sentence keeps a fact behind it.
     sentences = [CITED, Sentence(text="That is not a slump.", fact_ids=[]),
                  Sentence(text="That is a demolition.", fact_ids=[])]
     assert _check(built, "state", sentences) == []
@@ -72,7 +69,6 @@ def test_a_block_of_reaction_sentences_only_fails(built):
 
 
 def test_a_blurb_may_cite_a_fact_of_another_chapter(built):
-    # AT-63. The luck block calls back to a lineup fact, and the check counts it as a fact of the block.
     sentences = [Sentence(text="All You Need Is Love has a Schedule luck of +2.73.", fact_ids=["SL.2.luck"]),
                  Sentence(text="The Blue Tent lost to behold the lamb by 9.04 in week 2.", fact_ids=["LC.1.2"]),
                  Sentence(text="Some gift.", fact_ids=[])]
@@ -89,7 +85,6 @@ def test_the_writer_and_the_verifier_of_a_block_see_the_facts_of_the_other_chapt
     assert "up to 2 reaction sentences" in writer
     for prompt in (writer, verifier):
         assert "- LC.1.2: " in prompt and "- SL.2.luck: " in prompt
-        # The facts of the block come first, then the facts of the rest of the report.
         assert prompt.index("- SL.2.luck: ") < prompt.index("- LC.1.2: ")
 
 
@@ -113,12 +108,10 @@ def test_the_voice_holds_the_samples_of_the_p4_voice_board():
 
 
 def test_the_template_blurb_of_each_failed_block_passes_the_code_check_of_the_publish(built):
-    # K-4. The writer fails each call, so each block holds its template. The publish rechecks each one in page order.
     draft, out, voice = built
     chapters = {chapter.key: chapter for chapter in draft.sheet.chapters}
     blurbs = report_blurbs(read_midseason(out.parent))
     assert len(blurbs) == 12 and all(blurb.fallback for blurb in blurbs)
-    # A callout fact is a note to the writer, not prose, so no template reads it.
     assert not any(fid.startswith("CO.") for blurb in blurbs for sentence in blurb.sentences for fid in sentence.fact_ids)
     failures: dict[str, list[str]] = {}
     used: set[str] = set()
@@ -132,12 +125,9 @@ def test_the_template_blurb_of_each_failed_block_passes_the_code_check_of_the_pu
 
 
 def test_each_fact_passes_the_code_check_as_a_sentence_that_cites_it(built):
-    # K-3. The writer copies the text of a fact, so a fact with 3 numbers or a banned word costs an attempt.
     draft, _, voice = built
     failures: dict[str, list[str]] = {}
     for chapter in draft.sheet.chapters:
-        # A trade fact names each player of the trade, so it may run past the word limit of a block. The writer
-        # cuts it to the players of the story, so this check opens the limit.
         open_range = chapter.model_copy(update={"min_sentences": 1, "max_words": None})
         for fid in chapter.fact_ids:
             sentence = Sentence(text=draft.sheet.facts[fid].text, fact_ids=[fid])

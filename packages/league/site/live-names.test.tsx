@@ -1,7 +1,3 @@
-/**
- * Tests for the LiveNames part: a renamed team swaps in a name slot and in text, an unchanged team keeps its name, a
- * failed or slow call keeps the published names, the cache serves a second page, and a changed avatar waits for its load.
- */
 import { fireEvent, render, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, mock, setSystemTime, spyOn } from "bun:test";
 import { LiveNames, type PublishedTeam } from "./live-names";
@@ -9,14 +5,12 @@ import { LiveNames, type PublishedTeam } from "./live-names";
 const LEAGUE = "1386167364424318976";
 const NEW_AVATAR = "https://sleepercdn.com/uploads/new-3.jpg";
 
-// The published teams of cpc week 10: roster 5 is "Puka Deez...", and Sleeper now calls it "Teez Nuts".
 const TEAMS: PublishedTeam[] = [
   { rosterId: 1, names: ["The Blue Tent"], avatarUrl: "https://sleepercdn.com/uploads/blue.jpg" },
   { rosterId: 3, names: ["Lil Fridge"], avatarUrl: "https://sleepercdn.com/avatars/thumbs/fridge" },
   { rosterId: 5, names: ["Puka Deez..."], avatarUrl: "https://sleepercdn.com/uploads/puka.jpg" },
 ];
 
-// The two Sleeper answers, in the shape of /rosters and /users.
 const ROSTERS = [
   { roster_id: 1, owner_id: "u1" },
   { roster_id: 3, owner_id: "u3" },
@@ -47,7 +41,6 @@ function users(avatar3 = "https://sleepercdn.com/avatars/thumbs/fridge") {
   ];
 }
 
-/* A fetch that answers the two Sleeper calls. */
 function sleeper(userList = users()) {
   return mock(async (url: string | URL | Request) => {
     const href = String(url);
@@ -81,13 +74,11 @@ describe("LiveNames", () => {
     const fetch = sleeper();
     spyOn(globalThis, "fetch").mockImplementation(fetch as unknown as typeof globalThis.fetch);
     const { getByTestId } = page();
-    // The published name shows first.
     expect(getByTestId("slot").textContent).toBe("Puka Deez...");
     await waitFor(() => expect(getByTestId("slot").textContent).toBe("Teez Nuts"));
     expect(getByTestId("blurb").textContent).toBe("Teez Nuts beat Lil Fridge by 12 points.");
     expect(getByTestId("other").textContent).toBe("The Blue Tent");
     expect(document.body.textContent).not.toContain("Puka Deez...");
-    // Only the rosters and the users of the league, and no other Sleeper call.
     expect(fetch.mock.calls.map(([url]) => String(url)).sort()).toEqual([
       `https://api.sleeper.app/v1/league/${LEAGUE}/rosters`,
       `https://api.sleeper.app/v1/league/${LEAGUE}/users`,
@@ -95,7 +86,6 @@ describe("LiveNames", () => {
   });
 
   it("swaps a short name only as a whole word, never inside a longer word", async () => {
-    // A team named "J" in the published week, which Sleeper now calls "Teez Nuts".
     const teams: PublishedTeam[] = [
       TEAMS[0],
       TEAMS[1],
@@ -118,7 +108,6 @@ describe("LiveNames", () => {
   });
 
   it("swaps each older name of a team whose newest published name is the Live name", async () => {
-    // cpc week 11 publishes "Teez Nuts" for roster 5, so the week 10 page still holds the older names.
     const teams: PublishedTeam[] = [
       TEAMS[0],
       TEAMS[1],
@@ -216,7 +205,6 @@ describe("LiveNames", () => {
       preload = document.querySelector(`img[data-live-avatar][src="${NEW_AVATAR}"]`);
       expect(preload).not.toBeNull();
     });
-    // The local image stays until the new one loads.
     expect(local.getAttribute("src")).toBe("/2026/week-10/avatars/3.jpg");
     fireEvent.load(preload!);
     await waitFor(() => expect(local.getAttribute("src")).toBe(NEW_AVATAR));

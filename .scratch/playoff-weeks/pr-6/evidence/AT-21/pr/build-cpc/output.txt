@@ -1,0 +1,60 @@
+$ sh -c 'cd /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-6 && git log --oneline -1 && cd apps/site && CLIENT=cpc BUILD_NOW=2026-12-15T12:00:00-05:00 pnpm build && rm -rf /private/tmp/claude-503/s/623252572900/scratchpad/at21.vYTv/out-pr && cp -R out /private/tmp/claude-503/s/623252572900/scratchpad/at21.vYTv/out-pr'
+--- stdout
+f0544b2d fix(site): show no playoff odds on the home part and the Final week
+
+> 4thandgoal-site@0.1.0 prebuild /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-6/apps/site
+> node scripts/client-build.mjs
+
+
+> 4thandgoal-site@0.1.0 build /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-6/apps/site
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 79ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.8s
+  Running TypeScript ...
+  Finished TypeScript in 901ms ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/30) ...
+  Generating static pages using 9 workers (7/30) 
+  Generating static pages using 9 workers (14/30) 
+  Generating static pages using 9 workers (22/30) 
+✓ Generating static pages using 9 workers (30/30) in 3.0s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[season]
+│ └ ● /2026
+├   /[season]/[week]
+│ ├ ● /2026/week-06
+│ ├ ● /2026/week-07
+│ ├ ● /2026/week-08
+│ └ ● [+6 more paths]
+├   /[season]/managers
+│ └ ● /2026/managers
+├   /[season]/managers/[roster]
+│ ├ ● /2026/managers/3
+│ ├ ● /2026/managers/9
+│ ├ ● /2026/managers/5
+│ └ ● [+9 more paths]
+├   /[season]/midseason
+│ └ ● /2026/midseason
+├   /[season]/rankings
+│ └ ● /2026/rankings
+├ ○ /analyze
+└ ○ /rankings
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+--- stderr
+(node:9867) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-6/apps/site/src/lib/trades-closed.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-6/apps/site/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit code: 0

@@ -10,16 +10,13 @@ from facts.tokens import Nums, fact
 from league.models import Blurb, Fact
 from midseason.state import LeagueState
 
-# The key of the prose block of the opener.
 OPENER = "opener"
-# The count of teams with the best title odds that the opener names.
 LEADERS = 3
 
 
 class TitleLeader(BaseModel):
     roster_id: int
     name: str
-    # The title odds in percent of all runs of the sim, with one decimal.
     title_odds: float
 
 
@@ -30,9 +27,7 @@ class RecordLeader(BaseModel):
     wins: int
     losses: int
     ties: int
-    # None when the app has no title odds for the team.
     title_odds: float | None
-    # The place of its title odds in the league, best first. A shared value shares the place.
     title_rank: int | None
 
 
@@ -89,7 +84,6 @@ def title_race(state: LeagueState, title_odds: Mapping[int, float]) -> TitleRace
 
 
 def _place(n: Nums, rank: int) -> str:
-    # "best" is a banned word of the vocabulary, so the fact says "top" and the writer can copy it.
     return "the top in the league" if rank == 1 else f"{n.ord(rank)} in the league"
 
 

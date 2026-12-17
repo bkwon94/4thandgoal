@@ -37,7 +37,6 @@ class SimInputs(NamedTuple):
     records: dict[int, tuple[int, int, float, float]]
     remaining: dict[int, list[tuple[int, int]]]
     projected: dict[int, dict[int, float]]
-    # The real scores of each played bracket week, by week and roster ID. Empty in the regular season.
     played: dict[int, dict[int, float]]
 
 
@@ -67,8 +66,6 @@ def inputs_of_week(
         return None
     scores, remaining = inputs
     projected = projected_totals(week, client, bye_weeks, through=client.settings.last_season_week)
-    # A bracket week is no game of the regular season, so the records stop at the last regular week, and the scores of
-    # each played bracket week hold the bracket of the sim.
     last = client.settings.last_regular_week
     records = season_records(history, min(week.week, last), median_game=client.settings.median_game)
     played = {w: dict(history.weeks[w].scores) for w in range(last + 1, week.week + 1)}
@@ -122,8 +119,6 @@ def _sim(
                       played=inputs.played, clinch=clinch)
 
 
-# The weeks of the playoff fixtures of ACCEPTANCE.md: the bracket of week 15 set, the bracket of week 16 set after a
-# played round, and the season end. The fixtures of the site tests carry these names.
 FIXTURE_WEEKS = {14: "week-sim-playoffs.json", 15: "week-sim-round-2.json", 17: "week-sim-final.json"}
 
 

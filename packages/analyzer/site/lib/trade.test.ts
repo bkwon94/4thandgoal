@@ -1,18 +1,12 @@
-/**
- * Tests for the trade of the Stack: the body of POST /analyze that a set of picks builds, the gate of the grade, and the halo level.
- * The bodies on the right are the bodies that the form on main sends for the same trade, from its own tests.
- */
 import { describe, expect, it } from "bun:test";
 import { analyzeRequest, everySideTrades, haloLevel, type Sides } from "./trade";
 
 describe("analyzeRequest", () => {
   it("builds the body of main for a trade of two teams", () => {
-    // Your Team (4) gets p4 from Team Two (12), and Team Two gets p1 from Your Team.
     const sides: Sides = [
       { id: 0, rosterId: 4, gets: [{ playerId: "p4", fromSide: 1 }] },
       { id: 1, rosterId: 12, gets: [{ playerId: "p1", fromSide: 0 }] },
     ];
-    // main: "posts the asker first, with the destination of each player".
     expect(analyzeRequest(sides, 2026)).toEqual({
       season: 2026,
       asker: 4,
@@ -24,7 +18,6 @@ describe("analyzeRequest", () => {
   });
 
   it("builds the body of main for a trade of three teams", () => {
-    // Your Team gives p1 to Team Two and p2 to Team Three. Team Two gives p4 to Team Three. Team Three gives p5 to Your Team.
     const sides: Sides = [
       { id: 0, rosterId: 4, gets: [{ playerId: "p5", fromSide: 2 }] },
       { id: 1, rosterId: 12, gets: [{ playerId: "p1", fromSide: 0 }] },
@@ -37,7 +30,6 @@ describe("analyzeRequest", () => {
         ],
       },
     ];
-    // main: "posts every side in order with the destination of each player".
     expect(analyzeRequest(sides, 2026)).toEqual({
       season: 2026,
       asker: 4,
@@ -113,7 +105,6 @@ describe("haloLevel", () => {
   });
 
   it("counts three checks for each side of a trade of three teams", () => {
-    // Team Three has a team and gets a player but gives none: 8 of 9, so the halo stays below full.
     const sides: Sides = [
       { id: 0, rosterId: 4, gets: [{ playerId: "p4", fromSide: 1 }] },
       { id: 1, rosterId: 12, gets: [{ playerId: "p1", fromSide: 0 }] },

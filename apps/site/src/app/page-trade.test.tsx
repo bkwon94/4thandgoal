@@ -1,7 +1,3 @@
-/**
- * Tests for the trade Topics of the front door at /: the trade check, trade ideas, and sell high. Each test renders the
- * page with the fixed copy of the published data of cpc. fetch is a test stub that sends the streams of real live runs of the API.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import { stubGlobal } from "../../test/stubs";
@@ -13,15 +9,12 @@ import sellStream from "./front-door/fixtures/sell-high-stream.json";
 import HomePage from "./front-door/door-page";
 import { pinTradesOpen } from "../../test/trades-open";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
-   sets the folder, and the preload puts the real one back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
 const PASSPHRASE = "cornerstone-test";
 const SURE = "is Courtland Sutton for Kenneth Walker fair";
 const VAGUE = "is my RB for their WR fair";
 const fetchStub = mock();
-/* The answer of each route of the API by the end of its path, in the order of the calls. */
 const replies: Record<string, Response[]> = {
   "/ask": [],
   "/trade-check": [],
@@ -32,7 +25,6 @@ const replies: Record<string, Response[]> = {
 const callsTo = (path: string) =>
   fetchStub.mock.calls.filter(([url]) => String(url).endsWith(path));
 
-/* The route of the ask box to a trade Topic, as the API sends it. */
 function routeTo(topic: string, team: number | null = null) {
   replies["/ask"].push(
     Response.json({
@@ -55,7 +47,6 @@ function streamOf(path: string, parts: unknown[]) {
   );
 }
 
-/* A stream that the test feeds part by part, so it can read the Thread between two parts. */
 function heldStream(path: string) {
   let controller!: ReadableStreamDefaultController<Uint8Array>;
   const body = new ReadableStream<Uint8Array>({ start: (c) => void (controller = c) });
@@ -108,7 +99,6 @@ afterEach(() => {
   for (const list of Object.values(replies)) list.length = 0;
 });
 
-/* The page of these tests has its trades open, whatever the day of the build. */
 pinTradesOpen();
 
 describe("the trade check of Lil Fridge", () => {
@@ -153,7 +143,6 @@ describe("the trade check of Lil Fridge", () => {
     render(<HomePage />);
     await ask(SURE);
     const check = await screen.findByRole("region", { name: "Trade check" });
-    // Send it with "because you turn a slumping WR into the RB2", and Bo Girds gives more, so it helps Lil Fridge.
     expect(check.textContent).toMatch(
       /send this right away, because you turn a slumping WR into the RB2 on the season\./,
     );
@@ -211,7 +200,6 @@ describe("the trade ideas of Lil Fridge", () => {
     expect(offers).toHaveLength(2);
     expect(ideas.textContent).toContain("You give Derrick Henry and get Tee Higgins.");
     expect(ideas.textContent).toContain("With Teehee");
-    // Each offer shows its top 2 Bullets. The Trade page holds the rest.
     expect(ideas.textContent).toContain("St. Brown is WR8 at 15.6 points per game");
     expect(ideas.querySelectorAll("[data-bullet-text]")).toHaveLength(4);
   });
@@ -269,7 +257,6 @@ describe("the trade ideas of Lil Fridge", () => {
       within(within(article).getByRole("list", { name: "Steps" }))
         .getAllByRole("listitem")
         .map((step) => step.querySelector("[data-line]")?.textContent);
-    // Every kind waits on the same first line, and the newest step is the live one, with one ellipsis.
     expect(steps()).toEqual(["Reading the league…"]);
     const lines = ideasStream.filter((part) => part.type === "data-step");
     await stream.send({ type: "start" });
@@ -289,7 +276,6 @@ describe("the trade ideas of Lil Fridge", () => {
       await stream.send(part);
     await stream.end();
     const region = await screen.findByRole("region", { name: "Trade ideas" });
-    // The steps stay above the Answer, each one done.
     expect(steps()).toEqual([
       "Checked 11 teams for a fit",
       "Built 56 offers",
@@ -318,7 +304,6 @@ describe("the trade ideas of Lil Fridge", () => {
     }
   });
 
-  /* The ideas stream with the offers of the fixture moved to near ideas, each with a reason, so no offer is a pick. */
   function nearStream(picks: number) {
     const parts = structuredClone(ideasStream) as typeof ideasStream;
     const answer = parts.find((part) => part.type === "data-answer") as unknown as {
@@ -350,7 +335,6 @@ describe("the trade ideas of Lil Fridge", () => {
     expect(near.textContent).toContain("You give Derrick Henry and get Tee Higgins.");
     expect(near.textContent).toContain("Reason 1: you give up your RB for a WR you do not need.");
     expect(near.textContent).toContain("Reason 2:");
-    // Each idea keeps the link to check it on the Trade page, as an offer does.
     expect(within(near).getAllByRole("link", { name: "Check this trade" })).toHaveLength(2);
     const text = (ideas.textContent ?? "").toLowerCase();
     for (const word of ["jev", "advisor", "finder", "rival", "brian", "front door"])
@@ -366,7 +350,6 @@ describe("the trade ideas of Lil Fridge", () => {
     expect(within(near).getAllByRole("listitem")).toHaveLength(1);
     expect(near.textContent).toContain("You give Derrick Henry and get Amon-Ra St. Brown.");
     expect(within(ideas).getAllByRole("link", { name: "Check this trade" })).toHaveLength(2);
-    // The pick comes first, then the near idea.
     const pick = within(ideas).getAllByRole("link", { name: "Check this trade" })[0];
     expect(near.compareDocumentPosition(pick) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
   });
@@ -402,7 +385,6 @@ describe("sell high or buy low for Lil Fridge", () => {
     expect(picks[0].textContent).toContain(
       "his hot last four weeks still make him look good to another manager",
     );
-    // The manager page of Your team is the full report.
     expect(
       within(sell).getByRole("link", { name: "Open your manager page" }).getAttribute("href"),
     ).toBe("/2026/managers/3/");
@@ -421,7 +403,6 @@ describe("sell high or buy low for Lil Fridge", () => {
     expect(toggle.textContent).toContain(
       "his hot last four weeks still make him look good to another manager",
     );
-    // The row starts closed, so the bullets wait in place under it.
     const panel = document.getElementById(toggle.getAttribute("aria-controls") ?? "")!;
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     expect(panel.hasAttribute("hidden")).toBe(true);
@@ -430,7 +411,6 @@ describe("sell high or buy low for Lil Fridge", () => {
     await waitFor(() => expect(panel.hasAttribute("hidden")).toBe(false));
     const bullets = within(panel).getAllByRole("listitem");
     expect(bullets[0].textContent).toContain("He is out now and not due back until week 14");
-    // The other row does not open with it.
     expect(
       within(second)
         .getByRole("button", { name: /Tyler Allgeier/ })

@@ -1,7 +1,3 @@
-/**
- * The feature map of the skill verify: one README.md and one file per feature, in the shape of the feature entry contract
- * of the pstack skill create-verification-skill. The check reads the map, and map drive reads the recipe of one feature.
- */
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -39,8 +35,6 @@ const CONDITION = /^(.*) \(([^)]+)\)$/;
 const LINK = /\]\(\.\/([^)]+\.md)\)/g;
 const WEEK_NUMBER = /(?<!<)\b(?:week|wk)[ =-]?\d+\b/gi;
 
-/* The offenses of a week number in a file of the map, such as "Week 13", "WK 12", "week-13", or "WEEK=13". A publish moves
-   the latest week, so a number goes stale and a placeholder does not. */
 function weekOffenses(file, text) {
   return text
     .split("\n")
@@ -52,7 +46,6 @@ function weekOffenses(file, text) {
     );
 }
 
-/* The H2 sections of a markdown text: the heading, its line, and the lines under it. The lines before the first H2 come as head. */
 function sectionsOf(text) {
   const lines = text.split("\n");
   const sections = [];
@@ -87,7 +80,6 @@ function h2Offenses(file, headings, contract) {
   return offenses;
 }
 
-/* The offenses of one command of a bullet: the CLI cannot parse it, map drive cannot run it, or it writes a proof file elsewhere. */
 function commandOffenses(file, label, command) {
   const at = `${file}: the bullet "${label}" runs "${command}"`;
   let parsed;
@@ -108,10 +100,6 @@ function commandOffenses(file, label, command) {
   );
 }
 
-/*
- * The condition of a label: a state of the build, "(Trades open)" or "(Trades closed)", or the sizes where the bullet
- * applies, such as "(phone, tablet)". A bullet with a list of sizes runs only on a page of one of them.
- */
 export function conditionOf(label) {
   const conditional = CONDITION.exec(label);
   if (!conditional) return { condition: null, sizes: null, known: true };
@@ -122,7 +110,6 @@ export function conditionOf(label) {
   return { condition: null, sizes: null, known: false };
 }
 
-/* The recipe of one feature: its Preconditions: line, and each labeled bullet with its condition and its commands. */
 function recipeOf(file, lines) {
   const offenses = [];
   const body = lines.filter((line) => line.text.trim() !== "");
@@ -153,7 +140,6 @@ function recipeOf(file, lines) {
   return { bullets, offenses };
 }
 
-/* One feature file as the contract reads it, with its offenses. */
 export function readFeature(path) {
   const file = basename(path);
   const text = readFileSync(path, "utf8");
@@ -215,10 +201,8 @@ function readmeOffenses(dir, files) {
   return offenses;
 }
 
-/* The pick list beside a features folder. */
 export const pickOf = (dir) => join(dirname(dir), PICK);
 
-/* The offenses of the pick list beside the features folder: a broken entry, or a name that no feature file has as its title. */
 function pickOffenses(dir, features) {
   const path = pickOf(dir);
   if (!existsSync(path)) return [];
@@ -237,7 +221,6 @@ function pickOffenses(dir, features) {
     );
 }
 
-/* The feature file of the map whose H1 title is the name, or undefined. */
 export function featureOfTitle(dir, name) {
   return featureFiles(dir)
     .map((file) => readFeature(join(dir, file)))
@@ -249,7 +232,6 @@ export const featureFiles = (dir) =>
     .filter((name) => name.endsWith(".md") && name !== "README.md")
     .sort();
 
-/* The whole map: each feature, and each offense of the README, the feature files, and the pick list. */
 export function checkMap(dir = MAP) {
   const files = featureFiles(dir);
   const features = files.map((file) => readFeature(join(dir, file)));
@@ -264,10 +246,6 @@ export function checkMap(dir = MAP) {
 const gitOut = (cwd, ...args) =>
   execFileSync("git", args, { cwd, env: gitEnv(), encoding: "utf8" }).trim();
 
-/*
- * The stale signal: for each feature of the pick list, the count of commits up to the ref on its globs after the last
- * commit of its feature file. A feature file with no pick entry has no globs. The rows keep the order of the pick list.
- */
 export function staleMap(dir = MAP, ref = "HEAD") {
   const features = featureFiles(dir).map((file) => readFeature(join(dir, file)));
   const pick = readPick(pickOf(dir));

@@ -1,7 +1,3 @@
-/**
- * The perf test of a cold site build of cpc: it removes .next and out, builds cpc, and fails when the wall time is
- * above the limit. The baseline on main is 14.5 s, and the limit is 22 s (PR-7 of .scratch/multi-season/PLAN.md).
- */
 import { spawnSync } from "node:child_process";
 import { rmSync } from "node:fs";
 

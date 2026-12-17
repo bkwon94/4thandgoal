@@ -1,7 +1,3 @@
-/**
- * Tests for the pure math of the hero scene: the place of each light, the nearest light, the side of a label, and
- * the place of the margin mark. They need no canvas, so they check the numbers that the canvas draws.
- */
 import { describe, expect, it } from "bun:test";
 import {
   type HeroScene,
@@ -15,7 +11,6 @@ import {
   sceneScore,
 } from "./scene-math";
 
-/* A small scene of three lights. Each test that needs real data reads the week 8 fixture in the week package. */
 const three: HeroScene = {
   lights: [
     { x: 0, y: 10, label: "Low", tone: "dim" },
@@ -88,9 +83,7 @@ describe("nearestLight", () => {
   const points = placeLights(three, box);
 
   it("selects the closest light for a tap in empty space, so no tap misses", () => {
-    // The tap sits far from each light, nearest to the middle light at (150, 100).
     expect(nearestLight(points, { x: 170, y: 160 })).toBe(1);
-    // A tap at the left edge or in the top right corner still selects a light.
     expect(nearestLight(points, { x: 0, y: 120 })).toBe(0);
     expect(nearestLight(points, { x: 299, y: 0 })).toBe(2);
   });

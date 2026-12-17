@@ -59,7 +59,6 @@ def game_points(team_allows: float | None, opponent_allows: float | None) -> tup
                                                                                    float | None]:
     """The projected points of a team, the projected points of its opponent, and the expected margin, from the
     `pts_allow` of the Sleeper DEF projection of each team. The margin is None when either projection is missing."""
-    # Each team scores what the DEF projection of the other team allows.
     team_points, opponent_points = opponent_allows, team_allows
     if team_points is None or opponent_points is None:
         return team_points, opponent_points, None
@@ -93,7 +92,6 @@ def usage_shares(weeks: dict[int, list[dict]], player_id: str) -> dict[str, floa
         team_rows = [other.get("stats") or {} for other in rows if other.get("team") == row.get("team")]
         team_totals["rec_tgt"] += sum(other.get("rec_tgt", 0.0) for other in team_rows)
         team_totals["rush_att"] += sum(other.get("rush_att", 0.0) for other in team_rows)
-        # Each player row of a game carries the offensive snaps of his team, so the row of the player gives them.
         team_totals["off_snp"] += line.get("tm_off_snp", 0.0)
 
     def share(key: str) -> float | None:

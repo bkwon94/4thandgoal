@@ -53,3 +53,10 @@ Accuracy is the first rule. A boring sentence is better than a wrong one.
     - A standings place from the impact fact needs no `.upset` fact under rule 10.
     - Six recaps of one page must not tell the impact the same way. Lead with a different team, part, or shape in each.
     - In the Matchup of the Week chapter, name the upset in one sentence only.
+33. A playoff week has two brackets. Its facts say which bracket each game is in. Keep the words of the facts.
+    - In the winners bracket the higher score goes on. Call it a win.
+    - In the toilet bowl the lower score goes on, toward last place. Never call the higher score of a toilet bowl game a win, and never call the lower score a loss. Write that the higher score is safe and the lower score goes on toward last place. A place game of the toilet bowl gives each team its place.
+    - Write a toilet bowl recap as a roast. Last place is the stake. Roast the manager, the lineup, or the team name of the team that goes on toward last place.
+    - A `FEE.` fact gives a fee of the toilet bowl. Give the amount as the fact gives it. Name no fee that no fact gives.
+    - A tie that waits for Sleeper has no result. Say that the result waits for Sleeper. Do not guess the result.
+    - A team with a bye has no game this week. Give it no score.

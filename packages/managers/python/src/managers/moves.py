@@ -23,8 +23,6 @@ class MoveAdd(MovePlayer):
 
 class MoveTrade(BaseModel):
     """One trade from the side of the roster: the other rosters, the players it gave, and the players it got."""
-    # "with" is a Python keyword, so the field takes it as an alias. The render dumps the entry with no
-    # by_alias flag, so the model turns the alias on for every dump.
     model_config = ConfigDict(serialize_by_alias=True)
     with_: list[int] = Field(serialization_alias="with")
     gave: list[MovePlayer]
@@ -55,7 +53,6 @@ def _player(player_id: str, players: dict[str, dict]) -> MovePlayer:
 
 
 def _trade(trade: Trade, roster_id: int, players: dict[str, dict]) -> MoveTrade:
-    # The draft picks of a trade are out of the moves, so only the players count.
     return MoveTrade(
         with_=sorted(r for r in trade.roster_ids if r != roster_id),
         gave=[_player(pid, players) for pid, rid in sorted(trade.drops.items()) if rid == roster_id],
@@ -68,7 +65,6 @@ def _week(past: PastWeek | None, number: int, roster_id: int, players: dict[str,
         return MoveWeek(week=number, adds=[], drops=[], trades=[])
     return MoveWeek(
         week=number,
-        # A trade add is a side of its trade, not an add.
         adds=[
             MoveAdd(**_player(m.player_id, players).model_dump(), kind=m.kind, bid=m.bid)
             for m in past.moves if m.roster_id == roster_id and m.kind != "trade"

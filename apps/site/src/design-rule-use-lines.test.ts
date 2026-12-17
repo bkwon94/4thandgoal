@@ -1,7 +1,3 @@
-/**
- * Runs the real Oxlint config of the repo root on the fixture files of the doc rule, one fixture per case.
- * Each case checks the exit code of the lint and the rule name, the file, and the missing line in its output (ADR 0038).
- */
 import { describe, expect, it } from "bun:test";
 import { lintFixture } from "./design-rule-lint";
 

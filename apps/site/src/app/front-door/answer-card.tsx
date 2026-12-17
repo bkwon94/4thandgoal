@@ -1,7 +1,3 @@
-/**
- * One league Answer in the Thread: the Topic as the question, then the data block, the blurbs of the week, and
- * "Read the full report" to its page. The data block settles first, so the numbers show before the text.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -28,11 +24,7 @@ export const AnswerCard = forwardRef<
   }
 >(function AnswerCard({ name, answer, team, avatars, morph, live }, ref) {
   const off = useMotionOff();
-  // Your next matchup swaps the card of the weekly build for the live card of the API when it comes. The text and the
-  // link stay from topics.json.
   const card = useLiveMatchup(live, answer.topic, team);
-  // A tapped Suggestion shares its id with the question, so the chip morphs into the question on the shared layout
-  // spring. The question then only fades, because the morph is its move. With motion off it only fades in.
   const shared = bubbleIn(off, morph);
   return (
     <article
@@ -40,7 +32,6 @@ export const AnswerCard = forwardRef<
       aria-label={name}
       className="scroll-mt-door-under-head gap-sp-3 flex flex-col"
     >
-      {/* The tap reads as the manager's question, on the right as in a chat. */}
       <motion.p
         className="rounded-hero rounded-br-letter bg-ink px-sp-4 py-sp-2 text-body text-card m-0 max-w-[85%] self-end leading-tight font-semibold"
         {...shared}
@@ -57,9 +48,6 @@ export const AnswerCard = forwardRef<
   );
 });
 
-/* The data block, the text, and the link of one Answer, on a card that settles in. A live Answer puts its streamed
-   text in `children`, under the data block and above the link. An Answer with a block, such as the recap card, shows
-   the block in the place of its stats and rows, which stay in topics.json only for a reader of version 1. */
 export function AnswerBody({
   answer,
   avatars,
@@ -67,12 +55,9 @@ export function AnswerBody({
   swap,
   children,
 }: {
-  // The body reads only the parts of an Answer that it shows, so a personal Answer from the API fits it too.
   answer: Pick<DoorAnswer, "stats" | "rows" | "text" | "href"> & { block?: AnswerBlock | null };
   avatars: Record<number, string | null>;
-  // A quiet label under the stats that says when the numbers are from, such as "as of today".
   asOf?: string;
-  // The key of a block that takes the place of the block shown first, such as the time of the read of a live card.
   swap?: string;
   children?: ReactNode;
 }) {
@@ -81,7 +66,6 @@ export function AnswerBody({
   const stats = block ? [] : answer.stats;
   const rows = block ? [] : answer.rows;
   return (
-    /* The data block settles from a soft blur at 0.98 (decision 07). With motion off, it only fades in. */
     <motion.div
       className="door-sheen gap-sp-4 rounded-card border-door-hair bg-card p-sp-4 flex flex-col border"
       initial={off ? { opacity: 0 } : { opacity: 0, scale: 0.98, filter: "blur(6px)" }}
@@ -89,8 +73,6 @@ export function AnswerBody({
       transition={fadeIn(SLOW, 0.08)}
     >
       {block && (
-        // A swapped block changes its values in place, so it cross-blurs in at rest, with no second entrance of its
-        // parts. With motion off it only fades. The first block shows as it is, because the card itself settles in.
         <motion.div
           key={swap ?? "first"}
           initial={
@@ -107,8 +89,6 @@ export function AnswerBody({
         </motion.div>
       )}
       {stats.length > 0 && (
-        // Each stat takes the width of its own value, so three short stats share one row on a phone and a long value
-        // such as "12th of 12" wraps to the next row whole.
         <dl className="gap-x-sp-6 gap-y-sp-3 m-0 flex flex-wrap">
           {stats.map((stat) => (
             <div key={stat.label} className="gap-sp-1 flex min-w-0 flex-col">
@@ -136,7 +116,6 @@ export function AnswerBody({
       )}
       {answer.text.length > 0 && (
         <motion.div {...riseIn(off, { delay: 0.2, text: true })}>
-          {/* Each blurb is one paragraph of the text block, so a blank line keeps them apart. */}
           <TextBlock text={answer.text.join("\n\n")} className="text-ink-2" />
         </motion.div>
       )}
@@ -161,7 +140,6 @@ export function AnswerBody({
   );
 }
 
-/* One line of the data block. The line of Your team carries the ink, so it stands out from the lines around it. */
 function AnswerRow({ row, avatar }: { row: TopicRow; avatar: string | null | undefined }) {
   return (
     <li

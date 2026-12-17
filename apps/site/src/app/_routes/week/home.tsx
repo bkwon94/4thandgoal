@@ -1,8 +1,3 @@
-/**
- * The home parts of the week package: the hero on the Matchup of the Week of the latest week with its four numbers,
- * and the Weekly Reports chapter with each week of the current season, newest first, then each past season.
- * The registry imports it only when the client takes week.
- */
 import { Blurb } from "@cpc/design/parts/blurb";
 import { HomeMatchup } from "@cpc/week/chapters/home-matchup";
 import { WeekNumbers } from "@cpc/week/chapters/week-numbers";
@@ -15,11 +10,12 @@ import { HomeChapter } from "@/app/home-chapter";
 import { WeekList, weekCount } from "@/app/week-list";
 import { clientValues } from "@/generated/client-values";
 
-/* The hero and the four numbers of the latest week. listWeeks sorts by season, then by week, so the last ref is the latest. */
 function latestWeekPart(): HomeSection[] {
   const ref = listWeeks().at(-1);
   if (!ref) return [];
   const page = loadWeek(ref.season, ref.week);
+  const { pick } = page;
+  if (pick === null) return [];
   return [
     {
       place: "top",
@@ -27,12 +23,11 @@ function latestWeekPart(): HomeSection[] {
         <>
           <HomeMatchup
             week={page.week}
-            pick={page.pick}
+            pick={pick}
             avatars={latestAvatars(Number(ref.season))}
-            blurb={page.blurbs.motw}
+            blurb={page.blurbs.motw ?? ""}
             href={weekHref(ref.season, ref.week)}
-            // The top part shows only with no takeover, so this hero is then the first hero of the home page.
-            scene={matchupScene(page)}
+            scene={matchupScene({ ...page, pick })}
           />
           {page.matchups.length > 0 && (
             <HomeChapter id="numbers" title={`Week ${page.week} in four numbers`}>
@@ -49,8 +44,6 @@ function latestWeekPart(): HomeSection[] {
   ];
 }
 
-/* The Weekly Reports chapter: the weeks of the current season, then the season page of each past season. A client with
-   no published week still shows the chapter, with a plain line. */
 function weeklyReportsPart(): HomeSection {
   const weeks = listWeekSummaries(String(clientValues.season));
   const seasons = pastSeasons().map((season) => ({

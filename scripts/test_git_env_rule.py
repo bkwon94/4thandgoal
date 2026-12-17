@@ -11,7 +11,6 @@ from git_env import clean_env
 from git_env_rule import check_git_env
 
 ROOT = Path(__file__).resolve().parent.parent
-# scripts/tracker_files.py at 6e95fcbe^: its own filter dropped only 3 GIT_* variables.
 TRACKER_FILES_BEFORE_6E95FCBE = '''import os
 import subprocess
 

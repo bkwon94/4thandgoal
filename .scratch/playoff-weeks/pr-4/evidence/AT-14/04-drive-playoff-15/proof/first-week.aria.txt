@@ -1,0 +1,178 @@
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-14/04-drive-playoff-15/proof/first-week.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Matchup of the Week":
+    - text: Week 14 // Matchup of the Week
+    - heading "TOP HEAVY by 3.8" [level=1]
+    - text: Dec 5 – Dec 9, 2025 · Published Tue Dec 15, 2026 Closest Finish
+    - img "Michael Wilson"
+    - text: TOP HEAVY Michael Wilson · WR · 31.7 112.24 Mr. Steinfeld & Sons Josh Allen · QB · 37.84 108.44
+    - meter "Share of the points"
+  - paragraph: TOP HEAVY beat Mr. Steinfeld & Sons 112.24 to 108.44, a margin of 3.8.
+  - region "The week in numbers":
+    - list:
+      - listitem:
+        - text: Top Score 145.38 Pukachu
+        - img "Up from 129.14 in week 13."
+      - listitem:
+        - text: Median 92.11 6 above, 6 below
+        - img "Up from 90.67 in week 13."
+      - listitem: Closest 3.8 TOP HEAVY over Mr. Steinfeld & Sons
+      - listitem: Game Changer +19.68 Wilson over projection
+  - region "Every game":
+    - heading "Every game" [level=2]
+    - text: Tap for the recap
+    - list:
+      - listitem:
+        - button "Pukachu 145.38 68.5% Hooked on BoNix 66.98":
+          - text: Pukachu 145.38
+          - meter "Share of the points"
+          - text: Hooked on BoNix 66.98
+        - button "Show the details"
+      - listitem:
+        - button "Lieutenant Dan's Legs 141.74 60.2% Worst Chase Scenario 93.76":
+          - text: Lieutenant Dan's Legs 141.74
+          - meter "Share of the points"
+          - text: Worst Chase Scenario 93.76
+        - button "Show the details"
+      - listitem:
+        - button "Tet2 Holiday 112.64 65.4% To Infinity and Bijan 59.7":
+          - text: Tet2 Holiday 112.64
+          - meter "Share of the points"
+          - text: To Infinity and Bijan 59.7
+        - button "Show the details"
+      - listitem:
+        - button "TOP HEAVY 112.24 50.9% Mr. Steinfeld & Sons 108.44":
+          - text: TOP HEAVY 112.24
+          - meter "Share of the points"
+          - text: Mr. Steinfeld & Sons 108.44
+        - button "Show the details"
+      - listitem:
+        - button "Woody's World 90.46 51.7% Super Lamario Bros 84.66":
+          - text: Woody's World 90.46
+          - meter "Share of the points"
+          - text: Super Lamario Bros 84.66
+        - button "Show the details"
+      - listitem:
+        - button "Lil Fridge 90.2 54% toot toot 76.7":
+          - text: Lil Fridge 90.2
+          - meter "Share of the points"
+          - text: toot toot 76.7
+        - button "Show the details"
+  - region "Game Changer":
+    - heading "Game Changer" [level=2]
+    - img "Michael Wilson"
+    - text: Michael Wilson WR · ARI · TOP HEAVY
+    - list:
+      - listitem: Scored 31.7
+      - listitem: Projected 12.02
+      - listitem: Over +19.68
+    - paragraph: "Game Changer: Michael Wilson (WR, ARI), TOP HEAVY. Michael Wilson scored 31.7 on a 12.02 projection, 19.68 over, in a 3.8-point win."
+  - region "Awards":
+    - heading "Awards" [level=2]
+    - list:
+      - listitem:
+        - text: Top Scorer 37.84
+        - img "Josh Allen"
+        - text: Josh Allen Mr. Steinfeld & Sons
+      - listitem:
+        - text: MVB · Most Valuable Benchwarmer 28.1
+        - img "Tony Pollard"
+        - text: Tony Pollard Pukachu
+      - listitem:
+        - text: Underperformer 4.4
+        - img "Jalen Hurts"
+        - text: Jalen Hurts Lil Fridge · proj 22.97
+      - listitem:
+        - text: Overachiever 31.7
+        - img "Michael Wilson"
+        - text: Michael Wilson TOP HEAVY · proj 12.02
+    - paragraph: "Game Changer: Michael Wilson (WR, ARI), TOP HEAVY. Michael Wilson scored 31.7 on a 12.02 projection, 19.68 over, in a 3.8-point win."
+  - region "Position leaders":
+    - heading "Position leaders" [level=2]
+    - tablist "Position":
+      - tab "QB" [selected]
+      - tab "RB"
+      - tab "WR"
+      - tab "TE"
+      - tab "DEF"
+    - tabpanel "QB":
+      - list "QB leaders":
+        - listitem:
+          - text: "1"
+          - img "Josh Allen"
+          - text: Josh Allen Mr. Steinfeld & Sons 37.84
+        - listitem:
+          - text: "2"
+          - img "Matthew Stafford"
+          - text: Matthew Stafford Lieutenant Dan's Legs 23.24
+        - listitem:
+          - text: "3"
+          - img "Lamar Jackson"
+          - text: Lamar Jackson Super Lamario Bros 22.06
+        - listitem:
+          - text: "4"
+          - img "Dak Prescott"
+          - text: Dak Prescott TOP HEAVY 20.44
+        - listitem:
+          - text: "5"
+          - img "Jordan Love"
+          - text: Jordan Love Worst Chase Scenario 20.26
+    - paragraph: Josh Allen (QB, BUF) scored 37.84 for Mr.
+  - region "Standings":
+    - heading "Standings" [level=2]
+    - text: Playoff line after 6th
+    - list "Standings":
+      - listitem:
+        - link "01 Pukachu , playoff spot 9-5 1622.80":
+          - /url: /2025/managers/1/
+      - listitem:
+        - link "02 To Infinity and Bijan , playoff spot 8-6 1535.18":
+          - /url: /2025/managers/2/
+      - listitem:
+        - link "03 Tet2 Holiday , playoff spot 8-6 1524.30":
+          - /url: /2025/managers/8/
+      - listitem:
+        - link "04 Mr. Steinfeld & Sons , playoff spot 8-6 1523.28":
+          - /url: /2025/managers/4/
+      - listitem:
+        - link "05 TOP HEAVY , playoff spot 8-6 1427.14":
+          - /url: /2025/managers/10/
+      - listitem:
+        - link "06 Lil Fridge , playoff spot 8-6 1335.60":
+          - /url: /2025/managers/12/
+      - listitem:
+        - link "07 Super Lamario Bros 7-7 1502.54":
+          - /url: /2025/managers/6/
+      - listitem:
+        - link "08 Lieutenant Dan's Legs 7-7 1447.12":
+          - /url: /2025/managers/5/
+      - listitem:
+        - link "09 Woody's World 6-8 1521.52":
+          - /url: /2025/managers/9/
+      - listitem:
+        - link "10 Worst Chase Scenario 5-9 1374.04":
+          - /url: /2025/managers/11/
+      - listitem:
+        - link "11 toot toot 5-9 1356.30":
+          - /url: /2025/managers/3/
+      - listitem:
+        - link "12 Hooked on BoNix 5-9 1292.46":
+          - /url: /2025/managers/7/
+  - region "Next week":
+    - heading "Next week" [level=2]
+    - text: Week 15
+    - paragraph: Pukachu is the 1 seed with a 9-5 record and 1622.8 points for, with a bye in round 1.
+    - article: Must Watch Mr. Steinfeld & Sons puts a 4-game loss streak on the line, and TOP HEAVY a 4-game win streak Mr. Steinfeld & Sons 8-6 TOP HEAVY 8-6
+    - article: Must Watch Lil Fridge puts a 7-game win streak on the line, and a week 6 rematch Tet2 Holiday won by 31.16 Tet2 Holiday 8-6 Lil Fridge 8-6
+  - navigation "Weeks":
+    - list:
+      - listitem
+      - listitem:
+        - link "Next Week 15 Dec 12 – Dec 16, 2025":
+          - /url: /2025/week-15/
+- alert

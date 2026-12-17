@@ -1,20 +1,11 @@
-/**
- * Writes the worst-case fixture of the site into public/: a temp copy of the cpc client whose published JSON carries
- * long team names, long player names, missing avatars and headshots, a 1-win record, and a negative score.
- */
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fixtureRoot } from "./midseason-fixture.mjs";
 
-/* The client that the fixture copies. Run it with a dev server up: "node scripts/worst-fixture.mjs" swaps the data under
-   public/, and "CLIENT=cpc node scripts/client-build.mjs" puts the real data back. A build runs the client build first,
-   so the fixture never ships. */
 const SLUG = "cpc";
 
-/* Realistic team names by roster id: long puns, emoji, one letter, diacritics, and an apostrophe. No schema limits the
-   name, and Sleeper allows long names, so each one is a name a manager could type. */
 const TEAM_NAMES = {
   1: "Amon-Ra St. Brown Chicken Biscuit Club 🐻🍗",
   2: "J",
@@ -30,7 +21,6 @@ const TEAM_NAMES = {
   12: "Ty",
 };
 
-/* Long NFL player names, given to the players that the pages show most. */
 const PLAYER_NAMES = [
   "Amon-Ra St. Brown",
   "Jaxon Smith-Njigba",
@@ -44,13 +34,10 @@ const PLAYER_NAMES = [
   "Jacory Croskey-Merritt",
 ];
 
-/* The Sleeper user name of roster 1: long, with underscores and no space to wrap at. */
 const LONG_OWNER = "aleksandra_wisniewska_kowalczyk_2026";
 
-/* The roster that holds a record of exactly 1 win, so each count reads in the singular. */
 const ONE_WIN_ROSTER = 12;
 
-/* Each JSON file under `dir`. */
 function jsonFiles(dir) {
   return readdirSync(dir, { recursive: true })
     .map(String)
@@ -58,14 +45,12 @@ function jsonFiles(dir) {
     .map((path) => join(dir, path));
 }
 
-/* Calls `visit` on each object and array in `value`. */
 function walk(value, visit) {
   if (value === null || typeof value !== "object") return;
   visit(value);
   for (const child of Object.values(value)) walk(child, visit);
 }
 
-/* Each string in `value`, run through `change`. */
 function mapStrings(value, change) {
   if (typeof value === "string") return change(value);
   if (Array.isArray(value)) return value.map((child) => mapStrings(child, change));
@@ -77,7 +62,6 @@ function mapStrings(value, change) {
   return value;
 }
 
-/* The old name to new name pairs: each team name that any file gives a roster, and the most shown players. */
 function renames(docs) {
   const teams = new Map();
   const players = new Map();
@@ -102,12 +86,9 @@ function renames(docs) {
   const top = [...players.values()].sort((a, b) => b.count - a.count).slice(0, PLAYER_NAMES.length);
   const pairs = [...teams.entries()];
   top.forEach((entry, index) => pairs.push([entry.name, PLAYER_NAMES[index]]));
-  // The longest old name goes first, so a name inside another name never takes part of it.
   return pairs.sort((a, b) => b[0].length - a[0].length);
 }
 
-/* The string with each old name swapped for its new name. A token stands in first, so a new name that holds an old
-   name is not swapped again. */
 function rename(pairs) {
   return (text) => {
     let out = text;
@@ -118,7 +99,6 @@ function rename(pairs) {
   };
 }
 
-/* The worst-case changes that are not names: missing avatars and headshots, a long owner, one win, a negative score. */
 function worsen(doc) {
   walk(doc, (node) => {
     if (node.avatars && typeof node.avatars === "object" && !Array.isArray(node.avatars)) {
@@ -143,7 +123,6 @@ function worsen(doc) {
   return doc;
 }
 
-/* A temp root whose cpc client holds the worst-case published JSON. */
 export function worstRoot() {
   const root = fixtureRoot(SLUG);
   const published = join(root, "clients", SLUG, "published");
@@ -167,7 +146,6 @@ function main() {
     stdio: "inherit",
     env: { ...process.env, CLIENT: SLUG, CLIENT_ROOT: root },
   });
-  // process.exit skips a finally block, so the temp root goes first and the exit comes after.
   rmSync(root, { recursive: true, force: true });
   process.exit(run.status ?? 1);
 }

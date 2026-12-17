@@ -13,7 +13,6 @@ import {
   ScrollAreaViewport as Viewport,
 } from "@ui-sdk/react/scroll-area";
 
-// The root and the content pass through. A part sets its own size, mask, and padding with its class.
 function ScrollArea(props: React.ComponentProps<typeof Root>) {
   return <Root {...props} />;
 }

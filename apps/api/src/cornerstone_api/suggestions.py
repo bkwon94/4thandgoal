@@ -42,21 +42,13 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
-# The front door shows 3 Suggestions plus "More" (decision 02).
 SUGGESTION_COUNT = 3
-# The league Topic of the race, first of the Suggestions in each week of the regular season (decision 05 of
-# playoff-paths), because the race matters most then. The pin stops when the last regular week is final.
 RACE_TOPIC = "playoff_race"
-# The 3 personal Topics, which the API builds live. The head start builds only one of them.
 PERSONAL: tuple[PersonalTopic, ...] = ("weak_spots", "stack_up", "waiver_targets")
-# The file of the weekly build with the Answers and the facts of the 7 league Topics of each team.
 TOPICS_FILE = "topics.json"
-# The trade Topics, whose key covers the rosters that the Answer read.
 TRADE_TOPICS: tuple[str, ...] = get_args(TradeTopic)
-# The Answers in one key check. A Thread of one week holds far fewer personal Answers.
 CHECK_MAX = 50
 
-# The keys of the head starts in flight, so two opens at once build one Answer. The app runs one event loop.
 _building: set[str] = set()
 
 
@@ -132,7 +124,6 @@ def sell_high_fact(jev: Jev, live: Live, roster_id: int) -> tuple[str | None, di
         return None, probabilities, clear
     top = max(probabilities, key=lambda option: probabilities[option])
     pid = next(pid for pid, key in keys.items() if key == top)
-    # The same rounding as the trend fact of the sell sheet, so the chip and the fact that Jev read say one number.
     recent = float(round(recent_points_per_game(snapshot, pid), 1))
     season = float(round(season_points_per_game(snapshot, pid), 1))
     fact = f"{snapshot.players[pid].name}: {recent} a game over {LINEUP_WEEKS} weeks, {season} for the season"
@@ -168,7 +159,6 @@ async def head_start(asker: Asker, store: AnswerStore, live: Live, topic: Person
         try:
             shown = await shown_facts(asker.jev, topic, facts)
         except JevError as error:
-            # The tap reads the free agents again, so a failed read on open only loses the head start.
             logger.warning("The Jev read of the head start of %s failed (%s)", topic, error)
             return
         async for _ in claude_answer(asker, store, topic, shown, key, True, your_team, model, None):
@@ -181,7 +171,6 @@ async def _start_sit_fact(served: ServedClient, season: int, roster_id: int):
     """The fact of Start or sit from the live Sleeper week, with no Jev call. When Sleeper or the kickoffs do not load,
     only Start or sit loses its fact, so the other Suggestions still show."""
     try:
-        # The fact counts the holes and the Q starters, so it reads no Fact sheet.
         week = await anyio.to_thread.run_sync(lambda: load_live_week(served.sources, season, fact_sheets=False))
     except ValueError as error:
         logger.warning("The live week of the Start or sit fact did not load (%s)", error)
@@ -203,8 +192,6 @@ async def suggestions(body: SuggestionsRequest, asker: ClientAsker, served: Serv
     facts = await anyio.to_thread.run_sync(league_facts, live, body.roster_id)
     for topic in PERSONAL:
         facts[topic] = (await anyio.to_thread.run_sync(live.facts, topic, body.roster_id)).block["fact"]
-    # The trade check has no weekly fact, so it stays in "More" only.
-    # A closed client takes no trade, so it gets no trade_ideas fact and no sell_high fact, and no Jev call for the sell read.
     closed = client_closed(served.client)
     ideas = None if closed else trade_ideas_fact(live.snapshot, body.roster_id)
     if ideas is not None:
@@ -214,7 +201,6 @@ async def suggestions(body: SuggestionsRequest, asker: ClientAsker, served: Serv
     if lineup is not None:
         facts[START_SIT] = lineup.text
         if lineup.kickoff is not None:
-            # The site shows the kickoff in the time zone of the browser, so it gets the time as epoch ms too.
             kickoffs[START_SIT] = int(lineup.kickoff.timestamp() * 1000)
     team = live.snapshot.teams[body.roster_id].name
     try:
@@ -228,22 +214,17 @@ async def suggestions(body: SuggestionsRequest, asker: ClientAsker, served: Serv
         logger.warning("The lift of the Suggestions failed (%s)", type(error).__name__)
         raise HTTPException(status_code=503, detail="The Suggestions did not load.") from None
     lifts = {topic: answers.nouls[lift_key(topic)] for topic in facts}
-    # The cutoff is the hard rule of the spec: only a lift above YES is urgent. The most urgent leads.
     urgent = sorted((topic for topic, p in lifts.items() if p > YES), key=lambda topic: -lifts[topic])
     pinned = RACE_TOPIC if race_pinned(live.snapshot) else None
     picks = pick(body.order, urgent, facts, body.opened, pinned)
-    # The pin is a league Topic, so the head start reads the top pick of the day below it.
     top = next((key for key in picks if key != pinned), None)
     start = top if top in PERSONAL else None
-    # The head start counts toward the league cap only, so only the league cap stops it (decision 04). A check with no
-    # team reads only the league cap, because no roster has the id None.
     if start is not None and (hit := await anyio.to_thread.run_sync(asker.caps.check, None, asker.clock())) is not None:
         logger.info("The head start of %s stopped at the %s cap, with no Claude call", start, hit.cap)
         start = None
     if start is not None:
         store: AnswerStore = request.app.state.kept[request.path_params["slug"]]
         tasks.add_task(head_start, asker, store, live, start, body.roster_id, request.app.state.personal_model)
-    # The sell high Noul joins the lift Nouls in the log, so a run shows why sell high has a fact or none.
     nouls = answers.nouls if sell_clear is None else {**answers.nouls, SELL_NOUL: sell_clear}
     return {"picks": picks, "facts": facts, "kickoffs": kickoffs, "lifts": lifts, "urgent": urgent, "head_start": start,
             "jev": {"model": answers.model, "nouls": nouls, "choices": {SELL_CHOICE: sell_choice}}}
@@ -261,8 +242,6 @@ async def current(body: CurrentRequest, asker: ClientAsker, served: ServedClient
            for item in body.answers):
         raise HTTPException(status_code=422, detail="Pick your team again.")
     store: AnswerStore = request.app.state.kept[request.path_params["slug"]]
-    # Start or sit builds its Answer from the live Sleeper week and not from the live league, so its key comes from the
-    # same week, as the tap reads it. The week loads only when the Thread holds a Start or sit Answer.
     week = await load_week(served, asker.season) if any(item.topic == START_SIT for item in body.answers) else None
 
     def check(item: KeyItem) -> dict:

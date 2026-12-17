@@ -55,6 +55,7 @@ from league.models import (
     VerifyFile,
     VerifyResult,
     Week,
+    week_lines,
 )
 from league.nflverse import nflverse_week
 from league.parse import parse_trades, parse_week
@@ -128,16 +129,12 @@ log = logging.getLogger(__name__)
 NewsFetcher = Callable[[str], list[dict]]
 RawLoader = Callable[[Path], RawWeek]
 BytesFetcher = Callable[[str], bytes | None]
-# The fetch takes the season, the week, the rostered player IDs, the players file, the Sleeper
-# codes of the NFL teams whose started players played, and the league scoring.
 NflverseFetcher = Callable[[int, int, list[str], dict, set[str], dict], NflverseWeek]
 NFLVERSE_SOURCES = ("nflverse_pbp", "nflverse_ftn", "nflverse_injuries", "ffverse", "nflverse_snaps", "ffopportunity",
                     "nflverse_stats_player")
 
 _BLURBS = TypeAdapter(dict[str, Blurb])
 _NEWS = TypeAdapter(dict[str, list[dict]])
-# The saved inputs of a build in the raw folder of the week. With the clock of verify.json and the research of
-# facts.json, they let a facts-only rebuild give the same facts with no network call.
 NFLVERSE_FILE = "nflverse.json"
 SLOW_SOURCES_FILE = "slow_sources.json"
 NEWS_FILE = "news.json"
@@ -158,11 +155,9 @@ def has_raw(folder: Path, season: int, week: int) -> bool:
 def resolve_week(
         season: int | None, week: int | None, fetch_state: Callable[[], RawState] = fetch_state,
 ) -> tuple[int, int]:
-    # The state fetch is a parameter, so the CLI passes the one it got.
     if season is not None and week is not None:
         return season, week
     state = fetch_state()
-    # display_week is the week that people see in the Sleeper app.
     return (season if season is not None else int(state.season),
             week if week is not None else state.display_week)
 
@@ -181,7 +176,6 @@ def _save_blurbs(directory: Path, blurbs: dict[str, Blurb], verify: VerifyFile) 
 
 
 def _load_history_or_none(root: Path, raw: RawWeek, week: int, points_key: str) -> History | None:
-    # A bad past week never stops a build. The facts that need the history drop out.
     try:
         return load_history(root, raw, week, points_key)
     except (OSError, ValueError, KeyError) as err:
@@ -193,10 +187,8 @@ def _window_trades(
     client: Client, season: int, week: int, raw: RawWeek, season_start: date, history: History | None,
     tz: ZoneInfo,
 ) -> list[Trade]:
-    # The window is the calendar span between two Tuesday cutoffs, so build time plays no part.
     after = default_cutoff(season_start, week, tz)
     until = default_cutoff(season_start, week + 1, tz)
-    # The fresh copy of week N-1 holds the trades made after its build. The history copy does not.
     fresh = read_prev_transactions(raw_dir(client.folder, season, week))
     if fresh is not None:
         return trades_for_week(parse_trades(raw.transactions), parse_trades(fresh), after, until)
@@ -229,12 +221,10 @@ def load_nflverse(raw_path: Path) -> NflverseWeek | None:
 
 
 def _save_nflverse(path: Path, nfl: NflverseWeek) -> None:
-    # The fetch is good, so a failed write must not cost this build its drops. The next build fetches again.
     try:
         path.write_text(nfl.model_dump_json(indent=2), encoding="utf-8")
     except OSError as err:
         log.warning("nflverse extract not saved to %s, build goes on with it: %s", path, err)
-        # A half-written file would load as a broken extract and block the next fetch.
         with contextlib.suppress(OSError):
             path.unlink(missing_ok=True)
 
@@ -243,7 +233,7 @@ def _played_teams(week: Week) -> set[str]:
     """The NFL teams of the started players with a Sleeper gp above 0. Each one must have a game in nflverse."""
     return {
         line.nfl_team
-        for m in week.matchups for side in (m.a, m.b) for line in side.lines
+        for line in week_lines(week)
         if line.started and line.nfl_team and week.stats.get(line.player_id, {}).get("gp", 0) > 0
     }
 
@@ -276,7 +266,6 @@ def _nflverse_for_week(
         saved = load_nflverse(raw_path)
         if nflverse is None:
             return saved
-        # A key the file does not hold loads as None, so only the set fields tell an old file from a new one.
         missing = []
         if saved is not None:
             missing = sorted(set(NflverseWeek.model_fields) - saved.model_fields_set)
@@ -290,17 +279,13 @@ def _nflverse_for_week(
                 log.info("week %d nflverse.json is degraded, so the build fetches the extract again", week)
         rostered = sorted({pid for entry in raw.matchups for pid in entry.players or [] if pid != "0"})
         nfl = nflverse(season, week, rostered, raw.players, teams, raw.league.scoring_settings)
-        # The check reads the fresh flags, not the merged ones. A merged extract has every key and the saved flags,
-        # so the build would never fetch it again, though a degraded source cut its rows.
         complete = all(nfl.sources.get(key) for key in NFLVERSE_SOURCES)
-        # Only an extract of an older build keeps its saved keys. A degraded one gives way to the fresh fetch.
-        if missing:
+        if missing and saved is not None:
             nfl = _with_saved(nfl, saved)
         if complete or not missing:
             _save_nflverse(raw_path / NFLVERSE_FILE, nfl)
         return nfl
     except Exception as err:  # noqa: BLE001 - the outer guard: the module catches only HTTP errors
-        # The saved file stays as it was, and the build goes on with the facts it holds.
         if saved is not None:
             log.warning("nflverse refetch failed, build goes on with the saved extract: %s", err)
             return saved
@@ -310,8 +295,6 @@ def _nflverse_for_week(
 
 def _raw_fetch_time(client: Client, season: int, week: int, tz: ZoneInfo) -> datetime | None:
     """The write time of raw/transactions.json, the closest stand-in for a fetch time that was not saved."""
-    # Version 1 saved no fetch time, so this happens for week 6 only. The write time is closer to the
-    # real fetch time than the build start is.
     path = raw_dir(client.folder, season, week) / "transactions.json"
     try:
         written = datetime.fromtimestamp(path.stat().st_mtime, tz)
@@ -334,7 +317,6 @@ def _recorded(news: NewsFetcher, seen: dict[str, list[dict]]) -> NewsFetcher:
 
 
 def _save_input(path: Path, data: bytes) -> None:
-    # A failed save costs only the facts-only rebuild of the week, so it never stops the build.
     try:
         path.write_bytes(data)
     except OSError as err:
@@ -350,7 +332,7 @@ def make_bundle(
     nflverse: NflverseFetcher | None = None,
     *,
     client: Client,
-    raw: dict | None = None,
+    raw: RawWeek | None = None,
     slow: SlowSources | None = None,
     save_inputs: bool = False,
 ) -> tuple[Bundle, BuildRecord]:
@@ -364,7 +346,6 @@ def make_bundle(
     if raw is None:
         raw = load_raw(raw_dir(client.folder, season, week))
     parsed = parse_week(raw, week=week, team_count=client.settings.team_count, points_key=client.settings.points_key)
-    # The gate runs before any Claude call, so a week that is not final costs nothing.
     message = check_week_is_buildable(week, parsed.last_scored_week, client)
     if message:
         raise BuildStopped(message)
@@ -381,18 +362,13 @@ def make_bundle(
     if save_inputs:
         news = _recorded(news, seen)
     nfl = _nflverse_for_week(raw_dir(client.folder, season, week), raw, season, week, nflverse, _played_teams(parsed))
-    # The bye facts read the position rank and the bye cover from the analyzer's snapshot of the league after week N.
     snapshot = week_snapshot(raw, history_root(client.folder, season), week, client=client)
     bundle = build_bundle(parsed, news=news, history=history, trades=trades, nfl=nfl, snapshot=snapshot,
                           today=started.date(), odds_before=_saved_odds(client, season, week - 1), client=client)
-    # The board reaches the saved facts, so a rewrite writes the waiver file and never runs the engine.
-    # The board runs after week N, as the trade analyzer runs in trade week N + 1, so the slow sources read
-    # with week + 1. They read the cache the nflverse fetch fills, with no network call.
     if slow is None:
         slow = load_slow_sources(nflverse_cache_dir(client.nfl_dir), season, week + 1,
                                  history_root(client.folder, season), points_key=client.settings.points_key)
     if save_inputs:
-        # The cache of the build day expires in 24 h, so the week folder keeps the values the board reads.
         raw_path = raw_dir(client.folder, season, week)
         _save_input(raw_path / SLOW_SOURCES_FILE, slow.model_dump_json(indent=2).encode("utf-8"))
         _save_input(raw_path / NEWS_FILE, _NEWS.dump_json(seen, indent=2))
@@ -418,7 +394,6 @@ def _saved_odds(client: Client, season: int, week: int) -> OddsResult | None:
     try:
         return read_bundle(path).odds
     except ValueError as err:
-        # A facts file from an older build can fail to read. The impact fact then leaves out the odds part.
         log.warning("week %d facts.json does not read (%s): the impact fact has no odds part", week, err)
         return None
 
@@ -427,7 +402,6 @@ def _first_build(saved: Path) -> BuildRecord | None:
     """The build record of an earlier build of this week. None when there is none or it is unreadable."""
     if not saved.exists():
         return None
-    # A corrupt file must not stop a rebuild. The fetch time then comes from the raw directory.
     try:
         return read_verify(saved).build
     except (OSError, ValueError, KeyError, TypeError) as err:
@@ -457,29 +431,19 @@ def run_build(
     fetch_bytes: BytesFetcher = download_bytes,
     nflverse: NflverseFetcher | None = None,
     research: SearchCall | None = None,
-    # The clock is a parameter so a build is reproducible.
     started: datetime | None = None,
     *,
     client: Client,
-    # The loader is a seam: a test passes a counted one to prove the raw week loads once per build.
     raw_loader: RawLoader = load_raw,
-    # The provider is a seam too. The client gives it the league id and the timezone of the fetch.
-    # None is the Sleeper adapter with the shared NFL cache dir of the client.
     provider: Provider | None = None,
-    # The writer of the research call when `research` is None. A writer of None is the one ClaudeWriter of the process.
     writer: Writer | None = None,
-    # The Jev of the log-only Jev check of each blurb. None is the one TypeSafeJev of the process.
     jev: Jev | None = None,
-    # The count of runs of the week sim. A test passes fewer, because the full count costs seconds per build.
     sim_runs: int = SIM_RUNS,
 ) -> Path:
     directory = week_dir(client.folder, season, week)
     raw_path = raw_dir(client.folder, season, week)
-    # A rebuild keeps the first window, also after a refetch, so a trade never moves to another page.
     saved = directory / "verify.json"
     first_fetch = _first_build(saved)
-    # The page and the season files read this one load of the raw week.
-    # A fetch gives back the week it saved, so a fetched week loads once too.
     if fetch:
         provider = provider or SleeperProvider(provider_cache_dir(client.nfl_dir))
         raw = provider.fetch_week(client.league_id(season), season, week, raw_path, client.tz,
@@ -489,12 +453,9 @@ def run_build(
         raise BuildStopped(f"No raw data for week {week}. Run without --no-fetch.")
     else:
         raw = raw_loader(raw_path)
-    # No argument means the real fetch. A test passes a fixture-backed one.
     bundle, record = make_bundle(
         season, week, news, started=started, fetched=first_fetch.fetched if first_fetch else None,
         nflverse=nflverse or fetch_nflverse(client.nfl_dir), client=client, raw=raw, save_inputs=True)
-    # The research runs once here, after the engine. The claims save with the facts, so a rewrite reads them.
-    # No argument means the real search through `writer`. A test passes a fake search or a fake writer.
     if bundle.waiver is not None:
         search = research or partial(search_call, writer=writer)
         bundle.waiver = research_board(bundle.waiver, search, client.voice_dir)
@@ -502,8 +463,6 @@ def run_build(
 
     blurbs: dict[str, Blurb] = {}
     verify: dict[str, list[VerifyResult]] = {}
-    # "lucky" and "unlucky" each appear at most once per page, so each chapter gets the words that earlier chapters
-    # used and the award words it does not own.
     used: set[str] = set()
     for chapter in bundle.sheet.chapters:
         reserved = reserved_words(chapter.key, bundle.sheet)
@@ -518,12 +477,9 @@ def run_build(
     site_dir = build_dir(client.folder)
     page = render_week(bundle, blurbs, site_dir, fetch_bytes)
     _write_season_files(client, season, week, raw_path, raw, bundle, blurbs)
-    # The sim step reads the saved history of the week, so it comes after the save of the season files. A week with
-    # no odds gives the sim no inputs, so it writes no sim file.
     if bundle.odds is not None:
         _write_week_sim_or_warn(season, week, {rid: team.name for rid, team in bundle.data.teams.items()}, client,
                                 sim_runs)
-    # The Topic Answers read the page and both season files, so they come last.
     write_topics_or_warn(site_dir, season, week, _league_week(client, week, raw))
     return page
 
@@ -550,12 +506,10 @@ def run_facts(season: int, week: int, *, client: Client) -> Path:
              week, ", ".join(str(raw_path / name) for name in SAVED_INPUTS))
 
     def saved_news(player_id: str) -> list[dict]:
-        # The build saved the news of each player it asked about. Another player had no news call then either.
         if player_id not in news:
             log.warning("no saved news for player %s, so the rebuild gives him none", player_id)
         return news.get(player_id, [])
 
-    # No nflverse fetcher means the saved extract, with no fetch.
     bundle, _ = make_bundle(season, week, saved_news, started=record.started, fetched=record.fetched, nflverse=None,
                             client=client, slow=slow)
     if bundle.waiver is not None:
@@ -586,31 +540,26 @@ def _saved_league_week(client: Client, season: int, week: int) -> Week | None:
 def _write_season_files(client: Client, season: int, week: int, raw_path: Path, raw: RawWeek, bundle: Bundle,
                         blurbs: dict[str, Blurb]) -> None:
     """Save the week to the history, then write rankings.json and managers.json from it."""
-    # The page is built by now, so a history problem only logs a warning.
     try:
         save_week_to_history(raw_path, history_dir(client.folder, season, week))
     except (OSError, ValueError, KeyError) as err:
         log.warning("week %d not saved to history: %s", week, err)
-    # Week 1 has no week before, so it writes nothing. The week before has its own guard, so its log names its own week.
     if week > 1:
         try:
             save_prev_week_to_history(raw_path, history_dir(client.folder, season, week - 1))
         except OSError as err:
             log.warning("week %d not saved to history: %s", week - 1, err)
-    # The season file reads the saved history, so it comes after the save. A missing past week never blocks the page.
-    # Both season files read the one history load, so a failed load skips both files.
+    if week > client.settings.last_regular_week:
+        log.info("week %d is a playoff week: rankings.json and managers.json keep the last regular week", week)
+        return
     try:
         history = _season_history(client, season, week)
     except (OSError, ValueError, KeyError) as err:
         log.warning("rankings.json not written for week %d: %s", week, err)
         log.warning("managers.json not written for week %d: %s", week, err)
         return
-    # The rankings package writes its own file, so a client that omits it gets no rankings.json.
     if "rankings" in client.values.packages:
         _write_rankings_or_warn(season, week, bundle, blurbs.get(RANKINGS_CHAPTER), lambda: history, client)
-    # The managers file reads the same saved history, so it comes right after the rankings file.
-    # The snapshot and the projections ahead load inside this try, so their failure skips only this file.
-    # A client that omits the managers package gets no managers file, so the build loads none of its inputs.
     if not _takes_managers(client):
         return
     try:
@@ -629,7 +578,6 @@ def run_week_sim(
     to published/. None when the week gives the sim no inputs."""
     history = History(week=week, weeks=load_saved_weeks(history_root(client.folder, season), week,
                                                         client.settings.points_key))
-    # A gap would drop a week from each record, so the sim waits for a complete history.
     if not history.complete():
         raise BuildStopped(HISTORY_GAP.format(week=week))
     if names is None:
@@ -641,7 +589,6 @@ def run_week_sim(
     return write_week_sim(week_sim_file(sim, names), build_dir(client.folder)) if sim is not None else None
 
 
-# The saved week of CPC that the fixtures of the sim page tests read. The fixtures pin it, so it is no season setting.
 SIM_FIXTURE_SEASON = 2026
 SIM_FIXTURE_WEEK = 10
 
@@ -678,6 +625,9 @@ def _write_week_sim_or_warn(season: int, week: int, names: dict[int, str], clien
     page is built by now and a sim file never blocks it."""
     if "sim" not in client.values.packages:
         return
+    if week > client.settings.last_regular_week:
+        log.info("week %d is a playoff week: no week sim.json", week)
+        return
     try:
         if run_week_sim(season, week, client=client, names=names, sim_runs=sim_runs) is None:
             log.info("week %d gives the sim no inputs: no week sim.json", week)
@@ -691,15 +641,15 @@ def _takes_managers(client: Client) -> bool:
 
 
 def _season_history(client: Client, season: int, week: int) -> History:
-    """The saved history of weeks 1 to the latest saved week, never less than `week`. It can have a gap."""
+    """The saved history of weeks 1 to the latest saved week, never less than `week`, and no playoff week of a regular
+    week. It can have a gap."""
     root = history_root(client.folder, season)
-    # The file holds every week to date. A rebuild of an older week must not cut the later weeks from it.
-    through = saved_through(root, week)
+    through = min(saved_through(root, week), max(week, client.settings.last_regular_week))
     return History(week=through, weeks=load_saved_weeks(root, through, client.settings.points_key))
 
 
 def _season_inputs(
-        season: int, week: int, raw: dict | None, history: History, client: Client) -> SeasonInputs:
+        season: int, week: int, raw: RawWeek | None, history: History, client: Client) -> SeasonInputs:
     """The inputs of the season files, from one load of the `raw` week and the saved `history`. None for `raw` means
     the week has no raw data, so the managers file goes out with no grade."""
     raw_path = raw_dir(client.folder, season, week)
@@ -716,12 +666,9 @@ def _write_rankings(
     """Write rankings.json from the history of the `inputs`: weeks 1 to the latest complete week, never less than
     `week`. The rankings blurb and the `odds` go into the rows of `week`. None when a week from 1 to `week` is
     missing."""
-    # A fallback blurb has no roster tags, so it would write an empty blurb for every team. With no blurb, the
-    # week keeps the blurbs of the last file.
     if blurb is not None and blurb.fallback:
         blurb = None
     history = inputs.history
-    # A gap would shift every rank after it, so the file waits for a complete history.
     if not history.complete():
         return None
     if history.week > week:
@@ -748,7 +695,6 @@ def _write_managers(
 ) -> Path | None:
     """Write managers.json from the history of the `inputs`: weeks 1 to the latest complete week, never less than
     `week`. None, with one log line, when a week from 1 to `week` is missing or the history is under two weeks."""
-    # The same history as the rankings file, so the record of an entry matches the record of its rankings row.
     through = inputs.history.week
     if not inputs.history.complete():
         log.warning("history incomplete through week %d: managers.json not written", week)
@@ -787,17 +733,16 @@ def _season_raw(raw_path: Path) -> tuple[list[str] | None, dict[str, dict] | Non
 
 
 def _managers_snapshot(
-        season: int, week: int, raw: dict | None, client: Client) -> Snapshot | None:
+        season: int, week: int, raw: RawWeek | None, client: Client) -> Snapshot | None:
     """The analyzer's snapshot of the week for the roster grade. None, with one log line, when the week has no raw
     data."""
-    # A saved week can lack its raw data. The file then goes out with no grade, so the page still ships.
     if raw is None:
         log.info("no raw data for week %d: managers.json has no roster grade", week)
         return None
     return week_snapshot(raw, history_root(client.folder, season), week, client=client)
 
 
-def _raw_for_season_files(client: Client, season: int, week: int) -> dict | None:
+def _raw_for_season_files(client: Client, season: int, week: int) -> RawWeek | None:
     """The raw week of a saved week, or None when the week has no raw data."""
     raw_path = raw_dir(client.folder, season, week)
     return load_raw(raw_path) if raw_path.exists() else None
@@ -807,7 +752,6 @@ def _load_saved_week(client: Client, season: int, week: int) -> tuple[Bundle, di
     """Read the saved facts and blurbs of a week."""
     directory = week_dir(client.folder, season, week)
     bundle = read_bundle(directory / "facts.json")
-    # facts.json holds no leader positions, so the League settings of the client give them again.
     bundle.data.leader_positions = list(client.settings.positions)
     blurbs = _BLURBS.validate_json((directory / "blurbs.json").read_text(encoding="utf-8"))
     return bundle, blurbs
@@ -833,9 +777,6 @@ def run_rewrite(
     *,
     client: Client,
 ) -> Path:
-    # The news, nflverse, and research arguments keep the signature the same as run_build.
-    # A rewrite reads the saved facts and the saved claims, so it needs no news, no fetch, and no search.
-    # The client gives the prompts folder to the writer and the verifier, as in run_build and run_rankings.
     directory = week_dir(client.folder, season, week)
     bundle, blurbs = _load_saved_week(client, season, week)
     chosen = next((c for c in bundle.sheet.chapters if c.key == chapter), None)
@@ -852,12 +793,9 @@ def run_rewrite(
 
     site_dir = build_dir(client.folder)
     page = render_week(bundle, blurbs, site_dir, fetch_bytes)
-    # The season file holds the rankings blurb, so a rewrite of the chapter must reach the file too.
     if chapter == RANKINGS_CHAPTER:
-        # The rankings file reads only the history, so a rewrite loads no raw week.
         _write_rankings_or_warn(season, week, bundle, blurbs[chapter],
                                 lambda: _season_history(client, season, week), client)
-    # The Topic Answers quote the blurbs, so a rewrite writes them again.
     write_topics_or_warn(site_dir, season, week, _saved_league_week(client, season, week))
     return page
 
@@ -866,7 +804,6 @@ def run_page_json(repo: Path, season: int, week: int, *, client: Client) -> Path
     """Write page.json and waiver.json for a saved week from its facts and blurbs. It calls no writer and no network."""
     bundle, blurbs = _load_saved_week(client, season, week)
     page = render_page_json(bundle, blurbs, build_dir(client.folder))
-    # The render diff of the rebuild job compares waiver.json too, so the command renders each file of the week.
     render_waiver(bundle, build_dir(client.folder))
     write_topics_or_warn(build_dir(client.folder), season, week, _saved_league_week(client, season, week))
     return page
@@ -879,11 +816,9 @@ def run_rankings(repo: Path, season: int, week: int, call: ClaudeCall, *, client
     bundle, blurbs = _load_saved_week(client, season, week)
     history = History(week=week, weeks=load_saved_weeks(history_root(client.folder, season), week,
                                                         client.settings.points_key))
-    # The check comes before the writer call, so a missing week costs no Claude call.
     if not history.complete():
         raise BuildStopped(HISTORY_GAP.format(week=week))
     chapter = saved_chapter(bundle, history, client)
-    # The saved facts must hold the PR facts the blurb cites, so a later rewrite finds them.
     write_bundle(bundle, directory / "facts.json")
     verify = read_verify(directory / "verify.json")
     used = _other_page_words(bundle, blurbs, chapter.key)
@@ -896,18 +831,13 @@ def run_rankings(repo: Path, season: int, week: int, call: ClaudeCall, *, client
                           blurbs[chapter.key], bundle.odds, client=client)
     if out is None:
         raise BuildStopped(HISTORY_GAP.format(week=week))
-    # The command rebuilds the season files from the saved history, so the managers file comes along.
-    # A thin history only logs: the rankings file is the output of the command.
-    # The raw week loads after the rankings file, so a failed load of the grade inputs leaves that file written.
     if _takes_managers(client):
         inputs = _season_inputs(season, week, _raw_for_season_files(client, season, week), season_history, client)
         _write_managers(season, week, bundle.data.teams, inputs, client)
-    # The Topic Answers read both season files, so they come after them.
     write_topics_or_warn(build_dir(client.folder), season, week, _saved_league_week(client, season, week))
     return out
 
 
-# The plain line when the week of the report has no saved facts. The odds and the team names come from them.
 NO_WEEK_FACTS = "Week {week} has no saved facts. Run make build CLIENT={slug} WEEK={week} first."
 
 
@@ -933,7 +863,6 @@ def _midseason_draft(season: int, week: int, history: History, names: dict[int, 
     ids = [pick.player_id for pick in picks]
     missed = missed_games(ids, history, week, players, report_out=ports.report_out, roster_out=ports.roster_out,
                           team_weeks=ports.team_weeks)
-    # The rules read the draft type of the league, never the client: only an auction has a price.
     return draft_value(picks, raw.type, history, week, names, missed)
 
 
@@ -975,12 +904,9 @@ def run_midseason(
     bundle = read_bundle(facts)
     history = History(week=week, weeks=load_saved_weeks(history_root(client.folder, season), week,
                                                         client.settings.points_key))
-    # A gap would drop a week from each record, so the report waits for a complete history.
     if not history.complete():
         raise BuildStopped(HISTORY_GAP.format(week=week))
     names = {rid: team.name for rid, team in bundle.data.teams.items()}
-    # The sim writes sim.json, and its playoff odds reach the report through the port of midseason. So the report and
-    # the replay give one number. The week odds stand in only when the week gives the sim no inputs.
     sim = week_sim(season, week, history, client=client, runs=sim_runs)
     if sim is not None:
         write_sim(sim_file(sim, names), build_dir(client.folder))
@@ -988,7 +914,6 @@ def run_midseason(
         title_odds = {rid: team.title for rid, team in sim.teams.items()}
     else:
         odds = {rid: team.playoff for rid, team in bundle.odds.teams.items()} if bundle.odds is not None else {}
-        # The weekly odds hold no title odds, so the opener names only the record leader.
         title_odds = {}
     median_game = client.settings.median_game
     state = league_state(history, week, names, playoff_odds=odds, median_game=median_game)
@@ -1013,7 +938,6 @@ def run_midseason(
                              {pid: info.position for pid, info in players.items()})
     records = record_book(history, week, names, players=players, lines=lines, transactions=moves, waivers=waivers,
                           lineups=lineups, state=state)
-    # The spread rule runs before the writer, so the fact sheet names the holder of each callout before a blurb.
     callouts = report_callouts(luck, chapters.injuries, draft, waivers, trades, lineups)
     teams = [team.roster_id for team in state.teams]
     headlines = spread_rule(arc_and_award_headlines(arcs, records), callouts, teams)

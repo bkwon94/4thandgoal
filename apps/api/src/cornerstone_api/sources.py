@@ -42,29 +42,19 @@ class TransactionsFetcher(Protocol):
 class Sources:
     """Each fetch of the live snapshot, with the real download as the default, and the clock of the request."""
 
-    # The league the fetches read. The API entry builds it once.
     client: Client
-    # The trade window week depends on the time of the request, so the clock is a source too.
-    # It has no default, because the clock reads the league timezone. The API entry gives it with the client.
     clock: Callable[[], datetime]
-    # The Sleeper adapter takes the cache dir of the run in its constructor, so the API entry gives the fetch.
     fetch_sleeper: SleeperFetcher
     fetch_nflverse: Callable[[str], bytes] = http_get
     fetch_history_week: PastLegFetcher = fetch_past_week
-    # The download of the past season files. None skips it, so a test of another source makes no call.
     fetch_past: Callable[[str], bytes] | None = None
-    # The top adds across all Sleeper leagues in the last day. The waiver targets read it as the crowd signal.
     fetch_trending: Callable[[], list[RawTrending]] = fetch_trending
-    # The leg that Sleeper is in and its transactions, read with no CDN cache. The Trade Wire reads it.
     fetch_transactions: TransactionsFetcher = fetch_current_transactions
-    # The kickoffs of the game lock of Start or sit: the Sleeper `scores` query, and the ESPN scoreboard as its fallback.
     fetch_sleeper_scores: ScoresFetcher = fetch_sleeper_scores
     fetch_espn_scoreboard: ScoresFetcher = fetch_espn_scoreboard
-    # The Sleeper DEF projections of one week, which the NFL game card of a free answer reads.
     fetch_def_projections: Callable[[int, int], list[dict]] = fetch_def_projections
-    # The losers bracket of the league. The live matchup card of a playoff week reads it with the winners bracket.
     fetch_losers_bracket: Callable[[str], list[RawBracketMatch]] = fetch_losers_bracket
-    # One shared partial is safe as the default, because it holds no state that a call changes.
+    # WARNING: Ruff RUF009 flags this call default; the partial holds no state, so one shared instance across Sources is safe.
     read_chart: ChartReader = partial(chart_values, read=claude_reader(parse_call))  # noqa: RUF009
 
     def snapshot(self, season: int) -> Snapshot:

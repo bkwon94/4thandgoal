@@ -1,14 +1,8 @@
-/**
- * Tests for the Avatar part: the src, the silent and the named avatar, a size in pixels, and the default avatar on an error.
- * Tests for avatarSrc: the map of the week by roster id, and the default avatar at the site root.
- * They read only the attributes of the images, never a class name.
- */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { Avatar } from "./avatar";
 import { AVATAR_FALLBACK, avatarSrc } from "./images";
 
-/* The image of the src and the default image, when each is on the page. */
 function renderAvatar(element: React.ReactElement) {
   const { container } = render(element);
   const find = (src: string) =>

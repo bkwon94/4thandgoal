@@ -39,5 +39,6 @@ Preconditions:
 - `/rankings/` shows the current season (ADR 0045). Each season with a rankings file also has `/<season>/rankings/`. With `--season-state two-seasons`, the rankings route of the season before shows the latest week of that season, and `/rankings/` shows the next season.
 - The names of the rows hold team names and records, which change each week. Use the tab, the heading, and the details button as handles.
 - The hero card is rank 1, so the ladder list starts at rank 2.
+- Once the newest week of the season is a playoff week, the last week of the ladder is final. Its hero shows the tile "Ranking" with "Final" in place of the odds, a line says "The ranking ends with the regular season.", and its cards show no playoff odds. An earlier tab keeps its odds. With `--season-state playoff-15`, the latest week is still 14.
 - The recipe sets no `--theme` flag, so the shot is in the light theme.
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place, with the link "Power Rankings".

@@ -12,7 +12,6 @@ class PackageValues(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    # The package name, the key of its table [values.<package>] in client.toml.
     package: ClassVar[str]
 
 

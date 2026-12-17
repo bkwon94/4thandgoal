@@ -1,4 +1,3 @@
-/** Tests of the argument parse, the nearest-name message, the help, and the run command of the CLI verify. */
 import { afterAll, describe, expect, it } from "bun:test";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -7,7 +6,6 @@ import { COMMANDS, helpLines, main, parseCommand } from "./cli.mjs";
 import { writeInstance } from "./instance.mjs";
 import { editDistance, errorLines, failLines, nearest, CliError } from "./output.mjs";
 
-/* The message of a real Playwright timeout of a click on a covered button. */
 const CLICK_TIMEOUT = [
   "locator.click: Timeout 3000ms exceeded.",
   "Call log:",
@@ -48,7 +46,6 @@ function stopOf(argv) {
   throw new Error(`${argv.join(" ")} did not stop`);
 }
 
-/* Runs the CLI in a temp instance folder, and gives its exit code and its lines. */
 async function cli(argv, home = tempHome(), cwd = home) {
   const lines = [];
   const code = await main(argv, { home, cwd, write: (line) => lines.push(line) });
@@ -70,7 +67,7 @@ describe("the argument parse", () => {
     });
     expect(stopOf(["season-root"]).message).toBe("season-root needs --state");
     expect(stopOf(["launch", "--season-state", "two-season"]).message).toBe(
-      '--season-state takes table-only, two-seasons, or past-season, not "two-season". The nearest is "two-seasons".',
+      '--season-state takes table-only, two-seasons, past-season, playoff-15, playoff-16, or playoff-17, not "two-season". The nearest is "two-seasons".',
     );
   });
 

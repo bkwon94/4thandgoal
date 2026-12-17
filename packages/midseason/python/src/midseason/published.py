@@ -26,10 +26,8 @@ from midseason.top10 import PositionTop10, Top10Chapter
 from midseason.trades import TradeFacts
 from midseason.waivers import WaiverFacts
 
-# The season file has its own version, so a change to one file never breaks the reader of another.
 MIDSEASON_SCHEMA_VERSION = 1
 MIDSEASON_FILE = "midseason.json"
-# The home page shows the takeover through the week of the report, then the report tile. PRD, "The takeover".
 TAKEOVER_WEEKS = 0
 
 
@@ -38,7 +36,6 @@ class StateChapter(BaseModel):
     key: Literal["state"] = "state"
     title: str = "The State of the League"
     facts: LeagueState
-    # The blurb of the writer. Brian may edit its sentences in the draft before the publish.
     blurb: Blurb | None = None
 
 
@@ -74,8 +71,6 @@ class QuickHitsChapter(BaseModel):
     chapters: list[Annotated[LineupChapter | InjuryChapter, Field(discriminator="key")]]
 
 
-# Each chapter has its own model with a fixed key. A later chapter joins this union, with the key as the
-# discriminator, so the site reads each chapter by its key.
 Chapter = Annotated[StateChapter | ArcsChapter | LuckChapter | Top10Chapter | DraftChapter | WaiversChapter
                     | TradesChapter | RecordsChapter | QuickHitsChapter | LookAheadChapter,
                     Field(discriminator="key")]
@@ -92,16 +87,11 @@ class MidseasonReport(BaseModel):
     """The whole of midseason.json."""
     schema_version: int = MIDSEASON_SCHEMA_VERSION
     season: int
-    # The last week that the report counts.
     week: int
-    # The last published week that still shows the takeover on the home page.
     takeover_end_week: int
-    # The top of the report, the title race. The takeover of the home page shows it too.
     opener: Opener
     acts: list[Act]
-    # The one big fact of the home tile, which the home page shows after the takeover ends.
     tile: ReportTile
-    # Every headline of each team after the spread rule: the arcs, the awards, and the callouts.
     headlines: list[Headline]
 
 
@@ -148,7 +138,6 @@ def midseason_report(
     )
 
 
-# A chapter with its own prose block: each chapter of an act but Quick hits, and each part of Quick hits.
 ProseChapter = (StateChapter | ArcsChapter | LuckChapter | InjuryChapter | Top10Chapter | DraftChapter
                 | WaiversChapter | TradesChapter | LineupChapter | RecordsChapter | LookAheadChapter)
 

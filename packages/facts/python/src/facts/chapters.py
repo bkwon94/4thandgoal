@@ -5,11 +5,7 @@ The chapters that own these keys import them from here, so each key has one spel
 from league.models import Chapter, FactSheet
 
 RANKINGS_CHAPTER = "rankings"
-# The id prefix of every bye fact. GLOSSARY.md, "Bye line". The writer reads it to add the bye note.
 BYE_FACT_PREFIX = "NX.bye."
-# The chapters about one or two teams, plus every recap_ chapter. Only these get the hard check on a
-# repeated team name: the chapters about every team, such as awards and median, name many teams, and "they" is
-# unclear there.
 TWO_TEAM_CHAPTERS = ("motw", "game_changer")
 
 

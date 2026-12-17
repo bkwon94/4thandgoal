@@ -1,0 +1,2 @@
+$ git log --oneline -1   (run in the detached checkout of main at /private/tmp/claude-503/s/623252572900/scratchpad/at1.cdmy/base)
+9bcb59cd Merge pull request #194 from bkwon94/bug-playoff-next-opponent

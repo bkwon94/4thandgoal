@@ -1,7 +1,3 @@
-/**
- * The look ahead, the first chapter of Act III: each team's games left in the regular season with the record of each
- * opponent, and the win rate of all its opponents. The softest schedule comes first. The list shows 5 teams first.
- */
 import { cn } from "@cpc/design/lib/utils";
 import { ReportCard } from "../report/report-card";
 import { fullRecord } from "../report/numbers";
@@ -11,8 +7,7 @@ import { WordTag } from "../report/word-tag";
 import type { LookAheadChapter, TeamLookAhead } from "../schema/midseason-types";
 import { stableId } from "@cpc/design/lib/stable-id";
 
-/* A win rate in the box-score form, such as ".440", or "1.000" for a perfect rate. */
-export const rateText = (rate: number) =>
+const rateText = (rate: number) =>
   rate >= 1 ? "1.000" : `.${String(Math.round(rate * 1000)).padStart(3, "0")}`;
 
 function Row({ team, end }: { team: TeamLookAhead; end: "Softest" | "Hardest" | null }) {

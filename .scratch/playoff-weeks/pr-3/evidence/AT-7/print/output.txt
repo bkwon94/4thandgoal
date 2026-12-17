@@ -1,0 +1,19 @@
+$ python3 -c 'import json, sys
+for path in sys.argv[1:]:
+    data = json.load(open(path))
+    print("week", data["data"]["week"], "facts that name a fee:")
+    for fid, f in data["sheet"]["facts"].items():
+        if "$" in f["text"] or "fee" in f["text"].lower():
+            print("  ", fid, "|", f["text"])' /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-playoff-17-yVD9h8/clients/cpc/data/2025/week-16/facts.json /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-playoff-17-yVD9h8/clients/cpc/data/2025/week-17/facts.json
+--- stdout
+week 16 facts that name a fee:
+   NX.106 | In the toilet bowl final next week, toot toot (the 11 seed) plays Hooked on BoNix (the 12 seed). The lower score finishes 12th and pays $50. The higher score finishes 11th and pays $25.
+   FEE.rule | The two teams of the toilet bowl final pay a fee: last place pays $50, and 11th place pays $25.
+   FEE.3 | toot toot plays in the toilet bowl final and owes at least $25.
+   FEE.7 | Hooked on BoNix plays in the toilet bowl final and owes at least $25.
+week 17 facts that name a fee:
+   FEE.rule | The two teams of the toilet bowl final pay a fee: last place pays $50, and 11th place pays $25.
+   FEE.3 | toot toot finishes last, in 12th place, and pays $50.
+   FEE.7 | Hooked on BoNix finishes 11th and pays $25.
+--- stderr
+exit code: 0

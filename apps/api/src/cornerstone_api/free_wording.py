@@ -47,16 +47,15 @@ block from the tool results of your earlier calls. show_block reads no data.
 - Call the person who runs another team "the manager" of that team.
 """
 
-# The description of the topic_block tool, which Claude reads with its arguments.
 TOPIC_BLOCK_TOOL = """\
 The facts and the ready block of one Topic of the site for the team of the manager who asks. `topic` is one of: \
 "week_recap", the recap of the latest week; "last_matchup", the final score of his last game, slot by slot; \
-"power_rankings", the moves of the power rankings; "playoff_race", the standings ladder; "your_season", his schedule \
-of the season; "weak_spots", the bye week of each of his players; "stack_up", the rank of each position of his \
-roster grade; "start_sit", his lineup of the live week by projection; "next_matchup", the live score by projection \
-and the win odds of his next fantasy game. The result has a ready block."""
+"power_rankings", the moves of the power rankings; "playoff_race", the standings ladder, or in the playoffs the seed, \
+the bracket, the next playoff game, and the final place of his team; "your_season", his schedule of the season; \
+"weak_spots", the bye week of each of his players; "stack_up", the rank of each position of his roster grade; \
+"start_sit", his lineup of the live week by projection; "next_matchup", the live score by projection and the win odds \
+of his next fantasy game. The result has a ready block."""
 
-# What each field of a Topic block means, in the tool result, so Claude and the check read the same meaning.
 TOPIC_MEANINGS = {
     "topic": "The Topic of the site that the result holds, for the team of the manager who asks.",
     "week": "For a league Topic, the week of the weekly build that wrote it. The facts cover that week only. For the "
@@ -71,7 +70,6 @@ TOPIC_MEANINGS = {
             "chance from 0 to 1 that the team of the manager who asks wins.",
 }
 
-# What "by projection" means, in the result of the lineup and of the live matchup card.
 LINEUP_BY_PROJECTION = ("Each slot holds the player with the best projection that the slot allows, with no swap of "
                         "a bench player. The totals are the sums of the projections.")
 
@@ -97,7 +95,6 @@ def rewrite_prompt(failed: list[str]) -> str:
     return REWRITE.format(sentences="\n".join(f"- {sentence}" for sentence in failed))
 
 
-# One Noul per sentence, as the check of the weekly blurbs does, so each answer reads one claim.
 CHECK_QUESTION = "Does every claim in the sentence follow from `tool_results`?"
 CHECK_YES = ("Each number, name, rank, record, and comparison in the sentence is stated by `tool_results`, or follows "
              "from them by a plain reading. A sentence with no factual claim, such as one that says what the data "
@@ -106,8 +103,6 @@ CHECK_NO = ("The sentence states a number, name, rank, record, or comparison tha
             "that `tool_results` contradict.")
 CHECK_CONTEXT = ("A fantasy football league site answered `manager_question` from the manager of `manager_team` with "
                  "`answer`. The answer read only `tool_results`, the data of this season.")
-# The check of a follow-up in the Thread. The earlier answers came from the same site and passed the same check, so a
-# claim that one of them states is grounded, and a reply to "you sure?" may restate it with no new tool result.
 CHECK_TURNS_QUESTION = "Does every claim in the sentence follow from `tool_results` or from an answer in `earlier_turns`?"
 CHECK_TURNS_YES = ("Each number, name, rank, record, comparison, and reason in the sentence is stated by `tool_results` "
                    "or by an answer in `earlier_turns`, or follows from them by a plain reading. A sentence with no "
@@ -119,16 +114,9 @@ CHECK_TURNS_CONTEXT = ("A fantasy football league site answered `manager_questio
                        "of the chat. Each answer in `earlier_turns` came from the same site and passed the same check "
                        "against its own data.")
 
-# The end of a sentence: a stop, a question mark, or a bang, then a space. A line break ends a sentence too.
-# A stop after "St.", "Jr.", "Sr.", or one capital letter, as in "Amon-Ra St. Brown" or "T.J. Hockenson", is part of a
-# name and ends no sentence. A cut there gave the check two halves that each failed alone. A sentence that truly ends
-# on such a name joins the next one, and the check reads the two as one.
 SENTENCE_END = re.compile(r"(?<=[.!?])(?<!\bSt\.)(?<!\bJr\.)(?<!\bSr\.)(?<!\b[A-Z]\.)\s+|\n+")
 
 
-# The marks of the text block that the site renders (decision 09): a bullet or a number at the head of a line, and bold
-# or italic around words. The rules match `text-block.tsx` of the site. Every other mark stays, because the site shows
-# it as plain text too.
 LIST_MARK = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+", re.MULTILINE)
 INLINE_MARK = re.compile(r"\*\*(?=\S)(.+?)(?<=\S)\*\*|__(?=\S)(.+?)(?<=\S)__|\*(?=\S)(.+?)(?<=\S)\*"
                          r"|(?<!\w)_(?=\S)(.+?)(?<=\S)_(?!\w)")

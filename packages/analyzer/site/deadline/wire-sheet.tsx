@@ -1,7 +1,3 @@
-/**
- * The sheet of the Trade Wire: the two trade links, the eyebrow with the countdown, the title, the live line, and the
- * accepted trades of Deadline week, newest first. A new trade slides in at the top, and the rows under it move down.
- */
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
@@ -13,19 +9,17 @@ import { cn } from "@cpc/design/lib/utils";
 import type { WireTrade } from "../lib/api";
 import type { TradeWire } from "../lib/use-trade-wire";
 
-/* The day and the time in Eastern, as the managers read the NFL clock: "Fri 7:04 PM". Some engines put a narrow space
-   before PM, so each engine gives the same text. */
+// WARNING: Some Intl engines put a narrow no-break space before PM, so the replace gives each browser the same text.
 const WHEN = new Intl.DateTimeFormat("en-US", {
   weekday: "short",
   hour: "numeric",
   minute: "2-digit",
   timeZone: "America/New_York",
 });
-export function whenOf(trade: WireTrade): string {
+function whenOf(trade: WireTrade): string {
   return WHEN.format(new Date(trade.accepted_at)).replace(/ /g, " ");
 }
 
-/* The trade links, "Grade a trade" and "Find a trade". findHref is null while the finder flag is off. */
 export type TradeLinks = { gradeHref: string; findHref: string | null };
 
 export function WireSheet({
@@ -46,7 +40,6 @@ export function WireSheet({
       <div className="gap-sp-3 px-sp-5 pt-sp-3 pb-sp-2 flex flex-none flex-col">
         <Links links={links} />
         <div className="gap-sp-1 flex flex-col">
-          {/* The meta size, as the eyebrow of the banner: the label size is 10px on a phone, under the floor of 11px. */}
           <span className="text-meta tracking-caps text-mute font-mono leading-tight font-bold uppercase">
             {`Trade deadline ${countdown}`}
           </span>
@@ -56,7 +49,6 @@ export function WireSheet({
             </SheetTitle>
             {wire.readAt !== null && <LiveLine readAt={wire.readAt} />}
           </div>
-          {/* A polite live region, so a screen reader hears the note once, and not each tick of the live line. */}
           <p aria-live="polite" className="text-meta text-mute m-0 font-mono empty:hidden">
             {wire.failed ? "The last update failed." : ""}
           </p>
@@ -71,7 +63,6 @@ export function WireSheet({
   );
 }
 
-/* Two equal halves when the finder flag is on. The light half grades, and the dark half finds, as in the hero. */
 function Links({ links }: { links: TradeLinks }) {
   const base =
     "press flex min-h-touch items-center justify-center rounded-card px-sp-3 text-row font-bold no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -89,7 +80,6 @@ function Links({ links }: { links: TradeLinks }) {
   );
 }
 
-/* The live dot with "Updated Ns ago", which ticks each second while the sheet is open. */
 function LiveLine({ readAt }: { readAt: number }) {
   const ago = useSecondsSince(readAt);
   return (
@@ -103,7 +93,6 @@ function LiveLine({ readAt }: { readAt: number }) {
   );
 }
 
-/* The live dot: a soft ring grows and fades while the trade deadline is open. It rests under reduced motion. */
 export function LiveDot({ className }: { className?: string }) {
   return (
     <span
@@ -113,9 +102,6 @@ export function LiveDot({ className }: { className?: string }) {
   );
 }
 
-/* The whole seconds since `since`, read on each whole second after it. The tick lines up with the
-   read and not with the open of the sheet, so the line reads N s at N s after the read, and never up to 1 s late. A new
-   read gives a new `since`, and the count starts again from it. */
 function useSecondsSince(since: number): number {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -134,9 +120,6 @@ function useSecondsSince(since: number): number {
   return Math.max(0, Math.floor((now - since) / 1000));
 }
 
-/* The list. The rows on screen when the sheet opens do not animate. A trade that a poll brings in slides down from the
-   top with a short blur, 400 ms with the smooth-out ease, and the rows under it move down by layout. Under reduced
-   motion it shows at once. With no trade, one quiet line says so. */
 function WireList({ trades }: { trades: WireTrade[] }) {
   const off = useMotionOff();
   if (trades.length === 0) {
@@ -170,8 +153,6 @@ function WireList({ trades }: { trades: WireTrade[] }) {
   );
 }
 
-/* One trade as one even block: the time line and each side are rows with the same gap, sp-2. Each trade sits in an
-   equal pad, sp-4, above and under its rule, so the gap between trades is the same. */
 function Trade({ trade }: { trade: WireTrade }) {
   return (
     <article className="gap-sp-2 flex flex-col">

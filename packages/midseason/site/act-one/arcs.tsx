@@ -1,8 +1,3 @@
-/**
- * The arcs chapter of Act I: each team's arcs, such as a Turnaround or a Collapse, with the numbers behind each one.
- * A team has at most 2 arcs, the biggest swing first. A team with no arc gets no row, and with no arc at all the
- * chapter says so in one line.
- */
 import { ReportCard } from "../report/report-card";
 import { fullRecord, signedOne } from "../report/numbers";
 import { ReportChapter } from "../report/report-chapter";
@@ -12,8 +7,7 @@ import type { Arc, ArcsChapter, WindowRecord } from "../schema/midseason-types";
 const windowText = (label: string, window: WindowRecord) =>
   `${label} weeks ${window.first_week} to ${window.last_week}: ${fullRecord(window.wins, window.losses, window.ties)}`;
 
-/* The numbers behind one arc. Each arc fills only the numbers that it reads, so each line shows only when it is there. */
-export function arcNumbers(arc: Arc): string[] {
+function arcNumbers(arc: Arc): string[] {
   const lines: string[] = [];
   if (arc.start) lines.push(windowText("Start,", arc.start));
   if (arc.now) lines.push(windowText("Now,", arc.now));

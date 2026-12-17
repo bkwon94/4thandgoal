@@ -23,19 +23,14 @@ class TeamState(BaseModel):
     """One row of the state of the league. GLOSSARY.md, "Median game": in CPC the full record counts both games."""
     roster_id: int
     name: str
-    # The place in the standings: most wins first, then most points for, as the weekly standings order them.
     rank: int
     wins: int
     losses: int
     ties: int
-    # The sum of the weekly scores, the same sum as the standings. The season total of Sleeper can differ after a
-    # stat correction, so the report never reads it.
+    # WARNING: Sleeper season points total can differ after a stat correction, so sum the weekly scores and never read its total.
     points_for: float
-    # The sum of the head-to-head opponent's score of each week. The median game has no opponent.
     points_against: float
-    # None when the team has no head-to-head result yet, or its last game was a tie.
     streak: Streak | None
-    # The playoff odds in whole percent that the app hands in. None when the app has no odds for the team.
     playoff_odds: int | None
 
 
@@ -84,7 +79,6 @@ def league_state(
 
     for number in range(1, through + 1):
         week = history.weeks[number]
-        # Exact decimals, so a sum of many scores never drifts from the standings.
         scores = {rid: Decimal(str(points)) for rid, points in week.scores.items()}
         for rid in scores:
             for table in (wins, losses, ties):

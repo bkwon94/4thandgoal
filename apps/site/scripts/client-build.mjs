@@ -1,9 +1,3 @@
-/**
- * The client build: it reads clients/$CLIENT/client.toml, brand.toml, and copy.toml, checks them, and writes the routes,
- * the registry, the client values, the brand CSS, and the wrangler config of the Worker. It copies only that client's
- * published data and assets into public/.
- * The prebuild step runs it, and the fast check runs it for cpc.
- */
 import {
   cpSync,
   existsSync,
@@ -20,19 +14,12 @@ import { parse } from "smol-toml";
 import { tradesClosed } from "../src/lib/trades-closed.ts";
 import { BRAND_SCHEMA, brandCss, COPY_SCHEMA, setsOf } from "@cpc/design/brand/brand.ts";
 
-/* The repo root, two folders above the site app. */
 export const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
-/* The site app that the script writes into. A build for another root still writes the generated files here. */
 const SITE_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-/* The root that holds clients/ and the exported schemas: the repo, or the root that CLIENT_ROOT names. A test client
-   then builds from a temp folder, and no test folder goes under clients/. */
 export function clientRoot(env) {
   return env.CLIENT_ROOT ?? REPO_ROOT;
 }
-/* The clock of the build, in ms since the epoch: the real time, or the time that the env value BUILD_NOW names. BUILD_NOW is a
-   test input, never a mock mode. A test build sets it to a time before the Lock, so the page that the test opens does
-   not change with the day. Only the CLI entry reads it. */
 export function buildNow(env) {
   if (env.BUILD_NOW === undefined) return Date.now();
   const now = Date.parse(env.BUILD_NOW);
@@ -43,8 +30,6 @@ export function buildNow(env) {
   }
   return now;
 }
-/* The JSON Schema of the kernel keys, which the league package exports from its pydantic model. "make schema" in
-   packages/league/python rewrites it. */
 export const SCHEMA_FILE = join(
   "packages",
   "league",
@@ -54,17 +39,12 @@ export const SCHEMA_FILE = join(
   "client.schema.json",
 );
 
-/* The JSON Schema of the package values of the package `name`, which the package exports from its pydantic model.
-   "make schema" in packages/<name>/python rewrites it. */
 export function valuesSchemaFile(name) {
   return join("packages", name, "python", "src", name, "values.schema.json");
 }
 
-/* A client that the build cannot build. The message names the file and the bad value, with no stack. */
 export class ClientBuildError extends Error {}
 
-/* One plain line per broken rule: the key path under `prefix` and the reason, with no ajv text. The pipeline check
-   words its lines the same way. */
 function ruleLine(error, prefix = []) {
   const where = [...prefix, ...error.instancePath.split("/").filter(Boolean)];
   if (error.keyword === "additionalProperties") {
@@ -75,8 +55,6 @@ function ruleLine(error, prefix = []) {
   return `- ${where.join(".") || "the file"}: ${error.message}`;
 }
 
-/* The checked values of the TOML file `name` of the client `slug`. The JSON Schema checks each key and value, and an
-   unknown key fails, so a typo never passes as a default. */
 function readChecked(root, slug, name, schema) {
   const file = join(root, "clients", slug, name);
   if (!existsSync(file))
@@ -92,20 +70,14 @@ function readChecked(root, slug, name, schema) {
   return values;
 }
 
-/* One plain line per rule of `schema` that `values` breaks, each key path under `prefix`. */
 function schemaLines(schema, values, prefix = []) {
   const check = new Ajv({ allErrors: true }).compile(schema);
   if (check(values)) return [];
-  // An anyOf branch that fails adds a line for each branch, so the check keeps each line once.
   return [...new Set(check.errors.map((error) => ruleLine(error, prefix)))];
 }
 
-/* The keys of a season table that a [values.<package>] table may not hold. The check names the season table for each. */
 const SEASON_KEYS = ["lock", "deadline_week"];
 
-/* One plain line per broken rule of the [values.<package>] tables. A table names league or a package of the list, and
-   the schema of its package checks it, as the model of each package does in the pipeline. A key of the season table
-   gets a line that names the table of the current season `season`. */
 function tableLines(root, values, season) {
   const taken = ["league", ...values.packages];
   const lines = [];
@@ -127,8 +99,6 @@ function tableLines(root, values, season) {
   return lines;
 }
 
-/* The checked values of clients/<slug>/client.toml: the kernel keys with the schema of league, and each
-   [values.<package>] table with the schema of its package. */
 export function readClient(root, slug) {
   const file = join(root, "clients", slug, "client.toml");
   const values = readChecked(
@@ -137,7 +107,6 @@ export function readClient(root, slug) {
     "client.toml",
     JSON.parse(readFileSync(join(root, SCHEMA_FILE), "utf8")),
   );
-  // A JSON Schema cannot tie a menu item to the package list, so this rule is code, as in the pydantic model.
   const omitted = ["items", "front_door_items"].flatMap((list) =>
     (values.menu?.[list] ?? [])
       .filter((item) => item.package !== undefined && !values.packages.includes(item.package))
@@ -155,39 +124,29 @@ export function readClient(root, slug) {
   return values;
 }
 
-/* The checked values of clients/<slug>/brand.toml, with the schema of the design package. */
 export function readBrand(root, slug) {
   return readChecked(root, slug, "brand.toml", BRAND_SCHEMA);
 }
 
-/* The checked values of clients/<slug>/copy.toml: the site name, the masthead text, and the tagline. */
 export function readCopy(root, slug) {
   return readChecked(root, slug, "copy.toml", COPY_SCHEMA);
 }
 
-/* The folders that the build owns. It empties each one first, so a route of the last client never stays behind. */
 const ROUTE_GROUP = join("src", "app", "(client)");
 const GENERATED_DIR = join("src", "generated");
-/* The logo of the client, copied from its assets/. The site serves it at /brand/. */
 const BRAND_DIR = join("public", "brand");
 
-/* The logo of a client is the one file named logo in its assets/. A client with none shows its site name as text. */
 const LOGO = /^logo\.(png|svg|webp|jpg)$/;
 
-/* A season folder name, such as 2026. */
 const SEASON = /^\d{4}$/;
 
-/* Any file under `dir` that matches `test`. A missing folder holds none. */
 function hasFile(dir, test) {
   if (!existsSync(dir)) return false;
   return readdirSync(dir, { recursive: true }).some((path) => test(String(path)));
 }
 
-/* A week the site serves: its page file in a week folder of a published season. */
 const PUBLISHED_WEEK = /^week-\d{2}[\\/]page\.json$/;
 
-/* The current season of the client: the newest of `seasons` with a published week under `published`, else the newest
-   of `seasons`. GLOSSARY.md, "Current season" (ADR 0045). */
 export function currentSeason(published, seasons) {
   const withWeek = seasons.filter((season) =>
     hasFile(join(published, String(season)), (path) => PUBLISHED_WEEK.test(path)),
@@ -195,9 +154,7 @@ export function currentSeason(published, seasons) {
   return Math.max(...(withWeek.length > 0 ? withWeek : seasons));
 }
 
-/* The route files of each package. A route file re-exports its page from src/app/_routes/, which Next does not route.
-   A static export fails on a dynamic route with no params, so a dynamic route needs the published file that gives its
-   params. `dynamicParams` stays a literal in the route file, because Next reads the segment config with no import. */
+// WARNING: Next.js reads the route segment config with no import, so dynamicParams must stay a literal in each route file.
 const ROUTES = {
   week: [
     {
@@ -207,7 +164,6 @@ const ROUTES = {
       dynamic: true,
       needs: (published) => hasFile(published, (path) => path.endsWith("page.json")),
     },
-    // The season page of each season with a published week, with a link to each page of that season.
     {
       path: "[season]/page.tsx",
       source: "@/app/_routes/season/page",
@@ -262,7 +218,6 @@ const ROUTES = {
       exports: ["default", "metadata"],
     },
   ],
-  // The sim page reads the newest week sim file, week-NN/sim.json. The season file of the midseason replay gives no route.
   sim: [
     {
       path: "[season]/sim/page.tsx",
@@ -284,8 +239,6 @@ const ROUTES = {
   ],
 };
 
-/* The route of a package after Trades closed, in place of its route in ROUTES. The closed page reads no query, so each
-   old link of the analyzer gives the same page. */
 const CLOSED_ROUTES = {
   analyzer: [
     {
@@ -296,52 +249,35 @@ const CLOSED_ROUTES = {
   ],
 };
 
-/* The packages that Trades closed takes out of the menu, the home tools, and the Site answer. The analyzer code stays
-   in the repo, so a build with a later Lock has the analyzer again. */
 function closedPackages(values, season, now) {
   return tradesClosed(lockOf(values, season), now) ? ["analyzer"] : [];
 }
 
-/* The flag page of [values.sim]: The Race at /<season>/sim/. With none, the page is on. */
 function simPageOf(values) {
   return values.values?.sim?.page ?? true;
 }
 
-/* The packages whose page the client hides: no route, no menu link, no home banner, no week tile, and no redirect. The
-   pipeline still writes their files, and the Site answer keeps the sim section of the midseason report. */
 function hiddenPackages(values) {
   return simPageOf(values) ? [] : ["sim"];
 }
 
-/* The home tool of each package that has one: a row of the Tools chapter of the home page, in the order of the chapter.
-   The registry imports it only for a package of the list, so the home page of a client that omits the package holds
-   none of its code. The order is fixed here and not by the package list, so the order of client.toml never moves a row. */
 const HOME_TOOLS = {
   analyzer: "@/app/_routes/analyzer/home",
   managers: "@/app/_routes/managers/home",
 };
 
-/* The hidden route of the front door while the flag front_door of client.toml is off: / stays the home page, and the
-   commissioner tests the front door on the live site at /ask/. No menu item and no link reach it, and its page has
-   noindex. With the flag on, the front door is at /, so the build writes no /ask/ route. */
 const ASK_ROUTE = {
   path: "ask/page.tsx",
   source: "@/app/_routes/ask/page",
   exports: ["default", "metadata"],
 };
 
-/* The strip that a package puts under the top band of the home page, or the sheet that a package opens on the home
-   page, such as the Announcement of the season sim. The registry imports it only for a package of the list, so the
-   home page of a client that omits the package holds none. */
 const HOME_BANNERS = {
   sim: "@/app/_routes/sim/home-banner",
 };
 
-/* The tile that a package puts on each week page after Standings, such as the Sim tile. The registry imports it only
-   for a package of the list, so the week page of a client that omits the package holds none of its code. */
 const WEEK_TILES = { sim: "@/app/_routes/sim/week-tile" };
 
-/* A season file of any season, such as 2026/managers.json. Each season with the file builds its season routes. */
 function hasSeasonFile(published, name) {
   if (!existsSync(published)) return false;
   return readdirSync(published).some(
@@ -367,17 +303,10 @@ function routeText(slug, route) {
   return `${lines.join("\n")}\n`;
 }
 
-/* The packages that give the home page its parts. Each one has src/app/_routes/<package>/home.tsx, and each part
-   names its own place on the page. The order is fixed here and not by the package list, so the order of client.toml
-   never moves a part. */
 const HOME_SECTIONS = ["midseason", "rankings", "week"];
 
-/* The packages whose menu file gives a site line, the blurb and the Tool mark of its page in the Site answer. The
-   other packages show no page there. */
 const SITE_LINES = ["week", "rankings", "managers", "analyzer", "midseason", "sim"];
 
-/* The registry of import lines. Only a package of the list gets an import line, so an omitted package is absent from
-   the bundle. The map and the list have an explicit type, so a client with no package still type-checks. */
 function registryText(slug, values, closed = [], hidden = []) {
   const open = values.packages.filter((name) => !closed.includes(name));
   const linked = open.filter((name) => !hidden.includes(name));
@@ -434,9 +363,6 @@ function registryText(slug, values, closed = [], hidden = []) {
   ].join("\n");
 }
 
-/* The menu of the client. The look owns the navigation, so the menu holds only its items (ADR 0024). With no items, the
-   menu takes the home page, then the package list in its order, because Brian chose Home as the first item of a default menu.
-   With the front door on, the menu takes front_door_items when [menu] gives them. */
 function menuOf(values) {
   const items = values.menu?.items ?? [
     { page: "home" },
@@ -445,32 +371,26 @@ function menuOf(values) {
   return { items: (frontDoorOf(values) && values.menu?.front_door_items) || items };
 }
 
-/* The flag front_door of client.toml. With none, the front door is off. */
 function frontDoorOf(values) {
   return values.front_door ?? false;
 }
 
-/* The Lock of the season table of `season` in ms since the epoch, or null when the season has none. */
 function lockOf(values, season) {
   const lock = values.seasons[String(season)].lock;
   return lock === undefined ? null : Date.parse(lock);
 }
 
-/* The values of the client that the site reads. The site season is the current season of the client. */
 function clientValuesText(slug, values, brand, copy, now, season) {
   const site = {
     slug,
     packages: values.packages,
     season,
     firstSeason: Math.min(...Object.keys(values.seasons).map(Number)),
-    // The Sleeper league of the current season. The Live names read its rosters and users in the browser.
     leagueId: values.seasons[String(season)].league_id ?? null,
     usageCode: values.usage_code ?? null,
     finder: values.values?.analyzer?.finder ?? false,
     simPage: simPageOf(values),
-    // The Lock as ms since the epoch, so the site compares it with Date.now(). The schema asks for a UTC offset.
     lock: lockOf(values, season),
-    // Trades closed is decided here, at build time, so the site needs no second code path in the browser.
     tradesClosed: tradesClosed(lockOf(values, season), now),
     deadlineWeek: values.seasons[String(season)].deadline_week ?? false,
     frontDoor: frontDoorOf(values),
@@ -487,8 +407,6 @@ function clientValuesText(slug, values, brand, copy, now, season) {
   ].join("\n");
 }
 
-/* Copy the season folders of the client into public/. Each season folder of an earlier build goes first, so the
-   export never holds the data of another client. The shared images of public/ stay. */
 function copyPublished(published, publicDir) {
   mkdirSync(publicDir, { recursive: true });
   for (const name of readdirSync(publicDir)) {
@@ -501,8 +419,6 @@ function copyPublished(published, publicDir) {
   }
 }
 
-/* Copy the logo from the assets/ of the client into public/brand/. The folder of an earlier build goes first, so the
-   export never holds the logo of another client. Returns the src of the logo, or null with no logo. */
 function copyAssets(root, slug, site) {
   const assets = join(root, "clients", slug, "assets");
   const target = join(site, BRAND_DIR);
@@ -518,26 +434,17 @@ function copyAssets(root, slug, site) {
   return `/brand/${logo}`;
 }
 
-/* The wrangler config of the Worker of the client `slug`. The Worker name is the slug. It serves the static export in
-   out/ with no Worker script, and the 404.html of the export answers each unknown path. The config declares no route:
-   Brian adds the Custom Domain <slug>.4thandgoal.app in the Cloudflare dashboard. */
 function wranglerText(slug) {
   const config = {
     name: slug,
-    // A fixed date keeps the runtime of the Worker the same from deploy to deploy.
     compatibility_date: "2026-11-01",
     assets: { directory: "./out", not_found_handling: "404-page" },
   };
   return `${headerLine(slug)}\n${JSON.stringify(config, null, 2)}\n`;
 }
 
-/* The rule file of the Cloudflare Worker static assets. Next.js copies public/ into out/, and the Worker reads
-   out/_redirects. With the front door on, the old address /ask/ sends the visitor to /. With the flag off, the hidden
-   /ask/ page must serve, so the file has no /ask/ rule. */
 const ASK_REDIRECTS = ["/ask / 301", "/ask/ / 301"];
 
-/* The seasons with a page of the report and of The Race. The old URL /<feature>/<season>/ of each one sends the
-   visitor to /<season>/<feature>/, so a link that a manager shared before still opens the page. */
 const SEASON_PAGES = {
   midseason: (season) => existsSync(join(season, "midseason.json")),
   sim: (season) => hasFile(season, (path) => /^week-\d{2}[\\/]sim\.json$/.test(path)),
@@ -563,7 +470,6 @@ function writeFile(file, text) {
   writeFileSync(file, text);
 }
 
-/* Build the client `slug`: check its client.toml, then write the generated files of the site app `site`. */
 export function buildClient({
   slug,
   root = REPO_ROOT,

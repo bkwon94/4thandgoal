@@ -1,7 +1,3 @@
-/**
- * Tests of the season states: each state makes a temp root of a real client, with a second season or a past season, and
- * changes no file under clients/.
- */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -21,7 +17,6 @@ const tablesOf = (root) =>
   Object.keys(parse(readFileSync(join(root, "clients", SLUG, "client.toml"), "utf8")).seasons);
 const listOf = (dir) => (existsSync(dir) ? readdirSync(dir).sort() : null);
 
-/* Each value of a season key in a parsed JSON value, at any depth. */
 function seasonValues(value, found = []) {
   if (Array.isArray(value)) for (const item of value) seasonValues(item, found);
   else if (value && typeof value === "object")
@@ -40,7 +35,6 @@ function jsonFiles(dir) {
     .filter((path) => path.endsWith(".json") && statSync(path).isFile());
 }
 
-/* The season values of each JSON file under the folders, by the path of the file. */
 function seasonsOf(root, dirs) {
   const seasons = new Map();
   for (const dir of dirs)
@@ -59,7 +53,6 @@ const seasonDirs = (season) => [
   join("data", "nfl", season),
 ];
 
-/* The git status of clients/, so a test compares it before and after the states, and an edit of a branch passes. */
 const clientsStatus = () =>
   spawnSync("git", ["status", "--short", "--", "clients/"], {
     cwd: REPO_ROOT,
@@ -79,7 +72,6 @@ function make(state) {
   return root;
 }
 
-/* The site values and the route files of a client build of the root, in a temp site app. */
 function siteBuild(root) {
   const site = mkdtempSync(join(tmpdir(), "season-state-site-"));
   roots.push(site);
@@ -217,10 +209,33 @@ describe("the state past-season", () => {
   });
 });
 
+describe("the state playoff-15", () => {
+  let root;
+  beforeAll(() => {
+    root = make("playoff-15");
+  });
+
+  it("holds the season 2025 of the fixture alone, as the current season", () => {
+    expect(tablesOf(root)).toEqual(["2025"]);
+    expect(listOf(join(root, "clients", SLUG, "published"))).toEqual(["2025"]);
+    expect(recipeSeason({ client: SLUG, season: { state: "playoff-15", root } })).toBe(2025);
+  });
+
+  it("holds weeks 14 and 15 and the season files, as the weekly build and the publish leave them", () => {
+    const published = join(root, "clients", SLUG, "published", "2025");
+    expect(listOf(published)).toEqual(["managers.json", "rankings.json", "week-14", "week-15"]);
+    for (const name of ["page.json", "topics.json"])
+      expect(existsSync(join(published, "week-15", name))).toBe(true);
+    const page = JSON.parse(readFileSync(join(published, "week-15", "page.json"), "utf8"));
+    expect([page.edition, page.pick]).toEqual(["playoff", null]);
+    expect(existsSync(join(root, "clients", SLUG, "data", "2025", "league.json"))).toBe(true);
+  });
+});
+
 describe("a season state", () => {
   it("stops on an unknown state and names the states", () => {
     expect(() => seasonRoot("three-seasons", SLUG)).toThrow(
-      'unknown season state "three-seasons". The states are table-only, two-seasons, and past-season.',
+      'unknown season state "three-seasons". The states are table-only, two-seasons, past-season, playoff-15, playoff-16, and playoff-17.',
     );
   });
 

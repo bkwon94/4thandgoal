@@ -9,9 +9,7 @@ import { cn } from "../lib/utils";
 
 type CardProps = {
   children: ReactNode;
-  // The element of the card. A card in a list is an li, and a card that stands alone is an article or a div.
   as?: "div" | "article" | "li" | "section";
-  // True gives the card the brand edge.
   edge?: boolean;
   className?: string;
 };

@@ -21,6 +21,8 @@ Preconditions:
 
 - An instance of `cpc` is live, and `bin/verify doctor` passes each check.
 - No browser session is open, so the browser has no kept team.
+- The client sets `page = true` under `[values.sim]` of `client.toml`. `cpc` and `norcal` set `page = false`, so no client reaches this recipe now.
+- The latest week is a regular week, so the page shows the button "Sim week <n>".
 
 - **Start on another page.** Open the power rankings on a phone. Run `bin/verify browser open /rankings/ --size phone`. The page "Power Rankings" opens.
 - **Open the page (phone, tablet).** Choose the link of the menu sheet. Run `bin/verify browser click --role button --name "Open the menu"`, `bin/verify browser click --role link --name "The Race Your path to the playoffs"`, and `bin/verify browser expect --role heading --name "Pick your team"`. The page asks for a team, with the list "Teams".
@@ -38,6 +40,8 @@ Preconditions:
 - A kept team skips the pick. Each fresh session has no kept team.
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place, with the link "The Race".
 - The buttons of the list "Teams" carry team names, so the handle is the list. The first team is the first name in alphabetic order.
+- With `page = false`, the build has no route `/<season>/sim/`, no menu link, no season tile, and no week chapter. The route shows "Page not found". Record the path with `bin/verify browser note --unreachable`.
 - The button of the sim names the next week, and a publish changes it. No placeholder names the next week, so its handle is a selector on the start of its name.
+- After the last regular week, each team gets the playoff view. It has no heading "The Race", no League board, and no button "Sim week <n>". Only "Sim the season" shows. The data of `cpc` is in that view now, since its latest week is the last regular week or later.
 - The seed buttons and the board rows name odds that change each week.
 - A set result calls the What-if route of the API with the season of the build. The API answers 422 "The season <n> is not the current season." for another season.

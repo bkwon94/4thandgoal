@@ -16,25 +16,19 @@ from pydantic_ai.usage import RunUsage
 
 logger = logging.getLogger(__name__)
 
-# The hard caps of the spec (decision 04). They are separate: a team at its cap leaves the other teams free.
 TEAM_ANSWERS_PER_DAY = 25
 LEAGUE_USD_PER_MONTH = 25.00
-# At this share of the monthly cap, the API logs one alert. It sends no email, because the API has no mail sender.
 ALERT_SHARE = 0.8
 
-# The exact lines of the spec. Neither line names a manager.
 TEAM_LINE = f"That's {TEAM_ANSWERS_PER_DAY} questions today. Ask again tomorrow."
 LEAGUE_LINE = "The league's question budget is used up for this month. It resets on {date}."
 
-# The prices of Claude Sonnet 5.5 in dollars per million tokens, from the pricing page of Anthropic: $2 input, $10
-# output, $0.20 for a cache read, 1.25 times the input for a 5-minute cache write, and 2 times for a 1-hour write.
 SONNET_INPUT = 2.00
 SONNET_OUTPUT = 10.00
 SONNET_CACHE_READ = 0.20
 SONNET_CACHE_WRITE_5M = 2.50
 SONNET_CACHE_WRITE_1H = 4.00
 
-# The spend of the month before stays one month for the log, then a write removes it.
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS spend (
     id INTEGER PRIMARY KEY,
@@ -100,7 +94,7 @@ class Caps:
         finally:
             db.close()
 
-    def answers_today(self, roster_id: int, now: datetime) -> int:
+    def answers_today(self, roster_id: int | None, now: datetime) -> int:
         """The Claude Answers of the team today, in the timezone of `now`."""
         with self._connect() as db:
             row = db.execute("SELECT COUNT(*) FROM spend WHERE roster_id = ? AND day = ? AND counts = 1",
@@ -113,7 +107,7 @@ class Caps:
             row = db.execute("SELECT COALESCE(SUM(usd), 0) FROM spend WHERE month = ?", (_month(now),)).fetchone()
         return float(row[0])
 
-    def check(self, roster_id: int, now: datetime) -> CapHit | None:
+    def check(self, roster_id: int | None, now: datetime) -> CapHit | None:
         """The cap that stops a new Claude Answer of the team, or None. Ask it before each Claude call.
 
         The league cap comes first, because it lasts longer and its line says when it ends.

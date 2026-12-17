@@ -1,16 +1,10 @@
-/**
- * Checks the pin of ui-sdk: both packages sit at one exact version, the lock file holds no other ui-sdk version, and the
- * global stylesheet imports the ui-sdk layer file of the core package (AT-5, AT-6 of ui-sdk-everywhere).
- */
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-/* pnpm runs the site tests from apps/site, so the repo root is two folders up. */
 const ROOT_DIR = join(process.cwd(), "..", "..");
 const read = (path: string) => readFileSync(join(ROOT_DIR, path), "utf8");
 
-/* The one version of ui-sdk. A patch of a beta can change behavior, so each bump names an exact version. */
 const UI_SDK = "0.1.0-beta.24";
 
 describe("the pin of ui-sdk", () => {

@@ -1,7 +1,3 @@
-/**
- * Tests for the opened Topics in local storage. Each kept set holds its season, so week N of a later season shows each
- * Topic again. A set with no season counts as the first season of the client.
- */
 import { beforeEach, describe, expect, it } from "bun:test";
 import { getOpened, markOpened, OPENED_KEY } from "./opened-store";
 

@@ -1,8 +1,3 @@
-/**
- * Draft steals and busts, the first chapter of Act II: the top steals and the top busts of the league's own draft,
- * each with its cost rank against its points rank at the position. A bust has a tag, hurt or just bad. The letdowns
- * sit under the busts: dear picks with no top 17 week of late, each with the muted tag "Letdown".
- */
 import { oneDecimal } from "@cpc/design/format/format";
 import { ReportCard } from "../report/report-card";
 import { ReportChapter } from "../report/report-chapter";
@@ -11,17 +6,14 @@ import type { DraftChapter, DraftRow, Letdown } from "../schema/midseason-types"
 
 type DraftType = DraftChapter["facts"]["draft_type"];
 
-/* An auction pick costs dollars, and a snake or a linear pick costs its pick number. */
 const costText = (row: DraftRow, type: DraftType) =>
   type === "auction" ? `$${row.cost}` : `Pick ${row.cost}`;
 
-/* The word and the tone of each bust tag. "Just bad" is the accent color, because it is the verdict on the pick. */
 const TAGS: Record<NonNullable<DraftRow["tag"]>, { word: string; tone: TagTone }> = {
   hurt: { word: "Hurt", tone: "mute" },
   "just bad": { word: "Just bad", tone: "accent" },
 };
 
-/* The right side of a letdown row: the season rank at the position and the last week in the top 17. */
 const letdownText = (row: Letdown) =>
   row.last_top_week === null ? "No top 17 wk" : `Last top 17 wk ${row.last_top_week}`;
 

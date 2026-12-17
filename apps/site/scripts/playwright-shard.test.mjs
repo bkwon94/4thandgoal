@@ -1,7 +1,3 @@
-/**
- * Tests of the shard of a Playwright run, read from the env value PLAYWRIGHT_SHARD, and of the serial projects of the config.
- * CI runs the browser check in a matrix of shards. The serial projects keep one worker in each shard.
- */
 import { describe, expect, it } from "bun:test";
 import { resetModules } from "../test/reset-modules";
 import { stubEnv } from "../test/stubs";
@@ -27,7 +23,6 @@ describe("the shard of a Playwright run", () => {
   });
 });
 
-/* The config as Playwright reads it, with PLAYWRIGHT_SHARD set to `shard`. The config reads the env when it loads. */
 async function configWithShard(shard) {
   resetModules();
   stubEnv("PLAYWRIGHT_SHARD", shard);

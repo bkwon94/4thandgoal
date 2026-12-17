@@ -13,7 +13,6 @@ import {
   AvatarImage as SdkAvatarImage,
 } from "@ui-sdk/react/avatar";
 
-// Each part passes its props through, so aria-*, data-agent-*, render, and ref reach the ui-sdk part. A part sets its own look.
 function Avatar(props: React.ComponentProps<typeof SdkAvatar>) {
   return <SdkAvatar {...props} />;
 }

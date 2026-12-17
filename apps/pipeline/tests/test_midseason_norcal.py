@@ -10,7 +10,6 @@ from fakes import NORCAL_DRAFT_FIXTURES, NORCAL_TRANSACTIONS, FixtureProvider
 from test_midseason import _call, _report, build_week_8
 from test_midseason_draft import NORCAL_DATA, _norcal_week_8
 
-# The provider of the NorCal build: the saved NorCal week 8, its history, its snake draft, and the full transactions.
 NORCAL_PROVIDER = FixtureProvider(raw_dir=NORCAL_DATA / "week-08" / "raw", history_root=NORCAL_DATA / "history",
                                   draft_dir=NORCAL_DRAFT_FIXTURES, transactions=NORCAL_TRANSACTIONS)
 
@@ -27,21 +26,18 @@ def _chapter(report: dict, key: str) -> dict:
 
 
 def test_each_norcal_record_counts_one_game_a_week(norcal_build):
-    # AT-2: NorCal plays no median game, so 8 weeks give 8 games.
     teams = _chapter(_report(norcal_build), "state")["facts"]["teams"]
     assert len(teams) == 12
     assert all(team["wins"] + team["losses"] + team.get("ties", 0) == 8 for team in teams)
 
 
 def test_norcal_position_top_10_has_the_positions_of_its_lineup_and_no_def_list(norcal_build):
-    # AT-2: NorCal starts no DEF and no kicker.
     boards = {b["position"]: b["players"] for b in _chapter(_report(norcal_build), "top10")["facts"]["positions"]}
     assert list(boards) == ["QB", "RB", "WR", "TE"]
     assert all(len(players) == 10 for players in boards.values())
 
 
 def test_the_norcal_sim_has_a_fixed_bracket_with_no_reseed_and_no_median_game(norcal_build):
-    # AT-2: 6 seeds, so seeds 1 and 2 get the byes, and seed 1 meets the winner of 4 against 5 in each stored run.
     sim = json.loads((norcal_build.parent / "sim.json").read_text(encoding="utf-8"))
     rule = sim["parameters"]
     assert (rule["reseed"], rule["median_game"], rule["playoff_spots"], rule["bye_count"]) == (False, False, 6, 2)
@@ -55,7 +51,6 @@ def test_the_norcal_sim_has_a_fixed_bracket_with_no_reseed_and_no_median_game(no
 
 
 def test_the_norcal_team_names_have_no_trailing_space_in_the_report_or_its_facts(norcal_build):
-    # Sleeper gives "Skol Daddy " with a trailing space, and the league strips it where it reads a team name.
     teams = _chapter(_report(norcal_build), "state")["facts"]["teams"]
     assert "Skol Daddy" in {team["name"] for team in teams}
     assert all(team["name"] == team["name"].strip() for team in teams)

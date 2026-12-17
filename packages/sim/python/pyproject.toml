@@ -24,14 +24,19 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "mutmut==3.10.0",
     "pyright>=1.1.414",
     "pytest>=9.1.1",
     "ruff==0.17.3",
 ]
 
 [tool.pytest.ini_options]
-markers = ["live: calls a real external API"]
-addopts = "-m 'not live'"
+markers = [
+    "live: calls a real external API",
+    "mutation: runs make mutation, which takes seconds to minutes",
+]
+addopts = "-m 'not live and not mutation'"
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 120
@@ -43,9 +48,14 @@ known-first-party = ["facts", "league", "sim"]
 # Pyright checks only the listed modules in basic mode. Each ticket adds the modules it touches.
 [tool.pyright]
 typeCheckingMode = "basic"
-include = ["src/sim", "tests"]
+include = ["src", "tests"]
 # The tests import the rule modules of the pipeline tests, as tests/conftest.py puts them on the path.
 extraPaths = ["../../../apps/pipeline/tests"]
+
+[tool.mutmut]
+source_paths = ["src/"]
+only_mutate = ["src/sim/clinch.py", "src/sim/goals.py", "src/sim/percent.py"]
+pytest_add_cli_args_test_selection = ["tests/test_clinch.py"]
 
 [tool.uv.build-backend]
 module-name = "sim"

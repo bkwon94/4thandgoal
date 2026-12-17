@@ -1,9 +1,3 @@
-/**
- * Tests for the analyzer, the week page, the Front page, the front door, the power rankings, the waiver page, and the manager page with the reduced-motion media query on. The content must show at rest at once.
- * The one exception is the analyzer result: it arrives in one plain fade of the whole result, and no part of it moves.
- * matchMedia is a stub, and it must exist before Framer Motion first reads it, so the stub runs at the top of the file.
- * jsdom ignores opacity, so this test proves the text is present. The browser capture 12-week-off-390.png proves no motion.
- */
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, mock, onTestFinished } from "bun:test";
 import { stubGlobal } from "../test/stubs";
@@ -31,20 +25,15 @@ import { AllMatchups } from "@cpc/week/chapters/all-matchups";
 import { readFixtureSite } from "@/fixtures/sites";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-// The jsdom stand-ins that the Drawer of the team sheet needs.
 import "@cpc/design/ui/sheet-jsdom";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. The readers
-   read the working folder on each call. Each test sets the folder, because the preload puts the real folder back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
-/* The stub of matchMedia lasts for one test, so each test sets it before Framer Motion reads it. */
 beforeEach(() =>
   stubGlobal(
     "matchMedia",
     (query: string) =>
       ({
-        // Framer Motion asks for "(prefers-reduced-motion)" with no value, so the stub matches the feature name.
         matches: query.includes("prefers-reduced-motion"),
         media: query,
         onchange: null,
@@ -89,7 +78,6 @@ const TEAMS: Team[] = [
   },
 ];
 
-/* No box from the element up to the page root fades or moves. A motion box at its start state carries opacity 0 or a translate. */
 function expectAtRest(element: HTMLElement) {
   for (let box: HTMLElement | null = element; box; box = box.parentElement) {
     expect(box.style.opacity).not.toBe("0");
@@ -97,8 +85,6 @@ function expectAtRest(element: HTMLElement) {
   }
 }
 
-/* The analyzer result with motion off: the root of the result may fade, as one plain fade, and no box inside it fades on
-   its own. No box from the element up to the page root moves. */
 function expectInPlainFade(element: HTMLElement) {
   const root = element.closest<HTMLElement>("[data-trade-key]");
   expect(root, "the element is not inside the result").not.toBeNull();
@@ -108,7 +94,6 @@ function expectInPlainFade(element: HTMLElement) {
   }
 }
 
-/* Opens the team sheet of a slot or of "+" with a click, and taps one team. */
 async function pickTeam(button: string | RegExp, team: string) {
   fireEvent.click(screen.getByRole("button", { name: button }));
   fireEvent.click(
@@ -117,7 +102,6 @@ async function pickTeam(button: string | RegExp, team: string) {
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 }
 
-/* Opens the picker of a side, checks one player on the tab of the source team, and taps Done. */
 async function pickPlayer(side: string, from: string, name: string) {
   fireEvent.click(screen.getByRole("button", { name: `Add a player ${side} gets` }));
   const open = within(await screen.findByRole("dialog"));
@@ -146,7 +130,6 @@ describe("Reduced motion", () => {
   });
 
   it("shows the fairness line at once", () => {
-    // The state is set here, so the test does not depend on the fixture state.
     const doc = fixtureJson as AnalyzeResponse;
     render(
       <AnalyzeResult
@@ -185,7 +168,6 @@ describe("Reduced motion", () => {
     await pickTeam("Pick Your Team", "Pukancun on 3");
     await pickTeam("Pick Team Two", "Blitz Bakers");
     const halo = document.querySelector<HTMLElement>("[data-halo]")!;
-    // Two teams and no player: the brightness is 2 of 6 by the next render, and no box of the halo moves.
     expect(Number(halo.style.opacity)).toBeCloseTo(2 / 6, 2);
     expectAtRest(halo);
     await pickPlayer("Your Team", "Blitz Bakers", "Ben One");
@@ -217,7 +199,6 @@ describe("Reduced motion", () => {
       .getByRole("region", { name: "Grading the Trade" })
       .querySelector("[aria-busy=true]") as HTMLElement;
     expect(status).not.toBeNull();
-    // The track is aria-hidden, so the query must include hidden elements to find the sweep if it existed. An image with no alt is presentation too, so the query skips images.
     expect(
       within(status)
         .queryAllByRole("presentation", { hidden: true })
@@ -279,8 +260,6 @@ describe("Reduced motion on the trade form", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Remove Team Three" }));
-    // The exit takes the instant transition, so the side leaves by the next frame. A real exit fails the short wait.
-    // A failed `expect` on an element makes Bun format the whole happy-dom tree, which takes seconds, so the wait throws its own error.
     await waitFor(
       () => {
         if (screen.queryByRole("region", { name: "Team Three gets" }))
@@ -297,13 +276,10 @@ describe("Reduced motion on the power rankings", () => {
     const button = screen.getByRole("button", { name: /Lil Fridge/ });
     const card = button.closest<HTMLElement>(".open-card")!;
     const panel = document.getElementById(button.getAttribute("aria-controls") ?? "")!;
-    // Every duration of the height, the blur, the rise, and the chevron reads --oc-dur. The inline value matches the
-    // server HTML, and the reduced-motion rule of globals.css sets it to 0s, so each one ends at once.
     expect(card.style.getPropertyValue("--oc-dur")).toBe("0.45s");
     fireEvent.click(button);
     expect(button.getAttribute("aria-expanded")).toBe("true");
     expect(panel.hasAttribute("hidden")).toBe(false);
-    // With motion off the close hides the panel in the same tap. The closed card waits on no timer.
     fireEvent.click(button);
     expect(card.dataset.open).toBe("false");
     expect(panel.getAttribute("hidden")).toBe("until-found");
@@ -327,13 +303,10 @@ describe("Reduced motion on the Open card", () => {
       )!;
     const card = button.closest<HTMLElement>(".open-card")!;
     const panel = document.getElementById(button.getAttribute("aria-controls") ?? "")!;
-    // Every duration of the height, the blur, the rise, and the chevron reads --oc-dur. The inline value matches the
-    // server HTML, and the reduced-motion rule of globals.css sets it to 0s, so each one ends at once.
     expect(card.style.getPropertyValue("--oc-dur")).toBe("0.45s");
     fireEvent.click(button);
     expect(card.dataset.open).toBe("true");
     expect(panel.hasAttribute("hidden")).toBe(false);
-    // With motion off the close hides the panel in the same tap. The closed card waits on no timer.
     fireEvent.click(button);
     expect(card.dataset.open).toBe("false");
     expect(panel.getAttribute("hidden")).toBe("until-found");
@@ -361,13 +334,10 @@ describe("Reduced motion on the Index list", () => {
     const head = within(list.getAllByRole("listitem")[0]).getByRole("button");
     const row = head.closest<HTMLElement>(".open-card")!;
     const panel = document.getElementById(head.getAttribute("aria-controls") ?? "")!;
-    // The height, the blur, and the rise of the row read --oc-dur. The inline value matches the server HTML, and the
-    // reduced-motion rule of globals.css sets it to 0s, so each one ends at once.
     expect(row.style.getPropertyValue("--oc-dur")).toBe("0.45s");
     fireEvent.click(head);
     expect(row.dataset.open).toBe("true");
     expect(panel.hasAttribute("hidden")).toBe(false);
-    // With motion off the close hides the panel in the same tap. The closed row waits on no timer.
     fireEvent.click(head);
     expect(row.dataset.open).toBe("false");
     expect(panel.getAttribute("hidden")).toBe("until-found");
@@ -392,7 +362,6 @@ describe("Reduced motion on the Index list", () => {
     const rows = within(screen.getByRole("list", { name: "Index List" })).getAllByRole("listitem");
     fireEvent.pointerEnter(rows[1]);
     const box = document.querySelector("[data-ix-stage]")!;
-    // With motion off the old row drops in the same hover, so no layer waits under the new one and none wipes in.
     expect(box.querySelectorAll(".ix-layer")).toHaveLength(1);
     expect(box.querySelector("[data-in]")).toBeNull();
     expect(box.querySelector('[data-hero-slot="title"]')?.textContent).toBe(managers[1].team.name);
@@ -413,18 +382,15 @@ describe("Reduced motion on the waiver page", () => {
     const field = screen.getByRole("group", { name: "Top six" });
     expect(field.getAttribute("data-drift")).toBe("off");
     expect(within(field).getAllByRole("button")).toHaveLength(6);
-    // With motion off a headshot takes no rise, so it sits at rest with no transform from the first render.
     for (const orb of field.querySelectorAll("[data-reveal]")) {
       expect((orb as HTMLElement).style.transform).not.toMatch(/translate/);
     }
   });
 });
 
-/* Every bar fill under a box shows at its width with no scale: no fill sits at 0 or grows. */
 async function expectBarsAtRest(box: HTMLElement, count: number) {
   const fills = [...box.querySelectorAll<HTMLElement>("[data-bar-fill]")];
   expect(fills).toHaveLength(count);
-  // The wait is far shorter than the 0.7 s growth, and a fill that grows holds a scale on its first frame.
   await new Promise((done) => setTimeout(done, 50));
   for (const fill of fills) {
     expect(fill.style.transform).not.toMatch(/scale/);
@@ -435,7 +401,6 @@ async function expectBarsAtRest(box: HTMLElement, count: number) {
 describe("Reduced motion on the bars", () => {
   it("shows every share bar and median bar of the week page at its width at once", async () => {
     render(await WeekPage({ params: Promise.resolve({ season: "2026", week: "week-06" }) }));
-    // One share bar for the Matchup of the Week, one for each game card, and one bar for each team of the median game.
     const bars = 1 + week6.matchups.length + (week6.median?.bars.length ?? 0);
     await expectBarsAtRest(screen.getByRole("main"), bars);
   });
@@ -465,8 +430,6 @@ describe("Reduced motion on the bars", () => {
 describe("Reduced motion on the static pages", () => {
   it("shows every week page chapter at once", async () => {
     render(await WeekPage({ params: Promise.resolve({ season: "2026", week: "week-06" }) }));
-    // One line from each chapter, from the top story to next week. The text must be there on the first render.
-    // The chapter rail repeats the chapter labels, so the queries stay inside the page column.
     const main = within(screen.getByRole("main"));
     expect(main.getByText("Week 06 // Matchup of the Week")).toBeTruthy();
     expect(main.getByRole("heading", { level: 1 }).textContent).toBe("behold the lamb by 5.34");
@@ -477,7 +440,6 @@ describe("Reduced motion on the static pages", () => {
     expect(main.getAllByText(week6.awards[0].title).length).toBeGreaterThan(0);
     expect(main.getByText("Position leaders")).toBeTruthy();
     expect(main.getAllByText(week6.trades[0].sides[0].players[0].name).length).toBeGreaterThan(0);
-    // The award and trade cards are Open cards too, so the count of game cards stays inside Every game.
     const games = within(main.getByRole("region", { name: "Every game" }));
     expect(games.getAllByRole("button", { expanded: false, name: /\d/ })).toHaveLength(
       week6.matchups.length,
@@ -501,13 +463,11 @@ describe("Reduced motion on the static pages", () => {
       expect(box.style.transform).not.toMatch(/translate/);
       expect(box.style.filter).not.toMatch(/blur/);
     }
-    // Reduced motion keeps the fade, so the row ends at full opacity.
     await waitFor(() => expect(row.parentElement!.style.opacity).toBe("1"));
   });
 
   it("opens the strip of a Suggestion and moves it to another fact, with no move and no blur (AT-43, AT-44)", async () => {
     localStorage.setItem("cpc.your-team", "3");
-    // A kept passphrase lets the first tap show the fact strip with no passphrase modal first.
     localStorage.setItem("cpc.passphrase", "cornerstone-test");
     onTestFinished(() => localStorage.clear());
     render(<HomePage />);
@@ -525,9 +485,6 @@ describe("Reduced motion on the static pages", () => {
         expect(part.style.filter).not.toMatch(/blur/);
         expect(part.style.height).not.toBe("0px");
       }
-      // The strip opens in the grow panel that the chip controls, which turns each of its transitions off. happy-dom
-      // loads no Tailwind CSS, so no computed style holds the motion here, and the test reads the classes. The menu-sheet
-      // e2e spec measures the reduced-motion open of the grow panel in a browser.
       const panel = document.getElementById(chip.getAttribute("aria-controls")!)!;
       expect(panel.contains(strip)).toBe(true);
       expect(panel.hasAttribute("hidden")).toBe(false);
@@ -540,7 +497,6 @@ describe("Reduced motion on the static pages", () => {
 
   it("keeps only the fades when a tapped Suggestion opens its Answer: no glide, blur, or spring (AT-46 of front-door)", async () => {
     localStorage.setItem("cpc.your-team", "3");
-    // A kept passphrase lets the tap open the Answer with no passphrase modal first.
     localStorage.setItem("cpc.passphrase", "cornerstone-test");
     onTestFinished(() => localStorage.clear());
     render(<HomePage />);
@@ -548,7 +504,6 @@ describe("Reduced motion on the static pages", () => {
       "button",
     )[1];
     const name = chip.getAttribute("aria-label")!.split(":")[0];
-    // The first tap shows the fact in the strip, and the second tap opens the Topic.
     fireEvent.click(chip);
     fireEvent.click(chip);
     const answer = await screen.findByRole("article", { name });
@@ -560,7 +515,6 @@ describe("Reduced motion on the static pages", () => {
         expect(box.style.filter).not.toMatch(/blur/);
       }
     }
-    // The fade of the bubble ends at full opacity.
     await waitFor(() => expect(bubble.style.opacity).toBe("1"));
   });
 });
@@ -572,7 +526,6 @@ describe("Reduced motion on the first question of the front door", () => {
     render(<HomePage />);
     await screen.findByRole("group", { name: "Suggestions" });
     const box = screen.getByRole("form", { name: "Ask" });
-    // The ask box ends its first fade at the center before the question goes.
     await waitFor(() => expect(box.parentElement!.style.opacity).toBe("1"));
     fireEvent.change(within(box).getByRole("textbox", { name: "Ask a question" }), {
       target: { value: "who am i playing sunday" },
@@ -581,7 +534,6 @@ describe("Reduced motion on the first question of the front door", () => {
     await screen
       .findByRole("region", { name: "Thread" })
       .then(() => screen.findByRole("button", { name: "Clear" }));
-    // The ask box leaves the center and shows at the foot from opacity 0, so it fades in place and never moves.
     const shown = screen.getByRole("form", { name: "Ask" });
     const boxes: HTMLElement[] = [];
     for (let part: HTMLElement | null = shown; part; part = part.parentElement) boxes.push(part);
@@ -591,7 +543,6 @@ describe("Reduced motion on the first question of the front door", () => {
   });
 });
 
-/* A fixture entry with the joined fields of the loader and playoff odds of 63 percent. */
 function managerWithOdds(): Manager {
   const entry = managersFixture.managers[0] as Manager;
   return {
@@ -614,9 +565,7 @@ describe("Reduced motion on the manager page", () => {
     const grade = screen.getByRole("button", { name: /^Grade D/ });
     expect(grade.textContent).toBe("D");
     expect(odds.textContent).toBe("63%");
-    // The instant transition sets the rest state by the next frame. A real motion fails the short wait.
     await waitFor(() => expectAtRest(grade), { timeout: 50 });
-    // The count never runs with motion off, so the final percent stays after a frame.
     await new Promise((done) => setTimeout(done, 50));
     expect(odds.textContent).toBe("63%");
   });
@@ -637,7 +586,6 @@ describe("Reduced motion on the manager page", () => {
     render(<SeasonSoFar manager={managerWithOdds()} teams={12} />);
     const line = screen.getByRole("img", { name: "Points per week against the league median" });
     const team = line.querySelector("[data-draw]")!;
-    // A drawn path shows its full length: the first dash of the dash array is the whole normalized length.
     await waitFor(() => expect(team.getAttribute("stroke-dasharray")).toMatch(/^1(px)? /), {
       timeout: 50,
     });
@@ -656,10 +604,7 @@ describe("Reduced motion on the manager page", () => {
     const arcs = within(dial).getAllByRole("img");
     const lit = () =>
       arcs.map((arc) => arc.querySelectorAll('[data-blade][data-on="true"]').length);
-    // The fixture entry ranks 1st, 4th, and 10th on the three parts.
     expect(lit()).toEqual([12, 9, 3]);
-    // The dial never darkens the lit blades to wait for the view. So no blade changes color, and its stagger delay
-    // never runs. The delay stays in the style, so the server HTML and the client render match.
     await new Promise((done) => setTimeout(done, 50));
     expect(dial.hasAttribute("data-wait")).toBe(false);
     expect(lit()).toEqual([12, 9, 3]);

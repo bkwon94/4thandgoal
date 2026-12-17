@@ -1,7 +1,3 @@
-/**
- * Tests for the pages of the Site answer: the real Menu and the real menu links of the cpc build, with no Home, plus the
- * midseason report and the sim. A Menu link of the sim wins over the sim section of the report (AT-19). NorCal reads its own client.toml.
- */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "smol-toml";
@@ -38,7 +34,6 @@ describe("the pages of the Site answer", () => {
     const links = { ...menuLinks, sim: () => ({ label: "Playoff Sim", href: "/2026/sim/" }) };
     const pages = sitePages(items, links, siteLines, clientValues.packages);
     expect(pages.find((page) => page.key === "sim")?.href).toBe("/2026/sim/");
-    // The list view shows the Playoff Sim tile with the Menu link, not with #sim of the midseason report.
     const list = render(
       <SiteAnswer question="what tools are there" page="all" pages={pages} />,
     ).container;
@@ -91,10 +86,8 @@ describe("the pages of the Site answer", () => {
   });
 });
 
-/* The repo root, four folders above this file. */
 const REPO = join(__dirname, "..", "..", "..", "..");
 
-/* The package list and the Menu of the real client.toml of NorCal. With the front door on, the Menu is front_door_items. */
 function norcalMenu(): { packages: PackageName[]; items: MenuItem[] } {
   const values = parse(readFileSync(join(REPO, "clients", "norcal", "client.toml"), "utf8")) as {
     packages: PackageName[];
@@ -110,7 +103,6 @@ function norcalMenu(): { packages: PackageName[]; items: MenuItem[] } {
 describe("the list view of NorCal (AT-13)", () => {
   it("holds only the pages of the NorCal Menu, plus its report and its sim, and each link opens a NorCal page", async () => {
     readFixtureSite("norcal");
-    // The readers of public/ read the working folder on each call, so they read the NorCal data.
     const { packages, items: menu } = norcalMenu();
     const pages = sitePages(menu, menuLinks, siteLines, packages);
     const { container } = render(
@@ -128,7 +120,6 @@ describe("the list view of NorCal (AT-13)", () => {
       "/2026/managers/",
       "/2026/midseason/",
     ]);
-    // Each link opens a page that the NorCal export holds: a published file of NorCal, or a route of the site.
     const proof: Record<string, string> = {
       "/2026/week-08/": fixturePublished("norcal", "2026", "week-08", "page.json"),
       "/rankings/": fixturePublished("norcal", "2026", "rankings.json"),
@@ -139,7 +130,6 @@ describe("the list view of NorCal (AT-13)", () => {
     };
     for (const href of [...hrefs("Tools"), ...hrefs("Pages to read")])
       expect(existsSync(proof[href!]), href!).toBe(true);
-    // The week label comes from the NorCal data, and no page of a package outside NorCal shows.
     expect(container.textContent).toContain("Week 8");
   });
 });

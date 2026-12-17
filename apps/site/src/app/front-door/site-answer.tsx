@@ -1,7 +1,3 @@
-/**
- * The Site answer of the Thread: the launcher of the Tools and the pages to read, the page card of one page with its "Open"
- * button and the "All pages" fold, or the none case. The kept item holds only the page key, so the links come from the pages.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -26,29 +22,23 @@ import { ALL_PAGES, type SiteAnswerPage } from "./ask-api";
 import { QuestionBubble, Surface } from "./miss-card";
 import { FAST, QUICK, fadeIn, staggerOf } from "./motion";
 
-/* The name of `page` in a sentence. The label of the week page, such as "Week 10", is a name that takes no article. */
 const nameOf = (page: SitePage) => (page.key === "week" ? page.label : `the ${page.label}`);
-/* The lead line of the page card of `page`. */
-export const cardLead = (page: SitePage) => {
+const cardLead = (page: SitePage) => {
   const name = nameOf(page);
   return `${name.charAt(0).toUpperCase()}${name.slice(1)} has its own page.`;
 };
-/* The lead line of the none case: a page that the client lacks. */
-export const NONE_LEAD = "The site has no page for that. Here is what it has.";
+const NONE_LEAD = "The site has no page for that. Here is what it has.";
 
-/* The pages of the site in two groups, each in the order of `pages`: the Tools, and the pages to read. */
 type PageGroups = { tools: SitePage[]; reads: SitePage[] };
 
 function groupsOf(pages: SitePage[]): PageGroups {
   return { tools: pages.filter((page) => page.tool), reads: pages.filter((page) => !page.tool) };
 }
 
-/* The lead line of the whole site: the count of the Tools and of the pages to read. */
 function listLead({ tools, reads }: PageGroups): string {
   return `The site has ${tools.length} ${tools.length === 1 ? "tool" : "tools"} and ${reads.length} ${reads.length === 1 ? "page" : "pages"} to read.`;
 }
 
-/* The mark of each page in its icon box. A page with no mark of its own takes the book. */
 const ICONS: Record<string, LucideIcon> = {
   week: NewspaperIcon,
   rankings: ListOrderedIcon,
@@ -63,20 +53,12 @@ function PageIcon({ page, className }: { page: SitePage; className: string }) {
   return <Icon aria-hidden className={className} strokeWidth={2} />;
 }
 
-/* The Tool tone (decision 02 of site-answer): a soft tint of the accent in both themes, with the icon and the label in
-   the accent ink, so red marks only a Tool and no fill is solid. A light tint of the card in light, of the raised
-   surface in dark. */
 const TOOL_TINT = "bg-accent-wash-chosen text-accent-ink";
-/* The icon box of a page to read keeps the plain raised surface. */
 const READ_ICON_BOX = "bg-raised text-ink-2";
-/* The "Open" button of a Tool deepens its tint on hover, over 150 ms with ease-out. The press utility scales it. */
 const TOOL_BUTTON = `${TOOL_TINT} transition-[background-color,transform] duration-150 ease-out hover-fine:bg-accent-wash-hover`;
-/* The "Open" button of a page to read keeps the plain surface, so red marks only a Tool. */
 const READ_BUTTON =
   "border border-rule bg-page text-ink transition-[background-color,transform] duration-150 ease-out hover-fine:bg-raised";
 
-/* The props of a row that rises in 8 px with a 2 px blur, over FAST, one STAGGER after the row above. With motion off,
-   only the fade stays. */
 function rowIn(off: boolean, index: number) {
   const transition = fadeIn(FAST, staggerOf(index));
   return off
@@ -88,7 +70,6 @@ function rowIn(off: boolean, index: number) {
       };
 }
 
-/* One row of a page: its icon box, its label, and its blurb. The whole row is the link, at least 52 px tall. */
 function PageRow({ page, index }: { page: SitePage; index: number }) {
   const off = useMotionOff();
   return (
@@ -115,8 +96,7 @@ function PageRow({ page, index }: { page: SitePage; index: number }) {
   );
 }
 
-/* The rows of `pages`, in their order. */
-export function PageRows({ pages }: { pages: SitePage[] }) {
+function PageRows({ pages }: { pages: SitePage[] }) {
   return (
     <ul aria-label="Pages" className="m-0 flex list-none flex-col p-0">
       {pages.map((page, index) => (
@@ -126,16 +106,11 @@ export function PageRows({ pages }: { pages: SitePage[] }) {
   );
 }
 
-/* A Tool tile of the launcher: a pale tint of the card in light, and the raised surface with a rule in dark, so no fill
-   is solid. Its hover deepens to the hover tint of the "Open" button, over 150 ms with ease-out. */
 const TOOL_TILE =
   "border border-transparent bg-accent-wash text-ink transition-[background-color,transform] duration-150 ease-out hover-fine:bg-accent-wash-hover dark:border-rule";
-/* A tile of a page to read keeps the plain card surface of the Thread. */
 const READ_TILE =
   "door-sheen border border-door-hair bg-card text-ink transition-[background-color,transform] duration-150 ease-out hover-fine:bg-raised";
 
-/* The props of a tile that pops in from scale 0.96 with a fade, over FAST, one STAGGER after the tile before it. The
-   tiles start after the lead line. With motion off, only the fade stays. */
 function tileIn(off: boolean, index: number) {
   const transition = fadeIn(FAST, QUICK / 2 + staggerOf(index));
   return off
@@ -148,8 +123,6 @@ function tileIn(off: boolean, index: number) {
       };
 }
 
-/* One tile of the launcher: the icon box, the arrow mark in its corner, the label, and the blurb. The whole tile is the
-   link. The pop-in sits on the item, so the press of the link keeps its own transform. */
 function PageTile({ page, index }: { page: SitePage; index: number }) {
   const off = useMotionOff();
   return (
@@ -180,8 +153,6 @@ function PageTile({ page, index }: { page: SitePage; index: number }) {
   );
 }
 
-/* One group of the launcher under its small label: the Tools in 2 columns, or the pages to read in 2, and 3 from 640 px.
-   `from` is the index of its first tile, so the stagger runs on across both groups. */
 function TileGroup({
   label,
   pages,
@@ -212,8 +183,6 @@ function TileGroup({
   );
 }
 
-/* The list view of the whole site, a launcher of tiles (decision 02 of site-answer): the lead line on the Thread, then
-   the Tools and the pages to read as tiles. */
 function Launcher({ pages }: { pages: SitePage[] }) {
   const groups = groupsOf(pages);
   const { tools, reads } = groups;
@@ -233,8 +202,6 @@ function Launcher({ pages }: { pages: SitePage[] }) {
   );
 }
 
-/* The page card of one page, in the normal Answer card (decision 02 of site-answer): the lead line, the icon box and
-   the name, the blurb, one "Open" button, and the other pages in the "All pages" fold. */
 function PageCard({ page, others }: { page: SitePage; others: SitePage[] }) {
   return (
     <>
@@ -263,7 +230,6 @@ function PageCard({ page, others }: { page: SitePage; others: SitePage[] }) {
         <Collapsible className="border-rule pt-sp-1 flex flex-col border-t">
           <CollapsibleTrigger className="group -mx-sp-2 min-h-touch rounded-tile px-sp-2 text-body text-ink-2 hover-fine:bg-raised flex items-center justify-between leading-tight font-semibold transition-colors duration-150 ease-out">
             All pages · {others.length}
-            {/* The chevron flips on the Y axis, which works in every browser, on the same 250 ms as the panel. */}
             <ChevronDownIcon
               aria-hidden
               className="size-sp-4 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-open:-scale-y-100 motion-reduce:transition-none"
@@ -280,9 +246,6 @@ function PageCard({ page, others }: { page: SitePage; others: SitePage[] }) {
   );
 }
 
-/* The Site answer of `question`. ALL_PAGES gives the list view. A page key of `pages` gives its page card. MISSING_PAGE,
-   or a kept key that the client no longer has, gives the none case: the page card with no page, and the rows of all the
-   pages, open. */
 export const SiteAnswer = forwardRef<
   HTMLElement,
   { question: string; page: SiteAnswerPage; pages: SitePage[] }

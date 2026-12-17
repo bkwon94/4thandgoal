@@ -7,14 +7,10 @@ import httpx
 from cornerstone_api.free_tools import WORD, SeasonData
 from cornerstone_api.nfl_week import defense_place, defense_strip, game_points, pass_share, saved_stats
 
-# The kind of the block. The site picks the view of the NFL game card from it.
 NFL_GAME_KIND = "nfl_game"
-# The positions of the strip, by the suffix of the Sleeper stat `fan_pts_allow_<pos>`.
 POSITIONS = ("QB", "RB", "WR", "TE")
-# A team has at most one bye in a row, so the next game is in the live week or the week after.
 WEEKS_AHEAD = 2
 
-# What each field means, in the tool result, so Claude and the check read the same meaning.
 GAME_MEANINGS = {
     "week": "The NFL week of the game: the live week, or the next week when the team has a bye in the live week.",
     "projected_points": "The NFL points that each team is projected to score. Each team scores the `pts_allow` of "
@@ -88,6 +84,7 @@ def nfl_game(data: SeasonData, team: str, position: str | None = None) -> dict:
     week, mine, theirs = found
     (name, nickname), (other, other_nickname) = _names(mine), _names(theirs)
     team_points, opponent_points, margin = game_points(mine["stats"]["pts_allow"], theirs["stats"]["pts_allow"])
+    assert margin is not None
     stats = _saved_stats(data)
     strip = defense_strip(stats, position)
     lit = theirs["player_id"]

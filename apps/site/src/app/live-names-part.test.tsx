@@ -1,7 +1,3 @@
-/**
- * Tests for the Live names part of the layout: it reads Sleeper on a page with team names, and it makes no Sleeper call
- * on the midseason report, because the report is a record of its week.
- */
 import { render, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, mock } from "bun:test";
 import { stubGlobal } from "../../test/stubs";

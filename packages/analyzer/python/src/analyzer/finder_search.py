@@ -25,43 +25,22 @@ from league.snapshot import Snapshot
 
 log = logging.getLogger(__name__)
 
-# A Finder offer holds only the TRADE_POSITIONS of trade_jev.py. A kicker and a defense are never in an offer.
-
-# The gain question of the shortlist: one Noul per side of each offer. Code puts the lineup points of each side before
-# and after the trade in `offers.<n>.lineup_points` as facts, and states the change in words, so Jev compares no
-# numbers (decision 09). A clear no, below NO_AT, drops the offer.
 GAIN = {
     "text": "Does {team} start a better lineup after this trade, where it gives {gives} and gets {gets}?",
     "yes": "`offers.{n}.lineup_points` says {team} gains points a week, so its best lineup is better after the trade.",
     "no": "`offers.{n}.lineup_points` says {team} loses or keeps its points a week, so its best lineup is no better."}
-# The fair question of step 1, wording B of decision 15: one Noul per offer, in each side order. Code puts the chart
-# value of each player and the chart sum of each side in `offers.<n>.sides`, so Jev judges fairness from those facts.
-# No question asks about the consolidation premium: the Value screen holds it in code. `{where}` is " in `offers.<n>`"
-# in a step 1 request, and empty on the pick sheet, which quotes the question with no state path.
 FAIR = {
     "text": "Is the trade{where} close to fair by chart value: {gives}?",
     "yes": "Each team gives about as much chart value as it gets, by the sums in `offers.{n}.sides`.",
     "no": "One team gives a clearly larger chart sum in `offers.{n}.sides` than it gets back."}
-# The two side orders of step 1. Jev reads an offer as more fair when the team named first gets the larger sum, so
-# step 1 asks once with the asker first and once with the partner first, and code takes the mean (decision 15).
 ORDERS: tuple[SideOrder, SideOrder] = ("asker", "partner")
-SHORTLIST_KEEP = 10  # the offers that the Advisor reads, spread by `varied` (decision 16)
-# The offers of each partner and shape direction that go to step 2, by the fair mean. The gain check of step 2 drops
-# most offers, so the best one alone left the Shortlist with 3 to 6 offers, not 10. Brian chose 3 on 2026-11-20.
+SHORTLIST_KEEP = 10
 STEP_TWO_PER_GROUP = 3
-# The answer that an offer holds after a failed shortlist request: the middle of the unsure band. A failed call is an
-# error, never a no, so the offer goes on as an unsure answer does, and the pick sheet states no Jev answer for it.
 UNSURE = (NO_AT + YES_AT) / 2
 
-# The Value screen (decision 14, ADR 0038): the one cut of the Finder by math, and the one source of offers.
-# Each shape direction is the count of players that the asker gives, then the count that he gets.
 SHAPES = ((1, 1), (2, 1), (1, 2), (3, 1), (1, 3), (3, 2), (2, 3))
-# The side that gets more players gets 100% to BAND of the trade value sum of the other side: the single player is the
-# better one, so the team that gets more players gets more total value.
 BAND = 1.25
-# A 1-for-1 stays within 10% either way: the larger sum is at most ONE_FOR_ONE_BAND of the smaller sum.
 ONE_FOR_ONE_BAND = 1.10
-# Each player on a side of two or three players has at least this trade value, so no filler pads a "fair" sum.
 FLOOR = 5.0
 
 
@@ -88,9 +67,7 @@ class PartnerRead(BaseModel):
     roster_id: int
     team: str
     answers: dict[str, float]
-    # True when no side of the Spares tree stops. True after a failed request too, which is an error and never a no.
     passed: bool
-    # True after a failed request, so the log and the evidence show the error.
     failed: bool = False
 
 
@@ -100,19 +77,12 @@ class ShortlistOffer(BaseModel):
 
     offer_id: str
     trade: ProposedTrade
-    # The fair mean of step 1, or UNSURE when the fair requests of both side orders failed.
     fair: float
-    # The probability that each side fills a starting need, by roster id. Need is a reason, never a gate.
     needs: dict[int, float]
-    # The probability that each side starts a better lineup after the trade, by roster id.
     gains: dict[int, float] = {}
     score: float
-    # True after a failed step 2 request: each need and gain answer is UNSURE, and the pick sheet states no Jev answer.
     failed: bool = False
-    # True when the fair requests of both side orders failed, so the pick sheet states no fair answer.
     fair_failed: bool = False
-    # The players that the asker gets with a Spares tree "yes", each with the weak starting slot of the asker that he
-    # fills, such as {"4046": "QB"}. They are reasons for the pick sheet, never a gate (decision 16).
     spares: dict[str, str] = {}
 
 
@@ -126,26 +96,16 @@ class Shortlist(BaseModel):
     partners: list[PartnerRead]
     offers: list[ProposedTrade]
     shortlist: list[ShortlistOffer]
-    # The fair answer of each Value offer by offer id: the mean of the two side orders. An offer with no answer in
-    # either order, after failed requests, has none.
     fair_means: dict[str, float] = {}
-    # The ids of the Value offers that step 1 dropped with a clear no on the fair mean, in the order of the offers.
     unfair: list[str] = []
-    # The offers that a side's gain answer dropped with a clear no, with their answers, so the log and the evidence
-    # can show why.
     dropped: list[ShortlistOffer] = []
-    # The ids of the offers that step 2 asked about: the STEP_TWO_PER_GROUP best offers of each partner and shape
-    # direction, by the fair mean, in the order of the partners and of their offers.
     step_two: list[str] = []
-    # The player ids of the Trade block of the search, in the order of the request. The pick names them, and the line
-    # of an empty search names them too. An empty list means the search had no block.
     trade_block: list[str] = []
 
 
 
 def _out_with_no_return(snapshot: Snapshot, player_id: str) -> bool:
     """True when the player is out now and the returns file has no week for him."""
-    # The injury Measure uses the same statuses, so a player the Finder skips is one the sheet reads as out.
     return snapshot.players[player_id].injury_status in OUT_STATUSES and player_id not in snapshot.returns
 
 def _player_line(snapshot: Snapshot, pid: str, starters: set[str]) -> dict:
@@ -160,7 +120,6 @@ def _team_state(snapshot: Snapshot, roster_id: int) -> dict:
     roster = snapshot.rosters[roster_id]
     starters = {slot.player for slot in lineup_now(roster, snapshot) if slot.player is not None}
     players = [pid for pid in roster if snapshot.players[pid].position in TRADE_POSITIONS]
-    # A player who is Out is no cover, so he is not in the depth (decision 09).
     depth = {pos: sum(1 for pid in players if snapshot.players[pid].position == pos and can_cover(snapshot, pid))
              for pos in TRADE_POSITIONS}
     return {"roster_id": roster_id, "name": snapshot.teams[roster_id].name,
@@ -285,8 +244,8 @@ def value_offers(asker: int, partner: int, snapshot: Snapshot, anchor: Anchor | 
             for gets in combinations(theirs, count_gets):
                 if not in_band([values[pid] for pid in gives], [values[pid] for pid in gets]):
                     continue
-                sides = (TradeSide(roster_id=asker, gives=[GivenPlayer(player_id=pid, to=partner) for pid in gives]),
-                         TradeSide(roster_id=partner, gives=[GivenPlayer(player_id=pid, to=asker) for pid in gets]))
+                sides = [TradeSide(roster_id=asker, gives=[GivenPlayer(player_id=pid, to=partner) for pid in gives]),
+                         TradeSide(roster_id=partner, gives=[GivenPlayer(player_id=pid, to=asker) for pid in gets])]
                 trade = ProposedTrade(season=snapshot.season, asker=asker, sides=sides)
                 if ((anchor is None or _holds(trade, anchor)) and _within(trade, snapshot, limit)
                         and _sends_block(trade, trade_block) and not trade_handcuffs(trade, snapshot)):
@@ -317,7 +276,6 @@ def varied(offers: list[ShortlistOffer], keep: int, trade_block: list[str] | Non
     With a `trade_block`, the tier of the players that the asker gives counts only block players. So the best offer of
     each block player comes before the rest, and a player off the block in the same trade takes no place of that tier.
     """
-    # A tie of scores goes to the lower offer id, so the order is the same on each run.
     ranked = sorted(offers, key=lambda offer: (-offer.score, offer.offer_id))
     tiers: list[dict[tuple[str, str | int], str]] = [{}, {}, {}]
     for offer in ranked:
@@ -453,7 +411,6 @@ def _split(base: dict, offers: list[ProposedTrade], lines: Callable[[list[Propos
     requests: list[WaveRequest] = []
     start, tokens = 0, cost_of_base
     for n, trade in enumerate(offers):
-        # The sum of the parts is a little over the estimate of the whole request, so each request stays under.
         cost = estimated_tokens(WaveRequest({"offers": lines([trade], n)}, questions([trade], n)))
         if n > start and tokens + cost >= SPLIT_TOKENS:
             requests.append(WaveRequest({**base, "offers": lines(offers[start:n], start)},
@@ -579,7 +536,6 @@ def ask_fair(snapshot: Snapshot, offers_by_pair: dict[tuple[int, int], list[Prop
         for trade, nouls in zip(missing, answers[group], strict=True):
             if nouls is not None:
                 cache.put(fair_key(snapshot, trade, order), nouls["fair"])
-    # The file keeps the new answers, and drops the old weeks that `keep_week` removed, for the next API start.
     cache.save(snapshot.client.slug)
     return sum(len(missing) for _, missing in asked.values())
 
@@ -713,7 +669,6 @@ def search(asker: int, partner: int | None, snapshot: Snapshot, jev: Jev, waves:
     With a `fair_cache`, step 1 reads each fair answer that it holds and asks only the rest live (decision 19).
     """
     waves = waves or JevWaves(jev)
-    # The press is live on the pacer for its whole search, so the warm-up of the fair cache waits (decision 19).
     with waves.pacer.press():
         return _search(asker, partner, snapshot, waves, stage, anchor, limit, read, fair_cache, trade_block)
 
@@ -723,20 +678,14 @@ def _search(asker: int, partner: int | None, snapshot: Snapshot, waves: JevWaves
             trade_block: list[str] | None) -> Shortlist:
     """The body of `search`, while the press is live on the pacer."""
     if anchor is not None:
-        # A player who left each roster since the pick keeps the partner, and no offer can hold him.
         partner = next((rid for rid, roster in snapshot.rosters.items() if anchor.player_id in roster), partner)
     partners = [partner] if partner is not None else sorted(rid for rid in snapshot.rosters if rid != asker)
     stage(f"Reading {len(partners)} teams" if len(partners) > 1 else "Reading their roster", live=True)
 
     reads: list[PartnerRead] = []
-    # The players of each partner with a Spares tree "yes", by player id, each with the weak slot of the asker that he
-    # fills. They become pick sheet facts and never stop an offer (decision 16).
     spare_yes: dict[int, dict[str, str]] = {}
-    # The Spares tree runs once per pair, with one picked partner and with an anchor or a Trade block too. It builds no offer and stops
-    # no partner, so its "yes" answers are only pick sheet facts (decision 15).
     spares = {rid: pair_spares(snapshot, asker, rid) for rid in partners}
     requests = {str(rid): pair_request(snapshot, asker, rid, spares[rid]) for rid in partners}
-    # A partner with no request needs no Jev answer, so the stream reports it as read at once.
     for key, request in requests.items():
         if request is None:
             read(int(key))
@@ -745,7 +694,6 @@ def _search(asker: int, partner: int | None, snapshot: Snapshot, waves: JevWaves
     for rid in partners:
         response = filtered.get(str(rid))
         if requests[str(rid)] is not None and response is None:
-            # A failed call is an error, never a stop, so the read says failed and the partner goes on.
             reads.append(PartnerRead(roster_id=rid, team=snapshot.teams[rid].name, answers={}, passed=True,
                                      failed=True))
             log.info("Spares tree of %s with %s: failed request", snapshot.teams[asker].name,
@@ -765,13 +713,11 @@ def _search(asker: int, partner: int | None, snapshot: Snapshot, waves: JevWaves
     stage(f"Read {len(partners)} teams" if len(partners) > 1 else f"Read {snapshot.teams[partners[0]].name}")
     stage("Matching trade value", live=True)
 
-    # The Value screen builds the offers of every partner. The Spares tree stops no partner (decision 15).
     offers_by_partner = {rid: value_offers(asker, rid, snapshot, anchor, limit, trade_block) for rid in partners}
     offers = [trade for rid in offers_by_partner for trade in offers_by_partner[rid]]
     _log_shapes(snapshot, asker, offers)
     stage(f"Matched {_trades(len(offers))} by trade value")
 
-    # Step 1: the fair Noul of each Value offer in both side orders. A clear no on the mean drops the offer.
     stage(f"Checking {_trades(len(offers))} for fairness", live=True)
     means = fair_means(snapshot, asker, offers_by_partner, waves, fair_cache)
     fair_by_id: dict[str, float] = {}
@@ -781,7 +727,6 @@ def _search(asker: int, partner: int | None, snapshot: Snapshot, waves: JevWaves
         for trade, mean in zip(partner_offers, means[rid], strict=True):
             if mean is not None:
                 fair_by_id[offer_id(trade)] = mean
-            # A failed call is an error, never a no, so an offer with no answer goes on.
             if mean is not None and mean < NO_AT:
                 unfair.append(offer_id(trade))
                 continue
@@ -791,12 +736,9 @@ def _search(asker: int, partner: int | None, snapshot: Snapshot, waves: JevWaves
              len(unfair), len(offers) - len(fair_by_id))
     stage(f"Checked {_trades(len(offers))} for fairness")
 
-    # Step 2 reads the STEP_TWO_PER_GROUP best offers of each partner and shape direction, by the fair mean, so no
-    # shape and no partner disappears before the gain drop, and the request count stays small (decision 16).
     offers_by_partner = {rid: group_bests(partner_offers, fair_by_id)
                          for rid, partner_offers in offers_by_partner.items()}
     step_two = [offer_id(trade) for partner_offers in offers_by_partner.values() for trade in partner_offers]
-    # The line names the gain question of both lineups, with the count that step 2 asks about (decision 17).
     stage(f"Checking {_count(len(step_two))} against both lineups", live=True)
     log.info("Finder step 2 of %s: %d offers, the %d best of each partner and shape direction",
              snapshot.teams[asker].name, len(step_two), STEP_TWO_PER_GROUP)
@@ -809,7 +751,6 @@ def _search(asker: int, partner: int | None, snapshot: Snapshot, waves: JevWaves
     for rid, partner_offers in offers_by_partner.items():
         failed = sum(nouls is None for nouls in judged[rid])
         if failed:
-            # A failed call is an error, never a no, so each offer goes on as an unsure answer does.
             log.info("Finder shortlist with %s: failed request, %d offers go on as unsure", snapshot.teams[rid].name,
                      failed)
         for trade, nouls in zip(partner_offers, judged[rid], strict=True):
@@ -817,13 +758,10 @@ def _search(asker: int, partner: int | None, snapshot: Snapshot, waves: JevWaves
             fair = fair_by_id.get(oid, UNSURE)
             needs = {side.roster_id: _answer(nouls, f"need.{side.roster_id}") for side in trade.sides}
             gains = {side.roster_id: _answer(nouls, f"gain.{side.roster_id}") for side in trade.sides}
-            # The score is the fair mean alone. Need is a reason for the pick, so a product with need would bring back
-            # the need-first order (decision 16).
             offer = ShortlistOffer(offer_id=oid, trade=trade, fair=fair, needs=needs, gains=gains, score=fair,
                                    failed=nouls is None, fair_failed=oid not in fair_by_id,
                                    spares={pid: spare_yes[rid][pid] for pid in trade.sides[1].player_ids
                                            if pid in spare_yes.get(rid, {})})
-            # A clear no on the gain of any side drops the offer. An unsure answer stays (decision 09).
             if gain_dropped(gains):
                 dropped.append(offer)
                 log.info("Finder gain drop %s: gains=%s", offer.offer_id, {r: round(p, 2) for r, p in gains.items()})

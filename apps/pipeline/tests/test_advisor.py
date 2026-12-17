@@ -16,7 +16,6 @@ from league.slow_sources import load_slow_sources
 from league.snapshot import load_snapshot
 
 CLIENT = cpc_client()
-# Roster 4 gives Nico Collins to roster 12 for Dalton Kincaid and Garrett Wilson. Roster 4 asks.
 COLLINS, KINCAID, WILSON = "7569", "10236", "8146"
 CASE = ("If you believe Garrett Wilson keeps his role, this is worth it. You give up the best player in the deal. "
         "The other manager gets a clear upgrade. Push for it only if your receivers need the help.")

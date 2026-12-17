@@ -67,3 +67,6 @@ An ADR from 0022 on has one number, so it needs no map. Some numbers hold more t
 | 0044 | [A property run explores the site, and gates no PR](0044-a-property-run-explores-the-site-and-gates-no-pr.md) |
 | 0045 | [The current season is the newest season with a published week](0045-the-current-season-is-the-newest-season-with-a-published-week.md) |
 | 0046 | [A daily job runs the upkeep skills](0046-a-daily-job-runs-the-upkeep-skills.md) |
+| 0047 | [A week edition is one ordered list of chapters](0047-a-week-edition-is-one-ordered-list-of-chapters.md) |
+| 0048 | [A comment pass runs on the diff of each build and each fix](0048-a-comment-pass-runs-on-each-diff-of-a-build-or-a-fix.md) |
+| 0049 | [A property run is a required step of the build and the fix](0049-a-property-run-is-a-required-step-of-the-build-and-the-fix.md) |

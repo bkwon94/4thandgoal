@@ -8,12 +8,10 @@ from pathlib import Path
 from rule_report import Offense, report, tracked_files
 
 ROOT = Path(__file__).resolve().parent.parent
-# The repo root, which holds packages/.
 REPO = ROOT.parent.parent
 ADR = "docs/adr/0014-the-rules-are-checks.md"
 PACKAGE_ADR = "docs/adr/0023-a-package-holds-one-domain-in-both-languages.md"
 HEADINGS = ["## Knows", "## Ports", "## Does not do"]
-# An agent reads the README to decide whether to open the folder. A short README means an agent reads little.
 MAX_LINES = 24
 
 MISSING_RULE = "each folder under src that holds an __init__.py holds a README.md"
@@ -21,7 +19,6 @@ HEADINGS_RULE = "a package README has a one-line title, then the headings Knows,
 HEADINGS_FIX = "give the README a title on line 1, then exactly ## Knows, ## Ports, and ## Does not do, in that order."
 LENGTH_RULE = "a package README is under 25 lines"
 RULES_FILE_RULE = "the only CLAUDE.md or AGENTS.md is the one at the repo root"
-# Both files carry the rules of a folder, so the rule treats them the same.
 RULES_FILES = ("CLAUDE.md", "AGENTS.md")
 
 
@@ -39,7 +36,6 @@ def _repo_path(path: Path, root: Path) -> str:
 
 
 def _missing_offenses(root: Path) -> list[Offense]:
-    # The README does not exist, so the offense names line 1 of the __init__.py that makes the folder a package.
     return [Offense(
         path=_repo_path(folder / "__init__.py", root),
         line=1,
@@ -115,7 +111,6 @@ def _package_readme_offenses(repo: Path) -> list[Offense]:
 
 
 def _rules_file_offenses(tracked: list[str]) -> list[Offense]:
-    # A nested CLAUDE.md or AGENTS.md loads by itself. The agent must choose to read the next level, so the folder holds a README.
     return [Offense(
         path=path,
         line=1,

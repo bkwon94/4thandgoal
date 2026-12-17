@@ -86,7 +86,6 @@ def test_won_it_needs_driver(fixture_raw_dir):
 def test_ordinal_matches_cited_number(fixture_raw_dir):
     sheet = _sheet(fixture_raw_dir)
     ch = _ch(sheet, "next_week")
-    # The Next Week chapter takes at least 2 sentences, so a plain second sentence joins each blurb.
     b = _blurb("next_week", _s("Lil Fridge sits 1st.", "S.1"), _s("The rest of the league chases them.", "S.1"))
     assert code_check(b, ch, sheet, prompts_dir=PROMPTS) == []
     b = _blurb("next_week", _s("Lil Fridge sits 11th.", "S.1"), _s("The rest of the league chases them.", "S.1"))
@@ -203,7 +202,6 @@ def test_whichever_is_not_a_which_tail(fixture_raw_dir):
 
 def test_banned_phrase_inside_a_team_name_passes(fixture_raw_dir):
     sheet = _sheet(fixture_raw_dir)
-    # Names are removed before the check, so a team named for a banned phrase is not the phrase.
     base = _ch(sheet, "recap_4")
     ch = base.model_copy(update={"scope_teams": [*base.scope_teams, "A Lot To Hang On"]})
     b = _blurb("recap_4", _s("A Lot To Hang On played.", "M4.result"), _s("They won.", "M4.result"))
@@ -245,7 +243,6 @@ def test_reaction_sentence_with_a_digit_fails(fixture_raw_dir):
     b = _blurb("median", _s("The median was 106.83.", "MED.value"), _s("Down 40 again."))
     failures = code_check(b, ch, sheet, prompts_dir=PROMPTS)
     assert any(m.startswith("[1] a reaction sentence has a digit") for m in failures)
-    # A reaction sentence cites no IDs, so no message ends in an empty ID list.
     assert "[1] number 40 is not in the cited facts" in failures
     assert not any(m.endswith(" ") for m in failures)
 
@@ -455,7 +452,6 @@ def test_gated_word_inside_team_name_passes(fixture_raw_dir):
 
 
 def test_lucky_passes_with_the_lucky_award_cited(fixture_raw_dir):
-    # The Lucky award names its own award, so the word needs no recent add.
     sheet = _sheet(fixture_raw_dir).model_copy(deep=True)
     ch = _ch(sheet, "awards")
     sheet.facts["AW.lucky"] = sheet.facts[ch.fact_ids[0]].model_copy(update={"id": "AW.lucky"})
@@ -713,7 +709,6 @@ def test_a_team_with_four_rankings_sentences_fails(fixture_raw_dir, fixture_hist
 def test_a_tagged_reaction_counts_toward_the_three(fixture_raw_dir, fixture_history_root):
     sheet, ch = _rankings(fixture_raw_dir, fixture_history_root)
     sentences = _good_rankings(sheet, ch)
-    # The first team's standing fact holds 721.96, and the fixture names one player 96, so the test uses the second.
     rid = sentences[1].roster_id
     standing = _standing_id(sheet, ch, rid)
     sentences[2:2] = [_tagged(_first_clause(sheet.facts[standing].text, " and "), rid, standing),
@@ -735,7 +730,6 @@ def test_a_first_rankings_sentence_without_the_pr_fact_fails(fixture_raw_dir, fi
 def test_other_chapters_pass_with_no_roster_tag(fixture_raw_dir, fixture_history_root):
     sheet, _ = _rankings(fixture_raw_dir, fixture_history_root)
     ch = _ch(sheet, "next_week")
-    # The Next Week chapter takes at least 2 sentences.
     b = _blurb("next_week", _s("Lil Fridge sits 1st.", "S.1"), _s("The rest of the league chases them.", "S.1"))
     assert code_check(b, ch, sheet, prompts_dir=PROMPTS) == []
 
@@ -806,7 +800,6 @@ def test_an_before_8_passes(fixture_raw_dir):
 
 
 def _no_love_recap_6(sheet):
-    # recap_6 has All You Need Is Love in scope. Without Jeremiyah Love, no scope player is named Love.
     base = _ch(sheet, "recap_6")
     return base.model_copy(update={"scope_players": [p for p in base.scope_players if p != "Jeremiyah Love"]})
 
@@ -841,7 +834,6 @@ def test_full_name_still_fails_when_last_name_is_a_team_name_word(fixture_raw_di
 
 def test_last_name_outside_team_names_still_fails(fixture_raw_dir):
     sheet = _sheet(fixture_raw_dir)
-    # No fixture roster has Jalen Hurts, so a chapter outside recap_4 adds him to the league.
     extra = _ch(sheet, "recap_1").model_copy(update={"key": "extra", "scope_players": ["Jalen Hurts"]})
     sheet = sheet.model_copy(update={"chapters": [*sheet.chapters, extra]})
     ch = _ch(sheet, "recap_4")
@@ -880,7 +872,6 @@ def test_two_rankings_teams_with_the_same_opener_fail(fixture_raw_dir, fixture_h
 def test_a_second_sentence_may_share_an_opener(fixture_raw_dir, fixture_history_root):
     sheet, ch = _rankings(fixture_raw_dir, fixture_history_root)
     sentences = _good_rankings(sheet, ch)
-    # Only the first sentence of a team is its opener, so a later sentence with the same words passes.
     sentences.insert(1, _tagged(sentences[1].text, sentences[0].roster_id, f"PR.{sentences[0].roster_id}"))
     failures = code_check(_blurb("rankings", *sentences), ch, sheet, prompts_dir=PROMPTS)
     assert not any("opens with" in m for m in failures)
@@ -888,7 +879,6 @@ def test_a_second_sentence_may_share_an_opener(fixture_raw_dir, fixture_history_
 
 def test_a_failed_opener_keeps_the_second_sentence_of_its_team_out(fixture_raw_dir, fixture_history_root):
     sheet, ch = _rankings(fixture_raw_dir, fixture_history_root)
-    # Team 2 fails on its opener. Its second sentence is not an opener, so team 9 may open on the same words.
     b = _blurb(
         "rankings",
         _tagged("Scoring has dipped to 600.", 5, "PR.5"),
@@ -911,7 +901,6 @@ def test_an_opener_ignores_curly_quotes_and_question_marks(fixture_raw_dir, fixt
     assert [m[:4] for m in opener_failures(b, ch, sheet)] == ["[1] "]
 
 
-# A research fact carries its source URL as text. The fact ID is the citation, as for any fact.
 CLAIM_URL = "https://sports.yahoo.com/fantasy/article/week-7-waiver-wire-141451458.html"
 
 
@@ -946,7 +935,6 @@ def test_a_cited_research_claim_still_fails_on_a_banned_word():
 
 def test_in_scope_two_word_last_name_does_not_name_an_out_of_scope_player(fixture_raw_dir):
     sheet = _sheet(fixture_raw_dir)
-    # recap_3 has Amon-Ra St. Brown in scope. A.J. Brown is in the league but not in recap_3.
     ch = _ch(sheet, "recap_3")
     assert "Amon-Ra St. Brown" in ch.scope_players
     b = _blurb("recap_3", _s("St. Brown also played.", "M3.result"), _s("They won.", "M3.result"))
@@ -987,7 +975,6 @@ def test_unlucky_in_two_sentences_fails(fixture_raw_dir):
 
 
 def test_lucky_once_and_unlucky_once_pass(fixture_raw_dir):
-    # "unlucky" holds "lucky" inside it, but the whole-word match does not count it as "lucky".
     sheet, ch = _awards_with_luck(fixture_raw_dir)
     b = _blurb(
         "awards",
@@ -998,7 +985,6 @@ def test_lucky_once_and_unlucky_once_pass(fixture_raw_dir):
 
 
 def test_lucky_after_an_earlier_chapter_said_it_fails(fixture_raw_dir):
-    # Chapter A said "lucky", so the build passes the word in; chapter B fails on its own "lucky".
     sheet, ch = _awards_with_luck(fixture_raw_dir)
     b = _blurb("awards", _s("Again.", ch.fact_ids[0]), _s("The Lucky award goes out.", "AW.lucky"))
     assert code_check(b, ch, sheet, prompts_dir=PROMPTS, used_words={"lucky"}) == [
@@ -1007,7 +993,6 @@ def test_lucky_after_an_earlier_chapter_said_it_fails(fixture_raw_dir):
 
 
 def test_unlucky_after_an_earlier_lucky_passes(fixture_raw_dir):
-    # Chapter A said "lucky" once and chapter B says "unlucky" once: each word is used once on the page.
     sheet, ch = _awards_with_luck(fixture_raw_dir)
     b = _blurb("awards", _s("The Unlucky award goes out.", "AW.unlucky"), _s("Again.", ch.fact_ids[0]))
     assert code_check(b, ch, sheet, prompts_dir=PROMPTS, used_words={"lucky"}) == []
@@ -1038,7 +1023,6 @@ def test_write_and_verify_sends_the_page_word_failure_to_the_rewrite(fixture_raw
 
 
 def test_the_awards_chapter_owns_lucky_when_the_sheet_has_the_lucky_award(fixture_raw_dir):
-    # The awards chapter must always name the award, so every other chapter starts with "lucky" used.
     sheet, awards = _awards_with_luck(fixture_raw_dir)
     assert reserved_words("motw", sheet) == {"lucky", "unlucky"}
     assert reserved_words("awards", sheet) == set()
@@ -1070,7 +1054,6 @@ def test_the_first_writer_call_hears_the_used_words(fixture_raw_dir):
 
     blurb, _ = write_and_verify(ch, sheet, fake, prompts_dir=PROMPTS, used_words={"lucky"})
     assert "Words this page already uses:\nDo not say 'lucky'. Another chapter of this page already does." in users[0]
-    # No last attempt exists yet, so the first call has no feedback section and the pass saves attempt 1.
     assert "Feedback from the last attempt:" not in users[0]
     assert blurb.attempt == 1
     users.clear()
@@ -1085,7 +1068,6 @@ def test_the_retry_still_hears_the_used_words(fixture_raw_dir):
 
     def fake(system, user, model):
         if model.__name__ == "VerifyOut":
-            # Attempt 1 fails for an unsupported sentence, not for a page word.
             return VerifyOut(verdicts=[Verdict(index=0, supported=len(users) > 1, reason="not in facts"),
                                        Verdict(index=1, supported=True, reason="ok")])
         users.append(user)

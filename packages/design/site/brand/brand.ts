@@ -1,24 +1,7 @@
-/**
- * The brand of a client: the JSON Schema of brand.toml and copy.toml, the formula of each derived role, and the brand CSS.
- * The client build checks the files with the schemas and writes the CSS. The contrast test reads the colors of each set.
- */
+const BASE_ROLES = ["accent", "band", "page", "card", "raised", "text", "muted", "grid"] as const;
+type BaseRole = (typeof BASE_ROLES)[number];
 
-/* The roles that each set must give. `raised` is the surface one step up from the card, such as the open row of the menu sheet.
-   `grid` is the line color of the grid texture of the hero. */
-export const BASE_ROLES = [
-  "accent",
-  "band",
-  "page",
-  "card",
-  "raised",
-  "text",
-  "muted",
-  "grid",
-] as const;
-export type BaseRole = (typeof BASE_ROLES)[number];
-
-/* The roles that derive from the base roles. A brand can override each one under [light.derived] or [dark.derived]. */
-export const DERIVED_ROLES = [
+const DERIVED_ROLES = [
   "accent_text",
   "accent_ink",
   "accent_glow",
@@ -33,34 +16,24 @@ export const DERIVED_ROLES = [
   "rule_dark",
   "chip_dark",
 ] as const;
-export type DerivedRole = (typeof DERIVED_ROLES)[number];
+type DerivedRole = (typeof DERIVED_ROLES)[number];
 export type Role = BaseRole | DerivedRole;
 
-/* The two sets of a brand. A brand gives both. */
-export const SETS = ["light", "dark"] as const;
+const SETS = ["light", "dark"] as const;
 export type SetName = (typeof SETS)[number];
 
-/* A color as a hex value, such as #b8342a. */
-export type Hex = string;
+type Hex = string;
 
-/* One color mixed over a second color, as CSS color-mix in srgb: `percent` of `mix`, the rest of `over`. */
-export type Mix = { mix: Role; percent: number; over: Role | "transparent" };
+type Mix = { mix: Role; percent: number; over: Role | "transparent" };
 
-/* The value of a derived role: a hex, the value of a second role, or a mix. */
-export type Formula = Hex | { role: Role } | Mix;
+type Formula = Hex | { role: Role } | Mix;
 
 export type ColorSet = Record<BaseRole, Hex> & {
   derived?: Partial<Record<DerivedRole, Hex | Mix>>;
 };
 
-/* The values of brand.toml, after the check: the light and the dark set. The fonts and the radii belong to the look,
-   in the global CSS of the site, so no brand sets them (ADR 0024). */
 export type BrandFile = { light: ColorSet; dark: ColorSet };
 
-/* The values of copy.toml, after the check. */
-export type CopyFile = { site_name: string; masthead: string; tagline: string };
-
-/* The CSS token of each role. `ink` and `mute` keep their names, so the text roles map to them. */
 const TOKEN: Record<Role, string> = {
   accent: "accent",
   band: "band",
@@ -76,8 +49,6 @@ const TOKEN: Record<Role, string> = {
   >),
 };
 
-/* The formula of each derived role, for a brand with no override. `on_dark` is not here, because its formula reads the
-   light set: see onDark. */
 const FORMULA: Record<Exclude<DerivedRole, "on_dark">, Formula> = {
   accent_text: { role: "accent" },
   accent_ink: { role: "accent" },
@@ -93,19 +64,15 @@ const FORMULA: Record<Exclude<DerivedRole, "on_dark">, Formula> = {
   chip_dark: { mix: "on_dark", percent: 10, over: "band" },
 };
 
-/* The text that sits on a dark band in both themes: the page of the light set, for a brand with no override. */
 function onDark(brand: BrandFile): Formula {
   return brand.light.page;
 }
 
-/* The sets of the brand, in paint order. The light set paints first in @theme, and the dark set paints under .dark,
-   so each dark: variant of a component stays (ADR 0007). The dark class on <html> makes dark the default. */
 export function setsOf(brand: BrandFile): SetName[] {
   return SETS.filter((name) => brand[name] !== undefined);
 }
 
-/* The formula of each role of one set: each base role is its own hex, and each derived role takes its override or its formula. */
-export function formulasOf(brand: BrandFile, name: SetName): Record<Role, Formula> {
+function formulasOf(brand: BrandFile, name: SetName): Record<Role, Formula> {
   const set = brand[name];
   const formulas = {} as Record<Role, Formula>;
   for (const role of BASE_ROLES) formulas[role] = set[role];
@@ -125,19 +92,11 @@ function cssValue(formula: Formula): string {
   return `color-mix(in srgb, ${cssVar(formula.mix)} ${formula.percent}%, ${cssVar(formula.over)})`;
 }
 
-/*
- * The quiet tints of the status pill of The Race: green for Clinched, red for Out (decision 04 of playoff-paths). The brand
- * has no green role, so every client takes the same pair in each set. Each ink sits on its own tint at 4.5 to 1 or more.
- */
-export const STATUS_TINTS: Record<
-  SetName,
-  Record<"in-tint" | "in-ink" | "out-tint" | "out-ink", Hex>
-> = {
+const STATUS_TINTS: Record<SetName, Record<"in-tint" | "in-ink" | "out-tint" | "out-ink", Hex>> = {
   light: { "in-tint": "#e2f3e7", "in-ink": "#1a6532", "out-tint": "#fbe4e1", "out-ink": "#a52e25" },
   dark: { "in-tint": "#16301f", "in-ink": "#8fd4a4", "out-tint": "#3a1a18", "out-ink": "#f2a59e" },
 };
 
-/* The ratio of each ink of the status pill on its own tint in one set: Clinched, then Out. */
 export function statusPairsOf(name: SetName): { text: string; surface: string; ratio: number }[] {
   const tints = STATUS_TINTS[name];
   return (["in", "out"] as const).map((status) => ({
@@ -147,7 +106,6 @@ export function statusPairsOf(name: SetName): { text: string; surface: string; r
   }));
 }
 
-/* The color declarations of one set: one CSS custom property per role, then the status tints. */
 function colorLines(brand: BrandFile, name: SetName): string[] {
   const formulas = formulasOf(brand, name);
   return [
@@ -160,11 +118,6 @@ function colorLines(brand: BrandFile, name: SetName): string[] {
   ];
 }
 
-/*
- * The brand CSS of the site. Its @theme block gives the light set, so Tailwind makes a utility for each role.
- * Its .dark block gives the dark set, which the dark class on <html> turns on (ADR 0007).
- * Each set names every role, so a set never reads a value of the other set.
- */
 export function brandCss(brand: BrandFile, { source }: { source: string }): string {
   const [first, second] = setsOf(brand);
   const lines = [
@@ -179,7 +132,6 @@ export function brandCss(brand: BrandFile, { source }: { source: string }): stri
   return `${lines.join("\n")}\n`;
 }
 
-/* An sRGB color with alpha, each channel from 0 to 1. */
 export type Rgba = [number, number, number, number];
 
 function hexToRgba(hex: Hex): Rgba {
@@ -189,7 +141,6 @@ function hexToRgba(hex: Hex): Rgba {
   return [r, g, b, 1];
 }
 
-/* The color of each role of one set, as the browser mixes it: color-mix in srgb, with the alpha premultiplied. */
 export function colorsOf(brand: BrandFile, name: SetName): Record<Role, Rgba> {
   const formulas = formulasOf(brand, name);
   const colors = {} as Record<Role, Rgba>;
@@ -218,17 +169,11 @@ function luminance([r, g, b]: Rgba): number {
   return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
 }
 
-/* The WCAG contrast ratio of two opaque colors, from 1 to 21. */
 export function contrastRatio(a: Rgba, b: Rgba): number {
   const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (light + 0.05) / (dark + 0.05);
 }
 
-/*
- * Each pair of a text role and the surface it sits on in the site. Each pair must reach 4.5 to 1 in each set (WCAG AA).
- * The page text sits on the page, the card, and the raised surface. The on-dark text is the hero text:
- * it sits on the band, the `card_band` surface, the chip on that surface, and the accent fills.
- */
 export const TEXT_PAIRS: [text: Role, surface: Role][] = [
   ["text", "page"],
   ["text", "card"],
@@ -255,7 +200,6 @@ export const TEXT_PAIRS: [text: Role, surface: Role][] = [
   ["on_dark", "accent"],
 ];
 
-/* The ratio of each text pair of one set, in the order of TEXT_PAIRS. */
 export function textPairsOf(
   brand: BrandFile,
   name: SetName,
@@ -293,8 +237,6 @@ const COLOR_SET = {
     },
   },
 };
-/* The JSON Schema of brand.toml. Each brand gives both sets. A missing set, a missing base role, an unknown role,
-   or an unknown key fails, so a stale [fonts] table or radius key fails the build. */
 export const BRAND_SCHEMA = {
   $schema: "http://json-schema.org/draft-07/schema#",
   title: "brand.toml",
@@ -307,7 +249,6 @@ export const BRAND_SCHEMA = {
   },
 };
 
-/* The JSON Schema of copy.toml: the site name, the masthead text, and the tagline. */
 export const COPY_SCHEMA = {
   $schema: "http://json-schema.org/draft-07/schema#",
   title: "copy.toml",

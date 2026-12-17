@@ -17,27 +17,19 @@ from waiver.tunables import BUCKET_POSITIONS, SNEAKY_USAGE_FLOOR, TOP_HALF
 
 SNEAKY = "sneaky"
 STASHES = "stashes"
-# The bucket reasons. The site says which rule put a player in a bucket from these codes.
 USAGE_RISE = "usage_rise"
 BEHIND_INJURY = "behind_injury"
 RETURN = "return"
 HANDCUFF = "handcuff"
 
-# The words of the story fact for each status of OUT_STATUSES, "{starter} is {word}", are STATUS_WORDS of league.ranks.
-
 
 class BucketInputs(NamedTuple):
     """The inputs of the sneaky and stash buckets. The engine builds them once per board."""
-    # The Sleeper players file by Sleeper ID.
     sleeper_players: dict[str, dict]
     week: int
-    # None leaves out every rule that needs the depth charts or the injury report.
     slow: SlowSources | None
-    # The hand-kept return week by Sleeper ID.
     returns: dict[str, int]
-    # The rest of season projection of any player, a rostered one too.
     ros_of: Callable[[str], float]
-    # The league sizes. A stash must be back by the last season week.
     client: Client
 
     def gsis_of(self, player_id: str) -> str | None:
@@ -56,9 +48,7 @@ class PlayerAbove(NamedTuple):
     player_id: str
     name: str
     status: str | None
-    # True when he is first on the chart, the starter.
     starter: bool
-    # True when every player above the pool player on the chart is out, this player too. Then a role is open.
     every_above_out: bool
 
 
@@ -89,7 +79,6 @@ def _sneaky(players: list[WaiverPlayer], best_adds: list[WaiverPlayer],
                 or p.ros_projection <= 0):
             continue
         player_above = above_by_player.get(p.player_id)
-        # The injury is the story of a usage rise too, so behind_injury wins when both rules hold.
         if player_above is not None and player_above.every_above_out:
             sneaky.append(_entry(p, BEHIND_INJURY, player_above))
         elif p.scores.usage >= SNEAKY_USAGE_FLOOR and p.scores.projection < TOP_HALF:
@@ -151,6 +140,7 @@ def _entry(p: WaiverPlayer, reason: str, player_above: PlayerAbove | None) -> Wa
 
 def _story_fact(p: WaiverPlayer, player_above: PlayerAbove) -> Fact:
     """The injury story of a player behind an injured starter. The text holds two names and no number."""
+    assert player_above.status is not None
     text = f"{player_above.name} is {STATUS_WORDS[player_above.status]}, and {p.name} is next on the depth chart."
     return fact(f"WV.story.{p.player_id}", text, Nums(), [], [p.name, player_above.name])
 

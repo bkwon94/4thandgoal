@@ -14,7 +14,6 @@ from pathlib import Path
 
 from select_rule import APP_GROUPS, select
 
-# The order of the apps on the line, which is the order the root Makefile runs them in. The site runs first.
 APP_ORDER = ["site", "pipeline", "api"]
 PIPELINE = "apps/pipeline/"
 
@@ -86,7 +85,6 @@ def main() -> None:
     elif kind == "--pipeline-tests":
         line = " ".join(pipeline_tests(root, files))
     else:
-        # The apps come first, then the packages. The root Makefile tells them apart by the app names.
         line = " ".join(select_apps(root, files) + select_packages(root, files))
     if line:
         print(line)

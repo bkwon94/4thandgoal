@@ -11,12 +11,9 @@ from league.paths import history_raw_dir, history_week_dir
 from league.provider.raw import RawTransaction
 from league.provider.sleeper import read_prev_transactions
 
-# The Sleeper kinds of a move. A commissioner edit is not a move, and a failed claim never happened.
 MOVE_KINDS = ("trade", "waiver", "free_agent")
-# The rows of the block. A busy week holds about 40 moves, and a phone card shows the newest; the strip counts them all.
 ROWS_MAX = 20
 
-# What each field of a move means, in the tool result, so Claude and the check read the same meaning.
 FEED_MEANINGS = {
     "week": "The fantasy week of the moves. The live week is the week now in play, which \"this week\" means.",
     "moves_per_day": "The count of the moves on each day of the week, oldest day first, in the time zone of the league.",

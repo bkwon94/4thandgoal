@@ -1,7 +1,3 @@
-/**
- * The teams row of the Stack: one slot for each side of the trade, with its avatar and its number, and the "+" slot.
- * A tap on a slot opens the team sheet for that side. A tap on "+" opens it for a new side.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -11,18 +7,15 @@ import { AVATAR_FALLBACK } from "@cpc/league/images";
 import type { Team } from "../lib/api";
 import { MAX_SIDES } from "../lib/trade";
 
-/* One slot of the row: the title of the side, and its team once picked. */
-export type Slot = { id: number; title: string; team: Team | undefined };
+type Slot = { id: number; title: string; team: Team | undefined };
 
 type TeamsRowProps = {
   slots: Slot[];
   onPickSlot: (index: number) => void;
   onAdd: () => void;
-  // No teams yet, or a grade runs, so no slot takes a tap.
   locked: boolean;
 };
 
-/* The round face of a slot: 44px, so the slot is a full tap target. */
 const FACE = "relative grid size-touch flex-none place-items-center rounded-full border-2";
 
 export function TeamsRow({ slots, onPickSlot, onAdd, locked }: TeamsRowProps) {

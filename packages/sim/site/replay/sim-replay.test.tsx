@@ -1,7 +1,3 @@
-/**
- * Tests for the sim replay on the real sim file of CPC 2026 week 8: a press plays a run beat by beat, a skip shows the end,
- * a press during a run starts a clean run, the odds of all runs show, and no control picks a winner. The clock is fake.
- */
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, jest, spyOn } from "bun:test";
 import { oneDecimal } from "@cpc/design/format/format";
@@ -19,13 +15,11 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-/* A pick that plays the given runs in order, so a test knows each run. */
 function picks(...runs: number[]) {
   let press = 0;
   return () => runs[press++ % runs.length];
 }
 
-/* Moves the clock past the holds of the next `count` beats of run `run`, from beat `from`. */
 function playBeats(run: number, from: number, count: number) {
   const beats = beatsOf(replaySeason(sim, run));
   for (const beat of beats.slice(from, from + count)) {
@@ -44,7 +38,6 @@ describe("the sim replay", () => {
     expect(screen.getByRole("button", { name: "Sim the season" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Skip to the end" })).toBeNull();
     const odds = screen.getByRole("table", { name: "The Odds of All 10,000 Runs" });
-    // One row per team, ordered by mean wins, with the playoff, bye, and title odds of the file.
     const rows = within(odds).getAllByRole("row").slice(1);
     expect(rows).toHaveLength(12);
     const fridge = rows.find((row) => row.textContent?.includes("Lil Fridge"))!;
@@ -61,13 +54,11 @@ describe("the sim replay", () => {
     press();
     const season = replaySeason(sim, 0);
 
-    // Week 9: the lower third names the week and the median, over the scores of the week.
     const third = within(stage()).getByRole("group", { name: "Week 9 final" });
     expect(third.textContent).toContain("WEEK 9 FINAL");
     expect(third.textContent).toContain(`Median ${oneDecimal(season.weeks[0].median!)}`);
     expect(third.textContent).toContain("The Blue Tent 112.9");
 
-    // Each week reorders the standings to the order after that week.
     playBeats(0, 0, 5);
     expect(within(stage()).getByRole("group", { name: "Week 14 final" })).toBeTruthy();
     const order = within(stage()).getByRole("list", { name: "Standings" });
@@ -77,7 +68,6 @@ describe("the sim replay", () => {
         .map((row) => row.dataset.roster),
     ).toEqual(season.weeks[5].standings.map((row) => String(row.roster_id)));
 
-    // After week 14: the red PLAYOFFS wipe, then the final standings with the byes and the cut under seed 6.
     playBeats(0, 5, 1);
     expect(within(stage()).getByText("PLAYOFFS")).toBeTruthy();
     playBeats(0, 6, 1);
@@ -90,7 +80,6 @@ describe("the sim replay", () => {
     expect(rows[5].dataset.cut).toBe("true");
     expect(rows.slice(6).every((row) => row.dataset.out === "true")).toBe(true);
 
-    // The bracket draws in round by round. In the semifinal seed 1 meets the lowest seed left.
     playBeats(0, 7, 1);
     const bracket = within(stage()).getByRole("list", { name: "Bracket" });
     expect(within(bracket).getByRole("listitem", { name: "Round 1, week 15" })).toBeTruthy();
@@ -100,7 +89,6 @@ describe("the sim replay", () => {
       "Seed 1 Lil Fridge against seed 6 Maye d'force B with U",
     );
 
-    // The champion card ends the run.
     playBeats(0, 10, 4);
     const card = within(stage()).getByRole("group", { name: "Champion of This Run" });
     expect(card.textContent).toContain("Lil Fridge");
@@ -134,7 +122,6 @@ describe("the sim replay", () => {
     ).toEqual(["Round 1, week 15", "Semifinal, week 16", "Final, week 17"]);
     const final = within(bracket).getByRole("listitem", { name: "Final, week 17" });
     expect(within(final).getByRole("group").dataset.winner).toBe("3");
-    // The card sits in the flow of the stage, before the bracket, so it covers no part of the bracket.
     expect(card.compareDocumentPosition(bracket) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(within(stage()).queryByRole("button", { name: "See the bracket" })).toBeNull();
   });
@@ -147,7 +134,6 @@ describe("the sim replay", () => {
     press();
     expect(within(stage()).getByRole("group", { name: "Week 9 final" })).toBeTruthy();
     expect(within(stage()).queryByRole("group", { name: "Week 11 final" })).toBeNull();
-    // Run 1 plays to its own champion, with no beat of run 0 left on the clock.
     playBeats(1, 0, 14);
     const card = within(stage()).getByRole("group", { name: "Champion of This Run" });
     const champion = replaySeason(sim, 1).champion;

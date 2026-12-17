@@ -1,7 +1,3 @@
-/**
- * Tests for the client of the What-if route against a real local HTTP server that sends a recorded answer of the API.
- * They check the path and the body of the call, the parse of the answer, a refusal, a cancel, and an API that is down.
- */
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, spyOn } from "bun:test";
@@ -32,7 +28,6 @@ beforeAll(async () => {
       return;
     }
     if (body.you === 1) {
-      // The slow answer of a cancel test. The client goes away before it.
       setTimeout(() => response.end(JSON.stringify(winAbove)), 500);
       return;
     }
@@ -47,14 +42,12 @@ afterAll(
   () =>
     new Promise<void>((done) => {
       server.close(() => done());
-      // The native fetch keeps its sockets open, and close waits for them.
+      // WARNING: The native fetch of Bun keeps its sockets open, so server.close hangs without closeAllConnections.
       server.closeAllConnections();
     }),
 );
 
-// The call goes to a real local server through the native fetch of Bun. The fetch of happy-dom blocks a call to another origin and
-// ignores an abort, and the native fetch reads no signal of happy-dom, so this adapter rejects the call when the signal aborts.
-// The preload restores the spy after each test.
+// WARNING: happy-dom fetch blocks cross-origin calls and ignores abort, and Bun fetch ignores a happy-dom signal, so this adapter rejects on abort.
 beforeEach(() => {
   spyOn(globalThis, "fetch").mockImplementation(
     ((url: string, { signal, ...init }: RequestInit = {}) =>
@@ -99,7 +92,6 @@ describe("whatIfApi", () => {
   });
 
   it("gives a WhatIfError with no status when the API is down", async () => {
-    // Port 9 is the discard port, which nothing on the machine serves, so the connection is refused.
     const down = whatIfApi({ url: "http://127.0.0.1:9", client: "cpc", season: 2026 });
     const failure = await down({ you: 6, set: [...SET] }, new AbortController().signal).catch(
       (error) => error,

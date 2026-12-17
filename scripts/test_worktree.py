@@ -24,7 +24,6 @@ def git(cwd: Path, *args: str) -> str:
 
 class WorktreeTest(unittest.TestCase):
     def setUp(self) -> None:
-        # The script runs in this process, so it gets the clean git environment and the temp repo as its folder.
         self.saved = (dict(os.environ), os.getcwd())
         os.environ.clear()
         os.environ.update(GIT_ENV)

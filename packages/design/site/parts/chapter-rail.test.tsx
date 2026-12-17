@@ -1,7 +1,3 @@
-/**
- * Tests for the chapter rail of the week page.
- * They check that the rail links each chapter and sticks under the top band by the band height token.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { ChapterRail } from "./chapter-rail";
@@ -22,7 +18,6 @@ describe("ChapterRail", () => {
         .getAllByRole("link", { hidden: true })
         .map((link) => link.getAttribute("href")),
     ).toEqual(["#awards", "#leaders"]);
-    // The token grows by the Deadline banner, so the rail follows the band when the banner shows.
     expect(rail.className).toContain("sticky");
     expect(rail.className).toContain("top-band-height");
   });

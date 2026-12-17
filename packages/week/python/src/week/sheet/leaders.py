@@ -59,8 +59,6 @@ def leader_facts(c: Context) -> list[Fact]:
     return out
 
 
-# The volume label and its unit at each position with a volume line.
-# WOPR is a weighted sum and not a share, so only the carry share carries a percent.
 VOLUME_LABELS = {"RB": ("carry share", " percent"), "WR": ("WOPR", ""), "TE": ("WOPR", "")}
 
 
@@ -76,11 +74,10 @@ def _volume_fact(c: Context, fid: str, position: str, line: PlayerLine, team: st
 def strength_facts(c: Context, client: Client) -> list[Fact]:
     out = []
     for s in c.table:
-        if s.schedule_strength is None:
+        if s.schedule_strength is None or s.strength_rank is None:
             continue
         n = Nums()
         team = c.team(s.roster_id)
-        # Version 1 knows only the next opponent, so the fact names next week, not the rest of the season.
         text = (
             f"{team}'s opponent next week has a win rate of {n(s.schedule_strength)}, "
             f"ranked {n(s.strength_rank)} of {n(client.settings.team_count)}, toughest first."
@@ -112,7 +109,6 @@ def history_facts(c: Context) -> list[Fact]:
                 f"{side} from a season average of {n(h.average)}."
             )
             out.append(fact(f"H.{rid}.trend", text, n, [team], []))
-        # Week 1 has no earlier week, so no score there is a high or a low.
         if c.week.week > 1 and (h.new_high or h.new_low):
             n = Nums()
             kind = "high" if h.new_high else "low"

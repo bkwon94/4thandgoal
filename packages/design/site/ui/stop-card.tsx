@@ -15,24 +15,18 @@ type StopCardProps = Omit<
   "modal" | "presentation" | "dismissible"
 >;
 
-/* What onDismissAttempt receives: the details of a refused dismiss, and its reason. */
 type StopCardDismissDetails = Parameters<NonNullable<StopCardProps["onDismissAttempt"]>>[0];
 type StopCardDismissReason = StopCardDismissDetails["reason"];
 
-/* The part of the browser CloseWatcher that the card uses. A browser with no CloseWatcher, and jsdom, have none. */
 type CloseWatcherLike = {
   addEventListener(type: "close", listener: (event: Event) => void): void;
   destroy(): void;
 };
 type CloseWatcherClass = new () => CloseWatcherLike;
 
-/* An Escape and its close request come this close together, as in the ui-sdk layers. */
 const ESCAPE_CLOSE_MS = 100;
 
-/* The ui-sdk popover preset sets no close watcher, so Android Back never reaches onDismissAttempt. This hook registers
-   a browser CloseWatcher while the card is open, and sends the reason "back" to onDismissAttempt. Chromium also sends a
-   close request on Escape, after the keydown. The popover already reports that Escape as "escape-key", so a close
-   request that comes right after an Escape is dropped, and each Escape counts once. */
+// WARNING: The ui-sdk popover sets no CloseWatcher, so Android Back needs this one, and Chromium also sends a close request after Escape.
 function useBackAttempt(
   open: boolean | undefined,
   onDismissAttempt: StopCardProps["onDismissAttempt"],
@@ -54,8 +48,6 @@ function useBackAttempt(
     } catch {
       return;
     }
-    // A close request destroys its watcher. The card registers one watcher each time it opens, because the Tour ends
-    // on Back and closes the card.
     watcher.addEventListener("close", (event) => {
       if (performance.now() - escapeAt >= ESCAPE_CLOSE_MS)
         attempt.current?.({ reason: "back", event });
@@ -68,16 +60,12 @@ function useBackAttempt(
   }, [open]);
 }
 
-// Modal, so the page is inert, the scroll locks, and focus stays in the card. Always a popover, because "auto" turns
-// into a sheet on a phone. Not dismissible, so each Escape, each press outside, and each Android Back comes to
-// onDismissAttempt, and the caller decides what it does.
 function StopCard(props: StopCardProps) {
   useBackAttempt(props.open, props.onDismissAttempt);
   return <Popover modal presentation="popover" dismissible={false} {...props} />;
 }
 
-// The content is a browser popover, so the class drops the margin, the border, the pad, and the fill that a browser
-// gives one. The caller sets the place, because the ui-sdk positioner lags a moving hole.
+// WARNING: Browsers style a popover with margin, border, pad, and fill, and the ui-sdk positioner lags a moving hole, so the caller places it.
 function StopCardContent({ className, ...props }: React.ComponentProps<typeof PopoverContent>) {
   return (
     <PopoverContent
@@ -90,15 +78,13 @@ function StopCardContent({ className, ...props }: React.ComponentProps<typeof Po
   );
 }
 
-// The title names the card, so a screen reader says the name of the Stop.
 function StopCardTitle(props: React.ComponentProps<typeof PopoverTitle>) {
   return <PopoverTitle {...props} />;
 }
 
-// The line describes the card.
 function StopCardLine(props: React.ComponentProps<typeof PopoverDescription>) {
   return <PopoverDescription {...props} />;
 }
 
 export { StopCard, StopCardContent, StopCardLine, StopCardTitle };
-export type { StopCardDismissDetails, StopCardDismissReason };
+export type { StopCardDismissReason };

@@ -8,24 +8,14 @@ from functools import cached_property
 
 from pydantic import BaseModel, ConfigDict
 
-# The positions with a line, a strength rank, and a star rank. K and DEF have none, so their slots are never holes.
 RANKED_POSITIONS = ("QB", "RB", "WR", "TE")
-# A FLEX slot takes a RB, a WR, or a TE. In practice it takes about one back or one receiver, so each FLEX slot
-# counts half a RB slot and half a WR slot.
 FLEX_SLOT = "FLEX"
 FLEX_SHARE = {"RB": 0.5, "WR": 0.5}
-# The positions a FLEX slot takes. A league that starts a TE only through a FLEX slot still starts a TE.
 FLEX_POSITIONS = ("RB", "WR", "TE")
-# Every position the sizes know, in lineup order. The position lists of a league keep this order.
 LINEUP_POSITIONS = (*RANKED_POSITIONS, "K", "DEF")
-# The slots that are no starter slot.
 BENCH_SLOTS = frozenset({"BN", "IR", "TAXI"})
-# The starter slots the sizes know. Another slot, such as SUPER_FLEX, stops the build with a plain message.
 KNOWN_SLOTS = frozenset({*RANKED_POSITIONS, FLEX_SLOT, "K", "DEF"})
-# The reception points of each points key of a projection. Each key uses 4-point passing touchdowns.
 POINTS_KEYS = {0.0: "pts_std", 0.5: "pts_half_ppr", 1.0: "pts_ppr"}
-# The points key of a parse with no League settings, such as a test of the CPC fixtures, which score half PPR.
-# Each build and each live fetch passes the points key of its League settings.
 DEFAULT_POINTS_KEY = POINTS_KEYS[0.5]
 
 
@@ -54,24 +44,14 @@ class LeagueSettings(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    # The count of teams in the league. The parse stops when the roster count of a league file differs.
     team_count: int
-    # The count of playoff spots. The league ranks by wins, then by points for.
     playoff_spots: int
-    # The count of top seeds that get a bye. The adapter derives it with bracket_byes.
     bye_count: int
-    # The star count of each position on the chart. The adapter derives it with star_ranks.
     star_rank_by_position: dict[str, int]
-    # The starter slots of a lineup, in the provider order, with no bench slot.
     roster_slots: tuple[str, ...]
-    # The last week of the regular season. The playoff bracket, not the round robin, decides later weeks.
     last_regular_week: int
-    # The points for one reception: 0, 0.5, or 1.
     reception_points: float
-    # True when the league scores a second game each week, against the median score. GLOSSARY.md, "Median game".
     median_game: bool
-    # True when the playoff bracket reseeds after each round: the top seed left meets the lowest seed left.
-    # False for a fixed bracket. A saved settings object of an old test has no value, so the default is fixed.
     reseed: bool = False
 
     def model_post_init(self, context: object) -> None:
@@ -120,9 +100,6 @@ class LeagueSettings(BaseModel):
         is a return bet."""
         return self.last_regular_week
 
-    # The settings are frozen, so the lines never change. The finder reads them for each player of each graded trade,
-    # so they build once per settings object. cached_property writes to the instance dict, which a frozen model
-    # allows, and no code may change the dict it returns.
     @cached_property
     def lines(self) -> dict[str, int]:
         """The line at each ranked position: the last position rank a starter can hold. GLOSSARY.md, "The line".

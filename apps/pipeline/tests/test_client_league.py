@@ -17,7 +17,6 @@ from week.sheet.base import sentence_range
 def test_the_league_id_comes_from_the_season():
     client = cpc_client()
     assert client.league_id(2026) == "1386167364424318976"
-    # A bad season raises the one error type of the client, as load_client does.
     with pytest.raises(ClientError, match="2031"):
         client.league_id(2031)
 
@@ -34,7 +33,6 @@ def test_the_published_team_has_no_owner_flag(fixture_raw_dir):
 
 
 def test_the_standings_cut_follows_the_playoff_spots_of_the_settings(fixture_raw_dir):
-    # A league with four playoff spots puts four teams in, not the six of CPC.
     week = parse_week(load_raw(fixture_raw_dir))
     client = cpc_client()
     four = cpc_client(playoff_spots=4)
@@ -43,7 +41,6 @@ def test_the_standings_cut_follows_the_playoff_spots_of_the_settings(fixture_raw
 
 
 def test_a_ten_team_league_changes_the_grade_spare_rank_and_the_rankings_range():
-    # The spare rank and the rankings range follow the team count, so a smaller league asks for fewer of each.
     client = cpc_client()
     ten = cpc_client(team_count=10)
     assert ten.settings.grade_spare_rank == {"QB": 10, "RB": 20, "WR": 20, "TE": 10}

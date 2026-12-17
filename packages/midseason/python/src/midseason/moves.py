@@ -17,9 +17,7 @@ class Stint(BaseModel):
     wins that his points swung."""
     weeks: list[int]
     starts: int
-    # The points of each start, so the streaming king reads them for a position with no line.
     points: float
-    # None for a position with no line, such as K and DEF.
     points_over_line: float | None
     swung_wins: int
 

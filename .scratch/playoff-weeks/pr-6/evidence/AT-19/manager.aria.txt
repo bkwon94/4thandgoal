@@ -1,0 +1,206 @@
+$ bin/verify browser snapshot --aria --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-6/.scratch/playoff-weeks/pr-6/evidence/AT-19/manager.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - link "← All Managers":
+    - /url: /2025/managers/
+  - region "Pukachu":
+    - text: 9-5 · 1st of 12
+    - heading "Pukachu" [level=1]
+    - text: manager-1 Grade after week 14
+    - button "Grade A, how the grade reads": A
+    - text: Strong at WR. Deep at QB and TE.
+    - list "Results By Week":
+      - listitem: W 1
+      - listitem: L 2
+      - listitem: L 3
+      - listitem: W 4
+      - listitem: W 5
+      - listitem: W 6
+      - listitem: W 7
+      - listitem: L 8
+      - listitem: W 9
+      - listitem: W 10
+      - listitem: L 11
+      - listitem: L 12
+      - listitem: W 13
+      - listitem: W 14
+    - group "Hero Numbers": Final seed 1st
+  - heading "Season So Far" [level=2]
+  - img "Points per week"
+  - list "Legend":
+    - listitem: Points
+    - listitem: Win
+    - listitem: Loss
+  - group "Season Numbers": Points For 1622.8 High Week 149.06 week 6
+  - text: Points Left On The Bench 209.56 points
+  - paragraph: "Your best lineup would have scored 209.56 more points this season. Worst in week 11: 51.78 points, Sean Tucker sat."
+  - group "Roster Grade":
+    - text: Roster Grade A
+    - paragraph: Strong at WR. Deep at QB and TE.
+    - list "Grade Dial":
+      - listitem:
+        - 'img "Projection Ahead: 1st of 12, 50% of the grade"': 1st of 12 Projection Ahead 50% of the grade
+      - listitem:
+        - 'img "Season Production: 1st of 12, 33% of the grade"': 1st of 12 Season Production 33% of the grade
+      - listitem:
+        - 'img "Depth And Holes: 1st of 12, 17% of the grade"': 1st of 12 Depth And Holes 17% of the grade
+  - heading "Roster" [level=2]
+  - list "Slot Ranks":
+    - listitem: QB 6th of 12 · stacked
+    - listitem: RB 6th of 12 · fine
+    - listitem: WR 2nd of 12 · fine
+    - listitem: TE 9th of 12 · deep
+  - list "Grade Parts":
+    - listitem: Projection Ahead 1st of 12
+    - listitem: Season Production 1st of 12
+    - listitem: Depth And Holes 1st of 12
+  - heading "Best Adds" [level=2]
+  - list:
+    - listitem: Justin Herbert QB · Added week 1 · 13 games 214.22 259.0 proj
+    - listitem: Seattle Seahawks DEF · Added week 9 · 6 games 91 43.6 proj
+    - listitem: Harold Fannin Jr. TE · Added week 1 · 9 games 63.1 58.6 proj
+  - heading "Top Performers" [level=2]
+  - list:
+    - listitem: Jaxon Smith-Njigba WR · 13 starts 242.9 18.7 a game
+    - listitem: Josh Jacobs RB · 12 starts 192.3 16.0 a game
+    - listitem: Jaylen Waddle WR · 13 starts 148.12 11.4 a game
+    - listitem: Ashton Jeanty RB · 9 starts 119.8 13.3 a game
+    - listitem: Rashee Rice WR · 7 starts 115 16.4 a game
+  - heading "Moves" [level=2]
+  - group "Move Totals":
+    - text: Adds 24
+    - 'img "The most adds in one week: 4, in week 11."'
+    - text: Drops 22
+    - 'img "The most drops in one week: 2, in week 1, week 2, week 3, week 5, week 6, week 8, week 11, and week 12."'
+    - text: Trades 3
+    - img "Trades in week 4, week 7, and week 11."
+  - group "Week 14":
+    - text: Week 14
+    - list:
+      - listitem: Jaxson Dart QB · $5 bid
+      - listitem: Brenton Strange TE · Dropped
+  - group "Week 13":
+    - text: Week 13
+    - list:
+      - listitem: New Orleans Saints DEF · $5 bid
+      - listitem: Bhayshul Tuten RB · Dropped
+  - group "Week 12":
+    - text: Week 12
+    - list:
+      - listitem: Ollie Gordon II RB · Free agent
+      - listitem: Ollie Gordon II RB · Dropped
+      - listitem: Nick Chubb RB · Dropped
+  - group "Week 11":
+    - text: Week 11
+    - list:
+      - listitem: Bhayshul Tuten RB · Free agent
+      - listitem: Nick Chubb RB · Free agent
+      - listitem: Brenton Strange TE · Free agent
+      - listitem: Sean Tucker RB · Free agent
+      - listitem: Harold Fannin Jr. TE · Dropped
+      - listitem: Nick Chubb RB · Dropped
+      - listitem:
+        - group "Trade With Lieutenant Dan's Legs":
+          - text: Trade With
+          - link "Lieutenant Dan's Legs":
+            - /url: /2025/managers/5/
+          - text: Gave
+          - list "Gave":
+            - listitem: Ashton Jeanty RB
+            - listitem: A.J. Brown WR
+          - text: Got
+          - list "Got":
+            - listitem: Puka Nacua WR
+  - group "Week 10":
+    - text: Week 10
+    - list:
+      - listitem: Cedric Tillman WR · Dropped
+  - group "Week 9":
+    - text: Week 9
+    - list:
+      - listitem: Seattle Seahawks DEF · Free agent
+      - listitem: Buffalo Bills DEF · Dropped
+  - group "Week 8":
+    - text: Week 8
+    - list:
+      - listitem: Nick Chubb RB · $5 bid
+      - listitem: Buffalo Bills DEF · Free agent
+      - listitem: Tyrone Tracy Jr. RB · Dropped
+      - listitem: Chicago Bears DEF · Dropped
+  - group "Week 7":
+    - text: Week 7
+    - list:
+      - listitem: Tyrone Tracy Jr. RB · Free agent
+      - listitem: Cedric Tillman WR · Free agent
+      - listitem: Brian Robinson Jr. RB · Dropped
+      - listitem:
+        - group "Trade With Worst Chase Scenario":
+          - text: Trade With
+          - link "Worst Chase Scenario":
+            - /url: /2025/managers/11/
+          - text: Gave
+          - list "Gave":
+            - listitem: Matthew Golden WR
+            - listitem: Jordan Mason RB
+          - text: Got
+          - list "Got":
+            - listitem: Bucky Irving RB
+  - group "Week 6":
+    - text: Week 6
+    - list:
+      - listitem: Chicago Bears DEF · $0 bid
+      - listitem: Brian Robinson Jr. RB · Free agent
+      - listitem: Las Vegas Raiders DEF · Free agent
+      - listitem: Las Vegas Raiders DEF · Dropped
+      - listitem: Minnesota Vikings DEF · Dropped
+  - group "Week 5":
+    - text: Week 5
+    - list:
+      - listitem: Jalen Tolbert WR · Free agent
+      - listitem: Jalen Tolbert WR · Dropped
+      - listitem: KaVontae Turpin WR · Dropped
+  - group "Week 4":
+    - text: Week 4
+    - list:
+      - listitem: KaVontae Turpin WR · Free agent
+      - listitem: Najee Harris RB · Dropped
+      - listitem:
+        - group "Trade With Super Lamario Bros":
+          - text: Trade With
+          - link "Super Lamario Bros":
+            - /url: /2025/managers/6/
+          - text: Gave
+          - list "Gave":
+            - listitem: Trey Benson RB
+            - listitem: Marvin Harrison Jr. WR
+          - text: Got
+          - list "Got":
+            - listitem: A.J. Brown WR
+            - listitem: Jordan Mason RB
+  - group "Week 3":
+    - text: Week 3
+    - list:
+      - listitem: Minnesota Vikings DEF · $0 bid
+      - listitem: Matthew Golden WR · Free agent
+      - listitem: Blake Corum RB · Free agent
+      - listitem: Atlanta Falcons DEF · Dropped
+      - listitem: Blake Corum RB · Dropped
+  - group "Week 2":
+    - text: Week 2
+    - list:
+      - listitem: Atlanta Falcons DEF · $0 bid
+      - listitem: Brandon Aiyuk WR · Dropped
+      - listitem: Arizona Cardinals DEF · Dropped
+  - group "Week 1":
+    - text: Week 1
+    - list:
+      - listitem: Harold Fannin Jr. TE · $5 bid
+      - listitem: Justin Herbert QB · $3 bid
+      - listitem: Arizona Cardinals DEF · Free agent
+      - listitem: Jauan Jennings WR · Dropped
+      - listitem: Jordan Love QB · Dropped
+- alert

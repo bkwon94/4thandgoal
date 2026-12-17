@@ -13,7 +13,6 @@ from league.numbers import r2
 from midseason.state import LeagueState, TeamState
 
 Pair = tuple[int, int]
-# The key of the chapter and of its prose block.
 LOOK_AHEAD = "look-ahead"
 
 
@@ -31,7 +30,6 @@ class TeamLookAhead(BaseModel):
     roster_id: int
     name: str
     games: list[Game]
-    # The wins of all the opponents over their games, with a tie as half a win. None when the team has no game left.
     opponents_rate: float | None
 
 
@@ -74,7 +72,6 @@ def look_ahead(state: LeagueState, schedule: Mapping[int, Sequence[Pair]]) -> Lo
         rows.append(TeamLookAhead(roster_id=team.roster_id, name=team.name, games=games,
                                   opponents_rate=_rate(games)))
     rated = [row for row in rows if row.opponents_rate is not None]
-    # sorted is stable, so a tie keeps the standings order. A team with no game left goes last.
     rows.sort(key=lambda row: (row.opponents_rate is None, row.opponents_rate or 0.0))
     softest = min(rated, key=lambda row: row.opponents_rate or 0.0).roster_id if rated else None
     hardest = max(rated, key=lambda row: row.opponents_rate or 0.0).roster_id if rated else None
@@ -91,8 +88,6 @@ def look_ahead_facts(look: LookAhead) -> list[Fact]:
             continue
         n = Nums()
         head = f"{team.name} faces opponents with a {n(team.opponents_rate)} win rate in the weeks ahead,"
-        # A shared rate shares the place, and the text says so. The place reads the rate, never the roster ID, so
-        # a team tied for the hardest schedule is never a middle place.
         shared = "tied for the" if rates.count(team.opponents_rate) > 1 else "the"
         if team.opponents_rate == min(rates):
             place = "softest schedule"
@@ -101,7 +96,6 @@ def look_ahead_facts(look: LookAhead) -> list[Fact]:
         else:
             place = f"{n.ord(1 + sum(1 for rate in rates if rate < team.opponents_rate))} softest schedule"
         facts.append(fact(f"LA.{team.roster_id}.rate", f"{head} {shared} {place}.", n, [team.name], []))
-    # The weeks are their own fact, so each rate fact holds two numbers at most, as a sentence of the writer may.
     weeks = [game.week for team in look.teams for game in team.games]
     if weeks:
         n = Nums()

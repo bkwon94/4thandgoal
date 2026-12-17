@@ -10,9 +10,6 @@ CONTEXT = ("A manager of this 12-team fantasy football league typed `manager_que
            "site. The manager asks about a trade of one or more players of `your_team` for one or more players of "
            "another team.")
 
-# The context of trade ideas. The same 10 questions read it: the side whose Noul is sure names the player and the
-# direction, a player that the manager gives or a player that the manager gets. The questions of the limit read it too,
-# so a follow-up such as "not a WR" reads as a limit on the trade ideas.
 IDEAS_CONTEXT = ("A manager of this 12-team fantasy football league typed `manager_question` into the ask box of the "
                  "league site. The manager asks for trade ideas: offers built around one player, a player of "
                  "`your_team` to give or a player of another team to get, or offers with a limit that the manager "
@@ -22,15 +19,10 @@ GIVES_NAMED = "gives_named"
 GIVES_PLAYER = "gives_player"
 GETS_NAMED = "gets_named"
 GETS_PLAYER = "gets_player"
-# The second player of a side, such as Devonta Smith in "Kyren Williams for Chase Brown and Devonta Smith". A Choice
-# picks one option, so the second player gets a Noul and a Choice of his own.
 GIVES_ALSO_NAMED = "gives_also_named"
 GIVES_ALSO_PLAYER = "gives_also_player"
 GETS_ALSO_NAMED = "gets_also_named"
 GETS_ALSO_PLAYER = "gets_also_player"
-# A side of three or more players, such as "Kyren Williams for Chase Brown, Ja'Marr Chase, and Devonta Smith". The two
-# Choices of a side hold only its first and its last player, so a sure yes makes the side unsure, and the manager adds
-# the rest on the form.
 GIVES_MORE_NAMED = "gives_more_named"
 GETS_MORE_NAMED = "gets_more_named"
 
@@ -69,15 +61,12 @@ NOULS = {
 }
 
 
-# The positions of a limit of trade ideas: the trade positions of the analyzer.
 LIMIT_POSITIONS = ("QB", "RB", "WR", "TE")
-# The key of the Noul of each position that the manager keeps, such as "keeps_wr".
 KEEPS_POSITION = {position: f"keeps_{position.lower()}" for position in LIMIT_POSITIONS}
 KEEPS_NAMED = "keeps_named"
 KEPT_PLAYER = "kept_player"
 AIMS_POSITION = "aims_position"
 AIM_POSITION = "aim_position"
-# The options of the position to get. The key is the position, so code reads it as it is.
 POSITION_OPTIONS = {"QB": "QB (quarterback)", "RB": "RB (running back)", "WR": "WR (wide receiver)",
                     "TE": "TE (tight end)"}
 

@@ -21,7 +21,6 @@ from league.ranks import (
 from league.snapshot import Snapshot
 from league.tunables import LINEUP_WEEKS
 
-# The weeks of the schedule ahead: the trade week and the 3 weeks after it, as many as the trend looks back.
 AHEAD_WEEKS = LINEUP_WEEKS
 
 
@@ -108,9 +107,8 @@ def _game_text(snapshot: Snapshot, pid: str, week: int, n: Nums) -> str:
     where = f"{game.opponent} at home" if game.home else f"at {game.opponent}"
     rank = None if snapshot.points_allowed is None else opponent_rank(snapshot.points_allowed, game.opponent,
                                                                       player.position)
-    if rank is None:
+    if rank is None or snapshot.points_allowed is None:
         return f"week {n(week)} {where}"
-    # The rank goes through Nums, so a Bullet may say "3rd most points to WRs" or "4th fewest points to RBs".
     teams = len(snapshot.points_allowed)
     return f"week {n(week)} {where}, {n.text(most_points_text(rank, player.position, teams))}"
 

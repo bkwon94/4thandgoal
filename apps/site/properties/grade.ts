@@ -1,7 +1,3 @@
-/**
- * The spec of a property run with `--grade`: the spec of properties/spec.ts, with one more action that fills a two-team
- * trade by the recipe of the feature "Analyzer" and presses "Grade the Trade".
- */
 import { actions, extract, registerCustomAction, weighted } from "@antithesishq/bombadil/browser";
 import { siteActions as browseActions } from "./spec.ts";
 

@@ -35,10 +35,9 @@ from league.jev_port import Jev, JevError
 
 logger = logging.getLogger(__name__)
 
-# The error line of a stream that stops. The site shows its own retry line, so this text is for the log of the browser.
 STREAM_ERROR = "The answer did not go through. Ask again."
 SDK_VERSION = 7
-# The adapter frames each run with its own start, finish, and done. The caller has one frame for all its runs.
+# WARNING: The Pydantic AI Vercel adapter sends start, finish, and done chunks for each run; pass them on and the client sees several streams.
 _FRAME = (StartChunk, FinishChunk, DoneChunk, MessageMetadataChunk)
 
 
@@ -48,7 +47,6 @@ class Attempt:
 
     text: str = ""
     held: list[BaseChunk] = field(default_factory=list)
-    # The block that the display tool of the run showed, which waits for the check with the text.
     block: dict | None = None
     messages: list[ModelMessage] = field(default_factory=list)
     errored: bool = False
@@ -101,7 +99,7 @@ async def run(agent: Agent[Any, str], prompt: str, deps: Any, instructions: str,
         attempt.messages = result.all_messages()
 
     texts: list[str] = []
-    # The ids of the calls of the hidden tool. Only the first part of a call names its tool, so the id marks the rest.
+    # WARNING: In the Vercel AI stream only the first chunk of a tool call names its tool, so later chunks match by tool_call_id.
     hidden_ids: set[str] = set()
     async for chunk in adapter(agent, prompt, f"ask-{len(history)}").run_stream(
             deps=deps, instructions=instructions, message_history=history, model=model, on_complete=keep):
@@ -115,7 +113,6 @@ async def run(agent: Agent[Any, str], prompt: str, deps: Any, instructions: str,
         if isinstance(chunk, TextDeltaChunk):
             texts.append(chunk.delta)
         if isinstance(chunk, (TextStartChunk, TextDeltaChunk, TextEndChunk)):
-            # A text that fails its check gets a rewrite, so no word of it may show before the check.
             attempt.held.append(chunk)
             continue
         if isinstance(chunk, ErrorChunk):
@@ -133,7 +130,6 @@ def check(jev: Jev, question: str, your_team: str, text: str, results: dict[str,
     A sentence passes only above the yes cutoff, so an unsure sentence gets the rewrite and the manager never reads a
     number that the data does not hold.
     """
-    # The site shows the marks of the text block, so Jev reads the text as the manager reads it, with no marks.
     parts = sentences(plain_text(text)) + list(rows or [])
     if not parts:
         return []
@@ -170,8 +166,6 @@ class Writer:
     rewrite: Callable[[list[str]], str]
     tool_calls: Callable[[], int] | None = None
     history: list[ModelMessage] = field(default_factory=list)
-    # The display tool of a block, and the read of the block that it showed in the last run, as JSON, with its row
-    # sentences for the check. None for an answer with no block.
     display_tool: str | None = None
     block: Callable[[], tuple[dict, list[str]] | None] | None = None
 
@@ -200,14 +194,12 @@ async def checked_answer(asker: Asker, writer: Writer, checker: Checker, roster_
     cap, because an honest miss and an error do not count. A `roster_id` of None counts toward the league cap only.
     """
     attempts: list[Attempt] = []
-    # The first run reads the earlier turns of the Thread. The rewrite reads the whole first run, turns and all.
     history: list[ModelMessage] = list(writer.history)
     prompt = writer.prompt
     for number in (1, 2):
         attempt = Attempt()
         attempts.append(attempt)
         if number == 2:
-            # The site shows "Fixing a number…" at this part. The failed first text never left the API.
             yield data("check", {"state": "fixing"}, id="check")
             yield data("fix", {})
         async for chunk in run(writer.agent, prompt, writer.deps, writer.instructions, history, attempt, writer.model,
@@ -222,7 +214,6 @@ async def checked_answer(asker: Asker, writer: Writer, checker: Checker, roster_
             failed = await anyio.to_thread.run_sync(check, asker.jev, checker.question, checker.your_team,
                                                     attempt.text, checker.results, rows, checker.turns)
         except JevError as error:
-            # A failed Jev call is an error, never a "no" and never a pass.
             logger.warning("The Jev check of the %s failed (%s)", writer.label, type(error).__name__)
             yield ErrorChunk(error_text=STREAM_ERROR)
             break
@@ -232,7 +223,6 @@ async def checked_answer(asker: Asker, writer: Writer, checker: Checker, roster_
             outcome.end, outcome.text, outcome.block = "checked", attempt.text.strip(), attempt.block
             for chunk in attempt.held:
                 yield chunk
-            # The block comes whole after its lead line, so the site reveals both with "checked".
             if attempt.block is not None:
                 yield data("block", attempt.block, id="block")
             yield data("check", {"state": "checked"}, id="check")

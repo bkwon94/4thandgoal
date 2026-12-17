@@ -1,21 +1,13 @@
-/**
- * Tests for the shell: the top band, the pill bar, the theme button, and the
- * menu sheet of every page.
- * They read what a reader sees by role and name, not the class names.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";
 import type { Brand, SiteMenu } from "./nav";
 import { TopBand } from "./top-band";
-// The jsdom stand-ins that the Drawer of the menu sheet needs.
 import "../ui/sheet-jsdom";
 
-/* The brand of a build with no base path. */
 const BRAND: Brand = { home: "/", logo: "/brand/logo.png" };
 
 const TITLE = "Cornerstone Fantasy Football League";
 
-/* The menu of CPC in week 8: five destinations, and the three published weeks, newest first. */
 const MENU: SiteMenu = {
   items: [
     { kind: "home", label: "Home", short: "Home", href: "/" },
@@ -35,7 +27,6 @@ function renderBand(pageHref?: string, menu: SiteMenu = MENU) {
   render(<TopBand title={TITLE} brand={BRAND} menu={menu} pageHref={pageHref} />);
 }
 
-/* The label and the href of each link in a part of the page, in order. */
 function linksIn(element: HTMLElement) {
   return within(element)
     .getAllByRole("link")
@@ -51,8 +42,6 @@ function current(element: HTMLElement) {
 
 const pillBar = () => screen.getByRole("navigation", { name: "Site menu" });
 
-/* Framer Motion reads matchMedia. The stub matches no query, so each test sees a phone with motion on. The preload
-   restores each spy after each test, so each test sets the stub again. */
 const noMatch = (query: string) =>
   ({
     matches: false,
@@ -232,7 +221,6 @@ describe("The top band has no week chip (AT-11)", () => {
   });
 });
 
-/* The top band of the front door. */
 function doorBand(pageHref = "/", menu: SiteMenu = MENU) {
   return <TopBand title={TITLE} brand={BRAND} menu={menu} pageHref={pageHref} />;
 }
@@ -395,7 +383,6 @@ describe("The menu sheet and the top band of the front door (AT-45, AT-47)", () 
 describe("The menu sheet closes three ways and keeps the focus in (AT-46)", () => {
   async function openSheet() {
     renderDoorBand();
-    // A full tap, as a finger gives: the press, the release, then the click.
     fireEvent.pointerDown(menuButton());
     fireEvent.pointerUp(menuButton());
     fireEvent.click(menuButton());
@@ -446,7 +433,6 @@ describe("The menu sheet closes three ways and keeps the focus in (AT-46)", () =
     const last = rows[rows.length - 1];
     last.focus();
     fireEvent.keyDown(last, { key: "Tab" });
-    // The trap takes the Tab and wraps the focus inside the sheet, so it never reaches the page under the dim.
     await waitFor(() => expect(document.activeElement).not.toBe(last));
     expect(dialog.contains(document.activeElement)).toBe(true);
     expect(document.activeElement).not.toBe(screen.getByRole("button", { name: "After" }));
@@ -456,14 +442,12 @@ describe("The menu sheet closes three ways and keeps the focus in (AT-46)", () =
 
 describe("The menu sheet closes at the desktop tier", () => {
   it("closes when the window widens to the desktop tier, so the page does not stay inert under a hidden sheet", async () => {
-    // A query list for the desktop tier that the test can flip, as a browser does when the window widens.
     const listeners = new Set<() => void>();
     const desktop = {
       matches: false,
       addEventListener: (_type: string, listener: () => void) => listeners.add(listener),
       removeEventListener: (_type: string, listener: () => void) => listeners.delete(listener),
     };
-    // The same breakpoint as the desktop variant, --breakpoint-desktop in globals.css.
     spyOn(window, "matchMedia").mockImplementation((query: string) =>
       query === "(min-width: 64rem)" ? (desktop as unknown as MediaQueryList) : noMatch(query),
     );

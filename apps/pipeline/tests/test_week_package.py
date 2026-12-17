@@ -14,6 +14,7 @@ from league.parse import parse_week
 from league.provider.sleeper import load_raw
 from league.snapshot import week_snapshot
 from week.page import render_page_json
+from week.sheet.assemble import read_bundle, write_bundle
 
 
 def _page(client, raw_dir, history_root, site_dir) -> tuple[dict, object]:
@@ -47,7 +48,6 @@ def test_a_league_with_no_median_game_has_no_median_game_chapter_in_page_json(pa
     assert "median" not in page["blurbs"]
     assert "median" not in [c.key for c in bundle.sheet.chapters]
     assert not [fid for fid in bundle.sheet.facts if fid.startswith("MED.")]
-    # The impact fact of each matchup has no median part either.
     assert not [f.id for f in bundle.sheet.facts.values() if f.id.endswith(".impact") and "median" in f.text]
 
 
@@ -60,7 +60,6 @@ def test_a_league_with_no_def_slot_has_no_def_in_the_pool_and_the_leaders(page_o
     assert [board["position"] for board in page["leaders"]] == ["QB", "RB", "WR", "TE"]
     assert not [lead for lead in bundle.data.leaders if lead.position == "DEF"]
     assert not [fid for fid in bundle.sheet.facts if fid.startswith("LEAD.DEF")]
-    # The pool of the league: the positions it starts, as the snapshot and the waiver board read them.
     assert "DEF" not in client.settings.positions
     snapshot = week_snapshot(load_raw(fixture_raw_dir), fixture_history_root, 6, client=client)
     assert not [p for players in snapshot.free_agents.values() for p in players if p.position == "DEF"]
@@ -72,7 +71,6 @@ def test_a_client_with_only_week_has_no_rankings_chapter_and_no_odds(page_of):
     assert "rankings" not in page["blurbs"]
     assert bundle.odds is None
     assert not [fid for fid in bundle.sheet.facts if fid.startswith(("PR.", "ODDS.", "SW."))]
-    # The week keeps each of its own chapters.
     assert {"motw", "awards", "median", "next_week"} <= {c.key for c in bundle.sheet.chapters}
 
 
@@ -81,3 +79,23 @@ def test_cpc_gets_the_rankings_chapter_through_the_chapter_port(page_of):
     assert bundle.sheet.chapters[-1].key == "rankings"
     assert "rankings" in page["blurbs"]
     assert bundle.odds is not None
+
+
+def test_the_regular_edition_gives_the_chapters_of_today_in_their_order(page_of):
+    page, bundle = page_of(cpc_client())
+    assert page["edition"] == "regular"
+    assert [c.key for c in bundle.sheet.chapters] == [
+        "motw", "game_changer", "awards", "position_leaders",
+        "recap_1", "recap_2", "recap_3", "recap_4", "recap_5", "recap_6",
+        "median", "next_week", "rankings",
+    ]
+
+
+def test_a_saved_bundle_with_no_edition_reads_as_regular(page_of, tmp_path):
+    _, bundle = page_of(cpc_client())
+    path = tmp_path / "facts.json"
+    write_bundle(bundle, path)
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    del saved["data"]["edition"]
+    path.write_text(json.dumps(saved), encoding="utf-8")
+    assert read_bundle(path).data.edition == "regular"

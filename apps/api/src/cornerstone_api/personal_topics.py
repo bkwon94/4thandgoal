@@ -79,22 +79,11 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
-# The route table maps a personal Topic to its model and its effort (spec, "The Answers and the stream").
 ROUTE = route_model("personal_topic")
-# The model of the agent, in the form of Pydantic AI. The key of each Answer names it.
 MODEL = f"anthropic:{ROUTE.model}"
-# A short Answer needs few tokens, but a cut Answer is worse than a long one, so the cap leaves room for the thinking.
 MAX_TOKENS = 16000
-# The seconds that one live league serves each request of a client before the API loads Sleeper again. The tap on a
-# Suggestion comes soon after the open, so it reads the league of the open and its kept Answer shows at once (AT-8).
-# A waiver claim or a trade reaches the key and the stale check within this window, half the window of the teams route.
 LIVE_CACHE_SECONDS = 120
-# The seconds that one list of Sleeper trending adds serves a client. Its counts cover the last day of adds in every
-# Sleeper league, so a list half an hour old reads the same crowd. The list is in the key of each waiver Answer, so a
-# shorter window would make the kept Answers stale more often. The depth chart comes with the live league, from the
-# nflverse file that the live snapshot refreshes each day, so it needs no cache of its own.
 TRENDING_CACHE_SECONDS = 30 * 60
-# The closest Topics of the honest miss of each personal Topic, after a second failed check.
 CLOSEST: dict[str, list[str]] = {
     "weak_spots": ["stack_up", "waiver_targets", "trade_ideas"],
     "stack_up": ["weak_spots", "power_rankings", "your_season"],
@@ -135,10 +124,8 @@ def answer_key(topic: str, own: bool, facts: PersonalFacts, roster: list[str]) -
     body = {"topic": topic, "own": own, "slice": facts.slice, "block": facts.block, "roster": sorted(roster),
             "instructions": INSTRUCTIONS, "ask": TOPIC_ASKS[topic], "model": MODEL, "effort": ROUTE.effort}
     if topic == "waiver_targets":
-        # The Jev read picks the players that the Answer names, so a change of its wording gives a fresh Answer.
         body["judge"] = {"add": WAIVER_ADD, "stash": WAIVER_STASH}
     if topic == START_SIT:
-        # The Jev read picks the Swaps that the Answer shows, so a change of its wording gives a fresh Answer.
         body["judge"] = {"question": SWAP_QUESTION, "bench": SWAP_BENCH, "starter": SWAP_STARTER,
                          "means": SWAP_MEANING}
     return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
@@ -245,7 +232,6 @@ async def claude_answer(asker: Asker, store: AnswerStore, topic: str, facts: Per
     turns = turns or []
     instructions = turns_instructions(f"The facts are the league data now, before the games of week "
                                       f"{facts.slice['week']}.", turns)
-    # The comparison of two players has its own ask, because its slice holds two Fact sheets and not a lineup.
     ask = COMPARE_ASK if facts.block.get("kind") == COMPARISON_KIND else None
     writer = Writer(label=f"personal Topic {topic}", agent=AGENT,
                     prompt=topic_prompt(topic, facts.slice, own, question, ask),
@@ -258,13 +244,10 @@ async def claude_answer(asker: Asker, store: AnswerStore, topic: str, facts: Per
         yield chunk
     block = facts.block
     if outcome.end == "checked" and topic == START_SIT:
-        # Claude writes the reason of each Swap and the reason of a pick, so the block comes again after the check with
-        # the checked sentences of each Swap, or the dot on each fact that the checked text cites.
         block = checked_block(facts.block, outcome.text)
         if block != facts.block:
             yield data("block", block)
     if outcome.end == "checked" and not turns and question is None:
-        # The block goes with the text, so a kept waiver Answer shows the players of its Jev read with no second read.
         await anyio.to_thread.run_sync(store.put, key, topic, block["team"],
                                        {"text": outcome.text, "block": block}, asker.clock())
 
@@ -328,15 +311,9 @@ async def personal(body: PersonalRequest, asker: ClientAsker, served: ServedClie
     subject = body.roster_id if body.team is None else body.team
     own = subject == body.roster_id
     if body.topic == START_SIT:
-        # Start or sit reads the live week and its kickoffs fresh for each Answer, because the game lock moves with the
-        # clock, so it reads no live league of the cache.
         week = await load_week(served, asker.season)
         rosters, team_name = week.rosters, week.team_name
         facts_of: Callable[[], PersonalFacts] = lambda: week.facts(subject)
-        # The Jev read of the Swaps runs in the stream. A failed read gives the honest miss, never the lineup by
-        # projection, because a failed read is not a "keep the starter" (AT-20).
-        # A typed question that names two players of the roster gets the comparison, and three or more get the slots
-        # that they can fill.
         question = body.question
         judged: Callable[[], Awaitable[PersonalFacts]] = lambda: anyio.to_thread.run_sync(week.asked, asker.jev,
                                                                                            subject, question)
@@ -352,18 +329,13 @@ async def personal(body: PersonalRequest, asker: ClientAsker, served: ServedClie
     facts = facts_of()
     key = answer_key(body.topic, own, facts, rosters[subject])
     store: AnswerStore = request.app.state.kept[request.path_params["slug"]]
-    # A typed question gets an Answer that fits its text and its chat, so it reads no kept Answer. Only a tap reads one,
-    # so a tap never gets the Answer of a typed question, and one typed question never gets the Answer of another.
     typed = bool(body.turns) or body.question is not None
     kept = None if typed else await anyio.to_thread.run_sync(store.get, key)
     if kept is not None:
         logger.info("The personal Topic %s came from the store, with no Claude call", body.topic)
-        # A kept Answer shows the block it was written from. An Answer kept with no block shows the block of now.
         shown = PersonalFacts(slice=facts.slice, block=kept.get("block", facts.block))
         stream = answer_stream(lambda: _as_is(shown), key, lambda _: kept_text(kept["text"]))
     elif (hit := await anyio.to_thread.run_sync(asker.caps.check, body.roster_id, asker.clock())) is not None:
-        # Past a cap, everything that costs nothing still works: the data block from code, and the cap line. The Jev
-        # read of the waiver targets costs too, so its block shows the facts before the read.
         logger.info("The personal Topic %s stopped at the %s cap, with no Claude call", body.topic, hit.cap)
         cap = hit
         stream = answer_stream(lambda: _as_is(facts), key, lambda _: _capped(body.topic, cap))

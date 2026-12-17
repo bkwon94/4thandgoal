@@ -10,8 +10,6 @@ from league.models import Team
 from league.season_inputs import SeasonInputs
 from managers.entries import managers
 
-# The managers file has its own version, so a change to it never breaks the reader of another file.
-# A new key in an entry does not need a bump.
 MANAGERS_SCHEMA_VERSION = 1
 
 

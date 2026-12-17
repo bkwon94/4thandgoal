@@ -1,0 +1,7 @@
+PLAN.md: c8644e5ad5edb97d057656dbf8aa2f846d01dbe2
+
+Test verdicts
+AT-15: PASS
+AT-16: PASS
+AT-17: PASS
+AT-18: PASS

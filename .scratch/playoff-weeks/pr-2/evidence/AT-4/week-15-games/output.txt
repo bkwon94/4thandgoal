@@ -1,0 +1,22 @@
+$ uv run --directory apps/pipeline --exact --package cornerstone pytest -q -p no:randomly -m live tests/test_playoff_weeks.py -k live_brackets
+--- stdout
+
+cpc 2026 week 15, by roster id, from the live brackets:
+  game of the winners bracket: 8 v 1
+  game of the winners bracket: 2 v 5
+  game of the losers bracket: 10 v 6
+  game of the losers bracket: 12 v 7
+  byes of the winners bracket: 3, 9
+  byes of the losers bracket: 4, 11
+.
+norcal 2026 week 15, by roster id, from the live brackets:
+  game of the winners bracket: 6 v 10
+  game of the winners bracket: 3 v 8
+  game of the losers bracket: 11 v 7
+  game of the losers bracket: 5 v 2
+  byes of the winners bracket: 1, 9
+  byes of the losers bracket: 12, 4
+.                                                                       [100%]
+2 passed, 9 deselected in 1.53s
+--- stderr
+exit code: 0

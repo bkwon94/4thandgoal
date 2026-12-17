@@ -1,8 +1,3 @@
-/**
- * The Answers of the trade Topics in the Thread: the plain steps while the trade judge works, then the trade check with
- * its Lean, Case, and top Bullets, the trade ideas with each offer, the players to sell with why, or the Trade page for
- * a trade with an unsure player.
- */
 "use client";
 
 import { Collapsible, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
@@ -29,13 +24,10 @@ import { type SellList, SellListView } from "./sell-list";
 import type { SellHigh, TradeAnswer, TradeForm } from "./trade-api";
 import { TradeBlockView, type TradeBlock, type TradeOffer } from "./trade-block";
 
-/* The Bullets that the check shows of Your side, and of each offer. The Trade page holds each one. */
-export const TOP_BULLETS = 3;
-export const TOP_OFFER_BULLETS = 2;
+const TOP_BULLETS = 3;
+const TOP_OFFER_BULLETS = 2;
 
-/* The five Leans from the no end to the yes end, as on the Trade page, so the lit step shows how strong the call is. */
 const SCALE: readonly Lean[] = ["Pass", "Lean no", "Gut call", "Lean yes", "Send it"];
-/* A yes leans in the accent and a no in the plain ink, as on the Trade page. */
 const LEAN_COLOR: Record<Lean, string> = {
   "Send it": "text-accent-ink",
   "Lean yes": "text-accent-ink",
@@ -44,11 +36,8 @@ const LEAN_COLOR: Record<Lean, string> = {
   Pass: "text-ink",
 };
 
-/* The Trade page with the trade of `prefill` in its form. */
 const tradeHref = (base: string, prefill: Prefill) => `${base}${prefillQuery(prefill)}`;
 
-/* The trade of one offer of the trade card, for the form of the Trade page: Your side gets the players of Your side,
-   and gives the players that the other side gets. */
 function offerPrefill(offer: TradeOffer): Prefill {
   const mine = offer.sides.find((side) => side.yours) ?? offer.sides[0];
   const partner = offer.sides.find((side) => side !== mine);
@@ -60,13 +49,9 @@ function offerPrefill(offer: TradeOffer): Prefill {
   };
 }
 
-/* The steps of the trade judge as the one step pattern. Each line comes when its stage ends, so while the Answer is
-   not in, the newest line is the live one. Once the Answer lands, each line shows done. */
 const tradeSteps = (steps: string[], live: boolean): Step[] =>
   steps.map((line, index) => ({ line, done: !live || index < steps.length - 1 }));
 
-/* The card of a whole Answer. It settles from a soft blur at 0.98, as the data block of a league Answer does
-   (decision 07). With motion off, it only fades in. */
 function Settle({ children, label }: { children: ReactNode; label: string }) {
   const off = useMotionOff();
   return (
@@ -90,7 +75,6 @@ function Caps({ children }: { children: ReactNode }) {
   );
 }
 
-/* The link to the Trade page, as "Read the full report" of a league Answer. */
 function PageLink({ href, label, delay = 0.3 }: { href: string; label: string; delay?: number }) {
   return (
     <motion.a
@@ -110,20 +94,16 @@ function PageLink({ href, label, delay = 0.3 }: { href: string; label: string; d
   );
 }
 
-/* The players that one side gives, as one plain line. */
 const names = (players: { name: string }[]) => players.map((player) => player.name).join(", ");
 
-/* The fairness line in the words of decision 08. A lopsided trade helps the side that does not give more. */
-export function fairnessLine(doc: AnalyzeResponse): string {
+function fairnessLine(doc: AnalyzeResponse): string {
   const fairness = doc.fairness;
   if (!fairness || fairness.state === "fair") return "A fair trade for both teams.";
   const helped = doc.trade.sides.filter((side) => side.roster_id !== fairness.gives_more);
-  // A trade of three or four teams helps more than one side, so its line names the side that gives more.
   if (helped.length === 1) return `It helps ${helped[0].team} more.`;
   return `${doc.trade.sides.find((side) => side.roster_id === fairness.gives_more)?.team} gives more.`;
 }
 
-/* The Lean word over its 5-step scale. The lit step carries aria-current, so a screen reader hears the step. */
 function LeanBlock({ lean }: { lean: Lean }) {
   const off = useMotionOff();
   return (
@@ -164,12 +144,9 @@ function LeanBlock({ lean }: { lean: Lean }) {
   );
 }
 
-/* The Case, clamped to 4 lines on a phone so the top Bullets stay in view, with a button that opens the rest. From
-   the tablet tier it shows in full, as on the Trade page. */
 function CaseText({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   const id = useId();
-  // The Case grows in place, so the Collapsible has no panel, and the button names the text it opens.
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="gap-sp-1 flex flex-col items-start">
       <p
@@ -190,7 +167,6 @@ function CaseText({ text }: { text: string }) {
   );
 }
 
-/* The trade check as the trade card, closed by the Lean, with the Trade page under it. */
 function CheckCard({ block, analyze }: { block: TradeBlock; analyze: string }) {
   return (
     <Settle label="Trade check">
@@ -205,8 +181,6 @@ function CheckCard({ block, analyze }: { block: TradeBlock; analyze: string }) {
   );
 }
 
-/* The trade check: the trade, the Lean, the Case, the fairness line, the top Bullets of Your side, and the Trade page.
-   An Answer kept from before the trade card shows this way. */
 function CheckBody({ doc, analyze }: { doc: AnalyzeResponse; analyze: string }) {
   const off = useMotionOff();
   const mine =
@@ -232,7 +206,6 @@ function CheckBody({ doc, analyze }: { doc: AnalyzeResponse; analyze: string }) 
         <p className="text-body text-ink m-0 leading-tight font-semibold">{fairnessLine(doc)}</p>
       </motion.div>
       {bullets.length > 0 && (
-        // The bands of the rows say For and Against, and each Bullet speaks to Your team, so no label sits over them.
         <motion.div {...riseIn(off, { delay: 0.28 })}>
           <BulletRows bullets={bullets.slice(0, TOP_BULLETS)} idBase={`door-${mine.roster_id}`} />
         </motion.div>
@@ -242,7 +215,6 @@ function CheckBody({ doc, analyze }: { doc: AnalyzeResponse; analyze: string }) 
   );
 }
 
-/* One offer of the trade ideas: what Your team gives and gets, and its Bullets. */
 function Offer({
   trade,
   asker,
@@ -294,8 +266,6 @@ function Offer({
   );
 }
 
-/* One near idea: an offer that the trade judge weighed and would not send. It keeps the rows of an offer, with no
-   headline, in the quieter ink, and the reason it fell short sits under the trade, so the manager reads why not. */
 function Near({
   idea,
   asker,
@@ -326,7 +296,6 @@ function Near({
         You give <span className="font-semibold">{names(mine.gives)}</span> and get{" "}
         <span className="font-semibold">{names(mine.gets)}</span>.
       </p>
-      {/* The rule on the left marks the reason as a note on the trade above it, not a claim of its own. */}
       <p className="border-rule pl-sp-3 text-body leading-body text-mute m-0 border-l-2">
         {idea.reason}
       </p>
@@ -339,7 +308,6 @@ function Near({
   );
 }
 
-/* The near ideas under one plain label. The label names the list, so a screen reader hears it with the list. */
 function NearList({
   near,
   label,
@@ -355,7 +323,6 @@ function NearList({
 }) {
   const id = useId();
   return (
-    // After the picks, a rule closes the picks off, so the label reads as the head of a second list.
     <div className={`gap-sp-3 flex flex-col ${from > 0 ? "border-rule pt-sp-4 border-t" : ""}`}>
       <span id={id}>
         <Caps>{label}</Caps>
@@ -375,9 +342,6 @@ function NearList({
   );
 }
 
-/* The trade ideas: each offer of the trade judge, then the near ideas it weighed with why each fell short. With no
-   offer to send, the near ideas lead, because an idea is an idea. Only a search that built no offer shows its plain
-   line alone. */
 function IdeasBody({
   doc,
   analyze,
@@ -390,7 +354,6 @@ function IdeasBody({
   const asker = doc.trade_pair.asker.roster_id;
   return (
     <Settle label="Trade ideas">
-      {/* The trade card holds one row per offer. An Answer kept from before the card lists each offer in full. */}
       {block && block.offers.length > 0 && (
         <TradeBlockView
           block={block}
@@ -438,8 +401,6 @@ function IdeasBody({
   );
 }
 
-/* The ranks of a player to sell, in the words of the side card of the Trade page: the Season rank, then the Recent
-   rank only when the document sends one. */
 function rankLine(player: SellHigh["picks"][number]["player"]): string | null {
   if (!player.season_rank) return null;
   return player.recent_rank
@@ -447,8 +408,6 @@ function rankLine(player: SellHigh["picks"][number]["player"]): string | null {
     : `Season rank ${player.season_rank}`;
 }
 
-/* One player to sell: his headshot, his name, his position and NFL team, his ranks, the headline of why, and its top
-   Bullets. The player leads, because the manager reads first who to move, then why. */
 function SellPick({ pick, index }: { pick: SellHigh["picks"][number]; index: number }) {
   const off = useMotionOff();
   const { player } = pick;
@@ -485,13 +444,10 @@ function SellPick({ pick, index }: { pick: SellHigh["picks"][number]; index: num
   );
 }
 
-/* Sell high or buy low: the sell list of the stream, or for an Answer kept before the list, each player of Your team
-   to sell. A roster with no clear sell shows its plain line. The full report is the manager page of Your team. */
 function SellBody({ doc, block }: { doc: SellHigh; block?: SellList }) {
   return (
     <Settle label="Sell high or buy low">
       {block ? (
-        // The sell list of the stream: each row opens in place with its bullets.
         <SellListView block={block} live />
       ) : doc.picks.length > 0 ? (
         <ul className="gap-sp-4 m-0 flex list-none flex-col p-0">
@@ -510,7 +466,6 @@ function SellBody({ doc, block }: { doc: SellHigh; block?: SellList }) {
   );
 }
 
-/* The Trade page for a trade that names an unsure player. The link fills only the players that the pick is sure of. */
 function FormBody({ form, analyze }: { form: TradeForm; analyze: string }) {
   const filled = form.gives.length + form.gets.length;
   return (
@@ -536,10 +491,6 @@ function FormBody({ form, analyze }: { form: TradeForm; analyze: string }) {
   );
 }
 
-/* One trade Answer of the Thread: the question, the steps in their card while it works, then the whole Answer under
-   them. The steps stay above the Answer, so the manager sees the work behind it. `analyze` is the path of the Trade
-   page. A stale Answer, whose rosters changed since its read, shows dimmed under the stale line and Refresh, as a stale
-   personal Answer. */
 export const TradeCard = forwardRef<
   HTMLElement,
   {
@@ -560,13 +511,10 @@ export const TradeCard = forwardRef<
       className="scroll-mt-door-under-head gap-sp-3 flex flex-col"
     >
       <QuestionBubble question={question} morph={morph} />
-      {/* The stale line comes before the read it warns about, so the manager sees it first. */}
       {stale && <StaleLine line={stale.line} onRefresh={stale.onRefresh} />}
-      {/* The dim is an opacity change only, so reduced motion keeps it as is. */}
       <div
         className={`gap-sp-3 flex flex-col transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${stale ? "opacity-60" : "opacity-100"}`}
       >
-        {/* A tapped trade check opens the Trade page at once, with no step, so it shows no card of steps. */}
         {(answer === null || steps.length > 0) && (
           <Surface>
             <Steps steps={tradeSteps(steps, answer === null)} live={answer === null} />

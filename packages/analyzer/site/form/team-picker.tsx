@@ -1,7 +1,3 @@
-/**
- * A labelled list of teams as a radio group. Each row shows the avatar, the team name, and the manager.
- * The parent owns the choice, so two pickers can disable each other's pick. A pick collapses the list to that row.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -16,14 +12,11 @@ import { cn } from "@cpc/design/lib/utils";
 import { Radio, RadioGroup } from "@cpc/design/ui/radio";
 
 type TeamPickerProps = {
-  // Also the name of the radio group, so two pickers on one page stay apart.
   label: string;
   teams: Team[];
   value: number | null;
-  // The roster id that the other picker holds. This picker shows that row as disabled.
   disabledId: number | null;
   onChange: (rosterId: number) => void;
-  // A grade runs, so every row and the Change button stay off until the grade ends.
   locked?: boolean;
 };
 
@@ -35,12 +28,10 @@ export function TeamPicker({
   onChange,
   locked = false,
 }: TeamPickerProps) {
-  // The list opens until a pick, then it collapses to the chosen row, so the form fits on a phone screen.
   const [open, setOpen] = useState(true);
   const off = useMotionOff();
   const fieldset = useRef<HTMLFieldSetElement>(null);
   const legendId = useId();
-  // The Change button leaves the page when the list opens, so focus moves to the chosen radio instead of the body.
   const focusAfterOpen = useRef(false);
   const collapsed = value !== null && !open;
   const shown = collapsed ? teams.filter((team) => team.roster_id === value) : teams;
@@ -72,7 +63,6 @@ export function TeamPicker({
         transition={off ? INSTANT : { duration: DURATION.collapse, ease: EASE_OUT }}
         className="overflow-hidden"
       >
-        {/* The gap lives inside the animated box, so a closing row takes its gap with it and nothing jumps at the end. */}
         <div className="pb-sp-1">
           <div
             className={cn(
@@ -80,8 +70,6 @@ export function TeamPicker({
               disabled && "opacity-40",
             )}
           >
-            {/* The radio is the row: it holds the avatar and the names, so the whole row takes the tap and names the radio.
-                The ring of the focus sits on the card around it. */}
             <Radio
               value={String(team.roster_id)}
               disabled={disabled}
@@ -134,7 +122,6 @@ export function TeamPicker({
         onValueChange={(next) => next !== null && pick(Number(next))}
         className="flex flex-col"
       >
-        {/* With motion off, the rows switch at once, with no exit to wait for. initial={false}: the full list shows at once on load. */}
         {off ? rows : <AnimatePresence initial={false}>{rows}</AnimatePresence>}
       </RadioGroup>
     </fieldset>

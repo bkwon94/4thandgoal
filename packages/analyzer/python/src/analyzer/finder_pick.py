@@ -53,32 +53,18 @@ log = logging.getLogger(__name__)
 
 PROMPT_FILE = "finder_pick.md"
 REPAIR_PROMPT_FILE = "finder_pick_repair.md"
-# The most picks of one press. The Finder sparks varied ideas, so 5 picks show with up to 3 near ideas (decision 17).
 MAX_PICKS = 5
-# The most near ideas of one press. An idea is an idea, so a list with offers always shows at least one.
 MAX_NEAR = 3
-# Each pick has a Lean, a Case, and 2 to 4 Bullets.
 MIN_BULLETS, MAX_BULLETS = 2, 4
-# The line of a press whose search kept no offer. No Claude call runs, so code writes it. The Spares tree gives reasons,
-# never a gate (decision 16), so no Spares tree answer picks this line.
 NO_OFFER = "No team has a player who fits this ask, so no trade came up."
-# The end of the line of a press with a Trade block whose search kept no offer. The line names the block players first.
 NO_BLOCK_OFFER_END = "with the partner and the position you picked."
-# The line when each pick failed its repair and only near ideas stand, so the Advisor gave no none_line of its own.
 NO_CLEAR_PICK = "No offer on the list is a clear win, so these are ideas to weigh."
-# The Leans of a trade that the asker sends. A pick reads as one of them, so the analyzer read of a pick agrees.
 SEND_LEANS = ("Send it", "Lean yes", "Gut call")
-# The text of a fact that an earlier offer of the message gave in full. The id stays, so a Bullet may cite it.
 SAME_FACT = "(the same text as in an earlier offer)"
-# The most sentences of the Case of a pick. The card shows the Case under the Lean, so it stays short.
 MAX_CASE_SENTENCES = 3
-# The end of one sentence: a stop that a space or the end of the text follows, so "2.5" is no end.
 SENTENCE_END = re.compile(r"[.!?](?=\s|$)")
-# The short label of each offer in the pick prompt, in the order of the shortlist. An offer id is long, such as
-# "4:7569-12:10236+8146", and the Advisor copied it wrong in 4 of 6 calls (decision 02). A label is one letter, and
-# code maps it back to its offer.
+# WARNING: Claude copies long offer ids wrong, so the pick prompt uses one-letter labels that code maps back to each offer.
 LABELS = string.ascii_uppercase
-# A job that runs after the Answer goes out, such as the log-only Jev checks.
 Job = Callable[[], None]
 Defer = Callable[[Job], None]
 
@@ -102,9 +88,7 @@ class PickOut(BaseModel):
     label: str
     lean: Lean
     case: str = Field(description=f"At most {MAX_CASE_SENTENCES} sentences; the first holds the condition")
-    # The counts sit in the description, so the model reads them in the schema. The API does not enforce an array
-    # count above minItems 1, and a min_length or max_length here only moves the check into the SDK, so the guard
-    # checks the count and retries.
+    # WARNING: The Anthropic API enforces no array count above minItems 1, so the guard checks the Bullet count; do not add min_length.
     bullets: list[Bullet] = Field(description=f"{MIN_BULLETS} to {MAX_BULLETS} Bullets")
 
 
@@ -121,16 +105,10 @@ class FinderPickOut(BaseModel):
     """The structured output of the pick call: up to 5 picks, up to 3 near ideas, with no pick a plain line that says
     why, and with fewer than 5 picks a plain line that says why it kept fewer."""
 
-    # The count of picks comes first, so a stream reads it before the first pick, and the count line under the cards
-    # shows the real count from the first card (AT-72). It is required, so the schema makes the model write it. No guard
-    # checks it against the picks: the picks that stand are the truth.
     count: int = Field(description=f"How many picks you give, 0 to {MAX_PICKS}; write it first")
-    # The count is a description only, as with the Bullets: the guard checks it.
     picks: list[PickOut] = Field(description=f"Up to {MAX_PICKS} picks")
     near: list[NearOut] = Field(description=f"Up to {MAX_NEAR} near ideas; at least 1 when there is no pick")
     none_line: str | None
-    # The pick kept 3, 2, and 2 of 10 offers in three real presses, so it must say why it keeps fewer than 5. The line
-    # only logs and rides in the document, so no guard checks it and no retry waits on it.
     short_line: str | None = Field(default=None, description=f"Why the pick keeps fewer than {MAX_PICKS}, else null")
 
 
@@ -161,8 +139,6 @@ class _PickSide(BaseModel):
     bullets: list[Bullet]
 
 
-# One pick that stands, sent to the caller as soon as it stands, in the order of the pick, with the most picks that the
-# press can keep, so a stream can count the trades still to come. A stream sends it as a trade.
 OnPick = Callable[[FinderPick, int], None]
 
 
@@ -170,8 +146,6 @@ def _drop(pick: FinderPick, most: int) -> None:
     """The default send of a pick: a press with no stream sends no pick before its end."""
 
 
-# The word that the pick has no more trades, sent once, as soon as the streamed picks list closes and each of its picks
-# stood or dropped. A stream sends it, so the site drops the count line when the pick keeps fewer than the most.
 OnPicksEnd = Callable[[], None]
 
 
@@ -179,9 +153,6 @@ def _no_end() -> None:
     """The default word of the end: a press with no stream sends no word before its end."""
 
 
-# The count of trades that the pick keeps, sent as soon as the streamed count closes, and again each time it changes:
-# down when a pick drops, up when a pick stands past the count. A stream sends it, so the count line under the cards
-# shows the real count from the first card (AT-72).
 OnPicksCount = Callable[[int], None]
 
 
@@ -197,7 +168,6 @@ class FinderPicks(BaseModel):
     near: list[NearIdea] = []
     none_line: str | None
     fallback: bool
-    # The plain line of the Advisor on why it kept fewer picks than it could, or None when it kept the most.
     short_line: str | None = None
 
 
@@ -214,7 +184,6 @@ def spare_facts(offer: ShortlistOffer, snapshot: Snapshot) -> dict[str, Fact]:
                 continue
             n = Nums()
             name = snapshot.players[pid].name
-            # The slot goes through Nums, so the checker accepts a slot name with a digit, such as "RB2".
             text = f"For {asker}, {name} fills the weak slot {n.text(offer.spares[pid])}, and {partner} can spare him."
             facts[f"{pid}.spare"] = fact(f"{pid}.spare", text, n, [asker, partner], [name])
     return facts
@@ -230,7 +199,6 @@ def offer_sheet(offer: ShortlistOffer, snapshot: Snapshot, news: NewsFeed) -> di
                                      **{f"gain.{rid}": p for rid, p in offer.gains.items()}}
     if not offer.fair_failed:
         nouls["fair"] = offer.fair
-    # The need questions are those of one trade, and the fair and gain questions are those that the search asked.
     questions = {**trade_jev_questions(trade, snapshot), **sheet_questions(trade, snapshot)}
     now = lineup_now_fact(snapshot, trade.asker)
     return {**measured_sheet(trade, snapshot, news), **({} if now is None else {now.id: now}),
@@ -267,12 +235,9 @@ def build_pick_prompt(shortlist: Shortlist, snapshot: Snapshot, sheets: dict[str
     lines = [f"The asker: roster {shortlist.asker}, {snapshot.teams[shortlist.asker].name}."]
     if shortlist.trade_block:
         block = [snapshot.players[pid].name for pid in shortlist.trade_block]
-        # A list of 3 names reads "A, B, and C", a list of 2 reads "A and B", and a list of 1 reads "A".
         names = ", and ".join([", ".join(block[:-1]), block[-1]]) if len(block) > 2 else " and ".join(block)
         lines.append(f"The Trade block: {names}.")
     lines.append("")
-    # One player or one team sits on many offers, so a fact text that an earlier offer gave is not sent again. This
-    # keeps the message, and the cost and the time of the call, near those of one read.
     given: set[tuple[str, str]] = set()
     for label, offer in labeled(shortlist).items():
         lines += [f"Offer {label}", *side_lines(offer.trade, snapshot), "Facts:"]
@@ -293,7 +258,6 @@ def response_failures(out: FinderPickOut, shortlist: Shortlist) -> list[str]:
     if not out.picks:
         if not (out.none_line or "").strip():
             return ["a response with no pick needs a none_line in plain words"]
-        # An idea is an idea: the shortlist has offers, so the asker always sees at least one.
         if not out.near:
             return ["a response with no pick needs at least one near idea, the offer that came closest"]
         return inner_word_failures("none_line", out.none_line or "")
@@ -305,8 +269,6 @@ def response_failures(out: FinderPickOut, shortlist: Shortlist) -> list[str]:
         if label_of(pick.label) in seen:
             failures.append(f"pick {number}: offer {pick.label} is picked twice")
         seen.add(label_of(pick.label))
-    # A pick of a label that is not on the shortlist has no sheet, so no repair can fix it. Such a pick drops when
-    # another pick names a real offer, and only a response of such picks alone retries.
     if not any(label_of(pick.label) in offers for pick in out.picks):
         failures += [f"pick {number}: offer {pick.label} is not on the shortlist"
                      for number, pick in enumerate(out.picks, start=1)]
@@ -341,7 +303,6 @@ def near_failures(label: str, near: NearOut, offer: ShortlistOffer, snapshot: Sn
     bullet = Bullet(text=near.reason, mark="against", fact_id=near.fact_id)
     failures, _ = bullet_failures(label, [bullet], sheet, TextGuard(offer.trade, snapshot, sheet),
                                   sheet=f"the sheet of offer {near.label}", least=1, most=1)
-    # The reason is the one claim of the near idea, so its failures name the near idea alone.
     return [failure.replace(f"{label} bullet 1", label, 1) for failure in failures]
 
 
@@ -362,10 +323,10 @@ def standing_near(out: FinderPickOut, picked: set[str], shortlist: Shortlist, sn
         else:
             failures = near_failures(label, near, offer, snapshot, sheets[offer.offer_id])
         if failures:
-            # A failure can quote a trade value, so the log line masks every number after the label.
             log.warning("finder %s dropped: %s", label,
                         "; ".join(ANY_NUMBER.sub("#", fail.removeprefix(f"{label}: ")) for fail in failures))
             continue
+        assert offer is not None
         seen.add(offer.offer_id)
         stand.append((near, offer))
     return stand
@@ -390,8 +351,7 @@ def _repair(number: int, pick: PickOut, failures: list[str], label: str, offer: 
     call fails or its answer fails a guard again. No code trims a Bullet or changes the text of a judgment."""
     where = f"pick {number}"
     try:
-        fixed = call(*build_repair_prompt(label, offer, asker, snapshot, sheet, pick, failures), PickOut)
-        # Any call, real or injected, can come back empty. That is a failed repair.
+        fixed = cast(PickOut | None, call(*build_repair_prompt(label, offer, asker, snapshot, sheet, pick, failures), PickOut))
         if fixed is None:
             raise WriterError(f"no parsed output for the repair of {where}")
         if label_of(fixed.label) != label:
@@ -401,7 +361,6 @@ def _repair(number: int, pick: PickOut, failures: list[str], label: str, offer: 
     except CHECK_ERRORS as err:
         again = [str(err)]
     if again:
-        # A failure can quote a trade value, so the log line masks every number, as the retry of a call does.
         log.warning("finder repair of %s failed: %s", where, ANY_NUMBER.sub("#", "; ".join(again)))
         return None
     log.info("finder repair of %s passed", where)
@@ -432,21 +391,15 @@ class _PickWatch:
         self._most = most
         self._end = end
         self._count = count
-        # The count of picks that the call states, or None until the stream has closed it.
         self._stated: int | None = None
-        # The count that went out last, so a send goes out only when the count changes.
         self._count_sent: int | None = None
-        # The count of picks of this call that stood, in the order of the pick, whether this watch or an earlier attempt
-        # sent its trade.
         self._stood = 0
-        # True once the picks list of the call has closed, so no pick comes after the picks that the watch holds.
         self._ended = False
         self._end_sent = False
         self._picks: list[PickOut | None] = []
         self._results: list[Future[PickOut | None]] = []
         self._next = 0
         self._closed = False
-        # A repair ends in its own thread, so its send and the send of the call thread take turns.
         self._lock = threading.Lock()
 
     def feed(self, text: str) -> None:
@@ -459,7 +412,7 @@ class _PickWatch:
         if not isinstance(partial, dict) or not isinstance(partial.get("picks"), list):
             return
         keys = list(partial)
-        # A value is whole when a later key starts. The count comes before the picks, so it is whole before any pick.
+        # WARNING: pydantic_core partial from_json can give a cut last value, so a value counts as whole only after a later key starts.
         if self._stated is None and "count" in keys and keys.index("count") < len(keys) - 1:
             stated = partial["count"]
             if isinstance(stated, int) and not isinstance(stated, bool):
@@ -472,7 +425,6 @@ class _PickWatch:
             try:
                 pick = PickOut.model_validate(picks[index])
             except ValidationError:
-                # The whole answer fails its parse too, so the call fails and runs again.
                 pick = None
             self._start(pick)
         if ended and not self._ended:
@@ -487,8 +439,6 @@ class _PickWatch:
         earlier = {label_of(p.label) for p in self._picks if p is not None}
         future: Future[PickOut | None] = Future()
         if pick is None or label is None or offer is None or label in earlier or number > MAX_PICKS:
-            # A pick off the list, a repeat, or a pick past the most has no repair. The response check drops it or
-            # runs the call again.
             if pick is not None and offer is None:
                 log.warning("finder pick %d failed: offer %s is not on the shortlist", number, pick.label)
             future.set_result(None)
@@ -497,7 +447,7 @@ class _PickWatch:
             fails = pick_failures(f"pick {number}", pick, offer, self._snapshot, sheet)
             if fails:
                 log.warning("finder pick %d failed: %s", number, ANY_NUMBER.sub("#", "; ".join(fails)))
-                # The repair runs in a copy of the context of the press, so the press meter counts its call.
+                # WARNING: ThreadPoolExecutor drops contextvars, so the repair runs in a copied context and the press meter counts its call.
                 future = self._pool.submit(contextvars.copy_context().run, _repair, number, pick, fails, label,
                                            offer, self._asker, self._snapshot, sheet, self._repair_call)
             else:
@@ -528,10 +478,8 @@ class _PickWatch:
     def _flush(self) -> None:
         """Send each pick that stands, in the order of the pick, up to the first pick whose repair still runs."""
         with self._lock:
-            # A pick that dropped lowers the count at once, even when an earlier repair still runs.
             self._send_count()
             while self._next < len(self._results) and self._results[self._next].done():
-                # A closed watch reads no result, because close() cancels each repair that has not started.
                 if self._closed:
                     self._next += 1
                     continue
@@ -541,12 +489,10 @@ class _PickWatch:
                     continue
                 offer = self._offers[label_of(pick.label)]
                 self._stood += 1
-                # A pick that stands past the stated count raises it before its trade goes out.
                 self._send_count()
                 if offer.offer_id not in self._sent:
                     self._sent.add(offer.offer_id)
                     self._send(_finder_pick(fixed, offer, self._sheets[offer.offer_id]), self._total())
-            # The picks list has closed and each pick stood or dropped, so no trade of this call is still to come.
             if self._ended and self._next == len(self._results) and not self._closed and not self._end_sent:
                 self._end_sent = True
                 self._end()
@@ -557,7 +503,7 @@ class _PickWatch:
         with self._lock:
             self._closed = True
             results = list(self._results)
-        # The cancel runs outside the lock, because a cancel runs the done callback, and the callback takes the lock.
+        # WARNING: Future.cancel runs the done callback at once, and the callback takes the lock, so a cancel inside the lock deadlocks.
         for future in results:
             future.cancel()
 
@@ -566,14 +512,13 @@ class _PickWatch:
         pick that is left, and give the picks that stand, in the order of the pick."""
         for pick in out.picks[len(self._picks):]:
             self._start(pick)
-        # The whole answer is in, so its picks list has closed, even when the stream never showed the close.
         self._ended = True
         stand = []
         for pick, future in zip(self._picks, self._results, strict=True):
             fixed = future.result()
             if pick is not None and fixed is not None:
                 stand.append((fixed, self._offers[label_of(pick.label)]))
-        # A done callback of a repair can run after its result is ready, so this flush sends each pick before the end.
+        # WARNING: Future.result can return before the done callback runs, so this flush sends each pick before the end.
         self._flush()
         self.close()
         return stand
@@ -634,17 +579,14 @@ def pick_trades(shortlist: Shortlist, snapshot: Snapshot, *, news: NewsFeed, jev
     The FinderPicks that the press gives stay the truth: a pick that went out from a failed answer is not in them.
     """
     if not shortlist.shortlist:
-        # A search with a Trade block names its block players, so the asker knows which ask kept no trade.
         none_line = no_block_offer_line(snapshot, shortlist.trade_block) if shortlist.trade_block else NO_OFFER
         return FinderPicks(picks=[], none_line=none_line, fallback=False)
     most = min(MAX_PICKS, len(shortlist.shortlist))
-    # A pick with no offer that stands sends no done line, so the site drops this live line with the Answer.
     stage(f"Picking the best {most}" if most > 1 else "Picking the best one", live=True)
     sheets = offer_sheets(shortlist, snapshot, news)
     sent: set[str] = set()
     watches: list[_PickWatch] = []
-    # No `with` block holds the pool, because its exit waits for every repair, and a repair of a failed attempt is of
-    # no use. The shutdown at the end waits for none: finish() already waited for each repair of the answer that stands.
+    # WARNING: A with block on ThreadPoolExecutor waits for every repair on exit, so the pool shuts down with wait=False.
     pool = ThreadPoolExecutor(max_workers=MAX_PICKS)
     try:
         def attempt(system: str, user: str, output_model: type[BaseModel]) -> BaseModel:
@@ -652,7 +594,6 @@ def pick_trades(shortlist: Shortlist, snapshot: Snapshot, *, news: NewsFeed, jev
                                on_picks_end, on_picks_count)
             watches.append(watch)
             try:
-                # Only a press that sends each pick streams the call, so a call with no stream keeps its plain shape.
                 if on_pick is None:
                     return call(system, user, output_model)
                 return cast(StreamedCall, call)(system, user, output_model, on_text=watch.feed)
@@ -677,17 +618,13 @@ def pick_trades(shortlist: Shortlist, snapshot: Snapshot, *, news: NewsFeed, jev
     near = [] if out is None else standing_near(out, {offer.offer_id for _, offer in stand}, shortlist, snapshot,
                                                 sheets)
     if not stand and not near:
-        # With no pick and no near idea left, the shortlist stands with fact lines.
-        # A code answer never takes the place of advice, so the shortlist shows plain facts with no Lean and no Case.
         return FinderPicks(picks=[FinderPick(offer=offer, lean=None, case=None, bullets=[],
                                              fact_lines=_fact_lines(offer, sheets[offer.offer_id]))
                                   for offer in shortlist.shortlist], none_line=None, fallback=True)
-    # The checks only log, so they wait until the Answer goes out and add no time to the press (decision 02).
     defer(lambda: _log_checks(stand, near, shortlist.asker, sheets, jev))
     if stand:
         stage(f"Picked the best {len(stand)}" if len(stand) > 1 else "Picked the best one")
     else:
-        # No offer is a clear win, so the done line names the ideas that the pick weighed.
         stage(f"Kept {len(near)} ideas to weigh" if len(near) > 1 else "Kept one idea to weigh")
     picks = [_finder_pick(pick, offer, sheets[offer.offer_id]) for pick, offer in stand]
     short_line = None

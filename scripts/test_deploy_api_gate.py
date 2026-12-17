@@ -15,7 +15,6 @@ from git_env import clean_env
 REPO = Path(__file__).resolve().parent.parent
 WORKFLOW = (REPO / ".github/workflows/check.yml").read_text()
 SCRIPT = REPO / "scripts/api_change.py"
-# A real sim file of the last published week. The temp repo publishes it as a file that its parent commit does not hold.
 SIM_FILE = sorted(REPO.glob("clients/*/published/*/week-*/sim.json"))[-1]
 GIT_ENV = clean_env(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
 
@@ -47,7 +46,6 @@ class ThePathGate(unittest.TestCase):
         cls.api = cls.commit({"apps/api/src/cornerstone_api/what_if.py": b"# change\n"})
         cls.site = cls.commit({"apps/site/app/page.tsx": b"// change\n"})
         cls.sim = cls.commit({f"{week}/sim.json": SIM_FILE.read_bytes(), f"{week}/page.json": page})
-        # The image leaves out the season sim.json of the midseason report.
         cls.no_sim = cls.commit({f"{week}/page.json": page + b"\n", f"{week.parent}/sim.json": SIM_FILE.read_bytes()})
 
     @classmethod
@@ -68,7 +66,6 @@ class ThePathGate(unittest.TestCase):
     def gate(self, base: str, head: str) -> str:
         run = subprocess.run([sys.executable, "-B", str(SCRIPT), base, head], cwd=self.repo, env=GIT_ENV,
                              check=True, capture_output=True, text=True)
-        # The gate reads a git error as a change, so an error must not pass for api=true.
         self.assertEqual(run.stderr, "")
         return run.stdout.strip()
 

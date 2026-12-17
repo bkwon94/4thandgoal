@@ -13,7 +13,7 @@ def r2(x: float) -> float:
     return float(Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
-def round_half_up(x: float, places: int = 0) -> float:
+def round_half_up(x: float | Decimal, places: int = 0) -> float:
     """Round half up. Python's round() rounds half to even.
 
     Use it when the count of places varies, or for a whole-number percent. Use `r2` for two decimals.
@@ -29,7 +29,7 @@ def one_decimal(x: float) -> float:
     return float(Decimal(str(x)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
 
 
-def one_decimal_text(x: float) -> str:
+def one_decimal_text(x: float | Decimal) -> str:
     """Round half up to one decimal and keep the trailing zero.
 
     Use it for page text. One decimal is enough for a rate in percentage points, and a fixed form keeps

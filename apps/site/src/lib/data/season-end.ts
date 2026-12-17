@@ -1,0 +1,30 @@
+import type { FinalSeed, FinalSeeds } from "@cpc/managers/page/race-group";
+import type { WeekPage } from "@cpc/week/schema/week-types";
+import { listWeeks, loadWeek } from "./week-data";
+
+function newestWeek(season: string): WeekPage | null {
+  const ref = listWeeks()
+    .filter((week) => week.season === season)
+    .at(-1);
+  return ref ? loadWeek(ref.season, ref.week) : null;
+}
+
+export function regularSeasonOver(season: string): boolean {
+  return newestWeek(season)?.edition === "playoff";
+}
+
+export function finalSeeds(season: string): FinalSeeds | null {
+  const page = newestWeek(season);
+  if (page?.edition !== "playoff") return null;
+  const seeds: Record<number, FinalSeed> = {};
+  const brackets = [
+    { rounds: page.bracket?.winners ?? [], playoffs: true },
+    { rounds: page.bracket?.losers ?? [], playoffs: false },
+  ];
+  for (const { rounds, playoffs } of brackets)
+    for (const round of rounds)
+      for (const side of [...round.byes, ...round.games.flatMap((game) => [game.a, game.b])])
+        if (side && !(side.team.roster_id in seeds))
+          seeds[side.team.roster_id] = { seed: side.seed, playoffs };
+  return seeds;
+}

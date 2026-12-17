@@ -9,11 +9,7 @@ from managers.grade import SLOT_POSITIONS, ManagerGrade, Starter
 
 SLOT_RANKS_KIND = "slot_ranks"
 BYE_GRID_KIND = "bye_grid"
-# The slots of a lineup that the roster grade does not fill. The grade starts only the positions with a line, so the
-# bye grid takes these starters from the lineup now.
 UNGRADED_SLOTS = ("K", "DEF")
-# The weeks of the bye grid, from the live week on. Six columns fit the card at 375 px wide, and a bye further out
-# changes no decision of this week.
 BYE_GRID_WEEKS = 6
 
 
@@ -47,7 +43,6 @@ def bye_grid(snapshot: Snapshot, roster_id: int, starters: list[Starter]) -> dic
                 "starter": slot is not None, "bye": schedule.bye_week if schedule else None}
 
     started = [(s.player_id, s.slot) for s in starters if s.player_id is not None]
-    # A K or a DEF on a bye leaves a slot empty too, so the grid marks him as it marks a skill starter.
     started += [(slot.player, slot.roster_slot) for slot in lineup_now(snapshot.rosters[roster_id], snapshot)
                 if slot.roster_slot in UNGRADED_SLOTS and slot.player is not None]
     shown = {pid for pid, _ in started}

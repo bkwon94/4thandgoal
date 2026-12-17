@@ -1,7 +1,3 @@
-/**
- * Tests for the analyzer: the passphrase dialog, the teams fetch, and the empty Stack under them.
- * fetch is a test stub. Each test reads the screen, the stored passphrase, and the stored teams.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
 import "@cpc/design/ui/sheet-jsdom";
@@ -29,7 +25,6 @@ function answer(status: number, body: unknown = {}, headers: Record<string, stri
   fetchStub.mockResolvedValueOnce(new Response(JSON.stringify(body), { status, headers }));
 }
 
-/* A fetch answer that waits until the test calls the returned function, so the test can read the screen mid-load. */
 function answerLater(body: unknown) {
   let release: () => void = () => {};
   fetchStub.mockReturnValueOnce(
@@ -58,7 +53,6 @@ const player = (id: string, name: string) => ({
   headshot: "",
 });
 
-/* Two teams with players, for the tests that pick a trade. */
 const ROSTERS = [
   {
     roster_id: 1,
@@ -78,12 +72,10 @@ const ROSTERS = [
 
 const submit = () => screen.getByRole("button", { name: "Grade the Trade" }) as HTMLButtonElement;
 
-/* The teams arrive when the slots turn on. */
 async function formReady() {
   await waitFor(() => expect(slot("Your Team").disabled).toBe(false));
 }
 
-/* The rows of the team sheet of a side. The test opens the sheet, reads each row, and closes it. */
 async function teamNames(side: SideTitle) {
   fireEvent.click(slot(side));
   const rows = within(await screen.findByRole("list", { name: "Teams" })).getAllByRole("button");
@@ -93,7 +85,6 @@ async function teamNames(side: SideTitle) {
   return names;
 }
 
-/* Both teams of ROSTERS, with Ben One for my side and Ana Two for the other side. */
 const TRADE = {
   mine: "Gridiron Ghosts",
   other: "Blitz Bakers",
@@ -121,7 +112,6 @@ describe("Analyzer", () => {
   it("shows the dialog over the empty Stack on first load, with each control off", async () => {
     render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     expect(await screen.findByRole("dialog")).toBeTruthy();
-    // The modal dialog hides the page from the accessibility tree, so these queries take hidden elements too.
     expect(
       screen.getByRole("heading", { level: 1, name: "Trade Analyzer", hidden: true }),
     ).toBeTruthy();
@@ -216,7 +206,6 @@ describe("Analyzer", () => {
     const release = answerLater(TEAMS);
     render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
 
-    // The fetch has not answered, so the pickers come from the store.
     await formReady();
     expect(await teamNames("Your Team")).toEqual(["Stored SlidersDee"]);
     expect(screen.queryByText("Loading the teams…")).toBeNull();
@@ -256,7 +245,6 @@ describe("Analyzer", () => {
 
     await formReady();
     await waitFor(() => expect(fetchStub).toHaveBeenCalledTimes(1));
-    // The failed answer settles in a later task, so the test lets it land before it reads the screen.
     await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
     expect(await teamNames("Team Two")).toEqual(["Stored SlidersDee"]);
     expect(screen.queryByText("The API did not answer. Try again.")).toBeNull();
@@ -284,19 +272,16 @@ describe("Analyzer", () => {
     render(<Analyzer target={apiTarget} firstSeason={2026} finderOn={false} />);
     await formReady();
 
-    // The stored roster still has Ana One, so the other side gets her.
     await pickTrade({ ...TRADE, otherGets: "Ana One" });
     expect(screen.getByRole("button", { name: "Remove Ana One" })).toBeTruthy();
     expect(submit().disabled).toBe(false);
 
-    // The fresh roster lost Ana One in a trade.
     release();
     await waitFor(() =>
       expect(screen.queryByRole("button", { name: "Remove Ana One" })).toBeNull(),
     );
     expect(screen.queryByRole("button", { name: "Remove Ana Two" })).toBeNull();
     expect(screen.getByRole("button", { name: "Remove Ben One" })).toBeTruthy();
-    // My side gives nobody now, so the form cannot submit.
     expect(submit().disabled).toBe(true);
   });
 
@@ -319,7 +304,6 @@ describe("Analyzer", () => {
 
     release();
     await waitFor(() => expect(sessionStorage.getItem(STORE_KEY)).not.toBeNull());
-    // The form keeps its error line while the fresh rosters arrive.
     expect(screen.getByText("Ana Two is not on that roster.")).toBeTruthy();
   });
 
@@ -342,7 +326,6 @@ describe("Analyzer", () => {
     await pickTeam("Your Team", "Gridiron Ghosts");
     await pickTeam("Team Two", "Blitz Bakers");
 
-    // The two-column grid of the tablet tier places one card per column, so the document order stays the phone order.
     const parts = [
       screen.getByRole("heading", { level: 1, name: "Trade Analyzer" }),
       screen.getByRole("list", { name: "Teams in the trade" }),

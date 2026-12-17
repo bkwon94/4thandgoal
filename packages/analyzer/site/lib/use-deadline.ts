@@ -1,15 +1,9 @@
-/**
- * The state of Deadline week now, from the Lock, read from the clock each second. The Deadline banner and the analyzer
- * eyebrow both read it, so they show the same phase and countdown at the same second.
- */
 "use client";
 
 import { useEffect, useState } from "react";
 import { type Deadline, deadlineOf } from "./deadline";
 
-/* Null with no Lock, and until the first tick in the browser, because the static export renders at build time, and the
-   time of the build is not the time of the reader. A tick that gives the same phase and text keeps the old state, so the
-   page renders only when the text changes. */
+// WARNING: The Next.js static export renders at build time, so the deadline stays null until the first browser tick, or hydration shows a stale time.
 export function useDeadline(lock: number | null | undefined): Deadline | null {
   const [deadline, setDeadline] = useState<Deadline | null>(null);
   useEffect(() => {

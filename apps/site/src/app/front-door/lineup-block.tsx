@@ -1,7 +1,3 @@
-/**
- * The lineup block of Start or sit: its schema, its short text for a turn, and its view. The view shows each slot of the
- * Week lineup in Sleeper order, a Swap or a Q row that opens in place, the "Can't play" line, and the toggle of the total.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -22,8 +18,6 @@ const riskSchema = z.object({
   pivot: z.string(),
 });
 
-/* The starter that a Swap benches, with his projection, and the checked sentence that gives the reason. The reason comes
-   with the block after the check, so the first block of the stream has none. */
 const swapSchema = z.object({
   over: z.string(),
   over_projection: z.number(),
@@ -37,13 +31,10 @@ const lineupRowSchema = z.object({
   position: z.string().nullable(),
   nfl_team: z.string().nullable(),
   opponent: z.string().nullable(),
-  // The kickoff in epoch ms, UTC. The view shows it in the time zone of the browser.
   kickoff: z.number().nullable(),
   projection: z.number().nullable(),
-  // The game of the player has started, so he cannot move.
   locked: z.boolean(),
   risk: riskSchema.nullable(),
-  // A block kept before the Swaps has none.
   swap: swapSchema.nullable().default(null),
 });
 
@@ -52,7 +43,6 @@ export const lineupBlockSchema = z.object({
   topic: z.literal("start_sit"),
   team: z.number(),
   week: z.number(),
-  // The total by projection, and the total with the Swaps. A block kept before the Swaps has only the first.
   total: z.number(),
   swap_total: z.number().optional(),
   rows: z.array(lineupRowSchema),
@@ -64,16 +54,13 @@ export type LineupBlock = z.infer<typeof lineupBlockSchema>;
 type LineupRow = LineupBlock["rows"][number];
 type Absent = LineupBlock["cannot_play"][number];
 
-/* The words of the Sleeper statuses that are short codes. Every other status, such as Out or IR, reads as it is. */
 const STATUS_WORDS: Record<string, string> = {
   Sus: "Suspended",
   NA: "Not active",
   DNR: "Did not report",
 };
 
-/* One player of the "Can't play" line, such as "J. Jacobs Out (finger)". A bye names no body part, because the bye is
-   the reason. */
-export function absentText(absent: Absent): string {
+function absentText(absent: Absent): string {
   const status = STATUS_WORDS[absent.status] ?? absent.status;
   const part =
     absent.body_part && absent.status !== "Bye" ? ` (${absent.body_part.toLowerCase()})` : "";
@@ -82,7 +69,6 @@ export function absentText(absent: Absent): string {
 
 const points = (value: number) => value.toFixed(1);
 
-/* The kickoff as the day and the time, such as "Sun 1:00 PM", in the time zone of the browser. */
 export function kickoffText(ms: number): string {
   return new Intl.DateTimeFormat(undefined, {
     weekday: "short",
@@ -91,10 +77,8 @@ export function kickoffText(ms: number): string {
   }).format(new Date(ms));
 }
 
-/* The count of the Swaps as the toggle says it: "With 1 Swap", "With 2 Swaps". */
-export const swapsLabel = (count: number) => `With ${count} ${count === 1 ? "Swap" : "Swaps"}`;
+const swapsLabel = (count: number) => `With ${count} ${count === 1 ? "Swap" : "Swaps"}`;
 
-/* The block as one short line of plain text, so the turn of the Answer carries it. */
 export function lineupText(block: LineupBlock): string {
   const rows = block.rows.map(
     (row) =>
@@ -112,7 +96,6 @@ export function lineupText(block: LineupBlock): string {
   return `Week ${block.week} lineup ${swaps > 0 ? "with Swaps" : "by projection"}, ${total}: ${rows.join("; ")}.${absent}`;
 }
 
-/* The second line of a row: the NFL team, the opponent, and the kickoff, or the lock once the game has started. */
 function RowMeta({ row }: { row: LineupRow }) {
   const game = [row.nfl_team, row.opponent && `vs ${row.opponent}`].filter(Boolean).join(" ");
   return (
@@ -136,7 +119,6 @@ function RowMeta({ row }: { row: LineupRow }) {
   );
 }
 
-/* The Swap line of a row: the starter that the Swap benches, struck through. */
 function SwapLine({ swap }: { swap: NonNullable<LineupRow["swap"]> }) {
   return (
     <span className="text-meta text-ink-2 truncate leading-tight">
@@ -146,7 +128,6 @@ function SwapLine({ swap }: { swap: NonNullable<LineupRow["swap"]> }) {
   );
 }
 
-/* The main line of a row: the slot, the player with his Q tag, his game, his Swap line, and the projection. */
 function RowLine({ row, open }: { row: LineupRow; open: boolean | null }) {
   return (
     <>
@@ -193,8 +174,6 @@ function RowLine({ row, open }: { row: LineupRow; open: boolean | null }) {
 
 const ROW_GRID = "grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-x-sp-3 py-sp-2";
 
-/* The detail of a row: a fact line, then the main line under a red rule. It opens taller in place and comes into focus
-   from a blur in the grow panel, so only the rows under it move down. With reduced motion it shows with no move. */
 function Detail({ fact, line }: { fact: string; line: string | null }) {
   return (
     <CollapsiblePanel grow>
@@ -204,7 +183,6 @@ function Detail({ fact, line }: { fact: string; line: string | null }) {
       >
         <p className="text-meta text-mute m-0 font-mono leading-tight">{fact}</p>
         {line && (
-          // The reason of a Swap comes after the check, so it lands in the open row with a soft focus from a blur.
           <p
             key={line}
             className="border-accent pl-sp-2 text-body leading-body text-ink m-0 border-l-2 transition-[opacity,filter] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:blur-none starting:opacity-0 starting:blur-[2px]"
@@ -217,8 +195,6 @@ function Detail({ fact, line }: { fact: string; line: string | null }) {
   );
 }
 
-/* The detail of a row with a Swap or a Q, or null for a row with neither. A Swap shows the two projections and its reason,
-   and a Q shows the body part, the practice level, and the Pivot. */
 function detailOf(row: LineupRow): { fact: string; line: string | null } | null {
   if (row.swap)
     return {
@@ -233,7 +209,6 @@ function detailOf(row: LineupRow): { fact: string; line: string | null } | null 
   return null;
 }
 
-/* One slot of the lineup. A row with detail is a button that opens the detail in place. */
 function Row({ row, open, onToggle }: { row: LineupRow; open: boolean; onToggle: () => void }) {
   const detail = detailOf(row);
   if (!detail) {
@@ -259,8 +234,6 @@ function Row({ row, open, onToggle }: { row: LineupRow; open: boolean; onToggle:
 
 const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
-/* One digit of the total as a column of 0 to 9 that rolls to its digit. The column slides on the compositor, so a new tap
-   retargets it from where it is. Each column to the left starts a stagger later, so the change reads right to left. */
 function DigitColumn({ digit, place }: { digit: number; place: number }) {
   return (
     <span className="relative inline-block h-[1em] overflow-hidden [mask-image:linear-gradient(transparent,black_20%,black_80%,transparent)]">
@@ -278,8 +251,6 @@ function DigitColumn({ digit, place }: { digit: number; place: number }) {
   );
 }
 
-/* The total with its digits that roll on a change. The digits are hidden from a screen reader, which reads the value. The
-   columns keep their place from the right, so 104.7 and 121.7 roll in the same columns. */
 function RollingTotal({ value }: { value: number }) {
   const text = points(value);
   const chars = [...text];
@@ -303,9 +274,6 @@ function RollingTotal({ value }: { value: number }) {
   );
 }
 
-/* The toggle of the header: the total by projection or the total with the Swaps, as a segmented control with its own look.
-   The two segments are equal, so the indicator slides by one segment width, and a quick second tap retargets it.
-   The first placement and reduced motion move it with no slide. */
 const SEGMENT =
   "press relative z-1 min-h-touch cursor-pointer rounded-pill bg-transparent px-sp-3 font-mono text-meta leading-tight whitespace-nowrap transition-[color,transform] duration-150 data-checked:font-semibold data-checked:text-ink data-unchecked:text-mute";
 
@@ -337,9 +305,6 @@ function TotalToggle({
   );
 }
 
-/* The lineup block. The first row with a Swap or a Q opens on arrival, and a tap opens or closes any row with detail.
-   With a Swap, the header holds the toggle of the total, and the total with the Swaps shows first, because the rows show
-   the lineup with the Swaps. */
 export function LineupView({ block }: { block: LineupBlock }) {
   const first = block.rows.findIndex((row) => row.risk !== null || row.swap !== null);
   const swaps = block.rows.filter((row) => row.swap !== null).length;

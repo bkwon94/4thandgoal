@@ -127,7 +127,6 @@ def test_injury_facts_are_in_their_chapters(dbundle):
 
 
 def test_one_drop_is_one_pass(fixture_raw_dir):
-    # Sleeper counts one drop and no targets for one starter, and no drop for any other.
     wk = parse_week(load_raw(fixture_raw_dir))
     side = wk.matchups[0].a
     line = next(line for line in side.lines if line.started)
@@ -143,7 +142,6 @@ def test_missing_yardline_is_not_the_end_zone(fixture_raw_dir):
     from league.models import DropPlay
     wk = parse_week(load_raw(fixture_raw_dir))
     play = DropPlay(game_id="g", play_id="p", air_yards=23.0, yardline_100=None)
-    # One reception and 23 air yards, with no touchdown.
     assert drop_value(play, wk.scoring) == drop_value(play.model_copy(update={"yardline_100": 99.0}), wk.scoring)
 
 
@@ -156,8 +154,6 @@ def _expected_bundle(fixture_raw_dir, nfl_week6, games: dict[str, list[tuple[int
     return build_bundle(parse_week(load_raw(fixture_raw_dir)), news=lambda pid: [], nfl=nfl, client=CLIENT)
 
 
-# Started: Derrick Henry 4.5, Davante Adams 5.4, Stefon Diggs 13.4, Mike Evans 10.9.
-# Bench: Jakobi Meyers 10.8, Alvin Kamara 13.9. Each bench gap is larger than any started gap.
 HAND_SET = {
     "3198": [(5, 30.0), (6, 16.5)],
     "2133": [(6, 9.0)],
@@ -184,7 +180,6 @@ def test_lucky_fact_names_the_starter_furthest_over(fixture_raw_dir, nfl_week6):
 
 
 def test_no_expected_award_under_the_floor(fixture_raw_dir, nfl_week6):
-    # Adams is 3.6 under and Evans 2 over, so neither clears the floor of 5.
     b = _expected_bundle(fixture_raw_dir, nfl_week6, {"2133": [(6, 9.0)], "2216": [(6, 8.9)]})
     assert "AW.unlucky" not in b.sheet.facts and "AW.lucky" not in b.sheet.facts
     assert "awards" in {c.key for c in b.sheet.chapters}
@@ -224,7 +219,6 @@ def test_only_the_awards_chapter_cites_the_expected_awards(fixture_raw_dir, nfl_
 def test_every_number_in_an_expected_award_text_is_in_its_numbers(fixture_raw_dir, nfl_week6):
     facts = _expected_bundle(fixture_raw_dir, nfl_week6, HAND_SET).sheet.facts
     for fid in ("AW.unlucky", "AW.lucky"):
-        # The verifier removes the names first, so a digit in a team name is not a number.
         bare = facts[fid].text
         for name in (*facts[fid].teams, *facts[fid].players):
             bare = bare.replace(name, "")
@@ -233,17 +227,14 @@ def test_every_number_in_an_expected_award_text_is_in_its_numbers(fixture_raw_di
 
 
 def test_a_starter_with_an_award_can_win_an_expected_award(fixture_raw_dir, nfl_week6):
-    # Bijan Robinson is the Underperformer. He gets the largest gap under.
     games = {**HAND_SET, "9509": [(6, 30.0)]}
     facts = _expected_bundle(fixture_raw_dir, nfl_week6, games).sheet.facts
     assert "Bijan Robinson" in facts["AW.unlucky"].text
 
 
 def test_a_starter_with_two_awards_never_wins_an_expected_award(fixture_raw_dir, nfl_week6):
-    # Tre Tucker is the Game Changer and the Overachiever. He gets the largest gap over.
     games = {**HAND_SET, "10213": [(6, 2.0)]}
     facts = _expected_bundle(fixture_raw_dir, nfl_week6, games).sheet.facts
-    # Tucker holds AWARDS_PER_PLAYER awards, so Lucky goes to the next gap over.
     assert "Tre Tucker" not in facts["AW.lucky"].text
     assert "Stefon Diggs" in facts["AW.lucky"].text
 
@@ -258,7 +249,6 @@ def test_the_vocabulary_rule_lines_carry_the_floor():
 
 
 def _team_weeks(*weeks: tuple[int, int, float]) -> list[TeamWeek]:
-    # Only the plays and the pass_oe sum feed the pass rate over expected.
     return [TeamWeek(week=w, plays=plays, passes=0, rushes=0, rush_successes=0, neutral_plays=0, neutral_passes=0,
                      pass_oe=pass_oe) for w, plays, pass_oe in weeks]
 
@@ -270,9 +260,6 @@ def _shootout_bundle(fixture_raw_dir, environment, next_games=(("KC", "SEA"), ("
     return build_bundle(wk, news=lambda pid: [], nfl=nfl, client=CLIENT)
 
 
-# KC has a positive pass rate over expected over its last 3 games, though week 3 had many runs: 1530 over 300
-# plays is 5.1. SEA has 2 games, so its rate is 640 over 200 plays, 3.2. PHI sits at 0, ARI is under 0, and NYG
-# has no games. No week 6 starter plays for MIA or MIN.
 SHOOTOUT_ENVIRONMENT = {
     "KC": _team_weeks((3, 100, -9000.0), (4, 100, 600.0), (5, 100, 300.0), (6, 100, 630.0)),
     "SEA": _team_weeks((5, 100, 400.0), (6, 100, 240.0)),
@@ -316,7 +303,6 @@ def test_a_game_with_one_team_under_zero_is_no_shootout(fixture_raw_dir):
 
 
 def test_a_rate_that_rounds_to_zero_is_no_shootout(fixture_raw_dir):
-    # MIA's rate is 4 over 100 plays, 0.04, which the fact would show as 0.0.
     environment = {**SHOOTOUT_ENVIRONMENT, "MIA": _team_weeks((6, 100, 4.0))}
     assert _shootout_ids(_shootout_bundle(fixture_raw_dir, environment, [("MIA", "MIN")])) == []
 
@@ -383,22 +369,17 @@ def _bench_id(fixture_raw_dir, position: str) -> str:
 @pytest.fixture
 def vbundle(fixture_raw_dir):
     usage = {
-        # Wide receivers: Lamb ties Nabers, so both take the same rank. Golden has no WOPR, so no rank.
         "10213": [_usage(wopr=60)],
         "11632": [_usage(wopr=85)],
         "6786": [_usage(wopr=85)],
         "12501": [_usage(wopr=None)],
-        # A leader with a row but no WOPR.
         "13274": [_usage(wopr=None)],
-        # A bench receiver and an earlier week do not count.
         _bench_id(fixture_raw_dir, "WR"): [_usage(wopr=140)],
         "2449": [_usage(week=5, wopr=120), _usage(wopr=10)],
-        # Running backs: Henry ties Walker, so both take the same rank.
         "4034": [_usage(carry_share=80)],
         "3198": [_usage(carry_share=72)],
         "8151": [_usage(carry_share=72)],
         "8138": [_usage(carry_share=50)],
-        # A tight end, and a quarterback with a row.
         "8131": [_usage(wopr=-5)],
         "7523": [_usage(wopr=30, carry_share=20)],
     }

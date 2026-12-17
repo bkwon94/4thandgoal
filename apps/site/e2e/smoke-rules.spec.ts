@@ -1,8 +1,3 @@
-/**
- * Proves the smoke run on small real pages: the recipe of a feature at each smoke size in the light theme, a skipped
- * bullet, and each cause that fails a size. Each test serves a temp site, drives real recipes in WebKit and Chromium
- * with the browser actions of the CLI, and reads the log and the proof files.
- */
 import { expect, test } from "@playwright/test";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -13,23 +8,37 @@ import { runSmoke, type SmokeBullet, type SmokeFeature } from "../scripts/verify
 import { serveDir } from "./serve";
 import { tradesClosedOf } from "./smoke";
 
-// Each smoke run starts two browsers and drives each feature at two sizes or more, so a test takes more than 30 s.
 test.describe.configure({ timeout: 120_000 });
 
-/* A plain light page with a title. */
 const WEEK_PAGE = `<html><body style="margin:0;background:#fff;color:#111">
   <h1 style="margin:16px;font-size:32px">Week 10</h1>
   <nav aria-label="Chapters"><a href="#motw">Matchup of the Week</a></nav>
 </body></html>`;
 
-/* The temp roots of the running test. The hook below removes them. */
+const SHEET_PAGE = `<html><body style="margin:0;background:#fff;color:#111">
+  <h1 style="margin:16px;font-size:32px">Week 10</h1>
+  <button id="open" style="margin:16px">Open the menu</button>
+  <nav id="sheet" aria-label="Pages" hidden style="position:fixed;top:0;left:0;right:0;padding:16px;background:#eee">
+    <a href="#ladder">Power Rankings</a>
+  </nav>
+  <script>
+    document.getElementById("open").addEventListener("click", () => {
+      const sheet = document.getElementById("sheet");
+      sheet.hidden = false;
+      sheet.animate({ translate: ["0 -100%", "0 0"] }, { duration: 4000, easing: "ease-out" });
+    });
+    document.querySelector("#sheet a").addEventListener("click", () => {
+      document.getElementById("sheet").hidden = true;
+    });
+  </script>
+</body></html>`;
+
 const roots: string[] = [];
 
 test.afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true });
 });
 
-/* A temp site with one page per entry of pages, and a temp out folder for the smoke run. */
 function site(pages: Record<string, string>): { dir: string; out: string } {
   const root = mkdtempSync(join(tmpdir(), "smoke-"));
   roots.push(root);
@@ -41,7 +50,6 @@ function site(pages: Record<string, string>): { dir: string; out: string } {
   return { dir, out: join(root, "out") };
 }
 
-/* One bullet of a recipe: its label, its commands, and the condition or the sizes of its label. */
 const bullet = (
   label: string,
   commands: string[],
@@ -53,7 +61,6 @@ const open = (route: string) =>
 const SEE_WEEK = bullet("See the week", ['bin/verify browser expect --text "Week 10"']);
 const CLOSE = bullet("Close", ["bin/verify browser close"]);
 
-/* The feature Week report on the route /week/, with the given bullets between the open and the close. */
 const week = (bullets: SmokeBullet[], route = "/week/"): SmokeFeature => ({
   name: "Week report",
   claude: false,
@@ -61,7 +68,6 @@ const week = (bullets: SmokeBullet[], route = "/week/"): SmokeFeature => ({
   bullets: [open(route), ...bullets, CLOSE],
 });
 
-/* Runs the features on the temp site, and gives the result, the lines of the log, and the out folder. */
 async function smoke(
   pages: Record<string, string>,
   features: SmokeFeature[],
@@ -270,7 +276,6 @@ test("a command that is not a browser action fails the size and says why", async
   ]);
 });
 
-/* The week page with a seeded style that moves the nav up over the title. */
 const OVERLAP_PAGE = WEEK_PAGE.replace(
   '<nav aria-label="Chapters">',
   '<nav aria-label="Chapters" style="position:absolute;top:20px;left:16px">',
@@ -283,7 +288,6 @@ test("a seeded overlap fails the size and names the two elements", async () => {
     expect(line).toMatch(/: overlap: <h1> "Week 10" and <a> "Matchup of the Week"$/);
 });
 
-/* The week page with a screen-reader text on top of the title, as the class sr-only of Tailwind sets it. */
 const SR_ONLY_PAGE = WEEK_PAGE.replace(
   "</h1>",
   '<span style="position:absolute;top:16px;left:16px;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Up 6</span></h1>',
@@ -294,7 +298,6 @@ test("a screen-reader text over a visible text is no overlap, because its own bo
   expect(result.failures).toEqual([]);
 });
 
-/* The week page with a modal layer over the title, as a Stop card of the Tour sits over the dim page. */
 const MODAL_PAGE = (layer: string) =>
   WEEK_PAGE.replace(
     "</body>",
@@ -318,7 +321,6 @@ test("a modal layer over a text of the page is no overlap, but two texts inside 
     );
 });
 
-/* The week page with a paragraph of tight leading: each glyph box is taller than its line, so two lines share a few px. */
 const TIGHT_PAGE = WEEK_PAGE.replace(
   "</body>",
   `<p style="width:280px;margin:16px;font-size:16px;line-height:0.9"><span style="font-weight:700">Maye d'force B with U</span> leads by 165.8 points over the line.</p></body>`,
@@ -329,7 +331,6 @@ test("two lines of one paragraph with tight leading are no overlap, because each
   expect(result.failures).toEqual([]);
 });
 
-/* The week page with a sticky bar and a long page, so the text of the page scrolls under the bar. */
 const STICKY_PAGE = WEEK_PAGE.replace(
   '<h1 style="margin:16px;font-size:32px">Week 10</h1>',
   '<h1 style="position:sticky;top:0;margin:0;padding:16px;font-size:32px;background:#fff">Week 10</h1>',
@@ -341,7 +342,6 @@ test("a sticky bar over the text that scrolls under it is no overlap, because th
   expect(result.failures).toEqual([]);
 });
 
-/* The week page with a layer over the title that fades out, and then goes, as a closed replay does. */
 const FADE_PAGE = WEEK_PAGE.replace(
   "</body>",
   `<p id="layer" style="position:absolute;top:16px;left:16px;margin:0;font-size:32px">Checked</p>
@@ -353,10 +353,6 @@ test("a layer that fades out is no overlap, because the check waits for the anim
   expect(result.failures).toEqual([]);
 });
 
-/*
- * The week page with a text that glides by script, frame by frame, as a layout glide of Framer Motion does, so it runs no
- * animation of the page. A tap on Ask starts the glide, after the answer of the API when api is set.
- */
 const GLIDE_PAGE = ({
   from,
   to,
@@ -395,7 +391,6 @@ test("a text that glides off another text is no overlap, because the check reads
   expect(result.failures).toEqual([]);
 });
 
-/* A stand-in API that answers each call after the given time, as a slow call to Claude does, and allows each origin. */
 async function slowApi(ms: number): Promise<{ url: string; close: () => Promise<void> }> {
   const server = createServer((request, response) => {
     response.setHeader("access-control-allow-origin", "*");
@@ -426,7 +421,6 @@ test("a page error, a console error, and an API response of 4xx each fail the si
   const pages = {
     thrown: `<html><body><h1>Week 10</h1><script>throw new Error("boom")</script></body></html>`,
     logged: `<html><body><h1>Week 10</h1><script>console.error("bad data")</script></body></html>`,
-    // The site server stands in the place of the API, so the call needs no CORS. It has no /api/grade, so it gets a 404.
     called: `<html><body><h1>Week 10</h1><script>fetch("/api/grade", { method: "POST" })</script></body></html>`,
   };
   const features: SmokeFeature[] = [
@@ -447,10 +441,6 @@ test("a page error, a console error, and an API response of 4xx each fail the si
   );
 });
 
-/*
- * The page has the viewport meta that Next writes for SITE_VIEWPORT. WebKit logs the key interactive-widget.
- * That one message must not fail the size. A different console error must still fail the size.
- */
 const VIEWPORT_PAGE = `<html><head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 </head><body style="margin:0;background:#fff;color:#111">
@@ -473,7 +463,6 @@ test("a WebKit size with only the viewport key console message passes and anothe
   ]);
 });
 
-/* A stand-in API on a free port. It answers each path with a 200 and allows each origin, so only the guard can fail a call. */
 async function standInApi(): Promise<{ url: string; close: () => Promise<void> }> {
   const server = createServer((request, response) => {
     response.setHeader("access-control-allow-origin", "*");
@@ -491,7 +480,6 @@ test("two runs at the same time each call only their own API, and a call to the 
   const [apiA, apiB] = [await standInApi(), await standInApi()];
   const call = (api: string) =>
     `<html><body><h1>Week 10</h1><script>fetch("${api}/health")</script></body></html>`;
-  // The page of run A calls the API of run B. The page of run B calls its own API.
   const a = site({ week: call(apiB.url) });
   const b = site({ week: call(apiB.url) });
   const [siteA, siteB] = [await serveDir(a.dir), await serveDir(b.dir)];
@@ -512,8 +500,6 @@ test("two runs at the same time each call only their own API, and a call to the 
 });
 
 test("a failed image of another host is no error, because the page swaps it, but a missing file of the site fails the run", async () => {
-  // The host stands in for an image host such as the CDN of Sleeper. The name .invalid never resolves, so each image fails.
-  // A local server cannot stand in, because a call to a local server that is not of the run fails the run.
   const image = (src: string) =>
     `<html><body><h1>Week 10</h1><img src="${src}" alt="" onerror="this.dataset.fallback = 1"></body></html>`;
   const features: SmokeFeature[] = [
@@ -543,4 +529,18 @@ test("the build value of Trades closed comes from the generated client values, n
   expect(tradesClosedOf(file)).toBe(false);
   writeFileSync(file, "export const clientValues = {};\n");
   expect(() => tradesClosedOf(file)).toThrow(/no tradesClosed value/);
+});
+
+test("a click that opens a sheet ends with the sheet at rest, so a click on a link of the sheet fits the 3 s of the next action", async () => {
+  const menu = bullet(
+    "Open the menu",
+    [
+      'bin/verify browser click --role button --name "Open the menu"',
+      'bin/verify browser click --role link --name "Power Rankings"',
+    ],
+    { sizes: ["phone"] },
+  );
+  const { result, lines } = await smoke({ week: SHEET_PAGE }, [week([menu])]);
+  expect(lines).toContain("ok: Week report 390x660 webkit: Open the menu at /week/");
+  expect(result.failures).toEqual([]);
 });

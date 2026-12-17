@@ -16,7 +16,6 @@ from league.provider.raw import RawRoster, RawTransaction, RawWeek
 from league.ranks import OUT_STATUSES
 from waiver.tunables import FLOOR_WEEKS, NEED_SHARE
 
-# Sleeper marks a claim that won as complete and a claim that lost as failed.
 CLAIM_RESULTS = {"complete": True, "failed": False}
 
 
@@ -26,7 +25,6 @@ def bid_history(root: Path, raw: RawWeek, week: int) -> list[WaiverClaim]:
     claims = []
     for past in range(1, week):
         path = history_week_dir(root, past) / "transactions.json"
-        # A week that is not saved has no claims, so a gap lowers the floor and never makes a claim wrong.
         if path.exists():
             claims += _claims([RawTransaction.model_validate(t) for t in json.loads(path.read_text())], positions)
     return claims + _claims(raw.transactions, positions)
@@ -39,7 +37,6 @@ def _claims(transactions: list[RawTransaction], positions: dict[str, str | None]
             roster_id=roster_id,
             position=positions.get(player_id),
             week=t.leg,
-            # A claim with no bid set is a $0 claim.
             bid=(t.settings.waiver_bid if t.settings else None) or 0,
             won=CLAIM_RESULTS[t.status],
         )
@@ -70,7 +67,6 @@ def price_players(
     """Each player of `players` with his price after week `week`. A bidder is every roster, the viewer's too."""
     bidders = _bidders(raw)
     teams = {r.roster_id: r.team for r in bidders}
-    # Only the dedicated slots count. A FLEX slot takes any of several positions, so no one position needs it.
     slots = Counter(raw.league.roster_positions)
     return [
         p.model_copy(update={"price": _price(p, bidders, slots[p.position], week,
@@ -81,10 +77,8 @@ def price_players(
 
 def _price(player: WaiverPlayer, bidders: list[Bidder], slots: int, week: int, last_like: LastLike | None) -> WaiverPrice:
     top = max((_expected_bid(r, player, slots) for r in bidders), key=lambda b: b.amount)
-    # The last like him is the most recent win at the position. Only a win in weeks N-2 to N sets the floor.
     past = last_like.bid if last_like is not None and last_like.week > week - FLOOR_WEEKS else None
     ceiling = max(r.budget_left for r in bidders)
-    # The smallest whole dollar above the top expected bid, and above the recent win at the position.
     floor = max(math.floor(top.amount), past if past is not None else 0) + 1
     bid = min(floor, ceiling)
     n = Nums()
@@ -126,7 +120,6 @@ def _last_like(
 def _expected_bid(bidder: Bidder, player: WaiverPlayer, slots: int) -> ExpectedBid:
     need = bidder.healthy[player.position] < slots
     share = NEED_SHARE["need" if need else "covered"]
-    # The share and the board score are each at most 1, so the bid never exceeds the budget left.
     return ExpectedBid(bidder=bidder, need=need, amount=bidder.budget_left * share * player.board_score)
 
 
@@ -139,7 +132,6 @@ def _bidders(raw: RawWeek) -> list[Bidder]:
     users = {u.user_id: u for u in raw.users}
     bidders = []
     for roster in sorted(raw.rosters, key=lambda r: r.roster_id):
-        # A roster with no players has None in rosters.json.
         entries = [raw.players.get(pid) or {} for pid in roster.players or []]
         healthy = Counter(e.get("position") for e in entries if e.get("injury_status") not in OUT_STATUSES)
         bidders.append(Bidder(roster_id=roster.roster_id, team=team_name(users[roster.owner_id]),

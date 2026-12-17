@@ -93,17 +93,11 @@ def test_the_score_reads_the_weights_50_33_17():
 
 
 @pytest.mark.parametrize("parts, letter", [
-    # Every part in full gives 100, an A. There is no A+: a report card tops out at A.
     (GradeParts(projection=1, production=1, depth=1), "A"),
-    # Projection and production in full give 83, an A.
     (GradeParts(projection=1, production=1, depth=0), "A"),
-    # Projection and depth in full give 67, a B.
     (GradeParts(projection=1, production=0, depth=1), "B"),
-    # Projection in full gives 50, a C. A B needs 55.
     (GradeParts(projection=1, production=0, depth=0), "C"),
-    # Production and depth in full give 50, a C.
     (GradeParts(projection=0, production=1, depth=1), "C"),
-    # Production in full gives 33, under the edge of C.
     (GradeParts(projection=0, production=1, depth=0), "D"),
 ])
 def test_a_score_at_a_band_edge_from_known_parts_reads_that_band(parts, letter):
@@ -116,7 +110,6 @@ def test_a_score_at_a_band_edge_from_known_parts_reads_that_band(parts, letter):
     (1, False, "deep"),
     (0, False, "fine"),
     (0, True, "thin"),
-    # A hole wins over depth: a slot no one above the line fills reads thin.
     (2, True, "thin"),
 ])
 def test_each_depth_word(spares, hole, word):
@@ -196,7 +189,6 @@ def test_with_no_regular_week_left_the_value_reads_the_weeks_through_the_last_se
 def test_a_player_with_a_cold_month_and_a_high_projection_ahead_ranks_high(fixture_raw_dir, fixture_history_root):
     snapshot = _snapshot(fixture_raw_dir, fixture_history_root)
     rostered = [pid for roster in snapshot.rosters.values() for pid in roster if snapshot.players[pid].position == "WR"]
-    # The coldest wide receiver on a roster by the analyzer's points per game over the last weeks.
     cold = min(rostered, key=lambda pid: (snapshot.lineup_value(pid), pid))
     ahead = _ahead(load_raw(fixture_raw_dir))
     ahead = {week: {**projections, cold: 99.0} for week, projections in ahead.items()}
@@ -211,7 +203,6 @@ def test_a_player_with_no_projection_ahead_has_no_rank():
 
 def test_a_starter_out_with_a_projection_ahead_is_no_hole(fixture_raw_dir, fixture_history_root):
     snapshot = _snapshot(fixture_raw_dir, fixture_history_root)
-    # Roster 1 starts 10229 at WR with the status Out and no return week on file.
     assert snapshot.players["10229"].injury_status == "Out"
     history = _history(fixture_raw_dir, fixture_history_root)
     inputs = SeasonInputs(snapshot=snapshot, projections_ahead=_roster_ahead(snapshot, 1), history=history)
@@ -223,7 +214,6 @@ def test_a_starter_out_with_a_projection_ahead_is_no_hole(fixture_raw_dir, fixtu
 def test_a_starter_with_no_projection_ahead_is_a_hole(fixture_raw_dir, fixture_history_root):
     snapshot = _snapshot(fixture_raw_dir, fixture_history_root)
     ahead = _roster_ahead(snapshot, 1)
-    # 8183 is the only QB of roster 1, so with no projection his slot is a hole.
     for projections in ahead.values():
         del projections["8183"]
     history = _history(fixture_raw_dir, fixture_history_root)
@@ -243,7 +233,6 @@ def test_the_season_points_per_game_count_the_weeks_with_a_stat_line():
     history = History(week=3, weeks={
         1: _past(1, {"a": 10.0, "b": 30.0}, {"a": "WR"}),
         2: _past(2, {"a": 20.0}, {"a": "WR"}),
-        # A stat line with no points counts 0 in the sum and one week in the count.
         3: _past(3, {}, {"a": "WR"}),
     })
     assert season_points_per_game(history) == {"a": 10.0}
@@ -251,7 +240,6 @@ def test_the_season_points_per_game_count_the_weeks_with_a_stat_line():
 
 def test_a_player_with_no_stat_line_counts_0_points_per_game(fixture_raw_dir, fixture_history_root):
     history = _history(fixture_raw_dir, fixture_history_root)
-    # b has points on a roster but no stat line in any week, so he has no points per game.
     history.weeks[1].points["b"] = 30.0
     assert "b" not in season_points_per_game(history)
 
@@ -259,7 +247,6 @@ def test_a_player_with_no_stat_line_counts_0_points_per_game(fixture_raw_dir, fi
 def test_a_roster_that_scored_a_lot_but_projects_low_ranks_higher(fixture_raw_dir, fixture_history_root):
     snapshot = _snapshot(fixture_raw_dir, fixture_history_root)
     ahead = _ahead(load_raw(fixture_raw_dir))
-    # Roster 1 projects low: each of its players projects 0.1 a week.
     ahead = {week: {**projections, **{pid: 0.1 for pid in snapshot.rosters[1]}} for week, projections in ahead.items()}
     before = roster_parts(SeasonInputs(snapshot=snapshot, projections_ahead=ahead,
                                        history=_history(fixture_raw_dir, fixture_history_root)))[1]
@@ -283,7 +270,6 @@ def _reads(raw_dir, root):
 def test_the_depth_part_puts_the_lowest_depth_total_at_0_and_the_highest_at_1(fixture_raw_dir, fixture_history_root):
     reads = _reads(fixture_raw_dir, fixture_history_root)
     totals = {rid: read.depth_total() for rid, read, _ in reads}
-    # The fixture rosters differ in depth, so the league read has a low end and a high end.
     assert min(totals.values()) < max(totals.values())
     depth = {rid: read.parts(league).depth for rid, read, league in reads}
     assert all(depth[rid] == 0.0 for rid in totals if totals[rid] == min(totals.values()))
@@ -308,9 +294,7 @@ def _slot(position, rank, depth="fine"):
 @pytest.mark.parametrize("slots, read", [
     ([_slot("QB", 11), _slot("RB", 3), _slot("WR", 11), _slot("TE", 2)], "Strong at RB and TE. Soft at QB and WR."),
     ([_slot("QB", 1, "deep"), _slot("RB", 2), _slot("WR", 3), _slot("TE", 6)], "Strong at QB, RB, and WR. Deep at QB."),
-    # A thin position is a hole, so it reads thin and never soft too.
     ([_slot("QB", 5), _slot("RB", 6), _slot("WR", 12, "thin"), _slot("TE", 7)], "Thin at WR."),
-    # One star cannot make a position with a hole strong, so a thin position never reads strong either.
     ([_slot("QB", 5), _slot("RB", 6), _slot("WR", 3, "thin"), _slot("TE", 7)], "Thin at WR."),
     ([_slot("QB", 5), _slot("RB", 6, "stacked"), _slot("WR", 4), _slot("TE", 7)], "Deep at RB."),
     ([_slot("QB", 5), _slot("RB", 6), _slot("WR", 4), _slot("TE", 7)], "Middle of the league at every position."),

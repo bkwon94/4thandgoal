@@ -1,9 +1,3 @@
-/**
- * The Suggestion chips above the ask box: "More" leads one row, then the 3 Suggestions of Your team, each with only a
- * short name of its Topic. A first tap on a chip shows the full name and the fact in a strip under the row, and a second
- * tap opens the Topic. "More" opens the list of all 14 Topics from its pill, so no Topic is ever out of reach. Until the
- * picks are in, 3 quiet placeholder chips hold their place.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -16,11 +10,8 @@ import { closeKeyboard, keepFocus } from "./keyboard-tap";
 import { FAST, GLIDE, QUICK, STAGGER, fadeIn, morphId, staggerOf } from "./motion";
 import { openTopics, type Topic } from "./topics";
 
-/* A chip keeps its place when the row changes: a chip that leaves fades out, and the others glide to their new place. */
 const CHIP_GLIDE = { type: "spring", bounce: 0, duration: 0.4 } as const;
 
-/* One Suggestion chip. A chip that leaves, such as a tapped chip while it morphs into its question, hides from a screen
-   reader and takes no second tap, so a quick double tap never opens its Topic twice. */
 function SuggestionChip({
   onClick,
   className,
@@ -54,32 +45,23 @@ export function Suggestions({
   askFirst,
   tradesClosed = false,
 }: {
-  // null until the browser reads the day, so the placeholder chips show in place of the chips.
   picks: string[] | null;
   facts: Record<string, string>;
   moreOpen: boolean;
   onMore: (open: boolean) => void;
   onPick: (key: string) => void;
-  // The front door asks for the passphrase before the first tap shows a fact. It returns true when it took the tap, and
-  // it runs `then` once the manager types the passphrase.
   askFirst?: (then: () => void) => boolean;
-  // With Trades closed, a trade Topic gets no chip and no row in "More".
   tradesClosed?: boolean;
 }) {
   const off = useMotionOff();
   const offered = openTopics(tradesClosed);
   const stripId = useId();
-  // The key of the chip whose fact shows in the strip. The tap is the reveal, not a long press: a long press is hard to
-  // find on the web, and it fights the text callout of iOS (decision 02).
   const [shown, setShown] = useState<string | null>(null);
-  // A pick keeps the focus through the press, so the dock holds still until the click lands. Then the keyboard closes.
   const pick = (key: string) => {
     setShown(null);
     onPick(key);
     closeKeyboard();
   };
-  // The first tap shows the fact and keeps the keyboard, as "More" does. The second tap on the same chip opens it.
-  // The strip takes the place of the "More" panel, so a chip tap closes the panel.
   const reveal = (key: string) => {
     setShown(key);
     if (moreOpen) onMore(false);
@@ -92,22 +74,12 @@ export function Suggestions({
   const topics = (picks ?? [])
     .map((key) => offered.find((topic) => topic.key === key))
     .filter((topic): topic is Topic => !!topic);
-  // The strip shows only while its chip is in the row and the "More" panel is shut.
   const strip = moreOpen ? undefined : topics.find((topic) => topic.key === shown);
-  // The strip keeps its last Topic while it closes, so its text holds still until the panel is shut.
   const kept = useRef(strip);
   if (strip) kept.current = strip;
   const stripShown = strip ?? kept.current;
   return (
-    // No gap here: the strip and the panel each carry their own 8px above, so a shut strip adds no height to the foot.
-    // The root is the Collapsible of the "More" panel.
     <Collapsible open={moreOpen} className="flex flex-col">
-      {/* The row is one line at every state of the Thread, so the Thread gets the screen (decision 02). A chip shows
-          only a short name of its Topic, and each pill keeps a full 16px side pad, so the text never touches its border.
-          A narrow screen may not fit "More" and 3 chips, so the row scrolls sideways and a chip may wait past the right
-          edge until a swipe. A chip never shrinks and never cuts its name. The bleed keeps the last chip clear of the
-          gutter. The 4px pad above and below gives the press scale and the focus ring room in the scroll box, and the negative
-          margin keeps the row one 44px chip high. */}
       <div
         role="group"
         aria-label="Suggestions"
@@ -116,8 +88,7 @@ export function Suggestions({
       >
         <CollapsibleTrigger
           onMouseDown={keepFocus}
-          // A press of a ui-sdk trigger moves the focus to it, which closes the keyboard. The default stays prevented, so
-          // the part skips its press, and the open state of the root still sets aria-expanded.
+          // WARNING: A ui-sdk trigger press moves the focus and closes the phone keyboard, so onClick prevents the default.
           onClick={(event) => {
             event.preventDefault();
             setShown(null);
@@ -133,8 +104,6 @@ export function Suggestions({
           />
         </CollapsibleTrigger>
         {picks === null && (
-          // The placeholders hold the size of a chip, with one still bar for the name. They do not pulse, so the dock
-          // stays quiet for the moment until the chips land.
           <div aria-hidden className="contents">
             {[0, 1, 2].map((index) => (
               <div
@@ -153,9 +122,7 @@ export function Suggestions({
               key={topic.key}
               type="button"
               layout={!off}
-              // The chip and the question of its Answer share one id, so a tap morphs the chip into the question.
               layoutId={off ? undefined : morphId(topic.key)}
-              // The name leads the label, so a voice command by the name finds the chip, and the fact follows it.
               aria-label={`${topic.name}: ${facts[topic.key]}`}
               aria-expanded={strip?.key === topic.key}
               aria-controls={stripId}
@@ -185,9 +152,6 @@ export function Suggestions({
           ))}
         </AnimatePresence>
       </div>
-      {/* The strip grows the foot from 0 to its height in the grow panel, so the row above it rises with it and never
-          jumps, and its text comes into focus from a soft blur. Each chip names the strip, so the strip is a Collapsible
-          with no trigger of its own: one ui-sdk trigger cannot carry the open state of each chip. */}
       <Collapsible open={!!strip} render={<div id={stripId} />}>
         <CollapsiblePanel grow>
           {stripShown && (
@@ -199,11 +163,8 @@ export function Suggestions({
                 onClick={() => pick(stripShown.key)}
                 className="press door-sheen min-h-touch gap-sp-3 rounded-tile border-door-hair bg-card px-sp-4 py-sp-2 hover-fine:bg-raised relative flex w-full items-center border text-left transition-[background-color,border-color,transform] duration-150"
               >
-                {/* A tap on another chip cross-fades the fact in place with a soft blur, both at once and with no move
-                    (Text swap soft). The old fact leaves the flow, so the strip never grows for the overlap. */}
                 <span className="relative min-w-0 flex-1">
                   <AnimatePresence initial={false} mode="popLayout">
-                    {/* The chip shows a short name, so the strip shows the full name of the Topic over its fact. */}
                     <motion.span
                       key={stripShown.key}
                       initial={off ? { opacity: 0 } : { opacity: 0, filter: "blur(2px)" }}
@@ -228,9 +189,6 @@ export function Suggestions({
           )}
         </CollapsiblePanel>
       </Collapsible>
-      {/* The panel opens from the More pill at its top left, so it reads as the pill opening (Morph Navbar). It starts
-          from --scale-large and --distance-micro up with --blur-small, and settles on --duration-fast and
-          --ease-smooth-out. It leaves on --duration-quick to --scale-tiny. Reduced motion opens it with no motion. */}
       <CollapsiblePanel className="door-lift mt-sp-2 rounded-card border-door-hair bg-card motion-safe:data-starting-style:-translate-y-sp-1 origin-top-left overflow-hidden border transition-[opacity,scale,translate,filter] data-ending-style:duration-150 motion-safe:data-ending-style:translate-y-0 motion-safe:data-ending-style:scale-99 motion-safe:data-ending-style:blur-[2px] motion-safe:data-starting-style:scale-96 motion-safe:data-starting-style:blur-[2px] motion-reduce:transition-none">
         <ul
           aria-label="All Topics"
@@ -238,7 +196,6 @@ export function Suggestions({
         >
           {offered.map((topic, index) => {
             const fact = facts[topic.key];
-            // A live Topic opens with the API. Until then its row shows, so no Topic is missing, but it takes no tap.
             const ready = fact !== undefined;
             return (
               <motion.li
@@ -256,7 +213,6 @@ export function Suggestions({
                   onClick={() => pick(topic.key)}
                   className="press min-h-touch gap-sp-0 rounded-tile px-sp-3 py-sp-2 hover-fine:enabled:bg-raised flex w-full flex-col items-start justify-center text-left transition-[background-color,border-color,transform] duration-150 disabled:cursor-default"
                 >
-                  {/* The name over its fact, as on a chip, so a long fact never cuts its number. */}
                   <span
                     data-topic-name=""
                     className={`text-body leading-tight font-semibold ${ready ? "text-ink" : "text-mute"}`}

@@ -1,7 +1,3 @@
-/**
- * Tests for the Trade block strip of Find mode, with the real week 10 roster of Bo Girds: the players it lists, a tap
- * on and off, the cap of 3, the find body, and the life of the block. fetch is a test stub that sends a real stream.
- */
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
 import "@cpc/design/ui/sheet-jsdom";
@@ -10,7 +6,6 @@ import type { Team } from "../lib/api";
 import { lastName } from "./trade-block";
 import { TradeFinder } from "./trade-finder";
 
-/* Bo Girds is roster 6. Two more teams give the strip another roster for a team change and a partner to pick. */
 const OTHER: Team = {
   roster_id: 10,
   team: "Lil Fridge",
@@ -37,10 +32,8 @@ const TEAMS: Team[] = [THIRD, teamBoGirds, OTHER];
 
 const fetchStub = mock();
 
-/* One part of the find stream as a `data:` line. */
 const line = (part: unknown) => new TextEncoder().encode(`data: ${JSON.stringify(part)}\n\n`);
 
-/* A find stream that sends its first step and holds, so the find still runs while the test taps. */
 function heldStream() {
   let controller!: ReadableStreamDefaultController<Uint8Array>;
   const body = new ReadableStream<Uint8Array>({ start: (c) => void (controller = c) });
@@ -71,10 +64,8 @@ function renderFinder(asker: number) {
 }
 
 const findButton = () => screen.getByRole("button", { name: "Find a Trade" });
-/* The body of each find that the page posted. */
 const bodies = () => fetchStub.mock.calls.map(([, init]) => JSON.parse(init.body));
 
-/* Picks a row of the partner sheet by its name, and waits for the sheet to close. */
 async function pickPartner(name: RegExp) {
   fireEvent.click(screen.getByRole("button", { name: /Trade with/ }));
   const rows = within(await screen.findByRole("list", { name: "Partners" })).getAllByRole("button");
@@ -83,9 +74,7 @@ async function pickPartner(name: RegExp) {
 }
 
 const strip = () => screen.getByRole("group", { name: "Trade block" });
-/* One toggle of the strip by its accessible name, such as "Kenneth Walker III, RB". */
 const toggle = (name: string) => within(strip()).getByRole("button", { name });
-/* The accessible names of the toggles of the strip, in the order of the strip. */
 const names = () =>
   within(strip())
     .getAllByRole("button")
@@ -119,7 +108,6 @@ describe("Trade block", () => {
       "Zay Flowers, WR",
       "Trey McBride, TE",
     ]);
-    // Each item shows the headshot, the last name, and the position.
     const walker = toggle("Kenneth Walker III, RB");
     expect(walker.querySelector("img")?.getAttribute("src")).toBe(
       "https://sleepercdn.com/content/nfl/players/8151.jpg",
@@ -129,7 +117,6 @@ describe("Trade block", () => {
 
   it("shows visible text that is not empty on each toggle, so an agent that reads the text names each one (AT-35)", () => {
     renderFinder(6);
-    /* The text a reader sees: each text node outside an aria-hidden part and outside the sr-only class. */
     const visibleText = (element: Element): string =>
       [...element.childNodes]
         .map((node) => {
@@ -206,7 +193,6 @@ describe("Trade block", () => {
     expect(screen.getByText("Trade block · tap a pick to take it off")).toBeTruthy();
     expect(screen.queryByText(FULL)).toBeNull();
 
-    // The reader has scrolled to the end of the roster before the 4th tap.
     const viewport = container.querySelector<HTMLElement>(
       "[data-slot=scroll-area-viewport]",
     ) as HTMLElement;
@@ -222,7 +208,6 @@ describe("Trade block", () => {
     expect(screen.getByText(FULL)).toBeTruthy();
     expect(viewport.scrollLeft).toBe(0);
 
-    // A pick taken off frees a place, and the reason goes.
     fireEvent.click(toggle("Zay Flowers, WR"));
     expect(screen.queryByText(FULL)).toBeNull();
     expect(screen.getByText("2 of 3")).toBeTruthy();
@@ -270,7 +255,6 @@ describe("Trade block", () => {
     expect(names()).toEqual(["Josh Allen, QB"]);
     expect(screen.getByText("0 of 3")).toBeTruthy();
 
-    // A pick of the first team again starts from an empty block too.
     view.rerender(
       <TradeFinder
         teams={TEAMS}
@@ -291,7 +275,6 @@ describe("Trade block", () => {
     fireEvent.click(toggle("Kenneth Walker III, RB"));
     const stream = heldStream();
     fireEvent.click(findButton());
-    // The wait takes the place of the hero, so no toggle of the strip takes a tap while the find runs.
     await waitFor(() => expect(screen.queryByRole("group", { name: "Trade block" })).toBeNull());
     stream.end(findResponse);
     await waitFor(() => expect(screen.getByRole("group", { name: "Trade block" })).toBeTruthy());
@@ -315,7 +298,6 @@ describe("Trade block", () => {
         locked
       />,
     );
-    // A toggle of the group stays in the tab order while it is off, so a screen reader still finds it, and says it is off.
     within(strip())
       .getAllByRole("button")
       .forEach((button) => expect(button.getAttribute("aria-disabled")).toBe("true"));

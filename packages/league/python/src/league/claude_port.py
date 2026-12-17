@@ -7,7 +7,6 @@ from typing import Protocol
 from pydantic import BaseModel
 
 
-# The port sits in the provider layer beside claude_errors, so a module of any layer above can take a Writer.
 class Writer(Protocol):
     def parse(
         self, content: str | list[dict], output_model: type[BaseModel], system: str | None = None,

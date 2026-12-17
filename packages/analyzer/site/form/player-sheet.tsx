@@ -1,7 +1,3 @@
-/**
- * The picker "Gets": the sheet that adds the players one side gets, with a tab for each other team, a search, and the position chips.
- * A tap on a row toggles a check at once, so each way out of the sheet keeps the picks.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -18,27 +14,21 @@ import type { Get } from "../lib/trade";
 import { cn } from "@cpc/design/lib/utils";
 import { Sheet } from "./sheet";
 
-/* The chips of the picker. All shows every player, so a kicker still shows under All. */
-export const POSITIONS = ["All", "QB", "RB", "WR", "TE", "DEF"] as const;
+const POSITIONS = ["All", "QB", "RB", "WR", "TE", "DEF"] as const;
 type Position = (typeof POSITIONS)[number];
 
-/* Another side of the trade that this side can get a player from: its id and its team. */
-export type Source = { sideId: number; team: Team };
+type Source = { sideId: number; team: Team };
 
 type PlayerSheetProps = {
   open: boolean;
-  // The heading of the side that gets the players, such as "Your Team".
   title: string;
   sources: Source[];
-  // The players this side gets now.
   gets: Get[];
-  // The player ids that another side already gets, each with the name of that team. A player goes to one team only.
   elsewhere: Map<string, string>;
   onToggle: (get: Get) => void;
   onClose: () => void;
 };
 
-/* The pill of a tab or a chip: a touch target, with the brand fill when it is on. */
 const PILL =
   "press min-h-touch min-w-touch flex-none cursor-pointer rounded-pill border px-sp-4 text-meta font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const PILL_ON = "border-accent bg-accent text-on-dark";
@@ -56,7 +46,6 @@ export function PlayerSheet({
   const [tab, setTab] = useState(0);
   const [query, setQuery] = useState("");
   const [position, setPosition] = useState<Position>("All");
-  // A side can leave while the sheet is closed, so the tab falls back to the first source.
   const source = sources[tab] ?? sources[0];
   const needle = query.trim().toLowerCase();
   const players = (source?.team.players ?? []).filter(
@@ -83,8 +72,6 @@ export function PlayerSheet({
         </Button>
       }
     >
-      {/* The tabs pick the team whose players the list shows. The root is one column with the gap of the sheet, so each part
-          keeps its place. The search and the chips apply to each team, so only the list of the open team sits in its panel. */}
       <Tabs
         value={source ? String(source.sideId) : null}
         onValueChange={(next) => {
@@ -113,8 +100,6 @@ export function PlayerSheet({
           onChange={(event) => setQuery(event.target.value)}
           className="min-h-touch rounded-card border-rule bg-card px-sp-3 text-lead text-ink placeholder:text-mute focus-visible:outline-accent w-full border focus-visible:outline-2"
         />
-        {/* The chips filter the list, so they are a toggle group: one Tab stop, and the arrow keys between the chips.
-            One chip always stays on, and All shows every player. */}
         <ToggleGroup<Position>
           aria-label="Position"
           value={[position]}
@@ -128,11 +113,8 @@ export function PlayerSheet({
             </Toggle>
           ))}
         </ToggleGroup>
-        {/* One panel takes the value of the open team and holds its list. */}
         {source && (
           <TabsPanel value={String(source.sideId)} className="gap-sp-3 flex flex-col">
-            {/* The group holds the checked players of this team. A press reports the whole list, so the toggled player is the
-                one id that the list gains or loses. */}
             <CheckboxGroup
               aria-label={source ? `Players of ${source.team.team}` : "Players"}
               value={players.filter((p) => checked(p.player_id)).map((p) => p.player_id)}

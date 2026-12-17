@@ -17,15 +17,11 @@ from league.snapshot import Snapshot
 log = logging.getLogger(__name__)
 
 FACT_PREFIX = "NEWS."
-# The trade deadline rumor lives for days, so the sheet reads only the newest items of the last week.
 NEWS_PER_PLAYER = 2
 NEWS_MAX_AGE = timedelta(days=7)
 NEWS_MAX_CHARS = 300
-# The feed changes within the day, so one hour keeps a read current and spares a second press its calls.
 CACHE_SECONDS = 60 * 60
-# The sources of the feed as a reader knows them. Another source reads as its key in title case.
 SOURCE_NAMES = {"rotoballer": "Rotoballer", "rotowire": "Rotowire", "fantasy_pros": "FantasyPros"}
-# A Bullet that cites a NEWS fact holds one of these words, or the source name of the fact.
 ATTRIBUTION = re.compile(r"(?<![\w-])(?:reported|reports?|per|according to|rumou?rs?|rumou?red)(?![\w-])",
                          re.IGNORECASE)
 SOURCE_IN_TEXT = re.compile(r"^Reported on \S+ by (.+?): ")
@@ -44,8 +40,6 @@ class NewsFeed:
         self.clock = clock
         self.now = now
         self._kept: dict[str, tuple[float, list[dict]]] = {}
-        # One lock per player. The sheets of a press build at the same time, and one player sits on many offers, so
-        # the lock makes the second sheet wait for the first fetch and read it from the cache.
         self._locks: dict[str, threading.Lock] = {}
         self._locks_lock = threading.Lock()
 
@@ -60,7 +54,6 @@ class NewsFeed:
         if kept is not None and self.clock() - kept[0] < CACHE_SECONDS:
             log.info("News of player %s from the cache", player_id)
             return kept[1]
-        # The endpoint is unofficial and can change with no notice, so no failure of it stops a read.
         try:
             items = self.fetch(player_id)
         except Exception:
@@ -71,12 +64,10 @@ class NewsFeed:
         return items
 
 
-# The one feed of the API process, so the cache holds across presses.
 NEWS = NewsFeed()
 
 
 def _published(item: dict) -> datetime | None:
-    # "published" is epoch milliseconds, as a number or a string.
     try:
         return datetime.fromtimestamp(int(item.get("published") or 0) / 1000, UTC)
     except (TypeError, ValueError):
@@ -105,7 +96,6 @@ def news_facts(player_ids: Iterable[str], snapshot: Snapshot, feed: NewsFeed) ->
     for pid in dict.fromkeys(player_ids):
         dated = [(at, item) for item in feed.items(pid) if (at := _published(item)) is not None
                  and now - NEWS_MAX_AGE <= at <= now and (item.get("metadata") or {}).get("description")]
-        # The feed promises no order.
         dated.sort(key=lambda pair: pair[0], reverse=True)
         name = snapshot.players[pid].name if pid in snapshot.players else pid
         for n, (at, item) in enumerate(dated[:NEWS_PER_PLAYER], start=1):

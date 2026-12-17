@@ -1,0 +1,5 @@
+$ expr 1797459478 - 1797459454
+--- stdout
+24
+--- stderr
+exit code: 0

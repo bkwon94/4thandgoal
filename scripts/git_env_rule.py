@@ -14,14 +14,11 @@ from git_env import clean_env
 
 SKIPPED = {"node_modules", ".git", ".venv", ".next", ".scratch", ".pnpm-store", ".claude", "dist", "build", "__pycache__"}
 OWNER = ("scripts/git_env.py", "git_env.clean_env")
-# A copy of the owner, for a folder whose tests cannot import scripts/ with no path hack. Each copy drops every GIT_*.
 COPIES = {"apps/pipeline/tests/": ("apps/pipeline/tests/rule_report.py", "rule_report.clean_git_env")}
 ENV_FUNCTIONS = {"clean_env", "clean_git_env"}
 COPY_NAME = re.compile(r"clean_(?:git_)?env")
-# Only a file with one of these marks can hold a git call, a copy, or a name of the owner env, so the rest go unparsed.
 MARKS = re.compile(r'"git"|GIT_|clean_')
 SUBPROCESS_CALLS = {"run", "check_output", "check_call", "call", "Popen"}
-# Each file whose git calls keep the env of their caller, with the reason.
 KEPT = {
     "scripts/changed_apps.py": "It runs in the hook and reads the staged index of the commit on purpose.",
     "scripts/main_guard.py": "It runs in the hook and reads the branch and the staged paths of the commit on purpose.",

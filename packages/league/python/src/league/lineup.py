@@ -4,6 +4,7 @@ holes and the absences, and the bye covers. The week, the managers, the waiver b
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from decimal import Decimal
 from typing import NamedTuple
 
@@ -12,7 +13,6 @@ from league.ranks import POSITION_ORDER, RANKED_POSITIONS, due_back_week, lineup
 from league.snapshot import Snapshot
 from league.tunables import RETURN_WINDOW_WEEKS
 
-# The positions each flex slot takes. Any other slot takes its own position only.
 FLEX_SLOTS: dict[str, frozenset[str]] = {
     "FLEX": frozenset({"RB", "WR", "TE"}),
     "WRRB_FLEX": frozenset({"RB", "WR"}),
@@ -26,7 +26,6 @@ def allowed_positions(roster_slot: str) -> frozenset[str]:
     return FLEX_SLOTS.get(roster_slot, frozenset({roster_slot}))
 
 
-# Slots that hold players who do not start.
 BENCH_SLOTS = frozenset({"BN", "IR", "TAXI"})
 
 
@@ -88,7 +87,7 @@ def pick_lineup(
 
 
 def fill_slots(
-        roster: list[str], slots: list[str], positions: dict[str, str], points: dict[str, Decimal | float]
+        roster: list[str], slots: list[str], positions: dict[str, str], points: Mapping[str, Decimal | float]
     ) -> list[tuple[str, str | None]]:
     """Each starting slot with the player of the best lineup in it, or None when no player can fill it.
 
@@ -100,7 +99,6 @@ def fill_slots(
 
     def rank(pid: str) -> tuple[Decimal | float, int, str]:
         order = POSITION_ORDER.index(position(pid)) if position(pid) in POSITION_ORDER else len(POSITION_ORDER)
-        # The player id breaks the last tie, so the same roster always gives the same lineup.
         return (-points[pid], order, pid)
 
     pool = sorted(roster, key=rank)
@@ -114,7 +112,6 @@ def fill_slots(
     return filled
 
 
-# The starting slots that strength reads. GLOSSARY.md, "Strength". The flex slots and QB and TE stay out of it.
 STRENGTH_SLOTS = ("RB1", "RB2", "WR1", "WR2")
 
 
@@ -131,11 +128,8 @@ class StartingSlot(NamedTuple):
     name: str
     player: str | None
     rank: int | None
-    # The roster slot it fills, such as "RB" or "FLEX". A FLEX slot reads the line of its player's position.
     roster_slot: str
-    # His return after the trade week. None when he is not out after the trade week. A bye is never an absence.
     absence: Absence | None = None
-    # True when a team in the race gets the player and he has his bye in the trade week. No cover cancels it.
     bye_now: bool = False
 
     def is_hole(self, snapshot: Snapshot) -> bool:
@@ -226,16 +220,14 @@ def _with_absences(starting: list[StartingSlot], bench: list[str], snapshot: Sna
     free = sorted(bench, key=lambda pid: (-lineup_value(snapshot, pid), pid))
     marked = []
     for slot in starting:
-        # A slot with no player or a player below the line is a hole already. K and DEF have no line, so never a hole.
         if slot.player is None or not above_the_line(snapshot, slot.player):
             marked.append(slot)
             continue
-        # The hole read and the lineup value read the same return week, so a player out with no return week counts
-        # as back at the return-by week, past the window, and his slot is a hole.
         if not _out_now(snapshot, slot.player):
             marked.append(slot)
             continue
         week = due_back_week(snapshot, slot.player)
+        assert week is not None
         allowed = allowed_positions(slot.roster_slot)
         cover = None if week > _last_window_week(snapshot) else next(
             (pid for pid in free

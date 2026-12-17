@@ -57,7 +57,6 @@ class JevResponse:
     choices: dict[str, dict[str, float]] = field(default_factory=dict)
 
 
-# The port sits in the provider layer beside the Writer port, so a module of any layer above can take a Jev.
 class Jev(Protocol):
     def ask(self, state: dict, questions: Mapping[str, NoulQuestion | ChoiceQuestion]) -> JevResponse:
         """One request with `state` and every question in `questions`. It gives one answer per key: a Noul key in

@@ -1,8 +1,3 @@
-/**
- * Holds the site side of each package, and src/components/ when it exists, to the rule of ADR 0012: a component takes data and returns markup.
- * It fails on an import of node:fs, the config module, or a lib/data loader, or a read of process.env.
- * A failure names the file and the line.
- */
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, relative } from "node:path";
@@ -12,7 +7,6 @@ import { type Offense, report } from "./rule-report";
 const COMPONENTS_DIR = join(process.cwd(), "src", "components");
 const PACKAGES_DIR = join(process.cwd(), "..", "..", "packages");
 
-/* The site side of each package. A package holds no app layer, so each of its files is held to the rule. */
 function packageSiteDirs(): string[] {
   if (!existsSync(PACKAGES_DIR)) return [];
   return readdirSync(PACKAGES_DIR)
@@ -20,8 +14,6 @@ function packageSiteDirs(): string[] {
     .filter((dir) => existsSync(dir));
 }
 
-/* Every source file under the component tree, tests too, because a test that reaches the config hides a prop the component lacks.
-   Each component now sits in a package, so the app has no src/components/. A folder that comes back there is held to the rule too. */
 function sourceFiles(dir = COMPONENTS_DIR): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -31,11 +23,9 @@ function sourceFiles(dir = COMPONENTS_DIR): string[] {
   });
 }
 
-/* A module name in an import, an export from, a dynamic import, a mock.module, or a require. Only these reach a module. */
 const SPECIFIER =
   /(?:\bfrom|\bimport\s*\(?|\bmock(?:\.module)?\s*\(|\brequire\s*\()\s*["']([^"']+)["']/g;
 
-/* The modules a component must not reach. The match takes the alias and a relative path alike. */
 const BANNED: { ruleId: string; test: (specifier: string) => boolean; fix: string }[] = [
   {
     ruleId: "components/no-fs",
@@ -57,7 +47,6 @@ const BANNED: { ruleId: string; test: (specifier: string) => boolean; fix: strin
 const RULE = "a component takes data and returns markup";
 const ADR = "docs/adr/0012-a-component-takes-data-and-returns-markup.md";
 
-/* The rule takes the path and the source apart from the disk, so a test can run it on one string. */
 function offenses(path: string, source: string): Offense[] {
   const name = basename(path);
   return source.split("\n").flatMap((line, index) => {
@@ -92,7 +81,6 @@ function fileOffenses(file: string): Offense[] {
 
 describe("the component rule", () => {
   it("finds the component tree", () => {
-    // An empty list would pass with no file read.
     expect(packageSiteDirs().flatMap((dir) => sourceFiles(dir)).length).toBeGreaterThan(0);
   });
 
@@ -104,7 +92,6 @@ describe("the component rule", () => {
   });
 
   it("finds no package file that imports the app through the @ alias", () => {
-    // A package sits under each app, so an import of the app turns the order around (ADR 0023).
     const found = packageSiteDirs()
       .flatMap((dir) => sourceFiles(dir))
       .flatMap((file) =>
@@ -143,7 +130,6 @@ describe("the component rule", () => {
   });
 
   it("finds one offense in a component file on disk that imports a loader", () => {
-    // The file goes through the same disk path as the real tree, so a break in the read also fails here.
     const dir = mkdtempSync(join(tmpdir(), "component-rule-"));
     try {
       const file = join(dir, "standings.tsx");

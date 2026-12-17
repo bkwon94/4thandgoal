@@ -1,0 +1,10 @@
+$ cat -t scripts/planted.mk
+--- stdout
+# Copyright (c) 2026 Planted Author.
+# SPDX-License-Identifier: MIT
+
+# print the word planted
+planted:
+^Iecho planted
+--- stderr
+exit code: 0

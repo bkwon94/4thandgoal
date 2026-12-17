@@ -1,10 +1,7 @@
-/**
- * Tests for Next week. They render the week 8 JSON of CPC and read each game card, the Must Watch reason, and the byes.
- * They check what a reader sees, not the class names.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
-import { week8 } from "../fixtures/week-page";
+import { playoff15, week8 } from "../fixtures/week-page";
+import { weekGameNames } from "../parts/bracket-model";
 import { NextWeek } from "./next-week";
 
 afterEach(() => {
@@ -81,5 +78,35 @@ describe("NextWeek", () => {
   it("shows no bye line for a side with no player on bye", () => {
     const chapter = renderNext();
     expect(within(cards(chapter)[4]).queryByText("On bye")).toBeNull();
+  });
+});
+
+describe("NextWeek in a playoff week", () => {
+  it("names the game of each card, so the semifinal and the toilet bowl differ", () => {
+    render(
+      <NextWeek
+        week={playoff15.week}
+        games={playoff15.next}
+        avatars={playoff15.avatars}
+        gameNames={weekGameNames(playoff15.bracket!, 16, 12)}
+      />,
+    );
+    const names = screen
+      .getAllByRole("article")
+      .map((card) => card.firstElementChild!.firstElementChild!.textContent);
+    expect(names).toEqual([
+      "Semifinal",
+      "Semifinal",
+      "5th place",
+      "Toilet bowl, round 2",
+      "Toilet bowl, round 2",
+      "7th place",
+    ]);
+  });
+
+  it("keeps the cards of a regular week with no game name", () => {
+    render(<NextWeek week={week8.week} games={week8.next} avatars={week8.avatars} />);
+    for (const card of screen.getAllByRole("article"))
+      expect(card.textContent).not.toMatch(/Semifinal|Toilet bowl|place/);
   });
 });

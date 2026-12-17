@@ -1,7 +1,3 @@
-/**
- * The Ledger of a finder offer: a "You get" and a "You give" column, a row per player with his rank, a trade value
- * total under each column, and one plain line on the gap (decision 17). The near ideas fold under the picks.
- */
 import { ChevronDown } from "lucide-react";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
 import { SMOOTH_OUT } from "@cpc/design/lib/motion";
@@ -12,11 +8,8 @@ import type { NearIdea } from "../lib/analyze-types";
 type Offer = Pick<NearIdea, "sides" | "totals">;
 type Player = Offer["sides"][number]["gives"][number];
 
-/* A gap under this share of the smaller total reads as even, so a trade of 10.2 for 10.0 does not claim a winner. */
 const EVEN_UNDER = 3;
 
-/* The two sides of an offer from the view of the asker: the players he gets and gives, and the trade value total of
-   each, the chart sum of the players that each side gives. A total is null for a week with no chart. */
 export function ledgerOf(offer: Offer, asker: number) {
   const mine = offer.sides.find((side) => side.roster_id === asker) ?? offer.sides[0];
   const theirs = offer.sides.find((side) => side !== mine) ?? offer.sides[1];
@@ -31,9 +24,7 @@ export function ledgerOf(offer: Offer, asker: number) {
   };
 }
 
-/* One plain line on the gap of the two totals, as a whole percent of the smaller one, such as "You get 9% more trade
-   value" for 68.0 against 62.5. No line when a total is missing or 0, because a percent of nothing says nothing. */
-export function gapLine(giveValue: number | null, getValue: number | null): string | null {
+function gapLine(giveValue: number | null, getValue: number | null): string | null {
   if (giveValue === null || getValue === null || giveValue <= 0 || getValue <= 0) return null;
   const more = Math.round(
     (Math.max(giveValue, getValue) / Math.min(giveValue, getValue) - 1) * 100,
@@ -44,8 +35,6 @@ export function gapLine(giveValue: number | null, getValue: number | null): stri
     : `You give ${more}% more trade value`;
 }
 
-/* One player row: the face, the name, then the position, the NFL team, and the rank. The row shows no trade value, so
-   the card stays calm. The full result shows each value. */
 function LedgerRow({ player }: { player: Player }) {
   return (
     <li className="gap-sp-2 flex min-w-0 items-center">
@@ -65,8 +54,6 @@ function LedgerRow({ player }: { player: Player }) {
   );
 }
 
-/* One column: the label with its count, the rows, and the total at the foot. The foot sits at the bottom of the grid
-   cell, so the two totals line up when one column has more rows. */
 function LedgerColumn({
   label,
   players,
@@ -105,7 +92,6 @@ function LedgerColumn({
   );
 }
 
-/* The Ledger block of a card. "You get" leads on the left in the accent, so the gain reads first. */
 export function Ledger({ offer, asker }: { offer: Offer; asker: number }) {
   const view = ledgerOf(offer, asker);
   const gap = gapLine(view.giveValue, view.getValue);
@@ -122,12 +108,10 @@ export function Ledger({ offer, asker }: { offer: Offer; asker: number }) {
   );
 }
 
-/* The count words of a shape for the reader: "You give 2, get 1". */
 function countLine(give: number, get: number): string {
   return `You give ${give}, get ${get}`;
 }
 
-/* One near idea: the shape, the partner, the names of each side, and the one reason it fell short. */
 function NearRow({ idea, asker }: { idea: NearIdea; asker: number }) {
   const view = ledgerOf(idea, asker);
   const names = (players: Player[]) => players.map((player) => player.name).join(", ");
@@ -147,9 +131,6 @@ function NearRow({ idea, asker }: { idea: NearIdea; asker: number }) {
   );
 }
 
-/* The near ideas, folded under the picks as "Close, but not sent · N". The shared Collapsible fades the panel in
-   with a small rise, and the chevron flips, as the Bullets of a card do. The closed panel is hidden, so a keyboard
-   skips its rows. With motion off it opens at once. */
 export function NearIdeas({ near, asker }: { near: NearIdea[]; asker: number }) {
   if (near.length === 0) return null;
   return (

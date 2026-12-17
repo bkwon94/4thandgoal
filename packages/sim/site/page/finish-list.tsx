@@ -1,8 +1,3 @@
-/**
- * The Finish list of The Race: one bar per Finish with its chance, its final record, and its odds of the Goal. A tap on a
- * Finish opens its Paths in place, with the copy of its case, and a second tap closes them. A tap on a Path opens its Week
- * plan in a sheet, and a Finish of a seed opens its own plan.
- */
 "use client";
 
 import { ChevronRight } from "lucide-react";
@@ -25,7 +20,6 @@ import { LABEL, PRESS, oddsText, recordText } from "./format";
 import { type GoalKey, goalName } from "./goals";
 import { type OpenPlan, WeekPlanSheet } from "./week-plan";
 
-/* The odds column is wider when a Finish reads "about 75%", so each row of one list keeps the same columns. */
 const GRID = "grid grid-cols-[5.5rem_1fr_3.25rem] items-center gap-x-sp-3";
 const GRID_ABOUT = "grid grid-cols-[5.5rem_1fr_5.75rem] items-center gap-x-sp-3";
 
@@ -35,8 +29,6 @@ const ROW = cn(
   "transition-[background-color,transform] duration-150 ease-out",
 );
 
-/* A bar that fills to its percent from the left. A Goal change or a What-if moves each bar with the stagger of 40 ms of
-   transitions-dev. Reduced motion sets the fill at once. */
 function FinishBar({ value, index, mine }: { value: number; index: number; mine: boolean }) {
   return (
     <span aria-hidden className="rounded-pill bg-bar-off h-sp-2 block overflow-hidden">
@@ -54,8 +46,6 @@ function FinishBar({ value, index, mine }: { value: number; index: number; mine:
   );
 }
 
-/* `mine` is true for Your team: its bars take the accent and its copy says "you". Another team reads "they" in ink.
-   `onTry` sets the results of a Week plan as a What-if. Only Your team has it, so only its plans show "Try it". */
 export function FinishList({
   sim,
   finishes,
@@ -93,8 +83,6 @@ export function FinishList({
           const key = finishName(finish, winsLeft);
           const expanded = open === key;
           return (
-            // The bar is the trigger of the Collapsible of its Paths. The press picks the bar, and the BarChart sets the
-            // open Finish, so the Collapsible only follows it.
             <Collapsible key={key} open={expanded} onOpenChange={() => {}}>
               <CollapsibleTrigger
                 render={
@@ -125,7 +113,6 @@ export function FinishList({
                   {oddsText(finish.odds, finish.about)}
                 </span>
               </CollapsibleTrigger>
-              {/* The Paths fade in and rise 4 px in the panel. Reduced motion shows them with no motion. */}
               <CollapsiblePanel
                 render={<section aria-label={`Paths at ${key}`} />}
                 className="px-sp-2 pt-sp-1 pb-sp-3 motion-reduce:transition-none"
@@ -168,8 +155,6 @@ const PATH_ROW = cn(
   "transition-[background-color,transform] duration-150 ease-out",
 );
 
-/* The Paths of one Finish under its line, or the one sentence of its case. Each Path with a Week plan is a row that opens
-   it. A Finish of a seed has no Path, so its own plan shows as one row under its sentence. */
 function Paths({
   sim,
   finish,

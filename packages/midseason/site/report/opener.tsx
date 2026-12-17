@@ -1,7 +1,3 @@
-/**
- * The opener of the midseason report, the title race: the title odds of the leaders, then the record leader and its odds.
- * It is the hero of the report page, with the 8px corners of the report, so it holds the level 1 heading of the page. "See the sim" jumps to the finale.
- */
 import { oneDecimal, ordinal } from "@cpc/design/format/format";
 import { Hero } from "@cpc/design/parts/hero";
 import { Rise } from "@cpc/design/parts/rise";
@@ -9,7 +5,6 @@ import { Tile } from "@cpc/design/parts/tile";
 import type { Opener as OpenerFacts } from "../schema/midseason-types";
 import { fullRecord } from "./numbers";
 
-/* The place of the record leader's title odds in the league, such as "6th in title odds". */
 const placeText = (rank: number) => `${ordinal(rank)} in title odds`;
 
 export function Opener({
@@ -21,12 +16,9 @@ export function Opener({
   opener: OpenerFacts;
   season: number;
   week: number;
-  // The fragment link of the sim at the end of the report. Undefined when the page has no sim, so the link hides.
   finaleHref?: string;
 }) {
   const { leaders, record_leader: top } = opener.facts;
-  // The first sentence of the blurb is the lead line of the meta, so the meta holds one or two lines. The rest of the
-  // blurb sits directly under the hero, outside its frame.
   const [lead, ...rest] = opener.blurb?.sentences ?? [];
   return (
     <>
@@ -38,7 +30,6 @@ export function Opener({
         meta={lead?.text}
         stats={
           <Rise step={1} className="w-full">
-            {/* The leaders by title odds, best first. Each tile names the team under its odds. */}
             <ol
               aria-label="Title odds"
               className="gap-sp-2 tablet:grid-cols-3 m-0 grid list-none grid-cols-1 p-0"
@@ -55,7 +46,6 @@ export function Opener({
                 </li>
               ))}
             </ol>
-            {/* The record leader, first in the standings, with its own title odds and their place in the league. */}
             <Tile
               tone="hero"
               label="Record leader"
@@ -68,13 +58,14 @@ export function Opener({
         action={
           finaleHref === undefined ? undefined : (
             <Rise step={2}>
-              {/* A plain fragment link, so a tap jumps to the sim with scripts off too. */}
               <a
                 href={finaleHref}
                 className="min-h-touch gap-sp-1 text-meta tracking-caps text-accent-text hover-fine:underline inline-flex w-fit items-center font-mono leading-tight font-bold uppercase no-underline"
               >
                 See the sim
-                {/* An svg, not a glyph: axe gives no contrast verdict on a lone arrow character, and the floor fails that. */}
+                {
+                  // WARNING: axe gives no contrast verdict on a lone arrow glyph and the floor fails, so the arrow stays an SVG.
+                }
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 16 16"

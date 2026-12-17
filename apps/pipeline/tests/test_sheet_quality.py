@@ -13,7 +13,6 @@ from league.slow_sources import load_slow_sources
 from league.snapshot import load_snapshot
 
 CLIENT = cpc_client()
-# Roster 12 gives Omarion Hampton (LAC, on the chart) to roster 4 for Rome Odunze (CHI, not on the chart).
 HAMPTON, ODUNZE = "12507", "11620"
 
 
@@ -41,7 +40,6 @@ def trade():
 def test_the_sheet_states_the_quality_of_the_nfl_team_of_each_traded_player(make_snap, trade):
     facts = trade_fact_sheet(trade, make_snap())
     hampton = facts[f"{HAMPTON}.nfl_team"]
-    # The Chargers have the fewest expected points per play of the 32 offenses in weeks 1 to 5.
     assert "Omarion Hampton" in hampton.text and "Chargers" in hampton.text
     assert "32nd of 32" in hampton.text and "5 games" in hampton.text
     assert {"32", "5", "-18.82"} <= set(hampton.numbers)
@@ -56,13 +54,11 @@ def test_the_sheet_has_no_nfl_team_fact_when_the_team_stats_file_is_missing(make
 
 def test_a_traded_player_on_the_chart_has_one_fact_with_his_place_and_his_value(make_snap, trade):
     facts = trade_fact_sheet(trade, make_snap())
-    # Hampton holds the top value on the week 6 chart, over all positions.
     assert facts[f"{HAMPTON}.value"].text == "Omarion Hampton is 1st on the chart of week 6, at 68.5."
     assert {"1", "6", "68.5"} <= set(facts[f"{HAMPTON}.value"].numbers)
 
 
 def test_no_fact_text_of_the_sheet_holds_an_inner_word(make_snap, trade):
-    # A tap on a Bullet shows the text of its fact, so no fact of the sheet may hold an inner word (PRD story 55).
     for snap in (make_snap(), make_snap(chart=None)):
         for f in trade_fact_sheet(trade, snap).values():
             assert "trade value" not in f.text.lower() and "return bet" not in f.text.lower(), f.id

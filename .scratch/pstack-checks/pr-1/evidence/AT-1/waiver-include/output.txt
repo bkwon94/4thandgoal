@@ -1,0 +1,8 @@
+$ rg -n -A4 '^include' packages/waiver/python/pyproject.toml
+--- stdout
+47:include = ["src"]
+48-
+49-[tool.uv.build-backend]
+50-module-name = "waiver"
+--- stderr
+exit code: 0

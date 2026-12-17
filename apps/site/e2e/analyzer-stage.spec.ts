@@ -1,7 +1,3 @@
-/**
- * The stage of the analyzer hero on the static export of the current CLIENT.
- * The tests cover the idle stage, the wait, the reveal, and the result, with motion on and with motion off.
- */
 import type { Theme } from "@cpc/design/lib/theme";
 import { favoredSide } from "@cpc/analyzer/lib/favored-side";
 import type { AnalyzeResponse } from "@cpc/analyzer/lib/analyze-types";
@@ -25,18 +21,10 @@ const CORS = {
   "access-control-allow-methods": "GET, POST",
 };
 
-/* The week of the rosters of each recorded trade. The trades and their recorded answers come from the week 10 rosters,
-   and a later trade in the league moves their players, so the spec keeps the rosters of that week. Another client
-   reads its latest week. */
 const TRADE_WEEKS: Record<string, string> = { cpc: "week-10", norcal: "week-10" };
 
-/* The teams of the client, as the teams route of the API gives them, with the rosters of the week of its trades. */
 const TEAMS = rawTeams(CLIENT, TRADE_WEEKS[CLIENT]);
 
-/* The trade on the stage. In cpc it is trade T of the spec: Bo Girds gives Kenneth Walker III to Teehee for Tee Higgins
-   and Bhayshul Tuten. In norcal it is the recorded trade of AT-20: The Mean Machine gives Tyler Allgeier to
-   Mitseeker5000 for Chris Olave and Devin Singletary, the two longest team names, so a long column label must fit.
-   Another client takes its two longest team names, with one player given and two got. */
 function stageTrade(teams: RawTeam[]): {
   team: number;
   with: number;
@@ -56,16 +44,13 @@ function stageTrade(teams: RawTeam[]): {
   };
 }
 
-/* The name of a team of the client. */
 const teamName = (rosterId: number) => TEAMS.find((t) => t.roster_id === rosterId)!.team;
 
-/* The row of a team on the stage of a hero. */
 const rowOf = (page: Page, hero: string, team: string) =>
   page
     .locator(`${hero} [data-mesh-anchor]`)
     .filter({ has: page.locator("[data-stage-team]").getByText(team, { exact: true }) });
 
-/* The headshot tokens of a row: a face or the initials of a face that did not load. The "+N" token is not a face. */
 const tokensOf = (row: ReturnType<typeof rowOf>) => row.locator("[data-mesh-hole][title]");
 
 let server: { url: string; close: () => Promise<void> };
@@ -76,10 +61,6 @@ test.afterAll(async () => {
   await server.close();
 });
 
-/* The analyzer with a stored passphrase, so no dialog covers the page. The teams route answers with the real rosters,
-   and every other call off this machine fails, so no test reaches the live API. `onAnalyze` gets the held POST of the
-   grade, so a test of the reveal can answer it when it chooses. `teamsAfterMs` holds the real rosters back for that
-   long, as a cold teams route of the API does on a first load. */
 async function openAnalyzer(
   page: Page,
   query = "",
@@ -92,8 +73,6 @@ async function openAnalyzer(
     (route) => {
       const request = route.request();
       const path = new URL(request.url()).pathname;
-      // The grade and the search are held: the route answers the preflight and never answers the POST, so the wait
-      // runs for as long as the test samples it. The page closes with the request still open.
       const held = path.endsWith("/analyze") || path.endsWith("/find-stream");
       if (held && request.method() === "OPTIONS")
         return route.fulfill({ status: 204, headers: CORS });
@@ -118,11 +97,9 @@ async function openAnalyzer(
   await expect.poll(() => frames(page)).toBeGreaterThan(0);
 }
 
-/* The count of the frames the mesh drew, which the canvas keeps for this check. */
 const frames = (page: Page) =>
   page.locator(CANVAS).evaluate((el) => Number((el as HTMLCanvasElement).dataset.meshFrames ?? 0));
 
-/* Waits until the mesh draws no frame for half a second, so a shot or a count starts from a mesh at rest. */
 async function settle(page: Page) {
   let before = -1;
   for (let now = await frames(page); now !== before; now = await frames(page)) {
@@ -131,7 +108,6 @@ async function settle(page: Page) {
   }
 }
 
-/* Idle: the mesh holds still, and it pauses out of view and in a hidden tab. */
 test.describe("with motion on", () => {
   test.use({ reducedMotion: "no-preference" });
 
@@ -158,7 +134,6 @@ test.describe("with motion on", () => {
     await openAnalyzer(page);
     await settle(page);
 
-    // Out of view: a resize clears the canvas and owes a frame, and the frame waits until the hero is back in view.
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect(page.locator(HERO)).not.toBeInViewport();
     const away = await frames(page);
@@ -169,7 +144,6 @@ test.describe("with motion on", () => {
     await expect.poll(() => frames(page)).toBeGreaterThan(away);
     await settle(page);
 
-    // A hidden tab: the browser of the test never hides its one tab, so the page reports hidden as a background tab does.
     const shown = await frames(page);
     await page.evaluate(() => {
       Object.defineProperty(document, "hidden", { configurable: true, get: () => true });
@@ -194,8 +168,6 @@ test.describe("with motion on", () => {
   });
 });
 
-/* Idle: each hero text over the mesh reaches 4.5:1. The floor runs with motion off. The idle mesh is the same still mesh
-   either way, so the pixel scan reads idle here. */
 for (const theme of ["dark", "light"] as const) {
   for (const width of [390, 1280]) {
     test(`idle contrast: ${CLIENT} each hero text over the mesh reaches 4.5:1 with a trade on the stage, ${theme} ${width}px (AT-20)`, async ({
@@ -209,7 +181,6 @@ for (const theme of ["dark", "light"] as const) {
         theme,
       );
       const hero = page.locator(HERO);
-      // Idle shows the count of each side, and the row label of each side is a hero text that the scan reads.
       await expect(
         rowOf(page, HERO, teamName(trade.team)).getByText(`${trade.get.length} players`),
       ).toBeVisible();
@@ -230,8 +201,6 @@ for (const theme of ["dark", "light"] as const) {
   }
 }
 
-/* A side with no player yet shows a dashed empty token in place of a count. Its row label sits on the mesh with no
-   count beside it, so it gets its own pixel scan. */
 for (const width of [390, 1280]) {
   test(`idle contrast: ${CLIENT} the placeholder of a side with no player reaches 4.5:1, dark ${width}px (AT-20)`, async ({
     page,
@@ -252,21 +221,14 @@ for (const width of [390, 1280]) {
   });
 }
 
-/* The query of the trade on the stage, so the Stack opens with the trade in it. */
 function stageQuery(): string {
   const trade = stageTrade(TEAMS);
   return `?team=${trade.team}&with=${trade.with}&give=${trade.give.join(",")}&get=${trade.get.join(",")}`;
 }
 
-/* The name of a player of a team of the client. */
 const playerName = (rosterId: number, playerId: string) =>
   TEAMS.find((t) => t.roster_id === rosterId)!.players.find((p) => p.player_id === playerId)!.name;
 
-/*
- * Taps "Grade the Trade" and watches each token of the wait hero on each frame until `count` tokens are at rest: fully
- * opaque, with no move, no scale, and no blur. It gives the time in ms from the tap, whether a token ever moved or blurred,
- * and whether a token ever showed part faded.
- */
 async function tapAndTimeTokens(
   page: Page,
   count: number,
@@ -307,9 +269,6 @@ async function tapAndTimeTokens(
   );
 }
 
-/* Opens trade B of the spec in cpc. The query fills two sides: roster 1 gets 5 from roster 3, and roster 3 gets
-   Bucky Irving. The third side, roster 2, joins through "+", and its gets are picked in the sheets. A manager can change
-   the name of a team in any week, so the function reads each name from TEAMS by roster. */
 async function openTradeB(page: Page) {
   await openAnalyzer(page, "?team=1&with=3&get=11560,1466,2449,3198,4034&give=11584");
   await page.getByRole("button", { name: "Add a team" }).click();
@@ -330,10 +289,6 @@ async function openTradeB(page: Page) {
   await pick("Team Two", teamName(2), ["Ashton Jeanty", "Jeremiyah Love"]);
 }
 
-/*
- * Taps "Grade the Trade" in the page and gives the time in ms from the tap until the wait shows: the stage line
- * "Weighing the sides" is on the screen, and two frames of the wait mesh differ.
- */
 async function tapAndTimeWait(page: Page): Promise<number> {
   const button = page.getByRole("button", { name: "Grade the Trade" });
   await expect(button).toBeEnabled();
@@ -353,7 +308,6 @@ async function tapAndTimeWait(page: Page): Promise<number> {
           );
           const ctx = canvas && canvas.width > 1 ? canvas.getContext("2d") : null;
           if (line?.textContent === "Weighing the sides" && ctx) {
-            // A cheap sum of the canvas: two frames of a moving mesh never sum the same.
             const data = ctx.getImageData(0, 0, canvas!.width, canvas!.height).data;
             let sum = 0;
             for (let k = 0; k < data.length; k += 4)
@@ -369,8 +323,6 @@ async function tapAndTimeWait(page: Page): Promise<number> {
   );
 }
 
-/* Waits until no stage line is mid-swap. A line that fades in for 150 ms has a mixed color for that moment only, as a
-   part that fades in on the load does in `openPage`, so the scan reads the line at rest. The mesh keeps moving. */
 const lineAtRest = (page: Page) =>
   page.evaluate(() =>
     Promise.all(
@@ -381,15 +333,11 @@ const lineAtRest = (page: Page) =>
     ),
   );
 
-/* The count of the frames the mesh of the wait drew. */
 const waitFrames = (page: Page) =>
   page
     .locator(WAIT_CANVAS)
     .evaluate((el) => Number((el as HTMLCanvasElement).dataset.meshFrames ?? 0));
 
-/* The timers of the page can hold for a sample of the wait. While they hold, a timer that comes due waits, and it runs
-   when they let go, as a timer runs late on a loaded runner. A cleared timer does not run. The frames of the mesh do not
-   hold. */
 async function holdableTimers(page: Page) {
   await page.addInitScript(() => {
     const w = window as unknown as { timersHeld: boolean; letTimersGo: () => void };
@@ -418,11 +366,6 @@ async function holdableTimers(page: Page) {
   });
 }
 
-/* One sample of the wait hero for AT-20. The timers of the page hold for the whole sample, so no line of the stage
-   starts to swap or to rise between the check of rest and the read. A render that a timer started before the hold runs
-   first: React runs it in a MessageChannel task, and the task of this wait comes after it. Then each finite animation,
-   such as the rise of a line, ends, and the scan reads the hero. A line that waits for its rise still has opacity 0,
-   so the scan skips it. */
 async function sampleWaitHero(page: Page): Promise<string[]> {
   await page.evaluate(() => {
     (window as unknown as { timersHeld: boolean }).timersHeld = true;
@@ -443,11 +386,6 @@ async function sampleWaitHero(page: Page): Promise<string[]> {
   }
 }
 
-/* A loaded runner checks that the stage line is at rest, and then reads it late, so the next line can start to rise
-   between the check and the read. This init script makes that order sure on each run. It holds the release of each next
-   line, the timer of 50 ms that starts its rise, until the next check of rest, which reads document.getAnimations. At that
-   check it lets the release go and starts a lag of 300 ms, so the check waits that long before the read. The next line
-   rises over 1.5 s, so the read lands early in the rise and not at its end. */
 async function lateRise(page: Page) {
   await page.addInitScript(() => {
     const later = window.setTimeout;
@@ -483,7 +421,6 @@ async function lateRise(page: Page) {
   });
 }
 
-/* The pull of each weight under the mesh now, in the order of the sides, which the canvas keeps for the evidence. */
 const pulls = (page: Page) =>
   page
     .locator(WAIT_CANVAS)
@@ -491,7 +428,6 @@ const pulls = (page: Page) =>
       ((el as HTMLCanvasElement).dataset.meshPulls ?? "").split(",").filter(Boolean).map(Number),
     );
 
-/* Wait: the mesh weighs each side in turn. */
 test.describe("the wait, with motion on", () => {
   test.use({ reducedMotion: "no-preference" });
 
@@ -534,7 +470,6 @@ test.describe("the wait, with motion on", () => {
     `wait dips: ${CLIENT} the mesh dips under each side in turn, about 1.25 s each, 1280px, 8x CPU slowdown (AT-5)`,
     { tag: "@timing" },
     async ({ browser }, info) => {
-      // A page of its own records a video of the wait, which is the recording of AT-5.
       const context = await browser.newContext({
         viewport: { width: 1280, height: 900 },
         reducedMotion: "no-preference",
@@ -543,12 +478,9 @@ test.describe("the wait, with motion on", () => {
       const page = await context.newPage();
       await openAnalyzer(page, stageQuery());
       await settle(page);
-      // The slowdown stands in for the slow runner of CI, where a shot of the wait takes much longer than on a laptop.
       const cdp = await context.newCDPSession(page);
       await cdp.send("Emulation.setCPUThrottlingRate", { rate: 8 });
       await tapAndTimeWait(page);
-      // The page samples the side that pulls hardest at each frame for 5 s, or -1 when no weight pulls, with the time of
-      // the frame. The time comes from the page, so a slow shot from the test neither delays a sample nor skips one.
       const sampled = page.evaluate(
         (canvas) =>
           new Promise<{ at: number; side: number }[]>((done) => {
@@ -569,7 +501,6 @@ test.describe("the wait, with motion on", () => {
           }),
         WAIT_CANVAS,
       );
-      // The test takes a shot at each of the first four dips, while the page samples.
       let shot = 0;
       let last = -1;
       const start = Date.now();
@@ -587,7 +518,6 @@ test.describe("the wait, with motion on", () => {
         await page.waitForTimeout(40);
       }
       const samples = await sampled;
-      // The runs of one side, with the time each starts and ends.
       const runs: { side: number; from: number; to: number }[] = [];
       for (const { at, side } of samples) {
         if (side < 0) continue;
@@ -601,8 +531,6 @@ test.describe("the wait, with motion on", () => {
       await context.close();
       console.log(`wait dips: ${CLIENT}: the recording is ${await page.video()?.path()}`);
       expect(runs.map((r) => r.side).slice(0, 4)).toEqual([0, 1, 0, 1]);
-      // Each full turn in the middle of the sample holds about 1.25 s, from the first frame of one side to the first frame
-      // of the next. The turn starts and ends at a small pull, so each side crosses the cut at the same place in its turn.
       for (const run of runs.slice(1, -1)) {
         const turn = runs[runs.indexOf(run) + 1].from - run.from;
         expect(turn, `side ${run.side} held the weight ${turn} ms`).toBeGreaterThan(1000);
@@ -654,7 +582,6 @@ test.describe("the wait, with motion on", () => {
     },
   );
 
-  /* The mesh moves in the wait, so the scan reads it at least 10 times over 3 s and keeps each failure it finds. */
   async function waitContrast(page: Page, theme: Theme, width: number, shot: string) {
     await holdableTimers(page);
     await page.setViewportSize({ width, height: 900 });
@@ -667,7 +594,6 @@ test.describe("the wait, with motion on", () => {
     while (samples < 10 || Date.now() - start < 3000) {
       failures.push(...(await sampleWaitHero(page)));
       samples++;
-      // Each sample reads a new place of the mesh, so the next one waits until the mesh draws 5 more frames.
       const drawn = await waitFrames(page);
       await expect.poll(() => waitFrames(page)).toBeGreaterThanOrEqual(drawn + 5);
     }
@@ -717,7 +643,6 @@ test.describe("the wait, with motion on", () => {
         await page.setViewportSize({ width, height: 900 });
         await openAnalyzer(page, stageQuery());
         await settle(page);
-        // Idle shows no face, only the count of each side.
         expect(await page.locator(`${HERO} [data-mesh-hole][title]`).count()).toBe(0);
         const { elapsed, moved } = await tapAndTimeTokens(
           page,
@@ -731,7 +656,6 @@ test.describe("the wait, with motion on", () => {
           .screenshot({ path: info.outputPath(`stage-rise-${CLIENT}-${width}.png`) });
         expect(elapsed).toBeLessThanOrEqual(1000);
         expect(moved, "the tokens did not rise").toBe(true);
-        // Each row holds the players its side gets, by name.
         const asker = await tokensOf(rowOf(page, WAIT_HERO, teamName(trade.team))).evaluateAll(
           (els) => els.map((el) => el.getAttribute("title")),
         );
@@ -750,14 +674,12 @@ test.describe("the wait, with motion on", () => {
     async ({ page }) => {
       const trade = stageTrade(TEAMS);
       await page.setViewportSize({ width: 375, height: 900 });
-      // The rosters arrive 2 s after the page opens. The reader taps "Grade the Trade" as soon as it turns on.
       await openAnalyzer(page, stageQuery(), "light", undefined, 2000);
       const { elapsed } = await tapAndTimeTokens(page, trade.get.length + trade.give.length);
       console.log(
         `stage rise cold: ${CLIENT}: the last token at rest ${elapsed.toFixed(0)} ms after the tap`,
       );
       expect(elapsed).toBeLessThanOrEqual(1000);
-      // The stage lines are fixed when the wait starts, so each named line names a real team, manager, or player.
       const lines = new Set<string>();
       for (let t = 0; t < 5600; t += 250) {
         const line = await page.locator(`${WAIT_HERO} .t-think-text:last-child`).textContent();
@@ -787,7 +709,6 @@ test.describe("the wait, with motion on", () => {
       await page
         .locator(WAIT_HERO)
         .screenshot({ path: info.outputPath(`stage-big-${CLIENT}-${width}.png`) });
-      // No row wraps: each row keeps one line, as tall as its touch row.
       const heights = await page
         .locator(`${WAIT_HERO} [data-mesh-anchor]`)
         .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
@@ -796,8 +717,6 @@ test.describe("the wait, with motion on", () => {
     });
   }
 
-  /* The find wait is the grade wait in Find mode: the same hero with its mesh, and StageLines with the running step of
-     the stream. The route holds the find stream, so the wait stays on its first step, and the switch stays locked. */
   test(`finder wait: ${CLIENT} the Find wait shows the hero mesh and the first step in StageLines, and the switch locks on Find a trade, 1280px (AT-32, AT-36)`, async ({
     page,
   }, info) => {
@@ -815,7 +734,6 @@ test.describe("the wait, with motion on", () => {
       `1 of 5 · Reading ${TEAMS.length - 1} teams`,
     );
     await expect(hero.getByRole("status")).toHaveText(`1 of 5 · Reading ${TEAMS.length - 1} teams`);
-    // The switch locks during the wait: a tap on Grade a trade leaves Find a trade checked and the wait on the page.
     await expect(mode.getByRole("radio", { name: "Grade a trade" })).toBeDisabled();
     await expect(mode.getByRole("radio", { name: "Find a trade" })).toBeDisabled();
     await mode.getByRole("radio", { name: "Grade a trade" }).click({ force: true });
@@ -823,7 +741,6 @@ test.describe("the wait, with motion on", () => {
     await expect(hero).toBeVisible();
     await lineAtRest(page);
     await hero.screenshot({ path: info.outputPath(`finder-wait-${CLIENT}-1280.png`) });
-    // The grade wait hero, and the idle hero of Find mode with its find button, are off the page while the find waits.
     expect(await page.locator(WAIT_HERO).count()).toBe(0);
     await expect(page.getByRole("button", { name: "Find a Trade" })).toHaveCount(0);
   });
@@ -846,8 +763,6 @@ test.describe("the wait, with motion off", () => {
     expect((await pulls(page)).every((p) => p === 0)).toBe(true);
   });
 
-  /* The stage line swaps at 2.5 s, so two reads of the canvas at 1 s and 3 s span a swap. The swap of the text sits
-     over the canvas, so it may change the hero but never one pixel of the mesh. */
   for (const [theme, width] of [
     ["light", 375],
     ["dark", 1280],
@@ -903,14 +818,8 @@ test.describe("the stage, with motion off", () => {
   });
 });
 
-/* The read hero of the result, which holds the mesh of the reveal. */
 const READ_HERO = 'section[aria-label="The Read"]';
 
-/* The answer of the local API to the trade on the stage, recorded once from a real grade on 2026-11-17: trade T in cpc
-   (Lean yes, 31 s) and the trade of stageTrade in norcal (Lean yes, 25 s). A test of the reveal plays it to the held
-   grade, so the reveal runs on a real grade. No test makes up a grade, so a client with no recording fails.
-   The local API had no TYPESAFE_API_KEY, so neither grade has a Jev answer. The read of the week 10 chart failed, so
-   each answer lists "chart" as missing and shows the no-values note. */
 const ANSWERS: Record<string, string> = {
   cpc: "analyze-trade-t.json",
   norcal: "analyze-trade-norcal.json",
@@ -930,7 +839,6 @@ function stageAnswer(): { body: string; doc: AnalyzeResponse } {
   return { body, doc: JSON.parse(body) as AnalyzeResponse };
 }
 
-/* The index of the favored side in the order of the read hero, the asker first, or null when no side is favored. */
 function favoredIndex(doc: AnalyzeResponse): number | null {
   const roster = favoredSide(doc);
   if (roster === null) return null;
@@ -940,21 +848,16 @@ function favoredIndex(doc: AnalyzeResponse): number | null {
   return order.findIndex((side) => side.roster_id === roster);
 }
 
-/* The time line of one reveal, in ms of the clock of the machine. Each part is the first frame at which it is at rest:
-   fully opaque and with no move left. Each sample of the mesh holds the flash and the pull of each side at one frame. */
 type Reveal = {
   lean: number | null;
   scale: number | null;
   case: number | null;
   tabs: number | null;
   mesh: { at: number; flash: number; pulls: number[] }[];
-  // The opacity of the root of the result at each frame, for the plain fade of motion off.
   fade: number[];
-  // The largest move in px of the Lean word at any frame.
   leanMove: number;
 };
 
-/* Starts a watch of the reveal in the page. It runs on each frame for 2.5 s after the read hero shows. */
 const watchReveal = (page: Page) =>
   page.evaluate((hero) => {
     const w = window as unknown as { reveal: Promise<unknown> };
@@ -971,7 +874,6 @@ const watchReveal = (page: Page) =>
       const mesh = t.mesh as { at: number; flash: number; pulls: number[] }[];
       const fade = t.fade as number[];
       let shown: number | null = null;
-      // The opacity of an element as the eye sees it: its own times each box above it.
       const seen = (el: Element | null) => {
         let o = 1;
         for (let up = el; up; up = up.parentElement) o *= parseFloat(getComputedStyle(up).opacity);
@@ -981,7 +883,6 @@ const watchReveal = (page: Page) =>
         new DOMMatrixReadOnly(
           getComputedStyle(el).transform === "none" ? undefined : getComputedStyle(el).transform,
         );
-      // A recipe ends its blur at blur(0), which the browser computes as blur(0px), so either counts as sharp.
       const sharp = (el: Element) => ["none", "blur(0px)"].includes(getComputedStyle(el).filter);
       const still = (el: Element | null) =>
         !!el && seen(el) >= 0.99 && Math.abs(matrix(el).f) < 0.5 && sharp(el);
@@ -1020,10 +921,6 @@ const watchReveal = (page: Page) =>
     });
   }, READ_HERO);
 
-/* Starts a watch of the light of the read mesh in each row, in the page. At each frame of the flash and of the dip it
-   sums the light of the canvas inside the box of each row, and 2.5 s after the read hero shows it sums the light of the
-   flat mesh at rest. The light of a pixel is its color times its alpha. A slow frame can skip the top of the flash, so
-   the peak is the highest flash and the deepest dip that a frame drew, not a fixed share. */
 const watchRowLight = (page: Page) =>
   page.evaluate((hero) => {
     const w = window as unknown as { rowLight: Promise<unknown> };
@@ -1052,7 +949,6 @@ const watchRowLight = (page: Page) =>
         });
       };
       const total = (list: number[]) => list.reduce((a, b) => a + b, 0);
-      // A resize clears the canvas until the next frame, so a frame with no light does not count.
       const peakOf = (frames: { amount: number; sums: number[] }[]) =>
         frames
           .filter((f) => total(f.sums) > 0)
@@ -1089,7 +985,6 @@ const rowLightOf = (page: Page) =>
     () => (window as unknown as { rowLight: Promise<unknown> }).rowLight,
   ) as Promise<RowLight>;
 
-/* The light of each row at the peak of the flash, at the deepest dip, and at rest. */
 type RowLight = {
   flash: { flash: number; sums: number[] };
   dip: { pull: number; sums: number[] };
@@ -1101,10 +996,6 @@ const revealOf = (page: Page) =>
     () => (window as unknown as { reveal: Promise<unknown> }).reveal,
   ) as Promise<Reveal>;
 
-/*
- * Opens the stage trade, taps "Grade the Trade", lets the wait run for 1.5 s, then answers the held grade with the
- * recorded answer of that trade. It gives the time the answer went out and the time line of the reveal.
- */
 async function gradeAndReveal(
   page: Page,
   theme: Theme = "dark",
@@ -1122,19 +1013,16 @@ async function gradeAndReveal(
   await page.waitForTimeout(1500);
   await watchReveal(page);
   await alsoWatch?.(page);
-  // The clock starts before the answer goes out, so each time from it is an upper bound.
   const sent = Date.now();
   await held!.fulfill({ status: 200, headers: CORS, contentType: "application/json", body });
   return { sent, reveal: await revealOf(page), doc };
 }
 
-/* Each time of the reveal in ms from the answer, for the log of the evidence. */
 const stamps = (sent: number, r: Reveal) =>
   (["lean", "scale", "case", "tabs"] as const)
     .map((key) => `${key} ${r[key] === null ? "never" : `${r[key]! - sent} ms`}`)
     .join(", ");
 
-/* Reveal: the mesh flashes and dips toward the favored side, and the parts of the read land in order, in about 1 s. */
 test.describe("the reveal, with motion on", () => {
   test.use({ reducedMotion: "no-preference" });
 
@@ -1143,7 +1031,6 @@ test.describe("the reveal, with motion on", () => {
       `reveal order: ${CLIENT} the Lean word lands first, then the scale, then the Case and the side tabs, within about 1 s, ${width}px (AT-10, AT-11)`,
       { tag: "@timing" },
       async ({ browser }, info) => {
-        // At 1280 px a page of its own records a video, which is the recording of AT-11 and AT-12.
         const context = await browser.newContext({
           viewport: { width, height: 900 },
           reducedMotion: "no-preference",
@@ -1187,7 +1074,6 @@ test.describe("the reveal, with motion on", () => {
     console.log(
       `reveal mesh: ${CLIENT}: Lean ${doc.lean}, favored side ${favored === null ? "none" : `${favored} (roster ${favoredSide(doc)})`}`,
     );
-    // The result hero holds the same rows as the wait, one anchor per side in the order of the read, the asker first.
     const order = [...doc.trade.sides].sort(
       (a, b) => Number(b.roster_id === doc.trade.asker) - Number(a.roster_id === doc.trade.asker),
     );
@@ -1219,7 +1105,6 @@ test.describe("the reveal, with motion on", () => {
       "the mesh did not go flat",
     ).toBe(true);
     if (favored === null) {
-      // A Gut call favors no side, so the mesh settles flat with no flash and no dip.
       expect(peak.flash).toBe(0);
       expect(mesh.every((m) => m.pulls.every((p) => p === 0))).toBe(true);
       return;
@@ -1235,8 +1120,6 @@ test.describe("the reveal, with motion on", () => {
       if (i !== favored) expect(pullOf(i), `the mesh dipped under side ${i}`).toBe(0);
   });
 
-  /* The rows stack, so a light that spreads from the center of the favored row reaches the other row too. The flash and
-     the light of the dip must stay in the region of the favored row. */
   for (const [theme, width] of [
     ["light", 375],
     ["dark", 1280],
@@ -1265,7 +1148,6 @@ test.describe("the reveal, with motion on", () => {
     });
   }
 
-  /* The read hero sits on the mesh too, so the pixel scan reads it at the end of the reveal, with the mesh at rest. */
   for (const theme of ["dark", "light"] as const) {
     for (const width of [390, 1280]) {
       test(`reveal contrast: ${CLIENT} each hero text reaches 4.5:1 at the end of the reveal, ${theme} ${width}px (AT-20)`, async ({
@@ -1314,8 +1196,6 @@ test.describe("the reveal, with motion off", () => {
   });
 });
 
-/* Opens the stage trade and answers its grade at once with `body`, the recorded answer by default, then waits for the
-   read hero. With motion off the result shows at rest, so a test reads its layout with no part in flight. */
 async function gradeNow(page: Page, theme: Theme = "dark", body = stageAnswer().body) {
   await openAnalyzer(page, stageQuery(), theme, (route) =>
     route.fulfill({ status: 200, headers: CORS, contentType: "application/json", body }),
@@ -1325,8 +1205,6 @@ async function gradeNow(page: Page, theme: Theme = "dark", body = stageAnswer().
   await expect(page.getByRole("tablist", { name: "The sides" })).toBeVisible();
 }
 
-/* The visible images and player chips of the page below the read hero. The hidden Stack keeps its rows for Edit, so a
-   part that the reader cannot see does not count. */
 const shownBelowHero = (page: Page) =>
   page.evaluate((hero) => {
     const read = document.querySelector(hero)!;
@@ -1342,7 +1220,6 @@ const shownBelowHero = (page: Page) =>
     };
   }, READ_HERO);
 
-/* AT-22: the side tabs are ui-sdk Tabs, so ArrowRight moves the focus and the selection to the next side tab. */
 test.describe("the side tabs", () => {
   for (const width of [375, 768, 1280]) {
     for (const theme of ["light", "dark"] as const) {
@@ -1384,7 +1261,6 @@ test.describe("the result, with motion off", () => {
         });
         await expect(page.getByRole("heading", { name: "The Trade", exact: true })).toHaveCount(0);
         await expect(page.getByRole("group", { name: "The trade", exact: true })).toHaveCount(0);
-        // Each side tab of the result, so no panel hides a list of players.
         for (const tab of await page
           .getByRole("tablist", { name: "The sides" })
           .getByRole("tab")
@@ -1414,7 +1290,6 @@ test.describe("the result, with motion off", () => {
         );
         expect(box.width).toBeGreaterThanOrEqual(44);
         expect(box.height).toBeGreaterThanOrEqual(44);
-        // Edit sits at the right of the heading, on its line.
         expect(box.x).toBeGreaterThan(head.x + head.width);
         expect(box.y).toBeLessThan(head.y + head.height);
         expect(box.y + box.height).toBeGreaterThan(head.y);
@@ -1425,7 +1300,6 @@ test.describe("the result, with motion off", () => {
         await edit.click();
         const stack = page.getByRole("region", { name: "Who gets what" });
         await expect(stack).toBeInViewport();
-        // The Stack holds trade T: each side lists the players it gets.
         const trade = stageTrade(TEAMS);
         for (const id of trade.get)
           await expect(stack.getByText(playerName(trade.with, id), { exact: true })).toBeVisible();
@@ -1438,8 +1312,6 @@ test.describe("the result, with motion off", () => {
     }
   }
 
-  /* The recorded reasons of trade T fit in 3 lines, so the test puts the Case of the same real grade in the place of the
-     reason of the asker, to get a reason past 3 lines. Each other part of the answer stays as recorded. */
   test(`result fold: ${CLIENT} a fairness reason past 3 lines shows 3 lines and More, and a tap shows it in full, 375px (AT-32)`, async ({
     page,
   }, info) => {
@@ -1471,7 +1343,6 @@ test.describe("the result, with motion off", () => {
     const target = (await more.boundingBox())!;
     expect(target.width).toBeGreaterThanOrEqual(44);
     expect(target.height).toBeGreaterThanOrEqual(44);
-    // The short reason of the other side fits, so it shows no More.
     await expect(card.getByRole("button", { name: "More", exact: true })).toHaveCount(1);
     await reason
       .locator("..")

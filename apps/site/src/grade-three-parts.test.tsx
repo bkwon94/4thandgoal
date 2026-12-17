@@ -1,7 +1,3 @@
-/**
- * The test of the three parts of the Roster grade: the tunables, the schema, and the Grade dial.
- * It reads a managers file that still holds the old trade_value part, as a published file does until the next weekly build.
- */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, render, screen, within } from "@testing-library/react";
@@ -12,10 +8,8 @@ import { managersFileSchema } from "@cpc/managers/schema/managers";
 
 afterEach(cleanup);
 
-/* The tunables file of the pipeline. The test sits in the app layer, because a package test reads no file (ADR 0012). */
 const TUNABLES = join(__dirname, "../../../packages/managers/python/src/managers/tunables.py");
 
-/* The weights of GRADE_WEIGHTS as the Python file writes them: each `"key": number` line inside the dict. */
 function pipelineWeights(): Record<string, number> {
   const source = readFileSync(TUNABLES, "utf8");
   const block = source.match(/^GRADE_WEIGHTS = \{([\s\S]*?)^\}/m);
@@ -24,7 +18,6 @@ function pipelineWeights(): Record<string, number> {
   return Object.fromEntries(pairs.map(([, key, value]) => [key, Number(value)]));
 }
 
-/* The old file: its grade parts hold four keys, so the schema must drop trade_value as it reads the file. */
 const OLD_KEYS = (json.managers[0].grade?.parts ?? []).map((part) => part.key);
 const file = managersFileSchema.parse(json);
 

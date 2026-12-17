@@ -1,25 +1,15 @@
-/**
- * The pace of the replay and the motion props of each part. Full motion moves and fades; reduced motion only fades,
- * on the same timeline; a skip shows each part at rest at once.
- */
 import type { TargetAndTransition, Transition } from "framer-motion";
 import { EASE_OUT, INSTANT } from "@cpc/design/lib/motion";
 
 export type Pace = {
-  // True when the reader asks for reduced motion: each beat fades, with no movement (decision 13).
   off: boolean;
-  // True after a skip: each part shows at rest at once.
   still: boolean;
 };
 
-/* The fade of a beat under reduced motion. It is short, so the beat still reads on the same timeline. */
 const FADE = 0.3;
 
-/* A spring with a bounce of 0.3 or less, the cap of decision 13. */
 export const SPRING: Transition = { type: "spring", bounce: 0.25, duration: 0.6 };
 
-/* The props of a part that enters from `from`, such as { x: -24 } or { scale: 0.6 }. Under reduced motion the part only
-   fades in, and after a skip it shows at rest. */
 export function enter(
   pace: Pace,
   from: {

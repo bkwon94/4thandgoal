@@ -1,7 +1,3 @@
-/**
- * Tests for Every game, the game cards of the week page. They render the week 8 JSON of CPC and open a recap with a tap.
- * They check what a reader sees and the button state.
- */
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { AllMatchups } from "./all-matchups";
@@ -19,19 +15,16 @@ function renderGames(managersHref: string | null = "/2026/managers/") {
   return screen.getByRole("region", { name: "Every game" });
 }
 
-/* The head buttons of the game cards. The chevron under each card is a second toggle with its own label. */
 function heads(scope: HTMLElement = document.body) {
   return within(scope)
     .getAllByRole("button")
     .filter((button) => !button.hasAttribute("aria-label"));
 }
 
-/* The game card button that names this team. */
 function gameOf(team: string) {
   return heads().find((button) => button.textContent?.includes(team))!;
 }
 
-/* The recap panel that a game card button opens. */
 function panelOf(button: HTMLElement) {
   return document.getElementById(button.getAttribute("aria-controls") ?? "")!;
 }
@@ -52,7 +45,6 @@ describe("AllMatchups", () => {
     ]);
     for (const button of within(chapter).getAllByRole("button"))
       expect(button.getAttribute("aria-expanded")).toBe("false");
-    // Each card has a chevron toggle under it, bound to the same panel as its head.
     expect(within(chapter).getAllByRole("button", { name: "Show the details" })).toHaveLength(
       buttons.length,
     );
@@ -97,7 +89,6 @@ describe("AllMatchups", () => {
       "Best J. Jacobs 20.2",
       "Records 11-5 · 6-10",
     ]);
-    // Each best-player chip starts with the avatar of its team.
     const [winner, loser] = week8.matchups.find((matchup) => matchup.id === 4)!.sides;
     expect(chips[0].querySelector("img")?.getAttribute("src")).toBe(
       avatarSrc(week8.avatars, winner.team.roster_id),
@@ -106,10 +97,8 @@ describe("AllMatchups", () => {
       avatarSrc(week8.avatars, loser.team.roster_id),
     );
     expect(chips[2].querySelector("img")).toBeNull();
-    // No team name sits in a chip, so its avatar carries the name of its team (AT-33).
     expect(within(chips[0]).getByRole("img", { name: winner.team.name })).toBeTruthy();
     expect(within(chips[1]).getByRole("img", { name: loser.team.name })).toBeTruthy();
-    // The margin line is gone, because the scores and the share bar show it.
     expect(within(panel).queryByText(/^Won by/)).toBeNull();
   });
 
@@ -117,7 +106,6 @@ describe("AllMatchups", () => {
     renderGames();
     const button = gameOf("All You Need Is Love");
     expect(button.textContent).toBe("All You Need Is Love116.83Unsolicited Dak Picks92.55");
-    // Each avatar holds its own image, and the default image waits beside it until the image loads.
     const sides = week8.matchups.find((matchup) => matchup.id === 4)!.sides;
     const srcs = [...button.querySelectorAll("img")].map((img) => img.getAttribute("src"));
     expect(srcs.filter((src) => !src?.endsWith("avatar-default.svg"))).toEqual(
@@ -139,7 +127,6 @@ describe("AllMatchups", () => {
     expect(links).toHaveLength(1);
     expect(links[0].textContent).toBe("Manager page of The Blue Tent");
     expect(links[0].getAttribute("href")).toBe(`/2026/managers/${pick.sides[0].team.roster_id}/`);
-    // The open card takes the brand edge.
     expect(button.closest(".open-card")?.getAttribute("data-open")).toBe("true");
   });
 

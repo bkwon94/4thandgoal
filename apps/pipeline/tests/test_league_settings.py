@@ -32,7 +32,6 @@ def cpc() -> LeagueSettings:
 
 
 def test_the_cpc_sizes_equal_the_old_league_config(cpc):
-    # The values of cornerstone_config() before the League config went away.
     assert cpc.team_count == 12
     assert cpc.playoff_spots == 6
     assert cpc.bye_count == 2
@@ -91,12 +90,10 @@ def test_the_sleeper_adapter_reads_the_cached_league_file_with_no_fetch(tmp_path
 
 
 def test_the_cpc_roster_slots_start_no_kicker(cpc):
-    # CPC has a DEF slot and no K slot, so K leaves the pool and the leaders.
     assert cpc.positions == ("QB", "RB", "WR", "TE", "DEF")
 
 
 def test_a_flex_slot_starts_each_position_it_takes():
-    # A league with no TE slot still starts a TE through its FLEX slots.
     settings = league_settings(_raw(roster_positions=["QB", "RB", "RB", "WR", "WR", "FLEX", "K", "BN"]))
     assert settings.positions == ("QB", "RB", "WR", "TE", "K")
 
@@ -107,7 +104,6 @@ def test_a_league_with_no_def_slot_starts_no_def():
 
 
 def test_the_bracket_reseeds_when_the_league_settings_say_so(cpc):
-    # Sleeper sets playoff_seed_type to 1 for a bracket that reseeds after each round, as CPC does.
     assert cpc.reseed is True
     norcal = Path(__file__).parents[3] / "clients" / "norcal" / "data" / "2026" / "league.json"
     assert league_settings(RawLeague.model_validate_json(norcal.read_text(encoding="utf-8"))).reseed is False

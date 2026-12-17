@@ -1,7 +1,3 @@
-/**
- * Tests for the seen store of the Tour: the key `cpc.tour-seen` in local storage, one read and one write.
- * A blocked store counts as seen, so a browser with no storage never gets the Tour.
- */
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { TOUR_SEEN_KEY, markTourSeen, tourSeen } from "./tour-store";
 

@@ -9,7 +9,6 @@ from sim.season import SetResult, season_sim
 
 SEASON = 2026
 ROSTERS = range(1, 9)
-# A league in its regular season: 2 weeks played, 2 weeks left, as in test_paths.py.
 SCORES = {rid: [100.0 + 7 * rid, 120.0 - 5 * rid] for rid in ROSTERS}
 RECORDS = {rid: (2 + rid % 3, 2 - rid % 3, 220.0 + rid, 200.0 + rid) for rid in ROSTERS}
 REMAINING = {3: [(1, 2), (3, 4), (5, 6), (7, 8)], 4: [(1, 3), (2, 4), (5, 7), (6, 8)]}
@@ -67,7 +66,6 @@ def test_each_result_roots_for_every_other_game_with_both_odds_on_an_open_spot_o
         others = {frozenset(pair) for pair in REMAINING[3] if rid not in pair}
         for key, goal in _card(page).goals.items():
             if key.startswith("seed-") or not _open(page, key):
-                # A seed and a settled Goal hold the tiles only, to keep sim.json small.
                 assert goal.root_for == [] and goal.median_root == []
                 continue
             assert len(goal.root_for) == 4
@@ -110,8 +108,6 @@ def test_a_what_if_of_the_week_keeps_the_odds_of_the_set_result_only():
 
 
 def test_the_tiebreak_gap_shows_only_for_a_close_team_across_the_edge_of_the_goal():
-    # Roster 4 holds the last spot at 3-1 with 300 points. Roster 5 sits just out at 2-2 with 280 points, so it is
-    # within 1 win and 50 points. Roster 6 is out at 2-2 but 60 points behind.
     records = {1: (4, 0, 400.0, 200.0), 2: (4, 0, 390.0, 200.0), 3: (3, 1, 350.0, 200.0), 4: (3, 1, 300.0, 200.0),
                5: (2, 2, 280.0, 200.0), 6: (2, 2, 240.0, 200.0), 7: (0, 4, 200.0, 200.0), 8: (0, 4, 190.0, 200.0)}
     close = _sim(runs=2_000, records=records)

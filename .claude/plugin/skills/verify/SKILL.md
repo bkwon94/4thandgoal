@@ -36,13 +36,15 @@ newest season table of `client.toml`, such as 2026.
 | `table-only` | the table of the next season, a copy of the table of the season, and an empty `published/<next>/` |
 | `two-seasons` | that table, with weeks 06 and 07, `managers.json`, `rankings.json`, and `league.json` of the season copied as the next season |
 | `past-season` | each season folder, the season table, and each `season` value named as the season before, such as 2025 |
+| `playoff-15`, `playoff-16`, `playoff-17` | cpc only, with the season 2025 alone as the current season: the fixture `playoffs-2025` of the pipeline through that week in `data/2025/`, with `league.json`. The pipeline builds weeks 14 to that week with no Claude call, so each text is the fallback text. `published/2025/` holds each week from 14 with its `page.json` and `topics.json`, and `rankings.json` and `managers.json` of week 14, as a real weekly build and its publish leave them |
 
 The launch log names the root on the line `season state <state>: <root>`. `bin/verify cleanup` removes the root. Run
 `bin/verify season-root --state <state>` to make a root with no launch. It prints the path, and the caller removes the root.
 
 The launch takes about 12 s with a warm `.next`. The site server and the API stay alive after the command ends. One
 checkout has one instance: a second launch exits 2 and names `bin/verify cleanup`. Two checkouts can each have one
-instance, because each one takes free ports. The API runs in its own env, `.venv-api-evidence/` at the root.
+instance, because each one takes free ports. The API runs in its own env, `.venv-api-evidence/` at the root,
+and the build of a playoff state in `.venv-season-state/`.
 
 ## Doctor
 
@@ -159,7 +161,8 @@ cause, with the label of the bullet. A failed size gets `fail-<width>-light.png`
 
 A property run lets Bombadil explore the site with random actions, and checks each property of
 `apps/site/properties/spec.ts` in each state. It adds to the smoke run, and does not replace it: Bombadil drives
-Chromium only. It gates no PR (ADR 0044). Run it by hand, after the smoke run.
+Chromium only. Step 5 of `4ag:build` and step 3 of `4ag:fix` run it after the smoke run, at the desktop size and
+at 390x660, when the diff changes the site or the API. A red run stops the section. No CI job runs it (ADR 0049).
 
 1. Run `bin/verify property-run --out <out> --time 3m`. Use a temp folder outside the repo as `<out>`, because one trace is 20 to 30 MB. Never commit a trace.
 2. Read the last lines. `Property run: <N> states, 0 violations`, then a last line that starts with `ok:`, is a clean run.

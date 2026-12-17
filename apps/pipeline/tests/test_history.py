@@ -81,7 +81,6 @@ def test_a_saved_week_keeps_the_starters_of_each_roster(fixture_history_root, fi
     raw.matchups[0].starters[1] = "0"
     h = load_history(fixture_history_root, raw, week=6)
     assert h.weeks[3].starters[1] == ['8183', '13286', '9226', '2216', '8167', '11604', '3198', '7543', 'SF']
-    # The empty slot "0" is not a starter.
     assert "0" not in h.weeks[6].starters[raw.matchups[0].roster_id]
     assert len(h.weeks[6].starters[raw.matchups[0].roster_id]) == 8
 
@@ -106,7 +105,6 @@ def test_a_roster_with_an_empty_slot_keeps_every_player(fixture_history_root, fi
     benched = raw.matchups[0].starters[1]
     raw.matchups[0].starters[1] = "0"
     h = load_history(fixture_history_root, raw, week=6)
-    # The player out of the empty slot stays on the roster with his points.
     assert benched in h.weeks[6].rosters[roster_id]
     assert h.weeks[6].points[benched] == 5.9
     assert "0" not in h.weeks[6].rosters[roster_id]
@@ -158,8 +156,8 @@ def test_fetch_past_week_writes_four_files(tmp_path):
 
 def test_player_trend(fixture_history_root, fixture_raw_dir):
     h = load_history(fixture_history_root, load_raw(fixture_raw_dir), week=6)
-    assert player_trend(h, "12501") == 3   # Matthew Golden
-    assert player_trend(h, "9509") == 1    # Bijan Robinson
+    assert player_trend(h, "12501") == 3
+    assert player_trend(h, "9509") == 1
 
 
 def test_player_trend_needs_points_and_projection_in_all_three_weeks(fixture_history_root, fixture_raw_dir):
@@ -179,7 +177,6 @@ def test_past_week_keeps_position_and_nfl_team(fixture_history_root, fixture_raw
 
 
 def test_golden_profile_through_week_5(fixture_history_root, fixture_raw_dir):
-    # Week 5: 47 of 61 snaps, 7 targets, 3 red-zone targets, 17.3 points.
     h = _h(fixture_history_root, fixture_raw_dir)
     assert points_per_game(h, "12501", 5) == (13.3, 5)
     assert season_rank(h, "12501", 5) == (11, 90)
@@ -190,14 +187,12 @@ def test_golden_profile_through_week_5(fixture_history_root, fixture_raw_dir):
 
 
 def test_points_per_game_counts_a_game_with_no_points_stat_as_zero(fixture_history_root, fixture_raw_dir):
-    # Higbee played in a week with no pts_half_ppr key, because Sleeper leaves out a zero stat.
     h = _h(fixture_history_root, fixture_raw_dir)
     result = points_per_game(h, "3271", 5)
     assert isinstance(result, tuple) and result[1] > 0
 
 
 def test_tuten_profile_ignores_week_6(fixture_history_root, fixture_raw_dir):
-    # He scored 22.7 in week 6. Through week 5 the total is 59.2 over 5 games, 11.8 a game.
     h = _h(fixture_history_root, fixture_raw_dir)
     assert points_per_game(h, "12490", 5) == (11.8, 5)
     assert season_rank(h, "12490", 5) == (16, 77)
@@ -220,7 +215,6 @@ def test_no_scored_game(fixture_history_root, fixture_raw_dir):
 
 
 def test_ppg_rounds_half_up(fixture_history_root, fixture_raw_dir):
-    # Patrick Mahomes: 85.58 over 4 games is 21.395.
     assert points_per_game(_h(fixture_history_root, fixture_raw_dir), "4046", 5) == (21.4, 4)
 
 
@@ -239,7 +233,6 @@ def test_share_direction():
 
 
 def test_the_stat_line_points_of_a_past_week_read_its_points_key():
-    # A player with no roster points falls back to his stat line, at the points key of the league scoring.
     from league.history import player_points
     from league.models import PastWeek
 

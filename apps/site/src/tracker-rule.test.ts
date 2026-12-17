@@ -1,7 +1,3 @@
-/**
- * Holds docs/agents/state.md to the rule of ADR 0016: one row for each feature with an open ticket, and no other row.
- * An open ticket is a tracked .scratch/<feature>/issues/*.md or .scratch/<feature>/<app>/issues/*.md file whose Status is not done and not wontfix.
- */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -9,13 +5,11 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "bun:test";
 import { type Offense, report } from "./rule-report";
 
-/* The tracker and the state file sit at the repo root, so the rule asks git for the root and not the folder of the app. */
 const ROOT = execFileSync("git", ["rev-parse", "--show-toplevel"], {
   encoding: "utf8",
   env: cleanGitEnv(),
 }).trim();
 const STATE_FILE = "docs/agents/state.md";
-/* A shared feature keeps a site and a pipeline subfolder, so a ticket path may name the app between the feature and issues. */
 const TICKET_PATH = /^\.scratch\/([^/]+)\/(?:(site|pipeline)\/)?issues\/([^/]+)\.md$/;
 const CLOSED = new Set(["done", "wontfix"]);
 
@@ -23,7 +17,6 @@ const RULE = `each feature with an open ticket has one row in ${STATE_FILE}, and
 const ADR = "docs/adr/0016-the-rules-are-checks.md";
 const RULE_ID = "tracker/state-file";
 
-/* The nine statuses of a ticket. The first word of a Status line must be one of them. */
 const STATUSES = [
   "needs-triage",
   "needs-info",
@@ -40,13 +33,10 @@ const STATUS_RULE_ID = "tracker/status";
 
 type Ticket = { path: string; source: string };
 
-/* An open ticket of a feature. The app is the subfolder of a shared feature, or null for a feature with no subfolder. */
 type OpenTicket = { feature: string; app: string | null; name: string };
 
-/* A row of the state file: the feature, the App cell, and the line. */
 type Row = { feature: string; app: string; line: number };
 
-/* Under the prek hook, git sets GIT_DIR, GIT_INDEX_FILE, and GIT_WORK_TREE, so git in another folder would read the real repo. */
 function cleanGitEnv(): NodeJS.ProcessEnv {
   const env = { ...process.env };
   delete env.GIT_DIR;
@@ -55,10 +45,6 @@ function cleanGitEnv(): NodeJS.ProcessEnv {
   return env;
 }
 
-/*
- * The rule reads tracked tickets only, through git ls-files, so the hook and CI see the same set.
- * An untracked draft ticket in one checkout does not change the verdict.
- */
 function trackedTickets(root: string): Ticket[] {
   return execFileSync("git", ["ls-files", ".scratch"], {
     cwd: root,
@@ -70,20 +56,11 @@ function trackedTickets(root: string): Ticket[] {
     .map((path) => ({ path, source: readFileSync(join(root, path), "utf8") }));
 }
 
-/*
- * The first word of the first Status line, plain or bold, in lowercase with no trailing punctuation. So "Done." and
- * "done, deployed 2026-10-22" read as done. A ticket with no Status line is open. The pipeline rule and
- * scripts/queue.py read it the same way.
- */
 function status(source: string): string {
   const match = source.match(/^(?:\*\*)?Status:(?:\*\*)?[ \t]*(\S*)/m);
   return match ? match[1].toLowerCase().replace(/[.,;:]+$/, "") : "none";
 }
 
-/*
- * The lowest open ticket of each feature and app. The paths sort, so the lowest number comes first.
- * A shared feature can have an open ticket in each subfolder, so it can give two entries.
- */
 function openTickets(tickets: Ticket[]): OpenTicket[] {
   const open = new Map<string, OpenTicket>();
   for (const { path, source } of [...tickets].sort((a, b) => a.path.localeCompare(b.path))) {
@@ -95,10 +72,6 @@ function openTickets(tickets: Ticket[]): OpenTicket[] {
   return [...open.values()];
 }
 
-/*
- * A row covers a ticket when it names the feature, and its App names the subfolder of the ticket or is both.
- * A ticket with no subfolder gives the rule no app, so any row of its feature covers it.
- */
 function covers(row: Row, ticket: OpenTicket): boolean {
   return (
     row.feature === ticket.feature &&
@@ -106,7 +79,6 @@ function covers(row: Row, ticket: OpenTicket): boolean {
   );
 }
 
-/* Each table row below the header and the separator, with its line. The first cell is the feature and the second is the App, with backticks removed. */
 function rows(source: string): Row[] {
   return source
     .split("\n")
@@ -119,7 +91,6 @@ function rows(source: string): Row[] {
     });
 }
 
-/* The rule takes the ticket list and the state file source apart from the disk, so a test can pass its own. */
 function offenses(tickets: Ticket[], stateSource: string): Offense[] {
   const open = openTickets(tickets);
   const listed = rows(stateSource);
@@ -143,7 +114,6 @@ function offenses(tickets: Ticket[], stateSource: string): Offense[] {
   return [...missing, ...stale];
 }
 
-/* One offense for each ticket whose Status has a first word outside the nine statuses. A ticket with no Status line is legal and open. */
 function statusOffenses(tickets: Ticket[]): Offense[] {
   return tickets.flatMap(({ path, source }) => {
     const word = status(source);
@@ -172,7 +142,6 @@ const TABLE =
 
 describe("the tracker rule", () => {
   it("finds the tracked tickets", () => {
-    // An empty list would pass with no ticket read.
     const paths = trackedTickets(ROOT).map(({ path }) => path);
     expect(paths).toContain(
       ".scratch/agent-habits/site/issues/02-a-state-file-lists-each-open-feature-and-its-next-step.md",
@@ -257,7 +226,6 @@ describe("the tracker rule", () => {
   });
 
   it("finds one offense in a tracker folder on disk with one open ticket and an empty state file", () => {
-    // The folder goes through the same git ls-files read as the real tree, so a break in the read also fails here.
     const dir = mkdtempSync(join(tmpdir(), "tracker-rule-"));
     try {
       const path = ".scratch/waiver/issues/01-the-route.md";
@@ -265,7 +233,6 @@ describe("the tracker rule", () => {
       writeFileSync(join(dir, path), "# 01: The route\n\n**Status:** ready-for-agent\n");
       mkdirSync(join(dir, "docs/agents"), { recursive: true });
       writeFileSync(join(dir, STATE_FILE), "");
-      // Under the prek hook, git sets these three keys. With them, git add here would write to the index of the real repo.
       const env = cleanGitEnv();
       execFileSync("git", ["init", "--quiet"], { cwd: dir, env });
       execFileSync("git", ["add", "."], { cwd: dir, env });
@@ -279,7 +246,6 @@ describe("the tracker rule", () => {
   });
 
   it("counts a subfolder ticket for its feature and app, so a row of the other app does not cover it", () => {
-    // A shared feature keeps a site and a pipeline subfolder. The row for the site does not cover an open pipeline ticket.
     const dir = mkdtempSync(join(tmpdir(), "tracker-rule-"));
     try {
       const tickets = {

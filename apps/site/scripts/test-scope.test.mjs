@@ -1,7 +1,3 @@
-/**
- * Tests of the scope of a `bun test` run: the shard of a CI job, and the choice between the full suite and the tests the diff can reach.
- * CI runs the unit suite in a matrix of shards, and on a PR it runs only the reachable tests unless the diff names a config file.
- */
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -47,7 +43,6 @@ describe("the shard of a bun test run", () => {
       readFileSync(join(SITE, "bun-test-timings.json"), "utf8"),
     );
     expect(version).toBe(1);
-    // The slowest page test takes about 30 s alone, so a split by file count can put two of them in one shard.
     expect(files["src/app/page-free.test.tsx"]).toBeGreaterThan(1000);
     expect(Object.keys(files).length).toBeGreaterThan(100);
   });
@@ -144,7 +139,6 @@ describe("the scope of a bun test run", () => {
 
 describe("the changed files since a base", () => {
   it("lists each changed file of the work tree as a path from the root of the repo", () => {
-    // The tree of HEAD differs from the empty tree of git in each tracked file, so the list holds the package.json of the site.
     const emptyTree = "4b825dc642cb6eb9a060e54bf8d69288fbee4904";
     expect(changedFilesSince(emptyTree)).toContain("apps/site/package.json");
   });

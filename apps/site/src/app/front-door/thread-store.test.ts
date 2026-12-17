@@ -1,7 +1,3 @@
-/**
- * Tests for the Thread in local storage. Each kept Thread holds its season, so week N of a later season never shows the
- * Thread of week N of an earlier season. A Thread with no season counts as the first season of the client.
- */
 import { beforeEach, describe, expect, it } from "bun:test";
 import type { ThreadItem } from "./ask-thread";
 import { clearThread, getThread, saveThread, THREAD_KEY } from "./thread-store";

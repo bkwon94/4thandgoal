@@ -40,7 +40,6 @@ def test_the_spares_run_reads_both_sides_of_every_pair_with_one_request_per_pair
     teams = len(snap.rosters)
     assert len(outcomes) == teams * (teams - 1)
     assert len(jev.requests) <= teams * (teams - 1) // 2
-    # Each answer is a clear yes, so a side stops only when it lists no player.
     assert all(outcome.stopped == (not outcome.spares) for outcome in outcomes)
 
 
@@ -55,9 +54,7 @@ def test_the_list_numbers_each_line_and_puts_every_jev_stop_first_with_its_answe
     first = numbered[0]
     assert first.startswith(f"1. Stop: {snap.teams[giver].name} gives {snap.teams[receiver].name} no one.")
     assert "0.10" in first
-    # Each pass names the answer that decided it, a yes or an unsure answer.
     assert all("0.80" in line for line in numbered[1:] if " Pass: " in line)
-    # A side that lists no player stops by the count rule, with no Jev answer, so one plain line counts them.
     count = sum(not outcome.spares for outcome in outcomes)
     assert any(line.startswith(f"{count} sides list no player") for line in lines if not re.match(r"\d+\. ", line))
 

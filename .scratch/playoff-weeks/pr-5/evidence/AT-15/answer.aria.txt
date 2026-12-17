@@ -1,0 +1,33 @@
+$ bin/verify browser snapshot --aria --path .scratch/playoff-weeks/pr-5/evidence/AT-15/answer.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - heading "Ask about Pukachu" [level=1]
+    - 'button "Your team: Pukachu. Change the team"': Pukachu
+    - button "Clear"
+    - article "Playoff race":
+      - paragraph: Playoff race
+      - term: Seed
+      - definition: "1"
+      - term: Bracket
+      - definition: Winners bracket
+      - list:
+        - listitem: Pukachu Seed 1
+        - listitem: Mr. Steinfeld & Sons Seed 4
+      - paragraph: Pukachu has the 1 seed in the winners bracket. It had a bye in week 15. It plays Mr. Steinfeld & Sons in the semifinal of week 16.
+      - link "Read the full report":
+        - /url: /2025/week-15/#winners-bracket
+    - group "Suggestions":
+      - button "More"
+      - 'button "Your next matchup: Next: Mr. Steinfeld & Sons, 8-6"'
+      - 'button "Your season: 9-5, 1st of 12"'
+      - 'button "Position leaders and recent trades: 0 trades this week"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+- alert

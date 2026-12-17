@@ -32,11 +32,8 @@ from sim.tunables import (
 from sim.week_card import week_card
 
 Pair = tuple[int, int]
-# A bracket hold sets the scores of one round before its winners count, and gives the weight of that round.
 Hold = Callable[[int, list[Pair], int, dict[int, int]], float]
 _NORMAL = NormalDist()
-# Half a rounding cell of a drawn score. A rounded score is above a line on the 0.1 grid exactly when its raw draw is
-# above the line plus this half cell, so a cut at that edge keeps whole cells.
 _HALF_CELL = 0.05
 
 
@@ -67,18 +64,13 @@ class DrawModel:
     spread: float
     level_mean: dict[int, float]
     level_se: dict[int, float]
-    # The shift of each roster's drawn score in each week that a run draws.
     shifts: dict[int, list[float]]
 
 
 class SimRun(BaseModel):
     """One stored run of the sim. GLOSSARY.md, "Sim run". The replay plays it with no draw of its own."""
-    # The drawn score of each roster in each week of `SimResult.weeks`: the regular weeks left, then the bracket weeks.
-    # A bracket week of a roster with no game that week holds None, which keeps the file under its size cap.
     scores: dict[int, list[float | None]]
-    # The roster IDs in the final order of the regular season. The first `playoff_spots` are the seeds.
     table: list[int]
-    # The games of each bracket round, by roster ID, the higher seed first. A bye plays no game.
     bracket: list[list[Pair]]
     champion: int
 
@@ -86,21 +78,14 @@ class SimRun(BaseModel):
 class TeamSim(BaseModel):
     """The odds of one team over all runs."""
     roster_id: int
-    # The playoff odds and the bye odds in whole percent, by the rule of the weekly odds: 100 for a sure spot, 0 for
-    # no chance, and 1 to 99 for an open race.
     playoff: int
     bye: int
-    # The most common seed over the runs where the team makes the playoffs, the better seed on a tie. None when the
-    # playoff odds are below SEED_SHOW_AT.
     seed: int | None
-    # In for a sure spot, out for no chance, and open for a race, by the plain check on wins.
     status: OddsStatus
-    # The odds in percent of all runs, with one decimal: the final, the title, each seed, and each final win total.
     final: float
     title: float
     seeds: dict[int, float]
     final_wins: dict[int, float]
-    # The mean wins at the end of the regular season. The page orders the teams by it.
     mean_wins: float
 
 
@@ -111,12 +96,9 @@ class SimParameters(BaseModel):
     runs as the build, and a What-if with no set result gives the numbers of the file.
     """
     league_mean: float
-    # The league spread of a weekly score around a roster's level.
     spread: float
-    # The mean and the standard error of each roster's level.
     level_mean: dict[int, float]
     level_se: dict[int, float]
-    # The shift of each roster's drawn score in each week of `SimResult.weeks`.
     shifts: dict[int, list[float]]
     projection_weight: float
     shrink_weeks: float
@@ -131,34 +113,20 @@ class SimResult(BaseModel):
     season: int
     week: int
     runs: int
-    # The effective sample size of the weights of the runs. It equals `runs` with no set result.
     effective_runs: int
-    # The random seed of the draw. It derives from the season and the week, so one input gives one output.
     random_seed: int
-    # The weeks that a run draws: the regular weeks left, then one week per bracket round.
     weeks: list[int]
-    # The weeks of the bracket, a subset of `weeks`.
     bracket_weeks: list[int]
-    # The real wins, losses, points for, and points against of each roster at the start of the sim.
     records: dict[int, tuple[int, int, float, float]]
-    # The head-to-head pairs of each regular week left.
     schedule: dict[int, list[Pair]]
     parameters: SimParameters
     teams: dict[int, TeamSim]
-    # The swing of each head-to-head game of the next regular week, in pair order. Empty with no regular week left.
     swings: list[Swing]
     sample: list[SimRun]
-    # The weight of each stored run, in the order of `sample`. Each is 1 with no set result. The replay picks a stored
-    # run with a chance in proportion to its weight, so it follows the set results.
     sample_weights: list[float] = []
-    # The page block of each team that the call asks for, by roster ID.
     pages: dict[int, SimPage] = {}
-    # The league fact of the Sim tile. None with no regular week left: the week file then writes the playoff fact.
     fact: str | None = None
-    # The real scores of each played bracket week, by week and roster ID. Each run keeps them, so the bracket of a
-    # played round is the real one in each run.
     played: dict[int, dict[int, float]] = {}
-    # The League board: the Goals of each team, by roster ID. Empty with no regular week left.
     board: list[BoardTeam] = []
 
     @field_validator("records", mode="before")
@@ -266,18 +234,13 @@ def _season_sim(
     spread, level_mean, level_se, shifts = model.spread, model.level_mean, model.level_se, model.shifts
     if not set(played) <= set(bracket_weeks):
         raise ValueError("a played week must be a bracket week")
-    # The column of each played bracket week, and its real scores.
     kept = [(weeks.index(w), dict(scores)) for w, scores in sorted(played.items())]
     held = _checked(set_results, you, rosters, remaining, bracket_weeks, median_game, frozenset(played))
-    # The set results of the regular weeks, as (column, opponent, result), in week order.
     held_regular = [(weeks.index(r.week), _opponent(remaining[r.week], you), r) for r in held if r.week in remaining]
     held_bracket = {weeks.index(r.week): r for r in held if r.week not in remaining}
-    # The opponent of Your team in each set bracket week, from the first run. Each later run must give the same game.
     bracket_opponent: dict[int, int] = {}
-    # The line of the median game is the k-th highest score of the week (decision 07).
     k = len(rosters) // 2
 
-    # Each count is a sum of run weights. With no set result each weight is 1, so each sum is a whole count.
     total = squares = 0.0
     made: defaultdict[int, float] = defaultdict(float)
     byes: defaultdict[int, float] = defaultdict(float)
@@ -287,21 +250,17 @@ def _season_sim(
     wins_count: dict[int, defaultdict[int, float]] = {rid: defaultdict(float) for rid in rosters}
     stored: list[SimRun] = []
     stored_weights: list[float] = []
-    # The page block reads each run again, so the sim keeps a record of each run only when a page is asked for.
     log: list[RunRecord] = []
-    # The Path search reads the results of each run from this table, which the loop writes as it draws (decision 03).
     run_table = RunTable(pairs=[list(remaining[w]) for w in regular], pages=frozenset(pages), median_game=median_game)
     next_pairs = list(remaining[regular[0]]) if regular else []
-    # Per next-week pair and per winner, three sums: the runs, the runs side a made it, the runs side b made it.
     halves = {pair: {"a": [0.0, 0.0, 0.0], "b": [0.0, 0.0, 0.0]} for pair in next_pairs}
     for index in range(runs):
         if stop is not None and index and index % STOP_CHECK_RUNS == 0 and stop():
             raise SimStopped(index, runs)
-        # The draws read the rosters in sorted order and the weeks in order, so the seed gives the same runs.
         level = {rid: rng.gauss(level_mean[rid], level_se[rid]) for rid in rosters}
         drawn = {rid: [round(rng.gauss(level[rid], spread) + shift, SCORE_DECIMALS) for shift in shifts[rid]]
                  for rid in rosters}
-        # A played bracket week keeps its real scores. The draws above still run, so the seed gives the same runs.
+        # WARNING: random.Random must draw every played bracket week too; a skipped draw shifts the stream, and the seed then gives other runs.
         for column, real in kept:
             for rid, score in real.items():
                 drawn[rid][column] = score
@@ -347,7 +306,6 @@ def _season_sim(
                                  seeds=tuple(table[:spots]), rounds=tuple(tuple(r) for r in rounds),
                                  champion=champion))
         for a, b in next_pairs:
-            # An exact tie is neither a win nor a loss, so the run lands in neither half.
             if drawn[a][0] == drawn[b][0]:
                 continue
             half = halves[(a, b)]["a" if drawn[a][0] > drawn[b][0] else "b"]
@@ -365,13 +323,11 @@ def _season_sim(
     teams = {}
     status: dict[int, OddsStatus] = {}
     for rid in rosters:
-        # With no regular week left, the table is final, so each team is in or out.
         status[rid] = (roster_status(rid, dict(records), weeks_left, spots, median_game=median_game) if weeks_left
                        else "in" if made[rid] else "out")
         bye_status = roster_status(rid, dict(records), weeks_left, bye_count, median_game=median_game)
         playoff = shown(status[rid], made[rid], total, weeks_left)
         bye = 0 if status[rid] == "out" else min(shown(bye_status, byes[rid], total, weeks_left), playoff)
-        # The most common seed; a tie between two seeds goes to the better seed.
         modal = min(seeds[rid], key=lambda n, rid=rid: (-seeds[rid][n], n)) if seeds[rid] else None
         teams[rid] = TeamSim(
             roster_id=rid, playoff=playoff, bye=bye, seed=modal if playoff >= SEED_SHOW_AT else None,
@@ -469,14 +425,12 @@ def draw_model(
     played = [s for rid in rosters for s in scores[rid]]
     league_mean = sum(played) / len(played)
     averages = {rid: sum(scores[rid]) / len(scores[rid]) for rid in rosters}
-    # The spread is pooled over the league, as in the weekly odds, because a roster's few scores do not pin its own.
     freedom = sum(len(scores[rid]) - 1 for rid in rosters)
     squares = sum((s - averages[rid]) ** 2 for rid in rosters for s in scores[rid])
     spread = math.sqrt(squares / freedom) if freedom else 0.0
     level_mean = {rid: (len(scores[rid]) * averages[rid] + LEVEL_SHRINK_WEEKS * league_mean)
                   / (len(scores[rid]) + LEVEL_SHRINK_WEEKS) for rid in rosters}
     level_se = {rid: spread / math.sqrt(len(scores[rid]) + LEVEL_SHRINK_WEEKS) for rid in rosters}
-    # A week with no projected total for the roster has no shift.
     shifts = {rid: [PROJECTION_WEIGHT * (projected[rid][w] - averages[rid])
                     if projected and w in projected.get(rid, {}) else 0.0 for w in weeks] for rid in rosters}
     return DrawModel(league_mean=league_mean, spread=spread, level_mean=level_mean, level_se=level_se, shifts=shifts)
@@ -512,7 +466,6 @@ def _checked(
         elif r.week in bracket_weeks:
             if r.median is not None:
                 raise ValueError(f"week {r.week} is a bracket week, so it sets a win or a loss only")
-            # Before the end of the regular season, no bracket game has two set teams.
             if remaining:
                 raise ValueError(f"the bracket game of week {r.week} has no set teams")
         else:
@@ -550,7 +503,6 @@ def _hold_week(
     else:
         p_you = 1.0
     x = drawn[you][column]
-    # A win needs the opponent under Your score. A loss is no win, so a tie is a loss.
     cut = (-math.inf, x - _HALF_CELL) if win else (x - _HALF_CELL, math.inf)
     drawn[opponent][column], p_opponent = _held_score(rng, mean[opponent], spread, cut, lambda xo: (x > xo) == win)
     return p_you * p_opponent
@@ -680,7 +632,6 @@ def _bracket(
     place = {rid: n for n, rid in enumerate(seeded, start=1)}
     rounds: list[list[Pair]] = []
     weight = 1.0
-    # A fixed bracket keeps the slots of the standard seeded bracket, with an empty slot for each bye.
     slots: list[int | None] = [seeded[s - 1] if s <= len(seeded) else None for s in _positions(len(seeded))]
     alive = list(seeded)
     while len(alive) > 1:

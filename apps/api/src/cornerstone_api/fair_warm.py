@@ -17,14 +17,8 @@ from league.snapshot import Snapshot
 
 log = logging.getLogger(__name__)
 
-# The worker looks at the live snapshot of each client this often, even with no change seen. A new chart week or a
-# waiver move shows there. A press and the Trade Wire wake it at once.
 REWARM_SECONDS = 15 * 60
-# The price of Jev: $0.042 per million input tokens, and its output is free (docs.typesafe.ai/models.md).
 JEV_USD_PER_TOKEN = 0.042 / 1_000_000
-# The clients whose fair answers the worker warms. Brian chose cpc only on 2026-11-20: Deadline week is for cpc only, a
-# warm-up of cpc costs about $1.46 of Jev per deploy, and norcal adds $1.72. A press of another client reads the cache
-# and asks each miss live, as before.
 WARM_SLUGS = ("cpc",)
 
 
@@ -48,9 +42,7 @@ class FairWarmer:
         self.jev = jev
         self.pacer = pacer
         self.wake = threading.Event()
-        # The signature of the last warm-up of each client, by slug.
         self._signatures: dict[str, tuple] = {}
-        # The trade ids of the last Trade Wire answer of each client, by slug.
         self._trades: dict[str, list[str]] = {}
 
     def check(self, snapshot: Snapshot) -> None:
@@ -71,11 +63,9 @@ class FairWarmer:
         """Warm the fair cache of one client of WARM_SLUGS from its live snapshot, unless its rosters and chart week are the same as
         at the last warm-up. The waves wait while a press is live."""
         slug = served.client.slug
-        # A closed client takes no trade, so a warm-up of it would spend Jev for nothing.
         if slug not in WARM_SLUGS or client_closed(served.client):
             return
         snapshot = served.sources.snapshot(served.client.current_season)
-        # After Sleeper leaves the season, the rosters of the last saved week take no trade.
         if snapshot.sleeper_left:
             return
         mark = signature(snapshot)
@@ -100,7 +90,6 @@ class FairWarmer:
                 try:
                     self.warm(served)
                 except Exception as error:  # noqa: BLE001 - the worker keeps running after a failed warm-up
-                    # The log names only the error type, so it never holds a key.
                     log.warning("The fair warm-up of %s failed (%s)", slug, type(error).__name__)
             self.wake.wait(REWARM_SECONDS)
 

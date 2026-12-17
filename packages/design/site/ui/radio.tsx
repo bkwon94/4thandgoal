@@ -13,7 +13,6 @@ import {
   RadioIndicator as SdkRadioIndicator,
 } from "@ui-sdk/react/radio";
 
-// Each radio reports its state with aria-checked and data-checked, so the class of a part styles the checked state.
 function RadioGroup<T extends string = string>(
   props: React.ComponentProps<typeof SdkRadioGroup<T>>,
 ) {

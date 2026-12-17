@@ -1,7 +1,3 @@
-/**
- * Tests for the four numbers under the hero of the week page. They render the week 8 JSON of CPC.
- * They read each tile by its label, as a reader does, not by the class names.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { week8 } from "../fixtures/week-page";
@@ -13,7 +9,6 @@ afterEach(() => {
   cleanup();
 });
 
-/* The text of each tile, label first, in the order of the page. */
 function tiles() {
   const region = screen.getByRole("region", { name: "The week in numbers" });
   return within(region)
@@ -42,7 +37,6 @@ describe("WeekNumbers", () => {
     render(
       <WeekNumbers matchups={week8.matchups} median={null} gameChanger={week8.game_changer} />,
     );
-    // The two middle scores of the twelve are 100.31 and 98.88.
     expect(tiles()[1]).toBe("Median99.66 above, 6 below");
   });
 
@@ -52,7 +46,6 @@ describe("WeekNumbers", () => {
   });
 });
 
-/* The tile of the week numbers with this label. */
 function tile(label: string) {
   const region = screen.getByRole("region", { name: "The week in numbers" });
   return within(region)
@@ -107,7 +100,6 @@ describe("WeekNumbers with the trends of the season", () => {
     );
     expect(within(tile("Closest")).queryByRole("img")).toBeNull();
     expect(within(tile("Game Changer")).queryByRole("img")).toBeNull();
-    // The text of each tile stays as it is with no trend.
     expect(tiles().slice(2)).toEqual([
       "Closest1.43The Blue Tent over London Cooking",
       "Game Changer+20.44Burrow over projection",

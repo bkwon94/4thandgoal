@@ -1,7 +1,3 @@
-/**
- * Tests for the cap lines of the front door at /. Each test renders the page with the fixed copy of the published data of cpc.
- * fetch is a test stub that answers as the ask route and the trade routes of the API do past a cap.
- */
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import { stubGlobal } from "../../test/stubs";
@@ -9,8 +5,6 @@ import { readFixtureSite } from "@/fixtures/sites";
 import HomePage from "./front-door/door-page";
 import { pinTradesOpen } from "../../test/trades-open";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
-   sets the folder, and the preload puts the real one back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
 const PASSPHRASE = "cornerstone-test";
@@ -18,7 +12,6 @@ const QUESTION = "highest scoring team this season";
 const TEAM_LINE = "That's 25 questions today. Ask again tomorrow.";
 const LEAGUE_LINE = "The league's question budget is used up for this month. It resets on Dec 1.";
 const CLOSEST = ["playoff_race", "your_season", "power_rankings"];
-// The words that a cap line never holds: no internal name, no "rival", and never the commissioner by name.
 const INNER_NAMES = ["jev", "advisor", "finder", "rival", "brian"];
 const TEAMS = ["lil fridge", "bo girds"];
 const fetchStub = mock();
@@ -27,7 +20,6 @@ const replies: Record<string, Response[]> = { "/ask": [], "/ask/free": [], "/tra
 const callsTo = (path: string) =>
   fetchStub.mock.calls.filter(([url]) => String(url).endsWith(path));
 
-/* The answer of the ask route at a cap, as the API sends it: the cap route, its line, and the 3 closest Topics. */
 function capRoute(line: string) {
   replies["/ask"].push(
     Response.json({
@@ -76,7 +68,6 @@ afterEach(() => {
   for (const list of Object.values(replies)) list.length = 0;
 });
 
-/* The page of these tests has its trades open, whatever the day of the build. */
 pinTradesOpen();
 
 describe("the caps of the front door", () => {
@@ -94,7 +85,6 @@ describe("the caps of the front door", () => {
       "Your season",
       "Power rankings",
     ]);
-    // The 3 closest Topics show once, so the chips of the dock hide.
     expect(screen.queryByRole("group", { name: "Suggestions" })).toBeNull();
     expect(callsTo("/ask/free")).toHaveLength(0);
     expect(card.textContent).not.toContain("no injury news");
@@ -115,7 +105,6 @@ describe("the caps of the front door", () => {
     const text = (await capCard(QUESTION, TEAM_LINE))
       .textContent!.replace(QUESTION, "")
       .toLowerCase();
-    // Lil Fridge is Your team, and Bo Girds is another team of the league.
     expect([...TEAMS, ...INNER_NAMES].filter((word) => text.includes(word))).toEqual([]);
   });
 
@@ -128,7 +117,6 @@ describe("the caps of the front door", () => {
     const answer = await screen.findByRole("article", { name: "Power rankings" });
     expect(within(answer).getByRole("link", { name: "Read the full report" })).toBeTruthy();
     expect(answer.textContent!.length).toBeGreaterThan(80);
-    // The kept Answer comes from the published week, so it makes no call to the API.
     expect(callsTo("/ask")).toHaveLength(1);
   });
 

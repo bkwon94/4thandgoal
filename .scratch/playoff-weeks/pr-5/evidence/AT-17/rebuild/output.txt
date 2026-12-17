@@ -1,0 +1,18 @@
+$ uv run --exact --package cornerstone python .scratch/playoff-weeks/pr-5/front_door_file.py .
+--- stdout
+rebuilt build/2026/week-14/topics.json in a temp root, week 14, 12 teams
+roster  1: your_season fact '17-11, 5th of 12', block None
+roster  2: your_season fact '17-11, 6th of 12', block None
+roster  3: your_season fact '21-7, 1st of 12', block None
+roster  4: your_season fact '7-21, 11th of 12', block None
+roster  5: your_season fact '18-10, 3rd of 12', block None
+roster  6: your_season fact '13-15, 8th of 12', block None
+roster  7: your_season fact '9-19, 10th of 12', block None
+roster  8: your_season fact '18-10, 4th of 12', block None
+roster  9: your_season fact '18-10, 2nd of 12', block None
+roster 10: your_season fact '10-18, 9th of 12', block None
+roster 11: your_season fact '6-22, 12th of 12', block None
+roster 12: your_season fact '14-14, 7th of 12', block None
+teams with a schedule block: none
+--- stderr
+exit code: 0

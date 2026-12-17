@@ -1,0 +1,4 @@
+$ rm -rf packages/managers/python/mutants
+--- stdout
+--- stderr
+exit code: 0

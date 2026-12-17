@@ -1,7 +1,3 @@
-/**
- * Runs the real Oxlint config of the repo root on the fixtures of the value rule, one fixture per case.
- * Each case checks the exit code of the lint and the rule name and the line in its output (ADR 0038).
- */
 import { describe, expect, it } from "bun:test";
 import { lintFixture } from "./design-rule-lint";
 
@@ -15,9 +11,7 @@ describe("the value rule", () => {
     expect(status).not.toBe(0);
     expect(output).toContain(RULE);
     expect(output).toContain("color.tsx:6:");
-    // The message names the fix, so an agent needs no search.
     expect(output).toContain("Use a role token or a scale step");
-    // Oxlint prints the rule name, so the message does not start with it again.
     expect(output).not.toContain("design/no-arbitrary-value: `");
   });
 

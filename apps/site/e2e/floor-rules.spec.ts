@@ -1,7 +1,3 @@
-/**
- * Proves each rule of the readability floor on a small real page in Chromium, so the floor fails on what it must fail.
- * Each page is plain HTML that the browser lays out, so the scans measure real boxes, sizes, and colors.
- */
 import { BOOT_SCRIPT, DARK_CLASS } from "@cpc/design/lib/theme";
 import { expect, test, type Page } from "@playwright/test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -62,10 +58,6 @@ test("a link or button under 44px fails, and a link inside prose is exempt and l
   expect(scan.exempt).toEqual([expect.stringMatching(/a\.inline "manager page"/)]);
 });
 
-/*
- * The form proxy as ui-sdk renders it for a segmented control item, a switch, or a checkbox: a native input of 1px right
- * after its control, with aria-hidden, tabindex -1, and no pointer events. The style is the hiddenInputStyle of ui-sdk.
- */
 const PROXY_STYLE =
   "position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none";
 const proxy = (value: string) =>
@@ -146,10 +138,6 @@ test("axe color-contrast fails on a violation and on an incomplete result, and p
   );
 });
 
-/*
- * A hero as HeroFrame renders it: a section on the band color, an art layer with the glow and the grid, and the content
- * over it. The glow sits at the top left here, under the start of the content, so a test can put text on its bright part.
- */
 const hero = (label: string, glow: string, content: string) => `<section aria-label="${label}"
     style="position:relative;overflow:hidden;background:#101418;color:#f5f5f5;padding:24px">
     <div aria-hidden="true"><div data-hero-art="texture" style="position:absolute;inset:0;background-image:
@@ -244,11 +232,6 @@ test("axe color-contrast with a scope checks only the open part, so text that th
   expect(failures).toEqual([expect.stringMatching(/^violation: a .*contrast.*#bbbbbb/)]);
 });
 
-/*
- * A sticky band with a title that an ellipsis cuts by 1px, over a page scrolled under the band, as the top band shows at
- * 1280px when the pill bar takes all the room. Chromium gives such a title two text boxes: the full text and the cut text.
- * The tile under the band ends between the centers of the two boxes, so axe finds a different stack under each box.
- */
 async function bandOverScrolledPage(page: Page, titleColor: string) {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.setContent(`<body style="margin:0;background:#fff">
@@ -327,10 +310,6 @@ test("openPage sets each theme through the shipped boot script and the server gi
   }
 });
 
-/*
- * Each page below holds an animation that never finishes. A test timeout of 15 s fails a run that hangs, and the cap
- * of openPage is 5 s, so a pass proves that the cap and the finite rule both hold.
- */
 const HANG_TIMEOUT = 15_000;
 
 async function openHangPage(page: Parameters<typeof openPage>[0], body: string): Promise<void> {
@@ -352,7 +331,6 @@ test("openPage does not hang on an animation with an end time that is not finite
   page,
 }) => {
   test.setTimeout(HANG_TIMEOUT);
-  // A scroll-driven animation has an end time that is not a number, and it stays running.
   await openHangPage(
     page,
     `const box = document.getElementById("box");

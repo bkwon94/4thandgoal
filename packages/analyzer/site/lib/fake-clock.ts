@@ -1,18 +1,9 @@
-/**
- * A fake clock for the tests of the analyzer: it fakes `setTimeout` and `setInterval`, and it can fix `Date` too.
- * The fake timers of `bun:test` drop a timer that is still pending when they end, and a Framer Motion part then stalls.
- */
+// WARNING: bun:test fake timers drop pending timers at the end and Framer Motion parts stall, so this clock fakes timers and leaves setImmediate real.
 import { setSystemTime, spyOn } from "bun:test";
 
-/**
- * Starts the clock at 0 ms. The timers of the page move only when the test calls `advance`. The preload keeps its frame
- * timer on the real `setTimeout`, and `setImmediate` stays real, so a frame and a stream read still run. The spies end
- * with the test. After `setTime`, `Date` moves with the clock too.
- */
 export function fakeClock() {
   let now = 0;
   let lastId = 0;
-  // The real time at 0 ms of the clock, once a test fixes `Date`.
   let base: number | null = null;
   const pending = new Map<number, { at: number; every: number | null; run: () => void }>();
   const add = (run: () => void, delay: number, every: number | null) => {
@@ -31,12 +22,10 @@ export function fakeClock() {
   spyOn(globalThis, "clearTimeout").mockImplementation(drop as unknown as typeof clearTimeout);
   spyOn(globalThis, "clearInterval").mockImplementation(drop as unknown as typeof clearInterval);
   return {
-    /** Fixes `Date` at `at` now, and moves it with each later `advance`. */
     setTime(at: Date) {
       base = at.getTime() - now;
       moveDate();
     },
-    /** Runs each timer that falls due within `ms`, in order, as the timers that they set may fall due too. */
     advance(ms: number) {
       const end = now + ms;
       for (;;) {

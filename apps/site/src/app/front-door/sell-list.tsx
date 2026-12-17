@@ -1,7 +1,3 @@
-/**
- * The sell list block: one row per player of Your team to sell, with his ranks and the headline of why. The bullets of
- * each row open in place. A roster with no clear sell shows its plain line.
- */
 "use client";
 
 import { useId } from "react";
@@ -9,8 +5,7 @@ import { z } from "zod";
 import { Headshot } from "@cpc/league/headshot";
 import { LedgerLabel, LedgerRow } from "./ledger-row";
 
-/* The label over the rows. The card around the list names the Topic, so the label names only what the rows are. */
-export const SELL_LIST_LABEL = "Players to sell";
+const SELL_LIST_LABEL = "Players to sell";
 
 export const sellListSchema = z.object({
   kind: z.literal("sell_list"),
@@ -28,13 +23,11 @@ export const sellListSchema = z.object({
       bullets: z.array(z.object({ text: z.string(), mark: z.enum(["for", "against", "even"]) })),
     }),
   ),
-  // The plain line of a roster with no clear sell.
   empty: z.string().nullable(),
 });
 export type SellList = z.infer<typeof sellListSchema>;
 type SellRow = SellList["rows"][number];
 
-/* The ranks of a player, the Season rank first, then the Recent rank when the document sends one. */
 function ranksOf(row: SellRow): string | null {
   const ranks = [
     row.season_rank && `Season ${row.season_rank}`,
@@ -43,21 +36,17 @@ function ranksOf(row: SellRow): string | null {
   return ranks.length > 0 ? ranks.join(" · ") : null;
 }
 
-/* The list as one short line of plain text, so a turn of the Thread carries it. */
 export function sellListText(block: SellList): string {
   if (block.rows.length === 0) return block.empty ?? "No clear sell";
   return `${SELL_LIST_LABEL}: ${block.rows.map((row) => [row.name, ranksOf(row), row.headline].filter(Boolean).join(", ")).join("; ")}`;
 }
 
-/* A bullet for the sell leads in red, a bullet against it in ink, and an even one in gray. The text says the same, so
-   the mark never rests on color alone. */
 const MARK_DOT: Record<SellRow["bullets"][number]["mark"], string> = {
   for: "bg-accent",
   against: "bg-ink",
   even: "bg-mute",
 };
 
-/* The head of one player: who leads, then his ranks, then the headline of why under them. */
 function SellHead({ row }: { row: SellRow }) {
   const ranks = ranksOf(row);
   return (

@@ -14,31 +14,21 @@ from pathlib import Path, PurePosixPath
 import path_readers
 import scope
 
-# The groups of each app. A group has the name of its CI job. Each package is one group, such as packages/league.
-# Only a path that READERS of scripts/path_readers.py names selects the site browser group (ADR 0041).
 APP_GROUPS = {
     "apps/site": ("site-unit", "site-browser"),
     "apps/pipeline": ("pipeline-parallel", "pipeline-serial"),
     "apps/api": ("api",),
 }
 
-# The paths of a member that force the full set, by the start of the path. The member map cannot see what they change:
-# the settings and the preload of `bun test`, and the design parts and lint rules that each page uses. A path of code
-# outside every member forces the full set too, such as a lock file, the Makefile, or a workflow.
 FULL_STARTS = ("apps/site/bunfig.toml", "apps/site/test/", "packages/design/")
-# The package tests and the api tests import the helper modules of this folder through sys.path, and no workspace file
-# lists that edge. So a change to a file here that is no test file forces the full set.
 SHARED_TESTS = "apps/pipeline/tests/"
-# The tests of other Python members read these fixtures by path. A change selects every Python group.
 SHARED_FIXTURES = ("apps/pipeline/tests/fixtures/", "apps/api/tests/fixtures/")
 
 TRACKER_TESTS = ("apps/pipeline/tests/test_rule_tracker.py", "apps/site/src/tracker-rule.test.ts")
 README_TESTS = ("apps/pipeline/tests/test_rule_readmes.py", "apps/site/src/readme-rule.test.ts")
 HARNESS_TESTS = ("apps/pipeline/tests/test_rule_harness.py",)
-# The test files that read a record, by the start of the path. A record with no start here selects no test, such as
-# GLOSSARY.md or an ADR. The README rule tests list each tracked file, so they read the names under .scratch/ too.
+COMMENT_TESTS = ("apps/pipeline/tests/test_rule_comments.py",)
 RECORD_READERS = {".scratch/": TRACKER_TESTS + README_TESTS, "docs/agents/state.md": TRACKER_TESTS}
-# The README rule and the harness rule read the files of these names in every folder of the repo.
 RULES_FILES = ("CLAUDE.md", "AGENTS.md")
 
 PNPM_GLOB = re.compile(r"""^\s*-\s*["']?([^"'#\s]+)["']?""")
@@ -48,11 +38,8 @@ PNPM_GLOB = re.compile(r"""^\s*-\s*["']?([^"'#\s]+)["']?""")
 class Selection:
     """The tests to run. When `full` is True, `groups` holds every group."""
     full: bool
-    # In the order of APP_GROUPS, then the packages by name.
     groups: list[str]
-    # Single test files, as paths from the repo root.
     tests: list[str]
-    # How the site unit group runs: "full", "changed" with a Bun `--changed` base, or "none".
     site_unit: str
 
 
@@ -111,6 +98,8 @@ def _readers(path: str) -> set[str]:
     tests |= {test for start, readers in RECORD_READERS.items() if path.startswith(start) for test in readers}
     if PurePosixPath(path).name in RULES_FILES:
         tests.update(README_TESTS + HARNESS_TESTS)
+    if path.endswith(".py") and not path.startswith(".scratch/"):
+        tests.update(COMMENT_TESTS)
     return tests
 
 
@@ -138,7 +127,6 @@ def select(root: Path, files: list[str]) -> Selection:
     selected = {name for name, found in owner_of.items() if found in changed}
     if any(path.startswith(SHARED_FIXTURES) for path in files):
         selected |= set(python)
-    # Add each member that needs a selected member, until no member is left to add.
     while more := {name for name, (_, needs) in members.items() if needs & selected} - selected:
         selected |= more
     named = {item for path in files for item in path_readers.readers(path) if "/" not in item}

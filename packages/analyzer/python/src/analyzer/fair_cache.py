@@ -15,9 +15,7 @@ from league.snapshot import Snapshot
 
 log = logging.getLogger(__name__)
 
-# The key of one fair answer: the client, the season, the chart week, and the player ids of each side in the side order.
 FairKey = tuple[str, int, int | None, tuple[str, ...], tuple[str, ...]]
-# The side order of a fair question: "asker" names the first side of the trade first, and "partner" the second side.
 SideOrder = Literal["asker", "partner"]
 
 
@@ -48,9 +46,7 @@ class FairCache:
         self._answers: dict[FairKey, float] = {}
         self._lock = threading.Lock()
         self._folder = folder
-        # The count of answers that each client's file held at start, for the warm-up log.
         self._loaded: dict[str, int] = {}
-        # One save at a time per cache, so two saves never share a temp file name or race the rename.
         self._save_lock = threading.Lock()
         if folder is not None and folder.is_dir():
             for path in sorted(folder.glob("*.json")):

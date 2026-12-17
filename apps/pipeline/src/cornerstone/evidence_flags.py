@@ -15,27 +15,17 @@ from PIL import Image
 from cornerstone.evidence_questions import Question, in_flow
 from league.jev_port import Jev, JevError, JevImage
 
-# The API takes 280 to 1568 px per side and never resizes, so code scales and cuts each shot first.
 MIN_SIDE, MAX_SIDE = 280, 1568
 SHOT_EXT = {"png", "jpg", "jpeg"}
 VIDEO_EXT = {"webm", "mp4", "mov", "gif"}
-# The API takes 32 MiB per request body, with the JSON and the multipart framing. The margin covers the question text
-# and the framing of each part, so a state at the limit still fits.
 REQUEST_LIMIT = 32 * 1024 * 1024
 REQUEST_MARGIN = 256 * 1024
 PART_FRAMING = 1024
-# Jev 1.14 takes 32k tokens for the state plus one question, and 64k for the state plus all questions
-# (https://docs.typesafe.ai/go/models.md, "Context length"). A live probe agrees: a state of six plain
-# 1280 x 1568 tiles passed at 31,442 input tokens, and seven tiles gave `400 max_tokens_exceeded`. The budget of the
-# state sits about 4,000 tokens under 32k. The margin covers the longest question and the error of the estimate.
+# WARNING: Jev 1.14 rejects a state plus question above 32k tokens with 400 max_tokens_exceeded, so TOKEN_BUDGET stays near 28k.
 TOKEN_BUDGET = 28_000
-# A calibration run measured about one input token per 350 to 390 px of an image, and the probe
-# above measured 387 px. Text costs about one token per 4 bytes, and 3 bytes a token keeps the estimate on the safe side.
 PIXELS_PER_TOKEN = 380
 BYTES_PER_TOKEN = 3
-# A whole round has about 40 tests, and four requests at one time keep it to about a minute.
 WORKERS = 4
-# A title with the word Retired anywhere, or a title that starts with Skipped, gets no request.
 NO_REQUEST_TITLE = re.compile(r"\bRetired\b|^Skipped\b", re.IGNORECASE)
 
 
@@ -112,15 +102,16 @@ def evidence_entries(text: str) -> dict[str, Evidence]:
         elif line.startswith("## "):
             current = None
         elif current is not None and (named := re.match(r"^([A-Z][A-Za-z ]*): (.*)$", line)):
-            key = named.group(1).lower()
+            name: str = named.group(1).lower()
             value = named.group(2).strip()
-            if key in seen:
-                current.keys[key] += f" {value}"
-            elif key in current.keys:
-                current.keys[key] += f"\n{value}"
+            if name in seen:
+                current.keys[name] += f" {value}"
+            elif name in current.keys:
+                current.keys[name] += f"\n{value}"
             else:
-                current.keys[key] = value
-            seen.add(key)
+                current.keys[name] = value
+            seen.add(name)
+            key = name
         elif current is not None and key is not None and line.strip():
             current.keys[key] += "\n" + line.strip()
     for entry in entries.values():
@@ -193,7 +184,6 @@ def build_state(test_id: str, accepted: dict[str, str], entry: Evidence, folder:
             texts.append(path)
     text_files: dict[str, str] = {}
     evidence: dict = {"file_names": entry.files, "text_files": text_files, "video_files": videos}
-    # An empty list can read as a signal, so the state names missing files only when there are some.
     if missing:
         evidence["missing_files"] = missing
     state = {

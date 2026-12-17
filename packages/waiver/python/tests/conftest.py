@@ -7,8 +7,6 @@ from pathlib import Path
 
 import pytest
 
-# The pipeline tests hold the week 6 fixtures, the CPC client of the tests, the fakes, and the rule modules.
-# The waiver package owns no copy of them.
 PIPELINE_TESTS = Path(__file__).resolve().parents[4] / "apps" / "pipeline" / "tests"
 sys.path.insert(0, str(PIPELINE_TESTS))
 

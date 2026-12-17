@@ -1,7 +1,3 @@
-/**
- * Tests for the managers reader. Each test builds a temp public/ folder, because the real one may not hold the file yet.
- * The fixtures are the managers file and the rankings file in the exact shape the pipeline writes.
- */
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -12,14 +8,11 @@ import { rankings as rankingsFixture } from "@cpc/rankings/fixtures/rankings";
 import { twoSeasonPublic } from "@/fixtures/two-season-public";
 import { clientValues } from "../../generated/client-values";
 
-/* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
-/* The rankings fixture with a week 5 before week 6, where each team's playoff odds are 10 points lower.
-   The fixture's own week before week 6 is week 1, which has no odds. */
 const rankingsWithWeek5 = (() => {
   const last = rankingsFixture.weeks.at(-1)!;
   const week5 = {
@@ -33,7 +26,6 @@ const rankingsWithWeek5 = (() => {
   return { ...rankingsFixture, weeks: [rankingsFixture.weeks[0], week5, last] };
 })();
 
-/* A temp public/ folder with one week page, and the managers file and the rankings file when one is given. */
 async function readerOver({ managers, rankings }: { managers?: unknown; rankings?: unknown }) {
   const root = mkdtempSync(join(tmpdir(), "manager-data-"));
   roots.push(root);
@@ -47,7 +39,6 @@ async function readerOver({ managers, rankings }: { managers?: unknown; rankings
   if (rankings !== undefined)
     writeFileSync(join(root, "public", "2026", "rankings.json"), JSON.stringify(rankings));
   spyOn(process, "cwd").mockReturnValue(root);
-  // The readers read the working folder on each call, so the spy points them at the temp folder.
   return import("./manager-data");
 }
 
@@ -79,7 +70,6 @@ describe("loadManagers", () => {
   });
 
   it("gives no odds change when the week before has no odds", async () => {
-    // The fixture's week before week 6 is week 1, before the odds engine ran.
     const { loadManagers } = await readerOver({ managers: fixture, rankings: rankingsFixture });
     const maye = loadManagers()!.managers.find((manager) => manager.roster_id === 9)!;
     expect(maye.odds?.playoff).toBe(71);
@@ -167,7 +157,6 @@ describe("two seasons, with 2027 the current season", () => {
     const managers = loadManagers("2026")!;
     expect(managers.season).toBe(2026);
     expect(managers.managers.find((manager) => manager.roster_id === 9)!.odds?.playoff).toBe(71);
-    // The 2027 rankings file holds week 1 only, before the odds engine ran.
     expect(loadManagers("2027")!.managers.every((manager) => manager.odds === null)).toBe(true);
   });
 

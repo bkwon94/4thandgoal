@@ -1,7 +1,3 @@
-/**
- * Tests for the failed calls of the Suggestions route and of the key check. Each one goes through the shared request
- * of ask-api.ts, so a 429 keeps the wait of its Retry-After header, as a 429 of the ask route does.
- */
 import { afterEach, describe, expect, it, mock } from "bun:test";
 import { stubGlobal } from "../../../test/stubs";
 import { AskError, askRoute } from "./ask-api";

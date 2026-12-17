@@ -1,4 +1,3 @@
-/* The types of scripts/verify/smoke.mjs, for the rules of the smoke run. */
 export type SmokeBullet = {
   label: string;
   condition: string | null;

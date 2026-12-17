@@ -1,0 +1,32 @@
+$ bun /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-1/.scratch/playoff-weeks/pr-1/evidence/AT-1/compare.mjs /private/tmp/claude-503/s/623252572900/scratchpad/at1.cdmy/out-main-cpc /private/tmp/claude-503/s/623252572900/scratchpad/at1.cdmy/out-pr-cpc
+--- stdout
+/2026/week-06/: 0 differences, 7340 chars of text, 10 regions, 9 rail links
+  regions: Matchup of the Week, The week in numbers, Every game, Game Changer, Awards, Position leaders, Trades, The median game, Standings, Next week
+  rail: Matchup of the Week #motw, Every game #matchups, Game Changer #game-changer, Awards #awards, Position leaders #leaders, Trades #trades, The median game #median, Standings #standings, Next week #next-week
+/2026/week-07/: 0 differences, 7581 chars of text, 10 regions, 9 rail links
+  regions: Matchup of the Week, The week in numbers, Every game, Game Changer, Awards, Position leaders, Trades, The median game, Standings, Next week
+  rail: Matchup of the Week #motw, Every game #matchups, Game Changer #game-changer, Awards #awards, Position leaders #leaders, Trades #trades, The median game #median, Standings #standings, Next week #next-week
+/2026/week-08/: 0 differences, 8058 chars of text, 10 regions, 9 rail links
+  regions: Matchup of the Week, The week in numbers, Every game, Game Changer, Awards, Position leaders, Trades, The median game, Standings, Next week
+  rail: Matchup of the Week #motw, Every game #matchups, Game Changer #game-changer, Awards #awards, Position leaders #leaders, Trades #trades, The median game #median, Standings #standings, Next week #next-week
+/2026/week-09/: 0 differences, 8176 chars of text, 10 regions, 9 rail links
+  regions: Matchup of the Week, The week in numbers, Every game, Game Changer, Awards, Position leaders, Trades, The median game, Standings, Next week
+  rail: Matchup of the Week #motw, Every game #matchups, Game Changer #game-changer, Awards #awards, Position leaders #leaders, Trades #trades, The median game #median, Standings #standings, Next week #next-week
+/2026/week-10/: 0 differences, 8565 chars of text, 9 regions, 8 rail links
+  regions: Matchup of the Week, The week in numbers, Every game, Game Changer, Awards, Position leaders, The median game, Standings, Next week
+  rail: Matchup of the Week #motw, Every game #matchups, Game Changer #game-changer, Awards #awards, Position leaders #leaders, The median game #median, Standings #standings, Next week #next-week
+/2026/week-11/: 0 differences, 8355 chars of text, 10 regions, 9 rail links
+  regions: Matchup of the Week, The week in numbers, Every game, Game Changer, Awards, Position leaders, Trades, The median game, Standings, Next week
+  rail: Matchup of the Week #motw, Every game #matchups, Game Changer #game-changer, Awards #awards, Position leaders #leaders, Trades #trades, The median game #median, Standings #standings, Next week #next-week
+/2026/week-12/: 0 differences, 8123 chars of text, 9 regions, 8 rail links
+  regions: Matchup of the Week, The week in numbers, Every game, Game Changer, Awards, Position leaders, The median game, Standings, Next week
+  rail: Matchup of the Week #motw, Every game #matchups, Game Changer #game-changer, Awards #awards, Position leaders #leaders, The median game #median, Standings #standings, Next week #next-week
+/2026/week-13/: 0 differences, 7808 chars of text, 9 regions, 8 rail links
+  regions: Matchup of the Week, The week in numbers, Every game, Game Changer, Awards, Position leaders, The median game, Standings, Next week
+  rail: Matchup of the Week #motw, Every game #matchups, Game Changer #game-changer, Awards #awards, Position leaders #leaders, The median game #median, Standings #standings, Next week #next-week
+/2026/week-14/: 0 differences, 7113 chars of text, 9 regions, 8 rail links
+  regions: Matchup of the Week, The week in numbers, Every game, Game Changer, Awards, Position leaders, The median game, Standings, Next week
+  rail: Matchup of the Week #motw, Every game #matchups, Game Changer #game-changer, Awards #awards, Position leaders #leaders, The median game #median, Standings #standings, Next week #next-week
+9 pages, 0 differences
+--- stderr
+exit code: 0

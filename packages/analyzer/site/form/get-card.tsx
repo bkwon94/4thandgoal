@@ -1,7 +1,3 @@
-/**
- * The card of one side of the Stack: "<side> gets", the players the side gets, each with a "from <team>" tag, and the add button.
- * The form owns the trade, so this part only reads its side and reports each change.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -15,25 +11,19 @@ import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { enterExit } from "@cpc/design/lib/motion";
 import type { Team, TeamPlayer } from "../lib/api";
 
-/* A player the side gets, with the team that gives him. */
 export type GotRow = { player: TeamPlayer; from: Team };
 
 type GetCardProps = {
-  // The heading of the side, such as "Your Team".
   title: string;
   team: Team | undefined;
   rows: GotRow[];
-  // False until this side and another side each have a team, so the picker has a team to show.
   canAdd: boolean;
   onAdd: () => void;
   onRemovePlayer: (playerId: string) => void;
-  // Set only for the third and fourth sides. The card then shows a remove control.
   onRemove?: () => void;
-  // A grade runs, so no control may change the trade that the grade reads.
   locked: boolean;
 };
 
-/* A small control of the card: a touch target with a muted icon. */
 const ICON_BUTTON =
   "press grid size-touch flex-none cursor-pointer place-items-center rounded-pill text-mute hover-fine:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40";
 
@@ -74,7 +64,6 @@ export function GetCard({
             </Button>
           )}
         </div>
-        {/* The list stays in the page, so the last row can animate out. empty:hidden drops the empty list from the layout. */}
         <ul
           aria-label={`Players ${title} gets`}
           className="gap-sp-1 relative m-0 flex list-none flex-col p-0 empty:hidden"

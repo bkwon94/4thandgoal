@@ -90,7 +90,6 @@ def test_the_snapshot_holds_the_last_saved_week_and_says_that_sleeper_left(left)
 
 
 def test_the_start_up_refresh_does_nothing(left):
-    # The nflverse and history fetches of the test sources raise, so a refresh that fetched would fail here.
     assert left.refresh_current_season() is None
 
 

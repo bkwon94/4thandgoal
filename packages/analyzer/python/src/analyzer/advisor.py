@@ -29,27 +29,19 @@ from league.snapshot import Snapshot
 log = logging.getLogger(__name__)
 
 PROMPT_FILE = "advisor.md"
-# The Playbook of a client sits in its voice folder. Each client writes its own tips, so no default exists.
 PLAYBOOK_FILE = "playbook.md"
 Lean = Literal["Send it", "Lean yes", "Gut call", "Lean no", "Pass"]
 Mark = Literal["for", "against", "even"]
 MIN_BULLETS, MAX_BULLETS = 3, 5
-# The inner words of GLOSSARY.md that no Bullet, no case, and no gains may hold, plus "rival", which the copy never says.
 INNER_WORDS = ["trade value", "highest-value", "best lineup", "the line", "hole", "return bet", "one step", "no step",
                "takes RB", "takes WR", "takes TE", "takes QB", "sits on the bench", "rival"]
-# A word matches whole and in any case, plus its plural, so "hole" never matches "whole" and "the line" never matches
-# "the lineup". A "takes" word matches before a slot number too, as in "takes RB1".
 _WHOLE_END = r"s?(?![\w-])"
 _INNER = {word: re.compile(r"(?<![\w-])" + re.escape(word) + ("" if word.startswith("takes ") else _WHOLE_END),
                            re.IGNORECASE) for word in INNER_WORDS}
-# The first sentence of the case holds the condition the call rests on (AT-18).
 CONDITION = re.compile(r"\b(?:if|as long as)\b", re.IGNORECASE)
 FIRST_SENTENCE = re.compile(r"^.*?[.!?](?=\s|$)", re.DOTALL)
-# The words of the scoring of a client, from the points key of its League settings.
 SCORING = {"pts_ppr": "full PPR", "pts_half_ppr": "half PPR", "pts_std": "standard scoring"}
-# A hyphen between a letter and a digit joins a word to a number, as in "top-36", so it is no minus sign.
 _JOINING_HYPHEN = re.compile(r"(?<=[A-Za-z])-(?=\d)")
-# A trade value never reaches the prose, even from a cited value fact, so the numbers of a value fact never count.
 VALUE_SUFFIX = ".value"
 
 
@@ -75,7 +67,6 @@ class AdvisorOut(BaseModel):
     lean: Lean
     case: str
     fairness: Literal["fair", "lopsided"]
-    # The roster id of the side that gives more when the trade is lopsided, else null.
     gives_more: int | None
     sides: list[AdvisorSide]
 
@@ -100,7 +91,6 @@ class TradeRead(BaseModel):
     lean: Lean
     case: str
     fairness: Fairness
-    # In the order of the trade's sides.
     sides: tuple[ReadSide, ...]
 
 
@@ -193,21 +183,18 @@ class TextGuard:
         else:
             self.trade_names = {snapshot.players[pid].name for pid in trade.player_ids} | {
                 snapshot.teams[side.roster_id].name for side in trade.sides}
-        # Longest first, so a long name goes before a short name inside it.
-        self.names = sorted({p.name for p in snapshot.players.values()} | {t.name for t in snapshot.teams.values()},
-                            key=len, reverse=True)
+        self.names_longest_first = sorted(
+            {p.name for p in snapshot.players.values()} | {t.name for t in snapshot.teams.values()}, key=len, reverse=True)
 
     def text_failures(self, label: str, text: str, cited: list[str]) -> list[str]:
         """The inner words, the names, and the numbers of one text against the facts it cites."""
         failures = inner_word_failures(label, text)
-        found = _names_in(text, self.names)
+        found = _names_in(text, self.names_longest_first)
         allowed = set(self.trade_names)
         for fid in cited:
             allowed |= set(self.facts[fid].players) | set(self.facts[fid].teams)
         failures += [f"{label}: the name {name} is not in the trade or in a cited fact" for name in found
                      if name not in allowed and not any(name in other for other in found if other != name)]
-        # The check reads digits only, as the prototype of the Advisor did. A count in words, such as "two starters
-        # for one", reads the trade itself, and the playbook speaks of "two good ones".
         numbers = {normalize_number(n) for fid in cited if not fid.endswith(VALUE_SUFFIX)
                    for n in self.facts[fid].numbers}
         failures += [f"{label}: number {token} is not in the cited facts"

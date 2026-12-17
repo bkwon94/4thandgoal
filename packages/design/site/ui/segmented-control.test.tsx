@@ -1,7 +1,3 @@
-/**
- * Tests for the segmented control wrapper: one choice of a few, its name, the change on a tap, and the disabled state.
- * Each test reads the screen through the roles of the ui-sdk part.
- */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it } from "bun:test";
@@ -58,7 +54,6 @@ describe("SegmentedControl", () => {
 
   it("gives each item an equal share of the width", () => {
     render(<Modes />);
-    // jsdom has no layout, so the test reads the classes that split the row. The browser check measures the widths.
     for (const name of ["Grade a trade", "Find a trade"]) {
       expect(item(name).className).toMatch(/\bbasis-0\b/);
       expect(item(name).className).toMatch(/\bflex-1\b/);

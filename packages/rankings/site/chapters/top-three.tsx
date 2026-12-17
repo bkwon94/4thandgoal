@@ -1,27 +1,23 @@
-/**
- * The Power Rankings card of the home page: the top three teams of the last week, then a link to all teams.
- * Each row shows the rank, the avatar, the team, the record with the movement, and the playoff odds.
- */
 import { Card } from "@cpc/design/parts/card";
 import { Avatar } from "@cpc/league/avatar";
 import { avatarSrc } from "@cpc/league/images";
 import type { RankingsWeek } from "../schema/rankings-types";
 import { PlayoffOdds, RecordLine } from "./power-rankings";
 
-/* The avatar of each roster id, with the folder of the latest week in front of each path. */
 type AvatarMap = Readonly<Record<string, string>>;
 
-/* The rank in two digits, as the Ladder shows "01". */
 const twoDigits = (rank: number) => String(rank).padStart(2, "0");
 
 export function TopThree({
   week,
   avatars,
   href,
+  final = false,
 }: {
   week: RankingsWeek;
   avatars: AvatarMap;
   href: string;
+  final?: boolean;
 }) {
   return (
     <Card className="py-sp-2">
@@ -39,14 +35,18 @@ export function TopThree({
                 <RecordLine row={row} />
               </span>
             </span>
-            <span className="text-row font-mono font-bold tabular-nums">
-              <span className="sr-only">Playoff odds </span>
-              <PlayoffOdds odds={row.odds} />
-            </span>
+            {!final && (
+              <span className="text-row font-mono font-bold tabular-nums">
+                <span className="sr-only">Playoff odds </span>
+                <PlayoffOdds odds={row.odds} />
+              </span>
+            )}
           </li>
         ))}
       </ol>
-      {/* The link is a whole row, so it is 44px tall. The arrow is drawn, because axe cannot read the contrast of a glyph. */}
+      {
+        // WARNING: axe gives no contrast verdict on a lone arrow glyph and the floor fails, so the arrow stays an SVG.
+      }
       <a
         href={href}
         className="press min-h-touch gap-sp-1 border-rule text-meta tracking-caps text-accent-ink flex items-center border-t font-mono font-bold uppercase no-underline"

@@ -4,23 +4,18 @@ The waiver board reads both: the usage trend of each player and the offense arou
 """
 from collections import Counter
 from pathlib import Path
-from typing import NamedTuple
+from typing import NamedTuple, cast
 
 from league.models import TeamWeek, UsageWeek
 from league.nflverse_rows import _number, _rows, _sleeper_team, _yardline
 from league.numbers import round_half_up
 
-# The play types of an offensive play. A kneel, a spike, a penalty with no play, and a kick are not plays.
 PLAY_TYPES = ("pass", "run")
-# The play by play columns the two readers use. A play keeps only these, so the plays of a season fit in memory.
 PLAY_COLUMNS = ("week", "posteam", "two_point_attempt", "pass", "rush", "receiver_player_id", "rusher_player_id",
                 "yardline_100", "success", "down", "score_differential", "qtr", "game_seconds_remaining", "epa",
                 "pass_oe")
-# A target or a carry at this yard line or closer to the end zone is a red zone touch.
 RED_ZONE_YARDS = 20
-# A neutral down: the score is within this many points either way.
 NEUTRAL_SCORE = 7
-# Game seconds left at the two-minute warning of the first half.
 HALF_TWO_MINUTES_SECONDS = 1800 + 120
 
 
@@ -66,7 +61,6 @@ def read_snaps(
         row_week = _regular_week(row, "game_type")
         pid = sleeper_of_pfr.get(row["pfr_player_id"])
         if row_week is not None and pid is not None and first_week <= row_week <= week:
-            # nflverse writes the snap share as a fraction, such as 0.71.
             out[(pid, row_week)] = SnapWeek(snaps=int(_number(row["offense_snaps"])),
                                             share=int(round_half_up(100 * _number(row["offense_pct"]))),
                                             team=_sleeper_team(row["team"]))
@@ -107,7 +101,10 @@ def read_usage(plays: list[dict[str, str]], snaps: dict[tuple[str, int], SnapWee
     for key in sorted(set(counts) | {k for k in snaps if first_week <= k[1] <= week}):
         pid, usage_week = key
         player, snap = counts.get(key, Counter()), snaps.get(key)
-        team = teams.get(key) or snap.team
+        team = teams.get(key)
+        if not team:
+            assert snap is not None
+            team = snap.team
         totals = team_totals.get((team, usage_week), Counter())
         usage.setdefault(pid, []).append(UsageWeek(
             week=usage_week, team=team, snaps=snap.snaps if snap else None, snap_share=snap.share if snap else None,
@@ -140,7 +137,7 @@ def read_environment(plays: list[dict[str, str]]) -> dict[str, list[TeamWeek]]:
     for play in plays:
         if _number(play["two_point_attempt"]) == 1:
             continue
-        team = counts.setdefault((_sleeper_team(play["posteam"]), int(play["week"])), Counter())
+        team = cast(dict[str, float], counts.setdefault((_sleeper_team(play["posteam"]), int(play["week"])), Counter()))
         passed, rushed = bool(_number(play["pass"])), bool(_number(play["rush"]))
         team["plays"] += 1
         team["passes"] += passed

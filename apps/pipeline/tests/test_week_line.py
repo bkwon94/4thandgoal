@@ -23,13 +23,10 @@ from league.snapshot import build_snapshot, load_out_for_season, load_returns
 CLIENT = cpc_client()
 SAVED = CLIENT.folder / "data" / "2026"
 ET = ZoneInfo("America/New_York")
-# The nflverse fixture holds the real 2026 schedule, so the saved week 8 data reads the real games of weeks 9 and 10.
 NFLVERSE = Path(__file__).parent / "fixtures" / "nflverse"
-# A Thursday and a Tuesday of the week 9 trade window, in US Eastern time.
 THURSDAY = datetime(2026, 11, 5, 12, 0, tzinfo=ET)
 TUESDAY = datetime(2026, 11, 3, 12, 0, tzinfo=ET)
 
-# Trade A: roster 10 gives Omar Cooper Jr. (NYJ) to roster 6 for Parker Washington (JAX). Roster 10 asks.
 COOPER, WASHINGTON = "13276", "9487"
 
 
@@ -83,10 +80,6 @@ def _texts(trade: ProposedTrade, snapshot, roster_id: int) -> list[str]:
 
 
 def test_trade_a_gives_the_count_the_opponent_the_byes_and_the_outs_of_each_week(thursday):
-    # Worked from the saved week 8 data and the 2026 schedule. Roster 10 has Nacua (WR2) and Cooper (WR27) in the top
-    # 36 by the grade's Position rank, and gets Washington (WR20) for Cooper. Egbuka (TB) and Samuel (SF) are listed
-    # Out. PIT, the team of Bernard, has its bye in week 9, and TB has its bye in week 10. JAX plays at BAL, 9th in
-    # points allowed to WRs, then at TEN, the most. Out counts in week 9 only, so Egbuka names only his bye in week 10.
     assert _texts(TRADE_A, thursday, 10) == [
         ("Week 9: WRs in the top 36 who play stay at 2. Washington plays at BAL, 9th most points to WRs. "
          "Bernard has a bye. Egbuka and Samuel are listed Out."),
@@ -96,12 +89,9 @@ def test_trade_a_gives_the_count_the_opponent_the_byes_and_the_outs_of_each_week
 
 
 def test_trade_a_names_the_home_game_of_the_player_the_other_side_gets(thursday):
-    # Roster 6 has Flowers (WR9), Golden (WR12), and Washington (WR20) in the top 36, and gets Cooper (WR27). No WR of
-    # roster 6 has a bye or is out in week 9 or 10. NYJ plays at KC, then BUF at home.
     texts = _texts(TRADE_A, thursday, 6)
     assert texts[0].startswith("Week 9: WRs in the top 36 who play stay at 3. Cooper plays at KC, ")
     assert texts[1].startswith("Week 10: WRs in the top 36 who play stay at 3. Cooper plays BUF at home, ")
-    # KC is 31st of 32 in points allowed to WRs, so it reads from the other end. BUF is 3rd.
     allowed = thursday.points_allowed
     assert (allowed["KC"]["WR"].rank, allowed["BUF"]["WR"].rank, len(allowed)) == (31, 3, 32)
     assert texts[0].endswith("at KC, 2nd fewest points to WRs.")
@@ -127,13 +117,10 @@ def _nacua(snapshot, status: str | None = None, back: int | None = None, season:
 
 
 @pytest.mark.parametrize("change, week_9, week_10", [
-    # IR, PUP, NA, and Sus count in both weeks. Nacua and Cooper are in the top 36 before, and Nacua and Washington
-    # after, so with Nacua out the count stays at 1.
     ({"status": "IR"}, "Nacua is on IR.", "Nacua is on IR."),
     ({"status": "PUP"}, "Nacua is on the PUP list.", "Nacua is on the PUP list."),
     ({"status": "NA"}, "Nacua is not active.", "Nacua is not active."),
     ({"status": "Sus"}, "Nacua is suspended.", "Nacua is suspended."),
-    # Out for the season and a return week after the next week count in both weeks.
     ({"season": True}, "Nacua is out for the season.", "Nacua is out for the season."),
     ({"status": "Out", "back": 11}, "Nacua is out until week 11.", "Nacua is out until week 11."),
 ])
@@ -161,9 +148,6 @@ def test_questionable_and_doubtful_never_count(thursday, status):
 
 NACUA_GSIS = "00-0036000"
 
-# Each case: Nacua's Sleeper status, his NFL game status by week, and the Week line of weeks 9 and 10. The trade week is
-# 9. Nacua is out only for an NFL Out or Doubtful of week 9. A Sleeper Out with no row for week 9 never counts, as for
-# Kenneth Walker III, whom Sleeper kept Out after the game he missed. A Doubtful never counts in the next week.
 THE_GAME_STATUS_CASES = {
     "sleeper out with no game status for the trade week":
         ("Out", {}, "stay at 2.", "stay at 2."),
@@ -193,8 +177,6 @@ def test_the_week_line_reads_the_nfl_game_status_of_the_trade_week(thursday, sle
 
 
 def test_a_three_side_trade_gives_week_lines_for_every_side(thursday):
-    # AT-5: roster 4 gives Rome Odunze to roster 12, roster 12 gives Garrett Wilson to roster 7, and roster 7 gives
-    # Ryan Flournoy to roster 4.
     trade = ProposedTrade(season=2026, asker=4, sides=(
         TradeSide(roster_id=4, gives=[{"player_id": "11620", "to": 12}]),
         TradeSide(roster_id=12, gives=[{"player_id": "8146", "to": 7}]),
@@ -237,20 +219,13 @@ def test_with_no_schedule_the_week_line_says_so_and_names_no_bye_or_opponent(thu
                         "No NFL schedule is on file, so no bye or opponent shows.")
 
 
-# The newest real depth chart, of 2026-11-03T07:02:07Z, cut to QB, RB, WR, and TE, with the id map rows of its players.
-# The test copies it over the nflverse fixture, so the rest of the slow sources stay the same.
 NEWEST_CHART = Path(__file__).parent / "fixtures" / "nflverse-2026-11-03"
 CHART_DT = datetime(2026, 11, 3, 7, 2, 7, tzinfo=ZoneInfo("UTC"))
-# A grade inside the age limit of the chart, and one more than 48 hours after its dt (AT-16).
 FRESH = datetime(2026, 11, 4, 12, 0, tzinfo=ET)
 STALE = datetime(2026, 11, 5, 8, 0, tzinfo=ZoneInfo("UTC"))
 
-# Wan'Dale Robinson of roster 2 is TEN WR2, behind Carnell Tate of roster 8, who is Out.
-# Chris Godwin Jr. of roster 8 is TB WR2, behind Emeka Egbuka of roster 10, who is Out.
-# Makai Lemon of roster 8 is PHI WR3, behind Dontayvion Wicks, who is Out and on no roster.
 ROBINSON, TATE, GODWIN, LEMON, WICKS = "8126", "13279", "4037", "13294", "9486"
 SAMUEL = "5872"
-# Roster 8 gives Tate to roster 2 for Robinson. TEN has its bye in week 9, so Robinson does not step up.
 TRADE_TEN = _trade(8, [TATE], 2, [ROBINSON])
 
 
@@ -283,12 +258,10 @@ def test_the_snapshot_holds_the_dt_of_the_newest_depth_chart(fresh):
 def test_a_player_behind_an_out_player_steps_up_in_the_trade_week(fresh):
     texts = _texts(TRADE_TEN, fresh, 8)
     assert texts[0] == "Week 9: WRs in the top 36 who play stay at 1. Robinson has a bye. Lemon and Godwin step up."
-    # Out counts in the trade week only, so in week 10 the player ahead plays and no one steps up.
     assert "step" not in texts[1]
 
 
 def test_the_player_ahead_on_no_roster_counts(fresh):
-    # Wicks is on no roster, so only the full Sleeper players file holds his status.
     assert all(WICKS not in roster for roster in fresh.rosters.values())
     assert fresh.ahead_on_chart[LEMON].player_id == WICKS
     assert fresh.ahead_on_chart[LEMON].injury_status == "Out"
@@ -296,8 +269,6 @@ def test_the_player_ahead_on_no_roster_counts(fresh):
 
 @pytest.mark.parametrize("now", [STALE, None])
 def test_a_chart_more_than_48_hours_old_or_a_grade_with_no_time_names_no_step_up(newest_chart_dir, now):
-    # AT-16: the grade time is more than 48 hours after the dt of the newest chart. With no grade time, the age of
-    # the chart is not known.
     snapshot = _newest(newest_chart_dir, now)
     texts = [text for roster_id in (8, 2) for text in _texts(TRADE_TEN, snapshot, roster_id)]
     assert not any("step" in text for text in texts)
@@ -321,14 +292,12 @@ def _with_ahead_status(snapshot, player_id: str, status: str | None, report: str
 
 
 def test_a_player_ahead_on_ir_makes_a_step_up_in_both_weeks(fresh):
-    # Tate on IR is out in week 10 too, and TEN plays in week 10, so Robinson steps up then.
     texts = _texts(TRADE_TEN, _with_ahead_status(fresh, ROBINSON, "IR"), 8)
     assert texts[1].endswith(" Robinson steps up.")
 
 
 @pytest.mark.parametrize("status, report", [("Questionable", "Questionable"), ("Doubtful", None), (None, None)])
 def test_a_player_ahead_who_can_play_makes_no_step_up(fresh, status, report):
-    # A Sleeper Doubtful with no NFL game status for the trade week does not count.
     texts = _texts(TRADE_TEN, _with_ahead_status(fresh, LEMON, status, report), 8)
     assert texts[0].endswith(" Godwin steps up.")
 
@@ -340,20 +309,16 @@ def test_a_player_ahead_who_is_doubtful_by_the_nfl_game_status_makes_a_step_up(f
 
 
 def test_a_player_who_is_out_himself_does_not_step_up(fresh):
-    # Samuel of roster 10 is SF WR2 behind Mike Evans, who is Out. Samuel is Out too, so he does not step up.
     assert fresh.ahead_on_chart[SAMUEL].name == "Mike Evans"
     texts = _texts(TRADE_A, fresh, 10)
     assert "Samuel" in texts[0] and "step" not in texts[0]
 
 
 def test_the_cache_key_changes_with_the_dt_of_the_chart_and_each_status_a_week_line_reads(fresh):
-    # AT-30: trade A, then a new chart dt, then a new status of Mike Evans, who is on roster 1, not in the trade.
-    # The Week line of roster 10 reads his status, because he is ahead of Samuel on the SF chart.
     key = cache_key(TRADE_A, fresh)
     later_chart = fresh.model_copy(update={"depth_chart_dt": CHART_DT + timedelta(hours=1)})
     assert cache_key(TRADE_A, later_chart) != key
     assert cache_key(TRADE_A, _with_ahead_status(fresh, SAMUEL, "IR")) != key
-    # A status of a rostered player in the trade that the Week line reads.
     assert cache_key(TRADE_A, _with_status(fresh, NACUA, "IR")) != key
 
 
@@ -364,20 +329,17 @@ def test_the_cache_key_changes_with_the_nfl_game_status_of_the_trade_week_that_a
     key = cache_key(TRADE_A, fresh)
     assert cache_key(TRADE_A, reported("Out")) != key
     assert cache_key(TRADE_A, reported("Doubtful")) != cache_key(TRADE_A, reported("Out"))
-    # Questionable never counts, so it keeps the hit.
     assert cache_key(TRADE_A, reported("Questionable")) == key
 
 
 def test_the_cache_key_changes_with_the_status_of_a_player_ahead_on_no_roster(fresh):
     key = cache_key(TRADE_TEN, fresh)
     assert cache_key(TRADE_TEN, _with_ahead_status(fresh, LEMON, None)) != key
-    # A status that the Week line never counts reads the same as no status, so it keeps the hit.
     assert cache_key(TRADE_TEN, _with_ahead_status(fresh, LEMON, "Questionable")) == cache_key(
         TRADE_TEN, _with_ahead_status(fresh, LEMON, None))
 
 
 def test_the_cache_key_changes_when_the_chart_grows_too_old(fresh):
-    # The same snapshot graded 48 hours and 49 hours after the chart: the second names no step-up.
     at = {hours: fresh.model_copy(update={"as_of": fresh.as_of.model_copy(
         update={"graded_at": CHART_DT + timedelta(hours=hours)})}) for hours in (47, 48, 49)}
     assert cache_key(TRADE_TEN, at[47]) == cache_key(TRADE_TEN, at[48])
@@ -389,8 +351,6 @@ def _with_status(snapshot, player_id: str, status: str | None):
     return snapshot.model_copy(update={"players": {**snapshot.players, player_id: player}})
 
 
-# Week 6: Josh Jacobs on roster 11 is NA. Roster 11 gives Keaton Mitchell to roster 7 for Brian Robinson, so the trade
-# touches RB and the Week line of roster 11 reads Jacobs.
 JACOBS, MITCHELL, B_ROBINSON = "5850", "9511", "8154"
 TRADE_RB = _trade(11, [MITCHELL], 7, [B_ROBINSON])
 
@@ -411,9 +371,7 @@ def _jacobs_played_in_week_6(fixture_raw_dir, fixture_history_root, chart_week6,
 
 def test_a_player_back_in_a_known_game_of_the_trade_week_is_not_out(fixture_raw_dir, fixture_history_root,
                                                                      chart_week6):
-    # A returns row of week 6 and a week 6 game: he is back, as due_back_week reads it, though his tag still says NA.
     back = _jacobs_played_in_week_6(fixture_raw_dir, fixture_history_root, chart_week6, 6)
     assert all("Jacobs" not in text for text in _texts(TRADE_RB, back, 11))
-    # With no returns row, his week 6 game is the game he was hurt in, so he stays out in both weeks.
     hurt = _jacobs_played_in_week_6(fixture_raw_dir, fixture_history_root, chart_week6, None)
     assert all("Jacobs is not active." in text for text in _texts(TRADE_RB, hurt, 11))

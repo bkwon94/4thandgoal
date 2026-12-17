@@ -16,7 +16,6 @@ from analyzer.trade import GivenPlayer, ProposedTrade, TradeSide
 from league.jev_port import Jev, JevError
 from league.snapshot import Snapshot
 
-# The list is about 30 lines, so Brian marks it in about 10 minutes (decision 05).
 LIST_LINES = 30
 
 
@@ -39,15 +38,12 @@ class Mark(BaseModel):
     id: int
     kind: Literal["trade", "spares"]
     expect: Literal["drop", "keep", "stop", "pass"]
-    # A trade mark: the asker, the partner, and the players by name.
     asker: str | None = None
     partner: str | None = None
     asker_gives: list[str] = []
     asker_gets: list[str] = []
-    # A spares mark: the team that gives and the team that gets.
     giver: str | None = None
     receiver: str | None = None
-    # Brian's fix in his words.
     note: str = ""
 
 
@@ -79,7 +75,6 @@ def run_spares(snapshot: Snapshot, jev: Jev) -> list[SideOutcome]:
         response = responses.get(key)
         answers = {} if response is None else response.nouls
         stopped = [] if failed else stopped_sides(spares[(a, b)], answers)
-        # The "partner" side lists what b gives a, and the "asker" side what a gives b.
         for side, giver, receiver in (("asker", a, b), ("partner", b, a)):
             outcomes.append(SideOutcome(giver=giver, receiver=receiver, spares=spares[(a, b)][side], answers=answers,
                                         stopped=side in stopped, failed=failed))
@@ -147,11 +142,11 @@ def _player_of(snapshot: Snapshot, roster_id: int, name: str) -> str:
 
 def _check_trade(mark: Mark, snapshot: Snapshot, jev: Jev) -> MarkResult:
     asker, partner = _roster_of(snapshot, mark.asker or ""), _roster_of(snapshot, mark.partner or "")
-    trade = ProposedTrade(season=snapshot.season, asker=asker, sides=(
+    trade = ProposedTrade(season=snapshot.season, asker=asker, sides=[
         TradeSide(roster_id=asker, gives=[GivenPlayer(player_id=_player_of(snapshot, asker, name), to=partner)
                                           for name in mark.asker_gives]),
         TradeSide(roster_id=partner, gives=[GivenPlayer(player_id=_player_of(snapshot, partner, name), to=asker)
-                                            for name in mark.asker_gets])))
+                                            for name in mark.asker_gets])])
     try:
         answers = step_two_answers(snapshot, trade, jev)
     except JevError as error:

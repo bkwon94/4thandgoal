@@ -1,4 +1,3 @@
-/** Tests of the check of the feature map on fixture maps, one per offense, and on the real map of the skill verify, and of the stale signal on a temp git repo. */
 import { afterAll, describe, expect, it } from "bun:test";
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -76,7 +75,6 @@ afterAll(() => {
   for (const dir of dirs) rmSync(dir, { recursive: true, force: true });
 });
 
-/* A fixture skill folder: features/README.md, features/power-rankings.md, and pick.json, with one change applied. */
 function fixture({ readme = README, feature = FEATURE, pick = PICK, extra = {} } = {}) {
   const skill = mkdtempSync(join(tmpdir(), "verify-map-"));
   dirs.push(skill);
@@ -347,7 +345,6 @@ describe("the real map of the skill verify", () => {
   });
 
   it("skips the first-visit Tour right after the team pick in the recipe of the front door", () => {
-    // The Tour opens about 0.9 s after the team pick. A tap on a topic before the Skip loses the race to it.
     const { bullets } = featureOfTitle(MAP, "Front door");
     const at = bullets.findIndex((bullet) =>
       bullet.commands.includes("bin/verify browser click --role radio"),

@@ -1,0 +1,16 @@
+$ python3 -c 'import json, sys
+facts = json.load(open(sys.argv[1]))["sheet"]["facts"]
+for fid, f in facts.items():
+    if fid.endswith(".result") or fid.startswith("BR."):
+        print(fid, "|", f["text"])' /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-playoff-15-fnL76I/clients/cpc/data/2025/week-15/facts.json
+--- stdout
+M1.result | Mr. Steinfeld & Sons beat TOP HEAVY 98.12 to 69.26 in round 1 of the winners bracket and goes on.
+M2.result | Tet2 Holiday beat Lil Fridge 115.8 to 80.8 in round 1 of the winners bracket and goes on.
+M101.result | Lieutenant Dan's Legs scored 137.92 to 158.9 for Woody's World in round 1 of the toilet bowl, so Lieutenant Dan's Legs goes on toward last place and Woody's World is safe.
+M102.result | Worst Chase Scenario scored 101.4 to 142.8 for Super Lamario Bros in round 1 of the toilet bowl, so Worst Chase Scenario goes on toward last place and Super Lamario Bros is safe.
+BR.bye.1 | Pukachu (the 1 seed) has a bye in round 1 of the winners bracket, so it has no game this week.
+BR.bye.2 | To Infinity and Bijan (the 2 seed) has a bye in round 1 of the winners bracket, so it has no game this week.
+BR.bye.3 | toot toot (the 11 seed) has a bye in round 1 of the toilet bowl, so it has no game this week.
+BR.bye.7 | Hooked on BoNix (the 12 seed) has a bye in round 1 of the toilet bowl, so it has no game this week.
+--- stderr
+exit code: 0

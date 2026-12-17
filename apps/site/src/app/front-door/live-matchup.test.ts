@@ -1,12 +1,7 @@
-/**
- * Tests for the live card of Your next matchup: the read of the API stream that the API test recorded over the live
- * Sleeper week 10 of cpc, and the line of its read time.
- */
 import { describe, expect, it } from "bun:test";
 import stream from "./fixtures/next-matchup-stream.json";
 import { liveMatchupOf, readTimeLine } from "./live-matchup";
 
-/* The stream as the API sends it: one `data:` line per part, then [DONE]. */
 const sse = [...stream.map((part) => `data: ${JSON.stringify(part)}`), "data: [DONE]"].join("\n\n");
 
 describe("the live card of Your next matchup", () => {

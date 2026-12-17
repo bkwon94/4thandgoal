@@ -21,7 +21,6 @@ from league.files import write_bytes_atomic
 logger = logging.getLogger(__name__)
 
 WINDOW_SECONDS = 60
-# The most addresses the map holds before it drops the expired windows, so a flood of new addresses cannot fill memory.
 MAX_TRACKED_ADDRESSES = 10_000
 
 
@@ -31,9 +30,7 @@ class RateLimiter:
     def __init__(self, limit: int, clock: Callable[[], float] = time.monotonic, window: int = WINDOW_SECONDS) -> None:
         self.limit = limit
         self.clock = clock
-        # The length of each window in seconds.
         self.window = window
-        # The start of the current window and the count in it, by address.
         self.windows: dict[str, tuple[float, int]] = {}
 
     def hit(self, address: str) -> int | None:
@@ -45,7 +42,6 @@ class RateLimiter:
         if count >= self.limit:
             return max(1, math.ceil(start + self.window - now))
         self.windows[address] = (start, count + 1)
-        # Old windows go when the map grows, so a stream of new addresses cannot fill the memory.
         if len(self.windows) > MAX_TRACKED_ADDRESSES:
             self.windows = {a: w for a, w in self.windows.items() if now - w[0] < self.window}
         return None
@@ -65,7 +61,6 @@ def request_address(request: Request) -> str:
 def seconds_to_midnight(now: datetime) -> int:
     """The seconds from `now` to the next midnight in the timezone of `now`, rounded up, never less than one."""
     midnight = datetime(now.year, now.month, now.day, tzinfo=now.tzinfo) + timedelta(days=1)
-    # The timestamps hold the offset, so a day when the clocks change counts its real seconds and not wall time.
     return max(1, math.ceil(midnight.timestamp() - now.timestamp()))
 
 
@@ -89,13 +84,10 @@ class GradeLimiter:
         self.per_day = per_day
         self.path = path
         self.tz = tz
-        # An aware datetime, so the day is the calendar day in the league timezone wherever the host runs.
         self.clock = clock or (lambda: datetime.now(tz))
         self.minute = RateLimiter(per_minute, clock=lambda: self.clock().timestamp())
-        # FastAPI runs the sync route in a thread pool. Without the lock, two grades at once both read N and both
-        # write N+1, so one grade goes uncounted. The lock covers the minute check too, for the same reason.
+        # WARNING: FastAPI runs a sync route in a thread pool, so two grades without this lock lose a count.
         self.lock = threading.Lock()
-        # The counts of today in this process. When a write fails, these keep the count until the process ends.
         self.day = ""
         self.counts: dict[str, int] = {}
 
@@ -106,9 +98,7 @@ class GradeLimiter:
             today = now.date().isoformat()
             counts = self._read(today)
             if self.day == today:
-                # A failed write leaves the file behind the memory, so the larger count of the two stands.
                 counts = {a: max(counts.get(a, 0), self.counts.get(a, 0)) for a in counts.keys() | self.counts.keys()}
-            # The day comes first, so a full day says "tomorrow" and not "next minute".
             if counts.get(address, 0) >= self.per_day:
                 return GradeLimited("day", seconds_to_midnight(now))
             retry_after = self.minute.hit(address)
@@ -119,7 +109,6 @@ class GradeLimiter:
             try:
                 self._write(today, counts)
             except OSError as error:
-                # A full or read-only volume must not stop the grade. The count stays in memory for this process.
                 logger.warning("The grade count file %s is not writable, so the count stays in memory: %s",
                                self.path, error)
             return None

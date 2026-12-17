@@ -7,19 +7,14 @@ import re
 import sys
 from pathlib import Path
 
-# Folders of dependencies, builds, and notes hold no config of ours.
 SKIPPED = {"node_modules", ".git", ".venv", ".next", ".scratch", ".pnpm-store", ".claude", "dist", "build"}
 
-# A retries value that is not a plain 0 counts as a retry, so a computed value fails too.
 PLAYWRIGHT_RETRIES = re.compile(r"\bretries\s*:(?!\s*0\s*[,}\n])")
-# Bun reads a retry from bunfig.toml (`retry = 2`), from a flag (`--retry=2`), and from a per-test option (`{ retry: 2 }`).
 BUNFIG_RETRY = re.compile(r"^\s*retry\s*=(?!\s*0\s*(?:#.*)?$)", re.MULTILINE)
 BUN_RETRY_FLAG = re.compile(r"--retry\b(?!=0\b)(?!\s+0\b)")
-# Only a number counts here, because a site test can pass `retry: false` to its own app code.
 BUN_TEST_RETRY_OPTION = re.compile(r"\bretry\s*:\s*(?!0\b)\d")
 RERUNFAILURES = re.compile(r"pytest-rerunfailures|pytest_rerunfailures")
 
-# The scripts that start `bun test` and the site test files, which sit in the site app and in the site side of a package.
 BUN_SCRIPT_NAMES = {"package.json", "bun-test.mjs"}
 SITE_TEST_NAME = re.compile(r"\.(test|spec)\.(ts|tsx|js|jsx|mjs|mts)$")
 

@@ -109,7 +109,6 @@ class TheLightCheckouts(unittest.TestCase):
 
 class TheCheckoutsOfThePythonJobs(unittest.TestCase):
     def test_the_pipeline_and_api_jobs_drop_the_images_of_the_records(self):
-        # AT-13: the images hold about 275 MB, and no pipeline or API test reads them.
         for job in ("pipeline-parallel", "pipeline-serial", "api"):
             block = checkout_of("check.yml", job)
             for pattern in IMAGE_PATTERNS:

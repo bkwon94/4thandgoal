@@ -1,7 +1,3 @@
-/**
- * The War chest waiver page: the budget ring, the bucket tabs, the drift field, the sheet, and the list of the rest of the bucket.
- * It holds the open bucket and the sheet player as state, so it is a client component.
- */
 "use client";
 
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@cpc/design/ui/tabs";
@@ -34,20 +30,16 @@ import { holderLine, priceText, teamName, waiverMetaLine } from "./format";
 import { PlayerSheet } from "./player-sheet";
 import { TeamPick } from "./team-pick";
 
-/* The most money first. Two equal budgets go in waiver order, since the first claim wins a tie bid. */
 function byBudget(rows: BudgetRow[]): BudgetRow[] {
   return [...rows].sort((a, b) => b.budget_left - a.budget_left || a.waiver_order - b.waiver_order);
 }
 
-/* The viewer's own drop candidates first, so a manager sees his roster before the rest. The sort is stable, so each group keeps the file rank. */
 function viewerDropsFirst(players: WaiverPlayer[], viewerId: number | null): WaiverPlayer[] {
   if (viewerId === null) return players;
   const own = (player: WaiverPlayer) => (player.drop?.roster_id === viewerId ? 0 : 1);
   return [...players].sort((a, b) => own(a) - own(b));
 }
 
-/* The twelve budgets as a row of avatars over thin bars. The largest budget fills its bar, so the ring needs no league cap.
-   The viewer's bar is red, so a manager finds his own budget at once. */
 function BudgetRing({
   budgets,
   teams,
@@ -70,7 +62,6 @@ function BudgetRing({
             size="ring"
             className="border-rule-dark bg-card rounded-full border object-cover"
           />
-          {/* The bar is a picture of the number under it, so it is hidden from a screen reader. */}
           <span
             aria-hidden
             className="mt-sp-1 h-ring-bar w-ring-bar-w bg-rule-dark relative block overflow-hidden rounded-sm"
@@ -86,7 +77,6 @@ function BudgetRing({
             />
           </span>
           <span className="mt-sp-0 text-label text-on-dark-muted tabular-nums">{`$${row.budget_left}`}</span>
-          {/* Twelve names do not fit in one row at 390, so the name is for a screen reader only. */}
           <span className="sr-only">{teamName(teams, row.roster_id)}</span>
         </li>
       ))}
@@ -94,11 +84,9 @@ function BudgetRing({
   );
 }
 
-/* Rank, headshot, player, and price. A drop has no price, so his row names the roster that holds him. */
 const ROW_GRID =
   "grid grid-cols-[var(--spacing-standings-rank)_var(--spacing-avatar)_1fr_var(--spacing-val-col)] items-center gap-sp-2 text-row leading-tight tabular-nums";
 
-/* The players after the top six. The field holds the top six, so the list starts at rank 7. */
 function RestList({
   players,
   sheetId,
@@ -120,8 +108,6 @@ function RestList({
           const open = player.player_id === sheetId;
           return (
             <li key={player.player_id} className="border-rule-dark border-b">
-              {/* The whole row is the button, so the touch target is the row. 44px is the smallest comfortable touch target.
-                  A row picks the sheet player, as an orb of the drift field does, so it is the same ui-sdk Toggle as the orb. */}
               <Toggle
                 pressed={open}
                 onPressedChange={() => onOpen(player)}
@@ -133,8 +119,6 @@ function RestList({
                 <span className={open ? "text-accent-text font-bold" : "text-on-dark-muted"}>
                   {SLOTS.length + index + 1}
                 </span>
-                {/* The player name sits next to the headshot, so the image is decorative. */}
-                {/* The fill is the dark rule, so it stays one step off the black card in both themes. Ink-2 turns light grey in the dark theme. */}
                 <Headshot
                   src={sleeperHeadshot(player.player_id)}
                   size="avatar"
@@ -159,8 +143,6 @@ function RestList({
   );
 }
 
-/* The War chest page. TeamPicker is the port of the team list: the route passes the picker of the app. The pick keeps
-   the season of the page, so a pick of another season asks again. */
 export function WarChest({
   board,
   teams,
@@ -174,17 +156,13 @@ export function WarChest({
   seasons: StoreSeasons;
   TeamPicker: ComponentType<TeamPickerProps>;
 }) {
-  // Only the buckets in the file get a tab, so an older file shows no empty tabs.
   const tabs = BUCKETS.filter(({ key }) => board.buckets[key]);
   const [bucket, setBucket] = useState<BucketKey>(BEST_ADDS);
-  // The sheet holds the player and not an index, so it keeps him when the tab changes to a bucket without him.
   const [sheetPlayer, setSheetPlayer] = useState<WaiverPlayer | null>(
     board.buckets[BEST_ADDS]?.[0] ?? null,
   );
   const sheetId = sheetPlayer?.player_id ?? null;
-  // Undefined until the page reads storage after the first render, since the static page has no storage. Null is no pick.
   const [pick, setPick] = useState<number | null | undefined>(undefined);
-  // A roster id that the budget table does not hold, such as a stale pick after a league change, counts as no pick.
   const viewer = board.budgets.find((row) => row.roster_id === pick) ?? null;
   const players = viewerDropsFirst(board.buckets[bucket] ?? [], viewer?.roster_id ?? null);
   useMarkHydrated();
@@ -201,8 +179,6 @@ export function WarChest({
   return (
     <Chapter dark>
       <div className="mb-sp-4">
-        {/* Before the read, an empty slot of the chip height holds the place. A returning manager never sees the list flash open,
-            and the ring does not move down when his chip shows. */}
         {pick === undefined ? (
           <div aria-hidden className="h-pick-chip" />
         ) : (
@@ -223,8 +199,6 @@ export function WarChest({
         avatars={avatars}
         viewerId={viewer?.roster_id ?? null}
       />
-      {/* The bucket chips switch the drift field, so they are tabs: one Tab stop, and the arrow keys between the chips.
-          The root adds no box, so the chapter spaces the chips and the field as its own children. */}
       <Tabs
         value={bucket}
         onValueChange={(next) => next !== null && setBucket(next)}
@@ -247,7 +221,6 @@ export function WarChest({
             );
           })}
         </TabsList>
-        {/* One panel takes the value of the open bucket, so the field stays mounted and keeps its measured scale. */}
         <TabsPanel value={bucket} className="mt-sp-3">
           <DriftField bucket={bucket} players={players} openId={sheetId} onOpen={setSheetPlayer} />
         </TabsPanel>

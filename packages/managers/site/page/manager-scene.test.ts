@@ -1,13 +1,8 @@
-/**
- * Tests for the data of the manager scene, built from the real managers file of CPC.
- * They check one light per played week, the tone of a win and a loss, the median of each week, and the label at rest.
- */
 import { describe, expect, it } from "bun:test";
 import type { ManagerEntry } from "../schema/manager-types";
 import { managers } from "../fixtures/managers";
 import { managerScene } from "./manager-scene";
 
-/* Roster 7 of the fixture, "To Infinity and Bijan", through week 6: a win in weeks 3 and 4, a loss in the others. */
 const roster7 = managers.managers.find((entry) => entry.roster_id === 7)!;
 
 describe("managerScene", () => {

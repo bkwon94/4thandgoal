@@ -1,7 +1,3 @@
-/**
- * The NFL game card of a free answer, in the Ledger look: a tug bar of the expected margin from the two DEF projections,
- * a strip of the 32 defenses against a position with the opponent lit, and two pass-share bars against a league mark.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -31,12 +27,9 @@ export const nflGameBlockSchema = z.object({
 });
 export type NflGameBlock = z.infer<typeof nflGameBlockSchema>;
 
-/* A margin of two scores pulls the tug bar to its end, so a close game reads as close and a rout as a rout. */
 const FULL_PULL = 14;
-/* The height in px of the tallest tick of the strip. */
 const STRIP_HEIGHT = 28;
 
-/* The margin in words: "Packers by 3", or "even" for a tie. */
 function marginWords(block: NflGameBlock): string {
   if (block.margin === 0) return "even";
   const favorite = block.margin > 0 ? block.sides[0] : block.sides[1];
@@ -45,13 +38,10 @@ function marginWords(block: NflGameBlock): string {
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
 
-/* The place of the lit defense among the defenses, from 1, the fewest allowed. */
 function litPlace(block: NflGameBlock): number {
   return block.strip.defenses.findIndex((row) => row.team === block.strip.lit) + 1;
 }
 
-/* The facts of the lit defense: the name of the opponent, and what it allows a game with its place, or null with no
-   game yet. */
 function litFacts(block: NflGameBlock): { opponent: string; allows: string | null } {
   const lit = block.strip.defenses.find((row) => row.team === block.strip.lit);
   const opponent =
@@ -71,7 +61,6 @@ function stripWords(block: NflGameBlock): string {
     : `${opponent} defense allows ${allows}`;
 }
 
-/* The card as one short line of plain text, so the turn of the Answer carries it. */
 export function nflGameText(block: NflGameBlock): string {
   const [left, right] = block.sides;
   const head = `${block.title}. Projected ${left.name} ${oneDecimal(left.projected)}, ${right.name} ${oneDecimal(right.projected)}: ${marginWords(block)}.`;
@@ -87,14 +76,11 @@ export function nflGameText(block: NflGameBlock): string {
   return `${head} ${stripWords(block)}.${passes ? ` ${passes}${league}.` : ""}`;
 }
 
-/* The props of a part of the card that rises from a soft blur, or none for a kept card. */
 function useRise(live: boolean) {
   const off = useMotionOff();
   return (delay: number) => (live ? riseIn(off, { text: true, delay }) : {});
 }
 
-/* The props of a bar that grows along one axis from its anchor. With motion off it only fades in, and a kept card shows
-   it at once. */
 function useGrow(live: boolean) {
   const off = useMotionOff();
   return (axis: "scaleX" | "scaleY", delay: number) =>
@@ -107,7 +93,6 @@ function useGrow(live: boolean) {
       : {};
 }
 
-/* One team in the head of the card. The favorite carries the red ink; the other is quiet. */
 function Team({
   side,
   favorite,
@@ -135,8 +120,6 @@ function Team({
   );
 }
 
-/* The tug bar: a red pull from the center line toward the favorite, as long as the margin against two scores. An even
-   game has no pull. */
 function Tug({ block, live }: { block: NflGameBlock; live: boolean }) {
   const grow = useGrow(live);
   const words = marginWords(block);
@@ -168,8 +151,6 @@ function Tug({ block, live }: { block: NflGameBlock; live: boolean }) {
   );
 }
 
-/* The strip of the 32 defenses, fewest points allowed on the left. Each tick stands as tall as what its defense allows,
-   and only the defense of the opponent is red. The ticks rise from the base line in one quick sweep. */
 function DefenseStrip({ block, live }: { block: NflGameBlock; live: boolean }) {
   const grow = useGrow(live);
   const values = block.strip.defenses.map((row) => row.allowed);
@@ -190,7 +171,6 @@ function DefenseStrip({ block, live }: { block: NflGameBlock; live: boolean }) {
       >
         {block.strip.defenses.map((row, index) => {
           const lit = row.team === block.strip.lit;
-          // The shortest tick keeps a fifth of the height, so every defense shows on the strip.
           const height = Math.round((0.2 + (0.8 * (row.allowed - low)) / span) * STRIP_HEIGHT);
           return (
             <motion.span
@@ -217,7 +197,6 @@ function DefenseStrip({ block, live }: { block: NflGameBlock; live: boolean }) {
   );
 }
 
-/* The pass share of each team as a bar from the left, with a tick at the share of the league. */
 function PassShare({ block, live }: { block: NflGameBlock; live: boolean }) {
   const grow = useGrow(live);
   const league = block.pass_share.league;
@@ -272,7 +251,6 @@ function PassShare({ block, live }: { block: NflGameBlock; live: boolean }) {
   );
 }
 
-/* The card: the title and the two teams with their projected points, the tug bar, the strip, and the pass share. */
 export function NflGameView({ block, live }: { block: NflGameBlock; live: boolean }) {
   const rise = useRise(live);
   const [left, right] = block.sides;

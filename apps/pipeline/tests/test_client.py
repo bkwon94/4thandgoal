@@ -66,7 +66,6 @@ def test_the_cpc_client_reads_the_values_of_the_spec():
 
 
 def test_each_client_of_the_repo_turns_the_front_door_on():
-    # Both live sites run the front door at / and the shorter menu of front_door_items.
     for slug in ["cpc", "norcal"]:
         assert read_client_values(ROOT / "clients" / slug, VALUE_MODELS).front_door is True, slug
 
@@ -86,13 +85,11 @@ def test_a_front_door_menu_item_for_an_omitted_package_fails(tmp_path):
 
 
 def test_a_client_with_no_chart_value_has_no_chart(tmp_path):
-    # The default of the league package is no chart, and then each chart value is 0.
     folder = _copy(tmp_path, '[values.league]\nchart = "1QB0.5PPR4pt"\n', "")
     assert read_client_values(folder, VALUE_MODELS).package(LeagueValues).chart is None
 
 
 def test_the_lock_is_00_00_eastern_on_tue_2026_11_24_for_cpc_and_on_tue_2026_12_15_for_norcal():
-    # AT-24, AT-50: the Lock is one value of the season table. Each client sets its own Lock.
     lock = read_client_values(CPC, VALUE_MODELS).seasons[2026].lock
     assert lock == datetime(2026, 11, 24, 0, 0, tzinfo=ZoneInfo("America/New_York"))
     norcal_lock = read_client_values(ROOT / "clients" / "norcal", VALUE_MODELS).seasons[2026].lock
@@ -109,7 +106,6 @@ def test_each_season_table_holds_its_own_lock_and_deadline_week(tmp_path):
 
 
 def test_a_lock_with_no_utc_offset_fails(tmp_path):
-    # A time with no offset could be any timezone, so the check asks for the offset.
     folder = _copy(tmp_path, 'lock = "2026-11-24T00:00:00-05:00"', 'lock = "2026-11-24T00:00:00"')
     with pytest.raises(ClientError) as err:
         read_client_values(folder, VALUE_MODELS)
@@ -125,7 +121,6 @@ def test_a_lock_under_values_analyzer_fails_and_names_the_season_table(tmp_path)
 
 
 def test_an_unknown_key_fails_with_the_key_and_the_file(tmp_path):
-    # AT-20: a typo never passes as a default.
     folder = _copy(tmp_path, "finder = true", "finder = true\nfinderr = true")
     with pytest.raises(ClientError) as err:
         read_client_values(folder, VALUE_MODELS)
@@ -143,7 +138,19 @@ def test_a_table_of_a_package_off_the_list_fails_with_the_table(tmp_path):
 
 def test_a_package_of_the_list_with_no_table_takes_the_defaults_of_its_model():
     values = read_client_values(CPC, VALUE_MODELS)
-    assert values.package(WeekValues) == WeekValues()
+    assert values.package(MidseasonValues) == MidseasonValues()
+
+
+def test_cpc_sets_both_fees_of_the_toilet_bowl():
+    assert read_client_values(CPC, VALUE_MODELS).package(WeekValues) == WeekValues(
+        last_place_fee=50, second_last_place_fee=25)
+
+
+def test_one_fee_with_no_other_fails(tmp_path):
+    folder = _copy(tmp_path, "second_last_place_fee = 25\n", "")
+    with pytest.raises(ClientError) as err:
+        read_client_values(folder, VALUE_MODELS)
+    assert "Set both last_place_fee and second_last_place_fee, or neither." in str(err.value)
 
 
 def test_the_pipeline_has_one_values_model_for_each_package():
@@ -151,7 +158,6 @@ def test_the_pipeline_has_one_values_model_for_each_package():
 
 
 def test_a_menu_item_for_an_omitted_package_fails_with_the_item_and_the_package(tmp_path):
-    # AT-21: the menu names only a package of the list.
     folder = _copy(tmp_path, '{ package = "week" },', '{ package = "week" },\n  { package = "waiver" },')
     with pytest.raises(ClientError) as err:
         read_client_values(folder, VALUE_MODELS)
@@ -160,10 +166,8 @@ def test_a_menu_item_for_an_omitted_package_fails_with_the_item_and_the_package(
 
 
 def test_a_client_with_midseason_and_no_sim_fails_and_names_sim(tmp_path):
-    # AT-48: the report ends on the sim, so a client that takes midseason takes sim too.
     folder = _copy(tmp_path, 'packages = ["week", "rankings", "managers", "analyzer", "midseason", "sim"]',
                    'packages = ["week", "rankings", "managers", "analyzer", "midseason"]')
-    # The menu items for sim go too, so only the midseason rule fails.
     _drop_sim_menu_item(folder)
     with pytest.raises(ClientError) as err:
         read_client_values(folder, VALUE_MODELS)
@@ -178,25 +182,21 @@ def test_a_client_with_midseason_and_sim_passes(tmp_path):
 
 
 def test_a_client_with_the_eggs_package_fails_and_names_eggs(tmp_path):
-    # AT-14: the repo has no eggs package, so the client check does not accept it.
     folder = _copy(tmp_path, '"midseason", "sim"]', '"midseason", "sim", "eggs"]')
     with pytest.raises(ClientError) as err:
         read_client_values(folder, VALUE_MODELS)
-    # The temp path holds the test name, so the check reads the line of the rule, not the whole message.
     assert "- packages.6: 'eggs' is not a value it accepts. Input should be 'week', 'rankings', 'managers', " \
         "'waiver', 'analyzer', 'sim' or 'midseason'" in str(err.value)
     assert str(folder / "client.toml") in str(err.value)
 
 
 def test_the_client_schema_accepts_no_eggs_package():
-    # AT-14: the exported schema of the kernel keys lists each package that a client may take, and eggs is not one.
     assert "eggs" not in get_args(PackageName)
     assert '"eggs"' not in (ROOT / "packages" / "league" / "python" / "src" / "league" / "client.schema.json").read_text(
         encoding="utf-8")
 
 
 def test_a_roast_outside_the_four_levels_fails_and_names_them(tmp_path):
-    # AT-62: the roast setting of midseason takes four levels only.
     folder = _copy(tmp_path, "[values.analyzer]", '[values.midseason]\nroast = "nuclear"\n\n[values.analyzer]')
     with pytest.raises(ClientError) as err:
         read_client_values(folder, VALUE_MODELS)
@@ -207,7 +207,6 @@ def test_a_roast_outside_the_four_levels_fails_and_names_them(tmp_path):
 
 
 def test_a_client_with_no_roast_value_takes_savage(tmp_path):
-    # AT-41: savage is the default of the roast setting.
     assert read_client_values(CPC, VALUE_MODELS).package(MidseasonValues).roast == "savage"
 
 
@@ -255,7 +254,6 @@ def test_the_kernel_schema_forbids_an_unknown_key_and_each_package_schema_sits_i
 
 
 def test_a_stale_schema_file_fails_with_the_file_and_the_command(tmp_path, monkeypatch):
-    # The kernel schema of league: the site and the pipeline check against the same rules, so a stale export fails.
     stale = tmp_path / "client.schema.json"
     shutil.copy(CLIENT_SCHEMA, stale)
     data = json.loads(stale.read_text(encoding="utf-8"))
@@ -268,7 +266,6 @@ def test_a_stale_schema_file_fails_with_the_file_and_the_command(tmp_path, monke
 
 
 def test_a_new_analyzer_value_with_no_export_names_the_stale_schema_file_of_analyzer():
-    # AT-22: a new package value in the model of analyzer, with no new export of its JSON Schema.
     class AnalyzerWithNewValue(AnalyzerValues):
         reasons: bool = True
 

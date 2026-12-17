@@ -1,7 +1,3 @@
-/**
- * Tests for the sim page on the real week 10 sim files of CPC and NorCal, with Bo Girds as Your team: the header, the Finish list, the week
- * card, the "about" numbers, and the What-if, over two local API answers and an API that is down.
- */
 import "@cpc/design/ui/sheet-jsdom";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test";
@@ -10,8 +6,7 @@ import { fakeWhatIfApi } from "../fixtures/what-if-api";
 import { whatIfApi } from "../lib/what-if-api";
 import { SimPage } from "./sim-page";
 
-// The happy-dom window is 1024 px wide, so matchMedia would match the tablet tier. The stub matches no query, so a test
-// sees the phone tier unless it spies on matchMedia itself.
+// WARNING: The happy-dom window is 1024 px wide and matches the tablet tier, so this matchMedia stub matches no query.
 beforeEach(() => {
   spyOn(window, "matchMedia").mockImplementation(
     (query: string) =>
@@ -28,7 +23,6 @@ afterEach(() => {
   cleanup();
 });
 
-// Bo Girds is roster 6 in CPC and roster 7 in NorCal.
 const CPC_YOU = 6;
 const NORCAL_YOU = 7;
 const AVATARS = { [String(CPC_YOU)]: "/2026/week-10/avatars/6.png" };
@@ -38,7 +32,6 @@ const cpcPage = weekSim.pages[CPC_YOU];
 describe("the sim page header", () => {
   it("shows the avatar, the name, the record, the weeks left, and the playoff odds of Your team", () => {
     render(<SimPage sim={weekSim} you={CPC_YOU} avatars={AVATARS} />);
-    // Bo Girds opens on the bye in week 10, so the card shows the playoff odds after a tap of Spot.
     fireEvent.click(screen.getByRole("radio", { name: "Spot" }));
     const header = screen.getByRole("region", { name: "Your team" });
     expect(header.textContent).toContain("Bo Girds");
@@ -49,7 +42,6 @@ describe("the sim page header", () => {
   });
 });
 
-/* The text of an odds number as the page writes it: "about 1%" when the file flags it, else "58%". */
 const odds = (value: number | null, about: boolean) =>
   value === null ? "–" : about ? `about ${value}%` : `${value}%`;
 
@@ -113,7 +105,6 @@ describe("the week card", () => {
   });
 
   it("reads a flagged number as about X%", () => {
-    // The real file flags no result of week 11, so this copy sets the flag on the first tile.
     const flagged = {
       ...card,
       results: card.results.map((result, index) => ({ ...result, about: index === 0 })),
@@ -149,8 +140,6 @@ describe("the calls of the page", () => {
   });
 });
 
-/* The numbers of the answers of the local API on week-sim.json, from what-if-win-above.json and what-if-loss-below.json.
-   With week 11 set to a win over Maye d'force B with U and the median, Bo Girds goes from 58% to 86%. */
 const FILE_SENTENCE = "Win 5 of the 8 left and you're in.";
 const WIN_ABOVE = { week: 11, game: "win", median: "above" } as const;
 const LOSS_BELOW = { week: 11, game: "loss", median: "below" } as const;
@@ -160,8 +149,6 @@ const tile = (name: string) =>
 const setLine = () => screen.queryByRole("region", { name: "What-if" });
 
 describe("the What-if", () => {
-  /* The API is down in each test of this block, as a refused connection makes it, so no test opens a socket. A test
-     that needs an answer passes the one fake of the port. */
   beforeEach(() => {
     spyOn(globalThis, "fetch").mockImplementation((() =>
       Promise.reject(new TypeError("fetch failed"))) as unknown as typeof fetch);
@@ -173,7 +160,6 @@ describe("the What-if", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Spot" }));
     expect(yourTeam().textContent).toContain("58%");
     fireEvent.click(tile("Win and beat the median"));
-    // The call starts on the tap, with no wait.
     expect(api.calls.map((call) => call.ask)).toEqual([{ you: CPC_YOU, set: [WIN_ABOVE] }]);
     await waitFor(() => expect(yourTeam().textContent).toContain("86%"));
     expect(yourTeam().textContent).toContain("Win 3 of the 6 left and you're in.");
@@ -189,7 +175,6 @@ describe("the What-if", () => {
     fireEvent.click(tile("Win and beat the median"));
     await waitFor(() => expect(yourTeam().textContent).toContain("86%"));
     fireEvent.click(within(setLine()!).getByRole("button", { name: "Reset" }));
-    // The set line closes with a short exit, then leaves the page.
     await waitFor(() => expect(setLine()).toBeNull());
     await waitFor(() => expect(yourTeam().textContent).toContain(FILE_SENTENCE));
     expect(yourTeam().textContent).toContain("58%");
@@ -212,7 +197,6 @@ describe("the What-if", () => {
     await waitFor(() => expect(yourTeam().textContent).toContain("42%"));
     expect(yourTeam().textContent).toContain("Win 5 of the 6 left and you're in.");
     expect(within(setLine()!).getByText(/Wk 11/).textContent).toContain("Wk 11 lose, miss median");
-    // The pressed tile takes the odds of the answer, so it agrees with the header: 42%, where the file had 41%.
     expect(card.goals.spot.odds[3]).toBe(41);
     expect(tile("Lose and miss the median").textContent).toContain("42%");
     expect(tile("Win and beat the median").textContent).toContain(`${card.goals.spot.odds[0]}%`);
@@ -232,7 +216,6 @@ describe("the What-if", () => {
   });
 
   it("keeps the numbers of the file and shows one line when the API is down", async () => {
-    // The real client of the port, with the refused call of the beforeEach, as when the API is down.
     render(
       <SimPage
         sim={weekSim}

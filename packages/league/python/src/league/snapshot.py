@@ -30,9 +30,6 @@ from league.tunables import IN_PROGRESS_MINUTES
 
 logger = logging.getLogger(__name__)
 
-# The sources the snapshot lacks without a SlowSources, in the names of load_slow_sources.
-# Each one is None and its name is in Snapshot.missing.
-# Snap, target, and red-zone use need no source of their own: the history helpers read them from the stats.
 SLOW_SOURCES = ("schedules", "depth_charts", "id_map", "points_allowed", "injuries", "expected_points", "player_weeks")
 
 
@@ -43,128 +40,66 @@ class SnapshotPlayer(BaseModel):
     name: str
     position: str
     nfl_team: str | None
-    # The injury report status from Sleeper, such as Out, IR, or NA. None when the player is healthy.
     injury_status: str | None = None
 
 
 class KnownGames(BaseModel):
     """The week N games that the player stats read, as the as-of stamp counts them. GLOSSARY.md, "Known games"."""
 
-    # The trade week N.
     week: int
-    # The count of distinct week N games with a stat line of a player who played.
     games: int
-    # The count of those games in progress.
     in_progress: int = 0
-    # The game count of each count that its source has not posted yet, by the name of the count.
-    # "snaps" is the Sleeper snap count. "usage" is the WOPR of the nflverse player file, a word the page can show.
     pending: dict[str, int] = {}
 
 
 class AsOf(BaseModel):
     """The stamps that say how fresh the snapshot is. The result shows them to the manager."""
 
-    # None when the week has no chart values.
     chart_week: int | None
-    # The player stat bound: the `through` week that every player stat reader takes.
     stats_through: int
-    # The last completed week before the trade week. The standings, the due-back rule, and the injury report end here.
     completed_through: int
-    # None when the saved raw data has no fetch time.
     rosters_fetched: datetime | None
-    # None for a saved week, a failed week N fetch, or a raw week that is not the trade week.
     known_games: KnownGames | None = None
-    # The time of the grade, the clock of the request. None for a saved week with no clock.
-    # The Week line reads it: on a Tuesday or a Wednesday, a status of Out is the one of the last game.
     graded_at: datetime | None = None
 
 
 class Snapshot(BaseModel):
     """Everything the grade reads. A slow source that is not loaded is None and is named in missing."""
 
-    # The league the snapshot belongs to. Its sizes, such as the line and the return-by week, go with the data,
-    # so every reader of the snapshot reads the numbers of the same league.
     client: Client
     season: int
-    # The trade week N. Every player stat ends at the known games, and the standings end at week N-1.
     week: int
-    # The players on each roster now, by roster id.
     rosters: dict[int, list[str]]
-    # Each roster with its manager's user name and team name, by roster id.
     teams: dict[int, Team]
     standings: list[Standing]
-    # The league's lineup slots, in Sleeper's order, such as QB, RB, RB, WR, and BN.
     roster_positions: list[str]
     players: dict[str, SnapshotPlayer]
     chart: ChartValues | None
-    # True when Sleeper has left the season, so the snapshot holds the last saved week of the season and no live fetch.
     sleeper_left: bool = False
-    # The trade values of the newest saved chart read of the STAND_IN_WEEKS weeks before, when the week has no chart.
-    # Only the superstar Measure reads it. The chart fact never does, so with no chart the sheet says the chart is missing.
     chart_before: ChartValues | None = None
-    # Season stats from week 1 through as_of.stats_through, the player stat bound.
-    # That is week N when the raw data holds week N stat lines, and week N-1 when only the history holds it.
     stats: History
     as_of: AsOf
-    # The injury report status, by gsis_id and week. The id map joins it to Sleeper ids.
     injuries: dict[str, dict[int, str]] | None = None
-    # The NFL practice status by gsis_id and week. The id map joins it to Sleeper ids. The snapshot lives in memory only.
     practice: dict[str, dict[int, str]] | None = None
-    # The opponent of each NFL team, by team and week. A bye week has no entry.
     schedules: dict[str, TeamSchedule] | None = None
-    # The gsis_ids in depth order, by NFL team and position. The id map joins them to Sleeper ids.
     depth_charts: dict[str, dict[str, list[str]]] | None = None
-    # The scrape time of the newest depth chart. None with no depth chart. The Week line names no step-up from a chart
-    # that is too old.
     depth_chart_dt: datetime | None = None
-    # The player directly ahead of each player on his NFL team's depth chart at his position, by Sleeper id. It reads
-    # the full Sleeper players file, because the player ahead is often on no roster. Decision 02 of grade-clarity.
     ahead_on_chart: dict[str, SnapshotPlayer] = {}
-    # Sleeper id to gsis_id.
     id_map: dict[str, str] | None = None
-    # The points each defense allows to a position, by NFL team and position.
     points_allowed: dict[str, dict[str, PositionAllowed]] | None = None
-    # The expected window of each player by Sleeper id, from ffopportunity. None when the slow sources cannot read it.
     expected: ExpectedPoints | None = None
-    # The WOPR by Sleeper id and week, from the nflverse weekly player file in the cache. None when the file or
-    # the id map is missing, or the file has no row for the week before the trade week.
-    # A whole number is fine: the rounding moves a week by half a point at most, far under WOPR_SWING.
     wopr: dict[str, dict[int, int]] | None = None
-    # The offense of each NFL team by team code, through the week before the trade week. None with no team stats file.
     team_stats: dict[str, TeamOffense] | None = None
-    # The week each player returns, by player id, from the returns file the commissioner keeps.
-    # No data source holds a return week, so a suspended or injured player's week comes from that file.
     returns: dict[str, int] = {}
-    # The players the returns file marks with `season` in place of a week. GLOSSARY.md, "Out for the season".
-    # Sleeper's IR status does not mean out for the season, so this mark is the only sign of one. ADR 0005.
     out_for_season: set[str] = set()
-    # The Sleeper projection of each player by Sleeper id and week, from the week after the raw week on.
-    # The raw week's own projection is here too, so a player due back in that week counts for it.
-    # A week with no row is a bye or no game. It is None when the raw data has no projections ahead file.
     projections_ahead: dict[str, dict[int, float]] | None = None
-    # The names of the sources the snapshot lacks, so the document can say what the read could not use.
     missing: list[str] = []
-    # The sources whose refresh failed, so the cache is older than a day or absent.
-    # "history" is here when the history lacks week N-1, on a live or a saved build.
-    # "stats" is here when the stats fetch of the trade week failed, so the known games are unknown.
     stale: list[str] = []
-    # The Sleeper codes of the NFL teams whose known game of week N is in progress. A reason that quotes a week N
-    # number of one of their players says "game in progress". Empty for a saved week.
     in_progress_teams: set[str] = set()
-    # The free agents at each of QB, RB, WR, and TE in player id order: the players on no roster that the waiver
-    # pool reads. The hole fact names the best of them, and `players` holds rostered players only, so each one
-    # carries his name here. Empty when the raw data has no free agent.
     free_agents: dict[str, list[SnapshotPlayer]] = {}
-    # The points per game that the lineup value and the position rank read. The grade reads "season".
-    # week_snapshot gives "recent", so the weekly report keeps the 4-week measure.
     rank_measure: RankMeasure = "season"
-    # The player ids per position in position rank order, and the rank of each player, built on the first read.
-    # GLOSSARY.md, "Position rank".
     _rank_table: dict[str, list[str]] | None = PrivateAttr(default=None)
     _position_ranks: dict[str, int] | None = PrivateAttr(default=None)
-    # The lineup value of each player, the snap and target shares of each player, and the read of each roster as it
-    # is now, by roster id, each built on the first read. The finder grades about a thousand trades per call, and
-    # these reads depend on the snapshot only, so they must not run again per trade.
     _lineup_values: dict[str, Decimal] = PrivateAttr(default_factory=dict)
     _usage_shares: dict[str, tuple[UsageShare | None, UsageShare | None]] = PrivateAttr(default_factory=dict)
     _roster_reads: dict[int, object] = PrivateAttr(default_factory=dict)
@@ -183,6 +118,7 @@ class Snapshot(BaseModel):
     def position_rank(self, player_id: str) -> int | None:
         """The player's position rank, or None for a K, a DEF, or a player outside the rank pool."""
         self.rank_table()
+        assert self._position_ranks is not None
         return self._position_ranks.get(player_id)
 
     def lineup_value(self, player_id: str) -> Decimal:
@@ -219,7 +155,6 @@ class Snapshot(BaseModel):
                   if (rank := self.position_rank(player.player_id)) is not None]
         if not ranked:
             return None
-        # Each position ranks its own pool, so RB51 and TE9 do not compare. The lineup value compares across positions.
         return min(ranked, key=lambda each: (-lineup_value(self, each[0].player_id), each[1], each[0].player_id))
 
     def model_copy(self, *, update: dict | None = None, deep: bool = False) -> "Snapshot":
@@ -313,7 +248,6 @@ def _ahead_on_chart(entries: dict[str, dict], slow: SlowSources | None) -> dict[
         return {}
     id_map = slow.id_map or {}
     sleeper_of_gsis = {gsis: pid for pid, gsis in sorted(id_map.items())}
-    # The Sleeper file gives a gsis_id for some new players that the id map lacks.
     for pid in sorted(entries):
         if (gsis := gsis_id(pid, entries, id_map)) is not None:
             sleeper_of_gsis.setdefault(gsis, pid)
@@ -323,12 +257,12 @@ def _ahead_on_chart(entries: dict[str, dict], slow: SlowSources | None) -> dict[
             for first, second in pairwise(chart):
                 pid, ahead_pid = sleeper_of_gsis.get(second), sleeper_of_gsis.get(first)
                 entry = entries.get(pid or "") or {}
-                if ahead_pid is not None and entry.get("team") == team and entry.get("position") == position:
+                if (pid is not None and ahead_pid is not None and entry.get("team") == team
+                        and entry.get("position") == position):
                     ahead[pid] = _snapshot_player(ahead_pid, entries.get(ahead_pid) or {})
     return ahead
 
 
-# The word the commissioner writes in the returns file in place of a week for a player out for the season.
 SEASON_MARK = "season"
 
 
@@ -389,7 +323,6 @@ def load_snapshot(
     Without `slow`, the slow sources stay None and all of them are named as missing.
     """
     raw = load_raw(raw_dir)
-    # The Returns file is shared NFL data, so the client gives its folder.
     returns_file = returns_path(client.nfl_dir, int(raw.state.season))
     return build_snapshot(raw, history_root, chart, slow, read_fetch_time(raw_dir),
                           returns=load_returns(returns_file), out_for_season=load_out_for_season(returns_file),
@@ -401,11 +334,9 @@ def week_snapshot(raw: RawWeek, history_root: Path, week: int, *, client: Client
 
     The bye facts read the position rank and the lineup value, and neither needs a chart or a slow source.
     """
-    # The Returns file is shared NFL data, so the client gives its folder.
     returns_file = returns_path(client.nfl_dir, int(raw.state.season))
     snapshot = build_snapshot(raw, history_root, None, trade_week=week + 1, returns=load_returns(returns_file),
                               out_for_season=load_out_for_season(returns_file), client=client)
-    # The weekly report keeps the 4-week measure of its position ranks. Only the grade reads the season measure.
     return snapshot.model_copy(update={"rank_measure": "recent"})
 
 
@@ -427,40 +358,29 @@ def build_snapshot(
     chart keeps it, because only the superstar check reads it.
     `client` is the league of the raw data. The snapshot carries it, so its readers take the league sizes from it.
     """
-    # A failed live stats fetch gives None. The parses then read no lines.
     stats_lines = raw.stats
     raw = raw.model_copy(update={"stats": stats_lines or []})
     week = parse_week(raw, points_key=client.settings.points_key)
     stale = list(stale or [])
-    # GLOSSARY.md, "Before the trade": weeks 1 to N-1, for a proposed trade in week N. The standings end there.
-    # Player stats end at the known games: weeks 1 to N-1, plus the week N games with a stat line.
-    # A saved week passes no trade week, so it grades from the saved history only, as the weekly build does.
     graded_now = trade_week is not None
     trade_week = week.week if trade_week is None else trade_week
     through = trade_week - 1
     weeks = load_saved_weeks(history_root, through, client.settings.points_key)
-    # On the Tuesday after the cutoff, Sleeper still shows week N-1 and its games are final.
-    # The raw data of this run is then the freshest copy of week N-1.
+    # WARNING: Sleeper still shows week N-1 on the Tuesday after the cutoff, so this raw copy replaces the saved week N-1.
     if week.week == through:
         weeks[through] = parse_past_week(raw, through, client.settings.points_key)
-    # Sleeper may not have scored week N-1 yet, or its fetch failed. The stamp then shows the last week held.
     completed_through = through if through in weeks else max(weeks, default=0)
     if completed_through < through and "history" not in stale:
         stale.append("history")
     stats_through = completed_through
     known_games = None
     in_progress: dict[str, str] = {}
-    # A fetch on a game day of week N holds the week N stat lines, so those games join the player stats.
-    # A week with no played line yet has zero known games, and the grade reads the week before.
-    # A failed fetch has no stats, so the stamp names them stale.
-    # A gap in the history keeps week N out too, so the player stats never skip a week.
     if graded_now and week.week == trade_week and completed_through == through:
         if stats_lines is None:
             if "stats" not in stale:
                 stale.append("stats")
         else:
             games = _games_with_a_stat_line(stats_lines)
-            # The label changes no number, so a game in progress counts as a known game the same as a final one.
             if now is not None and slow is not None and slow.kickoffs:
                 in_progress = _teams_in_progress(stats_lines, slow.kickoffs, now)
             known_games = KnownGames(week=trade_week, games=games, in_progress=len(set(in_progress.values())),
@@ -472,7 +392,6 @@ def build_snapshot(
     rosters = {r.roster_id: list(r.players or []) for r in raw.rosters}
     entries = raw.players
     players = {pid: _snapshot_player(pid, entries.get(pid) or {}) for pids in rosters.values() for pid in pids}
-    # Without a loader result, every slow source is missing. With one, the loader names what it lacks.
     slow_missing = list(SLOW_SOURCES) if slow is None else list(slow.missing)
     missing = ([] if chart is not None else ["chart"]) + slow_missing + ([] if returns is not None else ["returns"])
     return Snapshot(
@@ -481,9 +400,6 @@ def build_snapshot(
         week=trade_week,
         rosters=rosters,
         teams=week.teams,
-        # The standings run through the last completed week, so the scores of the known games never count.
-        # The history passes with that bound too, so its check for a full season stops there.
-        # Before week 1 the rosters give the records.
         standings=standings(week.model_copy(update={"week": completed_through}),
                             history.model_copy(update={"week": completed_through}) if completed_through else None,
                             client=client),

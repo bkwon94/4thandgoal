@@ -46,15 +46,9 @@ from league.paths import nflverse_cache_dir
 from league.provider.raw import RawTransaction
 from league.snapshot import Snapshot
 
-# The Claude prices are the price table of facts/writer.py, so the eval and the press log of the API cost a call
-# the same way. Jev is $0.042 per million input tokens and gives its output free, from docs.typesafe.ai/models.md.
 JEV_INPUT = 0.042
-# The words that AT-20 forbids in a read. The guards of the Advisor hold more inner words, and this count is the
-# second look at the final text.
 FORBIDDEN = ("trade value", "return bet")
 LEAN_ORDER = ("Send it", "Lean yes", "Gut call", "Lean no", "Pass")
-# The Sleeper feed holds only the news of now. A trade of an older week reads this feed, which has no item, so its
-# sheet never holds news from after its trade.
 NO_NEWS = NewsFeed(fetch=lambda _player_id: [])
 
 
@@ -112,8 +106,6 @@ def load_test_set(path: Path) -> EvalSet:
     return EvalSet.model_validate(json.loads(path.read_text(encoding="utf-8")))
 
 
-# A player name matches in lower case, with no punctuation and no suffix, because the test set and the saved raw data
-# of a week can spell a name two ways, such as "Brian Robinson Jr." and "Brian Robinson".
 NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "v"}
 
 
@@ -251,7 +243,6 @@ class MeteredJev:
         return response
 
 
-# The saved snapshot of a week, with the transactions of that week on file.
 SnapshotOfWeek = Callable[[int], tuple[Snapshot, list[RawTransaction]]]
 
 
@@ -291,7 +282,6 @@ def _read_one(
         base, transactions = snapshot_of_week[trade.week]
         trade = named_in_week(trade, base, known)
         rosters, record["roster_note"] = rosters_before(trade, base, transactions)
-        # A copy per trade, so each trade has its own rank table and the threads share no cache.
         snapshot = base.model_copy(update={"rosters": rosters})
         proposed = proposed_trade(trade, snapshot)
         facts = advisor_sheet(proposed, snapshot, jev, news)
@@ -302,7 +292,6 @@ def _read_one(
                    "sides": [{"roster_id": side.roster_id,
                               "gains": next(f.reason for f in read.fairness.sides if f.roster_id == side.roster_id),
                               "bullets": [b.model_dump() for b in side.bullets]} for side in read.sides]}
-        # The read passed the guards inside read_trade_on_sheet. This second look checks the final text on the same sheet.
         record["check_failures"] = check_read(_as_out(read), proposed, snapshot, facts)
         record["inner_word_hits"] = sum(len(re.findall(word, text, re.IGNORECASE))
                                         for text in _texts(read) for word in FORBIDDEN)
@@ -329,7 +318,6 @@ def _find_one(
     """
     started, spent = time.monotonic(), meter.total()
     claude_calls = 0
-    # The repairs of the picks run in threads, so a lock guards the count.
     count_lock = threading.Lock()
     record: dict = {"number": number, "asker": asker.asker, "week": week, "partners_passed": None, "offers": None,
                     "shortlist": None, "picks": None, "near": None, "none_line": None, "fallback": None,
@@ -393,7 +381,6 @@ def run_eval(
     if askers and week_now is None:
         raise ValueError("The test set has Finder askers and no trade, so the eval has no week for the Finder.")
     finder_weeks = {week_now} if askers and week_now is not None else set()
-    # One snapshot per week, built before the threads start, so no two threads build the same one.
     weeks = {week: snapshot_of(week) for week in sorted({trade.week for trade in trades} | finder_weeks)}
     known = roster_ids_by_name(snapshot for _, (snapshot, _) in sorted(weeks.items()))
     metered = MeteredJev(jev, meter)
@@ -414,7 +401,6 @@ def run_eval(
     for find in finds:
         (out_dir / f"finder-{find['number']}.json").write_text(json.dumps(find, indent=1), encoding="utf-8")
     reads = [r for r in records if r["error"] is None]
-    # AT-13 lists each Bullet that cites a NEWS fact, from the trade reads and the Finder picks.
     news_bullets = [{"trade": r["id"], "text": b["text"], "fact_id": b["fact_id"], "fact_text": b["fact_text"]}
                     for r in reads for side in r["sides"] for b in side["bullets"]
                     if b["fact_id"].startswith(NEWS_PREFIX)]

@@ -1,7 +1,3 @@
-/**
- * The slot rank bars of How you stack up: one row each for QB, RB, WR, and TE, with a bar from the league middle and
- * the rank, under the roster grade and its read. It holds the schema of the block, its short text, and its view.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -22,15 +18,11 @@ export function slotRanksText(block: SlotRanksBlock): string {
   return `Roster grade ${block.grade}. ${block.read} Slot ranks: ${block.rows.map((row) => `${row.position} ${row.label}`).join(", ")}.`;
 }
 
-/* The lean of a rank from the league middle, from -1 at the last place to 1 at the first. The middle of 12 teams sits
-   between 6th and 7th, so no rank is 0 in an even league. */
-export function leanOf(rank: number, teams: number): number {
+function leanOf(rank: number, teams: number): number {
   const middle = (teams + 1) / 2;
   return teams > 1 ? (middle - rank) / (middle - 1) : 0;
 }
 
-/* One bar on a track with a center line. A better rank grows right in the accent color, and a worse rank grows left
-   in gray. The bar grows from the center line, so its origin sits on the side of the line. */
 function Bar({ lean, live, index }: { lean: number; live: boolean; index: number }) {
   const off = useMotionOff();
   const better = lean > 0;
@@ -80,8 +72,6 @@ export function SlotRanksView({ block, live }: { block: SlotRanksBlock; live: bo
         {block.rows.map((row, index) => (
           <motion.li
             key={row.position}
-            // The rank column fits "10th of 12" on one line at the larger type of the desktop, and every row keeps the
-            // same width so the bars line up.
             className="gap-x-sp-3 border-rule py-sp-3 grid grid-cols-[2.5rem_minmax(0,1fr)_6.5rem] items-center border-b last:border-b-0"
             {...enter(index + 1)}
           >

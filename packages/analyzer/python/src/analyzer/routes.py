@@ -9,7 +9,7 @@ import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
-from typing import Annotated, Protocol
+from typing import Annotated, Any, Protocol
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel
@@ -34,35 +34,20 @@ from league.snapshot import Snapshot
 router = APIRouter()
 log = logging.getLogger(__name__)
 
-# The line the site shows when the trade week has no chart. It names no source, so a manager reads plain words.
 NO_CHART_NOTE = "This week's player values are not out yet."
-# One 429 body for each full window.
 GRADE_LIMIT_DETAIL = {
     "minute": "Too many grades this minute. Try again later.",
     "day": "Too many grades today. Try again tomorrow.",
 }
 
 
-# The read of the Advisor: a proposed trade and its snapshot in, the read out. It raises AdvisorFailed after two
-# failed calls. A press of the front door adds the keyword `stage`, so the type takes any arguments.
 Analyzer = Callable[..., TradeRead]
-# The sell high pick of the Advisor: the roster id and the snapshot in, the picks out, with the keyword `stage`. It sits
-# on the app state with the real Claude call, the real Jev, and the real news feed, so a test swaps in a stub call. It
-# raises SellHighFailed after two failed calls.
 SellHighPicker = Callable[..., SellHigh]
-# The plain error of a failed sell high pick. A failed pick never counts as a grade, as a failed read does not.
 SELL_HIGH_ERROR = ("The sell high read did not come through. Try again in a minute. "
                    "This try does not count toward your grades.")
-# The plain error of a failed read. A failed read never counts as a grade, so the error says so.
 ADVISOR_ERROR = ("The read of this trade did not come through. Try again in a minute. "
                  "This try does not count toward your grades.")
-# The Finder pick of the Advisor: the shortlist and the snapshot in, the picks out. It sits on the app state with the
-# real Claude call and the real news feed, so a test swaps in a pick with a stub call. A press of the front door adds
-# the keyword `stage`, as with the Analyzer.
 FinderPicker = Callable[..., FinderPicks]
-# The Finder search: the asker, the picked partner or None for every other team, and the snapshot in, the shortlist
-# out. It sits on the app state with the real Jev, so a test swaps in FakeJev or a search of its own. A press of the
-# front door adds the keyword `stage`, as with the Analyzer.
 FinderSearch = Callable[..., Shortlist]
 
 
@@ -100,7 +85,6 @@ def served_client(request: Request) -> Served:
     return served
 
 
-# The client of the path as a route parameter, so each route reads its own Served client.
 ServedClient = Annotated[Served, Depends(served_client)]
 
 
@@ -139,8 +123,6 @@ def teams(season: int, served: ServedClient) -> dict:
 
 def _teams(served: Served, season: int) -> dict:
     """The teams answer built from a live Sleeper fetch."""
-    # The form needs the rosters and not the chart or the slow sources, so the route skips their refresh and the
-    # history save. The daily cron and the start-up refresh keep the slow sources fresh.
     with season_in_progress(season):
         snapshot = served.sources.rosters_snapshot(season)
     return {"teams": [
@@ -148,7 +130,6 @@ def _teams(served: Served, season: int) -> dict:
             "roster_id": roster_id,
             "team": snapshot.teams[roster_id].name,
             "manager": snapshot.teams[roster_id].owner,
-            # The form shows the avatar next to the team name.
             "avatar": snapshot.teams[roster_id].avatar_url,
             "players": [_player(snapshot, pid) for pid in players],
         }
@@ -164,10 +145,7 @@ def _as_of(snapshot: Snapshot) -> dict:
         "stats_through": stamps.stats_through,
         "completed_through": stamps.completed_through,
         "rosters_fetched": stamps.rosters_fetched.isoformat() if stamps.rosters_fetched else None,
-        # The week N games that the player stats read. None when the grade reads no week N game.
         "known_games": stamps.known_games.model_dump() if stamps.known_games else None,
-        # The chart site posts the new chart hours after the trade week starts. The read runs in that window too,
-        # so the document says the week has no chart, and the site shows the note with no words of its own.
         "no_chart": snapshot.chart is None,
         "no_chart_note": NO_CHART_NOTE if snapshot.chart is None else None,
     }
@@ -178,8 +156,6 @@ def _echoed_sides(trade: ProposedTrade, snapshot: Snapshot) -> list[dict]:
 
     Each player carries his Season rank and his Recent rank, in the finder document too, so a side has one shape.
     """
-    # The analyze document and the finder document share this shape, so the site renders a side one way.
-    # Each given player carries `to` and each got player carries `from`, so the site can tag a player by team.
     givers = trade.givers
     return [
         {
@@ -257,23 +233,18 @@ def _analyze(request: Request, trade: ProposedTrade, served: Served, stage: Stag
     try:
         check_trade(trade, snapshot)
     except TradeInputError as error:
-        # The form showed a roster that Sleeper no longer has, so the next teams request builds from Sleeper again.
         served.teams_cache.clear(trade.season)
-        # The id lets the form mark the player who is no longer on the giving roster.
         raise HTTPException(status_code=422, detail={"message": str(error), "player_id": error.player_id})
     cache = served.cache
     key = cache_key(trade, snapshot)
     cached = cache.get(key)
     if cached is not None:
         return cached
-    # The count comes after the cache, because a cached repeat makes no Claude call and costs nothing.
     _count_grade(request, served)
     try:
-        # The stage goes only to a press that asks for it, so the Advisor of the route keeps its call as it is.
         read = (request.app.state.analyzer(trade, snapshot) if stage is None
                 else request.app.state.analyzer(trade, snapshot, stage=stage))
     except AdvisorFailed:
-        # A failed read costs the manager nothing, and nothing is stored, so the next press calls the Advisor again.
         served.grade_limiter.release(request_address(request))
         raise HTTPException(status_code=503, detail={"message": ADVISOR_ERROR}) from None
     document = read_document(trade, snapshot, read)
@@ -283,8 +254,6 @@ def _analyze(request: Request, trade: ProposedTrade, served: Served, stage: Stag
 
 def _count_grade(request: Request, served: Served) -> None:
     """Count one grade for the address in the client, or stop the request with a 429 past the minute or the day limit."""
-    # The analyze route and the find route share it, so a finder call costs one grade, as a trade does.
-    # Each client has its own limiter, so the grades of one league never use up the limit of another.
     limited = served.grade_limiter.hit(request_address(request))
     if limited is not None:
         raise HTTPException(status_code=429, detail=GRADE_LIMIT_DETAIL[limited.window],
@@ -309,7 +278,6 @@ class FindRequest(BaseModel):
     trade_block: list[str] = []
 
 
-# The most players on a Trade block. The picker of the site holds the same limit.
 TRADE_BLOCK_MOST = 3
 
 
@@ -395,20 +363,15 @@ def finder_document(pair: FindRequest, snapshot: Snapshot, picks: FinderPicks) -
     press, so the page needs no words of its own. No trade holds a score.
     """
     trades = [finder_trade(pick, snapshot) for pick in picks.picks]
-    # The offers that the pick weighed and would not send, each with the reason it fell short. An idea is an idea, so
-    # a list with offers always shows one, even when no pick stands.
     near = [{"offer_id": idea.offer.offer_id, "sides": _echoed_sides(idea.offer.trade, snapshot),
              "totals": _totals(idea.offer.trade, snapshot), "reason": idea.reason}
             for idea in picks.near]
     return {
-        # The site calls the analyze route per card, and that route needs the season with the pair and the sides.
         "season": pair.season,
         "trade_pair": {"asker": _team(snapshot, pair.asker), "partner": _team(snapshot, pair.partner)},
         "trades": trades,
         "near": near,
-        # The key is always there, so the document keeps one shape with a list and without one.
         "empty": None if trades else picks.none_line,
-        # Why the pick kept fewer than 5 trades, or None. The site does not show it; it is for the log and a review.
         "short_line": picks.short_line,
         "as_of": _as_of(snapshot),
         "fallback": picks.fallback,
@@ -456,41 +419,32 @@ def _find(request: Request, pair: FindRequest, served: Served, stage: Stage | No
           read: Callable[[int], None] | None, trade: Callable[[dict, int], None] | None,
           weigh: Callable[[list[dict]], None] | None, trades_done: Callable[[], None] | None,
           trades_count: Callable[[int], None] | None) -> dict:
-    # The same roster twice needs no snapshot, so it fails before the load runs. The teams cache stays.
     if pair.asker == pair.partner:
         raise HTTPException(status_code=422, detail={"message": "Pick two different teams."})
     snapshot = _snapshot(served, pair.season)
     asked = [pair.asker] if pair.partner is None else [pair.asker, pair.partner]
     gone = [roster_id for roster_id in asked if roster_id not in snapshot.rosters]
     if gone:
-        # The form showed a roster that Sleeper no longer has, so the next teams request builds from Sleeper again.
         served.teams_cache.clear(pair.season)
-        # The same words as check_trade, so the form shows one message for a roster that is gone.
         raise HTTPException(status_code=422, detail={"message": f"Roster {gone[0]} is not in the league"})
     problem = _block_problem(pair, snapshot)
     if problem is not None:
         raise HTTPException(status_code=422, detail={"message": problem})
-    # A press with rosters or a chart week that the fair warm-up has not seen wakes it, so the other pairs warm too.
     request.app.state.fair_warmer.check(snapshot)
     cache = served.cache
     key = finder_cache_key(pair.season, pair.asker, pair.partner, snapshot, pair.anchor, pair.limit, pair.trade_block)
     cached = cache.get(key)
     if cached is not None:
         return cached
-    # The count comes after the cache, because a cached repeat runs no finder and makes no Claude call.
     _count_grade(request, served)
-    # The search gets the anchor keyword only with an anchor, as it gets the stage, so a search with no anchor runs
-    # as it always has. The limit keyword and the trade_block keyword go the same way.
-    search_args = {} if pair.anchor is None else {"anchor": pair.anchor}
+    search_args: dict[str, Any] = {} if pair.anchor is None else {"anchor": pair.anchor}
     if pair.limit is not None:
         search_args["limit"] = pair.limit
     if pair.trade_block:
         search_args["trade_block"] = pair.trade_block
     staged = {} if stage is None else {"stage": stage}
-    # The search gets the read keyword only from a stream, as it gets the stage.
     reads = {} if read is None else {"read": read}
-    deferred = {} if defer is None else {"defer": defer}
-    # The pick gets the on_pick keyword only from a stream that sends each trade, as it gets the stage.
+    deferred: dict[str, Any] = {} if defer is None else {"defer": defer}
     if trade is not None:
         deferred["on_pick"] = lambda pick, most: trade(finder_trade(pick, snapshot), most)
         if trades_done is not None:
@@ -502,7 +456,6 @@ def _find(request: Request, pair: FindRequest, served: Served, stage: Stage | No
         weigh(shortlist_trades(shortlist, snapshot))
     picks = request.app.state.finder_pick(shortlist, snapshot, **staged, **deferred)
     document = finder_document(pair, snapshot, picks)
-    # A fallback is not stored, so the next request of the same pair tries the Claude call again.
     if not picks.fallback:
         cache.put(key, document)
     return document
@@ -537,7 +490,6 @@ def sell_high_press(request: Request, season: int, roster_id: int, served: Serve
         cached = served.cache.get(key)
         if cached is not None:
             return cached
-        # The count comes after the cache, because a cached repeat makes no Claude call and costs nothing.
         _count_grade(request, served)
         try:
             sells = request.app.state.sell_high(roster_id, snapshot, stage=stage)

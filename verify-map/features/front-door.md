@@ -8,6 +8,7 @@ The front door is the home page of the site. A first-visit reader picks a team, 
 - `door-tour-skip` skips the first-visit Tour of the Suggestions.
 - `door-passphrase` asks for the league passphrase on the first question, with the focus in its field.
 - `door-answer` sends the question to Claude and shows one answer marked Checked.
+- `door-playoffs` answers the chip "Playoffs" in a playoff week with the seed, the bracket, a bye of the week, and the next game or the final place of the team, with no odds.
 
 ## How to get to it (user POV)
 
@@ -41,4 +42,5 @@ Preconditions:
 - The names of the radios and of the h1 hold team names and records, which change each week. Use the first radio and the text "Ask about".
 - The status "Checked" has no accessible name, so the handle is a selector inside the article of the question.
 - Each request of the front door holds the season of the build, such as `"season":<season>`. The API answers 422 "The season <n> is not the current season." for another season, so an instance that builds one season against an API of another season gets no answer.
+- In a playoff week, the chip "Playoffs" answers from the brackets of the weekly build, with no model key. Launch `--season-state playoff-15`, `playoff-16`, or `playoff-17`, pick a team, and skip the Tour. The chip "Playoffs" has the name "Playoff race: <fact>". Choose it, give the passphrase, then choose "Open Playoff race". The answer is the article "Playoff race". Its link "Read the full report" goes to `#winners-bracket` or `#toilet-bowl` of the week. After a tied game, the answer says that the next game waits for a result from Sleeper.
 - After Sleeper leaves the current season, the API answers from the last saved week of that season. The state `past-season` of `bin/verify launch --season-state` shows it: Sleeper is in a later season than the current season of the temp root. The Start or sit facts need the live week, so they do not show then.

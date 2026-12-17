@@ -1,7 +1,3 @@
-/**
- * The perf probe of a launch of cpc: it runs bin/verify launch, then bin/verify cleanup, and fails when the launch
- * is live after more than the limit. No check runs it, because the wall time of a shared runner varies.
- */
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 

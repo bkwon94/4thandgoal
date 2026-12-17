@@ -17,9 +17,9 @@ from league.models import (
 from league.numbers import r2
 from league.standings_table import roster_status, season_records
 from week.facts_league import STREAK_ON_THE_LINE, streak
+from week.sheet import bracket
 from week.sheet.base import MOVE_WORDS, Context
 
-# The clause of the impact fact for a first clinch or a first out. The words follow the odds fact of the same status.
 STATUS_CLAUSES = {"in": "clinched a playoff spot", "out": "is now out of the playoff race"}
 
 
@@ -34,19 +34,33 @@ def facts(context: Context, client: Client) -> list[Fact]:
 def matchup_fact_family(c: Context) -> list[Fact]:
     out = []
     new_statuses = _first_statuses(c)
+    games = {g.id: g for g in c.brackets.games(c.week.week)} if c.brackets is not None else {}
     for f, m in zip(c.mfacts, c.week.matchups):
-        out += _result_facts(c, f, m)
+        out += _bracket_result_facts(c, f, games[f.matchup_id]) if games else _result_facts(c, f, m)
         out += _line_facts(c, f, m)
         out += _story_facts(c, f)
         out += _injury_facts(c, f, m)
         out += _hurt_facts(c, f, m)
         out += _lead_facts(c, f, m)
-        out += _context_facts(c, f, m)
-        out.append(_impact_fact(c, f, m, new_statuses))
+        if not games:
+            out += _context_facts(c, f, m)
+            out.append(_impact_fact(c, f, m, new_statuses))
     return out
 
 
+def _bracket_result_facts(c, f, game) -> list[Fact]:
+    """The result of a bracket game in the words of its bracket, and the top scorer of each side."""
+    n = Nums()
+    teams = [c.team(game.t1), c.team(game.t2)]
+    return [fact(f"M{f.matchup_id}.result", bracket.result_text(c, game, n), n, teams, []),
+            *_top_facts(c, f)]
+
+
 def _result_facts(c, f, m) -> list[Fact]:
+    return [_result_fact(c, f, m), *_top_facts(c, f)]
+
+
+def _result_fact(c, f, m) -> Fact:
     n = Nums()
     mid = f"M{f.matchup_id}"
     a, b = c.team(m.a.roster_id), c.team(m.b.roster_id)
@@ -57,7 +71,12 @@ def _result_facts(c, f, m) -> list[Fact]:
         w, loser = c.team(f.winner), c.team(f.loser)
         text = f"{w} beat {loser} {n(f.score_w)} to {n(f.score_l)}, a margin of {n(f.margin)}."
         teams = [w, loser]
-    out = [fact(f"{mid}.result", text, n, teams, [])]
+    return fact(f"{mid}.result", text, n, teams, [])
+
+
+def _top_facts(c, f) -> list[Fact]:
+    mid = f"M{f.matchup_id}"
+    out = []
     for rid, line in f.top_scorer.items():
         n = Nums()
         team = c.team(rid)
@@ -126,8 +145,6 @@ def _injury_facts(c, f, m) -> list[Fact]:
         for line in side.lines:
             if not line.started or not line.injury_status:
                 continue
-            # The status comes from the players file fetched after the games, so it is post-game.
-            # The fact must not imply that the player was hurt at kickoff.
             status = f"listed {line.injury_status}"
             if line.injury_body_part:
                 status += f" ({line.injury_body_part})"
@@ -156,12 +173,9 @@ def _hurt_facts(c, f, m) -> list[Fact]:
             if play is not None:
                 n = Nums()
                 when = "overtime" if play.quarter == 5 else f"the {n.ord(play.quarter)} quarter"
-                # The play by play writes "00:32" for a clock under a minute. The page reads "0:32".
                 clock = n.text(play.clock.removeprefix("0"))
                 text = f"{line.name} was hurt on a play in {when} of {play.away} at {play.home}, with {clock} left."
                 out.append(fact(f"M{f.matchup_id}.hurt.{line.player_id}", text, n, [team], [line.name]))
-            # A starter with a Sleeper status but no injury play still gets his snaps, so the recap can say he left
-            # early or played through it.
             stats = c.week.stats.get(line.player_id, {})
             if (play is not None or line.injury_status) and "off_snp" in stats and "tm_off_snp" in stats:
                 n = Nums()
@@ -171,8 +185,6 @@ def _hurt_facts(c, f, m) -> list[Fact]:
     return out
 
 
-# Each Sunday game time has three parts: the kickoff hour it ends before, the words that follow "after" in the lead
-# fact, and the words that say when a play happened. The hours are Eastern time, as the kickoffs are.
 SUNDAY_GAME_TIMES = (
     (16, "the early Sunday games", "in the early Sunday games"),
     (19, "the late Sunday games", "in the late Sunday games"),
@@ -206,13 +218,12 @@ def _game_time_lines(c, m) -> list[tuple[tuple[str, str], list[tuple[int, Player
                 continue
             kickoff = kickoffs.get(line.nfl_team or "")
             if kickoff is None:
-                # A starter on a bye or with no team scores 0, so he moves no lead.
                 if line.points:
                     return None
                 continue
             time = _game_time(kickoff)
             times.setdefault(time, []).append((side.roster_id, line))
-            first[time] = min(first.get(time, kickoff), kickoff)
+            first[time] = min(first[time], kickoff) if time in first else kickoff
     return sorted(times.items(), key=lambda item: first[item[0]])
 
 
@@ -231,7 +242,7 @@ def _lead_facts(c, f, m) -> list[Fact]:
     margin = Decimal(0)
     margins = []
     for time, lines in times:
-        # Decimal sums keep the last margin equal to the final margin.
+        # WARNING: Python float sums drift, so a float in place of Decimal makes the last margin differ from the final margin.
         margin += sum((Decimal(str(line.points)) * (1 if rid == a else -1) for rid, line in lines), Decimal(0))
         margins.append((time, r2(float(margin))))
     n = Nums()
@@ -252,12 +263,11 @@ def _lead_facts(c, f, m) -> list[Fact]:
     text = "The lead by game time: " + "; ".join(parts) + ". " + tail
     out = [fact(f"{mid}.lead", text, n, [c.team(a), c.team(b)], [])]
     (prev_after, _), prev = margins[-2]
-    if f.winner is None or prev == 0 or (a if prev > 0 else b) == f.winner:
+    if f.winner is None or f.matchup_id in c.toilet_bowl or prev == 0 or (a if prev > 0 else b) == f.winner:
         return out
     n = Nums()
     leader, winner = c.team(f.loser), c.team(f.winner)
     (_, during), last_lines = times[-1]
-    # The winner's starters come first, so the line reads as the turn.
     ordered = sorted(last_lines, key=lambda item: (item[0] != f.winner, -item[1].points))
     scored = "; ".join(f"{line.name} scored {n(line.points)} for {c.team(rid)}" for rid, line in ordered)
     text = (f"{leader} led {winner} by {n(abs(prev))} after {prev_after}, and {winner} took the lead {during} "
@@ -301,7 +311,6 @@ def _impact_fact(c, f, m, new_statuses: dict[int, OddsStatus]) -> Fact:
             *_cut_clause(place_before, place_after, c.client.settings.playoff_spots),
         ]
         clauses += _odds_clause(c.odds_before, c.odds, rid, n)
-        # A league with no median game has no median part.
         if c.median is not None:
             clauses.append(_median_clause(c, f, rid, n))
         clauses += _streak_clause(c, rid, n)
@@ -326,11 +335,8 @@ def _first_statuses(c) -> dict[int, OddsStatus]:
     now = season_records(h, week, median_game=median_game)
     before = season_records(h, week - 1, median_game=median_game)
     out = {}
-    # The saved odds start at ODDS_FROM_WEEK and the odds of the week before can be missing.
-    # The plain check on the records works for every week.
     for rid in now:
         status = roster_status(rid, now, left, spots, median_game=median_game)
-        # A roster with no record before this week has no earlier status.
         earlier = (roster_status(rid, before, left + 1, spots, median_game=median_game) if len(before) == len(now)
                    else "open")
         if status != "open" and status != earlier:
@@ -366,8 +372,6 @@ def _odds_clause(before: OddsResult | None, after: OddsResult | None, rid: int, 
     old, new = before.teams[rid].playoff, after.teams[rid].playoff
     if old == new:
         return []
-    # Brian chose one "about" per clause, because two read heavy: "from about 99% to 86%".
-    # It goes before the first engine number. A clinched 100 or an out 0 is sure, so it takes none.
     first = next((i for i, p in enumerate((old, new)) if p not in (0, 100)), None)
     words = [f"about {n(p)}%" if i == first else f"{n(p)}%" for i, p in enumerate((old, new))]
     return [f"saw its playoff odds go from {words[0]} to {words[1]} this week"]
@@ -377,7 +381,6 @@ def _median_clause(c, f, rid: int, n: Nums) -> str:
     """The median result and the record of the week: the head-to-head game and the median game."""
     wins = (f.winner == rid) + (rid in c.median.above)
     losses = (f.loser == rid) + (rid in c.median.below)
-    # A score equal to the median is in neither list, so it is neither a win nor a loss.
     word = "beat" if rid in c.median.above else "missed" if rid in c.median.below else "matched"
     return f"{word} the median to go {n.record(wins, losses)} this week"
 
@@ -393,7 +396,6 @@ def _streak_clause(c, rid: int, n: Nums) -> list[str]:
     now, before = streak(h, rid, c.week.week), streak(h, rid, c.week.week - 1)
     if abs(now) >= STREAK_ON_THE_LINE:
         return [f"has now {'won' if now > 0 else 'lost'} {n(abs(now))} straight"]
-    # A streak ends when the sign of the run changes, or when a tie sets it to 0.
     if abs(before) >= STREAK_ON_THE_LINE and (now == 0 or (now > 0) != (before > 0)):
         return [f"ended a {n(abs(before))}-game {'winning' if before > 0 else 'losing'} streak"]
     return []

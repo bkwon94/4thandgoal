@@ -1,8 +1,3 @@
-/**
- * The heroes of the rankings page, the midseason report, the home page, the analyzer, and the 404 page, on the static
- * export in out/ of the current CLIENT, in Chromium. It checks the static heroes, the count of scenes, the manager link
- * of rank 1, and the drift.
- */
 import { DARK_CLASS, THEME_KEY } from "@cpc/design/lib/theme";
 import { midseasonSchema } from "@cpc/midseason/schema/midseason";
 import { rankingsSchema } from "@cpc/rankings/schema/rankings";
@@ -20,25 +15,18 @@ const PHONE = { width: 375, height: 812 };
 if (!existsSync(OUT))
   throw new Error(`${OUT} does not exist. Run CLIENT=${CLIENT} pnpm build first.`);
 
-/* The current season of the build, the season of the rankings page and the midseason report. */
 const SEASON = String(clientValues.season);
 
-/* A published file of the season, parsed by its schema, or null when the client has not published it. */
 function published<T>(name: string, parse: (json: unknown) => T): T | null {
   const path = join(OUT, SEASON, name);
   return existsSync(path) ? parse(JSON.parse(readFileSync(path, "utf8"))) : null;
 }
 
-/* The rankings file, and the rank-1 team of its latest week, the week that the rankings page opens on. */
 const RANKINGS = published("rankings.json", (json) => rankingsSchema.parse(json));
 const RANK_ONE = RANKINGS?.weeks.at(-1)?.rows[0];
-/* A season with no managers file has no manager page, so the hero shows no manager link. */
 const MANAGERS = existsSync(join(OUT, SEASON, "managers.json"));
-// The client build writes the hidden /ask/ route only while the flag front_door is off. Then / is the Front page, and the
-// front door sits at /ask/ (ticket 43 of front-door).
 const DOOR = existsSync(join(OUT, "ask", "index.html")) ? "/ask/" : "/";
 
-/* The midseason report. A client with no report has no report page. */
 const MIDSEASON = published("midseason.json", (json) => midseasonSchema.parse(json));
 
 let server: { url: string; close: () => Promise<void> };
@@ -49,7 +37,6 @@ test.afterAll(async () => {
   await server.close();
 });
 
-/* Opens a route in the dark theme. Every state of the canvas from the first load on goes into a list of the page. */
 async function open(page: Page, route: string): Promise<void> {
   await page.addInitScript(([key]) => localStorage.setItem(key, "dark"), [THEME_KEY] as const);
   await page.addInitScript(() => {
@@ -74,9 +61,6 @@ const statesOf = (page: Page) =>
 const frameOf = (page: Page) =>
   page.locator(CANVAS).evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
 
-/* Checks that a hero is static: the texture layer of the grid and the glow, the four brackets, and no scene canvas.
-   It finds the hero by its label in the markup, not by its role, because the passphrase dialog of the analyzer hides
-   the page under it from the tree of roles. */
 async function expectStatic(page: Page, name: string): Promise<void> {
   const hero = page.locator(`section[aria-label="${name}"]`);
   await expect(hero).toHaveCount(1);
@@ -88,8 +72,6 @@ async function expectStatic(page: Page, name: string): Promise<void> {
   );
 }
 
-/* The rankings, the midseason report, the home takeover, and the analyzer keep the static grid. Only the week page, the
-   Matchup hero of the Front page, the manager pages, and the 404 draw a scene. The front door has no hero. */
 test.describe(`the static heroes of ${CLIENT}`, () => {
   test.use({ viewport: PHONE });
 
@@ -181,7 +163,6 @@ test.describe(`the 404 scene of ${CLIENT}, with motion`, () => {
     await at(6000);
     const late = await frameOf(page);
     expect(late).not.toBe(early);
-    // The scene waits in idle until the hero enters the view, then never leaves the drift: no settle, no rest, no label.
     expect(
       (await statesOf(page)).map((change) => change.state).filter((state) => state !== "idle"),
     ).toEqual(["drift"]);

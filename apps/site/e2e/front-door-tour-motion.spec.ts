@@ -1,8 +1,3 @@
-/**
- * The motion of the Tour of the front door on the static export in out/ of the current CLIENT, in WebKit, as Safari runs.
- * With motion on, the hole and the card glide together, and a burst of scroll leaves the card shown. Under reduced motion,
- * the hole jumps and the card only fades.
- */
 import { type Page, chromium, devices, expect, test } from "@playwright/test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -10,13 +5,11 @@ import { samplesWhenStill, startSamples } from "./door-motion";
 import { serveDir } from "./serve";
 
 const OUT = join(process.cwd(), "out");
-// The client build writes the hidden /ask/ route only while the flag front_door is off. Then / is the home page.
 const DOOR = existsSync(join(OUT, "ask", "index.html")) ? "/ask/" : "/";
 const BO_GIRDS = "6";
 const ASK_LINE =
   "Type any question about your team or your league, such as start or sit, a trade, or the playoff race.";
 
-// The browser of a file is set at its top, because a group cannot pick the browser. Safari runs on WebKit.
 test.use({ browserName: "webkit" });
 
 let server: { url: string; close: () => Promise<void> };
@@ -37,8 +30,6 @@ type Sample = {
   header: string;
 };
 
-/* A browser with Your team, a kept passphrase, and no seen key. Each call off the test server fails, because the run
-   uses no real API. The test waits until the hole and the card of Stop 1 hold still. */
 async function openTour(page: Page) {
   await page.route(
     (url) => url.hostname !== "127.0.0.1",
@@ -47,7 +38,6 @@ async function openTour(page: Page) {
   await page.addInitScript((team) => {
     localStorage.setItem("cpc.passphrase", "test");
     localStorage.setItem("cpc.your-team", team);
-    // A kept team lets The Race Announcement open first and cover the page, so the setup marks it seen.
     localStorage.setItem("cpc.announcement.the-race-2026", "seen");
   }, BO_GIRDS);
   await page.goto(`${server.url}${DOOR}`);
@@ -56,9 +46,6 @@ async function openTour(page: Page) {
   await samplesWhenStill(page);
 }
 
-/* One frame of the Tour as the reader sees it: the box of the hole and of the card, the opacity of the card times the
-   opacity of each part around it, the largest scale on the card or a part around it, the count of the parts of the card
-   with a filter, and the header. The function runs in the page, so it uses no value of the test. */
 function readFrame() {
   const rect = (el: Element) => {
     const r = el.getBoundingClientRect();
@@ -80,8 +67,6 @@ function readFrame() {
     (node) => !["none", ""].includes(getComputedStyle(node).filter),
   ).length;
   const header = card.querySelector("h2, h3, [id]")?.textContent ?? "";
-  // The clock time of this sample goes in a list beside the samples, at the same index, so a sample that holds still
-  // stays equal to the one before it. A new list of samples starts a new list of times.
   const store = window as unknown as {
     doorSamples: unknown[];
     tourTimesOf?: unknown[];
@@ -102,7 +87,6 @@ function readFrame() {
   };
 }
 
-/* The offset of the card from the hole: the gap between the near edges, and the gap between the two centers across. */
 function offsetOf({ hole, card }: Sample) {
   const below = card.y + card.height / 2 > hole.y + hole.height / 2;
   return {
@@ -112,12 +96,6 @@ function offsetOf({ hole, card }: Sample) {
   };
 }
 
-/* The glide is a spring that runs on the clock of the page, and the samples read that clock too. On a loaded runner a
-   frame can come 300 ms or more after the one before it. Then the frame after the start of the 450 ms glide shows the
-   hole at the new Stop already, and a real glide looks like a jump. This init script gives the page a clock of frames:
-   `performance.now` and the time of each frame move by exactly `ms` per frame, whatever the real time between frames.
-   So the test sees the same frames of the glide on a fast Mac and on a loaded runner. The callbacks of one frame share
-   one timestamp, so the clock moves once per frame. */
 async function frameClock(page: Page, ms: number) {
   await page.addInitScript((step) => {
     const raf = window.requestAnimationFrame.bind(window);
@@ -139,9 +117,6 @@ async function frameClock(page: Page, ms: number) {
   }, ms);
 }
 
-/* A loaded runner can stall for a few frames just as the glide starts. This init script waits until the Tour marks the
-   control of Stop 2, and then blocks the main thread for `ms` at the first callback of each of the next 3 frames. So the
-   frames of the glide come late on each run. The block reads Date.now, so a clock of the page does not move it. */
 async function lateGlideFrames(page: Page, ms: number) {
   await page.addInitScript((block) => {
     const raf = window.requestAnimationFrame.bind(window);
@@ -170,7 +145,6 @@ async function lateGlideFrames(page: Page, ms: number) {
   }, ms);
 }
 
-/* AT-15: tap Next on Stop 1 and check each frame of the move to Stop 2, with a frame every `frameMs` of the page clock. */
 async function glideTogether(page: Page, frameMs = 1000 / 60) {
   await frameClock(page, frameMs);
   await openTour(page);
@@ -185,7 +159,6 @@ async function glideTogether(page: Page, frameMs = 1000 / 60) {
     (count) => (window as unknown as { tourTimes: number[] }).tourTimes.slice(0, count),
     samples.length,
   );
-  // The evidence of AT-15 is the frame samples, so the log prints each one with its clock time from the first sample.
   console.log(
     `AT-15 frame samples:\n${samples.map((sample, index) => `${index} ${(times[index] - times[0]).toFixed(1)} ms ${JSON.stringify({ ...sample, offset: offsetOf(sample) })}`).join("\n")}`,
   );
@@ -193,11 +166,6 @@ async function glideTogether(page: Page, frameMs = 1000 / 60) {
   const last = samples.at(-1)!;
   const rest = offsetOf(first);
   const sideChange = offsetOf(last).below !== rest.below;
-  /* The glide shows the hole at places between the two Stops, so the move is not a jump. The test reads clock time,
-     not a count of frames, because a slow runner draws few frames in the 450 ms of the glide. A frame shows on the
-     screen until the next frame, so each sample between the Stops counts the time up to the next sample. A jump puts
-     the hole at the new Stop in its first frame, so no sample sits between the Stops and the time is 0. The place at
-     rest and the place of a jump are exact, so a place more than 0.5 px from both is a real place of the glide. */
   const away = (hole: Rect) =>
     Math.min(
       Math.hypot(hole.x - first.hole.x, hole.y - first.hole.y),
@@ -216,7 +184,6 @@ async function glideTogether(page: Page, frameMs = 1000 / 60) {
     betweenMs,
     `the hole shows between the Stops for 80 ms or more; the hole tops at each ms: ${tops}`,
   ).toBeGreaterThanOrEqual(80);
-  // On a change of side the card fades out first, so each frame up to the first frame of that fade counts.
   const shown = sideChange
     ? samples.slice(
         0,
@@ -242,7 +209,6 @@ async function glideTogether(page: Page, frameMs = 1000 / 60) {
       `frame ${index}: the card drifts ${value.toFixed(2)} px from its offset at rest`,
     ).toBeLessThanOrEqual(2);
   }
-  // At the end the card sits at its offset again, on the side of the new Stop.
   const end = offsetOf(last);
   expect(
     Math.abs(end.gap - rest.gap),
@@ -294,7 +260,6 @@ test.describe("iPhone 390x660 with motion on", () => {
     const last = samples.at(-1)!;
     expect(offsetOf(first).below, "the card sits over the team switch").toBe(false);
     expect(offsetOf(last).below, "the card sits under the menu button").toBe(true);
-    // Each frame before the hole lands shows the card at its old place, or the card out of sight.
     const landed = samples.findIndex(
       ({ hole }) => Math.abs(hole.y - last.hole.y) <= 0.5 && Math.abs(hole.x - last.hole.x) <= 0.5,
     );
@@ -314,14 +279,6 @@ test.describe("iPhone 390x660 with motion on", () => {
   });
 });
 
-/* Short scrolls down and back. The control crosses the middle line of the screen, so the side of the card flips. A
-   pause near the fade of the card lets the card fade out, and the scroll back flips the side again before the card
-   comes back. The pause that does it moves with the load of the machine, so the test steps through the pauses around
-   the fade. After each scroll the card must show again within 3 s, beside its hole, and never over its control.
-   The page samples each frame after the scroll back with one frame loop of its own, until the card shows and the hole
-   holds still for 20 frames. So the test sees each frame of the return, not only the frame of one late read. In each
-   pause the hole is still on its way back when the card can start to return, so a card that comes back before its hole
-   lands covers the control in some frame on every run, on a fast Mac and on a loaded runner. */
 async function cardShowsAfterScrollBursts(page: Page) {
   for (let pause = 120; pause <= 220; pause += 5) {
     const samples: Sample[] = await page.evaluate(
@@ -351,7 +308,6 @@ async function cardShowsAfterScrollBursts(page: Page) {
     );
     const frame = samples.at(-1)!;
     const { below, gap } = offsetOf(frame);
-    // The card sits under a control in the top half of the screen and over a control in the bottom half.
     const holeInTopHalf = frame.hole.y + frame.hole.height / 2 <= page.viewportSize()!.height / 2;
     console.log(
       `E1 card at rest after a scroll with a pause of ${pause} ms: ${JSON.stringify({ hole: frame.hole, card: frame.card, opacity: frame.opacity, below, gap })}`,
@@ -366,7 +322,6 @@ async function cardShowsAfterScrollBursts(page: Page) {
       gap,
       `the card does not cover its control after a pause of ${pause} ms`,
     ).toBeGreaterThanOrEqual(0);
-    // The card returns from its faintest frame. From that frame on, each frame that shows the card has it beside its hole.
     const faintest = samples.reduce(
       (low, sample, index) => (sample.opacity < samples[low].opacity ? index : low),
       0,
@@ -400,7 +355,6 @@ test.describe("a burst of scroll at phone width with motion on", () => {
     await cardShowsAfterScrollBursts(page);
   });
 
-  // The file runs in WebKit, so this test launches its own Chromium.
   test("Chromium 375x900: the card shows again beside its hole", async () => {
     const browser = await chromium.launch();
     const page = await browser.newPage({

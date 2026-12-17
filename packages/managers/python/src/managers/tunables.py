@@ -3,26 +3,12 @@ The tunables of the managers: the weights of the roster grade, the hole cost, th
 Each number has a name and a reason, beside the rule that reads it. The numbers of the other packages stay in theirs.
 """
 
-# The roster grade: GLOSSARY.md, "Roster grade". The score is 0 to 100, the sum of three parts, each 0 to 1, times
-# its weight. The weights sum to 100, so a roster with every part in full scores 100.
 GRADE_WEIGHTS = {
-    # The projection ahead weighs most: the starters against the line and the best lineup against the league, by
-    # the projections to the end of the regular season. The rest of the season is what the grade says the most of.
     "projection": 50,
-    # The season production weighs next: the best lineup by the points per game so far. A projection can miss a
-    # player who scores, and the points already scored are a fact.
     "production": 33,
-    # The depth and the holes, as one part. A hole is a slot no one can start in. A bench player above the line
-    # only scores when a starter misses a game, so the part weighs the least of the three.
     "depth": 17,
 }
-# The share of the holes part that one hole takes away. Four holes leave none, and a fifth costs nothing more.
 GRADE_HOLE_COST = 0.25
-# The players above the line past the starters at a position that give the depth part in full. One spare per
-# position covers one missed game at a time.
 GRADE_DEPTH_SPARES = 1
-# The lowest score of each letter, best first. A score under the last band is a D. A report card reads A to D.
-# Each part puts the league's worst roster at 0 and its best at 1, so a median roster scores near 50. The bands
-# put that roster at C, so the letters spread A to D across a league and the middle of the league is not a D.
 GRADE_BANDS = (("A", 70), ("B", 55), ("C", 40))
 GRADE_BELOW_BANDS = "D"

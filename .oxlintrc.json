@@ -1,7 +1,11 @@
 {
   "$schema": "./apps/site/node_modules/oxlint/configuration_schema.json",
   "jsPlugins": [
-    "./packages/design/lint/plugin.mjs"
+    "./packages/design/lint/plugin.mjs",
+    {
+      "name": "landmines",
+      "specifier": "./apps/site/node_modules/@interfere/landmines/dist/plugin.mjs"
+    }
   ],
   "categories": {
     "correctness": "off"
@@ -19,6 +23,7 @@
     "design/no-arbitrary-value": "error",
     "design/no-raw-color": "error",
     "design/no-raw-element": "error",
+    "landmines/no-comments": "error",
     "no-restricted-imports": [
       "error",
       {
@@ -69,6 +74,51 @@
     },
     {
       "files": [
+        "packages/*/site/**",
+        "packages/design/lint/fixtures/package-boundary/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@ui-sdk",
+                  "@ui-sdk/*"
+                ],
+                "message": "Only packages/design/site/ui/ imports @ui-sdk (ADR 0035). Import the wrapper in the ui folder of the design package."
+              },
+              {
+                "group": [
+                  "@cpc/*",
+                  "@cpc/*/**",
+                  "!@cpc/design",
+                  "!@cpc/design/**",
+                  "!@cpc/league",
+                  "!@cpc/league/**"
+                ],
+                "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
+              },
+              {
+                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week)/",
+                "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
+              },
+              {
+                "group": [
+                  "@/**",
+                  "**/apps/site/**",
+                  "!**/apps/site/src/fixtures/**"
+                ],
+                "message": "A site package imports nothing from the app except apps/site/src/fixtures/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
         "packages/*/site/**/*.test.*",
         "packages/design/lint/fixtures/site-test/package-import/**"
       ],
@@ -86,6 +136,21 @@
               },
               {
                 "group": [
+                  "@cpc/*",
+                  "@cpc/*/**",
+                  "!@cpc/design",
+                  "!@cpc/design/**",
+                  "!@cpc/league",
+                  "!@cpc/league/**"
+                ],
+                "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
+              },
+              {
+                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week)/",
+                "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
+              },
+              {
+                "group": [
                   "@/**",
                   "**/apps/site/**",
                   "!**/apps/site/src/fixtures/**"
@@ -99,7 +164,43 @@
     },
     {
       "files": [
-        "packages/design/site/ui/**/*.tsx",
+        "packages/design/site/ui/**/*.tsx"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@cpc/*",
+                  "@cpc/*/**",
+                  "!@cpc/design",
+                  "!@cpc/design/**",
+                  "!@cpc/league",
+                  "!@cpc/league/**"
+                ],
+                "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
+              },
+              {
+                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week)/",
+                "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
+              },
+              {
+                "group": [
+                  "@/**",
+                  "**/apps/site/**",
+                  "!**/apps/site/src/fixtures/**"
+                ],
+                "message": "A site package imports nothing from the app except apps/site/src/fixtures/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
         "packages/design/lint/fixtures/ui/**"
       ],
       "rules": {
@@ -115,6 +216,21 @@
           "error",
           {
             "patterns": [
+              {
+                "group": [
+                  "@cpc/*",
+                  "@cpc/*/**",
+                  "!@cpc/design",
+                  "!@cpc/design/**",
+                  "!@cpc/league",
+                  "!@cpc/league/**"
+                ],
+                "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
+              },
+              {
+                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week)/",
+                "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
+              },
               {
                 "group": [
                   "@/**",
@@ -214,6 +330,25 @@
             }
           }
         ]
+      }
+    },
+    {
+      "files": [
+        "packages/design/site/ui/**/*.tsx",
+        "packages/design/site/parts/**/*.tsx",
+        "packages/design/lint/fixtures/**"
+      ],
+      "rules": {
+        "landmines/no-comments": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/design/site/ui/**/*.test.*",
+        "packages/design/site/parts/**/*.test.*"
+      ],
+      "rules": {
+        "landmines/no-comments": "error"
       }
     }
   ]

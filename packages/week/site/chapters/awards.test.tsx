@@ -1,7 +1,3 @@
-/**
- * Tests for the Awards chapter. They render the week 8 JSON of CPC and read each award tile.
- * They check what a reader sees, not the class names.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { Awards } from "./awards";
@@ -16,7 +12,6 @@ function renderAwards(headshots = week8.headshots) {
   return screen.getByRole("region", { name: "Awards" });
 }
 
-/* The tile of each award, in the order of the JSON. */
 const tiles = (chapter: HTMLElement) => within(chapter).getAllByRole("listitem");
 
 describe("Awards", () => {

@@ -1,0 +1,20 @@
+$ sh -c 'rm -rf /private/tmp/claude-503/s/623252572900/scratchpad/at21.vYTv/ctl && cp -R /private/tmp/claude-503/s/623252572900/scratchpad/at21.vYTv/out-pr /private/tmp/claude-503/s/623252572900/scratchpad/at21.vYTv/ctl && sed -i "" "s/The Ladder/The Laddex/" /private/tmp/claude-503/s/623252572900/scratchpad/at21.vYTv/ctl/rankings/index.html && bun /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-6/.scratch/playoff-weeks/pr-6/evidence/AT-21/compare.mjs /private/tmp/claude-503/s/623252572900/scratchpad/at21.vYTv/out-main /private/tmp/claude-503/s/623252572900/scratchpad/at21.vYTv/ctl'
+--- stdout
+/rankings/: 1 differences, 3734 chars of text
+  text at 329: base "rOdds = playoff123456789101112131402Teez Nuts18-10 · Up3Playoff InRank 2 · 18-10" head "xOdds = playoff123456789101112131402Teez Nuts18-10 · Up3Playoff InRank 2 · 18-10"
+/2026/managers/: 0 differences, 2342 chars of text
+/2026/managers/1/: 0 differences, 4464 chars of text
+/2026/managers/2/: 0 differences, 2917 chars of text
+/2026/managers/3/: 0 differences, 2684 chars of text
+/2026/managers/4/: 0 differences, 4453 chars of text
+/2026/managers/5/: 0 differences, 2425 chars of text
+/2026/managers/6/: 0 differences, 5516 chars of text
+/2026/managers/7/: 0 differences, 4841 chars of text
+/2026/managers/8/: 0 differences, 4193 chars of text
+/2026/managers/9/: 0 differences, 4522 chars of text
+/2026/managers/10/: 0 differences, 3882 chars of text
+/2026/managers/11/: 0 differences, 3399 chars of text
+/2026/managers/12/: 0 differences, 3106 chars of text
+14 pages, 1 differences
+--- stderr
+exit code: 1

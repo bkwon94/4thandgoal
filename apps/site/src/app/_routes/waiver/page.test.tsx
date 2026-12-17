@@ -1,7 +1,3 @@
-/**
- * Tests for the waiver page route. Each test builds a temp public/ folder with week pages, some with a waiver file.
- * They read the static params and what a reader sees: the masthead line, the menu, and the lists with the week page avatars.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -10,7 +6,6 @@ import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { weekPageJson } from "@/fixtures/week-page-json";
 import fixture from "@/fixtures/waiver.json";
 
-/* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
@@ -20,7 +15,6 @@ afterEach(() => {
   cleanup();
 });
 
-/* A temp public/ folder with week 5 and week 6 pages. Only week 6 has the waiver file. */
 async function routeOver() {
   const root = mkdtempSync(join(tmpdir(), "waiver-page-"));
   roots.push(root);
@@ -36,12 +30,10 @@ async function routeOver() {
   }
   writeFileSync(join(root, "public", "2026", "week-06", "waiver.json"), JSON.stringify(fixture));
   spyOn(process, "cwd").mockReturnValue(root);
-  // The readers read the working folder on each call, so the spy points them at the temp folder.
   return import("./page");
 }
 
 describe("generateStaticParams", () => {
-  // The client build gates the route file, so the params read the files only.
   it("lists only the weeks with a waiver file", async () => {
     const { generateStaticParams } = await routeOver();
     expect(generateStaticParams()).toEqual([{ season: "2026", week: "week-06" }]);
@@ -54,7 +46,7 @@ describe("WaiverPage", () => {
     render(await WaiverPage({ params: Promise.resolve({ season: "2026", week: "week-06" }) }));
     const page = document.body;
     expect(page.textContent).toContain("WEEK 6");
-    // The build time reads in league time, US Eastern. Node writes "Oct 23, 10:05" and Bun writes "Oct 23 at 10:05".
+    // WARNING: Node writes "Oct 23, 10:05" and Bun writes "Oct 23 at 10:05" for this Intl format, so the regex accepts both.
     expect(page.textContent).toMatch(/Built Fri, Oct 23(,| at) 10:05 AM EDT/);
   });
 

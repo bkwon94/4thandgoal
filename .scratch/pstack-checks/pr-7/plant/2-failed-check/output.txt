@@ -1,0 +1,6 @@
+$ node scripts/script-test-rule.mjs
+--- stdout
+scripts/probe.mjs: a root script with no test beside it. Fix: write scripts/probe.test.mjs with bun:test.
+fail: 7 scripts, 1 offense
+--- stderr
+exit code: 1

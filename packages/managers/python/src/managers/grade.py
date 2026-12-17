@@ -15,7 +15,6 @@ from league.season_inputs import SeasonInputs
 from league.snapshot import Snapshot
 from managers.tunables import GRADE_BANDS, GRADE_BELOW_BANDS, GRADE_DEPTH_SPARES, GRADE_HOLE_COST, GRADE_WEIGHTS
 
-# The positions the league starts that have a line, in the order of the slot ranks on the page.
 SLOT_POSITIONS = ("QB", "RB", "WR", "TE")
 
 Depth = Literal["stacked", "deep", "fine", "thin"]
@@ -40,7 +39,6 @@ class ManagerGrade(BaseModel):
     letter: str
     slots: list[SlotRank]
     parts: list[PartRank]
-    # One to four short sentences in words, from the slot ranks: "Strong at RB and TE. Soft at QB and WR."
     read: str
 
 
@@ -56,15 +54,8 @@ class Starter(BaseModel):
 
 class GradeParts(NamedTuple):
     """The three parts of the score, each from 0 to 1. GRADE_WEIGHTS weighs each one."""
-    # The mean of two reads by the projections ahead, each against the league from 0 at the lowest roster to 1 at
-    # the highest: the mean of each ranked starter's place above the line, and the best lineup's total.
     projection: float
-    # The best lineup's total by the season points per game against the league, from 0 at the lowest roster to 1
-    # at the highest.
     production: float
-    # The mean of two reads against the league, from 0 at the lowest roster to 1 at the highest. One is one less
-    # GRADE_HOLE_COST per hole, never under 0. The other is the mean over the positions of the depth against the
-    # starters plus the spares.
     depth: float
 
 
@@ -169,6 +160,7 @@ def roster_grades(inputs: SeasonInputs) -> dict[int, ManagerGrade]:
              for position in SLOT_POSITIONS}
     parts = {rid: read.parts(league) for rid, read, league in reads}
     part_ranks = {key: _ranks({rid: getattr(parts[rid], key) for rid in parts}) for key in GRADE_WEIGHTS}
+    assert inputs.snapshot is not None
     grades = {}
     for rid, read, _ in reads:
         slots = [SlotRank(position=position, rank=ranks[position][rid], depth=read.depth_word(position))
@@ -207,7 +199,6 @@ class _League(NamedTuple):
 def _league_reads(inputs: SeasonInputs) -> list[tuple[int, "_RosterRead", _League]]:
     """The read of each roster and its parts against the league, in roster id order."""
     snapshot, projections_ahead = inputs.snapshot, inputs.projections_ahead
-    # The grade has no meaning without the rosters and the projections, so the caller checks for both first.
     if snapshot is None or projections_ahead is None:
         raise ValueError("the roster grade needs a snapshot and the projections ahead")
     values = projected_values(projections_ahead, snapshot.client)
@@ -225,7 +216,6 @@ def _league_reads(inputs: SeasonInputs) -> list[tuple[int, "_RosterRead", _Leagu
 def _against_league(totals: dict[int, float]) -> dict[int, float]:
     """Each total against the league, from 0 at the lowest roster to 1 at the highest."""
     low, high = min(totals.values()), max(totals.values())
-    # With every roster equal, no roster is ahead of the league, so each takes the part in full.
     return {rid: 1.0 if high == low else float((total - low) / (high - low)) for rid, total in totals.items()}
 
 
@@ -253,8 +243,6 @@ class _RosterRead:
         filled = fill_slots(roster, snapshot.roster_positions, positions, {pid: self._value(pid) for pid in roster})
         starting = [StartingSlot(name=slot, player=pid, rank=None if pid is None else ranks.get(pid), roster_slot=slot)
                     for slot, pid in filled]
-        # K and DEF have no line, so the grade reads only the slots of the positions in SLOT_POSITIONS. An empty slot is
-        # a hole only when a lined player could fill it, so an empty FLEX counts in the score but at no position.
         self.slots = [slot for slot in starting
                       if self._position(slot) in SLOT_POSITIONS or (slot.player is None and slot.is_hole(snapshot))]
         self.lineup_total = sum(self._value(slot.player) for slot in self.slots if slot.player is not None)
@@ -331,5 +319,7 @@ class _RosterRead:
         """The starter against the line: 1 at rank 1, down to 1 / line at the line, and 0 below it or with no player."""
         if slot.player is None or slot.rank is None:
             return 0.0
-        line = self.snapshot.client.settings.lines[self._position(slot)]
+        position = self._position(slot)
+        assert position is not None
+        line = self.snapshot.client.settings.lines[position]
         return max(0.0, (line + 1 - slot.rank) / line)

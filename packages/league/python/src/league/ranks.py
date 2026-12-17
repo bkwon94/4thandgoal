@@ -13,23 +13,13 @@ from league.models import PastWeek
 from league.tunables import LINEUP_WEEKS
 
 if TYPE_CHECKING:
-    # The snapshot module imports this one, so the snapshot is a name for the type checker only.
     from league.snapshot import Snapshot
 
-# The tie rule at equal points per game. A position not in the order ranks last.
 POSITION_ORDER = ("RB", "WR", "TE", "QB", "K", "DEF")
 
-# Injury report statuses that keep a player out of games. A player with one of them and no row in the
-# returns file has no known return, so the standing Measure counts him as back after the return-by week of the
-# client. The lineup value counts him as due back at that week, so his projection ahead gives his value.
 OUT_STATUSES = frozenset({"Out", "IR", "NA", "Sus", "PUP"})
-# The words of each status of OUT_STATUSES in a sentence, such as "{starter} is {word}".
 STATUS_WORDS = {"Out": "out", "IR": "on IR", "PUP": "on the PUP list", "Sus": "suspended", "NA": "not active"}
 
-# The points per game that the lineup value reads. GLOSSARY.md, "Position rank".
-# "recent" reads the last LINEUP_WEEKS weeks. The weekly report reads it.
-# "season" reads every week of the season. The grade reads it, so one big game in a short window cannot move a player
-# about 40 spots. Decision 01 of grade-clarity.
 RankMeasure = Literal["recent", "season"]
 
 
@@ -53,7 +43,6 @@ def season_points_per_game(snapshot: Snapshot, player_id: str) -> Decimal:
 def _points_per_game(snapshot: Snapshot, player_id: str, played: list[PastWeek]) -> Decimal:
     if not played:
         return Decimal(0)
-    # Sleeper leaves out a stat whose value is 0. A game with no points entry is a game of 0 points.
     total = sum((Decimal(str(player_points(past, player_id) or 0)) for past in played), Decimal(0))
     return total / len(played)
 
@@ -80,9 +69,12 @@ def projection_ahead(snapshot: Snapshot, player_id: str) -> Decimal:
 
     A week with no projection row, such as a bye, is no game. With no row in those weeks, he counts for 0.
     """
+    assert snapshot.projections_ahead is not None
     rows = snapshot.projections_ahead.get(player_id, {})
     last = snapshot.client.settings.last_regular_week
-    weeks = [rows[week] for week in range(due_back_week(snapshot, player_id), last + 1) if week in rows]
+    back = due_back_week(snapshot, player_id)
+    assert back is not None
+    weeks = [rows[week] for week in range(back, last + 1) if week in rows]
     if not weeks:
         return Decimal(0)
     return sum((Decimal(str(points)) for points in weeks), Decimal(0)) / len(weeks)
@@ -96,7 +88,6 @@ def lineup_value(snapshot: Snapshot, player_id: str) -> Decimal:
     With no projections file, all players keep them.
     A player out for the season plays no more games, so he counts for 0.
     """
-    # He is never due back, so without this he would keep the recent points of the games before his injury.
     if player_id in snapshot.out_for_season:
         return Decimal(0)
     if snapshot.projections_ahead is not None and due_back_week(snapshot, player_id) is not None:
@@ -106,7 +97,6 @@ def lineup_value(snapshot: Snapshot, player_id: str) -> Decimal:
     return recent_points_per_game(snapshot, player_id)
 
 
-# The positions with a position rank. K and DEF have none. GLOSSARY.md, "Position rank".
 RANKED_POSITIONS = ("QB", "RB", "WR", "TE")
 
 
@@ -123,10 +113,8 @@ def rank_table(snapshot: Snapshot) -> dict[str, list[str]]:
     Snapshot.position_rank reads this table, so it builds once per snapshot. The finder grades about a thousand
     trades per call and must not rank the league per side.
     """
-    # The known games end at the player stat bound, and a player is in the pool only with a stat line there.
     positions = {pid: past.positions[pid] for week, past in snapshot.stats.weeks.items()
                  if week <= snapshot.as_of.stats_through for pid in past.stats if pid in past.positions}
-    # The players file is the source for a rostered player, as best_lineup reads it. A stat line gives the rest.
     positions.update({pid: player.position for pid, player in snapshot.players.items()})
     pool = [pid for pid, position in positions.items() if position in RANKED_POSITIONS]
 
@@ -191,7 +179,6 @@ def due_back_week(snapshot: Snapshot, player_id: str) -> int | None:
     if _back_in_a_known_game(snapshot, player_id):
         return None
     week = snapshot.returns.get(player_id)
-    # The position rank reads players on no roster, and the snapshot holds no injury status for them.
     player = snapshot.players.get(player_id)
     if week is None and player is not None and player.injury_status in OUT_STATUSES:
         week = snapshot.client.settings.return_by_week
@@ -207,10 +194,9 @@ def in_pool(entry: dict, rostered: set[str], player_id: str, positions: Collecti
     """
     if player_id in rostered or not entry.get("team") or entry.get("position") not in positions:
         return False
-    # Sleeper gives a defense no status, only the active flag.
     if entry["position"] == "DEF":
         return entry.get("active") is True
-    # Sleeper gives an IR player the status Inactive. He is the classic stash, so he joins the pool.
+    # WARNING: Sleeper gives an IR player the status Inactive with active true, so this branch lets such a player into the pool.
     if entry.get("status") == "Inactive" and entry.get("active") is True:
         return entry.get("injury_status") in OUT_STATUSES
     return entry.get("status") == "Active"

@@ -10,8 +10,6 @@ from league.points_allowed import most_points_text, points_allowed, rank_word
 
 def test_points_allowed_ranks_a_defense_at_a_position(fixture_history_root):
     allowed = points_allowed(fixture_history_root, 5)
-    # Worked by hand from the stat lines of weeks 1 to 5: SF gave up 90.1 half-PPR points to running backs
-    # in 5 games, and NO gave up 139.1.
     assert (allowed["SF"]["RB"].points, allowed["SF"]["RB"].rank) == (18.02, 15)
     assert (allowed["NO"]["RB"].points, allowed["NO"]["RB"].rank) == (27.82, 1)
     assert allowed["SF"]["QB"].rank == 31
@@ -34,7 +32,6 @@ def test_points_allowed_ranks_by_the_game_so_a_bye_does_not_help(tmp_path):
             [{"player": {"position": "RB"}, "opponent": team, "stats": {"pts_half_ppr": points}}
              for team, points in lines]))
 
-    # AAA gives up 20 in two games and BBB gives up 12 in one game and has its bye in week 2.
     write(1, [("AAA", 10), ("BBB", 12)])
     write(2, [("AAA", 10)])
     allowed = points_allowed(tmp_path, 2)
@@ -61,7 +58,6 @@ def test_rank_1_reads_the_most_points_and_a_rank_in_the_top_half_reads_its_ordin
 
 
 def test_a_rank_in_the_bottom_half_reads_fewest_points_counted_from_the_other_end():
-    # A high ordinal of "most points" reads like a soft defense, so the bottom half names the fewest.
     assert most_points_text(17, "RB", 32) == "16th fewest points to RBs"
     assert most_points_text(29, "RB", 32) == "4th fewest points to RBs"
     assert most_points_text(32, "RB", 32) == "the fewest points to RBs"

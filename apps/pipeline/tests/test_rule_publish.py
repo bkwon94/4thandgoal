@@ -10,7 +10,6 @@ from rule_report import Offense, clean_git_env, report
 from cornerstone.publish import run_publish
 
 ADR = "docs/adr/0019-main-is-the-record-branch.md"
-# The three season folders of the client that a publish may stage. The API image seeds from the data folder.
 ALLOWED = ("clients/cpc/published/2026/", "clients/cpc/data/2026/", "clients/cpc/build/2026/")
 RULE = "a publish commit stages only files under clients/<slug>/published/, data/, or build/ of the season"
 FIX = "unstage the file, and commit it on a branch outside the publish."

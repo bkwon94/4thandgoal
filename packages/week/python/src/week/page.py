@@ -12,20 +12,17 @@ import httpx
 from pydantic import TypeAdapter
 
 from league.files import write_bytes_atomic
-from league.models import Blurb, Bundle, MatchupFacts
+from league.models import Blurb, BracketGame, Brackets, Bundle, MatchupFacts
 from league.paths import site_week_dir
 from league.player_ids import headshot_url, is_def
 from week.sheet.base import AWARD_TITLES
 
 DEFAULT_AVATAR = "images/avatar-default.svg"
 DEFAULT_HEADSHOT = "images/headshot-default.svg"
-# The week folder sits two folders below the site root, so it reaches the default silhouette with this path.
 DEFAULT_AVATAR_PATH = f"../../{DEFAULT_AVATAR}"
 DEFAULT_HEADSHOT_PATH = f"../../{DEFAULT_HEADSHOT}"
 AVATAR_TIMEOUT = 10
-# The order of the four tiles on the page.
 TILE_KEYS = ("top_scorer", "mvb", "underperformer", "overachiever")
-# Bump this when a key in page.json changes meaning or leaves. A new key does not need a bump.
 PAGE_SCHEMA_VERSION = 2
 
 log = logging.getLogger(__name__)
@@ -46,7 +43,6 @@ def _sides(f: MatchupFacts, teams: dict) -> list[dict]:
 
 
 def _tile(bundle: Bundle, key: str, teams: dict) -> dict:
-    # A reader may not know the acronym, so the tile spells out MVB.
     title = "MVB · Most Valuable Benchwarmer" if key == "mvb" else AWARD_TITLES[key]
     award = next((a for a in bundle.data.awards if a.key == key), None)
     if award is None:
@@ -96,7 +92,6 @@ def _trades(bundle: Bundle, teams: dict, headshots: dict[str, str]) -> list[dict
                 if owner != rid:
                     continue
                 players.append({
-                    # A player with no lineup line has no name in the week data, so he shows under a plain label.
                     "name": bundle.data.trade_players.get(pid, "An unlisted player"),
                     "headshot": headshots.get(pid, DEFAULT_HEADSHOT_PATH),
                 })
@@ -108,7 +103,6 @@ def _trades(bundle: Bundle, teams: dict, headshots: dict[str, str]) -> list[dict
 
 def _leaders(bundle: Bundle, teams: dict) -> list[dict]:
     """One board per position, in lineup order, each with its leaders from first to fifth."""
-    # A board shows for each position the league starts, even when no one started at it.
     boards = {position: {"position": position, "rows": []} for position in bundle.data.leader_positions}
     for lead in bundle.data.leaders:
         boards[lead.position]["rows"].append({
@@ -122,6 +116,67 @@ def _leaders(bundle: Bundle, teams: dict) -> list[dict]:
     return list(boards.values())
 
 
+def _bracket_side(rid: int | None, score: float | None, teams: dict, seeds: dict[int, int]) -> dict | None:
+    """One side of a bracket game: the team, its seed, and its score. None before the team is set."""
+    if rid is None:
+        return None
+    return {"team": teams[rid], "seed": seeds[rid], "score": score}
+
+
+def _bracket_game(game: BracketGame, teams: dict, seeds: dict[int, int], text: dict[str, str], week: int) -> dict:
+    """One bracket game. A game of this week carries its recap. `source` is "waits" for a tie in the toilet bowl."""
+    return {
+        "id": game.id, "round": game.round, "week": game.week, "place": game.place,
+        "a": _bracket_side(game.t1, game.score1, teams, seeds), "b": _bracket_side(game.t2, game.score2, teams, seeds),
+        "goes_on": game.goes_on, "source": game.source,
+        "recap": text.get(f"recap_{game.id}") if game.week == week else None,
+    }
+
+
+def _playoff(bundle: Bundle, brackets: Brackets, teams: dict, text: dict[str, str]) -> dict:
+    """The keys of a playoff week: both brackets, the final places, the champion, and the fees. A client with no fees
+    has no fees key. A week before the last has no places and no champion."""
+    data = bundle.data
+    seeds = {s.roster_id: s.rank for s in data.table}
+    out: dict = {"bracket": {
+        kind: [{"round": r.round, "week": r.week, "byes": [{"team": teams[rid], "seed": seeds[rid]} for rid in r.byes],
+                "games": [_bracket_game(g, teams, seeds, text, data.week) for g in r.games]}
+               for r in rounds]
+        for kind, rounds in (("winners", brackets.winners), ("losers", brackets.losers))
+    }}
+    owed = {o.roster_id: o for o in data.fees.owed} if data.fees is not None else {}
+    if data.places is not None:
+        out["places"] = [{"place": place, "team": teams[rid], "fee": owed[rid].amount if rid in owed else None}
+                         for rid, place in sorted(data.places.items(), key=lambda item: item[1])]
+        out["champion"] = _champion(brackets, data.places, teams, seeds)
+    if data.fees is not None:
+        out["fees"] = {"last_place": data.fees.last_place, "second_last_place": data.fees.second_last_place,
+                       "owed": [{"team": teams[o.roster_id], "amount": o.amount, "final": o.final}
+                                for o in data.fees.owed]}
+    return out
+
+
+def _champion(brackets: Brackets, places: dict[int, int], teams: dict, seeds: dict[int, int]) -> dict | None:
+    """The champion with each game of its road to the title, the final last."""
+    champion = next((rid for rid, place in places.items() if place == 1), None)
+    if champion is None:
+        return None
+    road = []
+    for game in (g for r in brackets.winners for g in r.games if g.goes_on == champion and g.other is not None):
+        scores = {game.t1: game.score1, game.t2: game.score2}
+        road.append({"week": game.week, "round": game.round, "place": game.place, "opponent": teams[game.other],
+                     "score": scores[champion], "opponent_score": scores[game.other]})
+    return {"team": teams[champion], "seed": seeds[champion], "road": road}
+
+
+def _summary(week: int, dates: str, pick_sides: list[dict] | None, brackets: Brackets | None) -> str:
+    """The summary of the week: the Matchup of the Week of a regular week, or the round of a playoff week."""
+    if pick_sides is None and brackets is not None:
+        return f"Week {week} · Playoffs, round {next(r.round for r in brackets.winners if r.week == week)}"
+    assert pick_sides is not None, "a regular week has a Matchup of the Week"
+    return f"Week {week} · {dates} · {pick_sides[0]['team'].name} vs {pick_sides[1]['team'].name}"
+
+
 def build_context(
     bundle: Bundle, blurbs: dict[str, Blurb], avatars: dict[int, str], headshots: dict[str, str],
 ) -> dict:
@@ -129,20 +184,20 @@ def build_context(
     data = bundle.data
     teams = data.teams
     text = {key: " ".join(s.text for s in b.sentences) for key, b in blurbs.items()}
-    pick_facts = next(f for f in data.matchups if f.matchup_id == data.pick.matchup_id)
-    # Each chapter is written and checked alone, so the matchup of the week can fall back while the recap of
-    # the same game passes. The page then shows the passed recap, not one dull template line. The blurbs keep the fallback record.
-    recap = blurbs.get(f"recap_{pick_facts.matchup_id}")
+    pick = data.pick
+    pick_id = pick.matchup_id if pick is not None else None
+    pick_facts = next((f for f in data.matchups if f.matchup_id == pick_id), None)
+    recap = blurbs.get(f"recap_{pick_id}")
     if "motw" in blurbs and blurbs["motw"].fallback and recap and not recap.fallback:
-        text["motw"] = text[f"recap_{pick_facts.matchup_id}"]
-    pick_sides = _sides(pick_facts, teams)
+        text["motw"] = text[f"recap_{pick_id}"]
+    pick_sides = _sides(pick_facts, teams) if pick_facts else None
     game_changer = next((a for a in data.awards if a.key == "game_changer"), None)
 
     matchups = [
         {
             "id": f.matchup_id,
             "sides": _sides(f, teams),
-            "is_pick": f.matchup_id == data.pick.matchup_id,
+            "is_pick": f.matchup_id == pick_id,
             "recap": text.get(f"recap_{f.matchup_id}", ""),
         }
         for f in sorted(data.matchups, key=lambda f: f.matchup_id)
@@ -150,10 +205,11 @@ def build_context(
     return {
         "season": data.season,
         "week": data.week,
+        "edition": data.edition,
         "dates": data.dates,
         "publish_date": data.publish_date,
         "teams": teams,
-        "pick": {"reason": data.pick.reason, "sides": pick_sides},
+        "pick": {"reason": pick.reason, "sides": pick_sides} if pick else None,
         "motw": pick_facts,
         "game_changer": {"award": game_changer, "team": teams[game_changer.roster_id].name} if game_changer else None,
         "awards": [_tile(bundle, key, teams) for key in TILE_KEYS],
@@ -164,7 +220,6 @@ def build_context(
         "table": [{"standing": s, "team": teams[s.roster_id]} for s in data.table],
         "next": [
             {
-                # Each side is its team plus the players on bye next week. The site draws the bye line from them.
                 "a": {**teams[n.a].model_dump(), "byes": n.a_byes},
                 "b": {**teams[n.b].model_dump(), "byes": n.b_byes},
                 "must_watch": n.must_watch,
@@ -175,7 +230,8 @@ def build_context(
         "blurbs": text,
         "avatars": avatars,
         "headshots": headshots,
-        "summary": f"Week {data.week} · {data.dates} · {pick_sides[0]['team'].name} vs {pick_sides[1]['team'].name}",
+        "summary": _summary(data.week, data.dates, pick_sides, data.brackets),
+        **(_playoff(bundle, data.brackets, teams, text) if data.brackets is not None else {}),
     }
 
 
@@ -215,7 +271,6 @@ def _headshot_players(bundle: Bundle) -> list[tuple[str, bool]]:
     lines = [a.line for a in data.awards if a.key == "game_changer" or a.key in TILE_KEYS]
     lines += [lead.line for lead in data.leaders]
     players = [(line.player_id, is_def(line.player_id)) for line in lines]
-    # A trade holds player IDs and no lineup lines, so the ID alone tells a DEF apart.
     players += [(pid, is_def(pid)) for trade in data.trades for pid in trade.adds]
     return players
 
@@ -227,14 +282,13 @@ def _download_headshots(
     A failed download falls back to the default silhouette."""
     paths = {}
     for player_id, is_defense in _headshot_players(bundle):
-        # A player can hold an award, a leader row, and a trade chip, so each player is fetched once.
         if player_id in paths:
             continue
         paths[player_id] = DEFAULT_HEADSHOT_PATH
         content = fetch_bytes(headshot_url(player_id, is_defense))
         if content is None:
             continue
-        # The CDN serves PNG bytes, even under the .jpg name of a player URL.
+        # WARNING: The Sleeper CDN serves PNG bytes under a .jpg URL, so a .jpg file name breaks the image type.
         headshot_dir.mkdir(parents=True, exist_ok=True)
         write_bytes_atomic(headshot_dir / f"{player_id}.png", content)
         paths[player_id] = f"headshots/{player_id}.png"
@@ -267,8 +321,6 @@ def week_site_dir(site_dir: Path, bundle: Bundle) -> Path:
 
 def _write_page_json(context: dict, week_dir: Path) -> Path:
     """Write the render context as page.json, with the schema version first."""
-    # The context holds Pydantic models and dates. TypeAdapter(dict) turns them into plain values.
-    # The int keys of the teams and avatars become strings, as JSON needs.
     plain = TypeAdapter(dict).dump_python(context, mode="json")
     body = {"schema_version": PAGE_SCHEMA_VERSION, **plain}
     out = week_dir / "page.json"

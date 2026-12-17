@@ -1,7 +1,3 @@
-/**
- * Tests for the Season So Far chapter. They render fixture entries and spread variants of them.
- * They read the dots, the week labels, and the legend of the points line, the bench lines, and the season tiles.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import type { Manager } from "../schema/manager-types";
@@ -12,7 +8,6 @@ afterEach(() => {
   cleanup();
 });
 
-/* A fixture entry with the joined fields of the loader. The chapter reads none of them. */
 function managerOf(index: number, change: Partial<Manager> = {}): Manager {
   const entry = fixture.managers[index] as Manager;
   return {
@@ -26,13 +21,11 @@ function managerOf(index: number, change: Partial<Manager> = {}): Manager {
   };
 }
 
-/* The dots of the points line by the result each one names. */
 function dots(result?: string) {
   const line = screen.getByRole("img", { name: "Points per week against the league median" });
   return line.querySelectorAll(result ? `[data-result="${result}"]` : "[data-result]");
 }
 
-/* The label, the number, and the note of each season tile, as a reader reads them. */
 function stats() {
   const group = screen.getByRole("group", { name: "Season Numbers" });
   return [...group.children].map((tile) => [...tile.children].map((line) => line.textContent));
@@ -45,7 +38,6 @@ describe("SeasonSoFar", () => {
   });
 
   it("draws one dot per week, filled for each win", () => {
-    // Brock 'N' Roll won weeks 1 and 5 and lost the other four.
     render(<SeasonSoFar teams={12} manager={managerOf(0)} />);
     expect(dots()).toHaveLength(6);
     expect(dots("win")).toHaveLength(2);
@@ -107,7 +99,6 @@ describe("SeasonSoFar", () => {
   });
 
   it("shows three tiles: the points for, the record against the median, and the high week", () => {
-    // Brock 'N' Roll scored 685.01, peaked in week 5, and beat the median in weeks 1, 2, 3, and 5.
     render(<SeasonSoFar teams={12} manager={managerOf(0)} />);
     expect(stats()).toEqual([
       ["Points For", "685.01"],

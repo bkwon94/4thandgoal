@@ -7,14 +7,12 @@ import re
 import sys
 from pathlib import Path
 
-# The workflows copy the .deb files of apt to this folder, and actions/cache keeps it, so a slow Ubuntu mirror cannot stall a job.
 APT_CACHE = "~/.cache/apt-archives"
 
-# The runner image adds this apt source, and a 403 from it fails apt-get update. The site needs no package of it.
+# WARNING: The GitHub runner image adds packages.microsoft.com, and a 403 from it fails apt-get update.
 MICROSOFT_SOURCE = "packages.microsoft.com"
 APT_SOURCES = "/etc/apt/sources.list.d"
 
-# Both commands download the system packages of the browsers from the Ubuntu mirror.
 INSTALL_DEPS = re.compile(r"\binstall-deps\b|--with-deps\b")
 
 JOB = re.compile(r"^  ([A-Za-z0-9_-]+):\s*$")
@@ -64,7 +62,6 @@ def steps_by_job(text: str):
         if steps_indent is None:
             continue
         if indent_of(line) <= steps_indent and not STEP_ITEM.match(line):
-            # A key at the level of steps: ends the list of steps.
             steps_indent = item_indent = None
             continue
         match = STEP_ITEM.match(line)

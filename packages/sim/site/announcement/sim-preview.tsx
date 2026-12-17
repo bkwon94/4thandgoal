@@ -1,7 +1,3 @@
-/**
- * The art of The Race Announcement: Your team's name and odds of a playoff spot, and the League board rows around Your
- * team with the "You" tag and the pill of each team that is Clinched or Out. Each number comes from the week sim file.
- */
 "use client";
 
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
@@ -11,20 +7,15 @@ import { cn } from "@cpc/design/lib/utils";
 import { LABEL, recordText } from "../page/format";
 import type { PreviewData, PreviewRow } from "./preview";
 
-/* --ease-smooth-out of the motion tokens, the curve of each entry of the art. */
 const SMOOTH = [0.22, 1, 0.36, 1] as const;
 const STAGGER = 0.04;
 
-/* Three rows: the team above Your team, Your team, and the team below. At the top or the foot of the board, the three
-   rows nearest to it. */
 function windowOf(rows: PreviewRow[], you: number): PreviewRow[] {
   const at = rows.findIndex((row) => row.id === you);
   const start = Math.max(0, Math.min(rows.length - 3, at - 1));
   return rows.slice(start, start + 3);
 }
 
-/* A number that counts up to its value as the sheet rises. Tabular figures keep its width still. With motion off, it
-   shows the value at once. The count is for the eye, so a screen reader reads the live line. */
 function Count({ value, off, delay = 0 }: { value: number; off: boolean; delay?: number }) {
   const count = useMotionValue(off ? value : 0);
   const text = useTransform(count, (v) => String(Math.round(v)));
@@ -36,7 +27,7 @@ function Count({ value, off, delay = 0 }: { value: number; off: boolean; delay?:
     const run = animate(count, value, { duration: 0.5, delay, ease: SMOOTH });
     return () => run.stop();
   }, [count, value, off, delay]);
-  // A motion value paints on the next frame, so with motion off the plain number shows in the same render.
+  // WARNING: A Framer Motion value paints on the next frame, so with motion off the plain number renders in the same frame.
   if (off) {
     return (
       <span aria-hidden className="tabular-nums">
@@ -51,7 +42,6 @@ function Count({ value, off, delay = 0 }: { value: number; off: boolean; delay?:
   );
 }
 
-/* The pill sits on the dark band of the art, so it is a quiet chip with light text, not the tint of the page board. */
 function Pill({ text }: { text: string }) {
   return (
     <span
@@ -98,7 +88,6 @@ export function SimPreview({ data, you }: { data: PreviewData; you: number }) {
             const mine = row.id === you;
             return (
               <li key={row.id}>
-                {/* Under reduced motion, each row and its bar show at once. */}
                 <motion.div
                   initial={off ? false : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}

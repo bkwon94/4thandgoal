@@ -1,7 +1,3 @@
-/**
- * Proves the start and the stop of the local API of one run, with a stand-in node server in the place of uvicorn.
- * The real API needs uv, and the CI job of the site has no uv, so the real start is proved by a real smoke run.
- */
 import { expect, test } from "@playwright/test";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -10,7 +6,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { startApi } from "./local-api";
 
-/* The temp roots of the running test. The hook below removes them. */
 const roots: string[] = [];
 
 test.afterEach(() => {
@@ -23,11 +18,6 @@ function temp(): string {
   return root;
 }
 
-/*
- * A stand-in of make -C apps/api api-evidence: a parent process that starts a child, and the child serves /health on
- * the port and prints the ready line of uvicorn. The real target runs make, then uv, then uvicorn, so the server is
- * a grandchild of the start too.
- */
 function standIn(root: string) {
   const server = join(root, "server.mjs");
   writeFileSync(
@@ -47,7 +37,6 @@ spawn(process.execPath, [${JSON.stringify(server)}, process.argv[2]], { stdio: "
   return (port: number) => [process.execPath, parent, String(port)];
 }
 
-/* Whether a process group still has a process. A signal of 0 checks the group and sends nothing. */
 function groupAlive(pid: number): boolean {
   try {
     process.kill(-pid, 0);
@@ -69,7 +58,6 @@ test("stop ends the whole process group of the API, so no process of it holds it
 
 test("an API that exits fails the start with its log, even when a server of another run answers /health on its port", async () => {
   const out = temp();
-  // The server of another run holds the port and answers each path with a 200.
   const other = createServer((request, response) => response.end("ok"));
   await new Promise<void>((done) => other.listen(0, "127.0.0.1", done));
   const { port } = other.address() as AddressInfo;

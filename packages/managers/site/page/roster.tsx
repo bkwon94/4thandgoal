@@ -1,7 +1,3 @@
-/**
- * The Roster chapter of a manager page: a tile for each position slot of the roster grade, with its rank and its depth,
- * then the rank of each of the four grade parts. A roster with no grade shows one quiet line.
- */
 import { Reveal } from "@cpc/design/parts/reveal";
 import { Chapter } from "@cpc/design/parts/chapter";
 import { Label } from "@cpc/design/parts/label";
@@ -12,8 +8,6 @@ import type { ManagerGrade, Manager } from "../schema/manager-types";
 import { PART_NAMES } from "./part-names";
 import { stableId, stableKey } from "@cpc/design/lib/stable-id";
 
-/* A tile for each slot, in the file's order. Each tile enters at its place in the stagger when the chapter reveals.
-   A phone fits two tiles per row, so the rank and the depth never wrap. */
 function SlotTiles({ grade, teams }: { grade: ManagerGrade; teams: number }) {
   return (
     <ul
@@ -37,8 +31,6 @@ function SlotTiles({ grade, teams }: { grade: ManagerGrade; teams: number }) {
   );
 }
 
-/* One line for each part of the grade: the part name in the quiet color, and the rank as the one emphasis.
-   The managers file carries no weight of a part, so the line shows the rank only. */
 function GradeParts({ grade, teams }: { grade: ManagerGrade; teams: number }) {
   return (
     <ol aria-label="Grade Parts" className="mt-sp-5 m-0 flex list-none flex-col p-0 tabular-nums">
@@ -59,13 +51,9 @@ function GradeParts({ grade, teams }: { grade: ManagerGrade; teams: number }) {
   );
 }
 
-/* A slot rank and a part rank rank the teams of the league, so each reads out of the count of teams. */
 export function Roster({ manager, teams }: { manager: Manager; teams: number }) {
   return (
-    // The id and the heading match the roster entry of MANAGER_CHAPTERS. This file does not import the list,
-    // because manager-chapters imports this file and the two must not form a loop.
     <Chapter reveal id="roster">
-      {/* The meta size keeps the heading over the text floor of 11px on a phone. */}
       <Label heading className="text-meta">
         Roster
       </Label>

@@ -1,7 +1,3 @@
-/**
- * The comparison block of a typed "Start A or B?", in the Ledger look: one pair of bars from a center line for each fact,
- * the side that wins a fact in red, a dot on each fact that the checked text cites, and the pick under them.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -15,10 +11,8 @@ const playerSchema = z.object({
   position: z.string(),
   nfl_team: z.string().nullable(),
   opponent: z.string().nullable(),
-  // The kickoff in epoch ms, UTC.
   kickoff: z.number().nullable(),
   projection: z.number().nullable(),
-  // The Sleeper injury status, or the reason he cannot play, such as Bye.
   status: z.string().nullable(),
 });
 
@@ -29,9 +23,7 @@ const factSchema = z.object({
   label: z.string(),
   values: z.tuple([z.number().nullable(), z.number().nullable()]),
   shown: z.tuple([z.string().nullable(), z.string().nullable()]),
-  // The side that wins the fact, or null for a tie or a fact with no side that wins.
   winner: side.nullable(),
-  // The checked text gives the number of this fact. The block from code, before the check, cites none.
   cited: z.boolean(),
 });
 
@@ -42,23 +34,19 @@ export const comparisonBlockSchema = z.object({
   week: z.number(),
   players: z.tuple([playerSchema, playerSchema]),
   facts: z.array(factSchema),
-  // The player to start, or null when neither can play.
   pick: side.nullable(),
 });
 export type ComparisonBlock = z.infer<typeof comparisonBlockSchema>;
 type Fact = ComparisonBlock["facts"][number];
 
-/* The pick as the block closes on it: "Start K. Mumpfield.", or the line for two players who cannot play. */
-export function pickLine(block: ComparisonBlock): string {
+function pickLine(block: ComparisonBlock): string {
   if (block.pick === null) return "Neither can play this week.";
   const name = block.players[block.pick].name;
-  // A name such as "K. Pitts Sr." ends the sentence with its own period.
   return `Start ${name}${name.endsWith(".") ? "" : "."}`;
 }
 
 const shownOf = (value: string | null) => value ?? "none";
 
-/* The block as one short line of plain text, so the turn of the Answer carries it. */
 export function comparisonText(block: ComparisonBlock): string {
   const [left, right] = block.players;
   const facts = block.facts.map(
@@ -67,8 +55,6 @@ export function comparisonText(block: ComparisonBlock): string {
   return `${left.name} or ${right.name}, week ${block.week}: ${facts.join("; ")}. ${pickLine(block)}`;
 }
 
-/* The length of each bar of a fact, from 0 to 1 of its half. The longer value fills its half, and a value below 0, such
-   as a margin, sits on a floor at the lowest value. */
 function lengths(fact: Fact): [number, number] {
   const [a, b] = fact.values.map((value) => value ?? 0);
   const low = Math.min(0, a, b);
@@ -83,7 +69,6 @@ function factWords(block: ComparisonBlock, fact: Fact): string {
   return `${fact.label}: ${left.name} ${shownOf(fact.shown[0])}, ${right.name} ${shownOf(fact.shown[1])}. ${wins}`;
 }
 
-/* One player at the head of the block. The pick carries the red ink, and the other player is quiet. */
 function Head({
   player,
   picked,
@@ -113,8 +98,6 @@ function Head({
   );
 }
 
-/* One fact: its label with the dot of a cited fact, then the two values at the outer ends and the two bars that grow
-   out from the center line. The bars grow on the stagger of the rows, and with motion off they only fade in. */
 function FactRow({
   block,
   fact,
@@ -192,7 +175,6 @@ function FactRow({
   );
 }
 
-/* The block: the two players, one row per fact, and the pick. */
 export function ComparisonView({ block, live }: { block: ComparisonBlock; live: boolean }) {
   const off = useMotionOff();
   const [left, right] = block.players;

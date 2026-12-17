@@ -1,7 +1,3 @@
-/**
- * The injury toll, the second part of Quick hits in Act II: the starter games that each team lost, most first, with
- * its key starters who missed games and the count for each one.
- */
 import { count } from "@cpc/design/format/format";
 import { ReportCard } from "../report/report-card";
 import { ReportChapter } from "../report/report-chapter";

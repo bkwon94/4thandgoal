@@ -7,7 +7,6 @@ import re
 from league.models import Fact
 from league.numbers import ordinal, r2
 
-# A record such as 33-30 is one token. A leading minus belongs to a negative number.
 NUMBER_TOKEN = re.compile(r"\d+-\d+|(?<!\d)-?\d+(?:\.\d+)?|\d+(?:\.\d+)?")
 PART_TOKEN = re.compile(r"\d+(?:\.\d+)?")
 
@@ -42,7 +41,6 @@ class Nums:
             lambda m: fmt(float(m.group())) if "." in m.group() else m.group(), raw
         )
         for token in NUMBER_TOKEN.findall(out):
-            # A record or a negative number also lists its plain parts.
             self.seen += [token, *(p for p in PART_TOKEN.findall(token) if p != token)]
         return out
 

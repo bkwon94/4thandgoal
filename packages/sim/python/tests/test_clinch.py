@@ -12,7 +12,6 @@ from sim.season import SetResult, rerun, season_sim
 SEASON = 2026
 ROSTERS = range(1, 9)
 SCORES = {rid: [100.0 + 7 * rid, 120.0 - 5 * rid] for rid in ROSTERS}
-# A spread of real wins from 1 to 8 after 2 weeks with the median game, so some teams can clinch or go out this week.
 WIDE = {rid: (rid, 8 - rid, 220.0 + rid, 200.0 + rid) for rid in ROSTERS}
 REMAINING = {3: [(1, 2), (3, 4), (5, 6), (7, 8)], 4: [(1, 3), (2, 4), (5, 7), (6, 8)]}
 GOALS = {"spot": 4, "bye": 2}
@@ -73,7 +72,6 @@ def test_the_clinch_lines_agree_with_a_brute_force_count_of_every_set_of_results
     reach_now, reach_after = per_week * 2, per_week
     now = {rid: WIDE[rid][0] for rid in ROSTERS}
     sets = list(_every_set(median_game))
-    # 4 games give 16 sets of winners. With the median game, 19 splits of the 4 teams above the line fit each one.
     assert len(sets) == (16 * 19 if median_game else 16)
     lines_seen = 0
     for row in sim.board:
@@ -98,7 +96,6 @@ def test_the_clinch_lines_agree_with_a_brute_force_count_of_every_set_of_results
                 for way in line["ways"]:
                     fitting = [s for s in sets if _fits(way, rid, *s)]
                     assert fitting and set(fitting) <= hit_keys, (rid, goal, status, way)
-                # The ways together list every set that clinches or ends the Goal.
                 assert all(any(_fits(way, rid, *s) for way in line["ways"]) for s in hits), (rid, goal, status)
                 chances = [way["chance"] for way in line["ways"]]
                 assert chances == sorted(chances, reverse=True)

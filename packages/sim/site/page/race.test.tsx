@@ -1,7 +1,3 @@
-/**
- * Tests for The Race on the real CPC week 11 sim file, with Bo Girds as Your team: the title, the Goal switch, the seed picker,
- * the odds of the Your team card, and the League board in odds order with the accent bar of Your team.
- */
 import "@cpc/design/ui/sheet-jsdom";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
@@ -25,11 +21,9 @@ afterEach(() => {
   cleanup();
 });
 
-// Bo Girds is roster 6 in CPC.
 const YOU = 6;
 const sim = weekElevenSim;
 
-/* The roster ids of the board rows from the top, and the odds order of the file for one Goal. */
 const boardIds = () =>
   within(screen.getByRole("group", { name: /^League board/ }))
     .getAllByRole("button")
@@ -95,7 +89,6 @@ describe("The Race", () => {
   });
 });
 
-/* The Finish list of the open card, and its bar of one Finish by its name, such as "4-2". */
 const finishList = () => screen.getByRole("group", { name: "Finish list for a playoff spot" });
 const finishBar = (name: string) =>
   within(finishList())
@@ -119,7 +112,6 @@ describe("the Finish list of the Your team card", () => {
     expect(finishBar("4-2").textContent).toContain("ends 15-13");
     const card = screen.getByRole("region", { name: "Your team" });
     const week = within(card).getByRole("article", { name: /^Week 12 vs / });
-    // The Finish list comes before the week card in the order of the page.
     expect(
       finishList().compareDocumentPosition(week) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
@@ -131,7 +123,6 @@ describe("the Finish list of the Your team card", () => {
     fireEvent.click(finishBar("4-2"));
     expect(finishBar("4-2").getAttribute("aria-expanded")).toBe("true");
     const panel = screen.getByRole("region", { name: "Paths at 4-2" });
-    // The Paths open as a shown panel, and the bar controls it.
     expect(panel.hasAttribute("hidden")).toBe(false);
     expect(finishBar("4-2").getAttribute("aria-controls")).toBe(panel.id);
     expect(panel.textContent).toContain(`4-2 · ends 15-13 · ${Math.round(four.chance)}% likely`);
@@ -213,7 +204,6 @@ describe("the Week plan of a Path", () => {
     plan.weeks.forEach((week, i) => {
       const text = rows[i].textContent!;
       expect(text).toContain(`Week ${week.week} · vs ${sim.names[week.opponent]}`);
-      // Each row reads the Score to beat of its own result. A loss row holds none against the opponent.
       if (week.game === "win") {
         expect(week.win).not.toBeNull();
         expect(text).toContain(`Score ${week.win} to win, ${week.win_sure} to be sure.`);
@@ -228,7 +218,6 @@ describe("the Week plan of a Path", () => {
       for (const game of week.root_for)
         expect(text).toContain(`${sim.names[game.winner]} over ${sim.names[game.loser]}`);
     });
-    // Week 12 is Bo Girds against roster 5.
     expect(plan.weeks[0].opponent).toBe(5);
     expect(rows[0].textContent).toContain("Win and beat the median.");
   });
@@ -257,7 +246,6 @@ describe("the Week plan of a Path", () => {
 
   it("opens the plan of another team on its sheet, with no Try it", () => {
     render(<SimPage sim={sim} you={YOU} />);
-    // The first other team with a Path for a spot.
     const fridge = sim.board
       .map((row) => row.roster_id)
       .find((id) => id !== YOU && sim.pages[id].finishes.spot.some((f) => f.paths.length > 0))!;
@@ -325,9 +313,7 @@ describe("the pills and the Clinch lines of the League board", () => {
       if (status === "open") expect(pill).toBeNull();
       else expect(pill?.textContent).toBe(status === "out" ? "Out" : "Clinched spot");
     }
-    // The name of the bar reads the pill too, so a screen reader hears it.
     expect(rowOf(4).getAttribute("aria-label")).toContain("Out.");
-    // NFC Least and Unsolicited Dak Picks are out of a spot after week 11.
     expect(pillOf(4)?.getAttribute("data-status-pill")).toBe("out");
     expect(pillOf(11)?.getAttribute("data-status-pill")).toBe("out");
   });
@@ -354,14 +340,12 @@ describe("the pills and the Clinch lines of the League board", () => {
         "Out of the playoffs with a loss, a median miss, a median win by The Blue Tent, a 💿 🐑 median win, and 1 more result.",
       ),
     ).toBeTruthy();
-    // The line of a team names at most 2 results beyond its own, then the count of the rest.
     expect(
       within(rowOf(9)).getByText(
         "Clinches a spot with a win, a median win, a Bo Girds loss to Puka Deez..., a Nico Collinsizer median miss, and 2 more results.",
       ),
     ).toBeTruthy();
     expect(rowOf(3).getAttribute("aria-label")).toContain("Clinches a spot with a win");
-    // A team with no line for a spot shows none.
     expect(rowOf(10).querySelector("[data-clinch-line]")).toBeNull();
   });
 
@@ -369,7 +353,6 @@ describe("the pills and the Clinch lines of the League board", () => {
     render(<SimPage sim={sim} you={YOU} />);
     fireEvent.click(screen.getByRole("radio", { name: "Bye" }));
     expect(within(rowOf(7)).getByText("Out of the bye race with any loss.")).toBeTruthy();
-    // A name that starts with a vowel takes "an".
     expect(
       within(rowOf(6)).getByText(
         "Out of the bye race with a loss, a median miss, an Unsolicited Dak Picks loss to Maye d'force B with U, a NFC Least loss to Lil Fridge, and 1 more result.",

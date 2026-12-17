@@ -4,5 +4,4 @@ It imports only the league and the facts packages, so a client takes it or omits
 """
 from pathlib import Path
 
-# The rule prompt of the research step. load_prompt of the facts package reads it from this folder.
 RULE_PROMPTS = Path(__file__).parent / "prompts"

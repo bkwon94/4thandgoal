@@ -13,8 +13,6 @@ from league.lineup import above_the_line, cannot_play_now
 from league.ranks import OUT_STATUSES
 from league.snapshot import Snapshot
 
-# The one Noul of each listed player. Decision 05 sets the words. The chart values sit in the state as facts, so Jev
-# compares no numbers.
 SPARE = {
     "text": "Would {player} start over {starter} of {team} for the rest of the season?",
     "yes": "{name} would score more than {starter} for the rest of the season, so {team} would start him.",
@@ -29,10 +27,8 @@ class Spare(BaseModel):
     player_id: str
     giver: int
     receiver: int
-    # The weak starter as the question names him, such as "Joe Back (RB2)", or "the empty RB2 slot".
     starter: str
     starter_id: str | None
-    # The weak starting slot of the receiver that the listed player would fill, such as "QB" or "RB2".
     slot: str = ""
 
     @property
@@ -46,7 +42,6 @@ class SparesRead(BaseModel):
 
     asker: int
     partner: int
-    # The listed players by side: "partner" lists what the partner can give, "asker" what the asker can give.
     spares: dict[str, list[Spare]]
     answers: dict[str, float]
     stopped: list[str]
@@ -95,7 +90,6 @@ def spare_list(snapshot: Snapshot, giver: int, receiver: int) -> list[Spare]:
 
     A listed player is at a trade position and not out with no return week. Jev judges each one, so code cuts no more.
     """
-    # Imported here: finder_search imports this module for its partner filter.
     from analyzer.finder_search import in_pool
 
     starters = _weak_starters(snapshot, receiver)

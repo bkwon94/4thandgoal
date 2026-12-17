@@ -1,7 +1,3 @@
-/**
- * The hero of a manager page, in the hero slots: the record and the standing as the eyebrow, the team name, the owner,
- * then the avatar, the grade letter with the grade text, and a W or L chip for each week, then the tiles Playoff, Bye, and Seed.
- */
 import { Avatar } from "@cpc/league/avatar";
 import { Hero } from "@cpc/design/parts/hero";
 import type { HeroScene } from "@cpc/design/parts/scene-math";
@@ -12,21 +8,17 @@ import { cn } from "@cpc/design/lib/utils";
 import type { Manager, SeasonWeek } from "../schema/manager-types";
 import { GradeMark, GradePopover } from "./grade-popover";
 import { OddsCount } from "./odds-count";
+import type { FinalSeed } from "./race-group";
 import { stableId } from "@cpc/design/lib/stable-id";
 
-/* A change in words. Positive is up, so the odds change reads up or down. */
 function changeWords(change: number): string {
   if (change === 0) return "no change";
   return change > 0 ? `up ${change}` : `down ${Math.abs(change)}`;
 }
 
-/* The small caps line of the hero, such as the "GRADE" label. The glow stays low in the corner, off each
-   text line of a hero, so a line needs no plate (ADR 0036). */
 const HERO_CAPS =
   "w-fit font-mono text-meta leading-tight font-bold tracking-wide text-accent-text uppercase";
 
-/* The chip of one week. A win takes the brand fill and a loss the raised fill of the hero. A bye or a tie has no
-   result, so it shows a dash. Each chip has its own fill. The week number sits under the chip. */
 function WeekChip({ week }: { week: SeasonWeek }) {
   const letter = week.won === null ? "—" : week.won ? "W" : "L";
   return (
@@ -54,16 +46,16 @@ export function ManagerHero({
   teams,
   through,
   scene,
+  finalSeed,
 }: {
   manager: Manager;
   avatar: string;
   teams: number;
-  // The last week of the build. The grade is from that week, so the hero says so beside the grade.
   through: number;
-  // The scene of the weeks. The manager page passes it, because this hero is the first hero of the page.
   scene?: HeroScene;
+  finalSeed?: FinalSeed;
 }) {
-  const { grade, odds } = manager;
+  const { grade } = manager;
   return (
     <Hero
       label={manager.team.name}
@@ -74,13 +66,11 @@ export function ManagerHero({
       feature={
         <Rise step={1} className="gap-sp-5 flex flex-col">
           <div className="gap-x-sp-5 gap-y-sp-4 flex flex-wrap items-center">
-            {/* The team name is the title of the hero, so the image is decorative. */}
             <Avatar src={avatar} size="headshot" />
             <div className="min-w-0 flex-1">
               <div className={cn(HERO_CAPS, "flex items-center")}>
                 Grade
                 {grade && <GradeMark />}
-                {/* The grade reads the build, not the live league, so it names its week. */}
                 {grade && (
                   <span className="ml-sp-3 text-on-dark-2 font-normal tracking-normal normal-case">
                     after week {through}
@@ -88,8 +78,6 @@ export function ManagerHero({
                 )}
               </div>
               <div className="mt-sp-2 gap-x-sp-5 gap-y-sp-2 flex flex-wrap items-center">
-                {/* The letter opens the grade popover, which says what each part of the grade ranks.
-                    The leading stays at 1, so the letter keeps its own line box. */}
                 <div className="text-hero font-mono leading-none font-bold">
                   {grade ? (
                     <GradePopover grade={grade} teams={teams} />
@@ -117,25 +105,41 @@ export function ManagerHero({
       stats={
         <Rise step={2} className="tablet:w-auto w-full">
           <div role="group" aria-label="Hero Numbers" className="gap-sp-2 grid grid-cols-3">
-            <Tile
-              tone="hero"
-              label="Playoff"
-              value={odds ? <OddsCount value={odds.playoff} /> : "—"}
-              note={
-                odds && manager.odds_change !== null ? changeWords(manager.odds_change) : undefined
-              }
-              stable="odds-playoff"
-            />
-            <Tile tone="hero" label="Bye" value={odds ? `${odds.bye}%` : "—"} stable="odds-bye" />
-            <Tile
-              tone="hero"
-              label="Seed"
-              value={odds && odds.seed !== null ? ordinal(odds.seed) : "—"}
-              stable="odds-seed"
-            />
+            {finalSeed ? (
+              <Tile
+                tone="hero"
+                label="Final seed"
+                value={ordinal(finalSeed.seed)}
+                stable="final-seed"
+              />
+            ) : (
+              <OddsTiles manager={manager} />
+            )}
           </div>
         </Rise>
       }
     />
+  );
+}
+
+function OddsTiles({ manager }: { manager: Manager }) {
+  const { odds } = manager;
+  return (
+    <>
+      <Tile
+        tone="hero"
+        label="Playoff"
+        value={odds ? <OddsCount value={odds.playoff} /> : "—"}
+        note={odds && manager.odds_change !== null ? changeWords(manager.odds_change) : undefined}
+        stable="odds-playoff"
+      />
+      <Tile tone="hero" label="Bye" value={odds ? `${odds.bye}%` : "—"} stable="odds-bye" />
+      <Tile
+        tone="hero"
+        label="Seed"
+        value={odds && odds.seed !== null ? ordinal(odds.seed) : "—"}
+        stable="odds-seed"
+      />
+    </>
   );
 }

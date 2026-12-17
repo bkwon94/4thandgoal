@@ -1,14 +1,9 @@
-/**
- * Holds the site to ADR 0036: hero text has no plate. No source file of the site or of a package uses the plate class,
- * and globals.css defines no plate utility. The test skips comments, because they may name the rule.
- */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "bun:test";
 
 const ROOT = join(process.cwd(), "..", "..");
 
-/* The source folders of the site: the app, and the site side of each package. */
 function sourceDirs(): string[] {
   const packages = join(ROOT, "packages");
   const sites = readdirSync(packages)
@@ -25,7 +20,6 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
-/* Block comments and line comments out, so only code and class strings stay. */
 function withoutComments(text: string): string {
   return text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 }

@@ -1,7 +1,3 @@
-/**
- * The transaction feed of a free answer: a strip of the moves of each day over the header, then one row per move,
- * newest first, with a dot for its kind. A trade row shows what each side got. The API builds the block from Sleeper.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -36,14 +32,12 @@ export const feedBlockSchema = z.object({
 export type FeedBlock = z.infer<typeof feedBlockSchema>;
 type MoveRow = FeedBlock["rows"][number];
 
-/* The word of each kind of move, for the legend and for a screen reader on each row. */
 const KIND_WORDS: Record<MoveRow["kind"], string> = {
   trade: "Trade",
   waiver: "Waiver claim",
   free_agent: "Free agent",
 };
 
-/* One move as plain words, so the turn of the Answer carries it. */
 function moveText(row: MoveRow): string {
   if (row.kind === "trade")
     return `${row.day}, trade: ${row.sides.map((side) => `${side.team} got ${side.got.join(", ") || "nothing"}`).join("; ")}`;
@@ -55,14 +49,11 @@ function moveText(row: MoveRow): string {
   return `${row.day}, ${KIND_WORDS[row.kind].toLowerCase()}: ${row.team} ${parts.join(" and ")}${bid}`;
 }
 
-/* The feed as one short line of plain text, for the turn of the Answer. */
 export function feedText(block: FeedBlock): string {
   const more = block.more ? ` And ${block.more} more.` : "";
   return `${block.title}: ${block.rows.map(moveText).join("; ")}.${more}`;
 }
 
-/* The dot of a kind, told apart by its shape and its ink and not by color alone: a solid dot for a trade, a ring for a
-   waiver claim, and a small gray dot for a free agent move. */
 function KindDot({ kind }: { kind: MoveRow["kind"] }) {
   const shape =
     kind === "trade"
@@ -77,8 +68,6 @@ function KindDot({ kind }: { kind: MoveRow["kind"] }) {
   );
 }
 
-/* One part of the feed. A live part rises from a soft blur on the stagger of the rows, after the words of the lead line
-   settle. A kept part shows at once. */
 function Rise({
   live,
   index,
@@ -104,11 +93,8 @@ function Rise({
   );
 }
 
-/* The height in px of the bar of the busiest day. The strip stays a small mark over the header. */
 const STRIP_HEIGHT = 32;
 
-/* The strip of the moves of each day. Each bar grows from the base line, and the busiest day takes the ink. A day with
-   no move keeps a stub on the base line, so the gaps of the week show. The whole strip reads as one line of words. */
 function DayStrip({ days, live }: { days: FeedBlock["days"]; live: boolean }) {
   const off = useMotionOff();
   const most = Math.max(1, ...days.map((day) => day.moves));
@@ -117,7 +103,6 @@ function DayStrip({ days, live }: { days: FeedBlock["days"]; live: boolean }) {
     <div role="img" aria-label={`Moves per day. ${words}.`} className="gap-sp-1 flex items-end">
       {days.map((day, index) => {
         const height = day.moves ? Math.max(4, Math.round((day.moves / most) * STRIP_HEIGHT)) : 2;
-        // The bar grows on transform only, from its base, so it never moves the rows under it.
         const grow =
           live && !off
             ? {
@@ -150,7 +135,6 @@ function DayStrip({ days, live }: { days: FeedBlock["days"]; live: boolean }) {
   );
 }
 
-/* The players of one side of a move, as one line that wraps. */
 function Players({ sign, names }: { sign: string; names: string[] }) {
   if (names.length === 0) return null;
   return (
@@ -163,8 +147,6 @@ function Players({ sign, names }: { sign: string; names: string[] }) {
   );
 }
 
-/* The name of the team of a move. The name of Your team takes the red of the site and the word "You", so it never rests
-   on the red alone, as in the standings ladder and the rank mover list. The other names stay in ink. */
 function TeamName({ name, you, children }: { name: string; you: boolean; children?: ReactNode }) {
   return (
     <span
@@ -207,8 +189,6 @@ function MoveBody({ row, you }: { row: MoveRow; you?: string }) {
   );
 }
 
-/* The feed: the title and the legend, the strip, then the rows, newest first, and the count of the moves past the
-   rows. `you` is the name of Your team, because the block names each team by its name. */
 export function FeedView({ block, live, you }: { block: FeedBlock; live: boolean; you?: string }) {
   const id = `block-${block.title}`.replace(/\W+/g, "-");
   const kinds = (["trade", "waiver", "free_agent"] as const).filter((kind) =>

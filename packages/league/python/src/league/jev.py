@@ -8,11 +8,10 @@ from typesafe_sdk import Choice, Image, Noul, NoulCriteria, TypeSafeClient, Type
 
 from league.jev_port import ChoiceQuestion, JevError, JevImage, JevResponse, NoulQuestion
 
-# The alias follows each new Jev release, and each answer saves the exact model id that answered.
 MODEL = "jev-latest"
 
 
-# The API refuses an image with no opt-in header, because images are experimental.
+# WARNING: The TypeSafe API refuses an image request without this opt-in header.
 IMAGES_HEADER = {"TypeSafe-Danger-Zone-Images": "true"}
 
 
@@ -56,7 +55,6 @@ class TypeSafeJev:
                  else Noul(instructions=q.instructions, criteria=NoulCriteria(true=q.yes, false=q.no))
                  for key, q in questions.items()}
         try:
-            # One client per adapter: it holds the connection pool. A missing key raises here, on the first call.
             if self._client is None:
                 self._client = TypeSafeClient(model=MODEL)
             headers = IMAGES_HEADER if has_image(state) else None
@@ -65,10 +63,8 @@ class TypeSafeJev:
             choices = {key: dict(response.choices[key].probabilities)
                        for key, q in questions.items() if isinstance(q, ChoiceQuestion)}
         except (TypeSafeError, KeyError) as err:
-            # A missing answer is a bad response, so it is the same error as a failed call.
             raise JevError(f"{type(err).__name__}: {err}") from err
         return JevResponse(model=response.model, nouls=nouls, input_tokens=response.usage.input_tokens, choices=choices)
 
 
-# The one Jev of the process, so the process has one client. The weekly build calls it by default.
 JEV = TypeSafeJev()

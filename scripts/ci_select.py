@@ -16,7 +16,6 @@ from pathlib import Path
 from main_guard import PUBLISH_FOLDER
 from select_rule import Selection, select
 
-# The jobs of Check that the rule selects, by the name of the job. The packages job runs the Python side of each package.
 JOBS = ("site-unit", "site-browser", "pipeline-parallel", "pipeline-serial", "api", "packages")
 
 

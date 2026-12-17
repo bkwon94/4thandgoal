@@ -1,10 +1,3 @@
-/**
- * The value rule: it fails an arbitrary color or spacing value, such as `bg-[...]`, in a className, a cn(...), or a template.
- * Variants, layout values, and motion values stay allowed (decision 03 of design-checks-speed, ADR 0038).
- */
-
-/* The utilities of the color and spacing groups. A class fails when its utility, after the variants, is one of these
-   with a bracket value. The list is exact, so `grid-cols-[...]` and `transition-[...]` stay allowed. */
 const GROUPS = [
   "bg",
   "text",
@@ -54,10 +47,8 @@ const GROUPS = [
   "end",
 ];
 
-/* The utility, an optional "-" for a negative value, then a bracket value and an optional opacity modifier. */
 const ARBITRARY = new RegExp(`^!?-?(${GROUPS.join("|")})-\\[[^\\]]*\\]!?(/\\S+)?$`);
 
-/* The utility of a class is the part after the last ":" that sits outside brackets, so `data-[state=open]:` is a variant. */
 function utilityOf(className) {
   let depth = 0;
   let start = 0;
@@ -70,13 +61,10 @@ function utilityOf(className) {
   return className.slice(start);
 }
 
-/* A test may set an arbitrary value to check a part, so a test file is exempt, as in the element rule. */
 function isTestFile(filename) {
   return /\.(test|spec)\.[cm]?[jt]sx?$/.test(filename.replaceAll("\\", "/"));
 }
 
-/* A string holds classes when it sits in a `className` prop, such as `contentClassName`, or in a `cn(...)` call, at any
-   depth, so a ternary or a `&&` inside them counts. Any other plain string is not a class string, so it passes. */
 function inClassPlace(node) {
   for (let parent = node.parent; parent; parent = parent.parent) {
     if (parent.type === "JSXAttribute") {
@@ -94,7 +82,6 @@ function inClassPlace(node) {
   return false;
 }
 
-/* Each class of a string, with its offset in the string. */
 function* classesOf(text) {
   for (const match of text.matchAll(/\S+/g)) yield { name: match[0], offset: match.index };
 }
@@ -112,8 +99,6 @@ export default {
     if (isTestFile(context.filename)) return {};
     const sourceCode = context.sourceCode;
 
-    /* The raw text starts at the node, so an offset in the raw text gives the line of the class itself. A string with an
-       escape has no exact copy in the raw text, so its error sits at the start of the node. */
     function check(node, text) {
       const index = sourceCode.getText(node).indexOf(text);
       for (const { name, offset } of classesOf(text)) {

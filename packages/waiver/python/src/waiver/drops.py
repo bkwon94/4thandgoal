@@ -30,10 +30,9 @@ def drop_candidates(
     remaining = client.settings.last_season_week - week
     candidates = []
     for roster in sorted(raw.rosters, key=lambda r: r.roster_id):
-        # A roster with no players has None in rosters.json.
         for pid in sorted(roster.players or []):
             entry = raw.players.get(pid) or {}
-            top = best.get(entry.get("position"))
+            top = best.get(entry.get("position") or "")
             if top is None or remaining <= 0 or not _falls(usage.get(pid, []), week):
                 continue
             ros = rest_of_season(ahead, pid, week, client)
@@ -43,7 +42,12 @@ def drop_candidates(
                             beaten_by=top.player_id, beaten_by_name=top.name,
                             margin=round_half_up((top.ros_projection - ros) / remaining, 1))
             candidates.append(_candidate(pid, entry, info, next_week(ahead, pid, week), ros))
-    return sorted(candidates, key=lambda c: (-c.drop.margin, c.player_id))
+    return sorted(candidates, key=lambda c: (-_drop_margin(c), c.player_id))
+
+
+def _drop_margin(p: WaiverPlayer) -> float:
+    assert p.drop is not None
+    return p.drop.margin
 
 
 def _best_by_position(pool: list[WaiverPlayer]) -> dict[str, WaiverPlayer]:
@@ -64,8 +68,8 @@ def _falls(rows: list[UsageWeek], week: int) -> bool:
     A week with no row or no snap share, such as a bye, breaks the run, so the rule reads only weeks he played.
     """
     by_week = {u.week: u.snap_share for u in rows if u.snap_share is not None}
-    shares = [by_week.get(w) for w in range(week - DROP_WEEKS, week + 1)]
-    if None in shares:
+    shares = [by_week[w] for w in range(week - DROP_WEEKS, week + 1) if w in by_week]
+    if len(shares) != DROP_WEEKS + 1:
         return False
     return all(later < earlier for earlier, later in itertools.pairwise(shares))
 

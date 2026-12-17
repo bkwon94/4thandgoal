@@ -1,7 +1,3 @@
-/**
- * Tests for the Trades chapter. They render the week 8 JSON of CPC and read each side and the players it gets.
- * A copy of the JSON with no trades checks that the chapter is left out.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { week8 } from "../fixtures/week-page";
@@ -16,7 +12,6 @@ function renderTrades(trades = week8.trades, managersHref: string | null = "/202
   return screen.getByRole("region", { name: "Trades" });
 }
 
-/* The players that a side gets, by the name of the side. */
 function gets(chapter: HTMLElement, team: string) {
   return within(within(chapter).getByRole("list", { name: `${team} gets` }))
     .getAllByRole("listitem")
@@ -35,7 +30,6 @@ describe("Trades", () => {
     const chapter = renderTrades();
     expect(gets(chapter, "NFC Least")).toEqual(["Saquon Barkley", "CeeDee Lamb"]);
     expect(gets(chapter, "behold the lamb")).toEqual(["Omar Cooper Jr.", "Puka Nacua"]);
-    // The name sits beside the frame, so the photo is decorative and a screen reader hears the name once.
     const saquon = within(
       within(chapter).getByRole("list", { name: "NFC Least gets" }),
     ).getAllByRole("listitem")[0];

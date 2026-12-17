@@ -23,25 +23,17 @@ from git_env import clean_env
 PROJECT = "4thandgoal"
 REPO = "bkwon94/4thandgoal"
 
-# The statuses that Brian sets in the queue.
 TRIAGE_STATUSES = ("needs-triage", "needs-info", "ready-for-agent", "ready-for-human")
-# The statuses that only the flow sets.
 FLOW_STATUSES = ("in-progress", "in-review", "blocked")
 OPEN_STATUSES = TRIAGE_STATUSES + FLOW_STATUSES
-# The statuses of a closed ticket. Only the flow sets them.
 CLOSED_STATUSES = ("done", "wontfix")
 
 
-# The metadata lines of a ticket, such as "**Status:** ready-for-agent". The Status line may be plain or bold, as in
-# the tracker rule of the pipeline and of the site.
 STATUS_LINE = re.compile(r"^(?:\*\*)?Status:(?:\*\*)?[ \t]*(\S*)", re.MULTILINE)
-# A dead network can hang one `td` call for about 2 minutes, because the SDK retries. A call gives up sooner. A `gh`
-# call has the same limit.
+# WARNING: The td SDK retries, so a dead network hangs a call for about 2 minutes without this timeout.
 CALL_TIMEOUT = 10
 
 
-# The folders bugs and quick-wins name the intake sections of 4ag:fix. The sweep never archives them, because Brian
-# drops new tasks there from his phone.
 QUICK_SECTIONS = {"bugs": "Bugs", "quick-wins": "Quick Wins"}
 
 
@@ -138,7 +130,6 @@ def _plan_task_add(title: str, name: str, labels: list[str], description: str, q
     return plan
 
 
-# The kinds of a wait task, each with its title. The section names the feature, so the title does not.
 WAIT_TITLES = {"approve-prd": "Approve PRD", "approve-acceptance": "Approve ACCEPTANCE",
                "approve-tickets": "Approve tickets", "merge-pr": "Merge PR #{}"}
 PULL = f"https://github.com/{REPO}/pull"
@@ -165,7 +156,6 @@ def plan_wait(feature: str, kind: str, number: int | None, done: bool, queue: Qu
     return plan + _plan_task_add(title, section_name(feature), ["ready-for-human"], "\n".join(lines), queue)
 
 
-# A task that Brian or a skill files by hand lands in one of these sections, and waits for triage.
 ADD_SECTIONS = ("Bugs", "Quick Wins", "Ideas")
 
 
@@ -296,7 +286,6 @@ def plan_sweep(root: Path, queue: Queue, states: dict[int, str]) -> list[list[st
                 plan.append(["task", "update", f"id:{wait['id']}", "--labels", ",".join(labels)])
 
     for feature in swept:
-        # An intake section stays, because Brian drops new tasks there. Each other feature keeps its slug as its name.
         if feature in QUICK_SECTIONS:
             continue
         section = queue.sections.get(feature)
@@ -327,12 +316,10 @@ def plan_pull(root: Path, feature: str, queue: Queue, completed: dict,
             continue
         task = task_of(queue.tasks, key)
         if task is None:
-            # An open task of the same ticket wins over a completed one, because Brian reopened it.
             done = task_of(completed["results"], key)
             if done is not None:
                 plan.append((key, "done" if _says_done(comments(done["id"])) else "wontfix"))
             continue
-        # A decision ticket has no triage status in its file, only open, done, or wontfix.
         if _is_decision(path):
             continue
         label = next((label for label in task["labels"] if label in TRIAGE_STATUSES), None)
@@ -360,8 +347,6 @@ def write_statuses(root: Path, plan: list[tuple[str, str]], dry_run: bool) -> No
     print(f"{len(plan)} file{'' if len(plan) == 1 else 's'}{' planned, none written' if dry_run else ' written'}.")
 
 
-# A ticket or a decision ticket is a file such as `03-the-skill-sync.md`. A research ticket keeps its notes beside it
-# in `03-the-skill-sync.notes.md`, which is not a ticket.
 TICKET_FILE = re.compile(r"^\d+-[^.]+\.md$")
 
 
@@ -433,7 +418,7 @@ def read_queue() -> Queue:
     )
 
 
-# The folders where Homebrew puts `gh`. A run from a clean environment, such as `env -i`, has no PATH to find it.
+# WARNING: A run under env -i has no PATH, so gh resolves only through these Homebrew folders.
 GH_FOLDERS = ("/opt/homebrew/bin", "/usr/local/bin")
 
 
@@ -525,14 +510,13 @@ def fetch_main(root: Path) -> None:
 
 
 def sweep(args: argparse.Namespace) -> tuple[str, list[list[str]]]:
-    # A failed read names what the sweep reads in the warning.
     args.target = "each open Merge PR task"
     fetch_main(args.root)
     queue = read_queue()
     return "sweep", plan_sweep(args.root, queue, {number: read_pr_state(number) for number in merge_prs(queue)})
 
 
-# The completed-task read of `td` covers at most 93 days per call.
+# WARNING: The td completed-task read covers at most 93 days per call, so a longer window fails.
 COMPLETED_DAYS = 90
 
 
@@ -552,7 +536,6 @@ def pull(args: argparse.Namespace) -> tuple[str, list[tuple[str, str]]]:
 
 
 def main(argv: list[str]) -> int:
-    # Each subcommand shares --dry-run and --root, and returns its target and its plan.
     shared = argparse.ArgumentParser(add_help=False)
     shared.add_argument("--dry-run", action="store_true", help="print the td commands and send nothing")
     shared.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent,
@@ -590,7 +573,6 @@ def main(argv: list[str]) -> int:
         _, plan = args.plan(args)
         if getattr(args, "refused", False):
             return 1
-        # A subcommand that writes files in place of `td` commands sets its own runner.
         getattr(args, "run", run_plan)(plan, args.dry_run)
     except QueueError as error:
         return report_failure(args.subcommand, getattr(args, "target", args.subcommand), error)

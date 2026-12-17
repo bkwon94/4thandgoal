@@ -13,7 +13,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 MARKER = suppressions.MARKER
 
-# The allow list of the API, in the shape of the allow list of the pipeline. The key is the path from the API app.
 ALLOW: dict[tuple[str, str], str] = {
     ("src/cornerstone_api/app.py",
      f"except Exception as error:  # {MARKER}: BLE001 - the app keeps running after a failed refresh"):

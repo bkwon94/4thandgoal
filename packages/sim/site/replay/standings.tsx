@@ -1,7 +1,3 @@
-/**
- * The standings of the replay: one row per team, which reorders on a spring each week with an arrow for each change of
- * place. The final standings add the BYE plates, the cut line under the last seed, and the dimmed teams under the cut.
- */
 import { motion } from "framer-motion";
 import { oneDecimal, record } from "@cpc/design/format/format";
 import { cn } from "@cpc/design/lib/utils";
@@ -9,12 +5,10 @@ import { enter, type Pace, SPRING } from "./pace";
 import type { StandingRow } from "./season";
 import { stableId } from "@cpc/design/lib/stable-id";
 
-/* The marks of the final standings: the count of seeds and the count of byes. */
 type Marks = { spots: number; byes: number };
 
 const CELL = "font-mono text-meta tabular-nums whitespace-nowrap";
 
-/* The arrow of a change of place. The arrow shape and the screen reader text carry the direction, so color is not the only sign. */
 function Move({ move }: { move: number }) {
   if (move === 0) return <span aria-hidden="true" className="w-sp-4" />;
   const up = move > 0;
@@ -33,13 +27,10 @@ export function Standings({
   marks,
 }: {
   rows: StandingRow[];
-  // The name of the list, such as "Standings" or "Final standings".
   label: string;
   pace: Pace;
-  // The marks of the final standings. With no marks, the list shows the move of each team.
   marks?: Marks;
 }) {
-  // The spring reorder moves the rows, so reduced motion and a skip put each row in its place at once.
   const moving = !pace.off && !pace.still;
   return (
     <ol aria-label={label} className="m-0 flex list-none flex-col p-0">
@@ -83,7 +74,6 @@ export function Standings({
               {oneDecimal(row.points)}
             </span>
             {cut && (
-              // The cut line draws under the last seed, from the left.
               <motion.span
                 aria-hidden="true"
                 {...enter(pace, { scaleX: 0 }, { duration: 0.6, delay: 0.3 })}

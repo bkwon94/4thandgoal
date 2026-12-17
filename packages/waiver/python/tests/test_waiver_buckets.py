@@ -48,8 +48,6 @@ def _ids(bucket):
 
 
 def test_a_rising_snap_share_with_a_flat_projection_lands_in_sneaky_and_not_in_best_adds(fixture_raw_dir):
-    # Four WRs rise by the same amount, so each has a usage score of 1. Three project the most of the pool and
-    # take the three WR places of best adds. The fourth projects the least, so his projection is flat.
     risers = ["80001", "80002", "80003", "80004"]
     players = {pid: _player("WR", f"Riser {pid}") for pid in risers}
     players |= {f"8010{i}": _player("WR", f"Steady {i}") for i in range(4)}
@@ -75,7 +73,6 @@ def _top_backs():
 
 
 def test_a_player_one_slot_below_an_injured_starter_lands_in_sneaky_with_the_story_fact(fixture_raw_dir):
-    # The starter is rostered by no one here, but his status comes from the players file all the same.
     players = {"80001": _player("RB", "Michael Pittman", injury="Out"), "80002": _player("RB", "Jake Bernard"),
                "80003": _player("RB", "Third Guy")} | _top_backs()
     per_week = {"80001": 12.0, "80002": 6.0, "80003": 3.0} | dict.fromkeys(_top_backs(), 30.0)
@@ -102,7 +99,6 @@ def test_a_player_out_with_no_return_week_or_one_past_the_season_stays_out_of_st
     players = {"80001": _player("WR", "No Date", injury="Out"), "80002": _player("WR", "Late Date", injury="IR"),
                "80003": _player("WR", "Low Guy")}
     raw = _raw(fixture_raw_dir, players, {"80001": 15.0, "80002": 14.0, "80003": 4.0})
-    # The injury report lists the first player as out in week 6 only, so it gives no return week.
     slow = SlowSources(depth_charts=None, id_map={}, injuries={"G80001": {6: "Out"}})
     assert waiver_board(raw, 6, BUILT, slow=slow, returns={"80002": 18}, client=CLIENT).buckets["stashes"] == []
 
@@ -114,7 +110,6 @@ def test_the_return_week_reads_the_returns_file_first_and_the_injury_report_seco
     assert return_week("1", "G1", 6, {}, None) is None
 
 
-# A rostered RB of the fixture with no injury.
 ROSTERED_RB = "11584"
 
 
@@ -132,7 +127,6 @@ def _handcuff_raw(fixture_raw_dir, players, per_week):
 
 
 def test_an_rb_backup_behind_a_top_half_starter_lands_in_stashes_as_a_handcuff(fixture_raw_dir):
-    # The rostered starter projects the most of all RBs. The backup projects the least of the pool RBs.
     raw = _handcuff_raw(fixture_raw_dir, {"80001": _player("RB", "Good Cuff")}, {ROSTERED_RB: 20.0, "80001": 1.0})
     board = waiver_board(raw, 6, BUILT, slow=_depth({"KC": {"RB": [ROSTERED_RB, "80001"]}}), client=CLIENT)
     stashes = board.buckets["stashes"]
@@ -141,7 +135,6 @@ def test_an_rb_backup_behind_a_top_half_starter_lands_in_stashes_as_a_handcuff(f
 
 
 def test_an_rb_backup_behind_a_bottom_half_starter_is_not_a_handcuff(fixture_raw_dir):
-    # Every other RB of the league, rostered too, projects more than the starter.
     players = {"80001": _player("RB", "Weak Starter"), "80002": _player("RB", "Weak Cuff")}
     raw = _handcuff_raw(fixture_raw_dir, players, {"80001": 2.0, "80002": 1.0})
     board = waiver_board(raw, 6, BUILT, slow=_depth({"KC": {"RB": ["80001", "80002"]}}), client=CLIENT)
@@ -156,7 +149,6 @@ def test_a_qb_backup_behind_a_top_half_starter_is_not_a_handcuff(fixture_raw_dir
 
 
 def test_each_entry_carries_its_reason_and_a_price_and_every_fact_digit_is_in_its_numbers(fixture_raw_dir):
-    # One fixture fills every bucket: a riser, a back behind an IR starter, a stash with a return, and a handcuff.
     risers = ["80001", "80002", "80003", "80004"]
     players = {pid: _player("WR", f"Riser {name}") for pid, name in zip(risers, "ABCD")}
     players |= {"80011": _player("RB", "Hurt Starter", injury="IR"), "80012": _player("RB", "Next Up"),
@@ -182,7 +174,6 @@ def test_each_entry_carries_its_reason_and_a_price_and_every_fact_digit_is_in_it
 
 
 def test_an_ir_player_with_a_return_week_joins_the_pool_and_lands_in_stashes(fixture_raw_dir):
-    # Sleeper gives an IR player the status Inactive. He joins the pool for stashes only.
     players = {"80001": _player("WR", "IR Star", injury="IR", status="Inactive"), "80002": _player("WR", "Low Guy")}
     board = waiver_board(_raw(fixture_raw_dir, players, {"80001": 15.0, "80002": 4.0}), 6, BUILT,
                          returns={"80001": 12}, client=CLIENT)
@@ -191,7 +182,6 @@ def test_an_ir_player_with_a_return_week_joins_the_pool_and_lands_in_stashes(fix
 
 
 def test_a_player_who_is_out_stays_out_of_best_adds_trending_and_sneaky(fixture_raw_dir):
-    # The PUP back sits behind an injured starter and is trending, and he still lands in none of the three.
     players = {"80001": _player("RB", "Hurt Starter", injury="Out"), "80002": _player("RB", "PUP Back", injury="PUP")}
     raw = _raw(fixture_raw_dir, players, {"80001": 12.0, "80002": 30.0})
     raw.trending = [{"player_id": "80002", "count": 900}]
@@ -201,7 +191,6 @@ def test_a_player_who_is_out_stays_out_of_best_adds_trending_and_sneaky(fixture_
 
 
 def test_a_stash_needs_a_rest_of_season_projection_above_0(fixture_raw_dir):
-    # Every pool player projects 0, so each ties at the top of his position, and the tie does not score.
     players = {"80001": _player("WR", "Zero Star", injury="Out"), "80002": _player("WR", "Zero Guy")}
     raw = _raw(fixture_raw_dir, players, {})
     assert waiver_board(raw, 6, BUILT, returns={"80001": 9}, client=CLIENT).buckets["stashes"] == []
@@ -220,8 +209,6 @@ def test_every_player_carries_his_bye_his_injury_status_and_his_return_week(fixt
 
 
 def test_a_player_with_a_rest_of_season_projection_of_0_lands_in_no_add_bucket(fixture_raw_dir):
-    # The zero WR rises the most, trends, and sits one slot below an out starter, so each add rule would take him.
-    # Sleeper projects no points for him in any week left, so no add bucket takes him.
     players = {"80001": _player("WR", "Hurt Starter", injury="Out"), "80002": _player("WR", "Zero Riser"),
                "80003": _player("WR", "Real Guy", team="BUF")}
     raw = _raw(fixture_raw_dir, players, {"80001": 12.0, "80003": 5.0})

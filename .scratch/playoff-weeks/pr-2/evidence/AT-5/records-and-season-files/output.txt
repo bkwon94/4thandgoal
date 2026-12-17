@@ -1,0 +1,15 @@
+$ uv run --directory apps/pipeline --exact --package cornerstone pytest -q -p no:randomly tests/test_playoff_weeks.py -k records_and_the_season_files
+--- stdout
+
+week 14: the sum of all wins is 84
+week 15: the sum of all wins is 84
+week 16: the sum of all wins is 84
+week 17: the sum of all wins is 84
+after week 14: SHA-1 of rankings.json is 33b87d43e265c46b632ec130006f45c9119ed970
+after week 14: SHA-1 of managers.json is 62a882c426f1df594f33fab2d2431a85cea12a2d
+after week 17: SHA-1 of rankings.json is 33b87d43e265c46b632ec130006f45c9119ed970
+after week 17: SHA-1 of managers.json is 62a882c426f1df594f33fab2d2431a85cea12a2d
+.                                                                        [100%]
+1 passed, 10 deselected in 2.75s
+--- stderr
+exit code: 0

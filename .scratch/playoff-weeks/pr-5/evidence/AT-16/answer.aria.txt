@@ -1,0 +1,35 @@
+$ bin/verify browser snapshot --aria --path .scratch/playoff-weeks/pr-5/evidence/AT-16/answer.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - heading "Ask about toot toot" [level=1]
+    - 'button "Your team: toot toot. Change the team"': toot toot
+    - button "Clear"
+    - article "Playoff race":
+      - paragraph: Playoff race
+      - term: Seed
+      - definition: "11"
+      - term: Bracket
+      - definition: Toilet bowl
+      - term: Fee
+      - definition: At least $25
+      - list:
+        - listitem: Hooked on BoNix Seed 12
+        - listitem: toot toot Seed 11
+      - paragraph: toot toot has the 11 seed in the toilet bowl. It plays Hooked on BoNix in the last place game of week 17. It owes at least $25.
+      - link "Read the full report":
+        - /url: /2025/week-16/#toilet-bowl
+    - group "Suggestions":
+      - button "More"
+      - 'button "Week recap: You scored 70, 12th of 12"'
+      - 'button "Your last matchup: Lost 70 to 102.5"'
+      - 'button "Your next matchup: Next: Hooked on BoNix, 5-9"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+- alert

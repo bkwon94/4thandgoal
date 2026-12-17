@@ -1,7 +1,3 @@
-/**
- * The part of each chapter of the report, picked by the key of the chapter.
- * A chapter with no part of its own shows its title and its prose, so each act holds every chapter of the file.
- */
 import { Arcs } from "../act-one/arcs";
 import { Luck } from "../act-one/luck";
 import { State } from "../act-one/state";
@@ -15,7 +11,6 @@ import { Waivers } from "../act-two/waivers";
 import type { MidseasonChapter } from "../schema/midseason-types";
 import { ReportChapter } from "./report-chapter";
 
-/* The avatar of each team by roster id, with the base path. The route of the app reads it from the latest week. */
 export type Avatars = Readonly<Record<string, string>>;
 
 export function ChapterPart({ chapter, avatars }: { chapter: MidseasonChapter; avatars: Avatars }) {
@@ -41,8 +36,6 @@ export function ChapterPart({ chapter, avatars }: { chapter: MidseasonChapter; a
     case "look-ahead":
       return <LookAhead chapter={chapter} />;
     default: {
-      // Each key of the schema has a part now, so TypeScript narrows this branch to never. A chapter that a later
-      // schema adds still shows its title and its prose here until it gets a part.
       const other = chapter as Exclude<MidseasonChapter, { key: "quick-hits" }>;
       return <ReportChapter id={other.key} title={other.title} blurb={other.blurb} />;
     }

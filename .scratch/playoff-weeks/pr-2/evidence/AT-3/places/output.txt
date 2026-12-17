@@ -1,0 +1,21 @@
+$ uv run --directory apps/pipeline --exact --package cornerstone pytest -q -p no:randomly tests/test_playoff_weeks.py -k final_places
+--- stdout
+
+place from the scores only      from the Sleeper results
+1     Tet2 Holiday              Tet2 Holiday
+2     Pukachu                   Pukachu
+3     To Infinity and Bijan     To Infinity and Bijan
+4     Mr. Steinfeld & Sons      Mr. Steinfeld & Sons
+5     TOP HEAVY                 TOP HEAVY
+6     Lil Fridge                Lil Fridge
+7     Woody's World             Woody's World
+8     Super Lamario Bros        Super Lamario Bros
+9     Worst Chase Scenario      Worst Chase Scenario
+10    Lieutenant Dan's Legs     Lieutenant Dan's Legs
+11    Hooked on BoNix           Hooked on BoNix
+12    toot toot                 toot toot
+.                                                                        [100%]
+1 passed, 10 deselected in 0.15s
+--- stderr
+Installed 12 packages in 7ms
+exit code: 0

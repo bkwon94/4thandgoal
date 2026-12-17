@@ -1,6 +1,3 @@
-/**
- * Tests of Trades closed: closed at the Lock and after it, open before it, and never closed with no Lock.
- */
 import { describe, expect, it } from "bun:test";
 import { tradesClosed } from "./trades-closed";
 

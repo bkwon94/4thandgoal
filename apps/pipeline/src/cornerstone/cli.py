@@ -57,7 +57,6 @@ from league.snapshot import Snapshot, load_snapshot, saved_chart_before
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="cornerstone", description="Build the weekly Cornerstone report.")
     sub = parser.add_subparsers(dest="command", required=True)
-    # Each command that reads a league names its client. The check in main gives the plain line when it is absent.
     named = argparse.ArgumentParser(add_help=False)
     named.add_argument("--client", help="the client slug, the name of its folder under clients/")
 
@@ -168,7 +167,6 @@ def build_parser() -> argparse.ArgumentParser:
 
 def _saved_chart_values(nfl: Path, season: int, week: int, raw: RawWeek, chart_name: str) -> ChartValues | None:
     """The trade values of the saved chart read of the week of the season, or None. It never fetches or reads an image."""
-    # The chart module owns the rules for a saved read, so a bad or stale one gives None here too.
     chart = saved_chart_read(nfl, week, chart=chart_name, season=season)
     if chart is None:
         return None
@@ -190,12 +188,9 @@ def _saved_snapshot(args: argparse.Namespace, client: Client) -> Snapshot | None
     if args.chart is not None:
         chart = _given_chart(args.chart)
     else:
-        # A client with no chart reads no saved chart read either: each of its chart values is 0.
         chart = _saved_chart_values(client.nfl_dir, args.season, args.week, raw, client.chart) if client.chart is not None else None
-    # With no chart of the week, the superstar check reads the newest saved read of the weeks before.
     before = saved_chart_before(client, args.week, raw, chart)
     history = history_root(client.folder, args.season)
-    # A saved week never fetches. A cache that the build did not fill gives missing sources.
     slow = load_slow_sources(nflverse_cache_dir(client.nfl_dir), args.season, args.week, history,
                              raw.league.scoring_settings, client.settings.points_key)
     return load_snapshot(raw_path, history, chart, slow, client=client, chart_before=before)
@@ -206,7 +201,7 @@ def _out_is_safe(out: Path, root: Path) -> bool:
     resolved = out.resolve()
     if not resolved.is_relative_to(root.resolve()):
         return True
-    # A folder that does not exist yet has no ignore state of its own, so ask about a file in it.
+    # WARNING: git check-ignore cannot match a folder that does not exist yet, so the check asks about a file inside it.
     probe = resolved / "summary.json"
     return subprocess.run(["git", "check-ignore", "-q", str(probe)], cwd=root, check=False).returncode == 0
 
@@ -227,7 +222,6 @@ def run_advisor_eval(
     for line in fetch_press_sources(client, args.season, fetch):
         print(line)
     meter = Meter()
-    # The writer of the run counts each response, so the summary has the real cost. A test passes its own writer.
     writer = writer or ClaudeWriter(on_usage=meter.add_claude)
 
     def snapshot_of(week: int):
@@ -245,7 +239,6 @@ def run_advisor_eval(
 
 def _live_snapshot(client: Client, season: int, provider: Provider) -> Snapshot:
     """The live snapshot of the league now, as a press of the API reads it."""
-    # Imported here: only the live commands read the live week, so the other commands load no chart reader.
     from datetime import datetime
 
     from league.chart import chart_values
@@ -290,7 +283,7 @@ def run_chart(
         league = parse_week(raw)
         season_start = league.season_start
     else:
-        # Sleeper state, as in resolve_week, gives the start date of the season in progress only.
+        # WARNING: Sleeper state gives the start date of the current season only, so another season fails without saved raw data.
         state = fetch_state()
         if int(state.season) != season:
             print(f"No raw data is saved for week {week} of {season}. Build the week first.")
@@ -305,7 +298,6 @@ def run_chart(
     print(f"Read {len(check.chart.rows)} chart rows")
     for row in check.chart.rows:
         print(f"{row.value}  {row.name}  {row.position}")
-    # A saved read passed the guards before the save. A second print of them lets a person see each one.
     for name, ok in check.guards.items():
         print(f"{name}: {'pass' if ok else 'FAIL'}")
     if not all(check.guards.values()):
@@ -324,7 +316,6 @@ def run_chart(
     return 0
 
 
-# The plain line when a command names no client, so no build reads the wrong league.
 NO_CLIENT = "Name the client slug with --client. Example: --client cpc. Each client is a folder under clients/."
 
 
@@ -381,7 +372,6 @@ def main(
     if args.command == "check-client":
         return run_check_client(args.folder)
     if args.command == "evidence-flags":
-        # The command reads the tracker of a worktree, not a league, so it needs no client and no pipeline folder.
         root = args.root or find_scratch_root(Path.cwd())
         if root is None:
             print(f"No .scratch folder in {Path.cwd()} or above it. Run the command inside a worktree, or pass --root.")
@@ -400,19 +390,14 @@ def main(
     if root is None:
         print(f"No clients folder in {repo} or above it. Run cornerstone inside the repo.")
         return 2
-    # The adapter takes the shared cache dir of the repo, so every league of the repo shares one players file.
     provider = provider or SleeperProvider(provider_cache_dir(nfl_dir(root)))
-    # The Claude calls of the CLI. The chart read and the analyzer call get the writer in their commands.
-    # The build gets the writer too, for its research call.
     call = partial(claude_call, writer=writer)
 
     def load(season: int) -> Client:
-        # The one client of the run. Every command that needs a league value gets it from here.
         return load_client(root, args.client, season, provider.fetch_settings, VALUE_MODELS)
 
     try:
         if args.command in ("history", "settings"):
-            # History and settings have no --week, so they skip resolve_week.
             season = args.season if args.season is not None else int(fetch_state().season)
             client = load(season)
             if args.command == "settings":
@@ -421,21 +406,16 @@ def main(
             print(("Fetched weeks: " + ", ".join(str(w) for w in weeks)) if weeks else "Nothing to fetch")
             return 0
         if args.command in ("spares-list", "backtest"):
-            # Both read the live week of Sleeper, so the season comes from Sleeper state when it is not named.
             season = args.season if args.season is not None else int(fetch_state().season)
             live_jev = JEV if jev is None else jev
             if args.command == "spares-list":
                 return run_spares_list(load(season), season, args.lines, provider, live_jev)
             return run_backtest(load(season), season, args.marks, provider, live_jev)
         if args.command == "advisor-eval":
-            # The eval reads the week of each trade of its test set, so it skips resolve_week too.
-            # The download is read at call time, so a test swaps http_get of this module and makes no network call.
             return run_advisor_eval(args, load(args.season), writer, jev, root, http_get)
-        # resolve_week can call Sleeper, so a network failure gets the same plain exit.
         season, week = resolve_week(args.season, args.week, fetch_state)
         client = load(season)
         if args.command == "build":
-            # A named week with saved raw data rebuilds from disk, so a rebuild sees the same data.
             fetch = not args.no_fetch and (
                 args.refetch or args.week is None or not has_raw(client.folder, season, week)
             )
@@ -485,7 +465,6 @@ def main(
         print(f"Sleeper request failed: {err}")
         return 2
     except FileNotFoundError as err:
-        # On build, a missing file means the saved raw data is incomplete, not an unbuilt week.
         name = f" {err.filename}" if err.filename else ""
         hint = "Run the build with --refetch." if args.command == "build" else "Build the week first."
         print(f"Missing file{name}. {hint}")

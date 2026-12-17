@@ -16,16 +16,9 @@ from analyzer.week_line import chart_is_fresh, counted_status
 from league.ranks import due_back_week
 from league.snapshot import Snapshot
 
-# The stat fields the grade reads from a week N line, past the points key of the League settings of the client.
-# A change to any other field keeps the hit.
 STAT_FIELDS = ("gp", "off_snp", "tm_off_snp", "rec_tgt", "rec_rz_tgt", "rush_rz_att")
 
 
-# The shape of the stored result document. A change of shape bumps it, so the key changes and a result stored on
-# the volume in an old shape never serves again.
-# A bump is the right move for a shape change: the stored document holds no letter, so no code can add a new
-# block to it later, and only a new key keeps a document in the old shape from a hit.
-# A change to a grade rule bumps it too, so a grade stored under the old rule never serves.
 DOCUMENT_VERSION = 28
 
 
@@ -40,14 +33,10 @@ def cache_key(trade: ProposedTrade, snapshot: Snapshot) -> str:
     parts = {
         "document_version": DOCUMENT_VERSION,
         "season": trade.season,
-        # The sides keep their order, because the document lists the sides in the order of the request.
-        # Each player keeps his destination, because in a trade of three or more sides it changes what a side gets.
         "sides": [[side.roster_id, sorted([p.player_id, p.to] for p in side.gives)] for side in trade.sides],
         "asker": trade.asker,
-        # None for a week with no chart, so the first chart post of the week gives a new key and a fresh grade.
         "chart_week": as_of.chart_week,
         "stats_through": as_of.stats_through,
-        # A new depth chart can move a step-up, and a chart that grows too old names none. Decision 02.
         "depth_chart_dt": snapshot.depth_chart_dt.isoformat() if snapshot.depth_chart_dt else None,
         "chart_is_fresh": chart_is_fresh(snapshot),
         "week_line_statuses": _week_line_statuses(snapshot, roster_ids),
@@ -102,8 +91,6 @@ def _content_hash(snapshot: Snapshot, roster_ids: list[int]) -> str:
     """
     standings = {standing.roster_id: standing for standing in snapshot.standings}
     projections_ahead = snapshot.projections_ahead or {}
-    # The returns file keeps a return week after the player is back, but the grade reads only a week still ahead.
-    # The grade reads the due-back week through the same rule, so the key and the grade agree on who is due back.
     rostered = {player for roster_id in roster_ids for player in snapshot.rosters[roster_id]}
     due_back = {player: week for player in rostered if (week := due_back_week(snapshot, player)) is not None}
     week_n_lines = _week_n_lines(snapshot)
@@ -113,7 +100,6 @@ def _content_hash(snapshot: Snapshot, roster_ids: list[int]) -> str:
             "players": sorted(snapshot.rosters[roster_id]),
             "record": standings[roster_id].model_dump(mode="json") if roster_id in standings else None,
             "returns": {player: due_back[player] for player in snapshot.rosters[roster_id] if player in due_back},
-            # A player out with no returns row gets other words in the reason than a row of the same week.
             "on_file": sorted(player for player in snapshot.rosters[roster_id]
                               if player in due_back and player in snapshot.returns),
             "projections_ahead": {player: _rows_read(projections_ahead.get(player, {}), due_back[player],
@@ -126,9 +112,7 @@ def _content_hash(snapshot: Snapshot, roster_ids: list[int]) -> str:
         }
         for roster_id in roster_ids
     }
-    # With no projections file every player keeps his recent points, so None and an empty file grade apart.
     content = {"has_projections_ahead": snapshot.projections_ahead is not None, "rosters": content,
-               # A reason says "game in progress" only while the game is on, so a final game must miss that grade.
                "in_progress_teams": sorted(snapshot.in_progress_teams),
                "known_games": snapshot.as_of.known_games.model_dump() if snapshot.as_of.known_games else None,
                "stats_stale": "stats" in snapshot.stale,
@@ -149,7 +133,6 @@ def _week_n_lines(snapshot: Snapshot) -> dict[str, dict[str, float]]:
     if as_of.stats_through <= as_of.completed_through or as_of.stats_through not in snapshot.stats.weeks:
         return {}
     lines = snapshot.stats.weeks[as_of.stats_through].stats
-    # The grade reads the points of the scoring of the client, such as pts_ppr for a full PPR league.
     fields = (snapshot.client.settings.points_key, *STAT_FIELDS)
     reduced = {player: {field: line[field] for field in fields if field in line} for player, line in lines.items()}
     return {player: line for player, line in reduced.items() if line}
@@ -187,7 +170,6 @@ def finder_cache_key(season: int, asker: int, partner: int | None, snapshot: Sna
     as_of = snapshot.as_of
     parts = {
         "document_version": DOCUMENT_VERSION,
-        # The kind keeps a finder key apart from every analyze key in the shared directory.
         "kind": "find",
         "season": season,
         "rosters": [asker, partner],
@@ -236,7 +218,7 @@ class ResultCache:
 
     def put(self, key: str, document: dict) -> None:
         self.directory.mkdir(parents=True, exist_ok=True)
-        # A write to a temporary file and a rename, so a crash never leaves half a document for a later hit.
+        # WARNING: A crash in write_text leaves a half file, so the write goes to a temp file and an OS rename swaps it in whole.
         path = self._path(key)
         partial = path.with_suffix(".tmp")
         partial.write_text(json.dumps(document), encoding="utf-8")
@@ -278,5 +260,5 @@ class TeamsCache:
 
     def clear(self, season: int) -> None:
         """Drop the answer for `season`, so the next request builds again."""
-        # A dict pop is atomic, so the analyze route clears with no wait on a build that holds the lock.
+        # WARNING: CPython makes dict.pop atomic, so clear takes no lock and never waits on a build that holds the lock.
         self._entries.pop(season, None)

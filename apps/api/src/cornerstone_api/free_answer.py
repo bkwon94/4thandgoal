@@ -43,16 +43,11 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
-# The route table maps the free answer to its model and its effort (decision 04 and the spec).
 ROUTE = route_model("free_answer")
-# The hard cap of the spec. It holds an answer to about 10 to 20 s and under about $0.15 (decision 12).
 TOOL_CALLS_MAX = 4
-# A short answer needs few tokens, but a cut answer is worse than a long one, so the cap leaves room for the thinking.
 MAX_TOKENS = 16000
-# The tool result past the cap. Claude then answers with what it found.
 LIMIT_RESULT = {"error": f"The limit of {TOOL_CALLS_MAX} tool calls is used up. Answer with what you found, and say "
                          "what you could not find."}
-# The read of each tool by its name, so a repeat question reads the same data again for the key of its kept answer.
 READERS: dict[str, Callable[..., dict]] = {
     "standings": free_tools.standings,
     "week_results": free_tools.week_results,
@@ -65,14 +60,10 @@ READERS: dict[str, Callable[..., dict]] = {
     "nfl_game": free_game.nfl_game,
     "topic_block": free_topic.topic_block,
 }
-# The display tool of a block. It reads no data, so it does not count toward the cap, and its calls never stream.
 DISPLAY_TOOL = "show_block"
-# The tool result of a second call of the display tool. An answer shows one block at most.
 ONE_BLOCK = {"error": "This answer already shows a block. Finish with the text."}
-# The tool result of a ready block that no data tool of the answer built.
 NO_READY_BLOCK = {"error": "No tool result of this answer has that block_id. Show a block of your own, or finish "
                            "with the text."}
-# The topic of the two rows of a kept free answer in the AnswerStore: the reads of the question, and the answer.
 READS_TOPIC = "free_reads"
 ANSWER_TOPIC = "free"
 
@@ -86,10 +77,8 @@ class FreeDeps:
     calls: int = 0
     results: dict[str, Any] = field(default_factory=dict)
     reads: dict[str, tuple[str, dict]] = field(default_factory=dict)
-    # The block of the run, and the prompt count of the run that showed it, so the rewrite can show its own block.
     block: Block | None = None
     block_run: int = 0
-    # The block that each data tool built, by the `block_id` of its result, which the display tool can show whole.
     ready: dict[str, dict] = field(default_factory=dict)
     run: int = 0
     lock: threading.Lock = field(default_factory=threading.Lock)
@@ -338,8 +327,6 @@ def season_data(served: Any, season: int, week: int, teams: dict[int, str],
         return season_raw(season, client, served.sources.fetch_sleeper)
 
     def fetch_grades() -> free_tools.LeagueGrades:
-        # The free answer reads the same cached live league as stack_up, so both give the same grade of a team. The
-        # loader and the projections ahead come from the personal Topics as they are, so no second loader exists.
         loaded = league()
         snapshot = loaded.snapshot
         inputs = SeasonInputs(history=snapshot.stats, snapshot=snapshot, projections_ahead=_ahead(snapshot))
@@ -348,7 +335,7 @@ def season_data(served: Any, season: int, week: int, teams: dict[int, str],
     return free_tools.SeasonData(season=season, week=week, teams=teams,
                                  history_root=history_root(client.folder, season),
                                  points_key=client.settings.points_key, median_game=client.settings.median_game,
-                                 fetch_raw=fetch_raw, fetch_grades=fetch_grades, tz=client.tz,
+                                 last_regular_week=client.settings.last_regular_week, fetch_raw=fetch_raw, fetch_grades=fetch_grades, tz=client.tz,
                                  fetch_def_projections=served.sources.fetch_def_projections,
                                  roster_id=roster_id, client_folder=client.folder,
                                  fetch_personal=lambda topic, rid: league().facts(topic, rid),
@@ -375,7 +362,6 @@ async def free(body: FreeRequest, asker: ClientAsker, served: ServedClient,
     instructions = turns_instructions(run_instructions(asker.season, body.week, rosters[body.roster_id], route.team),
                                       body.turns)
     store: AnswerStore = request.app.state.kept[request.path_params["slug"]]
-    # A kept answer costs nothing, so it comes back before the caps, as a kept personal Answer does.
     kept = await anyio.to_thread.run_sync(kept_answer, store, question_key(question, instructions, body.turns),
                                           deps.data)
     if kept is not None:
@@ -384,7 +370,6 @@ async def free(body: FreeRequest, asker: ClientAsker, served: ServedClient,
                                                                                  kept.get("block")))
     hit = await anyio.to_thread.run_sync(asker.caps.check, body.roster_id, asker.clock())
     if hit is not None:
-        # The ask route gives the cap line first, so only a client that skips it gets here. It makes no Claude call.
         logger.info("A free answer stopped at the %s cap, with no Claude call", hit.cap)
         raise HTTPException(status_code=429, detail={"cap": hit.cap, "line": hit.line})
     stream = answer_stream(asker, route, question, body.roster_id, deps, instructions, request.app.state.free_model,

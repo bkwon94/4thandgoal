@@ -1,7 +1,3 @@
-/**
- * Runs the real Oxlint config of the repo root on the fixtures of the element rule design(no-raw-element).
- * Each case checks the exit code of the lint and the rule name, the line, and the wrapper in its output (ADR 0035, ADR 0038).
- */
 import { describe, expect, it } from "bun:test";
 import { lintFixture } from "./design-rule-lint";
 
@@ -13,7 +9,6 @@ describe("the element rule", () => {
     expect(status).not.toBe(0);
     expect(output).toContain("design(no-raw-element)");
     expect(output).toContain("raw-button.tsx:6:");
-    // The rule cannot tell a sync action from an async one, so the message names the prop for an async action.
     expect(output).toContain(
       'Use `Button` from the ui folder. `variant="plain"` keeps your own classes, and `pending` marks an async action.',
     );

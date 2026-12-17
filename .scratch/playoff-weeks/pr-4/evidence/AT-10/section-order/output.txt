@@ -1,0 +1,10 @@
+$ grep -nE '^  - region' /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/playoff-weeks-pr-4/.scratch/playoff-weeks/pr-4/evidence/AT-10/week-15.aria.txt
+--- stdout
+10:  - region "Winners bracket":
+42:  - region "Toilet bowl":
+74:  - region "Game Changer":
+83:  - region "Awards":
+103:  - region "Position leaders":
+134:  - region "Next week":
+--- stderr
+exit code: 0

@@ -1,0 +1,64 @@
+$ bin/verify map drive week-report --out /private/tmp/claude-503/s/623252572900/scratchpad/mapdrive-week-report
+drive week-report: 13 bullets, on cpc with Trades closed, proof in /private/tmp/claude-503/s/623252572900/scratchpad/mapdrive-week-report
+$ bin/verify browser open /rankings/ --size phone
+  ok: opened http://127.0.0.1:63787/rankings/ ("Power Rankings · Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 57454
+ok: Start on another page
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser expect --role dialog --name Pages
+  ok: role dialog "Pages" is visible
+ok: Open the menu (phone, tablet)
+$ bin/verify browser click --role link --name "Week 14 Scores and recaps"
+  ok: clicked role link "Week 14 Scores and recaps"
+$ bin/verify browser expect --text "Week 14 // Matchup of the Week"
+  ok: text "Week 14 // Matchup of the Week" is visible
+ok: Open the latest week (phone, tablet)
+skipped: Open the latest week (tablet-wide, desktop): the browser session has the size phone
+$ bin/verify browser expect --role region --name "Matchup of the Week"
+  ok: role region "Matchup of the Week" is visible
+$ bin/verify browser snapshot --aria --path /private/tmp/claude-503/s/623252572900/scratchpad/mapdrive-week-report/week-14.aria.txt
+  ok: wrote the ARIA snapshot of http://127.0.0.1:63787/2026/week-14/ to /private/tmp/claude-503/s/623252572900/scratchpad/mapdrive-week-report/week-14.aria.txt (195 lines)
+$ bin/verify browser screenshot --path /private/tmp/claude-503/s/623252572900/scratchpad/mapdrive-week-report/week-14.png
+  ok: wrote a 390x660 shot of http://127.0.0.1:63787/2026/week-14/ to /private/tmp/claude-503/s/623252572900/scratchpad/mapdrive-week-report/week-14.png
+ok: Proof of the hero
+$ bin/verify browser scroll --role heading --name Standings
+  ok: scrolled role heading "Standings" into view
+$ bin/verify browser expect --role list --name Standings
+  ok: role list "Standings" is visible
+ok: Read the chapters
+skipped: Jump with the chapter rail (desktop): the browser session has the size phone
+$ bin/verify browser scroll --role heading --name "Position leaders"
+  ok: scrolled role heading "Position leaders" into view
+$ bin/verify browser click --role tab --name RB
+  ok: clicked role tab "RB"
+$ bin/verify browser expect --role tabpanel --name RB
+  ok: role tabpanel "RB" is visible
+ok: Switch the position leaders
+$ bin/verify browser scroll --role heading --name "Every game"
+  ok: scrolled role heading "Every game" into view
+$ bin/verify browser click --role button --name "Show the details"
+  ok: clicked role button "Show the details"
+$ bin/verify browser expect --role button --name "Hide the details"
+  ok: role button "Hide the details" is visible
+ok: Open a recap
+$ bin/verify browser click --role button --name "Open the menu"
+  ok: clicked role button "Open the menu"
+$ bin/verify browser click --role button --name "Past weeks"
+  ok: clicked role button "Past weeks"
+$ bin/verify browser click --role link --name "WK 13"
+  ok: clicked role link "WK 13"
+$ bin/verify browser expect --text "Week 13 // Matchup of the Week"
+  ok: text "Week 13 // Matchup of the Week" is visible
+ok: Open a past week (phone, tablet)
+skipped: Open a past week (tablet-wide, desktop): the browser session has the size phone
+$ bin/verify browser scroll --role navigation --name Weeks
+  ok: scrolled role navigation "Weeks" into view
+$ bin/verify browser click --selector "role=navigation[name=\"Weeks\"] >> role=link[name=/^Previous/]"
+  ok: clicked selector role=navigation[name="Weeks"] >> role=link[name=/^Previous/]
+$ bin/verify browser expect --text "Week 12 // Matchup of the Week"
+  ok: text "Week 12 // Matchup of the Week" is visible
+ok: Open the week before
+$ bin/verify browser close
+  ok: closed the webkit session at http://127.0.0.1:63787/2026/week-12/
+ok: Close
+ok: drove week-report: 10 ok, 3 skipped

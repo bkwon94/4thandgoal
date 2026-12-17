@@ -29,7 +29,6 @@ TEAM_A, TEAM_B = 4, 12
 
 
 def _snapshot(raw_dir, history_root, chart, nflverse_dir, tmp: Path):
-    # The week 6 chart holds too few values for the Value screen, so the tests read the week 9 trade values.
     cache = tmp / "nflverse"
     shutil.copytree(nflverse_dir, cache)
     slow = load_slow_sources(cache, 2026, 6, history_root)
@@ -79,10 +78,7 @@ def _warm_copy(warm, tmp_path) -> FairCache:
 
 
 def test_the_fair_state_names_no_asker_so_a_press_of_either_team_sends_the_same_state(snap):
-    # A real Jev run on 2026-11-20 moved the mean of the two side orders by 0.047 on average when the labels `asker`
-    # and `partner` swapped, against 0.018 between two runs of the same request. So the fair state names no asker.
     offers = value_offers(TEAM_A, TEAM_B, snap)[:20]
-    # The same offers as a press of team B builds them: the side of team B first.
     flipped = [trade.model_copy(update={"asker": TEAM_B, "sides": list(reversed(trade.sides))}) for trade in offers]
     for order, other in (("asker", "partner"), ("partner", "asker")):
         [from_a] = fair_requests(snap, TEAM_A, TEAM_B, offers, order)
@@ -93,7 +89,6 @@ def test_the_fair_state_names_no_asker_so_a_press_of_either_team_sends_the_same_
 
 
 def test_the_fair_state_holds_only_the_team_names_and_the_players_chart_values_and_sums_of_each_side(snap):
-    # The key holds only the chart week and the players of each side, so the state holds no lineup (decision 19).
     offers = value_offers(TEAM_A, TEAM_B, snap)[:20]
     [request] = fair_requests(snap, TEAM_A, TEAM_B, offers, "asker")
     assert set(request.state) == {"teams", "offers"}
@@ -140,7 +135,6 @@ def _flipped(oid: str) -> str:
 def test_a_press_of_team_b_reads_the_answers_that_a_press_of_team_a_stored(snap):
     cache = FairCache()
     found_a = search(TEAM_A, TEAM_B, snap, FakeJev(answer=_by_words), fair_cache=cache)
-    # A second Jev that says no to each fair question, so an answer asked again would show.
     later = FakeJev(answer=lambda key, question, state: 0.05 if key.endswith("|fair") else 0.9)
     found_b = search(TEAM_B, TEAM_A, snap, later, fair_cache=cache)
     assert found_a.offers and _fair_questions(later) == 0
@@ -150,8 +144,6 @@ def test_a_press_of_team_b_reads_the_answers_that_a_press_of_team_a_stored(snap)
 
 
 def test_a_press_drops_the_answers_of_its_client_from_an_old_chart_week_and_keeps_those_of_another_client(snap):
-    # A client that the worker never warms, such as norcal, gets each answer from a press, so a press keeps the cache
-    # small too.
     cache = FairCache()
     other = ("norcal", snap.season, snap.as_of.chart_week, ("1",), ("2",))
     cache.put(other, 0.5)
@@ -172,7 +164,6 @@ def _asked_offers(jev) -> list[list[str]]:
 
 def test_the_warm_up_asks_each_fair_question_of_every_team_pair_once(snap, warm, tmp_path):
     _, keys, asked = warm
-    # 12 teams make 66 pairs, and each offer has two side orders.
     pairs = [(a, b) for a in sorted(snap.rosters) for b in sorted(snap.rosters) if a < b]
     assert len(pairs) == 66
     assert keys == 2 * sum(len(value_offers(a, b, snap)) for a, b in pairs) > 1000
@@ -188,7 +179,6 @@ def test_a_new_chart_week_gives_new_keys_and_the_answers_of_the_old_week_leave_t
 
 def test_a_press_with_a_trade_block_after_the_warm_up_asks_no_fair_question(snap, warm, tmp_path):
     cache = _warm_copy(warm, tmp_path)
-    # Each block offer is a Value offer that the warm-up already holds, so the Fair cache key of each is the same.
     block = [max(pid for pid in snap.rosters[TEAM_A] if pid in snap.chart.values and any(
         pid in trade.sides[0].player_ids for trade in value_offers(TEAM_A, TEAM_B, snap)))]
     later = FakeJev()
@@ -200,8 +190,6 @@ def test_a_press_with_a_trade_block_after_the_warm_up_asks_no_fair_question(snap
 
 def test_a_moved_player_gives_new_keys_only_for_the_offers_that_hold_him(snap, warm, tmp_path):
     cache = _warm_copy(warm, tmp_path)
-    # A wide receiver of team A with a chart value moves to team B. A wide receiver is never a handcuff, so the move
-    # changes no other offer.
     moved = next(pid for pid in snap.rosters[TEAM_A]
                  if snap.players[pid].position == "WR" and snap.chart.values.get(pid, 0) >= 5)
     rosters = {rid: list(roster) for rid, roster in snap.rosters.items()}
@@ -219,13 +207,11 @@ def test_the_warm_up_sends_no_request_while_a_press_is_live(snap):
     now = [0.0]
     jev = FakeJev()
     press = ExitStack()
-    # The count of requests sent at each sleep of the warm-up, with the time of the clock.
     seen: list[tuple[float, int]] = []
 
     def sleep(seconds):
         seen.append((now[0], len(jev.requests)))
         now[0] += seconds
-        # The press ends after the warm-up waits three times.
         if len(seen) == 3:
             press.close()
 
@@ -237,7 +223,6 @@ def test_the_warm_up_sends_no_request_while_a_press_is_live(snap):
 
 
 def test_a_background_wave_waits_while_a_search_asks_jev(snap):
-    # The background wave starts while the search asks Jev. It waits one second at a time until the search ends.
     waits: list[float] = []
     went = threading.Event()
 
@@ -270,7 +255,6 @@ def test_the_cache_saves_the_answers_of_a_client_to_its_file_and_a_new_cache_loa
     folder, keys, asked = warm
     assert asked == keys > 1000
     assert (folder / "cpc.json").is_file()
-    # A new process reads the file, so its warm-up asks nothing.
     reloaded = _warm_copy(warm, tmp_path)
     assert len(reloaded) == keys and reloaded.loaded("cpc") == keys
     again = FakeJev()
@@ -288,7 +272,6 @@ def test_a_missing_empty_or_broken_file_starts_the_cache_empty(tmp_path, caplog,
     with caplog.at_level(logging.INFO, logger="analyzer.fair_cache"):
         cache = FairCache(folder)
     assert len(cache) == 0 and cache.loaded("cpc") == 0
-    # A broken file is no error, and a later save replaces it.
     key = ("cpc", 2026, 9, ("1",), ("2",))
     cache.put(key, 0.25)
     cache.save("cpc")
@@ -298,7 +281,6 @@ def test_a_missing_empty_or_broken_file_starts_the_cache_empty(tmp_path, caplog,
 def test_a_warm_up_after_a_load_asks_only_the_keys_the_file_did_not_hold(snap, warm, tmp_path):
     folder = tmp_path / "fair"
     shutil.copytree(warm[0], folder)
-    # A moved player gives new keys only for his offers, so the loaded cache asks only those.
     moved = next(pid for pid in snap.rosters[TEAM_A]
                  if snap.players[pid].position == "WR" and snap.chart.values.get(pid, 0) >= 5)
     rosters = {rid: list(roster) for rid, roster in snap.rosters.items()}
@@ -309,7 +291,6 @@ def test_a_warm_up_after_a_load_asks_only_the_keys_the_file_did_not_hold(snap, w
     _, asked = warm_fair(snap.model_copy(update={"rosters": rosters}), reloaded, JevWaves(jev))
     assert asked == len(_asked_offers(jev)) > 0
     assert all(snap.players[moved].name in players for players in _asked_offers(jev))
-    # The press saved its new answers, so the next start holds them too.
     assert len(FairCache(folder)) == len(reloaded)
 
 
@@ -334,7 +315,6 @@ def test_a_failed_write_leaves_the_old_file_whole_and_no_partial_file(tmp_path, 
     cache.put(first, 0.5)
     cache.save("cpc")
     cache.put(second, 0.6)
-    # A crash after the temp file is full and before the rename.
     def crash(*args, **kwargs):
         raise OSError("disk crash")
     monkeypatch.setattr("os.replace", crash)

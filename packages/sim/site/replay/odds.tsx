@@ -1,13 +1,8 @@
-/**
- * The odds of all runs below the replay: the playoff, bye, and title odds of each team over every run of the sim, in
- * the order of mean wins, with a column for the seed of the run on the stage. One run is never the forecast.
- */
 import { thousands } from "@cpc/design/format/format";
 import { cn } from "@cpc/design/lib/utils";
 import { Card } from "@cpc/design/parts/card";
 import type { Sim } from "../schema/sim-types";
 
-/* The heads keep their words on one line, so a narrow column never breaks a word. */
 const HEAD =
   "px-sp-1 py-sp-2 text-right font-mono text-meta font-bold whitespace-nowrap text-mute uppercase";
 const CELL = "px-sp-1 py-sp-1 text-right font-mono text-meta tabular-nums whitespace-nowrap";

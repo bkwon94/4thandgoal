@@ -39,9 +39,6 @@ def is_late(trade: Trade, week: Week) -> bool:
 
     The trade then happened after his game, so his points went to the old roster.
     """
-    lines = {
-        side.roster_id: {line.player_id for line in side.lines}
-        for matchup in week.matchups
-        for side in (matchup.a, matchup.b)
-    }
+    sides = [side for matchup in week.matchups for side in (matchup.a, matchup.b)] or list(week.sides.values())
+    lines = {side.roster_id: {line.player_id for line in side.lines} for side in sides}
     return any(player_id in lines.get(giver, set()) for player_id, giver in trade.drops.items())

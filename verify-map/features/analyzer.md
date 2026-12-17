@@ -39,7 +39,7 @@ Preconditions:
 ## Gotchas
 
 - The Lock sits in the season table `[seasons.<season>]` of `client.toml`, and the build reads the Lock of the current season. With `--season-state two-seasons`, the current season has no Lock, so the analyzer page of `cpc` shows "Grade the Trade" with no `BUILD_NOW`.
-- Trades are closed in `cpc`, so `map drive` reports each bullet with `(Trades open)` as `skipped:`. Launch with `--season-state two-seasons` to drive them. The launch log then says `build cpc: Trades open`.
+- Trades are closed in `cpc`, so `map drive` reports each bullet with `(Trades open)` as `skipped:`. Launch with `--season-state two-seasons`, or a playoff state such as `playoff-15`, to drive them. The launch log then says `build cpc: Trades open`.
 - The grade calls Claude and TypeSafe through the local API. With no key in the shell of the launch, the group "The grade failed" shows "The API did not answer. Try again." with the button "Try Again".
 - The menu of `cpc` has no row for the analyzer while Trades are closed, so the route is the entry point of the closed page.
 - The pickers load the teams from the API after the passphrase. During the load, the status says "Loading the teams…" and each team button is disabled. A click has a limit of 3 s, so wait for the enabled button "Pick Your Team" first.

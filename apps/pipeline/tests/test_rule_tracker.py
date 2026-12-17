@@ -13,12 +13,10 @@ APPS = {"site", "pipeline"}
 ADR = "docs/adr/0014-the-rules-are-checks.md"
 STATE = "docs/agents/state.md"
 CLOSED = {"done", "wontfix"}
-# The nine statuses of a ticket. The first word of a Status line must be one of them.
 STATUSES = {
     "needs-triage", "needs-info", "ready-for-agent", "ready-for-human", "in-progress", "in-review", "blocked",
     *CLOSED,
 }
-# A Status line may be plain or bold. scripts/queue.py and the site rule read it the same way.
 STATUS = re.compile(r"^(?:\*\*)?Status:(?:\*\*)?[ \t]*(\S*)")
 
 MISSING_RULE = "each feature with an open ticket has a row in docs/agents/state.md"
@@ -45,7 +43,6 @@ def _word(match: re.Match) -> str:
     return match.group(1).lower().rstrip(".,;:")
 
 
-# A ticket with no Status line has no triage yet, so it counts as open and its feature keeps a row.
 def _is_open(ticket: Path) -> bool:
     """A ticket is open when the first word of its Status is not done and not wontfix.
 
@@ -111,7 +108,6 @@ def _repo_path(path: Path, root: Path) -> str:
 
 
 def _missing_row_offenses(root: Path, tracked: list[str], state_path: Path) -> list[Offense]:
-    # The row does not exist, so the offense names line 1 of the state file.
     rows = _rows(state_path)
     open_features = sorted(_open_features(root, tracked), key=lambda key: (key[0], key[1] or ""))
     return [Offense(
@@ -224,7 +220,6 @@ def test_the_rule_finds_a_row_with_no_open_ticket(tmp_path):
 
 
 def test_the_rule_counts_a_subfolder_ticket_for_its_app(tmp_path):
-    # A shared feature keeps a site and a pipeline subfolder. The row for the site does not cover an open pipeline ticket.
     site = tmp_path / ".scratch" / "waiver" / "site" / "issues"
     pipeline = tmp_path / ".scratch" / "waiver" / "pipeline" / "issues"
     site.mkdir(parents=True)

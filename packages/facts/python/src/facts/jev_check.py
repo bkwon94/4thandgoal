@@ -10,8 +10,6 @@ from facts.writer import load_prompt, with_terms
 from league.jev_port import Jev, NoulQuestion
 from league.models import Blurb, Chapter, FactSheet, JevAnswer, JevCheck
 
-# The design `single_all_vocab` of research 01: one Noul per sentence, with the vocabulary as named fields.
-# It gave the most blurbs that agree with Claude at an equal count of missed fails.
 QUESTION = (
     "Does every claim in the sentence follow from `facts`, with each stat term read as `vocabulary` defines it?"
 )
@@ -23,9 +21,7 @@ NO = (
     "The sentence states a number, name, rank, comparison, cause, or consequence that no fact "
     "states, or that a fact contradicts."
 )
-# A term line of the vocabulary, such as "- **streak**: head-to-head results only".
 TERM_LINE = re.compile(r"^- \*\*(.+?)\*\*: (.+)$", re.MULTILINE)
-# A rule line of the vocabulary: each line that is not a term line, a heading, or blank, such as the banned words.
 RULE_LINE = re.compile(r"^(?!- \*\*|#)(\S.*)$", re.MULTILINE)
 
 

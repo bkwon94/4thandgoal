@@ -11,11 +11,9 @@ def _week(number: int, scores: dict[int, float], pairs: list[tuple[int, int]]) -
     return PastWeek(week=number, scores=scores, pairs=pairs, points={}, projections={}, stats={}, moves=[])
 
 
-# Five teams over one week with no median game. Team 1 leads the standings, team 5 has a bye.
 HISTORY = History(week=1, weeks={1: _week(1, {1: 100.0, 2: 90.0, 3: 80.0, 4: 70.0, 5: 60.0}, [(1, 2), (3, 4)])})
 NAMES = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five"}
 STATE = league_state(HISTORY, 1, NAMES, playoff_odds={}, median_game=False)
-# The record leader has low title odds, and team 4 has the best.
 TITLE_ODDS = {1: 12.5, 2: 20.0, 3: 30.0, 4: 31.5, 5: 6.0}
 
 

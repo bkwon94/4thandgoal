@@ -1,7 +1,3 @@
-/**
- * Tests of the fixture client of the midseason report: a copy of a real client that takes midseason and sim, with the
- * package fixtures in its published season folder, so the floor of the report runs before any client publishes one.
- */
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "bun:test";
@@ -32,7 +28,6 @@ describe("the fixture client of the midseason report", () => {
     expect(readFileSync(join(client, "published", "2026", "sim.json"), "utf8")).toBe(
       fixtureText("sim", "sim.json"),
     );
-    // The real published weeks stay, so the home page shows the takeover over the real latest week.
     expect(existsSync(join(client, "published", "2026", "week-08", "page.json"))).toBe(true);
   });
 
@@ -50,7 +45,6 @@ describe("the fixture client of the midseason report", () => {
   it("leaves the real client folder as it is", () => {
     const client = join(REPO_ROOT, "clients", "cpc");
     const season = join(client, "published", "2026");
-    // A report may be published or not, so the test reads each file as it finds it.
     const read = (path) => (existsSync(path) ? readFileSync(path, "utf8") : null);
     const paths = [
       join(client, "client.toml"),

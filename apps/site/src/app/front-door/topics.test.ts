@@ -1,7 +1,3 @@
-/**
- * Tests for the Topics of the front door: the order of the day, the Suggestions, and the Topics that a client with
- * Trades closed leaves out. The time is a parameter of each function, so no test waits for a date.
- */
 import { describe, expect, it } from "bun:test";
 import { TOPICS, dayOrder, openTopics, pickSuggestions } from "./topics";
 

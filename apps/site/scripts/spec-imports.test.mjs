@@ -1,8 +1,3 @@
-/**
- * Playwright loads each spec of e2e/ and each file that it imports as CommonJS. A file with `import.meta` stops the load with
- * "Cannot use 'import.meta' outside a module", and the project then finds no tests. This test follows each relative import
- * of each spec and fails on a file that uses `import.meta`.
- */
 import { describe, expect, it } from "bun:test";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -25,7 +20,6 @@ function relativeImports(file) {
   return [...text.matchAll(/(?:from|import)\s*\(?\s*"(\.{1,2}\/[^"]+)"/g)].map((match) => match[1]);
 }
 
-/* Each file that a spec reaches through relative imports, the spec too. */
 function reachedFiles(spec) {
   const seen = new Set();
   const queue = [spec];

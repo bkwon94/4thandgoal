@@ -1,7 +1,3 @@
-/**
- * Tests of the check that two static exports hold the same files.
- * Each Next build gets its own random build ID, so the check reads each export with its build ID taken out.
- */
 import { afterEach, describe, expect, it } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

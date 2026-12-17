@@ -1,7 +1,3 @@
-/**
- * The trade report card, a chapter of Act II: the top 3 trades as full cards with the record of each team since the
- * trade, then every other trade as a short row of two quiet lines. Each result with a winner names the winner.
- */
 import { oneDecimal } from "@cpc/design/format/format";
 import { cn } from "@cpc/design/lib/utils";
 import { ReportCard } from "../report/report-card";
@@ -10,12 +6,10 @@ import { ReportChapter } from "../report/report-chapter";
 import { ShowAll } from "../report/show-all";
 import type { TradeCard, TradesChapter } from "../schema/midseason-types";
 
-/* The trades that show as full cards (decision ticket 04). */
-export const FULL_CARDS = 3;
+const FULL_CARDS = 3;
 
 type Side = TradeCard["sides"][number];
 
-/* The players a side got, each with his Points over the line for that side. */
 function Got({ side }: { side: Side }) {
   return (
     <ul className="gap-sp-1 m-0 flex list-none flex-col p-0">
@@ -31,11 +25,9 @@ function Got({ side }: { side: Side }) {
   );
 }
 
-/* The words of a result: "Slight edge to <team>" for a trade with a winner, else the result alone, such as "Even". */
-export const resultText = (trade: TradeCard) =>
+const resultText = (trade: TradeCard) =>
   trade.winner !== null ? `${trade.result} to ${trade.winner}` : trade.result;
 
-/* The result of a trade as a mono caps word with no box, in the ink color for a trade with a winner. */
 function Result({ trade }: { trade: TradeCard }) {
   return (
     <span
@@ -92,8 +84,6 @@ function FullCard({ trade }: { trade: TradeCard }) {
   );
 }
 
-/* One short row of a trade after the top 3, in two quiet lines: the week, the teams, and the result, then the players
-   that each side got, muted. */
 function ShortRow({ trade }: { trade: TradeCard }) {
   return (
     <li className="gap-sp-1 border-rule py-sp-2 flex flex-col border-b last:border-b-0">

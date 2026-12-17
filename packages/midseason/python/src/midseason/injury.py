@@ -12,13 +12,9 @@ from facts.tokens import Nums, fact
 from league.models import Blurb, Fact, History
 from midseason.players import SKILL_POSITIONS, PlayerCard
 
-# The Key starter rule of GLOSSARY.md, "Key starter": 3 starts in the last 4 completed weeks that the player could
-# play, or 2 starts with fewer weeks. Fewer than 2 weeks say nothing about a habit. The week package owns the weekly
-# copy of the rule, and the midseason package may not import it.
 KEY_STARTER_WEEKS = 4
 KEY_STARTER_STARTS = 3
 KEY_STARTER_SHORT_STARTS = 2
-# The Sleeper statuses that say a player is out hurt. A suspension is no injury, so it stays out.
 OUT_STATUSES = ("Out", "IR", "PUP")
 
 
@@ -28,7 +24,6 @@ class InjuredStarter(BaseModel):
     name: str
     position: str
     games: int
-    # The NFL weeks he missed, in order.
     weeks: list[int]
 
 
@@ -36,10 +31,8 @@ class TeamInjuryToll(BaseModel):
     """The injury toll of one team."""
     roster_id: int
     name: str
-    # The place by starter games lost, most first. Teams with the same count share no place: the order is by name.
     rank: int
     games: int
-    # Most games first.
     players: list[InjuredStarter]
 
 
@@ -147,7 +140,6 @@ def injury_toll(
                                        team_weeks=team_weeks)
         for weeks in absences:
             first = weeks[0]
-            # The team of the week before the absence covers a drop after the game he got hurt in.
             holders = {rid for number in (first - 1, first) if number in history.weeks
                        for rid, ids in history.weeks[number].rosters.items() if pid in ids}
             for roster_id in sorted(holders & lost.keys()):

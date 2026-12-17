@@ -1,7 +1,3 @@
-/**
- * Tests for the theme button, through the top band render. They press the button by its name.
- * They read the class on the root element and the stored choice, not the class names of the button.
- */
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
 import { TopBand } from "./top-band";
@@ -9,7 +5,6 @@ import { TopBand } from "./top-band";
 const TO_DARK = "Switch to dark theme";
 const TO_LIGHT = "Switch to light theme";
 
-/* The top band of the week 7 report. Every brand has both sets, so every top band shows the theme button. */
 function renderWeekBand() {
   render(
     <TopBand
@@ -29,8 +24,6 @@ function renderWeekBand() {
   );
 }
 
-/* Framer Motion reads matchMedia. The stub matches no query, so each test sees a phone with motion on. The preload
-   restores each spy after each test, so each test sets the stub again. */
 const noMatch = (query: string) =>
   ({
     matches: false,
@@ -55,7 +48,6 @@ function rootIsDark() {
   return document.documentElement.classList.contains("dark");
 }
 
-/* The export ships the dark class on <html> for every client (ADR 0024), so each test starts there. */
 function shipDark() {
   document.documentElement.classList.add("dark");
 }

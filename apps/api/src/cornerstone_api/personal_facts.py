@@ -17,21 +17,15 @@ from managers.grade import ManagerGrade, Starter, roster_grades, roster_starters
 
 PersonalTopic = Literal["weak_spots", "stack_up", "waiver_targets", "start_sit"]
 
-# The fact groups of each personal Topic (decision 03). The slice holds only these groups.
 FACT_GROUPS: dict[str, tuple[str, ...]] = {
     "weak_spots": ("slot_ranks", "starters", "grade_read", "weak_starting_slots"),
     "stack_up": ("grade", "part_ranks", "slot_ranks", "grade_read"),
-    # The facts before the Jev read: the need of the team and each candidate. The read keeps the players worth a claim,
-    # and Claude reads only those, in `kept_players` of judged_waiver.
     "waiver_targets": ("team_need", "candidates"),
 }
 
-# The name of each part of the roster grade, as the managers page names it (packages/managers/site/page/part-names.ts).
 PART_NAMES = {"projection": "Projection Ahead", "production": "Season Production",
               "depth": "Depth And Holes"}
 
-# What each depth word of the slot ranks means (GLOSSARY.md, "Depth"). The slice carries the meaning with the word, so
-# Claude and the Jev check read the same fact.
 DEPTH_MEANINGS = {
     "thin": "a starter slot at this position is a hole",
     "fine": "no spare player inside the starter count past the starters",
@@ -128,11 +122,8 @@ def _worst(grade: ManagerGrade):
 def _slot_rows(snapshot: Snapshot, grade: ManagerGrade, starters: list[Starter], teams: int,
                empty: list[str]) -> list[dict]:
     rows = []
-    # An empty slot now is the weakest spot, whatever the slot rank of its position, so its row comes first.
     for slot in sorted(_worst(grade), key=lambda slot: slot.position not in empty):
         holes = [_name(snapshot, s.player_id) or s.slot for s in starters if s.hole and s.position == slot.position]
-        # The depth word comes from the grade, which counts a starter who is out now. A row with a hole reads "thin", the
-        # word for a hole, so it never reads "fine" or "deep" next to the name of a hole.
         note = slot.depth if not holes else f"thin · hole: {', '.join(holes)}"
         rows.append({"label": slot.position, "value": _of(slot.rank, teams), "note": note, "roster_id": None,
                      "you": False})
@@ -150,8 +141,6 @@ def trade_ideas_fact(snapshot: Snapshot, roster_id: int) -> str | None:
     return f"Offers for your {weak[0]}" if weak else None
 
 
-# The kind of the data block of a personal Topic that shows stats and rows. Every block on the stream names its kind, so
-# the site picks its view from the kind alone.
 ROWS_KIND = "rows"
 
 
@@ -216,8 +205,6 @@ def topic_facts(topic: PersonalTopic, snapshot: Snapshot, roster_id: int, grades
                  "block": bye_grid(snapshot, roster_id, mine)}
     elif topic == "stack_up":
         best = _worst(grade)[-1]
-        # The grade reads the live league, and the grade of the managers page reads the weekly build, so the two can
-        # differ. The slice and the block both say that this one is from today.
         slice_["grade_as_of"] = "today"
         block = {"as_of": "as of today",
                  "fact": f"Grade {grade.letter}, {worst.position} ranks {_of(worst.rank, teams)}",

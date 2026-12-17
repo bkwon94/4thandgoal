@@ -97,6 +97,21 @@ Code, technical names, and quoted output are exempt. Refer to Brian by name.
 
 A `STUCK` reply stops the section and each section stacked on it. Tell Brian the reason.
 
+After the builder commits, and before the smoke run, run one comment pass on the diff of the branch against `<base>`:
+
+1. Start the pstack agent `pstack:comment-sicko` with the Agent tool, `subagent_type: pstack:comment-sicko`, in the worktree.
+   Give it this scope: "The scope is the diff of this worktree against <base>: <the files of git diff --name-only <base>...HEAD>. Judge only the comment lines that the diff adds. Keep each Python docstring."
+   The agent reads no file outside the diff. Reject a delete of a comment line that the diff does not add.
+2. Accept or reject each finding by step 2 of the pstack skill `no-comments`, at `<pstack>/skills/no-comments/SKILL.md`.
+   Reject a delete of a Python docstring. Reject a delete of the "Use it when:" and "Do not use it when:" lines that the lint rule `design/use-lines` needs.
+   Put back each rejected delete with an edit of its file.
+3. If the pass leaves a change or an accepted `MUST KILL` flag, start a fresh builder as in this step.
+   Give it the accepted flags, the files of the Files box, and the base. It fixes each flag inside the Files box only.
+   If its fix changes code, it records again the evidence of each test that the code touches, as step 5 of the brief says.
+   It runs `make check-fast BASE=<base>`, and it commits the deletes and the fixes in one commit.
+
+One round only. Each open flag goes in the PR body. The pass asks Brian nothing.
+
 ## Step 5: the smoke run
 
 Run the smoke run of each section before its Judge. Run one smoke run at a time.
@@ -109,6 +124,23 @@ Run the smoke run of each section before its Judge. Run one smoke run at a time.
 
 Skip the smoke run when the diff has no change under `apps/site/` or `apps/api/` and each test says `Flow: none`.
 A red smoke run gets one fix round. A red smoke run after the fix round stops the section before the Judge. Tell Brian the log.
+
+Then run the property run of the section, after its smoke run and before its Judge (ADR 0049). Run one property run at a time.
+
+1. Run `git diff --name-only <base>...HEAD -- apps/site 'packages/*/site' apps/api` in the worktree. An empty output skips the property run.
+2. Make a temp folder `<tmp>` outside the repo. One trace is 20 to 30 MB.
+3. Run `bin/verify property-run --out <tmp>/desktop --time 3m`.
+4. Then run `bin/verify property-run --out <tmp>/phone --time 3m --width 390 --height 660`.
+5. A clean run prints `Property run: <N> states, 0 violations`, then a last line that starts with `ok:`.
+6. Copy each `run.log` to `.scratch/<run>/evidence/property/desktop.log` and `phone.log`, and commit them. Never commit a `run.trace`.
+
+A red property run stops the section before the Judge and the PR. Read the trace with `bombadil browser inspect <tmp>/<size>/run.trace`
+from `apps/site`. Follow the same actions on `main`.
+
+- If the diff caused the fault, a fresh builder fixes it and adds one fixed test. A property run after the fix proves the fix.
+- If `main` has the same fault, file it in the queue section `Bugs` with `python3 scripts/queue.py add`, and tell Brian.
+
+A second property run with no fix is never the answer to a red run. No CI job runs it, because a run has no seed (ADR 0049).
 
 ## Step 6: the Judge
 

@@ -1,7 +1,3 @@
-/**
- * Tests for the count script tag of the head. It renders only when the client sets usage_code.
- * They read the markup that the static export writes, not the props.
- */
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "bun:test";
 import { UsageScript } from "./usage-script";

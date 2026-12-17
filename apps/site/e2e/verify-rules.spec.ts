@@ -1,10 +1,3 @@
-/**
- * Proves the CLI verify on a real instance of cpc: the launch, Doctor, a browser session in WebKit and in Chromium, a
- * failed action, a second launch, map drive, the smoke run on a green and on a red instance, the count of builds, and the
- * cleanup. The tests share one instance in a temp folder,
- * so they run in order. bin/verify needs Node 24 and the API needs uv. A local runner without them skips the file, and a
- * CI runner without them fails it, so a broken runner of CI cannot hide the tests.
- */
 import { expect, test } from "@playwright/test";
 import { spawnSync } from "node:child_process";
 import {
@@ -44,7 +37,6 @@ function verify(...args: string[]): Run {
   return verifyAt(HOME, ...args);
 }
 
-/* Runs bin/verify with the instance folder home. */
 function verifyAt(home: string, ...args: string[]): Run {
   const start = Date.now();
   const result = spawnSync(VERIFY, args, {
@@ -181,7 +173,6 @@ test("a second launch exits 2, starts no build, and names the cleanup", () => {
   expect(verify("doctor").code).toBe(0);
 });
 
-/* A fixture map with one feature, power-rankings.md, whose recipe holds the given bullets. */
 function fixtureMap(bullets: string[]): string {
   const features = join(HOME, `map-${Date.now()}`, "features");
   mkdirSync(features, { recursive: true });
@@ -318,7 +309,6 @@ const RECORD = join(PROOF, "record");
 const recordLines = (folder: string) =>
   readFileSync(join(folder, "session.txt"), "utf8").trimEnd().split("\n");
 
-/* The lines of the record from the $ line of the command that starts with start, up to the next $ line. */
 function blockOf(lines: string[], start: string): string[] {
   const from = lines.findIndex((line) => line.startsWith(`$ bin/verify ${start}`));
   expect(from, `no $ line for ${start}`).toBeGreaterThanOrEqual(0);
@@ -519,7 +509,6 @@ test("perf: a smoke run of Power rankings on a green instance starts 0 builds", 
 });
 
 test("a smoke run with a red Doctor launches its own instance, stops it, and leaves the red one alone", () => {
-  // The red instance names the live processes of the shared instance, with no export and no source of the build.
   const red = mkdtempSync(join(tmpdir(), "verify-red-"));
   try {
     copyFileSync(join(HOME, "instance.json"), join(red, "instance.json"));

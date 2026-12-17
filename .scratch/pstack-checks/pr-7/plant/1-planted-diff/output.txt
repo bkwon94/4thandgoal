@@ -1,0 +1,5 @@
+$ git status --short scripts/probe.mjs
+--- stdout
+?? scripts/probe.mjs
+--- stderr
+exit code: 0

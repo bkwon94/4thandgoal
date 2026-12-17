@@ -1,0 +1,13 @@
+$ bash -c 'echo '\''export const plantedUnused = 1;'\'' >> apps/site/src/app/site-pages.ts && git diff -- apps/site/src/app/site-pages.ts'
+--- stdout
+diff --git a/apps/site/src/app/site-pages.ts b/apps/site/src/app/site-pages.ts
+index 563a7bb80..b59945492 100644
+--- a/apps/site/src/app/site-pages.ts
++++ b/apps/site/src/app/site-pages.ts
+@@ -43,3 +43,4 @@ export function sitePages(
+ export function clientSitePages(): SitePage[] {
+   return sitePages(clientValues.menu.items, menuLinks, siteLines, clientValues.packages);
+ }
++export const plantedUnused = 1;
+--- stderr
+exit code: 0

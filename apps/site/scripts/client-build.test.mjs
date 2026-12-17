@@ -1,7 +1,3 @@
-/**
- * Tests of the client build: the check of client.toml, the generated files, and the copy of the published data.
- * Each test builds a real client folder in a temp repo, or runs the script on the real clients/cpc folder.
- */
 import { spawnSync } from "node:child_process";
 import {
   cpSync,
@@ -27,8 +23,6 @@ import {
 } from "./client-build.mjs";
 
 const SCRIPT = join(process.cwd(), "scripts", "client-build.mjs");
-// The repo client has the front door on and The Race off. These fixtures turn the front door off, to cover the off
-// path, and The Race on.
 const CPC_TOML = readFileSync(join(REPO_ROOT, "clients", "cpc", "client.toml"), "utf8")
   .replace("front_door = true", "front_door = false")
   .replace("page = false", "page = true");
@@ -40,13 +34,10 @@ afterEach(() => {
   for (const dir of temps.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-/* The packages with an exported schema of package values in the repo. */
 const VALUES_PACKAGES = readdirSync(join(REPO_ROOT, "packages")).filter((name) =>
   existsSync(join(REPO_ROOT, valuesSchemaFile(name))),
 );
 
-/* A temp repo with the exported schemas, one client folder with the given client.toml and the CPC brand and copy,
-   and an empty site app. */
 function tempRepo(toml = CPC_TOML, slug = "cpc", { brand = CPC_BRAND, copy = CPC_COPY } = {}) {
   const root = mkdtempSync(join(tmpdir(), "client-build-"));
   temps.push(root);
@@ -69,13 +60,11 @@ function published(root, slug, path, text = "{}") {
   writeFileSync(file, text);
 }
 
-/* The values that the client build wrote into src/generated/client-values.ts, read back as JSON. */
 function clientValuesOf(site) {
   const text = readFileSync(join(site, "src", "generated", "client-values.ts"), "utf8");
   return JSON.parse(text.slice(text.indexOf("= {") + 2, text.lastIndexOf("}") + 1));
 }
 
-/* Each generated route file under src/app/, as a path from src/app/, sorted. */
 function routeFiles(site) {
   const app = join(site, "src", "app");
   return readdirSync(app, { recursive: true, withFileTypes: true })
@@ -129,7 +118,6 @@ describe("the client build", () => {
     const repo = tempRepo();
     published(repo.root, "cpc", "2026/week-06/page.json");
     published(repo.root, "cpc", "2026/managers.json");
-    // A waiver file with no waiver in the list must still give no waiver route.
     published(repo.root, "cpc", "2026/week-06/waiver.json");
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
@@ -138,7 +126,6 @@ describe("the client build", () => {
       "(client)/[season]/managers/page.tsx",
       "(client)/[season]/page.tsx",
       "(client)/analyze/page.tsx",
-      // The front door is off, so the build writes its hidden route (ticket 43).
       "(client)/ask/page.tsx",
       "(client)/rankings/page.tsx",
     ]);
@@ -166,7 +153,6 @@ describe("the client build", () => {
     );
     expect(sources.length).toBeGreaterThan(0);
     for (const source of sources) expect(packages).toContain(source);
-    // The client still takes sim, so its home page keeps the Announcement of the season sim.
     expect(registry).toContain("export const homeBanners: HomeBanner[] = [simHomeBanner];");
   });
 
@@ -259,9 +245,7 @@ describe("the client build", () => {
   });
 
   it("gives the home page the analyzer tool through the registry only when the list takes analyzer", () => {
-    // The Tools chapter shows the analyzer row first, then the managers row, whatever the order of the list.
     const taken = tempRepo();
-    // The build runs before the Lock, because a build after it leaves the analyzer out.
     buildClient({ ...taken, now: Date.parse("2026-11-23T12:00:00-05:00") });
     const withAnalyzer = readFileSync(join(taken.site, "src", "generated", "registry.ts"), "utf8");
     expect(withAnalyzer).toContain(
@@ -271,7 +255,6 @@ describe("the client build", () => {
       "export const homeTools: HomeTool[] = [analyzerHomeTool, managersHomeTool];",
     );
 
-    // A client that omits analyzer has no [values.analyzer] table, because a table of a package off the list fails.
     const omitted = tempRepo(
       CPC_TOML.replace('"analyzer", ', "")
         .replaceAll('  { package = "analyzer", label = "Trade Analyzer" },\n', "")
@@ -348,7 +331,6 @@ describe("the client build", () => {
   });
 
   it("lists the home chapter of each package of the client in the order of the home page", () => {
-    // The list puts week first, but the home page shows the midseason report, then the rankings, then the weeks.
     const repo = tempRepo();
     buildClient(repo);
     const registry = readFileSync(join(repo.site, "src", "generated", "registry.ts"), "utf8");
@@ -425,7 +407,6 @@ describe("the client build", () => {
       'export { default, generateStaticParams, generateMetadata } from "@/app/_routes/midseason/page";',
     );
     expect(route).toContain("export const dynamicParams = false;");
-    // The registry imports the menu link of each package. The shell leaves out the report item, and keeps the sim item.
     const registry = readFileSync(join(repo.site, "src", "generated", "registry.ts"), "utf8");
     expect(registry).toContain(
       'import { menuLink as midseasonMenuLink } from "@/app/_routes/midseason/menu";',
@@ -445,7 +426,6 @@ describe("the client build", () => {
     ].join("\n");
     const repo = tempRepo(toml, "sim-page");
     published(repo.root, "sim-page", "2026/week-10/page.json");
-    // The season file of the midseason replay is no week sim file, so it gives no sim route.
     published(repo.root, "sim-page", "2026/sim.json");
     buildClient(repo);
     expect(routeFiles(repo.site)).toEqual([
@@ -487,7 +467,6 @@ describe("the client build", () => {
     expect(registry).toContain(
       'import { homeSection as midseasonHomeSection } from "@/app/_routes/midseason/home";',
     );
-    // The tile sits in the middle place, so it comes before the Power Rankings chapter.
     const list = registry.slice(registry.indexOf("export const homeSections: HomeSections = ["));
     expect(list.split("\n").slice(1, 4)).toEqual([
       "  midseasonHomeSection,",
@@ -574,7 +553,6 @@ describe("the client build", () => {
       firstSeason: 2026,
       leagueId: "2",
     });
-    // The 2026 managers file keeps its routes after 2027 starts, so a 2026 page still links to them.
     expect(routeFiles(repo.site)).toContain("(client)/[season]/managers/page.tsx");
   });
 
@@ -670,7 +648,6 @@ describe("the client build", () => {
     });
   });
 
-  /* The items of the menu with the front door on (AT-48), with the sim page of season-sim (AT-50). */
   const FRONT_DOOR_MENU = {
     items: [
       { page: "home", label: "Home" },
@@ -682,8 +659,6 @@ describe("the client build", () => {
     ],
   };
 
-  /* A temp repo with the client.toml of the client `slug` of the repo. The file has the front door on; `on` false turns it off.
-     The file has The Race off; `race` true turns it on. */
   function repoClient(slug, on, race = false) {
     const toml = readFileSync(join(REPO_ROOT, "clients", slug, "client.toml"), "utf8");
     expect(toml, slug).toContain("front_door = true");
@@ -703,7 +678,6 @@ describe("the client build", () => {
         { package: "managers", label: "Managers" },
         { package: "analyzer", label: "Trade Analyzer" },
       ],
-      // NorCal has no menu items, so its menu takes Home, then the package list.
       norcal: [
         { page: "home" },
         { package: "week" },
@@ -855,7 +829,6 @@ describe("the client build", () => {
     const toml = CPC_TOML.slice(0, CPC_TOML.indexOf("# Each item names"));
     const repo = tempRepo(toml);
     buildClient(repo);
-    // The menu values keep midseason and sim, but the shell gives them no menu item.
     expect(clientValuesOf(repo.site).menu).toEqual({
       items: [
         { page: "home" },
@@ -912,7 +885,6 @@ describe("the client build", () => {
     expect(theme).toContain("--color-page: #f4f4f4;");
     expect(theme).toContain("--color-ink: #141414;");
     expect(css.slice(css.indexOf(".dark {"))).toContain("--color-page: #141414;");
-    // The fonts and the radii belong to the look in globals.css, so the brand CSS writes none.
     expect(css).not.toMatch(/--(font|radius)-/);
     expect(css).not.toContain("@font-face");
   });
@@ -980,7 +952,6 @@ describe("the client build", () => {
     rmSync(join(repo.root, "clients", "cpc", "assets", "logo.png"));
     buildClient(repo);
     expect(clientValuesOf(repo.site).brand.logo).toBeNull();
-    // The logo of the earlier build goes, so the export never holds the logo of another client.
     expect(existsSync(join(repo.site, "public", "brand", "logo.png"))).toBe(false);
   });
 
@@ -1012,10 +983,8 @@ describe("the client build", () => {
     );
     const config = JSON.parse(rest.join("\n"));
     expect(config.name).toBe("cpc");
-    // The path is relative to the config file, so it names the out/ folder of the site build.
     expect(join(repo.site, config.assets.directory)).toBe(join(repo.site, "out"));
     expect(config.assets.not_found_handling).toBe("404-page");
-    // Brian adds the Custom Domain in the dashboard, so the config holds no Worker script and no route.
     expect(config).not.toHaveProperty("main");
     expect(config).not.toHaveProperty("routes");
     expect(config).not.toHaveProperty("route");

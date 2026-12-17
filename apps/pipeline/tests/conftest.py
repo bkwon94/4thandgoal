@@ -41,7 +41,7 @@ def pytest_configure(config):
     config.stash[_SHARD] = shard_of_env(os.environ.get(SHARD_ENV))
 
 
-# trylast puts the split after the -m filter, so the shards split only the tests that run, and their sizes differ by 1.
+# WARNING: pytest must run this hook after the -m filter, so trylast makes the shards split only the selected tests.
 @pytest.hookimpl(trylast=True)
 def pytest_collection_modifyitems(config, items):
     """Keep only the tests of the shard that PYTEST_SHARD names, such as "1/2". CI runs the parallel tests in a matrix
@@ -61,7 +61,6 @@ def build_bundle(*args, **kwargs):
 
     return build(*args, **kwargs)
 
-# The trend reason gives share percents and the air yards per target, such as "52%" and "6.1 air yards per target".
 _TREND_NUMBERS = re.compile(r"\b\d+%|\b\d+\.\d air yards per target")
 
 
@@ -87,19 +86,13 @@ def with_carries(snap, player_id: str, carries: dict[int, float]):
     return snap.model_copy(update={"stats": snap.stats.model_copy(update={"weeks": weeks})})
 
 
-# The week 6 players file holds the rostered players only, so the free agent tests add these. Each back has a stat
-# line in the saved weeks but 80001, so each but 80001 has a position rank. The status fields follow Sleeper.
 FREE_AGENTS = {
-    # Achane is Inactive with no out tag, so the waiver pool leaves him out.
     "9226": {"full_name": "De'Von Achane", "position": "RB", "team": "MIA", "status": "Inactive", "active": True},
-    # Rodriguez is on injured reserve with no out tag, so the waiver pool leaves him out.
     "10219": {"full_name": "Chris Rodriguez", "position": "RB", "team": "JAX", "status": "Injured Reserve",
               "active": True},
     "9225": {"full_name": "Tank Bigsby", "position": "RB", "team": "PHI", "status": "Active", "active": True},
-    # Perine is Inactive and out, so the waiver pool keeps him as a stash.
     "4147": {"full_name": "Samaje Perine", "position": "RB", "team": "CIN", "status": "Inactive", "active": True,
              "injury_status": "IR"},
-    # Gainwell has no NFL team, so the waiver pool leaves him out.
     "7567": {"full_name": "Kenny Gainwell", "position": "RB", "team": None, "status": "Active", "active": True},
     "80001": {"full_name": "No Line Back", "position": "RB", "team": "KC", "status": "Active", "active": True},
     "2505": {"full_name": "Darren Waller", "position": "TE", "team": "CAR", "status": "Active", "active": True},
@@ -172,8 +165,6 @@ def fixture_history_root() -> Path:
     return Path(__file__).parent / "fixtures" / "2026" / "history"
 
 
-# Each week 6 bundle below takes about 1.3 s to build, and more than 100 tests take one. Each worker builds each bundle
-# once, and each test gets a deep copy, so no test sees a change that another test makes to its bundle.
 _WEEK_6_BUNDLES: dict[str, object] = {}
 
 
@@ -195,7 +186,6 @@ def hbundle(fixture_raw_dir, fixture_history_root):
 
 
 def _window(raw, h):
-    # The window ends at noon on purpose. It keeps the Tuesday trade as the sixth trade, the only late trade in the fixture.
     return trades_for_week(parse_trades(raw.transactions), h.weeks[5].trades,
                            default_cutoff(date(2026, 9, 9), 6, ET), datetime(2026, 10, 20, 12, 0, tzinfo=ET))
 
@@ -241,7 +231,6 @@ def fixture_nflverse_dir() -> Path:
 @pytest.fixture
 def nfl_week6(fixture_nflverse_dir, fixture_raw_dir, tmp_path) -> NflverseWeek:
     raw = load_raw(fixture_raw_dir)
-    # The fetch raises, so the test fails if the code tries the network instead of the cache.
     def no_network(url):
         raise AssertionError(f"network call to {url}")
     cache = tmp_path / "nflverse"
@@ -253,12 +242,8 @@ def nfl_week6(fixture_nflverse_dir, fixture_raw_dir, tmp_path) -> NflverseWeek:
                          scoring=raw.league.scoring_settings)
 
 
-# The week 6 fixture has no kickoff times, so the game story tests set their own. Every team plays the early Sunday
-# games but New England and San Francisco, which play on Monday night. Then matchup 3 flips on Monday: Amon-Ra Dawg
-# Your Team leads by 12.24 after Sunday, and Drake Maye (NE) and the 49ers defense win it for Maye d'force B with U.
 STORY_SUNDAY = datetime(2026, 10, 18, 13, 0, tzinfo=ET)
 STORY_MONDAY = datetime(2026, 10, 19, 20, 15, tzinfo=ET)
-# Ladd McConkey (M5) is listed Out with a concussion in the fixture, so he gets the injury play.
 STORY_PLAY = InjuryPlay(quarter=1, clock="03:06", away="LAC", home="KC")
 
 
@@ -296,8 +281,7 @@ def saved_repo(tmp_path, week):
 @pytest.fixture(scope="module")
 def week_8(tmp_path_factory):
     """The week 8 bundle from the saved week 8 data, with the saved week 7 odds as the odds before."""
-    # The import sits here, not at the top: the API tests load this file, and the API env holds no waiver package, which
-    # the build imports. Only the pipeline tests take this fixture.
+    # WARNING: The API uv env lacks the waiver and midseason packages, so a top-level import here breaks the API tests.
     from cornerstone.pipeline import make_bundle
 
     repo = saved_repo(tmp_path_factory.mktemp("repo"), 8)
@@ -305,13 +289,9 @@ def week_8(tmp_path_factory):
     return bundle
 
 
-# The midseason build of CPC week 8 takes about 3 s, and most midseason tests only read what it writes. Each fixture
-# below builds once per session, or once per xdist worker, for one set of inputs. The tests that only read the build
-# share it. A test that writes or changes the build folder keeps its own build in `tmp_path`.
 @pytest.fixture(scope="session")
 def cpc_midseason(tmp_path_factory):
     """The client and the midseason.json of one CPC week 8 build with a writer that fails each call, at 500 runs."""
-    # The import sits here, not at the top: the API tests load this file, and the API env holds no midseason package.
     from test_midseason import CPC_PROVIDER, _call, _cpc_week_8, build_week_8
 
     client = _cpc_week_8(tmp_path_factory.mktemp("cpc-midseason"))

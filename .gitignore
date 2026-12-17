@@ -8,6 +8,8 @@ out
 __pycache__/
 # The own env of make -C apps/api api-evidence, beside the shared .venv. See apps/api/Makefile.
 .venv-api-evidence/
+# The own env of the playoff states of bin/verify. See apps/site/scripts/verify/season-state.mjs.
+.venv-season-state/
 # The caches of the NFL data and of the API results. Each run fills them again.
 data/nfl/cache/
 data/cache/
@@ -30,3 +32,5 @@ data/*/*.sqlite*
 data/ask/
 # Hypothesis writes its example database here when a property test runs.
 .hypothesis/
+# make mutation of a package writes its mutated copy and its results here.
+mutants/

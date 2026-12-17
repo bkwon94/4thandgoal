@@ -1,7 +1,3 @@
-/**
- * The Trade block strip of Find mode: one row of the asker's QB, RB, WR, and TE, where a tap puts a player on the
- * block or takes him off, up to 3. The block players lead the strip in the order of the taps. The finder holds the block.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -15,26 +11,18 @@ import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import { cn } from "@cpc/design/lib/utils";
 import type { TeamPlayer } from "../lib/api";
 
-/* The find route takes at most 3 block players. */
-export const BLOCK_MAX = 3;
+const BLOCK_MAX = 3;
 
-// The reason line of a 4th tap. It names the rule and the way out, in plain words.
 const BLOCK_FULL = `Your block holds ${BLOCK_MAX} players. Take one off to add another.`;
-// The line of an empty block. The empty block sets no rule, so the search may send any player.
 const BLOCK_EMPTY = "No one on the block. The search can offer any of your players.";
 
-// The chart lists only these positions, so no trade can send a kicker or a defense, and the strip never lists one.
 const POSITIONS = ["QB", "RB", "WR", "TE"];
 
-// The shake of a refused tap, after the error state of transitions.dev: two large and two small swings of 6 px and
-// 4 px over 0.4 s. Each refused tap mounts the line again, so it shakes again and the live region reads it again.
 const SHAKE = [0, -6, 6, -4, 4, 0];
 
-// A critically damped spring, as apple-design advises for a move that no flick started: it settles with no bounce.
 const PIN_SPRING = { type: "spring", duration: 0.4, bounce: 0 } as const;
 
-/* The players the strip lists: the QB, RB, WR, and TE of the roster, in that position order, then by name. */
-export function blockRoster(players: TeamPlayer[]): TeamPlayer[] {
+function blockRoster(players: TeamPlayer[]): TeamPlayer[] {
   return players
     .filter((player) => POSITIONS.includes(player.position))
     .sort(
@@ -44,10 +32,8 @@ export function blockRoster(players: TeamPlayer[]): TeamPlayer[] {
     );
 }
 
-/* A name suffix is no part of a last name, so "Kenneth Walker III" gives "Walker". */
 const SUFFIX = /\s+(?:Jr|Sr)\.?$|\s+(?:II|III|IV|V)\.?$/;
 
-/* The last name of a player, so a headshot of 64 px holds his name below it. */
 export function lastName(name: string): string {
   const parts = name.replace(SUFFIX, "").split(" ");
   return parts.length > 1 ? parts.slice(1).join(" ") : parts[0];
@@ -59,29 +45,21 @@ export function TradeBlock({
   onBlockChange,
   disabled,
 }: {
-  // The whole roster of the asker. The strip lists only its QB, RB, WR, and TE.
   players: TeamPlayer[];
-  // The player ids on the block, in the order of the taps.
   blockIds: string[];
   onBlockChange: (blockIds: string[]) => void;
   disabled: boolean;
 }) {
   const off = useMotionOff();
   const viewport = useRef<HTMLDivElement>(null);
-  // A 4th tap sets the reason. Any change of the block clears it, so the line names only the tap the reader just made.
-  // It counts each refused tap, so each one replays the shake of the reason line. 0 means no refused tap.
   const [refused, setRefused] = useState(0);
   const roster = blockRoster(players);
   const full = blockIds.length >= BLOCK_MAX;
   const onBlock = blockIds.flatMap((id) => roster.filter((player) => player.player_id === id));
-  // The block players lead in the order of the taps, then the rest of the roster in its own order.
   const order = [...onBlock, ...roster.filter((player) => !blockIds.includes(player.player_id))];
-  // A new block player sets it, so the commit of that tap scrolls the strip back to its start.
   const pinned = useRef(false);
 
-  // The strip scrolls back after Framer Motion has read the old place of each item and before it reads the new one.
-  // So each item glides from where the reader saw it, and the player never jumps the other way under the thumb, as it
-  // does when a smooth scroll runs under the spring. The scroll itself is instant: the spring of each item is the motion.
+  // WARNING: Framer Motion measures layout before this layout effect, so the scroll must stay instant here, or each block item jumps backward under the spring.
   useLayoutEffect(() => {
     if (!pinned.current || !viewport.current) return;
     pinned.current = false;
@@ -98,8 +76,6 @@ export function TradeBlock({
       return;
     }
     if (full) {
-      // A refused 4th tap shows the 3 players it names, so the strip scrolls back to its start. Nothing moves in the
-      // strip, so the viewport scrolls smoothly unless motion is off, through its class.
       if (viewport.current) viewport.current.scrollLeft = 0;
       setRefused((count) => count + 1);
       return;
@@ -124,8 +100,6 @@ export function TradeBlock({
           {blockIds.length} of {BLOCK_MAX}
         </span>
       </div>
-      {/* The strip runs to the edges of the hero. The mask fades both ends, so a cut headshot says "scroll for more".
-          The viewport of the ScrollArea is the native scroller, and it hides the scrollbar itself. */}
       <ScrollArea className="-mx-hero-x">
         <ScrollAreaViewport
           ref={viewport}
@@ -154,7 +128,6 @@ export function TradeBlock({
                       aria-label={`${player.name}, ${player.position}`}
                       className="press group/item gap-sp-1 rounded-card py-sp-1 focus-visible:outline-accent flex w-[64px] cursor-pointer flex-col items-center outline-none focus-visible:outline-2 focus-visible:outline-solid aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
                     >
-                      {/* A player past the cap dims only his headshot, so his name keeps full contrast. */}
                       <span
                         className={cn(
                           "relative transition-opacity duration-150 ease-out",
@@ -180,7 +153,6 @@ export function TradeBlock({
                           <CheckIcon className="size-sp-3" strokeWidth={3} />
                         </span>
                       </span>
-                      {/* A pointer that rests on a player lifts his name to full ink, so a mouse sees what a click picks. */}
                       <span
                         className={cn(
                           "text-label w-full truncate text-center leading-tight font-bold transition-[color] duration-150 ease-out",

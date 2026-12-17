@@ -1,7 +1,3 @@
-/**
- * The trade card: the two sides of a trade, a bar of the projected points for the rest of the season for each player,
- * a tug bar of the two totals, and the Lean at the close. Trade ideas hold one row per offer, and the first one opens.
- */
 "use client";
 
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@cpc/design/ui/collapsible";
@@ -39,7 +35,6 @@ const tradeOfferSchema = z.object({
   sides: z.array(cardSideSchema),
 });
 
-/* The trade card as the API sends it. The analyzer gives the Lean, the Case, and the Bullets. The card adds no grade. */
 export const tradeBlockSchema = z.object({
   kind: z.literal("trade"),
   offers: z.array(tradeOfferSchema),
@@ -48,7 +43,6 @@ export type TradeBlock = z.infer<typeof tradeBlockSchema>;
 export type TradeOffer = z.infer<typeof tradeOfferSchema>;
 type CardSide = z.infer<typeof cardSideSchema>;
 
-/* A yes leans in the accent and a no in the plain ink, as on the Trade page. */
 const LEAN_COLOR: Record<Lean, string> = {
   "Send it": "text-accent-ink",
   "Lean yes": "text-accent-ink",
@@ -58,12 +52,10 @@ const LEAN_COLOR: Record<Lean, string> = {
 };
 
 const points = (value: number) => value.toFixed(1);
-/* The side that gets more points wins the red. A tie lights neither side. */
 const wins = (side: CardSide, sides: CardSide[]) =>
   sides.every((other) => other === side || side.total > other.total);
 const sideLabel = (side: CardSide) => (side.yours ? "You get" : `${side.team} gets`);
 
-/* The card as one short line of plain text, so the turn of the Answer carries it. */
 export function tradeBlockText(block: TradeBlock): string {
   const offers = block.offers.map((offer) => {
     const sides = offer.sides
@@ -85,8 +77,6 @@ function Caps({ children }: { children: ReactNode }) {
   );
 }
 
-/* A bar that grows from its left end. A live card grows each bar on the stagger of its rows. Reduced motion and a kept
-   card show the bar at its size. */
 function Bar({
   share,
   lit,
@@ -114,7 +104,6 @@ function Bar({
   );
 }
 
-/* One side: the players it gets, each with a bar of his points against the most points on the card. */
 function SideList({
   side,
   lit,
@@ -160,7 +149,6 @@ function SideList({
   );
 }
 
-/* The tug bar of the two totals: Your side pulls from the left and the other side from the right. */
 function Tug({ sides, live }: { sides: CardSide[]; live: boolean }) {
   const [left, right] = sides;
   const sum = sides.reduce((total, side) => total + side.total, 0);
@@ -217,8 +205,6 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-/* The Case and the top Bullets of a trade check, behind one row that opens in place. The detail under the row opens
-   taller in place and comes into focus from a soft blur, in the grow panel. Reduced motion opens it at once. */
 function WhyRow({ offer }: { offer: TradeOffer }) {
   const [open, setOpen] = useState(false);
   return (
@@ -239,8 +225,6 @@ function WhyRow({ offer }: { offer: TradeOffer }) {
   );
 }
 
-/* The full card of one trade: the two sides, the tug bar, the Case and the Bullets, the action, and the Lean last. A
-   trade check opens its Case behind a row. An offer of trade ideas sits in an open row already, so its Bullets show. */
 function OfferBody({
   offer,
   live,
@@ -293,7 +277,6 @@ function OfferBody({
   );
 }
 
-/* One offer of trade ideas as a row: the partner and the gist, and the full card under it when open. */
 function OfferRow({
   offer,
   open,
@@ -332,8 +315,6 @@ function OfferRow({
   );
 }
 
-/* The trade card. A trade check shows its one trade in full. Trade ideas show a row per offer, and the first row opens
-   on arrival; a tap opens or closes any other row. `action` gives the link of each trade, such as the Trade page. */
 export function TradeBlockView({
   block,
   live,

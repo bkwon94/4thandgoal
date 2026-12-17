@@ -1,9 +1,3 @@
-/**
- * The rule on new Python: a script under scripts/ or bin/ is a .mjs file with a bun:test test, and Node runs it.
- * The Python files of KEPT stay until a change moves them. A test test_<name>.py of a kept <name>.py passes.
- * A kept name with no file is an offense, so the list gets shorter with each delete.
- * Run `node scripts/python-rule.mjs`. The exit code is 1 on an offense.
- */
 import { readdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

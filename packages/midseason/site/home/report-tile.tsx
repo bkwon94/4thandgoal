@@ -1,10 +1,6 @@
-/**
- * The report tile of the home page: one big fact of the midseason report and a link to it, in the shape of the R3 tile.
- * The home page shows it after the takeover ends, for the rest of the season.
- */
 import type { Midseason } from "../schema/midseason-types";
 
-/* The whole card is one link, so the tap target is the card. The arrow is drawn, because axe cannot read the contrast of a glyph. */
+// WARNING: axe gives no contrast verdict on a lone arrow glyph and the floor fails, so the arrow stays an SVG.
 export function ReportTile({ report, href }: { report: Midseason; href: string }) {
   const { label, value, note } = report.tile;
   return (

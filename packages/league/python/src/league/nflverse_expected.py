@@ -9,10 +9,8 @@ from league.models import ExpectedGame, ExpectedPoints
 from league.nflverse_rows import _number, _rows
 from league.numbers import r2
 
-# The file scores full PPR: 1 point per reception and -2 per interception.
 FILE_REC = 1.0
 FILE_PASS_INT = -2.0
-# The expected window: the last games a player played. Fewer games than the minimum give no window gap.
 WINDOW_GAMES = 3
 WINDOW_MIN_GAMES = 2
 
@@ -67,7 +65,6 @@ def read_expected(path: Path, games: Path, season: int, week: int, scoring: dict
             continue
         played.setdefault(pid, []).append(ExpectedGame(
             week=int(row["week"]), game_id=row["game_id"], expected=r2(float(_expected(row, scoring)))))
-    # The file lists the games of a player out of week order. The reader alone cuts the window to the last games.
     return ExpectedPoints(through_week=through, players={
         pid: sorted(player, key=lambda g: g.week)[-window if window else None:]
         for pid, player in sorted(played.items())})
@@ -80,7 +77,6 @@ def window_gap(games: list[ExpectedGame], actual: dict[int, float]) -> float | N
     league's actual points of the player by week. A game with no actual points does not count, and fewer than
     WINDOW_MIN_GAMES games with them give None.
     """
-    # The gaps sum on exact decimals, so a float error cannot move a half down before the function rounds it.
     gaps = [Decimal(str(actual[g.week])) - Decimal(str(g.expected)) for g in games if g.week in actual]
     if len(gaps) < WINDOW_MIN_GAMES:
         return None

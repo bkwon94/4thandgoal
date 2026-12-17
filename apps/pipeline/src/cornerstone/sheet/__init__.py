@@ -28,8 +28,6 @@ from week.sheet import (
     write_bundle,
 )
 
-# The chapter source of each package that gives the week a chapter or the odds, by package name. The rankings package
-# gives its chapter, and the sim package gives the odds (ADR 0037). A client that omits a package gets nothing from it.
 CHAPTER_SOURCES: dict[str, ChapterSource] = {"rankings": RANKINGS, "sim": SIM_ODDS}
 
 

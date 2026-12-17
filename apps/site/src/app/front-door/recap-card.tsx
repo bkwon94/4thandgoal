@@ -1,7 +1,3 @@
-/**
- * The recap card of Week recap, in the Ledger look: the score and the place, a strip with a mark for each team, the top
- * scorer of Your team against his projection, and the first sentence of the recap. Its schema is in lib/data/blocks/.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -10,19 +6,15 @@ import { useMotionOff } from "@cpc/design/hooks/use-motion-off";
 import type { RecapBlock } from "@/lib/data/blocks/recap-schema";
 import { SLOW, STAGGER, VERY_SLOW, fadeIn, riseIn } from "./motion";
 
-/* The marks sit inside 4% to 96% of the strip, so the end marks never touch the edge of the card. */
 const EDGE = 4;
-/* A label over a mark stays inside 12% to 88%, so a label at the top or the bottom score never runs off the card. */
 const LABEL_EDGE = 12;
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
-/* The place of a score on the strip, in percent of its width, from the lowest score to the highest. */
 function placeOf(score: number, low: number, high: number): number {
   return high === low ? 50 : EDGE + ((100 - 2 * EDGE) * (score - low)) / (high - low);
 }
 
-/* The result of the game of Your team, in words, such as "Won vs Teehee". */
 function resultOf(block: RecapBlock): string | null {
   if (block.opponent === null || block.opponent_score === null) return null;
   const word =
@@ -34,9 +26,6 @@ function resultOf(block: RecapBlock): string | null {
   return `${word} vs ${block.opponent}`;
 }
 
-/* The strip: one mark per team on a line from the lowest score to the highest. The mark of Your team is red and tall,
-   the rest are gray. A dashed tick marks the median, only in a league that plays the median game. The marks grow up
-   from the line, low score first, so the eye ends on the high end; with motion off they only fade in. */
 function Strip({ block, live }: { block: RecapBlock; live: boolean }) {
   const off = useMotionOff();
   const scores = block.strip.map((mark) => mark.score);
@@ -52,12 +41,10 @@ function Strip({ block, live }: { block: RecapBlock; live: boolean }) {
           transition: fadeIn(SLOW, 0.15 + index * STAGGER),
         }
       : {};
-  // The marks grow low to high, so the strip reads left to right as the eye does.
   const lowFirst = [...block.strip].reverse();
   return (
     <div className="gap-sp-1 flex flex-col">
       <div role="img" aria-label={label} className="relative h-14">
-        {/* The "You" label sits over the red mark, so the mark of Your team reads in words and not by color alone. */}
         <span
           aria-hidden
           className="text-meta tracking-caps text-accent-ink absolute top-0 -translate-x-1/2 font-mono leading-tight font-semibold uppercase"
@@ -93,7 +80,6 @@ function Strip({ block, live }: { block: RecapBlock; live: boolean }) {
           />
         ))}
       </div>
-      {/* The scale: the lowest and the highest score at the ends, and the median under its tick. */}
       <div className="text-meta text-mute relative h-4 font-mono leading-tight tabular-nums">
         <span className="absolute left-0">{num(low)}</span>
         {block.median !== null && (

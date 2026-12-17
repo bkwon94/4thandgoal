@@ -1,14 +1,9 @@
-/**
- * Tests for the comparison block of a typed "Start A or B?": a pair of bars for each fact, the winning side in red, a dot
- * on each cited fact, and the pick, from the stream that the API recorded for "Start Golden or Mumpfield?".
- */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { UIMessage } from "ai";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, mock } from "bun:test";
 
-/* The test sets the reduced-motion switch for each case, and each test sets it back to off at its end. */
 const motion = { off: false };
 mock.module("@cpc/design/hooks/use-motion-off", () => ({ useMotionOff: () => motion.off }));
 
@@ -16,7 +11,6 @@ const { ComparisonView, comparisonText } = await import("./comparison-block");
 const { answerBlockOf, blockText } = await import("./answer-block");
 const { personalViewOf, shownBlock } = await import("./personal-stream");
 
-/* The `data-block` parts of the recorded stream: the block from code first, then the block after the check. */
 function recordedParts() {
   return readFileSync(
     join(__dirname, "..", "..", "fixtures", "personal-answer", "start-sit-compare.sse"),
@@ -36,7 +30,6 @@ function checked() {
   return block;
 }
 
-/* The style of each box of the block that moves, blurs, or scales as it enters. */
 function moved(root: HTMLElement) {
   return [root, ...root.querySelectorAll<HTMLElement>("*")].filter((box) =>
     /blur\((?!0)|translate|scale/.test(`${box.style.filter} ${box.style.transform}`),
@@ -86,7 +79,6 @@ describe("the comparison block", () => {
     expect(bars[0].className).toContain("origin-right");
     expect(bars[1].className).not.toContain("bg-accent");
     expect(bars[1].className).toContain("origin-left");
-    // Each fact reds only the side that wins it.
     for (const fact of block.facts) {
       const red = [
         ...document.querySelectorAll<HTMLElement>(`[data-fact="${fact.key}"] [data-side]`),

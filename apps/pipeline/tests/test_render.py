@@ -229,7 +229,6 @@ def test_each_side_of_a_next_week_game_writes_its_byes(dbundle, tmp_path):
     game = next(g for g in data["next"] if (g["a"]["roster_id"], g["b"]["roster_id"]) == (5, 12))
     assert game["b"]["byes"][0] == {"player_id": "7523", "name": "Trevor Lawrence", "position": "QB", "key": True}
     assert len(game["b"]["byes"]) == 5 and game["b"]["name"] == "Amon-Ra Dawg Your Team"
-    # Return of T Mac has nobody on bye, so its list is empty.
     quiet = next(g for g in data["next"] if g["b"]["roster_id"] == 8)
     assert quiet["b"]["byes"] == []
     assert data["schema_version"] == 2
@@ -252,7 +251,6 @@ def test_a_position_with_no_starters_keeps_its_board(fixture_raw_dir, tmp_path):
 
 
 def test_a_league_with_no_def_slot_has_no_def_board_and_no_def_leader(fixture_raw_dir):
-    # The roster slots set the leader positions. The CPC week 6 lines run in a league with no DEF slot here.
     slots = tuple(slot for slot in CLIENT.settings.roster_slots if slot != "DEF")
     client = CLIENT.model_copy(update={"settings": CLIENT.settings.model_copy(update={"roster_slots": slots})})
     b = build_bundle(parse_week(load_raw(fixture_raw_dir)), news=lambda pid: [], client=client)
@@ -344,7 +342,6 @@ def test_trade_context_gives_each_player_a_name_and_a_headshot(tbundle):
     hampton = next(p for p in sides[12]["players"] if p["name"] == "Omarion Hampton")
     assert hampton == {"name": "Omarion Hampton", "headshot": "headshots/12507.png"}
     montgomery = next(p for p in sides[4]["players"] if p["name"] == "David Montgomery")
-    # A player with no saved headshot gets the default silhouette.
     assert montgomery == {"name": "David Montgomery", "headshot": "../../images/headshot-default.svg"}
 
 
@@ -416,7 +413,6 @@ def test_render_week_writes_page_json_with_the_context(tbundle, tmp_path):
 def test_page_json_holds_the_whole_context(tbundle, tmp_path):
     page = render_week(tbundle, _blurbs(tbundle), tmp_path, _fake_png)
     written = _page(page)
-    # The saved-file lookups read the images on disk, so they do not copy the writer's own paths.
     context = build_context(
         tbundle, _blurbs(tbundle), _saved_avatars(tbundle, page.parent), _saved_headshots(tbundle, page.parent),
     )
@@ -485,19 +481,15 @@ def test_rankings_file_puts_the_blurb_in_the_current_week_and_keeps_past_weeks(
     render_rankings(history, 2026, teams, tmp_path, 5, _rankings_blurb((1, "Week 5 one."), (2, "Week 5 two.")))
     out = render_rankings(history, 2026, teams, tmp_path, 6, _rankings_blurb(
         (1, "First."), (2, "Second."), (1, "Again."),
-        # A sentence with no roster tag has no row to go in.
         (None, "Lost."),
     ))
     blurbs = _blurbs_by_week(out)
-    # Each sentence is the shape the site reads: the text and its fact IDs, with no roster tag.
     assert blurbs[6][1] == [{"text": "First.", "fact_ids": ["PR.1"]}, {"text": "Again.", "fact_ids": ["PR.1"]}]
     assert blurbs[6][2] == [{"text": "Second.", "fact_ids": ["PR.1"]}]
     assert blurbs[6][3] == []
-    # The past week keeps the blurb of the last file, and a week with no saved blurb keeps an empty list.
     assert blurbs[5][1] == [{"text": "Week 5 one.", "fact_ids": ["PR.1"]}]
     assert blurbs[5][2] == [{"text": "Week 5 two.", "fact_ids": ["PR.1"]}]
     assert all(b == [] for week in (1, 2, 3, 4) for b in blurbs[week].values())
-    # A file with no blurb for the current week keeps every week's blurb as it was.
     assert _blurbs_by_week(render_rankings(history, 2026, teams, tmp_path, 6)) == blurbs
 
 
@@ -523,11 +515,9 @@ def test_rankings_file_puts_the_odds_on_the_current_week_only(fixture_raw_dir, f
     data = json.loads(out.read_text(encoding="utf-8"))
     assert data["schema_version"] == 1
     week6 = {row["roster_id"]: row for row in data["weeks"][-1]["rows"]}
-    # The object is the shape the site reads: whole numbers, a seed or null, and a status.
     assert week6[1]["odds"] == {"playoff": 40, "bye": 10, "seed": None, "status": "in"}
     assert week6[2]["odds"]["status"] == "out"
     assert week6[3]["odds"]["status"] == "open"
-    # A past week has no odds key at all, not a null.
     assert all("odds" not in row for w in data["weeks"][:-1] for row in w["rows"])
 
 
@@ -538,9 +528,7 @@ def test_rankings_file_keeps_the_saved_odds_when_a_rerun_has_none(fixture_raw_di
     render_rankings(history, 2026, teams, tmp_path, 5, odds=_odds_of(teams, 60))
     out = render_rankings(history, 2026, teams, tmp_path, 6, odds=_odds_of(teams, 40))
     odds = _odds_by_week(out)
-    # The rerun for week 6 keeps the week 5 odds of the last file, so the file never shrinks.
     assert odds[5][3] == {"playoff": 60, "bye": 15, "seed": 3, "status": "open"}
     assert odds[6][3] == {"playoff": 40, "bye": 10, "seed": None, "status": "open"}
     assert all(o is None for week in (1, 2, 3, 4) for o in odds[week].values())
-    # A rerun with no odds keeps every week's odds as they were.
     assert _odds_by_week(render_rankings(history, 2026, teams, tmp_path, 6)) == odds

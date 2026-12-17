@@ -1,19 +1,13 @@
-/** A box on the page, in CSS px from the top left of the viewport. */
 export type Box = { top: number; bottom: number; left: number; right: number };
 
-/** One line of a visible text, with the index of the element that holds the text. */
 export type TextLine = Box & { owner: number };
 
-/** One visible image with a box. */
 export type ImageView = { src: string; complete: boolean; naturalWidth: number };
 
-/** What `elementFromPoint` hits at one point of a button: the button, nothing, a pinned element, or another element. */
 export type PointHit = "button" | "nothing" | "pinned" | "other";
 
-/** One visible, enabled button in the viewport, and the hit at its center and at each of its four inset corners. */
 export type ButtonView = { name: string; pinned: boolean; points: PointHit[] };
 
-/** The layout of one page, as the extractor of properties/spec.ts reads it. */
 export type PageLayout = {
   lines: TextLine[];
   scrollWidth: number;
@@ -22,7 +16,6 @@ export type PageLayout = {
   buttons: ButtonView[];
 };
 
-/** Two text lines overlap when they share more than this many px on each axis. Less is the touch of two near lines. */
 export const OVERLAP_PX = 2;
 
 const SUBPIXEL_PX = 1;

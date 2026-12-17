@@ -14,23 +14,16 @@ from league.numbers import r2
 from league.standings_table import head_to_head, week_median
 from midseason.state import LeagueState
 
-# The set of decision ticket 05, in its order. A tie of the swing goes to the arc earlier in this list.
 ArcKind = Literal["Turnaround", "Collapse", "Wire to wire", "Never got going", "Roller coaster", "Snakebit",
                   "Smoke and mirrors", "Heater"]
 ARC_ORDER: list[ArcKind] = ["Turnaround", "Collapse", "Wire to wire", "Never got going", "Roller coaster",
                             "Snakebit", "Smoke and mirrors", "Heater"]
 
-# The start is weeks 1 to 4. Now is the last 4 weeks through the week of the report.
 WINDOW_WEEKS = 4
-# Good is a win rate of 60% or more in a window, and bad is 40% or less. Brian loosened the lines from 65% and 35% on
-# 2026-11-05, because the real CPC week 8 data gave only 4 arcs.
 GOOD_RATE = 0.6
 BAD_RATE = 0.4
-# An active head-to-head win streak of this length or more is a Heater.
 HEATER_STREAK = 4
-# Two head-to-head streaks of this length or more, in opposite directions, are a Roller coaster.
 ROLLER_STREAK = 3
-# Schedule luck at or beyond this line gives Smoke and mirrors (plus) or Snakebit (minus). Decision ticket 06.
 LUCK_LINE = 1.5
 MAX_ARCS = 2
 
@@ -46,18 +39,15 @@ class WindowRecord(BaseModel):
     @property
     def rate(self) -> float | None:
         games = self.wins + self.losses + self.ties
-        # A tie counts half a win.
         return (self.wins + self.ties / 2) / games if games else None
 
 
 class Arc(BaseModel):
     """One arc of a team with the numbers behind it. Each arc fills only the numbers that it reads."""
     kind: ArcKind
-    # The size of the swing on a 0 to 1 scale. The page orders a team's arcs by it, the biggest first.
     swing: float
     start: WindowRecord | None = None
     now: WindowRecord | None = None
-    # The longest head-to-head win streak and loss streak of a Roller coaster, or the active win streak of a Heater.
     win_streak: int | None = None
     loss_streak: int | None = None
     schedule_luck: float | None = None
@@ -66,7 +56,6 @@ class Arc(BaseModel):
 class TeamArcs(BaseModel):
     roster_id: int
     name: str
-    # At most 2 arcs, the biggest swing first. A team may have none.
     arcs: list[Arc]
 
 
@@ -114,7 +103,6 @@ def _streaks(history: History, roster_id: int, through: int) -> tuple[list[int],
 def _longest(results: list[int], kind: int) -> int:
     best = run = 0
     for result in results:
-        # A tie ends a streak, as on the streak of the standings.
         run = run + 1 if result == kind else 0
         best = max(best, run)
     return best
@@ -157,7 +145,6 @@ def _candidates(history: History, through: int, roster_id: int, luck: float | No
         if active >= HEATER_STREAK:
             arcs.append(Arc(kind="Heater", swing=r2(active / games), win_streak=active))
         if luck is not None and abs(luck) >= LUCK_LINE:
-            # Schedule luck cannot pass the count of head-to-head games, so the share stays on the 0 to 1 scale.
             arcs.append(Arc(kind="Snakebit" if luck < 0 else "Smoke and mirrors",
                             swing=r2(min(1.0, abs(luck) / games)), schedule_luck=luck))
     return arcs
@@ -182,7 +169,6 @@ def _record(n: Nums, record: WindowRecord) -> str:
     return n.record(record.wins, record.losses)
 
 
-# The length of an arc window as a word. The verifier takes a number word that the cited fact holds.
 COUNT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
 
 
@@ -195,7 +181,6 @@ def _arc_text(name: str, arc: Arc, n: Nums) -> str:
     head = f"{name} has the {arc.kind} arc"
     if arc.start is not None and arc.now is not None:
         start, now = arc.start, arc.now
-        # The windows read as words, so the fact holds two numbers, as a sentence of the writer may.
         return (f"{head}: {_record(n, start)} in the first {_count_word(start)} weeks and {_record(n, now)} in the "
                 f"last {_count_word(now)}.")
     if arc.kind == "Roller coaster":

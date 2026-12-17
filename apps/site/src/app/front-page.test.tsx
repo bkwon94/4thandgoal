@@ -1,7 +1,3 @@
-/**
- * Tests for the Front page, the home page at / while the front door is off. Most render the page with the fixed copy of the public/ data of cpc and read what a reader sees.
- * The NorCal test copies the fixed copy of the published files of norcal, and the registry tests build a temp public/ folder from week 6.
- */
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { cpSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -17,11 +13,8 @@ import { clientValues } from "@/generated/client-values";
 import { twoSeasonPublic } from "@/fixtures/two-season-public";
 import HomePage from "./front-page";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
-   sets the folder, and the preload puts the real one back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
-/* The temp public/ folders that homeOver made, so each test removes its own folder. */
 const roots: string[] = [];
 
 afterEach(() => {
@@ -36,7 +29,6 @@ describe("HomePage", () => {
     const Home = await homeOfCpcWithoutReport();
     render(<Home />);
     const hero = screen.getByRole("region", { name: "Matchup of the Week" });
-    // CPC week 8: The Blue Tent over London Cooking, 100.31 to 98.88 (AT-10).
     expect(within(hero).getByText("Week 08 // Matchup of the Week")).toBeTruthy();
     expect(within(hero).getByRole("heading", { level: 2 }).textContent).toBe(
       "The Blue Tent by 1.43",
@@ -46,8 +38,6 @@ describe("HomePage", () => {
     expect(within(hero).getByText("100.31")).toBeTruthy();
     expect(within(hero).getByText("London Cooking")).toBeTruthy();
     expect(within(hero).getByText("98.88")).toBeTruthy();
-    // The first sentence of the blurb shows under the hero, outside its frame. The pipeline rewrites blurbs, so the test
-    // reads the fixture.
     expect(hero.querySelector("p")).toBeNull();
     const sentence = hero.nextElementSibling!.querySelector("p")!.textContent!;
     expect(week8.blurbs.motw.startsWith(sentence)).toBe(true);
@@ -86,7 +76,6 @@ describe("HomePage", () => {
     render(<Home />);
     const main = screen.getByRole("main");
     const hero = within(main).getByRole("region", { name: "Matchup of the Week" });
-    // The title of the hero is an h2 too, so the order of the chapters skips it.
     const order = [
       screen.getByRole("heading", { level: 1 }),
       hero,
@@ -128,7 +117,6 @@ describe("HomePage", () => {
     expect(rows[0].textContent).toMatch(/11.5/);
     expect(rows[0].textContent).toContain("Up4");
     expect(rows[0].textContent).toContain("Playoff odds 81%");
-    // Each row shows the avatar of its team from the latest week folder, since the home page sits outside it.
     expect(rows[0].querySelector("img")!.getAttribute("src")).toMatch(/^\/2026\/week-08\//);
     const all = within(screen.getByRole("main")).getByRole("link", { name: "All 12 teams" });
     expect(all.getAttribute("href")).toBe("/rankings/");
@@ -171,14 +159,13 @@ describe("HomePage", () => {
     const teams = [
       { roster_id: 1, team: "Gridiron Ghosts", manager: "Ana", avatar: null, players: [] },
     ];
-    // A fresh Response for each call, because a Response body reads once.
+    // WARNING: A fetch Response body reads only once, so the stub builds a new Response for each call.
     const fetchStub = mock().mockImplementation(() =>
       Promise.resolve(new Response(JSON.stringify({ teams }))),
     );
     stubGlobal("fetch", fetchStub);
     render(<HomePage />);
 
-    // The list renders without a wait on the fetch.
     expect(screen.getByText("Week 6")).toBeTruthy();
     await waitFor(() => expect(sessionStorage.getItem("cpc.teams.2026")).not.toBeNull());
     const [teamsCall] = fetchStub.mock.calls.filter(([url]) => String(url).includes("/teams?"));
@@ -192,13 +179,11 @@ describe("HomePage", () => {
     const fetchStub = mock();
     stubGlobal("fetch", fetchStub);
     render(<HomePage />);
-    // The page effects of a part that calls the API on load run once the page has rendered.
     await waitFor(() => expect(screen.getByText("Week 6")).toBeTruthy());
     expect(fetchStub.mock.calls).toEqual([]);
   });
 });
 
-/* A temp public/ folder with the week 5 and week 6 pages, the rankings file when one is given, and the managers file when asked. */
 async function homeOver(rankings?: unknown, managers = false) {
   const root = tempRoot();
   for (const week of [5, 6]) {
@@ -213,7 +198,6 @@ async function homeOver(rankings?: unknown, managers = false) {
     writeFileSync(join(root, "public", "2026", "rankings.json"), JSON.stringify(rankings));
   }
   if (managers) {
-    // The tile only reads that the file exists, so an empty season is enough.
     writeFileSync(
       join(root, "public", "2026", "managers.json"),
       JSON.stringify({ schema_version: 1, season: 2026, through: 6, managers: [] }),
@@ -222,7 +206,6 @@ async function homeOver(rankings?: unknown, managers = false) {
   return homeAt(root);
 }
 
-/* A temp public/ folder with the fixed copy of the published files of one client, as its client build copies them. */
 async function homeOfClient(slug: FixtureClient, skip: string[] = []) {
   const root = tempRoot();
   cpSync(fixturePublished(slug), join(root, "public"), {
@@ -232,7 +215,6 @@ async function homeOfClient(slug: FixtureClient, skip: string[] = []) {
   return homeAt(root);
 }
 
-/* The files of a client with no report, so the tests of the plain home page hold whether or not it has published one. */
 const homeWithoutReport = (slug: FixtureClient) =>
   homeOfClient(slug, ["midseason.json", "sim.json"]);
 const homeOfCpcWithoutReport = () => homeWithoutReport("cpc");
@@ -245,7 +227,6 @@ function tempRoot(): string {
 
 async function homeAt(root: string) {
   spyOn(process, "cwd").mockReturnValue(root);
-  // The readers read the working folder on each call, so the spy points them at the temp folder.
   return (await import("./front-page")).default;
 }
 
@@ -254,7 +235,6 @@ describe("HomePage of the NorCal data", () => {
     const Home = await homeWithoutReport("norcal");
     render(<Home />);
     const hero = screen.getByRole("region", { name: "Matchup of the Week" });
-    // NorCal week 8: kaiedmonds over The Mean Machine, 132.38 to 121.76.
     expect(within(hero).getByRole("heading", { level: 2 }).textContent).toBe("kaiedmonds by 10.62");
     expect(within(hero).getByText("kaiedmonds")).toBeTruthy();
     expect(within(hero).getByText("The Mean Machine")).toBeTruthy();
@@ -284,7 +264,6 @@ describe("HomePage of two seasons", () => {
     const Home = await homeAt(root);
     render(<Home />);
     const chapter = screen.getByRole("region", { name: "Weekly Reports" });
-    // The note of the chapter counts the one week of 2027, and the row of 2026 counts its one week.
     expect(within(chapter).getAllByText("1 week")).toHaveLength(2);
     expect(
       within(chapter)
@@ -310,7 +289,6 @@ describe("HomePage parts from the registry", () => {
     const Home = await homeOver();
     render(<Home />);
     const hero = screen.getByRole("region", { name: "Matchup of the Week" });
-    // The title of the hero is an h2 too, so the list of the chapters skips it.
     const headings = within(screen.getByRole("main"))
       .getAllByRole("heading", { level: 2 })
       .filter((heading) => !hero.contains(heading))

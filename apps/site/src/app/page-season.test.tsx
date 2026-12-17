@@ -1,7 +1,3 @@
-/**
- * Tests for the standings ladder of Playoff race and the schedule strip of Your season, on the front door.
- * Each test renders the page over the real page.json of week 9 and the topics.json that the build writes.
- */
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -11,7 +7,6 @@ import { stubGlobal } from "../../test/stubs";
 import weekSimJson from "@cpc/sim/fixtures/week-sim.json";
 import { clientValues } from "@/generated/client-values";
 
-/* Bo Girds, the team of the acceptance tests, in each league. */
 const BO_GIRDS = { cpc: 6, norcal: 7 } as const;
 type League = keyof typeof BO_GIRDS;
 
@@ -23,8 +18,6 @@ beforeEach(() => {
     mock(async () => new Response("", { status: 404 })),
   );
 });
-/* Each action of the front door needs the league passphrase, so each test keeps one, as a manager does after the first
-   action. */
 beforeEach(() => localStorage.setItem("cpc.passphrase", "cornerstone-test"));
 
 afterEach(() => {
@@ -33,12 +26,9 @@ afterEach(() => {
   localStorage.clear();
 });
 
-/* The front door over week 9 of one league, with Bo Girds as Your team. With `sim`, the season holds the real week sim
-   file of CPC week 10, so the client has its sim page. */
 async function doorOf(league: League, { sim = false } = {}) {
   const root = mkdtempSync(join(tmpdir(), "front-door-season-"));
   roots.push(root);
-  // The path comes from this file and not from the working folder, because the test points the working folder at root.
   cpSync(join(__dirname, "..", "fixtures", "recap", league, "public"), join(root, "public"), {
     recursive: true,
   });
@@ -47,13 +37,10 @@ async function doorOf(league: League, { sim = false } = {}) {
     writeFileSync(join(root, "public", "2026", "week-10", "sim.json"), JSON.stringify(weekSimJson));
   }
   spyOn(process, "cwd").mockReturnValue(root);
-  // The readers read the working folder on each call, so the spy points them at the temp folder.
   localStorage.setItem("cpc.your-team", String(BO_GIRDS[league]));
   return (await import("./front-door/door-page")).default;
 }
 
-/* The front door over cpc week 11, with the topics.json and the sim.json that the build writes, cut to the teams of
-   the tests: Bo Girds, In the hunt, and NFC Least, Out. */
 async function raceDoorOf(rosterId: number) {
   const root = mkdtempSync(join(tmpdir(), "front-door-race-"));
   roots.push(root);
@@ -65,7 +52,6 @@ async function raceDoorOf(rosterId: number) {
   return (await import("./front-door/door-page")).default;
 }
 
-/* Open "More", tap one Topic, and return the block of its Answer. */
 async function openBlock(topic: string, kind: string) {
   fireEvent.click(await screen.findByRole("button", { name: "More" }));
   const list = await screen.findByRole("list", { name: "All Topics" });
@@ -87,10 +73,8 @@ describe("the standings ladder", () => {
     expect(rows[0].textContent).toContain("1");
     expect(rows[0].textContent).toContain("All You Need Is Love");
     expect(rows[0].textContent).toContain("12-6");
-    // Each row has one bar of its playoff odds, and its label reads the odds in words.
     for (const row of rows) expect(row.querySelectorAll("[data-odds]")).toHaveLength(1);
     expect(rows[0].getAttribute("aria-label")).toMatch(/\d+% playoff odds/);
-    // The rule of the playoff line sits under the 6th row and nowhere else.
     expect(rows.map((row) => row.hasAttribute("data-cut"))).toEqual(
       rows.map((_, index) => index === 5),
     );
@@ -158,7 +142,6 @@ describe("the schedule strip", () => {
     const strip = await openBlock("Your season", "schedule");
     const path = strip.querySelector("[data-path]")!;
     expect(path).not.toBeNull();
-    // The path is dashed, and it steps once per week left.
     expect(path.getAttribute("stroke-dasharray")).toBeTruthy();
     expect(strip.querySelectorAll("[data-step]")).toHaveLength(5);
     expect(strip.querySelector("[data-cut]")).not.toBeNull();

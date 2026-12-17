@@ -1,11 +1,3 @@
-/**
- * Checks that out/ holds a byte-identical copy of every file under public/, that each week page holds its text, that
- * each package the client omits is absent, that each page opens dark, and that the pages show the copy, the theme button,
- * and the finder of the client, and that each page preloads the two font files of the look from its own origin, under
- * their byte budget, that the front door sits at / or at the hidden /ask/ as the flag front_door says, and that each
- * old URL of the report and The Race sends the visitor to its season URL.
- * Run it after pnpm build with the same CLIENT. It exits 1 on a mismatch.
- */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ClientBuildError, clientRoot, readClient, readCopy } from "./client-build.mjs";
@@ -43,9 +35,6 @@ for (const file of sources) {
   }
   if (!bytes.equals(readFileSync(file))) fail(`${copy} differs from ${file}`);
 }
-// The reveal starts each section at no opacity, but the text must still be in the static HTML,
-// so the page reads with no script and search engines see it. Every team name of the standings must be there.
-// React escapes these characters in text, so the check escapes the names the same way.
 const escapeHtml = (text) =>
   text
     .replace(/&/g, "&amp;")
@@ -63,21 +52,16 @@ for (const file of pages) {
   } catch {
     fail(`${html} is missing`);
   }
-  for (const row of JSON.parse(readFileSync(file, "utf8")).table) {
+  const page = JSON.parse(readFileSync(file, "utf8"));
+  for (const row of page.edition === "playoff" ? [] : (page.table ?? [])) {
     if (!text.includes(escapeHtml(row.team.name)))
       fail(`${html} does not contain the team name ${row.team.name}`);
   }
 }
-// An omitted package must leave no route and no code in the export. Each mark is a route of the package and a text
-// that only its client code holds, so a shared page that imports a part of the package fails the check.
 const PACKAGE_MARKS = {
   waiver: { route: /(^|\/)waiver\/index\.html$/, text: "War chest" },
-  // The movement cell of the rankings table, a client component that the home page chapter of rankings shows too.
   rankings: { route: /(^|\/)rankings\/index\.html$/, text: "No last week" },
-  // The key prefix of the teams store of @cpc/analyzer. The analyzer page and the teams prefetch of the home page both
-  // hold it, so the mark finds a home page that still imports a part of the analyzer.
   analyzer: { route: /(^|\/)analyze\/index\.html$/, text: "cpc.teams." },
-  // The title of the points line, a client component of @cpc/managers that only the manager page shows.
   managers: { route: /(^|\/)managers\/index\.html$/, text: "Points per week" },
 };
 
@@ -104,10 +88,6 @@ for (const name of omitted) {
       `${code} holds the ${name} text "${text}", but the client ${process.env.CLIENT} omits ${name}`,
     );
 }
-// The marks of the client values: the top band text of copy.toml on the home page, the dark class on <html> of each
-// page and the theme button, because each brand gives both sets and dark is the default (ADR 0024), and the finder
-// flag of the analyzer page. The flag sits in the page data of the static HTML, because
-// the finder shows only after a reader picks two teams.
 const copy = readCopy(clientRoot(process.env), process.env.CLIENT);
 const home = readFileSync(join("out", "index.html"), "utf8");
 if (!home.includes(escapeHtml(copy.masthead)))
@@ -123,8 +103,6 @@ let finder = "no analyzer";
 if (values.packages.includes("analyzer")) {
   const finderOn = values.values?.analyzer?.finder ?? false;
   const analyze = readFileSync(join("out", "analyze", "index.html"), "utf8");
-  // A build at or after the Lock writes the closed page at /analyze/, with the closed line and no finder flag.
-  // The build decided that from its own clock (BUILD_NOW), so this check reads its value and never the real clock.
   const generated = readFileSync(join("src", "generated", "client-values.ts"), "utf8");
   if (tradesClosedOfBuild(generated)) {
     if (!analyze.includes(CLOSED_LINE))
@@ -138,11 +116,8 @@ if (values.packages.includes("analyzer")) {
     finder = finderOn ? "the finder" : "no finder";
   }
 }
-// The flag front_door of client.toml (ticket 43 of front-door). Off, the front door sits at the hidden /ask/: its page
-// has noindex, and no other page links to it. On, the front door is at /, and the export has no /ask/ page.
 const ASK_PAGE = join("out", "ask", "index.html");
 const noindex = /<meta name="robots" content="noindex"\/?>/;
-// The Worker reads out/_redirects.
 const rules = existsSync(join("out", "_redirects"))
   ? readFileSync(join("out", "_redirects"), "utf8").split("\n")
   : [];
@@ -169,8 +144,6 @@ if (values.front_door ?? false) {
   if (link) fail(`${link} links to the hidden /ask/ page`);
   ask = "the front door at /ask/ with noindex and no link";
 }
-// Each season page of the report and The Race sits at /<season>/<feature>/, and its old URL /<feature>/<season>/
-// sends the visitor there.
 const seasonPages = exported
   .map((file) => file.match(/^out\/(\d{4})\/(midseason|sim)\/index\.html$/))
   .filter((match) => match !== null);
@@ -187,8 +160,6 @@ for (const [, season, name] of seasonPages) {
       );
   }
 }
-// The fonts load from the site itself (AT-36). The media folder holds exactly the two font files, under the budget,
-// and each page preloads both of them from its own origin. No page and no stylesheet names an outside font host.
 const fontFiles = exported.filter(
   (file) => file.startsWith("out/_next/static/media/") && file.endsWith(".woff2"),
 );
@@ -204,8 +175,7 @@ if (fontBytes > FONT_TOTAL)
   fail(`the font files cost ${fontBytes} bytes, over the budget of ${FONT_TOTAL}`);
 const fontPreload = /<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="font")[^>]*>/g;
 const outsideHost = /fonts\.googleapis|fonts\.gstatic|use\.typekit/;
-// Next.js 16 writes no font preload into the not-found route, though its root layout loads the fonts through the CSS.
-// So the three files of the 404 page must hold the fonts with no preload, and every other page must preload both.
+// WARNING: Next.js 16 writes no font preload into the not-found pages, so these three files skip the preload check.
 const notFound = new Set(["out/404.html", "out/404/index.html", "out/_not-found/index.html"]);
 for (const file of exported.filter((name) => name.endsWith(".html") || name.endsWith(".css"))) {
   const text = readFileSync(file, "utf8");

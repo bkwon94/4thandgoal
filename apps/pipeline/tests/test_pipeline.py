@@ -57,7 +57,6 @@ from rankings.power_rankings import power_rankings
 from rankings.published import RANKINGS_ODDS_KEYS
 
 ET = ZoneInfo("America/New_York")
-# The client the builds and fetches of these tests read.
 CLIENT = cpc_client()
 
 
@@ -126,7 +125,6 @@ def test_build_from_disk_writes_everything(tmp_path, fixture_raw_dir, offline):
 
 
 def test_a_build_of_one_client_leaves_the_build_files_of_another_client_unchanged(tmp_path, fixture_raw_dir, offline):
-    # Each client builds into its own folder, so a norcal build cannot overwrite the cpc page that publish copies.
     cpc = cpc_client(at=_repo(tmp_path / "clients" / "cpc", fixture_raw_dir))
     norcal = cpc_client(at=_repo(tmp_path / "clients" / "norcal", fixture_raw_dir)).model_copy(update={"slug": "norcal"})
     cpc_page = run_build(tmp_path, 2026, 6, _fake, fetch=False, **offline, client=cpc)
@@ -139,7 +137,6 @@ def test_a_build_of_one_client_leaves_the_build_files_of_another_client_unchange
 
 
 def test_the_weekly_build_does_not_change_the_report_file(tmp_path, fixture_raw_dir, offline):
-    # AT-49: the midseason report is one edited moment per season, so the weekly build never rebuilds it.
     repo = _repo(tmp_path, fixture_raw_dir)
     report = build_dir(repo) / "2026" / "midseason.json"
     report.parent.mkdir(parents=True)
@@ -158,7 +155,6 @@ def test_an_old_verify_file_with_a_chart_flag_still_reads(tmp_path):
 
 
 def test_a_client_with_no_prompts_folder_builds_with_the_default_voice(tmp_path, fixture_raw_dir, offline):
-    # The test client lives in the temp repo, and its folder holds no prompts/, so the voice falls back to facts.
     repo = _repo(tmp_path, fixture_raw_dir)
     client = cpc_client(at=repo)
     assert not client.voice_dir.exists()
@@ -202,8 +198,8 @@ def test_build_saves_the_week_to_history(tmp_path, fixture_raw_dir, offline):
     out = history_dir(repo, 2026, 6)
     assert {p.stem for p in out.glob("*.json")} == {*HISTORY_FILES, "injuries"}
     injuries = json.loads((out / "injuries.json").read_text())
-    assert injuries["2216"] == "Out"  # Mike Evans
-    assert injuries["5859"] == "Questionable"  # A.J. Brown
+    assert injuries["2216"] == "Out"
+    assert injuries["5859"] == "Questionable"
 
 
 def _rankings(repo):
@@ -217,9 +213,6 @@ def test_build_writes_the_rankings_file_after_the_page(tmp_path, fixture_raw_dir
     built = _rankings(repo).read_text(encoding="utf-8")
     data = json.loads(built)
     assert [w["week"] for w in data["weeks"]] == [1, 2, 3, 4, 5, 6]
-    # The plain fake gives the rankings chapter no roster tags, so it falls back. The fallback leaves the
-    # blurbs empty on purpose, so both files match.
-    # The rankings command writes the same file from the same saved history.
     assert run_rankings(repo, 2026, 6, _fake, client=cpc_client(at=repo)).read_text(encoding="utf-8") == built
 
 
@@ -237,18 +230,14 @@ def test_build_writes_the_managers_file_after_the_rankings_file(tmp_path, fixtur
     assert data["season"] == 2026
     assert data["through"] == 6
     assert [m["roster_id"] for m in data["managers"]] == list(range(1, 13))
-    # The moves hold every week, newest first, and the raw players file names the players.
     assert all([w["week"] for w in m["moves"]["weeks"]] == [6, 5, 4, 3, 2, 1] for m in data["managers"])
     adds = [a for m in data["managers"] for w in m["moves"]["weeks"] for a in w["adds"]]
     assert adds
     assert any(a["name"] != a["player_id"] for a in adds)
-    # The raw league file of the week gives the roster slots, so every entry carries bench points.
     assert all(m["bench"] is not None and len(m["weeks"]) == 6 for m in data["managers"])
-    # Only week 6 has a report, so the shelf counts the shelf awards of its facts file.
     facts = json.loads((repo / "data" / "2026" / "week-06" / "facts.json").read_text(encoding="utf-8"))
     shelf = [a for a in facts["data"]["awards"] if a["key"] != "overachiever"]
     assert sum(sum(m["awards"].values()) for m in data["managers"]) == len(shelf)
-    # The rankings command writes the same file from the same saved history.
     _managers(repo).unlink()
     run_rankings(repo, 2026, 6, _fake, client=cpc_client(at=repo))
     assert _managers(repo).read_text(encoding="utf-8") == built
@@ -261,7 +250,6 @@ def test_a_league_with_no_median_game_has_no_median_line_in_the_points_line(tmp_
     data = json.loads(_managers(repo).read_text(encoding="utf-8"))
     weeks = [w for m in data["managers"] for w in m["weeks"]]
     assert len(weeks) == 12 * 6
-    # The points line draws the median line from the median of each week, so no week holds one.
     assert all(w["median"] is None for w in weeks)
 
 
@@ -282,7 +270,6 @@ def test_a_client_with_no_managers_package_gets_no_managers_file(tmp_path, fixtu
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=client)
     assert _rankings(repo).exists()
     assert not _managers(repo).exists()
-    # The rankings command rebuilds the season files, and it skips the managers file too.
     run_rankings(repo, 2026, 6, _fake, client=client)
     assert not _managers(repo).exists()
 
@@ -296,7 +283,6 @@ def test_a_build_loads_the_raw_week_once(tmp_path, fixture_raw_dir, fixture_hist
         return load_raw(path)
 
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, raw_loader=counted, client=cpc_client(at=repo))
-    # The page, the rankings file, and the managers file all read the one load.
     assert _managers(repo).exists()
     assert loads == [week_dir(repo, 2026, 6) / "raw"]
 
@@ -307,7 +293,6 @@ def test_a_failed_grade_input_still_writes_the_rankings_file(tmp_path, fixture_r
 
     def corrupt_after_load(path):
         raw = load_raw(path)
-        # The page reads the loaded week. The grade inputs of the managers file then read a broken projections file.
         (path / "projections_ahead.json").write_text("not json", encoding="utf-8")
         return raw
 
@@ -319,7 +304,6 @@ def test_a_failed_grade_input_still_writes_the_rankings_file(tmp_path, fixture_r
 
 def test_a_thin_history_writes_no_managers_file(tmp_path, fixture_raw_dir, fixture_history_root, caplog):
     repo = _repo(tmp_path, fixture_raw_dir)
-    # One saved week is under the two the file needs.
     shutil.copytree(fixture_history_root / "week-01", history_root(repo, 2026) / "week-01")
     teams = parse_week(load_raw(fixture_raw_dir)).teams
     caplog.set_level(logging.INFO, logger="cornerstone.pipeline")
@@ -334,7 +318,6 @@ def test_build_puts_the_odds_of_the_week_in_the_rankings_file(tmp_path, fixture_
     repo = _repo_with_history(tmp_path, fixture_raw_dir, fixture_history_root)
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
     data = json.loads(_rankings(repo).read_text(encoding="utf-8"))
-    # The odds come from the saved facts of the build, so the file and the facts agree.
     odds = read_bundle(week_dir(repo, 2026, 6) / "facts.json").odds
     for row in data["weeks"][-1]["rows"]:
         t = odds.teams[row["roster_id"]]
@@ -345,7 +328,6 @@ def test_build_puts_the_odds_of_the_week_in_the_rankings_file(tmp_path, fixture_
 def test_a_rewrite_puts_the_saved_odds_in_the_rankings_file(tmp_path, fixture_raw_dir, fixture_history_root, offline):
     repo = _repo_with_history(tmp_path, fixture_raw_dir, fixture_history_root)
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
-    # With no rankings file, the odds can come only from the saved facts.
     _rankings(repo).unlink()
     run_rewrite(repo, 2026, 6, "rankings", _fake, client=cpc_client(at=repo))
     data = json.loads(_rankings(repo).read_text(encoding="utf-8"))
@@ -358,7 +340,6 @@ def test_a_rewrite_puts_the_saved_odds_in_the_rankings_file(tmp_path, fixture_ra
 def test_an_older_week_never_shrinks_the_rankings_file(tmp_path, fixture_raw_dir, fixture_history_root, caplog,
                                                        offline):
     repo = _repo_with_history(tmp_path, fixture_raw_dir, fixture_history_root)
-    # The build saves week 6, so the history runs through week 6.
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
     teams = read_bundle(week_dir(repo, 2026, 6) / "facts.json").data.teams
     caplog.set_level(logging.INFO, logger="cornerstone.pipeline")
@@ -383,12 +364,10 @@ def test_rankings_command_writes_the_file_for_a_saved_week(tmp_path, fixture_raw
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
     _rankings(repo).unlink()
     run_page_json(repo, 2026, 6, client=cpc_client(at=repo))
-    # The page-json command leaves the season file alone.
     assert not _rankings(repo).exists()
     out = run_rankings(repo, 2026, 6, _fake, client=cpc_client(at=repo))
     data = json.loads(out.read_text(encoding="utf-8"))
     assert [w["week"] for w in data["weeks"]] == [1, 2, 3, 4, 5, 6]
-    # The plain fake falls back on the rankings chapter. The fallback leaves the blurbs empty on purpose.
     assert all(row["blurb"] == [] for w in data["weeks"] for row in w["rows"])
 
 
@@ -418,7 +397,6 @@ class _RankingsWriter:
 def test_rankings_command_writes_twelve_blurbs_with_one_call(tmp_path, fixture_raw_dir, fixture_history_root, offline):
     repo = _repo_with_history(tmp_path, fixture_raw_dir, fixture_history_root)
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
-    # A saved week with no rankings chapter has no PR facts.
     facts = week_dir(repo, 2026, 6) / "facts.json"
     bundle = read_bundle(facts)
     bundle.sheet.facts = {fid: f for fid, f in bundle.sheet.facts.items() if not fid.startswith("PR.")}
@@ -434,7 +412,6 @@ def test_rankings_command_writes_twelve_blurbs_with_one_call(tmp_path, fixture_r
     blurbs = json.loads((week_dir(repo, 2026, 6) / "blurbs.json").read_text(encoding="utf-8"))
     assert blurbs["rankings"]["fallback"] is False
     assert "rankings" in read_verify(week_dir(repo, 2026, 6) / "verify.json").chapters
-    # The saved facts take in the PR facts the blurb cites.
     assert "rankings" in [c.key for c in read_bundle(facts).sheet.chapters]
 
 
@@ -443,7 +420,6 @@ def test_rankings_command_adds_the_rank_why_facts_to_an_older_saved_chapter(
 ):
     repo = _repo_with_history(tmp_path, fixture_raw_dir, fixture_history_root)
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
-    # A week saved before the rank why facts has a rankings chapter with no .why ids.
     facts = week_dir(repo, 2026, 6) / "facts.json"
     bundle = read_bundle(facts)
     bundle.sheet.facts = {fid: f for fid, f in bundle.sheet.facts.items() if not fid.endswith(".why")}
@@ -458,7 +434,6 @@ def test_rankings_command_adds_the_rank_why_facts_to_an_older_saved_chapter(
     for rid in saved.data.teams:
         assert f"PR.{rid}.why" in chapter.fact_ids
         assert f"PR.{rid}.why" in saved.sheet.facts
-    # The saved facts hold no odds why, and the raw week is not read, so the chapter lists none.
     assert not any(fid.startswith("ODDS.") and fid.endswith(".why") for fid in chapter.fact_ids)
 
 
@@ -467,7 +442,6 @@ def test_rankings_command_lists_the_saved_odds_why_facts_in_an_older_saved_chapt
 ):
     repo = _repo_with_history(tmp_path, fixture_raw_dir, fixture_history_root)
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
-    # The saved facts hold the odds why, but the saved chapter lists only the rank why.
     facts = week_dir(repo, 2026, 6) / "facts.json"
     bundle = read_bundle(facts)
     for c in bundle.sheet.chapters:
@@ -491,7 +465,6 @@ def test_a_saved_pr_fact_with_an_old_rank_is_rebuilt_from_the_history_and_the_ru
     rows = power_rankings(history, 6)[6]
     row = rows[0]
     fresh = bundle.sheet.facts[f"PR.{row.roster_id}"]
-    # An earlier build ranked the team under other rules, so the saved fact names another rank.
     old_rank = "99th"
     current = f"is {_ordinal(row.power_rank)} in"
     stale = fresh.model_copy(update={"text": fresh.text.replace(current, f"is {old_rank} in")})
@@ -507,7 +480,6 @@ def test_build_writes_the_rankings_blurb_into_the_file(tmp_path, fixture_raw_dir
     repo = _repo_with_history(tmp_path, fixture_raw_dir, fixture_history_root)
 
     def call(system, user, model):
-        # The rankings chapter gets tagged sentences. Every other chapter gets the plain fake.
         fake = _RankingsWriter() if "Chapter: Power rankings" in user else _fake
         return fake(system, user, model)
 
@@ -528,7 +500,6 @@ def test_a_fallback_rankings_blurb_keeps_the_saved_blurbs(tmp_path, fixture_raw_
     run_rankings(repo, 2026, 6, _RankingsWriter(), client=cpc_client(at=repo))
     saved = _week6_blurbs(repo)
     assert all(len(b) == 1 for b in saved.values())
-    # The plain fake gives no roster tags, so the blurb falls back and must not wipe the saved blurbs.
     run_rankings(repo, 2026, 6, _fake, client=cpc_client(at=repo))
     blurbs = json.loads((week_dir(repo, 2026, 6) / "blurbs.json").read_text(encoding="utf-8"))
     assert blurbs["rankings"]["fallback"] is True
@@ -538,7 +509,6 @@ def test_a_fallback_rankings_blurb_keeps_the_saved_blurbs(tmp_path, fixture_raw_
 def test_a_rankings_rewrite_reaches_the_season_file(tmp_path, fixture_raw_dir, fixture_history_root, offline):
     repo = _repo_with_history(tmp_path, fixture_raw_dir, fixture_history_root)
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
-    # The plain fake falls back, so the build leaves the blurbs empty.
     assert all(b == [] for b in _week6_blurbs(repo).values())
     run_rewrite(repo, 2026, 6, "rankings", _RankingsWriter(), **_rewrite_inputs(offline), client=cpc_client(at=repo))
     blurbs = _week6_blurbs(repo)
@@ -555,7 +525,6 @@ def test_a_rewrite_reads_the_saved_odds_and_never_runs_the_engine(tmp_path, fixt
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
     saved = read_bundle(week_dir(repo, 2026, 6) / "facts.json").sheet.facts
     odds = {fid: f for fid, f in saved.items() if fid.startswith(("ODDS.", "SW."))}
-    # 12 odds facts, 12 odds why facts, and 2 swing facts.
     assert len(odds) == 26
 
     def no_engine(*args, **kwargs):
@@ -586,8 +555,6 @@ def test_build_writes_the_waiver_file_beside_the_page(tmp_path, fixture_raw_dir,
     assert body["schema_version"] == 1
     assert body["week"] == 6
     assert datetime.fromisoformat(body["built"]).tzinfo is not None
-    # The fixture rosters every player in its players file, so the pool is empty and no drop has a better pool
-    # player. It has no trending file.
     assert body["buckets"] == {"best_adds": [], "trending": [], "sneaky": [], "stashes": [], "drops": []}
     assert len(body["budgets"]) == 12
     assert body["budgets"][0] == {"roster_id": 1, "budget_left": 69, "waiver_order": 1}
@@ -609,7 +576,6 @@ def test_a_rewrite_reads_the_saved_board_and_never_runs_the_waiver_engine(tmp_pa
 
 
 def test_page_json_writes_the_waiver_file_from_the_saved_board(tmp_path, fixture_raw_dir, offline):
-    # The render diff of the rebuild job compares waiver.json, so page-json renders it with page.json.
     repo = _repo(tmp_path, fixture_raw_dir)
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
     built = _waiver(repo)
@@ -682,7 +648,6 @@ def test_rankings_command_stops_on_an_incomplete_history(tmp_path, fixture_raw_d
 
 def test_build_survives_a_history_save_failure(tmp_path, fixture_raw_dir, caplog, offline):
     repo = _repo(tmp_path, fixture_raw_dir)
-    # A file in place of the history directory makes the save fail.
     root = history_root(repo, 2026)
     root.parent.mkdir(parents=True, exist_ok=True)
     root.write_text("not a directory")
@@ -709,14 +674,12 @@ def test_build_survives_a_failed_write_of_the_week_before(tmp_path, fixture_raw_
     prev = history_dir(repo, 2026, 5)
     prev.mkdir(parents=True)
     (prev / "transactions.json").write_text("[]")
-    # A read-only directory makes the temp file of the atomic write raise an OSError.
     prev.chmod(0o500)
     try:
         page = run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
     finally:
         prev.chmod(0o700)
     assert page.exists()
-    # The log names the week that failed, so the failed write of week 5 does not read as a failure of week 6.
     assert "week 5 not saved to history" in caplog.text
     assert "week 6 not saved to history" not in caplog.text
 
@@ -762,8 +725,6 @@ def test_rewrite_one_chapter(tmp_path, fixture_raw_dir, offline):
     path = week_dir(repo, 2026, 6) / "blurbs.json"
     before = json.loads(path.read_text())
 
-    # The build fake gives one verdict for two sentences, so every built blurb is the template.
-    # This fake passes both sentences, so the rewrite keeps the text it wrote.
     def rewrite_fake(system, user, model):
         if model.__name__ == "VerifyOut":
             return VerifyOut(verdicts=[Verdict(index=i, supported=True, reason="ok") for i in range(2)])
@@ -810,7 +771,6 @@ def test_publish_copies_site_only(tmp_path, fixture_raw_dir, fixture_history_roo
 
     url = run_publish(repo, 2026, 6, "cpc", repo, site_repo=site_repo, push=False)
 
-    # Each client serves at its own subdomain of 4thandgoal.app, so the URL names the host of cpc.
     assert url == "https://cpc.4thandgoal.app/2026/week-06/"
     files = _git(site_repo, "ls-tree", "-r", "--name-only", "HEAD").splitlines()
     assert "clients/cpc/published/2026/week-06/page.json" in files
@@ -831,7 +791,6 @@ def test_publish_leaves_unpublished_weeks_out(tmp_path, fixture_raw_dir, monkeyp
     repo, site_repo = tmp_path / "source", tmp_path / "site"
     _init(repo)
     _init(site_repo)
-    # The fixture is scored through week 6, so week 7 builds only with the gate open.
     monkeypatch.setattr("cornerstone.pipeline.check_week_is_buildable", lambda *args: None)
     for week in (6, 7):
         shutil.copytree(fixture_raw_dir, week_dir(repo, 2026, week) / "raw")
@@ -843,7 +802,6 @@ def test_publish_leaves_unpublished_weeks_out(tmp_path, fixture_raw_dir, monkeyp
     files = _git(site_repo, "ls-tree", "-r", "--name-only", "HEAD").splitlines()
     assert "clients/cpc/published/2026/week-06/page.json" in files
     assert not any(f.startswith("clients/cpc/published/2026/week-07/") for f in files)
-    # No history means no season file, so the publish warns and goes out without it.
     assert "the publish goes out without rankings.json" in caplog.text
     assert "clients/cpc/published/2026/rankings.json" not in files
     assert not (site_repo / "clients" / "cpc" / "published" / "2026" / "rankings.json").exists()
@@ -879,7 +837,6 @@ def test_publish_retry_with_untracked_file_succeeds(tmp_path, fixture_raw_dir, o
 
 
 def test_publish_finds_the_site_at_the_root_of_its_own_repo(tmp_path, fixture_raw_dir, offline):
-    # The pipeline sits in apps/pipeline of the one repo, so the publish needs no second checkout.
     root = tmp_path / "one"
     repo = root / "apps" / "pipeline"
     _init(root)
@@ -970,7 +927,6 @@ def test_nflverse_down_still_builds(tmp_path, fixture_raw_dir, offline):
 def test_degraded_extract_is_saved_and_the_next_build_fetches_again(tmp_path, fixture_raw_dir, offline):
     repo = _repo(tmp_path, fixture_raw_dir)
     run_build(repo, 2026, 6, _fake, fetch=False, **{**offline, "nflverse": _down_nflverse}, client=cpc_client(at=repo))
-    # The build keeps the extract it read, so a facts-only rebuild reads the same one.
     degraded = NflverseWeek.model_validate_json(_nflverse_path(repo).read_text())
     assert not any(degraded.sources.values())
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))
@@ -1037,7 +993,6 @@ def test_build_gives_the_fetch_the_teams_that_played(tmp_path, fixture_raw_dir, 
         return offline["nflverse"](season, week, player_ids, players, teams, scoring)
 
     _, record_ = make_bundle(2026, 6, news=no_news, nflverse=record, client=cpc_client(at=_repo(tmp_path, fixture_raw_dir)))
-    # 28 NFL teams in 14 games had a started player with a Sleeper gp above 0.
     assert len(seen[0]) == 28 and "LAR" in seen[0]
     assert record_.sources["nflverse_pbp"] is True
 
@@ -1049,7 +1004,6 @@ def _saved_flags(repo):
 
 
 def test_partial_week_is_saved_with_its_flag_false(tmp_path, fixture_raw_dir):
-    # Both files lack the ARI and LA game, so the started players of ARI and LAR have no game in them.
     def partial(season, week, player_ids, players, teams, scoring):
         cache = Path(tempfile.mkdtemp())
         for f in NFLVERSE_FIXTURES.iterdir():
@@ -1069,7 +1023,6 @@ def test_partial_week_is_saved_with_its_flag_false(tmp_path, fixture_raw_dir):
 
 
 def test_a_file_without_the_monday_night_game_is_saved_with_its_flag_false(tmp_path, fixture_raw_dir):
-    # The expected points file lacks the WAS and SF game, so it reads through week 5 and the build goes on.
     def lagged(season, week, player_ids, players, teams, scoring):
         cache = Path(tempfile.mkdtemp())
         for f in NFLVERSE_FIXTURES.iterdir():
@@ -1112,7 +1065,6 @@ def test_corrupt_fetch_files_fall_back_with_a_warning(tmp_path, fixture_raw_dir,
 def test_a_failed_save_keeps_the_fetched_extract(tmp_path, fixture_raw_dir, caplog, offline):
     repo = _repo(tmp_path, fixture_raw_dir)
     raw = week_dir(repo, 2026, 6) / "raw"
-    # A read-only raw directory makes the write of nflverse.json fail after a good fetch.
     raw.chmod(0o555)
     try:
         bundle, record = make_bundle(2026, 6, news=no_news, nflverse=offline["nflverse"], client=cpc_client(at=repo))
@@ -1145,7 +1097,6 @@ def test_a_saved_extract_without_usage_is_fetched_again_and_rewritten(tmp_path, 
 
 
 def test_a_refetch_with_a_source_down_keeps_the_saved_drops(tmp_path, fixture_raw_dir, offline):
-    # With no FTN file the fresh extract has no drops, but the play by play still gives the usage.
     def no_ftn(season, week, player_ids, players, teams, scoring):
         cache = Path(tempfile.mkdtemp())
         for f in NFLVERSE_FIXTURES.iterdir():
@@ -1160,12 +1111,10 @@ def test_a_refetch_with_a_source_down_keeps_the_saved_drops(tmp_path, fixture_ra
     bundle, record = make_bundle(2026, 6, news=no_news, nflverse=no_ftn, client=cpc_client(at=repo))
     assert bundle.data.drop_source == "nflverse" and record.sources["nflverse_ftn"] is True
     assert record.sources["nflverse_snaps"] is True
-    # The fresh extract is degraded, so the file keeps the old content and the next build fetches again.
     assert _nflverse_path(repo).read_text() == before
 
 
 def test_a_refetch_without_ffverse_keeps_the_saved_keys(tmp_path, fixture_raw_dir, offline):
-    # With no ID map the refetch still runs, but it matches fewer players, so its dicts are smaller, not None.
     def no_ffverse(season, week, player_ids, players, teams, scoring):
         cache = Path(tempfile.mkdtemp())
         for f in NFLVERSE_FIXTURES.iterdir():
@@ -1181,7 +1130,6 @@ def test_a_refetch_without_ffverse_keeps_the_saved_keys(tmp_path, fixture_raw_di
     raw_dir = week_dir(repo, 2026, 6) / "raw"
     nfl = _nflverse_for_week(raw_dir, load_raw(raw_dir), 2026, 6, no_ffverse, set())
     assert nfl.gsis == full.gsis and nfl.drops == full.drops and nfl.sources["ffverse"] is True
-    # Without the ID map, the fixture usage maps no player. The fresh keys still arrive.
     assert nfl.usage == {} and nfl.environment and nfl.sources["nflverse_snaps"] is True
     assert _nflverse_path(repo).read_text() == before
 
@@ -1196,7 +1144,6 @@ def test_a_failed_refetch_keeps_the_saved_extract(tmp_path, fixture_raw_dir, cap
     before = path.read_bytes()
     page = run_build(repo, 2026, 6, _fake, fetch=False, **{**offline, "nflverse": crash}, client=cpc_client(at=repo))
     assert page.exists() and path.read_bytes() == before
-    # The build goes on with the drops of the saved extract.
     bundle = read_bundle(week_dir(repo, 2026, 6) / "facts.json")
     assert bundle.data.drop_source == "nflverse"
     assert "nflverse refetch failed" in caplog.text
@@ -1221,7 +1168,6 @@ def test_the_build_saves_its_three_inputs_before_the_first_claude_call(tmp_path,
     raw = week_dir(repo, 2026, 6) / "raw"
     seen = []
 
-    # The research call is the first Claude call of the build.
     def search(system, user):
         seen.append({name: (raw / name).exists() for name in SAVED_INPUTS})
         return ResearchOut(claims=[])
@@ -1243,7 +1189,6 @@ def test_a_facts_only_rebuild_gives_the_facts_of_the_build_byte_for_byte(tmp_pat
     facts = week_dir(repo, 2026, 6) / "facts.json"
     built = facts.read_bytes()
     assert b"WV.research.80001.1" in built and b"News of player" in built
-    # The cache of the build day is gone, so the rebuild reads only the saved inputs.
     shutil.rmtree(nflverse_cache_dir(cpc_client(at=repo).nfl_dir))
 
     assert run_facts(2026, 6, client=cpc_client(at=repo)) == facts
@@ -1273,7 +1218,6 @@ def test_page_json_command_writes_a_saved_week_with_no_writer_call(
     monkeypatch.chdir(repo)
 
     assert cli.main(["page-json", "--client", "cpc", "--season", "2026", "--week", "6"], writer=fake_writer) == 0
-    # Page-json must not call the writer.
     assert fake_writer.calls == []
 
     data = json.loads(page_json.read_text(encoding="utf-8"))
@@ -1302,12 +1246,8 @@ def test_facts_command_rebuilds_a_saved_week_with_no_writer_call(
 
 def test_a_build_with_no_search_sends_the_research_through_the_writer(
         tmp_path, fixture_raw_dir, offline, fake_writer):
-    # The free agents give the waiver board ranked players, so the research has players to search.
-    # A player with a rest of season projection of 0 lands in no add bucket, so the free agent has a projection ahead.
     repo = _repo_with_free_agent(tmp_path / "repo", fixture_raw_dir)
-    # The gate tests stop before the research, so this build runs past it with the search left out.
     run_build(repo, 2026, 6, _fake, fetch=False, **{**offline, "research": None}, writer=fake_writer, client=cpc_client(at=repo))
-    # The fake has no answer, so each search fails and the build goes on. Each call to the writer is a search.
     assert fake_writer.calls and {call.output_model for call in fake_writer.calls} == {ResearchOut}
 
 
@@ -1331,7 +1271,6 @@ def _saved_lucky(repo, key):
 
 
 def test_build_reserves_the_award_words_and_carries_lucky(tmp_path, fixture_raw_dir, monkeypatch, offline):
-    # The fixture week has both awards, so every chapter but awards starts with both words used.
     repo = _repo(tmp_path, fixture_raw_dir)
     seen = {}
     monkeypatch.setattr("cornerstone.pipeline.write_and_verify", _spy_write_and_verify(seen))
@@ -1340,7 +1279,6 @@ def test_build_reserves_the_award_words_and_carries_lucky(tmp_path, fixture_raw_
     assert "AW.lucky" in facts and "AW.unlucky" in facts
     assert seen["awards"] == set()
     assert all(seen[k] == {"lucky", "unlucky"} for k in seen if k != "awards")
-    # A "lucky" in an earlier chapter reaches the awards chapter.
     seen.clear()
     monkeypatch.setattr("cornerstone.pipeline.write_and_verify", _spy_write_and_verify(seen, "game_changer"))
     run_build(repo, 2026, 6, _fake, fetch=False, **offline, client=cpc_client(at=repo))

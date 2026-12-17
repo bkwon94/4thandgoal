@@ -1,7 +1,3 @@
-/**
- * Tests of the Deadline week clock: the phase and the countdown text from the time and the Lock.
- * The Lock is the real Lock of CPC, 00:00 Eastern on Tue 2026-11-24. Each expected text comes from the spec.
- */
 import { describe, expect, it } from "bun:test";
 import { deadlineOf } from "./deadline";
 
@@ -20,7 +16,6 @@ describe("deadlineOf", () => {
 
   it("drops one minute when the clock moves on 60 s (AT-2)", () => {
     expect(deadlineOf(at("2026-11-21T09:56:00-05:00"), LOCK).countdown).toBe("~2d 14h 04m");
-    // A part of a minute left counts as a whole minute, so the text changes on the minute, as a countdown does.
     expect(deadlineOf(at("2026-11-21T09:55:01-05:00"), LOCK).countdown).toBe("~2d 14h 05m");
     expect(deadlineOf(at("2026-11-21T09:55:59.999-05:00"), LOCK).countdown).toBe("~2d 14h 05m");
   });
@@ -51,7 +46,6 @@ describe("deadlineOf", () => {
     });
     expect(deadlineOf(LOCK - 41_000, LOCK).countdown).toBe("~41s");
     expect(deadlineOf(LOCK - (5 * 60 + 9) * 1000, LOCK).countdown).toBe("~5m 09s");
-    // A part of a second left counts as a whole second.
     expect(deadlineOf(at("2026-11-23T21:18:50.400-05:00"), LOCK).countdown).toBe("~2h 41m 10s");
   });
 

@@ -43,7 +43,7 @@ def test_a_second_setup_gives_no_second_copy_of_a_line(root_logger, capsys):
 
 
 def test_the_uvicorn_access_log_keeps_its_one_line_on_stdout(root_logger, capsys):
-    # uvicorn applies its own log config before it calls the factory, so the test does the same.
+    # WARNING: uvicorn applies its LOGGING_CONFIG before it calls the app factory, so this test must apply that config first.
     logging.config.dictConfig(LOGGING_CONFIG)
     configure_logging()
 

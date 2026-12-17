@@ -1,7 +1,3 @@
-/**
- * Tests for the season page at /<season>/. One test reads the fixed copy of the cpc data, and the others build a temp
- * public/ folder of two seasons, where 2027 is the current season.
- */
 import { render, screen, within } from "@testing-library/react";
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,7 +10,6 @@ import weekSim from "@cpc/sim/fixtures/week-sim.json";
 
 beforeEach(stubPhone);
 
-/* The name and the href of each link of the main region of the page, in order. */
 async function linksOfSeason(season: string) {
   const { default: SeasonPage } = await import("./page");
   render(await SeasonPage({ params: Promise.resolve({ season }) }));
@@ -23,7 +18,6 @@ async function linksOfSeason(season: string) {
     .map((link) => [link.textContent, link.getAttribute("href")]);
 }
 
-/* The label of each part of a season page, from the names of its links. */
 const names = (links: (string | null)[][]) => links.map(([name]) => name);
 
 describe("the season page of cpc", () => {
@@ -40,7 +34,6 @@ describe("the season page of cpc", () => {
       "/2026/week-07/",
       "/2026/week-06/",
     ]);
-    // The fixed copy holds no week sim file, so the season has no page of The Race.
     expect(names(links).some((name) => name?.includes("The Race"))).toBe(false);
   });
 

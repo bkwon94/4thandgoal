@@ -6,7 +6,6 @@ Code reads each answer with the cutoffs of the route.
 from cornerstone_api.ask_wording import TOPICS
 from league.jev_port import ChoiceQuestion, NoulQuestion
 
-# The name of each Topic as the site shows it on its Suggestion. Jev reads the Topic and its fact as one line.
 TOPIC_NAMES = {
     "week_recap": "Week recap",
     "last_matchup": "Your last matchup",
@@ -24,7 +23,6 @@ TOPIC_NAMES = {
     "trade_check": "Trade check",
 }
 
-# What each Topic covers, as the lift reads it: the Topics of the ask box, and Start or sit, which the Suggestions show.
 ABOUT = {**TOPICS, "start_sit": "The lineup of a team for the live week: who starts in each slot by projection, the "
                                 "starters who cannot play, and the Questionable starters."}
 
@@ -62,9 +60,7 @@ def lift_questions(facts: dict[str, str]) -> dict[str, NoulQuestion]:
     }
 
 
-# The key of the sell high Choice in its request.
 SELL_CHOICE = "sell_high_player"
-# The key of the sell high Noul in the same request. A Choice always picks one, so the Noul says if any player fits.
 SELL_NOUL = "sell_high_clear"
 
 SELL_CONTEXT = ("A 12-team fantasy football league. The manager of one team wants to sell a player of the roster to "
@@ -79,7 +75,7 @@ def sell_state(team: str, week: int, players: dict[str, dict]) -> dict:
     return {"context": SELL_CONTEXT, "manager_team": team, "next_week": week, "players": players}
 
 
-def sell_questions(options: dict[str, str]) -> dict[str, ChoiceQuestion]:
+def sell_questions(options: dict[str, str]) -> dict[str, NoulQuestion | ChoiceQuestion]:
     """One Choice over the players of the roster, and one Noul on whether any of them is a clear sell. `options`
     holds the line of each player by his option key. A Choice always picks one and spreads its weight over the
     roster, so code reads its top option only when the Noul is above the cutoff."""

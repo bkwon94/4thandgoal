@@ -10,7 +10,7 @@ from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from contextvars import ContextVar
 from pathlib import Path
-from typing import Literal, NamedTuple, TypeVar
+from typing import Any, Literal, NamedTuple, TypeVar, cast
 
 import anthropic
 from pydantic import BaseModel, ValidationError
@@ -22,44 +22,26 @@ from league.models import Blurb, Chapter, FactSheet, Sentence, WriterOut
 
 MODEL = "claude-opus-5-5"
 PROMPT_FILES = ("vocabulary.md", "tone.md", "writer.md")
-# The prompts of the facts package: the default voice and the rule prompts of the writer and the verifier.
 DEFAULT_PROMPTS = Path(__file__).parent / "prompts"
-# The voice files. The prompts folder of a client can replace only these two.
 VOICE_FILES = frozenset({"tone.md", "vocabulary.md"})
-# The recap of the Matchup of the Week holds the same facts as that chapter. Each chapter is one call,
-# so the writer cannot see the other blurb, and this note keeps it off the same sentences.
-# The game changer and awards chapters get it too when the Game Changer plays in that matchup.
-# The game story is not the headline, so the note keeps the recap on the turn, the lead, and the injury.
 MOTW_HEADLINE_NOTE = (
     "Note: the Matchup of the Week chapter and its recap already told this game's headline: the score, "
     "the upset, and the player who won it. Lead with a different fact. Never repeat a sentence from those chapters. "
     "The turn, the lead, and the injury are not the headline. A recap tells them."
 )
-# The Next Week chapter gets this line when it lists a bye fact, so the writer treats the byes as part of the preview.
 BYES_NOTE = "Note: the byes next week are part of the preview."
-# The header of the words that other chapters of the page already say. Rule 14 of the writer prompt names it.
 PAGE_WORDS_HEADER = "Words this page already uses:"
 
-# The errors of one failed Claude check: a refusal, an empty or bad output, or a failed API call. A package outside
-# facts catches them by this name, so only facts and league import the Claude SDK (ADR 0023).
 CHECK_ERRORS = (RefusalError, WriterError, anthropic.APIError, ValidationError)
 
-# (system, user, output_model) -> parsed output. Tests pass a fake in place of Claude.
 ClaudeCall = Callable[[str, str, type[BaseModel]], BaseModel]
-# The output model of one retried call, so the caller gets back the type it asked for.
 Out = TypeVar("Out", bound=BaseModel)
 
-# A failure can quote a trade value, so the log line of a retried call masks every number.
-# Claude still gets the full text as feedback.
 ANY_NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
-# The analyzer prefix stays warm for an hour, because trade requests come minutes
-# apart. Every other call keeps the default five minutes, because the weekly build
-# runs its calls back to back.
 ANALYZER_CACHE_TTL = "1h"
 
 SONNET = "claude-sonnet-5-5"
-# The effort levels of the Claude API.
 Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
 
@@ -70,16 +52,10 @@ class RouteModel(NamedTuple):
     effort: Effort
 
 
-# The table in code that maps each route of the front door to its model and its effort (spec of front-door, "The
-# Answers and the stream"). Each call site reads its row, so one place names the model of each route. A league Topic
-# and a miss make no Claude call. A judgment Topic runs the Advisor, so its row is the model of the Advisor call behind
-# it: the read of one trade for the trade check, the Finder pick for trade ideas, and the sell high pick.
 ROUTE_MODELS: dict[str, RouteModel | None] = {
     "league_topic": None,
     "miss": None,
-    # A personal Topic reads a small slice and a manager waits on it.
     "personal_topic": RouteModel(SONNET, "medium"),
-    # A free answer is short and reads at most 4 tool results, so low effort keeps it to about 10 to 20 s.
     "free_answer": RouteModel(SONNET, "low"),
     "trade_check": RouteModel(MODEL, "medium"),
     "trade_ideas": RouteModel(SONNET, "medium"),
@@ -95,19 +71,9 @@ def route_model(route: str) -> RouteModel:
     return row
 
 
-# The analyzer answers a waiting browser, so it trades some depth for a faster call. The route table holds its row.
-# The writer and the verifier keep the default, because the Tuesday build has no reader who waits.
 ANALYZER_MODEL, ANALYZER_EFFORT = route_model("trade_check")
-# The Finder pick reads 10 offers in one call, about 28,000 input tokens, and a Finder press must end in 35 s and
-# cost $0.15 or less. On Opus one call cost about $0.13, so a retry of the pick went past the limit. Sonnet costs half
-# of Opus per token. The read of one trade stays on Opus. The route table holds the row of trade ideas.
 FINDER_PICK_MODEL, FINDER_PICK_EFFORT = route_model("trade_ideas")
-# A repair call fixes the text of one failed pick on its one sheet, so it reads a small message and writes one pick.
-# A retry of the whole pick call doubled the time and the cost of a press, so a failed pick gets this small call
-# instead. Low effort keeps it short. It runs on FINDER_PICK_MODEL.
 FINDER_REPAIR_EFFORT = "low"
-# The sell high pick reads one roster side by side, a small sheet, and a manager waits on it, so it runs on Sonnet 5.5
-# at medium effort, as the Finder pick does (spec of front-door). The route table holds its row.
 SELL_HIGH_MODEL, SELL_HIGH_EFFORT = route_model("sell_high")
 
 log = logging.getLogger(__name__)
@@ -122,9 +88,6 @@ class Price(NamedTuple):
     cache_write: float
 
 
-# The prices of the pricing page of Anthropic. Opus 5.5 is $4 for input, $20 for output, and $0.20 for a cache read,
-# and Sonnet 5.5 costs half of Opus per token. The analyzer calls keep the one-hour cache, which writes at twice the
-# input price. A model that is not here counts at the price of MODEL, so a cost never reads low.
 PRICES = {MODEL: Price(4.0, 20.0, 0.20, 8.0), FINDER_PICK_MODEL: Price(2.0, 10.0, 0.10, 4.0)}
 
 
@@ -161,7 +124,6 @@ class PressMeter:
             self._outer.add(model, usage)
 
 
-# The meter of the press that runs in this context. A call outside a press finds None and counts on no meter.
 _PRESS_METER: ContextVar[PressMeter | None] = ContextVar("press_meter", default=None)
 
 
@@ -200,10 +162,8 @@ class ClaudeWriter:
         With `on_text`, the call streams, and `on_text` gets the whole text of the answer so far after each text delta.
         The Finder pick reads it to send each trade as soon as it stands (decision 20). The parsed output is the same.
         """
-        # One client per writer: it holds the connection pool. The first call makes it, so an import needs no API key.
         if self._client is None:
             self._client = anthropic.Anthropic()
-        # The chart read has no system prompt, so the argument goes out only when there is one.
         extra = {}
         if system is not None:
             cache_control = {"type": "ephemeral"}
@@ -212,12 +172,11 @@ class ClaudeWriter:
             extra["system"] = [
                 {"type": "text", "text": system, "cache_control": cache_control}
             ]
-        # Only the research call searches the web, so every other call sends no tools.
         if tools is not None:
             extra["tools"] = tools
         model = MODEL if model is None else model
         start = time.monotonic()
-        request = dict(model=model, max_tokens=16000, messages=[{"role": "user", "content": content}],
+        request: dict[str, Any] = dict(model=model, max_tokens=16000, messages=[{"role": "user", "content": content}],
                        output_format=output_model, output_config={"effort": effort}, **extra)
         if on_text is None:
             response = self._client.messages.parse(**request)
@@ -230,15 +189,10 @@ class ClaudeWriter:
                             first_text = time.monotonic() - start
                         on_text(event.snapshot)
                 response = stream.get_final_message()
-            # The model can think before it writes, so the time of the first text shows when a stream can start to
-            # send. A long wait here is the thinking, not the text.
             if first_text is not None:
                 log.info("%s stream: first text at %.1fs", output_model.__name__, first_text)
-        # A cache read of zero on a repeat call shows a cold or unstable prefix.
         usage = response.usage
-        # A response with no usage skips the log line. The parsed output still counts.
         if usage is not None:
-            # The output tokens, the model, the effort, and the time show where a slow call spends its time.
             log.info(
                 "%s call: cache_creation_input_tokens=%s cache_read_input_tokens=%s"
                 " input_tokens=%s output_tokens=%s model=%s effort=%s time=%.1fs",
@@ -262,7 +216,6 @@ class ClaudeWriter:
         return response.parsed_output
 
 
-# The one writer of the process, so the process has one client. The three functions below call it by default.
 WRITER = ClaudeWriter()
 
 
@@ -345,15 +298,13 @@ def call_with_retry(
     for attempt in (1, 2):
         system, user = prompt(feedback)
         try:
-            out = call(system, user, output_model)
-            # Any call, real or injected, can come back empty. That is a failed attempt.
+            out = cast(Out | None, call(system, user, output_model))
             if out is None:
                 raise WriterError(f"no parsed output for the {subject}")
             failures = check(out)
             if failures:
                 raise WriterError("; ".join(failures))
         except (RefusalError, WriterError, ValidationError, anthropic.AnthropicError) as err:
-            # A bad response is a failed attempt, not a crash of the command or the route.
             logger.warning("%s attempt %d failed: %s", log_label, attempt, ANY_NUMBER.sub("#", str(err)))
             feedback = str(err)
             continue
@@ -393,7 +344,6 @@ def build_writer_prompt(
     ]
     if chapter.max_words is not None:
         lines.append(f"Write {chapter.max_words} words or fewer.")
-    # Rule 1 of the writer prompt allows one reaction. A chapter that allows more says so here, in the user prompt.
     if chapter.max_reactions > 1:
         lines.append(f"This block may hold up to {chapter.max_reactions} reaction sentences, after a cited sentence.")
     lines += [
@@ -401,7 +351,6 @@ def build_writer_prompt(
         "Facts:",
         *(f"- {fid}: {sheet.facts[fid].text}" for fid in chapter.fact_ids),
     ]
-    # The facts of the other chapters come after the facts of the block, so the block leads with its own story.
     if chapter.callback_ids:
         lines += ["", "Facts of the other chapters. Cite one only for a callback:",
                   *(f"- {fid}: {sheet.facts[fid].text}" for fid in chapter.callback_ids)]
@@ -430,8 +379,7 @@ def write_blurb(
     terms: Sequence[str] = (),
 ) -> Blurb:
     system, user = build_writer_prompt(chapter, sheet, feedback, page_words, prompts_dir=prompts_dir, terms=terms)
-    out = call(system, user, WriterOut)
-    # Any call, real or injected, can come back empty. That is a failed attempt, not a blurb.
+    out = cast(WriterOut | None, call(system, user, WriterOut))
     if out is None:
         raise WriterError(f"no parsed output for {chapter.key}")
     return Blurb(

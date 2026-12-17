@@ -1,8 +1,3 @@
-/**
- * Tests for the ask box of the front door at /. Each test renders the page with the fixed copy of the published data of cpc,
- * types a question, and reads the Thread. fetch is a test stub that answers as the ask route of the API does. Each other
- * call of the page gets a 404, so only the ask route counts.
- */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import { stubPhone } from "../../test/phone";
@@ -10,25 +5,18 @@ import { stubGlobal } from "../../test/stubs";
 import { readFixtureSite } from "@/fixtures/sites";
 import HomePage from "./front-door/door-page";
 import { REFUSE_LINE } from "./front-door/ask-thread";
-// The jsdom stand-ins that the Drawer of the menu sheet needs.
 import "@cpc/design/ui/sheet-jsdom";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
-   sets the folder, and the preload puts the real one back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
-/* The menu sheet closes at the desktop tier, and happy-dom has a desktop-wide window, so each test sees a phone. */
 beforeEach(stubPhone);
 
 const PASSPHRASE = "cornerstone-test";
 const fetchStub = mock();
-/* The answers of the ask route, in the order of the calls. */
 const replies: Response[] = [];
 
-/* The calls of the page to the ask route. */
 const askCalls = () => fetchStub.mock.calls.filter(([url]) => String(url).endsWith("/ask"));
 
-/* One answer of the ask route, as the API sends it. */
 function route(body: {
   route: string;
   topic?: string | null;
@@ -50,7 +38,6 @@ function answerWith(body: unknown, status = 200, headers: Record<string, string>
   replies.push(new Response(status === 200 ? JSON.stringify(body) : "", { status, headers }));
 }
 
-/* The newest form of the article of `question`, which the Thread swaps from the line of the wait to the Answer. */
 async function articleWith(question: string, text: string) {
   await waitFor(() =>
     expect(screen.getByRole("article", { name: question }).textContent).toContain(text),
@@ -93,7 +80,6 @@ describe("the ask box of Lil Fridge", () => {
     const [url, init] = askCalls()[0];
     expect(url).toMatch(/\/clients\/cpc\/ask$/);
     expect(init.headers["X-League-Passphrase"]).toBe(PASSPHRASE);
-    // The first question of an empty Thread carries no earlier turn. The pages of the Menu go with each ask.
     const { pages, ...body } = JSON.parse(init.body);
     expect(body).toEqual({
       question: "who am i playing sunday",
@@ -129,7 +115,6 @@ describe("the ask box of Lil Fridge", () => {
 
   it("waits on the one first line as a live step, and holds Send busy while the question routes", async () => {
     let reply: (response: Response) => void = () => {};
-    // The route holds its reply until the test sends it, so the test reads the wait.
     fetchStub.mockImplementation(async (url: string) =>
       String(url).endsWith("/ask")
         ? new Promise<Response>((resolve) => (reply = resolve))
@@ -191,7 +176,6 @@ describe("the ask box of Lil Fridge", () => {
         "Waiver targets",
       ]);
       expect(screen.queryByRole("group", { name: "Suggestions" })).toBeNull();
-      // A tap on a closest Topic opens its Answer.
       fireEvent.click(topics[0]);
       expect(await screen.findByRole("article", { name: "Your next matchup" })).toBeTruthy();
     },
@@ -233,7 +217,6 @@ describe("the ask box of Lil Fridge", () => {
     answerWith(route({ route: "topic", topic: "weak_spots", team: 6 }));
     render(<HomePage />);
     await ask("where is bo girds weak");
-    // The personal Topic streams from its own route, for the team that the question names.
     await waitFor(() =>
       expect(fetchStub.mock.calls.some(([url]) => String(url).endsWith("/personal"))).toBe(true),
     );
@@ -284,7 +267,6 @@ describe("the empty screen says the league is fair game", () => {
     const field = await screen.findByRole("textbox", { name: "Ask a question" });
     field.focus();
     const example = screen.getByRole("button", { name: "who has the best roster" });
-    // The press keeps the focus in the field, so the dock holds still until the click lands.
     expect(fireEvent.mouseDown(example)).toBe(false);
     fireEvent.click(example);
     await waitFor(() => expect(askCalls()).toHaveLength(1));
@@ -294,8 +276,6 @@ describe("the empty screen says the league is fair game", () => {
   });
 });
 
-/* The first action with no stored passphrase, a question or a Topic, asks for the league passphrase in a modal first, so
-   the Thread never holds a field of the passphrase. The team sheet asks only for the team. */
 describe("the passphrase modal", () => {
   const passphraseModal = () =>
     screen.findByRole("dialog", { name: "What is the league passphrase?" });
@@ -308,7 +288,6 @@ describe("the passphrase modal", () => {
     fireEvent.submit(form);
   }
 
-  /* Opens a weekly league Topic from the list under "More", so the test needs no Suggestion of the day. */
   async function openWeekRecap() {
     fireEvent.click(
       within(await screen.findByRole("group", { name: "Suggestions" })).getByRole("button", {
@@ -332,7 +311,6 @@ describe("the passphrase modal", () => {
         { name: /Lil Fridge/ },
       ),
     );
-    // The page opens no modal on its own, only on the first action.
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), { timeout: 3000 });
     await openWeekRecap();
     await passphraseModal();
@@ -435,7 +413,6 @@ describe("the passphrase modal", () => {
     expect(askCalls()).toHaveLength(0);
   });
 
-  /* The field opens the keyboard as the ask box does, so the modal moves above the keyboard for it (AT-51). */
   it("marks the passphrase field of the modal as a keyboard field while it has the focus (AT-51)", async () => {
     localStorage.removeItem("cpc.passphrase");
     render(<HomePage />);

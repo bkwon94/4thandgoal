@@ -55,7 +55,9 @@ def test_week_dates():
 def test_gate_messages():
     assert check_week_is_buildable(6, 6, client=CLIENT) is None
     assert "not final" in check_week_is_buildable(7, 6, client=CLIENT)
-    assert "playoff" in check_week_is_buildable(15, 15, client=CLIENT)
+    assert [check_week_is_buildable(week, week, client=CLIENT) for week in (15, 16, 17)] == [None, None, None]
+    assert "not final" in check_week_is_buildable(16, 15, client=CLIENT)
+    assert "past the season" in check_week_is_buildable(18, 18, client=CLIENT)
 
 
 def test_fmt_keeps_the_shortest_form():
@@ -100,7 +102,6 @@ def test_tied_matchup_result_says_tied(fixture_raw_dir):
 
 
 def test_upset_fact_exists_for_matchup_4_only_when_the_lower_rank_won(bundle):
-    # Before this week, behold the lamb was 11th and Bo Girds was 2nd, so M4 is an upset.
     text = bundle.sheet.facts["M4.upset"].text
     assert "upset" in text and "11th" in text and "2nd" in text
     assert "M1.upset" not in bundle.sheet.facts
@@ -110,11 +111,9 @@ def test_game_changer_chapter_holds_only_his_own_facts(bundle):
     chapter = next(c for c in bundle.sheet.chapters if c.key == "game_changer")
     pid = "10213"
     matchup = [fid for fid in chapter.fact_ids if fid.startswith("M6.")]
-    # The default bundle has no news item. The news test below checks that the news fact joins this chapter.
     assert "AW.game_changer" in chapter.fact_ids
     assert "M6.result" in matchup
     assert f"M6.driver.{pid}" in matchup and f"M6.swing.{pid}" in matchup
-    # Every other matchup fact names an opponent or a teammate, so the chapter drops it.
     assert all(fid in ("M6.result", "M6.upset") or fid.endswith(f".{pid}") for fid in matchup)
     other_starters = [f for f in bundle.sheet.facts if f.startswith("M6.starter.") and not f.endswith(f".{pid}")]
     assert other_starters and not set(other_starters) & set(chapter.fact_ids)
@@ -131,12 +130,10 @@ def test_recap_scope_players_cover_both_rosters(bundle):
     assert "Tre Tucker" not in recap.scope_players
 
 
-# A record such as 8-4 is one token. A leading minus belongs to a negative score.
 TOKEN = re.compile(r"\d+-\d+|(?<!\d)-?\d+(?:\.\d+)?|\d+(?:\.\d+)?")
 
 
 def test_every_number_token_in_text_is_in_numbers(any_bundle):
-    # Digits inside a team or player name are not number tokens.
     for f in any_bundle.sheet.facts.values():
         text = f.text
         for name in sorted([*f.teams, *f.players], key=len, reverse=True):
@@ -174,7 +171,6 @@ def test_news_failure_skips_the_fact(fixture_raw_dir):
 
 
 def test_no_season_history_facts(bundle):
-    # Version 1 holds one week only, so a "season high" claim would be false.
     for f in bundle.sheet.facts.values():
         assert not f.id.startswith("HIST."), f.id
         assert "season high" not in f.text, f.id
@@ -196,7 +192,6 @@ def test_news_with_bad_published_skips_the_fact(fixture_raw_dir):
 
 
 def test_long_news_ends_on_a_whole_word(fixture_raw_dir):
-    # The 300-character limit falls inside a word: the first 300 characters end in "wo".
     description = ("xx " + "word " * 61)[:305]
     assert len(description) == 305 and description[:300].endswith(" wo")
 
@@ -216,7 +211,6 @@ def test_standings_fact_says_one_game(bundle):
 
 
 def test_a_team_level_with_the_cut_gets_one_fixed_phrase(bundle):
-    # The fixture has three 6-6 teams: 6th, 7th, and 8th.
     facts = bundle.sheet.facts
     assert "in the last playoff spot" in facts["S.6"].text
     assert "1 spot outside the playoff spots" in facts["S.7"].text
@@ -229,7 +223,6 @@ def test_a_team_off_the_cut_keeps_its_games_from_the_cut(bundle):
 
 
 def test_one_fact_group_gives_the_facts_that_the_assembled_sheet_holds_for_it(bundle, fixture_raw_dir):
-    # A group reads only the context and the client, so the same inputs give the same facts as the assembly.
     context = Context(parse_week(load_raw(fixture_raw_dir)), news=lambda pid: [], client=CLIENT)
     got = standings.facts(context, CLIENT)
     assert got
@@ -237,7 +230,6 @@ def test_one_fact_group_gives_the_facts_that_the_assembled_sheet_holds_for_it(bu
 
 
 def _standing_text(fixture_raw_dir, rank, wins, losses, games_from_cut):
-    # The fixture table with one row moved level with the last playoff spot, 6th.
     c = Context(parse_week(load_raw(fixture_raw_dir)), news=lambda pid: [], client=CLIENT)
     c.table = [s.model_copy(update={"wins": wins, "losses": losses, "games_from_cut": games_from_cut})
                if s.rank == rank else s for s in c.table]
@@ -261,7 +253,6 @@ def test_move_facts_say_recent_add(bundle):
 
 
 def test_injury_fact_says_listed_status(bundle):
-    # In the fixture players blob, started Ladd McConkey (M5) is listed Out with a concussion.
     f = bundle.sheet.facts["M5.inj.11635"]
     assert f.text == (
         "Ladd McConkey is now listed Out (Concussion) on Sleeper as of the Tuesday after "
@@ -273,7 +264,6 @@ def test_injury_fact_says_listed_status(bundle):
 
 
 def test_no_injury_status_gets_no_injury_fact(bundle):
-    # Tyler Shough starts in M4 and has no injury_status in the fixture.
     assert "M4.inj.12545" not in bundle.sheet.facts
     assert not any(".inj." in fid and "Tyler Shough" in f.players for fid, f in bundle.sheet.facts.items())
 
@@ -301,7 +291,7 @@ def test_streak_facts(hbundle):
     f = hbundle.sheet.facts
     assert f["H.8.streak"].text == "Return of T Mac has won 3 straight."
     assert f["H.6.streak"].text == "Bo Girds has lost 2 straight."
-    assert "H.2.streak" not in f  # All You Need Is Love won 1
+    assert "H.2.streak" not in f
 
 
 def test_trend_facts(hbundle):
@@ -321,7 +311,6 @@ def test_high_low_and_average(hbundle):
 
 
 def test_history_facts_capped_per_chapter(hbundle):
-    # The rankings chapter gives each of the 12 teams its streak and trend facts, so the cap skips it.
     for c in hbundle.sheet.chapters:
         if c.key == "rankings":
             continue
@@ -343,7 +332,7 @@ def test_no_player_trend_facts_without_history(bundle):
 
 
 def test_week_five_add_is_a_recent_add(hbundle, bundle):
-    assert "week 5" in hbundle.sheet.facts["M4.move.13274"].text  # Germie Bernard, waiver
+    assert "week 5" in hbundle.sheet.facts["M4.move.13274"].text
     assert "M4.move.13274" not in bundle.sheet.facts
 
 
@@ -397,7 +386,6 @@ def test_position_leaders_chapter_sits_after_awards(request, name):
 
 def test_tied_players_get_the_same_rank_in_the_rank_and_leader_facts(fixture_raw_dir):
     week = parse_week(load_raw(fixture_raw_dir))
-    # Every started RB scores the same, so the name alone orders them.
     for m in week.matchups:
         for side in (m.a, m.b):
             for line in side.lines:
@@ -469,7 +457,6 @@ def test_rankings_chapter_holds_every_team_and_its_four_facts(hbundle):
         assert f"PR.{rid}" in ch.fact_ids and f"S.{rank[rid]}" in ch.fact_ids
     assert any(fid.endswith(".streak") for fid in ch.fact_ids)
     assert any(fid.endswith(".trend") for fid in ch.fact_ids)
-    # The chapter lists the teams in power rank order.
     ranks = [
         int(re.search(r"is (\d+)", facts[fid].text).group(1))
         for fid in ch.fact_ids if fid.startswith("PR.") and not fid.endswith(".why")
@@ -493,7 +480,6 @@ def test_a_mover_of_one_place_reads_place(hbundle):
 
 
 def test_a_held_team_names_its_best_and_its_worst_component(hbundle):
-    # Lil Fridge is 1st in three components. The tie goes to the first in component order: standing.
     assert hbundle.sheet.facts["PR.3.why"].text == (
         "Lil Fridge held 2nd: standing sits 1st, results over the last 3 weeks 3rd."
     )
@@ -503,8 +489,6 @@ def test_a_held_team_names_its_best_and_its_worst_component(hbundle):
 
 
 def test_the_opponent_place_is_the_standing_rank_before_this_week(hbundle):
-    # Lil Fridge beat Pukancun on 3, which was 12th before this week and is 12th after it.
-    # Return of T Mac beat Unsolicited Dak Picks, 7th before this week and 10th after it.
     assert "the 7th-place team" in hbundle.sheet.facts["PR.8.why"].text
     assert hbundle.sheet.facts["PR.8.why"].teams == ["Return of T Mac", "Unsolicited Dak Picks"]
 
@@ -536,7 +520,6 @@ def test_every_rank_why_fact_records_its_digits_and_sits_in_the_rankings_chapter
     ch = next(c for c in hbundle.sheet.chapters if c.key == "rankings")
     for rid in hbundle.data.teams:
         f = hbundle.sheet.facts[f"PR.{rid}.why"]
-        # A team name can hold a digit, such as "Pukancun on 3", and a name is not a number.
         text = f.text
         for name in f.teams:
             text = text.replace(name, "")
@@ -597,7 +580,6 @@ def test_swing_fact_states_both_sides():
     assert f.teams == ["Lil Fridge", "Bo Girds"]
 
 
-# Round 1 is week 7: two games. Rosters 3 and 9 have a bye, and the game for 5th place has no set teams.
 BRACKET = [
     {"m": 1, "r": 1, "t1": 8, "t2": 1}, {"m": 2, "r": 1, "t1": 2, "t2": 5},
     {"m": 3, "r": 2, "t1": 3, "t2": None}, {"m": 4, "r": 2, "t1": 9, "t2": None},
@@ -615,7 +597,6 @@ def test_the_week_before_the_bracket_gives_the_bracket_games_and_a_fact_per_bye(
     assert byes == {"NX.playoff_bye.3": [b.data.teams[3].name], "NX.playoff_bye.9": [b.data.teams[9].name]}
 
 
-# The bracket of the fixture seeds after a last regular week of 6: seeds 1 and 2 (rosters 3 and 5) have a bye.
 SEEDED_BRACKET = [
     {"m": 1, "r": 1, "t1": 6, "t2": 1}, {"m": 2, "r": 1, "t1": 9, "t2": 2},
     {"m": 3, "r": 2, "t1": 3, "t2": None}, {"m": 4, "r": 2, "t1": 5, "t2": None},
@@ -745,16 +726,13 @@ def test_the_projected_total_counts_0_for_a_player_with_no_projection(fixture_ra
     week = parse_week(load_raw(fixture_raw_dir))
     side = week.matchups[0].a
     bench = next(line for line in side.lines if not line.started)
-    # Only one bench player has a projection, so the best lineup starts him and every other starter counts 0.
     totals = projected_totals(week.model_copy(update={"projections_ahead": {7: {bench.player_id: 50.0}}}),
                               client=CLIENT)
-    # A roster with no projected player that week has no total, so the engine gives it no shift.
     assert totals == {rid: ({7: 50.0} if rid == side.roster_id else {}) for rid in week.teams}
 
 
 def test_the_projected_totals_stop_at_the_last_regular_week(fixture_raw_dir):
     week = parse_week(load_raw(fixture_raw_dir))
-    # The projections file runs to week 17 for the waiver board. The playoff weeks never reach the odds.
     ahead = {**week.projections_ahead, 15: week.projections_ahead[14], 17: week.projections_ahead[14]}
     totals = projected_totals(week.model_copy(update={"projections_ahead": ahead}), client=CLIENT)
     assert all(sorted(by_week) == list(range(7, 15)) for by_week in totals.values())
@@ -764,7 +742,6 @@ def test_the_projected_total_reads_the_current_roster_not_the_week_lineup(fixtur
     week = parse_week(load_raw(fixture_raw_dir))
     side = week.matchups[0].a
     dropped = side.lines[0].player_id
-    # A player added after the lock is on the roster but not in the week's lines. A dropped player is the reverse.
     rosters = {**week.rosters, side.roster_id: {"added": "RB", **{
         pid: pos for pid, pos in week.rosters[side.roster_id].items() if pid != dropped}}}
     totals = projected_totals(week.model_copy(update={
@@ -793,7 +770,6 @@ def test_a_bench_qb_replaces_an_injured_qb_starter(fixture_raw_dir):
     covered = _one_roster_total(fixture_raw_dir, {**roster, "bench_qb": "QB"}, {"rb": 10.0, "bench_qb": 15.0},
                                 injured, {})
     assert covered - hole == 15.0
-    # A waiver QB below the bench QB does not take the slot, because the slot takes the better of the two.
     both = _one_roster_total(fixture_raw_dir, {**roster, "bench_qb": "QB"},
                              {"rb": 10.0, "bench_qb": 15.0, "waiver_qb": 12.0}, injured, {"waiver_qb": "QB"})
     assert both - hole == 15.0
@@ -810,7 +786,6 @@ def test_a_waiver_qb_replaces_an_injured_qb_starter_with_no_bench_qb(fixture_raw
 def test_a_healthy_starter_at_zero_is_not_replaced(fixture_raw_dir):
     roster = {"bye_qb": "QB", "rb": "RB"}
     points = {"rb": 10.0, "waiver_qb": 12.0}
-    # A healthy zero is a bye or no game, so the waiver QB stays out and the total is the RB alone.
     assert _one_roster_total(fixture_raw_dir, roster, points, {}, {"waiver_qb": "QB"}) == 10.0
 
 
@@ -818,14 +793,11 @@ def test_an_injured_starter_at_zero_on_his_bye_week_gets_no_cover(fixture_raw_di
     roster = {"lamar": "QB", "rb": "RB"}
     points = {"rb": 10.0, "waiver_qb": 12.0}
     args = (fixture_raw_dir, roster, points, {"lamar": "Out"}, {"waiver_qb": "QB"})
-    # His team's bye is week 7, so he is at zero healthy or not, and the slot keeps its zero.
     assert _one_roster_total(*args, bye_weeks={"BAL": 7}, teams={"lamar": "BAL"}) == 10.0
-    # A bye in another week leaves the cover in week 7.
     assert _one_roster_total(*args, bye_weeks={"BAL": 8}, teams={"lamar": "BAL"}) == 22.0
 
 
 def test_an_injured_flex_starter_takes_a_pool_player_at_any_flex_position(fixture_raw_dir):
-    # Two RBs fill the RB slots, so the injured third RB starts at a flex slot, and a waiver WR covers it.
     roster = {"rb1": "RB", "rb2": "RB", "rb3": "RB"}
     points = {"rb1": 10.0, "rb2": 10.0, "waiver_wr": 9.0}
     total = _one_roster_total(fixture_raw_dir, roster, points, {"rb3": "Questionable"}, {"waiver_wr": "WR"})
@@ -843,7 +815,6 @@ def test_the_facts_step_passes_the_projected_totals_to_the_sim(monkeypatch, fixt
     raw = load_raw(fixture_raw_dir)
     week = parse_week(raw)
     build_bundle(week, news=lambda pid: [], history=load_history(fixture_history_root, raw, week=6), client=CLIENT)
-    # The totals run through the bracket weeks, so the sim draws each playoff week with its projection too.
     assert seen["projected"] == projected_totals(week, client=CLIENT, through=CLIENT.settings.last_season_week)
 
 
@@ -874,9 +845,6 @@ def test_one_odds_why_fact_per_team(hbundle):
 
 def test_rankings_chapter_requires_the_why_of_each_mover_and_of_odds_against_the_record(hbundle):
     ch = next(c for c in hbundle.sheet.chapters if c.key == "rankings")
-    # Teams 1, 6, 7, 8, 9, 10, and 11 moved 2 or more places. Team 12 is 4-8 at 35%.
-    # Team 2 is 7-5 at 46%, so its odds agree with its record and require no odds why.
-    # Team 10 at 6-6 is at .500, so its odds of 30% require no odds why.
     assert sorted(ch.required) == sorted([
         "PR.1.why", "PR.6.why", "PR.7.why", "PR.8.why", "PR.9.why", "PR.10.why", "PR.11.why",
         "ODDS.12.why",
@@ -943,7 +911,6 @@ def test_rankings_chapter_lists_every_odds_why_fact(hbundle):
 
 
 def test_every_storyline_of_week_6_has_a_fact_in_the_next_week_chapter(hbundle):
-    # The storylines of the week 6 fixture, as test_week_6_storylines_and_must_watch reads them by hand.
     ids = {fid for fid in hbundle.sheet.facts if re.fullmatch(r"NX\.\d+v\d+\.\w+", fid)}
     assert ids == {"NX.3v8.streak", "NX.3v8.cut", "NX.1v9.cut", "NX.10v11.streak", "NX.10v11.cut",
                    "NX.5v12.streak", "NX.2v6.cut"}
@@ -957,11 +924,9 @@ def test_every_storyline_of_week_6_has_a_fact_in_the_next_week_chapter(hbundle):
         "Unsolicited Dak Picks has lost 3 head-to-head games in a row, so the streak is on the line against "
         "behold the lamb.")
     f = hbundle.sheet.facts["NX.1v9.cut"]
-    # Brock is at the cut and Maye is 1 game above it.
     assert f.text == ("Brock ‘N’ Roll sits at the playoff cut. Maye d'force B with U sits 1 game above the playoff "
                       "cut. The game is near the cut.")
     assert f.numbers == ["1"]
-    # The Must Watch line keeps the reason. 1v9 has the largest change in playoff odds, so it is Must Watch.
     assert hbundle.sheet.facts["NX.1v9"].text.endswith("Must Watch: Both sit near the cut.")
     assert "Must Watch" not in hbundle.sheet.facts["NX.3v8"].text
 
@@ -1038,8 +1003,6 @@ def _game(bundle, a, b):
 
 
 def test_each_side_of_a_next_week_game_lists_its_players_on_bye_key_starters_first(dbundle):
-    # BUF, JAX, LAC, and WAS have the week 7 bye. Trevor Lawrence started every week, so he is a key starter.
-    # Each other JAX, BUF, or LAC player of Amon-Ra Dawg Your Team started 1 or 2 of the last 4 weeks.
     game = _game(dbundle, 5, 12)
     assert [(p.name, p.position, p.key) for p in game.b_byes[:1]] == [("Trevor Lawrence", "QB", True)]
     assert game.b_byes[0].player_id == "7523"
@@ -1049,8 +1012,6 @@ def test_each_side_of_a_next_week_game_lists_its_players_on_bye_key_starters_fir
 
 
 def test_a_bench_player_on_bye_is_on_the_list_and_not_key(dbundle):
-    # Stefon Diggs started 2 of the last 4 weeks. Meyers and Shakir sat on the bench. The rest sort by position
-    # rank: Meyers is WR42, Diggs WR47, and Shakir WR51.
     game = _game(dbundle, 3, 8)
     assert [(p.name, p.key, p.rank) for p in game.a_byes] == [
         ("Jakobi Meyers", False, 42), ("Stefon Diggs", False, 47), ("Khalil Shakir", False, 51)]
@@ -1059,7 +1020,6 @@ def test_a_bench_player_on_bye_is_on_the_list_and_not_key(dbundle):
 
 def test_a_roster_player_with_no_lineup_line_is_on_the_bye_list_and_not_key(
         fixture_raw_dir, fixture_history_root, nfl_week6):
-    # A player added after the games is on the roster now, but the week 6 matchups give him no lineup line.
     raw = load_raw(fixture_raw_dir)
     raw.players = {**raw.players, "99999": {"full_name": "Late Add", "position": "WR", "team": "JAX"}}
     raw.rosters = [r.model_copy(update={"players": [*(r.players or []), "99999"]}) if r.roster_id == 8 else r
@@ -1082,7 +1042,6 @@ def test_a_build_with_no_schedule_has_empty_bye_lists_and_one_log_line(fixture_r
 
 def test_a_build_with_one_saved_week_has_empty_bye_lists(fixture_raw_dir, tmp_path, nfl_week6, caplog):
     raw = load_raw(fixture_raw_dir)
-    # An empty history root saves no week, so the history holds week 6 alone.
     with caplog.at_level(logging.WARNING, logger="week.facts_league"):
         b = build_bundle(parse_week(raw), news=lambda pid: [], history=load_history(tmp_path, raw, week=6),
                          nfl=nfl_week6, client=CLIENT)
@@ -1116,7 +1075,6 @@ def test_a_team_with_nobody_on_bye_has_one_none_fact(dbundle):
 
 
 def test_a_key_starter_on_bye_has_a_cover_fact_with_the_best_bench_player_at_his_slot(dbundle):
-    # James Cook holds RB1 of the best lineup. Woody Marks is the bench back with the most lineup value.
     f = dbundle.sheet.facts["NX.bye.5.8138.cover"]
     assert f.text == "With James Cook on bye, his slot falls to Woody Marks, RB33, with 9.1 a game."
     assert f.numbers == ["33", "9.1"]
@@ -1124,7 +1082,6 @@ def test_a_key_starter_on_bye_has_a_cover_fact_with_the_best_bench_player_at_his
 
 
 def test_a_key_starter_on_bye_with_no_bench_player_at_his_slot_has_a_no_cover_fact(dbundle):
-    # Amon-Ra Dawg Your Team rosters one quarterback, Trevor Lawrence.
     f = dbundle.sheet.facts["NX.bye.12.7523.cover"]
     assert f.text == "With Trevor Lawrence on bye, no bench player can fill his slot."
     assert f.numbers == [] and f.players == ["Trevor Lawrence"]
@@ -1140,7 +1097,6 @@ def test_a_build_with_no_snapshot_reads_the_byes_without_a_rank_or_a_cover(
         "Trevor Lawrence, QB, is on bye in week 7 and started 4 of the last 4 weeks for Amon-Ra Dawg Your Team.")
     assert facts["NX.bye.12.7523"].numbers == ["7", "4", "4"]
     assert not any(fid.endswith(".cover") for fid in facts)
-    # With no rank, the players on bye who are not key starters sort by name.
     assert [p.name for p in _game(b, 3, 8).a_byes] == ["Jakobi Meyers", "Khalil Shakir", "Stefon Diggs"]
 
 
@@ -1170,7 +1126,6 @@ def test_a_chapter_with_no_bye_fact_has_no_bye_note(hbundle):
 def test_thin_data_makes_no_bye_fact_not_even_a_none_fact(thin, fixture_raw_dir, fixture_history_root, tmp_path,
                                                          nfl_week6):
     raw = load_raw(fixture_raw_dir)
-    # An empty history root saves no week, so the history holds week 6 alone.
     root = fixture_history_root if thin == "no schedule" else tmp_path
     b = build_bundle(parse_week(raw), news=lambda pid: [], history=load_history(root, raw, week=6),
                      nfl=None if thin == "no schedule" else nfl_week6,
@@ -1181,9 +1136,6 @@ def test_thin_data_makes_no_bye_fact_not_even_a_none_fact(thin, fixture_raw_dir,
 @pytest.mark.parametrize("out", ["returns", "out for season"])
 def test_a_bench_player_who_cannot_play_next_week_is_no_bye_cover(out, fixture_raw_dir, fixture_history_root,
                                                                   nfl_week6):
-    # Woody Marks is the only bench back of London Cooking who can play next week. Jordan Mason is on IR.
-    # A return in week 9 keeps Marks out next week, and his projection ahead of 10 a game keeps him the best bench
-    # back, so only the out rule can skip him. Out for the season, he cannot cover either.
     raw = load_raw(fixture_raw_dir)
     snap = week_snapshot(raw, fixture_history_root, 6, client=CLIENT)
     ahead = {**snap.projections_ahead, "12474": {week: 10.0 for week in range(9, 15)}}
@@ -1195,7 +1147,6 @@ def test_a_bench_player_who_cannot_play_next_week_is_no_bye_cover(out, fixture_r
 
 
 def test_a_matchup_that_flipped_on_monday_night_gets_the_turn_fact(story_bundle):
-    # The story fixture puts NE and SF on Monday night, so matchup 3 flips: see story_nfl in conftest.py.
     f = story_bundle.sheet.facts["M3.turn"]
     assert f.text == (
         "Amon-Ra Dawg Your Team led Maye d'force B with U by 12.24 after the early Sunday games, and Maye d'force B "
@@ -1215,12 +1166,10 @@ def test_the_lead_fact_gives_the_margin_after_each_game_time_and_the_lead_change
         "Maye d'force B with U led by 9.51. The lead changed 1 time."
     )
     assert facts["M5.lead"].text.endswith("The lead never changed.")
-    # Matchup 5 was London Cooking's all week, so its leader before Monday won, and it has no turn.
     assert "M5.turn" not in facts
 
 
 def test_a_starter_with_no_kickoff_and_points_gives_no_lead_fact(story_bundle):
-    # The fixture players blob has no team for the IND defense (M4), so the game time sums cannot reach the final score.
     assert "M4.lead" not in story_bundle.sheet.facts and "M4.turn" not in story_bundle.sheet.facts
 
 
@@ -1233,6 +1182,5 @@ def test_the_hurt_fact_gives_the_quarter_and_the_clock_of_the_injury_play(story_
 
 
 def test_a_week_with_no_play_by_play_and_no_kickoffs_has_no_hurt_lead_or_turn_fact(bundle):
-    # With no nflverse week, these facts are absent and the build goes on. The snaps come from Sleeper, so they stay.
     assert not [fid for fid in bundle.sheet.facts if ".hurt." in fid or fid.endswith((".lead", ".turn"))]
     assert "M5.snaps.11635" in bundle.sheet.facts

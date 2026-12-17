@@ -1,7 +1,3 @@
-/**
- * Quick hits, the last chapter of Act II: one block that holds the lineup choices and the injury toll.
- * Each part keeps its own list and its own prose under a level 4 heading.
- */
 import { ReportChapter } from "../report/report-chapter";
 import type { QuickHitsChapter } from "../schema/midseason-types";
 import { Injuries } from "./injuries";

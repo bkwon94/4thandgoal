@@ -1,7 +1,3 @@
-/**
- * Tests for the week page. They render the page with the fixed copy of the public/ data and read what a reader sees.
- * The week 7 JSON is the fixture, so these tests break if the publish layout changes.
- */
 import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { copyFileSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -15,12 +11,8 @@ import { YOUR_TEAM_KEY } from "@cpc/analyzer/lib/your-team";
 import { clientValues } from "@/generated/client-values";
 import WeekPage from "./page";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
-   sets the folder, and the preload puts the real one back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
-/* The hero and the eight chapters in the order of the spec (decision 05): the id each one sets and the words of its heading.
-   The hero holds the level 1 heading of the page, and each chapter opens with a level 2 heading. */
 const CHAPTERS = [
   { id: "motw", label: "Matchup of the Week" },
   { id: "matchups", label: "Every game" },
@@ -33,7 +25,6 @@ const CHAPTERS = [
   { id: "next-week", label: "Next week" },
 ];
 
-/* The reduced-motion setting of the system. A test turns it on, and the stub tells Framer Motion of the change. */
 let reduceMotion = false;
 let motionChange: (() => void) | undefined;
 
@@ -42,7 +33,6 @@ function setReducedMotion(on: boolean) {
   motionChange?.();
 }
 
-/* jsdom has no IntersectionObserver. The stub keeps each observer and its targets, so a test reports a chapter in or out of view. */
 const observers = new Set<ObserverStub>();
 
 class ObserverStub {
@@ -62,15 +52,12 @@ class ObserverStub {
   }
 }
 
-/* The stubs of matchMedia and IntersectionObserver. Framer Motion reads matchMedia and then listens for a change, and
-   the stub of IntersectionObserver keeps each observer, so a test reports a chapter in or out of view. The preload
-   restores each stub after each test, so each test sets them again. */
 beforeEach(() => {
   stubGlobal(
     "matchMedia",
     (query: string) =>
       ({
-        // Framer Motion asks for "(prefers-reduced-motion)" with no value, so the stub matches the feature name.
+        // WARNING: Framer Motion queries "(prefers-reduced-motion)" with no value, so an exact match on the query string breaks the reduced-motion stub.
         get matches() {
           return reduceMotion && query.includes("prefers-reduced-motion");
         },
@@ -88,7 +75,6 @@ beforeEach(() => {
   stubGlobal("IntersectionObserver", ObserverStub);
 });
 
-/* Reports to each observer of the chapter with this id that the chapter is in or out of view, as a scroll does. */
 function reportChapter(id: string, inView: boolean) {
   act(() => {
     for (const observer of observers) {
@@ -100,25 +86,21 @@ function reportChapter(id: string, inView: boolean) {
   });
 }
 
-/* The rail link of the chapter with this label. */
 function railLink(label: string) {
   return within(screen.getByRole("navigation", { name: "Chapters" })).getByRole("link", {
     name: label,
   });
 }
 
-/* The labels of the rail links that carry the current state. */
 function currentLabels() {
   const links = within(screen.getByRole("navigation", { name: "Chapters" })).getAllByRole("link");
   return links.filter((link) => link.hasAttribute("aria-current")).map((link) => link.textContent);
 }
 
-/* Renders the week 7 report as the static export builds it. */
 async function renderWeek7() {
   render(await WeekPage({ params: Promise.resolve({ season: "2026", week: "week-07" }) }));
 }
 
-/* The temp public/ folders that publicWithWeeks made, so each test removes its own folder. */
 const roots: string[] = [];
 
 afterEach(() => {
@@ -139,7 +121,6 @@ describe("WeekPage chapters", () => {
       expect(main.contains(chapter)).toBe(true);
       expect(chapter?.textContent).toContain(CHAPTERS[index].label);
     });
-    // Each chapter comes after the one before it in the document.
     for (let index = 1; index < chapters.length; index++) {
       const order = chapters[index - 1]!.compareDocumentPosition(chapters[index]!);
       expect(order & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -159,7 +140,6 @@ describe("WeekPage chapters", () => {
   });
 });
 
-/* Renders the week 8 report of CPC, the week of the acceptance tests. */
 async function renderWeek8() {
   render(await WeekPage({ params: Promise.resolve({ season: "2026", week: "week-08" }) }));
 }
@@ -168,7 +148,6 @@ describe("WeekPage order of week 8 (AT-16)", () => {
   it("shows one scroll with no tabs: the hero, the four numbers, every chapter, and the footer, in order", async () => {
     await renderWeek8();
     const main = screen.getByRole("main");
-    // The chapters are one scroll, not tabs. The one tablist is the position switch inside Position leaders.
     const leaders = screen.getByRole("region", { name: "Position leaders" });
     expect(
       within(main)
@@ -210,7 +189,6 @@ describe("WeekPage order of week 8 (AT-16)", () => {
   it("links each open recap to one manager page of the season", async () => {
     await renderWeek8();
     const recap = document.getElementById("recap-3")!;
-    // The closed recap stays in the DOM for find-in-page, and hidden="until-found" keeps its link out of the tab order.
     expect(recap.getAttribute("hidden")).toBe("until-found");
     act(() => {
       screen
@@ -237,7 +215,6 @@ describe("WeekPage order of week 8 (AT-16)", () => {
   });
 });
 
-/* The bars of the Top Score tile of the week numbers: the week of each bar and the week of the lit bar. */
 function topScoreBars() {
   const region = screen.getByRole("region", { name: "The week in numbers" });
   const tile = within(region)
@@ -325,7 +302,6 @@ describe("WeekPage with motion off", () => {
   it("renders every chapter and the rail at rest, and the mark still moves", async () => {
     setReducedMotion(true);
     await renderWeek7();
-    // jsdom ignores opacity, so the test proves the content is there on the first render. The browser pass proves no motion.
     for (const { id, label } of CHAPTERS) {
       expect(document.getElementById(id)?.textContent).toContain(label);
       expect(railLink(label).getAttribute("href")).toBe(`#${id}`);
@@ -335,12 +311,10 @@ describe("WeekPage with motion off", () => {
   });
 });
 
-/* The two slots of the week footer, the prior week first and the next week second. */
 function footerSlots() {
   return within(screen.getByRole("navigation", { name: "Weeks" })).getAllByRole("listitem");
 }
 
-/* The link in a footer slot, or null when the slot is empty. */
 function slotLink(slot: HTMLElement) {
   return within(slot).queryByRole("link");
 }
@@ -364,10 +338,6 @@ describe("WeekPage week footer", () => {
   });
 });
 
-/* A temp public/ folder with weeks 5, 6, and 7, so week 6 has a week on each side. Weeks 6 and 7 are the real pages.
-   Week 5 is only what the footer reads, because the test never renders it. Week 7 is the last week in that folder,
-   so the footer test of the empty right slot reads it and not the fixed tree, which ends at week 8.
-   Returns the week page read from that folder. */
 async function publicWithWeeks() {
   const root = mkdtempSync(join(tmpdir(), "week-page-"));
   roots.push(root);
@@ -385,17 +355,14 @@ async function publicWithWeeks() {
     );
   }
   spyOn(process, "cwd").mockReturnValue(root);
-  // The readers read the working folder on each call, so the spy points them at the temp folder.
   return (await import("./page")).default;
 }
 
-/* Renders the week 7 report from the temp folder, where week 7 is the last week. */
 async function renderWeek7FromTemp() {
   const Page = await publicWithWeeks();
   render(await Page({ params: Promise.resolve({ season: "2026", week: "week-07" }) }));
 }
 
-/* Renders the week 6 report from the temp folder. */
 async function renderWeek6() {
   const Page = await publicWithWeeks();
   render(await Page({ params: Promise.resolve({ season: "2026", week: "week-06" }) }));
@@ -416,7 +383,6 @@ describe("WeekPage week footer with a week on each side", () => {
     expect(within(prior).getByText("Oct 8 – Oct 12, 2026")).toBeTruthy();
     expect(within(next).getByText("Week 7")).toBeTruthy();
     expect(within(next).getByText("Oct 22 – Oct 26, 2026")).toBeTruthy();
-    // The side comes first, then the number, then the dates.
     expect(prior.textContent).toBe("PreviousWeek 5Oct 8 – Oct 12, 2026");
   });
 
@@ -432,7 +398,6 @@ describe("WeekPage week footer with a week on each side", () => {
   it("shows the footer at rest with motion off", async () => {
     setReducedMotion(true);
     await renderWeek6();
-    // jsdom ignores opacity, so the test proves the links are there on the first render. The browser pass proves no motion.
     const links = within(screen.getByRole("navigation", { name: "Weeks" })).getAllByRole("link");
     expect(links.map((link) => link.textContent)).toEqual([
       "PreviousWeek 5Oct 8 – Oct 12, 2026",
@@ -441,7 +406,6 @@ describe("WeekPage week footer with a week on each side", () => {
   });
 });
 
-/* A league with no median game: the pipeline writes median as null and no median blurb (AT-11). */
 async function renderWeekWithNoMedian() {
   const root = mkdtempSync(join(tmpdir(), "week-page-"));
   roots.push(root);
@@ -461,7 +425,6 @@ describe("WeekPage with no median game", () => {
     expect(screen.queryByText("The median game")).toBeNull();
     const rail = within(screen.getByRole("navigation", { name: "Chapters" }));
     expect(rail.queryByRole("link", { name: "The median game" })).toBeNull();
-    // The other chapters stay, so the rail still links the standings after the trades.
     const labels = rail.getAllByRole("link").map((link) => link.textContent);
     expect(labels.slice(labels.indexOf("Trades"), labels.indexOf("Trades") + 2)).toEqual([
       "Trades",
@@ -479,8 +442,6 @@ describe("WeekPage shows no week chip and shows the menu button (AT-49)", () => 
   });
 });
 
-/* A temp public/ folder with week 10 and its week sim file, the real file of CPC week 10. The page is the week 6 page
-   with the week set to 10, because the fixed copy ends at week 8. Returns the week page read from that folder. */
 async function publicWithWeekSim() {
   const root = mkdtempSync(join(tmpdir(), "week-page-"));
   roots.push(root);
@@ -492,7 +453,6 @@ async function publicWithWeekSim() {
   return (await import("./page")).default;
 }
 
-/* Renders week 10 with its sim file. The tile reads Your team after mount, so the render waits for the effects. */
 async function renderWeek10() {
   const Page = await publicWithWeekSim();
   const page = await Page({ params: Promise.resolve({ season: "2026", week: "week-10" }) });
@@ -521,7 +481,6 @@ describe("WeekPage Sim tile", () => {
       expect(link.textContent).toContain("Open The Race");
       expect(link.textContent).toContain("58%");
       expect(link.textContent).toContain("Win 5 of the 8 left and you're in.");
-      // The rail links the tile between the two chapters, with the words of its heading.
       const labels = within(screen.getByRole("navigation", { name: "Chapters" }))
         .getAllByRole("link")
         .map((item) => item.textContent);

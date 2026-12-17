@@ -1,0 +1,31 @@
+$ uv run --exact --package cpc-api python .scratch/playoff-weeks/pr-5/api_now.py .
+--- stdout
+season 2026, Sleeper week 14, playoff round None, losers bracket loaded: False
+roster  1 The Blue Tent: no game False, opponent Bengals Buddies, start or sit fact None
+roster  2 Bengals Buddies: no game False, opponent The Blue Tent, start or sit fact None
+roster  3 Lil Fridge: no game False, opponent Bo Girds, start or sit fact None
+roster  4 NFC Least: no game False, opponent Unsolicited Dak Picks, start or sit fact None
+roster  5 Teez Nuts: no game False, opponent 💿 🐑, start or sit fact None
+roster  6 Bo Girds: no game False, opponent Lil Fridge, start or sit fact None
+roster  7 Immaculate Concepcion: no game False, opponent Omarion Himpton, start or sit fact None
+roster  8 💿 🐑: no game False, opponent Teez Nuts, start or sit fact None
+roster  9 Chili's Baby Back Gibbs: no game False, opponent Nico Collinsizer, start or sit fact None
+roster 10 Nico Collinsizer: no game False, opponent Chili's Baby Back Gibbs, start or sit fact None
+roster 11 Unsolicited Dak Picks: no game False, opponent NFC Least, start or sit fact None
+roster 12 Omarion Himpton: no game False, opponent Immaculate Concepcion, start or sit fact None
+standings through week 14 | Each week is two games: the head-to-head game and a game against the league median score. So a record over 14 weeks has 28 games.
+   1 Lil Fridge: 21-7
+   2 Chili's Baby Back Gibbs: 18-10
+   3 Teez Nuts: 18-10
+   4 💿 🐑: 18-10
+   5 The Blue Tent: 17-11
+   6 Bengals Buddies: 17-11
+   7 Omarion Himpton: 14-14
+   8 Bo Girds: 13-15
+   9 Nico Collinsizer: 10-18
+  10 Immaculate Concepcion: 9-19
+  11 NFC Least: 7-21
+  12 Unsolicited Dak Picks: 6-22
+week 15 results: {'error': 'Week 15 is a playoff week with no published weekly report yet.'}
+--- stderr
+exit code: 0

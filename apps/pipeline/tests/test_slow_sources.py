@@ -17,7 +17,6 @@ def _cache(fixture_nflverse_dir, tmp_path):
     return cache
 
 
-# The two sources that `_cache` leaves out. Each test that needs one copies it in.
 NOT_IN_CACHE = ["expected_points", "player_weeks"]
 
 
@@ -28,7 +27,6 @@ def test_load_slow_sources_gives_every_source_in_the_cache(fixture_nflverse_dir,
     assert sources.depth_charts["SF"]["RB"][0] == "00-0033280"
     assert sources.points_allowed["NO"]["RB"].rank == 1
     assert sources.id_map == read_id_map(fixture_nflverse_dir / "db_playerids.csv")
-    # Terry McLaurin is Questionable in weeks 4 and 5 and has no status in week 6.
     assert sources.injuries["00-0035659"] == {4: "Questionable", 5: "Questionable"}
 
 
@@ -76,7 +74,6 @@ def test_load_slow_sources_with_the_league_scoring_gives_the_expected_points(
     shutil.copy(fixture_nflverse_dir / "ep_weekly_2026.csv", cache / "ep_weekly_2026.csv")
     scoring = load_raw(fixture_raw_dir).league.scoring_settings
     sources = load_slow_sources(cache, 2026, 6, fixture_history_root, scoring)
-    # The trade week is 6, so the expected window ends at week 5, as every other grade input does.
     assert sources.expected.through_week == 5
     assert sources.expected.players and all(game.week <= 5 for games in sources.expected.players.values()
                                             for game in games)
@@ -95,7 +92,6 @@ def test_load_slow_sources_gives_the_wopr_of_the_weekly_player_file_through_the_
     cache = _cache(fixture_nflverse_dir, tmp_path)
     shutil.copy(fixture_nflverse_dir / "stats_player_week_2026.csv.gz", cache / "stats_player_week_2026.csv.gz")
     sources = load_slow_sources(cache, 2026, 6, fixture_history_root)
-    # Matthew Golden's WOPR by week. The trade week is 6 and the file has week 6, so the known games read it.
     assert sources.wopr["12501"] == {1: 65, 2: 57, 3: 71, 4: 64, 5: 58, 6: 85}
     assert sources.missing == ["expected_points"]
 
@@ -104,10 +100,8 @@ def test_load_slow_sources_gives_the_wopr_through_the_week_before_when_the_file_
         fixture_nflverse_dir, fixture_history_root, tmp_path):
     cache = _cache(fixture_nflverse_dir, tmp_path)
     shutil.copy(fixture_nflverse_dir / "stats_player_week_2026.csv.gz", cache / "stats_player_week_2026.csv.gz")
-    # The file ends at week 6. A trade week of 7 reads weeks 1 to 6.
     assert load_slow_sources(cache, 2026, 7, fixture_history_root).wopr["12501"] == {
         1: 65, 2: 57, 3: 71, 4: 64, 5: 58, 6: 85}
-    # A trade week of 8 needs week 7, so the file counts as missing.
     late = load_slow_sources(cache, 2026, 8, fixture_history_root)
     assert late.wopr is None and "player_weeks" in late.missing
 
@@ -129,7 +123,6 @@ def test_load_slow_sources_gives_the_team_offenses_through_the_week_before_the_t
     shutil.copy(fixture_nflverse_dir / "stats_team_week_2026.csv.gz", cache)
     sources = load_slow_sources(cache, 2026, 6, fixture_history_root)
     assert sources.team_stats["BUF"].rank == 1 and sources.team_stats["BUF"].games == 5
-    # The file is an extra fact source, so its absence is no entry in `missing`.
     assert sources.missing == NOT_IN_CACHE
     (cache / "stats_team_week_2026.csv.gz").unlink()
     assert load_slow_sources(cache, 2026, 6, fixture_history_root).team_stats is None

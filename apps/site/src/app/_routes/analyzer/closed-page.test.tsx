@@ -1,7 +1,3 @@
-/**
- * Tests for the closed analyzer page that a build after the Lock writes at /analyze/. They read what a reader sees:
- * the top band, the closed line, one link to Home, and no trade form.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { readFixtureSite } from "@/fixtures/sites";

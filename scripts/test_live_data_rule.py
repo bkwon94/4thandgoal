@@ -11,7 +11,6 @@ from live_data_rule import FIX, LIVE_READERS, PINS, SHAPE, check_live_data
 ROOT = Path(__file__).resolve().parent.parent
 READS = f"This test reads the live files of a real client. {FIX}"
 CPC_HELPER = 'from pathlib import Path\n\nROOT = Path(__file__).resolve().parents[3]\n'
-# apps/pipeline/tests/test_topics.py at 85fc9b0a^ (#97). The week 11 publish renamed teams in the files that it read.
 TOPICS_BEFORE_85FC9B0A = '''from cpc import ROOT, cpc_client
 from league.paths import client_dir
 

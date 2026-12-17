@@ -17,7 +17,6 @@ import {
 } from "@ui-sdk/react/drawer";
 import { cn } from "../lib/utils";
 
-// The root takes every option of the Drawer, such as side, snapPoints, physics, and persistentElements.
 function Sheet({ ...props }: React.ComponentProps<typeof Drawer>) {
   return <Drawer {...props} />;
 }
@@ -26,8 +25,7 @@ function SheetTrigger({ ...props }: React.ComponentProps<typeof DrawerTrigger>) 
   return <DrawerTrigger {...props} />;
 }
 
-// The Drawer writes the opacity of the backdrop inline from --drawer-dim, so the class never sets it. The backdrop is a
-// popover, so the class drops the size, margin, border, and pad that a browser gives a popover.
+// WARNING: Browsers give a popover a size, margin, border, and pad, so the backdrop class resets each one.
 function SheetBackdrop({ className, ...props }: React.ComponentProps<typeof DrawerBackdrop>) {
   return (
     <DrawerBackdrop
@@ -40,15 +38,7 @@ function SheetBackdrop({ className, ...props }: React.ComponentProps<typeof Draw
   );
 }
 
-// The Drawer places the content and moves it with translate, so the class sets only the surface. data-side names the
-// edge the sheet comes from. A sheet from the top rounds its bottom corners, and its shadow falls down onto the dim.
-// A drag past the open height stretches the sheet by less than 24 px, as a rubber band. The bleed of a top or bottom
-// sheet is a 6rem block of the sheet color past its anchored edge, so that stretch never lifts the edge off the screen.
-// The ui-sdk default look has the same bleed, but the site does not load that look. A class that clips the overflow of
-// the sheet also clips the bleed.
-// The bleed is a child element, not a pseudo-element of the content. axe cannot find the background of a text inside a
-// box with a large pseudo-element, and it then gives an incomplete color-contrast result, which fails the floor. The
-// bleed comes first, so a consumer class such as space-y never puts a margin on it.
+// WARNING: axe gives an incomplete contrast result for text in a box with a large pseudo-element, so the bleed is a child element.
 function SheetContent({
   className,
   children,
@@ -62,7 +52,6 @@ function SheetContent({
       )}
       {...props}
     >
-      {/* The Drawer takes children as nodes or as a function of its state, so the bleed goes first in both forms. */}
       {typeof children === "function" ? (
         (state) => (
           <>
@@ -80,7 +69,7 @@ function SheetContent({
   );
 }
 
-// The grip and the bleed carry data-name, because ui-sdk owns data-slot.
+// WARNING: ui-sdk owns data-slot on its parts, so the grip and the bleed carry data-name.
 const sheetBleed = (
   <div
     aria-hidden
@@ -89,8 +78,6 @@ const sheetBleed = (
   />
 );
 
-// The grip shows that the sheet drags. A sheet with one snap point takes this plain bar, not the handle button of the
-// Drawer, because a press on that button has no other place to move the sheet to.
 function SheetGrip({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

@@ -27,7 +27,6 @@ HISTORY = History(week=2, weeks={
     1: _week(1, {"qb1": {"pass_yd": 300.0, "pass_int": 1.0, "gp": 1.0}, "qb2": {"pass_yd": 250.0, "gp": 1.0},
                  "wr1": {"rec": 6.0, "rec_yd": 80.0, "gp": 1.0}, "k1": {"fgm": 3.0, "gp": 1.0},
                  "def1": {"def_int": 2.0, "gp": 1.0}}),
-    # qb1 has a bye in week 2.
     2: _week(2, {"qb2": {"pass_yd": 200.0, "gp": 1.0}, "wr1": {"rec": 4.0, "rec_yd": 40.0, "gp": 1.0}}),
 })
 
@@ -44,7 +43,6 @@ def test_the_points_are_the_sum_of_each_week_in_the_league_scoring_and_the_point
 
 
 def test_the_boards_are_the_positions_the_league_starts_in_lineup_order():
-    # A league with no DEF slot has no DEF board, and no league here starts a kicker.
     assert list(_top(("QB", "WR"))) == ["QB", "WR"]
     assert list(_top(("QB", "WR", "DEF"))) == ["QB", "WR", "DEF"]
 

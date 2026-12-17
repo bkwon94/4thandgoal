@@ -1,10 +1,3 @@
-/**
- * The corrections brief: each correction of agents in the window, one line per correction.
- * The rules step of scripts/upkeep.mjs gives it to /pstack:correct (ADR 0046).
- *
- * Run `node scripts/corrections.mjs [--since <YYYY-MM-DD>] [--until <YYYY-MM-DD>] [--memory <folder>]`.
- * The window runs from the start of --since to the end of --until, in UTC. The default is the last 7 days.
- */
 import { execFile } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { homedir } from "node:os";
@@ -127,17 +120,24 @@ export async function brief(window, memory) {
   ];
 }
 
+export const USAGE = [
+  "usage: node scripts/corrections.mjs [--since <YYYY-MM-DD>] [--until <YYYY-MM-DD>] [--memory <folder>]",
+  "  The window runs from the start of --since to the end of --until, in UTC. The default is the last 7 days.",
+];
+
 export async function main(argv, write = (line) => console.log(line)) {
-  const { values } = parseArgs({
-    args: argv,
-    options: { since: { type: "string" }, until: { type: "string" }, memory: { type: "string", default: MEMORY } },
-  });
-  const fallback = defaultWindow();
   let window;
+  let values;
   try {
+    ({ values } = parseArgs({
+      args: argv,
+      options: { since: { type: "string" }, until: { type: "string" }, memory: { type: "string", default: MEMORY } },
+    }));
+    const fallback = defaultWindow();
     window = parseWindow({ since: values.since ?? fallback.since, until: values.until ?? fallback.until });
   } catch (error) {
     write(`fail: ${error.message}`);
+    USAGE.forEach((line) => write(line));
     return 2;
   }
   let lines;

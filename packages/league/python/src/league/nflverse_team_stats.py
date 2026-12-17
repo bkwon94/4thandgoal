@@ -12,9 +12,7 @@ from league.nflverse_rows import _number, _rows, _sleeper_team
 class TeamOffense(BaseModel):
     """The offense of one NFL team over its regular-season games."""
     games: int
-    # The sum of the passing and rushing expected points added, over the dropbacks and the carries.
     epa_per_play: float
-    # 1 is the offense with the most expected points added per play. Equal values share a rank.
     rank: int
 
 

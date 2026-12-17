@@ -1,0 +1,48 @@
+$ python3 -c 'import json, sys
+data = json.load(open(sys.argv[1]))["data"]
+names = {int(k): t["name"] for k, t in data["teams"].items()}
+for a in data["awards"]:
+    label = "Game Changer" if a["key"] == "game_changer" else "award " + a["key"]
+    print(label + ":", a["line"]["name"], "of", names[a["roster_id"]])
+for lead in data["leaders"]:
+    print("position leader", lead["position"], lead["rank"], ":", lead["line"]["name"], "of", names[lead["roster_id"]])
+teams = {names[a["roster_id"]] for a in data["awards"]} | {names[l["roster_id"]] for l in data["leaders"]}
+for bye in ("Pukachu", "To Infinity and Bijan", "toot toot", "Hooked on BoNix"):
+    print(bye, "is in the list:", bye in teams)' /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-playoff-15-aoZQ7X/clients/cpc/data/2025/week-15/facts.json
+--- stdout
+Game Changer: Kyle Pitts Sr. of Woody's World
+award top_scorer: Trevor Lawrence of Woody's World
+award mvb: Darren Waller of Super Lamario Bros
+award underperformer: Joe Burrow of Super Lamario Bros
+award overachiever: Kyle Pitts Sr. of Woody's World
+position leader QB 1 : Trevor Lawrence of Woody's World
+position leader QB 2 : Brock Purdy of Tet2 Holiday
+position leader QB 3 : Josh Allen of Mr. Steinfeld & Sons
+position leader QB 4 : Jalen Hurts of Lil Fridge
+position leader QB 5 : Matthew Stafford of Lieutenant Dan's Legs
+position leader RB 1 : James Cook III of Super Lamario Bros
+position leader RB 2 : Travis Etienne Jr. of Lieutenant Dan's Legs
+position leader RB 3 : TreVeyon Henderson of Super Lamario Bros
+position leader RB 4 : Tyrone Tracy Jr. of Woody's World
+position leader RB 5 : Saquon Barkley of TOP HEAVY
+position leader WR 1 : Amon-Ra St. Brown of Super Lamario Bros
+position leader WR 2 : Jameson Williams of Worst Chase Scenario
+position leader WR 3 : Nico Collins of Super Lamario Bros
+position leader WR 4 : Ja'Marr Chase of Worst Chase Scenario
+position leader WR 5 : Terry McLaurin of Lil Fridge
+position leader TE 1 : Kyle Pitts Sr. of Woody's World
+position leader TE 2 : Trey McBride of Tet2 Holiday
+position leader TE 3 : Dallas Goedert of Mr. Steinfeld & Sons
+position leader TE 4 : Travis Kelce of Worst Chase Scenario
+position leader TE 5 : Harold Fannin Jr. of Lieutenant Dan's Legs
+position leader DEF 1 : Philadelphia Eagles of Lieutenant Dan's Legs
+position leader DEF 2 : Carolina Panthers of Woody's World
+position leader DEF 3 : Houston Texans of Tet2 Holiday
+position leader DEF 4 : Kansas City Chiefs of TOP HEAVY
+position leader DEF 5 : Pittsburgh Steelers of Mr. Steinfeld & Sons
+Pukachu is in the list: False
+To Infinity and Bijan is in the list: False
+toot toot is in the list: False
+Hooked on BoNix is in the list: False
+--- stderr
+exit code: 0

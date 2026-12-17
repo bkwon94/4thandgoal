@@ -18,8 +18,6 @@ from league.slow_sources import load_slow_sources
 from league.snapshot import Snapshot, load_snapshot
 
 CLIENT = cpc_client()
-# Trade 6 of the eval, in week 7: roster 10 asks, and gets Omar Cooper Jr. and Puka Nacua from roster 4 for Saquon
-# Barkley and CeeDee Lamb.
 COOPER, NACUA, BARKLEY, LAMB = "13276", "9493", "4866", "6786"
 NFLVERSE = Path(__file__).parent / "fixtures" / "nflverse"
 DEPTH = re.compile(r"RBs in the top 36 go from (\d+) to (\d+)\.")
@@ -66,7 +64,6 @@ def test_each_side_has_the_depth_of_every_position_of_the_trade(week_7, trade_6)
 
 
 def test_each_side_has_its_race_group_and_its_playoff_odds_after_the_last_week(week_7, trade_6):
-    # The published rankings of week 6 give roster 10 odds of 24% and roster 4 odds of 1%, so both are Out.
     sheet = advisor_sheet(trade_6, week_7, FakeJev(), NewsFeed(fetch=no_news))
     assert sheet["10.team"].text.endswith("was 6-6, 8th of 12, before the trade. Its race group is Out, "
                                           "with 24% playoff odds after week 6.")
@@ -76,7 +73,6 @@ def test_each_side_has_its_race_group_and_its_playoff_odds_after_the_last_week(w
 
 
 def test_a_side_that_starts_a_player_with_a_bye_in_the_trade_week_has_a_bye_fact(week_7, trade_6):
-    # Josh Allen starts at QB for roster 10, and Buffalo has its bye in week 7. No starter of roster 4 has a bye then.
     sheet = advisor_sheet(trade_6, week_7, FakeJev(), NewsFeed(fetch=no_news))
     assert sheet["10.bye"].text.endswith("Josh Allen starts after the trade and has a bye in week 7, the trade week.")
     assert "Josh Allen" in sheet["10.bye"].players
@@ -84,8 +80,6 @@ def test_a_side_that_starts_a_player_with_a_bye_in_the_trade_week_has_a_bye_fact
 
 
 def test_a_bubble_side_that_gets_a_starter_with_a_bye_reads_both(week_7):
-    # Roster 1 has 57% odds after week 6, so it is on the Bubble. It gets Omarion Hampton, and the Chargers have
-    # their bye in week 7.
     hampton, etienne = "12507", "7543"
     trade = ProposedTrade(season=2026, asker=1, sides=(
         TradeSide(roster_id=1, gives=[{"player_id": etienne, "to": 12}]),
@@ -98,11 +92,9 @@ def test_a_bubble_side_that_gets_a_starter_with_a_bye_reads_both(week_7):
 def test_each_measure_writes_its_read_as_a_fact_that_moves_nothing(week_7, trade_6):
     sheet = advisor_sheet(trade_6, week_7, FakeJev(), NewsFeed(fetch=no_news))
     trend = sheet["10.measure.trend"]
-    # The trend Measure reads more than snaps: the carries of a back, and the targets and air yards of a receiver.
     assert "of the carries" in trend.text and "of the targets" in trend.text and "air yards" in trend.text
     assert "87" in trend.numbers
     for rid in (10, 4):
         assert {f"{rid}.measure.fit", f"{rid}.measure.standing", f"{rid}.measure.schedule"} <= set(sheet)
-    # A Measure that says nothing, such as no superstar in the trade, writes no fact.
     assert "10.measure.superstar" not in sheet
     assert not any("step" in f.text for fid, f in sheet.items() if ".measure." in fid)

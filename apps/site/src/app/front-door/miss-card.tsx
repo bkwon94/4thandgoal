@@ -1,7 +1,3 @@
-/**
- * The Answers of the ask box that hold no Topic: the honest miss and the cap line, each with its 3 closest Topics, a
- * calm note such as the refusal, and the line while the question routes.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -15,11 +11,8 @@ import { type PersonalBlock, shownBlock } from "./personal-stream";
 import { Steps } from "./steps";
 import { TOPICS } from "./topics";
 
-/* What the site holds and what it does not, as the state of the route says it. One line serves each miss, so the site
-   never names one cause that the route did not check. The line says only that the site cannot answer. */
 export const MISS_LEAD = "I can't answer that.";
 
-/* The typed question, on the right as in a chat. A tapped Suggestion passes its `morph` id, so the chip morphs into it. */
 export function QuestionBubble({ question, morph }: { question: string; morph?: string }) {
   const off = useMotionOff();
   return (
@@ -32,7 +25,6 @@ export function QuestionBubble({ question, morph }: { question: string; morph?: 
   );
 }
 
-/* The surface of each card here: the plain card of the Thread, which settles in with a soft fade under the bubble. */
 export function Surface({ children }: { children: ReactNode }) {
   const off = useMotionOff();
   return (
@@ -47,7 +39,6 @@ export function Surface({ children }: { children: ReactNode }) {
   );
 }
 
-/* One Topic chip, as a Suggestion chip with no fact. A chip of another team names that team after the Topic. */
 export function TopicChip({
   topic,
   team,
@@ -80,7 +71,6 @@ export function TopicChip({
   );
 }
 
-/* The closest Topics of a miss or a cap line, as chips that settle in one after another. */
 function ClosestTopics({ closest, onPick }: { closest: string[]; onPick: (key: string) => void }) {
   return (
     <div className="gap-sp-2 flex flex-col">
@@ -96,8 +86,6 @@ function ClosestTopics({ closest, onPick }: { closest: string[]; onPick: (key: s
   );
 }
 
-/* The honest miss: the question, the line that says the site cannot answer, and the 3 closest Topics. The miss of a
-   personal Topic keeps its data block from code, so the line and the chips sit in the place of the text under it. */
 export const MissCard = forwardRef<
   HTMLElement,
   {
@@ -137,9 +125,6 @@ export const MissCard = forwardRef<
   );
 });
 
-/* The cap line: the question, the calm line of the API that says why and when the questions come back, and the
-   closest Topics. It has the shape and the motion of the honest miss, because both say "not this one, try these".
-   The first sentence of the line says why and leads as the miss does, and the rest says when, in the softer ink. */
 export const CapCard = forwardRef<
   HTMLElement,
   { question: string; line: string; closest: string[]; onPick: (key: string) => void }
@@ -155,10 +140,8 @@ export const CapCard = forwardRef<
     >
       <QuestionBubble question={question} />
       <Surface>
-        {/* One paragraph, so a screen reader reads the line of the API as one sentence after the other. */}
         <p className="gap-sp-1 text-body m-0 flex flex-col">
           <span className="text-ink leading-tight font-semibold">{lead}</span>
-          {/* The space keeps the two sentences apart in the text of the page, and the column hides it. */}
           {detail && <span className="leading-body text-ink-2"> {detail}</span>}
         </p>
         {closest.length > 0 && <ClosestTopics closest={closest} onPick={onPick} />}
@@ -167,8 +150,6 @@ export const CapCard = forwardRef<
   );
 });
 
-/* A calm line under the question, such as the refusal, the free answer to come, or a retry. An optional action and
-   an optional Topic chip sit under the line. */
 export const NoteCard = forwardRef<
   HTMLElement,
   {
@@ -209,8 +190,6 @@ export const NoteCard = forwardRef<
   );
 });
 
-/* The wait while the API routes the question: the first line as a live step in the card, as every kind of Answer
-   waits, so the card of the Answer takes its place with the same line. */
 export const PendingCard = forwardRef<HTMLElement, { question: string }>(function PendingCard(
   { question },
   ref,

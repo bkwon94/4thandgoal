@@ -15,10 +15,8 @@ from league.paths import history_week_dir
 
 
 class PositionAllowed(BaseModel):
-    # Half-PPR points per game, so a defense with its bye done does not rank better for one game fewer.
     points: float
     games: int
-    # 1 is the defense that gave up the most points per game to the position. Equal points share a rank.
     rank: int
 
 
@@ -37,7 +35,6 @@ def points_allowed(
     so the points and the games need no schedule. A week with no line for a defense is its bye.
     None when a week is missing or empty: an outage gives an empty file, and a gap would rank the defenses wrong.
     """
-    # Decimals keep the sum exact, so a total shows the same digits as the stat lines.
     totals: dict[str, dict[str, Decimal]] = {}
     weeks_played: dict[str, set[int]] = {}
     for week in range(1, through + 1):

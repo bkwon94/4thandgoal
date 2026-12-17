@@ -1,7 +1,3 @@
-/**
- * The Week plan of a Path, or of a Finish of a seed, in a sheet: the header with the odds of "Try it", the order line, and
- * one row per week left with the result, the Score to beat, and the games to root for. Your team's plan ends on "Try it".
- */
 "use client";
 
 import { XIcon } from "lucide-react";
@@ -21,10 +17,8 @@ import { orderLine, planHeader, planResult, planRootFor, planScores } from "./fi
 import { PRESS, nameOf } from "./format";
 import type { GoalKey } from "./goals";
 
-/* The plan that the sheet shows, with the Finish it ends at. Null while the sheet is closed. */
 export type OpenPlan = { finish: Finish; plan: WeekPlan } | null;
 
-/* The text of the "Try it" button, such as "Try it: you're in 81%". */
 const tryText = (header: string) => `Try it: ${header.split(" · ")[1]}`;
 
 export function WeekPlanSheet({
@@ -44,7 +38,6 @@ export function WeekPlanSheet({
   onClose: () => void;
   onTry?: (set: SetResult[]) => void;
 }) {
-  // The sheet keeps the last plan while it slides out, so its content never goes blank.
   const [kept, setKept] = useState<OpenPlan>(open);
   if (open !== null && open !== kept) setKept(open);
   const shown = open ?? kept;

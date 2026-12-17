@@ -1,8 +1,3 @@
-/**
- * The standings ladder of Playoff race, in the Ledger look: the top Finishes of Your team with its status pill, then one
- * row per team with its rank, its name, a bar of its playoff odds, and its record, with a rule at the playoff line, then
- * a link to The Race. Its schema is in lib/data/blocks/.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -18,8 +13,6 @@ import {
 import { SLOW, VERY_SLOW, fadeIn, riseIn, staggerOf } from "./motion";
 import { useSimLink } from "./sim-link";
 
-/* The bar of the playoff odds of one team, from the left edge of its track. Red for Your team, gray for the rest. A
-   team with no odds shows the empty track. */
 function OddsBar({
   odds,
   you,
@@ -32,7 +25,6 @@ function OddsBar({
   live: boolean;
 }) {
   const off = useMotionOff();
-  // A bar grows out from the left edge after its row settles, so the eye reads the race top to bottom.
   const grow = live
     ? {
         initial: off ? { opacity: 0 } : { opacity: 0, scaleX: 0 },
@@ -57,7 +49,6 @@ function OddsBar({
   );
 }
 
-/* The quiet tint of the status pill of The Race: green for Clinched, red for Out. A team In the hunt has no pill. */
 const PILL_TINT = {
   clinched: "bg-status-in-tint text-status-in-ink",
   out: "bg-status-out-tint text-status-out-ink",
@@ -74,8 +65,6 @@ function StatusPill({ pill }: { pill: NonNullable<LadderBlock["pill"]> }) {
   );
 }
 
-/* The top Finishes of Your team for a playoff spot, in the look of the Finish list of The Race: the Finish and its final
-   record, a bar of its odds with its chance, and the odds. The full list and its Paths live on The Race. */
 function RaceFinishes({
   finishes,
   pill,
@@ -160,8 +149,6 @@ export function StandingsLadder({ block, live }: { block: LadderBlock; live: boo
           live={live}
         />
       )}
-      {/* The heads of the two number columns, so "62%" and "11-7" read without a guess. On a phone the odds bar is
-          narrower, so a team name such as "The Blue Tent" keeps more of its letters. */}
       <p
         aria-hidden
         className="desktop:grid-cols-[1.5rem_minmax(0,1fr)_minmax(3rem,26%)_2.5rem_2.75rem] gap-x-sp-3 text-meta tracking-caps text-mute m-0 grid grid-cols-[1.5rem_minmax(0,1fr)_minmax(2.5rem,16%)_2.5rem_2.75rem] font-mono leading-tight uppercase"
@@ -178,7 +165,6 @@ export function StandingsLadder({ block, live }: { block: LadderBlock; live: boo
               aria-label={`${row.rank}. ${row.name}${row.you ? ", your team" : ""}, ${row.record}, ${oddsWords(row.odds)}${cut ? ", the last playoff spot" : ""}`}
               {...(row.you ? { "data-you": "" } : {})}
               {...(cut ? { "data-cut": "" } : {})}
-              // The row on the playoff line trades its hairline for a rule in the ink, so the cut reads at a glance.
               className={`desktop:grid-cols-[1.5rem_minmax(0,1fr)_minmax(3rem,26%)_2.5rem_2.75rem] gap-x-sp-3 py-sp-2 relative grid grid-cols-[1.5rem_minmax(0,1fr)_minmax(2.5rem,16%)_2.5rem_2.75rem] items-center ${cut ? "border-ink-2 border-b-2" : "border-rule border-b last:border-b-0"}`}
               {...(live ? riseIn(off, { delay: staggerOf(index) }) : {})}
             >
@@ -194,7 +180,6 @@ export function StandingsLadder({ block, live }: { block: LadderBlock; live: boo
                 >
                   {row.name}
                 </span>
-                {/* "You" names the row of Your team in words, so it never rests on the red alone. */}
                 {row.you && (
                   <span className="text-meta tracking-caps text-accent-ink flex-none font-mono leading-tight uppercase">
                     You
@@ -226,8 +211,6 @@ export function StandingsLadder({ block, live }: { block: LadderBlock; live: boo
           );
         })}
       </ul>
-      {/* The race on the ladder plays out on the sim page, so the ladder ends with the way there (decision 06). It fades in
-          after the rows, in the look of the link of an Answer. */}
       {simHref !== null && (
         <motion.a
           href={simHref}

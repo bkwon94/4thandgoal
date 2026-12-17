@@ -1,7 +1,3 @@
-/**
- * The week card of The Race: the Score to beat of the next week against the opponent and the median, the result tiles with
- * the odds of the Goal after each, and the root-for list of every other game for the chosen result. A tap on a tile sets it.
- */
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
@@ -20,8 +16,6 @@ import { CARD, LABEL, PRESS, chanceText, nameOf, oddsText } from "./format";
 import { type GoalKey, goalName, seedOf } from "./goals";
 import type { Choice } from "./use-what-if";
 
-/* The look of a result tile, which the tiles of a bracket game share. The press of PRESS scales the tile. The fill of
-   the set result fades with it, in the same 140 ms, so the tap shows before the answer comes. */
 export const TILE = cn(
   PRESS,
   "group min-h-touch gap-sp-1 rounded-report px-sp-3 py-sp-3 flex flex-col border text-left",
@@ -29,30 +23,25 @@ export const TILE = cn(
   "border-rule bg-page text-ink hover-fine:border-ink-2 data-pressed:border-accent data-pressed:bg-accent data-pressed:text-on-dark hover-fine:data-pressed:border-accent",
 );
 
-/* A game whose two results move the odds by less than this many points does not matter (decision 06). */
-const FLAT = 1;
+const FLAT_ODDS_POINTS = 1;
 
 type Result = Card["results"][number];
 
-/* The value of a result in the toggle group, such as "win-above", or "win" with no median game. */
 const keyOf = ({ game, median }: Pick<Result, "game" | "median">) =>
   median === null ? game : `${game}-${median}`;
 
-/* The name of a result on its tile, such as "Win and beat the median" or "Lose, but beat the median". */
-export function resultWords({ game, median }: Pick<Result, "game" | "median">): string {
+function resultWords({ game, median }: Pick<Result, "game" | "median">): string {
   const win = game === "win";
   if (median === null) return win ? "Win" : "Lose";
   if (median === "above") return win ? "Win and beat the median" : "Lose, but beat the median";
   return win ? "Win, but miss the median" : "Lose and miss the median";
 }
 
-/* The line of the tiebreak gap, such as "Points For break a tie. You trail Teez Nuts by 10.2." */
-export function tieText(sim: WeekSim, gap: NonNullable<CardGoal["tiebreak"]>): string {
+function tieText(sim: WeekSim, gap: NonNullable<CardGoal["tiebreak"]>): string {
   const side = gap.points >= 0 ? "lead" : "trail";
   return `Points For break a tie. You ${side} ${nameOf(sim, gap.roster_id)} by ${Math.abs(gap.points).toFixed(1)}.`;
 }
 
-/* The index of the most likely result, which the root-for list shows before a tap. */
 const likeliest = (results: Result[]) =>
   results.reduce((best, result, i) => (result.chance > results[best].chance ? i : best), 0);
 
@@ -69,10 +58,8 @@ export function WeekCard({
   sim: WeekSim;
   card: Card;
   goal: GoalKey;
-  // The status of the Goal for Your team. A Goal that is not open has no root-for list.
   status: "in" | "out" | "open";
   scoreToBeat: ScoreToBeat | undefined;
-  // The set results of the What-if. The tile of the set result of the week shows as pressed.
   set: SetResult[];
   pending: boolean;
   onChoose: (choice: Choice) => void;
@@ -81,7 +68,6 @@ export function WeekCard({
   const held = card.goals[goal];
   const chosen = set.find((result) => result.week === card.week);
   const chosenIndex = chosen ? card.results.findIndex((r) => keyOf(r) === keyOf(chosen)) : -1;
-  // The last tapped tile keeps its root-for list when the call fails, so the tap still shows who to root for.
   const [picked, setPicked] = useState<number | null>(null);
   const shown = chosenIndex >= 0 ? chosenIndex : (picked ?? likeliest(card.results));
   const choose = (value: string[]) => {
@@ -149,7 +135,6 @@ export function WeekCard({
   );
 }
 
-/* The Score to beat as a small table: the opponent, then the median in a league with a median game. */
 function ScoreTable({ sim, beat }: { sim: WeekSim; beat: ScoreToBeat }) {
   const rows: [string, number, number][] = [
     [`Beat ${nameOf(sim, beat.opponent)}`, beat.win, beat.win_sure],
@@ -202,8 +187,6 @@ function ScoreTable({ sim, beat }: { sim: WeekSim; beat: ScoreToBeat }) {
   );
 }
 
-/* The root-for list of one result: every other game with both results and their odds, a gray "Doesn't matter" on a game
-   under 1 point, then the median rows. A new result fades the list in with the text swap of transitions-dev. */
 function RootFor({
   sim,
   goal,
@@ -251,7 +234,7 @@ function RootFor({
                     key={`${row.winner}-${row.loser}`}
                     className="border-rule py-sp-2 gap-sp-0 flex flex-col border-t first:border-t-0"
                   >
-                    {row.odds - row.other < FLAT ? (
+                    {row.odds - row.other < FLAT_ODDS_POINTS ? (
                       <span className="gap-sp-3 text-mute flex items-baseline justify-between">
                         <span className="text-row min-w-0 leading-tight text-pretty">
                           {`${nameOf(sim, row.winner)} vs ${nameOf(sim, row.loser)}`}

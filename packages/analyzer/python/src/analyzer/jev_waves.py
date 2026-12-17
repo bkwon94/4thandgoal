@@ -16,21 +16,12 @@ from league.jev_port import Jev, JevError, JevResponse, NoulQuestion
 
 log = logging.getLogger(__name__)
 
-# The limits of the TypeSafe account, from its dashboard: 80 requests per second and 100,000 tokens per second.
 REQUESTS_PER_SECOND = 80
 TOKENS_PER_SECOND = 100_000
-# The most input tokens of one Jev request. The context is 64k, and the prompt of TypeSafe fills part of it: TypeSafe
-# took a request of 54,100 input tokens and refused one of about 54,600 with max_tokens_exceeded. Each request stays
-# under it, because a caller splits its questions under SPLIT_TOKENS. The long-context header of TypeSafe lifts the
-# limit, and Brian chose the split over it (decision 14).
+# WARNING: TypeSafe refuses a request of about 54,600 input tokens with max_tokens_exceeded, so do not raise this limit.
 REQUEST_TOKENS = 54_000
-# The most input tokens of one request that a caller splits. Three requests of it fill the budget of one second, so a
-# wave holds three requests. A split at REQUEST_TOKENS fits only one request of about 53k in a second, and half of the
-# budget stays unused.
 SPLIT_TOKENS = 32_000
-# TypeSafe counted about 2.35 characters of a Finder request per token: names, numbers, and keys, not plain prose. The
-# count uses 2.3, so the estimate stays at or a little over the real count, and a split request fits the context. A
-# lower count makes the estimate too high, so a press splits into more requests than it needs.
+# WARNING: TypeSafe counts about 2.35 characters per token on Finder requests; a larger value underestimates tokens and overflows the context.
 CHARS_PER_TOKEN = 2.3
 WAVE_SECONDS = 1.0
 
@@ -77,9 +68,7 @@ class Pacer:
     def __init__(self, clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
         self.clock = clock
         self.sleep = sleep
-        # The start time, the requests, and the tokens of each wave that started less than one second ago.
         self._sent: list[tuple[float, int, int]] = []
-        # The count of presses that are live now. A background wave waits while it is above 0.
         self._presses = 0
         self._lock = threading.Lock()
 
@@ -112,12 +101,10 @@ class Pacer:
                     self._sent.append((now, count, tokens))
                     return
                 else:
-                    # The oldest wave leaves the second first, so its end is the soonest time that can make room.
                     wait = self._sent[0][0] + WAVE_SECONDS - now
             self.sleep(wait)
 
 
-# The one pacer of the process. Each JevWaves uses it unless a test gives its own.
 PACER = Pacer()
 
 
@@ -131,10 +118,8 @@ class JevWaves:
     def __init__(self, jev: Jev, pacer: Pacer = PACER, background: bool = False):
         self.jev = jev
         self.pacer = pacer
-        # True for the warm-up of the fair cache: each wave waits while a press is live.
         self.background = background
         self.waves_sent = 0
-        # The input tokens that TypeSafe counted for each answered request, so the warm-up can log its size.
         self.input_tokens = 0
 
     def ask(self, requests: dict[str, WaveRequest], label: str,
@@ -148,8 +133,6 @@ class JevWaves:
         answers: dict[str, JevResponse | None] = {}
         for keys in plan_waves(requests):
             tokens = sum(estimated_tokens(requests[key]) for key in keys)
-            # A wave goes at once while the last second has room for its count of requests and tokens, and it waits
-            # only for the room. The warm-up of the fair cache also waits while a press is live.
             self.pacer.reserve(len(keys), tokens, background=self.background)
             self.waves_sent += 1
             log.info("Jev wave %d (%s): %d requests, about %d tokens", self.waves_sent, label, len(keys), tokens)
@@ -166,6 +149,7 @@ class JevWaves:
                     answers[key] = None
                 else:
                     answers[key] = result
+                    assert result.input_tokens is not None
                     self.input_tokens += result.input_tokens
         return answers
 

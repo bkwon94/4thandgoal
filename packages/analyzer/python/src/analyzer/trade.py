@@ -24,7 +24,6 @@ class GivenPlayer(BaseModel):
     """One player a side gives and the roster id of the side he goes to."""
 
     player_id: str
-    # Every given player names his destination, in a two-side trade too, so the API checks one shape (ADR 0008).
     to: int
 
 
@@ -40,7 +39,6 @@ class TradeSide(BaseModel):
         return [given.player_id for given in self.gives]
 
 
-# A trade has two to four sides. A fifth side is out of scope, so the model rejects it with a plain message.
 MIN_SIDES, MAX_SIDES = 2, 4
 
 
@@ -48,14 +46,11 @@ class ProposedTrade(BaseModel):
     """A trade the analyzer grades before it happens. Two to four sides, and players only, with no picks."""
 
     season: int
-    # In the order of the request. Each list that the grade gives back keeps this order.
     sides: list[TradeSide]
-    # The roster id of the side that asked. The Lean is for this side.
     asker: int
 
     @model_validator(mode="after")
     def _check_shape(self) -> "ProposedTrade":
-        # The count checks run in the validator, so the message is plain and not the pydantic length text.
         if len(self.sides) > MAX_SIDES:
             raise ValueError("A proposed trade has four sides at most")
         if len(self.sides) < MIN_SIDES:
@@ -75,8 +70,6 @@ class ProposedTrade(BaseModel):
                 if player.to not in rosters:
                     raise ValueError(f"Player {player.player_id} goes to roster {player.to}, "
                                      "which is not a side of the trade")
-        # The gets check runs before the own-roster check. A side that gets nothing can have a player sent home on
-        # another side, and the missing gets is the plainer fault to name.
         for side in self.sides:
             if not self.gets(side.roster_id):
                 raise ValueError(f"Roster {side.roster_id} gets no player in the trade")
@@ -116,9 +109,7 @@ class Fairness(BaseModel):
     """
 
     state: Literal["fair", "lopsided"]
-    # None when no side gives more, so a fair trade names no loser.
     gives_more: int | None
-    # In the order of the trade's sides, so the block lines up with the sides of the document.
     sides: tuple[FairnessSide, ...]
 
 
@@ -132,7 +123,6 @@ def check_trade(trade: ProposedTrade, snapshot: Snapshot) -> None:
             raise TradeInputError(f"Roster {side.roster_id} is not in the league")
         for pid in side.player_ids:
             if pid not in roster:
-                # A player who left the league is not in snapshot.players, so the id stands in for the name.
                 player = snapshot.players.get(pid)
                 name = player.name if player else pid
                 raise TradeInputError(f"{name} is no longer on {snapshot.teams[side.roster_id].name}.", player_id=pid)
@@ -144,8 +134,10 @@ def _trade_values(snapshot: Snapshot, handcuffs: list[str]) -> dict[str, float]:
     A player out for the season and off the chart is at zero too. ADR 0005: he counts zero for the side that gets
     him, listed or not, so he is never unlisted. A listed one keeps his chart value for the side that gives him.
     """
-    off_chart_season = {pid: 0.0 for pid in snapshot.out_for_season if pid not in snapshot.chart.values}
-    return {**snapshot.chart.values, **off_chart_season, **{pid: 0.0 for pid in handcuffs}}
+    chart = snapshot.chart
+    assert chart is not None
+    off_chart_season = {pid: 0.0 for pid in snapshot.out_for_season if pid not in chart.values}
+    return {**chart.values, **off_chart_season, **{pid: 0.0 for pid in handcuffs}}
 
 
 def _highest_value_player(trade: ProposedTrade, snapshot: Snapshot, handcuffs: list[str]) -> str | None:
@@ -160,7 +152,6 @@ def _highest_value_player(trade: ProposedTrade, snapshot: Snapshot, handcuffs: l
     if all(pid in values for pid in players):
         worth = {pid: Decimal(str(values[pid])) for pid in players}
     else:
-        # A handcuff counts as zero here too, so a handcuff due back with a high projection is never the pick.
         worth = {pid: Decimal(0) if pid in handcuffs else lineup_value(snapshot, pid) for pid in players}
     top = max(worth.values())
     leaders = [pid for pid, w in worth.items() if w == top]

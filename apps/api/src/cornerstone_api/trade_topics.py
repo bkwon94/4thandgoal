@@ -11,7 +11,7 @@ import threading
 import time
 from collections.abc import AsyncIterator, Callable
 from dataclasses import asdict, dataclass
-from typing import Literal
+from typing import Literal, cast
 
 import anyio
 from fastapi import APIRouter, HTTPException, Request
@@ -58,17 +58,11 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
-# The line of a failed Jev pick or a failed press with no message of its own. A failed call is never a "no".
 RETRY_LINE = "The question did not go through. Ask again."
-# The step line of trade ideas when the typed question names no one player that Jev is sure of. The search then aims at
-# the weakest slot, as a tap does.
 NO_ONE_PLAYER = "Found no one player in the question, so these ideas aim at your weakest spot"
-# The header of the stream protocol of the AI SDK, so useChat can read the stream as it is.
 STREAM_HEADERS = {"x-vercel-ai-ui-message-stream": "v1", "Cache-Control": "no-cache"}
 
-# One part of the stream: its type, such as "data-step", and its data.
 Emit = Callable[[str, dict], None]
-# The hand-off of one log-only Jev check, to run after the stream ends.
 Defer = Callable[[Callable[[], None]], None]
 
 TradeTopic = Literal["trade_check", "trade_ideas", "sell_high"]
@@ -255,7 +249,7 @@ def _name(team: dict, player_id: str) -> str:
 
 def _line(error: HTTPException) -> str:
     """The plain line of a failed press: its own message, or the retry line."""
-    detail = error.detail
+    detail = cast(object, error.detail)
     if isinstance(detail, dict) and isinstance(detail.get("message"), str):
         return detail["message"]
     return detail if isinstance(detail, str) else RETRY_LINE
@@ -297,7 +291,6 @@ def stream(topic: TradeTopic, work: Callable[[Emit, Defer], None]) -> StreamingR
     """
     parts: queue.Queue[str | None] = queue.Queue()
     started = time.monotonic()
-    # The last step line, or "start" before the first step, so the log line says where the stream stood.
     stage = ["start"]
 
     def emit(kind: str, data: dict) -> None:
@@ -322,14 +315,13 @@ def stream(topic: TradeTopic, work: Callable[[Emit, Defer], None]) -> StreamingR
             parts.put(None)
         _run_later(later)
 
-    # The copy of the context carries the press meter, so the cost line of the press counts each Claude call.
+    # WARNING: Python threads do not inherit contextvars; without copy_context the press meter misses each Claude call of the thread.
     threading.Thread(target=contextvars.copy_context().run, args=(run,), name="trade-press", daemon=True).start()
 
     async def events() -> AsyncIterator[str]:
         ended = False
         try:
             yield _part("start")
-            # The wait for a part leaves its thread on a cut, so the cut ends the stream at once and logs its line.
             while (part := await anyio.to_thread.run_sync(parts.get, abandon_on_cancel=True)) is not None:
                 yield part
             yield _part("finish")
@@ -466,7 +458,6 @@ def trade_ideas(request: Request, body: TradeIdeasRequest, asker: ClientAsker,
             read = read_limit(answers, teams, body.roster_id)
             emit("data-limit", read.limit.model_dump())
             picked = ideas_player(gives, gets)
-            # The manager's keep wins over a give pick of the same player, because "keep Walker" names him too.
             if picked is not None and picked[1] == "gives" and picked[0].player_id in read.limit.keep_players:
                 picked = None
             if not read.empty:
@@ -476,19 +467,15 @@ def trade_ideas(request: Request, body: TradeIdeasRequest, asker: ClientAsker,
             if picked is not None:
                 pick, side = picked
                 step(f"Found {pick.name}")
-                # A player that the manager gives is a Trade block of one. A player that he gets is the anchor, and
-                # his team is the partner.
                 if side == "gives":
                     block = [pick.player_id]
                 else:
                     anchor, partner = Anchor(player_id=pick.player_id, side="gets"), pick.roster_id
             for line in [] if limit is None else limit_lines(read):
                 step(line)
-        # A field that the ask does not use stays unset, so the request shows only what the ask sets.
         fields = {"anchor": anchor, "trade_block": block}
         pair = FindRequest(season=asker.season, asker=body.roster_id, partner=partner, limit=limit,
                            **{name: value for name, value in fields.items() if value is not None})
-        # The log-only Jev checks go to `defer`, so they run after the stream ends and add no time to the wait.
         document = capped_press(asker, body.roster_id, emit,
                                 lambda: analyzer_routes.find_trades(request, pair, served, step, defer=defer))
         if document is not None:
@@ -520,12 +507,9 @@ def find_stream(request: Request, pair: FindRequest, served: ServedClient) -> St
         sent = [0]
 
         def trade(item: dict, most: int) -> None:
-            # The index is the place of the trade in the pick order, and `most` is the most trades that the pick can
-            # keep, so the site counts the trades still to come.
             emit("data-trade", {"index": sent[0], "most": most, "trade": item})
             sent[0] += 1
 
-        # The log-only Jev checks go to `defer`, so they run after the stream ends and add no time to the wait.
         document = analyzer_routes.find_trades(request, pair, served, _step(emit), defer=defer,
                                                read=lambda roster_id: emit("data-team", {"roster_id": roster_id}),
                                                trade=trade,

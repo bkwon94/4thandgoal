@@ -1,8 +1,3 @@
-/**
- * The smoke run of the verify skill: it drives the recipe of each picked feature at each smoke size of the feature, in the
- * light theme, with the browser actions of the CLI. Each size runs in a fresh context. A size fails on a failed command,
- * a page error, a console error, an API response of 4xx or 5xx, a call to a foreign local server, or an overlap of two texts.
- */
 import { chromium, webkit } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,17 +11,11 @@ const LOAD_MS = 10_000;
 
 const seconds = (start) => `${((Date.now() - start) / 1000).toFixed(1)} s`;
 
-/* Opens a route of the site as the command open of a browser session does. The smoke size sets the size, not --size. */
 async function open(page, url) {
   await openPage(page, url, THEME);
   await page.waitForLoadState("networkidle", { timeout: LOAD_MS }).catch(() => undefined);
 }
 
-/*
- * Runs the commands of one bullet in order, with <proof> as the proof folder of the size, <season> as the season, and
- * <week> as its latest week. It gives null for a pass, or the cause of the first failed command. A failed action logs its
- * error and the ARIA snapshot of the page.
- */
 async function driveBullet(page, bullet, { url, proof, season, week, log }) {
   for (const command of bullet.commands) {
     const parsed = parseCommand(
@@ -54,13 +43,9 @@ async function driveBullet(page, bullet, { url, proof, season, week, log }) {
   return null;
 }
 
-/* The longest time in ms that the overlap check waits for the layout of the page to rest. */
 const SETTLE_MS = 10_000;
 
-/*
- * The requests of the page with no answer yet. The set fills and empties while the page runs. A response ends a request,
- * because a fetch whose page never reads the body fires no requestfinished.
- */
+// WARNING: Playwright fires no requestfinished for a fetch whose body the page never reads, so a response ends the request.
 function openRequests(page) {
   const open = new Set();
   page.on("request", (request) => open.add(request));
@@ -69,11 +54,7 @@ function openRequests(page) {
   return open;
 }
 
-/*
- * Whether the layout of the page rests: the boxes of the visible texts are the same in two frames in a row, and no
- * animation with an end runs. A glide by script, as a layout glide of Framer Motion, runs no animation of the page, so
- * only the boxes show it.
- */
+// WARNING: A Framer Motion layout glide runs by script with no Web Animation, so only the compare of text boxes sees it.
 function isAtRest(page) {
   return page.evaluate(() => {
     const boxes = () => {
@@ -107,12 +88,6 @@ function isAtRest(page) {
   });
 }
 
-/*
- * The first overlap of two texts on the page, read from the top of the page when its layout rests. A sticky bar covers the
- * text that scrolls under it by design, a closed layer fades out over the page, and a late answer of the API moves the
- * chips of the front door, so the check reads the state that the recipe left: scrolled to its top, with no request open,
- * and at rest. At the limit it reads the page as it is.
- */
 async function overlapAtRest(page, requests) {
   await page.evaluate(() => window.scrollTo(0, 0));
   for (const limit = Date.now() + SETTLE_MS; Date.now() < limit;) {
@@ -122,14 +97,12 @@ async function overlapAtRest(page, requests) {
   return findOverlap(page);
 }
 
-/* Why a bullet does not apply to this size and build, or null when it applies. */
 function skipOf(bullet, size, build) {
   if (bullet.condition && bullet.condition !== build) return `the build has ${build}`;
   if (bullet.sizes && !bullet.sizes.includes(size.id)) return `the size is ${size.id}`;
   return null;
 }
 
-/* Drives the recipe of one feature at one size, and gives the causes of a failure, or an empty list for a pass. */
 async function driveSize(browser, size, feature, options) {
   const { url, api, out, build, season, week, log } = options;
   const where = `${feature.name} ${size.name} ${size.browser}`;
@@ -169,10 +142,6 @@ async function driveSize(browser, size, feature, options) {
   return causes;
 }
 
-/*
- * Drives each feature at each of its sizes, and writes smoke.log into the out folder. Each size runs even after a failure,
- * so the log names each cause of one run. The result lists each failure as one line of the log.
- */
 export async function runSmoke({
   features,
   url,

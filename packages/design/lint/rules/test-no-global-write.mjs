@@ -1,8 +1,3 @@
-/**
- * The global write rule of the app tests. It fails a direct write or delete of a property of the global object or of
- * `process.env`. A direct write outlives the test, while a stub ends with it.
- */
-
 const GLOBALS = new Set(["globalThis", "window", "global", "self"]);
 const WRAPPERS = new Set([
   "TSAsExpression",

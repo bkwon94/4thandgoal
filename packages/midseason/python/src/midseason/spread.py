@@ -19,9 +19,7 @@ from midseason.records import RecordBook
 from midseason.trades import TradeFacts
 from midseason.waivers import WaiverFacts
 
-# The most headlines that one team holds. GLOSSARY.md, "Spread rule".
 MAX_HEADLINES = 3
-# The words of each callout in its fact, by key.
 CALLOUT_LABELS = {
     "luck.most_better": "the most schedules better than its own",
     "luck.biggest_miss": "the biggest gain from another schedule",
@@ -40,12 +38,9 @@ HeadlineKind = Literal["arc", "award", "callout"]
 class Headline(BaseModel):
     """One headline of one team. GLOSSARY.md, "Headline"."""
     kind: HeadlineKind
-    # The headline itself, such as "arc.collapse", "award.mvp", or "luck.most_better".
     key: str
-    # The key of the chapter that shows it.
     chapter: str
     roster_id: int
-    # The place of the team in the ranking of a callout. 1 when the callout names the #1 team.
     place: int = 1
 
 
@@ -96,13 +91,10 @@ def spread_rule(fixed: Sequence[Headline], callouts: Sequence[Callout], teams: S
     for rid in teams:
         if counts[rid]:
             continue
-        # The team takes the callout where it ranks best. A tie goes to the callout earlier on the page.
         callout = spare(rid, skip="")
         if callout is not None:
             give(callout, rid)
             continue
-        # Else the team takes a callout whose holder has only that callout, when the holder can take another callout
-        # in its place, so the holder keeps one headline.
         for callout in sorted((c for c in callouts if rid in c.ranking and c.key in holders),
                               key=lambda c: c.ranking.index(rid)):
             holder = holders[callout.key].roster_id

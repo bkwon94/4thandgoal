@@ -16,29 +16,15 @@ from league.models import Blurb, Chapter, Fact, FactSheet, Sentence, VerifyResul
 from midseason.state import LeagueState
 from midseason.values import Roast
 
-# The saved facts of the draft, beside midseason.json in the build folder of the season. The publish checks each blurb
-# against them again. The publish never copies this file.
 FACTS_FILE = "midseason-facts.json"
-# The voice of each level of the roast setting, the limits of every voice, the unit and count rules, and the samples
-# of the P4 Voice board. Every block gets the whole file and the line that names its level.
 VOICE = Path(__file__).parent / "prompts" / "voice.md"
-# The writing notes of every prose block: the number limit, the article before a 0 record, and the gated words that the
-# midseason facts never back. Each note keeps the writer off a failure of the code check of facts.
 PROSE_NOTES = Path(__file__).parent / "prompts" / "notes.md"
-# Each chapter has one prose block of 40 words or fewer. Ticket 17 decided it.
 BLOCK_WORDS = 40
-# Quick hits ends Act II with two blocks, `lineup` and `injuries`. Each holds 20 words or fewer, so Quick hits holds 40
-# words in all, as one chapter does. Brian decided it in review finding P-5.
 QUICK_HITS_WORDS = 20
 QUICK_HITS_KEYS = frozenset({"lineup", "injuries"})
-# A block may hold two reaction sentences, so a short punch line can close the voice. The first sentence cites a fact.
 BLOCK_REACTIONS = 2
-# The week fact lets a blurb name the report week and the week after it, as the verifier allows on a weekly page.
 WEEK_FACT = "W.week"
-# The last sentence of a template blurb. A reaction has no digit and no name, so it gives the blurb its sentence with no
-# number and makes no claim.
 TEMPLATE_REACTION = "The second half starts now."
-# The ID prefix of a callout fact of the spread rule.
 CALLOUT_PREFIX = "CO."
 
 
@@ -74,7 +60,6 @@ def _state_facts(state: LeagueState) -> list[Fact]:
     return facts
 
 
-# The prose block of a later chapter: its key, its title, and its facts, in page order after the state.
 ChapterFacts = tuple[str, str, list[Fact]]
 
 
@@ -100,11 +85,9 @@ def prose_sheet(
     blocks = [*first, ("state", "The State of the League", _state_facts(state)), *later]
     by_block = [(key, title, [*chapter_facts, *callouts.get(key, ())]) for key, title, chapter_facts in blocks]
     facts = [f for _, _, chapter_facts in by_block for f in chapter_facts]
-    # A callback may name a player of another chapter, so each block has the players of the whole report in scope.
     players = sorted({p for f in facts for p in f.players})
     chapters: list[Chapter] = []
     for key, title, chapter_facts in by_block:
-        # The week fact comes last in each block, so the template blurb of a failed block reads a team fact.
         ids = [f.id for f in chapter_facts] + [week_fact.id]
         own = set(ids)
         chapters.append(Chapter(key=key, title=title, fact_ids=ids, scope_teams=teams, scope_players=players,
@@ -130,13 +113,11 @@ def template_prose(
     publish passes the template as it passes a written blurb.
     """
     reaction = Sentence(text=TEMPLATE_REACTION, fact_ids=[])
-    # The template grows one fact at a time, so its check opens the sentence range. The last blurb fills the range.
     open_range = chapter.model_copy(update={"min_sentences": 1})
     chosen: list[Sentence] = []
     for fid in chapter.fact_ids:
         if len(chosen) + 1 >= chapter.min_sentences:
             break
-        # The week fact is no headline, and a callout fact is a note to the writer, not prose.
         if fid == WEEK_FACT or fid.startswith(CALLOUT_PREFIX):
             continue
         trial = [*chosen, Sentence(text=sheet.facts[fid].text, fact_ids=[fid])]
@@ -159,7 +140,6 @@ def write_prose(
     for chapter in sheet.chapters:
         blurb, results[chapter.key] = write_and_verify(
             chapter, sheet, call, used, prompts_dir=prompts_dir, terms=prose_terms(roast))
-        # The template of facts is one sentence, too short for a prose block, so the block gets its own template.
         if blurb.fallback:
             blurb = template_prose(chapter, sheet, used, prompts_dir=prompts_dir)
         blurbs[chapter.key] = blurb
@@ -186,7 +166,6 @@ def recheck_prose(
             result = verify_blurb(blurb, chapter, draft.sheet, call, used, prompts_dir=prompts_dir,
                                   terms=prose_terms(draft.roast))
         except CHECK_ERRORS as err:
-            # A failed Claude check is no pass, so the publish refuses and names the blurb.
             failures.append(f"The blurb {blurb.chapter} has no verdict: the Claude check failed: {err}")
             continue
         finally:

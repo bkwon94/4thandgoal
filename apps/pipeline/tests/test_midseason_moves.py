@@ -19,12 +19,10 @@ def moves(cpc_midseason_clean) -> dict[str, dict]:
 
 
 def test_act_two_holds_the_draft_waivers_trades_records_then_quick_hits(moves):
-    # AT-53.
     assert list(moves) == ["draft", "waivers", "trades", "records", "quick-hits"]
 
 
 def test_the_top_hit_is_ollie_gordon_ii_at_40_dollars_to_unsolicited_dak_picks(moves):
-    # AT-15.
     hits = moves["waivers"]["facts"]["hits"]
     assert len(hits) == 5
     assert (hits[0]["player"], hits[0]["bid"], hits[0]["team"]) == ("Ollie Gordon II", 40, "Unsolicited Dak Picks")
@@ -32,14 +30,12 @@ def test_the_top_hit_is_ollie_gordon_ii_at_40_dollars_to_unsolicited_dak_picks(m
 
 
 def test_a_hit_has_no_one_that_got_away_line(moves):
-    # Decision 15 removed the line. Braelon Allen left Return of T Mac, and his row has no line.
     hits = moves["waivers"]["facts"]["hits"]
     assert "Braelon Allen" in [hit["player"] for hit in hits]
     assert all("line" not in hit for hit in hits)
 
 
 def test_the_top_miss_is_joe_mixon_at_40_dollars(moves):
-    # AT-15.
     misses = moves["waivers"]["facts"]["misses"]
     assert len(misses) == 5
     assert (misses[0]["player"], misses[0]["bid"]) == ("Joe Mixon", 40)
@@ -47,7 +43,6 @@ def test_the_top_miss_is_joe_mixon_at_40_dollars(moves):
 
 
 def test_the_outbid_list_has_the_blue_tents_36_dollar_bid_on_ollie_gordon_ii(moves):
-    # AT-15.
     outbid = moves["waivers"]["facts"]["outbid"]
     assert len(outbid) == 3
     assert (outbid[0]["team"], outbid[0]["bid"], outbid[0]["player"], outbid[0]["margin"]) == (
@@ -61,7 +56,6 @@ def test_the_streaming_king_has_the_most_points_of_streamed_starts(moves):
 
 
 def test_the_trade_report_card_lists_20_trades_with_the_lines_90_60_and_10(moves):
-    # AT-16. On the CPC week 8 data, the lines give 2 Robberies and 2 Clear wins (PRD).
     trades = moves["trades"]["facts"]["trades"]
     assert len(trades) == 20
     counts = Counter(card["result"] for card in trades)
@@ -69,7 +63,6 @@ def test_the_trade_report_card_lists_20_trades_with_the_lines_90_60_and_10(moves
 
 
 def test_the_week_1_trade_of_maye_dforce_b_with_u_and_nfc_least_is_a_robbery(moves):
-    # AT-16.
     trades = moves["trades"]["facts"]["trades"]
     card = next(card for card in trades
                 if card["week"] == 1 and {s["team"] for s in card["sides"]} == {"Maye d'force B with U", "NFC Least"})
@@ -77,7 +70,6 @@ def test_the_week_1_trade_of_maye_dforce_b_with_u_and_nfc_least_is_a_robbery(mov
 
 
 def test_the_week_8_trade_is_too_soon_and_comes_last(moves):
-    # AT-16.
     trades = moves["trades"]["facts"]["trades"]
     week_8 = [card for card in trades if card["week"] == 8]
     assert [card["result"] for card in week_8] == ["Too soon"]
@@ -85,7 +77,6 @@ def test_the_week_8_trade_is_too_soon_and_comes_last(moves):
 
 
 def test_each_chapter_of_act_two_has_one_blurb_through_the_writer(moves):
-    # Quick hits has no prose of its own. Each of its parts has its own prose block.
     chapters = [chapter for chapter in moves.values() if chapter["key"] != "quick-hits"]
     for chapter in chapters + moves["quick-hits"]["chapters"]:
         assert chapter["blurb"]["chapter"] == chapter["key"]

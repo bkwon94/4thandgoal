@@ -1,7 +1,3 @@
-/**
- * Tests for the meter wrapper: the pass-through of aria-label and data-agent-test, and the value that a screen reader reads.
- * Each test reads the screen through the meter role.
- */
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { Meter, MeterIndicator, MeterTrack } from "./meter";

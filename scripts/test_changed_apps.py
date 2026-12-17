@@ -137,7 +137,8 @@ class TheRootFolderSelection(unittest.TestCase):
     def test_a_root_folder_file_with_an_app_file_checks_the_app_and_runs_the_readers(self):
         files = [".scratch/a.md", "apps/api/src/app.py"]
         self.assertEqual(select_apps(self.root, files), ["api"])
-        self.assertEqual(pipeline_tests(self.root, files), ["tests/test_rule_readmes.py", "tests/test_rule_tracker.py"])
+        self.assertEqual(pipeline_tests(self.root, files),
+                         ["tests/test_rule_comments.py", "tests/test_rule_readmes.py", "tests/test_rule_tracker.py"])
 
 
 class TheSiteScope(unittest.TestCase):
@@ -210,49 +211,40 @@ class TheRepoWorkspace(unittest.TestCase):
         self.assertEqual(select_apps(REPO, ["apps/pipeline/src/cornerstone/odds.py"]), ["pipeline", "api"])
 
     def test_a_change_in_the_league_package_of_the_repo_selects_each_app_and_each_package_on_it(self):
-        # The facts, the analyzer, the managers, the midseason, the rankings, the sim, the waiver, and the week
-        # packages list the league package, so a change in league checks each.
         files = ["packages/league/python/src/league/models.py"]
         self.assertEqual(select_apps(REPO, files), ["site", "pipeline", "api"])
         self.assertEqual(select_packages(REPO, files),
                          ["analyzer", "facts", "league", "managers", "midseason", "rankings", "sim", "waiver", "week"])
 
     def test_a_change_in_the_facts_package_of_the_repo_selects_the_apps_that_import_it_and_not_league(self):
-        # The analyzer, the managers, the midseason, the rankings, the sim, the waiver, and the week packages list the
-        # facts package, so a change in facts checks each too.
         files = ["packages/facts/python/src/facts/writer.py"]
         self.assertEqual(select_apps(REPO, files), ["pipeline", "api"])
         self.assertEqual(select_packages(REPO, files),
                          ["analyzer", "facts", "managers", "midseason", "rankings", "sim", "waiver", "week"])
 
     def test_a_change_in_the_analyzer_package_of_the_repo_selects_the_apps_that_import_it(self):
-        # The analyzer has both languages, so a change on either side selects the site and the two Python apps.
         files = ["packages/analyzer/python/src/analyzer/advisor.py"]
         self.assertEqual(select_apps(REPO, files), ["site", "pipeline", "api"])
         self.assertEqual(select_packages(REPO, files), ["analyzer"])
 
     def test_a_change_in_the_python_of_the_waiver_package_of_the_repo_selects_both_languages_and_each_dependent(self):
-        # AT-32: the package check runs both languages of waiver, and the site, the pipeline, and the API need it.
         files = ["packages/waiver/python/src/waiver/board.py"]
         self.assertEqual(select_apps(REPO, files), ["site", "pipeline", "api"])
         self.assertEqual(select_packages(REPO, files), ["waiver"])
 
     def test_a_change_in_either_side_of_the_week_package_selects_each_app_and_only_the_week(self):
-        # A path in a package selects both of its languages, so the site, the pipeline, and the API each run.
         for path in ("packages/week/python/src/week/sheet/assemble.py", "packages/week/site/chapters/standings.tsx"):
             with self.subTest(path=path):
                 self.assertEqual(select_apps(REPO, [path]), ["site", "pipeline", "api"])
                 self.assertEqual(select_packages(REPO, [path]), ["week"])
 
     def test_a_change_in_either_side_of_the_managers_package_selects_each_app_and_only_the_managers(self):
-        # The pipeline lists the managers package, and a change in the pipeline selects the API too.
         for path in ("packages/managers/python/src/managers/season.py", "packages/managers/site/page/points-line.tsx"):
             with self.subTest(path=path):
                 self.assertEqual(select_apps(REPO, [path]), ["site", "pipeline", "api"])
                 self.assertEqual(select_packages(REPO, [path]), ["managers"])
 
     def test_a_change_in_either_side_of_the_rankings_package_selects_each_app_and_only_the_rankings(self):
-        # No other package lists the rankings. The pipeline lists it, and a change in the pipeline selects the API too.
         for path in ("packages/rankings/python/src/rankings/chapter.py", "packages/rankings/site/chapters/top-three.tsx"):
             with self.subTest(path=path):
                 self.assertEqual(select_apps(REPO, [path]), ["site", "pipeline", "api"])

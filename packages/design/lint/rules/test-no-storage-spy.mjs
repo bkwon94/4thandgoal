@@ -1,7 +1,3 @@
-/**
- * The storage spy rule of the site tests. It fails a `spyOn` of `localStorage` or `sessionStorage`. The storage
- * object of happy-dom is a Proxy that keeps the spy as data, so the spy never runs.
- */
 import { isSpyCall } from "./test-calls.mjs";
 
 const STORAGES = new Set(["localStorage", "sessionStorage"]);

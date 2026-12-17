@@ -1,7 +1,3 @@
-/**
- * Tests for useRequest: a late answer after a second call, a change that drops the run, and an unmount during a call.
- * Each test renders the hook and reads only the run that start gives back.
- */
 import { cleanup, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { useRequest } from "./use-request";

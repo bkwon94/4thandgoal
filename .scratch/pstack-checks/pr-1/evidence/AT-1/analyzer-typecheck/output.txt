@@ -1,0 +1,8 @@
+$ make -C packages/analyzer/python typecheck
+--- stdout
+uv run --exact --package cpc-analyzer pyright
+0 errors, 0 warnings, 0 informations
+--- stderr
+Uninstalled 9 packages in 8ms
+Installed 2 packages in 9ms
+exit code: 0

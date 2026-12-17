@@ -21,7 +21,6 @@ from league.provider.sleeper import league_settings, load_raw
 LEAGUE_TOPICS = {"week_recap", "last_matchup", "next_matchup", "power_rankings", "playoff_race", "your_season",
                  "leaders_trades"}
 CPC = client_dir(ROOT, "cpc")
-# Lil Fridge, the team of the acceptance tests.
 LIL_FRIDGE = "3"
 
 
@@ -54,7 +53,6 @@ def test_the_build_writes_an_answer_of_each_league_topic_for_each_team(tmp_path,
     assert sorted(topics["teams"], key=int) == [str(n) for n in range(1, 13)]
     for answers in topics["teams"].values():
         assert {answer["topic"] for answer in answers} == LEAGUE_TOPICS
-        # The build hands its raw week to the Topics, so both matchup Topics carry the matchup card.
         blocks = {answer["topic"]: answer["block"] for answer in answers}
         assert (blocks["last_matchup"]["kind"], blocks["last_matchup"]["final"]) == ("matchup", True)
         assert (blocks["next_matchup"]["kind"], blocks["next_matchup"]["final"]) == ("matchup", False)
@@ -68,10 +66,7 @@ def test_week_8_of_cpc_has_7_answers_for_each_of_the_12_teams_and_the_same_page(
     assert len(topics["teams"]) == 12
     for answers in topics["teams"].values():
         assert sorted(answer["topic"] for answer in answers) == sorted(LEAGUE_TOPICS)
-        # Each Suggestion shows one real number, so each fact holds a digit.
         assert all(any(ch.isdigit() for ch in answer["fact"]) for answer in answers)
-    # The Topics step writes only its own file, so page.json keeps each byte. Page-json writes page.json and
-    # waiver.json, and the Topics step adds one file beside them.
     before = page.read_bytes()
     assert write_topics(folder / "build", 2026, 8) == page.parent / "topics.json"
     assert page.read_bytes() == before
@@ -84,7 +79,6 @@ def test_a_league_answer_reuses_the_blurbs_and_the_data_of_the_week(tmp_path):
     answers = {a["topic"]: a for a in _topics(folder / "build", 2026, 8)["teams"][LIL_FRIDGE]}
     page = json.loads((CPC / "published" / "2026" / "week-08" / "page.json").read_text(encoding="utf-8"))
     rankings = json.loads((CPC / "build" / "2026" / "rankings.json").read_text(encoding="utf-8"))
-    # The test names week 8, so a later weekly publish adds a week to rankings.json and breaks nothing.
     week_8 = next(w for w in rankings["weeks"] if w["week"] == 8)
     row = next(r for r in week_8["rows"] if r["roster_id"] == 3)
 
@@ -92,7 +86,6 @@ def test_a_league_answer_reuses_the_blurbs_and_the_data_of_the_week(tmp_path):
     assert ranked["fact"] == "6th, down 5"
     assert ranked["text"] == [" ".join(sentence["text"] for sentence in row["blurb"])]
 
-    # Lil Fridge lost game 1 of week 8, 80.11 to 121.16, and its recap is the Answer text.
     last = answers["last_matchup"]
     assert last["fact"] == "Lost 80.11 to 121.16"
     assert last["text"] == [next(m["recap"] for m in page["matchups"] if m["id"] == 1)]
@@ -105,11 +98,9 @@ def test_a_league_answer_reuses_the_blurbs_and_the_data_of_the_week(tmp_path):
     assert answers["your_season"]["fact"] == "10-6, 2nd of 12"
     assert answers["week_recap"]["fact"] == "You scored 80.11, 12th of 12"
     assert answers["week_recap"]["text"] == [page["blurbs"]["motw"]]
-    # The list of the leaders leads the text, and the blurb of the week follows it.
     assert answers["leaders_trades"]["text"][1:] == [page["blurbs"]["position_leaders"]]
 
 
-# Bo Girds, the team of the acceptance tests of the recap card, in each league.
 BO_GIRDS = {"cpc": "6", "norcal": "7"}
 
 
@@ -140,12 +131,10 @@ def test_the_cpc_recap_block_holds_the_score_the_place_the_strip_and_the_median(
     assert (block["score"], block["place"], block["teams"]) == (114.07, 3, 12)
     assert block["median"] == 103.51
     assert (block["opponent"], block["opponent_score"]) == ("Teehee", 100.63)
-    # The strip has one mark per team, high to low, and the mark of Your team carries `you`.
     assert len(block["strip"]) == 12
     assert [m["score"] for m in block["strip"]] == sorted((m["score"] for m in block["strip"]), reverse=True)
     assert [m["name"] for m in block["strip"] if m["you"]] == ["Bo Girds"]
     assert block["top"] == {"name": "Kenneth Walker III", "position": "RB", "points": 34.3, "projection": 20.07}
-    # The sentence is the first sentence of the recap of the game of Your team.
     page = json.loads((CPC / "published" / "2026" / "week-09" / "page.json").read_text(encoding="utf-8"))
     recap = next(m["recap"] for m in page["matchups"] if m["id"] == 6)
     assert recap.startswith(block["sentence"])
@@ -180,11 +169,8 @@ def test_the_cpc_last_matchup_block_holds_the_final_scores_slot_by_slot(tmp_path
     assert block["final"] is True
     assert (block["you"]["name"], block["you"]["score"]) == ("Bo Girds", 114.07)
     assert (block["them"]["name"], block["them"]["score"]) == ("Teehee", 100.63)
-    # A final card has no win odds: the game is over.
     assert block["odds"] is None
-    # One row per starting slot, in the Sleeper order of the league, with the bench left out.
     assert [s["slot"] for s in block["slots"]] == ["QB", "RB", "RB", "WR", "WR", "TE", "FLEX", "FLEX", "DEF"]
-    # The points of the starters of each side add up to the final score.
     for side in ("you", "them"):
         points = sum(s[side]["points"] for s in block["slots"] if s[side])
         assert round(points, 2) == block[side]["score"]
@@ -210,10 +196,8 @@ def test_the_next_matchup_block_holds_the_projected_scores_of_week_10_in_both_le
         projections = league_week.projections_ahead[10]
         for side in ("you", "them"):
             roster = league_week.rosters[block[side]["roster_id"]]
-            # A slot is empty only when the roster holds no player for it: The Blue Tent of cpc holds no DEF.
             assert all(s["slot"] not in roster.values() for s in block["slots"] if s[side] is None)
             starters = [s[side] for s in block["slots"] if s[side]]
-            # Each projection is the week 10 projection, so a player on a bye never starts over a bench player.
             assert all(p["points"] > 0 for p in starters)
             assert round(sum(p["points"] for p in starters), 2) == block[side]["score"]
         names = {pid: name for pid, (name, _) in league_week.roster_players.items()}
@@ -226,11 +210,9 @@ def test_the_power_rankings_block_lists_each_team_with_its_rank_and_its_move(tmp
     """AT-26 and AT-40: one row per team of cpc week 9, by rank, with the move in places since week 8."""
     block = _block(tmp_path, "cpc", "power_rankings")
     assert block["kind"] == "rank_movers"
-    # The test pins roster ids, not names: each publish rewrites the names of rankings.json with the current names.
     assert [(r["rank"], r["roster_id"], r["move"]) for r in block["rows"]] == [
         (1, 8, 3), (2, 1, 3), (3, 2, -2), (4, 6, 3), (5, 5, 3), (6, 12, -4), (7, 9, -4), (8, 3, -2), (9, 7, 0),
         (10, 11, 0), (11, 4, 1), (12, 10, -1)]
-    # Each name is the name of its roster in the week 9 rows of rankings.json, the file that the block reads.
     rankings = json.loads((CPC / "published" / "2026" / "rankings.json").read_text(encoding="utf-8"))
     names = {r["roster_id"]: r["name"] for w in rankings["weeks"] if w["week"] == 9 for r in w["rows"]}
     assert {r["roster_id"]: r["name"] for r in block["rows"]} == names
@@ -253,7 +235,6 @@ def test_the_cpc_ladder_block_lists_each_team_by_standing_with_its_odds_and_the_
     league = json.loads((CPC / "data" / "2026" / "week-09" / "raw" / "league.json").read_text(encoding="utf-8"))
     assert block["playoff_teams"] == league["settings"]["playoff_teams"] == 6
     assert [r["name"] for r in block["rows"] if r["you"]] == ["Bo Girds"]
-    # The odds of each row are the playoff odds of the week in rankings.json.
     rankings = json.loads((CPC / "published" / "2026" / "rankings.json").read_text(encoding="utf-8"))
     odds = {r["roster_id"]: r["odds"]["playoff"] for w in rankings["weeks"] if w["week"] == 9 for r in w["rows"]}
     assert {r["roster_id"]: r["odds"] for r in block["rows"]} == odds
@@ -322,18 +303,13 @@ def test_position_leaders_lists_one_leader_per_position_in_its_text_and_has_no_b
             assert item.startswith(f"- **{group['position']}** ")
             assert top["player"] in item
             assert top["team"] in item
-        # The list takes the place of the rows, so the leaders show once.
         assert answer["rows"] == []
-        # The stats row counts as a block (finding D), so the Answer has none.
         assert answer["stats"] == []
         assert answer["text"][1:] == [page["blurbs"]["position_leaders"]]
-    # In cpc, Kenneth Walker III of Bo Girds led the backs with 34.3.
     cpc = next(a for a in _topics(tmp_path / "cpc", 2026, 9)["teams"]["6"] if a["topic"] == "leaders_trades")
     assert "- **RB** Kenneth Walker III, 34.3, Bo Girds" in cpc["text"][0].split("\n")
 
 
-# The race Answer of cpc week 11: page.json and the week 11 rows of rankings.json as the build wrote them, and the
-# week-11/sim.json of the sim step, cut to the pages of NFC Least and Bo Girds with no stored runs.
 WEEK_11 = Path(__file__).parent / "fixtures" / "topics-week-11"
 
 

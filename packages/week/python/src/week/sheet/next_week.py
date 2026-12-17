@@ -3,6 +3,7 @@ Builds the facts about next week: the pick, the next matchups, the byes, and the
 The next week chapter reads them.
 """
 from collections.abc import Callable
+from decimal import Decimal
 
 from facts.chapters import BYE_FACT_PREFIX
 from facts.tokens import Nums, fact
@@ -24,15 +25,20 @@ from week.sheet.base import Context
 def facts(context: Context, client: Client) -> list[Fact]:
     """The pick, the next matchups, the storylines, the byes, and the shootouts.
 
-    The Matchup of the Week chapter reads the pick. The next week chapter reads the rest.
+    The Matchup of the Week chapter reads the pick. The next week chapter reads the rest. A playoff week has no pick,
+    and the bracket facts give its games of next week, so it keeps only the shootouts, and only with a next week.
     """
+    if context.brackets is not None:
+        return shootout_facts(context) if context.next else []
     return pick_facts(context) + next_facts(context) + shootout_facts(context)
 
 
 def pick_facts(c: Context) -> list[Fact]:
-    m = next(m for m in c.week.matchups if m.matchup_id == c.pick.matchup_id)
+    pick = c.pick
+    assert pick is not None
+    m = next(m for m in c.week.matchups if m.matchup_id == pick.matchup_id)
     a, b = c.team(m.a.roster_id), c.team(m.b.roster_id)
-    text = f"Matchup of the Week is {a} vs {b}, chosen for {c.pick.reason}."
+    text = f"Matchup of the Week is {a} vs {b}, chosen for {pick.reason}."
     return [fact("PICK", text, Nums(), [a, b], [])]
 
 
@@ -56,6 +62,7 @@ def next_facts(c: Context) -> list[Fact]:
                 f"plays {c.team(nx.b)} ({n.record(sb.wins, sb.losses)}, {n.ord(sb.rank)})."
             )
         if nx.must_watch:
+            assert nx.reason is not None
             text += f" Must Watch: {n.text(nx.reason)}."
         out.append(fact(f"NX.{nx.a}v{nx.b}", text, n, [c.team(nx.a), c.team(nx.b)], []))
     return out + storyline_facts(c.next, c.by_rank, c.team) + bye_facts(c) + playoff_bye_facts(c)
@@ -98,14 +105,15 @@ def bye_facts(c: Context) -> list[Fact]:
             text = f"Nobody on {team} is on bye in week {n(bye_week)}."
             out.append(fact(f"{BYE_FACT_PREFIX}{rid}.none", text, n, [team], []))
             continue
-        covers = bye_covers_for_roster(c.snapshot, rid, byes) if c.snapshot is not None else None
+        snapshot = c.snapshot
+        covers = bye_covers_for_roster(snapshot, rid, byes) if snapshot is not None else None
         for p in byes:
             n = Nums()
             text = (f"{p.name}, {_ranked(p.position, p.rank, n)}, is on bye in week {n(bye_week)} and started "
                     f"{n(p.starts)} of the last {n(p.weeks)} weeks for {team}.")
             out.append(fact(f"{BYE_FACT_PREFIX}{rid}.{p.player_id}", text, n, [team], [p.name]))
-            if p.key and covers is not None:
-                out.append(_cover_fact(c.snapshot, rid, team, p, covers[p.player_id]))
+            if p.key and snapshot is not None and covers is not None:
+                out.append(_cover_fact(snapshot, rid, team, p, covers[p.player_id]))
     return out
 
 
@@ -145,6 +153,7 @@ def _storyline_text(
 ) -> str:
     a, b = team(nx.a), team(nx.b)
     if s.kind == "streak":
+        assert s.roster_id is not None
         other = b if s.roster_id == nx.a else a
         verb = "won" if s.length > 0 else "lost"
         return (f"{team(s.roster_id)} has {verb} {n(abs(s.length))} head-to-head games in a row, "
@@ -160,23 +169,26 @@ def _storyline_text(
                 sides.append(f"{team(rid)} sits {n(abs(gap))} game {side} the playoff cut.")
         return " ".join(sides) + " The game is near the cut."
     if s.kind == "shootout":
+        assert s.totals is not None
         x, y = s.totals
         return (f"{a} projects {_note_decimal(x, n)} and {b} projects {_note_decimal(y, n)} for next week. "
                 "Both best lineups rank in the top four of the league, so the game is a shootout.")
     if s.kind == "table":
         return (f"{a} ({n.ord(by_rank[nx.a].rank)}) and {b} ({n.ord(by_rank[nx.b].rank)}) both rank in the top "
                 "four, so the game is at the top of the table.")
+    assert s.week is not None
     if s.kind == "rematch":
         if s.roster_id is None:
             return f"{a} and {b} met in week {n(s.week)} and tied. Next week is a rematch."
+        assert s.margin is not None
         return (f"{a} and {b} met in week {n(s.week)}, and {team(s.roster_id)} won by {n(s.margin)}. "
                 "Next week is a rematch.")
+    assert s.roster_id is not None and s.margin is not None
     winner = b if s.roster_id == nx.a else a
     return (f"{team(s.roster_id)} lost to {winner} by {n(s.margin)} in week {n(s.week)}, "
             "so next week is a chance at revenge.")
 
 
-# The writer reads one number to pick a shootout, so a long list of names adds no value past this cap.
 SHOOTOUT_NAMES_MAX = 8
 
 
@@ -184,15 +196,13 @@ def _last_games(count: int, n: Nums) -> str:
     return "its last game" if count == 1 else f"its last {n(count)} games"
 
 
-def _note_decimal(x: float, n: Nums) -> str:
-    # The text form lives in `numbers`. This wrapper records the number, so the check of the numbers still sees it.
+def _note_decimal(x: float | Decimal, n: Nums) -> str:
     s = one_decimal_text(x)
     n.seen.append(s)
     return s
 
 
 def _note_count(count: int, word: str, n: Nums) -> str:
-    # The wording lives in `numbers`. This wrapper records the count, so the check of the numbers still sees it.
     n.seen.append(str(count))
     return count_noun(count, word)
 
@@ -205,7 +215,6 @@ def shootout_facts(c: Context) -> list[Fact]:
     out = []
     for s in shootouts(c.nfl):
         n = Nums()
-        # Short sentences, and the unit once, so the writer cannot turn the rate into a percent.
         text = (
             f"{s.away} at {s.home} next week is a shootout. {s.away}'s pass rate over expected is "
             f"{_note_decimal(s.away_rate, n)} percentage points over {_last_games(s.away_games, n)}. "

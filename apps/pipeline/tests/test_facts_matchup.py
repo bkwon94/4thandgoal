@@ -14,7 +14,6 @@ def _wk(d):
 
 
 def test_r2_rounds_half_up():
-    # round(2.785, 2) gives 2.78 because of binary floats.
     assert r2(2.785) == 2.79
 
 

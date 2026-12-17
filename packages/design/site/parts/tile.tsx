@@ -8,12 +8,8 @@ import { useId, type ReactNode } from "react";
 import { STABLE_ID } from "../lib/stable-id";
 import { cn } from "../lib/utils";
 
-/* One point of a trend: the week and its number. */
 export type TrendPoint = { week: number; value: number };
 
-/* The trend of a Trend tile. Bars light the bar of the page week. A step is a stepped area with the page week marked.
-   Dots mark each week with a count above zero, for a rare count such as trades.
-   The text is one sentence of the trend, so the chart is not the only source for a screen reader. */
 export type TileTrend = {
   points: TrendPoint[];
   week: number;
@@ -23,31 +19,23 @@ export type TileTrend = {
 
 type TileProps = {
   label: string;
-  // The one number of the tile, such as "151.32" or "+18.4". The page formats it.
   value: ReactNode;
-  // A short line under the number, such as the team that scored it.
   note?: ReactNode;
-  // The chart under the note. A tile with no trend has no chart.
   trend?: TileTrend;
   tone?: "page" | "hero";
-  // The stable id of the tile, from the data that it renders.
   stable?: string;
   className?: string;
 };
 
-/* The colors of each tone. Each text role is a pair that brand-contrast.test.mjs holds at 4.5 to 1 on its surface. */
 const TONES = {
   page: { box: "bg-raised text-ink", label: "text-mute", note: "text-ink-2" },
   hero: { box: "bg-chip-dark text-on-dark", label: "text-on-dark-muted", note: "text-on-dark-2" },
 } as const;
 
-/* The chart box in user units. The SVG stretches to the width of the tile, so the units set only the proportions. */
 const CHART_W = 100;
 const CHART_H = 32;
-/* The gap between two bars as a part of one bar, as the method spaces them: about a quarter of the bar width. */
 const BAR_GAP = 0.27;
 
-/* Bars rise from zero, so the height of each bar reads as its number. The bar of the page week takes the accent. */
 function Bars({ points, week }: { points: TrendPoint[]; week: number }) {
   const high = Math.max(...points.map((point) => point.value), 0);
   const width = CHART_W / (points.length + (points.length - 1) * BAR_GAP);
@@ -65,21 +53,17 @@ function Bars({ points, week }: { points: TrendPoint[]; week: number }) {
         width={width}
         height={height}
         rx={1.5}
-        // The quiet bars take the muted text color at low strength, so the lit bar is the one loud mark.
         className={lit ? "fill-accent" : "fill-current opacity-35"}
       />
     );
   });
 }
 
-/* A stepped line with an area that fades under it. Each week holds one flat step, and the step of the page week ends
-   in an accent dot. The scale runs from the low to the high of the series, so a small change still shows. */
 function Step({ points, week }: { points: TrendPoint[]; week: number }) {
   const fadeId = useId();
   const values = points.map((point) => point.value);
   const low = Math.min(...values);
   const high = Math.max(...values);
-  // A pad of 2 units keeps the line off the top and the bottom edge.
   const y = (value: number) =>
     high === low ? CHART_H / 2 : 2 + ((high - value) * (CHART_H - 4)) / (high - low);
   const step = CHART_W / points.length;
@@ -123,9 +107,6 @@ function Step({ points, week }: { points: TrendPoint[]; week: number }) {
   );
 }
 
-/* A thin base line with one dot for each week that has a count above zero. A rare count reads best as marks on a
-   line, since a bar of 1 among zeros looks like noise. Each week holds one slot, as the bars do, and a dot of the
-   page week takes the accent. */
 function Dots({ points, week }: { points: TrendPoint[]; week: number }) {
   const slot = CHART_W / points.length;
   return (
@@ -145,7 +126,7 @@ function Dots({ points, week }: { points: TrendPoint[]; week: number }) {
         .map(({ point, x }) => {
           const lit = point.week === week;
           return (
-            // A zero-length line with a round cap draws a true circle, though the SVG stretches to the tile width.
+            // WARNING: A circle stretches with the SVG, so a zero-length line with a round cap and non-scaling stroke draws each dot.
             <line
               key={point.week}
               data-week={point.week}
@@ -166,7 +147,6 @@ function Dots({ points, week }: { points: TrendPoint[]; week: number }) {
   );
 }
 
-/* The chart of a Trend tile. The SVG is one image named by the text of the trend, so a screen reader reads one sentence. */
 function TrendChart({ trend }: { trend: TileTrend }) {
   if (trend.points.length === 0) return null;
   return (
@@ -191,7 +171,6 @@ export function Tile({ label, value, note, trend, tone = "page", stable, classNa
       className={cn("rounded-tile p-sp-4", colors.box, className)}
       {...(stable ? { [STABLE_ID]: stable } : {})}
     >
-      {/* The label and the number are mono, so the numbers of a row of tiles line up. */}
       <div
         className={cn(
           "text-meta tracking-caps font-mono leading-tight font-bold uppercase",

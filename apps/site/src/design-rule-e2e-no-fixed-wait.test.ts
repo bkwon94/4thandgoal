@@ -1,14 +1,9 @@
-/**
- * Runs the real Oxlint config of the repo root on the fixtures of the fixed wait rule design(e2e-no-fixed-wait).
- * The bad fixture holds the 500 ms wait of AT-5 "wait dips" in analyzer-stage.spec.ts before PR #65, which failed on CI.
- */
 import { beforeAll, describe, expect, it } from "bun:test";
 import { lintFixture } from "./design-rule-lint";
 
 const RULE = "design(e2e-no-fixed-wait)";
 const FIX = "A fixed wait races a loaded runner. Wait on an element, an attribute, or expect.poll.";
 
-/* Each report of the rule as its place "<file>:<line>" and its text. */
 function reportsOf(output: string): { place: string; text: string }[] {
   return output.split(/\n(?=\s+[x×] )/).flatMap((text) => {
     const place = text.match(

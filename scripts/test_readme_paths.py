@@ -24,10 +24,8 @@ def readmes() -> list[Path]:
 def looks_like_a_path(token: str) -> bool:
     if re.search(r"[\s*?\[{<]", token) or "://" in token:
         return False
-    # A leading slash is a URL route, ~ is a home folder, $ is a shell variable, and NN is a number placeholder.
     if token.startswith(("/", "~")) or "$" in token or "NN" in token:
         return False
-    # An npm specifier such as @ui-sdk/react or next/navigation names a package, not a repo path.
     if token.startswith("@") or token.split("/")[0] in node_modules_names():
         return False
     return "/" in token or token.endswith(EXTENSIONS)

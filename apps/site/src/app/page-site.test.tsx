@@ -1,16 +1,10 @@
-/**
- * Tests for the Site answer of the front door at /: the page list that each ask sends, and the page card of a site route.
- * fetch is a test stub at the fetch seam that answers as the ask route of the API does, with the real Menu of the cpc build.
- */
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import { stubGlobal } from "../../test/stubs";
 import { readFixtureSite } from "@/fixtures/sites";
 import HomePage from "./front-door/door-page";
-// The jsdom stand-ins that the Drawer of the menu sheet needs.
 import "@cpc/design/ui/sheet-jsdom";
 
-/* The readers of public/ read the fixed copy of the cpc data, to week 8, so a weekly publish never changes these tests. */
 beforeEach(() => readFixtureSite("cpc"));
 
 const PASSPHRASE = "cornerstone-test";
@@ -18,7 +12,6 @@ const fetchStub = mock();
 const replies: Response[] = [];
 const askCalls = () => fetchStub.mock.calls.filter(([url]) => String(url).endsWith("/ask"));
 
-/* One site route of the ask route, as the API sends it. */
 function siteRoute(page: string) {
   return {
     route: "site",
@@ -69,7 +62,6 @@ afterEach(() => {
   replies.length = 0;
 });
 
-/* The pages of the cpc Menu with no Home, then the midseason report and the sim, each with its label and its blurb. */
 const CPC_PAGES = [
   { key: "week", label: "Week 8", blurb: "The recap, scores, and awards of the week." },
   { key: "rankings", label: "Power Rankings", blurb: "Every team ranked, with the weekly moves." },
@@ -161,7 +153,6 @@ describe("the page card of a site question", () => {
           .getByRole("link", { name: `Open ${the}${label}` })
           .getAttribute("href"),
       ).toBe(href);
-      // The card holds no tutorial and no Menu line under the name.
       expect(card.textContent).not.toMatch(/Menu ·|Step 1/);
     },
   );
@@ -273,7 +264,6 @@ describe("the list view of a site question", () => {
       ["ManagersEach manager, with the grades of the season.", "/2026/managers/"],
       ["Midseason ReportThe midseason awards, grades, and roasts.", "/2026/midseason/"],
     ]);
-    // The list view is the launcher: no rows of the card, no Home, and no past week.
     expect(within(view).queryByRole("list", { name: "Pages" })).toBeNull();
     expect(view.textContent).not.toMatch(/Home|Week 7/);
   });
@@ -316,7 +306,6 @@ describe("the none case of a site question", () => {
       "is there a waiver page",
       "The site has no page for that. Here is what it has.",
     );
-    // The rows show open, with no fold to tap, no launcher, and no Open button.
     expect(within(card).queryByRole("button", { name: /^All pages/ })).toBeNull();
     expect(within(card).queryByRole("list", { name: "Tools" })).toBeNull();
     expect(within(card).queryByRole("link", { name: /^Open the/ })).toBeNull();

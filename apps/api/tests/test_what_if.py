@@ -32,8 +32,6 @@ ET = ZoneInfo("America/New_York")
 NOW = datetime(2026, 11, 17, 12, 0, tzinfo=ET)
 PASSPHRASE = "cornerstone-test"
 PASS = {"X-League-Passphrase": PASSPHRASE}
-# The week file of the sim step of the build for CPC 2026 week 10, from `make sim CLIENT=cpc WEEK=10` of the pipeline.
-# tests/test_sim.py of the pipeline checks that a fresh sim step writes the same file.
 WEEK_10_SIM = Path(__file__).parent / "fixtures" / "sim" / "cpc-week-10-sim.json"
 WHAT_IF = "/clients/cpc/sim/what-if"
 BO_GIRDS = 6
@@ -105,7 +103,6 @@ def test_a_what_if_with_no_set_result_gives_the_page_of_bo_girds_in_the_week_fil
 
 
 def test_two_equal_what_ifs_give_the_finish_lists_the_week_plans_the_score_to_beat_and_the_board_twice(api):
-    # AT-20, on the week 10 file of the tests: a win and a median win for Bo Girds in week 11, twice.
     call = {"you": BO_GIRDS, "set": [WIN_ABOVE_WEEK_11]}
     first, second = (api.post(WHAT_IF, json=call).json() for _ in range(2))
     assert first == second
@@ -122,7 +119,6 @@ def test_two_equal_what_ifs_give_the_finish_lists_the_week_plans_the_score_to_be
 
 
 def test_a_what_if_holds_no_clinch_line(api):
-    # AT-21: the Clinch lines come from the weekly build only, so the board of a What-if holds the odds and the status.
     body = api.post(WHAT_IF, json={"you": BO_GIRDS, "set": [WIN_ABOVE_WEEK_11]}).json()
     print("AT-21 board of the What-if, first row:", body["board"][0])
     assert len(body["board"]) == 12
@@ -131,7 +127,6 @@ def test_a_what_if_holds_no_clinch_line(api):
 
 
 def test_the_what_if_reads_the_latest_published_week(api, repo):
-    # An older week file with another week number: the route reads only week 10, the latest.
     week_9 = repo / "published" / "2026" / "week-09"
     week_9.mkdir()
     (week_9 / "sim.json").write_text("not a sim file", encoding="utf-8")
@@ -159,9 +154,7 @@ def test_the_what_if_answers_with_each_sleeper_request_blocked_and_makes_none(re
 
 
 def test_the_what_if_has_its_own_limit_and_the_other_routes_still_answer(api):
-    # The shared limit of the analyzer is 10 a minute in the real app.
     api.app.state.limiter = RateLimiter(10)
-    # A set result for a played week fails its check before the draw, so each call is cheap and still counts.
     bad = {"you": BO_GIRDS, "set": [{"week": 3, "game": "win", "median": "above"}]}
     statuses = [api.post(WHAT_IF, json=bad).status_code for _ in range(WHAT_IFS_PER_MINUTE + 1)]
     assert statuses[:WHAT_IFS_PER_MINUTE] == [422] * WHAT_IFS_PER_MINUTE
@@ -231,7 +224,6 @@ def test_a_client_that_goes_away_after_100_ms_stops_the_sim_before_10000_runs(se
     caplog.set_level(logging.INFO, logger="cornerstone_api.what_if")
     with pytest.raises(httpx.ReadTimeout):
         httpx.post(f"{server}{WHAT_IF}", json={"you": BO_GIRDS, "set": [WIN_ABOVE_WEEK_11]}, timeout=0.1)
-    # The sim runs on in the server thread until its next stop check, so the test waits for the log line.
     deadline = time.monotonic() + 10
     while time.monotonic() < deadline:
         lines = [r.getMessage() for r in caplog.records if r.name == "cornerstone_api.what_if"]

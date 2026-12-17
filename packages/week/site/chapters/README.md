@@ -8,6 +8,8 @@
 - Every game, with the recap of each game behind a tap, the Game Changer, the awards, and the position leaders.
 - The trades, the median game, the standings, and next week with its byes.
 - The week footer, with a link to the prior week and the next week.
+- The sections of a playoff week, and the name of each game on a card of its Next week: the head with the round, the champion, one bracket with its tree, its place games, and
+  the cards of the week, and the final places with the fees.
 - The hero of the home page: the matchup of the latest week with its margin, both teams, the first sentence of the blurb, and a "Read Week N" button.
 
 ## Ports

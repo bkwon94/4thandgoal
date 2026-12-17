@@ -1,7 +1,3 @@
-/**
- * Tests for the recap card of Week recap on the front door. Each test renders the page over a temp public/ folder with the
- * real page.json of week 9 and the topics.json at version 2 that the weekly build writes from it, in cpc and in norcal.
- */
 import { cpSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -9,7 +5,6 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
 import { stubGlobal } from "../../test/stubs";
 
-/* Bo Girds, the team of the acceptance tests of the recap card, in each league. */
 const BO_GIRDS = { cpc: 6, norcal: 7 } as const;
 type League = keyof typeof BO_GIRDS;
 
@@ -21,8 +16,6 @@ beforeEach(() => {
     mock(async () => new Response("", { status: 404 })),
   );
 });
-/* Each action of the front door needs the league passphrase, so each test keeps one, as a manager does after the first
-   action. */
 beforeEach(() => localStorage.setItem("cpc.passphrase", "cornerstone-test"));
 
 afterEach(() => {
@@ -31,21 +24,17 @@ afterEach(() => {
   localStorage.clear();
 });
 
-/* The front door over week 9 of one league, with Bo Girds as Your team. */
 async function doorOf(league: League) {
   const root = mkdtempSync(join(tmpdir(), "front-door-recap-"));
   roots.push(root);
-  // The path comes from this file and not from the working folder, because the test points the working folder at root.
   cpSync(join(__dirname, "..", "fixtures", "recap", league, "public"), join(root, "public"), {
     recursive: true,
   });
   spyOn(process, "cwd").mockReturnValue(root);
-  // The readers read the working folder on each call, so the spy points them at the temp folder.
   localStorage.setItem("cpc.your-team", String(BO_GIRDS[league]));
   return (await import("./front-door/door-page")).default;
 }
 
-/* Open "More", tap Week recap, and return the recap card of its Answer. */
 async function openRecap() {
   fireEvent.click(await screen.findByRole("button", { name: "More" }));
   const list = await screen.findByRole("list", { name: "All Topics" });
@@ -99,7 +88,6 @@ describe("the recap card", () => {
     render(<Door />);
     await openRecap();
     const answer = screen.getByRole("article", { name: "Week recap" });
-    // The awards rows of version 1 leave, because the card says the week at a glance.
     expect(answer.textContent).not.toContain("MVB");
     expect(answer.textContent).toContain("Read the full report");
   });

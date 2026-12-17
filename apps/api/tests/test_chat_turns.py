@@ -47,7 +47,6 @@ def test_turns_under_the_limit_stay_in_order_oldest_first():
 
 
 def test_turns_past_the_limit_drop_the_oldest_first():
-    # Each turn holds about a third of the limit, so the four turns hold more than the limit and the oldest drop.
     size = TURNS_MAX_CHARS // 3 - 20
     turns = [_long_turn(i, min(size, TURN_ANSWER_MAX)) for i in range(40)]
     body = AskRequest.model_validate(_body(turns=turns))
@@ -76,7 +75,6 @@ def test_the_earlier_messages_alternate_and_end_with_a_cache_mark_on_the_last_tu
     assert [type(m) for m in messages[:4]] == [ModelRequest, ModelResponse, ModelRequest, ModelResponse]
     assert [content(m) for m in messages[:4]] == [[FIRST["question"]], [FIRST["answer"]], [SECOND["question"]],
                                                   [SECOND["answer"]]]
-    # A request with only a cache mark puts the Anthropic cache_control on the last block before it: the last answer.
     last = messages[-1]
     assert isinstance(last, ModelRequest)
     [part] = last.parts
@@ -131,8 +129,6 @@ def test_a_free_answer_reads_the_turns_as_earlier_messages_and_the_check_reads_t
     marks = [item for m in first if isinstance(m, ModelRequest) for part in m.parts if isinstance(part, UserPromptPart)
              and isinstance(part.content, list) for item in part.content if isinstance(item, CachePoint)]
     assert len(marks) == 1
-    # The check judges each claim against the tool results and the earlier answers, which passed the same check. A
-    # reply to "you sure?" may restate an earlier answer with no new tool result.
     assert checks.seen[0]["earlier_turns"] == [FIRST]
 
 
@@ -144,7 +140,6 @@ def test_a_free_answer_with_turns_never_reads_the_kept_answer_of_the_same_questi
     free._ask(api, "highest scoring team this season")
     api.post(ASK, json=_body(turns=[FIRST]), headers=free.PASS)
     free._free(api, "highest scoring team this season", turns=[FIRST])
-    # Two Claude runs of two requests each: the tool call, then the text.
     assert len(script.requests) == 4
 
 
@@ -177,13 +172,11 @@ def test_a_typed_personal_topic_reads_the_turns_and_a_tap_reads_none(settings, s
     typed = api.post(PERSONAL, json={"topic": "weak_spots", "roster_id": free.LIL_FRIDGE, "turns": [FIRST]},
                      headers=HEADERS)
     assert typed.status_code == 200
-    # The tap writes the kept Answer. The typed question with turns reads it not, so Claude reads the turns.
     assert len(writer.requests) == 2
     assert not any(isinstance(m, ModelResponse) for m in writer.requests[0])
     typed_texts = [part.content for m in writer.requests[1] if isinstance(m, ModelResponse) for part in m.parts
                    if isinstance(part, TextPart)]
     assert typed_texts == [FIRST["answer"]]
-    # The kept Answer of the tap stays as it was, so the next tap shows it with no Claude call (AT-8).
     again = api.post(PERSONAL, json={"topic": "weak_spots", "roster_id": free.LIL_FRIDGE}, headers=HEADERS)
     assert again.status_code == 200
     assert len(writer.requests) == 2

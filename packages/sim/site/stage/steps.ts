@@ -1,22 +1,12 @@
-/**
- * The timeline of the replay of the sim page: the steps of "Sim the season" and of "Sim week N", each with its hold,
- * and the result of each team in one week, which the standings flash beside a row that moves.
- */
 import type { ReplaySeason, ReplayWeek } from "../replay/season";
 
-/* One step of the replay. A step holds for `ms`, then the next step starts. The last step holds until a press. */
 export type Step =
-  // `index` is the week in `season.weeks` whose standings show; -1 shows the standings at the start of the sim.
   | { screen: "season"; kind: "start" | "week" | "cut"; index: number; ms: number }
   | { screen: "bracket"; round: number; decided: boolean; ms: number }
   | { screen: "champion"; ms: number }
   | { screen: "week"; kind: "before" | "games" | "after"; ms: number };
 
-export type Screen = Step["screen"];
-
-/* The holds in ms. A week holds long enough to read the reorder. The first bracket step holds longer, so the seeds
-   land before the first round plays. A result holds through the count-up, the winner bar, and the move to the next seat. */
-export const HOLD = {
+const HOLD = {
   start: 900,
   week: 1500,
   cut: 1800,
@@ -35,7 +25,6 @@ export function stepsOf(season: ReplaySeason, mode: "season" | "week"): Step[] {
       { screen: "week", kind: "after", ms: 0 },
     ];
   }
-  // With no regular week left, the playoff field is already set, so the replay starts on the bracket.
   const regular: Step[] =
     season.weeks.length === 0
       ? []
@@ -64,7 +53,6 @@ export function stepsOf(season: ReplaySeason, mode: "season" | "week"): Step[] {
   ];
 }
 
-/* The result of one team in one week: the head-to-head game, and the median game when the league has one. */
 export type Mark = { game: "W" | "L" | "T"; median: "above" | "below" | "even" | null };
 
 export function marksOf(week: ReplayWeek): Map<number, Mark> {

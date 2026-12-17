@@ -1,7 +1,3 @@
-/**
- * The bye grid of Weak spots: a dot matrix of the starters and the bench against the next weeks, with a red dot for a
- * starter in his bye week. It holds the schema of the block, its short text, and its view.
- */
 "use client";
 
 import { motion } from "framer-motion";
@@ -26,9 +22,8 @@ export const byeGridBlockSchema = z.object({
 export type ByeGridBlock = z.infer<typeof byeGridBlockSchema>;
 type ByePlayer = ByeGridBlock["players"][number];
 
-/* The words of each dot for a screen reader, so the grid never rests on color alone. */
-export const STARTER_BYE = "Starter on a bye";
-export const BENCH_BYE = "Bench on a bye";
+const STARTER_BYE = "Starter on a bye";
+const BENCH_BYE = "Bench on a bye";
 
 const weekSpan = (weeks: number[]) =>
   weeks.length > 1 ? `weeks ${weeks[0]} to ${weeks[weeks.length - 1]}` : `week ${weeks[0]}`;
@@ -46,8 +41,6 @@ export function byeGridText(block: ByeGridBlock): string {
   return `Byes, ${weekSpan(block.weeks)}. Starters: ${starters.join(", ") || "none"}. Bench: ${bench.join(", ") || "none"}.`;
 }
 
-/* One dot of the grid. A starter in his bye week gets the red dot, the bench in his bye week a gray ring, and every
-   other week a faint dot, so each column still reads as a week. The red dot settles in from a small scale. */
 function Dot({
   player,
   week,

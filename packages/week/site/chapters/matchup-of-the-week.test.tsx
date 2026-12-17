@@ -1,7 +1,3 @@
-/**
- * Tests for the hero of the week page, the matchup of the week. They render the week 8 JSON of CPC and read the hero.
- * They check what a reader sees by role and text, not the class names.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { firstSentence, week8 } from "../fixtures/week-page";
@@ -44,11 +40,9 @@ describe("MatchupOfTheWeek", () => {
 
   it("is the hero of the page, with the winner by the margin in words as the page heading (AT-10)", () => {
     const hero = renderHero();
-    // CPC week 8: The Blue Tent over London Cooking, 100.31 to 98.88.
     const title = within(hero).getByRole("heading", { level: 1 });
     expect(title.textContent).toBe("The Blue Tent by 1.43");
     expect(title.getAttribute("data-hero-slot")).toBe("title");
-    // The hero draws the art of the look, so the hero stays dark in light (AT-5).
     expect(hero.querySelectorAll("[data-hero-art]").length).toBeGreaterThan(0);
   });
 
@@ -62,7 +56,6 @@ describe("MatchupOfTheWeek", () => {
     const slots = [...hero.querySelectorAll("[data-hero-slot]")].map((slot) =>
       slot.getAttribute("data-hero-slot"),
     );
-    // The Matchup has no stats, so the stats slot renders no element (AT-6).
     expect(slots).toEqual(["eyebrow", "title", "meta", "feature", "action"]);
     expect(hero.querySelector('[data-hero-slot="eyebrow"]')!.textContent).toBe(
       "Week 08 // Matchup of the Week",
@@ -91,10 +84,8 @@ describe("MatchupOfTheWeek", () => {
   it("shows the share of the winner as a bar with its value, as the last part of the hero (AT-5)", () => {
     const hero = renderHero();
     const bar = within(hero).getByRole("meter", { name: "Share of the points" });
-    // 100.31 of 199.19 points.
     expect(bar.getAttribute("aria-valuenow")).toBe("50.4");
     expect(hero.querySelector('[data-hero-slot="action"]')!.contains(bar)).toBe(true);
-    // No text or control of the hero follows the bar.
     const parts = [...hero.querySelectorAll("[data-hero-slot] *")].filter(
       (part) => part.children.length === 0,
     );
@@ -120,7 +111,6 @@ describe("MatchupOfTheWeek", () => {
     expect(blurb.textContent).toBe(week8.blurbs.motw);
     expect(hero.contains(blurb)).toBe(false);
     expect(hero.compareDocumentPosition(blurb) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // The blurb sits in the same chapter as the hero, the one the rail links.
     expect(blurb.closest("#motw")).toBe(hero.closest("#motw"));
     expect(screen.queryByRole("button")).toBeNull();
     expect(screen.queryByText(/read more/i)).toBeNull();

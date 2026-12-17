@@ -1,7 +1,3 @@
-/**
- * The hand restore rule of the site tests. It fails `mockRestore`, `restoreAllMocks`, and `mock.restore`, because the
- * preload restores each spy and each stub after each test.
- */
 import { calledName } from "./test-calls.mjs";
 
 const RESTORES = new Set(["mockRestore", "restoreAllMocks"]);

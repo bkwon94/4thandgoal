@@ -6,7 +6,6 @@ from typing import ClassVar, Literal
 
 from league.values import PackageValues
 
-# The voice of the prose of the report, from the cleanest to the meanest. PRD, "The prose and the roast".
 Roast = Literal["off", "warm", "hot", "savage"]
 
 

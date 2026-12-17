@@ -22,7 +22,6 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
-        // The Button skips cva for plain, so this empty value only lets the type accept the name.
         plain: "",
       },
       size: {
@@ -49,7 +48,6 @@ const buttonVariants = cva(
 type ButtonProps = Omit<React.ComponentProps<typeof ButtonPrimitive>, "className"> &
   VariantProps<typeof buttonVariants> & {
     className?: string;
-    /* Marks an async action: a Promise that onClick returns keeps the button pending until it settles. */
     pending?: boolean;
   };
 
@@ -61,16 +59,13 @@ function Button({
   onClick,
   ...props
 }: ButtonProps) {
-  // The ui-sdk Button goes pending on each Promise that onClick returns. Without pending, the press drops the Promise,
-  // so a sync action whose handler happens to return a Promise stays pressable.
+  // WARNING: The ui-sdk Button goes pending on any Promise that onClick returns, so this wrapper drops the Promise unless pending is set.
   const press: ButtonProps["onClick"] =
     pending || !onClick
       ? onClick
       : (event, details) => {
           void onClick(event, details);
         };
-  // A plain button keeps its own look: a site button that sets each of its classes gets no shadcn base, variant, or
-  // size class to fight with.
   return (
     <ButtonPrimitive
       className={variant === "plain" ? className : cn(buttonVariants({ variant, size, className }))}
@@ -80,4 +75,4 @@ function Button({
   );
 }
 
-export { Button, buttonVariants };
+export { Button };

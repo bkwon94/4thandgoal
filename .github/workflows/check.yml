@@ -115,6 +115,13 @@ jobs:
         with:
           bun-version-file: .bun-version
 
+      # Both steps below run the dead code check of the Python source, and vulture runs with uv.
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
       - name: Run the check of the root scripts
         if: github.event_name != 'pull_request'
         run: make check-scripts
@@ -177,6 +184,13 @@ jobs:
           node-version: 22
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
+
+      # A test of the season states starts the pipeline with uv, which reads the Python version from the root .python-version.
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
 
       # The Bun version comes from .bun-version at the root, the one place that pins it. bun check and bun fmt need 1.4.5.
       - name: Set up Bun
@@ -613,8 +627,9 @@ jobs:
             !/clients/*/data/**/stats.json
           sparse-checkout-cone-mode: false
 
+      # A site test of the season states starts the pipeline with uv too.
       - name: Set up uv
-        if: env.PYTHON_TESTS != ''
+        if: env.PYTHON_TESTS != '' || env.SITE_TESTS != ''
         uses: astral-sh/setup-uv@v10.3.3
         with:
           enable-cache: true
@@ -774,6 +789,14 @@ jobs:
         uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: .bun-version
+
+      # A site test of the season states starts the pipeline with uv.
+      - name: Set up uv
+        if: steps.select.outputs.site-tests != ''
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
 
       - name: Install the site dependencies
         if: steps.select.outputs.site-tests != ''

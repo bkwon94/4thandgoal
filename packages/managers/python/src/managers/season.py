@@ -13,7 +13,6 @@ from league.models import History, PastWeek
 from league.numbers import r2
 from league.standings_table import head_to_head, week_median
 
-# The award keys the shelf counts. The Overachiever award is not on the shelf.
 SHELF_KEYS = ("top_scorer", "mvb", "game_changer", "underperformer")
 
 
@@ -21,9 +20,7 @@ class SeasonWeek(BaseModel):
     """One saved week of a roster: its points, the league median, and the head-to-head result."""
     week: int
     points: float
-    # None for a league with no median game. GLOSSARY.md, "Median game".
     median: float | None
-    # None when the roster has no head-to-head game that week, such as a bye, or when the game is a tie.
     won: bool | None
 
 
@@ -38,7 +35,6 @@ class BenchWorst(BaseModel):
 class Bench(BaseModel):
     """The bench points of the season: the best lineup's points minus the points of the lineup it started."""
     total: float
-    # None when no week of the season cost a point.
     worst: BenchWorst | None
 
 
@@ -68,7 +64,6 @@ def season_weeks(history: History, roster_id: int, *, median_game: bool = True) 
 def _week_bench(week: PastWeek, roster_id: int, slots: list[str]) -> tuple[Decimal, str | None]:
     """The bench cost of one week, and the bench player of the best lineup with the most points."""
     points = {pid: Decimal(str(p)) for pid, p in week.points.items()}
-    # A player with no stat line has no position, so no slot can take him. He scored nothing.
     roster = [pid for pid in week.rosters.get(roster_id, []) if pid in week.positions]
     best = [pid for _, pid in fill_slots(roster, slots, week.positions, points) if pid is not None]
     started = week.starters.get(roster_id, [])
@@ -76,7 +71,6 @@ def _week_bench(week: PastWeek, roster_id: int, slots: list[str]) -> tuple[Decim
         (points.get(pid, Decimal(0)) for pid in started), Decimal(0),
     )
     sat = [pid for pid in best if pid not in started]
-    # The player id breaks a tie, so the same week always names the same player.
     top = min(sat, key=lambda pid: (-points.get(pid, Decimal(0)), pid)) if sat else None
     return cost, top
 
@@ -89,7 +83,6 @@ def bench_points(history: History, roster_id: int, slots: list[str], names: dict
     for number in range(1, history.week + 1):
         cost, top = _week_bench(history.weeks[number], roster_id, slots)
         total += cost
-        # A later week must cost more to replace the worst week, so a tie keeps the earlier week.
         if cost > worst_cost and top is not None:
             worst_cost = cost
             worst = BenchWorst(week=number, points=r2(float(cost)), player_id=top, name=names.get(top, top))

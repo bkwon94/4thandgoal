@@ -1,7 +1,3 @@
-/**
- * Tests for the hero of the home page. They render the week 8 JSON of CPC, as a reader sees it.
- * The first sentence tests use their own text, because the pipeline rewrites the blurbs of the published file.
- */
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { week8 } from "../fixtures/week-page";
@@ -61,7 +57,6 @@ describe("HomeMatchup", () => {
 
   it("has the winner by the margin in words as its title, at level 2 under the h1 of the intro (AT-10)", () => {
     const hero = renderHome();
-    // CPC week 8: The Blue Tent over London Cooking, 100.31 to 98.88.
     const title = within(hero).getByRole("heading", { level: 2 });
     expect(title.textContent).toBe("The Blue Tent by 1.43");
     expect(within(hero).queryByRole("heading", { level: 1 })).toBeNull();

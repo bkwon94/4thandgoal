@@ -1,7 +1,3 @@
-/**
- * The parts of the Season screen and of "Sim week N": the live standings in the Race style, the key of the zone rules,
- * the games of one week with one median line, a score that counts up, and a text that swaps in place.
- */
 "use client";
 
 import { animate, AnimatePresence, motion, type Transition } from "framer-motion";
@@ -14,21 +10,16 @@ import type { Avatars } from "../page/sim-page";
 import type { ReplayWeek, StandingRow, WeekTeam } from "../replay/season";
 import type { Mark } from "./steps";
 
-/* The motion of the parts. The FLIP reorder is critically damped, so a row lands in its place with no wobble. */
-export const FLIP: Transition = { type: "spring", bounce: 0, duration: 0.55 };
+const FLIP: Transition = { type: "spring", bounce: 0, duration: 0.55 };
 export const FLIGHT: Transition = { type: "spring", bounce: 0.12, duration: 0.7 };
 const SWAP: Transition = { duration: 0.2, ease: EASE_OUT };
 
-/* The cross-fade under reduced motion, on the motion tokens of transitions-dev: the old state leaves on
-   --duration-quick (150 ms) and the new state comes in on --duration-fast (250 ms), both on --ease-in-out. A part that
-   would move or step to a new state fades out, changes, and fades in, so the new place shows only through a fade. */
 export const FADE_OUT: Transition = { duration: 0.15, ease: "easeInOut" };
 export const FADE_IN: Transition = { duration: 0.25, ease: "easeInOut" };
 
 export const MONO = "font-mono tabular-nums";
 export const EYEBROW = "font-mono text-meta leading-tight font-bold tracking-caps uppercase";
 
-/* A score that counts up from zero once, when `live`. Otherwise it shows the score at rest. */
 export function Score({
   value,
   live,
@@ -63,7 +54,6 @@ export function Score({
   );
 }
 
-/* Text that swaps in place: the old text leaves fast, the new text rises in with a short blur. Under reduced motion it only fades. */
 export function SwapText({
   text,
   off,
@@ -91,7 +81,6 @@ export function SwapText({
   );
 }
 
-/* The W or L of the week beside the record. It flashes in, holds, and fades, so the row is quiet again by the next week. */
 function ResultFlash({
   mark,
   week,
@@ -121,9 +110,6 @@ function ResultFlash({
   );
 }
 
-/* A zone rule between two rows: a dashed rule under the bye seeds, and the red playoff line under the last seed.
-   It sits in the gap between rows and carries no label, so it never covers a row. Under reduced motion it is a plain
-   box, and a new place of the rule comes only with a new list, which fades in. */
 function ZoneRule({
   at,
   rows,
@@ -142,7 +128,7 @@ function ZoneRule({
       ? "border-on-dark-muted border-t border-dashed"
       : "rounded-report bg-accent h-0.5",
   );
-  // A transition of no duration still tweens `top` over a few frames in WebKit, so reduced motion gets a plain box.
+  // WARNING: WebKit tweens top over frames even with a zero-duration transition, so reduced motion must render a plain div.
   if (off) return <div aria-hidden="true" style={{ top }} className={className} />;
   return (
     <motion.div
@@ -155,7 +141,6 @@ function ZoneRule({
   );
 }
 
-/* The key of the two zone rules, one short line under the title, so the rules need no labels of their own. */
 export function ZoneKey({ byes, spots }: { byes: number; spots: number }) {
   return (
     <p className="gap-sp-3 text-meta text-on-dark-2 m-0 flex items-center leading-tight">
@@ -173,7 +158,6 @@ export function ZoneKey({ byes, spots }: { byes: number; spots: number }) {
   );
 }
 
-/* The first word or two of a name, so a fold line can hold two names. */
 function foldName(name: string): string {
   const words = name.split(" ");
   let out = words[0];
@@ -187,12 +171,8 @@ function foldName(name: string): string {
 type Item =
   { kind: "row"; row: StandingRow } | { kind: "fold"; side: "top" | "bottom"; rows: StandingRow[] };
 
-/* The rows past the playoff line that stay in full in the Race style (decision 04). */
 const RACE_BELOW = 3;
 
-/* The items of the list in place order. Each run of rows far from the playoff line folds into one item: the byes at
-   the top, and the rows more than three below the line at the bottom. Your team never folds. At the cut every row
-   shows, so each seed can fly to the bracket. */
 function itemsOf(
   rows: StandingRow[],
   spots: number,
@@ -219,11 +199,9 @@ function itemsOf(
   return items;
 }
 
-/* The count of items whose places are all at or above `place`, so a rule sits under the last of them. */
 const itemsAbove = (items: Item[], place: number) =>
   items.filter((it) => (it.kind === "row" ? it.row.place : it.rows.at(-1)!.place) <= place).length;
 
-/* One fold line: the range of places, and the names of the byes or the plain words "out of it". */
 function FoldLine({ item }: { item: Extract<Item, { kind: "fold" }> }) {
   const first = item.rows[0].place;
   const last = item.rows.at(-1)!.place;
@@ -241,10 +219,6 @@ function FoldLine({ item }: { item: Extract<Item, { kind: "fold" }> }) {
   );
 }
 
-/* The live standings in the Race style: one row per team near the playoff line, which moves to its new place each
-   week with a FLIP motion. Under reduced motion, the list fades out, takes the new order, and fades in. At the cut,
-   the teams under the playoff line dim. Each team carries a shared id, so each seed flies from its row into the
-   bracket. Each row is at most one touch target high, so a tall stage keeps the rows together at the top. */
 export function Standings({
   rows,
   marks,
@@ -257,7 +231,6 @@ export function Standings({
   cut,
 }: {
   rows: StandingRow[];
-  // The results of the week on the stage, or null before the first week.
   marks: Map<number, Mark> | null;
   week: number | null;
   spots: number;
@@ -328,14 +301,14 @@ export function Standings({
               >
                 {row.place}
               </span>
-              {/* The shared id is set from the mount of the row, because Framer Motion reads a shared id when the part
-                  mounts. Only a seed finds a seat in the bracket, so only a seed flies. */}
+              {
+                // WARNING: Framer Motion reads layoutId only at mount, so the row sets its shared id at mount or the seed does not fly.
+              }
               <motion.span
                 layoutId={off ? undefined : `team-${row.roster_id}`}
                 transition={{ layout: FLIP }}
                 className="gap-sp-2 flex min-w-0 flex-1 items-center"
               >
-                {/* Only Your team keeps its avatar, so it stands out and the other rows stay quiet. */}
                 {you && (
                   <span data-avatar className="flex flex-none">
                     <PhotoFrame
@@ -361,7 +334,6 @@ export function Standings({
                 week={week}
                 show={row.move !== 0}
               />
-              {/* The record changes on most rows each week, so it changes in place with no motion of its own. */}
               <span
                 className={cn(
                   MONO,
@@ -377,8 +349,6 @@ export function Standings({
     </>
   );
   if (!off) return <ol {...list}>{body}</ol>;
-  // Under reduced motion, each new order, and each new place of a rule, is a new list. The old list fades out before
-  // the new one fades in, so no row and no rule jumps to its new place at full opacity.
   const order = items
     .map((item) =>
       item.kind === "row"
@@ -402,11 +372,8 @@ export function Standings({
   );
 }
 
-/* The gap in seconds between two games when the week plays, so the games reveal one by one. */
 const GAME_GAP = 0.4;
 
-/* One game as one row: team A, score A, score B, team B. After the count-up, the winner turns bold and the loser mutes.
-   Your team always sits on the left of its own row. */
 function GameRow({
   a,
   b,
@@ -422,7 +389,6 @@ function GameRow({
   delay: number;
   yours: boolean;
 }) {
-  // The result shows at once at rest, or after the count-up of this game when the week plays live.
   const [shown, setShown] = useState(!live);
   useEffect(() => {
     if (!live) return setShown(true);
@@ -463,7 +429,6 @@ function GameRow({
     <li
       className={cn(
         "gap-x-sp-2 px-sp-3 relative grid min-h-0 grid-cols-[minmax(0,1fr)_5ch_5ch_minmax(0,1fr)] items-center",
-        // Your game sits on its own card; the other rows share plain rules between them.
         yours ? "rounded-report bg-chip-dark" : "border-rule-dark border-b last:border-b-0",
       )}
     >
@@ -485,8 +450,6 @@ function GameRow({
   );
 }
 
-/* The games of one week: one row per game, Your game first and marked. When the week plays, the scores count up one
-   by one. One line under the games gives the median and where Your team landed. */
 export function WeekGames({
   week,
   played,
@@ -500,7 +463,6 @@ export function WeekGames({
 }) {
   const games = week.games.map(({ teams }) => {
     const [a, b] = teams;
-    // Your team sits on the left of its row, so the eye finds it at the same place each week.
     return b.roster_id === yourTeam ? ([b, a] as const) : ([a, b] as const);
   });
   const mine = games.findIndex(([a]) => a.roster_id === yourTeam);

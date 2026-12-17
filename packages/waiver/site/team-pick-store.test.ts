@@ -1,7 +1,3 @@
-/**
- * Tests for the waiver team pick in local storage. A pick survives a reload, and a blocked storage never throws.
- * A value that is not a whole roster id reads as no pick. The pick holds its season, so a pick of another season drops.
- */
 import { beforeEach, describe, expect, it, spyOn } from "bun:test";
 import { getTeamPick, setTeamPick } from "./team-pick-store";
 

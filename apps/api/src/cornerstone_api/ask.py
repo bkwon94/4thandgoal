@@ -45,29 +45,18 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
-# The hard cutoffs of the spec on each Noul: above YES reads as yes, below NO reads as no, and between is unsure.
 YES = 0.7
 NO = 0.3
-# An honest miss offers this many of the closest Topics.
 CLOSEST_COUNT = 3
-# A longer body is not a question for the ask box, so the API answers 422 before any Jev call.
 QUESTION_MAX = 300
-# The last week of a fantasy season that the site can show.
 WEEK_MAX = 18
-# How long the route of a free answer stays kept for its stream. The site calls the stream right after the route.
 FREE_ROUTE_SECONDS = 600
 
 RouteKind = Literal["topic", "free", "miss", "refuse", "site"]
-# The kinds of the answer of the ask route: a route, the calm line of a cap in place of a free answer, or the closed line
-# of a trade question after the Lock.
 AskKind = Literal["topic", "free", "miss", "refuse", "site", "cap", "closed"]
-# The team name of each roster of the league, by roster id. The app gives the live rosters of the client.
 Rosters = Callable[[], dict[int, str]]
-# The name of each rostered player by player id, for each roster of the league by roster id.
 RosterPlayers = Callable[[], dict[int, dict[str, str]]]
-# The Topic of the lineup of Your team. A typed start question about a player of another roster is not about it.
 START_SIT = "start_sit"
-# No client has more than 12 pages, so a longer list in an ask request is no page list of the site.
 PAGES_MAX = 12
 
 
@@ -99,23 +88,15 @@ def decide(answers: JevResponse) -> tuple[RouteKind, str | None, str | None]:
     top = _ranked(answers.choices[TOPIC])[0]
     if level[ABUSE] == "yes":
         return "refuse", None, None
-    # A clear yes on the site Noul gives the page of the site, before a Topic can take it (the site row runs right after
-    # the abuse row; decision 01 of site-answer). An unsure falls through, so a how-to about Sleeper routes on the
-    # base table. A request with no pages asks no site Noul, so the base table decides alone.
     if level.get(ASKS_FOR_SITE) == "yes":
         return "site", None, None
-    # A reaction to the last answer, such as "thank you" or "you sure?", gets a free answer that reads the turns.
     reacts = level[REACTS_TO_ANSWER] == "yes"
-    # The unsure band of "about the league" is a miss, because "write me a poem about my kicker" scored 0.39.
     if level[ABOUT_LEAGUE] != "yes":
         return ("free", None, None) if reacts else ("miss", None, None)
     if level[FITS_TOPIC] == "yes":
         return "topic", top, None
-    # A stat lookup sits halfway between a Topic and a free answer, so a half fit shows its Topic as a Suggestion.
     if level[DATA_CAN_ANSWER] == "yes":
         return "free", None, top if level[FITS_TOPIC] == "unsure" else None
-    # A judgment question such as "worst move all year" lands in the unsure band, and the check of the free answer
-    # holds a wrong answer back.
     if level[DATA_CAN_ANSWER] == "unsure" or reacts:
         return "free", None, None
     return "miss", None, None
@@ -189,9 +170,7 @@ class Asker:
     clock: Callable[[], datetime]
     caps: Caps
     free_routes: FreeRoutes = field(default_factory=FreeRoutes)
-    # The rostered players of the league. None reads no names, so a start question always stays with Start or sit.
     roster_players: RosterPlayers | None = None
-    # The Lock of the client: from then on, a trade question gets the closed line. None means the client never closes.
     lock: datetime | None = None
 
 
@@ -256,8 +235,6 @@ def ask(body: AskRequest, asker: ClientAsker) -> dict:
         logger.warning("The route of a question failed (%s)", type(error).__name__)
         raise HTTPException(status_code=503, detail="The question did not go through. Ask again.") from None
     if route.kind == "topic" and route.topic == START_SIT and _names_other_rosters(asker, question, body.roster_id):
-        # Start or sit is about the lineup of Your team, so a question about a player of another roster goes to the
-        # free answer (AT-18).
         route = dataclasses.replace(route, kind="free", topic=None, team=None, suggestion=None)
     if route.kind == "miss":
         asker.misses.write(question, body.roster_id, rosters[body.roster_id], route.closest, asker.clock())
@@ -265,13 +242,10 @@ def ask(body: AskRequest, asker: ClientAsker) -> dict:
         asker.free_routes.put(body.roster_id, body.week, question, route)
     kind: AskKind = route.kind
     line = None
-    # A trade Topic after the Lock gets the closed line from code. The route makes no trade call and no Claude call, and
-    # the question is no miss, because the Topic is the right one and only the tool is closed.
     if route.kind == "topic" and route.topic in TRADE_TOPICS and trades_closed(asker.lock, asker.clock()):
         logger.info("A trade question stopped at the Lock, with no Claude call")
         kind, line = "closed", TRADES_CLOSED_LINE
         route = dataclasses.replace(route, topic=None, team=None, closest=[], suggestion=None)
-    # A free answer is a Claude call, so past a cap the route gives the calm line with the closest Topics instead.
     if route.kind == "free" and (hit := asker.caps.check(body.roster_id, asker.clock())) is not None:
         logger.info("A free answer stopped at the %s cap, with no Claude call", hit.cap)
         kind, line = "cap", hit.line

@@ -6,9 +6,7 @@ import subprocess
 import sys
 from pathlib import PurePosixPath
 
-# A diff outside these paths changes code. A Markdown file in a folder of code is code, because a rule test may read it.
 RECORD_FOLDERS = (".scratch", "docs")
-# The order of the checks on the line.
 CHECK_ORDER = ["smoke", "rebuild"]
 
 
@@ -25,7 +23,6 @@ def _checks_of(path: str) -> set[str]:
             return {"rebuild"}
         return {"smoke"}
     if parts[0] == "packages" and len(parts) > 2:
-        # A package holds Python for the pipeline and a site side for the pages.
         if parts[2] == "python":
             return {"rebuild"}
         return {"smoke"}

@@ -9,16 +9,11 @@ from pathlib import Path
 
 from league.paths import results_cache_dir
 
-# The site of each client at its Worker, the old CPC host for a page that a reader still has open, and the two local dev servers.
 DEFAULT_ORIGINS = (
     "https://cpc.4thandgoal.app", "https://norcal.4thandgoal.app", "https://cpcfantasy.com",
     "http://localhost:5173", "http://localhost:3000",
 )
 
-# The API service: the count of requests one address may make in a fixed one-minute window, over every client.
-# Past it the route answers 429, so one browser cannot loop the API and run up the Claude bill.
-# One question makes 3 to 4 requests, and the cheap reads of the page count none.
-# This is the default. CORNERSTONE_RATE_LIMIT_PER_MINUTE changes it, and Fly never sets it.
 RATE_LIMIT_PER_MINUTE = 30
 
 
@@ -26,18 +21,11 @@ RATE_LIMIT_PER_MINUTE = 30
 class Settings:
     """What the app reads from its environment."""
 
-    # The passphrase of each client, by slug. Every route of a client except health needs its own passphrase.
-    # No passphrase is shared, so the managers of one league cannot spend the grades of another.
-    # Kept out of the repr, so a log or a traceback never shows one.
     passphrases: Mapping[str, str] = field(repr=False)
-    # The repo root that holds clients/ and data/, where the live snapshot reads and writes its caches.
     repo: Path
-    # The directory of the result cache. It sits on the data volume, so a cached result survives a restart.
     result_cache_dir: Path
     allowed_origins: tuple[str, ...] = DEFAULT_ORIGINS
-    # The count of requests per minute and address. Only an evidence run sets a different one.
     rate_limit_per_minute: int = RATE_LIMIT_PER_MINUTE
-    # The folder of the SQLite file of the miss log of each client. On Fly it sits on the volume at /data.
     ask_dir: Path | None = None
 
     @classmethod

@@ -1,8 +1,3 @@
-/**
- * The commands of the CLI verify: the spec of each command, the split and the parse of a command line, and the help. Each
- * command ends with a line that starts with ok: or fail:. A usage error or a missing precondition exits 2. The smoke run
- * parses each command of a recipe here, so a spec of Playwright can load this file.
- */
 import { CliError, nearest } from "./output.mjs";
 
 const HANDLE = { role: "value", name: "value", text: "value", selector: "value" };
@@ -10,23 +5,21 @@ const HANDLE_USAGE = "(--role <role> [--name <name>] | --text <text> | --selecto
 export const SIZES = ["phone", "tablet", "tablet-wide", "desktop"];
 export const BROWSERS = ["webkit", "chromium"];
 export const THEMES = ["light", "dark"];
-export const SEASON_STATES = ["table-only", "two-seasons", "past-season"];
+export const SEASON_STATES = [
+  "table-only",
+  "two-seasons",
+  "past-season",
+  "playoff-15",
+  "playoff-16",
+  "playoff-17",
+];
 
-/* The proof folder of a command of a recipe. map drive and the smoke run put a real folder in its place. */
 export const PROOF = "<proof>";
 
-/* The current season of the instance in a command of a recipe (ADR 0045). map drive and the smoke run put it in its place. */
 export const SEASON = "<season>";
 
-/*
- * The latest published week of that season, <week>, and the two weeks before it, <week-1> and <week-2>, in a command of a
- * recipe. The form with :02, such as <week-1:02>, gives two digits, as the folder week-09 and the chip "WK 09" write it.
- * map drive and the smoke run put the number in its place.
- */
 export const WEEK = /<week(-[12])?(:02)?>/g;
 
-/* One word of a recipe with the proof folder, the season, and each week in the place of its placeholder. With no
-   published week, a week placeholder stays as it is. */
 export function fillWord(word, { proof, season, week }) {
   return word
     .replaceAll(PROOF, proof)
@@ -38,7 +31,6 @@ export function fillWord(word, { proof, season, week }) {
     });
 }
 
-/* The words of a command as the shell reads them: single and double quotes group a word, and the quotes go. */
 export function splitWords(command) {
   const words = [];
   let word = null;
@@ -82,7 +74,8 @@ const ACTIONS = {
   },
   click: {
     usage: `bin/verify browser click ${HANDLE_USAGE}`,
-    about: "Clicks the first element of the handle. A handle is a role and an accessible name.",
+    about:
+      "Clicks the first element of the handle. A handle is a role and an accessible name. The click ends when each animation that it starts ends, or after 5 s.",
     example: 'bin/verify browser click --role tab --name "Week 12"',
     flags: HANDLE,
     handle: "required",
@@ -167,14 +160,14 @@ const MAP_ACTIONS = {
   check: {
     usage: "bin/verify map check [--map <features folder>]",
     about:
-      "Checks that each file of the feature map follows the feature entry contract, and that each feature of pick.json has a feature file of that title. Exit 1 on an offense.",
+      "Checks that each file of the feature map follows the feature entry contract, that each feature of pick.json has a feature file of that title, and that no file of the map names a week number. Exit 1 on an offense.",
     example: "bin/verify map check",
     flags: { map: "value" },
   },
   drive: {
     usage: "bin/verify map drive <feature> --out <proof folder> [--map <features folder>]",
     about:
-      "Runs each bin/verify command of the recipe of one feature in order, with <proof> as the proof folder. It stops at the first failed command, and skips a bullet whose condition differs from the build.",
+      "Runs each bin/verify command of the recipe of one feature in order, with <proof> as the proof folder, <season> as the current season, and <week>, <week-1>, and <week-2> as its latest published week and the two weeks before it. <week:02> gives two digits. It stops at the first failed command, and skips a bullet whose condition differs from the build.",
     example: "bin/verify map drive power-rankings --out evidence/power-rankings",
     flags: { map: "value", out: "value" },
     required: ["out"],
@@ -192,16 +185,17 @@ const MAP_ACTIONS = {
 export const COMMANDS = {
   launch: {
     usage:
-      "bin/verify launch [--client <slug>] [--season-state table-only|two-seasons|past-season]",
+      "bin/verify launch [--client <slug>] [--season-state table-only|two-seasons|past-season|playoff-15|playoff-16|playoff-17]",
     about:
       "Builds one client against its own local API, and keeps a site server and the API alive on free ports. The default client is cpc. --season-state makes the temp root of that state, and the build and the API read it. The cleanup removes the root.",
     example: "bin/verify launch --client cpc --season-state two-seasons",
     flags: { client: "value", "season-state": SEASON_STATES },
   },
   "season-root": {
-    usage: "bin/verify season-root --state table-only|two-seasons|past-season [--client <slug>]",
+    usage:
+      "bin/verify season-root --state table-only|two-seasons|past-season|playoff-15|playoff-16|playoff-17 [--client <slug>]",
     about:
-      "Makes a temp root with a copy of one client in a season state, and prints its path. table-only adds the table of the next season and an empty published folder. two-seasons also copies weeks 06 and 07 as the next season. past-season names each season folder and value as the season before. The caller removes the root.",
+      "Makes a temp root with a copy of one client in a season state, and prints its path. table-only adds the table of the next season and an empty published folder. two-seasons also copies weeks 06 and 07 as the next season. past-season names each season folder and value as the season before. playoff-15, playoff-16, and playoff-17 hold cpc with the season 2025 alone, built by the pipeline from its fixture through that week. The caller removes the root.",
     example: "bin/verify season-root --state two-seasons",
     flags: { state: SEASON_STATES, client: "value" },
     required: ["state"],
@@ -348,7 +342,6 @@ function checkHandle(flags, spec, label) {
     throw stop(`${label} needs --role, --text, or --selector`);
 }
 
-/* The flags of a group come all together or not at all, such as --record, --feature, and --entry of open. */
 function checkTogether(flags, spec, label) {
   const missing = spec.together.filter((name) => !(name in flags));
   if (missing.length === 0 || missing.length === spec.together.length) return;
@@ -360,7 +353,6 @@ function checkTogether(flags, spec, label) {
   );
 }
 
-/* The parse of one call: the command, the browser action, the flags, the positionals, the words after --, and --help. */
 export function parseCommand(argv) {
   const dash = argv.indexOf("--");
   const words = dash === -1 ? argv : argv.slice(0, dash);
@@ -426,7 +418,6 @@ export function parseCommand(argv) {
   return { command, action, flags, positionals, rest, help };
 }
 
-/* The help of the CLI, of one command, or of one browser action. Each help names one real example of this repo. */
 export function helpLines(command, action) {
   if (!command) {
     return [

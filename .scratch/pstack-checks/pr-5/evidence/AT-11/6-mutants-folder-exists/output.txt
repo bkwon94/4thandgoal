@@ -1,0 +1,8 @@
+$ ls packages/managers/python/mutants
+--- stdout
+mutmut-stats.json
+pyproject.toml
+src
+tests
+--- stderr
+exit code: 0

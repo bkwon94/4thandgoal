@@ -1,7 +1,3 @@
-/**
- * Tests for Position leaders. They render the week 8 JSON of CPC, tap a position chip, and read the top five.
- * They check what a reader sees and the chip state, not the class names.
- */
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "bun:test";
 import { week8 } from "../fixtures/week-page";
@@ -22,14 +18,12 @@ function renderLeaders(leaders = week8.leaders) {
   return screen.getByRole("region", { name: "Position leaders" });
 }
 
-/* The names of the rows that show now. */
 function names(chapter: HTMLElement) {
   return within(within(chapter).getByRole("list", { name: /leaders$/ }))
     .getAllByRole("listitem")
     .map((row) => row.querySelector("[data-player]")?.textContent);
 }
 
-/* The chip of a position. */
 const chip = (chapter: HTMLElement, position: string) =>
   within(chapter).getByRole("tab", { name: position });
 
@@ -102,9 +96,7 @@ describe("PositionLeaders", () => {
     expect(screen.getByText("No starters this week")).toBeTruthy();
   });
 
-  /* The prose under the list, or null when the chapter shows none. */
   const prose = (chapter: HTMLElement) => chapter.querySelector("p")?.textContent ?? null;
-  /* The top player of a position in the week 8 data. */
   const top = (position: string) =>
     week8.leaders.find((board) => board.position === position)!.rows[0].player;
 

@@ -1,18 +1,12 @@
-/**
- * The season of one stored sim run, as the replay plays it: each regular week with its games, its median, and the
- * standings after it, then the seeds, each bracket round, and the champion. It draws nothing; it reads the stored scores.
- */
 import type { Sim } from "../schema/sim-types";
 
 export type StandingRow = {
   roster_id: number;
   name: string;
-  // The place after the week, 1 first.
   place: number;
   wins: number;
   losses: number;
   points: number;
-  // The places the team rose since the week before: positive up, negative down, 0 for no change.
   move: number;
 };
 
@@ -21,7 +15,6 @@ export type WeekTeam = { roster_id: number; name: string; score: number };
 export type ReplayWeek = {
   week: number;
   games: { teams: [WeekTeam, WeekTeam] }[];
-  // The line of the median game: the mean of the two middle scores of the week. Null when the league has no median game.
   median: number | null;
   standings: StandingRow[];
 };
@@ -33,22 +26,18 @@ export type BracketTeam = Seed & { score: number };
 export type BracketGame = { high: BracketTeam; low: BracketTeam; winner: number };
 
 export type ReplayRound = {
-  // "Round 1", then "Semifinal" and "Final" for the last two rounds.
   label: string;
   week: number;
   games: BracketGame[];
-  // The seeds that skip this round and wait in the next one.
   byes: Seed[];
 };
 
 export type Champion = Seed & { title: number };
 
 export type ReplaySeason = {
-  // The standings at the start of the sim, from the real records.
   start: StandingRow[];
   weeks: ReplayWeek[];
   seeds: Seed[];
-  // The count of seeds with a bye.
   byes: number;
   rounds: ReplayRound[];
   champion: Champion;
@@ -56,7 +45,6 @@ export type ReplaySeason = {
 
 type Tally = { wins: number; losses: number; points: number };
 
-/* The order of the sim: the most wins, then the most points, then the lowest roster ID. */
 function ordered(
   tally: Map<number, Tally>,
   names: Sim["names"],
@@ -74,14 +62,12 @@ function ordered(
   });
 }
 
-/* The median line, the same rule as the sim: the mean of the two middle scores. */
 function median(scores: number[]): number {
   const sorted = [...scores].sort((a, b) => b - a);
   const middle = Math.floor(sorted.length / 2);
   return (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
-/* The label of a round by its place from the end, so a bracket of any size ends on the semifinal and the final. */
 function roundLabel(index: number, count: number): string {
   if (index === count - 1) return "Final";
   if (index === count - 2) return "Semifinal";
@@ -111,7 +97,6 @@ export function replaySeason(sim: Sim, index: number): ReplaySeason {
     }));
     for (const { teams } of games) {
       const [x, y] = teams;
-      // An exact tie gives no win, the same rule as the sim.
       if (x.score !== y.score) {
         const [win, loss] = x.score > y.score ? [x, y] : [y, x];
         tally.get(win.roster_id)!.wins += 1;
@@ -141,7 +126,6 @@ export function replaySeason(sim: Sim, index: number): ReplaySeason {
     });
     const games = pairs.map(([a, b]) => {
       const [high, low] = [team(a), team(b)];
-      // A tie in a bracket game goes to the higher seed, the same rule as the sim.
       return { high, low, winner: low.score > high.score ? low.roster_id : high.roster_id };
     });
     const playing = new Set(pairs.flat());

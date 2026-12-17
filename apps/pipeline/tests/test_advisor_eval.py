@@ -46,7 +46,6 @@ from league.slow_sources import load_slow_sources
 from league.snapshot import load_snapshot
 
 CLIENT = cpc_client()
-# Roster 4 gives Collins to roster 12 for Kincaid and Wilson, as the Advisor tests do. Roster 4 asks.
 COLLINS, KINCAID, WILSON = "7569", "10236", "8146"
 
 
@@ -105,7 +104,6 @@ def test_a_trade_resolves_to_roster_ids_and_player_ids_by_name(snap):
 
 
 def test_a_player_name_matches_with_or_without_a_suffix_and_a_period(snap):
-    # The test set holds "Brian Robinson Jr." where the saved raw data of an earlier week holds "Brian Robinson".
     trade = EvalTrade(**{k: v for k, v in entry(snap, asker_gives=["Nico Collins Jr."],
                                                 asker_gets=["Dalton  Kincaid", "garrett wilson"]).items()
                          if k in EvalTrade.model_fields})
@@ -114,7 +112,6 @@ def test_a_player_name_matches_with_or_without_a_suffix_and_a_period(snap):
 
 
 def test_a_team_renamed_after_the_week_is_found_by_its_roster_id_from_the_latest_name(snap):
-    # The test set holds the name a team has now. The saved week holds the name it had then.
     trade = EvalTrade(**{k: v for k, v in entry(snap, asker="Renamed Since").items() if k in EvalTrade.model_fields})
     with pytest.raises(TradeNotFound, match="Renamed Since"):
         proposed_trade(trade, snap)
@@ -137,8 +134,6 @@ def test_a_trade_with_an_unknown_team_or_player_names_it_in_the_error(snap, chan
 
 
 def test_rosters_of_a_trade_already_done_go_back_through_the_trades_of_the_week_newest_first(snap, fixture_raw_dir):
-    # In week 6, roster 11 sent Wilson to roster 12, and roster 12 holds Kincaid after a later move. The newest trade of
-    # the week is between rosters 7 and 8, so the walk back reverses two trades before the players sit with their givers.
     trade = EvalTrade(id=1, week=6, asker=snap.teams[11].name, other=snap.teams[12].name,
                       asker_gives=["Garrett Wilson"], asker_gets=["Dalton Kincaid"])
     with pytest.raises(TradeNotFound):
@@ -164,7 +159,6 @@ def test_rosters_before_name_the_trade_when_no_walk_back_puts_a_player_with_his_
         rosters_before(trade, snap, load_raw(fixture_raw_dir).transactions)
 
 
-# The saved week of the fixture has no chart, so the Case says the chart is missing, as the guard needs.
 CASE = ("If you believe Garrett Wilson keeps his role, this is worth it. You give up the best player in the deal. "
         "The other manager gets a clear upgrade. The chart of this week is missing. "
         "Push for it only if your receivers need the help.")
@@ -244,14 +238,11 @@ def _usage(**tokens: int) -> Any:
 
 def test_the_cost_adds_the_claude_usage_and_the_jev_tokens(snap, weeks, tmp_path):
     meter = Meter()
-    # The usage of a real call of the prototype: it cost $0.0673.
     usage = _usage(input_tokens=8189, cache_read_input_tokens=1999, cache_creation_input_tokens=0, output_tokens=1707)
     meter.add_claude(usage)
     summary = run_eval(trades_of(snap, {}), weeks, jev=FakeJev(), call=StubAdvisor(), out_dir=tmp_path, meter=meter)
     assert call_cost(MODEL, usage) == pytest.approx(0.0673, abs=0.00005)
     assert summary["cost"]["claude"] == pytest.approx(0.0673, abs=0.00005)
-    # The fake Jev reads 100 tokens per question at $0.042 per million: the 4 questions of the trade, then the
-    # log-only faithfulness check of each of the 6 Bullets. No Bullet cites news, so no rumor check runs.
     assert summary["cost"]["jev"] == pytest.approx((4 + 6) * 100 * 0.042 / 1_000_000)
     assert summary["cost"]["total"] == pytest.approx(summary["cost"]["claude"] + summary["cost"]["jev"])
 
@@ -265,7 +256,6 @@ def test_the_eval_asks_for_the_snapshot_of_each_week_once(snap, weeks, tmp_path)
 def test_a_read_that_fails_its_guards_twice_is_an_error_and_the_other_trades_go_on(snap, weeks, tmp_path):
     def build(facts):
         out = good_out(facts)
-        # The first trade uses the first two calls, so both of its attempts cite a fact that is not on the sheet.
         if advisor.calls <= 2:
             out["sides"][0]["bullets"][0]["fact_id"] = "NO.such"
         return out
@@ -340,7 +330,6 @@ def test_the_eval_runs_the_finder_of_each_asker_on_the_newest_week_and_saves_the
     assert saved["picks"][0]["case"] == "If you want depth, this swap fits both teams."
     assert all(b["fact_text"] for b in saved["picks"][0]["bullets"])
     assert picker.calls == 1 and saved["claude_calls"] == 1
-    # FakeJev reads 100 tokens per question, so the press has a Jev cost and no Claude cost from the stub.
     assert saved["cost"] > 0
     assert summary["finder"] == {"1": {"asker": snap.teams[4].name, "week": 6, "picks": 1, "fallback": False,
                                        "error": None, "cost": saved["cost"], "seconds": saved["seconds"]}}
@@ -381,7 +370,6 @@ def test_the_eval_meters_the_repair_call_of_a_finder_pick(snap, weeks, tmp_path,
              call=StubAdvisor(), out_dir=tmp_path, meter=meter, finder_call=ShortFirstPick())
     saved = json.loads((tmp_path / "finder-1.json").read_text())
     assert len(repairs) == 1 and len(saved["picks"]) == 1 and saved["fallback"] is False
-    # The pick call and the repair call are 2 Claude calls, and the repair costs the Sonnet prices.
     assert saved["claude_calls"] == 2
     assert meter.claude_usd == pytest.approx(call_cost(FINDER_PICK_MODEL, usage))
     assert saved["cost"] >= meter.claude_usd
@@ -463,7 +451,6 @@ def _eval_repo(tmp_path, fixture_raw_dir, fixture_history_root, monkeypatch) -> 
     cli_root(repo)
     shutil.copytree(fixture_raw_dir, repo / "clients" / "cpc" / "data" / "2026" / "week-06" / "raw")
     shutil.copytree(fixture_history_root, repo / "clients" / "cpc" / "data" / "2026" / "history")
-    # The Advisor reads the Playbook of the client, so the repo folder needs one.
     playbook = repo / "clients" / "cpc" / "prompts" / "playbook.md"
     playbook.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(CLIENT.voice_dir / "playbook.md", playbook)
@@ -496,7 +483,6 @@ def test_the_command_reads_the_test_set_from_the_saved_weeks_and_prints_the_summ
 def test_the_command_exits_with_one_when_a_trade_fails(
         snap, tmp_path, fixture_raw_dir, fixture_history_root, monkeypatch, capsys):
     _eval_repo(tmp_path, fixture_raw_dir, fixture_history_root, monkeypatch)
-    # No answer is left for the Advisor, so both attempts of each trade fail.
     code = cli.main(_eval_args(snap, tmp_path, tmp_path / "out"), writer=FakeWriter(), jev=FakeJev())
     assert code == 1
     assert "2 trades: 0 reads, 2 errors." in capsys.readouterr().out

@@ -22,7 +22,8 @@ def def_projections(season: int, week: int) -> list[dict]:
 
 def _data() -> SeasonData:
     return SeasonData(season=2026, week=9, teams={}, history_root=CPC_HISTORY, points_key="pts_half_ppr",
-                      median_game=True, fetch_raw=lambda: load_raw(RAW_WEEK_10),
+                      median_game=True, last_regular_week=14,
+                      fetch_raw=lambda: load_raw(RAW_WEEK_10),
                       fetch_def_projections=def_projections)
 
 
@@ -35,7 +36,6 @@ def test_the_bears_game_is_the_next_game_after_the_bye_and_its_margin_is_the_gap
     block = result.pop("block")
     assert result["week"] == 11 and result["live_week"] == 10
     assert result["team"] == "Chicago Bears" and result["opponent"] == "New Orleans Saints"
-    # Each team scores what the DEF projection of the other team allows.
     bears, saints = _def_row(11, "CHI"), _def_row(11, "NO")
     assert result["projected_points"] == {"Chicago Bears": saints["stats"]["pts_allow"],
                                           "New Orleans Saints": bears["stats"]["pts_allow"]}
@@ -60,7 +60,6 @@ def test_the_strip_holds_the_32_defenses_against_the_position_with_the_opponent_
     assert len(strip["defenses"]) == 32
     allowed = [row["allowed"] for row in strip["defenses"]]
     assert allowed == sorted(allowed)
-    # The value of the Saints is the mean of `fan_pts_allow_wr` over their games of weeks 1 to 9.
     games = [row["stats"]["fan_pts_allow_wr"] for week in range(1, 10)
              for row in json.loads((CPC_HISTORY / f"week-{week:02d}" / "stats.json").read_text())
              if row["player_id"] == "NO" and row["stats"].get("gp")]

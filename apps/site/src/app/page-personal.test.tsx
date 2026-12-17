@@ -1,7 +1,3 @@
-/**
- * Tests for the personal Topics of the front door at /. Each test renders the page with the fixed copy of the published data of cpc,
- * and the personal route plays a stream that the API recorded in a live run with the real Jev and the real Claude.
- */
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -26,20 +22,15 @@ import { FIXING_LINE } from "./front-door/free-answer";
 import { MISS_LEAD } from "./front-door/miss-card";
 import HomePage from "./front-door/door-page";
 
-/* The temp folders of the tests. Each one goes after its test, so a run leaves no folder in the temp folder of the OS. */
 const roots: string[] = [];
 afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
-/* The path to "Checked" holds "Checking" for HOLD_MS after the stream, and a loaded CPU can take seconds for the
-   renders before it. So each wait for an Answer gets 8 s, inside a test limit of 15 s. */
 setDefaultTimeout(15_000);
 
 useFakeClock();
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
-   sets the folder, and the preload puts the real one back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
 const PASSPHRASE = "cornerstone-test";
@@ -48,7 +39,6 @@ const BO_GIRDS = 6;
 const fetchStub = mock();
 const streams: (() => Response)[] = [];
 
-// The path comes from this file and not from the working folder, because the tests point the working folder at the fixed copy.
 const recorded = (name: string) =>
   readFileSync(join(__dirname, "..", "fixtures", "personal-answer", `${name}.sse`), "utf8");
 const personalCalls = () =>
@@ -60,7 +50,6 @@ function sse(body: ReadableStream<Uint8Array> | string): Response {
   });
 }
 
-/* A recorded stream that holds back every line from the first text part on, until the test calls `release`. */
 function heldStream(name: string) {
   const lines = recorded(name)
     .split("\n\n")
@@ -81,7 +70,6 @@ function heldStream(name: string) {
   return () => release();
 }
 
-/* Open "More" and tap one Topic of the list. */
 async function tapInMore(name: string) {
   fireEvent.click(await screen.findByRole("button", { name: "More" }));
   const list = await screen.findByRole("list", { name: "All Topics" });
@@ -127,7 +115,6 @@ describe("the personal Topics of Lil Fridge", () => {
       roster_id: LIL_FRIDGE,
       team: null,
     });
-    // A tap sends no typed question, so the API may serve its kept Answer.
     expect(JSON.parse(init.body)).not.toHaveProperty("question");
   });
 
@@ -135,7 +122,6 @@ describe("the personal Topics of Lil Fridge", () => {
     const release = heldStream("weak-spots");
     render(<HomePage />);
     await tapInMore("Weak spots");
-    // The block of the recorded run: QB and RB both rank 7th of 12, with no hole.
     const answer = await articleWith("Weak spots", "Weakest spot");
     expect(answer.textContent).toContain("7th of 12");
     expect(answer.textContent).not.toContain("Your team has no true holes");
@@ -144,7 +130,6 @@ describe("the personal Topics of Lil Fridge", () => {
     release();
     await articleWith("Weak spots", "Checked");
     expect(answer.textContent).toContain("Your team has no true holes.");
-    // The text sits under the data block in the card.
     const text = answer.textContent ?? "";
     expect(text.indexOf("Weakest spot")).toBeLessThan(text.indexOf("Your team has no true holes"));
     expect(
@@ -172,7 +157,6 @@ describe("the personal Topics of Lil Fridge", () => {
     const answer = await articleWith("Weak spots", "Weakest spot");
     const steps = () => within(answer).queryByRole("list", { name: "Steps" });
     await waitFor(() => expect(steps()?.textContent).toContain("Writing…"));
-    // The step sits under the data block, where the text lands.
     const text = answer.textContent ?? "";
     expect(text.indexOf("Weakest spot")).toBeLessThan(text.indexOf("Writing…"));
     release();
@@ -185,8 +169,6 @@ describe("the personal Topics of Lil Fridge", () => {
     const first = render(<HomePage />);
     await tapInMore("Weak spots");
     await articleWith("Weak spots", "Checked");
-    // The Thread keeps the Answer once the stream ends, a render after the mark shows "Checked". A loaded CPU can take
-    // seconds for that render, so the wait gets 8 s, as each wait for an Answer does.
     await waitFor(() => expect(localStorage.getItem("cpc.thread")).toContain("no true holes"), {
       timeout: 8000,
     });
@@ -198,7 +180,6 @@ describe("the personal Topics of Lil Fridge", () => {
   });
 
   it("plays a kept Answer of the API at once, with its block and checked", async () => {
-    // A kept Answer never streams: no word plays its blur, and no "Checking" mark shows (AT-8).
     let streamed = false;
     const observer = new MutationObserver(() => {
       if (document.body.textContent?.includes("Checking") || document.querySelector(".stream-word"))
@@ -284,7 +265,6 @@ describe("the personal Topics of Lil Fridge", () => {
     const text = miss.textContent ?? "";
     expect(text.indexOf("Weakest spot")).toBeLessThan(text.indexOf(MISS_LEAD));
     expect(text).not.toContain("Checked");
-    // The miss stays in the Thread with its block, so a reload shows both with no new stream.
     await waitFor(() => expect(localStorage.getItem("cpc.thread")).toContain("Weakest spot"));
     first.unmount();
     render(<HomePage />);
@@ -294,7 +274,6 @@ describe("the personal Topics of Lil Fridge", () => {
   });
 
   it("shows the cap line with the closest Topics past the team cap, and hides the chips (AT-37)", async () => {
-    // The stream of a live run with 25 Answers of Lil Fridge seeded in the store: no Claude call, and the cap line.
     streams.push(() => sse(recorded("stack-up-cap")));
     render(<HomePage />);
     await tapInMore("How you stack up");
@@ -310,7 +289,6 @@ describe("the personal Topics of Lil Fridge", () => {
       "Your season",
     ]);
     expect(screen.queryByRole("group", { name: "Suggestions" })).toBeNull();
-    // The cap item stays in the Thread, so a reload shows the line again with no new stream.
     await waitFor(() => expect(localStorage.getItem("cpc.thread")).toContain("questions today"));
   });
 
@@ -320,12 +298,10 @@ describe("the personal Topics of Lil Fridge", () => {
     await tapInMore("Waiver targets");
     const answer = await articleWith("Waiver targets", "Checked");
     expect(answer.textContent).toContain("Sione Vaki");
-    // The fixed copy of cpc holds a waiver file, but cpc builds no waiver page, so a link would give a 404.
     expect(within(answer).queryByRole("link", { name: /Read the full report/ })).toBeNull();
   });
 
   it("shows the waiver list of Bo Girds: each row with the position, the team, the projection, and the slot, and a tap opens the why (AT-29)", async () => {
-    // The stream that the API recorded for Bo Girds in week 10 with the real Jev and the real Claude.
     localStorage.setItem("cpc.your-team", String(BO_GIRDS));
     streams.push(() => sse(recorded("waiver-list")));
     render(<HomePage />);
@@ -338,7 +314,6 @@ describe("the personal Topics of Lil Fridge", () => {
     expect(within(second).getByRole("button", { name: /Shedeur Sanders/ }).textContent).toContain(
       "Bench",
     );
-    // The row starts closed, so the why waits in place under it.
     const panel = document.getElementById(toggle.getAttribute("aria-controls") ?? "")!;
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     expect(panel.hasAttribute("hidden")).toBe(true);
@@ -353,7 +328,6 @@ describe("the personal Topics of Lil Fridge", () => {
         .getByRole("button", { name: /Shedeur Sanders/ })
         .getAttribute("aria-expanded"),
     ).toBe("false");
-    // The list holds the why, so no stats and no rows show with it.
     expect(answer.textContent).not.toContain("Free agents read");
   });
 
@@ -368,12 +342,10 @@ describe("the personal Topics of Lil Fridge", () => {
     const text = (screen.getByRole("region", { name: "Thread" }).textContent ?? "").toLowerCase();
     for (const word of ["jev", "advisor", "finder", "rival", "brian"])
       expect(text).not.toContain(word);
-    // Three streams play one after another, each with its held "Checking" and fixing line, so the test takes longer.
   }, 15000);
 });
 
 describe("the links of the personal Topics", () => {
-  /* A temp public/ folder with the latest week of the fixed copy of cpc and its managers file, but no waiver file. */
   async function dataWithoutWaiver() {
     const root = mkdtempSync(join(tmpdir(), "front-door-personal-"));
     roots.push(root);
@@ -382,15 +354,11 @@ describe("the links of the personal Topics", () => {
     for (const file of ["page.json", "topics.json"])
       copyFileSync(join(from, "week-08", file), join(root, "public", "2026", "week-08", file));
     copyFileSync(join(from, "managers.json"), join(root, "public", "2026", "managers.json"));
-    // The readers read the working folder on each call. The preload restores the spy after the test.
     spyOn(process, "cwd").mockReturnValue(root);
     return { loadFrontDoor };
   }
 
-  /* The client values of the build, with the package list set by the test. The fixed copy of cpc holds a waiver file,
-     so only the package list tells whether the client has the waiver page. */
   async function dataWithPackages(packages: string[]) {
-    // The reader reads the package list on each call, so the test sets it and puts the built list back at the end.
     const built = clientValues.packages;
     clientValues.packages = packages as typeof built;
     onTestFinished(() => {
@@ -433,7 +401,6 @@ describe("the links of the personal Topics", () => {
   });
 });
 
-/* Start or sit plays the stream of the API test over the live Sleeper week 10 of cpc, recorded on 2026-11-12. */
 describe("Start or sit", () => {
   const rowsOf = (answer: HTMLElement) =>
     within(within(answer).getByRole("list", { name: "Week 10 lineup" })).getAllByRole("listitem");
@@ -446,7 +413,6 @@ describe("Start or sit", () => {
     expect(JSON.parse(personalCalls()[0][1].body)).toMatchObject({ topic: "start_sit" });
     const answer = await articleWith("Start or sit", "Week 10 lineup");
     const rows = rowsOf(answer);
-    // Each row starts with the label of its lineup slot.
     expect(rows.map((row) => row.textContent?.match(/^(QB|RB|WR|TE|FLEX|DEF)/)?.[0])).toEqual([
       "QB",
       "RB",
@@ -464,7 +430,6 @@ describe("Start or sit", () => {
       minute: "2-digit",
     }).format(new Date(1794792000000));
     expect(rows[0].textContent).toBe(`QBAaron RodgersPIT vs CIN· ${kickoff}17.5`);
-    // With no Swap, the header shows the total by projection, with no toggle.
     expect(answer.textContent).toContain("By projection 121.7");
     expect(within(answer).queryByRole("group", { name: "Lineup total" })).toBeNull();
   });
@@ -487,7 +452,6 @@ describe("Start or sit", () => {
     expect(buttons).toHaveLength(1);
     expect(buttons[0].textContent).toContain("Jared Goff");
     const detail = document.getElementById(buttons[0].getAttribute("aria-controls") ?? "");
-    // The detail is the open panel that the row controls.
     expect(detail?.hasAttribute("hidden")).toBe(false);
     expect(detail?.textContent).toBe(
       "Chest · No practice report yetStart J. Goff if he is active. If he is ruled out, start P. Mahomes.",
@@ -508,7 +472,6 @@ describe("Start or sit", () => {
     );
     fireEvent.click(closed);
     expect(closed.getAttribute("aria-expanded")).toBe("true");
-    // The detail opens inside its own row, under its line, so no row above it changes.
     const detail = document.getElementById(closed.getAttribute("aria-controls") ?? "");
     expect(row?.contains(detail ?? null)).toBe(true);
     await waitFor(() => expect(detail?.hasAttribute("hidden")).toBe(false));
@@ -518,8 +481,6 @@ describe("Start or sit", () => {
     ).toEqual(aboveState);
   });
 
-  /* The total that the header shows now. The rolling digits are hidden from the reader of the screen, so the value is
-     on the label of the total. */
   const totalOf = (answer: HTMLElement) =>
     within(answer)
       .getByRole("group", { name: "Lineup total" })
@@ -537,11 +498,9 @@ describe("Start or sit", () => {
     expect(washington.textContent).toContain("Swap over K. Williams");
     expect(washington.querySelector("s")?.textContent).toBe("K. Williams");
     expect(mumpfield.querySelector("s")?.textContent).toBe("M. Golden");
-    // The first row with a Swap or a Q opens on arrival, and only that one.
     const open = within(answer).getAllByRole("button", { expanded: true });
     expect(open).toHaveLength(1);
     expect(open[0].closest<HTMLElement>("li")).toBe(washington);
-    // The reason comes with the block after the check, and the open row shows it.
     await waitFor(() => {
       const detail = document.getElementById(open[0].getAttribute("aria-controls") ?? "");
       expect(detail?.textContent).toContain(
@@ -558,11 +517,9 @@ describe("Start or sit", () => {
     render(<HomePage />);
     await tapInMore("Start or sit");
     const answer = await articleWith("Start or sit", "Swap over");
-    // The two totals are one segmented control: a radio group with one checked total.
     const toggle = within(answer).getByRole("radiogroup", { name: "Total" });
     const swaps = within(toggle).getByRole("radio", { name: "With 2 Swaps" });
     const projection = within(toggle).getByRole("radio", { name: "By projection" });
-    // The lineup shows the Swaps, so the total with the Swaps shows first.
     expect(swaps.getAttribute("aria-checked")).toBe("true");
     expect(totalOf(answer)).toBe("104.7");
     const sum = rowsOf(answer).reduce(

@@ -1,0 +1,20 @@
+$ uv run --exact --package cpc-api python .scratch/playoff-weeks/pr-5/standings_printer.py
+--- stdout
+saved weeks: 1 to 17
+through_week: 14 | Each week is one head-to-head game.
+ 1 Pukachu: 9-5 (14 games)
+ 2 To Infinity and Bijan: 8-6 (14 games)
+ 3 Tet2 Holiday: 8-6 (14 games)
+ 4 Mr. Steinfeld & Sons: 8-6 (14 games)
+ 5 TOP HEAVY: 8-6 (14 games)
+ 6 Lil Fridge: 8-6 (14 games)
+ 7 Super Lamario Bros: 7-7 (14 games)
+ 8 Lieutenant Dan's Legs: 7-7 (14 games)
+ 9 Woody's World: 6-8 (14 games)
+10 Worst Chase Scenario: 5-9 (14 games)
+11 toot toot: 5-9 (14 games)
+12 Hooked on BoNix: 5-9 (14 games)
+--- stderr
+Uninstalled 3 packages in 2ms
+Installed 8 packages in 18ms
+exit code: 0

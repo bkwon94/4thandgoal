@@ -1,7 +1,3 @@
-/**
- * Tests of the shared read of a published file: a missing file, a file of another schema version, and a good file.
- * Each test writes a real file to a temp folder and reads it with the real schema of the sim file.
- */
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

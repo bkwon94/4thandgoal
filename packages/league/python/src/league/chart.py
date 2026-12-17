@@ -13,7 +13,7 @@ from collections.abc import Callable, Iterable
 from datetime import date, datetime
 from functools import partial
 from pathlib import Path
-from typing import NamedTuple
+from typing import NamedTuple, cast
 
 import anthropic
 import httpx
@@ -28,8 +28,6 @@ from league.trades import cutoff_date
 
 logger = logging.getLogger(__name__)
 
-# The WordPress media API lists every weekly file of one chart. The chart is the package value `chart` of league,
-# such as 1QB0.5PPR4pt, the half-PPR redraft chart that CPC reads. Each file of the chart is <chart>_<YYYYMMDD>.png.
 MEDIA_URL = "https://peakedinhighskool.com/wp-json/wp/v2/media?search={chart}&_fields=date,source_url&per_page=100"
 
 
@@ -42,13 +40,13 @@ def _file_date(chart: str) -> re.Pattern[str]:
     """The pattern of a file name of the chart `chart`, with the date of the file as its group."""
     return re.compile(rf"{re.escape(chart)}_(\d{{8}})\.png$")
 
-# WordPress.com turns away a client with no browser User-Agent.
+# WARNING: WordPress.com refuses a client with no browser User-Agent, so the chart fetch fails without this header.
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/130.0 Safari/537.36"
 )
 TIMEOUT_SECONDS = 60
-# Every PNG file starts with these eight bytes. An error page served with a 200 status does not.
+# WARNING: WordPress.com can serve an error page with a 200 status, so check the PNG signature before the cache write.
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 CHART_PROMPT = (
     "These images are consecutive strips of one trade value chart, from top to bottom. "
@@ -62,25 +60,18 @@ CHART_PROMPT = (
     "Inside a row, go from left to right. "
     "Copy each name exactly as the chart spells it."
 )
-# After an outage, a cached chart stands in only when it is at most this many weeks older than the
-# week. An older chart is not a stand-in for the week: the market moved.
 STAND_IN_WEEKS = 2
 
-# The real sheet has about 130 rows. A read with far fewer missed part of the image.
 MIN_ROWS = 100
 
 _SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
 POSITIONS = {"RB", "WR", "TE", "QB"}
 
-# Claude downsizes an image to 1568 pixels on its long edge, so the 4700 pixel sheet would blur.
-# Strips of this height stay sharp. The overlap keeps a row that sits on a cut whole in one strip.
+# WARNING: Claude downsizes an image to 1568 pixels on its long edge, so one strip per sheet blurs the chart read.
 STRIP_HEIGHT = 1000
 STRIP_OVERLAP = 80
 
-# (strips, output_model) -> parsed output. Tests pass a fake in place of Claude.
 ChartReader = Callable[[list[bytes], type[BaseModel]], BaseModel]
-# (content, output_model) -> parsed output: the writer's parse_call in a run.
-# The caller passes it, so this module imports no writer and stays in the provider layer.
 ParseCall = Callable[[list[dict], type[BaseModel]], BaseModel]
 
 
@@ -108,7 +99,6 @@ def fetch_chart(season_start: date, week: int, nfl: Path, fetch: Callable[[str],
     """The cached PNG of the week of the chart `chart` in the season. It never raises: an outage gives the PNG of a
     recent earlier week of the season or None."""
     path = chart_image(nfl, chart, season, week)
-    # A PNG that is in the cache wins, so a hand-placed file stays and the build never re-fetches.
     if path.exists():
         return path
     start = cutoff_date(season_start, week)
@@ -126,7 +116,6 @@ def fetch_chart(season_start: date, week: int, nfl: Path, fetch: Callable[[str],
     except httpx.HTTPError as error:
         logger.warning("The chart download of %s failed (%s)", url, error)
         return _fallback(nfl, chart, season, week)
-    # A body that is not a PNG never goes into the cache, so the next run fetches again.
     if not body.startswith(PNG_SIGNATURE):
         logger.warning("The chart download of %s is not a PNG", url)
         return _fallback(nfl, chart, season, week)
@@ -181,7 +170,7 @@ def read_chart(png: bytes, read: ChartReader) -> ChartRead:
 
     Two rows with one name key and two trade values both stay, so the overlap guard can fail them.
     """
-    parsed = read(cut_strips(png), ChartRead)
+    parsed = cast(ChartRead, read(cut_strips(png), ChartRead))
     seen = set()
     rows = []
     for row in parsed.rows:
@@ -201,9 +190,7 @@ def guard_results(chart: ChartRead, week: int, prior_rows: int | None) -> dict[s
         "trade values are half points from 0 to 100": all(0 <= v <= 100 and v * 2 == int(v * 2) for v in values),
         "positions are RB, WR, TE, or QB": all(row.position in POSITIONS for row in chart.rows),
         f"at least {MIN_ROWS} rows": len(values) >= MIN_ROWS,
-        # The read keeps an overlap row twice only when its two trade values differ.
         "overlap rows agree": len({name_key(row.name, row.position) for row in chart.rows}) == len(chart.rows),
-        # A missing prior week passes: the first chart of a season has nothing to compare with.
         "row count within 10 percent of the prior week": prior_rows is None
         or abs(len(values) - prior_rows) <= prior_rows * 0.1,
     }
@@ -212,7 +199,6 @@ def guard_results(chart: ChartRead, week: int, prior_rows: int | None) -> dict[s
 def name_key(name: str, position: str) -> str:
     """Letters only, lowercase, no Jr, Sr, II, III, or IV suffix, then the position."""
     words = name.split()
-    # The suffix goes before the letters filter, or "Harrison Jr." would keep a stray "jr".
     if len(words) > 1 and words[-1].replace(".", "").lower() in _SUFFIXES:
         words.pop()
     return re.sub(r"[^a-z]", "", "".join(words).lower()) + position
@@ -234,7 +220,6 @@ def _saved_read(path: Path) -> ChartRead | None:
         return None
     try:
         return ChartRead.model_validate_json(path.read_text(encoding="utf-8"))
-    # A file that is not UTF-8 or not JSON is a bad cache, the same as a malformed one.
     except (ValidationError, UnicodeDecodeError, ValueError) as error:
         logger.warning("The parsed chart %s does not parse (%s), so the image is read again", path, error)
         return None
@@ -333,9 +318,7 @@ def check_chart(nfl: Path, season_start: date, week: int, fetch: Callable[[str],
             if parsed is None:
                 return None
             fresh = True
-    # A saved read passed the guards before the save. A second check catches a guard added since then.
     guards = guard_results(parsed, chart_week, _prior_row_count(nfl, chart, season, chart_week))
-    # On a failed guard the PNG stays for a hand check. No JSON is written, so the next run reads the image again.
     if fresh and all(guards.values()):
         _write_json(chart_read(nfl, chart, season, chart_week), parsed, png)
     return ChartCheck(chart_week, parsed, guards)

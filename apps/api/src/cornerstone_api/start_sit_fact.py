@@ -5,11 +5,11 @@ lineup, or the next kickoff of the lineup when both counts are zero (decision 08
 from dataclasses import dataclass
 from datetime import datetime
 
+from cornerstone_api.next_matchup import no_game
 from cornerstone_api.start_sit import LiveWeek
 from cornerstone_api.week_lineup import CANNOT_PLAY_STATUSES, QUESTIONABLE
 from league.lineup import BENCH_SLOTS
 
-# The id that Sleeper gives an empty starting slot.
 EMPTY_SLOT = "0"
 
 
@@ -27,8 +27,11 @@ def start_sit_fact(week: LiveWeek, roster_id: int) -> StartSitFact | None:
     It reads the starters that the manager set in Sleeper, because the lineup by projection never starts a player who
     cannot play. An empty slot, a player who is out, and a player on a bye each count as can't play. A starter whose
     game has started is locked, so no change helps and he counts in neither part. With no matchup, or no kickoff
-    ahead, the Topic has no fact.
+    ahead, the Topic has no fact. Sleeper pairs every roster in a playoff week, so a team with no bracket game this
+    week has no fact either.
     """
+    if no_game(week, roster_id):
+        return None
     raw = week.raw
     matchup = next((m for m in raw.matchups if m.roster_id == roster_id), None)
     if matchup is None:

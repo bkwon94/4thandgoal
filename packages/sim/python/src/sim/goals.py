@@ -38,7 +38,6 @@ class ClinchWay(BaseModel):
     game: Literal["win", "loss"] | None
     median: Literal["above", "below"] | None
     others: list[Annotated[GameResult | MedianResult, Field(discriminator="kind")]]
-    # The share of the runs of the sim whose results of this week fit the way, in percent to one decimal.
     chance: float
 
 

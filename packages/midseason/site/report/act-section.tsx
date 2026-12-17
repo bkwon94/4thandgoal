@@ -1,7 +1,3 @@
-/**
- * One act of the midseason report: its dark title page, then its chapters in the order of the file.
- * The last act can end on a finale, such as the sim replay that the app mounts there.
- */
 import type { ReactNode } from "react";
 import type { Act } from "../schema/midseason-types";
 import { ActTitle } from "./act-title";
@@ -20,7 +16,6 @@ export function ActSection({
 }) {
   const heading = `${act.key}-heading`;
   return (
-    // The rail sits under the top band, so a jump to the act leaves the height of the rail free above the title page.
     <section
       id={act.key}
       aria-labelledby={heading}

@@ -1,8 +1,3 @@
-/**
- * The sim page of Your team. In the regular season it is The Race, variant D of decision 04 of playoff-paths: the title, the Goal
- * switch, the Your team card that opens in place with the Finish list, the week card, and the replay, then the League board.
- * A tap on another team of the board opens its Finish list in a sheet.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -36,15 +31,11 @@ import { TeamSheet } from "./team-sheet";
 import { useWhatIf } from "./use-what-if";
 import { WeekCard } from "./week-card";
 
-/* The avatar src of each team by roster id, with the base path, from the latest week. */
 export type Avatars = Record<string, string>;
 
-/* The line of the set results, such as "Wk 11 win, beat median · Wk 12 lose". */
 const setText = (set: SetResult[]) =>
   set.map((result) => `Wk ${result.week} ${resultName(result).toLowerCase()}`).join(" · ");
 
-/* `random` gives a number in [0, 1), as Math.random does. The replay draws its run with it, so a test can set it.
-   `onYou` makes another team Your team, from its sheet. The app keeps the choice. */
 export function SimPage({
   sim,
   you,
@@ -74,10 +65,6 @@ export function SimPage({
   );
 }
 
-/* The sim page with no regular week left: Your team with its title odds, then the playoff cards. No week switch and no
-   ladder, because no regular week is left to win. A tap on a tile of the bracket game of Your team sets a What-if, with
-   the set line and the line of a failed call of the regular weeks. Before the final, "Sim the season" replays the
-   playoffs. After the final, no replay is left to play. */
 function PlayoffSimPage({
   sim,
   you,
@@ -187,18 +174,14 @@ function RegularSimPage({
   const off = useMotionOff();
   const [replay, setReplay] = useState<StageAsk | null>(null);
   const [other, setOther] = useState<number | null>(null);
-  // The Finish list follows the page of a What-if answer, and the file when the answer holds none.
   const finishes = page.finishes[goal] ?? file.finishes[goal] ?? [];
 
   const card = what.card;
   const nextWeek = file.week_card?.week ?? null;
-  // The spot odds follow the What-if through the playoff odds of the page. Another Goal reads the Goals of the page, and
-  // the file when the answer holds none.
   const goalOdds =
     goal === "spot"
       ? page.playoff
       : ((pageGoals(page)[goal] ?? pageGoals(file)[goal])?.odds ?? null);
-  // The status pill of Your team reads the same board as the League board, so the card and its bar always agree.
   const yourRow = (what.board ?? boardOf(sim)).find((team) => team.roster_id === you);
   const pill = yourRow ? pillOf(yourRow, goal) : null;
   const openCard = () => {
@@ -371,8 +354,6 @@ function RegularSimPage({
   );
 }
 
-/* The two buttons of the replay, in the flow under the week card and never fixed over content. The playoff weeks have
-   only "Sim the season". While a What-if call runs, they wait, so the replay always plays a run of the set line. */
 function SimButtons({
   week,
   waiting,
@@ -415,8 +396,6 @@ function SimButtons({
   );
 }
 
-/* The line at the top that lists each set result, with a Reset back to the numbers of the file. It grows from no
-   height with the accordion of transitions-dev, so the page below moves down and does not jump. */
 function SetLine({ set, onReset }: { set: SetResult[]; onReset: () => void }) {
   const off = useMotionOff();
   return (

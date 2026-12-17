@@ -1,13 +1,8 @@
-/**
- * Tests for the block contract of the site: one union over `kind`. The blocks are the data parts that the API recorded
- * in live free answers, so the free answer kinds list, table, and player still pass the union.
- */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "bun:test";
 import { answerBlockOf, answerBlockSchema, blockText } from "./answer-block";
 
-/* The data of the `data-block` part of a recorded stream. */
 function recordedBlock(name: string): unknown {
   const stream = readFileSync(
     join(__dirname, "..", "..", "fixtures", "free-answer", `${name}.sse`),

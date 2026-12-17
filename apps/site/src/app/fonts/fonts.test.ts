@@ -1,7 +1,3 @@
-/**
- * Holds the font files of the look to their budget: exactly two woff2 files, each under its own cap and 56,000 bytes
- * in total, and an OFL.txt beside each one (AT-36). The export check holds the built files and the preloads.
- */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "bun:test";
@@ -9,7 +5,6 @@ import { FONT_CAPS as CAPS, FONT_TOTAL as TOTAL } from "./budget";
 
 const FONTS = join(process.cwd(), "src", "app", "fonts");
 
-/* Each woff2 file under the fonts folder, by its path from the folder. */
 function woff2Files(dir: string, prefix = ""): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(prefix, entry.name);

@@ -1,7 +1,3 @@
-/**
- * Tests for the shell props: the menu items of client.toml become the destinations of the menu, in order.
- * One test reads the real generated client values of cpc and the fixed copy of the published weeks.
- */
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { createElement, type ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, setSystemTime, spyOn } from "bun:test";
@@ -17,14 +13,10 @@ import { twoSeasonPublic } from "@/fixtures/two-season-public";
 import { rmSync } from "node:fs";
 import { deadlineStrip, shellProps, menuPages, pageTitle } from "./shell-props";
 
-/* The readers of public/ read the fixed copy of the cpc data, so a weekly publish never changes these tests. Each test
-   sets the folder, and the preload puts the real one back after each test. */
 beforeEach(() => readFixtureSite("cpc"));
 
-/* The menu sheet closes at the desktop tier, and happy-dom has a desktop-wide window, so each test sees a phone. */
 beforeEach(stubPhone);
 
-/* The menu links of a client that takes each package, as the registry gives them. */
 const LINKS: MenuLinks = {
   week: () => ({ label: "Week 7", href: "/2026/week-07/" }),
   rankings: () => ({ label: "Power Rankings", href: "/rankings/" }),
@@ -89,7 +81,6 @@ describe("menuPages", () => {
       "/",
     );
     expect(pages.map((page) => page.label)).toEqual(["Start", "Trades"]);
-    // The dock keeps the short label of the look, so five items fit the width of a phone.
     expect(pages.map((page) => page.short)).toEqual(["Home", "Trade"]);
   });
 
@@ -122,9 +113,7 @@ describe("menuPages", () => {
 });
 
 describe("shellProps of cpc", () => {
-  // The front door of cpc is on, so the menu is the front_door_items. The client build tests prove the [menu] items with it off.
   it("keeps the items and the labels of the CPC menu, with the short labels of the menu (AT-9, AT-10)", () => {
-    // The report item shows once the season publishes a report, so this test leaves it out.
     const items = shellProps().menu.items.filter((item) => item.kind !== "midseason");
     expect(items.map((item) => item.label)).toEqual([
       "Home",
@@ -161,7 +150,6 @@ describe("shellProps of cpc", () => {
   });
 
   it("puts the Deadline banner with the Lock of client.toml under the band during Deadline week, and none after it (AT-50)", () => {
-    // Only `Date` is fixed. The real timers keep running.
     const built = clientValues.tradesClosed;
     try {
       setSystemTime(new Date("2026-11-21T09:55:00-05:00"));
@@ -174,12 +162,9 @@ describe("shellProps of cpc", () => {
       }>;
       expect(strip.type).toBe(DeadlineBanner);
       expect(strip.props.lock).toBe(Date.parse("2026-11-24T00:00:00-05:00"));
-      // The banner reads the Trade Wire of the client, and its links open the two modes of the analyzer. The finder
-      // flag of cpc is off, so the banner gets no Find link (AT-27).
       expect(strip.props.api).toEqual(apiTarget);
       expect(strip.props.gradeHref).toBe("/analyze/?mode=grade");
       expect(strip.props.findHref).toBe(finderOn ? "/analyze/?mode=find" : null);
-      // A build with trades closed holds no banner. No closed day follows the Lock.
       clientValues.tradesClosed = true;
       expect(shellProps().strip).toBeNull();
     } finally {
@@ -191,10 +176,8 @@ describe("shellProps of cpc", () => {
   it("decides the banner from the build value of Trades closed, not from the clock of the prerender (AT-50)", () => {
     const lock = Date.parse("2026-11-24T00:00:00-05:00");
     try {
-      // A build clock before the Lock gives the banner, even when the clock of the prerender is past the Lock.
       setSystemTime(new Date("2026-11-25T09:00:00-05:00"));
       expect(deadlineStrip(lock, true, false)).not.toBeNull();
-      // A build clock at the Lock gives no banner, even when the clock of the prerender is before the Lock.
       setSystemTime(new Date("2026-11-21T09:55:00-05:00"));
       expect(deadlineStrip(lock, true, true)).toBeNull();
     } finally {

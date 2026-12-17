@@ -17,7 +17,6 @@ from git_env import clean_env  # noqa: E402
 SCRIPTS = Path(__file__).resolve().parent.parent
 REPO = SCRIPTS.parent
 HEAVY_RUN = SCRIPTS / "heavy_run.py"
-# The hook runs these tests inside a slot, inside make, and with the GIT_* variables of the commit.
 SKIPPED = ("HEAVY_RUN_HELD", "MAKEFLAGS", "MFLAGS", "MAKELEVEL", "STAGED", "BASE")
 
 

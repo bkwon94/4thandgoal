@@ -8,8 +8,6 @@ from typing import Literal
 from pydantic import BaseModel
 
 from league.lineup import fill_slots
-
-# The model of the matchup card lives in league.matchup_card, because the live card of the API shares it.
 from league.matchup_card import (
     MatchupBlock,
     MatchupPlayer,
@@ -19,7 +17,6 @@ from league.matchup_card import (
 )
 from league.models import PlayerLine, Week
 
-# The count of Finishes in the race Answer (decision 05 of playoff-paths). The full Finish list lives on The Race.
 RACE_FINISHES = 3
 
 
@@ -128,10 +125,8 @@ class ScheduleBlock(BaseModel):
     rows: list[ScheduleRow]
 
 
-# The block of one league Topic. A new kind joins this union with its model above and its builder below.
 TopicBlock = RecapBlock | MatchupBlock | RankMoversBlock | LadderBlock | ScheduleBlock
 
-# A sentence ends at a stop followed by a space and a capital letter, so "III" or "49.5" never cut it short.
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
 
 
@@ -152,7 +147,6 @@ def recap_block(rid: int, page: dict) -> RecapBlock:
     side = next(s for s in game["sides"] if s["team"]["roster_id"] == rid)
     other = next((s for s in game["sides"] if s["team"]["roster_id"] != rid), None)
     top = side.get("top")
-    # Ties share the higher place, as the place of the stats does.
     place = [mark.score for mark in strip].index(mine.score) + 1
     return RecapBlock(
         score=mine.score, place=place, teams=len(strip),
@@ -168,19 +162,22 @@ def _played(line: PlayerLine) -> MatchupPlayer:
 
 
 def _starters(lines: list[PlayerLine]) -> list[tuple[str, MatchupPlayer]]:
-    # The parse keeps the slot of each starter but not his place among the slots of the same name, so the most
-    # points lead within a slot.
     started = sorted((line for line in lines if line.started and line.slot), key=lambda line: -line.points)
     return [(line.slot, _played(line)) for line in started if line.slot]
 
 
-def last_matchup_block(rid: int, week: Week) -> MatchupBlock | None:
-    """The matchup card of the played game of one team, with the final scores, from the parsed raw week.
-    None when the team had no game."""
-    game = next((m for m in week.matchups if rid in (m.a.roster_id, m.b.roster_id)), None)
+def last_matchup_block(rid: int, week: Week, page: dict) -> MatchupBlock | None:
+    """The matchup card of the played game of one team, with the final scores. The pairs come from the games of
+    page.json, which in a playoff week are the bracket games, and the lineups from the parsed raw week. None when the
+    team had no game."""
+    game = next((m for m in page["matchups"] if any(s["team"]["roster_id"] == rid for s in m["sides"])), None)
     if game is None:
         return None
-    mine, other = (game.a, game.b) if game.a.roster_id == rid else (game.b, game.a)
+    them = next((s["team"]["roster_id"] for s in game["sides"] if s["team"]["roster_id"] != rid), None)
+    sides = week.sides or {s.roster_id: s for m in week.matchups for s in (m.a, m.b)}
+    if them is None or rid not in sides or them not in sides:
+        return None
+    mine, other = sides[rid], sides[them]
     return MatchupBlock(
         final=True,
         you=MatchupTeam(roster_id=mine.roster_id, name=week.teams[mine.roster_id].name, score=mine.points),
@@ -260,8 +257,9 @@ def ladder_block(rid: int, page: dict, ranked: dict | None, sim_page: dict | Non
     is the playoff line. `sim_page` is the page of the team in week-NN/sim.json, which gives the Finishes and the
     pill. None, as for a client with no sim package, gives neither."""
     odds = {r["roster_id"]: r["odds"]["playoff"] for r in (ranked or {}).get("rows", []) if r.get("odds")}
-    standings = sorted((entry["standing"] for entry in page["table"]), key=lambda s: s["rank"])
-    names = {entry["team"]["roster_id"]: entry["team"]["name"] for entry in page["table"]}
+    table = page.get("table") or []
+    standings = sorted((entry["standing"] for entry in table), key=lambda s: s["rank"])
+    names = {entry["team"]["roster_id"]: entry["team"]["name"] for entry in table}
     return LadderBlock(
         playoff_teams=sum(1 for s in standings if s["in_playoffs"]),
         rows=[LadderRow(roster_id=s["roster_id"], name=names[s["roster_id"]], rank=s["rank"],
@@ -274,9 +272,10 @@ def ladder_block(rid: int, page: dict, ranked: dict | None, sim_page: dict | Non
 def schedule_block(rid: int, page: dict, week: Week) -> ScheduleBlock | None:
     """The schedule strip of one team, from the pairs of the next week and of the weeks after it in the parsed raw
     `week`, and the standings of the table of page.json. A week with no game for the team, such as a bye, has no row.
-    None when no week is left."""
-    standings = {entry["team"]["roster_id"]: entry["standing"] for entry in page["table"]}
-    weeks = {week.week + 1: week.next_matchups, **week.schedule}
+    A playoff week has no row, so None when no regular week is left."""
+    standings = {entry["team"]["roster_id"]: entry["standing"] for entry in page.get("table") or []}
+    weeks = {number: pairs for number, pairs in {week.week + 1: week.next_matchups, **week.schedule}.items()
+             if week.last_regular_week is None or number <= week.last_regular_week}
     rows = []
     for number in sorted(weeks):
         pair = next((p for p in weeks[number] if rid in p), None)

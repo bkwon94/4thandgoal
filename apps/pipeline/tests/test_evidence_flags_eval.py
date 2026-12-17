@@ -94,13 +94,11 @@ def test_the_eval_counts_hits_misses_and_false_flags_at_the_cut_and_gives_the_ba
 
     out = capsys.readouterr().out
     assert code == 0
-    # One request per labeled test, each with every question of the module.
     assert len(jev.requests) == 4
     rows = {line.split(" ", 1)[0]: line for line in out.splitlines() if line.startswith("(")}
     assert set(rows) == {"(a)", "(b)", "(c)", "(d)"}
     assert "1 hits, 0 misses of 1 gaps, 0 false flags of 2 pass tests, 0 errors" in rows["(a)"]
     assert rows["(a)"].endswith("meets the bar: yes")
-    # No past gap has the kind of (b), so the eval cannot show that it catches one.
     assert "0 hits, 0 misses of 0 gaps" in rows["(b)"]
     assert rows["(b)"].endswith("meets the bar: no")
     assert out.strip().splitlines()[-1].startswith("Evidence flags eval: 4 tests, 0 errors, ")

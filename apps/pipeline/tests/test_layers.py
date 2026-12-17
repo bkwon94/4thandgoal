@@ -13,25 +13,15 @@ from pathlib import Path
 from rule_report import Offense, report
 
 SRC = Path(__file__).resolve().parent.parent / "src"
-# The API is its own app. Its tests run the same rule on its src, with the pipeline src beside it.
 API_SRC = SRC.parent.parent / "api" / "src"
-# The league package is the shared kernel under the pipeline. The rule reads its src beside the pipeline src.
 LEAGUE_SRC = SRC.parent.parent.parent / "packages" / "league" / "python" / "src"
-# The facts package sits on the league package. The rule reads its src beside the pipeline src too.
 FACTS_SRC = SRC.parent.parent.parent / "packages" / "facts" / "python" / "src"
-# The analyzer package is a core package on the league and the facts packages. The rule reads its src too.
 ANALYZER_SRC = SRC.parent.parent.parent / "packages" / "analyzer" / "python" / "src"
-# The week package sits on the league and the facts packages. The rule reads its src beside the pipeline src too.
 WEEK_SRC = SRC.parent.parent.parent / "packages" / "week" / "python" / "src"
-# The managers package sits on the league and the facts packages. The rule reads its src beside the pipeline src too.
 MANAGERS_SRC = SRC.parent.parent.parent / "packages" / "managers" / "python" / "src"
-# The waiver package is a core package on the league and the facts packages. The rule reads its src too.
 WAIVER_SRC = SRC.parent.parent.parent / "packages" / "waiver" / "python" / "src"
-# The rankings package sits on the league and the facts packages. The rule reads its src beside the pipeline src too.
 RANKINGS_SRC = SRC.parent.parent.parent / "packages" / "rankings" / "python" / "src"
-# The sim package sits on the league and the facts packages. The rule reads its src beside the pipeline src too.
 SIM_SRC = SRC.parent.parent.parent / "packages" / "sim" / "python" / "src"
-# The midseason package sits on the league and the facts packages, never on sim. The rule reads its src too.
 MIDSEASON_SRC = SRC.parent.parent.parent / "packages" / "midseason" / "python" / "src"
 PACKAGE = "cornerstone"
 API = "cornerstone_api"
@@ -44,30 +34,20 @@ WAIVER = "waiver"
 RANKINGS = "rankings"
 SIM = "sim"
 MIDSEASON = "midseason"
-# The packages under each app, and the packages that each one may import. The dependency order of decision 01 is
-# league, then facts, then the core packages, so a package never imports an app or a package above it.
 PACKAGE_IMPORTS = {LEAGUE: {LEAGUE}, FACTS: {LEAGUE, FACTS}, ANALYZER: {LEAGUE, FACTS, ANALYZER},
                    WEEK: {LEAGUE, FACTS, WEEK}, MANAGERS: {LEAGUE, FACTS, MANAGERS}, WAIVER: {LEAGUE, FACTS, WAIVER},
                    RANKINGS: {LEAGUE, FACTS, RANKINGS}, SIM: {LEAGUE, FACTS, SIM},
                    MIDSEASON: {LEAGUE, FACTS, MIDSEASON}}
 
-# The model layer is lowest because the provider returns the models, so the provider must import them.
 LAYERS = ["model", "provider", "load", "facts", "write", "output"]
 
-# The API serves the analyzer, so it may use any layer up to write. It must never reach the page code in output.
 API_TOP_LAYER = "write"
 
-# The key is the module path under cornerstone. A package key names its __init__ file. The root package is "".
-# A module of a package keeps its full name, such as "league.models".
-# A "# PRD:" note marks a module that sits above its PRD layer because of the import the note names.
-# The map moves no file. The note goes when the import goes.
 LAYER_OF: dict[str, str] = {
     "": "model",
-    # The list of the package values models imports each core package, and only their values modules.
     "value_models": "model",
     "league": "model",
     "league.tunables": "model",
-    # model
     "league.models": "model",
     "league.client": "model",
     "league.values": "model",
@@ -78,6 +58,7 @@ LAYER_OF: dict[str, str] = {
     "league.player_ids": "model",
     "league.trades": "model",
     "league.projection": "model",
+    "league.bracket": "model",
     "facts": "model",
     "facts.chapters": "model",
     "facts.names": "model",
@@ -108,7 +89,6 @@ LAYER_OF: dict[str, str] = {
     "sim.week_card": "model",
     "midseason": "model",
     "midseason.values": "model",
-    # provider
     "league.provider": "provider",
     "league.provider.base": "provider",
     "league.provider.raw": "provider",
@@ -127,7 +107,6 @@ LAYER_OF: dict[str, str] = {
     "league.jev_port": "provider",
     "league.jev": "provider",
     "analyzer.ratelimit": "provider",
-    # load
     "league.parse": "load",
     "league.slow_sources": "load",
     "league.points_allowed": "load",
@@ -139,16 +118,15 @@ LAYER_OF: dict[str, str] = {
     "league.season_inputs": "load",
     "league.live": "load",
     "league.lineup": "load",
-    # The matchup card reads the bench slots of the lineup. The weekly build and the live card of the API share it.
     "league.matchup_card": "load",
     "season_schedule": "load",
-    # facts
     "sheet": "facts",
     "rankings.chapter": "facts",
     "week.sheet": "facts",
     "week.sheet.assemble": "facts",
     "week.sheet.awards": "facts",
     "week.sheet.base": "facts",
+    "week.sheet.bracket": "facts",
     "week.sheet.drops": "facts",
     "week.sheet.leaders": "facts",
     "week.sheet.matchups": "facts",
@@ -173,7 +151,6 @@ LAYER_OF: dict[str, str] = {
     "midseason.players": "facts",
     "midseason.injury": "facts",
     "midseason.top10": "facts",
-    # The app wire of three chapters of the midseason report. It reads the provider and the nflverse files.
     "midseason_chapters": "facts",
     "midseason.draft": "facts",
     "midseason.trades": "facts",
@@ -197,38 +174,29 @@ LAYER_OF: dict[str, str] = {
     "analyzer.nfl_team_facts": "facts",
     "analyzer.trade_news": "facts",
     "analyzer.read_jev_check": "facts",
-    # The Finder search asks Jev in waves, as the Jev answers of one trade do.
     "analyzer.finder_search": "facts",
     "analyzer.spares_tree": "facts",
     "analyzer.backtest": "facts",
-    # The stage callback is one type with no import of the league, so the search of the facts layer can take it.
     "analyzer.stage": "model",
     "analyzer.jev_waves": "facts",
-    # The sell high sheet measures one roster side by side, as the trade sheet measures one trade.
     "analyzer.sell_facts": "facts",
     "waiver.rank_score": "facts",
     "waiver.board": "facts",
     "waiver.buckets": "facts",
     "waiver.drops": "facts",
     "waiver.price": "facts",
-    # The Evidence flag questions read only the Jev port, as the Jev questions of a trade do.
     "evidence_questions": "facts",
     "waiver.projection": "facts",
-    # write
     "facts.writer": "write",
     "facts.verifier": "write",
-    # The Jev check reads the vocabulary through the writer, so it sits in the write layer beside the verifier.
     "facts.jev_check": "write",
     "week.median": "write",
-    # The Finder pick makes the Claude call of the Advisor, as the read of one trade does.
     "analyzer.finder_pick": "write",
     "analyzer.routes": "write",
     "analyzer.advisor": "write",
-    # The sell high pick makes the Claude call of the Advisor, as the Finder pick does.
     "analyzer.sell_high": "write",
     "waiver.research": "write",
     "midseason.prose": "write",
-    # output
     "waiver.render": "output",
     "render": "output",
     "topics": "output",
@@ -250,8 +218,6 @@ LAYER_OF: dict[str, str] = {
 
 ADR = "docs/adr/0010-six-layers-import-downward-only.md"
 UPWARD_RULE = "a module imports only from its own layer or a lower one"
-# The league package is the shared kernel under each app, so it never imports an app (decision 01). The facts package
-# sits on the kernel, so it imports only the kernel and itself.
 PACKAGE_RULES = {
     LEAGUE: "the league package imports no app",
     FACTS: "the facts package imports only the league package and itself, never an app or a core package",
@@ -270,7 +236,6 @@ PACKAGE_RULES = {
                "the sim package, or another core package",
 }
 SHEET = f"{WEEK}.sheet"
-# The base module holds the names that the chapters share, so a caller outside the sheet may import it too.
 SHEET_ENTRIES = {SHEET, f"{SHEET}.base"}
 SHEET_RULE = "outside the week sheet, a module imports only week.sheet or week.sheet.base"
 SHEET_FIX = "re-export the name from week/sheet/__init__.py, or import it from week.sheet.base."
@@ -370,7 +335,6 @@ def _targets(
             anchor = anchor[:len(anchor) - (node.level - 1)]
             base = ".".join(anchor + ([base] if base else []))
         for alias in node.names:
-            # "from cornerstone import sheet" imports the module cornerstone.sheet, not only the package.
             child = f"{base}.{alias.name}"
             if child in modules:
                 targets.setdefault(child, node.lineno)
@@ -433,7 +397,6 @@ def _no_layer_offenses(src: Path, league_src: Path | None = None, facts_src: Pat
                        managers_src: Path | None = None, waiver_src: Path | None = None,
                        rankings_src: Path | None = None, sim_src: Path | None = None,
                        midseason_src: Path | None = None) -> list[Offense]:
-    # A missing key has no line of its own, so the offense names line 1 of the module.
     return [Offense(
         path=_repo_path(path, _src_of(name, src, None, league_src, facts_src, analyzer_src, week_src, managers_src,
                                       waiver_src, rankings_src, sim_src, midseason_src)),
@@ -460,9 +423,7 @@ def _stale_entry_offenses(src: Path, layer_of: dict[str, str] = LAYER_OF, league
     names = {_short(name) for name in modules if _layered(name)}
     lines = _layer_of_lines()
     return [Offense(
-        # LAYER_OF is in this file for any src, so the path is from the root of this repo.
         path=_repo_path(Path(__file__).resolve(), SRC),
-        # A key from a map other than LAYER_OF has no line in this file, so the offense names line 1.
         line=lines.get(key, 1),
         rule_id="layers/stale-entry",
         what=f'LAYER_OF names "{key}", and no module {key if key.split(".")[0] in PACKAGE_IMPORTS else f"{PACKAGE}.{key}"} exists.',
@@ -484,11 +445,10 @@ def _import_offenses(src: Path, api_src: Path | None = None, league_src: Path | 
     offenses: list[Offense] = []
     for name, path in modules.items():
         is_api = name.split(".")[0] == API
-        # The report names a path from the app or the package that holds the module.
         app_src = _src_of(name, src, api_src, league_src, facts_src, analyzer_src, week_src, managers_src, waiver_src,
                           rankings_src, sim_src, midseason_src)
         if not is_api and _short(name) not in LAYER_OF:
-            continue  # test_every_module_has_a_layer reports it.
+            continue
         own = API_TOP_LAYER if is_api else LAYER_OF[_short(name)]
         for target, line in sorted(_targets(name, path, modules).items()):
             top = name.split(".")[0]
@@ -589,7 +549,6 @@ def test_the_rule_finds_a_model_module_that_imports_an_output_module(tmp_path):
     src = tmp_path / "src"
     package = src / PACKAGE
     package.mkdir(parents=True)
-    # The root of the package is in the model layer, so an import of the output layer goes up.
     (package / "__init__.py").write_text('"""A model module."""\nimport json\n\nfrom cornerstone import render\n')
     (package / "render.py").write_text("")
     assert _import_offenses(src) == [Offense(
@@ -631,7 +590,6 @@ def test_the_rule_finds_a_module_that_imports_a_chapter_module(tmp_path):
     (src / WEEK / "__init__.py").write_text("")
     (sheet / "__init__.py").write_text("")
     (sheet / "next_week.py").write_text("")
-    # The import is inside a function, so the rule must read more than the imports at load.
     (src / PACKAGE / "writer.py").write_text(
         '"""A write module."""\n\n\ndef write():\n    from week.sheet import next_week\n')
     assert _sheet_entry_offenses(src) == [Offense(
@@ -770,7 +728,6 @@ def test_the_rule_finds_a_rankings_module_that_imports_the_week_but_not_one_that
 
 
 def test_the_rule_finds_a_midseason_module_that_imports_the_sim_but_not_one_that_imports_league(tmp_path):
-    # The app hands the sim result to the report as data, so midseason never imports sim.
     src = tmp_path / "src"
     midseason = tmp_path / "midseason_src" / MIDSEASON
     sim = tmp_path / "sim_src" / SIM

@@ -34,7 +34,6 @@ def test_every_raw_file_round_trips(fixture_raw_dir):
 
 
 def test_the_raw_week_dump_equals_the_files(fixture_raw_dir):
-    # A file that does not exist, such as trending.json here, adds no key to the dump.
     files = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in fixture_raw_dir.glob("*.json")}
     assert _same(load_raw(fixture_raw_dir).model_dump(mode="json", exclude_unset=True), files)
 
@@ -48,13 +47,11 @@ def test_every_history_file_round_trips(directory):
 
 
 def test_a_trending_row_round_trips():
-    # The recorded week has no trending file, so one row in the Sleeper shape stands in.
     row = {"player_id": "11635", "count": 4210}
     assert _same(RawTrending.model_validate(row).model_dump(), row)
 
 
 def test_the_draft_type_parses_at_the_edge_and_an_unknown_type_fails_the_load(tmp_path):
-    # Only an auction has a price, so a type that the rules do not know must stop the build, not turn into a snake.
     assert (load_draft(CPC_DRAFT_FIXTURES).type, load_draft(NORCAL_DRAFT_FIXTURES).type) == ("auction", "snake")
     draft = json.loads((CPC_DRAFT_FIXTURES / "draft.json").read_text(encoding="utf-8"))
     with pytest.raises(ValidationError, match="type"):

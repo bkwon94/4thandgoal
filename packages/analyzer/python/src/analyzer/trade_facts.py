@@ -50,7 +50,6 @@ def _ppg_fact(snapshot: Snapshot, pid: str) -> Fact:
     else:
         text = (f"{who} scored {n(profile[0])} points per game over {n(profile[1])} "
                 f"{plural(profile[1], 'game', 'games')} before the trade.")
-    # The rank strings go through Nums, so the analysis checker accepts "WR60" and "WR18" in the prose.
     season, recent = shown_ranks(snapshot, pid)
     if season is not None:
         text += f" His Season rank is {n.text(season)}, by total points this season."
@@ -119,7 +118,6 @@ def _depth_fact(snapshot: Snapshot, side: Side, position: str) -> Fact | None:
         return None
     n = Nums()
     team = snapshot.teams[side.roster_id].name
-    # The line reads as a plain rank, as the roster row says it, so the fact holds no inner word of decision 03.
     line = snapshot.client.settings.lines[position]
     text = f"For {team}, the {position}s in the top {n(line)} go from {n(before)} to {n(after)}."
     return fact(f"{side.roster_id}.depth.{position.lower()}", text, n, [team], [])
@@ -157,13 +155,13 @@ def _hole_fact(snapshot: Snapshot, side: Side, slot: StartingSlot) -> Fact:
     else:
         positions = [position for position in RANKED_POSITIONS if position in allowed_positions(slot.roster_slot)]
     where = positions[0] if len(positions) == 1 else ", ".join(positions[:-1]) + f", or {positions[-1]}"
-    # The hole sentence carries the slot, the week, and the rank as digits, so Nums records each one.
     text = f"For {team}, {n.text(hole_sentence(snapshot, slot))}"
     players = [] if slot.player is None else [snapshot.players[slot.player].name]
     left = sorted((before for before in side.slots_before
                    if before.player in side.gives and before.roster_slot == slot.roster_slot),
                   key=lambda before: before.name != slot.name)
     if left:
+        assert left[0].player is not None
         name = snapshot.players[left[0].player].name
         text += f" {name} held {n.text(left[0].name)} before the trade."
         players.append(name)
@@ -192,7 +190,6 @@ def _week_fact(snapshot: Snapshot) -> Fact:
     n = Nums()
     as_of = snapshot.as_of
     text = f"The trade is in week {n(snapshot.week)} of the {n(snapshot.season)} season. "
-    # On a game day the player stats read the known games of week N, but the record ends at week N-1.
     if as_of.stats_through > as_of.completed_through:
         text += (f"Player stats run through the known games of week {n(as_of.stats_through)}. "
                  f"The record runs through week {n(as_of.completed_through)}.")
@@ -207,7 +204,7 @@ def trade_fact_sheet(trade: ProposedTrade, snapshot: Snapshot) -> dict[str, Fact
     new hole with the best free agent at its position, the depth at each position whose count changes, and the
     strength when its count changes.
     Every player stat ends at the known games. The team facts of team_facts.py hold the record and the race group."""
-    facts = [_week_fact(snapshot)]
+    facts: list[Fact | None] = [_week_fact(snapshot)]
     through = snapshot.as_of.stats_through
     for side in trade.sides:
         for pid in side.player_ids:
@@ -223,12 +220,9 @@ def trade_fact_sheet(trade: ProposedTrade, snapshot: Snapshot) -> dict[str, Fact
     lines = week_lines(trade, snapshot)
     for side in trade.sides:
         facts.append(_need_fact(snapshot, trade, side.roster_id))
-    # The Week line facts follow the need facts, one for each side.
     for side in trade.sides:
         gets = [snapshot.players[pid].name for pid in trade.gets(side.roster_id)]
         facts.append(_week_line_fact(snapshot, side.roster_id, lines[side.roster_id], gets))
-    # The sides come from build_sides, so the hole facts name the slots the roster fit Measure reads.
-    # No fact names the slot a player takes: the best lineup is a measure of depth, not the lineup a manager sets.
     for graded in build_sides(trade, snapshot, trade_handcuffs(trade, snapshot)):
         facts += [_hole_fact(snapshot, graded, slot) for slot in graded.new_holes(snapshot)]
         facts += [_depth_fact(snapshot, graded, position) for position in RANKED_POSITIONS]

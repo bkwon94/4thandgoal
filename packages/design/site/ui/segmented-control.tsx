@@ -16,16 +16,12 @@ import {
 } from "@ui-sdk/react/segmented-control";
 import { cn } from "../lib/utils";
 
-// light sits on the page or a card. dark sits on the band color of a hero, which stays dark in both themes.
 type Tone = "light" | "dark";
 
-// pill is the look of the site. bare gives each part only the classes that its caller passes.
 type Look = "pill" | "bare";
 
-// The root shares its look with the indicator and the items, so a caller sets it once.
 const LookContext = React.createContext<Look>("pill");
 
-// The root names its tone in data-tone, so the indicator and each item read it through the seg group.
 function SegmentedControl<T extends string = string>({
   className,
   tone = "light",
@@ -51,7 +47,6 @@ function SegmentedControl<T extends string = string>({
   );
 }
 
-// The pill slides as the tabs sliding recipe of transitions.dev: 250 ms with the brand ease-out. Reduced motion jumps it.
 function SegmentedControlIndicator({
   className,
   ...props
@@ -72,8 +67,6 @@ function SegmentedControlIndicator({
   );
 }
 
-// basis-0 with flex-1 gives each item the same width whatever its label, so two items make two equal halves.
-// A disabled unchecked item fades to 75%, not lower: on the dark tone, 60% put its text at 3.97:1 on the chip, under 4.5:1.
 function SegmentedControlItem({
   className,
   ...props
@@ -94,7 +87,6 @@ function SegmentedControlItem({
   );
 }
 
-// The controller focuses or checks an item from outside, such as a switch that a new hero mounts in place of the old one.
 export {
   createSegmentedControlController,
   SegmentedControl,

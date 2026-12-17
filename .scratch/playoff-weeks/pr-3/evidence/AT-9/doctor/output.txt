@@ -1,0 +1,13 @@
+$ bin/verify doctor
+--- stdout
+ok site process: pid 60728 is alive
+ok API process: process group 60649 is alive
+ok site port: port 64007 belongs to the site pid 60728
+ok API port: port 64008 belongs to the API group 60649
+ok site page: GET http://127.0.0.1:64007/ gave 200 and names "Cornerstone Fantasy Football League"
+ok API health: GET http://127.0.0.1:64008/health gave 200
+ok API URL in the served code: 8 of 171 scripts and pages hold http://127.0.0.1:64008
+ok source of the build: each file matches the source at launch
+ok: 8 of 8 checks pass for cpc at http://127.0.0.1:64007
+--- stderr
+exit code: 0

@@ -32,11 +32,9 @@ from rankings.published import render_rankings
 from sim.season import SetResult, SimResult, rerun, season_sim, weekly_odds
 from sim.tunables import LEVEL_SHRINK_WEEKS
 
-# The rejection reference of a What-if lives with the tests of the sim package, which own the method.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "packages" / "sim" / "python" / "tests"))
 from rejection import rejection_odds
 
-# The nflverse schedule of 2026, the same games as the real cache, which git ignores.
 GAMES = Path(__file__).parent / "fixtures" / "nflverse" / "games.csv"
 
 
@@ -55,7 +53,6 @@ def _client(slug: str, at: Path) -> Client:
     cache = nflverse_cache_dir(client.nfl_dir)
     cache.mkdir(parents=True)
     shutil.copy(GAMES, cache / "games.csv")
-    # The report reads the injury report, the id map, and the expected points too. A fresh copy calls no network.
     prime_nflverse(client.nfl_dir)
     return client
 
@@ -80,7 +77,6 @@ def cpc_sim(tmp_path_factory) -> tuple[Client, Path]:
 
 
 def test_the_build_writes_sim_json_with_200_runs_and_the_odds_of_10000_runs(cpc_sim):
-    # AT-37.
     _, path = cpc_sim
     sim = json.loads(path.read_text(encoding="utf-8"))
     assert (sim["schema_version"], sim["season"], sim["week"], sim["runs"]) == (1, 2026, 8, 10_000)
@@ -91,13 +87,11 @@ def test_the_build_writes_sim_json_with_200_runs_and_the_odds_of_10000_runs(cpc_
     assert {"playoff", "bye", "final", "title", "seeds", "final_wins", "mean_wins"} <= set(team)
     assert sum(sum(t["seeds"].values()) for t in sim["teams"].values()) == pytest.approx(600, abs=1)
     assert sum(t["title"] for t in sim["teams"].values()) == pytest.approx(100, abs=1)
-    # The projections reach the bracket weeks, so a playoff week has a shift too.
     assert any(shifts[-1] for shifts in sim["parameters"]["shifts"].values())
     assert len(gzip.compress(path.read_bytes())) <= 50_000
 
 
 def test_two_builds_give_the_same_sim_json_byte_for_byte(cpc_sim):
-    # AT-3.
     client, path = cpc_sim
     first = path.read_bytes()
     run_midseason(2026, 8, _call(), client=client, provider=CPC_PROVIDER)
@@ -105,7 +99,6 @@ def test_two_builds_give_the_same_sim_json_byte_for_byte(cpc_sim):
 
 
 def test_in_a_cpc_run_seed_1_meets_the_lowest_seed_left_in_the_semifinal(cpc_sim):
-    # CPC reseeds after round 1 (AT-38 of the bracket rule, story 46).
     _, path = cpc_sim
     sim = json.loads(path.read_text(encoding="utf-8"))
     assert sim["parameters"]["reseed"] is True
@@ -119,7 +112,6 @@ def test_in_a_cpc_run_seed_1_meets_the_lowest_seed_left_in_the_semifinal(cpc_sim
 
 
 def test_the_report_takes_the_playoff_odds_of_the_sim(cpc_sim):
-    # The app wires the sim into the port of midseason, so the report and sim.json give one number.
     _, path = cpc_sim
     sim = json.loads(path.read_text(encoding="utf-8"))
     report = json.loads((path.parent / "midseason.json").read_text(encoding="utf-8"))
@@ -129,7 +121,6 @@ def test_the_report_takes_the_playoff_odds_of_the_sim(cpc_sim):
 
 
 def test_the_build_leaves_the_published_rankings_unchanged(cpc_sim):
-    # AT-51.
     client, _ = cpc_sim
     published = client.folder / "published" / "2026" / "rankings.json"
     real = client_dir(ROOT, "cpc") / "published" / "2026" / "rankings.json"
@@ -138,7 +129,6 @@ def test_the_build_leaves_the_published_rankings_unchanged(cpc_sim):
 
 
 def test_the_sim_reads_the_schedule_at_the_one_cache_path_of_the_nflverse_readers(tmp_path):
-    # The chapters of the report read the same file through cache_path, so the build keeps one copy of it.
     cache = nflverse_cache_dir(tmp_path)
     cache.mkdir(parents=True)
     shutil.copy(GAMES, cache_path(cache, SCHEDULES_URL, 2026))
@@ -161,7 +151,6 @@ def cpc_week_10_build(tmp_path_factory):
     return client, bundle, history
 
 
-# A sim at 10,000 runs costs seconds, so a test that reads only the build takes cpc_week_10_build and runs no sim here.
 @pytest.fixture(scope="module")
 def cpc_week_10(cpc_week_10_build):
     """The weekly build of CPC 2026 week 10, and the sim of the same week from its own load."""
@@ -173,7 +162,6 @@ def cpc_week_10(cpc_week_10_build):
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_the_weekly_build_takes_the_odds_and_the_swings_of_the_sim_at_10000_runs(cpc_week_10):
-    # AT-2: one engine gives the odds of the week.
     _, bundle, _, sim = cpc_week_10
     assert sim.runs == 10_000
     assert bundle.odds == weekly_odds(sim)
@@ -182,7 +170,6 @@ def test_the_weekly_build_takes_the_odds_and_the_swings_of_the_sim_at_10000_runs
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_each_odds_fact_of_the_week_quotes_the_number_of_the_sim(cpc_week_10):
-    # AT-3.
     _, bundle, _, sim = cpc_week_10
     facts = bundle.sheet.facts
     for rid, team in sim.teams.items():
@@ -203,7 +190,6 @@ def test_each_odds_fact_of_the_week_quotes_the_number_of_the_sim(cpc_week_10):
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_rankings_json_takes_the_week_10_odds_of_the_sim_and_keeps_the_odds_of_weeks_1_to_9(cpc_week_10, tmp_path):
-    # AT-2 and AT-4. The site folder starts from the published file, as the weekly build does.
     client, bundle, history, sim = cpc_week_10
     published = client_dir(ROOT, "cpc") / "published" / "2026" / "rankings.json"
     (tmp_path / "2026").mkdir()
@@ -221,7 +207,6 @@ def test_rankings_json_takes_the_week_10_odds_of_the_sim_and_keeps_the_odds_of_w
     assert {rid: row["bye"] for rid, row in after[10].items()} == {rid: t.bye for rid, t in sim.teams.items()}
 
 
-# Bo Girds, the What-if team of the acceptance tests.
 BO_GIRDS = 6
 
 
@@ -236,8 +221,6 @@ def _week_10_what_if(cpc_week_10, held: list[SetResult]):
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_a_set_loss_below_the_median_agrees_with_an_exact_rejection_reference(cpc_week_10):
-    # AT-11. The reference draws plain runs of the same model and keeps the runs where Bo Girds loses week 11 and
-    # misses the median. At about 9,000 effective runs and 30,000 kept runs the sample error of the gap is 0.6 points.
     held = [SetResult(week=11, game="loss", median="below")]
     client, inputs, sim = _week_10_what_if(cpc_week_10, held)
     reference, _, kept = rejection_odds(inputs.scores, inputs.records, inputs.remaining, client.settings, BO_GIRDS,
@@ -250,7 +233,6 @@ def test_a_set_loss_below_the_median_agrees_with_an_exact_rejection_reference(cp
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_two_runs_with_the_same_set_results_give_equal_output_byte_for_byte(cpc_week_10):
-    # AT-12.
     held = [SetResult(week=11, game="win", median="above")]
     outputs = [_week_10_what_if(cpc_week_10, held)[2].model_dump_json().encode() for _ in range(2)]
     hashes = [hashlib.sha256(out).hexdigest() for out in outputs]
@@ -260,7 +242,6 @@ def test_two_runs_with_the_same_set_results_give_equal_output_byte_for_byte(cpc_
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_the_level_mean_of_each_team_is_its_season_average_shrunk_with_5_weeks_and_no_injury_term(cpc_week_10):
-    # AT-13. The level reads the played-week scores of the saved history only, so an injury does not move it.
     _, _, history, sim = cpc_week_10
     scores = {rid: [history.weeks[n].scores[rid] for n in range(1, 11) if rid in history.weeks[n].scores]
               for rid in sim.records}
@@ -298,7 +279,6 @@ def _week_10_file(tmp_path_factory, slug: str) -> dict:
     return json.loads(out.read_text(encoding="utf-8"))
 
 
-# One sim step at 10,000 runs costs seconds, so each client has its own fixture, and a test of one client runs one.
 @pytest.fixture(scope="module")
 def cpc_week_10_file(tmp_path_factory) -> dict:
     return _week_10_file(tmp_path_factory, "cpc")
@@ -316,7 +296,6 @@ def _page(sim: dict, name: str) -> dict:
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_the_sim_step_writes_week_10_sim_json_with_a_page_for_each_team(cpc_week_10_file, cpc_week_10_build):
-    # AT-1, and the odds of the file are the odds of the build (AT-2).
     sim = cpc_week_10_file
     counts = (sim["runs"], len(sim["teams"]), len(sim["sample"]), len(sim["sample_weights"]), len(sim["pages"]))
     print(f"AT-1: keys {sorted(sim)} counts {counts}")
@@ -329,20 +308,16 @@ def test_the_sim_step_writes_week_10_sim_json_with_a_page_for_each_team(cpc_week
     assert re.fullmatch(r"\d+ managers fight for the last (spot|\d+ spots)|The playoff field is all but set", sim["fact"])
 
 
-# The What-if tests of the API read a saved copy of the week 10 sim file of CPC, because the API env holds no build.
 API_WEEK_10_SIM = Path(__file__).resolve().parents[2] / "api" / "tests" / "fixtures" / "sim" / "cpc-week-10-sim.json"
 
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_the_week_10_sim_file_of_the_api_tests_equals_a_fresh_sim_step(cpc_week_10_file):
-    # Run `make sim CLIENT=cpc WEEK=10` and copy the file of the build folder to the fixture if this fails.
     assert json.loads(API_WEEK_10_SIM.read_text(encoding="utf-8")) == cpc_week_10_file
 
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_the_ladder_of_bo_girds_names_the_smallest_count_with_odds_of_90_or_more(cpc_week_10_file, cpc_week_10_switch):
-    # AT-6. Four weeks left with the median game give 0 to 8 more wins.
-    # The file leaves out the ladder, so the ladder comes from the sim again on the numbers of the file.
     page = _page(cpc_week_10_file, "Bo Girds")
     ladder = cpc_week_10_switch[str(page["you"])]["ladder"]
     print(f"AT-6: {page['sentence']} {[(s['more_wins'], s['playoff'], s['chance']) for s in ladder]}")
@@ -356,8 +331,6 @@ def test_the_ladder_of_bo_girds_names_the_smallest_count_with_odds_of_90_or_more
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_week_11_of_bo_girds_in_cpc_has_four_results_against_maye_dforce_b_with_u(cpc_week_10_file):
-    # AT-7.
-    # The week card holds the next week of the page.
     sim = cpc_week_10_file
     card = _page(sim, "Bo Girds")["week_card"]
     print(f"AT-7: {card['week']} {card['opponent']} {card['results']}")
@@ -369,7 +342,6 @@ def test_week_11_of_bo_girds_in_cpc_has_four_results_against_maye_dforce_b_with_
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_week_11_of_bo_girds_in_norcal_has_two_results_against_the_mean_machine(norcal_week_10_file):
-    # AT-8. NorCal has no median game.
     sim = norcal_week_10_file
     page = _page(sim, "Bo Girds")
     card = page["week_card"]
@@ -404,7 +376,6 @@ def norcal_week_10_switch(norcal_week_10_file) -> dict[str, dict]:
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_the_root_for_rows_of_bo_girds_lift_the_odds(cpc_week_10_file, cpc_week_10_switch):
-    # AT-9, on Bo Girds.
     bo = _page(cpc_week_10_file, "Bo Girds")["you"]
     week = cpc_week_10_switch[str(bo)]["weeks"][0]
     print(f"AT-9: loss {week['loss_playoff']} rows "
@@ -415,7 +386,6 @@ def test_the_root_for_rows_of_bo_girds_lift_the_odds(cpc_week_10_file, cpc_week_
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 @pytest.mark.parametrize("slug", ["cpc", "norcal"])
 def test_the_root_for_rows_of_each_page_follow_the_rules_of_the_spec(slug, request):
-    # AT-9, on each page of both clients.
     sim = request.getfixturevalue(f"{slug}_week_10_file")
     records = {int(rid): record for rid, record in sim["records"].items()}
     place = {rid: n for n, rid in enumerate(sorted(records, key=lambda r: (-records[r][0], -records[r][2], r)), 1)}
@@ -432,7 +402,6 @@ def test_the_root_for_rows_of_each_page_follow_the_rules_of_the_spec(slug, reque
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_each_result_under_400_effective_runs_has_the_about_flag_and_no_other(cpc_week_10_file, cpc_week_10_switch):
-    # AT-10.
     sim = cpc_week_10_file
     flagged = plain = 0
     for page in cpc_week_10_switch.values():
@@ -441,7 +410,6 @@ def test_each_result_under_400_effective_runs_has_the_about_flag_and_no_other(cp
                 assert r["about"] == (r["chance"] / 100 * sim["effective_runs"] < 400)
                 flagged += r["about"]
                 plain += not r["about"]
-    # At 10,000 runs a result is about under 4 percent. No result of week 10 is that rare, but a step of the ladder is.
     steps = [step for page in cpc_week_10_switch.values() for step in page["ladder"]]
     assert all(step["about"] == (step["chance"] / 100 * sim["effective_runs"] < 400) for step in steps)
     print(f"AT-10: {flagged} results with about, {plain} with none; {sum(s['about'] for s in steps)} ladder steps "
@@ -449,7 +417,6 @@ def test_each_result_under_400_effective_runs_has_the_about_flag_and_no_other(cp
     assert plain == 12 * 4 * 4 and any(step["about"] for step in steps)
 
 
-# The playoff fixtures of the sim page tests, which `make sim-fixtures` writes (season-sim ACCEPTANCE.md).
 SITE_FIXTURES = Path(__file__).resolve().parents[3] / "packages" / "sim" / "site" / "fixtures"
 
 
@@ -471,7 +438,6 @@ def test_the_playoff_fixtures_play_out_stored_run_1_and_name_the_seeds_and_the_c
         sim = json.loads((out / name).read_text(encoding="utf-8"))
         assert sim["week"] == week and sim["schedule"] == {}
         playoffs = sim["pages"]["1"]["playoffs"]
-        # The seeds are the top 6 of the table of run 1, so the fixture plays out the run.
         assert [t["roster_id"] for t in playoffs["teams"]] == run["table"][:6]
     final = json.loads((out / "week-sim-final.json").read_text(encoding="utf-8"))
     assert final["pages"]["1"]["playoffs"]["champion"] == run["champion"]
@@ -480,7 +446,6 @@ def test_the_playoff_fixtures_play_out_stored_run_1_and_name_the_seeds_and_the_c
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_the_playoff_fixtures_hold_no_finish_list_no_path_and_no_board(playoff_fixture_files):
-    # AT-53. A bracket plays one game at a time, so the playoff weeks keep the bracket view of season-sim.
     _, out = playoff_fixture_files
     for name in ("week-sim-playoffs.json", "week-sim-round-2.json", "week-sim-final.json"):
         sim = json.loads((out / name).read_text(encoding="utf-8"))
@@ -493,7 +458,6 @@ def test_the_playoff_fixtures_hold_no_finish_list_no_path_and_no_board(playoff_f
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_the_playoff_fixtures_of_the_site_tests_equal_a_fresh_fixture_build(playoff_fixture_files):
-    # Run `make sim-fixtures` in apps/pipeline if this fails.
     _, out = playoff_fixture_files
     for name in ("week-sim-playoffs.json", "week-sim-round-2.json", "week-sim-final.json"):
         assert json.loads((SITE_FIXTURES / name).read_text(encoding="utf-8")) == json.loads(
@@ -517,16 +481,13 @@ def _gzip_size(sim: dict) -> int:
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_the_week_file_of_the_latest_week_is_50_kb_gzip_or_less(cpc_week_11_file):
-    # AT-19. The bar holds for the latest week, CPC week 11.
     latest = _gzip_size(cpc_week_11_file)
     print(f"AT-19: cpc week 11 sim.json {latest} B gzip")
     assert latest <= 50_000
 
 
-# Each sim file costs one sim step, so the size of week 10 has its own test, and no setup builds both files.
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_the_gzip_size_of_the_week_10_file_is_recorded(cpc_week_10_file):
-    # AT-19. Week 10 loads rarely, so its size is only recorded.
     past = _gzip_size(cpc_week_10_file)
     print(f"AT-19: cpc week 10 sim.json {past} B gzip")
     assert past > 0
@@ -535,8 +496,6 @@ def test_the_gzip_size_of_the_week_10_file_is_recorded(cpc_week_10_file):
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 @pytest.mark.parametrize("file", ["cpc_week_11_file", "cpc_week_10_file", "norcal_week_10_file"])
 def test_no_page_of_the_week_file_holds_the_week_switch_data(file, request):
-    # The page has no week switch, so the file leaves out the weeks and the ladder of each page. The week card holds
-    # the next week.
     sim = request.getfixturevalue(file)
     for page in sim["pages"].values():
         assert "weeks" not in page and "ladder" not in page
@@ -572,7 +531,6 @@ def _hand_goal_status(rid: int, wins: dict[int, int], reach: int, goal: str) -> 
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_week_11_sim_json_holds_the_goals_of_each_team_and_the_board(cpc_week_11_file):
-    # AT-3. Each of the 12 pages holds the odds and the status of the spot, the bye, and seeds 1 to 6.
     sim = cpc_week_11_file
     assert len(sim["pages"]) == 12 and len(sim["board"]) == 12
     for rid, page in sim["pages"].items():
@@ -586,7 +544,6 @@ def test_week_11_sim_json_holds_the_goals_of_each_team_and_the_board(cpc_week_11
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_each_week_11_page_opens_on_the_best_goal_with_odds_of_5_or_more(cpc_week_11_file):
-    # AT-4. The order is 1 seed, bye, spot.
     sim = cpc_week_11_file
     for rid, page in sim["pages"].items():
         odds = {goal: page["goals"][goal]["odds"] for goal in CPC_GOALS}
@@ -600,7 +557,6 @@ def test_each_week_11_page_opens_on_the_best_goal_with_odds_of_5_or_more(cpc_wee
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_each_week_11_status_equals_the_plain_check_on_wins_by_hand(cpc_week_11_file):
-    # AT-5. Three weeks left with the median game give 6 more wins at most.
     sim = cpc_week_11_file
     wins = {int(rid): record[0] for rid, record in sim["records"].items()}
     reach = 2 * len(sim["schedule"])
@@ -632,8 +588,6 @@ def _fits_way(way: dict, rid: int, winners: frozenset, above: frozenset) -> bool
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_the_week_11_clinch_lines_agree_with_a_check_of_every_set_of_results_by_hand(cpc_week_11_file):
-    # AT-17. cpc has 9,024 sets of results in week 12. Each way of a line gives its status in every set that fits it,
-    # and each team with a set that clinches or ends its spot or its bye has a line.
     sim = cpc_week_11_file
     rosters = sorted(int(rid) for rid in sim["records"])
     wins = {int(rid): record[0] for rid, record in sim["records"].items()}
@@ -676,7 +630,6 @@ def _paths_of(sim: dict):
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_the_finish_list_of_bo_girds_sums_to_100_and_4_2_ends_15_13(cpc_week_11_file):
-    # AT-6. Three weeks left with the median game give 7 Finishes, 6-0 to 0-6.
     sim = cpc_week_11_file
     rid = next(rid for rid, name in sim["names"].items() if name == "Bo Girds")
     page = sim["pages"][rid]
@@ -692,7 +645,6 @@ def test_the_finish_list_of_bo_girds_sums_to_100_and_4_2_ends_15_13(cpc_week_11_
 
 @pytest.mark.skipif(not (SAVED / "week-10" / "raw").is_dir(), reason="no saved week 10 data")
 def test_a_norcal_finish_list_runs_4_0_to_0_4_with_no_median(norcal_week_10_file):
-    # AT-7. NorCal has no median game and 4 weeks left.
     sim = norcal_week_10_file
     assert sim["parameters"]["median_game"] is False
     for page in sim["pages"].values():
@@ -705,7 +657,6 @@ def test_a_norcal_finish_list_runs_4_0_to_0_4_with_no_median(norcal_week_10_file
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_each_week_11_path_names_1_to_3_teams_with_400_runs_and_reaches_90_unless_full_or_best(cpc_week_11_file):
-    # AT-8 and AT-52. Each condition is a final record at most.
     sim = cpc_week_11_file
     paths = list(_paths_of(sim))
     sizes = [len(path["conditions"]) for *_, path in paths]
@@ -724,7 +675,6 @@ def test_each_week_11_path_names_1_to_3_teams_with_400_runs_and_reaches_90_unles
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_no_week_11_path_repeats_within_its_finish(cpc_week_11_file):
-    # AT-9.
     sim = cpc_week_11_file
     finishes = 0
     for page in sim["pages"].values():
@@ -738,7 +688,6 @@ def test_no_week_11_path_repeats_within_its_finish(cpc_week_11_file):
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_a_sure_or_hopeless_week_11_finish_has_no_path_and_a_best_chance_holds_one(cpc_week_11_file):
-    # AT-10 and AT-11.
     sim = cpc_week_11_file
     counts: Counter[str] = Counter()
     for rid, page in sim["pages"].items():
@@ -765,8 +714,6 @@ def _bo_girds_plan(sim: dict) -> tuple[str, dict, dict]:
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_the_week_plan_of_the_first_4_2_path_of_bo_girds_has_a_row_for_each_of_weeks_12_to_14(cpc_week_11_file):
-    # AT-12. Each row holds a result, the Score to beat of that result, and 1 or 2 games to root for. A loss row holds
-    # no score against the opponent.
     sim = cpc_week_11_file
     rid, page, plan = _bo_girds_plan(sim)
     names = sim["names"]
@@ -793,15 +740,12 @@ def test_the_week_plan_of_the_first_4_2_path_of_bo_girds_has_a_row_for_each_of_w
             assert week["median_sure"] > week["median_score"]
         else:
             assert (week["median_score"], week["median_sure"]) == (None, None)
-    # Week 14 of this plan is a loss below the median, so its row holds no score at all.
     assert plan["weeks"][2]["game"] == "loss" and plan["weeks"][2]["win"] is None
-    # Week 12 is Bo Girds, roster 6, against roster 5, which Sleeper now calls Teez Nuts.
     assert (int(rid), plan["weeks"][0]["opponent"]) == (6, 5)
 
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_the_try_it_odds_of_the_plan_equal_a_what_if_of_its_results_within_1_point(cpc_week_11_file):
-    # AT-13. The What-if is the sim again on the inputs of the week file, as the API runs it.
     sim = cpc_week_11_file
     rid, _, plan = _bo_girds_plan(sim)
     held = [SetResult(week=w["week"], game=w["game"], median=w["median"]) for w in plan["weeks"]]
@@ -814,7 +758,6 @@ def test_the_try_it_odds_of_the_plan_equal_a_what_if_of_its_results_within_1_poi
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_the_score_to_beat_of_bo_girds_for_week_12_holds_2_scores_against_teez_nuts_and_2_against_the_median(
         cpc_week_11_file):
-    # AT-14. Week 12 is Bo Girds, roster 6, against roster 5, which Sleeper now calls Teez Nuts.
     sim = cpc_week_11_file
     page = sim["pages"]["6"]
     beat = page["score_to_beat"][0]
@@ -826,7 +769,6 @@ def test_the_score_to_beat_of_bo_girds_for_week_12_holds_2_scores_against_teez_n
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_each_of_the_4_week_12_results_of_bo_girds_roots_for_the_5_other_games(cpc_week_11_file):
-    # AT-15 and AT-16, on the spot and the bye. A seed holds its tiles only, to keep sim.json small.
     sim = cpc_week_11_file
     names = sim["names"]
     card = sim["pages"]["6"]["week_card"]
@@ -856,7 +798,6 @@ def test_each_of_the_4_week_12_results_of_bo_girds_roots_for_the_5_other_games(c
 
 @pytest.mark.skipif(not (SAVED / "week-11" / "raw").is_dir(), reason="no saved week 11 data")
 def test_a_week_11_tiebreak_gap_shows_only_for_a_team_within_1_win_and_50_points_across_the_edge(cpc_week_11_file):
-    # AT-18, checked by hand from the records of the file.
     sim = cpc_week_11_file
     records = {int(rid): r for rid, r in sim["records"].items()}
     order = sorted(records, key=lambda rid: (-records[rid][0], -records[rid][2], -records[rid][3], rid))

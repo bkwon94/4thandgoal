@@ -1,8 +1,3 @@
-/**
- * The ask box of the front door: one field and a send button. The send button wakes in the accent once the field holds
- * a question, and its halo grows as the field fills, so the control says it is ready before the thumb reaches it. While
- * a question routes, the button holds busy with the braille spinner of the steps.
- */
 "use client";
 
 import { Button } from "@cpc/design/ui/button";
@@ -16,7 +11,6 @@ import { closeKeyboard, keepFocus } from "./keyboard-tap";
 import { haloOf } from "./motion";
 import { Spinner } from "./steps";
 
-/* `pending` is true while a question routes. The field still takes keys, and Send waits until the route answers. */
 export function AskBox({
   onAsk,
   pending = false,
@@ -27,10 +21,8 @@ export function AskBox({
   const off = useMotionOff();
   const [value, setValue] = useState("");
   const question = value.trim();
-  // The field opens the keyboard on a phone, so the dock of the shell tucks away while it has the focus.
   const keyboard = useKeyboardField();
   return (
-    // The form is the Field, so the Field ties the one field to it.
     <Field
       render={<form />}
       aria-label="Ask"
@@ -40,12 +32,12 @@ export function AskBox({
         if (!question || !onAsk || pending) return;
         onAsk(question);
         setValue("");
-        // The question went, so the keyboard closes and the Answer shows. The blur comes after the submit, so the press
-        // of Send still keeps the focus until the click has sent.
         closeKeyboard();
       }}
     >
-      {/* 16px or more, so iOS does not zoom the page when the field takes the focus. */}
+      {
+        // WARNING: iOS Safari zooms the page when a focused input has a font size under 16px, so keep this field at 16px or more.
+      }
       <Input
         variant="plain"
         value={value}
@@ -64,14 +56,11 @@ export function AskBox({
         aria-label="Send"
         aria-busy={pending || undefined}
         disabled={!question || pending}
-        // The press keeps the focus in the field. A blur would close the keyboard and bring the dock back, the foot of
-        // the Thread would drop under the thumb, and the click would land on the page, so the first tap would send nothing.
         onMouseDown={keepFocus}
         style={{ "--halo": haloOf(value) } as CSSProperties}
         className="send-halo size-send bg-accent text-on-dark disabled:bg-raised disabled:text-mute flex flex-none items-center justify-center rounded-full"
       >
         {pending ? (
-          // Under reduced motion the busy button holds a static dot, as the live step does.
           off ? (
             <span aria-hidden className="size-1.5 rounded-full bg-current" />
           ) : (

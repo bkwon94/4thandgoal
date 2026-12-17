@@ -1,8 +1,3 @@
-/**
- * Tests for the name of a personal Topic in the Thread: the typed question, else the Topic name, with the team after
- * it when it is not Your team. Also the request of Refresh for a trade Answer, and the request of a typed question
- * of trade ideas.
- */
 import { describe, expect, it, mock } from "bun:test";
 import { stubGlobal } from "../../../test/stubs";
 import { type AskAnswer, AskError, askAnswerSchema } from "./ask-api";

@@ -14,22 +14,15 @@ ADR = "docs/adr/0014-the-rules-are-checks.md"
 RULE = "no comment silences a rule"
 FIX = "fix the type or the code, or add the line to the allow list of this test with its reason"
 
-# Each pattern is two parts, so this file holds no match and the rule needs no file exclusion.
 MARKER = "no" + "qa"
 PATTERNS = [MARKER, "type" + r":\s*ignore", "pyright" + r":\s*ignore"]
 SUPPRESSION = re.compile("|".join(PATTERNS), re.IGNORECASE)
 
-# The allow list is the only place a suppression may live. ruff owns BLE001 and RUF009, and we do not
-# turn a ruff rule off to clear a marker. ruff 0.17.3 enables both rules by default, so each marker silences a
-# real offense. The key is the path from the repo root and the line text with no indent, not the line number.
-# So an entry does not go stale when a line above it moves. The value is the reason.
 ALLOW: dict[tuple[str, str], str] = {
     ("src/cornerstone/pipeline.py",
      f"except Exception as err:  # {MARKER}: BLE001 - the outer guard: the module catches only HTTP errors"):
         "the outer guard: the module catches only HTTP errors",
 }
-# The allow list of the league package is in packages/league/python/tests/test_rule_league.py, and the allow list of
-# the week package is in packages/week/python/tests/test_rule_week.py.
 
 
 def _suppressions(root: Path) -> list[tuple[str, int, str]]:
@@ -60,7 +53,6 @@ def _allow_lines() -> dict[tuple[str, str], int]:
     for node in ast.parse(Path(__file__).read_text()).body:
         if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == "ALLOW":
             assert isinstance(node.value, ast.Dict)
-            # The dict keeps the order of its source, so the keys of ALLOW and of the node pair up.
             return {key: node_key.lineno for key, node_key in zip(ALLOW, node.value.keys) if node_key is not None}
     raise AssertionError("tests/test_rule_suppressions.py has no ALLOW dict.")
 
@@ -69,9 +61,7 @@ def _stale_entry_offenses(root: Path, allow: dict[tuple[str, str], str] = ALLOW)
     found = {(path, text) for path, _, text in _suppressions(root)}
     lines = _allow_lines()
     return [Offense(
-        # ALLOW is in this file for any root, so the path is from the root of this repo.
         path=Path(__file__).resolve().relative_to(ROOT).as_posix(),
-        # A key from a list other than ALLOW has no line in this file, so the offense names line 1.
         line=lines.get(key, 1),
         rule_id="suppression/stale-allow",
         what=f"The allow list names a line of {key[0]} that no file holds: {key[1]}",

@@ -1,7 +1,3 @@
-/**
- * Tests of the steps that the full check runs for each client folder.
- * A client with the finder on gets a second build against the local API, then the grade-bar project.
- */
 import { describe, expect, it } from "bun:test";
 import { BUILD_NOW, buildTypesEnv, stepsOfClient } from "./client-steps.mjs";
 

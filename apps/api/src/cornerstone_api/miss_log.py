@@ -10,7 +10,6 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
 
-# ADR 0031: a typed question can name a person, so the log keeps each entry for 90 days only.
 KEEP = timedelta(days=90)
 
 SCHEMA = """
@@ -59,8 +58,6 @@ class MissLog:
     def write(self, question: str, roster_id: int, team: str, closest: list[str], now: datetime) -> None:
         """Add one miss, and remove each miss older than KEEP in the same step."""
         with self._connect() as db:
-            # Every time is in the timezone of the client, so the text of two times sorts as the times do, to the hour of
-            # a change of daylight time.
             db.execute("DELETE FROM misses WHERE asked_at < ?", ((now - KEEP).isoformat(),))
             db.execute("INSERT INTO misses (question, roster_id, team, asked_at, closest) VALUES (?, ?, ?, ?, ?)",
                        (question, roster_id, team, now.isoformat(), json.dumps(closest)))

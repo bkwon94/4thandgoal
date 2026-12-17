@@ -1,4 +1,3 @@
-/* The types of the wrapper of a run. */
 export function runCommand(
   name: string,
   command: string[],

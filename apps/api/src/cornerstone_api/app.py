@@ -58,15 +58,11 @@ from league.tunables import TEAMS_CACHE_SECONDS
 
 logger = logging.getLogger(__name__)
 
-# The client of the old paths with no client, such as /teams. A page from before the clients paths still calls them.
 DEFAULT_SLUG = "cpc"
-# The prefix of the routes of each client. The slug is the name of the client folder under clients/.
 CLIENT_PREFIX = "/clients/{slug}"
 
 PASSPHRASE_HEADER = "X-League-Passphrase"
-# The file of the daily grade counts of a client, in the result cache dir of the client.
 GRADE_COUNTS_FILE = "grade-counts.json"
-# The name of the stderr handler on the root logger, so a second setup finds it and adds no second copy.
 LOG_HANDLER_NAME = "cornerstone-api-stderr"
 LOG_FORMAT = "%(levelname)s:     %(name)s: %(message)s"
 
@@ -89,7 +85,6 @@ def _guard(request: Request) -> None:
 
     The client is the slug of the path. An old path with no client checks the passphrase of DEFAULT_SLUG.
     """
-    # The count comes before the passphrase check, so wrong guesses count against the limit too.
     retry_after = request.app.state.limiter.hit(request_address(request))
     if retry_after is not None:
         raise _RateLimited(retry_after)
@@ -120,11 +115,8 @@ def _check_passphrase(request: Request) -> None:
     slug = request.path_params.get("slug", request.app.state.default_slug)
     expected = request.app.state.settings.passphrases.get(slug)
     if expected is None:
-        # Each client the app serves has a passphrase, so only a slug the app does not serve has none.
-        # The route lookup answers 404 for it.
         return
     given = request.headers.get(PASSPHRASE_HEADER, "")
-    # A constant-time compare, so the response time does not leak how much of a guess was right.
     if not hmac.compare_digest(given.encode(), expected.encode()):
         raise _Unauthorized()
 
@@ -161,8 +153,6 @@ def _real_sources(client: Client) -> Sources:
 def _served(settings: Settings, client: Client, sources: Sources) -> analyzer_routes.Served:
     """The state of one client. Its result cache and its grade counts sit in its own folder of the result cache dir."""
     folder = settings.result_cache_dir / client.slug
-    # The grade count file sits next to the result cache, so on Fly it is on the volume and a deploy keeps it.
-    # The day of the limit is the calendar day in the timezone of the client.
     limiter = GradeLimiter(GRADES_PER_MINUTE, GRADES_PER_DAY, folder / GRADE_COUNTS_FILE, client.tz)
     return analyzer_routes.Served(client=client, sources=sources, cache=ResultCache(folder),
                                   teams_cache=TeamsCache(TEAMS_CACHE_SECONDS), grade_limiter=limiter)
@@ -214,7 +204,6 @@ def create_app(
     With `refresh_on_start`, a daemon thread refreshes the slow sources. It is off by default, so a test makes no fetch.
     With `warm_on_start`, a daemon thread warms the fair cache of the Finder. It is off by default, so a test asks no Jev.
     """
-    # A client with no passphrase would run open, so the app refuses it. Settings.from_env stops the real start first.
     for client in clients:
         if client.slug not in settings.passphrases:
             raise ValueError(f"The client {client.slug} has no passphrase. Set {passphrase_env(client.slug)}.")
@@ -224,52 +213,31 @@ def create_app(
     app.state.sources = {client.slug: given.get(client.slug) or _real_sources(client) for client in clients}
     app.state.served = {client.slug: _served(settings, client, app.state.sources[client.slug]) for client in clients}
     app.state.default_slug = DEFAULT_SLUG
-    # The ask route asks the real Jev by default, so a test injects FakeJev.
     app.state.askers = {client.slug: _asker(settings, client, app.state.served[client.slug], jev or JEV)
                         for client in clients}
-    # The free answer runs the model of its agent, Claude Sonnet 5.5. A test sets a test model of Pydantic AI here.
     app.state.free_model = None
-    # The kept Answers of the personal Topics and the kept free answers of each client sit next to its miss log, on the
-    # volume on Fly.
     app.state.kept = {client.slug: AnswerStore(ask_dir(settings) / f"{client.slug}-answers.sqlite") for client in clients}
-    # A personal Topic runs the model of its agent, Claude Sonnet 5.5. A test sets a test model of Pydantic AI here.
     app.state.personal_model = None
-    # The live league of each client, so the tap on a Suggestion reads the league of the open and no Sleeper data.
     app.state.live = {client.slug: LiveCache(LIVE_CACHE_SECONDS) for client in clients}
-    # The accepted trades of the current leg of each client, kept for a few seconds so all phones share one Sleeper read.
     app.state.trade_wires = {client.slug: trade_wire.trade_wire_cache() for client in clients}
     app.state.limiter = RateLimiter(settings.rate_limit_per_minute)
     app.state.what_if_limiter = RateLimiter(what_if_routes.WHAT_IFS_PER_MINUTE)
-    # The default is the real Advisor with the real Claude call, the real Jev, and the real news feed. A test injects a
-    # stub Advisor, FakeJev, and a recorded feed, so no test needs the network.
     app.state.analyzer = analyzer or functools.partial(read_trade, jev=JEV, news=NEWS)
-    # The fair answers of the Finder, shared by each press and the warm-up of every client. The key holds the client.
-    # Its files sit next to the result cache, so on Fly they are on the volume and a deploy keeps them.
     app.state.fair_cache = FairCache(settings.result_cache_dir.parent / "fair")
-    # The worker of the fair cache. A press and the Trade Wire wake it, and it runs only with `warm_on_start`.
     app.state.fair_warmer = FairWarmer(app.state.served, app.state.fair_cache, jev or JEV)
-    # The Finder search asks the real Jev by default, so a test injects a search with FakeJev. It reads the fair cache.
     app.state.finder_search = finder_search or functools.partial(search_trades, jev=JEV, fair_cache=app.state.fair_cache)
-    # The Finder pick makes the real Claude call with the real news feed and the real Jev by default, so a test injects
-    # a stub call and FakeJev.
     app.state.finder_pick = finder_pick or functools.partial(pick_trades, news=NEWS, jev=JEV)
-    # The sell high pick makes the real Claude call with the real news feed and the real Jev by default, as the Finder
-    # pick does.
     app.state.sell_high = sell_high or functools.partial(pick_sells, news=NEWS, jev=JEV)
 
-    # The site calls the API from the browser, so only its origins and the local dev servers may read the answers.
     app.add_middleware(
         CORSMiddleware, allow_origins=list(settings.allowed_origins), allow_methods=["GET", "POST"],
         allow_headers=[PASSPHRASE_HEADER, "Content-Type"], expose_headers=["Retry-After"],
     )
 
-    # The answer of a What-if holds 200 stored runs, so gzip cuts it from about 170 KB to under 60 KB. Starlette
-    # leaves a text/event-stream answer as it is, so each streamed answer still streams.
     app.add_middleware(GZipMiddleware, minimum_size=1000)
 
     @app.exception_handler(_Unauthorized)
     def unauthorized(request: Request, exc: _Unauthorized) -> Response:
-        # No body, so a stranger learns nothing about the routes.
         return Response(status_code=401)
 
     @app.exception_handler(_TradesClosed)
@@ -281,24 +249,17 @@ def create_app(
         return JSONResponse(status_code=429, content={"detail": "Too many requests. Try again later."},
                             headers={"Retry-After": str(exc.retry_after)})
 
-    # Each route answers at /clients/<slug>/ and at the old path with no client, which answers as DEFAULT_SLUG.
     for prefix in (CLIENT_PREFIX, ""):
         app.include_router(analyzer_routes.router, prefix=prefix, dependencies=[Depends(_guard), Depends(_trades_open)])
         app.include_router(refresh_routes.router, prefix=prefix, dependencies=[Depends(_guard)])
-    # No page from before the clients paths calls the ask route, so only the clients paths serve it. It needs the
-    # passphrase, so only managers of the league spend the budget.
     app.include_router(ask_routes.router, prefix=CLIENT_PREFIX, dependencies=[Depends(_guard)])
     app.include_router(trade_topics.router, prefix=CLIENT_PREFIX, dependencies=[Depends(_guard), Depends(_trades_open)])
     app.include_router(free_routes.router, prefix=CLIENT_PREFIX, dependencies=[Depends(_guard)])
     app.include_router(personal_topics.router, prefix=CLIENT_PREFIX, dependencies=[Depends(_guard)])
     app.include_router(next_matchup.router, prefix=CLIENT_PREFIX, dependencies=[Depends(_guard)])
-    # The Suggestions and the key check are reads that cost no Claude call, so they check the passphrase and no limit.
     app.include_router(suggestions.router, prefix=CLIENT_PREFIX, dependencies=[Depends(_read_guard)])
-    # The phones at the dinner may share one IP, so the Trade Wire checks the passphrase and counts no limit.
     app.include_router(trade_wire.router, prefix=CLIENT_PREFIX, dependencies=[Depends(_read_guard), Depends(_trades_open)])
 
-    # The What-if is open, so a manager can use it from any link, and it has its own limit of each address. Only the
-    # clients paths serve it, because the pages of the site call only the clients paths.
     app.include_router(what_if_routes.router, prefix=CLIENT_PREFIX, dependencies=[Depends(_what_if_limit)])
 
     @app.get("/health")
@@ -306,8 +267,6 @@ def create_app(
         """The liveness check. It needs no passphrase and reads no data."""
         return {"status": "ok"}
 
-    # A deploy or a fresh volume pays the downloads here and not in the first request.
-    # The thread is a daemon, so it never holds up a stop of the app.
     app.state.refresh_thread = None
     if refresh_on_start:
         app.state.refresh_thread = threading.Thread(
@@ -324,7 +283,6 @@ def load_clients(repo: Path, fetch: SettingsFetch = fetch_settings) -> list[Clie
     A folder with a missing or bad client.toml raises ClientError with the file and the key, so the start stops.
     """
     folders = sorted(path for path in (repo / "clients").iterdir() if path.is_dir())
-    # A season of None takes the current season, so the start reads each client.toml one time.
     return [load_client(repo, folder.name, None, fetch, VALUE_MODELS) for folder in folders]
 
 
@@ -352,6 +310,5 @@ def app_from_env() -> FastAPI:
     """
     configure_logging()
     clients = load_clients(repo_from_env())
-    # The passphrases stay in the settings, because each one is a secret, so client.toml never holds one.
     settings = Settings.from_env(client.slug for client in clients)
     return create_app(settings, clients, refresh_on_start=True, warm_on_start=True)
