@@ -215,9 +215,12 @@ describe("the proof of a failed browser test", () => {
     expect(upload["continue-on-error"]).toBeUndefined();
   });
 
-  it("goes up after the browser half runs", () => {
-    const browserHalf = steps.findIndex((step) => step.run === "make check-site-browser");
-    expect(browserHalf).toBeGreaterThan(-1);
-    expect(steps.indexOf(upload)).toBeGreaterThan(browserHalf);
+  it("goes up after each step that runs Playwright", () => {
+    const runsPlaywright = /make check-site-browser|check:season-states|playwright test/;
+    const playwrightSteps = steps.flatMap((step, index) =>
+      runsPlaywright.test(step.run ?? "") ? [index] : [],
+    );
+    expect(playwrightSteps).toHaveLength(2);
+    expect(steps.indexOf(upload)).toBeGreaterThan(Math.max(...playwrightSteps));
   });
 });

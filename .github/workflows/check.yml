@@ -322,6 +322,11 @@ jobs:
       - name: Run the browser half of the site check
         run: make check-site-browser
 
+      # The builds of the season states need no shard, so shard 1 runs them once.
+      - name: Build the site of cpc on each season state
+        if: matrix.shard == 1
+        run: pnpm --dir apps/site check:season-states
+
       - name: Keep the Playwright results of a failed run
         if: failure()
         uses: actions/upload-artifact@v7
@@ -330,11 +335,6 @@ jobs:
           path: apps/site/test-results/
           if-no-files-found: ignore
           retention-days: 7
-
-      # The builds of the season states need no shard, so shard 1 runs them once.
-      - name: Build the site of cpc on each season state
-        if: matrix.shard == 1
-        run: pnpm --dir apps/site check:season-states
 
   # The parallel pipeline tests run in a matrix of 4 shards, and PYTEST_SHARD of apps/pipeline/tests/shard.py picks the tests
   # of each shard. With 1 job the test step took 387 to 414 s, above the limit of 360 s. With 2 shards the slowest shard took
