@@ -1,0 +1,15 @@
+$ bash -c 'printf "def planted():\n    return 1\n    never = 2\n" >> packages/sim/python/src/sim/percent.py && git diff'
+--- stdout
+diff --git a/packages/sim/python/src/sim/percent.py b/packages/sim/python/src/sim/percent.py
+index a720499a0..2847e901c 100644
+--- a/packages/sim/python/src/sim/percent.py
++++ b/packages/sim/python/src/sim/percent.py
+@@ -25,3 +25,6 @@ def percent(part: float, total: float) -> int:
+ def tenths(part: float, total: float) -> float:
+     """`part` over `total` as a percent with one decimal."""
+     return round(100 * part / total, 1)
++def planted():
++    return 1
++    never = 2
+--- stderr
+exit code: 0
