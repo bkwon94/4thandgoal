@@ -37,7 +37,7 @@ Each manager deck has 13 cards, about 80 seconds:
 | M2 | Highs and lows | The best week and the worst week, with each score of the season | Chart of the weekly scores |
 | M3 | Close calls | Narrow wins, narrow losses, blowout wins, and blowout losses | Big numbers |
 | M4 | Luck | The record against all teams each week, the rank of points against, and the record with the best and the worst schedule of another team | Big numbers |
-| M5 | Bad breaks | Each loss by 2 points or less, each Monday collapse, and each loss with a score above the median | Game rows |
+| M5 | Bad breaks | Each loss by 2 points or less, each late collapse, and each loss with a score above the median | Game rows |
 | M6 | The swing game | The loss whose flip moves the final seed the most, and the seed it gives | Game row |
 | M7 | What could have been | The record with the best lineup each week, the points on the bench, and the bench player who would have won a loss | Big number and player tile |
 | M8 | Your draft | The best pick and the worst pick | Two player tiles |
@@ -49,7 +49,7 @@ Each manager deck has 13 cards, about 80 seconds:
 
 A card with no data for a manager, such as Your trades with no trade, drops out of that deck.
 
-The text of each card is short and sounds like a sharp manager of the league in the group chat. The text of the midseason report read stiff and forced, so Wrapped does not take its prompt. Wrapped keeps only the fact check of the verifier: each number and each name must be in the facts. Wrapped drops the style bans of the midseason notes, such as the limit of 2 numbers per sentence and the ban on "because" and "best". The prompt gives good and bad sample cards. The roast is about football calls only.
+The voice and the style of the text are new, written from scratch. Wrapped takes no prompt, no notes, and no voice of the midseason report. Each card text is short and reads like a person wrote it. The one rule that stays is the fact check: each number and each name of a text must be in the facts. The roast is about football calls only.
 
 The design of the cards and the voice of the text are open until the prototype round. The prototype round runs before the go. It uses the real 2025 facts of cpc, and its results go into "Proven before this plan".
 
@@ -72,12 +72,12 @@ The release:
 Choices that Brian can reverse at the go:
 
 1. A narrow win or loss is a margin of less than 10 points. A blowout is a margin of 20 points or more. Brian set both on 2026-12-17.
-2. A bad break is one of these losses: a loss by 2 points or less, a Monday collapse, a loss as the favorite, or a loss with a score above the median of the week.
-3. A Monday collapse is a loss after a lead at the end of the Sunday games. The card shows the lead and the projection of the Monday players of each team. It shows no win chance, because Sleeper keeps no win chance of a past game.
+2. A bad break is one of these losses: a loss by 2 points or less, a late collapse, a loss as the favorite, or a loss with a score above the median of the week.
+3. A late collapse is a loss after a lead at the last kickoff of the matchup. The last kickoff is the start of the last NFL game with a starter of either team: a Sunday night game, a Monday game, or a late Sunday game. The card shows the lead and the players of each team left to play. It shows no win chance, because Sleeper keeps no win chance of a past game.
 4. The favorite of a game has the larger sum of the Sleeper projections of its starters.
 5. A card shows for 6 seconds.
 6. Each deck is public to anyone with the link, like the manager pages. No deck is private.
-7. The voice is the roast of the client, now "savage" for both clients.
+7. The writer is Claude through the API key when the env has one. With no key, the writer is `claude -p` on the subscription of Brian, at no API cost. Brian agreed on 2026-12-17.
 
 Not in this plan:
 
@@ -98,8 +98,9 @@ Each run was on 2026-12-17. No run called a Claude model, and no run changed a f
 7. The upset finder gives real stories. Run: in weeks 1 to 14 of cpc 2025, 33 games went to the team with the smaller projection. The largest gap is week 9: bjpicard96 beat dkim475, 101.5 to 101.4.
 8. The midseason rules take any end week. Run: a read of `packages/midseason/python/src/midseason/`. Each rule loops to its `through` week. Draft value, waivers, trades, luck, records, and the best lineup of `lineups.py` are reusable.
 9. Each page of the site is public. Run: a read of `wrangler.jsonc`. The site is a static export, and the passphrase guards only the API.
-10. A Monday collapse can be found. Run: the Sleeper schedule gives the date of each NFL game, so the score of each team splits into the points before Monday and the Monday points. In weeks 1 to 14 of cpc 2025, 11 teams led after the Sunday games and lost. In week 5, bjpicard96 led markim93 by 17.6 points with no player left, and lost 108.64 to 113.64. Four games ended by 2 points or less.
-11. The midseason fact sheet of cpc week 8 is 283,964 bytes, and of norcal 213,207 bytes. Run: `wc -c` on `midseason-facts.json`.
+10. A late collapse can be found on any day. Run: the Sleeper schedule gives only the date of each NFL game, so the probe took each kickoff time from the public nflverse schedule `games.csv`. Each starter of each 2025 game had a kickoff time. In weeks 1 to 14 of cpc 2025, 14 teams led at the last kickoff of their matchup and lost, on a Sunday or a Monday. In week 9, dkim475 led bjpicard96 by 14.5 points before the Sunday night game and lost 101.38 to 101.52. Four games ended by 2 points or less.
+11. `claude -p` runs on the subscription with no key. Run: a read of ADR 0046 and `scripts/upkeep.mjs`. The daily upkeep job runs `claude -p` with no `ANTHROPIC_API_KEY`, at no API cost.
+12. The midseason fact sheet of cpc week 8 is 283,964 bytes, and of norcal 213,207 bytes. Run: `wc -c` on `midseason-facts.json`.
 
 ## PR-1: The live season fetch and the league facts
 
@@ -125,16 +126,16 @@ Then: the command ends with exit 0. The draft card names a round and a pick for 
 ## PR-2: The facts of each manager
 
 - [ ] Depends on: PR-1
-- [ ] Files: `packages/wrapped/python/src/wrapped/manager_facts.py` and its tests; `packages/wrapped/python/src/wrapped/season.py`; `apps/pipeline/src/cornerstone/pipeline.py`.
-- [ ] Change: `manager_facts.py` gives the facts of the 12 cards of each roster. Close calls use a margin under 10 points and a margin of 20 points or more. The bad breaks follow the rule of "What changes". The Monday collapse reads the Sleeper schedule of the season for the day of each game. The swing game is the regular-season loss whose flip moves the final seed the most. What could have been uses `best_score` of `lineups.py` for each week. The ride or die counts the weeks a player is in the roster of the matchups. The drop that scored most after it left counts the points of that player for each team after the drop. `wrapped-facts.json` gets one entry per roster.
+- [ ] Files: `packages/wrapped/python/src/wrapped/manager_facts.py` and its tests; `packages/wrapped/python/src/wrapped/kickoff.py` for the nflverse schedule; `packages/wrapped/python/src/wrapped/season.py`; `apps/pipeline/src/cornerstone/pipeline.py`.
+- [ ] Change: `manager_facts.py` gives the facts of the 12 cards of each roster. Close calls use a margin under 10 points and a margin of 20 points or more. The bad breaks follow the rule of "What changes". The late collapse reads the kickoff time of each game from the nflverse schedule `games.csv`, live at build time. The swing game is the regular-season loss whose flip moves the final seed the most. What could have been uses `best_score` of `lineups.py` for each week. The ride or die counts the weeks a player is in the roster of the matchups. The drop that scored most after it left counts the points of that player for each team after the drop. `wrapped-facts.json` gets one entry per roster.
 - [ ] Result: the same command gives the facts of each manager next to the league facts.
-- [ ] Unit: Tests read the saved Sleeper sample. They check the margins at 9.99, 10, 19.99, and 20 points, a lead at the end of Sunday with no Monday player, a team with no regular-season loss, a flip that moves no seed, and a player who was dropped and added again.
+- [ ] Unit: Tests read the saved Sleeper sample. They check the margins at 9.99, 10, 19.99, and 20 points, a lead at the last kickoff with no player left, two starters in the last game, a team with no regular-season loss, a flip that moves no seed, and a player who was dropped and added again.
 - [ ] Live:
 
 AT-3: The facts of dkim475 in cpc 2025
 Flow: none: the test runs a pipeline command and reads its output.
 When: run `make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=2025`. Read the entry of the roster of dkim475 in `clients/cpc/build/2025/wrapped-facts.json`. Do not commit the output.
-Then: the record is 6-8, with 1521.52 points for and 1486.50 points against. The close calls are 1 narrow win, 3 narrow losses, 4 blowout wins, and 3 blowout losses. The bad breaks hold the loss of week 9 to bjpicard96 by 0.14 points. The upset list has the loss of week 9 to bjpicard96 as a favorite. The swing game, the record with the best lineup, and the ride or die each have a value.
+Then: the record is 6-8, with 1521.52 points for and 1486.50 points against. The close calls are 1 narrow win, 3 narrow losses, 4 blowout wins, and 3 blowout losses. The bad breaks hold the loss of week 9 to bjpicard96 by 0.14 points, as a late collapse after a lead of 14.5 points before the Sunday night game. The upset list has the loss of week 9 to bjpicard96 as a favorite. The swing game, the record with the best lineup, and the ride or die each have a value.
 
 AT-4: Each manager of norcal 2026 has all 12 cards
 Flow: none: the test runs a pipeline command and reads its output.
@@ -147,15 +148,15 @@ Then: the output lists 12 rosters. Each roster has facts for M1 to M8 and M13.
 
 - [ ] Depends on: PR-2
 - [ ] Files: `packages/wrapped/python/src/wrapped/prose.py`, `published.py`, `prompts/notes.md`, and `prompts/voice.md`; `packages/facts/python/src/facts/`, only for a shared writer part; `apps/pipeline/src/cornerstone/cli.py`, `pipeline.py`, `publish.py`, and `Makefile`; the tests of each.
-- [ ] Change: The command `cornerstone wrapped --client <slug> --season <year>` builds the facts, then writes each card with `write_and_verify`. Each card has a title of 6 words or fewer and a text of 30 words or fewer. The prompt follows the voice that Brian picks in the prototype round. With no model key, a card takes its template text, and `wrapped-review.md` names each template card. The build prints the size in characters of each prompt and the cost of the meter. The command refuses a season that Sleeper has not marked `complete`, and names the last scored week. It writes `clients/<slug>/build/<year>/wrapped.json` and `wrapped-review.md`. `wrapped-publish` copies `wrapped.json` to `published/<year>/`, then commits and pushes. The copy says "manager", never "rival", and never names an internal name or Brian.
+- [ ] Change: The command `cornerstone wrapped --client <slug> --season <year>` builds the facts, then writes each card with `write_and_verify`. Each card has a title of 6 words or fewer and a text of 30 words or fewer. The prompt follows the voice that Brian picks in the prototype round. The writer is the API key when the env has one, else `claude -p` on the subscription. A card whose writer fails twice takes its template text, and `wrapped-review.md` names each template card. The build prints the size in characters of each prompt and the cost of the meter. The command refuses a season that Sleeper has not marked `complete`, and names the last scored week. It writes `clients/<slug>/build/<year>/wrapped.json` and `wrapped-review.md`. `wrapped-publish` copies `wrapped.json` to `published/<year>/`, then commits and pushes. The copy says "manager", never "rival", and never names an internal name or Brian.
 - [ ] Result: one command makes both decks of a finished season, and one command publishes them.
-- [ ] Unit: Tests use the writer test seam of `apps/pipeline/tests/fakes.py`. They check the word limits, that each number and name of a text is in the facts, the template text with no key, the refusal of an unfinished season, and the schema of `wrapped.json`.
+- [ ] Unit: Tests use the writer test seam of `apps/pipeline/tests/fakes.py`. They check the word limits, that each number and name of a text is in the facts, the choice of the writer with and without a key, the template text after two failed writes, the refusal of an unfinished season, and the schema of `wrapped.json`.
 - [ ] Live:
 
 AT-5: The decks of cpc 2025 build with no model key
 Flow: none: the test runs a pipeline command and reads its output.
 When: run `env -u ANTHROPIC_API_KEY make -C apps/pipeline wrapped CLIENT=cpc SEASON=2025`. Save `wrapped.json` and `wrapped-review.md`. Do not commit the output.
-Then: `wrapped.json` has 1 league deck of 13 cards and 12 manager decks. The review lists each card as a template card. No title has more than 6 words, and no text has more than 30 words.
+Then: `wrapped.json` has 1 league deck of 13 cards and 12 manager decks. The review names the writer `claude -p` and lists 0 template cards. No title has more than 6 words, and no text has more than 30 words.
 
 AT-6: The build refuses the unfinished 2026 season
 Flow: none: the test runs a pipeline command and reads its output.
@@ -168,7 +169,7 @@ Then: the command ends with a non-zero exit code. The message says that the seas
 
 - [ ] Depends on: PR-3
 - [ ] Files: a new site part `packages/wrapped/site/` with the player, its cards, and the zod schema; `apps/site/src/app/front-page.tsx` and `apps/site/src/lib/data/`, for the data; `apps/site/scripts/client-build.mjs`; `clients/cpc/client.toml` and `clients/norcal/client.toml`; `verify-map/pick.json` and the feature file of Front door; the 2025 cpc `wrapped.json` of AT-5 in the season state `playoff-17` of `bin/verify`; tests beside each file.
-- [ ] Change: The player follows the design that Brian picks in the prototype round. The player is a full-screen layer on the ui-sdk dialog, through its wrapper. The address `/?wrapped=league` opens the league deck, and `/?wrapped=<roster_id>` opens the deck of that roster. The player follows the rules of "What changes". On a tablet and a desktop the deck is a 9:16 card in the middle of a dim backdrop. Each card type has its own layout and its own entry motion. With reduced motion, a card fades and nothing moves. The player loads only when a deck opens. The package imports only the design and the league packages. The builder uses the skills of the design bar: `transitions-dev`, `transitions-polish`, `apple-design`, `animate`, `emil-design-eng`, `make-interfaces-feel-better`, `critique`, and `polish`.
+- [ ] Change: The player follows the design that Brian picks in the prototype round. Every part of the player uses ui-sdk through its wrapper (ADR 0037). A part that ui-sdk lacks is built from `@ui-sdk/core`. The player is a full-screen layer on the ui-sdk dialog. The address `/?wrapped=league` opens the league deck, and `/?wrapped=<roster_id>` opens the deck of that roster. The player follows the rules of "What changes". On a tablet and a desktop the deck is a 9:16 card in the middle of a dim backdrop. Each card type has its own layout and its own entry motion. With reduced motion, a card fades and nothing moves. The player loads only when a deck opens. The package imports only the design and the league packages. The builder uses the skills of the design bar: `transitions-dev`, `transitions-polish`, `apple-design`, `animate`, `emil-design-eng`, `make-interfaces-feel-better`, `critique`, and `polish`.
 - [ ] Result: a reader with the link plays a deck to its end, or moves through it by tap, key, or swipe.
 - [ ] Unit: Tests check the time of a card, the next and the back tap, the pause on a press, the close by Esc, the last card, reduced motion, and an unknown roster id.
 - [ ] Live:
@@ -218,7 +219,7 @@ Then: the first load shows the Announcement with "Your 2026 Wrapped" and "League
 
 ## What stays unproven
 
-1. The real prose. Each test runs with no model key, so each card has its template text. Brian can run `make -C apps/pipeline wrapped CLIENT=cpc SEASON=2025` with the key on before PR-3 merges, to read real cards. The estimate is about $5 to $10 per client, from the price of the writer and about 26 decks per client with a verifier call each. The build prints the real cost.
+1. Whether the voice reads well to the league. AT-5 gives real text through `claude -p`, and Brian reads it before PR-3 merges. No test can judge the voice.
 2. The real 2026 decks. Week 17 ends about 2027-01-04, and the test season is 2025. The weeks 15 to 17 of 2026 have no score yet.
 3. The test season reads 2025 player teams of today, so no test checks a team name of a player.
 4. The feel of the motion on a real iPhone. `bin/verify` drives WebKit at the phone size, but Brian checks the first real deck on his phone.
