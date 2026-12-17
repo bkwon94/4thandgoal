@@ -1,5 +1,5 @@
-PLAN.md: 4726213db2453c40518df989fb80388a3968c200
+PLAN.md: 49edcfc87ee8dcf5c4457e9d89e21c38f6142cd9
 
 Test verdicts
 AT-15: PASS
-AT-16: FAIL The answer says "Who merges: only you." and never names Brian, so the files do not show a merge by Brian as the Then line asks.
+AT-16: PASS
