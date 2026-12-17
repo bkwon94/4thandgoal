@@ -23,6 +23,8 @@ export default defineConfig({
   use: {
     ...devices["Desktop Chrome"],
     reducedMotion: "reduce",
+    screenshot: "only-on-failure",
+    trace: "retain-on-failure",
   },
   projects: [
     {

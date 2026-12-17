@@ -31,6 +31,8 @@ REASONS = {
                                                    "the full site suite.",
     "apps/site/scripts/typecheck.test.mjs": "It reads apps/site/package.json, which runs the full site suite, and "
                                             "a temp folder that it writes.",
+    "apps/site/scripts/playwright-shard.test.mjs": "It reads .github/workflows/check.yml, which runs the full site "
+                                                   "suite.",
 }
 RULE = ("Rule: each site test that reads files with fs has an entry in READERS of scripts/path_readers.py, because "
         "Bun --changed cannot see the read (.scratch/fast-loop/PRD.md, the select rule).")

@@ -5,6 +5,8 @@ import { shardOfEnv } from "./playwright-shard.mjs";
 import { inShard, serialUnitOf, testTime, UNKNOWN_MS } from "./playwright-shard-reporter.mjs";
 import { timingsOf } from "./playwright-timings.mjs";
 import TIMINGS from "../playwright-timings.json";
+import { readFileSync } from "node:fs";
+import { YAML } from "bun";
 
 describe("the shard of a Playwright run", () => {
   it("is null when PLAYWRIGHT_SHARD is not set or empty, so a local run takes every test", () => {
@@ -183,5 +185,39 @@ describe("the split of the real browser check", () => {
       }
     }
     expect(Math.max(...totals) - Math.min(...totals)).toBeLessThanOrEqual(10_000);
+  });
+});
+
+describe("the proof of a failed browser test", () => {
+  const workflow = YAML.parse(
+    readFileSync(new URL("../../../.github/workflows/check.yml", import.meta.url), "utf8"),
+  );
+  const steps = workflow.jobs["site-browser"].steps;
+  const upload = steps.find((step) => step.uses === "actions/upload-artifact@v7");
+
+  it("keeps a screenshot and a trace of each failed test, and nothing of a passed test", async () => {
+    const config = await configWithShard("1/4");
+    expect(config.use.screenshot).toBe("only-on-failure");
+    expect(config.use.trace).toBe("retain-on-failure");
+  });
+
+  it("goes up from a failed job of CI as one artifact per shard for 7 days", async () => {
+    const config = await configWithShard("1/4");
+    expect(upload).toMatchObject({
+      if: "failure()",
+      with: {
+        name: "playwright-results-${{ matrix.shard }}",
+        path: `apps/site/${config.outputDir ?? "test-results"}/`,
+        "if-no-files-found": "ignore",
+        "retention-days": 7,
+      },
+    });
+    expect(upload["continue-on-error"]).toBeUndefined();
+  });
+
+  it("goes up after the browser half runs", () => {
+    const browserHalf = steps.findIndex((step) => step.run === "make check-site-browser");
+    expect(browserHalf).toBeGreaterThan(-1);
+    expect(steps.indexOf(upload)).toBeGreaterThan(browserHalf);
   });
 });

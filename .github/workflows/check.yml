@@ -322,6 +322,15 @@ jobs:
       - name: Run the browser half of the site check
         run: make check-site-browser
 
+      - name: Keep the Playwright results of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-results-${{ matrix.shard }}
+          path: apps/site/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
       # The builds of the season states need no shard, so shard 1 runs them once.
       - name: Build the site of cpc on each season state
         if: matrix.shard == 1
