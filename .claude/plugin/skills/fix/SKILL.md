@@ -66,7 +66,7 @@ A `STUCK` reply stops the run. Tell Brian the reason. A `TOO LARGE` reply stops 
 
 ## Step 3: the smoke run
 
-Skip this step when the diff has no change under `apps/site/` or `apps/api/`.
+Skip the smoke run when the diff has no change under `apps/site/` or `apps/api/`.
 
 1. Pick the features with `bin/verify pick --base main` in the worktree.
 2. Source `~/.secrets` in the same shell for a feature that calls Claude. Never print a key.
@@ -74,12 +74,29 @@ Skip this step when the diff has no change under `apps/site/` or `apps/api/`.
    The run uses the live instance when Doctor is green, so it builds nothing. Otherwise it launches its own instance and stops it.
 4. A red smoke run gets one fix round from a fresh builder. A second red run stops the run. Tell Brian the log.
 
+Then run the property run, after the smoke run and before the PR (ADR 0049). Run one property run at a time.
+
+1. Run `git diff --name-only main...HEAD -- apps/site 'packages/*/site' apps/api` in the worktree. An empty output skips the property run.
+2. Run `bin/verify property-run --out <scratch>/property/desktop --time 3m`. One trace is 20 to 30 MB.
+3. Then run `bin/verify property-run --out <scratch>/property/phone --time 3m --width 390 --height 660`.
+4. A clean run prints `Property run: <N> states, 0 violations`, then a last line that starts with `ok:`.
+5. Keep each `run.log` out of the repo, because it holds team names. Never commit a `run.trace`.
+
+A red property run stops the run before the PR. Read the trace with `bombadil browser inspect <scratch>/property/<size>/run.trace`
+from `apps/site`. Follow the same actions on `main`.
+
+- If the diff caused the fault, a fresh builder fixes it and adds one fixed test. A property run after the fix proves the fix.
+- If `main` has the same fault, file it in the queue section `Bugs` with `python3 scripts/queue.py add`, and tell Brian.
+
+A second property run with no fix is never the answer to a red run. No CI job runs it, because a run has no seed (ADR 0049).
+
 ## Step 4: the PR
 
 1. Push the branch with `git push -u origin <branch>`.
 2. Write the body in `<scratch>`, per `opening-a-pr.md`. Put the root cause under `## Why`.
 3. Under `## Verification`, quote the failed output before the fix, and the passed output after the fix, from the same command.
    Name the command, and the SHA of the commit. Add the last line of `smoke.log` and the features that ran, if step 3 ran.
+   Add the line `Property run:` and the last line of each property run, if it ran. Add no other line of a `run.log`.
 4. Run `python3 scripts/names.py <body file> "<title>"`. It must pass.
 5. Run `gh pr create --base main --head <branch> --title "<title>" --body-file <body file>`.
 6. Run `gh pr checks <PR number> --watch`. On a red check, read the raw job log first. Fix the cause in a new commit, then push.

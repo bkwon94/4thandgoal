@@ -1,0 +1,8 @@
+$ rg -n 'bin/verify property-run' .claude/plugin/skills/build/SKILL.md .claude/plugin/skills/fix/SKILL.md
+--- stdout
+.claude/plugin/skills/build/SKILL.md:117:3. Run `bin/verify property-run --out <tmp>/desktop --time 3m`.
+.claude/plugin/skills/build/SKILL.md:118:4. Then run `bin/verify property-run --out <tmp>/phone --time 3m --width 390 --height 660`.
+.claude/plugin/skills/fix/SKILL.md:80:2. Run `bin/verify property-run --out <scratch>/property/desktop --time 3m`. One trace is 20 to 30 MB.
+.claude/plugin/skills/fix/SKILL.md:81:3. Then run `bin/verify property-run --out <scratch>/property/phone --time 3m --width 390 --height 660`.
+--- stderr
+exit code: 0

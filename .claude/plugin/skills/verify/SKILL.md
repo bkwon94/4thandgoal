@@ -161,7 +161,8 @@ cause, with the label of the bullet. A failed size gets `fail-<width>-light.png`
 
 A property run lets Bombadil explore the site with random actions, and checks each property of
 `apps/site/properties/spec.ts` in each state. It adds to the smoke run, and does not replace it: Bombadil drives
-Chromium only. It gates no PR (ADR 0044). Run it by hand, after the smoke run.
+Chromium only. Step 5 of `4ag:build` and step 3 of `4ag:fix` run it after the smoke run, at the desktop size and
+at 390x660, when the diff changes the site or the API. A red run stops the section. No CI job runs it (ADR 0049).
 
 1. Run `bin/verify property-run --out <out> --time 3m`. Use a temp folder outside the repo as `<out>`, because one trace is 20 to 30 MB. Never commit a trace.
 2. Read the last lines. `Property run: <N> states, 0 violations`, then a last line that starts with `ok:`, is a clean run.

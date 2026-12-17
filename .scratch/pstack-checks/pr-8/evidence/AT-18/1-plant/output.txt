@@ -1,0 +1,4 @@
+$ sed -i '' '/bin\/verify property-run/d' .claude/plugin/skills/fix/SKILL.md
+--- stdout
+--- stderr
+exit code: 0

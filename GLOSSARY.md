@@ -1443,7 +1443,7 @@ One run of `bin/verify smoke` that drives the recipe of each feature that a chan
 _Avoid_: Smoke test, verify step, sanity check, manual test
 
 **Property run**:
-One run of `bin/verify property-run`: Bombadil explores the built site of one client with random actions for a time limit, and checks each property of `apps/site/properties/spec.ts` in each state. It calls no model and gates no PR (ADR 0044).
+One run of `bin/verify property-run`: Bombadil explores the built site of one client with random actions for a time limit, and checks each property of `apps/site/properties/spec.ts` in each state. It calls no model. `4ag:build` and `4ag:fix` run it two times after the smoke run of a change to the site or the API, and a red run stops the section. No CI job runs it (ADR 0049).
 _Avoid_: Fuzz run, monkey test, chaos test
 
 **Upkeep run**:

@@ -1,0 +1,5 @@
+$ git checkout .claude/plugin/skills/fix/SKILL.md
+--- stdout
+--- stderr
+Updated 1 path from the index
+exit code: 0

@@ -1,0 +1,20 @@
+$ /usr/bin/time -p env -u ANTHROPIC_API_KEY -u TYPESAFE_API_KEY bin/verify property-run --out /private/tmp/claude-503/s/263619094909/scratchpad/pr-8/at19/desktop --time 3m
+--- stdout
+property-run: the API of the run has no model key
+properties: noConsoleErrors, noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections, noBlankValueText, noRivalOrInternalNameText, noNegativeRecordOrPercentOutOfRange, oneHeadingOnEachPageButHome, weekPageTitleMatchesItsUrl, noRawErrorText, noOverlappingText, noSidewaysScroll, noBrokenImage, noCoveredButton, busyPartLeavesItsBusyStateWithin30Seconds, sheetClosesAfterAClickOnItsCloseControl, eachPageShowsTheKeptTeam, reloadKeepsTheUrlAndTheTeam, atMostOneDialogIsOpen, backAfterALinkReturnsToTheUrlBefore
+launch cpc: site http://127.0.0.1:60248, API http://127.0.0.1:60249
+build cpc: 13.5 s
+build cpc: Trades closed
+ok: cpc is live in 13.7 s. Site http://127.0.0.1:60248, API http://127.0.0.1:60249
+Property run: 1344 states, 0 violations
+stopped site: pid 90601
+stopped API: process group 90021
+port 60248 (site): free
+port 60249 (API): free
+ok: the instance of cpc is stopped, and each proof file stays
+ok: the property run of cpc is clean: 1344 states, 0 violations. See /private/tmp/claude-503/s/263619094909/scratchpad/pr-8/at19/desktop/run.log.
+--- stderr
+real 196.14
+user 163.44
+sys 26.02
+exit code: 0

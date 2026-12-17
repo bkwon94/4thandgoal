@@ -68,3 +68,4 @@ An ADR from 0022 on has one number, so it needs no map. Some numbers hold more t
 | 0045 | [The current season is the newest season with a published week](0045-the-current-season-is-the-newest-season-with-a-published-week.md) |
 | 0046 | [A daily job runs the upkeep skills](0046-a-daily-job-runs-the-upkeep-skills.md) |
 | 0047 | [A week edition is one ordered list of chapters](0047-a-week-edition-is-one-ordered-list-of-chapters.md) |
+| 0049 | [A property run is a required step of the build and the fix](0049-a-property-run-is-a-required-step-of-the-build-and-the-fix.md) |
