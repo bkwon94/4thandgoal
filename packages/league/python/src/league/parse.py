@@ -147,6 +147,15 @@ def _pairs(entries: Sequence[RawMatchup | SchedulePair]) -> list[tuple[int, int]
     return [tuple(sorted(groups[mid])) for mid in sorted(groups) if len(groups[mid]) == 2]
 
 
+def regular_week_opponent(entries: Sequence[RawMatchup], roster_id: int) -> int | None:
+    """The other roster of the Sleeper pair of `roster_id`, or None. Only a regular week pairs by the Sleeper pair: a
+    playoff week pairs by the game of the bracket."""
+    pair = next((pair for pair in _pairs(entries) if roster_id in pair), None)
+    if pair is None:
+        return None
+    return pair[1] if pair[0] == roster_id else pair[0]
+
+
 def _next_round(raw: RawWeek, week: int) -> int | None:
     """The bracket round of next week, or None when next week is a regular week."""
     start = raw.league.settings.playoff_week_start
