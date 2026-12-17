@@ -1,0 +1,5 @@
+$ node scripts/script-test-rule.mjs
+--- stdout
+ok: 6 scripts, 0 offenses
+--- stderr
+exit code: 0

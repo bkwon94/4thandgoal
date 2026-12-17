@@ -1,0 +1,20 @@
+$ env -u ANTHROPIC_API_KEY claude -p 'How does an idea reach main in this repo? Who merges? Which command runs before each commit?'
+--- stdout
+**Idea to `main`:**
+
+1. Run `4ag:plan <outcome statement>`. It writes `.scratch/<feature>/PLAN.md` with one section per PR, then stops for your one go.
+2. Run `4ag:build <feature>`. Each section gets its own branch, worktree, and PR to `main`. The build records the evidence and does the smoke run.
+3. A fresh subagent, the Judge, gives PASS, FAIL, or BLOCKED for each test in `VERDICTS.md`.
+4. Run `4ag:babysit <PR number>`, one round per run. The check `verdict` passes when each test has PASS and you gave no FAIL.
+5. Squash merge the PR.
+
+A bug or a small change skips the plan. `4ag:fix <description or queue task>` opens one green PR with the red and green proof. It has no Judge and no check `verdict`.
+
+**Who merges:** only you. No agent merges.
+
+**Before each commit:** the prek hook runs `make check-fast STAGED=1`. Never use `--no-verify`.
+
+Source: `AGENTS.md`, sections "The flow" and "Commits". ADR 0042 sets the flow.
+--- stderr
+Warning: Code Mode (experimental) isn't available: claude -p and Agent SDK apps get it only when CLAUDE_CODE_EXPERIMENTAL_CODE_MODE is in the env block of --settings (the SDK's settings option). Starting with the ordinary tools.
+exit code: 0

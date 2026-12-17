@@ -1,0 +1,30 @@
+- Root: the three apps, the workspaces, and the install commands. A fresh session needs them to start, and no check names them.
+- Root: the Style section. It is a policy for each output, and no check reads prose style.
+- Root: the Records section. It points to `GLOSSARY.md` and `docs/adr/`, and no check holds the one-meaning rule.
+- Root: the flow of ADR 0042 and the steps of `4ag:plan`, `4ag:build`, `4ag:babysit`, and `4ag:fix`. The task says to keep the flow, and AT-16 asks for it.
+- Root: Brian merges each PR, and no agent merges. A rule of merge, kept by the task.
+- Root: the Tracker, Where the work sits, and Upkeep sections. They are pointers of operation that no check holds.
+- Root: the rule table and its intro. The task keeps the table, and `scripts/rule-table-rule.mjs` reads it. Each row stays in its place.
+- Root: a flaky test gets a fix of its cause or a delete, never a second run. No check holds a second run by hand.
+- Root: the prek hook runs `make check-fast STAGED=1` before each commit. AT-16 asks a fresh session for this command.
+- Root: never commit with `--no-verify`. A rule of risk that no check can hold.
+- Pipeline: the purpose and the pointer to the root text. A fresh session needs the shape of the app.
+- Pipeline: the commands `make help`, `make install`, `make check`, `make build`, `make publish`, and the local API. The task keeps the commands.
+- Pipeline: `make publish` commits three folders and pushes `main`, and the Publish rule. Rules of push and data, kept by the task.
+- Pipeline: the six steps of the Pipeline section. No check holds the order of the steps as text.
+- Pipeline: run a `live` test on purpose with `uv run pytest -m live`, and run `make check` before a merge. Commands of operation.
+- Pipeline: name a rule test `tests/test_rule_<topic>.py`. No check fails on a rule test with another name.
+- Pipeline: the Triage labels and the Domain docs. The root text does not name `docs/agents/triage-labels.md` or `docs/agents/domain.md`.
+- Site: the purpose, and each command name with its env values. The task keeps the commands.
+- Site: the tests read the generated files, so build first. No check gives this order.
+- Site: `bunfig.toml` does not read `isolate`, so a direct `bun test` call needs the flag. A fact of an outside tool for a direct call.
+- Site: CI sets `BUN_TEST_BASE` on a PR only. The holder in `.github/workflows/check.yml` is an output of a job, and I did not prove the PR-only part.
+- Site: run `check:export` and `check:floor` after `pnpm build` with the same `CLIENT`. An order of operation.
+- Site: the property run text on `properties/spec.ts`, pure functions, the norcal example of `--grade`, the exit 1, the temp folder outside the repo, and ADR 0044. Operation and risk that the help does not hold.
+- Site: the CLI verify text on `bin/verify help`, `.verify/`, the evidence of a site test, the handle form, the cleanup of only what the CLI started, the `ok:`, `fail:`, and `next:` lines, the code path, Node 24, uv, and one instance. The help does not hold each one, or the rule is one of risk.
+- Site: the `pnpm check` text. `apps/site/scripts/build-each-client.mjs` does not name the grade-bar run, so I am not sure of the holder.
+- Site: no check runs `pnpm perf:launch` or the property run. A fact of policy.
+- Site: the `--no-script` flag reason and the Bun version. Facts of an outside tool.
+- Site: the refresh commands of `bun-test-timings.json` and `playwright-timings.json`, `LINT_FILES`, `FMT_FILES`, and `BUN_TEST_WORKERS`. Commands.
+- Site: the rules of a `bun test` test, the fetch stub, `stubPhone`, and the happy-dom gaps against jsdom. Judgment for a test writer that no check holds.
+- Site: the Rules section on `pnpm install`, the schema owner (ADR 0013), and the `GENERATED` files. The generated files are not tracked, so no check sees a hand edit.
