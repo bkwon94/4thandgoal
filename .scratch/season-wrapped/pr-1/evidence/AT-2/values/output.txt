@@ -1,0 +1,12 @@
+$ python3 -c 'import json, sys; f = json.load(open(sys.argv[1]))['\''league'\'']; d = f['\''draft'\'']; print('\''draft type:'\'', d['\''draft_type'\'']); [print(kind, t['\''player'\'']['\''name'\''], '\''round'\'', t['\''round'\''], '\''pick'\'', t['\''pick'\''], '\''price'\'', t['\''price'\'']) for kind in ('\''steals'\'', '\''busts'\'') for t in d[kind]]; print('\''trades:'\'', f['\''trades'\'']['\''count'\''])' clients/norcal/build/2026/wrapped-facts.json
+--- stdout
+draft type: snake
+steals Matthew Golden round 9 pick 2 price None
+steals Braelon Allen round 13 pick 1 price None
+steals Jakobi Meyers round 10 pick 10 price None
+busts A.J. Brown round 2 pick 5 price None
+busts De'Von Achane round 2 pick 2 price None
+busts Jeremiyah Love round 3 pick 8 price None
+trades: 4
+--- stderr
+exit code: 0

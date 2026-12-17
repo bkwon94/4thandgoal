@@ -1,0 +1,4 @@
+$ rm clients/cpc/build/2025/wrapped-facts.json
+--- stdout
+--- stderr
+exit code: 0
