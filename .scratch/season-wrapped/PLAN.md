@@ -69,7 +69,7 @@ The design of the cards and the voice of the text are open until the prototype r
 | PR-4 | The story player | PR-3 | Brian reads it before the merge: it adds a new interaction |
 | PR-5 | The Wrapped home replaces the home page after the season | PR-4 | Brian reads it before the merge: it replaces the home page and the menu |
 
-After the publish, the season is over, and most of the site has no more use. So the Wrapped home replaces the home page and the front door until the first week of the next season. The menu keeps only Home, the weekly reports, and Managers. The labels are plain and generic, such as "Your 2026 Wrapped". Brian set this on 2026-12-17.
+After the publish, the season is over, and most of the site has no more use. So the Wrapped home replaces the home page and the front door until the first week of the next season. The menu keeps only Home, the weekly reports, and Managers. The labels are plain: "Your 2026 Fantasy Season Wrapped", and the league name, such as "2026 Cornerstone League Wrapped". Brian set this on 2026-12-17.
 
 The five PRs are one stack. Each PR uses the code of the PR before it.
 
@@ -211,19 +211,19 @@ Then: on each card no text box overlaps another, and no text leaves the card.
 
 - [ ] Depends on: PR-4
 - [ ] Files: `apps/site/src/app/page.tsx`, `front-page.tsx`, and a new Wrapped home beside them; `apps/site/src/app/site-pages.ts`; `apps/site/scripts/client-build.mjs`, for the menu and the routes; `apps/site/src/app/_routes/managers/manager-page.tsx`; `packages/wrapped/site/`; tests beside each file.
-- [ ] Change: When the current season has `wrapped.json`, `/` is the Wrapped home, and the front door and its ask box do not show. The Wrapped home has two large buttons with plain labels: "Your <season> Wrapped" and "League <season> Wrapped". The button of Your team opens the deck of Your team. With no Your team, the team picker opens first. The menu keeps Home, the weekly reports, and Managers. It drops the front door, the Trade Analyzer, Power Rankings, and The Race. Each manager page gets the button "Your <season> Wrapped" for that manager. The last card of the league deck offers the deck of Your team. The Wrapped home stays until the first week of the next season publishes. Then the current season changes (ADR 0045), and `/` is the front door again. A season with no `wrapped.json` keeps the home and the menu of today.
+- [ ] Change: When the current season has `wrapped.json`, `/` is the Wrapped home, and the front door and its ask box do not show. The Wrapped home has two large buttons: "Your <season> Fantasy Season Wrapped" and "<season> <league name> Wrapped", such as "2026 Cornerstone League Wrapped". The league name comes from the client brand, with no space at either end. The button of Your team opens the deck of Your team. With no Your team, the team picker opens first. The menu keeps Home, the weekly reports, and Managers. It drops the front door, the Trade Analyzer, Power Rankings, and The Race. Each manager page gets the button "Your <season> Fantasy Season Wrapped" for that manager. The last card of the league deck offers the deck of Your team. The Wrapped home stays until the first week of the next season publishes. Then the current season changes (ADR 0045), and `/` is the front door again. A season with no `wrapped.json` keeps the home and the menu of today.
 - [ ] Result: after the publish, the site opens on the Wrapped home, and each manager is one tap from their own deck.
 - [ ] Unit: Tests check the home with and without `wrapped.json`, the team picker with no Your team, the menu of each state, the button of the manager page, and the return of the front door when a week of the next season publishes.
 - [ ] Live:
 
 AT-10: The Wrapped home opens the deck of Your team
 Flow: Front door
-When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/` at the size phone. Tap "Your 2025 Wrapped". Pick the team of dkim475 in the team picker.
-Then: the page shows "Your 2025 Wrapped" and "League 2025 Wrapped", and no ask box. After the pick, the first card names the team of dkim475 and the record 6-8.
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open `/` at the size phone. Tap "Your 2025 Fantasy Season Wrapped". Pick the team of dkim475 in the team picker.
+Then: the page shows "Your 2025 Fantasy Season Wrapped" and "2025 Cornerstone League Wrapped", and no ask box. After the pick, the first card names the team of dkim475 and the record 6-8.
 
 AT-11: A manager page opens the deck of its manager
 Flow: Managers
-When: run `bin/verify launch --client cpc --season-state playoff-17`. Open the manager page of jkwak03 at the size tablet-wide. Tap "Your 2025 Wrapped".
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open the manager page of jkwak03 at the size tablet-wide. Tap "Your 2025 Fantasy Season Wrapped".
 Then: the deck opens, and its playoffs card shows the title win, 143.92 to 80.04.
 
 AT-12: The menu of the Wrapped home holds only what still has a use
