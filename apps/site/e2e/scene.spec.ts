@@ -121,21 +121,51 @@ const frameOf = (page: Page) =>
 const stateOf = (page: Page) => page.locator(CANVAS).getAttribute("data-scene-state");
 const labelOf = (page: Page) => page.locator(CANVAS).getAttribute("data-scene-label");
 
-async function recordSceneTimes(page: Page): Promise<void> {
+type SceneRecord = {
+  states: string[];
+  times: Record<string, number>;
+  early: { state: string; frame: string } | null;
+};
+
+async function recordScene(page: Page): Promise<void> {
   await page.addInitScript(() => {
-    const times: Record<string, number> = {};
-    (window as unknown as { sceneTimes: typeof times }).sceneTimes = times;
+    const record: SceneRecord = { states: [], times: {}, early: null };
+    (window as unknown as { sceneRecord: SceneRecord }).sceneRecord = record;
     new MutationObserver((changes) => {
       for (const change of changes) {
-        const state = (change.target as HTMLElement).dataset.sceneState;
-        if (state) times[state] ??= performance.now();
+        const canvas = change.target as HTMLCanvasElement;
+        const state = canvas.dataset.sceneState;
+        if (!state || state === record.states.at(-1)) continue;
+        record.states.push(state);
+        if (state === "settle" && record.times.settle === undefined) {
+          const early = Number(canvas.dataset.sceneStart) + 400;
+          setTimeout(() => {
+            record.early = { state: canvas.dataset.sceneState!, frame: canvas.toDataURL() };
+          }, early - performance.now());
+        }
+        record.times[state] ??= performance.now();
       }
     }).observe(document, { subtree: true, attributeFilter: ["data-scene-state"] });
   });
 }
 
-const sceneTimes = (page: Page) =>
-  page.evaluate(() => (window as unknown as { sceneTimes: Record<string, number> }).sceneTimes);
+const sceneRecord = (page: Page) =>
+  page.evaluate(() => (window as unknown as { sceneRecord: SceneRecord }).sceneRecord);
+
+async function tapInFirstSettle(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    new MutationObserver((changes, observer) => {
+      const canvas = changes[0].target as HTMLCanvasElement;
+      if (canvas.dataset.sceneState !== "settle") return;
+      observer.disconnect();
+      (window as unknown as { tapState: string }).tapState = canvas.dataset.sceneState;
+      const box = canvas.getBoundingClientRect();
+      const at = { clientX: box.x + 10, clientY: box.bottom - 10, pointerId: 1, bubbles: true };
+      canvas.dispatchEvent(new PointerEvent("pointerdown", at));
+      canvas.dispatchEvent(new PointerEvent("pointerup", at));
+    }).observe(document, { subtree: true, attributeFilter: ["data-scene-state"] });
+  });
+}
 
 const entryOf = async (page: Page): Promise<number> =>
   Number(await page.locator(CANVAS).getAttribute("data-scene-start"));
@@ -317,18 +347,16 @@ test.describe(`the scene of the week page of ${CLIENT}, with motion`, () => {
     { tag: "@timing" },
     async ({ page }) => {
       await page.setViewportSize(PHONE);
-      await recordSceneTimes(page);
+      await recordScene(page);
       await openWeek(page);
-      await expect.poll(async () => (await sceneTimes(page)).settle).toBeGreaterThan(0);
-      const entry = await entryOf(page);
-      await page.waitForFunction((at) => performance.now() >= at + 400, entry);
-      expect(await stateOf(page)).toBe("settle");
-      const moving = await frameOf(page);
       await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-state", "rest", {
         timeout: 5000,
       });
-      expect(await frameOf(page)).not.toBe(moving);
-      expectSettleTime((await sceneTimes(page)).rest - entry);
+      const record = await sceneRecord(page);
+      expect(record.states).toEqual(["idle", "settle", "rest"]);
+      expect(record.early?.state).toBe("settle");
+      expect(await frameOf(page)).not.toBe(record.early?.frame);
+      expectSettleTime(record.times.rest - (await entryOf(page)));
     },
   );
 
@@ -348,6 +376,7 @@ test.describe(`the scene of the week page of ${CLIENT}, with motion`, () => {
     page,
   }) => {
     await page.setViewportSize(PHONE);
+    await recordScene(page);
     await openWeek(page);
     await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-state", "rest", {
       timeout: 5000,
@@ -355,21 +384,21 @@ test.describe(`the scene of the week page of ${CLIENT}, with motion`, () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(300);
     await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-state", "settle");
-    await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-state", "rest", {
-      timeout: 5000,
-    });
+    await expect
+      .poll(async () => (await sceneRecord(page)).states, { timeout: 5000 })
+      .toEqual(["idle", "settle", "rest", "settle", "rest"]);
   });
 
   test("ignores a tap during the settle, as the selection waits for rest", async ({ page }) => {
     await page.setViewportSize(PHONE);
+    await tapInFirstSettle(page);
     await openWeek(page);
-    await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-state", "settle");
-    const box = (await page.locator(CANVAS).boundingBox())!;
-    await page.mouse.click(box.x + 10, box.y + box.height - 10);
     await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-state", "rest", {
       timeout: 5000,
     });
+    expect(await page.evaluate(() => (window as unknown as { tapState: string }).tapState)).toBe(
+      "settle",
+    );
     await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-label", restLabel);
   });
 });
