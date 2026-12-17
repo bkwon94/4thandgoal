@@ -18,10 +18,13 @@ to make the run a step of `4ag:build` and `4ag:fix`.
    after the other. The cost: about 385 s for each section.
 2. **Only a change of the site or the API starts them.** The condition is the command
    `git diff --name-only <base>...HEAD -- apps/site 'packages/*/site' apps/api`. An empty output skips the runs.
-3. **A red run stops the section before the Judge and the PR.** The orchestrator reads the trace with
-   `bombadil browser inspect` and follows the same actions on `main`. A fault of the diff gets a fix by a fresh
-   builder and one fixed test, and a run after the fix proves it. A fault that `main` also has goes to the queue
-   section `Bugs`, and Brian hears of it. A second run with no fix is never the answer to a red run.
+3. **A red run stops the section before the Judge and the PR, unless `main` has the same fault.** The orchestrator
+   reads the trace with `bombadil browser inspect` and follows the same actions on `main`. If `main` does not show
+   the fault, the section stays stopped. A fault of the diff gets a fix by a fresh builder and one fixed test, and a
+   run after the fix proves it. If `main` shows the same fault, the orchestrator files it in the queue section `Bugs`
+   and tells Brian. Then the section or the run of the fix goes on, and the PR body names the fault. Brian decided
+   this on 2026-12-16, because the diff did not cause the fault, so it must not block the PR. A second run with no
+   fix is never the answer to a red run.
 4. **The proof stays small.** `4ag:build` commits each `run.log` in `evidence/property/` of its run folder.
    `4ag:fix` puts the line `Property run:` and the last line of each run in the PR body, and no other line,
    because `run.log` holds team names. No skill commits a trace.

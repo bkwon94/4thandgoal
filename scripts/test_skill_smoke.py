@@ -233,12 +233,19 @@ class PropertyRunStepTest:
         self.assertRegex(step, r"(?i)second property run with no fix")
         self.assertIn("`Bugs`", step)
 
+    def test_a_red_property_run_goes_on_when_main_has_the_same_fault(self):
+        step = self.step()
+        self.assertRegex(step, r"If `main` shows the same fault, file it[^\n]*`python3 scripts/queue\.py add`, and tell Brian")
+        self.assertRegex(step, rf"Then the {self.unit} goes on")
+        self.assertRegex(step, rf"If `main` does not show the fault[^\n]*The {self.unit} stays stopped")
+
     def test_no_trace_of_a_property_run_goes_in_the_repo(self):
         self.assertRegex(self.step(), r"Never commit [^\n]*run\.trace")
 
 
 class BuildPropertyRunTest(PropertyRunStepTest, unittest.TestCase):
     base = "<base>"
+    unit = "section"
 
     def step(self) -> str:
         return text(BUILD / "SKILL.md").split("## Step 5: the smoke run", 1)[1].split("\n## ", 1)[0]
@@ -246,12 +253,16 @@ class BuildPropertyRunTest(PropertyRunStepTest, unittest.TestCase):
     def test_a_red_property_run_stops_the_section_before_the_judge(self):
         self.assertRegex(self.step(), r"(?i)red property run stops the section before the Judge")
 
+    def test_the_pr_body_names_the_fault_that_main_also_has(self):
+        self.assertIn("The PR body names the fault that `main` also has", self.step())
+
     def test_the_build_commits_each_run_log_of_the_property_run(self):
         self.assertIn(".scratch/<run>/evidence/property/", self.step())
 
 
 class FixPropertyRunTest(PropertyRunStepTest, unittest.TestCase):
     base = "main"
+    unit = "run"
 
     def step(self) -> str:
         return text(FIX / "SKILL.md").split("## Step 3: the smoke run", 1)[1].split("\n## ", 1)[0]
@@ -263,6 +274,18 @@ class FixPropertyRunTest(PropertyRunStepTest, unittest.TestCase):
         pr = text(FIX / "SKILL.md").split("## Step 4: the PR", 1)[1].split("\n## ", 1)[0]
         self.assertIn("Property run:", pr)
         self.assertRegex(pr, r"last line of each property run")
+
+    def test_the_pr_body_names_the_fault_that_main_also_has_with_no_team_name(self):
+        pr = text(FIX / "SKILL.md").split("## Step 4: the PR", 1)[1].split("\n## ", 1)[0]
+        self.assertRegex(pr, r"Name the fault that `main` also has[^\n]*no team name")
+
+
+class PropertyRunAdrTest(unittest.TestCase):
+    def test_decision_3_lets_the_section_go_on_when_main_has_the_same_fault(self):
+        adr = text(REPO / "docs" / "adr" / "0049-a-property-run-is-a-required-step-of-the-build-and-the-fix.md")
+        decision = adr.split("3. **", 1)[1].split("\n4. **", 1)[0]
+        self.assertIn("the section or the run of the fix goes on", decision)
+        self.assertIn("the section stays stopped", decision)
 
 
 class VerifyPropertyRunTest(unittest.TestCase):
