@@ -209,7 +209,7 @@ Then: on each card no text box overlaps another, and no text leaves the card.
 
 - [ ] Depends on: PR-4
 - [ ] Files: `apps/site/src/app/front-page.tsx` and the home of the front door; `apps/site/src/app/use-announcement.ts`; `apps/site/src/app/_routes/managers/manager-page.tsx`; `packages/wrapped/site/`; tests beside each file.
-- [ ] Change: When the published season has `wrapped.json`, the home page shows a banner. The banner leads with a hook: one real fact of Your team that makes the reader want to watch, such as the record, a collapse, or the best performance, beside the team avatar. With no Your team, the hook is a fact of the league, such as the champion. The banner has two buttons, one for Your team and one for the league. The site copy never says "deck". The builder writes three versions of the hook and the button labels, and Brian picks one at the review of this PR. "Your 2026 Wrapped" opens the deck of Your team. With no Your team, the team picker opens first. The Announcement opens once per browser with the same two buttons. Each manager page gets the button "Play the 2026 Wrapped", which opens the deck of that manager. The last card of the league deck offers the deck of Your team. The banner stays until the first week of the next season publishes.
+- [ ] Change: When the published season has `wrapped.json`, the home page shows a banner. The banner leads with a hook: one real fact of Your team that makes the reader want to watch, such as the record, a collapse, or the best performance, beside the team avatar. With no Your team, the hook is a fact of the league, such as the champion. The banner has two buttons, one for Your team and one for the league. The site copy never says "deck". The builder writes three versions of the hook and the button labels, and Brian picks one at the review of this PR. The button of Your team opens the deck of Your team. With no Your team, the team picker opens first. The Announcement opens once per browser with the same two buttons. Each manager page gets a Wrapped button, which opens the deck of that manager. Its label follows the pick of Brian. The last card of the league deck offers the deck of Your team. The banner stays until the first week of the next season publishes.
 - [ ] Result: a manager finds the deck from the home page, from the Announcement, or from a manager page.
 - [ ] Unit: Tests check the banner with and without `wrapped.json`, the team picker with no Your team, the Announcement once per browser, and the button of the manager page.
 - [ ] Live:
@@ -221,7 +221,7 @@ Then: the banner hook names a fact of the team of dkim475. The first card names 
 
 AT-11: A manager page opens the deck of its manager
 Flow: Managers
-When: run `bin/verify launch --client cpc --season-state playoff-17`. Open the manager page of jkwak03 at the size tablet-wide. Tap "Play the 2026 Wrapped".
+When: run `bin/verify launch --client cpc --season-state playoff-17`. Open the manager page of jkwak03 at the size tablet-wide. Tap the Wrapped button of the page.
 Then: the deck opens, and its playoffs card shows the title win, 143.92 to 80.04.
 
 AT-12: The Announcement shows once
