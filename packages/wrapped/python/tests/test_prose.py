@@ -67,7 +67,7 @@ def _passed(count: int) -> VerifyOut:
 def _write(*answers):
     writer = FakeWriter(list(answers))
     card, other = _cards()
-    run = write_deck(TEAM, [card, other], season_fact(2025, "Cornerstone League"),
+    run = write_deck(TEAM, [card, other], season_fact(2025, "Cornerstone League", 14, 17),
                      partial(claude_call, writer=writer))
     return run.cards[0], writer
 

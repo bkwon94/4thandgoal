@@ -88,9 +88,10 @@ def _week_fact(fid: str, team: Team, game: WeekScore, lead: str = "") -> Fact:
     return fact(fid, f"{lead}{text}", n, [team.team, game.opponent.team], [])
 
 
-def season_fact(season: int, league_name: str) -> Fact:
+def season_fact(season: int, league_name: str, regular_weeks: int, weeks: int) -> Fact:
     n = Nums()
-    return fact(SEASON_FACT, f"These cards tell the {n(season)} season of {league_name}.", n, [], [])
+    return fact(SEASON_FACT, f"These cards tell the {n(season)} season of {league_name}: a regular season of "
+                             f"{n(regular_weeks)} weeks, and {n(weeks)} weeks with the playoffs.", n, [], [])
 
 
 def break_facts(prefix: str, brk: BadBreak) -> list[Fact]:
@@ -151,7 +152,7 @@ def pickup_fact(fid: str, pickup: Pickup) -> Fact:
     n = Nums()
     team, player = pickup.team.team, pickup.player.name
     price = f"for ${n(pickup.bid)}" if pickup.bid else "as a free agent"
-    text = f"{team} added {player} in week {n(pickup.week)} {price}."
+    text = f"{team} added {player}, {pickup.player.position}, in week {n(pickup.week)} {price}."
     if pickup.dollars_per_point is None:
         text += f" He never started for {team}."
     else:
@@ -168,7 +169,7 @@ def draft_tile_fact(fid: str, label: str, tile: DraftTile) -> Fact:
     n = Nums()
     pos = tile.player.position
     text = (f"{label}: {tile.team.team} drafted {tile.player.name} {_cost(n, tile.price, tile.round, tile.pick)}. He was "
-            f"{n.text(f'{pos}{tile.cost_rank}')} by cost and {n.text(f'{pos}{tile.points_rank}')} by points, with "
+            f"{n.text(f'{pos}{tile.cost_rank}')} by price and {n.text(f'{pos}{tile.points_rank}')} by points, with "
             f"{n(tile.points)} points. {FATES[tile.fate]}")
     return fact(fid, text, n, [tile.team.team], [tile.player.name])
 
@@ -179,7 +180,7 @@ def pick_tile_fact(fid: str, label: str, team: Team, tile: PickTile) -> Fact:
     text = (f"{label}: {team.team} drafted {tile.player.name} {_cost(n, tile.price, tile.round, tile.pick)}. He scored "
             f"{n(tile.starter_points)} starter points for {team.team}.")
     if tile.cost_rank is not None and tile.points_rank is not None:
-        text += f" He was {n.text(f'{pos}{tile.cost_rank}')} by cost and {n.text(f'{pos}{tile.points_rank}')} by points."
+        text += f" He was {n.text(f'{pos}{tile.cost_rank}')} by price and {n.text(f'{pos}{tile.points_rank}')} by points."
     return fact(fid, f"{text} {FATES[tile.fate]}", n, [team.team], [tile.player.name])
 
 
@@ -683,7 +684,8 @@ def write_deck(team: Team | None, cards: Sequence[CardFacts], season: Fact, call
 def write_decks(league: LeagueFacts, managers: dict[int, ManagerFacts], call: ClaudeCall, *,
                 workers: int = DECK_WORKERS) -> tuple[DeckRun, list[DeckRun]]:
     """The league deck and the deck of each manager, by roster. `workers` decks write at one time."""
-    season = season_fact(league.season, league.league_name)
+    season = season_fact(league.season, league.league_name, league.numbers.regular_games * 2 // len(managers),
+                         league.last_week)
     jobs: list[tuple[Team | None, list[CardFacts]]] = [(None, league_cards(league, managers))]
     jobs += [(m.team, manager_cards(m)) for _, m in sorted(managers.items())]
     with ThreadPoolExecutor(max_workers=workers) as pool:
