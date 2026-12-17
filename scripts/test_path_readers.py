@@ -26,6 +26,9 @@ REASONS = {
     "apps/site/scripts/verify/doctor.test.mjs": "It reads only the temp folders and the temp git repo that it writes.",
     "apps/site/scripts/verify/record.test.mjs": "It reads the temp records that it writes, and the feature map of "
                                                  "verify-map/, and a path under verify-map/ runs the full set.",
+    "apps/site/src/package-boundary-rule.test.ts": "It reads .oxlintrc.json, which runs the full site suite, and the "
+                                                   "folders of packages/, and a new packages/*/site/package.json runs "
+                                                   "the full site suite.",
     "apps/site/scripts/typecheck.test.mjs": "It reads apps/site/package.json, which runs the full site suite, and "
                                             "a temp folder that it writes.",
 }

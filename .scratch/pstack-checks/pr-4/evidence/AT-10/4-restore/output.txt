@@ -1,0 +1,4 @@
+$ rm packages/week/site/chapters/planted.ts
+--- stdout
+--- stderr
+exit code: 0
