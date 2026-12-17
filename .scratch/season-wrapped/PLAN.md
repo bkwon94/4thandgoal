@@ -29,23 +29,24 @@ The league deck has 13 cards, about 105 seconds:
 | L12 | The bottom | Last place, the toilet bowl, and the two fees in cpc | Bracket path |
 | L13 | The awards | One title for each manager, and a button to the deck of Your team | List |
 
-Each manager deck has 13 cards, about 105 seconds:
+Each manager deck has 14 cards, about 112 seconds:
 
 | Card | Theme | Data | Form |
 | --- | --- | --- | --- |
 | M1 | Your season | The record, the final place, and the rank of points for | Big numbers |
 | M2 | Highs and lows | The best week and the worst week, with each score of the season | Chart of the weekly scores |
-| M3 | Close calls | Narrow wins, narrow losses, blowout wins, and blowout losses | Big numbers |
-| M4 | Luck | The record against all teams each week, the rank of points against, and the record with the best and the worst schedule of another team | Big numbers |
-| M5 | Bad breaks | Each loss by 2 points or less, each collapse, each loss with a score above the median, and each early exit with its knock-on | Game rows |
-| M6 | The swing game | The loss whose flip moves the final seed the most, and the seed it gives | Game row |
-| M7 | What could have been | The record with the best lineup each week, the points on the bench, and the bench player who would have won a loss | Big number and player tile |
-| M8 | Your draft | The three best and the three worst picks. A best pick ranks by his starter points for your team. Each pick shows his fate: stayed, traded, or dropped | Player tiles |
-| M9 | Your moves | Adds, bids won and lost, the average winning bid, the best pickup, and the drop that scored the most after it left | Big numbers and player tiles |
-| M10 | Your trades | The starter points of each side after each trade, and the trade that hurt the most | Two columns |
-| M11 | Ride or die | The player on the roster the most weeks, and the player with the most starter points | Two player tiles |
-| M12 | Your playoffs | Each playoff game and the final place | Bracket path |
-| M13 | Your title | One line that sums up the season | Big text |
+| M3 | Best performance | The best week of one player for your team: his points, the week, and the result of that game | Player tile |
+| M4 | Close calls | Narrow wins, narrow losses, blowout wins, and blowout losses | Big numbers |
+| M5 | Luck | The record against all teams each week, the rank of points against, and the record with the best and the worst schedule of another team | Big numbers |
+| M6 | Bad breaks | Each loss by 2 points or less, each collapse, each loss with a score above the median, and each early exit with its knock-on | Game rows |
+| M7 | The swing game | The loss whose flip moves the final seed the most, and the seed it gives | Game row |
+| M8 | What could have been | The record with the best lineup each week, the points on the bench, and the bench player who would have won a loss | Big number and player tile |
+| M9 | Your draft | The three best and the three worst picks. A best pick ranks by his starter points for your team. Each pick shows his fate: stayed, traded, or dropped | Player tiles |
+| M10 | Your moves | Adds, bids won and lost, the average winning bid, the best pickup, and the drop that scored the most after it left | Big numbers and player tiles |
+| M11 | Your trades | The starter points of each side after each trade, and the trade that hurt the most | Two columns |
+| M12 | Ride or die | The player on the roster the most weeks, and the player with the most starter points | Two player tiles |
+| M13 | Your playoffs | Each playoff game and the final place | Bracket path |
+| M14 | Your title | One line that sums up the season | Big text |
 
 Each card has a show rule. A card shows only when its story fits that manager. Otherwise it drops out of that deck. Examples:
 
@@ -86,7 +87,8 @@ Choices that Brian can reverse at the go:
 6. The favorite of a game has the larger sum of the Sleeper projections of its starters.
 7. A card shows for 8 seconds. Brian set it on 2026-12-17.
 8. Each deck is public to anyone with the link, like the manager pages. No deck is private.
-9. The writer is Claude through the API key when the env has one. With no key, the writer is `claude -p` on the subscription of Brian, at no API cost. Brian agreed on 2026-12-17.
+9. The voice is the narrator of a sports film.
+10. The writer is Claude through the API key when the env has one. With no key, the writer is `claude -p` on the subscription of Brian, at no API cost. Brian agreed on 2026-12-17.
 
 Not in this plan:
 
@@ -111,7 +113,7 @@ Each run was on 2026-12-17. No run called a Claude model, and no run changed a f
 11. `claude -p` runs on the subscription with no key. Run: a read of ADR 0046 and `scripts/upkeep.mjs`. The daily upkeep job runs `claude -p` with no `ANTHROPIC_API_KEY`, at no API cost.
 12. An early exit can be found. Run: the Sleeper stats of each week hold `off_snp` and `tm_off_snp`. In weeks 1 to 14 of cpc 2026, 14 starters with a projection of 10 or more played less than 25% of the snaps and scored less than 5. In week 8, Lamar Jackson of bkwon played 2% of the snaps and scored 0.0 against 20.5. Zay Flowers of the same NFL team and the same roster scored 0.0 against 15.6.
 13. A trade that hurt can be found. Run: in week 6 of cpc 2026, bkwon got Lamar Jackson, and bjpicard96 got Patrick Mahomes and Brian Robinson Jr. Lamar Jackson started one time for bkwon, in week 8, for 0.0 points, before a trade away in week 11. Patrick Mahomes scored 148.06 starter points for bjpicard96 in weeks 6 to 14.
-14. The prototype round, with the real facts of cpc 2025. Run: a throwaway deck of the league and 3 managers, in 3 styles and 3 voices, checked at the 4 sizes in WebKit on 312 cards with no overlap. Brian picked the style "Front Page" on 2026-12-17: one full field of brand red, paper, or ink per card, a large title, and a wipe between cards. Brian liked the card Ride or die. A swing game card for the champion read badly, so each card got a show rule. The bad-breaks number needed a key of its kinds. The prototype sits in the session scratchpad and is throwaway.
+14. The prototype round, with the real facts of cpc 2025. Run: a throwaway deck of the league and 3 managers, in 3 styles and 3 voices, checked at the 4 sizes in WebKit on 312 cards with no overlap. Brian picked the style "Front Page" on 2026-12-17: one full field of brand red, paper, or ink per card, a large title, and a wipe between cards. Brian liked the card Ride or die. Brian picked the voice of the narrator. A swing game card for the champion read badly, so each card got a show rule, and Best performance became a card of its own. The bad-breaks number needed a key of its kinds. The prototype sits in the session scratchpad and is throwaway.
 15. The midseason fact sheet of cpc week 8 is 283,964 bytes, and of norcal 213,207 bytes. Run: `wc -c` on `midseason-facts.json`.
 
 ## PR-1: The live season fetch and the league facts
@@ -139,7 +141,7 @@ Then: the command ends with exit 0. The draft card names a round and a pick for 
 
 - [ ] Depends on: PR-1
 - [ ] Files: `packages/wrapped/python/src/wrapped/manager_facts.py` and its tests; `packages/wrapped/python/src/wrapped/kickoff.py` for the nflverse schedule; `packages/wrapped/python/src/wrapped/season.py`; `apps/pipeline/src/cornerstone/pipeline.py`.
-- [ ] Change: `manager_facts.py` gives the facts of the 12 cards of each roster. Close calls use a margin under 10 points and a margin of 20 points or more. The bad breaks follow the rule of "What changes". The early exit reads `off_snp` and `tm_off_snp` of the Sleeper stats of each week. A trade that hurt adds the starter points of each side after the trade. The collapse reads the kickoff time of each game from the nflverse schedule `games.csv`, live at build time. It fits the spread of a score around its projection from the season, then gives the win chance of each team at each kickoff. The swing game is the regular-season loss whose flip moves the final seed the most. What could have been uses `best_score` of `lineups.py` for each week. The ride or die counts the weeks a player is in the roster of the matchups. The drop that scored most after it left counts the points of that player for each team after the drop. `wrapped-facts.json` gets one entry per roster.
+- [ ] Change: `manager_facts.py` gives the facts of the 14 cards of each roster. The best performance is the most starter points of one player in one week for that roster. Close calls use a margin under 10 points and a margin of 20 points or more. The bad breaks follow the rule of "What changes". The early exit reads `off_snp` and `tm_off_snp` of the Sleeper stats of each week. A trade that hurt adds the starter points of each side after the trade. The collapse reads the kickoff time of each game from the nflverse schedule `games.csv`, live at build time. It fits the spread of a score around its projection from the season, then gives the win chance of each team at each kickoff. The swing game is the regular-season loss whose flip moves the final seed the most. What could have been uses `best_score` of `lineups.py` for each week. The ride or die counts the weeks a player is in the roster of the matchups. The drop that scored most after it left counts the points of that player for each team after the drop. `wrapped-facts.json` gets one entry per roster.
 - [ ] Result: the same command gives the facts of each manager next to the league facts.
 - [ ] Unit: Tests read the saved Sleeper sample. They check the margins at 9.99, 10, 19.99, and 20 points, a win chance at exactly 90%, a lead with no player left to play, a big lead against strong players left to play, an early exit at exactly 25% of the snaps, a knock-on of a player on another roster, a trade of three teams, a team with no regular-season loss, a flip that moves no seed, and a player who was dropped and added again.
 - [ ] Live:
@@ -149,10 +151,10 @@ Flow: none: the test runs a pipeline command and reads its output.
 When: run `make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=2025`. Read the entry of the roster of dkim475 in `clients/cpc/build/2025/wrapped-facts.json`. Do not commit the output.
 Then: the record is 6-8, with 1521.52 points for and 1486.50 points against. The close calls are 1 narrow win, 3 narrow losses, 4 blowout wins, and 3 blowout losses. The bad breaks hold the loss of week 9 to bjpicard96 by 0.14 points. They hold the collapse of week 4: a lead of 44.0 over tjhong0104 at the 4:25 pm kickoff, a win chance of 95.8%, and a loss of 101.86 to 119.52. The upset list has the loss of week 9 to bjpicard96 as a favorite. The swing game, the record with the best lineup, and the ride or die each have a value.
 
-AT-4: Each manager of norcal 2026 has all 12 cards
+AT-4: Each manager of norcal 2026 has the cards that always show
 Flow: none: the test runs a pipeline command and reads its output.
 When: run `make -C apps/pipeline wrapped-facts CLIENT=norcal SEASON=2026`. Count the card facts of each roster. Do not commit the output.
-Then: the output lists 12 rosters. Each roster has facts for M1 to M8 and M13.
+Then: the output lists 12 rosters. Each roster has facts for M1 to M5, M9, M10, M12, M13, and M14.
 
 - [ ] Perf: n/a: the facts are sums in memory over the data that PR-1 fetches.
 
@@ -160,7 +162,7 @@ Then: the output lists 12 rosters. Each roster has facts for M1 to M8 and M13.
 
 - [ ] Depends on: PR-2
 - [ ] Files: `packages/wrapped/python/src/wrapped/prose.py`, `published.py`, `prompts/notes.md`, and `prompts/voice.md`; `packages/facts/python/src/facts/`, only for a shared writer part; `apps/pipeline/src/cornerstone/cli.py`, `pipeline.py`, `publish.py`, and `Makefile`; the tests of each.
-- [ ] Change: The command `cornerstone wrapped --client <slug> --season <year>` builds the facts, then writes each card with `write_and_verify`. Each card has a title of 6 words or fewer and a text of 30 words or fewer. The prompt follows the voice that Brian picks in the prototype round. The writer is the API key when the env has one, else `claude -p` on the subscription. A card whose writer fails twice takes its template text, and `wrapped-review.md` names each template card. The build prints the size in characters of each prompt and the cost of the meter. The command refuses a season that Sleeper has not marked `complete`, and names the last scored week. It writes `clients/<slug>/build/<year>/wrapped.json` and `wrapped-review.md`. `wrapped-publish` copies `wrapped.json` to `published/<year>/`, then commits and pushes. The copy says "manager", never "rival", and never names an internal name or Brian. The ban on the name Brian covers the commissioner only, so a player such as Brian Robinson Jr. keeps his name.
+- [ ] Change: The command `cornerstone wrapped --client <slug> --season <year>` builds the facts, then writes each card with `write_and_verify`. Each card has a title of 6 words or fewer and a text of 30 words or fewer. The voice is the narrator of a sports film: short beats, each moment played straight. Each line must tell the reader something, and no line shrugs a moment off. Brian picked this voice on 2026-12-17. The writer is the API key when the env has one, else `claude -p` on the subscription. A card whose writer fails twice takes its template text, and `wrapped-review.md` names each template card. The build prints the size in characters of each prompt and the cost of the meter. The command refuses a season that Sleeper has not marked `complete`, and names the last scored week. It writes `clients/<slug>/build/<year>/wrapped.json` and `wrapped-review.md`. `wrapped-publish` copies `wrapped.json` to `published/<year>/`, then commits and pushes. The copy says "manager", never "rival", and never names an internal name or Brian. The ban on the name Brian covers the commissioner only, so a player such as Brian Robinson Jr. keeps his name.
 - [ ] Result: one command makes both decks of a finished season, and one command publishes them.
 - [ ] Unit: Tests use the writer test seam of `apps/pipeline/tests/fakes.py`. They check the word limits, that each number and name of a text is in the facts, the choice of the writer with and without a key, the template text after two failed writes, the refusal of an unfinished season, and the schema of `wrapped.json`.
 - [ ] Live:
