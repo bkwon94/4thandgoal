@@ -1,0 +1,5 @@
+$ bash -c 'pnpm --dir apps/site exec knip --no-progress; echo "exit: $?"'
+--- stdout
+exit: 0
+--- stderr
+exit code: 0

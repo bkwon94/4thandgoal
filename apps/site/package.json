@@ -30,7 +30,7 @@
     "check:season-states": "node scripts/season-state-builds.mjs",
     "perf:cold-build": "node scripts/cold-build-time.mjs",
     "perf:launch": "node scripts/launch-time.mjs",
-    "check:fast": "CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs && python3 -B ../../scripts/parallel.py lint 'pnpm lint' fmt 'pnpm fmt:check' typecheck 'pnpm typecheck' test 'node scripts/network-leak-check.mjs'",
+    "check:fast": "CLIENT=cpc BUILD_NOW=2026-11-21T09:55:00-05:00 node scripts/client-build.mjs && python3 -B ../../scripts/parallel.py lint 'pnpm lint' fmt 'pnpm fmt:check' typecheck 'pnpm typecheck' test 'node scripts/network-leak-check.mjs' knip 'knip --no-progress'",
     "hook:install": "prek install"
   },
   "dependencies": {
@@ -44,9 +44,8 @@
     "@cpc/sim": "workspace:*",
     "@cpc/waiver": "workspace:*",
     "@cpc/week": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.24",
     "ai": "7.0.159",
-    "class-variance-authority": "^0.7.1",
-    "cn": "^0.5.0",
     "framer-motion": "^14.5.0",
     "lucide-react": "^1.61.0",
     "next": "^16.4.5",
@@ -70,6 +69,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "ajv": "^8.20.0",
+    "knip": "6.55.0",
     "oxlint": "^1.94.0",
     "postcss": "^8.5.31",
     "shadcn": "^4.22.1",

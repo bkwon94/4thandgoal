@@ -1,0 +1,37 @@
+{
+  "$schema": "https://unpkg.com/knip@6.55.0/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "**/*.test.{ts,tsx,mjs}",
+        "scripts/**/*.mjs",
+        "properties/*.ts",
+        "e2e/**/*.ts",
+        "test/preload.ts",
+        "*.config.{ts,mjs}",
+        "src/app/_routes/*/{page,season-page,manager-page,closed-page,menu,home,home-banner,week-tile}.{ts,tsx}",
+        "src/generated/*.ts"
+      ],
+      "project": [
+        "**/*.{ts,tsx,mjs,mts,css}"
+      ],
+      "oxlint": {
+        "config": [
+          "../../.oxlintrc.json"
+        ]
+      }
+    },
+    "../../packages/*/site": {
+      "entry": [
+        "**/*.test.{ts,tsx}"
+      ],
+      "project": [
+        "**/*.{ts,tsx}"
+      ]
+    }
+  },
+  "ignoreBinaries": [
+    "uv",
+    "prek"
+  ]
+}

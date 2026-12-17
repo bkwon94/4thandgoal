@@ -6,7 +6,7 @@ import { ReportChapter } from "../report/report-chapter";
 import { ShowAll } from "../report/show-all";
 import type { TradeCard, TradesChapter } from "../schema/midseason-types";
 
-export const FULL_CARDS = 3;
+const FULL_CARDS = 3;
 
 type Side = TradeCard["sides"][number];
 
@@ -25,7 +25,7 @@ function Got({ side }: { side: Side }) {
   );
 }
 
-export const resultText = (trade: TradeCard) =>
+const resultText = (trade: TradeCard) =>
   trade.winner !== null ? `${trade.result} to ${trade.winner}` : trade.result;
 
 function Result({ trade }: { trade: TradeCard }) {

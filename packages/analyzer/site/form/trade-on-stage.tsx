@@ -20,7 +20,7 @@ const TOKEN =
   "relative grid size-stage-token flex-none place-items-center overflow-hidden rounded-full ring-2 ring-band";
 const OVERLAP = "-ml-sp-2";
 
-export function initials(name: string): string {
+function initials(name: string): string {
   const parts = name
     .replace(/\s+(Jr|Sr|II|III|IV|V)\.?$/i, "")
     .trim()

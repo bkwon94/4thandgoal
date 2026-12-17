@@ -11,8 +11,6 @@ export const INSTANT: Transition = { duration: 0 };
 
 export const RISE = "var(--spacing-sp-2)";
 
-export const SWEEP_EASE = "easeInOut";
-
 export const DRIFT_EASE = "easeInOut";
 
 export const DURATION = {
@@ -27,15 +25,13 @@ export const DURATION = {
   dot: 0.16,
 } as const;
 
-export const REVEAL_STAGGER = 0.05;
+const REVEAL_STAGGER = 0.05;
 
 const STAGGER_CAP = 4;
 
 export function stagger(index: number): number {
   return Math.min(index, STAGGER_CAP) * REVEAL_STAGGER;
 }
-
-export const HERO_DELAY = { glow: 0, cutout: 0.08, points: 0.24 } as const;
 
 const ENTER: Transition = { duration: 0.2, ease: EASE_OUT };
 const EXIT: Transition = { duration: 0.15, ease: EASE_OUT };

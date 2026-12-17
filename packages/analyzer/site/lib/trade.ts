@@ -2,7 +2,7 @@ import type { AnalyzeRequest, Team } from "./api";
 
 export type Get = { playerId: string; fromSide: number };
 
-export type Side = { id: number; rosterId: number | null; gets: Get[] };
+type Side = { id: number; rosterId: number | null; gets: Get[] };
 
 export type Sides = Side[];
 

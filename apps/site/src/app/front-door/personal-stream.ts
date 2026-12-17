@@ -37,7 +37,7 @@ const rowsBlockSchema = personalHeadSchema.extend({
   block: answerBlockSchema.optional(),
 });
 
-export const personalBlockSchema = z.union([
+const personalBlockSchema = z.union([
   rowsBlockSchema,
   lineupBlockSchema,
   comparisonBlockSchema,

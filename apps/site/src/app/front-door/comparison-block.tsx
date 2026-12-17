@@ -39,7 +39,7 @@ export const comparisonBlockSchema = z.object({
 export type ComparisonBlock = z.infer<typeof comparisonBlockSchema>;
 type Fact = ComparisonBlock["facts"][number];
 
-export function pickLine(block: ComparisonBlock): string {
+function pickLine(block: ComparisonBlock): string {
   if (block.pick === null) return "Neither can play this week.";
   const name = block.players[block.pick].name;
   return `Start ${name}${name.endsWith(".") ? "" : "."}`;

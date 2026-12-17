@@ -23,11 +23,11 @@ import { QuestionBubble, Surface } from "./miss-card";
 import { FAST, QUICK, fadeIn, staggerOf } from "./motion";
 
 const nameOf = (page: SitePage) => (page.key === "week" ? page.label : `the ${page.label}`);
-export const cardLead = (page: SitePage) => {
+const cardLead = (page: SitePage) => {
   const name = nameOf(page);
   return `${name.charAt(0).toUpperCase()}${name.slice(1)} has its own page.`;
 };
-export const NONE_LEAD = "The site has no page for that. Here is what it has.";
+const NONE_LEAD = "The site has no page for that. Here is what it has.";
 
 type PageGroups = { tools: SitePage[]; reads: SitePage[] };
 
@@ -96,7 +96,7 @@ function PageRow({ page, index }: { page: SitePage; index: number }) {
   );
 }
 
-export function PageRows({ pages }: { pages: SitePage[] }) {
+function PageRows({ pages }: { pages: SitePage[] }) {
   return (
     <ul aria-label="Pages" className="m-0 flex list-none flex-col p-0">
       {pages.map((page, index) => (

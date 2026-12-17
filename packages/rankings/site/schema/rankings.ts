@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const blurbSentenceSchema = z.object({ text: z.string(), fact_ids: z.array(z.string()) });
+const blurbSentenceSchema = z.object({ text: z.string(), fact_ids: z.array(z.string()) });
 
 export const componentsSchema = z.object({
   standing: z.number(),

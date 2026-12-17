@@ -18,7 +18,7 @@ export function slotRanksText(block: SlotRanksBlock): string {
   return `Roster grade ${block.grade}. ${block.read} Slot ranks: ${block.rows.map((row) => `${row.position} ${row.label}`).join(", ")}.`;
 }
 
-export function leanOf(rank: number, teams: number): number {
+function leanOf(rank: number, teams: number): number {
   const middle = (teams + 1) / 2;
   return teams > 1 ? (middle - rank) / (middle - 1) : 0;
 }

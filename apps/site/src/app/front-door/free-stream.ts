@@ -1,7 +1,7 @@
 import type { UIMessage } from "ai";
 import { type AnswerBlock, answerBlockOf } from "./answer-block";
 
-export type FreeStep = { line: string; done: boolean };
+type FreeStep = { line: string; done: boolean };
 
 export type CheckState = "checking" | "fixing" | "checked" | "failed";
 
@@ -22,7 +22,7 @@ export type FreeResult = {
   block?: AnswerBlock | null;
 };
 
-export function stepLine(tool: string, input: unknown): string {
+function stepLine(tool: string, input: unknown): string {
   const args = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
   const week = typeof args.week === "number" ? args.week : null;
   const named = (key: string) => (typeof args[key] === "string" ? (args[key] as string) : null);

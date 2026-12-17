@@ -508,7 +508,7 @@ export function NoChartLine({ asOf }: { asOf: AsOf }) {
   return <p className="pt-sp-3 text-lead text-mute m-0">{asOf.no_chart_note}</p>;
 }
 
-export function tradeKey(doc: AnalyzeResponse): string {
+function tradeKey(doc: AnalyzeResponse): string {
   return [...doc.trade.sides]
     .sort((a, b) => a.roster_id - b.roster_id)
     .map(

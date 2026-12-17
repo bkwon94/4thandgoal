@@ -23,9 +23,9 @@ export const tradedPlayerSchema = playerSchema.extend({
   recent_rank: z.string().nullable().optional(),
 });
 
-export const givenPlayerSchema = tradedPlayerSchema.extend({ to: z.number().optional() });
+const givenPlayerSchema = tradedPlayerSchema.extend({ to: z.number().optional() });
 
-export const gotPlayerSchema = tradedPlayerSchema.extend({ from: z.number().optional() });
+const gotPlayerSchema = tradedPlayerSchema.extend({ from: z.number().optional() });
 
 export const tradeSideSchema = z.object({
   roster_id: z.number(),
@@ -45,7 +45,7 @@ export const bulletSchema = z.object({
   fact_text: z.string(),
 });
 
-export const weekLineSchema = z.object({
+const weekLineSchema = z.object({
   week: z.number(),
   text: z.string(),
 });
@@ -56,7 +56,7 @@ export const readSideSchema = z.object({
   week_lines: z.array(weekLineSchema),
 });
 
-export const fairnessSideSchema = z.object({
+const fairnessSideSchema = z.object({
   roster_id: z.number(),
   reason: z.string(),
 });
@@ -72,7 +72,7 @@ export const fairnessSchema = z
     ]),
   );
 
-export const knownGamesSchema = z.object({
+const knownGamesSchema = z.object({
   week: z.number(),
   games: z.number(),
   in_progress: z.number(),
@@ -103,7 +103,7 @@ export const analyzeResponseSchema = z.object({
   stale: z.array(z.string()),
 });
 
-export const tradeTotalSchema = z.object({
+const tradeTotalSchema = z.object({
   roster_id: z.number(),
   trade_value: z.number().nullable(),
 });
@@ -140,7 +140,7 @@ export const findResponseSchema = z.object({
   stale: z.array(z.string()),
 });
 
-export const wireSideSchema = z.object({
+const wireSideSchema = z.object({
   roster_id: z.number(),
   team: z.string(),
   avatar: z.string().nullable(),

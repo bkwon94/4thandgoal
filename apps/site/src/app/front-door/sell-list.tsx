@@ -5,7 +5,7 @@ import { z } from "zod";
 import { Headshot } from "@cpc/league/headshot";
 import { LedgerLabel, LedgerRow } from "./ledger-row";
 
-export const SELL_LIST_LABEL = "Players to sell";
+const SELL_LIST_LABEL = "Players to sell";
 
 export const sellListSchema = z.object({
   kind: z.literal("sell_list"),

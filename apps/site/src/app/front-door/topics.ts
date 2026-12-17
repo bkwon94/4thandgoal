@@ -1,4 +1,4 @@
-export type TopicKind = "league" | "personal" | "judgment";
+type TopicKind = "league" | "personal" | "judgment";
 
 export type Topic = { key: string; name: string; chip: string; kind: TopicKind };
 
@@ -32,7 +32,7 @@ export function topicName(key: string): string {
   return TOPICS.find((topic) => topic.key === key)?.name ?? key;
 }
 
-export const SUGGESTION_COUNT = 3;
+const SUGGESTION_COUNT = 3;
 
 const DAY_LEADS: Record<number, string[]> = {
   0: ["start_sit", "next_matchup", "weak_spots", "playoff_race"],

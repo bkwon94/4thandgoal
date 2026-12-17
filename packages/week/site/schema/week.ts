@@ -18,7 +18,7 @@ export const teamSchema = z.object({
   byes: z.array(byePlayerSchema).optional(),
 });
 
-export const playerLineSchema = z.object({
+const playerLineSchema = z.object({
   player_id: z.string(),
   name: z.string(),
   position: z.string(),
@@ -125,7 +125,7 @@ export const nextGameSchema = z.object({
   reason: z.string().nullable(),
 });
 
-export const bracketSideSchema = z.object({
+const bracketSideSchema = z.object({
   team: teamSchema,
   seed: z.number(),
   score: z.number().nullable(),
