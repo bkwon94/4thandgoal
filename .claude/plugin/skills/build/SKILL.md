@@ -134,11 +134,12 @@ Then run the property run of the section, after its smoke run and before its Jud
 5. A clean run prints `Property run: <N> states, 0 violations`, then a last line that starts with `ok:`.
 6. Copy each `run.log` to `.scratch/<run>/evidence/property/desktop.log` and `phone.log`, and commit them. Never commit a `run.trace`.
 
-A red property run stops the section before the Judge and the PR. Read the trace with `bombadil browser inspect <tmp>/<size>/run.trace`
+A red property run stops the section before the Judge and the PR, with one exception below. Read the trace with `bombadil browser inspect <tmp>/<size>/run.trace`
 from `apps/site`. Follow the same actions on `main`.
 
-- If the diff caused the fault, a fresh builder fixes it and adds one fixed test. A property run after the fix proves the fix.
-- If `main` has the same fault, file it in the queue section `Bugs` with `python3 scripts/queue.py add`, and tell Brian.
+- If `main` does not show the fault, the diff caused it. The section stays stopped. A fresh builder fixes it and adds one fixed test. A property run after the fix proves the fix.
+- If `main` shows the same fault, file it in the queue section `Bugs` with `python3 scripts/queue.py add`, and tell Brian.
+  Then the section goes on, because the diff did not cause the fault. The PR body names the fault that `main` also has.
 
 A second property run with no fix is never the answer to a red run. No CI job runs it, because a run has no seed (ADR 0049).
 
