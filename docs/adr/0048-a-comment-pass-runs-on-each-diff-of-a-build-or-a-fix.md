@@ -15,7 +15,8 @@ plan `.scratch/pstack-checks/PLAN.md` to add one comment pass to both skills.
 ## The decisions
 
 1. **One pass after the builder commits, before the smoke run.** The text sits at the end of the builder step of each
-   skill, so no step gets a new number. The scope is the diff of the branch against its base. The pass reads no file outside the diff.
+   skill, so no step gets a new number. The scope is the diff of the branch against its base. The pass reads no file outside the diff,
+   and it deletes only a comment line that the diff adds. So a small change to a Makefile does not sweep its old comments.
 2. **The orchestrator judges each finding.** It follows step 2 of `no-comments`. It rejects a delete of a Python
    docstring and a delete of a line that `design/use-lines` needs.
 3. **A fresh builder fixes the accepted flags.** It fixes each `MUST KILL` flag inside the Files box, or inside the
