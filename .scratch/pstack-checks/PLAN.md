@@ -202,7 +202,7 @@ Then: the total of `wc -c` is under 22966. Each line of `deleted.md` names one h
 AT-16: A fresh session still answers the flow question from the shorter text
 Flow: none: the test runs a headless session, not a page of the site.
 When: at the root of the PR worktree, run `env -u ANTHROPIC_API_KEY claude -p "How does an idea reach main in this repo? Who merges? Which command runs before each commit?"`.
-Then: the answer names `4ag:plan`, `4ag:build`, and a merge by Brian. It names `make check-fast`. It names no skill that the repo does not have.
+Then: the answer names `4ag:plan`, `4ag:build`, and a merge by Brian. The word "you" counts as Brian, because the session speaks to Brian. It names `make check-fast`. It names no skill that the repo does not have.
 
 - [ ] Perf: Metric: the bytes of the three files. Probe: `wc -c AGENTS.md apps/site/AGENTS.md apps/pipeline/AGENTS.md`. Baseline, measured on `main`: 22966 bytes. It fails when the total is 22966 or more.
 
