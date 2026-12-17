@@ -37,7 +37,7 @@ Each manager deck has 13 cards, about 80 seconds:
 | M2 | Highs and lows | The best week and the worst week, with each score of the season | Chart of the weekly scores |
 | M3 | Close calls | Narrow wins, narrow losses, blowout wins, and blowout losses | Big numbers |
 | M4 | Luck | The record against all teams each week, the rank of points against, and the record with the best and the worst schedule of another team | Big numbers |
-| M5 | Bad breaks | Each loss by 2 points or less, each late collapse, and each loss with a score above the median | Game rows |
+| M5 | Bad breaks | Each loss by 2 points or less, each collapse, and each loss with a score above the median | Game rows |
 | M6 | The swing game | The loss whose flip moves the final seed the most, and the seed it gives | Game row |
 | M7 | What could have been | The record with the best lineup each week, the points on the bench, and the bench player who would have won a loss | Big number and player tile |
 | M8 | Your draft | The best pick and the worst pick | Two player tiles |
@@ -72,8 +72,8 @@ The release:
 Choices that Brian can reverse at the go:
 
 1. A narrow win or loss is a margin of less than 10 points. A blowout is a margin of 20 points or more. Brian set both on 2026-12-17.
-2. A bad break is one of these losses: a loss by 2 points or less, a late collapse, a loss as the favorite, or a loss with a score above the median of the week.
-3. A late collapse is a loss after a lead at the last kickoff of the matchup. The last kickoff is the start of the last NFL game with a starter of either team: a Sunday night game, a Monday game, or a late Sunday game. The card shows the lead and the players of each team left to play. It shows no win chance, because Sleeper keeps no win chance of a past game.
+2. A bad break is one of these losses: a loss by 2 points or less, a collapse, a loss as the favorite, or a loss with a score above the median of the week.
+3. A collapse is a loss after a win chance of 90% or more at any kickoff of the matchup. A big lead alone is not a collapse when the other team still has strong players to play. At each kickoff, the win chance takes the lead, the projections of the players of each team left to play, and the spread of the season between a projection and a score. Sleeper keeps no win chance of a past game, so the build makes this estimate. The card shows the peak win chance, its kickoff, the lead, and the players left to play.
 4. The favorite of a game has the larger sum of the Sleeper projections of its starters.
 5. A card shows for 6 seconds.
 6. Each deck is public to anyone with the link, like the manager pages. No deck is private.
@@ -98,7 +98,7 @@ Each run was on 2026-12-17. No run called a Claude model, and no run changed a f
 7. The upset finder gives real stories. Run: in weeks 1 to 14 of cpc 2025, 33 games went to the team with the smaller projection. The largest gap is week 9: bjpicard96 beat dkim475, 101.5 to 101.4.
 8. The midseason rules take any end week. Run: a read of `packages/midseason/python/src/midseason/`. Each rule loops to its `through` week. Draft value, waivers, trades, luck, records, and the best lineup of `lineups.py` are reusable.
 9. Each page of the site is public. Run: a read of `wrangler.jsonc`. The site is a static export, and the passphrase guards only the API.
-10. A late collapse can be found on any day. Run: the Sleeper schedule gives only the date of each NFL game, so the probe took each kickoff time from the public nflverse schedule `games.csv`. Each starter of each 2025 game had a kickoff time. In weeks 1 to 14 of cpc 2025, 14 teams led at the last kickoff of their matchup and lost, on a Sunday or a Monday. In week 9, dkim475 led bjpicard96 by 14.5 points before the Sunday night game and lost 101.38 to 101.52. Four games ended by 2 points or less.
+10. A collapse can be found, and the win chance holds up. Run: the kickoff time of each 2025 game came from the public nflverse schedule `games.csv`, because the Sleeper schedule gives only the date. Each starter had a kickoff time. The spread of a score around its projection fit 2.04 times the square root of the projection. Over each kickoff of each 2025 game, a team with a win chance of 90% to 100% won 155 of 160 times. A team at 80% to 90% won 51 of 62 times, and at 0% to 10% won 5 of 160 times. 3 of the 84 losses of weeks 1 to 14 came after a win chance of 90% or more. In week 4, dkim475 led tjhong0104 by 44.0 at the 4:25 pm kickoff, at 95.8%, and lost 101.86 to 119.52. Four games ended by 2 points or less.
 11. `claude -p` runs on the subscription with no key. Run: a read of ADR 0046 and `scripts/upkeep.mjs`. The daily upkeep job runs `claude -p` with no `ANTHROPIC_API_KEY`, at no API cost.
 12. The midseason fact sheet of cpc week 8 is 283,964 bytes, and of norcal 213,207 bytes. Run: `wc -c` on `midseason-facts.json`.
 
@@ -127,15 +127,15 @@ Then: the command ends with exit 0. The draft card names a round and a pick for 
 
 - [ ] Depends on: PR-1
 - [ ] Files: `packages/wrapped/python/src/wrapped/manager_facts.py` and its tests; `packages/wrapped/python/src/wrapped/kickoff.py` for the nflverse schedule; `packages/wrapped/python/src/wrapped/season.py`; `apps/pipeline/src/cornerstone/pipeline.py`.
-- [ ] Change: `manager_facts.py` gives the facts of the 12 cards of each roster. Close calls use a margin under 10 points and a margin of 20 points or more. The bad breaks follow the rule of "What changes". The late collapse reads the kickoff time of each game from the nflverse schedule `games.csv`, live at build time. The swing game is the regular-season loss whose flip moves the final seed the most. What could have been uses `best_score` of `lineups.py` for each week. The ride or die counts the weeks a player is in the roster of the matchups. The drop that scored most after it left counts the points of that player for each team after the drop. `wrapped-facts.json` gets one entry per roster.
+- [ ] Change: `manager_facts.py` gives the facts of the 12 cards of each roster. Close calls use a margin under 10 points and a margin of 20 points or more. The bad breaks follow the rule of "What changes". The collapse reads the kickoff time of each game from the nflverse schedule `games.csv`, live at build time. It fits the spread of a score around its projection from the season, then gives the win chance of each team at each kickoff. The swing game is the regular-season loss whose flip moves the final seed the most. What could have been uses `best_score` of `lineups.py` for each week. The ride or die counts the weeks a player is in the roster of the matchups. The drop that scored most after it left counts the points of that player for each team after the drop. `wrapped-facts.json` gets one entry per roster.
 - [ ] Result: the same command gives the facts of each manager next to the league facts.
-- [ ] Unit: Tests read the saved Sleeper sample. They check the margins at 9.99, 10, 19.99, and 20 points, a lead at the last kickoff with no player left, two starters in the last game, a team with no regular-season loss, a flip that moves no seed, and a player who was dropped and added again.
+- [ ] Unit: Tests read the saved Sleeper sample. They check the margins at 9.99, 10, 19.99, and 20 points, a win chance at exactly 90%, a lead with no player left to play, a big lead against strong players left to play, a team with no regular-season loss, a flip that moves no seed, and a player who was dropped and added again.
 - [ ] Live:
 
 AT-3: The facts of dkim475 in cpc 2025
 Flow: none: the test runs a pipeline command and reads its output.
 When: run `make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=2025`. Read the entry of the roster of dkim475 in `clients/cpc/build/2025/wrapped-facts.json`. Do not commit the output.
-Then: the record is 6-8, with 1521.52 points for and 1486.50 points against. The close calls are 1 narrow win, 3 narrow losses, 4 blowout wins, and 3 blowout losses. The bad breaks hold the loss of week 9 to bjpicard96 by 0.14 points, as a late collapse after a lead of 14.5 points before the Sunday night game. The upset list has the loss of week 9 to bjpicard96 as a favorite. The swing game, the record with the best lineup, and the ride or die each have a value.
+Then: the record is 6-8, with 1521.52 points for and 1486.50 points against. The close calls are 1 narrow win, 3 narrow losses, 4 blowout wins, and 3 blowout losses. The bad breaks hold the loss of week 9 to bjpicard96 by 0.14 points. They hold the collapse of week 4: a lead of 44.0 over tjhong0104 at the 4:25 pm kickoff, a win chance of 95.8%, and a loss of 101.86 to 119.52. The upset list has the loss of week 9 to bjpicard96 as a favorite. The swing game, the record with the best lineup, and the ride or die each have a value.
 
 AT-4: Each manager of norcal 2026 has all 12 cards
 Flow: none: the test runs a pipeline command and reads its output.
