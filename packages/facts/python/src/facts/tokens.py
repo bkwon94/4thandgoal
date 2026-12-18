@@ -8,7 +8,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from league.models import Fact
 from league.numbers import ordinal, r2
 
-NUMBER_TOKEN = re.compile(r"\d{1,3}(?:,\d{3})+(?![\d.])|\d+-\d+|(?<!\d)-?\d+(?:\.\d+)?|\d+(?:\.\d+)?")
+NUMBER_TOKEN = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\d)|\d+-\d+|(?<!\d)-?\d+(?:\.\d+)?|\d+(?:\.\d+)?")
 PART_TOKEN = re.compile(r"\d+(?:\.\d+)?")
 TOTAL_FROM = 1000
 

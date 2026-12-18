@@ -30,6 +30,7 @@ def test_the_number_token_keeps_a_record_and_a_negative_number_whole():
 
 def test_the_number_token_keeps_a_total_with_commas_whole():
     assert NUMBER_TOKEN.findall("$1,084 for 20,518 points in weeks 1, 2") == ["1,084", "20,518", "1", "2"]
+    assert NUMBER_TOKEN.findall("They bid $1,872. Pukachu scored 1,622.8.") == ["1,872", "1,622.8"]
 
 
 def test_nums_of_totals_rounds_a_total_of_1000_or_more_and_groups_its_thousands():
@@ -43,6 +44,7 @@ def test_a_grouped_total_in_a_sentence_matches_the_exact_total_of_its_fact():
     assert built.text == "The teams scored 20,518 points in all."
     cited = {normalize_number(x) for x in built.numbers}
     assert number_failures("They scored 20,518 points.", cited, built.text) == []
+    assert number_failures("The teams scored 20,518.", cited, built.text) == []
     assert number_failures("They scored 20518 points.", cited, built.text) == []
     assert number_failures("They scored 20,517 points.", cited, built.text) == ["number 20,517 is not in the cited facts"]
     assert number_failures("They scored 20517.58 points.", cited, built.text) == [
