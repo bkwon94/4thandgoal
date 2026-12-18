@@ -3,12 +3,14 @@ The fact tokens: the number tokens, Nums, and fact. Each package that builds a f
 Nums records each number as the page shows it, so the verifier can match a sentence number to a cited fact.
 """
 import re
+from decimal import ROUND_HALF_UP, Decimal
 
 from league.models import Fact
 from league.numbers import ordinal, r2
 
-NUMBER_TOKEN = re.compile(r"\d+-\d+|(?<!\d)-?\d+(?:\.\d+)?|\d+(?:\.\d+)?")
+NUMBER_TOKEN = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\d)|\d+-\d+|(?<!\d)-?\d+(?:\.\d+)?|\d+(?:\.\d+)?")
 PART_TOKEN = re.compile(r"\d+(?:\.\d+)?")
+TOTAL_FROM = 1000
 
 
 def fmt(x: float) -> str:
@@ -17,13 +19,18 @@ def fmt(x: float) -> str:
 
 
 class Nums:
-    """Formats values for fact text and records each one, so `numbers` is exact."""
+    """Formats values for fact text and records each one, so `numbers` is exact. With `totals`, a value of 1000 or
+    more reads as a person reads a total: a whole number with a comma per thousand, such as 20,518."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, totals: bool = False) -> None:
         self.seen: list[str] = []
+        self.totals = totals
 
     def __call__(self, x: float) -> str:
-        s = str(x) if isinstance(x, int) else fmt(x)
+        if self.totals and abs(x) >= TOTAL_FROM:
+            s = f"{int(Decimal(str(x)).quantize(Decimal(1), rounding=ROUND_HALF_UP)):,}"
+        else:
+            s = str(x) if isinstance(x, int) else fmt(x)
         self.seen.append(s)
         return s
 

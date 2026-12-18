@@ -27,7 +27,7 @@ Run these in `apps/pipeline/`. Run `make help` for the full list.
 
 ## Publish rule
 
-Three commands push `main`: `cornerstone publish` for a week, `cornerstone midseason-publish` for the midseason report, and `make push`. No other command or script pushes the site.
+Four commands push `main`: `cornerstone publish` for a week, `cornerstone midseason-publish` for the midseason report, `cornerstone wrapped-publish` for Wrapped, and `make push`. No other command or script pushes the site.
 
 ## Tests
 

@@ -1,0 +1,8 @@
+$ grep -nE '^(Writer|Decks|Largest prompt|Template cards):' clients/cpc/build/2025/wrapped-review.md
+--- stdout
+3:Writer: claude -p.
+4:Decks: 1 league deck of 13 cards and 12 manager decks.
+5:Largest prompt: 8790 characters.
+6:Template cards: 0.
+--- stderr
+exit code: 0

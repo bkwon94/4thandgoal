@@ -1,0 +1,2229 @@
+$ cat clients/cpc/build/2025/wrapped-review.md
+--- stdout
+# Wrapped 2025: Cornerstone League
+
+Writer: claude -p.
+Decks: 1 league deck of 13 cards and 12 manager decks.
+Largest prompt: 8790 characters.
+Template cards: 0.
+
+Read each card, then publish with make wrapped-publish CLIENT=cpc SEASON=2025.
+
+## The league deck
+
+### L1: A season, counted
+
+98 games. 20,518 points. 451 transactions, and 21 of them were trades. 160 waiver bids won for $1,084.
+
+Written text.
+
+Cited facts:
+- The league played 98 games: 84 in the regular season and 14 in the playoffs.
+- The teams scored 20,518 points in all.
+- The managers made 451 transactions, and 21 of them were trades.
+- The managers won 160 waiver bids for $1,084 and lost 155. They bid $1,872 in all.
+
+- Attempt 1: passed.
+
+### L2: Tet2 Holiday takes the crown
+
+Tet2 Holiday came in as the 3rd seed at 8-6. The final against Pukachu ended 143.92 to 80.04. It was never close.
+
+Written text.
+
+Cited facts:
+- Tet2 Holiday won the title as the 3rd seed.
+- Tet2 Holiday went 8-6 in the regular season.
+- In the final in week 17, Tet2 Holiday beat Pukachu 143.92 to 80.04, by 63.88.
+
+- Attempt 1: passed.
+
+### L3: Where the points went
+
+Pukachu scored the most in the regular season, 1,623. Hooked on BoNix scored the fewest, 1,292. Worst Chase Scenario faced the most points, 1,526.
+
+Written text.
+
+Cited facts:
+- Pukachu scored the most points in the regular season, 1,623.
+- Hooked on BoNix scored the fewest points in the regular season, 1,292.
+- Worst Chase Scenario had the most points scored against it in the regular season, 1,526.
+
+- Attempt 1: passed.
+
+### L4: Week 12, 4:05
+
+Pukachu led by 16.7 with a 95.4% win chance. Pukachu still lost. Across the league, Woody's World had 7 bad breaks, the most of any team.
+
+Written text.
+
+Cited facts:
+- The worst bad break of the season: In week 12, Pukachu lost to TOP HEAVY 99.64 to 100.36.
+- At the Sunday 4:05 pm kickoff, Pukachu led by 16.7, with a 95.4% win chance. Pukachu still lost.
+- Woody's World had 7 bad breaks, the most in the league.
+
+- Attempt 1: passed.
+
+### L5: The upset of the year
+
+Week 9. Woody's World was projected for 123.27. Drake London scored 34.3 for Hooked on BoNix. Hooked on BoNix won 101.52 to 101.38.
+
+Written text.
+
+Cited facts:
+- In week 9, Hooked on BoNix beat Woody's World 101.52 to 101.38, the upset of the year.
+- Woody's World was projected for 123.27 and Hooked on BoNix for 93.33, a gap of 29.94.
+- Drake London scored 34.3 for Hooked on BoNix, 17.97 above his average of 16.33.
+
+- Attempt 1: passed.
+
+### L6: A hair, and a hammer
+
+Hooked on BoNix edged Woody's World by 0.14 in week 9. One play the other way. In week 10, Tet2 Holiday beat TOP HEAVY by 97.04.
+
+Written text.
+
+Cited facts:
+- The closest game: in week 9, Hooked on BoNix beat Woody's World 101.52 to 101.38, by 0.14.
+- The biggest blowout: in week 10, Tet2 Holiday beat TOP HEAVY 174.28 to 77.24, by 97.04.
+
+- Attempt 1: passed.
+
+### L7: The ones who never sat still
+
+Hooked on BoNix made 60 transactions, the most. Super Lamario Bros made the most trades, 9. Woody's World paid $61 for Tyrone Tracy Jr. in week 8.
+
+Written text.
+
+Cited facts:
+- Hooked on BoNix made the most transactions, 60.
+- Super Lamario Bros made the most trades, 9.
+- The biggest winning bid: Woody's World paid $61 for Tyrone Tracy Jr. in week 8.
+
+- Attempt 1: passed.
+
+### L8: Found money on the wire
+
+Week 5. Rico Dowdle, for $1. He gave toot toot 150 starter points. To Infinity and Bijan paid $41 for Jaylen Wright. He never started.
+
+Written text.
+
+Cited facts:
+- The best pickup by starter points: toot toot added Rico Dowdle, RB, in week 5 for $1. He scored 150 starter points for toot toot in 9 starts, $0.01 a point.
+- The worst pickup by dollars per starter point: To Infinity and Bijan added Jaylen Wright, RB, in week 14 for $41. He never started for To Infinity and Bijan.
+
+- Attempt 1: passed.
+
+### L9: Bargains and big bills
+
+Mr. Steinfeld & Sons paid $3 for Chris Olave. He finished WR6 by points. Their Malik Nabers went for $48 and finished WR56.
+
+Written text.
+
+Cited facts:
+- A steal: Mr. Steinfeld & Sons drafted Chris Olave for $3. He was WR40 by price and WR6 by points, with 219 points. He was traded away.
+- A bust: Mr. Steinfeld & Sons drafted Malik Nabers for $48. He was WR7 by price and WR56 by points, with 48.1 points. He was traded away.
+
+- Attempt 1: failed: [3] number word 'two' is not in the cited facts
+- Attempt 2: passed.
+
+### L10: Above the line, and below it
+
+Seattle Seahawks finished 59.88 above their projections. Lamar Jackson finished 89.43 below his, in 12 games. Baker Mayfield came up 73.84 short.
+
+Written text.
+
+Cited facts:
+- Seattle Seahawks scored 174 points in 16 games, 59.88 above the sum of his weekly projections, 114.12.
+- Lamar Jackson scored 200.44 points in 12 games, 89.43 below the sum of his weekly projections, 289.87.
+- Baker Mayfield scored 268.7 points in 16 games, 73.84 below the sum of his weekly projections, 342.54.
+
+- Attempt 1: passed.
+
+### L11: Deals on the table
+
+The league made 21 trades. The most lopsided landed in week 4. Mr. Steinfeld & Sons got 479.2 starter points from it. Tet2 Holiday got 109.3.
+
+Written text.
+
+Cited facts:
+- The league made 21 trades.
+- The most lopsided trade, in week 4: Mr. Steinfeld & Sons got Deebo Samuel Sr., DeVonta Smith and De'Von Achane and 479.2 starter points from them after it; Tet2 Holiday got Rome Odunze, Malik Nabers and Alvin Kamara and 109.3 starter points from them after it.
+
+- Attempt 1: failed: [0] Claims trading never closed; no chapter fact states anything about a trade deadline or the floor closing.
+- Attempt 2: passed.
+
+### L12: The bottom of the bracket
+
+Week 17 was the game for 11th place. toot toot lost to Hooked on BoNix, 66.5 to 102.9. toot toot finished 12th and owes $50.
+
+Written text.
+
+Cited facts:
+- In week 17, toot toot lost to Hooked on BoNix 66.5 to 102.9. It was the game for 11th place.
+- toot toot finished last, in 12th place.
+- toot toot owes a fee of $50.
+
+- Attempt 1: passed.
+
+### L13: One title for every manager
+
+The 2025 season is done. Each of the 12 managers takes one title. The stat that set each team furthest from the league average.
+
+Written text.
+
+Cited facts:
+- Each of the 12 managers takes one title: the stat that set the team furthest from the league average.
+- These cards tell the 2025 season of Cornerstone League: a regular season of 14 weeks, and 17 weeks with the playoffs.
+
+- Attempt 1: passed.
+
+## The deck of pukachu
+
+### M1: So close to the top
+
+You went 9-5 and took the 1st seed. You scored 1,623 points, more than anyone. You finished 2nd of 12.
+
+Written text.
+
+Cited facts:
+- Pukachu went 9-5 in the regular season, the 1st seed.
+- Pukachu scored 1,623 points, 1st of 12 in points for.
+- Pukachu finished 2nd of 12.
+
+- Attempt 1: passed.
+
+### M2: The peak and the floor
+
+Week 6 was the peak. You beat toot toot 149.06 to 115.6. Week 11 was the floor. You lost to Tet2 Holiday 77.54 to 121.32.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 6, Pukachu beat toot toot 149.06 to 115.6.
+- The lowest week: In week 11, Pukachu lost to Tet2 Holiday 77.54 to 121.32.
+
+- Attempt 1: passed.
+
+### M3: Puka Nacua's biggest day
+
+Week 16. Puka Nacua scored 40.5, the most by one player for you this season. You beat Mr. Steinfeld & Sons 162.1 to 80.3. It wasn't close.
+
+Written text.
+
+Cited facts:
+- Puka Nacua scored 40.5 for Pukachu in week 16, the most by one player for Pukachu this season.
+- In week 16, Pukachu beat Mr. Steinfeld & Sons 162.1 to 80.3.
+
+- Attempt 1: passed.
+
+### M4: No middle ground
+
+You won 7 games by 20 or more. You lost 3 that way. Just 1 game ended closer than 10 points. You lost it.
+
+Written text.
+
+Cited facts:
+- Pukachu won 7 games and lost 3 by 20 points or more.
+- Pukachu won 0 games and lost 1 by less than 10 points.
+
+- Attempt 1: passed.
+
+### M5: A winner on any schedule
+
+Against every team each week, you went 102-52. The schedule of toot toot would have given you 10-4. The worst swap, Lieutenant Dan's Legs, still gives 8-6.
+
+Written text.
+
+Cited facts:
+- With the schedule of toot toot, Pukachu would have gone 10-4, the best record with the schedule of another team.
+- With the schedule of Lieutenant Dan's Legs, Pukachu would have gone 8-6, the worst record with the schedule of another team.
+- Against every team each week, Pukachu went 102-52.
+
+- Attempt 1: passed.
+
+### M6: Week 12, 4:05
+
+You had 5 bad breaks. At the 4:05 kickoff, you led by 16.7. Then the late games played out. You lost by 0.72.
+
+Written text.
+
+Cited facts:
+- In week 12, Pukachu lost to TOP HEAVY 99.64 to 100.36.
+- At the Sunday 4:05 pm kickoff, Pukachu led by 16.7, with a 95.4% win chance. Pukachu still lost.
+- Pukachu had 5 bad breaks.
+- Pukachu lost that game by 0.72.
+
+- Attempt 1: failed: [0] number 12 is not in the cited facts M6.w12.collapse
+- Attempt 2: passed.
+
+### M8: The points on the bench
+
+Week 12. You lost to TOP HEAVY by 0.72. Brenton Strange scored 11.8 on the bench. The best lineup would have gone 11-3.
+
+Written text.
+
+Cited facts:
+- In week 12, Pukachu lost to TOP HEAVY by 0.72. Brenton Strange scored 11.8 on the bench, and Sean Tucker scored 5.1 as a starter.
+- With the best lineup each week, Pukachu would have gone 11-3, not 9-5.
+
+- Attempt 1: passed.
+
+### M9: The $20 that paid off
+
+Jaxon Smith-Njigba came for $20. He finished WR2 by points, with 289 starter points. Marvin Harrison Jr. was traded away.
+
+Written text.
+
+Cited facts:
+- A top pick: Pukachu drafted Jaxon Smith-Njigba for $20. He scored 289 starter points for Pukachu. He was WR18 by price and WR2 by points. He stayed with the team.
+- A pick that missed: Pukachu drafted Marvin Harrison Jr. for $22. He scored 25.2 starter points for Pukachu. He was WR16 by price and WR36 by points. He was traded away.
+
+- Attempt 1: passed.
+
+### M10: The $3 quarterback
+
+Week 1, you paid $3 for Justin Herbert. He gave you 137.54 starter points in 8 starts. That bid held up.
+
+Written text.
+
+Cited facts:
+- Pukachu added Justin Herbert, QB, in week 1 for $3. He scored 137.54 starter points for Pukachu in 8 starts, $0.02 a point.
+
+- Attempt 1: passed.
+
+### M11: The Puka Nacua deal
+
+You made 3 trades. In week 11, you got Puka Nacua. He gave you 143.5 starter points. Lieutenant Dan's Legs got 107 back.
+
+Written text.
+
+Cited facts:
+- A trade, in week 11: Pukachu got Puka Nacua and 143.5 starter points from them after it; Lieutenant Dan's Legs got Ashton Jeanty and A.J. Brown and 107 starter points from them after it.
+- Pukachu made 3 trades.
+
+- Attempt 1: passed.
+
+### M12: The one who stayed
+
+Jaxon Smith-Njigba was on your roster for 17 weeks, the most of any player. He scored 289 starter points for you, the most on the team.
+
+Written text.
+
+Cited facts:
+- Jaxon Smith-Njigba was on the roster of Pukachu for 17 weeks, the most of any player.
+- Jaxon Smith-Njigba scored 289 starter points for Pukachu, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: One game from the top
+
+You came in as the 1st seed. Week 16: 162.1 on Mr. Steinfeld & Sons. Tet2 Holiday put up 143.92 in the final.
+
+Written text.
+
+Cited facts:
+- In week 17, Pukachu lost to Tet2 Holiday 80.04 to 143.92. It was the game for 1st place.
+- Pukachu finished 2nd.
+- Pukachu was the 1st seed and played in the playoffs.
+- In week 16, Pukachu beat Mr. Steinfeld & Sons 162.1 to 80.3.
+
+- Attempt 1: passed.
+
+### M14: The top seed, a step short
+
+You took the 1st seed with a 9-5 record.
+
+Written text.
+
+Cited facts:
+- Pukachu went 9-5 in the regular season, the 1st seed, and finished 2nd of 12.
+
+- Attempt 1: passed.
+
+## The deck of to infinity and bijan
+
+### M1: 2nd seed, 3rd place
+
+You went 8-6 and took the 2nd seed. You scored 1,535 points, 2nd in points for. You finished 3rd of 12. So close.
+
+Written text.
+
+Cited facts:
+- To Infinity and Bijan went 8-6 in the regular season, the 2nd seed.
+- To Infinity and Bijan finished 3rd of 12.
+- To Infinity and Bijan scored 1,535 points, 2nd of 12 in points for.
+
+- Attempt 1: passed.
+
+### M2: The peak and the floor
+
+Week 8 was your highest. You beat Pukachu 148.62 to 115.88. Week 14 was your lowest: 59.7 against Tet2 Holiday.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 8, To Infinity and Bijan beat Pukachu 148.62 to 115.88.
+- The lowest week: In week 14, To Infinity and Bijan lost to Tet2 Holiday 59.7 to 112.64.
+
+- Attempt 1: passed.
+
+### M3: Week 17, Bijan Robinson
+
+Bijan Robinson scored 37.4 in week 17. Your most from one player this season. You beat Mr. Steinfeld & Sons 127.18 to 77.58.
+
+Written text.
+
+Cited facts:
+- Bijan Robinson scored 37.4 for To Infinity and Bijan in week 17, the most by one player for To Infinity and Bijan this season.
+- In week 17, To Infinity and Bijan beat Mr. Steinfeld & Sons 127.18 to 77.58.
+
+- Attempt 1: passed.
+
+### M4: The margins ran both ways
+
+You won 2 games by less than 10 points. You lost 1 the same way. You won 3 blowouts and lost 3.
+
+Written text.
+
+Cited facts:
+- To Infinity and Bijan won 2 games and lost 1 by less than 10 points.
+- To Infinity and Bijan won 3 games and lost 3 by 20 points or more.
+
+- Attempt 1: passed.
+
+### M5: Same team, another schedule
+
+Against every team each week, you went 93-61. With the schedule of Lieutenant Dan's Legs, you would have gone 11-3.
+
+Written text.
+
+Cited facts:
+- Against every team each week, To Infinity and Bijan went 93-61.
+- With the schedule of Lieutenant Dan's Legs, To Infinity and Bijan would have gone 11-3, the best record with the schedule of another team.
+
+- Attempt 1: passed.
+
+### M6: The weeks you were favored
+
+Week 3. Projected for 124.12, you lost in an upset. In week 9, you fell to TOP HEAVY in another upset. Favored, and beaten again.
+
+Written text.
+
+Cited facts:
+- In week 3, To Infinity and Bijan lost to Tet2 Holiday 81.86 to 100.94.
+- To Infinity and Bijan was the favorite, projected for 124.12 to 122.46, and lost in an upset.
+- In week 9, To Infinity and Bijan lost to TOP HEAVY 95.8 to 134.24.
+- To Infinity and Bijan was the favorite, projected for 120.3 to 102.84, and lost in an upset.
+
+- Attempt 1: passed.
+
+### M8: Points left on the bench
+
+In week 3, Hunter Henry scored 25 on the bench. Tucker Kraft started and scored 4.4. With the best lineup, you finish 9-5, not 8-6.
+
+Written text.
+
+Cited facts:
+- To Infinity and Bijan left 213.88 points on the bench in the regular season.
+- In week 3, To Infinity and Bijan lost to Tet2 Holiday by 19.08. Hunter Henry scored 25 on the bench, and Tucker Kraft scored 4.4 as a starter.
+- With the best lineup each week, To Infinity and Bijan would have gone 9-5, not 8-6.
+
+- Attempt 1: passed.
+
+### M9: Bijan Robinson, as advertised
+
+$71 for Bijan Robinson. He gave you 300 starter points. Patrick Mahomes, for $7, scored 282.12. Tyreek Hill, for $30, scored 33.3.
+
+Written text.
+
+Cited facts:
+- A top pick: To Infinity and Bijan drafted Bijan Robinson for $71. He scored 300 starter points for To Infinity and Bijan. He was RB1 by price and RB3 by points. He stayed with the team.
+- A top pick: To Infinity and Bijan drafted Patrick Mahomes for $7. He scored 282.12 starter points for To Infinity and Bijan. He was QB7 by price and QB8 by points. He was dropped.
+- A pick that missed: To Infinity and Bijan drafted Tyreek Hill for $30. He scored 33.3 starter points for To Infinity and Bijan. He was WR12 by price and WR61 by points. He was traded away.
+
+- Attempt 1: passed.
+
+### M10: The free tight end
+
+In week 3, Hunter Henry came free. He gave you 67.6 points in 8 starts. In week 14, you paid $41 for Jaylen Wright. He never started.
+
+Written text.
+
+Cited facts:
+- To Infinity and Bijan added Hunter Henry, TE, in week 3 as a free agent. He scored 67.6 starter points for To Infinity and Bijan in 8 starts.
+- To Infinity and Bijan added Jaylen Wright, RB, in week 14 for $41. He never started for To Infinity and Bijan.
+
+- Attempt 1: passed.
+
+### M11: The week 4 deals
+
+You got Justin Jefferson and Kenny Gainwell, and 109.5 starter points from them. Lieutenant Dan's Legs got 183.9 from Tyreek Hill and Javonte Williams. That one stung.
+
+Written text.
+
+Cited facts:
+- To Infinity and Bijan made 2 trades.
+- A trade, in week 4: To Infinity and Bijan got Justin Jefferson and Kenny Gainwell and 109.5 starter points from them after it; Lieutenant Dan's Legs got Tyreek Hill and Javonte Williams and 183.9 starter points from them after it.
+
+- Attempt 1: passed.
+
+### M12: Start to finish
+
+Bijan Robinson stayed on your roster for 17 weeks. Never once let go. He scored 300 starter points, the most on the team.
+
+Written text.
+
+Cited facts:
+- Bijan Robinson was on the roster of To Infinity and Bijan for 17 weeks, the most of any player.
+- Bijan Robinson scored 300 starter points for To Infinity and Bijan, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: One game short of the final
+
+You came in as the 2nd seed. Tet2 Holiday beat you 124.5 to 106.96. You beat Mr. Steinfeld & Sons 127.18 to 77.58.
+
+Written text.
+
+Cited facts:
+- In week 17, To Infinity and Bijan beat Mr. Steinfeld & Sons 127.18 to 77.58. It was the game for 3rd place.
+- To Infinity and Bijan was the 2nd seed and played in the playoffs.
+- In week 16, To Infinity and Bijan lost to Tet2 Holiday 106.96 to 124.5.
+- To Infinity and Bijan finished 3rd.
+
+- Attempt 1: passed.
+
+### M14: Points left on the bench
+
+You went 8-6 and finished 3rd.
+
+Written text.
+
+Cited facts:
+- To Infinity and Bijan had 213.88 points on the bench, against a league average of 167.13. No stat of To Infinity and Bijan stood further from the league average.
+- To Infinity and Bijan went 8-6 in the regular season, the 2nd seed, and finished 3rd of 12.
+
+- Attempt 1: passed.
+
+## The deck of toot toot
+
+### M1: The long way down
+
+You went 5-9 as the 11th seed. You scored 1,356 points, 10th in points for. You finished 12th of 12. A hard year.
+
+Written text.
+
+Cited facts:
+- toot toot went 5-9 in the regular season, the 11th seed.
+- toot toot scored 1,356 points, 10th of 12 in points for.
+- toot toot finished 12th of 12.
+
+- Attempt 1: failed: [4] No fact says toot toot played every week, including the playoff weeks; this is an unstated factual claim.
+- Attempt 2: passed.
+
+### M2: The high and the low
+
+Week 5, you put up 121.02. Lieutenant Dan's Legs scored 125.8. Still a loss. Week 1 was the floor: 63.42.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 5, toot toot lost to Lieutenant Dan's Legs 121.02 to 125.8.
+- The lowest week: In week 1, toot toot lost to Super Lamario Bros 63.42 to 75.74.
+
+- Attempt 1: passed.
+
+### M3: Rico Dowdle, week 6
+
+Rico Dowdle scored 31.9 in week 6. No player gave you more in a single week this season. You lost to Pukachu, 115.6 to 149.06.
+
+Written text.
+
+Cited facts:
+- Rico Dowdle scored 31.9 for toot toot in week 6, the most by one player for toot toot this season.
+- In week 6, toot toot lost to Pukachu 115.6 to 149.06.
+
+- Attempt 1: passed.
+
+### M4: Some tight, some lopsided
+
+You won 2 close games and lost 2. In blowouts, you won 2 and lost 5. The big ones got away.
+
+Written text.
+
+Cited facts:
+- toot toot won 2 games and lost 2 by less than 10 points.
+- toot toot won 2 games and lost 5 by 20 points or more.
+
+- Attempt 1: passed.
+
+### M5: The schedule you drew
+
+Against every team each week, you went 60-94. With the schedule of Hooked on BoNix, you would have gone 8-6. Same team. Other weeks.
+
+Written text.
+
+Cited facts:
+- Against every team each week, toot toot went 60-94.
+- With the schedule of Hooked on BoNix, toot toot would have gone 8-6, the best record with the schedule of another team.
+
+- Attempt 1: passed.
+
+### M6: The ones that got away
+
+Week 8. You lost by 1.96. Week 5, you scored 121.02 and still lost. In all, 5 bad breaks.
+
+Written text.
+
+Cited facts:
+- In week 8, toot toot lost to Worst Chase Scenario 100.72 to 102.68.
+- toot toot lost that game by 1.96.
+- In week 5, toot toot lost to Lieutenant Dan's Legs 121.02 to 125.8.
+- toot toot scored 121.02, above the week median of 114.69, and still lost.
+- toot toot had 5 bad breaks.
+
+- Attempt 1: passed.
+
+### M8: The lineup that wasn't
+
+Week 5, you lost to Lieutenant Dan's Legs by 4.78. Calvin Ridley scored 15.6 on the bench. With the best lineup each week, you would have gone 7-7, not 5-9.
+
+Written text.
+
+Cited facts:
+- In week 5, toot toot lost to Lieutenant Dan's Legs by 4.78. Calvin Ridley scored 15.6 on the bench, and TreVeyon Henderson scored 3.7 as a starter.
+- With the best lineup each week, toot toot would have gone 7-7, not 5-9.
+
+- Attempt 1: passed.
+
+### M9: The pick that paid
+
+You paid $2 for Jaylen Warren. He scored 169.3 starter points. Bucky Irving went for $50 and scored 62.5.
+
+Written text.
+
+Cited facts:
+- A top pick: toot toot drafted Jaylen Warren for $2. He scored 169.3 starter points for toot toot. He was RB38 by price and RB17 by points. He stayed with the team.
+- A pick that missed: toot toot drafted Bucky Irving for $50. He scored 62.5 starter points for toot toot. He was RB9 by price and RB33 by points. He was traded away.
+
+- Attempt 1: passed.
+
+### M10: Week 5, $1
+
+You added Rico Dowdle for $1. He gave you 150 starter points in 9 starts. Money well spent.
+
+Written text.
+
+Cited facts:
+- toot toot added Rico Dowdle, RB, in week 5 for $1. He scored 150 starter points for toot toot in 9 starts, $0.01 a point.
+
+- Attempt 1: passed.
+
+### M11: The deal in week 6
+
+You made 2 trades. In week 6, TreVeyon Henderson and D'Andre Swift left for 161.6 starter points. You got 45.6 back. That one stung.
+
+Written text.
+
+Cited facts:
+- The trade that hurt toot toot the most was in week 6: another side got 116 more starter points after it.
+- toot toot made 2 trades.
+- A trade, in week 6: toot toot got Brian Thomas Jr. and 45.6 starter points from them after it; Super Lamario Bros got TreVeyon Henderson and D'Andre Swift and 161.6 starter points from them after it.
+
+- Attempt 1: passed.
+
+### M12: The one who never left
+
+Jaylen Warren stayed on your roster 17 weeks, the most of any player. Kyren Williams scored 186.2 starter points, the most on the team.
+
+Written text.
+
+Cited facts:
+- Jaylen Warren was on the roster of toot toot for 17 weeks, the most of any player.
+- Kyren Williams scored 186.2 starter points for toot toot, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: The bracket at the bottom
+
+The 11th seed. Worst Chase Scenario beat you 102.5 to 70. Hooked on BoNix beat you 102.9 to 66.5. You finished 12th.
+
+Written text.
+
+Cited facts:
+- toot toot was the 11th seed and played in the toilet bowl.
+- In week 16 of the toilet bowl, toot toot lost to Worst Chase Scenario 70 to 102.5. toot toot went on toward last place.
+- In week 17, toot toot lost to Hooked on BoNix 66.5 to 102.9. It was the game for 11th place.
+- toot toot finished 12th.
+
+- Attempt 1: passed.
+
+### M14: The year that never turned
+
+You went 5-9 and finished 12th.
+
+Written text.
+
+Cited facts:
+- toot toot went 5-9 in the regular season, the 11th seed, and finished 12th of 12.
+
+- Attempt 1: passed.
+
+## The deck of mr. steinfeld & sons
+
+### M1: Right in the hunt
+
+You went 8-6 and took the 4th seed. You scored 1,523 points, 4th in points for. You finished 4th of 12.
+
+Written text.
+
+Cited facts:
+- Mr. Steinfeld & Sons went 8-6 in the regular season, the 4th seed.
+- Mr. Steinfeld & Sons scored 1,523 points, 4th of 12 in points for.
+- Mr. Steinfeld & Sons finished 4th of 12.
+
+- Attempt 1: passed.
+
+### M2: The peak and the floor
+
+In week 10, you hit 129.34 against toot toot. In week 12, you scored 64.22 against Hooked on BoNix. That one went the other way.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 10, Mr. Steinfeld & Sons beat toot toot 129.34 to 91.94.
+- The lowest week: In week 12, Mr. Steinfeld & Sons lost to Hooked on BoNix 64.22 to 103.96.
+
+- Attempt 1: passed.
+
+### M3: Josh Allen's biggest day
+
+In week 11, Josh Allen scored 44.68, your most by one player this season. You still lost to Super Lamario Bros, 102.28 to 107.32.
+
+Written text.
+
+Cited facts:
+- Josh Allen scored 44.68 for Mr. Steinfeld & Sons in week 11, the most by one player for Mr. Steinfeld & Sons this season.
+- In week 11, Mr. Steinfeld & Sons lost to Super Lamario Bros 102.28 to 107.32.
+
+- Attempt 1: passed.
+
+### M4: Tight finishes, wide margins
+
+The tight ones split down the middle: 2 wins, 2 losses. In the routs, you won 3 and lost 2.
+
+Written text.
+
+Cited facts:
+- Mr. Steinfeld & Sons won 2 games and lost 2 by less than 10 points.
+- Mr. Steinfeld & Sons won 3 games and lost 2 by 20 points or more.
+
+- Attempt 1: failed: [1] banned word 'decided'; [1] 'decided' needs a cited .driver fact
+- Attempt 2: passed.
+
+### M5: Same team, another schedule
+
+You went 96-58 against every team each week. With the schedule of Lieutenant Dan's Legs, you go 10-4. With TOP HEAVY's, 7-7.
+
+Written text.
+
+Cited facts:
+- Against every team each week, Mr. Steinfeld & Sons went 96-58.
+- With the schedule of Lieutenant Dan's Legs, Mr. Steinfeld & Sons would have gone 10-4, the best record with the schedule of another team.
+- With the schedule of TOP HEAVY, Mr. Steinfeld & Sons would have gone 7-7, the worst record with the schedule of another team.
+
+- Attempt 1: passed.
+
+### M6: The ones that got away
+
+You had 6 bad breaks. Week 12, favored, upset by Hooked on BoNix. Alvin Kamara played 14% of the snaps and scored 2.5.
+
+Written text.
+
+Cited facts:
+- Mr. Steinfeld & Sons had 6 bad breaks.
+- In week 12, Mr. Steinfeld & Sons lost to Hooked on BoNix 64.22 to 103.96.
+- Mr. Steinfeld & Sons was the favorite, projected for 96.87 to 88.35, and lost in an upset.
+- Alvin Kamara left early: he played 14% of the snaps and scored 2.5 against a projection of 11.42. Mr. Steinfeld & Sons lost 8.92 points against those projections.
+
+- Attempt 1: passed.
+
+### M7: One game from a bye
+
+Week 13 went to Pukachu. 123.64 to 109.22. A win meant the 1st seed and a bye, not the 4th.
+
+Written text.
+
+Cited facts:
+- In week 13, Mr. Steinfeld & Sons lost to Pukachu 109.22 to 123.64.
+- A win in that game would have made Mr. Steinfeld & Sons the 1st seed, not the 4th, and moved it into a bye.
+
+- Attempt 1: passed.
+
+### M8: The lineup that got away
+
+Best lineups would have made it 10-4, not 8-6. Week 14. Jerry Jeudy scored 15.1 on the bench. You lost to TOP HEAVY by 3.8.
+
+Written text.
+
+Cited facts:
+- With the best lineup each week, Mr. Steinfeld & Sons would have gone 10-4, not 8-6.
+- In week 14, Mr. Steinfeld & Sons lost to TOP HEAVY by 3.8. Jerry Jeudy scored 15.1 on the bench, and Keenan Allen scored 3.7 as a starter.
+
+- Attempt 1: failed: writer error: [0] the title has 7 words; the limit is 6
+- Attempt 2: passed.
+
+### M9: The draft, told back
+
+Josh Allen went for $30 and finished QB1 by points. Dallas Goedert, for $1, finished TE3 by points. Malik Nabers, for $48, finished WR56 by points.
+
+Written text.
+
+Cited facts:
+- A top pick: Mr. Steinfeld & Sons drafted Josh Allen for $30. He scored 374.62 starter points for Mr. Steinfeld & Sons. He was QB2 by price and QB1 by points. He stayed with the team.
+- A top pick: Mr. Steinfeld & Sons drafted Dallas Goedert for $1. He scored 88.8 starter points for Mr. Steinfeld & Sons. He was TE15 by price and TE3 by points. He stayed with the team.
+- A pick that missed: Mr. Steinfeld & Sons drafted Malik Nabers for $48. He scored 45.1 starter points for Mr. Steinfeld & Sons. He was WR7 by price and WR56 by points. He was traded away.
+
+- Attempt 1: passed.
+
+### M10: The bid that paid
+
+Week 5. Kimani Vidal, for $28. He gave you 99.6 starter points. Tyler Allgeier, dropped in week 2, scored 53.6 for Worst Chase Scenario.
+
+Written text.
+
+Cited facts:
+- Mr. Steinfeld & Sons added Kimani Vidal, RB, in week 5 for $28. He scored 99.6 starter points for Mr. Steinfeld & Sons in 8 starts, $0.28 a point.
+- Mr. Steinfeld & Sons dropped Tyler Allgeier in week 2. After the drop, he scored 53.6 starter points for Worst Chase Scenario.
+
+- Attempt 1: passed.
+
+### M11: The week 4 haul
+
+After the week 4 trade, your new players gave you 479.2 starter points. Week 8 went the other way: another side got 83.5 more. That one stung.
+
+Written text.
+
+Cited facts:
+- A trade, in week 4: Mr. Steinfeld & Sons got Deebo Samuel Sr., DeVonta Smith and De'Von Achane and 479.2 starter points from them after it; Tet2 Holiday got Rome Odunze, Malik Nabers and Alvin Kamara and 109.3 starter points from them after it.
+- The trade that hurt Mr. Steinfeld & Sons the most was in week 8: another side got 83.5 more starter points after it.
+
+- Attempt 1: failed: [1] M11.trade.1 says the 479.2 starter points came after the week 4 trade, not in week 4. The sentence puts them in the wrong week.
+- Attempt 2: passed.
+
+### M12: He never left
+
+Josh Allen stayed on your roster 17 weeks, the most of any player. He scored 374.62 starter points, the most on the team. You kept him.
+
+Written text.
+
+Cited facts:
+- Josh Allen was on the roster of Mr. Steinfeld & Sons for 17 weeks, the most of any player.
+- Josh Allen scored 374.62 starter points for Mr. Steinfeld & Sons, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: A win, then the wall
+
+You came in as the 4th seed. You beat TOP HEAVY 98.12 to 69.26. Then Pukachu put up 162.1. To Infinity and Bijan took 3rd place.
+
+Written text.
+
+Cited facts:
+- Mr. Steinfeld & Sons was the 4th seed and played in the playoffs.
+- In week 15, Mr. Steinfeld & Sons beat TOP HEAVY 98.12 to 69.26.
+- In week 16, Mr. Steinfeld & Sons lost to Pukachu 80.3 to 162.1.
+- In week 17, Mr. Steinfeld & Sons lost to To Infinity and Bijan 77.58 to 127.18. It was the game for 3rd place.
+
+- Attempt 1: passed.
+
+### M14: Big bids, a 4th-place finish
+
+You went 8-6 and paid an average of 12.5 dollars per winning bid.
+
+Written text.
+
+Cited facts:
+- Mr. Steinfeld & Sons went 8-6 in the regular season, the 4th seed, and finished 4th of 12.
+- Mr. Steinfeld & Sons had 12.5 dollars as the average winning bid, against a league average of 7.81. No stat of Mr. Steinfeld & Sons stood further from the league average.
+
+- Attempt 1: passed.
+
+## The deck of lieutenant dan's legs
+
+### M1: Dead even, then gone
+
+You went 7-7 and took the 8th seed. You scored 1,447 points, 7th in points for. You finished 10th of 12.
+
+Written text.
+
+Cited facts:
+- Lieutenant Dan's Legs went 7-7 in the regular season, the 8th seed.
+- Lieutenant Dan's Legs scored 1,447 points, 7th of 12 in points for.
+- Lieutenant Dan's Legs finished 10th of 12.
+
+- Attempt 1: passed.
+
+### M2: The peak and the floor
+
+Week 14, you hung 141.74 on Worst Chase Scenario. Week 10, you fell to 62.22. Lil Fridge scored 64.32. Just short.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 14, Lieutenant Dan's Legs beat Worst Chase Scenario 141.74 to 93.76.
+- The lowest week: In week 10, Lieutenant Dan's Legs lost to Lil Fridge 62.22 to 64.32.
+
+- Attempt 1: passed.
+
+### M3: Week 16 belonged to Matthew Stafford
+
+Matthew Stafford scored 30.88, the most by any player for you this season. Nobody topped it. You beat Hooked on BoNix 126.28 to 89.08.
+
+Written text.
+
+Cited facts:
+- Matthew Stafford scored 30.88 for Lieutenant Dan's Legs in week 16, the most by one player for Lieutenant Dan's Legs this season.
+- In week 16, Lieutenant Dan's Legs beat Hooked on BoNix 126.28 to 89.08.
+
+- Attempt 1: passed.
+
+### M4: The close ones
+
+Inside 10 points, you won 3. You lost 4. Those stayed with you.
+
+Written text.
+
+Cited facts:
+- Lieutenant Dan's Legs won 3 games and lost 4 by less than 10 points.
+
+- Attempt 1: passed.
+
+### M5: The schedule you drew
+
+Against every team, every week: 80-74. With the schedule of Super Lamario Bros, you would have gone 10-4. With the schedule of Pukachu, 5-9.
+
+Written text.
+
+Cited facts:
+- Against every team each week, Lieutenant Dan's Legs went 80-74.
+- With the schedule of Super Lamario Bros, Lieutenant Dan's Legs would have gone 10-4, the best record with the schedule of another team.
+- With the schedule of Pukachu, Lieutenant Dan's Legs would have gone 5-9, the worst record with the schedule of another team.
+
+- Attempt 1: passed.
+
+### M6: The ones that slipped away
+
+Week 1: 98.48, above the median, still a loss. Week 6: the favorite, beaten in an upset. Week 12: 110.62, and still a loss.
+
+Written text.
+
+Cited facts:
+- In week 1, Lieutenant Dan's Legs lost to To Infinity and Bijan 98.48 to 105.62.
+- Lieutenant Dan's Legs scored 98.48, above the week median of 97.33, and still lost.
+- In week 6, Lieutenant Dan's Legs lost to Hooked on BoNix 82.96 to 89.04.
+- Lieutenant Dan's Legs was the favorite, projected for 110.73 to 109.87, and lost in an upset.
+- In week 12, Lieutenant Dan's Legs lost to To Infinity and Bijan 110.62 to 116.88.
+- Lieutenant Dan's Legs scored 110.62, above the week median of 102.16, and still lost.
+
+- Attempt 1: passed.
+
+### M7: Week 12, one game away
+
+You lost to To Infinity and Bijan, 110.62 to 116.88. A win meant the 4th seed, not the 8th. And a place in the playoffs.
+
+Written text.
+
+Cited facts:
+- In week 12, Lieutenant Dan's Legs lost to To Infinity and Bijan 110.62 to 116.88.
+- A win in that game would have made Lieutenant Dan's Legs the 4th seed, not the 8th, and moved it into the playoffs.
+
+- Attempt 1: passed.
+
+### M8: The lineup that wasn't
+
+With the best lineup, you would have gone 10-4, not 7-7. Week 1. Marquise Brown scored 14.9 on the bench. You lost by 7.14.
+
+Written text.
+
+Cited facts:
+- With the best lineup each week, Lieutenant Dan's Legs would have gone 10-4, not 7-7.
+- In week 1, Lieutenant Dan's Legs lost to To Infinity and Bijan by 7.14. Marquise Brown scored 14.9 on the bench, and Kaleb Johnson scored -0.2 as a starter.
+
+- Attempt 1: passed.
+
+### M9: The bargain and the big ticket
+
+Zay Flowers went for $10. He finished WR12 by points. Justin Jefferson went for $74. He scored 32.4 starter points for you.
+
+Written text.
+
+Cited facts:
+- A top pick: Lieutenant Dan's Legs drafted Zay Flowers for $10. He scored 172.5 starter points for Lieutenant Dan's Legs. He was WR28 by price and WR12 by points. He stayed with the team.
+- A pick that missed: Lieutenant Dan's Legs drafted Justin Jefferson for $74. He scored 32.4 starter points for Lieutenant Dan's Legs. He was WR1 by price and WR25 by points. He was traded away.
+
+- Attempt 1: passed.
+
+### M10: A quarterback in, a quarterback out
+
+Week 3: Jordan Love in, Brock Purdy out. Jordan Love gave you 106.04 starter points. Brock Purdy scored 145.3 starter points after the drop.
+
+Written text.
+
+Cited facts:
+- Lieutenant Dan's Legs added Jordan Love, QB, in week 3 as a free agent. He scored 106.04 starter points for Lieutenant Dan's Legs in 6 starts.
+- Lieutenant Dan's Legs dropped Brock Purdy in week 3. After the drop, he scored 145.3 starter points for Tet2 Holiday and Woody's World.
+
+- Attempt 1: passed.
+
+### M11: You made 3 trades
+
+Week 4: Tyreek Hill and Javonte Williams gave you 183.9 starter points. Week 11: Puka Nacua gave Pukachu 143.5 starter points. That one stung.
+
+Written text.
+
+Cited facts:
+- Lieutenant Dan's Legs made 3 trades.
+- A trade, in week 4: To Infinity and Bijan got Justin Jefferson and Kenny Gainwell and 109.5 starter points from them after it; Lieutenant Dan's Legs got Tyreek Hill and Javonte Williams and 183.9 starter points from them after it.
+- A trade, in week 11: Pukachu got Puka Nacua and 143.5 starter points from them after it; Lieutenant Dan's Legs got Ashton Jeanty and A.J. Brown and 107 starter points from them after it.
+
+- Attempt 1: passed.
+
+### M12: The one who never left
+
+Zay Flowers stayed on your roster 17 weeks, the most of any player. Every week, he was there. Javonte Williams led the team with 174.2 starter points.
+
+Written text.
+
+Cited facts:
+- Zay Flowers was on the roster of Lieutenant Dan's Legs for 17 weeks, the most of any player.
+- Javonte Williams scored 174.2 starter points for Lieutenant Dan's Legs, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: Down in the toilet bowl
+
+Week 16 brought a 126.28 win over Hooked on BoNix. Worst Chase Scenario took the last game, 94.94 to 88.26. You finished 10th.
+
+Written text.
+
+Cited facts:
+- Lieutenant Dan's Legs was the 8th seed and played in the toilet bowl.
+- In week 16 of the toilet bowl, Lieutenant Dan's Legs beat Hooked on BoNix 126.28 to 89.08. Hooked on BoNix went on toward last place.
+- In week 17, Lieutenant Dan's Legs lost to Worst Chase Scenario 88.26 to 94.94. It was the game for 9th place.
+- Lieutenant Dan's Legs finished 10th.
+
+- Attempt 1: passed.
+
+### M14: So close, so often
+
+You went 7-7 in the regular season, and 4 of those losses were narrow ones.
+
+Written text.
+
+Cited facts:
+- Lieutenant Dan's Legs had 4 narrow losses, against a league average of 1.83. No stat of Lieutenant Dan's Legs stood further from the league average.
+- Lieutenant Dan's Legs went 7-7 in the regular season, the 8th seed, and finished 10th of 12.
+
+- Attempt 1: passed.
+
+## The deck of super lamario bros
+
+### M1: Right down the middle
+
+You went 7-7, the 7th seed. You scored 1,503 points, 6th in points for. You finished 8th of 12.
+
+Written text.
+
+Cited facts:
+- Super Lamario Bros went 7-7 in the regular season, the 7th seed.
+- Super Lamario Bros scored 1,503 points, 6th of 12 in points for.
+- Super Lamario Bros finished 8th of 12.
+
+- Attempt 1: passed.
+
+### M2: The peak and the floor
+
+In week 10, you put up 138.96 against Hooked on BoNix. Your lowest came in week 1: 75.74. Still a win.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 10, Super Lamario Bros beat Hooked on BoNix 138.96 to 90.1.
+- The lowest week: In week 1, Super Lamario Bros beat toot toot 75.74 to 63.42.
+
+- Attempt 1: passed.
+
+### M3: The day Amon-Ra took over
+
+Week 15. Amon-Ra St. Brown scored 34.9 for you. No player of yours topped it this season. You beat Worst Chase Scenario 142.8 to 101.4.
+
+Written text.
+
+Cited facts:
+- Amon-Ra St. Brown scored 34.9 for Super Lamario Bros in week 15, the most by one player for Super Lamario Bros this season.
+- In week 15, Super Lamario Bros beat Worst Chase Scenario 142.8 to 101.4.
+
+- Attempt 1: passed.
+
+### M4: The close ones slipped away
+
+You won 1 game by less than 10 points. You lost 4. The blowouts ran the other way. You won 4 games by 20 points or more.
+
+Written text.
+
+Cited facts:
+- Super Lamario Bros won 1 games and lost 4 by less than 10 points.
+- Super Lamario Bros won 4 games and lost 1 by 20 points or more.
+
+- Attempt 1: passed.
+
+### M5: The schedule you drew
+
+Against every team, every week: 78-76. Swap schedules with Lil Fridge, and you go 9-5. Swap with Lieutenant Dan's Legs, and it is 6-8.
+
+Written text.
+
+Cited facts:
+- Against every team each week, Super Lamario Bros went 78-76.
+- With the schedule of Lil Fridge, Super Lamario Bros would have gone 9-5, the best record with the schedule of another team.
+- With the schedule of Lieutenant Dan's Legs, Super Lamario Bros would have gone 6-8, the worst record with the schedule of another team.
+
+- Attempt 1: passed.
+
+### M6: Week 8, 4:25
+
+You led Tet2 Holiday by 14.18 with a 95.9% win chance. Jonathan Taylor was still left to play. You lost 108.92 to 115.22.
+
+Written text.
+
+Cited facts:
+- In week 8, Super Lamario Bros lost to Tet2 Holiday 108.92 to 115.22.
+- At the Sunday 4:25 pm kickoff, Super Lamario Bros led by 14.18, with a 95.9% win chance. Super Lamario Bros still lost.
+- Left to play for Super Lamario Bros at that kickoff: Dak Prescott and Tyler Warren, projected for 31.48. Left to play for Tet2 Holiday: Jonathan Taylor, projected for 20.14.
+
+- Attempt 1: failed: [0] number 8 is not in the cited facts M6.w8.collapse
+- Attempt 2: passed.
+
+### M7: The one that got away
+
+Week 8. Tet2 Holiday beat you 115.22 to 108.92. A win would have made you the 4th seed, not the 7th, and put you in the playoffs.
+
+Written text.
+
+Cited facts:
+- In week 8, Super Lamario Bros lost to Tet2 Holiday 108.92 to 115.22.
+- A win in that game would have made Super Lamario Bros the 4th seed, not the 7th, and moved it into the playoffs.
+
+- Attempt 1: passed.
+
+### M8: The lineup that wasn't
+
+With the best lineup each week, you go 12-2, not 7-7. Week 4. Xavier Worthy scored 14.6 on the bench. A.J. Brown started and scored 1.7.
+
+Written text.
+
+Cited facts:
+- With the best lineup each week, Super Lamario Bros would have gone 12-2, not 7-7.
+- In week 4, Super Lamario Bros lost to Lieutenant Dan's Legs by 6.64. Xavier Worthy scored 14.6 on the bench, and A.J. Brown scored 1.7 as a starter.
+
+- Attempt 1: passed.
+
+### M9: The draft that hit
+
+You paid $33 for James Cook III. He gave you 284.2 starter points. George Pickens, for $12, finished WR4 by points. He was traded away.
+
+Written text.
+
+Cited facts:
+- A top pick: Super Lamario Bros drafted James Cook III for $33. He scored 284.2 starter points for Super Lamario Bros. He was RB15 by price and RB6 by points. He stayed with the team.
+- A top pick: Super Lamario Bros drafted George Pickens for $12. He scored 110.2 starter points for Super Lamario Bros. He was WR26 by price and WR4 by points. He was traded away.
+
+- Attempt 1: passed.
+
+### M10: The $7 quarterback
+
+Week 4. You paid $7 for Dak Prescott. He gave you 98.9 starter points. That same week, you dropped Oronde Gadsden.
+
+Written text.
+
+Cited facts:
+- Super Lamario Bros added Dak Prescott, QB, in week 4 for $7. He scored 98.9 starter points for Super Lamario Bros in 5 starts, $0.07 a point.
+- Super Lamario Bros dropped Oronde Gadsden in week 4. After the drop, he scored 80.5 starter points for toot toot.
+
+- Attempt 1: passed.
+
+### M11: The phone never stopped
+
+You made 9 trades. Week 4, DJ Moore and Kenneth Walker III went to TOP HEAVY. They put up 180.88 starter points there.
+
+Written text.
+
+Cited facts:
+- Super Lamario Bros made 9 trades.
+- A trade, in week 4: Super Lamario Bros got Quentin Johnston and 14.9 starter points from them after it; TOP HEAVY got DJ Moore and Kenneth Walker III and 180.88 starter points from them after it.
+- The trade that hurt Super Lamario Bros the most was in week 4: another side got 165.98 more starter points after it.
+
+- Attempt 1: passed.
+
+### M12: He never left
+
+James Cook III stayed on your roster for 17 weeks, the most of any player. He scored 284.2 starter points, the most on the team.
+
+Written text.
+
+Cited facts:
+- James Cook III was on the roster of Super Lamario Bros for 17 weeks, the most of any player.
+- James Cook III scored 284.2 starter points for Super Lamario Bros, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: The other bracket
+
+You beat Worst Chase Scenario 142.8 to 101.4. In the game for 7th place, Woody's World beat you. You finished 8th.
+
+Written text.
+
+Cited facts:
+- Super Lamario Bros was the 7th seed and played in the toilet bowl.
+- In week 15 of the toilet bowl, Super Lamario Bros beat Worst Chase Scenario 142.8 to 101.4. Worst Chase Scenario went on toward last place.
+- In week 16, Super Lamario Bros lost to Woody's World 94.54 to 137.96. It was the game for 7th place.
+- Super Lamario Bros finished 8th.
+
+- Attempt 1: passed.
+
+### M14: 7-7 and never standing still
+
+You made 9 trades, against a league average of 3.5.
+
+Written text.
+
+Cited facts:
+- Super Lamario Bros went 7-7 in the regular season, the 7th seed, and finished 8th of 12.
+- Super Lamario Bros had 9 trades, against a league average of 3.5. No stat of Super Lamario Bros stood further from the league average.
+
+- Attempt 1: passed.
+
+## The deck of hooked on bonix
+
+### M1: The long road
+
+You went 5-9 in the regular season, the 12th seed. You scored 1,292 points, 12th in points for. You finished 11th of 12.
+
+Written text.
+
+Cited facts:
+- Hooked on BoNix went 5-9 in the regular season, the 12th seed.
+- Hooked on BoNix scored 1,292 points, 12th of 12 in points for.
+- Hooked on BoNix finished 11th of 12.
+
+- Attempt 1: failed: [4] No chapter fact says the team played out or set a lineup in every week; the claim has no source.
+- Attempt 2: passed.
+
+### M2: The peak and the floor
+
+Week 4 was the peak. You beat Tet2 Holiday 136.54 to 80.58. Week 11 was the floor. You lost to toot toot, 58.8 to 90.9.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 4, Hooked on BoNix beat Tet2 Holiday 136.54 to 80.58.
+- The lowest week: In week 11, Hooked on BoNix lost to toot toot 58.8 to 90.9.
+
+- Attempt 1: passed.
+
+### M3: Drake London, week 9
+
+He scored 34.3, the most by one of your players this season. You beat Woody's World 101.52 to 101.38. Every point counted.
+
+Written text.
+
+Cited facts:
+- Drake London scored 34.3 for Hooked on BoNix in week 9, the most by one player for Hooked on BoNix this season.
+- In week 9, Hooked on BoNix beat Woody's World 101.52 to 101.38.
+
+- Attempt 1: passed.
+
+### M4: Close games, and the other kind
+
+You won 2 by less than 10 points. You lost 2 the same way. Then 6 losses came by 20 or more. The wide ones hurt.
+
+Written text.
+
+Cited facts:
+- Hooked on BoNix won 2 games and lost 2 by less than 10 points.
+- Hooked on BoNix won 3 games and lost 6 by 20 points or more.
+
+- Attempt 1: passed.
+
+### M5: The schedule you drew
+
+Against every team each week: 54-100. With the schedule of Pukachu, you would have gone 7-7. With the schedule of To Infinity and Bijan, 3-11.
+
+Written text.
+
+Cited facts:
+- Against every team each week, Hooked on BoNix went 54-100.
+- With the schedule of Pukachu, Hooked on BoNix would have gone 7-7, the best record with the schedule of another team.
+- With the schedule of To Infinity and Bijan, Hooked on BoNix would have gone 3-11, the worst record with the schedule of another team.
+
+- Attempt 1: passed.
+
+### M6: Favored, then beaten
+
+4 bad breaks. You lost as the favorite 3 times. Then week 13, you lost to TOP HEAVY by 1.76. That close.
+
+Written text.
+
+Cited facts:
+- Hooked on BoNix had 4 bad breaks.
+- The bad breaks of Hooked on BoNix by kind: lost by 2 points or less: 1; lost as the favorite: 3.
+- In week 13, Hooked on BoNix lost to TOP HEAVY 87.44 to 89.2.
+- Hooked on BoNix lost that game by 1.76.
+
+- Attempt 1: passed.
+
+### M8: The points that sat
+
+Week 5, a loss by 5. Jacory Croskey-Merritt scored 26 on the bench. Jerry Jeudy started and scored 2.5. Best lineups would have gone 6-8.
+
+Written text.
+
+Cited facts:
+- In week 5, Hooked on BoNix lost to Worst Chase Scenario by 5. Jacory Croskey-Merritt scored 26 on the bench, and Jerry Jeudy scored 2.5 as a starter.
+- With the best lineup each week, Hooked on BoNix would have gone 6-8, not 5-9.
+
+- Attempt 1: passed.
+
+### M9: Where the money went
+
+You paid $2 for Quinshon Judkins. He finished RB22 by points. Omarion Hampton went for $37 and finished RB28 by points.
+
+Written text.
+
+Cited facts:
+- A top pick: Hooked on BoNix drafted Quinshon Judkins for $2. He scored 91.5 starter points for Hooked on BoNix. He was RB35 by price and RB22 by points. He was traded away.
+- A pick that missed: Hooked on BoNix drafted Omarion Hampton for $37. He scored 45.1 starter points for Hooked on BoNix. He was RB13 by price and RB28 by points. He was traded away.
+
+- Attempt 1: passed.
+
+### M10: Week 7, $4
+
+Alec Pierce gave you 92.9 starter points. The bid paid off. Houston Texans, dropped in week 7, scored 80 for Tet2 Holiday.
+
+Written text.
+
+Cited facts:
+- Hooked on BoNix added Alec Pierce, WR, in week 7 for $4. He scored 92.9 starter points for Hooked on BoNix in 9 starts, $0.04 a point.
+- Hooked on BoNix dropped Houston Texans in week 7. After the drop, he scored 80 starter points for Tet2 Holiday.
+
+- Attempt 1: passed.
+
+### M11: You traded for your name
+
+Week 8 brought Bo Nix and Brashard Smith. They gave you 143.38 starter points after it. Week 11 brought D'Andre Swift, then 91.4 starter points.
+
+Written text.
+
+Cited facts:
+- A trade, in week 8: Super Lamario Bros got Nico Collins and 127 starter points from them after it; Hooked on BoNix got Bo Nix and Brashard Smith and 143.38 starter points from them after it.
+- A trade, in week 11: Mr. Steinfeld & Sons got Keenan Allen and Jerry Jeudy and 24.8 starter points from them after it; Hooked on BoNix got D'Andre Swift and 91.4 starter points from them after it.
+
+- Attempt 1: failed: [3] M11.trade.4 puts the trade in week 11, but the 91.4 starter points came after the trade. The sentence reads as if Swift scored 91.4 in week 11 alone, which no fact states.
+- Attempt 2: passed.
+
+### M12: The one who stayed
+
+Drake London stayed on your roster for 17 weeks, the most of any player. He scored 152.1 starter points, the most on the team. He never left.
+
+Written text.
+
+Cited facts:
+- Drake London was on the roster of Hooked on BoNix for 17 weeks, the most of any player.
+- Drake London scored 152.1 starter points for Hooked on BoNix, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: Out on a win
+
+You were the 12th seed. Lieutenant Dan's Legs beat you 126.28 to 89.08. Then you beat toot toot 102.9 to 66.5. You finished 11th.
+
+Written text.
+
+Cited facts:
+- Hooked on BoNix was the 12th seed and played in the toilet bowl.
+- In week 16 of the toilet bowl, Hooked on BoNix lost to Lieutenant Dan's Legs 89.08 to 126.28. Hooked on BoNix went on toward last place.
+- In week 17, Hooked on BoNix beat toot toot 102.9 to 66.5. It was the game for 11th place.
+- Hooked on BoNix finished 11th.
+
+- Attempt 1: passed.
+
+### M14: A thin bench, a hard road
+
+You went 5-9 and finished 11th.
+
+Written text.
+
+Cited facts:
+- Hooked on BoNix had 96.5 points on the bench, against a league average of 167.13. No stat of Hooked on BoNix stood further from the league average.
+- Hooked on BoNix went 5-9 in the regular season, the 12th seed, and finished 11th of 12.
+
+- Attempt 1: passed.
+
+## The deck of tet2 holiday
+
+### M1: Nobody finished above you
+
+You went 8-6 and took the 3rd seed. You scored 1,524 points. Then you finished 1st of 12.
+
+Written text.
+
+Cited facts:
+- Tet2 Holiday finished 1st of 12.
+- Tet2 Holiday went 8-6 in the regular season, the 3rd seed.
+- Tet2 Holiday scored 1,524 points, 3rd of 12 in points for.
+
+- Attempt 1: passed.
+
+### M2: The high and the low
+
+Week 10 was the peak. You beat TOP HEAVY 174.28 to 77.24. The low came in week 1. Worst Chase Scenario beat you 106.58 to 78.72.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 10, Tet2 Holiday beat TOP HEAVY 174.28 to 77.24.
+- The lowest week: In week 1, Tet2 Holiday lost to Worst Chase Scenario 78.72 to 106.58.
+
+- Attempt 1: passed.
+
+### M3: Jonathan Taylor's biggest day
+
+Week 10. Jonathan Taylor scored 48.1. No one scored more for you this season. You beat TOP HEAVY 174.28 to 77.24.
+
+Written text.
+
+Cited facts:
+- Jonathan Taylor scored 48.1 for Tet2 Holiday in week 10, the most by one player for Tet2 Holiday this season.
+- In week 10, Tet2 Holiday beat TOP HEAVY 174.28 to 77.24.
+
+- Attempt 1: passed.
+
+### M4: Never on the wrong side
+
+You won 2 by less than 10 points. None slipped away. You won 5 by 20 points or more. You lost 3 that way.
+
+Written text.
+
+Cited facts:
+- Tet2 Holiday won 2 games and lost 0 by less than 10 points.
+- Tet2 Holiday won 5 games and lost 3 by 20 points or more.
+
+- Attempt 1: passed.
+
+### M5: The schedule you drew
+
+Against every team each week, you went 81-73. With the schedule of Super Lamario Bros, you would have gone 9-5. With the schedule of toot toot, 6-8.
+
+Written text.
+
+Cited facts:
+- Against every team each week, Tet2 Holiday went 81-73.
+- With the schedule of Super Lamario Bros, Tet2 Holiday would have gone 9-5, the best record with the schedule of another team.
+- With the schedule of toot toot, Tet2 Holiday would have gone 6-8, the worst record with the schedule of another team.
+
+- Attempt 1: passed.
+
+### M6: Favored, and beaten anyway
+
+You had 4 bad breaks, each one a loss as the favorite. Hooked on BoNix pulled the upset, 136.54 to 80.58. The favorite fell again.
+
+Written text.
+
+Cited facts:
+- Tet2 Holiday had 4 bad breaks.
+- The bad breaks of Tet2 Holiday by kind: lost as the favorite: 4.
+- In week 4, Tet2 Holiday lost to Hooked on BoNix 80.58 to 136.54.
+- Tet2 Holiday was the favorite, projected for 115.01 to 110.4, and lost in an upset.
+
+- Attempt 1: passed.
+
+### M7: Week 13, the swing game
+
+You lost to Lieutenant Dan's Legs, 80.96 to 98.12. A win meant the 2nd seed and a bye, not the 3rd. The bye slipped away.
+
+Written text.
+
+Cited facts:
+- In week 13, Tet2 Holiday lost to Lieutenant Dan's Legs 80.96 to 98.12.
+- A win in that game would have made Tet2 Holiday the 2nd seed, not the 3rd, and moved it into a bye.
+
+- Attempt 1: passed.
+
+### M8: The points left behind
+
+You left 223.1 points on the bench. The best lineup would have won 3 of your losses. An 11-3 record, not 8-6.
+
+Written text.
+
+Cited facts:
+- Tet2 Holiday left 223.1 points on the bench in the regular season.
+- The best lineup would have won 3 of the losses of Tet2 Holiday.
+- With the best lineup each week, Tet2 Holiday would have gone 11-3, not 8-6.
+
+- Attempt 1: passed.
+
+### M9: The auction that built you
+
+You paid $46 for Jonathan Taylor. He scored 334.4 starter points, RB2 by points. Trey McBride, bought for $25, finished TE1 by points.
+
+Written text.
+
+Cited facts:
+- A top pick: Tet2 Holiday drafted Jonathan Taylor for $46. He scored 334.4 starter points for Tet2 Holiday. He was RB10 by price and RB2 by points. He stayed with the team.
+- A top pick: Tet2 Holiday drafted Trey McBride for $25. He scored 242.9 starter points for Tet2 Holiday. He was TE2 by price and TE1 by points. He stayed with the team.
+
+- Attempt 1: passed.
+
+### M10: The one that got away
+
+In week 4, you dropped Dak Prescott. He scored 247.12 starter points after. Jaxson Dart, a free agent that week, gave you 104.08.
+
+Written text.
+
+Cited facts:
+- Tet2 Holiday dropped Dak Prescott in week 4. After the drop, he scored 247.12 starter points for Super Lamario Bros and TOP HEAVY.
+- Tet2 Holiday added Jaxson Dart, QB, in week 4 as a free agent. He scored 104.08 starter points for Tet2 Holiday in 5 starts.
+
+- Attempt 1: failed: [0] M10.best.1 gives Dart as a QB, but no chapter fact gives Dak Prescott's position, so 'one quarterback out' is unsupported.
+- Attempt 2: passed.
+
+### M11: The deal that hurt
+
+You made 3 trades. In week 4, De'Von Achane went to Mr. Steinfeld & Sons. That side got 369.9 more starter points after it.
+
+Written text.
+
+Cited facts:
+- The trade that hurt Tet2 Holiday the most was in week 4: another side got 369.9 more starter points after it.
+- Tet2 Holiday made 3 trades.
+- A trade, in week 4: Mr. Steinfeld & Sons got Deebo Samuel Sr., DeVonta Smith and De'Von Achane and 479.2 starter points from them after it; Tet2 Holiday got Rome Odunze, Malik Nabers and Alvin Kamara and 109.3 starter points from them after it.
+
+- Attempt 1: failed: [1] M11.count gives 3 trades, but no single fact calls the week 4 trade the first; that order comes from comparing the weeks across facts.
+- Attempt 2: passed.
+
+### M12: The one who never left
+
+Jonathan Taylor sat on your roster for 17 weeks, the most of any player. He gave you 334.4 starter points, the most on the team.
+
+Written text.
+
+Cited facts:
+- Jonathan Taylor was on the roster of Tet2 Holiday for 17 weeks, the most of any player.
+- Jonathan Taylor scored 334.4 starter points for Tet2 Holiday, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: The 3rd seed took it all
+
+Lil Fridge fell 115.8 to 80.8. To Infinity and Bijan fell 124.5 to 106.96. The final ended 143.92 to 80.04. The title was yours.
+
+Written text.
+
+Cited facts:
+- Tet2 Holiday was the 3rd seed and played in the playoffs.
+- Tet2 Holiday finished 1st.
+- In week 15, Tet2 Holiday beat Lil Fridge 115.8 to 80.8.
+- In week 16, Tet2 Holiday beat To Infinity and Bijan 124.5 to 106.96.
+- In week 17, Tet2 Holiday beat Pukachu 143.92 to 80.04. It was the game for 1st place.
+
+- Attempt 1: passed.
+
+### M14: From 3rd seed to the top
+
+You went 8-6 in the regular season, and the year ended with you 1st.
+
+Written text.
+
+Cited facts:
+- Tet2 Holiday went 8-6 in the regular season, the 3rd seed, and finished 1st of 12.
+
+- Attempt 1: passed.
+
+## The deck of woody's world
+
+### M1: The points were there
+
+You went 6-8, the 9th seed. You scored 1,522 points, 5th in the league. You finished 7th of 12.
+
+Written text.
+
+Cited facts:
+- Woody's World went 6-8 in the regular season, the 9th seed.
+- Woody's World scored 1,522 points, 5th of 12 in points for.
+- Woody's World finished 7th of 12.
+
+- Attempt 1: passed.
+
+### M2: The peak and the valley
+
+Week 7. You put up 152.52 on Tet2 Holiday. You fell to toot toot in week 13 with 86.86. That one stung.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 7, Woody's World beat Tet2 Holiday 152.52 to 108.18.
+- The lowest week: In week 13, Woody's World lost to toot toot 86.86 to 90.94.
+
+- Attempt 1: passed.
+
+### M3: Jahmyr Gibbs, at his peak
+
+Week 12. Jahmyr Gibbs scored 49.9 for you, your most from one player this season. Lil Fridge still won, 140.26 to 118.72. The big day ended in a loss.
+
+Written text.
+
+Cited facts:
+- Jahmyr Gibbs scored 49.9 for Woody's World in week 12, the most by one player for Woody's World this season.
+- In week 12, Woody's World lost to Lil Fridge 118.72 to 140.26.
+
+- Attempt 1: passed.
+
+### M4: Tight ones, wide ones
+
+Inside 10 points, you won 1. You lost 3 by less than 10. By 20 points or more, you won 4. You lost 3 that way.
+
+Written text.
+
+Cited facts:
+- Woody's World won 1 games and lost 3 by less than 10 points.
+- Woody's World won 4 games and lost 3 by 20 points or more.
+
+- Attempt 1: passed.
+
+### M5: The schedule you drew
+
+Against every team each week, you went 87-67. With the schedule of Tet2 Holiday, you would have gone 10-4. Same team. Different weeks.
+
+Written text.
+
+Cited facts:
+- Against every team each week, Woody's World went 87-67.
+- With the schedule of Tet2 Holiday, Woody's World would have gone 10-4, the best record with the schedule of another team.
+
+- Attempt 1: passed.
+
+### M6: Week 4, 4:25
+
+You led by 44.04 with a 95.8% win chance. You still lost. In week 9, Hooked on BoNix won by 0.14.
+
+Written text.
+
+Cited facts:
+- In week 4, Woody's World lost to Pukachu 101.86 to 119.52.
+- At the Sunday 4:25 pm kickoff, Woody's World led by 44.04, with a 95.8% win chance. Woody's World still lost.
+- In week 9, Woody's World lost to Hooked on BoNix 101.38 to 101.52.
+- Woody's World lost that game by 0.14.
+
+- Attempt 1: passed.
+
+### M7: One game from the playoffs
+
+Week 12. Lil Fridge put up 140.26 to your 118.72. A win there would have made you the 6th seed, not the 9th.
+
+Written text.
+
+Cited facts:
+- A win in that game would have made Woody's World the 6th seed, not the 9th, and moved it into the playoffs.
+- In week 12, Woody's World lost to Lil Fridge 118.72 to 140.26.
+
+- Attempt 1: passed.
+
+### M8: The lineup that sat
+
+The best lineup each week would have gone 10-4, not 6-8. Week 13. Kyle Monangai scored 19 on the bench. You lost by 4.08.
+
+Written text.
+
+Cited facts:
+- With the best lineup each week, Woody's World would have gone 10-4, not 6-8.
+- In week 13, Woody's World lost to toot toot by 4.08. Kyle Monangai scored 19 on the bench, and Tyrone Tracy Jr. scored 3.8 as a starter.
+
+- Attempt 1: passed.
+
+### M9: The top of your draft
+
+You paid $64 for Christian McCaffrey. He gave you 356.9 starter points and finished RB1 by points. Joe Burrow, for $24, gave you 15.86.
+
+Written text.
+
+Cited facts:
+- A top pick: Woody's World drafted Christian McCaffrey for $64. He scored 356.9 starter points for Woody's World. He was RB3 by price and RB1 by points. He stayed with the team.
+- A pick that missed: Woody's World drafted Joe Burrow for $24. He scored 15.86 starter points for Woody's World. He was QB5 by price and QB17 by points. He was dropped.
+
+- Attempt 1: passed.
+
+### M10: Week 12, $1
+
+Trevor Lawrence gave you 140.6 starter points in 5 starts. Rico Dowdle, dropped in week 4, scored 150 for toot toot. That one hurt.
+
+Written text.
+
+Cited facts:
+- Woody's World added Trevor Lawrence, QB, in week 12 for $1. He scored 140.6 starter points for Woody's World in 5 starts, $0.01 a point.
+- Woody's World dropped Rico Dowdle in week 4. After the drop, he scored 150 starter points for toot toot.
+
+- Attempt 1: passed.
+
+### M11: The week 4 deal
+
+Week 4. You landed Jahmyr Gibbs, Ladd McConkey and Kyle Pitts Sr. from Lil Fridge. Your side scored 471.3 starter points after it, to their 348.7. The deal held up.
+
+Written text.
+
+Cited facts:
+- A trade, in week 4: Woody's World got Ladd McConkey, Kyle Pitts Sr. and Jahmyr Gibbs and 471.3 starter points from them after it; Lil Fridge got Derrick Henry, DK Metcalf and Travis Etienne Jr. and 348.7 starter points from them after it.
+
+- Attempt 1: passed.
+
+### M12: The one who never left
+
+Christian McCaffrey sat on your roster for 17 weeks, the most of any player. He gave you 356.9 starter points, the most on the team.
+
+Written text.
+
+Cited facts:
+- Christian McCaffrey was on the roster of Woody's World for 17 weeks, the most of any player.
+- Christian McCaffrey scored 356.9 starter points for Woody's World, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: The other bracket
+
+You came in as the 9th seed. You beat Lieutenant Dan's Legs 158.9 to 137.92. Then Super Lamario Bros, 137.96 to 94.54. You finished 7th.
+
+Written text.
+
+Cited facts:
+- Woody's World was the 9th seed and played in the toilet bowl.
+- In week 15 of the toilet bowl, Woody's World beat Lieutenant Dan's Legs 158.9 to 137.92. Lieutenant Dan's Legs went on toward last place.
+- In week 16, Woody's World beat Super Lamario Bros 137.96 to 94.54. It was the game for 7th place.
+- Woody's World finished 7th.
+
+- Attempt 1: failed: [0] number word 'two' is not in the cited facts
+- Attempt 2: passed.
+
+### M14: A season of 7 bad breaks
+
+You came in as the 9th seed and still finished 7th.
+
+Written text.
+
+Cited facts:
+- Woody's World had 7 bad breaks, against a league average of 4.42. No stat of Woody's World stood further from the league average.
+- Woody's World went 6-8 in the regular season, the 9th seed, and finished 7th of 12.
+
+- Attempt 1: passed.
+
+## The deck of top heavy
+
+### M1: The 5th seed
+
+You went 8-6 in the 2025 regular season. You scored 1,427 points. You finished 5th of 12. A season of steady work.
+
+Written text.
+
+Cited facts:
+- TOP HEAVY went 8-6 in the regular season, the 5th seed.
+- These cards tell the 2025 season of Cornerstone League: a regular season of 14 weeks, and 17 weeks with the playoffs.
+- TOP HEAVY scored 1,427 points, 8th of 12 in points for.
+- TOP HEAVY finished 5th of 12.
+
+- Attempt 1: passed.
+
+### M2: The top and the bottom
+
+Week 2 was your peak at 139. In week 8, you fell to 63.62 against Lieutenant Dan's Legs. That was the whole range.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 2, TOP HEAVY beat Hooked on BoNix 139 to 67.6.
+- The lowest week: In week 8, TOP HEAVY lost to Lieutenant Dan's Legs 63.62 to 109.
+
+- Attempt 1: passed.
+
+### M3: The high-water mark
+
+In week 2, Amon-Ra St. Brown scored 34.7, the most by one player for you this season. You beat Hooked on BoNix 139 to 67.6.
+
+Written text.
+
+Cited facts:
+- Amon-Ra St. Brown scored 34.7 for TOP HEAVY in week 2, the most by one player for TOP HEAVY this season.
+- In week 2, TOP HEAVY beat Hooked on BoNix 139 to 67.6.
+
+- Attempt 1: passed.
+
+### M4: Close games, wide margins
+
+Inside 10 points, you won 3. You lost 1. By 20 points or more, you won 3. You lost 5.
+
+Written text.
+
+Cited facts:
+- TOP HEAVY won 3 games and lost 1 by less than 10 points.
+- TOP HEAVY won 3 games and lost 5 by 20 points or more.
+
+- Attempt 1: failed: [3] Saying the blowouts went the other way compares the close-game record with the blowout record. No single fact states that comparison, so it comes from comparing two facts.
+- Attempt 2: passed.
+
+### M5: Same team, different schedules
+
+Against every team each week, you went 74-80. With the schedule of Lil Fridge, you would have gone 9-5. With To Infinity and Bijan's, 5-9.
+
+Written text.
+
+Cited facts:
+- Against every team each week, TOP HEAVY went 74-80.
+- With the schedule of Lil Fridge, TOP HEAVY would have gone 9-5, the best record with the schedule of another team.
+- With the schedule of To Infinity and Bijan, TOP HEAVY would have gone 5-9, the worst record with the schedule of another team.
+
+- Attempt 1: passed.
+
+### M6: The weeks that got away
+
+Week 7, you scored 111.72 and lost to toot toot. That beat the week median. Week 14, Tyler Warren scored 2.7. You still won.
+
+Written text.
+
+Cited facts:
+- In week 7, TOP HEAVY lost to toot toot 111.72 to 118.74.
+- TOP HEAVY scored 111.72, above the week median of 109.95, and still lost.
+- Tyler Warren, of the same NFL team as Daniel Jones, scored 2.7 against a projection of 8.95. TOP HEAVY lost 6.25 points against those projections.
+- In week 14, TOP HEAVY beat Mr. Steinfeld & Sons 112.24 to 108.44.
+
+- Attempt 1: failed: [2] number 7 is not in the cited facts M6.w7.median
+- Attempt 2: passed.
+
+### M7: Week 1, the one that slipped
+
+Pukachu beat you 105.48 to 85.46. A win would have made you the 1st seed, not the 5th. And a bye with it.
+
+Written text.
+
+Cited facts:
+- In week 1, TOP HEAVY lost to Pukachu 85.46 to 105.48.
+- A win in that game would have made TOP HEAVY the 1st seed, not the 5th, and moved it into a bye.
+
+- Attempt 1: passed.
+
+### M9: The money up top
+
+You paid $62 for Saquon Barkley. He gave you 213.8 starter points. James Conner went for $24, scored 29.3, and was dropped.
+
+Written text.
+
+Cited facts:
+- A top pick: TOP HEAVY drafted Saquon Barkley for $62. He scored 213.8 starter points for TOP HEAVY. He was RB5 by price and RB13 by points. He stayed with the team.
+- A pick that missed: TOP HEAVY drafted James Conner for $24. He scored 29.3 starter points for TOP HEAVY. He was RB20 by price and RB47 by points. He was dropped.
+
+- Attempt 1: passed.
+
+### M10: Found on the open wire
+
+Week 11, a free agent: Michael Wilson. He gave you 123.1 starter points in 7 starts. You paid $31 for Hassan Haskins in week 5.
+
+Written text.
+
+Cited facts:
+- TOP HEAVY added Michael Wilson, WR, in week 11 as a free agent. He scored 123.1 starter points for TOP HEAVY in 7 starts.
+- TOP HEAVY added Hassan Haskins, RB, in week 5 for $31. He scored 2.8 starter points for TOP HEAVY in 1 starts, $11.07 a point.
+
+- Attempt 1: passed.
+
+### M11: The deals you made
+
+In week 9, you sent away Amon-Ra St. Brown and got 232.7 starter points back. Week 7 hurt. Marquise Brown gave you 0 starter points.
+
+Written text.
+
+Cited facts:
+- A trade, in week 9: Super Lamario Bros got Amon-Ra St. Brown and Jake Ferguson and 163.6 starter points from them after it; TOP HEAVY got Marvin Harrison Jr., Tyler Warren and Chase Brown and 232.7 starter points from them after it.
+- The trade that hurt TOP HEAVY the most was in week 7: another side got 79.2 more starter points after it.
+- A trade, in week 7: TOP HEAVY got Marquise Brown and 0 starter points from them after it; Lil Fridge got Kareem Hunt and 79.2 starter points from them after it.
+
+- Attempt 1: passed.
+
+### M12: 17 weeks, one constant
+
+Saquon Barkley stayed for 17 weeks, the most of any player. He never left. He scored 213.8 starter points, the most on the team.
+
+Written text.
+
+Cited facts:
+- Saquon Barkley was on the roster of TOP HEAVY for 17 weeks, the most of any player.
+- Saquon Barkley scored 213.8 starter points for TOP HEAVY, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: In at 5th, out at 5th
+
+Mr. Steinfeld & Sons beat you 98.12 to 69.26. Lil Fridge waited, with 5th place at stake. You took it 142.46 to 132.3. You finished strong.
+
+Written text.
+
+Cited facts:
+- TOP HEAVY was the 5th seed and played in the playoffs.
+- TOP HEAVY finished 5th.
+- In week 15, TOP HEAVY lost to Mr. Steinfeld & Sons 69.26 to 98.12.
+- In week 16, TOP HEAVY beat Lil Fridge 142.46 to 132.3. It was the game for 5th place.
+
+- Attempt 1: passed.
+
+### M14: The breaks mostly went your way
+
+You went 8-6 with only 2 bad breaks.
+
+Written text.
+
+Cited facts:
+- TOP HEAVY had 2 bad breaks, against a league average of 4.42. No stat of TOP HEAVY stood further from the league average.
+- TOP HEAVY went 8-6 in the regular season, the 5th seed, and finished 5th of 12.
+
+- Attempt 1: passed.
+
+## The deck of worst chase scenario
+
+### M1: A season that never turned
+
+You went 5-9 in the regular season, the 10th seed. You scored 1,374 points. You finished 9th of 12.
+
+Written text.
+
+Cited facts:
+- Worst Chase Scenario went 5-9 in the regular season, the 10th seed.
+- Worst Chase Scenario scored 1,374 points, 9th of 12 in points for.
+- Worst Chase Scenario finished 9th of 12.
+
+- Attempt 1: passed.
+
+### M2: Your best night still lost
+
+Week 13, you hit 119.08. To Infinity and Bijan scored 129.14. Week 3 was the floor at 72.72. Both weeks ended in a loss.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 13, Worst Chase Scenario lost to To Infinity and Bijan 119.08 to 129.14.
+- The lowest week: In week 3, Worst Chase Scenario lost to Lieutenant Dan's Legs 72.72 to 104.02.
+
+- Attempt 1: passed.
+
+### M3: One player, one big day
+
+Week 17. Drake Maye scored 32.44, your most by one player this season. You beat Lieutenant Dan's Legs 94.94 to 88.26.
+
+Written text.
+
+Cited facts:
+- Drake Maye scored 32.44 for Worst Chase Scenario in week 17, the most by one player for Worst Chase Scenario this season.
+- In week 17, Worst Chase Scenario beat Lieutenant Dan's Legs 94.94 to 88.26.
+
+- Attempt 1: passed.
+
+### M4: The close ones, the far ones
+
+You won 2 games by less than 10 points. You lost 2 the same way. Then the wide games: 5 losses by 20 points or more.
+
+Written text.
+
+Cited facts:
+- Worst Chase Scenario won 2 games and lost 2 by less than 10 points.
+- Worst Chase Scenario won 2 games and lost 5 by 20 points or more.
+
+- Attempt 1: passed.
+
+### M5: Another schedule, another record
+
+1,526 points came at you, the 1st most in the league. With the schedule of Super Lamario Bros, you would have gone 8-6.
+
+Written text.
+
+Cited facts:
+- Worst Chase Scenario had 1,526 points scored against it, the 1st most in the league.
+- With the schedule of Super Lamario Bros, Worst Chase Scenario would have gone 8-6, the best record with the schedule of another team.
+
+- Attempt 1: passed.
+
+### M6: The breaks went the other way
+
+You had 5 bad breaks. Week 14, Lieutenant Dan's Legs beat you in an upset. They scored 141.74.
+
+Written text.
+
+Cited facts:
+- Worst Chase Scenario had 5 bad breaks.
+- In week 14, Worst Chase Scenario lost to Lieutenant Dan's Legs 93.76 to 141.74.
+- Worst Chase Scenario was the favorite, projected for 106.15 to 104.65, and lost in an upset.
+
+- Attempt 1: passed.
+
+### M8: The one that got away
+
+Week 13. You lost to To Infinity and Bijan by 10.06. Tyler Allgeier scored 12.5 on the bench. Chimere Dike scored -0.6 as a starter.
+
+Written text.
+
+Cited facts:
+- The best lineup would have won 1 of the losses of Worst Chase Scenario.
+- In week 13, Worst Chase Scenario lost to To Infinity and Bijan by 10.06. Tyler Allgeier scored 12.5 on the bench, and Chimere Dike scored -0.6 as a starter.
+
+- Attempt 1: passed.
+
+### M9: The dollar quarterback
+
+You paid $1 for Drake Maye. He scored 316.48 starter points as QB2. CeeDee Lamb went for $68 and scored 30.2.
+
+Written text.
+
+Cited facts:
+- A top pick: Worst Chase Scenario drafted Drake Maye for $1. He scored 316.48 starter points for Worst Chase Scenario. He was QB13 by price and QB2 by points. He stayed with the team.
+- A pick that missed: Worst Chase Scenario drafted CeeDee Lamb for $68. He scored 30.2 starter points for Worst Chase Scenario. He was WR3 by price and WR16 by points. He was traded away.
+
+- Attempt 1: passed.
+
+### M10: The one that got away
+
+Week 7, you dropped Trevor Lawrence. After the drop, he scored 140.6 starter points for Woody's World. For $15, Tyler Allgeier gave you 53.6 points.
+
+Written text.
+
+Cited facts:
+- Worst Chase Scenario dropped Trevor Lawrence in week 7. After the drop, he scored 140.6 starter points for Woody's World.
+- Worst Chase Scenario added Tyler Allgeier, RB, in week 2 for $15. He scored 53.6 starter points for Worst Chase Scenario in 9 starts, $0.28 a point.
+
+- Attempt 1: passed.
+
+### M11: You got Ja'Marr Chase
+
+Week 4 brought 416.12 starter points your way. Week 8 brought George Pickens and Xavier Worthy: 149.5 starter points. Week 7 went the other way.
+
+Written text.
+
+Cited facts:
+- A trade, in week 4: toot toot got TreVeyon Henderson, CeeDee Lamb, Kyren Williams and Jordan Addison and 376.2 starter points from them after it; Worst Chase Scenario got Bucky Irving, David Montgomery, Ja'Marr Chase and Jameson Williams and 416.12 starter points from them after it.
+- A trade, in week 8: Super Lamario Bros got Emeka Egbuka and 57.3 starter points from them after it; Worst Chase Scenario got Xavier Worthy and George Pickens and 149.5 starter points from them after it.
+- The trade that hurt Worst Chase Scenario the most was in week 7: another side got 34.3 more starter points after it.
+
+- Attempt 1: passed.
+
+### M12: Drake Maye, every single week
+
+17 weeks on your roster. No player stayed longer. He scored 316.48 starter points for you, the most on the team.
+
+Written text.
+
+Cited facts:
+- Drake Maye was on the roster of Worst Chase Scenario for 17 weeks, the most of any player.
+- These cards tell the 2025 season of Cornerstone League: a regular season of 14 weeks, and 17 weeks with the playoffs.
+- Drake Maye scored 316.48 starter points for Worst Chase Scenario, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: The last game went your way
+
+You entered as the 10th seed. Super Lamario Bros beat you 142.8 to 101.4. Week 17, you took 9th place.
+
+Written text.
+
+Cited facts:
+- Worst Chase Scenario was the 10th seed and played in the toilet bowl.
+- In week 15 of the toilet bowl, Worst Chase Scenario lost to Super Lamario Bros 101.4 to 142.8. Worst Chase Scenario went on toward last place.
+- In week 17, Worst Chase Scenario beat Lieutenant Dan's Legs 94.94 to 88.26. It was the game for 9th place.
+- Worst Chase Scenario finished 9th.
+
+- Attempt 1: failed: writer error: [0] the title has 7 words; the limit is 6
+- Attempt 2: passed.
+
+### M14: 5-9, with a steady hand
+
+You made 17 transactions, against a league average of 39.33.
+
+Written text.
+
+Cited facts:
+- Worst Chase Scenario went 5-9 in the regular season, the 10th seed, and finished 9th of 12.
+- Worst Chase Scenario had 17 transactions, against a league average of 39.33. No stat of Worst Chase Scenario stood further from the league average.
+
+- Attempt 1: passed.
+
+## The deck of lil fridge
+
+### M1: Made the most of it
+
+You went 8-6 and took the 6th seed. Your 1,336 points ranked 11th. The wins came anyway. You finished 6th of 12.
+
+Written text.
+
+Cited facts:
+- Lil Fridge went 8-6 in the regular season, the 6th seed.
+- Lil Fridge scored 1,336 points, 11th of 12 in points for.
+- Lil Fridge finished 6th of 12.
+
+- Attempt 1: passed.
+
+### M2: The peak and the floor
+
+In week 12, you put up 140.26 on Woody's World. In week 10, you scored 64.32. Lieutenant Dan's Legs scored 62.22. You still won.
+
+Written text.
+
+Cited facts:
+- The highest week: In week 12, Lil Fridge beat Woody's World 140.26 to 118.72.
+- The lowest week: In week 10, Lil Fridge beat Lieutenant Dan's Legs 64.32 to 62.22.
+
+- Attempt 1: passed.
+
+### M3: Week 9 belonged to Brock Bowers
+
+He scored 37.3, the most by one player for you this season. You beat Mr. Steinfeld & Sons 127.14 to 105.82. One player, one big day.
+
+Written text.
+
+Cited facts:
+- Brock Bowers scored 37.3 for Lil Fridge in week 9, the most by one player for Lil Fridge this season.
+- In week 9, Lil Fridge beat Mr. Steinfeld & Sons 127.14 to 105.82.
+
+- Attempt 1: passed.
+
+### M4: Wide margins, both ways
+
+You won 2 games by less than 10 points. You lost 0 that close. 4 wins came by 20 points or more. So did 4 losses.
+
+Written text.
+
+Cited facts:
+- Lil Fridge won 4 games and lost 4 by 20 points or more.
+- Lil Fridge won 2 games and lost 0 by less than 10 points.
+
+- Attempt 1: failed: [1] the sentence holds 3 numbers; the limit is 2
+- Attempt 2: passed.
+
+### M5: The schedule you drew
+
+Against every team each week, you went 58-96. With the schedule of toot toot, you would have gone 8-6. Same roster.
+
+Written text.
+
+Cited facts:
+- Against every team each week, Lil Fridge went 58-96.
+- With the schedule of toot toot, Lil Fridge would have gone 8-6, the best record with the schedule of another team.
+
+- Attempt 1: passed.
+
+### M6: Favored, then beaten
+
+3 bad breaks, all losses as the favorite. In week 4, TOP HEAVY put up 129.38 against you. You were favored and lost in an upset.
+
+Written text.
+
+Cited facts:
+- The bad breaks of Lil Fridge by kind: lost as the favorite: 3.
+- Lil Fridge had 3 bad breaks.
+- In week 4, Lil Fridge lost to TOP HEAVY 69.3 to 129.38.
+- Lil Fridge was the favorite, projected for 106.99 to 104.24, and lost in an upset.
+
+- Attempt 1: failed: [1] On its own, this claims you were favored 3 times all season. The facts only show 3 losses as the favorite, not how many times in total you were favored.; [2] On its own, this claims 3 losses in total. The facts give 3 bad breaks but no full season loss count.
+- Attempt 2: passed.
+
+### M7: Week 5, against Pukachu
+
+You lost 94.5 to 115.74. A win would have made you the 1st seed, not the 6th. It would have moved you into a bye.
+
+Written text.
+
+Cited facts:
+- In week 5, Lil Fridge lost to Pukachu 94.5 to 115.74.
+- A win in that game would have made Lil Fridge the 1st seed, not the 6th, and moved it into a bye.
+
+- Attempt 1: passed.
+
+### M9: A dollar well spent
+
+Stefon Diggs scored 145.1 starter points for $1. Jalen Hurts scored 305.06 starter points for $30. Terry McLaurin, paid $25, finished WR44 by points.
+
+Written text.
+
+Cited facts:
+- A top pick: Lil Fridge drafted Stefon Diggs for $1. He scored 145.1 starter points for Lil Fridge. He was WR48 by price and WR18 by points. He stayed with the team.
+- A top pick: Lil Fridge drafted Jalen Hurts for $30. He scored 305.06 starter points for Lil Fridge. He was QB3 by price and QB6 by points. He stayed with the team.
+- A pick that missed: Lil Fridge drafted Terry McLaurin for $25. He scored 68.4 starter points for Lil Fridge. He was WR15 by price and WR44 by points. He stayed with the team.
+
+- Attempt 1: passed.
+
+### M10: The one that got away
+
+Week 1, you dropped Justin Herbert. He scored 137.54 starter points for Pukachu. Week 8 brought Christian Watson as a free agent: 55.3 starter points.
+
+Written text.
+
+Cited facts:
+- Lil Fridge dropped Justin Herbert in week 1. After the drop, he scored 137.54 starter points for Pukachu.
+- Lil Fridge added Christian Watson, WR, in week 8 as a free agent. He scored 55.3 starter points for Lil Fridge in 5 starts.
+
+- Attempt 1: passed.
+
+### M11: The deals you made
+
+You made 4 trades. Week 11, you landed Ashton Jeanty and 86.9 starter points. Lieutenant Dan's Legs got Matthew Stafford, Travis Etienne Jr. and 260.04.
+
+Written text.
+
+Cited facts:
+- Lil Fridge made 4 trades.
+- A trade, in week 11: Lieutenant Dan's Legs got Matthew Stafford and Travis Etienne Jr. and 260.04 starter points from them after it; Lil Fridge got Ashton Jeanty and 86.9 starter points from them after it.
+
+- Attempt 1: passed.
+
+### M12: The one who never left
+
+Jalen Hurts stayed on your roster for 17 weeks, the most of any player. He scored 305.06 starter points, the most on your team.
+
+Written text.
+
+Cited facts:
+- Jalen Hurts was on the roster of Lil Fridge for 17 weeks, the most of any player.
+- Jalen Hurts scored 305.06 starter points for Lil Fridge, the most on the team.
+
+- Attempt 1: passed.
+
+### M13: A short road home
+
+Seeded 6th. Finished 6th. Tet2 Holiday took the first game, 115.8 to 80.8. TOP HEAVY took the next, 142.46 to 132.3.
+
+Written text.
+
+Cited facts:
+- Lil Fridge was the 6th seed and played in the playoffs.
+- Lil Fridge finished 6th.
+- In week 15, Lil Fridge lost to Tet2 Holiday 80.8 to 115.8.
+- In week 16, Lil Fridge lost to TOP HEAVY 132.3 to 142.46. It was the game for 5th place.
+
+- Attempt 1: failed: [0] No chapter fact places these games in December; the facts give only week numbers, so the month claim is unsupported.
+- Attempt 2: passed.
+
+### M14: More wins than the pace allowed
+
+You went 8-6 with 2.73 wins over the all-play pace.
+
+Written text.
+
+Cited facts:
+- Lil Fridge had 2.73 wins over the all-play pace, against a league average of 0. No stat of Lil Fridge stood further from the league average.
+- Lil Fridge went 8-6 in the regular season, the 6th seed, and finished 6th of 12.
+
+- Attempt 1: passed.
+--- stderr
+exit code: 0

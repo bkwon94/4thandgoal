@@ -1,0 +1,30 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 1633,
+  "total_cost_usd": 0.012444,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1172,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 153
+  },
+  "result": "{\"sentences\":[{\"text\":\"Team A edged out Team B in a tight contest, winning 101.5 to 99.2.\",\"fact_ids\":[\"F1\"]},{\"text\":\"The 2.3-point margin shows how close the matchup was, with Team A just barely holding on for the victory.\",\"fact_ids\":[\"F1\"]}]}",
+  "structured_output": {
+    "sentences": [
+      {
+        "text": "Team A edged out Team B in a tight contest, winning 101.5 to 99.2.",
+        "fact_ids": [
+          "F1"
+        ]
+      },
+      {
+        "text": "The 2.3-point margin shows how close the matchup was, with Team A just barely holding on for the victory.",
+        "fact_ids": [
+          "F1"
+        ]
+      }
+    ]
+  }
+}
