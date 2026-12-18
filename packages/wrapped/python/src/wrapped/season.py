@@ -2,16 +2,20 @@
 One season of a league, read live at build time and kept in memory: the raw season, its history, its teams, the seeds,
 and both brackets. Wrapped keeps no copy of the raw data. ADR 0050.
 """
+from datetime import datetime
+from functools import cached_property
+
 from pydantic import BaseModel
 
 from league.bracket import bracket_rounds
 from league.history import player_points
 from league.league_settings import LeagueSettings
 from league.models import Brackets, History
-from league.parse import parse_bracket, parse_past_week, team_name
+from league.parse import parse_bracket, parse_past_week, player_name, team_name
 from league.provider.raw import RawSeason
 from league.provider.sleeper import league_settings
 from league.standings_table import season_records, standings_order
+from wrapped.kickoff import Kickoffs
 
 
 class Team(BaseModel):
@@ -21,9 +25,18 @@ class Team(BaseModel):
     manager: str
 
 
+class Player(BaseModel):
+    """One NFL player as a card names him."""
+    player_id: str
+    name: str
+    position: str
+    nfl_team: str | None = None
+
+
 class Season(BaseModel):
     """The season of one league. The history holds each scored week, and a playoff week pairs each team by the game
-    of its bracket. `last_week` is the last scored week, and `complete` is true when Sleeper ended the season."""
+    of its bracket. `last_week` is the last scored week, and `complete` is true when Sleeper ended the season. The
+    kickoffs hold the kickoff of each NFL game by week and Sleeper team code."""
     year: int
     league_name: str
     complete: bool
@@ -33,6 +46,7 @@ class Season(BaseModel):
     teams: dict[int, Team]
     seeds: dict[int, int]
     brackets: Brackets
+    kickoffs: Kickoffs = {}
 
     @property
     def last_week(self) -> int:
@@ -57,6 +71,24 @@ class Season(BaseModel):
         past = self.history.weeks.get(week)
         return (player_points(past, player_id) or 0.0) if past is not None else 0.0
 
+    def player(self, player_id: str) -> Player:
+        entry = self.raw.players.get(player_id)
+        return Player(player_id=player_id, name=player_name(player_id, entry),
+                      position=(entry or {}).get("position") or "", nfl_team=(entry or {}).get("team"))
+
+    @cached_property
+    def nfl_teams(self) -> dict[int, dict[str, str]]:
+        """The NFL team of each player by week: the team of his stat line, else of his projection."""
+        out: dict[int, dict[str, str]] = {}
+        for number, week in self.raw.weeks.items():
+            teams = {p.player_id: team for p in week.projections if (team := (p.model_extra or {}).get("team"))}
+            out[number] = {**teams, **self.history.weeks[number].nfl_teams}
+        return out
+
+    def kickoff(self, week: int, player_id: str) -> datetime | None:
+        team = self.nfl_teams.get(week, {}).get(player_id)
+        return None if team is None else self.kickoffs.get(week, {}).get(team)
+
 
 def _teams(raw: RawSeason) -> dict[int, Team]:
     users = {user.user_id: user for user in raw.users}
@@ -65,8 +97,9 @@ def _teams(raw: RawSeason) -> dict[int, Team]:
             for roster in raw.rosters if roster.owner_id in users}
 
 
-def season_of(raw: RawSeason) -> Season:
-    """The season of the raw data. The seeds follow the standings of the regular season, as Sleeper seeds them."""
+def season_of(raw: RawSeason, kickoffs: Kickoffs | None = None) -> Season:
+    """The season of the raw data, with the kickoffs of its NFL games. The seeds follow the standings of the regular
+    season, as Sleeper seeds them."""
     settings = league_settings(raw.league)
     points_key = settings.points_key
     weeks = {number: parse_past_week(week, number, points_key) for number, week in sorted(raw.weeks.items())}
@@ -87,4 +120,4 @@ def season_of(raw: RawSeason) -> Season:
             (min(g.t1, g.t2), max(g.t1, g.t2)) for g in brackets.games(number) if g.t1 is not None and g.t2 is not None)})
     return Season(year=int(raw.league.season), league_name=raw.league.name, complete=raw.league.status == "complete",
                   settings=settings, raw=raw, history=History(week=last_week, weeks=weeks), teams=_teams(raw),
-                  seeds=seeds, brackets=brackets)
+                  seeds=seeds, brackets=brackets, kickoffs=kickoffs or {})

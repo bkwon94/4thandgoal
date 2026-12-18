@@ -1,0 +1,37 @@
+$ python3 -c 'import json, sys
+m = next(v for v in json.load(open(sys.argv[1]))['\''managers'\''].values() if v['\''team'\'']['\''manager'\''] == '\''dkim475'\'')
+s, c = m['\''season'\''], m['\''close_calls'\'']
+print('\''manager'\'', m['\''team'\'']['\''manager'\''], m['\''team'\'']['\''team'\''])
+print('\''record'\'', f"{s['\''wins'\'']}-{s['\''losses'\'']}", '\''points for'\'', f"{s['\''points_for'\'']:.2f}", '\''points against'\'', f"{s['\''points_against'\'']:.2f}")
+print('\''close calls: narrow wins'\'', c['\''narrow_wins'\''], '\''narrow losses'\'', c['\''narrow_losses'\''], '\''blowout wins'\'', c['\''blowout_wins'\''], '\''blowout losses'\'', c['\''blowout_losses'\''])
+for b in m['\''bad_breaks'\'']['\''breaks'\'']:
+    line = f"bad break week {b['\''week'\'']} vs {b['\''opponent'\'']['\''manager'\'']}: {b['\''score'\'']:.2f} to {b['\''opponent_score'\'']:.2f}, margin {b['\''margin'\'']:.2f}, won {b['\''won'\'']}, kinds {b['\''kinds'\'']}"
+    if b['\''collapse'\'']:
+        k = b['\''collapse'\'']
+        line += f"; collapse lead {k['\''lead'\'']:.1f} at kickoff {k['\''kickoff'\'']}, win chance {k['\''chance'\''] * 100:.1f}%"
+    print(line)
+print('\''upset list, lost as the favorite:'\'', [(b['\''week'\''], b['\''opponent'\'']['\''manager'\''], b['\''projection'\''], b['\''opponent_projection'\'']) for b in m['\''bad_breaks'\'']['\''breaks'\''] if '\''lost_as_favorite'\'' in b['\''kinds'\'']])
+w = m['\''swing_game'\'']
+print('\''swing game:'\'', None if w is None else f"week {w['\''game'\'']['\''week'\'']} vs {w['\''game'\'']['\''opponent'\'']['\''manager'\'']}, seed {w['\''seed'\'']} to {w['\''seed_if_won'\'']} ({w['\''line'\'']})")
+b = m['\''what_could_have_been'\'']
+print('\''record with the best lineup:'\'', None if b is None else f"{b['\''best_lineup_wins'\'']}-{b['\''best_lineup_losses'\'']}")
+r = m['\''ride_or_die'\'']
+print('\''ride or die:'\'', r['\''ride'\'']['\''name'\''], r['\''weeks'\''], '\''weeks; most starter points:'\'', r['\''mvp'\'']['\''name'\''], r['\''mvp_points'\''])' clients/cpc/build/2025/wrapped-facts.json
+--- stdout
+manager dkim475 Woody's World
+record 6-8 points for 1521.52 points against 1486.50
+close calls: narrow wins 1 narrow losses 3 blowout wins 4 blowout losses 3
+bad break week 2 vs heyyitsjk: 88.24 to 120.54, margin -32.30, won False, kinds ['lost_as_favorite']
+bad break week 4 vs tjhong0104: 101.86 to 119.52, margin -17.66, won False, kinds ['collapse']; collapse lead 44.0 at kickoff 2025-09-28T16:25:00-04:00, win chance 95.8%
+bad break week 7 vs jkwak03: 152.52 to 108.18, margin 44.34, won True, kinds ['early_exit']
+bad break week 8 vs justinjjoo: 109.48 to 121.72, margin -12.24, won False, kinds ['above_median_loss']
+bad break week 9 vs bjpicard96: 101.38 to 101.52, margin -0.14, won False, kinds ['one_score_loss', 'lost_as_favorite']
+bad break week 11 vs DumpsterFiresRUs: 97.50 to 104.60, margin -7.10, won False, kinds ['lost_as_favorite']
+bad break week 12 vs TeamJu: 118.72 to 140.26, margin -21.54, won False, kinds ['lost_as_favorite', 'above_median_loss']
+bad break week 13 vs heyyitsjk: 86.86 to 90.94, margin -4.08, won False, kinds ['lost_as_favorite', 'early_exit']
+upset list, lost as the favorite: [(2, 'heyyitsjk', 117.18, 112.06), (9, 'bjpicard96', 123.27, 93.33), (11, 'DumpsterFiresRUs', 125.01, 106.34), (12, 'TeamJu', 120.96, 119.57), (13, 'heyyitsjk', 117.41, 107.48)]
+swing game: week 12 vs TeamJu, seed 9 to 6 (playoffs)
+record with the best lineup: 10-4
+ride or die: Christian McCaffrey 17 weeks; most starter points: Christian McCaffrey 356.9
+--- stderr
+exit code: 0

@@ -1,0 +1,24 @@
+$ python3 -c 'import json, sys
+managers = json.load(open(sys.argv[1]))['\''managers'\'']
+always = ['\''M1'\'', '\''M2'\'', '\''M3'\'', '\''M4'\'', '\''M5'\'', '\''M9'\'', '\''M10'\'', '\''M12'\'', '\''M13'\'', '\''M14'\'']
+fields = {'\''M1'\'': '\''season'\'', '\''M2'\'': '\''highs_and_lows'\'', '\''M3'\'': '\''best_performance'\'', '\''M4'\'': '\''close_calls'\'', '\''M5'\'': '\''luck'\'', '\''M6'\'': '\''bad_breaks'\'', '\''M7'\'': '\''swing_game'\'', '\''M8'\'': '\''what_could_have_been'\'', '\''M9'\'': '\''draft'\'', '\''M10'\'': '\''moves'\'', '\''M11'\'': '\''trades'\'', '\''M12'\'': '\''ride_or_die'\'', '\''M13'\'': '\''playoffs'\'', '\''M14'\'': '\''title'\''}
+print('\''rosters'\'', len(managers))
+for rid, m in managers.items():
+    cards = [card for card, field in fields.items() if m.get(field) is not None]
+    print(rid, m['\''team'\'']['\''manager'\''], len(cards), '\''cards:'\'', '\'' '\''.join(cards), '\''| has each of M1-M5, M9, M10, M12-M14:'\'', all(card in cards for card in always))' clients/norcal/build/2026/wrapped-facts.json
+--- stdout
+rosters 12
+1 puurdygood 11 cards: M1 M2 M3 M4 M5 M6 M9 M10 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+2 VarsityBlue2 13 cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M11 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+3 BobBuckstein 13 cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M11 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+4 ebashrr 12 cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+5 CoachOpa 14 cards: M1 M2 M3 M4 M5 M6 M7 M8 M9 M10 M11 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+6 Mitseeker5000 11 cards: M1 M2 M3 M4 M5 M6 M9 M10 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+7 bkwon 14 cards: M1 M2 M3 M4 M5 M6 M7 M8 M9 M10 M11 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+8 JuJuCase 13 cards: M1 M2 M3 M4 M5 M6 M7 M8 M9 M10 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+9 kaiedmonds 12 cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+10 Davlionman 13 cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M11 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+11 smiddyj7 12 cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+12 rgomes7 12 cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M12 M13 M14 | has each of M1-M5, M9, M10, M12-M14: True
+--- stderr
+exit code: 0

@@ -4,9 +4,7 @@ breaks, the upset, the margins, the busiest managers, the waiver wire, the draft
 bottom. The awards card needs the titles of the managers, so it is not here. GLOSSARY.md, "Wrapped", "Deck", "Card".
 """
 from collections import Counter
-from collections.abc import Sequence
 from decimal import Decimal
-from statistics import median
 from typing import Literal
 
 from pydantic import BaseModel
@@ -14,31 +12,16 @@ from pydantic import BaseModel
 from league.history import scored_weeks
 from league.models import BracketGame
 from league.numbers import r2
-from league.parse import player_name
 from league.provider.raw import RawTransaction
 from midseason.draft import DraftPick, DraftRow, draft_value
 from midseason.moves import stint
 from midseason.records import head_to_head_games
-from wrapped.season import Season, Team
+from wrapped.breaks import BadBreak, BreakCount, bad_breaks_by_team, break_key, losses, projection
+from wrapped.season import Player, Season, Team
 
-BreakKind = Literal["one_score_loss", "lost_as_favorite", "above_median_loss"]
-BREAK_LABELS: dict[BreakKind, str] = {
-    "one_score_loss": "Lost by 2 points or less",
-    "lost_as_favorite": "Lost as the favorite",
-    "above_median_loss": "Lost with a score above the median",
-}
-ONE_SCORE = Decimal(2)
 Fate = Literal["stayed", "traded", "dropped"]
 ADD_TYPES = ("waiver", "free_agent")
 LIST_SIZE = 3
-
-
-class Player(BaseModel):
-    """One NFL player as a card names him."""
-    player_id: str
-    name: str
-    position: str
-    nfl_team: str | None = None
 
 
 class Game(BaseModel):
@@ -95,27 +78,6 @@ class Points(BaseModel):
     most_for: TeamPoints
     least_for: TeamPoints
     most_against: TeamPoints
-
-
-class BadBreak(BaseModel):
-    """One loss of the regular season with at least one kind of bad break."""
-    week: int
-    team: Team
-    opponent: Team
-    score: float
-    opponent_score: float
-    margin: float
-    projection: float
-    opponent_projection: float
-    week_median: float
-    kinds: list[BreakKind]
-
-
-class BreakCount(BaseModel):
-    """One line of the key of the bad breaks: a kind, its plain label, and its count."""
-    kind: BreakKind
-    label: str
-    count: int
 
 
 class BadBreaks(BaseModel):
@@ -290,24 +252,18 @@ class LeagueFacts(BaseModel):
     bottom: Bottom | None
 
 
-def _player(season: Season, player_id: str) -> Player:
-    entry = season.raw.players.get(player_id)
-    return Player(player_id=player_id, name=player_name(player_id, entry), position=(entry or {}).get("position") or "",
-                  nfl_team=(entry or {}).get("team"))
-
-
-def _transactions(season: Season) -> list[RawTransaction]:
+def complete_transactions(season: Season) -> list[RawTransaction]:
     """The complete transactions of the season, oldest first."""
     rows = [t for week in season.raw.weeks.values() for t in week.transactions if t.status == "complete"]
     return sorted(rows, key=lambda t: t.created)
 
 
-def _bracket_games(season: Season, kind: str) -> list[BracketGame]:
+def bracket_games(season: Season, kind: str) -> list[BracketGame]:
     rounds = season.brackets.winners if kind == "winners" else season.brackets.losers
     return [g for r in rounds for g in r.games if g.t1 is not None and g.t2 is not None and g.score1 is not None]
 
 
-def _playoff_game(season: Season, game: BracketGame, roster_id: int) -> PlayoffGame:
+def playoff_game(season: Season, game: BracketGame, roster_id: int) -> PlayoffGame:
     mine, theirs = (game.score1, game.score2) if game.t1 == roster_id else (game.score2, game.score1)
     other = game.t2 if game.t1 == roster_id else game.t1
     assert other is not None and mine is not None and theirs is not None
@@ -324,7 +280,7 @@ def _game(season: Season, week: int, a: int, b: int) -> Game:
 
 def season_numbers(season: Season) -> SeasonNumbers:
     regular = [(n, pair) for n in season.regular_weeks() for pair in season.history.weeks[n].pairs]
-    playoff = [(g.week, (g.t1, g.t2)) for kind in ("winners", "losers") for g in _bracket_games(season, kind)]
+    playoff = [(g.week, (g.t1, g.t2)) for kind in ("winners", "losers") for g in bracket_games(season, kind)]
     total = sum((Decimal(str(season.history.weeks[n].scores[rid])) for n, pair in [*regular, *playoff]
                  for rid in pair), Decimal(0))
     rows = [t for week in season.raw.weeks.values() for t in week.transactions]
@@ -334,16 +290,16 @@ def season_numbers(season: Season) -> SeasonNumbers:
         games=len(regular) + len(playoff), regular_games=len(regular), playoff_games=len(playoff),
         total_points=r2(float(total)), transactions=sum(t.status == "complete" for t in rows),
         trades=sum(t.type == "trade" and t.status == "complete" for t in rows), bids_won=len(won),
-        bids_lost=len(lost), dollars_won=sum(_bid(t) for t in won), dollars_bid=sum(_bid(t) for t in won + lost))
+        bids_lost=len(lost), dollars_won=sum(waiver_bid(t) for t in won), dollars_bid=sum(waiver_bid(t) for t in won + lost))
 
 
-def _bid(transaction: RawTransaction) -> int:
+def waiver_bid(transaction: RawTransaction) -> int:
     return (transaction.settings.waiver_bid if transaction.settings else None) or 0
 
 
 def playoff_games(season: Season, roster_id: int) -> list[PlayoffGame]:
     """Each played game of the team in the winners bracket. A team with a bye has no game in round 1."""
-    return [_playoff_game(season, g, roster_id) for g in _bracket_games(season, "winners") if roster_id in (g.t1, g.t2)]
+    return [playoff_game(season, g, roster_id) for g in bracket_games(season, "winners") if roster_id in (g.t1, g.t2)]
 
 
 def has_bye(season: Season, roster_id: int) -> bool:
@@ -352,7 +308,7 @@ def has_bye(season: Season, roster_id: int) -> bool:
 
 def champion(season: Season) -> Champion | None:
     """The winner of the final of the winners bracket, or None before the final has a result."""
-    final = next((g for g in _bracket_games(season, "winners") if g.place == 1), None)
+    final = next((g for g in bracket_games(season, "winners") if g.place == 1), None)
     if final is None or final.goes_on is None or final.other is None:
         return None
     rid = final.goes_on
@@ -386,47 +342,10 @@ def points(season: Season) -> Points:
                   most_against=entry(against, max(against, key=lambda r: (against[r], -r))))
 
 
-def _projection(season: Season, week: int, roster_id: int) -> Decimal:
-    past = season.history.weeks[week]
-    return sum((Decimal(str(past.projections.get(pid, 0.0))) for pid in past.starters.get(roster_id, [])), Decimal(0))
-
-
-def bad_breaks_by_team(season: Season) -> dict[int, list[BadBreak]]:
-    """Each loss of the regular season with at least one kind of bad break, by team."""
-    out: dict[int, list[BadBreak]] = {rid: [] for rid in season.teams}
-    for number in season.regular_weeks():
-        past = season.history.weeks[number]
-        middle = Decimal(str(median(past.scores.values())))
-        for a, b in past.pairs:
-            for rid, other in ((a, b), (b, a)):
-                mine, theirs = Decimal(str(past.scores[rid])), Decimal(str(past.scores[other]))
-                if mine >= theirs:
-                    continue
-                projection, opponent_projection = _projection(season, number, rid), _projection(season, number, other)
-                kinds: list[BreakKind] = []
-                if theirs - mine <= ONE_SCORE:
-                    kinds.append("one_score_loss")
-                if projection > opponent_projection:
-                    kinds.append("lost_as_favorite")
-                if mine > middle:
-                    kinds.append("above_median_loss")
-                if kinds:
-                    out[rid].append(BadBreak(
-                        week=number, team=season.teams[rid], opponent=season.teams[other], score=float(mine),
-                        opponent_score=float(theirs), margin=r2(float(mine - theirs)), projection=r2(float(projection)),
-                        opponent_projection=r2(float(opponent_projection)), week_median=r2(float(middle)), kinds=kinds))
-    return out
-
-
-def break_key(breaks: Sequence[BadBreak]) -> list[BreakCount]:
-    counts = Counter(kind for each in breaks for kind in each.kinds)
-    return [BreakCount(kind=kind, label=label, count=counts[kind]) for kind, label in BREAK_LABELS.items()
-            if counts[kind]]
-
-
 def bad_breaks(season: Season) -> BadBreaks | None:
-    """The team with the most bad breaks, and the worst one: the loss with the most kinds, then the smallest margin."""
-    by_team = bad_breaks_by_team(season)
+    """The team with the most losses with a bad break, and the worst one: the loss with the most kinds, then the
+    smallest margin."""
+    by_team = {rid: losses(breaks) for rid, breaks in bad_breaks_by_team(season).items()}
     every = [each for breaks in by_team.values() for each in breaks]
     if not every:
         return None
@@ -443,7 +362,7 @@ def _hero(season: Season, week: int, roster_id: int) -> Hero | None:
         average = sum((Decimal(str(season.points(n, pid))) for n in played), Decimal(0)) / len(played)
         scored = Decimal(str(season.points(week, pid)))
         if best is None or scored - average > Decimal(str(best.above_average)):
-            best = Hero(player=_player(season, pid), points=float(scored), average=r2(float(average)),
+            best = Hero(player=season.player(pid), points=float(scored), average=r2(float(average)),
                         above_average=r2(float(scored - average)))
     return best
 
@@ -454,7 +373,7 @@ def upset(season: Season) -> Upset | None:
     for number in season.regular_weeks():
         past = season.history.weeks[number]
         for a, b in past.pairs:
-            pa, pb = _projection(season, number, a), _projection(season, number, b)
+            pa, pb = projection(season, number, a), projection(season, number, b)
             if pa == pb:
                 continue
             favorite, underdog = (a, b) if pa > pb else (b, a)
@@ -481,21 +400,21 @@ def margins(season: Season) -> Margins:
 
 def transaction_counts(season: Season) -> dict[int, int]:
     """The Transaction count of each team: each complete transaction that it took part in, a trade, an add, or a drop."""
-    counts = Counter(rid for t in _transactions(season) for rid in set(t.roster_ids))
+    counts = Counter(rid for t in complete_transactions(season) for rid in set(t.roster_ids))
     return {rid: counts[rid] for rid in season.teams}
 
 
 def busiest(season: Season) -> Busiest:
     counts = transaction_counts(season)
-    trades = Counter(rid for t in _transactions(season) if t.type == "trade" for rid in set(t.roster_ids))
+    trades = Counter(rid for t in complete_transactions(season) if t.type == "trade" for rid in set(t.roster_ids))
     most = max(counts, key=lambda r: (counts[r], -r))
     trader = max(season.teams, key=lambda r: (trades[r], -r))
-    claim = max((t for t in _transactions(season) if t.type == "waiver" and t.adds),
-                key=lambda t: (_bid(t), -t.created))
+    claim = max((t for t in complete_transactions(season) if t.type == "waiver" and t.adds),
+                key=lambda t: (waiver_bid(t), -t.created))
     pid, rid = next(iter((claim.adds or {}).items()))
     return Busiest(most_transactions=TeamCount(team=season.teams[most], count=counts[most]),
                    most_trades=TeamCount(team=season.teams[trader], count=trades[trader]),
-                   biggest_bid=Bid(team=season.teams[rid], player=_player(season, pid), bid=_bid(claim),
+                   biggest_bid=Bid(team=season.teams[rid], player=season.player(pid), bid=waiver_bid(claim),
                                    week=claim.leg))
 
 
@@ -503,15 +422,15 @@ def pickups(season: Season) -> list[Pickup]:
     """Each add of the season with the starter points of its stint, from the week of the add to the last week. An add
     after the last game of the team has no week on its roster, so it is not a pickup."""
     out = []
-    for row in _transactions(season):
+    for row in complete_transactions(season):
         if row.type not in ADD_TYPES:
             continue
         for pid, rid in (row.adds or {}).items():
-            run = stint(season.history, {}, pid, _player(season, pid).position, rid, row.leg, season.last_week)
+            run = stint(season.history, {}, pid, season.player(pid).position, rid, row.leg, season.last_week)
             if not run.weeks:
                 continue
-            bid = _bid(row) if row.type == "waiver" else 0
-            out.append(Pickup(team=season.teams[rid], player=_player(season, pid), week=row.leg, bid=bid,
+            bid = waiver_bid(row) if row.type == "waiver" else 0
+            out.append(Pickup(team=season.teams[rid], player=season.player(pid), week=row.leg, bid=bid,
                               starts=run.starts, starter_points=run.points,
                               dollars_per_point=r2(bid / run.points) if run.points > 0 else None))
     return out
@@ -533,23 +452,30 @@ def fate(season: Season, player_id: str, roster_id: int) -> Fate:
     """What became of a drafted player: on the roster of the team in the last week, else how he last left it."""
     if player_id in season.history.weeks[season.last_week].rosters.get(roster_id, []):
         return "stayed"
-    left = [t for t in _transactions(season) if (t.drops or {}).get(player_id) == roster_id]
+    left = [t for t in complete_transactions(season) if (t.drops or {}).get(player_id) == roster_id]
     return "traded" if left and left[-1].type == "trade" else "dropped"
+
+
+def draft_picks(season: Season) -> list[DraftPick]:
+    """Each pick of the draft as the midseason rules read it."""
+    return [DraftPick(player_id=p.player_id, name=f"{p.metadata.first_name} {p.metadata.last_name}",
+                      position=p.metadata.position, roster_id=p.roster_id, pick_no=p.pick_no,
+                      price=int(p.metadata.amount) if p.metadata.amount else None) for p in season.raw.draft.picks]
+
+
+def pick_in_round(season: Season, pick_no: int, round_: int) -> int:
+    return pick_no - (round_ - 1) * season.raw.draft.settings.teams
 
 
 def draft(season: Season) -> Draft:
     raw = season.raw.draft
     picks = {pick.player_id: pick for pick in raw.picks}
-    rows = draft_value(
-        [DraftPick(player_id=p.player_id, name=f"{p.metadata.first_name} {p.metadata.last_name}",
-                   position=p.metadata.position, roster_id=p.roster_id, pick_no=p.pick_no,
-                   price=int(p.metadata.amount) if p.metadata.amount else None) for p in raw.picks],
-        raw.type, season.history, season.last_week, season.names, None)
+    rows = draft_value(draft_picks(season), raw.type, season.history, season.last_week, season.names, None)
 
     def tile(row: DraftRow) -> DraftTile:
         pick = picks[row.player_id]
-        return DraftTile(team=season.teams[row.roster_id], player=_player(season, row.player_id), round=pick.round,
-                         pick=pick.pick_no - (pick.round - 1) * raw.settings.teams,
+        return DraftTile(team=season.teams[row.roster_id], player=season.player(row.player_id), round=pick.round,
+                         pick=pick_in_round(season, pick.pick_no, pick.round),
                          price=row.cost if raw.type == "auction" else None, cost_rank=row.cost_rank,
                          points=row.points, points_rank=row.points_rank,
                          fate=fate(season, row.player_id, row.roster_id))
@@ -568,7 +494,7 @@ def projections(season: Season) -> Projections:
             continue
         scored = sum((Decimal(str(season.points(n, pid))) for n in played), Decimal(0))
         projected = sum((Decimal(str(season.history.weeks[n].projections.get(pid, 0.0))) for n in played), Decimal(0))
-        gaps.append(ProjectionGap(player=_player(season, pid), points=r2(float(scored)),
+        gaps.append(ProjectionGap(player=season.player(pid), points=r2(float(scored)),
                                   projection=r2(float(projected)), gap=r2(float(scored - projected)),
                                   games=len(played)))
     ordered = sorted(gaps, key=lambda g: (-g.gap, g.player.player_id))
@@ -578,11 +504,11 @@ def projections(season: Season) -> Projections:
 def trade_cards(season: Season) -> list[TradeCard]:
     """Each complete trade, oldest first, with the starter points of each player for the side that got him."""
     cards = []
-    for row in (t for t in _transactions(season) if t.type == "trade"):
+    for row in (t for t in complete_transactions(season) if t.type == "trade"):
         sides = []
         for rid in row.roster_ids:
-            got = [TradeGot(player=_player(season, pid), starter_points=stint(
-                season.history, {}, pid, _player(season, pid).position, rid, row.leg, season.last_week).points)
+            got = [TradeGot(player=season.player(pid), starter_points=stint(
+                season.history, {}, pid, season.player(pid).position, rid, row.leg, season.last_week).points)
                    for pid, to in (row.adds or {}).items() if to == rid]
             sides.append(TradeSide(
                 team=season.teams[rid], got=got, picks=sum(p.get("owner_id") == rid for p in row.draft_picks or []),
@@ -610,7 +536,7 @@ def bottom(season: Season, fees: tuple[int, int] | None) -> Bottom | None:
     if count not in by_place or count - 1 not in by_place:
         return None
     last, second = by_place[count], by_place[count - 1]
-    games = [_playoff_game(season, g, last) for g in _bracket_games(season, "losers") if last in (g.t1, g.t2)]
+    games = [playoff_game(season, g, last) for g in bracket_games(season, "losers") if last in (g.t1, g.t2)]
     owed = [] if fees is None else [Fee(team=season.teams[last], amount=fees[0]),
                                     Fee(team=season.teams[second], amount=fees[1])]
     return Bottom(last=season.teams[last], second_last=season.teams[second], toilet_bowl=games, fees=owed)

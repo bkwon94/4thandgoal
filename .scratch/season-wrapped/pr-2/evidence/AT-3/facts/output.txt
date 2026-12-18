@@ -1,0 +1,108 @@
+$ make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=2025
+--- stdout
+uv run --exact --package cornerstone cornerstone wrapped-facts --client cpc --season 2025
+L1 The season in numbers: 98 games, 20517.58 points, 451 transactions, 21 trades, $1084 in 160 won bids, $1872 bid in all.
+L2 The champion: Tet2 Holiday (jkwak03), seed 3, week 17, Tet2 Holiday (jkwak03) beat Pukachu (tjhong0104) 143.92 to 80.04.
+L3 Points: the most points for are 1622.80 by Pukachu (tjhong0104). The least are 1292.46 by Hooked on BoNix (bjpicard96). The most points against are 1526.04 by Worst Chase Scenario (markim93).
+L4 Bad breaks: Woody's World (dkim475) has 7. The worst is week 12, Pukachu (tjhong0104) lost to TOP HEAVY (steveekimm) 99.64 to 100.36 (one_score_loss, collapse, lost_as_favorite).
+L5 The upset of the year: week 9, Hooked on BoNix (bjpicard96) beat Woody's World (dkim475) 101.52 to 101.38, with projections of 93.33 to 123.27. Drake London scored 34.30, 17.97 above his average.
+L6 The closest game: week 9, Hooked on BoNix (bjpicard96) beat Woody's World (dkim475) 101.52 to 101.38, by 0.14. The biggest blowout: week 10, Tet2 Holiday (jkwak03) beat TOP HEAVY (steveekimm) 174.28 to 77.24, by 97.04.
+L7 The busiest managers: the most transactions are 60 by Hooked on BoNix (bjpicard96). The most trades are 9 by Super Lamario Bros (bkwon). The biggest bid is $61 by Woody's World (dkim475) for Tyrone Tracy Jr. in week 8.
+L8 The waiver wire: best Rico Dowdle to toot toot (heyyitsjk) in week 5 for $1, 150.00 starter points, $0.01 a point; Trevor Lawrence to Woody's World (dkim475) in week 12 for $1, 140.60 starter points, $0.01 a point; Justin Herbert to Pukachu (tjhong0104) in week 1 for $3, 137.54 starter points, $0.02 a point. Worst Jaylen Wright to To Infinity and Bijan (wsh5022) in week 14 for $41, 0.00 starter points, never started; Jayden Daniels to Super Lamario Bros (bkwon) in week 8 for $29, 0.00 starter points, never started; Jauan Jennings to Tet2 Holiday (jkwak03) in week 2 for $26, 0.00 starter points, never started.
+L9 The draft (auction): steals Chris Olave $3, WR40 by cost and WR6 by points, traded; Stefon Diggs $1, WR48 by cost and WR18 by points, stayed; Javonte Williams $2, RB41 by cost and RB11 by points, traded. Busts Malik Nabers $48, WR7 by cost and WR56 by points, traded; Tyreek Hill $30, WR12 by cost and WR61 by points, traded; Calvin Ridley $19, WR20 by cost and WR64 by points, dropped.
+L10 Surprises: Seattle Seahawks +59.88; Parker Washington +51.54; Ryan Flournoy +50.04. Letdowns: Lamar Jackson -89.43; Baker Mayfield -73.84; Jalen Hurts -66.42.
+L11 Trades: 21 trades. The trade of the year: week 4, Woody's World (dkim475) 471.30 vs Lil Fridge (TeamJu) 348.70. The most lopsided: week 4, Mr. Steinfeld & Sons (justinjjoo) 479.20 vs Tet2 Holiday (jkwak03) 109.30.
+L12 The bottom: last place is toot toot (heyyitsjk), and 11th place is Hooked on BoNix (bjpicard96). toot toot (heyyitsjk) owes $50. Hooked on BoNix (bjpicard96) owes $25.
+tjhong0104 (Pukachu): 9-5, seed 1, place 2, The most blowout wins. Cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M11 M12 M13 M14.
+wsh5022 (To Infinity and Bijan): 8-6, seed 2, place 3, The most points on the bench. Cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M11 M12 M13 M14.
+heyyitsjk (toot toot): 5-9, seed 11, place 12, The fewest wins. Cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M11 M12 M13 M14.
+justinjjoo (Mr. Steinfeld & Sons): 8-6, seed 4, place 4, The highest average winning bid. Cards: M1 M2 M3 M4 M5 M6 M7 M8 M9 M10 M11 M12 M13 M14.
+DumpsterFiresRUs (Lieutenant Dan's Legs): 7-7, seed 8, place 10, The most narrow losses. Cards: M1 M2 M3 M4 M5 M6 M7 M8 M9 M10 M11 M12 M13 M14.
+bkwon (Super Lamario Bros): 7-7, seed 7, place 8, The most trades. Cards: M1 M2 M3 M4 M5 M6 M7 M8 M9 M10 M11 M12 M13 M14.
+bjpicard96 (Hooked on BoNix): 5-9, seed 12, place 11, The fewest points on the bench. Cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M11 M12 M13 M14.
+jkwak03 (Tet2 Holiday): 8-6, seed 3, place 1, The highest week. Cards: M1 M2 M3 M4 M5 M6 M7 M8 M9 M10 M11 M12 M13 M14.
+dkim475 (Woody's World): 6-8, seed 9, place 7, The most bad breaks. Cards: M1 M2 M3 M4 M5 M6 M7 M8 M9 M10 M11 M12 M13 M14.
+steveekimm (TOP HEAVY): 8-6, seed 5, place 5, The fewest bad breaks. Cards: M1 M2 M3 M4 M5 M6 M7 M9 M10 M11 M12 M13 M14.
+markim93 (Worst Chase Scenario): 5-9, seed 10, place 9, The fewest moves. Cards: M1 M2 M3 M4 M5 M6 M8 M9 M10 M11 M12 M13 M14.
+TeamJu (Lil Fridge): 8-6, seed 6, place 6, The most wins over the all-play pace. Cards: M1 M2 M3 M4 M5 M6 M7 M9 M10 M11 M12 M13 M14.
+/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/season-wrapped-pr-2/clients/cpc/build/2025/wrapped-facts.json
+--- stderr
+Installed 12 packages in 28ms
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1386167364424318976 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/users "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/1?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/rosters "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/losers_bracket "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/winners_bracket "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/draft/1221493710475239424/picks "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/1 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/1 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/1?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/2?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/2 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/2 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/2?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/3 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/3 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/4 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/3?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/4 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/3?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/draft/1221493710475239424 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/4?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/5?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/5 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/5 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/4?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/5?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/6 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/6 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/6?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/7 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/6?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/7 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/7?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/7?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/8 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/8?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/8 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/8?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/9 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/9 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/10 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/9?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/9?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/10?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/10 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/11 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/10?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/11 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/11?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/11?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/12 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/13 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/12 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/12?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/12?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/13 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/13?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/14 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/13?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/14 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/14?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/14?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/15 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/15?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/15 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/15?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/16 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/16?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/16?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/16 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/transactions/17 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/v1/league/1221493709036584960/matchups/17 "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/projections/nfl/2025/17?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+INFO httpx: HTTP Request: GET https://api.sleeper.app/stats/nfl/2025/17?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF "HTTP/1.1 200 OK"
+exit code: 0
