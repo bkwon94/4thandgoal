@@ -276,6 +276,10 @@ const HOME_BANNERS = {
   sim: "@/app/_routes/sim/home-banner",
 };
 
+const HOME_OVERLAYS = { wrapped: "@/app/_routes/wrapped/home" };
+
+const NO_PAGE = ["wrapped"];
+
 const WEEK_TILES = { sim: "@/app/_routes/sim/week-tile" };
 
 function hasSeasonFile(published, name) {
@@ -309,16 +313,17 @@ const SITE_LINES = ["week", "rankings", "managers", "analyzer", "midseason", "si
 
 function registryText(slug, values, closed = [], hidden = []) {
   const open = values.packages.filter((name) => !closed.includes(name));
-  const linked = open.filter((name) => !hidden.includes(name));
+  const linked = open.filter((name) => !hidden.includes(name) && !NO_PAGE.includes(name));
   const shown = values.packages.filter((name) => !hidden.includes(name));
   const tools = Object.keys(HOME_TOOLS).filter((name) => open.includes(name));
   const home = HOME_SECTIONS.filter((name) => values.packages.includes(name));
   const banners = Object.keys(HOME_BANNERS).filter((name) => shown.includes(name));
   const weekTiles = Object.keys(WEEK_TILES).filter((name) => shown.includes(name));
+  const overlays = Object.keys(HOME_OVERLAYS).filter((name) => shown.includes(name));
   const lines = SITE_LINES.filter((name) => open.includes(name));
   return [
     headerLine(slug),
-    `import type { HomeBanner, HomeSections, HomeTool, MenuLinks, SiteLines, WeekTile } from "@/lib/client-values";`,
+    `import type { HomeBanner, HomeOverlay, HomeSections, HomeTool, MenuLinks, SiteLines, WeekTile } from "@/lib/client-values";`,
     ...linked.map(
       (name) => `import { menuLink as ${name}MenuLink } from "@/app/_routes/${name}/menu";`,
     ),
@@ -334,6 +339,9 @@ function registryText(slug, values, closed = [], hidden = []) {
     ),
     ...weekTiles.map(
       (name) => `import { weekTile as ${name}WeekTile } from "${WEEK_TILES[name]}";`,
+    ),
+    ...overlays.map(
+      (name) => `import { HomeOverlay as ${name}HomeOverlay } from "${HOME_OVERLAYS[name]}";`,
     ),
     "",
     "/* The menu link of each package of the client. */",
@@ -360,13 +368,16 @@ function registryText(slug, values, closed = [], hidden = []) {
     "/* The tile of each package of the client on each week page, after Standings. */",
     `export const weekTiles: WeekTile[] = [${weekTiles.map((name) => `${name}WeekTile`).join(", ")}];`,
     "",
+    "/* The layer of each package of the client over the home page, such as the story player of Wrapped. */",
+    `export const homeOverlays: HomeOverlay[] = [${overlays.map((name) => `${name}HomeOverlay`).join(", ")}];`,
+    "",
   ].join("\n");
 }
 
 function menuOf(values) {
   const items = values.menu?.items ?? [
     { page: "home" },
-    ...values.packages.map((name) => ({ package: name })),
+    ...values.packages.filter((name) => !NO_PAGE.includes(name)).map((name) => ({ package: name })),
   ];
   return { items: (frontDoorOf(values) && values.menu?.front_door_items) || items };
 }
@@ -487,7 +498,7 @@ export function buildClient({
   const hidden = hiddenPackages(values);
   const shown = values.packages.filter((name) => !hidden.includes(name));
   for (const name of shown) {
-    for (const route of closed.includes(name) ? CLOSED_ROUTES[name] : ROUTES[name]) {
+    for (const route of (closed.includes(name) ? CLOSED_ROUTES[name] : ROUTES[name]) ?? []) {
       if (route.needs && !route.needs(published)) continue;
       writeFile(join(site, ROUTE_GROUP, route.path), routeText(slug, route));
     }

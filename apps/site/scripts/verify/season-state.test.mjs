@@ -224,11 +224,30 @@ describe("the state playoff-15", () => {
   it("holds weeks 14 and 15 and the season files, as the weekly build and the publish leave them", () => {
     const published = join(root, "clients", SLUG, "published", "2025");
     expect(listOf(published)).toEqual(["managers.json", "rankings.json", "week-14", "week-15"]);
+    expect(existsSync(join(published, "wrapped.json"))).toBe(false);
     for (const name of ["page.json", "topics.json"])
       expect(existsSync(join(published, "week-15", name))).toBe(true);
     const page = JSON.parse(readFileSync(join(published, "week-15", "page.json"), "utf8"));
     expect([page.edition, page.pick]).toEqual(["playoff", null]);
     expect(existsSync(join(root, "clients", SLUG, "data", "2025", "league.json"))).toBe(true);
+  });
+});
+
+describe("the state playoff-17", () => {
+  let root;
+  beforeAll(() => {
+    root = make("playoff-17");
+  });
+
+  it("holds the published decks of Wrapped of the fixture season beside week 17", () => {
+    const published = join(root, "clients", SLUG, "published", "2025");
+    expect(listOf(published)).toContain("week-17");
+    expect(readFileSync(join(published, "wrapped.json"), "utf8")).toBe(
+      readFileSync(
+        join(REPO_ROOT, "packages", "wrapped", "site", "fixtures", "cpc-2025.json"),
+        "utf8",
+      ),
+    );
   });
 });
 

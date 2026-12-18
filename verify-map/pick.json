@@ -8,6 +8,8 @@
       "apps/site/src/app/week-list.tsx",
       "apps/site/src/app/front-door/**",
       "apps/site/src/app/_routes/ask/**",
+      "apps/site/src/app/_routes/wrapped/**",
+      "packages/wrapped/site/**",
       "apps/api/**"
     ],
     "claude": true,

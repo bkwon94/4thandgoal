@@ -5,9 +5,11 @@ import type { Destination } from "@cpc/design/shell/nav";
 export type PackageName =
   "week" | "rankings" | "managers" | "waiver" | "analyzer" | "sim" | "midseason";
 
+export type ClientPackage = PackageName | "wrapped";
+
 export type ClientValues = {
   slug: string;
-  packages: PackageName[];
+  packages: ClientPackage[];
   season: number;
   firstSeason: number;
   leagueId: string | null;
@@ -41,6 +43,8 @@ export type WeekTile = (
 ) => { chapter: { id: string; label: string }; tile: ReactNode } | null;
 
 export type HomeTool = ComponentType;
+
+export type HomeOverlay = ComponentType;
 
 export type HomePlace = "takeover" | "top" | "middle" | "bottom";
 

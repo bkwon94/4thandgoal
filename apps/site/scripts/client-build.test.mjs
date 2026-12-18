@@ -146,7 +146,15 @@ describe("the client build", () => {
     const repo = tempRepo();
     buildClient(repo);
     const packages = clientValuesOf(repo.site).packages;
-    expect(packages).toEqual(["week", "rankings", "managers", "analyzer", "midseason", "sim"]);
+    expect(packages).toEqual([
+      "week",
+      "rankings",
+      "managers",
+      "analyzer",
+      "midseason",
+      "sim",
+      "wrapped",
+    ]);
     const registry = readFileSync(join(repo.site, "src", "generated", "registry.ts"), "utf8");
     const sources = [...registry.matchAll(/from "@\/app\/_routes\/([a-z]+)\//g)].map(
       (match) => match[1],
@@ -154,6 +162,34 @@ describe("the client build", () => {
     expect(sources.length).toBeGreaterThan(0);
     for (const source of sources) expect(packages).toContain(source);
     expect(registry).toContain("export const homeBanners: HomeBanner[] = [simHomeBanner];");
+  });
+
+  it("gives a client of the wrapped package the story player over the home page, with no route and no menu item", () => {
+    const toml = (packages) =>
+      [
+        `packages = ${packages}`,
+        'timezone = "America/New_York"',
+        "",
+        "[seasons.2026]",
+        'provider = "sleeper"',
+        'league_id = "1"',
+        "",
+      ].join("\n");
+    const repo = tempRepo(toml('["week", "wrapped"]'), "wrapped-home");
+    buildClient(repo);
+    const registry = readFileSync(join(repo.site, "src", "generated", "registry.ts"), "utf8");
+    expect(registry).toContain(
+      'import { HomeOverlay as wrappedHomeOverlay } from "@/app/_routes/wrapped/home";',
+    );
+    expect(registry).toContain("export const homeOverlays: HomeOverlay[] = [wrappedHomeOverlay];");
+    expect(registry).not.toContain("wrappedMenuLink");
+    expect(routeFiles(repo.site).filter((file) => file.includes("wrapped"))).toEqual([]);
+    expect(clientValuesOf(repo.site).menu.items).toEqual([{ page: "home" }, { package: "week" }]);
+    const without = tempRepo(toml('["week"]'), "no-wrapped");
+    buildClient(without);
+    expect(readFileSync(join(without.site, "src", "generated", "registry.ts"), "utf8")).toContain(
+      "export const homeOverlays: HomeOverlay[] = [];",
+    );
   });
 
   it("gives a client of the sim package the Announcement of the season sim on the home page", () => {

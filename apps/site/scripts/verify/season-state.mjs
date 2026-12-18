@@ -82,6 +82,8 @@ const PLAYOFF_FIXTURE = join(REPO_ROOT, "apps", "pipeline", "tests", "fixtures",
 const PLAYOFF_BUILD = join(REPO_ROOT, "apps", "pipeline", "tests", "playoffs.py");
 // WARNING: uv run --exact removes the packages of other workspace members, so a run in the shared .venv breaks a check beside it.
 const PLAYOFF_ENV = join(REPO_ROOT, ".venv-season-state");
+const FINAL_WEEK = 17;
+const WRAPPED_FIXTURE = join(REPO_ROOT, "packages", "wrapped", "site", "fixtures", "cpc-2025.json");
 
 function playoffSeason(values, root, slug, week) {
   if (slug !== "cpc")
@@ -108,6 +110,11 @@ function playoffSeason(values, root, slug, week) {
     throw new CliError(
       1,
       `the pipeline build of the state playoff-${week} failed: ${run.error?.message ?? run.stderr.trim().split("\n").at(-1)}`,
+    );
+  if (week === FINAL_WEEK)
+    copy(
+      WRAPPED_FIXTURE,
+      join(root, "clients", slug, "published", String(league.season), "wrapped.json"),
     );
 }
 

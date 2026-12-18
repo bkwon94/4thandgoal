@@ -38,6 +38,9 @@ importers:
       '@cpc/week':
         specifier: workspace:*
         version: link:../../packages/week/site
+      '@cpc/wrapped':
+        specifier: workspace:*
+        version: link:../../packages/wrapped/site
       '@ui-sdk/core':
         specifier: 0.1.0-beta.24
         version: 0.1.0-beta.24
@@ -398,6 +401,40 @@ importers:
       '@cpc/league':
         specifier: workspace:*
         version: link:../../league/site
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@testing-library/dom':
+        specifier: ^10.4.2
+        version: 10.4.2
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+
+  packages/wrapped/site:
+    dependencies:
+      '@cpc/design':
+        specifier: workspace:*
+        version: link:../../design/site
+      '@cpc/league':
+        specifier: workspace:*
+        version: link:../../league/site
+      lucide-react:
+        specifier: ^1.61.0
+        version: 1.61.0(@types/react@19.3.0)(react@19.3.1)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
