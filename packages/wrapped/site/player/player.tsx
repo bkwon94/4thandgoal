@@ -16,7 +16,7 @@ import { Dialog, DialogClose, DialogContent, DialogTitle } from "@cpc/design/ui/
 import { CardView } from "../cards/card-view";
 import type { Avatars } from "../cards/pictures";
 import type { Wrapped } from "../schema/wrapped";
-import { deckOf, deckReducer, fieldsOf, startDeck } from "./deck-state";
+import { deckOf, deckReducer, looksOf, startDeck } from "./deck-state";
 import { useReducedMotion } from "./reduced-motion";
 
 const HOLD_MS = 200;
@@ -71,7 +71,7 @@ export function WrappedPlayer({
 }) {
   const deck = deckOf(wrapped, deckKey) ?? wrapped.league;
   const ids = useMemo(() => deck.cards.map((card) => card.id), [deck]);
-  const fields = useMemo(() => fieldsOf(ids), [ids]);
+  const looks = useMemo(() => looksOf(ids), [ids]);
   const [state, dispatch] = useReducer(deckReducer, deck.cards.length, startDeck);
   const [holds, setHolds] = useState<ReadonlySet<string>>(new Set());
   const [leaving, setLeaving] = useState<{ index: number; run: number } | null>(null);
@@ -207,7 +207,8 @@ export function WrappedPlayer({
       <section
         key={card.id}
         className="wr-card"
-        data-field={fields[index]}
+        data-tone={looks[index]!.tone}
+        data-ground={looks[index]!.ground}
         data-role={role}
         data-direction={state.direction}
         data-opening={state.run === 0 ? "" : undefined}
@@ -223,7 +224,7 @@ export function WrappedPlayer({
       >
         <CardView
           card={card}
-          field={fields[index]}
+          look={looks[index]!}
           number={index + 1}
           scope={scope}
           team={deck.team}
@@ -244,7 +245,8 @@ export function WrappedPlayer({
         data-paused={paused}
         data-held={holds.has("press") || holds.has("drag")}
         data-motion={motionOff ? "reduced" : "full"}
-        data-field={fields[state.index]}
+        data-ground={looks[state.index]?.ground}
+        data-tone={looks[state.index]?.tone}
         style={{ "--card-ms": `${cardMs}ms` } as CSSProperties}
         onKeyDown={onKeyDown}
       >

@@ -33,6 +33,8 @@ MAX_SENTENCES = 5
 MAX_REACTIONS = 2
 SEASON_FACT = "S.season"
 CLAUSE_END = re.compile(r"(?<=[.;])\s+(?=[A-Z])")
+CLOCK = re.compile(r"\b\d{1,2}:\d{2}\b")
+KICKOFF = re.compile(r"\bkickoff\b", re.IGNORECASE)
 DECK_WORKERS = 3
 FATES = {"stayed": "He stayed with the team.", "traded": "He was traded away.", "dropped": "He was dropped."}
 STAT_NAMES = {
@@ -628,8 +630,20 @@ def deck_terms(team: Team | None) -> list[str]:
              f"\"your\" mean {team.team}. Name {team.team} at most once in a card.")]
 
 
+def clock_failures(out: WriterOut) -> list[str]:
+    """A clock time never stands alone: a title holds none, and a sentence of the text with one names its kickoff."""
+    title, *text = out.sentences
+    failures = [f"[0] the title has the clock time {clock}; say what happened, and put the time in the text with its "
+                f"kickoff" for clock in CLOCK.findall(title.text)]
+    for index, sentence in enumerate(text, start=1):
+        if not KICKOFF.search(sentence.text):
+            failures += [f"[{index}] the clock time {clock} stands alone; say which kickoff it is, such as "
+                         f"\"at the Sunday 4:25 pm kickoff\"" for clock in CLOCK.findall(sentence.text)]
+    return failures
+
+
 def card_failures(out: WriterOut) -> list[str]:
-    """The word limits of a card: a title of 6 words or fewer, then a text of 30 words or fewer."""
+    """The word limits of a card: a title of 6 words or fewer, then a text of 30 words or fewer. Then the clock rule."""
     if not out.sentences:
         return ["[0] the card has no sentence; write the title, then the text"]
     failures = []
@@ -639,7 +653,7 @@ def card_failures(out: WriterOut) -> list[str]:
         failures.append(f"[0] the title has {title} words; the limit is {TITLE_WORDS}")
     if text > TEXT_WORDS:
         failures.append(f"[1] the text has {text} words; the limit is {TEXT_WORDS}")
-    return failures
+    return failures + clock_failures(out)
 
 
 def card_call(call: ClaudeCall, sizes: list[int]) -> ClaudeCall:

@@ -51,7 +51,7 @@ describe("WrappedPlayer", () => {
     expect(screen.getByRole("dialog", { name: "Wrapped: Cornerstone League 2025" })).toBeTruthy();
     expect(bars()).toHaveLength(13);
     expect(bars()[0]).toBe("Card 1: now");
-    expect(title()).toBe("A season, counted");
+    expect(title()).toBe(wrapped.league.cards[0]!.title);
   });
 
   it("moves to the next card when the time of a card ends", async () => {
@@ -68,7 +68,7 @@ describe("WrappedPlayer", () => {
     expect(current().getAttribute("aria-label")).toBe("Card 3 of 13");
     tap("left");
     expect(current().getAttribute("aria-label")).toBe("Card 2 of 13");
-    expect(title()).toBe("Tet2 Holiday takes the crown");
+    expect(title()).toBe(wrapped.league.cards[1]!.title);
   });
 
   it("moves with the arrow keys", () => {
@@ -111,7 +111,7 @@ describe("WrappedPlayer", () => {
   it("plays the league deck for an unknown roster id", () => {
     play("99");
     expect(screen.getByRole("dialog", { name: "Wrapped: Cornerstone League 2025" })).toBeTruthy();
-    expect(title()).toBe("A season, counted");
+    expect(title()).toBe(wrapped.league.cards[0]!.title);
   });
 
   it("opens the deck of a manager from an award of the last league card", () => {

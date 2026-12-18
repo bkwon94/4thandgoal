@@ -80,6 +80,17 @@ def test_a_title_of_6_words_and_a_text_of_30_words_pass_and_one_more_word_fails(
     assert card_failures(_out("Title", text + " more")) == ["[1] the text has 31 words; the limit is 30"]
 
 
+def test_a_kickoff_time_in_the_title_fails_because_a_title_says_what_happened():
+    assert card_failures(_out("Week 8, 4:25", "They lost.")) == [
+        "[0] the title has the clock time 4:25; say what happened, and put the time in the text with its kickoff"]
+
+
+def test_a_clock_time_in_the_text_needs_its_kickoff_in_the_same_sentence():
+    assert card_failures(_out("The lead that slipped", "At the Sunday 4:25 pm kickoff, they led by 30.")) == []
+    assert card_failures(_out("The lead that slipped", "They led by 30 at 4:25.")) == [
+        "[1] the clock time 4:25 stands alone; say which kickoff it is, such as \"at the Sunday 4:25 pm kickoff\""]
+
+
 def test_a_card_that_passes_the_checks_keeps_its_title_and_its_text():
     written, writer = _write(_out("The trade.", "Week 6. Woody's World got 48.06 starter points from it."),
                              _passed(2))

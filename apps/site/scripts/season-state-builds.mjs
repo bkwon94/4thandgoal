@@ -5,7 +5,12 @@ import { SEASON_STATES } from "./verify/commands.mjs";
 import { seasonRoot } from "./verify/season-state.mjs";
 
 const SLUG = "cpc";
-const PLAYOFF_SPECS = ["e2e/floor.spec.ts", "e2e/scene.spec.ts", "e2e/playoff-week.spec.ts"];
+const PLAYOFF_SPECS = [
+  "e2e/floor.spec.ts",
+  "e2e/scene.spec.ts",
+  "e2e/playoff-week.spec.ts",
+  "e2e/wrapped-fit.spec.ts",
+];
 
 for (const state of SEASON_STATES) {
   console.log(`==> site build: ${SLUG} in the season state ${state}`);

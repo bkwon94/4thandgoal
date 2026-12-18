@@ -81,6 +81,23 @@ def test_the_collapse_of_week_4_peaks_at_95_8_percent_at_the_4_25_kickoff(season
     assert collapse.collapse.kickoff.strftime("%H:%M") == "16:25"
 
 
+def test_the_collapse_of_week_4_gives_the_win_chance_at_each_kickoff_of_the_game(season: Season):
+    breaks = bad_breaks_by_team(season)[_roster(season, "dkim475")]
+    collapse = next(b for b in breaks if b.week == 4)
+    assert collapse.collapse is not None
+    kickoffs = [point.kickoff for point in collapse.chances]
+    assert kickoffs == sorted(set(kickoffs)) and len(kickoffs) >= 3
+    assert all(0.0 <= point.chance <= 1.0 for point in collapse.chances)
+    peak = max(collapse.chances[1:], key=lambda point: point.chance)
+    assert (peak.kickoff, peak.chance) == (collapse.collapse.kickoff, collapse.collapse.chance)
+
+
+def test_a_bad_break_with_no_collapse_has_no_win_chance_points(season: Season):
+    breaks = bad_breaks_by_team(season)[_roster(season, "dkim475")]
+    win = next(b for b in breaks if b.week == 7)
+    assert win.chances == []
+
+
 def test_an_early_exit_is_a_bad_break_in_a_win(season: Season):
     breaks = bad_breaks_by_team(season)[_roster(season, "dkim475")]
     win = next(b for b in breaks if b.week == 7)

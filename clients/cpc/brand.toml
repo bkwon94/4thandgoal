@@ -87,3 +87,22 @@ rule_dark = "#444444"
 # so the chip goes one step up. #313131 is 1.2 to 1 on the lifted `card_band` surface. On it white is 13.0 to 1, #ccc 8.1, and #999 4.6.
 # The chip stops below #333, because #999 is only 4.4 to 1 on #333 and fails the 4.5 to 1 rule for text.
 chip_dark = "#313131"
+
+# The Wrapped palette: the deck of the season. Its schema is WRAPPED in packages/design/site/brand/brand.ts.
+# The deck is dark in both themes: paper text on the ink ground and on the raised surface.
+# Each card takes one tone: the brand color first, then the 3 extra colors, in turn. The text on a fill is the paper or the
+# ink, the one with more contrast. The tint is the color as text on the ink.
+# Ratios on the ink, then on the raised surface: paper 16.2 and 13.3, muted 7.3 and 6.0.
+[wrapped]
+ink = "#141414"
+raised = "#262626"
+paper = "#f5f0e6"
+muted = "#a8a29a"
+# CPC red: paper on it 5.2, the tint 9.3 on the ink.
+brand = [{ fill = "#b8342a", tint = "#f2a59e" }]
+# Cobalt: paper 5.7, tint 9.5. Gold: ink 11.0, tint 11.0. Green: paper 4.7, tint 10.6.
+extras = [
+  { fill = "#2f4fd8", tint = "#a9b6ff" },
+  { fill = "#f2c14e", tint = "#f2c14e" },
+  { fill = "#1d7a52", tint = "#7fd6a8" },
+]

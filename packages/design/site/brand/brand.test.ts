@@ -8,6 +8,9 @@ import {
   textPairsOf,
   type BrandFile,
   type ColorSet,
+  type WrappedPalette,
+  WRAPPED_TONES,
+  wrappedPairsOf,
 } from "./brand";
 
 const LIGHT: ColorSet = {
@@ -32,8 +35,26 @@ const DARK: ColorSet = {
   grid: "#161c30",
 };
 
+const WRAPPED: WrappedPalette = {
+  ink: "#101010",
+  raised: "#222222",
+  paper: "#f5f0e6",
+  muted: "#a8a29a",
+  brand: [{ fill: "#1d4ed8", tint: "#a9b6ff" }],
+  extras: [
+    { fill: "#f2c14e", tint: "#f2c14e" },
+    { fill: "#b91c1c", tint: "#fca5a5" },
+    { fill: "#0f766e", tint: "#5eead4" },
+  ],
+};
+
 function brand(sets: Partial<BrandFile> = {}): BrandFile {
-  return { light: LIGHT, dark: DARK, ...sets };
+  return { light: LIGHT, dark: DARK, wrapped: WRAPPED, ...sets };
+}
+
+function rule(css: string, selector: string): string | undefined {
+  const start = css.indexOf(`${selector} {`);
+  return start < 0 ? undefined : css.slice(start, css.indexOf("}", start));
 }
 
 function declared(
@@ -133,6 +154,49 @@ describe("the status tints of The Race", () => {
         expect(pair.ratio).toBeGreaterThanOrEqual(4.5);
       }
     }
+  });
+});
+
+describe("the Wrapped palette", () => {
+  it("writes the ground, the raised surface, the text, and the muted text of the deck", () => {
+    const deck = rule(css(brand()), ".wr-player");
+    expect(deck).toContain("--wr-ink: #101010;");
+    expect(deck).toContain("--wr-raised: #222222;");
+    expect(deck).toContain("--wr-paper: #f5f0e6;");
+    expect(deck).toContain("--wr-muted: #a8a29a;");
+  });
+
+  it("gives each tone the brand colors first, then the 3 extra colors, then starts again", () => {
+    const fills = Array.from(
+      { length: WRAPPED_TONES },
+      (_, tone) =>
+        rule(css(brand()), `.wr-card[data-tone="${tone}"]`)?.match(/--fill: (#[0-9a-f]+);/)?.[1],
+    );
+    expect(fills.slice(0, 5)).toEqual(["#1d4ed8", "#f2c14e", "#b91c1c", "#0f766e", "#1d4ed8"]);
+    const two = { ...WRAPPED, brand: [...WRAPPED.brand, { fill: "#c2410c", tint: "#fb923c" }] };
+    const second = rule(css(brand({ wrapped: two })), '.wr-card[data-tone="1"]');
+    expect(second).toContain("--fill: #c2410c;");
+    expect(second).toContain("--tint: #fb923c;");
+  });
+
+  it("puts the paper or the ink on each fill, the one with more contrast", () => {
+    const text = css(brand());
+    expect(rule(text, '.wr-card[data-tone="0"]')).toContain("--on: #f5f0e6;");
+    expect(rule(text, '.wr-card[data-tone="1"]')).toContain("--on: #101010;");
+  });
+
+  it("lists each text pair of the deck, and finds one under 4.5 to 1", () => {
+    const lines = wrappedPairsOf(WRAPPED).map((pair) => `${pair.text} on ${pair.surface}`);
+    expect(lines).toContain("paper on ink");
+    expect(lines).toContain("muted on raised");
+    expect(lines).toContain("tint #fca5a5 on ink");
+    expect(lines).toContain("on on fill #f2c14e");
+    const pale = { ...WRAPPED, muted: "#444444" };
+    const failed = wrappedPairsOf(pale).filter((pair) => pair.ratio < 4.5);
+    expect(failed.map((pair) => `${pair.text} on ${pair.surface}`)).toEqual([
+      "muted on ink",
+      "muted on raised",
+    ]);
   });
 });
 

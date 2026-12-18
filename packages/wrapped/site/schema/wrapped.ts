@@ -49,6 +49,7 @@ const winChance = z.object({
   left_projection: z.number(),
   opponent_left_projection: z.number(),
 });
+const kickoffChance = z.object({ kickoff: z.string(), chance: z.number() });
 const lostStarter = z.object({
   player,
   projection: z.number(),
@@ -69,6 +70,7 @@ const badBreak = z.object({
   week_median: z.number(),
   kinds: z.array(breakKind),
   collapse: winChance.nullable(),
+  chances: z.array(kickoffChance).default([]),
   lost_starters: z.array(lostStarter),
   points_lost: z.number(),
 });
@@ -362,5 +364,5 @@ export type Player = z.infer<typeof player>;
 export type PlayoffGame = z.infer<typeof playoffGame>;
 export type WeekScore = z.infer<typeof weekScore>;
 export type BreakCount = z.infer<typeof breakCount>;
-export type Pickup = z.infer<typeof pickup>;
 export type Trade = z.infer<typeof trade>;
+export type BadBreak = z.infer<typeof badBreak>;

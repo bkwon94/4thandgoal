@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import fixture from "../fixtures/cpc-2025.json";
 import { wrappedSchema } from "../schema/wrapped";
-import { deckOf, deckReducer, fieldsOf, startDeck } from "./deck-state";
+import { deckOf, deckReducer, looksOf, startDeck } from "./deck-state";
 
 const wrapped = wrappedSchema.parse(fixture);
 
@@ -43,27 +43,26 @@ describe("deckOf", () => {
   });
 });
 
-describe("fieldsOf", () => {
+describe("looksOf", () => {
   const decks = [wrapped.league, ...wrapped.managers];
 
-  it("never gives two cards in a row the same field", () => {
+  it("never gives two cards in a row the same tone", () => {
     for (const deck of decks) {
-      const fields = fieldsOf(deck.cards.map((card) => card.id));
-      fields.slice(1).forEach((field, index) => expect(field).not.toBe(fields[index]));
+      const looks = looksOf(deck.cards.map((card) => card.id));
+      looks.slice(1).forEach((look, index) => expect(look.tone).not.toBe(looks[index]!.tone));
     }
   });
 
-  it("never puts a card with a large headshot on red", () => {
-    for (const deck of decks) {
-      const ids = deck.cards.map((card) => card.id);
-      fieldsOf(ids).forEach((field, index) => {
-        if (["L5", "L8", "M3", "M8", "M10", "M12"].includes(ids[index]))
-          expect(field).not.toBe("red");
-      });
-    }
+  it("opens each deck on the first color of the client, a brand color", () => {
+    for (const deck of decks) expect(looksOf(deck.cards.map((card) => card.id))[0]!.tone).toBe(0);
   });
 
-  it("opens the league deck on red, then ink, then paper", () => {
-    expect(fieldsOf(["L1", "L2", "L3"])).toEqual(["red", "ink", "paper"]);
+  it("fills the ground of a hero card with its color and keeps the ink under the rest", () => {
+    expect(looksOf(["L1", "L2", "M12", "M6"])).toEqual([
+      { tone: 0, ground: "fill" },
+      { tone: 1, ground: "ink" },
+      { tone: 2, ground: "fill" },
+      { tone: 3, ground: "ink" },
+    ]);
   });
 });

@@ -8,6 +8,16 @@ export function tenths(x: number): string {
   return x.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+export function kickoffLabel(kickoff: string): string {
+  const [date, time] = kickoff.split("T");
+  const [year, month, day] = date!.split("-").map(Number);
+  const [hour, minute] = time!.split(":").map(Number);
+  const weekday = DAYS[new Date(Date.UTC(year!, month! - 1, day!)).getUTCDay()]!;
+  return `${weekday} ${hour! % 12 || 12}:${String(minute).padStart(2, "0")} ${hour! >= 12 ? "pm" : "am"}`;
+}
+
 export function dollars(x: number): string {
   return `$${x.toLocaleString("en-US")}`;
 }
