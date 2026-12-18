@@ -75,7 +75,11 @@ export function WrappedPlayer({
   const [state, dispatch] = useReducer(deckReducer, deck.cards.length, startDeck);
   const [holds, setHolds] = useState<ReadonlySet<string>>(new Set());
   const [leaving, setLeaving] = useState<{ index: number; run: number } | null>(null);
-  const shownIndex = useRef(state.index);
+  const [shownIndex, setShownIndex] = useState(state.index);
+  if (shownIndex !== state.index) {
+    setShownIndex(state.index);
+    setLeaving({ index: shownIndex, run: state.run });
+  }
   const press = useRef<Press | null>(null);
   const frame = useRef<HTMLDivElement>(null);
   const motionOff = useReducedMotion();
@@ -100,12 +104,10 @@ export function WrappedPlayer({
   }, [state.closed, onClose]);
 
   useEffect(() => {
-    if (shownIndex.current === state.index) return;
-    setLeaving({ index: shownIndex.current, run: state.run });
-    shownIndex.current = state.index;
+    if (!leaving) return;
     const timer = setTimeout(() => setLeaving(null), WIPE_MS);
     return () => clearTimeout(timer);
-  }, [state.index, state.run]);
+  }, [leaving]);
 
   useEffect(() => {
     const onVisibility = () => hold("hidden", document.hidden);
@@ -203,7 +205,7 @@ export function WrappedPlayer({
     const current = role === "current";
     return (
       <section
-        key={`${role}-${index}`}
+        key={card.id}
         className="wr-card"
         data-field={fields[index]}
         data-role={role}
