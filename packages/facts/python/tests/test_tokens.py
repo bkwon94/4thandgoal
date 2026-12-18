@@ -3,6 +3,7 @@ Tests for the fact tokens: the page form of a number, the numbers that Nums reco
 The verifier matches each sentence number to these records, so a missed number fails a true sentence.
 """
 from facts.tokens import NUMBER_TOKEN, Nums, fact, fmt
+from facts.verifier import normalize_number, number_failures
 
 
 def test_fmt_writes_the_shortest_two_decimal_form():
@@ -25,3 +26,24 @@ def test_nums_text_rewrites_decimals_and_records_the_parts_of_a_record():
 
 def test_the_number_token_keeps_a_record_and_a_negative_number_whole():
     assert NUMBER_TOKEN.findall("a 9-7 record, a -2.5 gap, and 87 points") == ["9-7", "-2.5", "87"]
+
+
+def test_the_number_token_keeps_a_total_with_commas_whole():
+    assert NUMBER_TOKEN.findall("$1,084 for 20,518 points in weeks 1, 2") == ["1,084", "20,518", "1", "2"]
+
+
+def test_nums_of_totals_rounds_a_total_of_1000_or_more_and_groups_its_thousands():
+    n = Nums(totals=True)
+    assert [n(20517.58), n(1084), n(1292.5), n(999.99), n(12)] == ["20,518", "1,084", "1,293", "999.99", "12"]
+
+
+def test_a_grouped_total_in_a_sentence_matches_the_exact_total_of_its_fact():
+    n = Nums(totals=True)
+    built = fact("L1.points", f"The teams scored {n(20517.58)} points in all.", n, [], [])
+    assert built.text == "The teams scored 20,518 points in all."
+    cited = {normalize_number(x) for x in built.numbers}
+    assert number_failures("They scored 20,518 points.", cited, built.text) == []
+    assert number_failures("They scored 20518 points.", cited, built.text) == []
+    assert number_failures("They scored 20,517 points.", cited, built.text) == ["number 20,517 is not in the cited facts"]
+    assert number_failures("They scored 20517.58 points.", cited, built.text) == [
+        "number 20517.58 is not in the cited facts"]

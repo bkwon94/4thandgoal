@@ -35,7 +35,8 @@ class Game(BaseModel):
 
 
 class PlayoffGame(BaseModel):
-    """One bracket game from the view of one team."""
+    """One bracket game from the view of one team. `place` is the place that the winner of a place game takes, in
+    either bracket: the game for 7th place sends its winner to 7th and the other team to 8th."""
     week: int
     round: int
     place: int | None
@@ -263,11 +264,19 @@ def bracket_games(season: Season, kind: str) -> list[BracketGame]:
     return [g for r in rounds for g in r.games if g.t1 is not None and g.t2 is not None and g.score1 is not None]
 
 
+def _winner_place(season: Season, game: BracketGame) -> int | None:
+    """The provider counts the places of the losers bracket from the bottom: its game 1 is the game for last place."""
+    if game.place is None or game.kind == "winners":
+        return game.place
+    return season.settings.team_count - game.place
+
+
 def playoff_game(season: Season, game: BracketGame, roster_id: int) -> PlayoffGame:
     mine, theirs = (game.score1, game.score2) if game.t1 == roster_id else (game.score2, game.score1)
     other = game.t2 if game.t1 == roster_id else game.t1
     assert other is not None and mine is not None and theirs is not None
-    return PlayoffGame(week=game.week, round=game.round, place=game.place, opponent=season.teams[other], score=mine,
+    return PlayoffGame(week=game.week, round=game.round, place=_winner_place(season, game), opponent=season.teams[other],
+                       score=mine,
                        opponent_score=theirs, won=mine > theirs)
 
 

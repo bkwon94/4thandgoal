@@ -166,3 +166,54 @@ def test_the_largest_prompt_of_each_deck_stays_under_120000_characters(league, m
     league_run, manager_runs = write_decks(league, managers, partial(claude_call, writer=FakeWriter()), workers=1)
     largest = max(run.largest_prompt for run in [league_run, *manager_runs])
     assert 0 < largest < PROMPT_LIMIT
+
+
+def _manager_cards(managers, manager: str) -> dict[str, CardFacts]:
+    m = next(m for m in managers.values() if m.team.manager == manager)
+    return {card.id: card for card in manager_cards(m)}
+
+
+def test_the_playoff_card_of_bkwon_names_the_game_for_7th_place_of_the_toilet_bowl(managers):
+    m13 = _manager_cards(managers, "bkwon")["M13"]
+    assert [f.text for f in m13.facts] == [
+        "Super Lamario Bros was the 7th seed and played in the toilet bowl.",
+        ("In week 15 of the toilet bowl, Super Lamario Bros beat Worst Chase Scenario 142.8 to 101.4. Worst Chase "
+         "Scenario went on toward last place."),
+        "In week 16, Super Lamario Bros lost to Woody's World 94.54 to 137.96. It was the game for 7th place.",
+        "Super Lamario Bros finished 8th.",
+    ]
+
+
+def test_the_bottom_card_names_the_last_game_as_the_game_for_11th_place(league, managers):
+    l12 = next(card for card in league_cards(league, managers) if card.id == "L12")
+    assert l12.facts[-3].text == ("In week 17, toot toot lost to Hooked on BoNix 66.5 to 102.9. It was the game for "
+                                  "11th place.")
+
+
+def test_the_last_card_of_a_manager_sums_up_the_season_and_never_names_the_title(managers):
+    for m in managers.values():
+        m14 = _manager_cards(managers, m.team.manager)["M14"]
+        assert m14.theme == "Your season in one line"
+        assert all("title" not in f.text for f in m14.facts), m.team.manager
+    m14 = _manager_cards(managers, "bkwon")["M14"]
+    assert [f.text for f in m14.facts] == [
+        "Super Lamario Bros went 7-7 in the regular season, the 7th seed, and finished 8th of 12.",
+        ("Super Lamario Bros had 9 trades, against a league average of 3.5. No stat of Super Lamario Bros stood "
+         "further from the league average."),
+    ]
+
+
+def test_the_awards_card_leads_in_and_keeps_one_title_for_each_manager_in_its_data(league, managers):
+    l13 = next(card for card in league_cards(league, managers) if card.id == "L13")
+    assert [f.text for f in l13.facts] == [
+        "Each of the 12 managers takes one title: the stat that set the team furthest from the league average."]
+    assert len(l13.data) == 12
+    assert {row["title"] for row in l13.data} == {m.title.label for m in managers.values()}
+
+
+def test_the_season_in_numbers_writes_large_totals_as_a_person_reads_them(league, managers):
+    l1 = next(card for card in league_cards(league, managers) if card.id == "L1")
+    texts = " ".join(f.text for f in l1.facts)
+    assert "The teams scored 20,518 points in all." in texts
+    assert "for $1,084 and lost 155. They bid $1,872 in all." in texts
+    assert season_fact(2025, "Cornerstone League", 14, 17).text.startswith("These cards tell the 2025 season")

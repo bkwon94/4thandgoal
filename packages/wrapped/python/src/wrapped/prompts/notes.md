@@ -23,3 +23,5 @@ Accuracy is the first rule. A plain sentence is better than a wrong one.
 17. Do not describe the facts or the task. Tell the season.
 18. Add no detail that no fact states: no position, no NFL team, no length of time such as "all season", unless a cited fact gives it.
 19. If a feedback section appears, the last attempt failed a check. Fix each failure it names.
+20. The card "Your season in one line" sums up the whole season of the team. Its title is a line about that season, in the voice. Never make the title the name of a stat, such as "The most trades". Its text is one sentence.
+21. The card "The awards" leads in to a list of titles that the page shows below it. Write the lead-in only. Name no team and no title.

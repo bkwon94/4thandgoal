@@ -120,7 +120,6 @@ midseason-publish: need-client need-week ## Check the midseason draft, then comm
 wrapped-facts: need-client need-season ## Write the facts of the league deck of Wrapped of a season (CLIENT and SEASON required)
 	$(RUN) cornerstone wrapped-facts --client $(CLIENT) --season $(SEASON)
 
-# The writer is the Claude API when the env has ANTHROPIC_API_KEY, else claude -p on the subscription.
 wrapped: need-client need-season ## Write the text of each deck of Wrapped of a finished season (CLIENT and SEASON required)
 	$(RUN) cornerstone wrapped --client $(CLIENT) --season $(SEASON)
 

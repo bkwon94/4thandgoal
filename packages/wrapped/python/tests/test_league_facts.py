@@ -7,6 +7,7 @@ from wrapped.league_facts import (
     Player,
     bad_breaks,
     bottom,
+    bracket_games,
     busiest,
     card_lines,
     champion,
@@ -14,6 +15,7 @@ from wrapped.league_facts import (
     has_bye,
     league_facts,
     margins,
+    playoff_game,
     playoff_games,
     points,
     projections,
@@ -165,7 +167,7 @@ def test_the_bottom_card_reads_last_place_from_the_toilet_bowl_final(season: Sea
     assert card is not None
     assert (card.last.manager, card.second_last.manager) == ("heyyitsjk", "bjpicard96")
     assert [(f.team.manager, f.amount) for f in card.fees] == [("heyyitsjk", 50), ("bjpicard96", 25)]
-    assert [(g.week, g.place, g.won) for g in card.toilet_bowl] == [(16, None, False), (17, 1, False)]
+    assert [(g.week, g.place, g.won) for g in card.toilet_bowl] == [(16, None, False), (17, 11, False)]
     no_fees = bottom(season, None)
     assert no_fees is not None and no_fees.fees == []
 
@@ -174,6 +176,17 @@ def test_the_final_places_7_to_12_come_from_the_losers_bracket(season: Season):
     places = season.brackets.places(12)
     assert {season.teams[rid].manager: place for rid, place in places.items() if place >= 7} == {
         "dkim475": 7, "bkwon": 8, "markim93": 9, "DumpsterFiresRUs": 10, "bjpicard96": 11, "heyyitsjk": 12}
+
+
+def test_each_place_game_names_the_place_that_its_winner_takes(season: Season):
+    places = season.brackets.places(12)
+    for kind in ("winners", "losers"):
+        for game in (g for g in bracket_games(season, kind) if g.place is not None):
+            for rid in (game.t1, game.t2):
+                assert rid is not None
+                mine = playoff_game(season, game, rid)
+                assert mine.place is not None
+                assert places[rid] == (mine.place if mine.won else mine.place + 1), (kind, game.week, rid)
 
 
 def test_the_card_lines_give_one_line_per_card_in_deck_order(season: Season):

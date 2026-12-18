@@ -83,7 +83,7 @@ def _game(n: Nums, week: int, team: Team, opponent: Team, score: float, opponent
 
 
 def _week_fact(fid: str, team: Team, game: WeekScore, lead: str = "") -> Fact:
-    n = Nums()
+    n = Nums(totals=True)
     text = _game(n, game.week, team, game.opponent, game.score, game.opponent_score, game.won)
     return fact(fid, f"{lead}{text}", n, [team.team, game.opponent.team], [])
 
@@ -102,32 +102,32 @@ def break_facts(prefix: str, brk: BadBreak) -> list[Fact]:
                                                      opponent_score=brk.opponent_score, won=brk.won,
                                                      week_median=brk.week_median))]
     if "one_score_loss" in brk.kinds:
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact(f"{prefix}.margin", f"{team} lost that game by {n(abs(brk.margin))}.", n, teams, []))
     if brk.collapse is not None:
         c = brk.collapse
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact(f"{prefix}.collapse",
                           f"At the {_kickoff(n, c.kickoff)} kickoff, {team} led by {n(c.lead)}, with a "
                           f"{n(_percent(c.chance))}% win chance. {team} still lost.", n, teams, []))
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact(f"{prefix}.left",
                           f"Left to play for {team} at that kickoff: {_names(c.left)}, projected for "
                           f"{n(c.left_projection)}. Left to play for {opponent}: {_names(c.opponent_left)}, projected "
                           f"for {n(c.opponent_left_projection)}.", n, teams,
                           [p.name for p in [*c.left, *c.opponent_left]]))
     if "lost_as_favorite" in brk.kinds:
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact(f"{prefix}.upset",
                           f"{team} was the favorite, projected for {n(brk.projection)} to {n(brk.opponent_projection)}, "
                           f"and lost in an upset.", n, teams, []))
     if "above_median_loss" in brk.kinds:
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact(f"{prefix}.median",
                           f"{team} scored {n(brk.score)}, above the week median of {n(brk.week_median)}, and still lost.",
                           n, teams, []))
     if brk.lost_starters:
-        n = Nums()
+        n = Nums(totals=True)
         lines = []
         for starter in brk.lost_starters:
             if starter.player.player_id == starter.cause.player_id and starter.snap_share is not None:
@@ -143,13 +143,13 @@ def break_facts(prefix: str, brk: BadBreak) -> list[Fact]:
 
 
 def key_fact(fid: str, team: Team, key: Sequence[BreakCount]) -> Fact:
-    n = Nums()
+    n = Nums(totals=True)
     kinds = "; ".join(f"{n.text(count.label.lower())}: {n(count.count)}" for count in key)
     return fact(fid, f"The bad breaks of {team.team} by kind: {kinds}.", n, [team.team], [])
 
 
 def pickup_fact(fid: str, pickup: Pickup) -> Fact:
-    n = Nums()
+    n = Nums(totals=True)
     team, player = pickup.team.team, pickup.player.name
     price = f"for ${n(pickup.bid)}" if pickup.bid else "as a free agent"
     text = f"{team} added {player}, {pickup.player.position}, in week {n(pickup.week)} {price}."
@@ -166,7 +166,7 @@ def _cost(n: Nums, price: int | None, round_: int, pick: int) -> str:
 
 
 def draft_tile_fact(fid: str, label: str, tile: DraftTile) -> Fact:
-    n = Nums()
+    n = Nums(totals=True)
     pos = tile.player.position
     text = (f"{label}: {tile.team.team} drafted {tile.player.name} {_cost(n, tile.price, tile.round, tile.pick)}. He was "
             f"{n.text(f'{pos}{tile.cost_rank}')} by price and {n.text(f'{pos}{tile.points_rank}')} by points, with "
@@ -175,7 +175,7 @@ def draft_tile_fact(fid: str, label: str, tile: DraftTile) -> Fact:
 
 
 def pick_tile_fact(fid: str, label: str, team: Team, tile: PickTile) -> Fact:
-    n = Nums()
+    n = Nums(totals=True)
     pos = tile.player.position
     text = (f"{label}: {team.team} drafted {tile.player.name} {_cost(n, tile.price, tile.round, tile.pick)}. He scored "
             f"{n(tile.starter_points)} starter points for {team.team}.")
@@ -185,7 +185,7 @@ def pick_tile_fact(fid: str, label: str, team: Team, tile: PickTile) -> Fact:
 
 
 def gap_fact(fid: str, gap: ProjectionGap) -> Fact:
-    n = Nums()
+    n = Nums(totals=True)
     side = "above" if gap.gap >= 0 else "below"
     text = (f"{gap.player.name} scored {n(gap.points)} points in {n(gap.games)} games, {n(abs(gap.gap))} {side} the "
             f"sum of his weekly projections, {n(gap.projection)}.")
@@ -193,7 +193,7 @@ def gap_fact(fid: str, gap: ProjectionGap) -> Fact:
 
 
 def trade_fact(fid: str, label: str, card: TradeCard) -> Fact:
-    n = Nums()
+    n = Nums(totals=True)
     sides = []
     for side in card.sides:
         got = [g.player.name for g in side.got]
@@ -207,29 +207,33 @@ def trade_fact(fid: str, label: str, card: TradeCard) -> Fact:
 
 
 def playoff_fact(fid: str, team: Team, game: PlayoffGame, losers: bool) -> Fact:
-    n = Nums()
-    if losers:
-        text = (f"In week {n(game.week)} of the toilet bowl, {team.team} scored {n(game.score)} and "
-                f"{game.opponent.team} scored {n(game.opponent_score)}. The lower score went on toward last place.")
+    """A game of the toilet bowl that is not a place game sends the team with the lower score on toward last place."""
+    n = Nums(totals=True)
+    if game.place is not None:
+        text = _game(n, game.week, team, game.opponent, game.score, game.opponent_score, game.won)
+        text += f" It was the game for {n.ord(game.place)} place."
+    elif losers:
+        verb = "beat" if game.won else "lost to"
+        lower = game.opponent if game.won else team
+        text = (f"In week {n(game.week)} of the toilet bowl, {team.team} {verb} {game.opponent.team} {n(game.score)} "
+                f"to {n(game.opponent_score)}. {lower.team} went on toward last place.")
     else:
         text = _game(n, game.week, team, game.opponent, game.score, game.opponent_score, game.won)
-    if game.place is not None:
-        text += f" It was the game for {n.ord(game.place)} place."
     return fact(fid, text, n, [team.team, game.opponent.team], [])
 
 
 def _l1(f: LeagueFacts) -> CardFacts:
     s = f.numbers
     facts = []
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("L1.games", f"The league played {n(s.games)} games: {n(s.regular_games)} in the regular season "
                                   f"and {n(s.playoff_games)} in the playoffs.", n, [], []))
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("L1.points", f"The teams scored {n(s.total_points)} points in all.", n, [], []))
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("L1.moves", f"The managers made {n(s.transactions)} transactions, and {n(s.trades)} of them "
                                   f"were trades.", n, [], []))
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("L1.bids", f"The managers won {n(s.bids_won)} waiver bids for ${n(s.dollars_won)} and lost "
                                  f"{n(s.bids_lost)}. They bid ${n(s.dollars_bid)} in all.", n, [], []))
     return CardFacts("L1", "The season in numbers", facts, _dump(s))
@@ -240,16 +244,16 @@ def _l2(f: LeagueFacts, managers: dict[int, ManagerFacts]) -> CardFacts | None:
     if c is None:
         return None
     team = c.team.team
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("L2.champion", f"{team} won the title as the {n.ord(c.seed)} seed.", n, [team], [])]
     record = managers[c.team.roster_id].season
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("L2.record", f"{team} went {n.record(record.wins, record.losses)} in the regular season."
                       + (" It had a bye in the first round." if c.bye else ""), n, [team], []))
     for game in c.games:
         if game.week != c.final.week:
             facts.append(playoff_fact(f"L2.round{game.round}", c.team, game, False))
-    n = Nums()
+    n = Nums(totals=True)
     final = c.final
     facts.append(fact("L2.final", f"In the final in week {n(final.week)}, {final.winner.team} beat {final.loser.team} "
                                   f"{n(final.winner_score)} to {n(final.loser_score)}, by {n(final.margin)}.",
@@ -263,7 +267,7 @@ def _l3(f: LeagueFacts) -> CardFacts:
     for fid, row, words in (("L3.most_for", p.most_for, "scored the most points"),
                             ("L3.least_for", p.least_for, "scored the fewest points"),
                             ("L3.most_against", p.most_against, "had the most points scored against it")):
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact(fid, f"{row.team.team} {words} in the regular season, {n(row.points)}.", n,
                           [row.team.team], []))
     return CardFacts("L3", "Points", facts, _dump(p))
@@ -273,7 +277,7 @@ def _l4(f: LeagueFacts) -> CardFacts | None:
     b = f.bad_breaks
     if b is None:
         return None
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("L4.most", f"{b.team.team} had {n(b.count)} bad breaks, the most in the league.", n,
                   [b.team.team], []),
              key_fact("L4.key", b.team, b.key)]
@@ -288,20 +292,20 @@ def _l5(f: LeagueFacts) -> CardFacts | None:
     if u is None:
         return None
     teams = [u.underdog.team, u.favorite.team]
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("L5.upset", f"In week {n(u.week)}, {u.underdog.team} beat {u.favorite.team} {n(u.score)} to "
                               f"{n(u.opponent_score)}, the upset of the year.", n, teams, [])]
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("L5.upset.gap", f"{u.favorite.team} was projected for {n(u.favorite_projection)} and "
                                       f"{u.underdog.team} for {n(u.underdog_projection)}, a gap of {n(u.gap)}.",
                       n, teams, []))
     if u.hero is not None:
         h = u.hero
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact("L5.upset.hero", f"{h.player.name} scored {n(h.points)} for {u.underdog.team}, "
                                            f"{n(h.above_average)} above his average of {n(h.average)}.",
                           n, [u.underdog.team], [h.player.name]))
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("L5.upset.count", f"In all, {n(u.upsets)} games of the regular season went to the team with the "
                                         f"smaller projection.", n, [], []))
     return CardFacts("L5", "The upset of the year", facts, _dump(u))
@@ -311,7 +315,7 @@ def _l6(f: LeagueFacts) -> CardFacts:
     facts = []
     for fid, game, label in (("L6.closest", f.margins.closest, "The closest game"),
                              ("L6.biggest", f.margins.biggest, "The biggest blowout")):
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact(fid, f"{label}: in week {n(game.week)}, {game.winner.team} beat {game.loser.team} "
                                f"{n(game.winner_score)} to {n(game.loser_score)}, by {n(game.margin)}.",
                           n, [game.winner.team, game.loser.team], []))
@@ -320,14 +324,14 @@ def _l6(f: LeagueFacts) -> CardFacts:
 
 def _l7(f: LeagueFacts) -> CardFacts:
     b = f.busiest
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("L7.transactions", f"{b.most_transactions.team.team} made the most transactions, "
                                      f"{n(b.most_transactions.count)}.", n, [b.most_transactions.team.team], [])]
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("L7.trades", f"{b.most_trades.team.team} made the most trades, {n(b.most_trades.count)}.", n,
                       [b.most_trades.team.team], []))
     bid = b.biggest_bid
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("L7.bid", f"The biggest winning bid: {bid.team.team} paid ${n(bid.bid)} for {bid.player.name} "
                                 f"in week {n(bid.week)}.", n, [bid.team.team], [bid.player.name]))
     return CardFacts("L7", "The busiest managers", facts, _dump(b))
@@ -364,7 +368,7 @@ def _l11(f: LeagueFacts) -> CardFacts | None:
     t = f.trades
     if t is None:
         return None
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("L11.count", f"The league made {n(t.count)} trades.", n, [], []),
              trade_fact("L11.year", "The trade of the year by starter points after it", t.trade_of_the_year),
              trade_fact("L11.lopsided", "The most lopsided trade", t.most_lopsided)]
@@ -375,22 +379,23 @@ def _l12(f: LeagueFacts, teams: int) -> CardFacts | None:
     b = f.bottom
     if b is None:
         return None
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("L12.last", f"{b.last.team} finished last, in {n.ord(teams)} place.", n, [b.last.team], [])]
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("L12.second_last", f"{b.second_last.team} finished {n.ord(teams - 1)}.", n,
                       [b.second_last.team], []))
     facts += [playoff_fact(f"L12.bowl.{i}", b.last, g, True) for i, g in enumerate(b.toilet_bowl, start=1)]
     for i, fee in enumerate(b.fees, start=1):
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact(f"L12.fee.{i}", f"{fee.team.team} owes a fee of ${n(fee.amount)}.", n, [fee.team.team], []))
     return CardFacts("L12", "The bottom", facts, _dump(b))
 
 
 def _l13(managers: dict[int, ManagerFacts]) -> CardFacts:
-    facts = []
-    for rid, m in sorted(managers.items()):
-        facts.append(fact(f"L13.{rid}", f"{m.team.team} takes the title: {m.title.label}.", Nums(), [m.team.team], []))
+    """The text leads in to the titles, and the data holds the title of each manager."""
+    n = Nums(totals=True)
+    facts = [fact("L13.titles", f"Each of the {n(len(managers))} managers takes one title: the stat that set the team "
+                                f"furthest from the league average.", n, [], [])]
     data = [{"team": m.team.model_dump(mode="json"), "title": m.title.label} for _, m in sorted(managers.items())]
     return CardFacts("L13", "The awards", facts, data)
 
@@ -404,13 +409,13 @@ def league_cards(f: LeagueFacts, managers: dict[int, ManagerFacts]) -> list[Card
 
 def _m1(m: ManagerFacts) -> CardFacts:
     s, t = m.season, m.team.team
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("M1.record", f"{t} went {n.record(s.wins, s.losses)} in the regular season, the {n.ord(s.seed)} seed.",
                   n, [t], [])]
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("M1.points", f"{t} scored {n(s.points_for)} points, {n.ord(s.points_for_rank)} of {n(s.teams)} "
                                    f"in points for.", n, [t], []))
-    n = Nums()
+    n = Nums(totals=True)
     place = f"finished {n.ord(s.final_place)} of {n(s.teams)}" if s.final_place else "has no final place"
     facts.append(fact("M1.place", f"{t} {place}.", n, [t], []))
     return CardFacts("M1", "Your season", facts, _dump(s))
@@ -420,7 +425,7 @@ def _m2(m: ManagerFacts) -> CardFacts:
     h, t = m.highs_and_lows, m.team
     facts = [_week_fact("M2.best", t, h.best, "The highest week: "),
              _week_fact("M2.worst", t, h.worst, "The lowest week: ")]
-    n = Nums()
+    n = Nums(totals=True)
     weeks = ", ".join(f"week {n(g.week)} {n(g.score)}" for g in h.weeks)
     facts.append(fact("M2.weeks", f"The scores of {t.team} each week: {weeks}.", n, [t.team], []))
     return CardFacts("M2", "Highs and lows", facts, _dump(h))
@@ -431,7 +436,7 @@ def _m3(m: ManagerFacts) -> CardFacts | None:
     if b is None:
         return None
     t = m.team.team
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("M3.best", f"{b.player.name} scored {n(b.points)} for {t} in week {n(b.game.week)}, the most by one "
                              f"player for {t} this season.", n, [t], [b.player.name]),
              _week_fact("M3.game", m.team, b.game)]
@@ -440,10 +445,10 @@ def _m3(m: ManagerFacts) -> CardFacts | None:
 
 def _m4(m: ManagerFacts) -> CardFacts:
     c, t = m.close_calls, m.team.team
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("M4.narrow", f"{t} won {n(c.narrow_wins)} games and lost {n(c.narrow_losses)} by less than {n(10)} "
                                f"points.", n, [t], [])]
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("M4.blowout", f"{t} won {n(c.blowout_wins)} games and lost {n(c.blowout_losses)} by {n(20)} "
                                     f"points or more.", n, [t], []))
     return CardFacts("M4", "Close calls", facts, _dump(c))
@@ -451,14 +456,14 @@ def _m4(m: ManagerFacts) -> CardFacts:
 
 def _m5(m: ManagerFacts) -> CardFacts:
     lk, t = m.luck, m.team.team
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("M5.all_play", f"Against every team each week, {t} went {n.record(lk.all_play_wins, lk.all_play_losses)}.",
                   n, [t], [])]
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("M5.against", f"{t} had {n(lk.points_against)} points scored against it, the "
                                     f"{n.ord(lk.points_against_rank)} most in the league.", n, [t], []))
     for fid, row, words in (("M5.best", lk.best_schedule, "the best"), ("M5.worst", lk.worst_schedule, "the worst")):
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact(fid, f"With the schedule of {row.of.team}, {t} would have gone {n.record(row.wins, row.losses)}, "
                                f"{words} record with the schedule of another team.", n, [t, row.of.team], []))
     return CardFacts("M5", "Luck", facts, _dump(lk))
@@ -468,7 +473,7 @@ def _m6(m: ManagerFacts) -> CardFacts | None:
     b, t = m.bad_breaks, m.team
     if b is None:
         return None
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("M6.count", f"{t.team} had {n(b.count)} bad breaks.", n, [t.team], []), key_fact("M6.key", t, b.key)]
     for brk in b.breaks:
         facts += break_facts(f"M6.w{brk.week}", brk)
@@ -479,7 +484,7 @@ def _m7(m: ManagerFacts) -> CardFacts | None:
     s, t = m.swing_game, m.team
     if s is None:
         return None
-    n = Nums()
+    n = Nums(totals=True)
     line = "into the playoffs" if s.line == "playoffs" else "into a bye"
     facts = [_week_fact("M7.swing", t, s.game),
              fact("M7.swing.seed", f"A win in that game would have made {t.team} the {n.ord(s.seed_if_won)} seed, not "
@@ -491,19 +496,19 @@ def _m8(m: ManagerFacts) -> CardFacts | None:
     w, t = m.what_could_have_been, m.team
     if w is None:
         return None
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("M8.record", f"With the best lineup each week, {t.team} would have gone "
                                f"{n.record(w.best_lineup_wins, w.best_lineup_losses)}, not {n.record(m.season.wins, m.season.losses)}.",
                   n, [t.team], [])]
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("M8.bench", f"{t.team} left {n(w.bench_points)} points on the bench in the regular season.",
                       n, [t.team], []))
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("M8.losses", f"The best lineup would have won {n(w.losses_won)} of the losses of {t.team}.",
                       n, [t.team], []))
     if w.bench_save is not None:
         save = w.bench_save
-        n = Nums()
+        n = Nums(totals=True)
         starter = (f"{save.starter.name} scored {n(save.starter_points)} as a starter"
                    if save.starter is not None else f"an empty slot scored {n(0)}")
         facts.append(fact("M8.save", f"In week {n(save.week)}, {t.team} lost to {save.opponent.team} by "
@@ -522,17 +527,17 @@ def _m9(m: ManagerFacts) -> CardFacts:
 
 def _m10(m: ManagerFacts) -> CardFacts:
     v, t = m.moves, m.team.team
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("M10.adds", f"{t} made {n(v.adds)} adds, won {n(v.bids_won)} waiver bids, and lost {n(v.bids_lost)}.",
                   n, [t], [])]
     if v.average_bid is not None:
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact("M10.average", f"The average winning bid of {t} was ${n(v.average_bid)}.", n, [t], []))
     facts += [pickup_fact(f"M10.best.{i}", p) for i, p in enumerate(v.best, start=1)]
     facts += [pickup_fact(f"M10.worst.{i}", p) for i, p in enumerate(v.worst, start=1)]
     if v.got_away is not None:
         g = v.got_away
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact("M10.got_away", f"{t} dropped {g.player.name} in week {n(g.week)}. After the drop, he scored "
                                           f"{n(g.points_after)} starter points for {_list([x.team for x in g.teams])}.",
                           n, [t, *(x.team for x in g.teams)], [g.player.name]))
@@ -543,11 +548,11 @@ def _m11(m: ManagerFacts) -> CardFacts | None:
     tr, t = m.trades, m.team.team
     if tr is None:
         return None
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("M11.count", f"{t} made {n(len(tr.trades))} trade{'s' if len(tr.trades) != 1 else ''}.", n, [t], [])]
     facts += [trade_fact(f"M11.trade.{i}", "A trade", card) for i, card in enumerate(tr.trades, start=1)]
     if tr.hurt is not None and tr.hurt_gap is not None:
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact("M11.hurt", f"The trade that hurt {t} the most was in week {n(tr.hurt.week)}: another side "
                                       f"got {n(tr.hurt_gap)} more starter points after it.", n, [t], []))
     return CardFacts("M11", "Your trades", facts, _dump(tr))
@@ -555,10 +560,10 @@ def _m11(m: ManagerFacts) -> CardFacts | None:
 
 def _m12(m: ManagerFacts) -> CardFacts:
     r, t = m.ride_or_die, m.team.team
-    n = Nums()
+    n = Nums(totals=True)
     facts = [fact("M12.ride", f"{r.ride.name} was on the roster of {t} for {n(r.weeks)} weeks, the most of any player.",
                   n, [t], [r.ride.name])]
-    n = Nums()
+    n = Nums(totals=True)
     facts.append(fact("M12.mvp", f"{r.mvp.name} scored {n(r.mvp_points)} starter points for {t}, the most on the team.",
                       n, [t], [r.mvp.name]))
     return CardFacts("M12", "Ride or die", facts, _dump(r))
@@ -566,23 +571,28 @@ def _m12(m: ManagerFacts) -> CardFacts:
 
 def _m13(m: ManagerFacts) -> CardFacts:
     p, t = m.playoffs, m.team
-    n = Nums()
+    n = Nums(totals=True)
     where = {"winners": "played in the playoffs", "losers": "played in the toilet bowl", None: "played in no bracket"}
     facts = [fact("M13.bracket", f"{t.team} was the {n.ord(p.seed)} seed and {where[p.bracket]}.", n, [t.team], [])]
     facts += [playoff_fact(f"M13.game.{i}", t, g, p.bracket == "losers") for i, g in enumerate(p.games, start=1)]
     if p.final_place is not None:
-        n = Nums()
+        n = Nums(totals=True)
         facts.append(fact("M13.place", f"{t.team} finished {n.ord(p.final_place)}.", n, [t.team], []))
     return CardFacts("M13", "Your playoffs", facts, _dump(p))
 
 
 def _m14(m: ManagerFacts) -> CardFacts:
-    title, t = m.title, m.team.team
-    facts = [fact("M14.title", f"{t} takes the title: {title.label}.", Nums(), [t], [])]
-    n = Nums()
-    facts.append(fact("M14.value", f"{t} had {n(title.value)} {STAT_NAMES[title.stat]}, against a league average of "
-                                   f"{n(title.league_average)}.", n, [t], []))
-    return CardFacts("M14", "Your title", facts, _dump(title))
+    """The season of the team in one line. The facts never name the title, so the line is not the name of a stat."""
+    s, title, t = m.season, m.title, m.team.team
+    n = Nums(totals=True)
+    place = f"finished {n.ord(s.final_place)} of {n(s.teams)}" if s.final_place else "has no final place"
+    facts = [fact("M14.season", f"{t} went {n.record(s.wins, s.losses)} in the regular season, the {n.ord(s.seed)} "
+                                f"seed, and {place}.", n, [t], [])]
+    n = Nums(totals=True)
+    facts.append(fact("M14.stat", f"{t} had {n(title.value)} {STAT_NAMES[title.stat]}, against a league "
+                                  f"average of {n(title.league_average)}. No stat of {t} stood further from the league "
+                                  f"average.", n, [t], []))
+    return CardFacts("M14", "Your season in one line", facts, _dump(title))
 
 
 MANAGER_CARDS: dict[str, Callable[[ManagerFacts], CardFacts | None]] = {
