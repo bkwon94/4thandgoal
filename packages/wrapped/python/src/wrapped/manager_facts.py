@@ -12,7 +12,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from league.lineup import allowed_positions
-from league.numbers import r2
+from league.numbers import ordinal, r2
 from league.parse import EMPTY_SLOT
 from league.standings_table import season_records, standings_order, week_median
 from midseason.draft import draft_rows
@@ -207,12 +207,21 @@ class YourPlayoffs(BaseModel):
     final_place: int | None
 
 
+class TeamValue(BaseModel):
+    """The value of one team for the stat of a title."""
+    roster_id: int
+    value: float
+
+
 class YourTitle(BaseModel):
-    """M14: the one stat that sets the team most apart from the league, its label, its value, and the league average."""
+    """M14: the one stat that sets the team most apart from the league, its label, its value, the league average, and
+    the value of each team for that stat."""
     stat: str
     label: str
     value: float
     league_average: float
+    league: list[TeamValue]
+    rank: int
 
 
 class ManagerFacts(BaseModel):
@@ -578,6 +587,18 @@ def _title_stats(season: Season, cards: dict[int, dict], records: Records) -> di
     return stats
 
 
+def _rank(label: str, stats: dict[int, dict[str, float]], rid: int, stat: str) -> int:
+    """The rank of the team in the direction of the label: 1 for the team that holds the extreme."""
+    value = stats[rid][stat]
+    high = label == TITLES[stat][0]
+    return 1 + sum(1 for row in stats.values() if (row[stat] > value if high else row[stat] < value))
+
+
+def _ranked(label: str, rank: int) -> str:
+    """The label with the rank, such as "The 2nd most trades", when another team holds the extreme."""
+    return label if rank == 1 else label.replace("The ", f"The {ordinal(rank)} ", 1)
+
+
 def titles(stats: dict[int, dict[str, float]]) -> dict[int, YourTitle]:
     """One title for each team: the stat that sets it most apart from the league, by the standard score. Each stat
     and direction goes to one team, the team furthest out first."""
@@ -596,7 +617,9 @@ def titles(stats: dict[int, dict[str, float]]) -> dict[int, YourTitle]:
         if rid in out or label in taken:
             continue
         taken.add(label)
-        out[rid] = YourTitle(stat=stat, label=label, value=stats[rid][stat], league_average=average)
+        rank = _rank(label, stats, rid, stat)
+        out[rid] = YourTitle(stat=stat, label=_ranked(label, rank), value=stats[rid][stat], league_average=average,
+                             league=[TeamValue(roster_id=r, value=stats[r][stat]) for r in sorted(stats)], rank=rank)
     return out
 
 

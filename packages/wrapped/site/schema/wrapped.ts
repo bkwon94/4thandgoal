@@ -338,6 +338,7 @@ const managerCards = [
       label: z.string(),
       value: z.number(),
       league_average: z.number(),
+      league: z.array(z.object({ roster_id: z.number().int(), value: z.number() })),
     }),
   ),
 ] as const;

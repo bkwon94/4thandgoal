@@ -558,7 +558,7 @@ export function TradeSwap({ trade, order }: { trade: Trade; order: number }) {
               {extras.length > 0 ? <li className="wr-swap-extra">{extras.join(" · ")}</li> : null}
             </ul>
             <Roll value={tenths(side.starter_points)} className="wr-swap-total" />
-            <span className="wr-swap-label">starter points after</span>
+            <span className="wr-swap-label">starter points after the trade</span>
           </div>
         );
       })}

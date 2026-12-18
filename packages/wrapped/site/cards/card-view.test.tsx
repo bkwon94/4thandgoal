@@ -33,14 +33,57 @@ function renderEach(check: (node: HTMLElement, id: string) => void) {
   }
 }
 
+function renderCard(deck: (typeof decks)[number], card: (typeof decks)[number]["cards"][number]) {
+  const index = deck.cards.indexOf(card);
+  return render(
+    <CardView
+      card={card}
+      look={looksOf(deck.cards.map((each) => each.id))[index]!}
+      number={index + 1}
+      scope="Cornerstone League · 2025"
+      team={deck.team}
+      avatars={{}}
+      openDeck={() => {}}
+      yourTeam={null}
+    />,
+  );
+}
+
 describe("CardView", () => {
   it("shows no table of more than 4 rows on any card of any deck", () => {
     expect(MAX_ROWS).toBe(4);
     renderEach((node, id) => {
-      for (const table of node.querySelectorAll(".wr-rows, .wr-ladder, .wr-gaps, .wr-key")) {
+      for (const table of node.querySelectorAll(
+        ".wr-rows, .wr-ladder, .wr-gaps, .wr-key, .wr-awards",
+      )) {
         expect({ id, rows: table.children.length <= MAX_ROWS }).toEqual({ id, rows: true });
       }
     });
+  });
+
+  it("names each manager and title on the awards card, one page of 4 at a time", () => {
+    const card = wrapped.league.cards.find((each) => each.id === "L13");
+    if (card?.id !== "L13") throw new Error("no L13 card");
+    const { container } = renderCard(wrapped.league, card);
+    const pages = [...container.querySelectorAll(".wr-awards")];
+    const names = pages.flatMap((page) =>
+      [...page.querySelectorAll(".wr-award-team")].map((name) => name.textContent),
+    );
+    expect(names.toSorted()).toEqual(card.data.map((award) => award.team.team).toSorted());
+    expect(pages.filter((page) => page.getAttribute("data-shown") === "true")).toHaveLength(1);
+  });
+
+  it("draws the stat of each title against each team of the league", () => {
+    for (const deck of wrapped.managers) {
+      const card = deck.cards.find((each) => each.id === "M14");
+      if (card?.id !== "M14") throw new Error("no M14 card");
+      const { container, unmount } = renderCard(deck, card);
+      const bars = [...container.querySelectorAll(".wr-league-bar")];
+      expect(bars).toHaveLength(card.data.league.length);
+      expect(bars.filter((bar) => bar.getAttribute("data-yours") === "true")).toHaveLength(1);
+      expect(container.querySelector(".wr-league-average")).not.toBeNull();
+      unmount();
+    }
   });
 
   it("draws the collapse from the win chance at each kickoff, then the final at 0", () => {

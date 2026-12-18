@@ -44,7 +44,15 @@ function faultsOfCard(): string[] {
     Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
   const shown = (element: Element) =>
     !element.closest(".sr-only, .wr-dg, svg *, .wr-slab") &&
+    getComputedStyle(element).visibility !== "hidden" &&
     element.getBoundingClientRect().width > 0;
+  const nearCircle = (r: DOMRect, circle: DOMRect) => {
+    const radius = circle.width / 2;
+    const [x, y] = [circle.left + radius, circle.top + radius];
+    const dx = x - Math.max(r.left, Math.min(x, r.right));
+    const dy = y - Math.max(r.top, Math.min(y, r.bottom));
+    return Math.hypot(dx, dy) < radius + 4;
+  };
   const faults: string[] = [];
   const box = card.getBoundingClientRect();
   const elements = [...card.querySelectorAll("*")].filter(shown);
@@ -75,6 +83,12 @@ function faultsOfCard(): string[] {
       }
     }
   });
+  const discs = [...card.querySelectorAll(".wr-disc")].map((disc) => disc.getBoundingClientRect());
+  for (const text of texts) {
+    if (discs.some((disc) => nearCircle(text.getBoundingClientRect(), disc))) {
+      faults.push(`text on a headshot: ${name(text)}`);
+    }
+  }
   const chrome = [...document.querySelectorAll(".wr-bars, .wr-close")].map((element) =>
     element.getBoundingClientRect(),
   );

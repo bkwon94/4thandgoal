@@ -1,4 +1,5 @@
 import { Button } from "@cpc/design/ui/button";
+import { type CSSProperties, useState } from "react";
 import type { CardOf, PlayoffGame } from "../schema/wrapped";
 import { dollars, kickoffLabel, ordinal, points, tenths, thousands } from "./format";
 import {
@@ -9,6 +10,7 @@ import {
   Face,
   GapBars,
   Label,
+  MAX_ROWS,
   Ladder,
   PlayerLine,
   Rows,
@@ -79,7 +81,7 @@ export function L3({ card }: Props<CardOf<"L3">>) {
       <Stat
         size="hero"
         hi
-        value={points(data.most_for.points)}
+        value={thousands(Math.round(data.most_for.points))}
         label={`most points for · ${data.most_for.team.team}`}
         order={0}
       />
@@ -91,14 +93,14 @@ export function L3({ card }: Props<CardOf<"L3">>) {
             mark: "PF",
             name: data.least_for.team.team,
             sub: "Fewest points for",
-            value: points(data.least_for.points),
+            value: thousands(Math.round(data.least_for.points)),
           },
           {
             key: "most-against",
             mark: "PA",
             name: data.most_against.team.team,
             sub: "Most points against",
-            value: points(data.most_against.points),
+            value: thousands(Math.round(data.most_against.points)),
           },
         ]}
       />
@@ -180,7 +182,8 @@ export function L5({ card, avatars }: Props<CardOf<"L5">>) {
         order={4}
       />
       <Label order={5}>
-        Projected {tenths(data.underdog_projection)} to {tenths(data.favorite_projection)}
+        Projected {data.underdog.team} {tenths(data.underdog_projection)} · {data.favorite.team}{" "}
+        {tenths(data.favorite_projection)}
       </Label>
     </>
   );
@@ -357,7 +360,7 @@ export function L11({ card }: Props<CardOf<"L11">>) {
   return (
     <>
       <Label order={0}>
-        Trade of the year · week {year.week} · 1 of {count}
+        Trade of the year · week {year.week} · the best of {count} trades
       </Label>
       <TradeSwap trade={year} order={1} />
     </>
@@ -383,41 +386,92 @@ export function L12({ card, avatars }: Props<CardOf<"L12">>) {
         order={2}
       />
       {data.fees.length > 0 ? (
-        <p data-a="rise" style={step(6)} className="wr-chips">
-          {data.fees.slice(0, 2).map((fee) => (
-            <span key={fee.team.roster_id} className="wr-chip">
-              {fee.team.team} pays {dollars(fee.amount)}
-            </span>
-          ))}
-        </p>
+        <Label order={6}>
+          {data.fees
+            .slice(0, 2)
+            .map((fee) => `${fee.team.team} pays ${dollars(fee.amount)}`)
+            .join(" · ")}
+        </Label>
       ) : null}
     </>
   );
 }
 
+type Award = CardOf<"L13">["data"][number];
+
+function pagesOf(awards: Award[]): Award[][] {
+  const pages: Award[][] = [];
+  for (let start = 0; start < awards.length; start += MAX_ROWS) {
+    pages.push(awards.slice(start, start + MAX_ROWS));
+  }
+  return pages;
+}
+
+function rangeOf(pages: Award[][], page: number): string {
+  const first = pages.slice(0, page).flat().length + 1;
+  return `${first}–${first + pages[page]!.length - 1}`;
+}
+
 export function L13({ card, openDeck, yourTeam }: Props<CardOf<"L13">>) {
+  const pages = pagesOf(card.data);
+  const [picked, pick] = useState<number | null>(null);
+  const shown = picked ?? 0;
+  const edge = (page: number) => ({
+    "data-first": page === 0,
+    "data-last": page === pages.length - 1,
+    style: { "--p": page } as CSSProperties,
+  });
   return (
     <>
-      <ol className="wr-awards" aria-label="The awards">
-        {card.data.map((award, index) => (
-          <li
-            key={award.team.roster_id}
-            data-a="pop"
-            style={step(index / 2)}
-            data-yours={award.team.roster_id === yourTeam}
+      <div className="wr-board" data-picked={picked !== null}>
+        {pages.map((page, number) => (
+          <ol
+            key={number}
+            className="wr-awards"
+            aria-label={`Awards ${rangeOf(pages, number)} of ${card.data.length}`}
+            data-page={number}
+            data-shown={number === shown}
+            {...edge(number)}
           >
-            <Button
-              variant="plain"
-              className="wr-award"
-              aria-label={`Play the deck of ${award.team.team}: ${award.title}`}
-              onClick={() => openDeck(award.team.roster_id)}
-            >
-              <span className="wr-award-team">{award.team.team}</span>
-              <span className="wr-award-title">{award.title}</span>
-            </Button>
-          </li>
+            {page.map((award, index) => (
+              <li
+                key={award.team.roster_id}
+                data-a="rise"
+                style={{ "--k": index } as CSSProperties}
+                data-yours={award.team.roster_id === yourTeam}
+              >
+                <Button
+                  variant="plain"
+                  className="wr-award"
+                  aria-label={`Play the deck of ${award.team.team}: ${award.title}`}
+                  onClick={() => openDeck(award.team.roster_id)}
+                >
+                  <span className="wr-award-team">{award.team.team}</span>
+                  <span className="wr-award-title">{award.title}</span>
+                </Button>
+              </li>
+            ))}
+          </ol>
         ))}
-      </ol>
+        {pages.length > 1 ? (
+          <div className="wr-pager" aria-label="Pages of awards" role="group">
+            {pages.map((_, number) => (
+              <Button
+                key={number}
+                variant="plain"
+                className="wr-pager-page"
+                aria-pressed={number === shown}
+                aria-label={`Show awards ${rangeOf(pages, number)}`}
+                data-shown={number === shown}
+                onClick={() => pick(number)}
+                {...edge(number)}
+              >
+                {rangeOf(pages, number)}
+              </Button>
+            ))}
+          </div>
+        ) : null}
+      </div>
       {yourTeam !== null && card.data.some((award) => award.team.roster_id === yourTeam) ? (
         <Enter motion="rise" order={7} className="wr-cta-row">
           <Button variant="plain" className="wr-cta" onClick={() => openDeck(yourTeam)}>

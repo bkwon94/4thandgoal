@@ -9,6 +9,7 @@ from fakes import FakeWriter
 
 from facts.tokens import Nums, fact
 from facts.writer import claude_call
+from league.claude_errors import WriterError
 from league.models import Sentence, Verdict, VerifyOut, WriterOut
 from wrapped.league_facts import league_facts
 from wrapped.manager_facts import TITLES, manager_facts
@@ -17,6 +18,7 @@ from wrapped.prose import (
     TEXT_WORDS,
     TITLE_WORDS,
     CardFacts,
+    card_call,
     card_failures,
     league_cards,
     manager_cards,
@@ -89,6 +91,62 @@ def test_a_clock_time_in_the_text_needs_its_kickoff_in_the_same_sentence():
     assert card_failures(_out("The lead that slipped", "At the Sunday 4:25 pm kickoff, they led by 30.")) == []
     assert card_failures(_out("The lead that slipped", "They led by 30 at 4:25.")) == [
         "[1] the clock time 4:25 stands alone; say which kickoff it is, such as \"at the Sunday 4:25 pm kickoff\""]
+
+
+def test_the_title_of_your_title_card_never_repeats_the_award_name(managers):
+    m14 = _manager_cards(managers, "bkwon")["M14"]
+    assert card_failures(_out("Always working the phones", "They made 9 trades."), m14) == []
+    assert card_failures(_out("Most trades in the league", "They made 9 trades."), m14) == [
+        ("[0] the title repeats the award name \"The most trades\"; say what the award means for this team, in your "
+         "own words")]
+
+
+def test_a_sentence_with_3_numbers_fails_and_a_name_with_a_digit_is_no_number(managers):
+    assert card_failures(_out("The long season", "They went 9-5, scored 1,623, and won 7.")) == [
+        "[1] the sentence holds 3 numbers; the limit is 2"]
+    l2 = _manager_cards(managers, "bkwon")["M14"]._replace(facts=[fact("X", "Tet2 Holiday won.", Nums(),
+                                                                         ["Tet2 Holiday"], [])])
+    assert card_failures(_out("The long season", "Tet2 Holiday went 9-5 and scored 1,623."), l2) == []
+
+
+def test_the_close_calls_card_says_1_game_not_1_games(managers):
+    m4 = _manager_cards(managers, "bkwon")["M4"]
+    assert m4.facts[0].text == "Super Lamario Bros won 1 game and lost 4 by less than 10 points."
+
+
+def test_a_banned_word_fails_the_card_so_the_writer_fixes_it_at_once():
+    assert card_failures(_out("The close ones", "A loss by 1 decided it.")) == ["[1] banned word 'decided'"]
+
+
+def test_a_number_word_fails_the_card_so_the_writer_writes_digits():
+    assert card_failures(_out("Two arms off the wire", "They added 24.")) == [
+        "[0] the number word 'Two' is not in the facts; write the number as digits"]
+
+
+def test_a_length_of_time_that_no_fact_gives_fails_the_card():
+    assert card_failures(_out("Near the top all year", "They went 8-6.")) == [
+        "[0] the length of time 'all year' is in no fact; say only what the facts give"]
+
+
+def test_the_card_call_asks_the_writer_again_with_the_failures_before_it_gives_up(managers):
+    m14 = _manager_cards(managers, "bkwon")["M14"]
+    answers = [_out("One two three four five six seven", "They made 9 trades."),
+               _out("Always working the phones", "They made 9 trades.")]
+    users: list[str] = []
+
+    def call(system, user, output_model):
+        users.append(user)
+        return answers.pop(0)
+
+    out = card_call(call, [], m14)("system", "user", WriterOut)
+    assert isinstance(out, WriterOut)
+    assert out.sentences[0].text == "Always working the phones"
+    assert users[0] == "user"
+    assert "[0] the title has 7 words; the limit is 6" in users[1]
+
+    answers = [_out("One two three four five six seven", "x."), _out("One two three four five six seven", "x.")]
+    with pytest.raises(WriterError, match="the title has 7 words"):
+        card_call(call, [], m14)("system", "user", WriterOut)
 
 
 def test_a_card_that_passes_the_checks_keeps_its_title_and_its_text():
@@ -201,17 +259,48 @@ def test_the_bottom_card_names_the_last_game_as_the_game_for_11th_place(league, 
                                   "11th place.")
 
 
-def test_the_last_card_of_a_manager_sums_up_the_season_and_never_names_the_title(managers):
+def test_the_last_card_of_a_manager_tells_what_its_title_means_and_never_uses_the_word_title(managers):
     for m in managers.values():
         m14 = _manager_cards(managers, m.team.manager)["M14"]
-        assert m14.theme == "Your season in one line"
+        assert m14.theme == "Your title"
         assert all("title" not in f.text for f in m14.facts), m.team.manager
     m14 = _manager_cards(managers, "bkwon")["M14"]
     assert [f.text for f in m14.facts] == [
+        ("Super Lamario Bros had 9 trades, the most trades in the league, against a league average of 3.5. No stat "
+         "of Super Lamario Bros stood further from the league average."),
         "Super Lamario Bros went 7-7 in the regular season, the 7th seed, and finished 8th of 12.",
-        ("Super Lamario Bros had 9 trades, against a league average of 3.5. No stat of Super Lamario Bros stood "
-         "further from the league average."),
     ]
+
+
+def test_the_title_card_gives_the_rank_that_its_title_names(managers):
+    bijan = next(m for m in managers.values() if m.team.team == "To Infinity and Bijan")
+    m14 = _manager_cards(managers, bijan.team.manager)["M14"]
+    assert m14.facts[0].text.startswith(
+        "To Infinity and Bijan had 213.88 points on the bench, the 2nd most points on the bench in the league,")
+    assert "2" in m14.facts[0].numbers
+
+
+def test_each_bad_break_fact_names_its_week_so_a_sentence_can_cite_it_alone(managers):
+    fridge = next(m for m in managers.values() if m.team.team == "Lil Fridge")
+    m6 = {f.id: f for f in _manager_cards(managers, fridge.team.manager)["M6"].facts}
+    assert m6["M6.w1.upset"].text.startswith("In week 1, Lil Fridge was the favorite")
+    assert "1" in m6["M6.w1.upset"].numbers
+
+
+def test_the_trades_card_gives_only_the_trade_that_its_hero_shows(league, managers):
+    l11 = next(card for card in league_cards(league, managers) if card.id == "L11")
+    assert [f.id for f in l11.facts] == ["L11.count", "L11.year"]
+
+
+def test_the_moves_and_trades_cards_give_only_what_their_rows_show(managers):
+    for m in managers.values():
+        cards = _manager_cards(managers, m.team.manager)
+        m10 = [f.id for f in cards["M10"].facts]
+        assert len([i for i in m10 if i.startswith("M10.best")]) <= 1
+        worst = [i for i in m10 if i.startswith("M10.worst")]
+        assert len(worst) <= (0 if "M10.got_away" in m10 else 1)
+        if "M11" in cards:
+            assert len([f for f in cards["M11"].facts if f.id.startswith("M11.trade")]) == 1
 
 
 def test_the_awards_card_leads_in_and_keeps_one_title_for_each_manager_in_its_data(league, managers):

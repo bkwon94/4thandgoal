@@ -65,6 +65,21 @@ def test_each_manager_has_the_cards_that_always_show(facts):
     assert list(CARDS) == [f"M{n}" for n in range(1, 15)]
 
 
+def test_each_title_holds_the_value_of_each_team_for_its_stat(facts, season: Season):
+    title = facts[_roster(season, "bkwon")].title
+    assert (title.stat, title.value, title.league_average) == ("trades", 9, 3.5)
+    assert sorted(row.roster_id for row in title.league) == sorted(season.teams)
+    assert next(row.value for row in title.league if row.roster_id == _roster(season, "bkwon")) == 9
+    assert sum(row.value for row in title.league) / len(title.league) == 3.5
+
+
+def test_a_title_names_the_rank_of_a_team_that_is_not_the_extreme(facts):
+    labels = {f.team.team: f.title.label for f in facts.values()}
+    assert labels["To Infinity and Bijan"] == "The 2nd most points on the bench"
+    assert labels["Mr. Steinfeld & Sons"] == "The 2nd highest average winning bid"
+    assert labels["Super Lamario Bros"] == "The most trades"
+
+
 def test_each_manager_has_a_title_of_its_own(facts):
     labels = [f.title.label for f in facts.values()]
     assert len(set(labels)) == len(labels) == 12

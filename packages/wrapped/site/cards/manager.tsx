@@ -1,5 +1,15 @@
+import type { CSSProperties } from "react";
 import type { CardOf, PlayoffGame } from "../schema/wrapped";
-import { dollars, kickoffLabel, ordinal, points, record, tenths, thousands } from "./format";
+import {
+  average,
+  dollars,
+  kickoffLabel,
+  ordinal,
+  points,
+  record,
+  tenths,
+  thousands,
+} from "./format";
 import {
   ChanceChart,
   Cutout,
@@ -170,8 +180,9 @@ export function M5({ card }: Props<CardOf<"M5">>) {
           },
           {
             key: "against",
-            mark: ordinal(data.points_against_rank),
+            mark: "PA",
             name: "Points against",
+            sub: `the ${ordinal(data.points_against_rank)} most in the league`,
             value: points(data.points_against),
           },
         ]}
@@ -247,7 +258,7 @@ export function M7({ card, team }: Props<CardOf<"M7">>) {
         <span className="wr-seed wr-seed--alt">{ordinal(data.seed_if_won)}</span>
       </Enter>
       <Label order={1}>
-        Your seed, then your seed with a win: {data.line === "bye" ? "a bye" : "the playoffs"}
+        Your seed · your seed with a win · {data.line === "bye" ? "a bye" : "the playoffs"}
       </Label>
       <ScoreBug
         left={{ team: you, score: data.game.score, won: data.game.won }}
@@ -396,8 +407,8 @@ export function M10({ card }: Props<CardOf<"M10">>) {
                   lead: <Face player={data.got_away.player} />,
                   mark: "Gone",
                   name: data.got_away.player.name,
-                  sub: `dropped · week ${data.got_away.week}`,
-                  value: `${tenths(data.got_away.points_after)} after`,
+                  sub: `you dropped him · week ${data.got_away.week}`,
+                  value: `${tenths(data.got_away.points_after)} pts after`,
                 },
               ]
             : []),
@@ -486,18 +497,69 @@ export function M13({ card }: Props<CardOf<"M13">>) {
   );
 }
 
-export function M14({ card }: Props<CardOf<"M14">>) {
+function statValue(value: number): string {
+  return Number.isInteger(value) ? thousands(value) : points(value);
+}
+
+export function M14({ card, team }: Props<CardOf<"M14">>) {
   const data = card.data;
-  const value = Number.isInteger(data.value) ? thousands(data.value) : points(data.value);
+  const bars = data.league.toSorted((a, b) => b.value - a.value || a.roster_id - b.roster_id);
+  const values = [0, data.league_average, ...bars.map((bar) => bar.value)];
+  const [low, high] = [Math.min(...values), Math.max(...values)];
+  const at = (value: number) => ((value - low) / (high - low || 1)) * 100;
+  const yours = bars.findIndex((bar) => bar.roster_id === team?.roster_id);
+  const side = yours < bars.length / 2 ? "start" : "end";
   return (
-    <Enter motion="pop" order={0} className="wr-medal">
-      <span className="wr-medal-label">{data.label}</span>
-      <Stat
-        size="hero"
-        value={value}
-        label={data.league_average === 0 ? "" : `league average ${points(data.league_average)}`}
-        order={1}
-      />
-    </Enter>
+    <>
+      <Enter motion="pop" order={0} className="wr-medal">
+        <span className="wr-medal-label">{data.label}</span>
+      </Enter>
+      <figure
+        className="wr-league"
+        aria-label={`${statValue(data.value)} for you, against a league average of ${average(data.league_average)}. Each bar is one manager, high to low.`}
+        data-side={side}
+        style={{ "--n": bars.length } as CSSProperties}
+      >
+        <div className="wr-league-plot" aria-hidden>
+          {bars.map((bar, index) => {
+            const [zero, top] = [at(0), at(bar.value)];
+            return (
+              <span
+                key={bar.roster_id}
+                className="wr-league-bar"
+                data-yours={index === yours}
+                data-down={bar.value < 0}
+                style={
+                  {
+                    "--x": index,
+                    "--t": index,
+                    bottom: `${Math.min(zero, top)}%`,
+                    height: `max(2px, ${Math.abs(top - zero)}%)`,
+                  } as CSSProperties
+                }
+              />
+            );
+          })}
+          <span
+            className="wr-league-average"
+            style={{ bottom: `${at(data.league_average)}%` } as CSSProperties}
+          >
+            <span className="wr-league-tag">league average {average(data.league_average)}</span>
+          </span>
+          {yours >= 0 ? (
+            <span
+              className="wr-league-you"
+              style={
+                { "--x": yours, bottom: `${Math.max(at(0), at(data.value))}%` } as CSSProperties
+              }
+            >
+              <span className="wr-league-who">You</span>
+              <Roll value={statValue(data.value)} className="wr-league-value" />
+            </span>
+          ) : null}
+        </div>
+        <figcaption className="wr-league-key">Each bar is one manager, high to low</figcaption>
+      </figure>
+    </>
   );
 }
