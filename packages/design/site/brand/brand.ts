@@ -129,10 +129,22 @@ function colorLines(brand: BrandFile, name: SetName): string[] {
   ];
 }
 
-export const WRAPPED_TONES = 16;
+const WRAPPED_GROUNDS = ["brand", "accent", "cool-1", "cool-2"] as const;
+
+export type WrappedGround = (typeof WRAPPED_GROUNDS)[number];
+
+function groundColors(palette: WrappedPalette): [WrappedGround, WrappedColor][] {
+  const [accent, cool1, cool2] = palette.extras;
+  return [
+    ["brand", palette.brand[0]!],
+    ["accent", accent!],
+    ["cool-1", cool1!],
+    ["cool-2", cool2!],
+  ];
+}
 
 function colorsOfDeck(palette: WrappedPalette): WrappedColor[] {
-  return [...palette.brand, ...palette.extras];
+  return groundColors(palette).map(([, color]) => color);
 }
 
 function onFill(palette: WrappedPalette, fill: Hex): Hex {
@@ -141,24 +153,18 @@ function onFill(palette: WrappedPalette, fill: Hex): Hex {
 }
 
 function wrappedLines(palette: WrappedPalette): string[] {
-  const colors = colorsOfDeck(palette);
   return [
     ".wr-player {",
     `    --wr-ink: ${palette.ink};`,
     `    --wr-raised: ${palette.raised};`,
     `    --wr-paper: ${palette.paper};`,
     `    --wr-muted: ${palette.muted};`,
+    ...groundColors(palette).flatMap(([ground, color]) => [
+      `    --wr-${ground}: ${color.fill};`,
+      `    --wr-${ground}-on: ${onFill(palette, color.fill)};`,
+      `    --wr-${ground}-tint: ${color.tint};`,
+    ]),
     "}",
-    ...Array.from({ length: WRAPPED_TONES }, (_, tone) => {
-      const color = colors[tone % colors.length]!;
-      return [
-        `.wr-player[data-tone="${tone}"], .wr-card[data-tone="${tone}"] {`,
-        `    --fill: ${color.fill};`,
-        `    --on: ${onFill(palette, color.fill)};`,
-        `    --tint: ${color.tint};`,
-        "}",
-      ];
-    }).flat(),
   ];
 }
 

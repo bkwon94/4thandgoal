@@ -9,7 +9,6 @@ import {
   type BrandFile,
   type ColorSet,
   type WrappedPalette,
-  WRAPPED_TONES,
   wrappedPairsOf,
 } from "./brand";
 
@@ -166,23 +165,21 @@ describe("the Wrapped palette", () => {
     expect(deck).toContain("--wr-muted: #a8a29a;");
   });
 
-  it("gives each tone the brand colors first, then the 3 extra colors, then starts again", () => {
-    const fills = Array.from(
-      { length: WRAPPED_TONES },
-      (_, tone) =>
-        rule(css(brand()), `.wr-card[data-tone="${tone}"]`)?.match(/--fill: (#[0-9a-f]+);/)?.[1],
-    );
-    expect(fills.slice(0, 5)).toEqual(["#1d4ed8", "#f2c14e", "#b91c1c", "#0f766e", "#1d4ed8"]);
+  it("names the first brand color the brand ground, and the 3 extra colors the accent, cool 1, and cool 2 grounds", () => {
+    const deck = rule(css(brand()), ".wr-player");
+    expect(deck).toContain("--wr-brand: #1d4ed8;");
+    expect(deck).toContain("--wr-brand-tint: #a9b6ff;");
+    expect(deck).toContain("--wr-accent: #f2c14e;");
+    expect(deck).toContain("--wr-cool-1: #b91c1c;");
+    expect(deck).toContain("--wr-cool-2: #0f766e;");
     const two = { ...WRAPPED, brand: [...WRAPPED.brand, { fill: "#c2410c", tint: "#fb923c" }] };
-    const second = rule(css(brand({ wrapped: two })), '.wr-card[data-tone="1"]');
-    expect(second).toContain("--fill: #c2410c;");
-    expect(second).toContain("--tint: #fb923c;");
+    expect(rule(css(brand({ wrapped: two })), ".wr-player")).toContain("--wr-brand: #1d4ed8;");
   });
 
-  it("puts the paper or the ink on each fill, the one with more contrast", () => {
-    const text = css(brand());
-    expect(rule(text, '.wr-card[data-tone="0"]')).toContain("--on: #f5f0e6;");
-    expect(rule(text, '.wr-card[data-tone="1"]')).toContain("--on: #101010;");
+  it("puts the paper or the ink on each ground, the one with more contrast", () => {
+    const deck = rule(css(brand()), ".wr-player");
+    expect(deck).toContain("--wr-brand-on: #f5f0e6;");
+    expect(deck).toContain("--wr-accent-on: #101010;");
   });
 
   it("lists each text pair of the deck, and finds one under 4.5 to 1", () => {

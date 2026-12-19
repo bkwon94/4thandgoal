@@ -7,7 +7,7 @@ These terms define the stats of the cards. Each term means exactly what its line
 - **Early exit**: a starter projected for 10 or more who played less than 25% of the snaps of his NFL team and scored less than 5.
 - **Favorite**: the team with the larger sum of the projections of its starters. An upset is a win of the other team.
 - **Starter points**: the points of a player in the weeks he started for that team.
-- **All-play record**: the record of a team against every other team each week.
+- **Wins if you played everyone**: the record of a team against every other team each week. Say it in these words. Never say "all-play".
 - **Best lineup**: the highest score that the roster of a week allowed, with each player in a slot of his position.
 - **Toilet bowl**: the bracket of the teams out of the playoffs. The lower score goes on, toward last place.
 - **Steal and bust**: a draft pick whose points rank at his position is far above, or far below, his rank by cost.

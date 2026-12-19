@@ -46,23 +46,71 @@ describe("deckOf", () => {
 describe("looksOf", () => {
   const decks = [wrapped.league, ...wrapped.managers];
 
-  it("never gives two cards in a row the same tone", () => {
+  it("never gives two cards in a row the same family or the same ground", () => {
     for (const deck of decks) {
       const looks = looksOf(deck.cards.map((card) => card.id));
-      looks.slice(1).forEach((look, index) => expect(look.tone).not.toBe(looks[index]!.tone));
+      looks.slice(1).forEach((look, index) => {
+        expect(look.family).not.toBe(looks[index]!.family);
+        expect(look.ground).not.toBe(looks[index]!.ground);
+      });
     }
   });
 
-  it("opens each deck on the first color of the client, a brand color", () => {
-    for (const deck of decks) expect(looksOf(deck.cards.map((card) => card.id))[0]!.tone).toBe(0);
-  });
-
-  it("fills the ground of a hero card with its color and keeps the ink under the rest", () => {
-    expect(looksOf(["L1", "L2", "M12", "M6"])).toEqual([
-      { tone: 0, ground: "fill" },
-      { tone: 1, ground: "ink" },
-      { tone: 2, ground: "fill" },
-      { tone: 3, ground: "ink" },
+  it("gives each card the family and the ground of the map", () => {
+    expect(looksOf(["L1", "L2", "L3"])).toEqual([
+      { family: "number", ground: "brand" },
+      { family: "path", ground: "dark" },
+      { family: "list", ground: "accent" },
     ]);
   });
+
+  it("moves a card to another ground when a dropped card puts two dark grounds in a row", () => {
+    const looks = looksOf(["M2", "M4", "M5"]);
+    expect(looks.map((look) => look.ground)).toEqual(["dark", "brand", "cool-1"]);
+  });
+
+  it("keeps the families and the grounds apart in each deck that drops a card with no story", () => {
+    for (const ids of [LEAGUE_IDS, MANAGER_IDS]) {
+      DROPS.forEach((drop) => {
+        const looks = looksOf(ids.filter((id) => id !== drop));
+        looks.slice(1).forEach((look, index) => {
+          expect(look.ground).not.toBe(looks[index]!.ground);
+          expect(look.family).not.toBe(looks[index]!.family);
+        });
+      });
+    }
+  });
 });
+
+const DROPS = ["L2", "L4", "L5", "L11", "L12", "M3", "M6", "M7", "M8", "M11"];
+const LEAGUE_IDS = [
+  "L1",
+  "L2",
+  "L3",
+  "L4",
+  "L5",
+  "L6",
+  "L7",
+  "L8",
+  "L9",
+  "L10",
+  "L11",
+  "L12",
+  "L13",
+] as const;
+const MANAGER_IDS = [
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "M6",
+  "M7",
+  "M8",
+  "M9",
+  "M10",
+  "M11",
+  "M12",
+  "M13",
+  "M14",
+] as const;

@@ -7,8 +7,8 @@
     "cards": [
       {
         "id": "L1",
-        "title": "A season in full",
-        "text": "98 games. 20,518 points. The managers made 451 transactions, and 21 were trades. They won 160 waiver bids for $1,084.",
+        "title": "The season, counted",
+        "text": "98 games. 20,518 points. The managers made 451 transactions, and 21 of them were trades. They won 160 waiver bids for $1,084.",
         "template": false,
         "data": {
           "games": 98,
@@ -25,8 +25,8 @@
       },
       {
         "id": "L2",
-        "title": "The 3rd seed took it all",
-        "text": "Tet2 Holiday went 8-6 in the regular season. In the final, they beat Pukachu 143.92 to 80.04. It wasn't close.",
+        "title": "Nobody stopped Tet2 Holiday",
+        "text": "Tet2 Holiday came in as the 3rd seed with an 8-6 record. In the week 17 final, they beat Pukachu by 63.88. It wasn't close.",
         "template": false,
         "data": {
           "team": {
@@ -98,7 +98,7 @@
       {
         "id": "L3",
         "title": "Where the points went",
-        "text": "In the regular season, Pukachu scored the most, 1,623. Hooked on BoNix scored the fewest, 1,292. Worst Chase Scenario faced the most, 1,526.",
+        "text": "Pukachu scored the most points of the regular season, 1,623. Hooked on BoNix scored the fewest, 1,292. Worst Chase Scenario faced the most against, 1,526.",
         "template": false,
         "data": {
           "most_for": {
@@ -130,7 +130,7 @@
       {
         "id": "L4",
         "title": "The lead that slipped away",
-        "text": "Woody's World took 7 bad breaks, the most in the league. At the Sunday 4:05 pm kickoff, Pukachu led by 16.7. They lost by 0.72.",
+        "text": "At the Sunday 4:05 pm kickoff, Pukachu led by 16.7. They lost to TOP HEAVY by 0.72. Woody's World had 7 bad breaks, most in the league.",
         "template": false,
         "data": {
           "team": {
@@ -185,7 +185,11 @@
             "projection": 114.42,
             "opponent_projection": 109.12,
             "week_median": 102.16,
-            "kinds": ["one_score_loss", "collapse", "lost_as_favorite"],
+            "kinds": [
+              "one_score_loss",
+              "collapse",
+              "lost_as_favorite"
+            ],
             "collapse": {
               "chance": 0.9539964516441682,
               "kickoff": "2025-11-23T16:05:00-05:00",
@@ -278,8 +282,8 @@
       },
       {
         "id": "L5",
-        "title": "Nobody saw it coming",
-        "text": "Hooked on BoNix beat Woody's World 101.52 to 101.38 in the upset of the year. Woody's World was projected for 123.27. Drake London scored 34.3.",
+        "title": "Underdogs by a mile",
+        "text": "Woody's World was projected for 123.27, Hooked on BoNix for 93.33. Drake London answered with 34.3. Hooked on BoNix won, 101.52 to 101.38.",
         "template": false,
         "data": {
           "week": 9,
@@ -314,25 +318,25 @@
       },
       {
         "id": "L6",
-        "title": "A hair, then a hammer",
-        "text": "In week 9, Hooked on BoNix beat Woody's World by 0.14. In week 10, Tet2 Holiday beat TOP HEAVY by 97.04. Nothing close about that one.",
+        "title": "The same team at both ends",
+        "text": "Tet2 Holiday beat TOP HEAVY by 97.04, the biggest blowout of the season. In week 12, TOP HEAVY beat Pukachu by 0.72. They held on.",
         "template": false,
         "data": {
           "closest": {
-            "week": 9,
+            "week": 12,
             "winner": {
-              "roster_id": 7,
-              "team": "Hooked on BoNix",
-              "manager": "bjpicard96"
+              "roster_id": 10,
+              "team": "TOP HEAVY",
+              "manager": "steveekimm"
             },
             "loser": {
-              "roster_id": 9,
-              "team": "Woody's World",
-              "manager": "dkim475"
+              "roster_id": 1,
+              "team": "Pukachu",
+              "manager": "tjhong0104"
             },
-            "winner_score": 101.52,
-            "loser_score": 101.38,
-            "margin": 0.14
+            "winner_score": 100.36,
+            "loser_score": 99.64,
+            "margin": 0.72
           },
           "biggest": {
             "week": 10,
@@ -354,8 +358,8 @@
       },
       {
         "id": "L7",
-        "title": "The phones never stopped",
-        "text": "Hooked on BoNix: 60 transactions, the most. Super Lamario Bros: 9 trades, the most. Woody's World paid the biggest bid: $61 for Tyrone Tracy Jr.",
+        "title": "Never off the phone",
+        "text": "Hooked on BoNix made the most transactions, 60. Super Lamario Bros made the most trades, 9. Woody's World paid $61 for Tyrone Tracy Jr. in week 8.",
         "template": false,
         "data": {
           "most_transactions": {
@@ -393,8 +397,8 @@
       },
       {
         "id": "L8",
-        "title": "Found money on the wire",
-        "text": "Week 5. toot toot paid $1 for Rico Dowdle. He gave them 150 starter points. Jaylen Wright went for $41 and never started.",
+        "title": "The dollar and the bench",
+        "text": "Week 5, toot toot added Rico Dowdle for $1. He scored 150 starter points. To Infinity and Bijan paid $41 for Jaylen Wright. He never started.",
         "template": false,
         "data": {
           "best": [
@@ -513,8 +517,8 @@
       },
       {
         "id": "L9",
-        "title": "Where the dollars went",
-        "text": "Lil Fridge paid $1 for Stefon Diggs. He finished WR18 by points. Malik Nabers went for $48 and finished WR56. He was traded away.",
+        "title": "Bargains and big bids",
+        "text": "Lil Fridge paid $1 for Stefon Diggs. He finished WR18 by points. Mr. Steinfeld & Sons paid $48 for Malik Nabers. He scored 48.1 points.",
         "template": false,
         "data": {
           "draft_type": "auction",
@@ -647,7 +651,7 @@
       {
         "id": "L10",
         "title": "Above the line, and below it",
-        "text": "Seattle Seahawks scored 174, 59.88 above their projections. Parker Washington beat his by 51.54. Lamar Jackson came in 89.43 below his projections. That one stung.",
+        "text": "Ryan Flournoy scored 84.7 against projections of 34.66. Parker Washington beat his projections by 51.54. Lamar Jackson finished 89.43 below his projections.",
         "template": false,
         "data": {
           "surprises": [
@@ -730,8 +734,8 @@
       },
       {
         "id": "L11",
-        "title": "The phones never stopped",
-        "text": "The league made 21 trades. The best came in week 4, when Woody's World landed Jahmyr Gibbs. Their side scored 471.3 starter points to 348.7.",
+        "title": "The deal of the year",
+        "text": "The league made 21 trades. The best came in week 4. Woody's World got 471.3 starter points after it. Lil Fridge got 348.7.",
         "template": false,
         "data": {
           "count": 21,
@@ -909,8 +913,8 @@
       },
       {
         "id": "L12",
-        "title": "The race to the bottom",
-        "text": "In week 17, Hooked on BoNix beat toot toot for 11th place. toot toot finished last, in 12th place, and owes $50. Hooked on BoNix owes $25.",
+        "title": "Down to the last game",
+        "text": "In the toilet bowl, toot toot fell to Worst Chase Scenario 70 to 102.5. Then Hooked on BoNix beat them 102.9 to 66.5. toot toot finished 12th.",
         "template": false,
         "data": {
           "last": {
@@ -973,8 +977,8 @@
       },
       {
         "id": "L13",
-        "title": "One title for every team",
-        "text": "The 2025 season of Cornerstone League is in the books. Each of the 12 managers takes one title, the stat furthest from the league average. Here they are.",
+        "title": "One title for every manager",
+        "text": "The 2025 season ran 17 weeks. Now 12 managers each take one title. Each marks the stat furthest from the league average.",
         "template": false,
         "data": [
           {
@@ -1071,7 +1075,7 @@
               "team": "Lil Fridge",
               "manager": "TeamJu"
             },
-            "title": "The most wins over the all-play pace"
+            "title": "The luckiest team"
           }
         ]
       }
@@ -1087,8 +1091,8 @@
       "cards": [
         {
           "id": "M1",
-          "title": "One step from the top",
-          "text": "You went 9-5 and took the 1st seed. Nobody in the league scored more than your 1,623 points. You finished 2nd of 12.",
+          "title": "One game short of everything",
+          "text": "You went 9-5, the 1st seed. You scored 1,623 points, the most in the league. You finished 2nd of 12. One step short.",
           "template": false,
           "data": {
             "wins": 9,
@@ -1104,7 +1108,7 @@
         {
           "id": "M2",
           "title": "The peak and the floor",
-          "text": "In week 6, you put up 149.06. In week 11, you scored 77.54 and lost to Tet2 Holiday. Week 14 closed at 145.38.",
+          "text": "In week 6, you put up 149.06 on toot toot. Week 11 bottomed out at 77.54 against Tet2 Holiday. Week 14 closed at 145.38.",
           "template": false,
           "data": {
             "best": {
@@ -1305,8 +1309,8 @@
         },
         {
           "id": "M3",
-          "title": "Puka Nacua's biggest day",
-          "text": "Week 16. Puka Nacua scored 40.5, the most by one player for you this season. You beat Mr. Steinfeld & Sons 162.1 to 80.3.",
+          "title": "Week 16 belonged to Puka Nacua",
+          "text": "Week 16. Puka Nacua put up 40.5. No one scored more for you this season. You beat Mr. Steinfeld & Sons 162.1 to 80.3.",
           "template": false,
           "data": {
             "player": {
@@ -1332,8 +1336,8 @@
         },
         {
           "id": "M4",
-          "title": "Rarely within reach",
-          "text": "You lost 1 game by less than 10 points. You won 7 games by 20 or more. You lost 3 that way. No coin flips here.",
+          "title": "Big margins, both ways",
+          "text": "You won 7 games by 20 points or more. You lost 3 that way. Just 1 loss came by less than 10 points. Rarely close.",
           "template": false,
           "data": {
             "narrow_wins": 0,
@@ -1344,8 +1348,8 @@
         },
         {
           "id": "M5",
-          "title": "Any schedule, a winning record",
-          "text": "Against every team each week, you went 102-52. With the schedule of toot toot, you would have gone 10-4. The worst swap: 8-6, with Lieutenant Dan's Legs.",
+          "title": "Every other schedule, a winning record",
+          "text": "Wins if you played everyone, you went 102-52. Swap in the schedule of toot toot: 10-4. The worst swap, Lieutenant Dan's Legs, still gave you 8-6.",
           "template": false,
           "data": {
             "all_play_wins": 102,
@@ -1374,8 +1378,8 @@
         },
         {
           "id": "M6",
-          "title": "The ones that got away",
-          "text": "You had 5 bad breaks. At the Sunday 4:05 pm kickoff, you led TOP HEAVY by 16.7. You lost by 0.72.",
+          "title": "The one that slipped away",
+          "text": "At the Sunday 4:05 pm kickoff, you led by 16.7. Your win chance was 95.4%. In week 12, you lost by 0.72.",
           "template": false,
           "data": {
             "count": 5,
@@ -1426,7 +1430,10 @@
                 "projection": 120.42,
                 "opponent_projection": 116.0,
                 "week_median": 101.87,
-                "kinds": ["lost_as_favorite", "above_median_loss"],
+                "kinds": [
+                  "lost_as_favorite",
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -1451,7 +1458,9 @@
                 "projection": 115.82,
                 "opponent_projection": 106.93,
                 "week_median": 94.87,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -1476,7 +1485,9 @@
                 "projection": 106.98,
                 "opponent_projection": 122.25,
                 "week_median": 108.96,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -1501,7 +1512,10 @@
                 "projection": 130.26,
                 "opponent_projection": 103.71,
                 "week_median": 101.37,
-                "kinds": ["lost_as_favorite", "early_exit"],
+                "kinds": [
+                  "lost_as_favorite",
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -1544,7 +1558,11 @@
                 "projection": 114.42,
                 "opponent_projection": 109.12,
                 "week_median": 102.16,
-                "kinds": ["one_score_loss", "collapse", "lost_as_favorite"],
+                "kinds": [
+                  "one_score_loss",
+                  "collapse",
+                  "lost_as_favorite"
+                ],
                 "collapse": {
                   "chance": 0.9539964516441682,
                   "kickoff": "2025-11-23T16:05:00-05:00",
@@ -1638,8 +1656,8 @@
         },
         {
           "id": "M8",
-          "title": "The bench had answers",
-          "text": "The best lineup each week goes 11-3, not 9-5. Week 12, a 0.72 loss to TOP HEAVY. Brenton Strange scored 11.8 on the bench.",
+          "title": "The lineup that wasn't",
+          "text": "Week 12, TOP HEAVY won by 0.72. Brenton Strange sat with 11.8. Sean Tucker started with 5.1. The best lineup each week: 11-3, not 9-5.",
           "template": false,
           "data": {
             "best_lineup_wins": 11,
@@ -1674,27 +1692,12 @@
         },
         {
           "id": "M9",
-          "title": "A $20 bid, a WR2",
-          "text": "You paid $20 for Jaxon Smith-Njigba. He finished WR2 by points. That was the pick. Ashton Jeanty went for $52 and was traded away.",
+          "title": "Where the value hid",
+          "text": "You drafted Jaylen Waddle for $5. He gave you 162.12 starter points. You paid $52 for Ashton Jeanty. He finished RB14 by points.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "9488",
-                  "name": "Jaxon Smith-Njigba",
-                  "position": "WR",
-                  "nfl_team": "SEA"
-                },
-                "round": 5,
-                "pick": 3,
-                "price": 20,
-                "starter_points": 289.0,
-                "cost_rank": 18,
-                "points_rank": 2,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "5850",
@@ -1723,6 +1726,21 @@
                 "starter_points": 162.12,
                 "cost_rank": 33,
                 "points_rank": 17,
+                "fate": "stayed"
+              },
+              {
+                "player": {
+                  "player_id": "4892",
+                  "name": "Baker Mayfield",
+                  "position": "QB",
+                  "nfl_team": "TB"
+                },
+                "round": 8,
+                "pick": 6,
+                "price": 5,
+                "starter_points": 135.56,
+                "cost_rank": 9,
+                "points_rank": 10,
                 "fate": "stayed"
               }
             ],
@@ -1777,8 +1795,8 @@
         },
         {
           "id": "M10",
-          "title": "The bid that paid",
-          "text": "Week 1. Justin Herbert for $3. He gave you 137.54 points in 8 starts. You dropped Jordan Love that week. He scored 126.3 elsewhere.",
+          "title": "The quarterback you paid for",
+          "text": "In week 1, Justin Herbert came for $3. He gave you 137.54 starter points. You dropped Jordan Love the same week. He scored 126.3 elsewhere.",
           "template": false,
           "data": {
             "adds": 30,
@@ -1923,8 +1941,8 @@
         },
         {
           "id": "M11",
-          "title": "Going after Puka Nacua",
-          "text": "You made 3 trades. Week 11: Puka Nacua for Ashton Jeanty and A.J. Brown. He gave you 143.5 starter points. Lieutenant Dan's Legs got 107.",
+          "title": "The Puka Nacua deal",
+          "text": "Week 11: Puka Nacua for Ashton Jeanty and A.J. Brown. Nacua gave you 143.5 starter points. The pair gave Lieutenant Dan's Legs 107.",
           "template": false,
           "data": {
             "trades": [
@@ -2118,8 +2136,8 @@
         },
         {
           "id": "M12",
-          "title": "With you every single week",
-          "text": "Jaxon Smith-Njigba stayed on your roster for 17 weeks, the most of any player. He scored 289 starter points, the most on your team.",
+          "title": "He never left",
+          "text": "Jaxon Smith-Njigba stayed on your roster for 17 weeks, the most of any player. He scored 289 starter points for you, the most on the team.",
           "template": false,
           "data": {
             "ride": {
@@ -2140,8 +2158,8 @@
         },
         {
           "id": "M13",
-          "title": "One game short of the crown",
-          "text": "You came in as the 1st seed. You beat Mr. Steinfeld & Sons 162.1 to 80.3. In the final, Tet2 Holiday won 143.92 to 80.04. You finished 2nd.",
+          "title": "One game short",
+          "text": "You beat Mr. Steinfeld & Sons 162.1 to 80.3. Then Tet2 Holiday took the title game, 143.92 to 80.04. You finished 2nd.",
           "template": false,
           "data": {
             "bracket": "winners",
@@ -2180,7 +2198,7 @@
         {
           "id": "M14",
           "title": "Winning by a mile",
-          "text": "You had 7 blowout wins, against a league average of 3.58.",
+          "text": "You posted 7 blowout wins, against a league average of 3.58.",
           "template": false,
           "data": {
             "stat": "blowout_wins",
@@ -2251,8 +2269,8 @@
       "cards": [
         {
           "id": "M1",
-          "title": "Near the top, all the way",
-          "text": "You went 8-6 and earned the 2nd seed. You scored 1,535 points, 2nd in the league. You finished 3rd.",
+          "title": "A podium season",
+          "text": "You went 8-6 in the regular season, the 2nd seed. You scored 1,535 points, 2nd in the league. You finished 3rd of 12.",
           "template": false,
           "data": {
             "wins": 8,
@@ -2268,7 +2286,7 @@
         {
           "id": "M2",
           "title": "The peak and the floor",
-          "text": "Week 8 against Pukachu, you put up 148.62. Your lowest came in week 14, at 59.7. A hard way to close.",
+          "text": "The high came in week 8: 148.62 against Pukachu. The low came in week 14: 59.7, a loss to Tet2 Holiday.",
           "template": false,
           "data": {
             "best": {
@@ -2469,8 +2487,8 @@
         },
         {
           "id": "M3",
-          "title": "The namesake showed up",
-          "text": "In week 17, Bijan Robinson scored 37.4, your most from one player this season. You beat Mr. Steinfeld & Sons 127.18 to 77.58.",
+          "title": "The name on the team",
+          "text": "Week 17. Bijan Robinson scored 37.4, your most from one player this season. You beat Mr. Steinfeld & Sons 127.18 to 77.58.",
           "template": false,
           "data": {
             "player": {
@@ -2496,8 +2514,8 @@
         },
         {
           "id": "M4",
-          "title": "Tight ones and wide ones",
-          "text": "You won 2 games by less than 10 points. You lost 1 that way. The blowouts of 20 points or more split evenly.",
+          "title": "Tight games, wide margins",
+          "text": "You won 2 by less than 10 points. You lost 1 that close. You won 3 by 20 or more. You lost 3 the same way.",
           "template": false,
           "data": {
             "narrow_wins": 2,
@@ -2508,8 +2526,8 @@
         },
         {
           "id": "M5",
-          "title": "The weight of the schedule",
-          "text": "Against every team each week, you went 93-61. With the schedule of Lieutenant Dan's Legs, you would have gone 11-3. Same team, another season.",
+          "title": "The schedule had a say",
+          "text": "Wins if you played everyone: 93-61. 1,525 points came against you, the 2nd most in the league. With the schedule of Lieutenant Dan's Legs, you go 11-3.",
           "template": false,
           "data": {
             "all_play_wins": 93,
@@ -2538,8 +2556,8 @@
         },
         {
           "id": "M6",
-          "title": "Favored, and still beaten",
-          "text": "In week 9, you were the favorite and lost in an upset. You fell to TOP HEAVY, 95.8 to 134.24. The projections never showed up.",
+          "title": "Favored, then beaten",
+          "text": "You had 3 bad breaks. In week 3, you were projected for 124.12 and lost in an upset. Week 9 brought another upset.",
           "template": false,
           "data": {
             "count": 3,
@@ -2575,7 +2593,9 @@
                 "projection": 124.12,
                 "opponent_projection": 122.46,
                 "week_median": 94.87,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -2600,7 +2620,9 @@
                 "projection": 126.03,
                 "opponent_projection": 116.27,
                 "week_median": 109.95,
-                "kinds": ["early_exit"],
+                "kinds": [
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -2643,7 +2665,9 @@
                 "projection": 120.3,
                 "opponent_projection": 102.84,
                 "week_median": 101.45,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -2668,7 +2692,9 @@
                 "projection": 109.14,
                 "opponent_projection": 111.24,
                 "week_median": 92.11,
-                "kinds": ["early_exit"],
+                "kinds": [
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -2697,8 +2723,8 @@
         },
         {
           "id": "M8",
-          "title": "The one on the bench",
-          "text": "In week 3, you lost to Tet2 Holiday by 19.08. Hunter Henry scored 25 on the bench, and Tucker Kraft scored 4.4 as a starter.",
+          "title": "The one left on the bench",
+          "text": "Week 3, you lost to Tet2 Holiday by 19.08. Hunter Henry scored 25 on the bench. The best lineup would have gone 9-5, not 8-6.",
           "template": false,
           "data": {
             "best_lineup_wins": 9,
@@ -2733,27 +2759,12 @@
         },
         {
           "id": "M9",
-          "title": "The big bet held",
-          "text": "You paid $71 for Bijan Robinson. He gave you 300 starter points. Tyreek Hill went for $30 and scored 33.3.",
+          "title": "The bargain and the miss",
+          "text": "You paid $13 for Davante Adams. He finished WR7 by points. You paid $30 for Tyreek Hill. He gave you 33.3 starter points.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "9509",
-                  "name": "Bijan Robinson",
-                  "position": "RB",
-                  "nfl_team": "ATL"
-                },
-                "round": 1,
-                "pick": 3,
-                "price": 71,
-                "starter_points": 300.0,
-                "cost_rank": 1,
-                "points_rank": 3,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "4046",
@@ -2782,6 +2793,21 @@
                 "starter_points": 184.96,
                 "cost_rank": 21,
                 "points_rank": 16,
+                "fate": "stayed"
+              },
+              {
+                "player": {
+                  "player_id": "2133",
+                  "name": "Davante Adams",
+                  "position": "WR",
+                  "nfl_team": "LAR"
+                },
+                "round": 6,
+                "pick": 3,
+                "price": 13,
+                "starter_points": 164.2,
+                "cost_rank": 25,
+                "points_rank": 7,
                 "fate": "stayed"
               }
             ],
@@ -2836,8 +2862,8 @@
         },
         {
           "id": "M10",
-          "title": "The free agent who delivered",
-          "text": "Week 3, you added Hunter Henry. 67.6 starter points in 8 starts. Week 7, you dropped Seattle Seahawks. Pukachu got 106 points from them.",
+          "title": "Working the wire",
+          "text": "You made 24 adds and won 12 waiver bids. Hunter Henry arrived in week 3 as a free agent. He gave you 67.6 starter points.",
           "template": false,
           "data": {
             "adds": 24,
@@ -2977,8 +3003,8 @@
         },
         {
           "id": "M11",
-          "title": "The deal of week 4",
-          "text": "Week 4: Justin Jefferson and Kenny Gainwell in, Tyreek Hill and Javonte Williams out. Lieutenant Dan's Legs got 74.4 more starter points after it. It stung.",
+          "title": "The week 4 deal",
+          "text": "You got Justin Jefferson and Kenny Gainwell. Lieutenant Dan's Legs got Tyreek Hill and Javonte Williams. They got 74.4 more starter points after it.",
           "template": false,
           "data": {
             "trades": [
@@ -3172,7 +3198,7 @@
         {
           "id": "M12",
           "title": "He never left",
-          "text": "Bijan Robinson stayed on your roster for 17 weeks, the most of any player. He gave you 300 starter points, the most on the team.",
+          "text": "Bijan Robinson stayed on your roster for 17 weeks, the most of any player. He scored 300 starter points, the most on the team.",
           "template": false,
           "data": {
             "ride": {
@@ -3193,8 +3219,8 @@
         },
         {
           "id": "M13",
-          "title": "One last win to close",
-          "text": "You came in as the 2nd seed. Tet2 Holiday beat you 124.5 to 106.96. In the game for 3rd place, you put up 127.18.",
+          "title": "The game after the fall",
+          "text": "You entered as the 2nd seed. Tet2 Holiday beat you 124.5 to 106.96. Then you put up 127.18 against Mr. Steinfeld & Sons. You finished 3rd.",
           "template": false,
           "data": {
             "bracket": "winners",
@@ -3232,8 +3258,8 @@
         },
         {
           "id": "M14",
-          "title": "Plenty left in reserve",
-          "text": "Your bench scored 213.88 points, against a league average of 167.13. Those points never counted.",
+          "title": "Points left on the pine",
+          "text": "You left 213.88 points on the bench, against a league average of 167.13.",
           "template": false,
           "data": {
             "stat": "bench_points",
@@ -3304,8 +3330,8 @@
       "cards": [
         {
           "id": "M1",
-          "title": "The long way down",
-          "text": "You went 5-9, the 11th seed. You scored 1,356 points, 10th in the league. You finished 12th of 12.",
+          "title": "A season that fought uphill",
+          "text": "You went 5-9 in the regular season, the 11th seed. You scored 1,356 points, 10th in points for. You finished 12th of 12.",
           "template": false,
           "data": {
             "wins": 5,
@@ -3321,7 +3347,7 @@
         {
           "id": "M2",
           "title": "Your best week still lost",
-          "text": "In week 5, you put up 121.02. Lieutenant Dan's Legs put up 125.8. Still a loss. The low came first: 63.42 in week 1.",
+          "text": "Week 5, you put up 121.02. Lieutenant Dan's Legs scored 125.8. Your low came in week 1, 63.42 against Super Lamario Bros.",
           "template": false,
           "data": {
             "best": {
@@ -3522,8 +3548,8 @@
         },
         {
           "id": "M3",
-          "title": "Rico Dowdle's big day",
-          "text": "In week 6, Rico Dowdle scored 31.9, your most from one player this season. You lost to Pukachu, 115.6 to 149.06.",
+          "title": "Rico Dowdle's best day",
+          "text": "In week 6, Rico Dowdle scored 31.9, the most by one player for you this season. You still lost to Pukachu, 115.6 to 149.06.",
           "template": false,
           "data": {
             "player": {
@@ -3549,8 +3575,8 @@
         },
         {
           "id": "M4",
-          "title": "Even in the tight ones",
-          "text": "The close games split even, 2 and 2. The wide ones did not. You lost 5 by 20 points or more. You won 2 that way.",
+          "title": "Tight games, and the other kind",
+          "text": "In the tight games, you won 2 and lost 2. You lost 5 games by 20 points or more. Those weeks were long.",
           "template": false,
           "data": {
             "narrow_wins": 2,
@@ -3561,8 +3587,8 @@
         },
         {
           "id": "M5",
-          "title": "The schedule had its say",
-          "text": "Against every team each week: 60-94. You faced 1,486 points, the 4th most. With the schedule of Hooked on BoNix, you would have gone 8-6.",
+          "title": "The schedule you drew",
+          "text": "1,486 points came at you, the 4th most in the league. With the schedule of Hooked on BoNix, you would have gone 8-6. Same team. Different weeks.",
           "template": false,
           "data": {
             "all_play_wins": 60,
@@ -3591,8 +3617,8 @@
         },
         {
           "id": "M6",
-          "title": "The breaks went the other way",
-          "text": "Week 1. You were the favorite and lost in an upset. Week 5. You scored 121.02 and still lost. Week 8. You lost by 1.96.",
+          "title": "The ones that got away",
+          "text": "You had 5 bad breaks. In week 8, you lost to Worst Chase Scenario by 1.96. In week 5, you scored 121.02 and still lost.",
           "template": false,
           "data": {
             "count": 5,
@@ -3638,7 +3664,9 @@
                 "projection": 113.45,
                 "opponent_projection": 111.09,
                 "week_median": 97.33,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -3663,7 +3691,9 @@
                 "projection": 98.14,
                 "opponent_projection": 112.14,
                 "week_median": 114.69,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -3688,7 +3718,9 @@
                 "projection": 99.9,
                 "opponent_projection": 118.21,
                 "week_median": 110.53,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -3713,7 +3745,9 @@
                 "projection": 100.38,
                 "opponent_projection": 101.24,
                 "week_median": 108.96,
-                "kinds": ["one_score_loss"],
+                "kinds": [
+                  "one_score_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -3738,7 +3772,9 @@
                 "projection": 101.5,
                 "opponent_projection": 112.91,
                 "week_median": 92.11,
-                "kinds": ["early_exit"],
+                "kinds": [
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -3767,8 +3803,8 @@
         },
         {
           "id": "M8",
-          "title": "The points left sitting",
-          "text": "Your best lineups would have gone 7-7, not 5-9. Week 5, Lieutenant Dan's Legs won by 4.78. Calvin Ridley scored 15.6 on the bench.",
+          "title": "The bench held the answer",
+          "text": "Your best lineup would have gone 7-7, not 5-9. In week 5, you lost by 4.78. Calvin Ridley scored 15.6 on the bench.",
           "template": false,
           "data": {
             "best_lineup_wins": 7,
@@ -3803,27 +3839,12 @@
         },
         {
           "id": "M9",
-          "title": "The bargain bin delivered",
-          "text": "You paid $2 for Jaylen Warren. He gave you 169.3 starter points. You paid $50 for Bucky Irving. He finished RB33 by points.",
+          "title": "The bargain and the big bill",
+          "text": "You paid $1 for Khalil Shakir. He gave you 73.4 starter points. You paid $50 for Bucky Irving. He finished RB33 by points.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "8228",
-                  "name": "Jaylen Warren",
-                  "position": "RB",
-                  "nfl_team": "PIT"
-                },
-                "round": 9,
-                "pick": 12,
-                "price": 2,
-                "starter_points": 169.3,
-                "cost_rank": 38,
-                "points_rank": 17,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "8134",
@@ -3852,6 +3873,21 @@
                 "starter_points": 68.2,
                 "cost_rank": 25,
                 "points_rank": 15,
+                "fate": "traded"
+              },
+              {
+                "player": {
+                  "player_id": "11584",
+                  "name": "Bucky Irving",
+                  "position": "RB",
+                  "nfl_team": "TB"
+                },
+                "round": 2,
+                "pick": 12,
+                "price": 50,
+                "starter_points": 62.5,
+                "cost_rank": 9,
+                "points_rank": 33,
                 "fate": "traded"
               }
             ],
@@ -3906,8 +3942,8 @@
         },
         {
           "id": "M10",
-          "title": "The bid that paid off",
-          "text": "Week 5. $1 for Rico Dowdle. He gave you 150 starter points. You dropped Trevor Lawrence in week 4. He scored 159.82 for other teams.",
+          "title": "The bargain off the wire",
+          "text": "Week 5. Rico Dowdle, for $1. He scored 150 starter points for you in 9 starts. The dollar paid off. You dropped Trevor Lawrence in week 4.",
           "template": false,
           "data": {
             "adds": 22,
@@ -4052,8 +4088,8 @@
         },
         {
           "id": "M11",
-          "title": "The trade that hurt most",
-          "text": "In week 6, TreVeyon Henderson and D'Andre Swift went to Super Lamario Bros. They scored 161.6 starter points there. You got 45.6 back.",
+          "title": "The week 6 deal",
+          "text": "In week 6, you got 45.6 starter points back. Super Lamario Bros got 161.6 from TreVeyon Henderson and D'Andre Swift. The gap was wide.",
           "template": false,
           "data": {
             "trades": [
@@ -4282,8 +4318,8 @@
         },
         {
           "id": "M12",
-          "title": "The one who stayed",
-          "text": "Jaylen Warren stayed on your roster for 17 weeks, the most of any player. He never left. Kyren Williams scored 186.2 starter points, your most.",
+          "title": "Jaylen Warren never left",
+          "text": "Jaylen Warren stayed on your roster for 17 weeks, the most of any player. Kyren Williams scored 186.2 starter points, the most on the team.",
           "template": false,
           "data": {
             "ride": {
@@ -4304,8 +4340,8 @@
         },
         {
           "id": "M13",
-          "title": "Down the other bracket",
-          "text": "You lost to Worst Chase Scenario, 70 to 102.5. Then Hooked on BoNix took the game for 11th place. You finished 12th.",
+          "title": "Down in the toilet bowl",
+          "text": "Worst Chase Scenario beat you 102.5 to 70. Then Hooked on BoNix won 102.9 to 66.5. You finished 12th.",
           "template": false,
           "data": {
             "bracket": "losers",
@@ -4343,8 +4379,8 @@
         },
         {
           "id": "M14",
-          "title": "Wins were hard to find",
-          "text": "You won 5 games, against a league average of 7.",
+          "title": "Every win was hard to find",
+          "text": "You won 5 games, against a league average of 7. Each one was earned.",
           "template": false,
           "data": {
             "stat": "wins",
@@ -4415,8 +4451,8 @@
       "cards": [
         {
           "id": "M1",
-          "title": "Always in the mix",
-          "text": "You went 8-6 and took the 4th seed. Your 1,523 points ranked 4th in the league. You finished 4th of 12.",
+          "title": "Your season, told back",
+          "text": "You went 8-6 and took the 4th seed. You scored 1,523 points, 4th in points for. When the last game ended, you stood 4th of 12.",
           "template": false,
           "data": {
             "wins": 8,
@@ -4431,8 +4467,8 @@
         },
         {
           "id": "M2",
-          "title": "The peak and the drop",
-          "text": "Week 10: you put up 129.34 against toot toot. Week 12: you scored 64.22 and lost to Hooked on BoNix. A long way down.",
+          "title": "The peak and the floor",
+          "text": "In week 10, you put up 129.34. In week 12, you scored 64.22 against Hooked on BoNix. The top and the bottom.",
           "template": false,
           "data": {
             "best": {
@@ -4633,8 +4669,8 @@
         },
         {
           "id": "M3",
-          "title": "Your biggest single game",
-          "text": "In week 11, Josh Allen scored 44.68, your most from one player this season. You still lost to Super Lamario Bros, 102.28 to 107.32.",
+          "title": "Josh Allen's biggest day",
+          "text": "Week 11. Josh Allen put up 44.68, the most by one player on your team this season. Super Lamario Bros won anyway, 107.32 to 102.28.",
           "template": false,
           "data": {
             "player": {
@@ -4660,8 +4696,8 @@
         },
         {
           "id": "M4",
-          "title": "Tight games, wide margins",
-          "text": "Inside 10 points, you won 2. You lost 2 more that close. By 20 points or more, you won 3. You lost 2 that way.",
+          "title": "Tight ones and wide ones",
+          "text": "Inside 10 points, you won 2 games. You lost 2 as well. By 20 points or more, you won 3. You lost 2 that way.",
           "template": false,
           "data": {
             "narrow_wins": 2,
@@ -4673,7 +4709,7 @@
         {
           "id": "M5",
           "title": "The schedule you drew",
-          "text": "Every team, every week: you went 96-58. The schedule of Lieutenant Dan's Legs would have made it 10-4, your best. The schedule of TOP HEAVY would have made it 7-7.",
+          "text": "Wins if you played everyone: you went 96-58. With the schedule of Lieutenant Dan's Legs, you would have gone 10-4. With the schedule of TOP HEAVY, 7-7.",
           "template": false,
           "data": {
             "all_play_wins": 96,
@@ -4702,8 +4738,8 @@
         },
         {
           "id": "M6",
-          "title": "The weeks that got away",
-          "text": "You had 6 bad breaks. In week 14, you scored 108.44, above the median, and lost to TOP HEAVY. Still not enough.",
+          "title": "The weeks that turned on you",
+          "text": "6 bad breaks. Week 12, you were the favorite and lost in an upset. Alvin Kamara played 14% of the snaps and scored 2.5.",
           "template": false,
           "data": {
             "count": 6,
@@ -4744,7 +4780,9 @@
                 "projection": 120.15,
                 "opponent_projection": 110.94,
                 "week_median": 94.87,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -4769,7 +4807,10 @@
                 "projection": 111.5,
                 "opponent_projection": 111.19,
                 "week_median": 101.45,
-                "kinds": ["lost_as_favorite", "above_median_loss"],
+                "kinds": [
+                  "lost_as_favorite",
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -4794,7 +4835,9 @@
                 "projection": 119.5,
                 "opponent_projection": 128.64,
                 "week_median": 101.37,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -4819,7 +4862,10 @@
                 "projection": 96.87,
                 "opponent_projection": 88.35,
                 "week_median": 102.16,
-                "kinds": ["lost_as_favorite", "early_exit"],
+                "kinds": [
+                  "lost_as_favorite",
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -4862,7 +4908,9 @@
                 "projection": 117.47,
                 "opponent_projection": 131.08,
                 "week_median": 90.67,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -4887,7 +4935,9 @@
                 "projection": 110.15,
                 "opponent_projection": 111.17,
                 "week_median": 92.11,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -4897,32 +4947,9 @@
           }
         },
         {
-          "id": "M7",
-          "title": "One game from the top",
-          "text": "Week 13. Pukachu won 123.64 to 109.22. A win would have made you the 1st seed, not the 4th, with a bye.",
-          "template": false,
-          "data": {
-            "game": {
-              "week": 13,
-              "opponent": {
-                "roster_id": 1,
-                "team": "Pukachu",
-                "manager": "tjhong0104"
-              },
-              "score": 109.22,
-              "opponent_score": 123.64,
-              "won": false,
-              "week_median": 90.67
-            },
-            "seed": 4,
-            "seed_if_won": 1,
-            "line": "bye"
-          }
-        },
-        {
           "id": "M8",
-          "title": "What the bench was holding",
-          "text": "Your best lineup: 10-4, not 8-6. Week 14, Jerry Jeudy scored 15.1 on the bench. Keenan Allen started and scored 3.7 in a loss by 3.8.",
+          "title": "The points left on the bench",
+          "text": "The best lineup would have gone 10-4, not 8-6. Week 14, you lost to TOP HEAVY by 3.8. Jerry Jeudy scored 15.1 on the bench.",
           "template": false,
           "data": {
             "best_lineup_wins": 10,
@@ -4957,27 +4984,12 @@
         },
         {
           "id": "M9",
-          "title": "The draft, both ways",
-          "text": "Dallas Goedert came for $1 and finished TE3 by points. Malik Nabers came for $48 and finished WR56 by points. He was traded away.",
+          "title": "A dollar well spent",
+          "text": "You paid $1 for Dallas Goedert. He finished TE3 by points. Malik Nabers went for $48, then finished WR56 by points.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "4984",
-                  "name": "Josh Allen",
-                  "position": "QB",
-                  "nfl_team": "BUF"
-                },
-                "round": 2,
-                "pick": 6,
-                "price": 30,
-                "starter_points": 374.62,
-                "cost_rank": 2,
-                "points_rank": 1,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "5947",
@@ -5006,6 +5018,21 @@
                 "starter_points": 88.8,
                 "cost_rank": 15,
                 "points_rank": 3,
+                "fate": "stayed"
+              },
+              {
+                "player": {
+                  "player_id": "10859",
+                  "name": "Sam LaPorta",
+                  "position": "TE",
+                  "nfl_team": "DET"
+                },
+                "round": 5,
+                "pick": 12,
+                "price": 16,
+                "starter_points": 86.9,
+                "cost_rank": 4,
+                "points_rank": 16,
                 "fate": "stayed"
               }
             ],
@@ -5061,7 +5088,7 @@
         {
           "id": "M10",
           "title": "The bid that paid",
-          "text": "Week 5. Kimani Vidal for $28. He gave you 99.6 starter points in 8 starts. Money well spent.",
+          "text": "Week 5, $28: Kimani Vidal. He gave you 99.6 starter points in 8 starts. Your week 2 drop, Tyler Allgeier, gave Worst Chase Scenario 53.6.",
           "template": false,
           "data": {
             "adds": 19,
@@ -5201,8 +5228,8 @@
         },
         {
           "id": "M11",
-          "title": "The swap that went their way",
-          "text": "You made 4 trades. In week 8, Chris Olave and Chase Brown went to Super Lamario Bros. They gave Super Lamario Bros 95.8 starter points.",
+          "title": "The deal that went south",
+          "text": "Week 8 sent Chris Olave and Chase Brown to Super Lamario Bros. They scored 95.8 starter points. Jaylin Noel and D'Andre Swift gave you 12.3.",
           "template": false,
           "data": {
             "trades": [
@@ -5538,8 +5565,8 @@
         },
         {
           "id": "M12",
-          "title": "Josh Allen never left",
-          "text": "17 weeks on your roster, the most of any player. He gave you 374.62 starter points, the most on the team. He was always there.",
+          "title": "Josh Allen, every single week",
+          "text": "Josh Allen stayed on your roster for 17 weeks, the most of any player. He never left. He scored 374.62 starter points, the most on the team.",
           "template": false,
           "data": {
             "ride": {
@@ -5560,8 +5587,8 @@
         },
         {
           "id": "M13",
-          "title": "A win, then the wall",
-          "text": "You opened by beating TOP HEAVY 98.12 to 69.26. Then Pukachu put up 162.1. In the game for 3rd place, To Infinity and Bijan won.",
+          "title": "A strong start, then the wall",
+          "text": "You beat TOP HEAVY 98.12 to 69.26. Then Pukachu hit 162.1 to your 80.3. In the last game, To Infinity and Bijan won 127.18 to 77.58. You finished 4th.",
           "template": false,
           "data": {
             "bracket": "winners",
@@ -5612,8 +5639,8 @@
         },
         {
           "id": "M14",
-          "title": "Never afraid to pay up",
-          "text": "Your winning bids averaged 12.5 dollars against a league average of 7.81. When you wanted a player, you paid.",
+          "title": "Never shy with a bid",
+          "text": "Your winning bids averaged 12.5 dollars, against a league average of 7.81.",
           "template": false,
           "data": {
             "stat": "average_bid",
@@ -5701,7 +5728,7 @@
         {
           "id": "M2",
           "title": "The peak and the floor",
-          "text": "In week 14, you put up 141.74 against Worst Chase Scenario. Week 10 was the floor. You lost to Lil Fridge, 62.22 to 64.32.",
+          "text": "Your high came in week 14: 141.74 against Worst Chase Scenario. Week 10 was the floor: 62.22, a loss to Lil Fridge.",
           "template": false,
           "data": {
             "best": {
@@ -5902,8 +5929,8 @@
         },
         {
           "id": "M3",
-          "title": "Matthew Stafford, at his best",
-          "text": "Week 16. Matthew Stafford scored 30.88 for you, the most by one player this season. You beat Hooked on BoNix 126.28 to 89.08.",
+          "title": "Matthew Stafford's big day",
+          "text": "Week 16. Matthew Stafford scored 30.88. No one scored more for you this season. You beat Hooked on BoNix 126.28 to 89.08.",
           "template": false,
           "data": {
             "player": {
@@ -5929,8 +5956,8 @@
         },
         {
           "id": "M4",
-          "title": "Close games, both ways",
-          "text": "You won 3 close games and lost 4. The tight ones slipped away. In blowouts, you won 3 and lost 3.",
+          "title": "The close ones, and the routs",
+          "text": "Inside 10 points, you won 3. You lost 4. By 20 points or more, you won 3. You lost 3 of those too.",
           "template": false,
           "data": {
             "narrow_wins": 3,
@@ -5942,7 +5969,7 @@
         {
           "id": "M5",
           "title": "The schedule you drew",
-          "text": "Against every team each week, you went 80-74. With the schedule of Super Lamario Bros, you would have gone 10-4. With the schedule of Pukachu, 5-9.",
+          "text": "Wins if you played everyone: you went 80-74. With the schedule of Super Lamario Bros, 10-4. With the schedule of Pukachu, 5-9.",
           "template": false,
           "data": {
             "all_play_wins": 80,
@@ -5971,8 +5998,8 @@
         },
         {
           "id": "M6",
-          "title": "Good enough, and still beaten",
-          "text": "Week 1: you scored 98.48, above the median, and still lost. Week 6: you were the favorite and lost in an upset. Week 12: 110.62, and another loss.",
+          "title": "Good scores, wrong side",
+          "text": "You had 3 bad breaks. In weeks 1 and 12, you scored above the median and lost. In week 6, you lost as the favorite.",
           "template": false,
           "data": {
             "count": 3,
@@ -6008,7 +6035,9 @@
                 "projection": 108.83,
                 "opponent_projection": 114.38,
                 "week_median": 97.33,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -6033,7 +6062,9 @@
                 "projection": 110.73,
                 "opponent_projection": 109.87,
                 "week_median": 110.53,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -6058,7 +6089,9 @@
                 "projection": 106.23,
                 "opponent_projection": 118.5,
                 "week_median": 102.16,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -6069,21 +6102,21 @@
         },
         {
           "id": "M7",
-          "title": "Where the season turned",
-          "text": "Week 12, against To Infinity and Bijan. You fell 110.62 to 116.88. A win would have made you the 4th seed, not the 8th. The playoffs went on without you.",
+          "title": "The one that got away",
+          "text": "Week 2. Tet2 Holiday won, 121.78 to 98.4. A win would have made you the 4th seed, not the 8th, and a playoff team.",
           "template": false,
           "data": {
             "game": {
-              "week": 12,
+              "week": 2,
               "opponent": {
-                "roster_id": 2,
-                "team": "To Infinity and Bijan",
-                "manager": "wsh5022"
+                "roster_id": 8,
+                "team": "Tet2 Holiday",
+                "manager": "jkwak03"
               },
-              "score": 110.62,
-              "opponent_score": 116.88,
+              "score": 98.4,
+              "opponent_score": 121.78,
               "won": false,
-              "week_median": 102.16
+              "week_median": 101.87
             },
             "seed": 8,
             "seed_if_won": 4,
@@ -6092,8 +6125,8 @@
         },
         {
           "id": "M8",
-          "title": "The lineup that wasn't",
-          "text": "With the best lineup each week, you go 10-4, not 7-7. In week 1, Marquise Brown scored 14.9 on the bench. You lost by 7.14.",
+          "title": "The lineup you never set",
+          "text": "The best lineup would have gone 10-4, not 7-7. Week 1, you lost by 7.14. Marquise Brown scored 14.9 on the bench.",
           "template": false,
           "data": {
             "best_lineup_wins": 10,
@@ -6128,27 +6161,12 @@
         },
         {
           "id": "M9",
-          "title": "Where the money went",
-          "text": "You paid $10 for Zay Flowers. He finished WR12 by points. Justin Jefferson went for $74 and gave you 32.4 starter points.",
+          "title": "Hits and misses at the table",
+          "text": "Puka Nacua went for $49 and finished WR1 by points. Justin Jefferson went for $74 and finished WR25 by points.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "9997",
-                  "name": "Zay Flowers",
-                  "position": "WR",
-                  "nfl_team": "BAL"
-                },
-                "round": 4,
-                "pick": 8,
-                "price": 10,
-                "starter_points": 172.5,
-                "cost_rank": 28,
-                "points_rank": 12,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "9493",
@@ -6178,6 +6196,21 @@
                 "cost_rank": null,
                 "points_rank": null,
                 "fate": "stayed"
+              },
+              {
+                "player": {
+                  "player_id": "12481",
+                  "name": "Cam Skattebo",
+                  "position": "RB",
+                  "nfl_team": "NYG"
+                },
+                "round": 11,
+                "pick": 12,
+                "price": 1,
+                "starter_points": 100.9,
+                "cost_rank": 49,
+                "points_rank": 31,
+                "fate": "dropped"
               }
             ],
             "worst": [
@@ -6232,7 +6265,7 @@
         {
           "id": "M10",
           "title": "One in, one out",
-          "text": "In week 3, you dropped Brock Purdy and added Jordan Love. Love gave you 106.04 in 6 starts. Purdy scored 145.3 starter points elsewhere.",
+          "text": "In week 3, you added Jordan Love. He gave you 106.04 starter points. You dropped Brock Purdy that week. He scored 145.3 after the drop.",
           "template": false,
           "data": {
             "adds": 24,
@@ -6377,8 +6410,8 @@
         },
         {
           "id": "M11",
-          "title": "The Puka Nacua deal",
-          "text": "In week 11, Pukachu got Puka Nacua. He gave them 143.5 starter points. Ashton Jeanty and A.J. Brown gave you 107. Of your 3 trades, this one hurt most.",
+          "title": "The week 11 swap",
+          "text": "In week 11, Puka Nacua went to Pukachu. Ashton Jeanty and A.J. Brown came back. Pukachu got 143.5 starter points from him, and you got 107.",
           "template": false,
           "data": {
             "trades": [
@@ -6629,8 +6662,8 @@
         },
         {
           "id": "M12",
-          "title": "The one who stayed",
-          "text": "Zay Flowers stayed on your roster for 17 weeks, the most of any player. He never left. Javonte Williams led the team with 174.2 starter points.",
+          "title": "The one who never left",
+          "text": "Zay Flowers stayed on your roster for 17 weeks, the most of any player. Javonte Williams gave you 174.2 starter points, the most on the team.",
           "template": false,
           "data": {
             "ride": {
@@ -6651,8 +6684,8 @@
         },
         {
           "id": "M13",
-          "title": "The bracket nobody wants",
-          "text": "You beat Hooked on BoNix 126.28 to 89.08. Then Worst Chase Scenario beat you 94.94 to 88.26. You finished 10th.",
+          "title": "The other bracket",
+          "text": "You beat Hooked on BoNix 126.28 to 89.08. Then you lost to Worst Chase Scenario, 88.26 to 94.94. You finished 10th.",
           "template": false,
           "data": {
             "bracket": "losers",
@@ -6703,8 +6736,8 @@
         },
         {
           "id": "M14",
-          "title": "So close, so many times",
-          "text": "You took 4 narrow losses, against a league average of 1.83. Close, and then gone.",
+          "title": "Always a step short",
+          "text": "You had 4 narrow losses, the most in the league, against a league average of 1.83. Each one came down to the wire.",
           "template": false,
           "data": {
             "stat": "narrow_losses",
@@ -6776,7 +6809,7 @@
         {
           "id": "M1",
           "title": "Right down the middle",
-          "text": "You went 7-7 in the regular season, the 7th seed. Your 1,503 points ranked 6th in points for. You finished 8th of 12.",
+          "text": "You went 7-7 in the regular season, the 7th seed. Your 1,503 points ranked 6th in the league. You finished 8th of 12.",
           "template": false,
           "data": {
             "wins": 7,
@@ -6791,8 +6824,8 @@
         },
         {
           "id": "M2",
-          "title": "The peak and the floor",
-          "text": "Week 10 was your peak. You beat Hooked on BoNix 138.96 to 90.1. Week 1 was your floor at 75.74. Still a win.",
+          "title": "The ceiling and the floor",
+          "text": "Week 10 was the peak: 138.96 against Hooked on BoNix. Week 1 was the floor at 75.74. You won that one too.",
           "template": false,
           "data": {
             "best": {
@@ -6993,8 +7026,8 @@
         },
         {
           "id": "M3",
-          "title": "One player, one big week",
-          "text": "Week 15. Amon-Ra St. Brown scored 34.9 for you. No one on your roster scored more this season. You beat Worst Chase Scenario 142.8 to 101.4.",
+          "title": "The day St. Brown went off",
+          "text": "Week 15. Amon-Ra St. Brown scored 34.9 for you. Nobody on your roster topped it. You beat Worst Chase Scenario 142.8 to 101.4.",
           "template": false,
           "data": {
             "player": {
@@ -7020,8 +7053,8 @@
         },
         {
           "id": "M4",
-          "title": "The tight ones slipped away",
-          "text": "You lost 4 games by less than 10 points. Only 1 that close went your way. By 20 points or more, you won 4.",
+          "title": "Close games, wrong side",
+          "text": "You lost 4 games by less than 10 points. You won 1. In games of 20 points or more, you won 4.",
           "template": false,
           "data": {
             "narrow_wins": 1,
@@ -7033,7 +7066,7 @@
         {
           "id": "M5",
           "title": "The schedule you drew",
-          "text": "You went 78-76 against every team each week. The schedule of Lil Fridge would have made it 9-5. The schedule of Lieutenant Dan's Legs, 6-8.",
+          "text": "Wins if you played everyone: 78-76. The schedule of Lil Fridge would have given you 9-5. The schedule of Lieutenant Dan's Legs would have given you 6-8.",
           "template": false,
           "data": {
             "all_play_wins": 78,
@@ -7062,8 +7095,8 @@
         },
         {
           "id": "M6",
-          "title": "The lead that slipped away",
-          "text": "At the Sunday 4:25 pm kickoff, you led by 14.18. Then you lost to Tet2 Holiday 108.92 to 115.22. You had 6 bad breaks.",
+          "title": "The late lead slipped away",
+          "text": "At the Sunday 4:25 pm kickoff, you led by 14.18. Tet2 Holiday still won, 115.22 to 108.92. It was 1 of your 6 bad breaks.",
           "template": false,
           "data": {
             "count": 6,
@@ -7109,7 +7142,9 @@
                 "projection": 111.09,
                 "opponent_projection": 113.45,
                 "week_median": 97.33,
-                "kinds": ["early_exit"],
+                "kinds": [
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -7152,7 +7187,10 @@
                 "projection": 118.4,
                 "opponent_projection": 113.42,
                 "week_median": 115.24,
-                "kinds": ["lost_as_favorite", "above_median_loss"],
+                "kinds": [
+                  "lost_as_favorite",
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -7177,7 +7215,9 @@
                 "projection": 109.05,
                 "opponent_projection": 108.01,
                 "week_median": 114.69,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -7202,7 +7242,9 @@
                 "projection": 111.97,
                 "opponent_projection": 107.71,
                 "week_median": 110.53,
-                "kinds": ["early_exit"],
+                "kinds": [
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -7245,7 +7287,9 @@
                 "projection": 104.6,
                 "opponent_projection": 108.43,
                 "week_median": 108.96,
-                "kinds": ["collapse"],
+                "kinds": [
+                  "collapse"
+                ],
                 "collapse": {
                   "chance": 0.9591595735088944,
                   "kickoff": "2025-10-26T16:25:00-04:00",
@@ -7315,7 +7359,9 @@
                 "projection": 119.08,
                 "opponent_projection": 107.35,
                 "week_median": 101.45,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -7340,7 +7386,10 @@
                 "projection": 123.08,
                 "opponent_projection": 117.15,
                 "week_median": 90.67,
-                "kinds": ["lost_as_favorite", "early_exit"],
+                "kinds": [
+                  "lost_as_favorite",
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -7383,7 +7432,9 @@
                 "projection": 123.65,
                 "opponent_projection": 100.38,
                 "week_median": 92.11,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -7394,31 +7445,31 @@
         },
         {
           "id": "M7",
-          "title": "The one that got away",
-          "text": "Week 8, Tet2 Holiday. You lost 108.92 to 115.22. A win meant the 4th seed, not the 7th, and the playoffs.",
+          "title": "One game from the playoffs",
+          "text": "Week 7. You lost to Pukachu, 97.26 to 118.42. A win would have made you the 5th seed, not the 7th. You stayed outside.",
           "template": false,
           "data": {
             "game": {
-              "week": 8,
+              "week": 7,
               "opponent": {
-                "roster_id": 8,
-                "team": "Tet2 Holiday",
-                "manager": "jkwak03"
+                "roster_id": 1,
+                "team": "Pukachu",
+                "manager": "tjhong0104"
               },
-              "score": 108.92,
-              "opponent_score": 115.22,
+              "score": 97.26,
+              "opponent_score": 118.42,
               "won": false,
-              "week_median": 108.96
+              "week_median": 109.95
             },
             "seed": 7,
-            "seed_if_won": 4,
+            "seed_if_won": 5,
             "line": "playoffs"
           }
         },
         {
           "id": "M8",
-          "title": "The lineup that never played",
-          "text": "The best lineup each week would have gone 12-2, not 7-7. In week 4, Xavier Worthy scored 14.6 on the bench. You lost by 6.64.",
+          "title": "The lineup that never was",
+          "text": "The best lineup each week would have gone 12-2, not 7-7. Week 4. Xavier Worthy scored 14.6 on the bench. You lost by 6.64.",
           "template": false,
           "data": {
             "best_lineup_wins": 12,
@@ -7453,27 +7504,12 @@
         },
         {
           "id": "M9",
-          "title": "Where the draft money landed",
-          "text": "You paid $33 for James Cook III. He gave you 284.2 starter points. George Pickens came for $12 and ranked WR4 by points.",
+          "title": "The draft, both ways",
+          "text": "You paid $12 for George Pickens, and he finished WR4 by points. You paid $35 for Kenneth Walker III. He finished RB21 by points.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "8138",
-                  "name": "James Cook III",
-                  "position": "RB",
-                  "nfl_team": "BUF"
-                },
-                "round": 2,
-                "pick": 10,
-                "price": 33,
-                "starter_points": 284.2,
-                "cost_rank": 15,
-                "points_rank": 6,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "8137",
@@ -7503,6 +7539,21 @@
                 "cost_rank": 7,
                 "points_rank": 6,
                 "fate": "traded"
+              },
+              {
+                "player": {
+                  "player_id": "DEN",
+                  "name": "Denver Broncos",
+                  "position": "DEF",
+                  "nfl_team": "DEN"
+                },
+                "round": 11,
+                "pick": 7,
+                "price": 1,
+                "starter_points": 74.0,
+                "cost_rank": null,
+                "points_rank": null,
+                "fate": "dropped"
               }
             ],
             "worst": [
@@ -7556,8 +7607,8 @@
         },
         {
           "id": "M10",
-          "title": "Working the wire",
-          "text": "Week 4: $7 for Dak Prescott. He gave you 98.9 starter points. You dropped Oronde Gadsden that week. He scored 80.5 for toot toot.",
+          "title": "The $7 quarterback",
+          "text": "Week 4, you paid $7 for Dak Prescott. He gave you 98.9 starter points. Oronde Gadsden left that week. He scored 80.5 for toot toot.",
           "template": false,
           "data": {
             "adds": 34,
@@ -7697,8 +7748,8 @@
         },
         {
           "id": "M11",
-          "title": "Always working the phones",
-          "text": "You made 9 trades. In week 4, DJ Moore and Kenneth Walker III went to TOP HEAVY for Quentin Johnston. TOP HEAVY got 165.98 more starter points.",
+          "title": "The deal that got away",
+          "text": "Week 4. DJ Moore and Kenneth Walker III went to TOP HEAVY. Quentin Johnston came back: 14.9 starter points. The pair gave TOP HEAVY 180.88.",
           "template": false,
           "data": {
             "trades": [
@@ -8324,8 +8375,8 @@
         },
         {
           "id": "M12",
-          "title": "The one who never left",
-          "text": "James Cook III stayed on your roster for 17 weeks, the most of any player. He gave you 284.2 starter points, the most on the team.",
+          "title": "The one who stayed",
+          "text": "James Cook III stayed for 17 weeks, the most of any player. He gave you 284.2 starter points, the most on the team. He never left.",
           "template": false,
           "data": {
             "ride": {
@@ -8346,8 +8397,8 @@
         },
         {
           "id": "M13",
-          "title": "The other bracket",
-          "text": "You beat Worst Chase Scenario 142.8 to 101.4. Then Woody's World beat you in the game for 7th place. You finished 8th.",
+          "title": "A run in the toilet bowl",
+          "text": "You beat Worst Chase Scenario 142.8 to 101.4. Then Woody's World took the game for 7th place. You finished 8th.",
           "template": false,
           "data": {
             "bracket": "losers",
@@ -8457,8 +8508,8 @@
       "cards": [
         {
           "id": "M1",
-          "title": "The long road",
-          "text": "You went 5-9 in the regular season, the 12th seed. Your 1,292 points ranked 12th. You finished 11th of 12.",
+          "title": "A hard road to the end",
+          "text": "You went 5-9, the 12th seed. You scored 1,292 points, last in the league. You finished 11th of 12. You stayed in the fight.",
           "template": false,
           "data": {
             "wins": 5,
@@ -8474,7 +8525,7 @@
         {
           "id": "M2",
           "title": "The peak and the floor",
-          "text": "Week 4 was the peak. You beat Tet2 Holiday 136.54 to 80.58. Week 11 was the floor. You lost to toot toot, 58.8 to 90.9.",
+          "text": "In week 4, you put up 136.54 and beat Tet2 Holiday. In week 11, you scored 58.8 and lost to toot toot. A long way down.",
           "template": false,
           "data": {
             "best": {
@@ -8676,7 +8727,7 @@
         {
           "id": "M3",
           "title": "Drake London's biggest day",
-          "text": "Week 9. Drake London scored 34.3, the most by one of your players. You beat Woody's World 101.52 to 101.38. Every point counted.",
+          "text": "Week 9. Drake London scored 34.3, your most from one player this season. You beat Woody's World 101.52 to 101.38. Every point counted.",
           "template": false,
           "data": {
             "player": {
@@ -8702,8 +8753,8 @@
         },
         {
           "id": "M4",
-          "title": "Close, then far apart",
-          "text": "You won 2 games by less than 10 points. You lost 2 by that thin margin. You lost 6 by 20 points or more.",
+          "title": "Tight games, wide gaps",
+          "text": "Games inside 10 points: you won 2. You lost 2 as well. Blowouts of 20 or more: 6 losses. And 3 wins.",
           "template": false,
           "data": {
             "narrow_wins": 2,
@@ -8714,8 +8765,8 @@
         },
         {
           "id": "M5",
-          "title": "Other schedules, other seasons",
-          "text": "Against every team each week, you went 54-100. With the schedule of Pukachu, you would have gone 7-7. With the schedule of To Infinity and Bijan, 3-11.",
+          "title": "The schedule you never got",
+          "text": "Wins if you played everyone: 54-100. With the schedule of Pukachu, you would have gone 7-7. With the schedule of To Infinity and Bijan, 3-11.",
           "template": false,
           "data": {
             "all_play_wins": 54,
@@ -8744,8 +8795,8 @@
         },
         {
           "id": "M6",
-          "title": "Favored, then beaten",
-          "text": "You had 4 bad breaks, 3 of them as the favorite. Week 13 ended in a loss by 1.76. So close.",
+          "title": "Favored, and still beaten",
+          "text": "You had 4 bad breaks, 3 of them as the favorite. In week 13, you lost to TOP HEAVY by 1.76. It slipped away.",
           "template": false,
           "data": {
             "count": 4,
@@ -8781,7 +8832,9 @@
                 "projection": 117.0,
                 "opponent_projection": 116.89,
                 "week_median": 97.33,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -8806,7 +8859,9 @@
                 "projection": 111.38,
                 "opponent_projection": 107.9,
                 "week_median": 101.87,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -8831,7 +8886,9 @@
                 "projection": 110.78,
                 "opponent_projection": 96.88,
                 "week_median": 114.69,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -8856,7 +8913,9 @@
                 "projection": 87.67,
                 "opponent_projection": 105.97,
                 "week_median": 90.67,
-                "kinds": ["one_score_loss"],
+                "kinds": [
+                  "one_score_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -8867,8 +8926,8 @@
         },
         {
           "id": "M8",
-          "title": "The one on the bench",
-          "text": "In week 5, Jacory Croskey-Merritt scored 26 on the bench. Jerry Jeudy started and scored 2.5. You lost to Worst Chase Scenario by 5.",
+          "title": "The points on the bench",
+          "text": "You lost week 5 to Worst Chase Scenario by 5. Jacory Croskey-Merritt scored 26 on the bench. Jerry Jeudy started and scored 2.5.",
           "template": false,
           "data": {
             "best_lineup_wins": 6,
@@ -8903,27 +8962,12 @@
         },
         {
           "id": "M9",
-          "title": "Where the money went",
-          "text": "You paid $2 for Quinshon Judkins. He gave you 91.5 starter points. You paid $37 for Omarion Hampton. He scored 45.1.",
+          "title": "The $2 bargain",
+          "text": "You paid $2 for Quinshon Judkins. He scored 91.5 starter points, RB22 by points. You paid $37 for Omarion Hampton, and he scored 45.1. Both were traded away.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "8112",
-                  "name": "Drake London",
-                  "position": "WR",
-                  "nfl_team": "ATL"
-                },
-                "round": 3,
-                "pick": 8,
-                "price": 39,
-                "starter_points": 152.1,
-                "cost_rank": 10,
-                "points_rank": 22,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "11566",
@@ -8953,6 +8997,21 @@
                 "cost_rank": 35,
                 "points_rank": 22,
                 "fate": "traded"
+              },
+              {
+                "player": {
+                  "player_id": "8146",
+                  "name": "Garrett Wilson",
+                  "position": "WR",
+                  "nfl_team": "NYJ"
+                },
+                "round": 5,
+                "pick": 6,
+                "price": 19,
+                "starter_points": 81.5,
+                "cost_rank": 19,
+                "points_rank": 45,
+                "fate": "stayed"
               }
             ],
             "worst": [
@@ -9006,8 +9065,8 @@
         },
         {
           "id": "M10",
-          "title": "Busy at the waiver wire",
-          "text": "48 adds. 29 bids won, 16 lost. Week 7, Alec Pierce for $4. He gave you 92.9 starter points in 9 starts.",
+          "title": "Week 7 cut both ways",
+          "text": "In week 7, $4 bought Alec Pierce. He gave you 92.9 starter points. You dropped Houston Texans that week. Tet2 Holiday got 80 starter points.",
           "template": false,
           "data": {
             "adds": 48,
@@ -9147,8 +9206,8 @@
         },
         {
           "id": "M11",
-          "title": "Always working the phones",
-          "text": "You made 4 trades. In week 11, Quinshon Judkins went to Super Lamario Bros. Their 40 starter points beat your 33.6.",
+          "title": "The Quinshon Judkins deal",
+          "text": "Week 11: Quinshon Judkins went to Super Lamario Bros for Trey Benson and Parker Washington. They got 40 starter points after it. You got 33.6.",
           "template": false,
           "data": {
             "trades": [
@@ -9448,8 +9507,8 @@
         },
         {
           "id": "M12",
-          "title": "The one who stayed",
-          "text": "Drake London stayed on your roster for 17 weeks, the most of any player. He scored 152.1 starter points, the most on the team.",
+          "title": "The one who never left",
+          "text": "Drake London stayed on your roster for 17 weeks, the most of any player. He gave you 152.1 starter points, the most on the team.",
           "template": false,
           "data": {
             "ride": {
@@ -9470,8 +9529,8 @@
         },
         {
           "id": "M13",
-          "title": "One more win to close it",
-          "text": "12th seed, toilet bowl. Lieutenant Dan's Legs beat you 126.28 to 89.08. Then you beat toot toot 102.9 to 66.5. You finished 11th.",
+          "title": "One last win",
+          "text": "You were the 12th seed, in the toilet bowl. You lost to Lieutenant Dan's Legs, 89.08 to 126.28. Then you took 11th over toot toot.",
           "template": false,
           "data": {
             "bracket": "losers",
@@ -9509,8 +9568,8 @@
         },
         {
           "id": "M14",
-          "title": "Nothing left on the bench",
-          "text": "Your bench scored 96.5 points, against a league average of 167.13.",
+          "title": "A bench that barely scored",
+          "text": "Your bench scored 96.5 points, against a league average of 167.13. The points stayed in the lineup.",
           "template": false,
           "data": {
             "stat": "bench_points",
@@ -9581,8 +9640,8 @@
       "cards": [
         {
           "id": "M1",
-          "title": "The last team standing",
-          "text": "You went 8-6 and took the 3rd seed. You scored 1,524 points, 3rd in points for. Then the playoffs came, and you finished 1st of 12.",
+          "title": "Nobody finished above you",
+          "text": "You went 8-6 in the regular season, the 3rd seed. You scored 1,524 points, 3rd in the league. You finished 1st of 12.",
           "template": false,
           "data": {
             "wins": 8,
@@ -9597,8 +9656,8 @@
         },
         {
           "id": "M2",
-          "title": "The week it all clicked",
-          "text": "In week 10, you put up 174.28 against TOP HEAVY. The floor came first: 78.72 in week 1, a loss to Worst Chase Scenario.",
+          "title": "From the floor to the ceiling",
+          "text": "In week 1, you scored 78.72 and lost. In week 10, you put up 174.28 on TOP HEAVY. That was the peak.",
           "template": false,
           "data": {
             "best": {
@@ -9799,8 +9858,8 @@
         },
         {
           "id": "M3",
-          "title": "Jonathan Taylor's biggest day",
-          "text": "Week 10. Jonathan Taylor scored 48.1, the most by one of your players this season. You beat TOP HEAVY 174.28 to 77.24.",
+          "title": "Jonathan Taylor's big day",
+          "text": "In week 10, Jonathan Taylor gave you 48.1. No player on your team scored more in one week this season. You beat TOP HEAVY 174.28 to 77.24.",
           "template": false,
           "data": {
             "player": {
@@ -9826,8 +9885,8 @@
         },
         {
           "id": "M4",
-          "title": "Rarely close, never quiet",
-          "text": "Inside 10 points, you won 2. You lost 0. At 20 points or more, it swung both ways. You won 5 and lost 3.",
+          "title": "Rarely close, often lopsided",
+          "text": "You won 2 games by less than 10. Not one got away. You won 5 by 20 or more. You lost 3 the same way.",
           "template": false,
           "data": {
             "narrow_wins": 2,
@@ -9839,7 +9898,7 @@
         {
           "id": "M5",
           "title": "The schedule you drew",
-          "text": "Against every team each week, you went 81-73. With the schedule of Super Lamario Bros, 9-5. With the schedule of toot toot, 6-8.",
+          "text": "Wins if you played everyone: 81-73. With the schedule of Super Lamario Bros, you would have gone 9-5. With toot toot's, 6-8.",
           "template": false,
           "data": {
             "all_play_wins": 81,
@@ -9868,8 +9927,8 @@
         },
         {
           "id": "M6",
-          "title": "Favored, then beaten",
-          "text": "You lost 4 times as the favorite. In week 4, Hooked on BoNix scored 136.54. Week 13 brought one more upset.",
+          "title": "Favored, and beaten anyway",
+          "text": "You had 4 bad breaks, all as the favorite. In week 9, you were projected for 118.44 and lost in an upset.",
           "template": false,
           "data": {
             "count": 4,
@@ -9900,7 +9959,9 @@
                 "projection": 117.72,
                 "opponent_projection": 106.57,
                 "week_median": 97.33,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -9925,7 +9986,9 @@
                 "projection": 115.01,
                 "opponent_projection": 110.4,
                 "week_median": 115.24,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -9950,7 +10013,9 @@
                 "projection": 118.44,
                 "opponent_projection": 116.85,
                 "week_median": 101.45,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -9975,7 +10040,9 @@
                 "projection": 112.09,
                 "opponent_projection": 111.15,
                 "week_median": 90.67,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -9986,21 +10053,21 @@
         },
         {
           "id": "M7",
-          "title": "The bye that got away",
-          "text": "Week 13, Lieutenant Dan's Legs. You lost 80.96 to 98.12. A win would have made you the 2nd seed, with a bye.",
+          "title": "One game from a bye",
+          "text": "Week 5. You lost to Mr. Steinfeld & Sons, 103.38 to 121.62. A win there would have made you the 2nd seed, with a bye.",
           "template": false,
           "data": {
             "game": {
-              "week": 13,
+              "week": 5,
               "opponent": {
-                "roster_id": 5,
-                "team": "Lieutenant Dan's Legs",
-                "manager": "DumpsterFiresRUs"
+                "roster_id": 4,
+                "team": "Mr. Steinfeld & Sons",
+                "manager": "justinjjoo"
               },
-              "score": 80.96,
-              "opponent_score": 98.12,
+              "score": 103.38,
+              "opponent_score": 121.62,
               "won": false,
-              "week_median": 90.67
+              "week_median": 114.69
             },
             "seed": 3,
             "seed_if_won": 2,
@@ -10009,8 +10076,8 @@
         },
         {
           "id": "M8",
-          "title": "The points left sitting",
-          "text": "With the best lineup each week, you go 11-3, not 8-6. 223.1 points sat on your bench. The best lineup wins 3 of those losses.",
+          "title": "The lineup that never was",
+          "text": "With the best lineup each week, you finish 11-3, not 8-6. You left 223.1 points on the bench. 3 of your losses turn into wins.",
           "template": false,
           "data": {
             "best_lineup_wins": 11,
@@ -10023,27 +10090,12 @@
         },
         {
           "id": "M9",
-          "title": "The auction that held up",
-          "text": "You paid $46 for Jonathan Taylor, and he scored 334.4 starter points. Trey McBride, for $25, finished TE1 by points. Both stayed.",
+          "title": "The tight end paid off",
+          "text": "You paid $25 for Trey McBride. He finished TE1 by points, with 242.9 starter points. Travis Hunter, for $5, scored 14.2 and was dropped.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "6813",
-                  "name": "Jonathan Taylor",
-                  "position": "RB",
-                  "nfl_team": "IND"
-                },
-                "round": 3,
-                "pick": 7,
-                "price": 46,
-                "starter_points": 334.4,
-                "cost_rank": 10,
-                "points_rank": 2,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "8130",
@@ -10072,6 +10124,21 @@
                 "starter_points": 167.9,
                 "cost_rank": 17,
                 "points_rank": 13,
+                "fate": "stayed"
+              },
+              {
+                "player": {
+                  "player_id": "6801",
+                  "name": "Tee Higgins",
+                  "position": "WR",
+                  "nfl_team": "CIN"
+                },
+                "round": 4,
+                "pick": 5,
+                "price": 34,
+                "starter_points": 166.4,
+                "cost_rank": 11,
+                "points_rank": 14,
                 "fate": "stayed"
               }
             ],
@@ -10127,7 +10194,7 @@
         {
           "id": "M10",
           "title": "The one that got away",
-          "text": "Week 4, you dropped Dak Prescott. He scored 247.12 starter points for Super Lamario Bros and TOP HEAVY. You added Jaxson Dart that same week.",
+          "text": "Week 4, you dropped Dak Prescott. He scored 247.12 starter points for Super Lamario Bros and TOP HEAVY. Jaxson Dart, same week, gave you 104.08.",
           "template": false,
           "data": {
             "adds": 37,
@@ -10272,8 +10339,8 @@
         },
         {
           "id": "M11",
-          "title": "The week 4 deal",
-          "text": "You made 3 trades. In week 4, Mr. Steinfeld & Sons got De'Von Achane and 479.2 starter points. You got 109.3. No trade hurt more.",
+          "title": "The deal that got away",
+          "text": "You made 3 trades. The week 4 deal hurt most. Mr. Steinfeld & Sons got 479.2 starter points from it, and you got 109.3.",
           "template": false,
           "data": {
             "trades": [
@@ -10560,8 +10627,8 @@
         },
         {
           "id": "M12",
-          "title": "Jonathan Taylor, every single week",
-          "text": "17 weeks on your roster, the most of any player. He never left. He scored 334.4 starter points, the most on the team.",
+          "title": "The one who never left",
+          "text": "Jonathan Taylor stayed on your roster for 17 weeks, the most of any player. He gave you 334.4 starter points, the most on the team.",
           "template": false,
           "data": {
             "ride": {
@@ -10582,8 +10649,8 @@
         },
         {
           "id": "M13",
-          "title": "Nobody stopped you",
-          "text": "You came in as the 3rd seed. Lil Fridge fell, then To Infinity and Bijan. The final went 143.92 to 80.04 over Pukachu. The crown was yours.",
+          "title": "Champions of Cornerstone League",
+          "text": "The 3rd seed. You beat Lil Fridge 115.8 to 80.8. Then To Infinity and Bijan, 124.5 to 106.96. The final: 143.92 to 80.04 over Pukachu.",
           "template": false,
           "data": {
             "bracket": "winners",
@@ -10634,8 +10701,8 @@
         },
         {
           "id": "M14",
-          "title": "The week the roof came off",
-          "text": "Your best week hit 174.28 points, against a league average of 140.87.",
+          "title": "One week above them all",
+          "text": "Your highest week reached 174.28 points, the highest week in the league, against a league average of 140.87.",
           "template": false,
           "data": {
             "stat": "best_week",
@@ -10706,8 +10773,8 @@
       "cards": [
         {
           "id": "M1",
-          "title": "The points came, the wins didn't",
-          "text": "You went 6-8 and took the 9th seed. You scored 1,522 points, 5th in the league. You finished 7th of 12.",
+          "title": "The points came, the wins lagged",
+          "text": "You went 6-8, the 9th seed. You scored 1,522 points, 5th in points for. Woody's World finished 7th.",
           "template": false,
           "data": {
             "wins": 6,
@@ -10723,7 +10790,7 @@
         {
           "id": "M2",
           "title": "The peak and the floor",
-          "text": "Week 7. You put up 152.52 against Tet2 Holiday. In week 13, you lost to toot toot with 86.86. Your lowest mark.",
+          "text": "In week 7, you put up 152.52 against Tet2 Holiday. Week 13 brought 86.86, a loss to toot toot. That one stung.",
           "template": false,
           "data": {
             "best": {
@@ -10924,8 +10991,8 @@
         },
         {
           "id": "M3",
-          "title": "The biggest day of your season",
-          "text": "Week 12, Jahmyr Gibbs scored 49.9, your most from one player this season. Lil Fridge still won, 140.26 to 118.72. Some days one man is not enough.",
+          "title": "Week 12 belonged to Gibbs",
+          "text": "Jahmyr Gibbs scored 49.9 in week 12, your best by one player. You lost to Lil Fridge 118.72 to 140.26. It was not enough.",
           "template": false,
           "data": {
             "player": {
@@ -10951,8 +11018,8 @@
         },
         {
           "id": "M4",
-          "title": "The close ones slipped away",
-          "text": "You lost 3 games by less than 10 points. You won only 1. When it got lopsided, you won 4 by 20 points or more.",
+          "title": "Wide margins, both ways",
+          "text": "Inside 10 points, you won 1. Inside that margin, you lost 3. By 20 or more, you won 4. You lost 3 by that much too.",
           "template": false,
           "data": {
             "narrow_wins": 1,
@@ -10963,8 +11030,8 @@
         },
         {
           "id": "M5",
-          "title": "The schedule had a say",
-          "text": "Against every team each week, you went 87-67. 1,487 points came against you, the 3rd most in the league. That is a heavy load.",
+          "title": "Same roster, a different road",
+          "text": "You faced 1,487 points, the 3rd most in the league. With the schedule of Tet2 Holiday, you would have gone 10-4. Same team. Different weeks.",
           "template": false,
           "data": {
             "all_play_wins": 87,
@@ -10993,8 +11060,8 @@
         },
         {
           "id": "M6",
-          "title": "The ones that slipped away",
-          "text": "You had 7 bad breaks. In week 9, you lost by 0.14. That one still hurts. You lost as the favorite 5 times.",
+          "title": "Favored, and still beaten",
+          "text": "You had 7 bad breaks, 5 of them as the favorite. In week 9, you lost to Hooked on BoNix by 0.14.",
           "template": false,
           "data": {
             "count": 7,
@@ -11045,7 +11112,9 @@
                 "projection": 117.18,
                 "opponent_projection": 112.06,
                 "week_median": 101.87,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -11070,7 +11139,9 @@
                 "projection": 112.65,
                 "opponent_projection": 113.32,
                 "week_median": 115.24,
-                "kinds": ["collapse"],
+                "kinds": [
+                  "collapse"
+                ],
                 "collapse": {
                   "chance": 0.9582309514174095,
                   "kickoff": "2025-09-28T16:25:00-04:00",
@@ -11164,7 +11235,9 @@
                 "projection": 118.89,
                 "opponent_projection": 112.51,
                 "week_median": 109.95,
-                "kinds": ["early_exit"],
+                "kinds": [
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -11207,7 +11280,9 @@
                 "projection": 108.97,
                 "opponent_projection": 116.8,
                 "week_median": 108.96,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -11232,7 +11307,10 @@
                 "projection": 123.27,
                 "opponent_projection": 93.33,
                 "week_median": 101.45,
-                "kinds": ["one_score_loss", "lost_as_favorite"],
+                "kinds": [
+                  "one_score_loss",
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -11257,7 +11335,9 @@
                 "projection": 125.01,
                 "opponent_projection": 106.34,
                 "week_median": 101.37,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -11282,7 +11362,10 @@
                 "projection": 120.96,
                 "opponent_projection": 119.57,
                 "week_median": 102.16,
-                "kinds": ["lost_as_favorite", "above_median_loss"],
+                "kinds": [
+                  "lost_as_favorite",
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -11307,7 +11390,10 @@
                 "projection": 117.41,
                 "opponent_projection": 107.48,
                 "week_median": 90.67,
-                "kinds": ["lost_as_favorite", "early_exit"],
+                "kinds": [
+                  "lost_as_favorite",
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -11335,32 +11421,9 @@
           }
         },
         {
-          "id": "M7",
-          "title": "One win from the playoffs",
-          "text": "Week 12, against Lil Fridge. It ended 118.72 to 140.26. A win would have made you the 6th seed, not the 9th. You stayed out.",
-          "template": false,
-          "data": {
-            "game": {
-              "week": 12,
-              "opponent": {
-                "roster_id": 12,
-                "team": "Lil Fridge",
-                "manager": "TeamJu"
-              },
-              "score": 118.72,
-              "opponent_score": 140.26,
-              "won": false,
-              "week_median": 102.16
-            },
-            "seed": 9,
-            "seed_if_won": 6,
-            "line": "playoffs"
-          }
-        },
-        {
           "id": "M8",
-          "title": "The points that sat",
-          "text": "The best lineup each week goes 10-4, not 6-8. In week 13, you lost by 4.08. Kyle Monangai scored 19 on the bench.",
+          "title": "The lineup left on the bench",
+          "text": "Your best lineup would have gone 10-4, not 6-8. Week 13, you lost to toot toot by 4.08. Kyle Monangai scored 19 on the bench.",
           "template": false,
           "data": {
             "best_lineup_wins": 10,
@@ -11395,27 +11458,12 @@
         },
         {
           "id": "M9",
-          "title": "The big money landed",
-          "text": "Christian McCaffrey went for $64 and finished RB1 by points. Rhamondre Stevenson came for $1 and gave you 79.3 starter points.",
+          "title": "The dollar that paid off",
+          "text": "You drafted Rhamondre Stevenson for $1. He gave you 79.3 starter points. Joe Burrow went for $24 and scored 15.86 starter points.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "4034",
-                  "name": "Christian McCaffrey",
-                  "position": "RB",
-                  "nfl_team": "SF"
-                },
-                "round": 2,
-                "pick": 3,
-                "price": 64,
-                "starter_points": 356.9,
-                "cost_rank": 3,
-                "points_rank": 1,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "7611",
@@ -11444,6 +11492,21 @@
                 "starter_points": 63.6,
                 "cost_rank": 29,
                 "points_rank": 9,
+                "fate": "traded"
+              },
+              {
+                "player": {
+                  "player_id": "5846",
+                  "name": "DK Metcalf",
+                  "position": "WR",
+                  "nfl_team": "PIT"
+                },
+                "round": 6,
+                "pick": 6,
+                "price": 14,
+                "starter_points": 51.6,
+                "cost_rank": 24,
+                "points_rank": 20,
                 "fate": "traded"
               }
             ],
@@ -11498,8 +11561,8 @@
         },
         {
           "id": "M10",
-          "title": "The dollar quarterback",
-          "text": "Week 12, $1, Trevor Lawrence. He gave you 140.6 points in 5 starts. You dropped Rico Dowdle. He scored 150 for toot toot.",
+          "title": "The quarterback off the wire",
+          "text": "Week 12. Trevor Lawrence for $1. He gave you 140.6 points in 5 starts. Rico Dowdle, dropped in week 4, scored 150 for toot toot.",
           "template": false,
           "data": {
             "adds": 47,
@@ -11639,8 +11702,8 @@
         },
         {
           "id": "M11",
-          "title": "The one deal",
-          "text": "Week 4. Jahmyr Gibbs, Ladd McConkey and Kyle Pitts Sr. came your way. They gave you 471.3 starter points. Lil Fridge got 348.7.",
+          "title": "Your only deal",
+          "text": "Week 4. Jahmyr Gibbs, Ladd McConkey and Kyle Pitts Sr. came in. They gave you 471.3 starter points after it. Lil Fridge got 348.7.",
           "template": false,
           "data": {
             "trades": [
@@ -11736,8 +11799,8 @@
         },
         {
           "id": "M12",
-          "title": "Never let him go",
-          "text": "Christian McCaffrey stayed on your roster for 17 weeks, the most of any player. He scored 356.9 starter points, the most on the team.",
+          "title": "He never left",
+          "text": "Christian McCaffrey stayed on your roster for 17 weeks, the most of any player. He gave you 356.9 starter points, the most on the team.",
           "template": false,
           "data": {
             "ride": {
@@ -11758,8 +11821,8 @@
         },
         {
           "id": "M13",
-          "title": "Finishing the job anyway",
-          "text": "You came in as the 9th seed. You beat Lieutenant Dan's Legs 158.9 to 137.92. Then Super Lamario Bros, 137.96 to 94.54. You finished 7th.",
+          "title": "You kept swinging",
+          "text": "The 9th seed, in the toilet bowl. Week 15: you beat Lieutenant Dan's Legs with 158.9. Then a 137.96 win for 7th place.",
           "template": false,
           "data": {
             "bracket": "losers",
@@ -11797,8 +11860,8 @@
         },
         {
           "id": "M14",
-          "title": "The breaks kept coming",
-          "text": "You took 7 bad breaks, against a league average of 4.42. No team in the league had more.",
+          "title": "The bounces went the other way",
+          "text": "You took 7 bad breaks, the most in the league, against a league average of 4.42. Each one hurt.",
           "template": false,
           "data": {
             "stat": "bad_breaks",
@@ -11869,8 +11932,8 @@
       "cards": [
         {
           "id": "M1",
-          "title": "Middle of the pack",
-          "text": "You went 8-6 in the regular season, the 5th seed. You scored 1,427 points, 8th in points for. The record held up. You finished 5th of 12.",
+          "title": "8-6 and the 5th seed",
+          "text": "You scored 1,427 points, 8th in points for. You made them count. You finished 5th of 12.",
           "template": false,
           "data": {
             "wins": 8,
@@ -11886,7 +11949,7 @@
         {
           "id": "M2",
           "title": "The peak and the floor",
-          "text": "You hit 139 against Hooked on BoNix in week 2. In week 8, you scored 63.62 and lost to Lieutenant Dan's Legs. That was the floor.",
+          "text": "In week 2, you hung 139 on Hooked on BoNix. Week 8 was the floor: 63.62 in a loss to Lieutenant Dan's Legs.",
           "template": false,
           "data": {
             "best": {
@@ -12087,8 +12150,8 @@
         },
         {
           "id": "M3",
-          "title": "The day the ceiling broke",
-          "text": "Week 2. Amon-Ra St. Brown scored 34.7. No one scored more for you this season. You beat Hooked on BoNix 139 to 67.6.",
+          "title": "Amon-Ra St. Brown's big week",
+          "text": "Week 2. Amon-Ra St. Brown scored 34.7. No player scored more for you this season. You beat Hooked on BoNix 139 to 67.6.",
           "template": false,
           "data": {
             "player": {
@@ -12114,8 +12177,8 @@
         },
         {
           "id": "M4",
-          "title": "The tight ones went your way",
-          "text": "You won 3 games by less than 10 points. You lost only 1. The blowouts told another story: 5 losses by 20 points or more.",
+          "title": "Where the margins lived",
+          "text": "You won 3 close games and lost 1. You won 3 blowouts and lost 5. The wide ones hurt.",
           "template": false,
           "data": {
             "narrow_wins": 3,
@@ -12127,7 +12190,7 @@
         {
           "id": "M5",
           "title": "The schedule you drew",
-          "text": "Against every team each week, you went 74-80. With the schedule of Lil Fridge, you would have gone 9-5. Same team, another story.",
+          "text": "With the schedule of Lil Fridge, you would have gone 9-5. With the schedule of To Infinity and Bijan, 5-9. Same team. Different weeks.",
           "template": false,
           "data": {
             "all_play_wins": 74,
@@ -12156,8 +12219,8 @@
         },
         {
           "id": "M6",
-          "title": "The weeks that bit back",
-          "text": "In week 1, Isiah Pacheco scored 3.8. In week 7, you scored 111.72 and still lost. Tyler Warren scored 2.7 in a week 14 win.",
+          "title": "The losses that stung",
+          "text": "In week 1, Isiah Pacheco exited early with 3.8. You scored 111.72 in week 7 and still lost. That one stung.",
           "template": false,
           "data": {
             "count": 2,
@@ -12193,7 +12256,9 @@
                 "projection": 112.14,
                 "opponent_projection": 118.72,
                 "week_median": 97.33,
-                "kinds": ["early_exit"],
+                "kinds": [
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -12236,7 +12301,9 @@
                 "projection": 102.77,
                 "opponent_projection": 105.51,
                 "week_median": 109.95,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -12261,7 +12328,9 @@
                 "projection": 111.17,
                 "opponent_projection": 110.15,
                 "week_median": 92.11,
-                "kinds": ["early_exit"],
+                "kinds": [
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -12290,50 +12359,35 @@
         },
         {
           "id": "M7",
-          "title": "Where the bye slipped away",
-          "text": "Week 1. You lost to Pukachu, 85.46 to 105.48. A win there would have made you the 1st seed, not the 5th, with a bye.",
+          "title": "One loss, one seed line",
+          "text": "Week 5. Woody's World won 125.18 to 97.84. A win would have made you the 2nd seed, not the 5th. It would have moved you into a bye.",
           "template": false,
           "data": {
             "game": {
-              "week": 1,
+              "week": 5,
               "opponent": {
-                "roster_id": 1,
-                "team": "Pukachu",
-                "manager": "tjhong0104"
+                "roster_id": 9,
+                "team": "Woody's World",
+                "manager": "dkim475"
               },
-              "score": 85.46,
-              "opponent_score": 105.48,
+              "score": 97.84,
+              "opponent_score": 125.18,
               "won": false,
-              "week_median": 97.33
+              "week_median": 114.69
             },
             "seed": 5,
-            "seed_if_won": 1,
+            "seed_if_won": 2,
             "line": "bye"
           }
         },
         {
           "id": "M9",
-          "title": "The auction, told back",
-          "text": "Amon-Ra St. Brown finished WR3 by points. Lamar Jackson went QB1 by price and QB12 by points. James Conner, paid $24, finished RB47.",
+          "title": "Bargains and big bills",
+          "text": "Jake Ferguson went for $1 and finished TE5. Lamar Jackson: QB1 by price, QB12 by points. James Conner went for $24 and finished RB47.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "4866",
-                  "name": "Saquon Barkley",
-                  "position": "RB",
-                  "nfl_team": "PHI"
-                },
-                "round": 1,
-                "pick": 1,
-                "price": 62,
-                "starter_points": 213.8,
-                "cost_rank": 5,
-                "points_rank": 13,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "4881",
@@ -12362,6 +12416,21 @@
                 "starter_points": 121.7,
                 "cost_rank": 4,
                 "points_rank": 3,
+                "fate": "traded"
+              },
+              {
+                "player": {
+                  "player_id": "8110",
+                  "name": "Jake Ferguson",
+                  "position": "TE",
+                  "nfl_team": "DAL"
+                },
+                "round": 12,
+                "pick": 3,
+                "price": 1,
+                "starter_points": 67.9,
+                "cost_rank": 16,
+                "points_rank": 5,
                 "fate": "traded"
               }
             ],
@@ -12416,8 +12485,8 @@
         },
         {
           "id": "M10",
-          "title": "The free agent who delivered",
-          "text": "Week 11. Michael Wilson, off the wire. He gave you 123.1 starter points in 7 starts. You won 11 waiver bids and lost 19.",
+          "title": "The free agent who answered",
+          "text": "Week 11. You added Michael Wilson. He gave you 123.1 starter points in 7 starts. You dropped Seattle Seahawks in week 6, then they scored 115.",
           "template": false,
           "data": {
             "adds": 43,
@@ -12562,8 +12631,8 @@
         },
         {
           "id": "M11",
-          "title": "The one that got away",
-          "text": "You made 4 trades. Week 7 was the one that hurt. Kareem Hunt gave Lil Fridge 79.2 starter points. Marquise Brown gave you 0.",
+          "title": "The deal that went one way",
+          "text": "In week 7, Kareem Hunt went to Lil Fridge for Marquise Brown. Brown gave you 0 starter points. Hunt gave them 79.2.",
           "template": false,
           "data": {
             "trades": [
@@ -12863,8 +12932,8 @@
         },
         {
           "id": "M12",
-          "title": "One name, every week",
-          "text": "Saquon Barkley stayed on your roster for 17 weeks, the most of any player. He scored 213.8 starter points, the most on the team.",
+          "title": "He never left",
+          "text": "Saquon Barkley stayed on your roster for 17 weeks, the most of any player. He gave you 213.8 starter points, the most on the team.",
           "template": false,
           "data": {
             "ride": {
@@ -12885,8 +12954,8 @@
         },
         {
           "id": "M13",
-          "title": "One loss, then one last win",
-          "text": "Mr. Steinfeld & Sons beat you 98.12 to 69.26. Then you beat Lil Fridge, 142.46 to 132.3. You came in 5th and finished 5th.",
+          "title": "Knocked down, then back up",
+          "text": "The 5th seed. Week 15: Mr. Steinfeld & Sons held you to 69.26. Then you beat Lil Fridge, 142.46 to 132.3. You finished 5th.",
           "template": false,
           "data": {
             "bracket": "winners",
@@ -12924,8 +12993,8 @@
         },
         {
           "id": "M14",
-          "title": "The breaks went your way",
-          "text": "You took only 2 bad breaks, the fewest in the league, against a league average of 4.42.",
+          "title": "The bounces went your way",
+          "text": "You took only 2 bad breaks, against a league average of 4.42.",
           "template": false,
           "data": {
             "stat": "bad_breaks",
@@ -12996,7 +13065,7 @@
       "cards": [
         {
           "id": "M1",
-          "title": "The year that never turned",
+          "title": "The long way through",
           "text": "You went 5-9 in the regular season, the 10th seed. You scored 1,374 points. You finished 9th of 12.",
           "template": false,
           "data": {
@@ -13012,8 +13081,8 @@
         },
         {
           "id": "M2",
-          "title": "Your best week, still a loss",
-          "text": "Week 13, you put up 119.08. To Infinity and Bijan scored 129.14. Your lowest week came in week 3: 72.72 against Lieutenant Dan's Legs.",
+          "title": "Your best week still lost",
+          "text": "Week 13. You put up 119.08. To Infinity and Bijan answered with 129.14. Your lowest came in week 3: 72.72 against Lieutenant Dan's Legs.",
           "template": false,
           "data": {
             "best": {
@@ -13214,8 +13283,8 @@
         },
         {
           "id": "M3",
-          "title": "Drake Maye's biggest day",
-          "text": "In week 17, Drake Maye scored 32.44 for you. No player of yours scored more this season. You beat Lieutenant Dan's Legs 94.94 to 88.26.",
+          "title": "The best day came last",
+          "text": "Week 17. Drake Maye scored 32.44, the most by one of your players this season. He saved his best for last. You beat Lieutenant Dan's Legs 94.94 to 88.26.",
           "template": false,
           "data": {
             "player": {
@@ -13241,8 +13310,8 @@
         },
         {
           "id": "M4",
-          "title": "Tight games, wide games",
-          "text": "You won 2 games by less than 10 points. You lost 2 more just as close. By 20 points or more, you lost 5.",
+          "title": "Close ones, and the rest",
+          "text": "Within 10 points, you won 2. You lost 2 the same way. By 20 points or more, you lost 5. You won 2 like that.",
           "template": false,
           "data": {
             "narrow_wins": 2,
@@ -13253,8 +13322,8 @@
         },
         {
           "id": "M5",
-          "title": "The schedule had other plans",
-          "text": "You faced 1,526 points, the most in the league. With the schedule of Super Lamario Bros, you would have gone 8-6. Same team, different weeks.",
+          "title": "The schedule that hit back",
+          "text": "1,526 points came at you, the league's most. With the schedule of Super Lamario Bros, you would have gone 8-6. Same team. Different weeks.",
           "template": false,
           "data": {
             "all_play_wins": 61,
@@ -13283,8 +13352,8 @@
         },
         {
           "id": "M6",
-          "title": "The weeks that got away",
-          "text": "You had 5 bad breaks. Week 13, you scored 119.08 and still lost. In week 14, you were the favorite and lost in an upset.",
+          "title": "Good scores, wrong weeks",
+          "text": "You had 5 bad breaks. In week 13, you scored 119.08 and still lost. In week 14, favored, you lost in an upset.",
           "template": false,
           "data": {
             "count": 5,
@@ -13325,7 +13394,9 @@
                 "projection": 101.03,
                 "opponent_projection": 114.99,
                 "week_median": 94.87,
-                "kinds": ["early_exit"],
+                "kinds": [
+                  "early_exit"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [
@@ -13368,7 +13439,9 @@
                 "projection": 87.14,
                 "opponent_projection": 118.97,
                 "week_median": 98.15,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -13393,7 +13466,10 @@
                 "projection": 108.42,
                 "opponent_projection": 99.21,
                 "week_median": 101.37,
-                "kinds": ["lost_as_favorite", "above_median_loss"],
+                "kinds": [
+                  "lost_as_favorite",
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -13418,7 +13494,9 @@
                 "projection": 109.32,
                 "opponent_projection": 117.78,
                 "week_median": 90.67,
-                "kinds": ["above_median_loss"],
+                "kinds": [
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -13443,7 +13521,10 @@
                 "projection": 106.15,
                 "opponent_projection": 104.65,
                 "week_median": 92.11,
-                "kinds": ["lost_as_favorite", "above_median_loss"],
+                "kinds": [
+                  "lost_as_favorite",
+                  "above_median_loss"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -13454,8 +13535,8 @@
         },
         {
           "id": "M8",
-          "title": "Left on the bench",
-          "text": "Week 13. To Infinity and Bijan won by 10.06. Tyler Allgeier scored 12.5 on the bench. The best lineup would have gone 6-8, not 5-9.",
+          "title": "The points that sat",
+          "text": "In week 13, you lost to To Infinity and Bijan by 10.06. Tyler Allgeier scored 12.5 on the bench. Chimere Dike scored -0.6 as a starter.",
           "template": false,
           "data": {
             "best_lineup_wins": 6,
@@ -13490,27 +13571,12 @@
         },
         {
           "id": "M9",
-          "title": "A dollar that paid off",
-          "text": "You paid $1 for Drake Maye. He scored 316.48 starter points. You paid $68 for CeeDee Lamb. He scored 30.2, then was traded away.",
+          "title": "The $3 tight end",
+          "text": "You paid $3 for Travis Kelce, and he finished TE4 by points. CeeDee Lamb, at $68, gave you 30.2 starter points. The big bid missed.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "11564",
-                  "name": "Drake Maye",
-                  "position": "QB",
-                  "nfl_team": "NE"
-                },
-                "round": 11,
-                "pick": 5,
-                "price": 1,
-                "starter_points": 316.48,
-                "cost_rank": 13,
-                "points_rank": 2,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "1466",
@@ -13540,6 +13606,21 @@
                 "cost_rank": 18,
                 "points_rank": 18,
                 "fate": "stayed"
+              },
+              {
+                "player": {
+                  "player_id": "12514",
+                  "name": "Emeka Egbuka",
+                  "position": "WR",
+                  "nfl_team": "TB"
+                },
+                "round": 3,
+                "pick": 5,
+                "price": 18,
+                "starter_points": 101.1,
+                "cost_rank": 21,
+                "points_rank": 15,
+                "fate": "traded"
               }
             ],
             "worst": [
@@ -13593,8 +13674,8 @@
         },
         {
           "id": "M10",
-          "title": "One kept, one let go",
-          "text": "Week 2: $15 for Tyler Allgeier. He gave you 53.6 starter points. You dropped Trevor Lawrence in week 7. He scored 140.6 for Woody's World.",
+          "title": "The one that got away",
+          "text": "You made 11 adds and won 9 waiver bids. You dropped Trevor Lawrence in week 7. He scored 140.6 starter points for Woody's World.",
           "template": false,
           "data": {
             "adds": 11,
@@ -13734,8 +13815,8 @@
         },
         {
           "id": "M11",
-          "title": "The swap that hurt",
-          "text": "You made 3 trades. Week 7: Bucky Irving went to Pukachu for Matthew Golden and Jordan Mason. Pukachu got 50.7 starter points. You got 16.4.",
+          "title": "The swap that favored Pukachu",
+          "text": "In week 7, Bucky Irving went to Pukachu for Matthew Golden and Jordan Mason. He gave them 50.7 starter points, and you got 16.4.",
           "template": false,
           "data": {
             "trades": [
@@ -14022,8 +14103,8 @@
         },
         {
           "id": "M12",
-          "title": "He never left",
-          "text": "Drake Maye stayed on your roster for 17 weeks, the most of any player. He scored 316.48 starter points, the most on the team.",
+          "title": "The one who stayed",
+          "text": "Drake Maye stayed on your roster for 17 weeks, the most of any player. He gave you 316.48 starter points, the most on the team.",
           "template": false,
           "data": {
             "ride": {
@@ -14044,8 +14125,8 @@
         },
         {
           "id": "M13",
-          "title": "A climb out of the bowl",
-          "text": "Week 15 opened with a loss to Super Lamario Bros. Then toot toot fell, 102.5 to 70. You beat Lieutenant Dan's Legs for 9th place.",
+          "title": "A finish with some fight",
+          "text": "Week 15, Super Lamario Bros hit you for 142.8. Then toot toot fell, 102.5 to 70. In week 17, you took 9th place.",
           "template": false,
           "data": {
             "bracket": "losers",
@@ -14096,8 +14177,8 @@
         },
         {
           "id": "M14",
-          "title": "You stood by your roster",
-          "text": "You made 17 transactions, against a league average of 39.33.",
+          "title": "You kept the phone down",
+          "text": "You made 17 transactions, against a league average of 39.33. You trusted the roster you built.",
           "template": false,
           "data": {
             "stat": "transactions",
@@ -14168,8 +14249,8 @@
       "cards": [
         {
           "id": "M1",
-          "title": "Winning with less",
-          "text": "You went 8-6 and took the 6th seed. You scored 1,336 points. That ranked 11th of 12. Still, you finished 6th of 12.",
+          "title": "Finished 6th of 12",
+          "text": "You went 8-6 and took the 6th seed. You scored 1,336 points, 11th in points for. The wins came anyway.",
           "template": false,
           "data": {
             "wins": 8,
@@ -14184,8 +14265,8 @@
         },
         {
           "id": "M2",
-          "title": "Wins at the top and bottom",
-          "text": "In week 12, you put 140.26 on Woody's World. In week 10, you scored 64.32, your lowest. Lieutenant Dan's Legs scored 62.22. You still won.",
+          "title": "The peak and the floor",
+          "text": "Week 12, you hit 140.26 against Woody's World. Your lowest came in week 10. You still beat Lieutenant Dan's Legs, 64.32 to 62.22.",
           "template": false,
           "data": {
             "best": {
@@ -14386,8 +14467,8 @@
         },
         {
           "id": "M3",
-          "title": "Brock Bowers took the stage",
-          "text": "In week 9, Brock Bowers scored 37.3, the most by one player for you this season. You beat Mr. Steinfeld & Sons 127.14 to 105.82.",
+          "title": "Brock Bowers breaks loose",
+          "text": "In week 9, Brock Bowers scored 37.3. Nobody on your team topped it this season. You beat Mr. Steinfeld & Sons 127.14 to 105.82.",
           "template": false,
           "data": {
             "player": {
@@ -14413,7 +14494,7 @@
         },
         {
           "id": "M4",
-          "title": "The close ones went your way",
+          "title": "Nothing close got away",
           "text": "You won 2 games by less than 10 points. You won 4 games by 20 points or more. You lost 4 the same way.",
           "template": false,
           "data": {
@@ -14426,7 +14507,7 @@
         {
           "id": "M5",
           "title": "Other schedules, other seasons",
-          "text": "With the schedule of toot toot, you would have gone 8-6. With the schedule of To Infinity and Bijan, 3-11. Same team. Different season.",
+          "text": "Wins if you played everyone: 58-96. With the schedule of toot toot, 8-6. With the schedule of To Infinity and Bijan, 3-11.",
           "template": false,
           "data": {
             "all_play_wins": 58,
@@ -14456,7 +14537,7 @@
         {
           "id": "M6",
           "title": "Favored, and beaten anyway",
-          "text": "3 bad breaks, all as the favorite. TOP HEAVY won the upset, 129.38 to 69.3. The projections said otherwise.",
+          "text": "You had 3 bad breaks, each a loss as the favorite. TOP HEAVY won in an upset, 129.38 to 69.3. It was not close.",
           "template": false,
           "data": {
             "count": 3,
@@ -14487,7 +14568,9 @@
                 "projection": 116.24,
                 "opponent_projection": 109.18,
                 "week_median": 97.33,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -14512,7 +14595,9 @@
                 "projection": 114.54,
                 "opponent_projection": 110.14,
                 "week_median": 101.87,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -14537,7 +14622,9 @@
                 "projection": 106.99,
                 "opponent_projection": 104.24,
                 "week_median": 115.24,
-                "kinds": ["lost_as_favorite"],
+                "kinds": [
+                  "lost_as_favorite"
+                ],
                 "collapse": null,
                 "chances": [],
                 "lost_starters": [],
@@ -14548,8 +14635,8 @@
         },
         {
           "id": "M7",
-          "title": "The game that moved everything",
-          "text": "Week 5, against Pukachu. You lost 94.5 to 115.74. A win would have made you the 1st seed, not the 6th, with a bye.",
+          "title": "One game from the bye",
+          "text": "Week 5. Pukachu won, 115.74 to 94.5. A win would have made you the 1st seed, not the 6th, with a bye.",
           "template": false,
           "data": {
             "game": {
@@ -14571,27 +14658,12 @@
         },
         {
           "id": "M9",
-          "title": "The bargain bin delivered",
-          "text": "You paid $1 for Stefon Diggs. He gave you 145.1 starter points. Terry McLaurin, paid $25, scored 68.4.",
+          "title": "A dollar well spent",
+          "text": "You paid $1 for Stefon Diggs. He gave you 145.1 starter points. Terry McLaurin went for $25 and finished WR44 by points.",
           "template": false,
           "data": {
             "draft_type": "auction",
             "best": [
-              {
-                "player": {
-                  "player_id": "6904",
-                  "name": "Jalen Hurts",
-                  "position": "QB",
-                  "nfl_team": "PHI"
-                },
-                "round": 2,
-                "pick": 8,
-                "price": 30,
-                "starter_points": 305.06,
-                "cost_rank": 3,
-                "points_rank": 6,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "2449",
@@ -14621,6 +14693,21 @@
                 "cost_rank": 1,
                 "points_rank": 7,
                 "fate": "stayed"
+              },
+              {
+                "player": {
+                  "player_id": "9221",
+                  "name": "Jahmyr Gibbs",
+                  "position": "RB",
+                  "nfl_team": "DET"
+                },
+                "round": 1,
+                "pick": 2,
+                "price": 67,
+                "starter_points": 69.0,
+                "cost_rank": 2,
+                "points_rank": 4,
+                "fate": "traded"
               }
             ],
             "worst": [
@@ -14675,7 +14762,7 @@
         {
           "id": "M10",
           "title": "The one that got away",
-          "text": "You dropped Justin Herbert in week 1. He scored 137.54 starter points for Pukachu. In week 8, you added Christian Watson as a free agent.",
+          "text": "Week 1, you dropped Justin Herbert. He scored 137.54 starter points for Pukachu. In week 8 you added Christian Watson for 55.3 starter points.",
           "template": false,
           "data": {
             "adds": 24,
@@ -14815,8 +14902,8 @@
         },
         {
           "id": "M11",
-          "title": "The deal that hurt most",
-          "text": "Week 11, Matthew Stafford and Travis Etienne Jr. went to Lieutenant Dan's Legs for Ashton Jeanty. They got 260.04 starter points. You got 86.9.",
+          "title": "The Jeanty deal",
+          "text": "You made 4 trades. Week 11 brought Ashton Jeanty and 86.9 starter points. Lieutenant Dan's Legs got Matthew Stafford, Travis Etienne Jr. and 260.04 starter points.",
           "template": false,
           "data": {
             "trades": [
@@ -15125,8 +15212,8 @@
         },
         {
           "id": "M12",
-          "title": "He never left",
-          "text": "Jalen Hurts stayed on your roster for 17 weeks, the most of any player. He scored 305.06 starter points, the most on the team.",
+          "title": "Jalen Hurts never left",
+          "text": "17 weeks on your roster, the most of any player. He scored 305.06 starter points for you, the most on the team. He stayed. He delivered.",
           "template": false,
           "data": {
             "ride": {
@@ -15147,8 +15234,8 @@
         },
         {
           "id": "M13",
-          "title": "A seat at the table",
-          "text": "You came in as the 6th seed. Tet2 Holiday beat you 115.8 to 80.8. TOP HEAVY took the game for 5th place. You finished 6th.",
+          "title": "The bracket had other plans",
+          "text": "You came in as the 6th seed. Tet2 Holiday beat you 115.8 to 80.8. Then TOP HEAVY won 142.46 to 132.3. You finished 6th.",
           "template": false,
           "data": {
             "bracket": "winners",
@@ -15186,12 +15273,12 @@
         },
         {
           "id": "M14",
-          "title": "Winning past the math",
-          "text": "You finished 2.73 wins over the all-play pace, against a league average of 0. More wins than the scores promised.",
+          "title": "Wins the scoreboard never promised",
+          "text": "You won 2.73 more games than your scores earned, against a league average of 0.",
           "template": false,
           "data": {
             "stat": "luck",
-            "label": "The most wins over the all-play pace",
+            "label": "The luckiest team",
             "value": 2.73,
             "league_average": 0.0,
             "league": [

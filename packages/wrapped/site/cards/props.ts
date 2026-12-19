@@ -1,8 +1,9 @@
-import type { Team } from "../schema/wrapped";
+import type { Card, Team } from "../schema/wrapped";
 import type { Avatars } from "./pictures";
 
-export type VizProps<Card> = {
-  card: Card;
+export type VizProps<Shown> = {
+  card: Shown;
+  deck: readonly Card[];
   team: Team | null;
   avatars: Avatars;
   openDeck: (rosterId: number) => void;

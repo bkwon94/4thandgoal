@@ -23,6 +23,7 @@ const HOLD_MS = 200;
 const SWIPE_CLOSE_PX = 140;
 const SWIPE_CLOSE_SPEED = 0.5;
 const WIPE_MS = 420;
+const HINT_MS = 2400;
 
 type Press = {
   id: number;
@@ -114,6 +115,12 @@ export function WrappedPlayer({
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [hold]);
+
+  const [hint, setHint] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => setHint(false), HINT_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   const openDeck = useCallback((rosterId: number) => onDeck(String(rosterId)), [onDeck]);
 
@@ -207,8 +214,8 @@ export function WrappedPlayer({
       <section
         key={card.id}
         className="wr-card"
-        data-tone={looks[index]!.tone}
         data-ground={looks[index]!.ground}
+        data-family={looks[index]!.family}
         data-role={role}
         data-direction={state.direction}
         data-opening={state.run === 0 ? "" : undefined}
@@ -224,8 +231,8 @@ export function WrappedPlayer({
       >
         <CardView
           card={card}
+          deck={deck.cards}
           look={looks[index]!}
-          number={index + 1}
           scope={scope}
           team={deck.team}
           avatars={avatars}
@@ -246,7 +253,6 @@ export function WrappedPlayer({
         data-held={holds.has("press") || holds.has("drag")}
         data-motion={motionOff ? "reduced" : "full"}
         data-ground={looks[state.index]?.ground}
-        data-tone={looks[state.index]?.tone}
         style={{ "--card-ms": `${cardMs}ms` } as CSSProperties}
         onKeyDown={onKeyDown}
       >
@@ -267,6 +273,12 @@ export function WrappedPlayer({
             {leaving && leaving.index !== state.index ? renderCard(leaving.index, "leaving") : null}
             {renderCard(state.index, "current")}
           </div>
+          {hint && state.index === 0 ? (
+            <p className="wr-hint" aria-hidden>
+              <span className="wr-hint-touch">Tap here for the next card</span>
+              <span className="wr-hint-keys">Press → for the next card</span>
+            </p>
+          ) : null}
           <div className="wr-chrome">
             <ol className="wr-bars" aria-label="Cards">
               {deck.cards.map((card, index) => {

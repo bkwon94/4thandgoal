@@ -2,9 +2,10 @@
 
 ## Knows
 
-- `CardView`, the frame of one card: the slab with the kicker and the title, the data, and the text. The data shrinks to fit the card.
-- One part per card id, L1 to L13 and M1 to M14, each with one hero: a rolled number, a cutout headshot, a score bug, a ladder of playoff games, a line of the weekly scores, the win chance at each kickoff of a collapse, or a trade swap. No table has more than 4 rows.
-- The entry motion of each part, as `data-a` and its step. The title stages in the middle of the card, then moves into the slab. A rolled number ends on its exact value.
+- `CardView`, the frame of one card: the scope, the label, the title, the data, and the text. The family and the ground of the card come from its look. The data shrinks to fit the card.
+- One part per card id, L1 to L13 and M1 to M14, in one of 6 families: Path, Chart, Player, Number, Versus, and List. Each card has one hero, marked `data-hero`. No table has more than 4 rows.
+- The motion of each part, as `data-m` and its delay `--d`, 2 to 4 s per card. Reduced motion shows the end state. A rolled number ends on its exact value.
+- The headshot of a player: the large Sleeper picture, then the small one, then the initials.
 
 ## Ports
 
