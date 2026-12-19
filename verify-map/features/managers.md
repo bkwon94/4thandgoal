@@ -1,6 +1,6 @@
 # Managers
 
-The managers index lists each team with its playoff odds. A tap on a row opens its card with the record, the grade, and a link to the manager page, which shows the Season So Far, the roster, and the moves of that team. The smoke run drives this recipe as `Managers`.
+The managers index lists each team with its playoff odds. A tap on a row opens its card with the record, the grade, and a link to the manager page, which shows the Season So Far, the roster, the best adds, the top performers, and the moves of that team. The smoke run drives this recipe as `Managers`.
 
 ## Sub-features
 
@@ -35,7 +35,7 @@ Preconditions:
 
 ## Gotchas
 
-- The name of each row spells the team name with a space between the letters, such as "1 L i l F r i d g e 100%". Use the list as the handle, not the name.
+- The name of each row spells the team name with a space between the letters, such as "1 T e a m N a m e 100%". Use the list as the handle, not the name.
 - The link of a card has the name "Manager page Manager page of" and the team name. Scope each handle of the card to the list "Index List".
 - From 1024 px, a stage beside the list shows the staged row with its own list "Grade Dial" and its own link "Manager page", before any tap. An unscoped handle can match the stage.
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place, with the link "Managers".

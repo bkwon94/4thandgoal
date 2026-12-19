@@ -35,6 +35,7 @@ Preconditions:
 - A season of the past needs no table in `client.toml`: the fetch steps back from the newest league through `previous_league_id`. The tests of a plan pass the year of a finished season of cpc.
 - A season in progress gives the facts up to its last scored week, with no champion and no bottom card.
 - Never commit `wrapped-facts.json`. The last bullet removes it.
-- The read downloads the nflverse schedule into `data/nfl/cache/nflverse/games.csv` when that copy is older than one day. With no network and no copy, the command stops and names the schedule.
+- A build of Wrapped decks of a finished season writes the same `wrapped-facts.json`. Remove the file of that run before this recipe.
+- The read downloads the nflverse schedule into `data/nfl/cache/nflverse/games.csv` when that copy is older than one day. With no network, the read of Sleeper fails first: the output says `Sleeper request failed`, and the exit code is 2. When only `github.com` fails and no copy exists, the command stops and names the schedule.
 - A season in progress has no final place for each manager, and a card with no story yet drops out.
 - The read takes a few seconds and fetches the players file again when its cache under `data/nfl/cache/` is older than one day.
