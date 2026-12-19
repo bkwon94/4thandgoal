@@ -113,7 +113,7 @@ class Upset(BaseModel):
 
 
 class Margins(BaseModel):
-    """L6: the closest game and the biggest blowout of the season."""
+    """L6: the closest game and the biggest blowout of the season. The closest game is never the game of the upset."""
     closest: Game
     biggest: Game
 
@@ -398,10 +398,12 @@ def upset(season: Season) -> Upset | None:
                  upsets=len(found))
 
 
-def margins(season: Season) -> Margins:
-    """The closest game and the biggest blowout of all games of the season, the bracket games too."""
+def margins(season: Season, upset: Upset | None) -> Margins:
+    """The closest game and the biggest blowout of all games of the season, the bracket games too. The closest game is
+    never the game of the upset card, so it takes the next closest then."""
     games = head_to_head_games(season.history, season.last_week, season.names)
-    closest = min(games, key=lambda g: (g.margin, g.week))
+    shown = (upset.week, upset.underdog.roster_id) if upset else None
+    closest = min((g for g in games if (g.week, g.winner_roster_id) != shown), key=lambda g: (g.margin, g.week))
     biggest = max(games, key=lambda g: (g.margin, -g.week))
     return Margins(closest=_game(season, closest.week, closest.winner_roster_id, closest.loser_roster_id),
                    biggest=_game(season, biggest.week, biggest.winner_roster_id, biggest.loser_roster_id))
@@ -553,10 +555,11 @@ def bottom(season: Season, fees: tuple[int, int] | None) -> Bottom | None:
 
 def league_facts(season: Season, *, fees: tuple[int, int] | None = None) -> LeagueFacts:
     """The facts of the data cards of the league deck. `fees` are the last place fee and the 11th place fee."""
+    shown = upset(season)
     return LeagueFacts(
         season=season.year, league_name=season.league_name, last_week=season.last_week, complete=season.complete,
         numbers=season_numbers(season), champion=champion(season), points=points(season),
-        bad_breaks=bad_breaks(season), upset=upset(season), margins=margins(season), busiest=busiest(season),
+        bad_breaks=bad_breaks(season), upset=shown, margins=margins(season, shown), busiest=busiest(season),
         waiver_wire=waiver_wire(season), draft=draft(season), projections=projections(season),
         trades=trades(season), bottom=bottom(season, fees))
 

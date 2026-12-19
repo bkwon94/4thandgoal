@@ -7,6 +7,7 @@ import pytest
 from wrapped.league_facts import TradeCard, TradeSide
 from wrapped.manager_facts import (
     CARDS,
+    TITLES,
     WeekScore,
     close_calls,
     got_away,
@@ -17,6 +18,7 @@ from wrapped.manager_facts import (
     seed_if_won,
     starter_points,
     swing_game,
+    titles,
     your_trades,
 )
 from wrapped.season import Season, Team
@@ -56,7 +58,7 @@ def test_the_facts_of_dkim475(season: Season, facts):
     assert by_week[9].margin == -0.14 and by_week[9].kinds == ["one_score_loss", "lost_as_favorite"]
     assert by_week[4].kinds == ["collapse"] and by_week[4].collapse is not None
     assert mine.bad_breaks.count == 7
-    assert mine.swing_game is not None and mine.what_could_have_been is not None
+    assert mine.swing_game is None and mine.what_could_have_been is not None
 
 
 def test_each_manager_has_the_cards_that_always_show(facts):
@@ -98,11 +100,39 @@ def test_the_luck_card_has_the_all_play_record_and_the_schedules(season: Season,
     assert (luck.worst_schedule.of.manager, luck.worst_schedule.wins) == ("wsh5022", 6)
 
 
-def test_the_swing_game_is_the_loss_whose_flip_moves_the_seed_into_the_playoffs(season: Season, facts):
-    swing = facts[_roster(season, "dkim475")].swing_game
+def test_the_swing_game_is_the_loss_whose_flip_moves_the_seed_into_the_playoffs(season: Season):
+    rid = _roster(season, "dkim475")
+    swing = swing_game(season, rid, records_of(season), regular_games(season, rid))
     assert swing is not None
     assert (swing.game.week, swing.game.opponent.manager, swing.seed, swing.seed_if_won, swing.line) == (
         12, "TeamJu", 9, 6, "playoffs")
+
+
+def test_the_swing_game_is_never_a_game_of_the_bad_breaks_card(facts):
+    weeks = {m.team.roster_id: m.swing_game.game.week if m.swing_game else None for m in facts.values()}
+    assert weeks == {1: None, 2: None, 3: None, 4: None, 5: 2, 6: 7, 7: None, 8: 5, 9: None, 10: 5, 11: None, 12: 5}
+    for m in facts.values():
+        if m.swing_game and m.bad_breaks:
+            assert m.swing_game.game.week not in {b.week for b in m.bad_breaks.breaks}
+
+
+def test_the_draft_card_never_names_the_player_of_ride_or_die(facts):
+    lamario = next(m for m in facts.values() if m.team.roster_id == 6)
+    assert lamario.ride_or_die.ride.name == "James Cook III"
+    assert [t.player.name for t in lamario.draft.best] == ["George Pickens", "Tyler Warren", "Denver Broncos"]
+    for m in facts.values():
+        shown = {m.ride_or_die.ride.player_id, m.ride_or_die.mvp.player_id}
+        assert not shown & {t.player.player_id for t in m.draft.best + m.draft.worst}, m.team.team
+
+
+def test_the_luck_title_reads_the_luckiest_team_and_a_rank_reads_before_it():
+    assert TITLES["luck"] == ("The luckiest team", "The unluckiest team")
+    stats = {rid: {stat: 0.0 for stat in TITLES} for rid in (1, 2, 3, 4)}
+    for rid, value in ((1, 3.0), (2, 2.5), (3, -2.0), (4, -3.5)):
+        stats[rid]["luck"] = value
+    stats[1]["wins"] = 10.0
+    labels = {rid: t.label for rid, t in titles(stats).items()}
+    assert labels == {1: "The most wins", 2: "The 2nd luckiest team", 3: "The fewest wins", 4: "The unluckiest team"}
 
 
 def test_a_flip_that_moves_no_seed_across_a_line_gives_no_swing_game(season: Season):

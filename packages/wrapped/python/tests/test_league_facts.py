@@ -85,8 +85,15 @@ def test_the_upset_of_the_year_has_the_largest_gap_of_projections(season: Season
 
 
 def test_the_margins_card_has_the_closest_game_and_the_biggest_blowout(season: Season):
-    card = margins(season)
+    card = margins(season, None)
     assert (card.closest.week, card.closest.margin) == (9, 0.14)
+    assert (card.biggest.week, card.biggest.winner.manager, card.biggest.margin) == (10, "jkwak03", 97.04)
+
+
+def test_the_margins_card_takes_the_next_closest_game_when_the_closest_is_the_upset(season: Season):
+    card = margins(season, upset(season))
+    assert (card.closest.week, card.closest.winner.roster_id, card.closest.loser.roster_id) == (12, 10, 1)
+    assert card.closest.margin == 0.72
     assert (card.biggest.week, card.biggest.winner.manager, card.biggest.margin) == (10, "jkwak03", 97.04)
 
 

@@ -49,7 +49,7 @@ STAT_NAMES = {
     "narrow_losses": "narrow losses", "blowout_wins": "blowout wins", "blowout_losses": "blowout losses",
     "bad_breaks": "bad breaks", "transactions": "transactions", "trades": "trades",
     "average_bid": "dollars as the average winning bid", "bench_points": "points on the bench",
-    "luck": "wins over the all-play pace", "best_week": "points in the highest week",
+    "luck": "more wins than its scores earned", "best_week": "points in the highest week",
     "worst_week": "points in the lowest week",
 }
 
@@ -284,6 +284,7 @@ def _l3(f: LeagueFacts) -> CardFacts:
 
 
 def _l4(f: LeagueFacts) -> CardFacts | None:
+    """The chart draws the worst bad break, so its game leads, and the team with the most bad breaks comes after it."""
     b = f.bad_breaks
     if b is None:
         return None
@@ -294,7 +295,7 @@ def _l4(f: LeagueFacts) -> CardFacts | None:
     worst = break_facts("L4.worst", b.worst)
     first = worst[0]
     worst[0] = first.model_copy(update={"text": f"The worst bad break of the season: {first.text}"})
-    return CardFacts("L4", "Bad breaks", [*facts, *worst], _dump(b))
+    return CardFacts("L4", "Bad breaks", [*worst, *facts], _dump(b))
 
 
 def _l5(f: LeagueFacts) -> CardFacts | None:
@@ -470,7 +471,7 @@ def _m4(m: ManagerFacts) -> CardFacts:
 def _m5(m: ManagerFacts) -> CardFacts:
     lk, t = m.luck, m.team.team
     n = Nums(totals=True)
-    facts = [fact("M5.all_play", f"Against every team each week, {t} went {n.record(lk.all_play_wins, lk.all_play_losses)}.",
+    facts = [fact("M5.all_play", f"Wins if you played everyone: {t} went {n.record(lk.all_play_wins, lk.all_play_losses)}.",
                   n, [t], [])]
     n = Nums(totals=True)
     facts.append(fact("M5.against", f"{t} had {n(lk.points_against)} points scored against it, the "
@@ -603,7 +604,10 @@ def _m14(m: ManagerFacts) -> CardFacts:
     n = Nums(totals=True)
     rank = f"{n.ord(title.rank)} " if title.rank > 1 else ""
     award = title.label.split(" ", 2 if title.rank > 1 else 1)[-1]
-    facts = [fact("M14.stat", f"{t} had {n(title.value)} {STAT_NAMES[title.stat]}, the {rank}{award} in the league, "
+    value, stat = title.value, STAT_NAMES[title.stat]
+    if title.stat == "luck" and value < 0:
+        value, stat = -value, stat.replace("more", "fewer", 1)
+    facts = [fact("M14.stat", f"{t} had {n(value)} {stat}, the {rank}{award} in the league, "
                               f"against a league average of {n(title.league_average)}. No stat of {t} stood further "
                               f"from the league average.", n, [t], [])]
     n = Nums(totals=True)
@@ -712,9 +716,23 @@ def time_span_failures(out: WriterOut, card: CardFacts | None) -> list[str]:
             if whole_word(span, sentence.text) and not whole_word(span, facts)]
 
 
-def card_failures(out: WriterOut, card: CardFacts | None = None) -> list[str]:
+def _title_key(title: str) -> str:
+    return title.strip().rstrip(".").lower()
+
+
+def title_failures(out: WriterOut, titles: Sequence[str]) -> list[str]:
+    """Two cards of one deck never share a title: the title fails when a card before it in the deck holds it, in any
+    case."""
+    title = out.sentences[0].text
+    if _title_key(title) not in {_title_key(held) for held in titles}:
+        return []
+    return [f"[0] the title \"{title}\" is the title of a card before it in the deck; write a title of its own"]
+
+
+def card_failures(out: WriterOut, card: CardFacts | None = None, titles: Sequence[str] = ()) -> list[str]:
     """The word limits of a card: a title of 6 words or fewer, then a text of 30 words or fewer. Then the clock rule,
-    the award rule, the limit of numbers in a sentence, the banned words, the number words, and the lengths of time."""
+    the award rule, the limit of numbers in a sentence, the banned words, the number words, the lengths of time, and
+    the titles of the cards before it in the deck."""
     if not out.sentences:
         return ["[0] the card has no sentence; write the title, then the text"]
     failures = []
@@ -725,21 +743,23 @@ def card_failures(out: WriterOut, card: CardFacts | None = None) -> list[str]:
     if text > TEXT_WORDS:
         failures.append(f"[1] the text has {text} words; the limit is {TEXT_WORDS}")
     return (failures + clock_failures(out) + award_failures(out, card) + number_failures(out, card)
-            + banned_failures(out, card) + number_word_failures(out, card) + time_span_failures(out, card))
+            + banned_failures(out, card) + number_word_failures(out, card) + time_span_failures(out, card)
+            + title_failures(out, titles))
 
 
-def card_call(call: ClaudeCall, sizes: list[int], card: CardFacts) -> ClaudeCall:
-    """The call of one card: it keeps the size in characters of each prompt. A card that breaks a check of
+def card_call(call: ClaudeCall, sizes: list[int], card: CardFacts, titles: Sequence[str] = ()) -> ClaudeCall:
+    """The call of one card: it keeps the size in characters of each prompt. `titles` holds the titles of the cards
+    before it in the deck. A card that breaks a check of
     `card_failures` goes back to the writer once with the failures. A second break fails the attempt, so the writer
     gets the failures as feedback for its next attempt."""
     def checked(system: str, user: str, output_model: type[BaseModel]) -> BaseModel:
         sizes.append(len(system) + len(user))
         out = call(system, user, output_model)
-        if not isinstance(out, WriterOut) or not (failures := card_failures(out, card)):
+        if not isinstance(out, WriterOut) or not (failures := card_failures(out, card, titles)):
             return out
         out = call(system, f"{user}\n\n## Fix these failures of your last answer\n\n" + "\n".join(failures),
                    output_model)
-        if isinstance(out, WriterOut) and (failures := card_failures(out, card)):
+        if isinstance(out, WriterOut) and (failures := card_failures(out, card, titles)):
             raise WriterError("; ".join(failures))
         return out
     return checked
@@ -769,13 +789,16 @@ def _written(card: CardFacts, blurb: Blurb, results: list[VerifyResult], sheet: 
 
 
 def write_deck(team: Team | None, cards: Sequence[CardFacts], season: Fact, call: ClaudeCall) -> DeckRun:
-    """Write and check each card of one deck in order. A card that fails twice takes its template text."""
+    """Write and check each card of one deck in order. A card that fails twice takes its template text. Each card
+    gets the titles of the cards before it, so no two cards share a title."""
     sheet = deck_sheet(cards, season)
     chapters = {chapter.key: chapter for chapter in sheet.chapters}
     sizes: list[int] = []
     written = []
     for card in cards:
-        blurb, results = write_and_verify(chapters[card.id], sheet, card_call(call, sizes, card), prompts_dir=PROMPTS,
+        titles = [each.card.title for each in written]
+        blurb, results = write_and_verify(chapters[card.id], sheet, card_call(call, sizes, card, titles),
+                                          prompts_dir=PROMPTS,
                                           terms=deck_terms(team), files=PROMPT_FILES, rules_dir=PROMPTS)
         written.append(_written(card, blurb, results, sheet))
     return DeckRun(team=team, cards=written, largest_prompt=max(sizes, default=0))

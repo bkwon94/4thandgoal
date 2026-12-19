@@ -23,6 +23,7 @@ from wrapped.prose import (
     league_cards,
     manager_cards,
     season_fact,
+    template_card,
     write_deck,
     write_decks,
 )
@@ -112,6 +113,24 @@ def test_a_sentence_with_3_numbers_fails_and_a_name_with_a_digit_is_no_number(ma
 def test_the_close_calls_card_says_1_game_not_1_games(managers):
     m4 = _manager_cards(managers, "bkwon")["M4"]
     assert m4.facts[0].text == "Super Lamario Bros won 1 game and lost 4 by less than 10 points."
+
+
+def test_a_title_that_a_card_before_it_in_the_deck_holds_fails_the_card():
+    out = _out("The phones never stopped.", "They made 9 trades.")
+    assert card_failures(out, None, ["The busy desk", "The phones never stopped"]) == [
+        ("[0] the title \"The phones never stopped.\" is the title of a card before it in the deck; write a title "
+         "of its own")]
+    assert card_failures(out, None, ["The busy desk"]) == []
+
+
+def test_the_writer_of_a_deck_gives_each_card_a_title_that_no_card_before_it_holds():
+    writer = FakeWriter([_out("The trade", "Woody's World got 48.06 starter points from it."), _passed(2),
+                         _out("THE TRADE", "Pukachu scored 101.5 that week.", ids=("M11.other",)),
+                         _out("The other side", "Pukachu scored 101.5 that week.", ids=("M11.other",)), _passed(2)])
+    run = write_deck(TEAM, list(_cards()), season_fact(2025, "Cornerstone League", 14, 17),
+                     partial(claude_call, writer=writer))
+    assert [written.card.title for written in run.cards] == ["The trade", "The other side"]
+    assert "is the title of a card before it in the deck" in str(writer.calls[3].content)
 
 
 def test_a_banned_word_fails_the_card_so_the_writer_fixes_it_at_once():
@@ -205,7 +224,6 @@ def test_the_league_deck_of_cpc_2025_has_13_cards_and_each_manager_deck_has_the_
 
 
 def test_each_template_card_fits_the_word_limits(league, managers):
-    from wrapped.prose import template_card
     cards = [*league_cards(league, managers), *(c for m in managers.values() for c in manager_cards(m))]
     for card in cards:
         template = template_card(card)
@@ -215,6 +233,7 @@ def test_each_template_card_fits_the_word_limits(league, managers):
 
 def test_each_stat_of_a_title_has_a_name():
     assert set(STAT_NAMES) == set(TITLES)
+    assert STAT_NAMES["luck"] == "more wins than its scores earned"
 
 
 def test_the_wrapped_file_holds_the_league_deck_and_each_manager_deck(league, managers, tmp_path):
@@ -285,6 +304,31 @@ def test_each_bad_break_fact_names_its_week_so_a_sentence_can_cite_it_alone(mana
     m6 = {f.id: f for f in _manager_cards(managers, fridge.team.manager)["M6"].facts}
     assert m6["M6.w1.upset"].text.startswith("In week 1, Lil Fridge was the favorite")
     assert "1" in m6["M6.w1.upset"].numbers
+
+
+def test_the_bad_breaks_card_leads_with_the_game_of_its_chart(league, managers):
+    l4 = next(card for card in league_cards(league, managers) if card.id == "L4")
+    assert l4.data["worst"]["team"]["team"] == "Pukachu"
+    assert l4.facts[0].text.startswith("The worst bad break of the season: In week 12, Pukachu lost to")
+    assert [f.id for f in l4.facts][-2:] == ["L4.most", "L4.key"]
+    assert template_card(l4).text.startswith("The worst bad break of the season: In week 12, Pukachu lost to")
+
+
+def test_the_luck_card_says_wins_if_you_played_everyone(managers):
+    m5 = _manager_cards(managers, "dkim475")["M5"]
+    assert m5.facts[0].text == "Wins if you played everyone: Woody's World went 87-67."
+
+
+def test_the_title_card_of_the_luckiest_team_says_how_many_more_wins_than_its_scores_earned(managers):
+    fridge = next(m for m in managers.values() if m.team.team == "Lil Fridge")
+    assert fridge.title.label == "The luckiest team"
+    m14 = _manager_cards(managers, fridge.team.manager)["M14"]
+    assert m14.facts[0].text.startswith(
+        "Lil Fridge had 2.73 more wins than its scores earned, the luckiest team in the league,")
+    unlucky = fridge.title.model_copy(update={"label": "The 2nd unluckiest team", "value": -1.5, "rank": 2})
+    m14 = manager_cards(fridge.model_copy(update={"title": unlucky}))[-1]
+    assert m14.facts[0].text.startswith(
+        "Lil Fridge had 1.5 fewer wins than its scores earned, the 2nd unluckiest team in the league,")
 
 
 def test_the_trades_card_gives_only_the_trade_that_its_hero_shows(league, managers):
