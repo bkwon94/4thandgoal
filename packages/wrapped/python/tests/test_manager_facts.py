@@ -16,9 +16,11 @@ from wrapped.manager_facts import (
     records_of,
     regular_games,
     seed_if_won,
+    shown_break,
     starter_points,
     swing_game,
     titles,
+    your_draft,
     your_trades,
 )
 from wrapped.season import Season, Team
@@ -58,7 +60,8 @@ def test_the_facts_of_dkim475(season: Season, facts):
     assert by_week[9].margin == -0.14 and by_week[9].kinds == ["one_score_loss", "lost_as_favorite"]
     assert by_week[4].kinds == ["collapse"] and by_week[4].collapse is not None
     assert mine.bad_breaks.count == 7
-    assert mine.swing_game is None and mine.what_could_have_been is not None
+    assert mine.swing_game is not None and mine.swing_game.game.week == 12
+    assert mine.what_could_have_been is not None
 
 
 def test_each_manager_has_the_cards_that_always_show(facts):
@@ -108,21 +111,37 @@ def test_the_swing_game_is_the_loss_whose_flip_moves_the_seed_into_the_playoffs(
         12, "TeamJu", 9, 6, "playoffs")
 
 
-def test_the_swing_game_is_never_a_game_of_the_bad_breaks_card(facts):
-    weeks = {m.team.roster_id: m.swing_game.game.week if m.swing_game else None for m in facts.values()}
-    assert weeks == {1: None, 2: None, 3: None, 4: None, 5: 2, 6: 7, 7: None, 8: 5, 9: None, 10: 5, 11: None, 12: 5}
+def test_the_swing_game_skips_only_the_game_that_the_bad_breaks_card_shows(season: Season, facts):
+    for rid, m in facts.items():
+        shown = shown_break(m.bad_breaks.breaks) if m.bad_breaks else None
+        skip = {shown.week} if shown else set()
+        expected = swing_game(season, rid, records_of(season), regular_games(season, rid), skip)
+        assert m.swing_game == expected, m.team.team
+        if m.swing_game and shown:
+            assert m.swing_game.game.week != shown.week, m.team.team
+
+
+def test_the_bad_breaks_card_shows_the_collapse_or_else_the_closest_loss(facts):
     for m in facts.values():
-        if m.swing_game and m.bad_breaks:
-            assert m.swing_game.game.week not in {b.week for b in m.bad_breaks.breaks}
+        if not m.bad_breaks:
+            continue
+        shown = shown_break(m.bad_breaks.breaks)
+        collapses = [b for b in m.bad_breaks.breaks if b.collapse is not None and len(b.chances) > 1]
+        if collapses:
+            assert shown == max(collapses, key=lambda b: b.collapse.chance if b.collapse else 0)
+        else:
+            losses = [b for b in m.bad_breaks.breaks if not b.won]
+            assert shown == min(losses, key=lambda b: (abs(b.margin), b.week)), m.team.team
 
 
-def test_the_draft_card_never_names_the_player_of_ride_or_die(facts):
+def test_the_draft_card_never_names_the_player_of_ride_or_die(season: Season, facts):
     lamario = next(m for m in facts.values() if m.team.roster_id == 6)
     assert lamario.ride_or_die.ride.name == "James Cook III"
     assert [t.player.name for t in lamario.draft.best] == ["George Pickens", "Tyler Warren", "Denver Broncos"]
-    for m in facts.values():
-        shown = {m.ride_or_die.ride.player_id, m.ride_or_die.mvp.player_id}
-        assert not shown & {t.player.player_id for t in m.draft.best + m.draft.worst}, m.team.team
+    for rid, m in facts.items():
+        ride = m.ride_or_die.ride.player_id
+        assert ride not in {t.player.player_id for t in m.draft.best + m.draft.worst}, m.team.team
+        assert m.draft == your_draft(season, rid, {ride}), m.team.team
 
 
 def test_the_luck_title_reads_the_luckiest_team_and_a_rank_reads_before_it():

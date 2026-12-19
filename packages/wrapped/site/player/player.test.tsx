@@ -76,7 +76,7 @@ describe("WrappedPlayer", () => {
     fireEvent.keyDown(dialog, { key: "ArrowRight" });
     fireEvent.keyDown(dialog, { key: "ArrowRight" });
     fireEvent.keyDown(dialog, { key: "ArrowLeft" });
-    expect(current().getAttribute("aria-label")).toBe("Card 2 of 13");
+    expect(current().getAttribute("aria-label")).toBe("Card 2 of 14");
   });
 
   it("pauses the card while a press holds, and a held press moves no card", async () => {

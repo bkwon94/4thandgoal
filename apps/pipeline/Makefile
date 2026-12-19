@@ -13,7 +13,7 @@ RUN = uv run --exact --package cornerstone
 
 .DEFAULT_GOAL := help
 
-.PHONY: need-week need-client need-main settings spares-list backtest help install test tests test-parallel test-serial golden lint typecheck rules check check-parallel check-parallel-1 check-parallel-2 check-parallel-3 check-parallel-4 check-serial check-fast build publish page-json facts rankings sim sim-fixtures midseason midseason-publish wrapped-facts wrapped wrapped-publish need-season push
+.PHONY: need-week need-client need-main settings spares-list backtest help install test tests test-parallel test-serial golden lint typecheck rules check check-parallel check-parallel-1 check-parallel-2 check-parallel-3 check-parallel-4 check-serial check-fast build publish page-json facts rankings sim sim-fixtures midseason midseason-publish wrapped-facts wrapped wrapped-cards wrapped-publish need-season push
 
 help: ## List the targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-11s %s\n", $$1, $$2}'
@@ -122,6 +122,9 @@ wrapped-facts: need-client need-season ## Write the facts of the league deck of 
 
 wrapped: need-client need-season ## Write the text of each deck of Wrapped of a finished season (CLIENT and SEASON required)
 	$(RUN) cornerstone wrapped --client $(CLIENT) --season $(SEASON)
+
+wrapped-cards: need-client need-season ## Write again only the changed cards of wrapped.json in the build folder, and each card of CARDS, such as CARDS=L9,L10 (CLIENT and SEASON required)
+	$(RUN) cornerstone wrapped-cards --client $(CLIENT) --season $(SEASON) --cards "$(CARDS)"
 
 wrapped-publish: need-client need-season ## Commit wrapped.json of a season to published and push it (CLIENT and SEASON required)
 	$(RUN) cornerstone wrapped-publish --client $(CLIENT) --season $(SEASON)

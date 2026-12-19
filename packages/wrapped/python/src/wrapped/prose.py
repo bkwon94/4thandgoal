@@ -5,7 +5,7 @@ sentence of a card is its title. A card that fails twice takes its template text
 GLOSSARY.md, "Wrapped", "Deck", and "Card".
 """
 import re
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Collection, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -28,12 +28,13 @@ from league.models import Blurb, Chapter, Fact, FactSheet, VerifyResult, WriterO
 from wrapped.breaks import BadBreak, BreakCount
 from wrapped.league_facts import DraftTile, LeagueFacts, Pickup, PlayoffGame, ProjectionGap, TradeCard
 from wrapped.manager_facts import ManagerFacts, PickTile, WeekScore
-from wrapped.published import Card, DeckRun, WrittenCard
+from wrapped.published import Card, Deck, DeckRun, Wrapped, WrittenCard
 from wrapped.season import Player, Team
 
 PROMPTS = Path(__file__).parent / "prompts"
 PROMPT_FILES = ("vocabulary.md", "voice.md", "notes.md")
 TITLE_WORDS = 6
+CHART_ROWS = 2
 TEXT_WORDS = 30
 MIN_SENTENCES = 2
 MAX_SENTENCES = 5
@@ -363,15 +364,15 @@ def _l8(f: LeagueFacts) -> CardFacts:
 
 def _l9(f: LeagueFacts) -> CardFacts:
     d = f.draft
-    facts = [draft_tile_fact(f"L9.steal.{i}", "A steal", t) for i, t in enumerate(d.steals, start=1)]
-    facts += [draft_tile_fact(f"L9.bust.{i}", "A bust", t) for i, t in enumerate(d.busts, start=1)]
+    facts = [draft_tile_fact("L9.steal.1", "A steal", t) for t in d.steals[:1]]
+    facts += [draft_tile_fact("L9.bust.1", "A bust", t) for t in d.busts[:1]]
     return CardFacts("L9", "The draft", facts, _dump(d))
 
 
 def _l10(f: LeagueFacts) -> CardFacts:
     p = f.projections
-    facts = [gap_fact(f"L10.surprise.{i}", g) for i, g in enumerate(p.surprises, start=1)]
-    facts += [gap_fact(f"L10.letdown.{i}", g) for i, g in enumerate(p.letdowns, start=1)]
+    facts = [gap_fact(f"L10.surprise.{i}", g) for i, g in enumerate(p.surprises[:CHART_ROWS], start=1)]
+    facts += [gap_fact(f"L10.letdown.{i}", g) for i, g in enumerate(p.letdowns[:CHART_ROWS], start=1)]
     return CardFacts("L10", "Surprises and letdowns", facts, _dump(p))
 
 
@@ -804,13 +805,58 @@ def write_deck(team: Team | None, cards: Sequence[CardFacts], season: Fact, call
     return DeckRun(team=team, cards=written, largest_prompt=max(sizes, default=0))
 
 
+def _season_of(league: LeagueFacts, managers: dict[int, ManagerFacts]) -> Fact:
+    return season_fact(league.season, league.league_name, league.numbers.regular_games * 2 // len(managers),
+                       league.last_week)
+
+
 def write_decks(league: LeagueFacts, managers: dict[int, ManagerFacts], call: ClaudeCall, *,
                 workers: int = DECK_WORKERS) -> tuple[DeckRun, list[DeckRun]]:
     """The league deck and the deck of each manager, by roster. `workers` decks write at one time."""
-    season = season_fact(league.season, league.league_name, league.numbers.regular_games * 2 // len(managers),
-                         league.last_week)
+    season = _season_of(league, managers)
     jobs: list[tuple[Team | None, list[CardFacts]]] = [(None, league_cards(league, managers))]
     jobs += [(m.team, manager_cards(m)) for _, m in sorted(managers.items())]
     with ThreadPoolExecutor(max_workers=workers) as pool:
         runs = list(pool.map(lambda job: write_deck(job[0], job[1], season, call), jobs))
+    return runs[0], runs[1:]
+
+
+def changed_cards(cards: Sequence[CardFacts], deck: Deck, also: Collection[str] = ()) -> set[str]:
+    """The ids of the cards to write again: a card that the published deck lacks, a card whose data differs from the
+    published card, and each card of `also`."""
+    published = {card.id: card.data for card in deck.cards}
+    return {card.id for card in cards if card.id in also or card.id not in published or published[card.id] != card.data}
+
+
+def rewrite_deck(deck: Deck, cards: Sequence[CardFacts], season: Fact, call: ClaudeCall,
+                 ids: Collection[str]) -> DeckRun:
+    """Write again each card of `ids` of a published deck, and keep the title and the text of each other card. The
+    cards come from the facts, so a card with no story drops out and a new card joins. Each written card gets the
+    titles of the other cards of the deck, so no two cards share a title."""
+    sheet = deck_sheet(cards, season)
+    chapters = {chapter.key: chapter for chapter in sheet.chapters}
+    published = {card.id: card for card in deck.cards}
+    kept = {card.id: WrittenCard(card=published[card.id].model_copy(update={"data": card.data}), cited=[], results=[])
+            for card in cards if card.id not in ids and card.id in published}
+    sizes: list[int] = []
+    written: list[WrittenCard] = []
+    for card in cards:
+        if card.id in kept:
+            written.append(kept[card.id])
+            continue
+        titles = [each.card.title for each in [*written, *kept.values()]]
+        blurb, results = write_and_verify(chapters[card.id], sheet, card_call(call, sizes, card, titles),
+                                          prompts_dir=PROMPTS,
+                                          terms=deck_terms(deck.team), files=PROMPT_FILES, rules_dir=PROMPTS)
+        written.append(_written(card, blurb, results, sheet))
+    return DeckRun(team=deck.team, cards=written, largest_prompt=max(sizes, default=0))
+
+
+def rewrite_decks(published: Wrapped, league: LeagueFacts, managers: dict[int, ManagerFacts], call: ClaudeCall,
+                  also: Collection[str] = ()) -> tuple[DeckRun, list[DeckRun]]:
+    """Each deck of a published Wrapped, with only its changed cards written again. See `changed_cards`."""
+    season = _season_of(league, managers)
+    jobs = [(published.league, league_cards(league, managers))]
+    jobs += [(deck, manager_cards(managers[deck.team.roster_id])) for deck in published.managers if deck.team]
+    runs = [rewrite_deck(deck, cards, season, call, changed_cards(cards, deck, also)) for deck, cards in jobs]
     return runs[0], runs[1:]

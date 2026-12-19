@@ -5,7 +5,7 @@ ride or die, the playoffs, and the title. A card with no story for that manager 
 GLOSSARY.md, "Wrapped", "Deck", and "Card".
 """
 from collections import Counter
-from collections.abc import Collection
+from collections.abc import Collection, Sequence
 from decimal import Decimal
 from statistics import mean, pstdev
 from typing import Literal
@@ -378,11 +378,20 @@ def crossed_line(season: Season, seed: int, flipped: int) -> Line | None:
     return None
 
 
+def shown_break(breaks: Sequence[BadBreak]) -> BadBreak | None:
+    """The game that the bad breaks card shows: the collapse with the highest win chance and a line of kickoffs, or
+    else the loss with the smallest margin, the earliest week first."""
+    collapses = [b for b in breaks if b.collapse is not None and len(b.chances) > 1]
+    if collapses:
+        return max(collapses, key=lambda b: b.collapse.chance if b.collapse else 0)
+    return min((b for b in breaks if not b.won), key=lambda b: (abs(b.margin), b.week), default=None)
+
+
 def swing_game(season: Season, roster_id: int, records: Records, games: list[WeekScore],
                shown: Collection[int] = ()) -> SwingGame | None:
     """The loss whose flip moves the final seed the most, with the closest margin first on a tie. Only a flip into the
-    playoffs or into a bye counts, so a team with no such loss has no swing game. A loss of a week in `shown`, a game
-    of the bad breaks card, never counts."""
+    playoffs or into a bye counts, so a team with no such loss has no swing game. A loss of a week in `shown`, the
+    game that the bad breaks card shows, never counts."""
     seed = standings_order(records).index(roster_id) + 1
     found = []
     for game in (g for g in games if _d(g.score) < _d(g.opponent_score) and g.week not in shown):
@@ -636,13 +645,15 @@ def manager_facts(season: Season) -> dict[int, ManagerFacts]:
     for rid, team in season.teams.items():
         games = regular_games(season, rid)
         ride = ride_or_die(season, rid)
+        mine = bad_breaks(breaks[rid])
+        shown = shown_break(mine.breaks) if mine else None
         cards[rid] = {
             "team": team, "season": your_season(season, rid, records), "highs_and_lows": highs_and_lows(season, rid),
             "best_performance": best_performance(season, rid), "close_calls": close_calls(games),
-            "luck": luck(season, rid, records), "bad_breaks": bad_breaks(breaks[rid]),
-            "swing_game": swing_game(season, rid, records, games, {b.week for b in breaks[rid]}),
+            "luck": luck(season, rid, records), "bad_breaks": mine,
+            "swing_game": swing_game(season, rid, records, games, {shown.week} if shown else set()),
             "what_could_have_been": what_could_have_been(season, rid, games),
-            "draft": your_draft(season, rid, {ride.ride.player_id, ride.mvp.player_id}),
+            "draft": your_draft(season, rid, {ride.ride.player_id}),
             "moves": your_moves(season, rid), "trades": your_trades(trades, rid),
             "ride_or_die": ride, "playoffs": your_playoffs(season, rid)}
     won = titles(_title_stats(season, cards, records))

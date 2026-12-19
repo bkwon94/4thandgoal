@@ -276,12 +276,16 @@ export function M11({ card, team }: Props<CardOf<"M11">>) {
 
 export function M12({ card }: Props<CardOf<"M12">>) {
   const data = card.data;
+  const where = [data.ride.position, data.ride.nfl_team].filter(Boolean).join(" · ");
+  const mvp = data.ride.player_id === data.mvp.player_id;
   return (
     <PlayerHero
       player={data.ride}
       value={String(data.weeks)}
       unit="Weeks on your roster"
-      meta={`${[data.ride.position, data.ride.nfl_team].filter(Boolean).join(" · ")} · ${tenths(data.mvp_points)} starter points`}
+      meta={
+        mvp ? `${where} · ${tenths(data.mvp_points)} starter points, the most on your team` : where
+      }
     />
   );
 }

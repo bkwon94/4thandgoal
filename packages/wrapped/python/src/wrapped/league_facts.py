@@ -4,6 +4,7 @@ breaks, the upset, the margins, the busiest managers, the waiver wire, the draft
 bottom. The awards card needs the titles of the managers, so it is not here. GLOSSARY.md, "Wrapped", "Deck", "Card".
 """
 from collections import Counter
+from collections.abc import Collection
 from decimal import Decimal
 from typing import Literal
 
@@ -113,7 +114,8 @@ class Upset(BaseModel):
 
 
 class Margins(BaseModel):
-    """L6: the closest game and the biggest blowout of the season. The closest game is never the game of the upset."""
+    """L6: the closest game and the biggest blowout of the season. The closest game is never the game of the upset or
+    of the chart of the bad breaks card."""
     closest: Game
     biggest: Game
 
@@ -398,12 +400,12 @@ def upset(season: Season) -> Upset | None:
                  upsets=len(found))
 
 
-def margins(season: Season, upset: Upset | None) -> Margins:
+def margins(season: Season, shown: Collection[tuple[int, int]] = ()) -> Margins:
     """The closest game and the biggest blowout of all games of the season, the bracket games too. The closest game is
-    never the game of the upset card, so it takes the next closest then."""
+    never a game in `shown`, each as its week and the roster id of its winner, such as the game of the upset card or
+    of the chart of the bad breaks card, so it takes the next closest then."""
     games = head_to_head_games(season.history, season.last_week, season.names)
-    shown = (upset.week, upset.underdog.roster_id) if upset else None
-    closest = min((g for g in games if (g.week, g.winner_roster_id) != shown), key=lambda g: (g.margin, g.week))
+    closest = min((g for g in games if (g.week, g.winner_roster_id) not in shown), key=lambda g: (g.margin, g.week))
     biggest = max(games, key=lambda g: (g.margin, -g.week))
     return Margins(closest=_game(season, closest.week, closest.winner_roster_id, closest.loser_roster_id),
                    biggest=_game(season, biggest.week, biggest.winner_roster_id, biggest.loser_roster_id))
@@ -556,10 +558,16 @@ def bottom(season: Season, fees: tuple[int, int] | None) -> Bottom | None:
 def league_facts(season: Season, *, fees: tuple[int, int] | None = None) -> LeagueFacts:
     """The facts of the data cards of the league deck. `fees` are the last place fee and the 11th place fee."""
     shown = upset(season)
+    breaks = bad_breaks(season)
+    games: list[tuple[int, int]] = []
+    if shown is not None:
+        games.append((shown.week, shown.underdog.roster_id))
+    if breaks is not None:
+        games.append((breaks.worst.week, breaks.worst.opponent.roster_id))
     return LeagueFacts(
         season=season.year, league_name=season.league_name, last_week=season.last_week, complete=season.complete,
         numbers=season_numbers(season), champion=champion(season), points=points(season),
-        bad_breaks=bad_breaks(season), upset=shown, margins=margins(season, shown), busiest=busiest(season),
+        bad_breaks=breaks, upset=shown, margins=margins(season, games), busiest=busiest(season),
         waiver_wire=waiver_wire(season), draft=draft(season), projections=projections(season),
         trades=trades(season), bottom=bottom(season, fees))
 

@@ -73,6 +73,27 @@ def test_the_wrapped_command_writes_both_decks_and_the_review_and_prints_the_pro
     assert not (tmp_path / "clients" / "cpc" / "data" / "2025").exists()
 
 
+def test_the_wrapped_cards_command_writes_again_only_the_named_cards_and_keeps_the_text_of_each_other_card(
+        tmp_path, monkeypatch, capsys):
+    from cornerstone import cli
+
+    code, _ = _build(tmp_path, monkeypatch, capsys)
+    assert code == 0
+    build = tmp_path / "clients" / "cpc" / "build" / "2025"
+    before = json.loads((build / "wrapped.json").read_text(encoding="utf-8"))
+    writer = FakeWriter()
+    args = ["wrapped-cards", "--client", "cpc", "--season", "2025", "--cards", "L9"]
+    assert cli.main(args, writer=writer, fetch_season=finished, fetch_kickoffs=kickoffs) == 0
+    out = capsys.readouterr().out.splitlines()
+    assert "Cards written again: 1." in out
+    assert "- the league deck L9" in out
+    after = json.loads((build / "wrapped.json").read_text(encoding="utf-8"))
+    assert after["managers"] == before["managers"]
+    assert [c for c in after["league"]["cards"] if c["id"] != "L9"] == [
+        c for c in before["league"]["cards"] if c["id"] != "L9"]
+    assert writer.calls
+
+
 def test_the_wrapped_command_refuses_a_season_in_progress_and_names_its_last_scored_week(
         tmp_path, monkeypatch, capsys):
     from cornerstone import cli

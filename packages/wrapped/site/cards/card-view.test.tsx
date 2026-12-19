@@ -151,6 +151,62 @@ describe("CardView", () => {
     });
   });
 
+  it("names in the text no player and no game that the hero or the chart of the card does not show", () => {
+    const faults: string[] = [];
+    for (const card of wrapped.league.cards) {
+      if (card.id === "L9") {
+        const hidden = [...card.data.steals.slice(1), ...card.data.busts.slice(1)];
+        faults.push(
+          ...hidden
+            .filter((t) => card.text.includes(t.player.name))
+            .map((t) => `L9 ${t.player.name}`),
+        );
+      }
+      if (card.id === "L10") {
+        const hidden = [...card.data.surprises.slice(2), ...card.data.letdowns.slice(2)];
+        faults.push(
+          ...hidden
+            .filter((g) => card.text.includes(g.player.name))
+            .map((g) => `L10 ${g.player.name}`),
+        );
+      }
+      if (card.id === "L4") {
+        const weeks = [...`${card.title} ${card.text}`.matchAll(/week (\d+)/gi)].map((m) =>
+          Number(m[1]),
+        );
+        faults.push(
+          ...weeks.filter((week) => week !== card.data.worst.week).map((week) => `L4 week ${week}`),
+        );
+      }
+    }
+    expect(faults).toEqual([]);
+  });
+
+  it("never shows the game of the upset or of the bad breaks chart as the closest game", () => {
+    const byId = Object.fromEntries(wrapped.league.cards.map((card) => [card.id, card]));
+    const [l4, l5, l6] = [byId.L4, byId.L5, byId.L6];
+    if (l4?.id !== "L4" || l5?.id !== "L5" || l6?.id !== "L6")
+      throw new Error("no L4, L5, or L6 card");
+    const closest = `${l6.data.closest.week} ${l6.data.closest.winner.roster_id}`;
+    expect(closest).not.toBe(`${l4.data.worst.week} ${l4.data.worst.opponent.roster_id}`);
+    expect(closest).not.toBe(`${l5.data.week} ${l5.data.underdog.roster_id}`);
+  });
+
+  it("gives the starter points of the most valuable player only under that player", () => {
+    for (const deck of wrapped.managers) {
+      const card = deck.cards.find((each) => each.id === "M12");
+      if (card?.id !== "M12") continue;
+      const { container, unmount } = renderCard(deck, card);
+      const meta = container.querySelector(".wr-ph-meta")!.textContent ?? "";
+      const mvp = card.data.ride.player_id === card.data.mvp.player_id;
+      expect({ team: deck.team?.team, points: meta.includes("starter points") }).toEqual({
+        team: deck.team?.team,
+        points: mvp,
+      });
+      unmount();
+    }
+  });
+
   it("shows the title and the text of each card", () => {
     renderEach((node, card) => {
       expect(node.querySelector("h3")!.textContent).toBe(card.title);

@@ -25,7 +25,7 @@ describe("wrappedSchema", () => {
     expect(wrapped.managers).toHaveLength(12);
     const dkim = wrapped.managers.find((deck) => deck.team?.manager === "dkim475");
     expect(dkim?.team?.roster_id).toBe(9);
-    expect(dkim?.cards).toHaveLength(13);
+    expect(dkim?.cards).toHaveLength(14);
   });
 
   it("refuses a card whose data does not fit its id", () => {

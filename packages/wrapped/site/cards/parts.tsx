@@ -487,7 +487,7 @@ export function WeekLine({
         >
           <path
             className="wr-weeks-area"
-            d={`${line} L${x(weeks.length - 1)} ${PLOT.height} L${x(0)} ${PLOT.height} Z`}
+            d={`${line} L${x(weeks.length - 1)} ${y(low)} L${x(0)} ${y(low)} Z`}
             {...m("fade", 300 + drawMs)}
           />
           <path

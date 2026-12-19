@@ -318,25 +318,25 @@
       },
       {
         "id": "L6",
-        "title": "The same team at both ends",
-        "text": "Tet2 Holiday beat TOP HEAVY by 97.04, the biggest blowout of the season. In week 12, TOP HEAVY beat Pukachu by 0.72. They held on.",
+        "title": "TOP HEAVY at both edges",
+        "text": "Week 13: TOP HEAVY beat Hooked on BoNix by 1.76. Week 10: Tet2 Holiday beat TOP HEAVY by 97.04. Same team, both extremes.",
         "template": false,
         "data": {
           "closest": {
-            "week": 12,
+            "week": 13,
             "winner": {
               "roster_id": 10,
               "team": "TOP HEAVY",
               "manager": "steveekimm"
             },
             "loser": {
-              "roster_id": 1,
-              "team": "Pukachu",
-              "manager": "tjhong0104"
+              "roster_id": 7,
+              "team": "Hooked on BoNix",
+              "manager": "bjpicard96"
             },
-            "winner_score": 100.36,
-            "loser_score": 99.64,
-            "margin": 0.72
+            "winner_score": 89.2,
+            "loser_score": 87.44,
+            "margin": 1.76
           },
           "biggest": {
             "week": 10,
@@ -517,8 +517,8 @@
       },
       {
         "id": "L9",
-        "title": "Bargains and big bids",
-        "text": "Lil Fridge paid $1 for Stefon Diggs. He finished WR18 by points. Mr. Steinfeld & Sons paid $48 for Malik Nabers. He scored 48.1 points.",
+        "title": "The bargain and the price",
+        "text": "Mr. Steinfeld & Sons paid $3 for Chris Olave. He finished WR6 with 219 points. Then $48 for Malik Nabers: 48.1 points. Both were traded away.",
         "template": false,
         "data": {
           "draft_type": "auction",
@@ -651,7 +651,7 @@
       {
         "id": "L10",
         "title": "Above the line, and below it",
-        "text": "Ryan Flournoy scored 84.7 against projections of 34.66. Parker Washington beat his projections by 51.54. Lamar Jackson finished 89.43 below his projections.",
+        "text": "Seattle Seahawks beat their projections by 59.88. Parker Washington ran 51.54 past his. Lamar Jackson finished 89.43 below his projections. Baker Mayfield fell 73.84 short.",
         "template": false,
         "data": {
           "surprises": [
@@ -4947,6 +4947,29 @@
           }
         },
         {
+          "id": "M7",
+          "title": "One game from the top seed",
+          "text": "Week 13, against Pukachu. You lost 109.22 to 123.64. A win would have made you the 1st seed, not the 4th, with a bye.",
+          "template": false,
+          "data": {
+            "game": {
+              "week": 13,
+              "opponent": {
+                "roster_id": 1,
+                "team": "Pukachu",
+                "manager": "tjhong0104"
+              },
+              "score": 109.22,
+              "opponent_score": 123.64,
+              "won": false,
+              "week_median": 90.67
+            },
+            "seed": 4,
+            "seed_if_won": 1,
+            "line": "bye"
+          }
+        },
+        {
           "id": "M8",
           "title": "The points left on the bench",
           "text": "The best lineup would have gone 10-4, not 8-6. Week 14, you lost to TOP HEAVY by 3.8. Jerry Jeudy scored 15.1 on the bench.",
@@ -6102,21 +6125,21 @@
         },
         {
           "id": "M7",
-          "title": "The one that got away",
-          "text": "Week 2. Tet2 Holiday won, 121.78 to 98.4. A win would have made you the 4th seed, not the 8th, and a playoff team.",
+          "title": "One game short of the playoffs",
+          "text": "Week 12, To Infinity and Bijan. You lost 110.62 to 116.88. A win meant the 4th seed, not the 8th. You watched the playoffs.",
           "template": false,
           "data": {
             "game": {
-              "week": 2,
+              "week": 12,
               "opponent": {
-                "roster_id": 8,
-                "team": "Tet2 Holiday",
-                "manager": "jkwak03"
+                "roster_id": 2,
+                "team": "To Infinity and Bijan",
+                "manager": "wsh5022"
               },
-              "score": 98.4,
-              "opponent_score": 121.78,
+              "score": 110.62,
+              "opponent_score": 116.88,
               "won": false,
-              "week_median": 101.87
+              "week_median": 102.16
             },
             "seed": 8,
             "seed_if_won": 4,
@@ -7445,24 +7468,24 @@
         },
         {
           "id": "M7",
-          "title": "One game from the playoffs",
-          "text": "Week 7. You lost to Pukachu, 97.26 to 118.42. A win would have made you the 5th seed, not the 7th. You stayed outside.",
+          "title": "The one that got away",
+          "text": "Week 5. You lost to To Infinity and Bijan, 107.88 to 121.52. A win there makes you the 4th seed, not the 7th, and puts you in the playoffs.",
           "template": false,
           "data": {
             "game": {
-              "week": 7,
+              "week": 5,
               "opponent": {
-                "roster_id": 1,
-                "team": "Pukachu",
-                "manager": "tjhong0104"
+                "roster_id": 2,
+                "team": "To Infinity and Bijan",
+                "manager": "wsh5022"
               },
-              "score": 97.26,
-              "opponent_score": 118.42,
+              "score": 107.88,
+              "opponent_score": 121.52,
               "won": false,
-              "week_median": 109.95
+              "week_median": 114.69
             },
             "seed": 7,
-            "seed_if_won": 5,
+            "seed_if_won": 4,
             "line": "playoffs"
           }
         },
@@ -10053,21 +10076,21 @@
         },
         {
           "id": "M7",
-          "title": "One game from a bye",
-          "text": "Week 5. You lost to Mr. Steinfeld & Sons, 103.38 to 121.62. A win there would have made you the 2nd seed, with a bye.",
+          "title": "The game that moved a seed",
+          "text": "Week 9. You fell to toot toot, 100.44 to 118.62. A win would have made you the 2nd seed, with a bye. You went in 3rd.",
           "template": false,
           "data": {
             "game": {
-              "week": 5,
+              "week": 9,
               "opponent": {
-                "roster_id": 4,
-                "team": "Mr. Steinfeld & Sons",
-                "manager": "justinjjoo"
+                "roster_id": 3,
+                "team": "toot toot",
+                "manager": "heyyitsjk"
               },
-              "score": 103.38,
-              "opponent_score": 121.62,
+              "score": 100.44,
+              "opponent_score": 118.62,
               "won": false,
-              "week_median": 114.69
+              "week_median": 101.45
             },
             "seed": 3,
             "seed_if_won": 2,
@@ -11421,6 +11444,29 @@
           }
         },
         {
+          "id": "M7",
+          "title": "The one that got away",
+          "text": "Week 12. You lost to Lil Fridge, 118.72 to 140.26. A win there makes you the 6th seed, not the 9th, and puts you in the playoffs.",
+          "template": false,
+          "data": {
+            "game": {
+              "week": 12,
+              "opponent": {
+                "roster_id": 12,
+                "team": "Lil Fridge",
+                "manager": "TeamJu"
+              },
+              "score": 118.72,
+              "opponent_score": 140.26,
+              "won": false,
+              "week_median": 102.16
+            },
+            "seed": 9,
+            "seed_if_won": 6,
+            "line": "playoffs"
+          }
+        },
+        {
           "id": "M8",
           "title": "The lineup left on the bench",
           "text": "Your best lineup would have gone 10-4, not 6-8. Week 13, you lost to toot toot by 4.08. Kyle Monangai scored 19 on the bench.",
@@ -12359,24 +12405,24 @@
         },
         {
           "id": "M7",
-          "title": "One loss, one seed line",
-          "text": "Week 5. Woody's World won 125.18 to 97.84. A win would have made you the 2nd seed, not the 5th. It would have moved you into a bye.",
+          "title": "The one that got away",
+          "text": "Week 1. You lost to Pukachu, 85.46 to 105.48. A win there would have made you the 1st seed, not the 5th, with a bye.",
           "template": false,
           "data": {
             "game": {
-              "week": 5,
+              "week": 1,
               "opponent": {
-                "roster_id": 9,
-                "team": "Woody's World",
-                "manager": "dkim475"
+                "roster_id": 1,
+                "team": "Pukachu",
+                "manager": "tjhong0104"
               },
-              "score": 97.84,
-              "opponent_score": 125.18,
+              "score": 85.46,
+              "opponent_score": 105.48,
               "won": false,
-              "week_median": 114.69
+              "week_median": 97.33
             },
             "seed": 5,
-            "seed_if_won": 2,
+            "seed_if_won": 1,
             "line": "bye"
           }
         },

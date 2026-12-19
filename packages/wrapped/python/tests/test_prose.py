@@ -20,14 +20,16 @@ from wrapped.prose import (
     CardFacts,
     card_call,
     card_failures,
+    changed_cards,
     league_cards,
     manager_cards,
+    rewrite_deck,
     season_fact,
     template_card,
     write_deck,
     write_decks,
 )
-from wrapped.published import read_wrapped, review_text, template_cards, wrapped_of, write_wrapped
+from wrapped.published import Card, Deck, read_wrapped, review_text, template_cards, wrapped_of, write_wrapped
 from wrapped.season import Season, Team
 
 ALWAYS = ["M1", "M2", "M3", "M4", "M5", "M9", "M10", "M12", "M13", "M14"]
@@ -347,6 +349,20 @@ def test_the_moves_and_trades_cards_give_only_what_their_rows_show(managers):
             assert len([f for f in cards["M11"].facts if f.id.startswith("M11.trade")]) == 1
 
 
+def test_the_draft_card_gives_only_the_steal_and_the_bust_that_its_hero_shows(league, managers):
+    l9 = next(card for card in league_cards(league, managers) if card.id == "L9")
+    assert [f.id for f in l9.facts] == ["L9.steal.1", "L9.bust.1"]
+    steal, bust = l9.data["steals"][0], l9.data["busts"][0]
+    assert steal["player"]["name"] in l9.facts[0].text and bust["player"]["name"] in l9.facts[1].text
+
+
+def test_the_projections_card_gives_only_the_rows_of_its_chart(league, managers):
+    l10 = next(card for card in league_cards(league, managers) if card.id == "L10")
+    assert [f.id for f in l10.facts] == ["L10.surprise.1", "L10.surprise.2", "L10.letdown.1", "L10.letdown.2"]
+    names = [g["player"]["name"] for g in [*l10.data["surprises"][:2], *l10.data["letdowns"][:2]]]
+    assert all(name in f.text for name, f in zip(names, l10.facts, strict=True))
+
+
 def test_the_awards_card_leads_in_and_keeps_one_title_for_each_manager_in_its_data(league, managers):
     l13 = next(card for card in league_cards(league, managers) if card.id == "L13")
     assert [f.text for f in l13.facts] == [
@@ -361,3 +377,45 @@ def test_the_season_in_numbers_writes_large_totals_as_a_person_reads_them(league
     assert "The teams scored 20,518 points in all." in texts
     assert "for $1,084 and lost 155. They bid $1,872 in all." in texts
     assert season_fact(2025, "Cornerstone League", 14, 17).text.startswith("These cards tell the 2025 season")
+
+
+def _published(*cards: CardFacts) -> Deck:
+    return Deck(team=TEAM, cards=[Card(id=card.id, title=f"Old title of {card.id}", text=f"Old text of {card.id}.",
+                                       template=False, data=card.data) for card in cards])
+
+
+def test_only_a_new_card_a_card_with_changed_data_or_a_named_card_is_written_again():
+    trades, ride = _cards()
+    deck = _published(trades, ride)
+    assert changed_cards([trades, ride], deck) == set()
+    assert changed_cards([trades, ride], deck, also=["M12"]) == {"M12"}
+    moved = trades._replace(data={"week": 7})
+    assert changed_cards([moved, ride], deck) == {"M11"}
+    assert changed_cards([trades], Deck(team=TEAM, cards=[])) == {"M11"}
+
+
+def test_writing_one_card_again_keeps_the_title_and_the_text_of_each_other_card():
+    trades, ride = _cards()
+    writer = FakeWriter([_out("The trade.", "Week 6. Woody's World got 48.06 starter points from it."), _passed(2)])
+    run = rewrite_deck(_published(trades, ride), [trades, ride], season_fact(2025, "Cornerstone League", 14, 17),
+                       partial(claude_call, writer=writer), ["M11"])
+    assert [(w.card.id, w.card.title, w.card.text) for w in run.cards] == [
+        ("M11", "The trade", "Week 6. Woody's World got 48.06 starter points from it."),
+        ("M12", "Old title of M12", "Old text of M12.")]
+    assert run.cards[1].results == []
+
+
+def test_writing_a_card_again_drops_a_card_that_the_facts_no_longer_give():
+    trades, ride = _cards()
+    run = rewrite_deck(_published(trades, ride), [trades], season_fact(2025, "Cornerstone League", 14, 17),
+                       partial(claude_call, writer=FakeWriter([])), [])
+    assert [w.card.id for w in run.cards] == ["M11"]
+
+
+def test_a_card_written_again_never_takes_the_title_of_another_card_of_the_deck():
+    trades, ride = _cards()
+    writer = FakeWriter([_out("Old title of M12.", "Week 6. Woody's World got 48.06 starter points from it."),
+                         _out("The trade.", "Week 6. Woody's World got 48.06 starter points from it."), _passed(2)])
+    run = rewrite_deck(_published(trades, ride), [trades, ride], season_fact(2025, "Cornerstone League", 14, 17),
+                       partial(claude_call, writer=writer), ["M11"])
+    assert run.cards[0].card.title == "The trade"
