@@ -34,4 +34,5 @@ Preconditions:
 - With `--season-state two-seasons`, the next season is the current season. The menu then links the season before, and the season page of the next season lists no midseason report.
 - The name of each tile holds its line of copy, such as "Managers One page per team: grade, odds, moves, and performers.", so the handle matches the start of the name.
 - The tile "The Race" shows only when `client.toml` sets `page = true` under `[values.sim]`. `cpc` and `norcal` set `page = false`, so the page shows three tiles.
-- The name of each week row holds its dates and the teams of its Matchup of the Week, which change each week.
+- The name of each week row holds its dates and, when the week has one, the teams of its Matchup of the Week. These change each week.
+- A playoff week row holds "Playoffs · <round>", such as "Playoffs · Round 1", and no teams. The data of `cpc` has no playoff week, so launch with `--season-state playoff-15` to see one.
