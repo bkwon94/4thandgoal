@@ -1,0 +1,257 @@
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-5/evidence/AT-11/playoffs-card.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- main:
+  - link "← All Managers":
+    - /url: /2025/managers/
+  - region "Tet2 Holiday":
+    - text: 8-6 · 3rd of 12
+    - heading "Tet2 Holiday" [level=1]
+    - text: manager-8 Grade after week 14
+    - button "Grade B, how the grade reads": B
+    - text: Strong at QB, RB, and TE. Soft at WR.
+    - list "Results By Week":
+      - listitem: L 1
+      - listitem: W 2
+      - listitem: W 3
+      - listitem: L 4
+      - listitem: L 5
+      - listitem: W 6
+      - listitem: L 7
+      - listitem: W 8
+      - listitem: L 9
+      - listitem: W 10
+      - listitem: W 11
+      - listitem: W 12
+      - listitem: L 13
+      - listitem: W 14
+    - group "Hero Numbers": Final seed 3rd
+  - button "Your 2025 Fantasy Season Wrapped": Your 2025 Fantasy Season Wrapped This team's season, card by card.
+  - 'dialog "Wrapped: Tet2 Holiday 2025"':
+    - 'heading "Wrapped: Tet2 Holiday 2025" [level=2]'
+    - group "Card 13 of 14":
+      - paragraph: Tet2 Holiday · 2025
+      - paragraph: Your bracket
+      - heading "Champions of Cornerstone League" [level=3]
+      - paragraph: 1st
+      - paragraph: Final place, the playoffs, from the 3rd seed
+      - text: For 1st place Beat Pukachu 143.92–80.04 Playoffs Beat To Infinity and Bijan 124.50–106.96 Playoffs Beat Lil Fridge 115.80–80.80
+      - paragraph: "The 3rd seed. You beat Lil Fridge 115.8 to 80.8. Then To Infinity and Bijan, 124.5 to 106.96. The final: 143.92 to 80.04 over Pukachu."
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: done"'
+      - 'listitem "Card 10: done"'
+      - 'listitem "Card 11: done"'
+      - 'listitem "Card 12: done"'
+      - 'listitem "Card 13: now"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Champions of Cornerstone League
+  - heading "Season So Far" [level=2]
+  - img "Points per week"
+  - list "Legend":
+    - listitem: Points
+    - listitem: Win
+    - listitem: Loss
+  - group "Season Numbers": Points For 1524.3 High Week 174.28 week 10
+  - text: Points Left On The Bench 219.1 points
+  - paragraph: "Your best lineup would have scored 219.1 more points this season. Worst in week 1: 34.5 points, Justin Fields sat."
+  - group "Roster Grade":
+    - text: Roster Grade B
+    - paragraph: Strong at QB, RB, and TE. Soft at WR.
+    - list "Grade Dial":
+      - listitem:
+        - 'img "Projection Ahead: 3rd of 12, 50% of the grade"': 3rd of 12 Projection Ahead 50% of the grade
+      - listitem:
+        - 'img "Season Production: 10th of 12, 33% of the grade"': 10th of 12 Season Production 33% of the grade
+      - listitem:
+        - 'img "Depth And Holes: 6th of 12, 17% of the grade"': 6th of 12 Depth And Holes 17% of the grade
+  - heading "Roster" [level=2]
+  - list "Slot Ranks":
+    - listitem: QB 2nd of 12 · fine
+    - listitem: RB 2nd of 12 · fine
+    - listitem: WR 11th of 12 · fine
+    - listitem: TE 1st of 12 · fine
+  - list "Grade Parts":
+    - listitem: Projection Ahead 3rd of 12
+    - listitem: Season Production 10th of 12
+    - listitem: Depth And Holes 6th of 12
+  - heading "Best Adds" [level=2]
+  - list:
+    - listitem: Jaxson Dart QB · Added week 4 · 10 games 176.94 158.8 proj
+    - listitem: Houston Texans DEF · Added week 8 · 7 games 68 48.2 proj
+    - listitem: Wan'Dale Robinson WR · Added week 2 · 8 games 66.2 80.5 proj
+  - heading "Top Performers" [level=2]
+  - list:
+    - listitem: Jonathan Taylor RB · 13 starts 291.5 22.4 a game
+    - listitem: Trey McBride TE · 13 starts 188.2 14.5 a game
+    - listitem: Tetairoa McMillan WR · 13 starts 147.1 11.3 a game
+    - listitem: Tee Higgins WR · 12 starts 145.7 12.1 a game
+    - listitem: Jaxson Dart QB · 5 starts 104.08 20.8 a game
+  - heading "Moves" [level=2]
+  - group "Move Totals":
+    - text: Adds 31
+    - 'img "The most adds in one week: 4, in week 1 and week 8."'
+    - text: Drops 29
+    - 'img "The most drops in one week: 5, in week 8."'
+    - text: Trades 3
+    - img "Trades in week 4, week 10, and week 11."
+  - group "Week 14":
+    - text: Week 14
+    - list:
+      - listitem: Jayden Daniels QB · Free agent
+      - listitem: Luther Burden III WR · Free agent
+      - listitem: Tom Kennedy WR · Free agent
+      - listitem: Jaxson Dart QB · Dropped
+      - listitem: Tom Kennedy WR · Dropped
+      - listitem: Theo Johnson TE · Dropped
+  - group "Week 13":
+    - text: Week 13
+    - list:
+      - listitem: Blake Corum RB · $0 bid
+      - listitem: Tyjae Spears RB · Dropped
+  - group "Week 12":
+    - text: Week 12
+    - list:
+      - listitem: Devin Neal RB · $48 bid
+      - listitem: Jacoby Brissett QB · Free agent
+      - listitem: Las Vegas Raiders DEF · Free agent
+      - listitem: Las Vegas Raiders DEF · Dropped
+      - listitem: Luther Burden III WR · Dropped
+  - group "Week 11":
+    - text: Week 11
+    - list:
+      - listitem: Chris Rodriguez Jr. RB · Free agent
+      - listitem: Marcus Mariota QB · Free agent
+      - listitem: Luther Burden III WR · Free agent
+      - listitem: Marcus Mariota QB · Dropped
+      - listitem: Darnell Mooney WR · Dropped
+      - listitem:
+        - group "Trade With Hooked on BoNix":
+          - text: Trade With
+          - link "Hooked on BoNix":
+            - /url: /2025/managers/7/
+          - text: Gave
+          - list "Gave":
+            - listitem: Caleb Williams QB
+            - listitem: Wan'Dale Robinson WR
+          - text: Got
+          - list "Got":
+            - listitem: Omarion Hampton RB
+  - group "Week 10":
+    - text: Week 10
+    - list:
+      - listitem: Travis Hunter DB · Dropped
+      - listitem:
+        - group "Trade With Mr. Steinfeld & Sons":
+          - text: Trade With
+          - link "Mr. Steinfeld & Sons":
+            - /url: /2025/managers/4/
+          - text: Gave
+          - list "Gave":
+            - listitem: Alvin Kamara RB
+          - text: Got
+          - list "Got":
+            - listitem: Aaron Jones Sr. RB
+  - group "Week 9":
+    - text: Week 9
+    - list:
+      - listitem: Emanuel Wilson RB · Free agent
+      - listitem: Theo Johnson TE · $2 bid
+      - listitem: Jacksonville Jaguars DEF · Free agent
+      - listitem: Jacksonville Jaguars DEF · Dropped
+  - group "Week 8":
+    - text: Week 8
+    - list:
+      - listitem: Tyjae Spears RB · Free agent
+      - listitem: Dalton Schultz TE · Free agent
+      - listitem: Houston Texans DEF · Free agent
+      - listitem: T.J. Hockenson TE · Free agent
+      - listitem: Dalton Schultz TE · Dropped
+      - listitem: Bhayshul Tuten RB · Dropped
+      - listitem: T.J. Hockenson TE · Dropped
+      - listitem: Pittsburgh Steelers DEF · Dropped
+      - listitem: Ollie Gordon II RB · Dropped
+  - group "Week 7":
+    - text: Week 7
+    - list:
+      - listitem: Darnell Mooney WR · Free agent
+      - listitem: Jauan Jennings WR · Dropped
+  - group "Week 6":
+    - text: Week 6
+    - list:
+      - listitem: Bhayshul Tuten RB · Free agent
+      - listitem: Kansas City Chiefs DEF · Dropped
+  - group "Week 5":
+    - text: Week 5
+    - list:
+      - listitem: Pittsburgh Steelers DEF · $3 bid
+      - listitem: Kansas City Chiefs DEF · Free agent
+      - listitem: Isaiah Bond WR · Free agent
+      - listitem: Isaiah Bond WR · Dropped
+      - listitem: Buffalo Bills DEF · Dropped
+  - group "Week 4":
+    - text: Week 4
+    - list:
+      - listitem: Jaxson Dart QB · Free agent
+      - listitem: Malik Nabers WR · Dropped
+      - listitem: Dak Prescott QB · Dropped
+      - listitem:
+        - group "Trade With Mr. Steinfeld & Sons":
+          - text: Trade With
+          - link "Mr. Steinfeld & Sons":
+            - /url: /2025/managers/4/
+          - text: Gave
+          - list "Gave":
+            - listitem: Deebo Samuel Sr. WR
+            - listitem: DeVonta Smith WR
+            - listitem: De'Von Achane RB
+          - text: Got
+          - list "Got":
+            - listitem: Rome Odunze WR
+            - listitem: Malik Nabers WR
+            - listitem: Alvin Kamara RB
+  - group "Week 3":
+    - text: Week 3
+    - list:
+      - listitem: Buffalo Bills DEF · Free agent
+      - listitem: Kenny Gainwell RB · Free agent
+      - listitem: Kenny Gainwell RB · Dropped
+      - listitem: Tank Bigsby RB · Dropped
+  - group "Week 2":
+    - text: Week 2
+    - list:
+      - listitem: Wan'Dale Robinson WR · $11 bid
+      - listitem: Jauan Jennings WR · $26 bid
+      - listitem: Justin Fields QB · Dropped
+      - listitem: Los Angeles Rams DEF · Dropped
+  - group "Week 1":
+    - text: Week 1
+    - list:
+      - listitem: Justin Fields QB · Free agent
+      - listitem: Kyle Monangai RB · Free agent
+      - listitem: Los Angeles Rams DEF · Free agent
+      - listitem: Chris Rodriguez Jr. RB · Free agent
+      - listitem: Kyle Monangai RB · Dropped
+      - listitem: Chris Rodriguez Jr. RB · Dropped
+      - listitem: Woody Marks RB · Dropped
+      - listitem: Jayden Reed WR · Dropped
+- alert

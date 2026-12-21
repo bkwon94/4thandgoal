@@ -1,0 +1,38 @@
+$ bin/verify browser open / --size phone --record .scratch/season-wrapped/pr-5/evidence/perf/branch --feature door-wrapped-home --entry 'Open the route /'
+feature: door-wrapped-home of front-door.md (Front door)
+entry: Open the route /
+ok: opened http://127.0.0.1:54162/ ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 42058
+state: the ARIA snapshot of http://127.0.0.1:54162/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+$ bin/verify browser network
+script: /_next/static/chunks/0u-_r-em9vyy0.js 71765 B gzip
+script: /_next/static/chunks/11o6rkh4ukjvp.js 1970 B gzip
+script: /_next/static/chunks/2wd_3sqx2dn5d.js 8390 B gzip
+script: /_next/static/chunks/1lhjse--97h3w.js 46056 B gzip
+script: /_next/static/chunks/turbopack-2u1d16houkiyo.js 3905 B gzip
+script: /_next/static/chunks/3arqs_8azb_ww.js 5199 B gzip
+script: /_next/static/chunks/1yibuxvonrbz-.js 267 B gzip
+script: /_next/static/chunks/2zq1gclzfdf6t.js 12595 B gzip
+script: /_next/static/chunks/0u0iuhuq67i1v.js 99233 B gzip
+script: /_next/static/chunks/402tsnoud2sr3.js 14226 B gzip
+script: /_next/static/chunks/1b_1d5bo6gcpn.js 113475 B gzip
+script: /_next/static/chunks/44u8s5idzzt6w.js 94610 B gzip
+script: /count.js 3325 B gzip
+total: 13 scripts, 475016 B gzip
+ok: listed the JavaScript of http://127.0.0.1:54162/
+$ bin/verify browser screenshot --path .scratch/season-wrapped/pr-5/evidence/perf/branch/home.png
+ok: wrote a 390x660 shot of http://127.0.0.1:54162/ to .scratch/season-wrapped/pr-5/evidence/perf/branch/home.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:54162/

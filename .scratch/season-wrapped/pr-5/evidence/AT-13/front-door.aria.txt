@@ -1,0 +1,27 @@
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-5/evidence/AT-13/front-door.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread":
+    - text: Good afternoon · Week 14
+    - heading "Ask about 💿 🐑" [level=1]
+    - paragraph: or any team in the league.
+    - paragraph:
+      - text: Try
+      - button "who has the best roster"
+      - text: or
+      - button "week 1 results"
+    - group "Suggestions":
+      - button "More"
+      - 'button "Your next matchup: Next: The Blue Tent, 17-11"'
+      - 'button "Playoff race: Clinched, seed 4"'
+      - 'button "Power rankings: 3rd, down 1"'
+    - form "Ask":
+      - textbox "Ask a question":
+        - /placeholder: Ask about your team or the league
+      - button "Send" [disabled]
+    - 'button "Your team: 💿 🐑. Change the team"': Not your team? Change it
+- alert

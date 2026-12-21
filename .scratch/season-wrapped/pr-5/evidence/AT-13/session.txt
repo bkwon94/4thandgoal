@@ -1,0 +1,99 @@
+$ bin/verify browser open / --size phone --record .scratch/season-wrapped/pr-5/evidence/AT-13 --feature door-team-pick --entry 'Open the route /'
+feature: door-team-pick of front-door.md (Front door)
+entry: Open the route /
+ok: opened http://127.0.0.1:54299/ ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 42970
+state: the ARIA snapshot of http://127.0.0.1:54299/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "💿 🐑 18-10 · 4th"
+      - radio "Bengals Buddies 17-11 · 6th"
+      - radio "Bo Girds 13-15 · 8th"
+      - radio "Chili's Baby Back Gibbs 18-10 · 2nd"
+      - radio "Immaculate Concepcion 9-19 · 10th"
+      - radio "Lil Fridge 21-7 · 1st"
+      - radio "NFC Least 7-21 · 11th"
+      - radio "Nico Collinsizer 10-18 · 9th"
+      - radio "Omarion Himpton 14-14 · 7th"
+      - radio "Teez Nuts 18-10 · 3rd"
+      - radio "The Blue Tent 17-11 · 5th"
+      - radio "Unsolicited Dak Picks 6-22 · 12th"
+$ bin/verify browser expect --role dialog --name 'Which team is yours?'
+ok: role dialog "Which team is yours?" is visible
+$ bin/verify browser click --role radio
+ok: clicked role radio
+state: the ARIA snapshot of http://127.0.0.1:54299/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "💿 🐑 18-10 · 4th" [checked]
+      - radio "Bengals Buddies 17-11 · 6th"
+      - radio "Bo Girds 13-15 · 8th"
+      - radio "Chili's Baby Back Gibbs 18-10 · 2nd"
+      - radio "Immaculate Concepcion 9-19 · 10th"
+      - radio "Lil Fridge 21-7 · 1st"
+      - radio "NFC Least 7-21 · 11th"
+      - radio "Nico Collinsizer 10-18 · 9th"
+      - radio "Omarion Himpton 14-14 · 7th"
+      - radio "Teez Nuts 18-10 · 3rd"
+      - radio "The Blue Tent 17-11 · 5th"
+      - radio "Unsolicited Dak Picks 6-22 · 12th"
+$ bin/verify browser expect --role dialog --name Suggestions --wait 10
+ok: role dialog "Suggestions" is visible
+$ bin/verify browser click --role button --name Skip
+ok: clicked role button "Skip"
+state: the ARIA snapshot of http://127.0.0.1:54299/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread":
+      - text: Good afternoon · Week 14
+      - heading "Ask about 💿 🐑" [level=1]
+      - paragraph: or any team in the league.
+      - paragraph:
+        - text: Try
+        - button "who has the best roster"
+        - text: or
+        - button "week 1 results"
+      - group "Suggestions":
+        - button "More"
+        - 'button "Your next matchup: Next: The Blue Tent, 17-11"'
+        - 'button "Playoff race: Clinched, seed 4"'
+        - 'button "Power rankings: 3rd, down 1"'
+      - form "Ask":
+        - textbox "Ask a question":
+          - /placeholder: Ask about your team or the league
+        - button "Send" [disabled]
+      - 'button "Your team: 💿 🐑. Change the team"': Not your team? Change it
+  - alert
+$ bin/verify browser expect --role textbox --name 'Ask a question'
+ok: role textbox "Ask a question" is visible
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-5/evidence/AT-13/front-door.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:54299/ to .scratch/season-wrapped/pr-5/evidence/AT-13/front-door.aria.txt (26 lines)
+$ bin/verify browser screenshot --path .scratch/season-wrapped/pr-5/evidence/AT-13/front-door.png
+ok: wrote a 390x660 shot of http://127.0.0.1:54299/ to .scratch/season-wrapped/pr-5/evidence/AT-13/front-door.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:54299/
