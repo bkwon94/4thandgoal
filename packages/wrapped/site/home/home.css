@@ -66,6 +66,7 @@
   line-height: 0.8;
   letter-spacing: -0.055em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .wr-home-word {
@@ -277,6 +278,15 @@
 }
 
 @media (min-width: 640px) {
+  .wr-home {
+    display: grid;
+    align-content: center;
+  }
+
+  .wr-home-in {
+    width: 100%;
+  }
+
   .wr-home-tiles {
     grid-template-columns: 1fr 1fr;
   }
@@ -296,6 +306,10 @@
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     column-gap: 56px;
     align-items: center;
+  }
+
+  .wr-home-year {
+    font-size: clamp(120px, 14.5vw, 200px);
   }
 
   .wr-home-tiles {
