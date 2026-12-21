@@ -62,21 +62,12 @@ on_dark_muted = "#a8a29a"
 rule_dark = "#2e2e2e"
 chip_dark = "#232323"
 
-# The Wrapped palette: the deck of the season. Its schema is WRAPPED in packages/design/site/brand/brand.ts.
-# The deck is dark in both themes: paper text on the near-black ground and on the raised surface.
-# Each card takes one of 5 grounds: the ink, the first brand color, then the 3 extra colors as the accent, cool 1, and
-# cool 2 grounds. The text on a fill is the paper or the ink, the one with more contrast. The tint is the color as text on
-# the ink.
-# Ratios on the ink, then on the raised surface: paper 17.4 and 13.8, muted 7.8 and 6.2.
 [wrapped]
 ink = "#0a0a0a"
 raised = "#232323"
 paper = "#f5f0e6"
 muted = "#a8a29a"
-# Burnt orange: paper on it 4.6, tint 8.8.
 brand = [{ fill = "#c2410c", tint = "#fb923c" }]
-# The extras in order: the accent ground, the cool 1 ground, and the cool 2 ground.
-# Gold: ink 9.0, tint 9.0. Teal: paper 4.8, tint 13.4. Violet: paper 5.0, tint 10.7.
 extras = [
   { fill = "#e0a526", tint = "#e0a526" },
   { fill = "#0f766e", tint = "#5eead4" },

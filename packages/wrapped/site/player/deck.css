@@ -302,8 +302,6 @@
   font-size: 12px;
 }
 
-/* Number: one value as wide as the card */
-
 .wr-number {
   justify-content: center;
 }
@@ -433,8 +431,6 @@
   font-weight: 500;
   line-height: 1.3;
 }
-
-/* Path: a band that climbs or sinks through the games */
 
 .wr-card-in[data-family="path"] {
   --band: max(60px, calc(var(--u) * 17));
@@ -623,8 +619,6 @@
 .wr-path-step[data-top="true"] .wr-path-name {
   font-size: max(20px, calc(var(--u) * 6.4 * var(--fit)));
 }
-
-/* Chart: the data is the field */
 
 .wr-chance,
 .wr-weeks,
@@ -983,8 +977,6 @@
   white-space: nowrap;
 }
 
-/* List: up to 4 rows, dealt in */
-
 .wr-list {
   justify-content: center;
 }
@@ -1058,8 +1050,6 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-
-/* Versus: two sides face to face */
 
 .wr-vs {
   display: grid;
@@ -1295,8 +1285,6 @@
   line-height: 1.3;
 }
 
-/* Player: the headshot and one big number */
-
 .wr-card-in[data-family="player"] .wr-viz {
   margin: 0 calc(var(--pad) * -1);
 }
@@ -1396,8 +1384,6 @@
   font-size: var(--t-small);
   font-weight: 600;
 }
-
-/* Titles: your title in large words, then pages of 4 */
 
 .wr-titles {
   gap: calc(var(--u) * 3);

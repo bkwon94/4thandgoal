@@ -88,21 +88,12 @@ rule_dark = "#444444"
 # The chip stops below #333, because #999 is only 4.4 to 1 on #333 and fails the 4.5 to 1 rule for text.
 chip_dark = "#313131"
 
-# The Wrapped palette: the deck of the season. Its schema is WRAPPED in packages/design/site/brand/brand.ts.
-# The deck is dark in both themes: paper text on the ink ground and on the raised surface.
-# Each card takes one of 5 grounds: the ink, the first brand color, then the 3 extra colors as the accent, cool 1, and
-# cool 2 grounds. The text on a fill is the paper or the ink, the one with more contrast. The tint is the color as text on
-# the ink.
-# Ratios on the ink, then on the raised surface: paper 16.2 and 13.3, muted 7.3 and 6.0.
 [wrapped]
 ink = "#141414"
 raised = "#262626"
 paper = "#f5f0e6"
 muted = "#a8a29a"
-# CPC red: paper on it 5.2, the tint 9.3 on the ink.
 brand = [{ fill = "#b8342a", tint = "#f2a59e" }]
-# The extras in order: the accent ground, the cool 1 ground, and the cool 2 ground.
-# Gold: ink 11.0, tint 11.0. Cobalt: paper 5.7, tint 9.5. Green: paper 4.7, tint 10.6.
 extras = [
   { fill = "#f2c14e", tint = "#f2c14e" },
   { fill = "#2f4fd8", tint = "#a9b6ff" },
