@@ -1295,8 +1295,12 @@ One league and its site, over every season. A client has one provider per season
 _Avoid_: League config, tenant, customer, instance, site
 
 **Brand**:
-The identity of one client: the color roles, the logo, and the copy. A brand gives a light set and a dark set of colors. It paints the look. It lives in `brand.toml`.
+The identity of one client: the color roles, the logo, and the copy. A brand gives a light set and a dark set of colors, and the Wrapped palette. It paints the look. It lives in `brand.toml`.
 _Avoid_: Theme, skin, style, palette, look
+
+**Wrapped palette**:
+The colors of the Wrapped decks of one client, in the `[wrapped]` table of `brand.toml`: the ink ground, the raised surface, the paper text, the muted text, the brand colors, and 3 extra colors. Each card takes one tone: the brand colors first, then the extra colors, in turn. A hero card fills its ground with its tone. Each text of the palette passes 4.5 to 1.
+_Avoid_: Deck theme, Wrapped brand, Wrapped colors
 
 **Product name**:
 The one name of the app across all clients. It names the domain, the repo, and the plugin. It is not the brand of a client.

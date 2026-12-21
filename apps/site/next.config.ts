@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     "@cpc/sim",
     "@cpc/waiver",
     "@cpc/week",
+    "@cpc/wrapped",
   ],
 };
 

@@ -1,0 +1,370 @@
+import type { CardOf, Trade } from "../schema/wrapped";
+import { gotList } from "./league";
+import { average, dollars, ordinal, points, record, tenths, thousands } from "./format";
+import {
+  BigNumber,
+  ChanceChart,
+  Hero,
+  LeagueBars,
+  MarginBars,
+  Path,
+  PlayerHero,
+  Rows,
+  Shot,
+  Versus,
+  WeekLine,
+  collapseOf,
+  m,
+  playoffStep,
+} from "./parts";
+import type { VizProps as Props } from "./props";
+
+export function M1({ card }: Props<CardOf<"M1">>) {
+  const data = card.data;
+  return (
+    <Hero className="wr-number">
+      <BigNumber
+        value={record(data.wins, data.losses)}
+        unit="Your record"
+        sub={`in the regular season, the ${ordinal(data.seed)} seed of ${data.teams}`}
+      />
+    </Hero>
+  );
+}
+
+export function M2({ card }: Props<CardOf<"M2">>) {
+  return <WeekLine weeks={card.data.weeks} best={card.data.best} worst={card.data.worst} />;
+}
+
+export function M3({ card }: Props<CardOf<"M3">>) {
+  const { player, game } = card.data;
+  return (
+    <PlayerHero
+      player={player}
+      value={tenths(card.data.points)}
+      unit={`Points in week ${game.week}`}
+      meta={`${[player.position, player.nfl_team].filter(Boolean).join(" · ")} · ${game.won ? "won" : "lost"} ${points(game.score)}–${points(game.opponent_score)}`}
+    />
+  );
+}
+
+export function M4({ card }: Props<CardOf<"M4">>) {
+  const data = card.data;
+  const pips = (count: number, won: boolean) => (
+    <span className="wr-pips" aria-hidden>
+      {Array.from({ length: count }, (_, index) => (
+        <i key={index} data-won={won} {...m("pop", 900 + index * 160)} />
+      ))}
+    </span>
+  );
+  return (
+    <Versus
+      at={100}
+      left={{
+        name: "Close wins",
+        value: String(data.narrow_wins),
+        note: "by less than 10",
+        won: data.narrow_wins >= data.narrow_losses,
+        extra: pips(data.narrow_wins, true),
+      }}
+      right={{
+        name: "Close losses",
+        value: String(data.narrow_losses),
+        note: "by less than 10",
+        won: data.narrow_losses > data.narrow_wins,
+        extra: pips(data.narrow_losses, false),
+      }}
+    />
+  );
+}
+
+export function M5({ card, deck }: Props<CardOf<"M5">>) {
+  const data = card.data;
+  const season = deck.find((each) => each.id === "M1");
+  return (
+    <Hero className="wr-list">
+      <Rows
+        at={200}
+        label="Your record with the schedule you drew, the best one, and the worst one"
+        rows={[
+          ...(season?.id === "M1"
+            ? [
+                {
+                  key: "yours",
+                  mark: "Your schedule",
+                  name: "The one you drew",
+                  value: record(season.data.wins, season.data.losses),
+                },
+              ]
+            : []),
+          {
+            key: "best",
+            mark: "The best schedule",
+            name: `The one of ${data.best_schedule.of.team}`,
+            value: record(data.best_schedule.wins, data.best_schedule.losses),
+          },
+          {
+            key: "worst",
+            mark: "The worst schedule",
+            name: `The one of ${data.worst_schedule.of.team}`,
+            value: record(data.worst_schedule.wins, data.worst_schedule.losses),
+          },
+        ]}
+      />
+    </Hero>
+  );
+}
+
+export function M6({ card }: Props<CardOf<"M6">>) {
+  const collapse = collapseOf(card.data.breaks);
+  return collapse ? (
+    <ChanceChart brk={collapse} who="Your" />
+  ) : (
+    <MarginBars breaks={card.data.breaks} />
+  );
+}
+
+export function M7({ card, team }: Props<CardOf<"M7">>) {
+  const data = card.data;
+  return (
+    <Versus
+      at={100}
+      left={{
+        name: team?.team ?? "You",
+        value: points(data.game.score),
+        note: data.game.won ? "Won" : "Lost",
+        won: data.game.won,
+      }}
+      right={{
+        name: data.game.opponent.team,
+        value: points(data.game.opponent_score),
+        note: data.game.won ? "Lost" : "Won",
+        won: !data.game.won,
+      }}
+      middle={`Wk ${data.game.week}`}
+    >
+      <p className="wr-swing" {...m("rise", 1300)}>
+        <span className="wr-swing-seed">{ordinal(data.seed_if_won)}</span>
+        <span className="wr-swing-text">
+          The seed a win would have given you, not the {ordinal(data.seed)}, and{" "}
+          {data.line === "bye" ? "a bye" : "the playoffs"}
+        </span>
+      </p>
+    </Versus>
+  );
+}
+
+export function M8({ card }: Props<CardOf<"M8">>) {
+  const data = card.data;
+  return (
+    <Hero className="wr-number">
+      <BigNumber
+        value={record(data.best_lineup_wins, data.best_lineup_losses)}
+        unit="With the best lineup each week"
+        sub={`You went ${record(data.wins, data.best_lineup_wins + data.best_lineup_losses - data.wins)} with the one you set`}
+        motion="swing"
+      />
+    </Hero>
+  );
+}
+
+function cost(tile: { price: number | null; round: number; pick: number }): string {
+  return tile.price === null ? `round ${tile.round}, pick ${tile.pick}` : dollars(tile.price);
+}
+
+export function M9({ card }: Props<CardOf<"M9">>) {
+  const [best] = card.data.best;
+  if (!best) return null;
+  return (
+    <PlayerHero
+      player={best.player}
+      value={tenths(best.starter_points)}
+      unit={`Starter points for ${cost(best)}`}
+      tag={best.price === null ? `Rd ${best.round}` : dollars(best.price)}
+      meta={`${[best.player.position, best.player.nfl_team].filter(Boolean).join(" · ")} · ${best.fate}`}
+    />
+  );
+}
+
+export function M10({ card }: Props<CardOf<"M10">>) {
+  const data = card.data;
+  const [best] = data.best;
+  const [worst] = data.worst;
+  const away = data.got_away;
+  return (
+    <Hero className="wr-list">
+      <Rows
+        at={200}
+        label="Your best add, your worst add, and the one you dropped"
+        rows={[
+          ...(best
+            ? [
+                {
+                  key: "best",
+                  mark: "Best add",
+                  lead: <Shot player={best.player} className="wr-face" />,
+                  name: best.player.name,
+                  sub: `${dollars(best.bid)}, week ${best.week}`,
+                  value: tenths(best.starter_points),
+                },
+              ]
+            : []),
+          ...(worst
+            ? [
+                {
+                  key: "worst",
+                  mark: "Worst add",
+                  lead: <Shot player={worst.player} className="wr-face" />,
+                  name: worst.player.name,
+                  sub: `${dollars(worst.bid)}, week ${worst.week}`,
+                  value: tenths(worst.starter_points),
+                },
+              ]
+            : []),
+          ...(away
+            ? [
+                {
+                  key: "away",
+                  mark: "The one you dropped",
+                  lead: <Shot player={away.player} className="wr-face" />,
+                  name: away.player.name,
+                  sub: `dropped in week ${away.week}`,
+                  value: tenths(away.points_after),
+                },
+              ]
+            : []),
+        ]}
+      />
+      <p className="wr-list-key" {...m("fade", 1200)}>
+        Starter points for each player
+      </p>
+    </Hero>
+  );
+}
+
+function shownTrade(data: CardOf<"M11">["data"]): Trade | undefined {
+  return data.hurt ?? data.trades.toSorted((a, b) => b.total - a.total)[0];
+}
+
+export function M11({ card, team }: Props<CardOf<"M11">>) {
+  const trade = shownTrade(card.data);
+  if (!trade) return null;
+  const yours =
+    trade.sides.find((side) => side.team.roster_id === team?.roster_id) ?? trade.sides[0]!;
+  const theirs = trade.sides.find((side) => side !== yours) ?? trade.sides[1]!;
+  return (
+    <Versus
+      at={100}
+      middle={`Wk ${trade.week}`}
+      left={{
+        name: `${theirs.team.team} got`,
+        value: tenths(theirs.starter_points),
+        note: "their starter points after",
+        won: theirs.starter_points > yours.starter_points,
+        extra: gotList(theirs),
+      }}
+      right={{
+        name: "You got",
+        value: tenths(yours.starter_points),
+        note: "your starter points after",
+        won: yours.starter_points >= theirs.starter_points,
+        extra: gotList(yours),
+      }}
+    />
+  );
+}
+
+export function M12({ card }: Props<CardOf<"M12">>) {
+  const data = card.data;
+  const where = [data.ride.position, data.ride.nfl_team].filter(Boolean).join(" · ");
+  const mvp = data.ride.player_id === data.mvp.player_id;
+  return (
+    <PlayerHero
+      player={data.ride}
+      value={String(data.weeks)}
+      unit="Weeks on your roster"
+      meta={
+        mvp ? `${where} · ${tenths(data.mvp_points)} starter points, the most on your team` : where
+      }
+    />
+  );
+}
+
+export function M13({ card }: Props<CardOf<"M13">>) {
+  const data = card.data;
+  const up = data.bracket === "winners";
+  const games = up ? [...data.games].reverse() : data.games;
+  const label = (game: (typeof data.games)[number]) =>
+    game.place !== null ? `For ${ordinal(game.place)} place` : up ? "Playoffs" : "Consolation";
+  return (
+    <Path
+      way={up ? "up" : "down"}
+      crown={data.final_place === 1}
+      head={
+        <>
+          <p className="wr-path-word">
+            {data.final_place === null ? `Seed ${data.seed}` : ordinal(data.final_place)}
+          </p>
+          <p className="wr-path-meta">
+            {data.final_place === null ? "" : "Final place, "}
+            {up ? "the playoffs" : "the consolation bracket"}, from the {ordinal(data.seed)} seed
+          </p>
+        </>
+      }
+      steps={games.map((game, index) =>
+        playoffStep(game, label(game), up ? index === 0 : index === games.length - 1),
+      )}
+    />
+  );
+}
+
+const STAT_UNIT: Record<string, string> = {
+  wins: "Your wins",
+  points_for: "Your points for",
+  points_against: "Your points against",
+  narrow_wins: "Your narrow wins",
+  narrow_losses: "Your narrow losses",
+  blowout_wins: "Your blowout wins",
+  blowout_losses: "Your blowout losses",
+  bad_breaks: "Your bad breaks",
+  transactions: "Your moves",
+  trades: "Your trades",
+  average_bid: "Your average winning bid",
+  bench_points: "Your points on the bench",
+  luck: "More wins than your scores earned",
+  best_week: "Your highest week",
+  worst_week: "Your lowest week",
+};
+
+function unitOf(stat: string, value: number): string {
+  const unit = STAT_UNIT[stat] ?? "Your number";
+  return stat === "luck" && value < 0 ? "Fewer wins than your scores earned" : unit;
+}
+
+function statValue(stat: string, value: number): string {
+  const shown = stat === "luck" ? Math.abs(value) : value;
+  const text = Number.isInteger(shown) ? thousands(shown) : points(shown);
+  return stat === "average_bid" ? `${text}` : text;
+}
+
+export function M14({ card, team }: Props<CardOf<"M14">>) {
+  const data = card.data;
+  return (
+    <Hero className="wr-number wr-title-stat">
+      <p className="wr-award-name" {...m("drop", 100)}>
+        {data.label}
+      </p>
+      <BigNumber
+        value={statValue(data.stat, data.value)}
+        unit={unitOf(data.stat, data.value)}
+        at={500}
+      />
+      <LeagueBars
+        values={data.league}
+        yours={team?.roster_id ?? null}
+        average={data.league_average}
+        show={average}
+      />
+    </Hero>
+  );
+}

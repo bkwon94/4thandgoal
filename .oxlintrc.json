@@ -101,7 +101,7 @@
                 "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
               },
               {
-                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week)/",
+                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week|wrapped)/",
                 "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
               },
               {
@@ -146,7 +146,7 @@
                 "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
               },
               {
-                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week)/",
+                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week|wrapped)/",
                 "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
               },
               {
@@ -183,7 +183,7 @@
                 "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
               },
               {
-                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week)/",
+                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week|wrapped)/",
                 "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
               },
               {
@@ -228,7 +228,7 @@
                 "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
               },
               {
-                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week)/",
+                "regex": "^(\\.\\./)+(packages/)?(analyzer|design|league|managers|midseason|rankings|sim|waiver|week|wrapped)/",
                 "message": "A site package imports only itself, @cpc/design, and @cpc/league. Move shared code to the design or the league package."
               },
               {

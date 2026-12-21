@@ -21,6 +21,7 @@
 @source "../../../../packages/sim/site";
 @source "../../../../packages/waiver/site";
 @source "../../../../packages/week/site";
+@source "../../../../packages/wrapped/site";
 /*---break---
  */
 @custom-variant dark (&:is(.dark *));

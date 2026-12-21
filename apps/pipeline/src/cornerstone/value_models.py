@@ -11,6 +11,7 @@ from rankings.values import RankingsValues
 from sim.values import SimValues
 from waiver.values import WaiverValues
 from week.values import WeekValues
+from wrapped.values import WrappedValues
 
 VALUE_MODELS: ValueModels = (LeagueValues, WeekValues, RankingsValues, ManagersValues, WaiverValues, AnalyzerValues,
-                             SimValues, MidseasonValues)
+                             SimValues, MidseasonValues, WrappedValues)

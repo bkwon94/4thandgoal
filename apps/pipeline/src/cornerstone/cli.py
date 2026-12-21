@@ -39,6 +39,7 @@ from cornerstone.pipeline import (
     run_sim_fixtures,
     run_week_sim,
     run_wrapped,
+    run_wrapped_cards,
     run_wrapped_facts,
 )
 from cornerstone.publish import PublishError, run_midseason_publish, run_publish, run_wrapped_publish, site_page_url
@@ -128,6 +129,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="write the facts and the text of each deck of Wrapped of a finished season, with wrapped.json and "
              "wrapped-review.md, to the build folder")
     wrapped.add_argument("--season", type=int, required=True)
+
+    wrapped_cards = sub.add_parser(
+        "wrapped-cards", parents=[named],
+        help="write again only the cards of wrapped.json in the build folder whose facts changed, and each card of "
+             "--cards, and keep the text of each other card")
+    wrapped_cards.add_argument("--season", type=int, required=True)
+    wrapped_cards.add_argument("--cards", default="", help="card ids to write again in each deck, such as L9,L10")
 
     wrapped_publish = sub.add_parser(
         "wrapped-publish", parents=[named],
@@ -438,14 +446,17 @@ def main(
             print("\n".join(lines))
             print(path)
             return 0
-        if args.command == "wrapped":
+        if args.command in ("wrapped", "wrapped-cards"):
             fetch = fetch_season or SleeperProvider(provider_cache_dir(nfl_dir(root))).fetch_season
             kickoffs = fetch_kickoffs or partial(wrapped_kickoffs, nflverse_cache_dir(nfl_dir(root)))
             meter = PressMeter()
             name, chosen = (pick_writer(os.environ, on_usage=partial(meter.add, MODEL)) if writer is None
                             else (type(writer).__name__, writer))
-            lines = run_wrapped(args.season, client=load(None), fetch=fetch, kickoffs=kickoffs,
-                                call=partial(claude_call, writer=chosen), writer=name)
+            call = partial(claude_call, writer=chosen)
+            lines = (run_wrapped(args.season, client=load(None), fetch=fetch, kickoffs=kickoffs, call=call, writer=name)
+                     if args.command == "wrapped" else
+                     run_wrapped_cards(args.season, client=load(None), fetch=fetch, kickoffs=kickoffs, call=call,
+                                       writer=name, cards={c for c in args.cards.split(",") if c}))
             print("\n".join(lines))
             print(f"Meter: {meter.calls} calls, ${meter.usd:.2f}.")
             return 0

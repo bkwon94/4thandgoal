@@ -1,6 +1,12 @@
 import { clientValues } from "@/generated/client-values";
 import { menuLinks, siteLines } from "@/generated/registry";
-import type { MenuItem, MenuLinks, PackageName, SiteLines } from "@/lib/client-values";
+import type {
+  ClientPackage,
+  MenuItem,
+  MenuLinks,
+  PackageName,
+  SiteLines,
+} from "@/lib/client-values";
 import { homeHref } from "@/lib/routes";
 import { menuPages } from "./shell-props";
 
@@ -18,7 +24,7 @@ export function sitePages(
   items: MenuItem[],
   links: MenuLinks,
   lines: SiteLines,
-  packages: PackageName[],
+  packages: readonly ClientPackage[],
 ): SitePage[] {
   const pages = menuPages(items, links, homeHref()).flatMap((item): SitePage[] => {
     if (item.kind === "home") return [];

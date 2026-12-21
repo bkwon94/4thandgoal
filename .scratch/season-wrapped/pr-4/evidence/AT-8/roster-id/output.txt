@@ -1,0 +1,5 @@
+$ python3 -c 'import json,urllib.request;d=json.load(urllib.request.urlopen('\''http://127.0.0.1:60750/2025/wrapped.json'\''));print([(m['\''team'\'']['\''roster_id'\''],m['\''team'\'']['\''team'\'']) for m in d['\''managers'\''] if m['\''team'\'']['\''manager'\'']=='\''dkim475'\''])'
+--- stdout
+[(9, "Woody's World")]
+--- stderr
+exit code: 0

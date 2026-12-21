@@ -73,12 +73,28 @@ const ACTIONS = {
     route: true,
   },
   click: {
-    usage: `bin/verify browser click ${HANDLE_USAGE}`,
+    usage: `bin/verify browser click ${HANDLE_USAGE} [--at <x>,<y>] [--hold <seconds>]`,
     about:
-      "Clicks the first element of the handle. A handle is a role and an accessible name. The click ends when each animation that it starts ends, or after 5 s.",
+      "Clicks the first element of the handle. A handle is a role and an accessible name. The click ends when each animation that it starts ends, or after 5 s. --at clicks at a share of the width and the height of the element, such as 0.8,0.5 for the middle of the right half. --hold keeps the pointer down for that many seconds, and the click ends when it lets go.",
     example: 'bin/verify browser click --role tab --name "Week 12"',
-    flags: HANDLE,
+    flags: { ...HANDLE, at: "shares", hold: "seconds" },
     handle: "required",
+  },
+  network: {
+    usage: "bin/verify browser network",
+    about:
+      "Lists each JavaScript file that the page loaded since the session opened, with its size after gzip, then the total. A file that the page loads later, such as the chunk of a dialog, joins the list after it loads.",
+    example: "bin/verify browser network",
+    flags: {},
+  },
+  read: {
+    usage: `bin/verify browser read ${HANDLE_USAGE} --property <CSS property>`,
+    about:
+      "Prints the computed value of one CSS property of the first element of the handle, such as the transform of a bar at that moment.",
+    example: "bin/verify browser read --selector '.wr-fill[data-state=now]' --property transform",
+    flags: { ...HANDLE, property: "value" },
+    handle: "required",
+    required: ["property"],
   },
   fill: {
     usage: `bin/verify browser fill ${HANDLE_USAGE} --value <text>`,
@@ -119,11 +135,11 @@ const ACTIONS = {
     flags: { aria: "switch", path: "value" },
   },
   screenshot: {
-    usage: "bin/verify browser screenshot --path <file> [--full]",
+    usage: "bin/verify browser screenshot --path <file> [--full] [--rest]",
     about:
-      "Writes a shot of the viewport of the page as a PNG. --full writes the whole page, after a scroll pass that shows each section that reveals on scroll.",
+      "Writes a shot of the viewport of the page as a PNG. --full writes the whole page, after a scroll pass that shows each section that reveals on scroll. --rest waits until each running animation with an end ends, or 5 s, so the shot shows the end state of an entry motion.",
     example: "bin/verify browser screenshot --full --path week-13.png",
-    flags: { path: "value", full: "switch" },
+    flags: { path: "value", full: "switch", rest: "switch" },
     required: ["path"],
   },
   storage: {
@@ -318,6 +334,14 @@ function readFlags(words, spec) {
       throw new CliError(2, `--${name} takes a whole count of seconds, not "${value}"`, {
         usage: usageOf(spec),
       });
+    if (kind === "shares" && !/^(0(\.\d+)?|1),(0(\.\d+)?|1)$/.test(value))
+      throw new CliError(
+        2,
+        `--${name} takes two shares from 0 to 1, such as 0.8,0.5, not "${value}"`,
+        {
+          usage: usageOf(spec),
+        },
+      );
     if (Array.isArray(kind) && !kind.includes(value)) {
       const choices = `${kind.slice(0, -1).join(", ")}, or ${kind.at(-1)}`;
       throw new CliError(

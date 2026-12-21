@@ -44,6 +44,12 @@ class WinChance(BaseModel):
     opponent_left_projection: float
 
 
+class KickoffChance(BaseModel):
+    """The win chance of a team at one kickoff of its game, a point of the curve of a collapse."""
+    kickoff: datetime
+    chance: float
+
+
 class LostStarter(BaseModel):
     """A starter of an early exit, or of its knock-on: a starter of the same NFL team in the same week who scored less
     than half of his projection. `cause` is the player of the early exit."""
@@ -69,6 +75,7 @@ class BadBreak(BaseModel):
     week_median: float
     kinds: list[BreakKind]
     collapse: WinChance | None = None
+    chances: list[KickoffChance] = []
     lost_starters: list[LostStarter] = []
     points_lost: float = 0.0
 
@@ -114,17 +121,22 @@ def is_collapse(peak: WinChance | None) -> bool:
     return peak is not None and peak.chance >= COLLAPSE_CHANCE
 
 
-def peak_win_chance(season: Season, week: int, roster_id: int, opponent: int, spread: float) -> WinChance | None:
-    """The highest win chance of the roster at a kickoff of the game after the first, or None with no such kickoff.
-    A starter with no known kickoff is out of the count."""
+def peak_win_chance(chances: Sequence[WinChance]) -> WinChance | None:
+    """The highest win chance of the roster at a kickoff of the game after the first, or None with no such kickoff."""
+    return max(chances[1:], key=lambda each: each.chance, default=None)
+
+
+def win_chances(season: Season, week: int, roster_id: int, opponent: int, spread: float) -> list[WinChance]:
+    """The win chance of the roster at each kickoff of the game, in time order. A starter with no known kickoff is out
+    of the count."""
     past = season.history.weeks[week]
 
     def plays(rid: int) -> list[tuple[datetime, str]]:
         return [(kick, pid) for pid in past.starters.get(rid, []) if (kick := season.kickoff(week, pid)) is not None]
 
     mine, theirs = plays(roster_id), plays(opponent)
-    best: WinChance | None = None
-    for kickoff in sorted({kick for kick, _ in mine + theirs})[1:]:
+    chances = []
+    for kickoff in sorted({kick for kick, _ in mine + theirs}):
         lead = (sum(Decimal(str(season.points(week, pid))) for kick, pid in mine if kick < kickoff)
                 - sum(Decimal(str(season.points(week, pid))) for kick, pid in theirs if kick < kickoff))
         left = [pid for kick, pid in mine if kick >= kickoff]
@@ -132,12 +144,12 @@ def peak_win_chance(season: Season, week: int, roster_id: int, opponent: int, sp
         left_projection = sum(past.projections.get(pid, 0.0) for pid in left)
         opponent_left_projection = sum(past.projections.get(pid, 0.0) for pid in opponent_left)
         chance = win_chance(float(lead), left_projection, opponent_left_projection, spread)
-        if best is None or chance > best.chance:
-            best = WinChance(chance=chance, kickoff=kickoff, lead=r2(float(lead)),
-                             left=[season.player(pid) for pid in left],
-                             opponent_left=[season.player(pid) for pid in opponent_left],
-                             left_projection=r2(left_projection), opponent_left_projection=r2(opponent_left_projection))
-    return best
+        chances.append(WinChance(chance=chance, kickoff=kickoff, lead=r2(float(lead)),
+                                 left=[season.player(pid) for pid in left],
+                                 opponent_left=[season.player(pid) for pid in opponent_left],
+                                 left_projection=r2(left_projection),
+                                 opponent_left_projection=r2(opponent_left_projection)))
+    return chances
 
 
 def snap_share(season: Season, week: int, player_id: str) -> float | None:
@@ -191,9 +203,11 @@ def bad_breaks_by_team(season: Season) -> dict[int, list[BadBreak]]:
                 mine, theirs = Decimal(str(past.scores[rid])), Decimal(str(past.scores[other]))
                 mine_projected, theirs_projected = projection(season, number, rid), projection(season, number, other)
                 kinds: list[BreakKind] = []
+                chances: list[WinChance] = []
                 peak = None
                 if mine < theirs:
-                    peak = peak_win_chance(season, number, rid, other, spread)
+                    chances = win_chances(season, number, rid, other, spread)
+                    peak = peak_win_chance(chances)
                     if theirs - mine <= ONE_SCORE:
                         kinds.append("one_score_loss")
                     if is_collapse(peak):
@@ -211,7 +225,10 @@ def bad_breaks_by_team(season: Season) -> dict[int, list[BadBreak]]:
                         score=float(mine), opponent_score=float(theirs), margin=r2(float(mine - theirs)),
                         projection=r2(float(mine_projected)), opponent_projection=r2(float(theirs_projected)),
                         week_median=r2(float(middle)), kinds=kinds,
-                        collapse=peak if "collapse" in kinds else None, lost_starters=starters,
+                        collapse=peak if "collapse" in kinds else None,
+                        chances=[KickoffChance(kickoff=each.kickoff, chance=each.chance) for each in chances]
+                        if "collapse" in kinds else [],
+                        lost_starters=starters,
                         points_lost=r2(sum(s.projection - s.points for s in starters))))
     return out
 

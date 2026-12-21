@@ -11,6 +11,8 @@ const FLOOR_SPECS = [
   "menu-sheet.spec.ts",
   "deadline-banner.spec.ts",
   "playoff-week.spec.ts",
+  "wrapped-tap.spec.ts",
+  "wrapped-fit.spec.ts",
 ];
 
 export default defineConfig({

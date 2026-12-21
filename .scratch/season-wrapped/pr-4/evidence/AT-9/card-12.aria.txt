@@ -1,0 +1,55 @@
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-4/evidence/AT-9/card-12.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread"
+- alert
+- dialog "Which team is yours?":
+  - text: Cornerstone Fantasy Football League
+  - heading "Which team is yours?" [level=2]
+  - paragraph: Pick once. This page then answers for your team.
+  - radiogroup "Which team is yours?":
+    - radio "Hooked on BoNix 5-9 · 12th"
+    - radio "Lieutenant Dan's Legs 7-7 · 8th"
+    - radio "Lil Fridge 8-6 · 6th"
+    - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+    - radio "Pukachu 9-5 · 1st"
+    - radio "Super Lamario Bros 7-7 · 7th"
+    - radio "Tet2 Holiday 8-6 · 3rd"
+    - radio "To Infinity and Bijan 8-6 · 2nd"
+    - radio "toot toot 5-9 · 11th"
+    - radio "TOP HEAVY 8-6 · 5th"
+    - radio "Woody's World 6-8 · 9th"
+    - radio "Worst Chase Scenario 5-9 · 10th"
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 12 of 13":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Last place
+      - heading "Down to the last game" [level=3]
+    - paragraph: 12th
+    - paragraph: toot toot finished last
+    - text: Toilet bowl Lost to Worst Chase Scenario 70.00–102.50 For 11th place Lost to Hooked on BoNix 66.50–102.90
+    - paragraph: In the toilet bowl, toot toot fell to Worst Chase Scenario 70 to 102.5. Then Hooked on BoNix beat them 102.9 to 66.5. toot toot finished 12th.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: now"'
+    - 'listitem "Card 13: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: Down to the last game

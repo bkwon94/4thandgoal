@@ -44,6 +44,7 @@
     "@cpc/sim": "workspace:*",
     "@cpc/waiver": "workspace:*",
     "@cpc/week": "workspace:*",
+    "@cpc/wrapped": "workspace:*",
     "@ui-sdk/core": "0.1.0-beta.24",
     "ai": "7.0.159",
     "framer-motion": "^14.5.0",

@@ -8,6 +8,8 @@ import {
   textPairsOf,
   type BrandFile,
   type ColorSet,
+  type WrappedPalette,
+  wrappedPairsOf,
 } from "./brand";
 
 const LIGHT: ColorSet = {
@@ -32,8 +34,26 @@ const DARK: ColorSet = {
   grid: "#161c30",
 };
 
+const WRAPPED: WrappedPalette = {
+  ink: "#101010",
+  raised: "#222222",
+  paper: "#f5f0e6",
+  muted: "#a8a29a",
+  brand: [{ fill: "#1d4ed8", tint: "#a9b6ff" }],
+  extras: [
+    { fill: "#f2c14e", tint: "#f2c14e" },
+    { fill: "#b91c1c", tint: "#fca5a5" },
+    { fill: "#0f766e", tint: "#5eead4" },
+  ],
+};
+
 function brand(sets: Partial<BrandFile> = {}): BrandFile {
-  return { light: LIGHT, dark: DARK, ...sets };
+  return { light: LIGHT, dark: DARK, wrapped: WRAPPED, ...sets };
+}
+
+function rule(css: string, selector: string): string | undefined {
+  const start = css.indexOf(`${selector} {`);
+  return start < 0 ? undefined : css.slice(start, css.indexOf("}", start));
 }
 
 function declared(
@@ -133,6 +153,47 @@ describe("the status tints of The Race", () => {
         expect(pair.ratio).toBeGreaterThanOrEqual(4.5);
       }
     }
+  });
+});
+
+describe("the Wrapped palette", () => {
+  it("writes the ground, the raised surface, the text, and the muted text of the deck", () => {
+    const deck = rule(css(brand()), ".wr-player");
+    expect(deck).toContain("--wr-ink: #101010;");
+    expect(deck).toContain("--wr-raised: #222222;");
+    expect(deck).toContain("--wr-paper: #f5f0e6;");
+    expect(deck).toContain("--wr-muted: #a8a29a;");
+  });
+
+  it("names the first brand color the brand ground, and the 3 extra colors the accent, cool 1, and cool 2 grounds", () => {
+    const deck = rule(css(brand()), ".wr-player");
+    expect(deck).toContain("--wr-brand: #1d4ed8;");
+    expect(deck).toContain("--wr-brand-tint: #a9b6ff;");
+    expect(deck).toContain("--wr-accent: #f2c14e;");
+    expect(deck).toContain("--wr-cool-1: #b91c1c;");
+    expect(deck).toContain("--wr-cool-2: #0f766e;");
+    const two = { ...WRAPPED, brand: [...WRAPPED.brand, { fill: "#c2410c", tint: "#fb923c" }] };
+    expect(rule(css(brand({ wrapped: two })), ".wr-player")).toContain("--wr-brand: #1d4ed8;");
+  });
+
+  it("puts the paper or the ink on each ground, the one with more contrast", () => {
+    const deck = rule(css(brand()), ".wr-player");
+    expect(deck).toContain("--wr-brand-on: #f5f0e6;");
+    expect(deck).toContain("--wr-accent-on: #101010;");
+  });
+
+  it("lists each text pair of the deck, and finds one under 4.5 to 1", () => {
+    const lines = wrappedPairsOf(WRAPPED).map((pair) => `${pair.text} on ${pair.surface}`);
+    expect(lines).toContain("paper on ink");
+    expect(lines).toContain("muted on raised");
+    expect(lines).toContain("tint #fca5a5 on ink");
+    expect(lines).toContain("on on fill #f2c14e");
+    const pale = { ...WRAPPED, muted: "#444444" };
+    const failed = wrappedPairsOf(pale).filter((pair) => pair.ratio < 4.5);
+    expect(failed.map((pair) => `${pair.text} on ${pair.surface}`)).toEqual([
+      "muted on ink",
+      "muted on raised",
+    ]);
   });
 });
 

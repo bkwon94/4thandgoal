@@ -5,6 +5,7 @@ ride or die, the playoffs, and the title. A card with no story for that manager 
 GLOSSARY.md, "Wrapped", "Deck", and "Card".
 """
 from collections import Counter
+from collections.abc import Collection, Sequence
 from decimal import Decimal
 from statistics import mean, pstdev
 from typing import Literal
@@ -12,7 +13,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from league.lineup import allowed_positions
-from league.numbers import r2
+from league.numbers import ordinal, r2
 from league.parse import EMPTY_SLOT
 from league.standings_table import season_records, standings_order, week_median
 from midseason.draft import draft_rows
@@ -207,12 +208,21 @@ class YourPlayoffs(BaseModel):
     final_place: int | None
 
 
+class TeamValue(BaseModel):
+    """The value of one team for the stat of a title."""
+    roster_id: int
+    value: float
+
+
 class YourTitle(BaseModel):
-    """M14: the one stat that sets the team most apart from the league, its label, its value, and the league average."""
+    """M14: the one stat that sets the team most apart from the league, its label, its value, the league average, and
+    the value of each team for that stat."""
     stat: str
     label: str
     value: float
     league_average: float
+    league: list[TeamValue]
+    rank: int
 
 
 class ManagerFacts(BaseModel):
@@ -368,12 +378,23 @@ def crossed_line(season: Season, seed: int, flipped: int) -> Line | None:
     return None
 
 
-def swing_game(season: Season, roster_id: int, records: Records, games: list[WeekScore]) -> SwingGame | None:
+def shown_break(breaks: Sequence[BadBreak]) -> BadBreak | None:
+    """The game that the bad breaks card shows: the collapse with the highest win chance and a line of kickoffs, or
+    else the loss with the smallest margin, the earliest week first."""
+    collapses = [b for b in breaks if b.collapse is not None and len(b.chances) > 1]
+    if collapses:
+        return max(collapses, key=lambda b: b.collapse.chance if b.collapse else 0)
+    return min((b for b in breaks if not b.won), key=lambda b: (abs(b.margin), b.week), default=None)
+
+
+def swing_game(season: Season, roster_id: int, records: Records, games: list[WeekScore],
+               shown: Collection[int] = ()) -> SwingGame | None:
     """The loss whose flip moves the final seed the most, with the closest margin first on a tie. Only a flip into the
-    playoffs or into a bye counts, so a team with no such loss has no swing game."""
+    playoffs or into a bye counts, so a team with no such loss has no swing game. A loss of a week in `shown`, the
+    game that the bad breaks card shows, never counts."""
     seed = standings_order(records).index(roster_id) + 1
     found = []
-    for game in (g for g in games if _d(g.score) < _d(g.opponent_score)):
+    for game in (g for g in games if _d(g.score) < _d(g.opponent_score) and g.week not in shown):
         flipped = seed_if_won(records, roster_id, game.opponent.roster_id)
         line = crossed_line(season, seed, flipped)
         if line is not None:
@@ -440,12 +461,13 @@ def starter_points(season: Season, roster_id: int, player_id: str, first: int = 
                          if player_id in season.history.weeks[n].starters.get(roster_id, [])), Decimal(0))))
 
 
-def your_draft(season: Season, roster_id: int) -> YourDraft:
-    """The best picks by starter points for the team, and the worst by the cost rank against the points rank."""
+def your_draft(season: Season, roster_id: int, skip: Collection[str] = ()) -> YourDraft:
+    """The best picks by starter points for the team, and the worst by the cost rank against the points rank. A
+    player in `skip`, such as a player of ride or die, never shows."""
     raw = season.raw.draft
     rows = {row.player_id: row for row in draft_rows(draft_picks(season), raw.type, season.history,
                                                       season.last_week, season.names) if row.roster_id == roster_id}
-    mine = [pick for pick in raw.picks if pick.roster_id == roster_id]
+    mine = [pick for pick in raw.picks if pick.roster_id == roster_id and pick.player_id not in skip]
 
     def tile(pick) -> PickTile:
         row = rows.get(pick.player_id)
@@ -546,15 +568,15 @@ TITLES: dict[str, tuple[str | None, str | None]] = {
     "trades": ("The most trades", None),
     "average_bid": ("The highest average winning bid", None),
     "bench_points": ("The most points on the bench", "The fewest points on the bench"),
-    "luck": ("The most wins over the all-play pace", "The most wins under the all-play pace"),
+    "luck": ("The luckiest team", "The unluckiest team"),
     "best_week": ("The highest week", None),
     "worst_week": (None, "The lowest week"),
 }
 
 
 def _title_stats(season: Season, cards: dict[int, dict], records: Records) -> dict[int, dict[str, float]]:
-    """The stats of each team that a title can name. The luck is the wins over the all-play pace: the all-play wins
-    over the count of the other teams."""
+    """The stats of each team that a title can name. The luck is the wins over the wins that the scores earned: the
+    all-play wins over the count of the other teams."""
     moves = transaction_counts(season)
     bench = {t.roster_id: t.bench_points for t in lineup_choices(
         season.history, season.last_regular_week, season.names, list(season.settings.roster_slots),
@@ -578,6 +600,18 @@ def _title_stats(season: Season, cards: dict[int, dict], records: Records) -> di
     return stats
 
 
+def _rank(label: str, stats: dict[int, dict[str, float]], rid: int, stat: str) -> int:
+    """The rank of the team in the direction of the label: 1 for the team that holds the extreme."""
+    value = stats[rid][stat]
+    high = label == TITLES[stat][0]
+    return 1 + sum(1 for row in stats.values() if (row[stat] > value if high else row[stat] < value))
+
+
+def _ranked(label: str, rank: int) -> str:
+    """The label with the rank, such as "The 2nd most trades", when another team holds the extreme."""
+    return label if rank == 1 else label.replace("The ", f"The {ordinal(rank)} ", 1)
+
+
 def titles(stats: dict[int, dict[str, float]]) -> dict[int, YourTitle]:
     """One title for each team: the stat that sets it most apart from the league, by the standard score. Each stat
     and direction goes to one team, the team furthest out first."""
@@ -596,7 +630,9 @@ def titles(stats: dict[int, dict[str, float]]) -> dict[int, YourTitle]:
         if rid in out or label in taken:
             continue
         taken.add(label)
-        out[rid] = YourTitle(stat=stat, label=label, value=stats[rid][stat], league_average=average)
+        rank = _rank(label, stats, rid, stat)
+        out[rid] = YourTitle(stat=stat, label=_ranked(label, rank), value=stats[rid][stat], league_average=average,
+                             league=[TeamValue(roster_id=r, value=stats[r][stat]) for r in sorted(stats)], rank=rank)
     return out
 
 
@@ -608,14 +644,18 @@ def manager_facts(season: Season) -> dict[int, ManagerFacts]:
     cards: dict[int, dict] = {}
     for rid, team in season.teams.items():
         games = regular_games(season, rid)
+        ride = ride_or_die(season, rid)
+        mine = bad_breaks(breaks[rid])
+        shown = shown_break(mine.breaks) if mine else None
         cards[rid] = {
             "team": team, "season": your_season(season, rid, records), "highs_and_lows": highs_and_lows(season, rid),
             "best_performance": best_performance(season, rid), "close_calls": close_calls(games),
-            "luck": luck(season, rid, records), "bad_breaks": bad_breaks(breaks[rid]),
-            "swing_game": swing_game(season, rid, records, games),
-            "what_could_have_been": what_could_have_been(season, rid, games), "draft": your_draft(season, rid),
+            "luck": luck(season, rid, records), "bad_breaks": mine,
+            "swing_game": swing_game(season, rid, records, games, {shown.week} if shown else set()),
+            "what_could_have_been": what_could_have_been(season, rid, games),
+            "draft": your_draft(season, rid, {ride.ride.player_id}),
             "moves": your_moves(season, rid), "trades": your_trades(trades, rid),
-            "ride_or_die": ride_or_die(season, rid), "playoffs": your_playoffs(season, rid)}
+            "ride_or_die": ride, "playoffs": your_playoffs(season, rid)}
     won = titles(_title_stats(season, cards, records))
     return {rid: ManagerFacts(**card, title=won[rid]) for rid, card in cards.items()}
 

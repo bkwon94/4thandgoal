@@ -65,7 +65,8 @@
                 "waiver",
                 "analyzer",
                 "sim",
-                "midseason"
+                "midseason",
+                "wrapped"
               ],
               "type": "string"
             },
@@ -144,7 +145,8 @@
           "waiver",
           "analyzer",
           "sim",
-          "midseason"
+          "midseason",
+          "wrapped"
         ],
         "type": "string"
       },

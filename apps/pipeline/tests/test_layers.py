@@ -91,6 +91,7 @@ LAYER_OF: dict[str, str] = {
     "sim.week_card": "model",
     "midseason": "model",
     "midseason.values": "model",
+    "wrapped.values": "model",
     "wrapped": "model",
     "league.provider": "provider",
     "league.provider.base": "provider",

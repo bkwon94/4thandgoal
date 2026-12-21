@@ -54,6 +54,13 @@ const atRest = (page) =>
     )
     .catch(() => undefined);
 
+async function positionOf(locator, at) {
+  const [x, y] = at.split(",").map(Number);
+  const box = await locator.boundingBox({ timeout: ACTION_MS });
+  if (!box) throw new Error("the element of the handle has no box on the page");
+  return { x: box.width * x, y: box.height * y };
+}
+
 function writeFile(path, content) {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, content);
@@ -63,10 +70,22 @@ async function run(page, action, flags) {
   const target = () => locatorOf(page, flags).first();
   const handle = handleOf(flags);
   switch (action) {
-    case "click":
-      await target().click({ timeout: ACTION_MS });
-      await atRest(page);
-      return [`ok: clicked ${handle}`];
+    case "click": {
+      const hold = flags.hold ? Number(flags.hold) * 1000 : 0;
+      const position = flags.at ? await positionOf(target(), flags.at) : undefined;
+      await target().click({ timeout: ACTION_MS + hold, delay: hold, position });
+      if (!hold) await atRest(page);
+      const at = flags.at ? ` at ${flags.at}` : "";
+      return [`ok: clicked ${handle}${at}${hold ? `, held for ${flags.hold} s` : ""}`];
+    }
+    case "read": {
+      const value = await target().evaluate(
+        (element, property) => getComputedStyle(element).getPropertyValue(property),
+        flags.property,
+        { timeout: ACTION_MS },
+      );
+      return [`${flags.property}: ${value}`, `ok: read ${flags.property} of ${handle}`];
+    }
     case "fill":
       await target().fill(flags.value, { timeout: ACTION_MS });
       return [`ok: filled ${handle} with "${flags.value}"`];
@@ -111,6 +130,7 @@ async function run(page, action, flags) {
     }
     case "screenshot": {
       mkdirSync(dirname(flags.file), { recursive: true });
+      if (flags.rest) await atRest(page);
       if (flags.full) {
         await takeShot(page, flags.file);
         return [

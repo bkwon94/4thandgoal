@@ -7,7 +7,7 @@ import json
 import logging
 import subprocess
 import tempfile
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from datetime import date, datetime
 from functools import partial
 from pathlib import Path
@@ -128,8 +128,8 @@ from week.values import WeekValues
 from wrapped.kickoff import Kickoffs
 from wrapped.league_facts import LeagueFacts, card_lines, league_facts
 from wrapped.manager_facts import ManagerFacts, manager_facts, manager_lines
-from wrapped.prose import DECK_WORKERS, write_decks
-from wrapped.published import deck_name, template_cards, wrapped_of, write_wrapped
+from wrapped.prose import DECK_WORKERS, rewrite_decks, write_decks
+from wrapped.published import deck_name, read_wrapped, template_cards, wrapped_of, write_wrapped
 from wrapped.published import review_text as wrapped_review_text
 from wrapped.published import write_review as write_wrapped_review
 from wrapped.season import Season, season_of
@@ -1060,6 +1060,31 @@ def run_wrapped(season: int, *, client: Client, fetch: SeasonFetch, kickoffs: Ki
             f"Largest prompt of a deck: {max(run.largest_prompt for run in runs)} characters.",
             f"Template cards: {len(templates)}.", *(f"- {line}" for line in templates),
             str(review), str(out)]
+
+
+def run_wrapped_cards(season: int, *, client: Client, fetch: SeasonFetch, kickoffs: KickoffFetch, call: ClaudeCall,
+                      writer: str, cards: Collection[str] = ()) -> list[str]:
+    """Write again only the cards of wrapped.json in the build folder of `season` whose facts changed, and each card
+    id of `cards`, such as L9, in each deck. Keep the title and the text of each other card. Give one line per card
+    written again, one line per template card, and the paths."""
+    read = _wrapped_season(season, client, fetch, kickoffs)
+    if not read.complete:
+        raise BuildStopped(f"The {season} season of {client.slug} is not finished: Sleeper has not marked it complete.")
+    facts = league_facts(read, fees=_toilet_bowl_fees(client))
+    managers = manager_facts(read)
+    season_build = build_dir(client.folder) / str(season)
+    published = read_wrapped(season_build)
+    _write_wrapped_facts(season_build, facts, managers)
+    league, decks = rewrite_decks(published, facts, managers, call, cards)
+    runs = [league, *decks]
+    wrapped = wrapped_of(season, facts.league_name, league, decks)
+    command = f"make wrapped-publish CLIENT={client.slug} SEASON={season}"
+    review = write_wrapped_review(wrapped_review_text(wrapped, runs, writer, command), season_build)
+    out = write_wrapped(wrapped, season_build)
+    again = [f"{deck_name(run)} {written.card.id}" for run in runs for written in run.cards if written.results]
+    templates = template_cards(runs)
+    return [f"Writer: {writer}.", f"Cards written again: {len(again)}.", *(f"- {line}" for line in again),
+            f"Template cards: {len(templates)}.", *(f"- {line}" for line in templates), str(review), str(out)]
 
 
 def run_history(season: int, through: int, force: bool = False, *, client: Client) -> list[int]:

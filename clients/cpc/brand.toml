@@ -87,3 +87,15 @@ rule_dark = "#444444"
 # so the chip goes one step up. #313131 is 1.2 to 1 on the lifted `card_band` surface. On it white is 13.0 to 1, #ccc 8.1, and #999 4.6.
 # The chip stops below #333, because #999 is only 4.4 to 1 on #333 and fails the 4.5 to 1 rule for text.
 chip_dark = "#313131"
+
+[wrapped]
+ink = "#141414"
+raised = "#262626"
+paper = "#f5f0e6"
+muted = "#a8a29a"
+brand = [{ fill = "#b8342a", tint = "#f2a59e" }]
+extras = [
+  { fill = "#f2c14e", tint = "#f2c14e" },
+  { fill = "#2f4fd8", tint = "#a9b6ff" },
+  { fill = "#1d7a52", tint = "#7fd6a8" },
+]

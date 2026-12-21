@@ -90,6 +90,24 @@ def test_the_margins_card_has_the_closest_game_and_the_biggest_blowout(season: S
     assert (card.biggest.week, card.biggest.winner.manager, card.biggest.margin) == (10, "jkwak03", 97.04)
 
 
+def test_the_margins_card_takes_the_next_closest_game_when_the_closest_is_the_upset(season: Season):
+    shown = upset(season)
+    assert shown is not None
+    card = margins(season, [(shown.week, shown.underdog.roster_id)])
+    assert (card.closest.week, card.closest.winner.roster_id, card.closest.loser.roster_id) == (12, 10, 1)
+    assert card.closest.margin == 0.72
+    assert (card.biggest.week, card.biggest.winner.manager, card.biggest.margin) == (10, "jkwak03", 97.04)
+
+
+def test_the_margins_card_never_shows_the_game_of_the_upset_or_of_the_bad_breaks_chart(season: Season):
+    facts = league_facts(season, fees=(50, 25))
+    assert facts.upset is not None and facts.bad_breaks is not None
+    worst = facts.bad_breaks.worst
+    shown = {(facts.upset.week, facts.upset.underdog.roster_id), (worst.week, worst.opponent.roster_id)}
+    closest = facts.margins.closest
+    assert (closest.week, closest.winner.roster_id) not in shown
+
+
 def test_the_busiest_card_ranks_the_transaction_count_with_each_drop(season: Season):
     card = busiest(season)
     assert (card.most_transactions.team.manager, card.most_transactions.count) == ("bjpicard96", 60)

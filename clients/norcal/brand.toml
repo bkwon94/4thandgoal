@@ -61,3 +61,15 @@ on_dark_2 = "#d6d0c4"
 on_dark_muted = "#a8a29a"
 rule_dark = "#2e2e2e"
 chip_dark = "#232323"
+
+[wrapped]
+ink = "#0a0a0a"
+raised = "#232323"
+paper = "#f5f0e6"
+muted = "#a8a29a"
+brand = [{ fill = "#c2410c", tint = "#fb923c" }]
+extras = [
+  { fill = "#e0a526", tint = "#e0a526" },
+  { fill = "#0f766e", tint = "#5eead4" },
+  { fill = "#7c3aed", tint = "#c4b5fd" },
+]

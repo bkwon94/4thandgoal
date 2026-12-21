@@ -1,0 +1,60 @@
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-4/evidence/AT-9/card-09.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread"
+- alert
+- dialog "Which team is yours?":
+  - text: Cornerstone Fantasy Football League
+  - heading "Which team is yours?" [level=2]
+  - paragraph: Pick once. This page then answers for your team.
+  - radiogroup "Which team is yours?":
+    - radio "Hooked on BoNix 5-9 · 12th"
+    - radio "Lieutenant Dan's Legs 7-7 · 8th"
+    - radio "Lil Fridge 8-6 · 6th"
+    - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+    - radio "Pukachu 9-5 · 1st"
+    - radio "Super Lamario Bros 7-7 · 7th"
+    - radio "Tet2 Holiday 8-6 · 3rd"
+    - radio "To Infinity and Bijan 8-6 · 2nd"
+    - radio "toot toot 5-9 · 11th"
+    - radio "TOP HEAVY 8-6 · 5th"
+    - radio "Woody's World 6-8 · 9th"
+    - radio "Worst Chase Scenario 5-9 · 10th"
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 9 of 13":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: The draft
+      - heading "The bargain and the price" [level=3]
+    - img "Chris Olave"
+    - paragraph: Chris Olave
+    - paragraph: WR6
+    - paragraph: Steal · $3 · Mr. Steinfeld & Sons
+    - img "Malik Nabers"
+    - paragraph: Malik Nabers
+    - paragraph: WR56
+    - paragraph: Bust · $48 · Mr. Steinfeld & Sons
+    - paragraph: "Mr. Steinfeld & Sons paid $3 for Chris Olave. He finished WR6 with 219 points. Then $48 for Malik Nabers: 48.1 points. Both were traded away."
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: now"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: The bargain and the price

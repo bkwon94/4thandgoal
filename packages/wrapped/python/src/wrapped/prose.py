@@ -5,7 +5,7 @@ sentence of a card is its title. A card that fails twice takes its template text
 GLOSSARY.md, "Wrapped", "Deck", and "Card".
 """
 import re
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Collection, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -14,25 +14,35 @@ from typing import Any, NamedTuple
 from pydantic import BaseModel
 
 from facts.tokens import Nums, fact
-from facts.verifier import write_and_verify
+from facts.verifier import (
+    NUMBER_WORDS,
+    SENTENCE_NUMBER_LIMIT,
+    number_count,
+    remove_names,
+    whole_word,
+    write_and_verify,
+)
 from facts.writer import ClaudeCall
 from league.claude_errors import WriterError
 from league.models import Blurb, Chapter, Fact, FactSheet, VerifyResult, WriterOut
 from wrapped.breaks import BadBreak, BreakCount
 from wrapped.league_facts import DraftTile, LeagueFacts, Pickup, PlayoffGame, ProjectionGap, TradeCard
 from wrapped.manager_facts import ManagerFacts, PickTile, WeekScore
-from wrapped.published import Card, DeckRun, WrittenCard
+from wrapped.published import Card, Deck, DeckRun, Wrapped, WrittenCard
 from wrapped.season import Player, Team
 
 PROMPTS = Path(__file__).parent / "prompts"
 PROMPT_FILES = ("vocabulary.md", "voice.md", "notes.md")
 TITLE_WORDS = 6
+CHART_ROWS = 2
 TEXT_WORDS = 30
 MIN_SENTENCES = 2
 MAX_SENTENCES = 5
 MAX_REACTIONS = 2
 SEASON_FACT = "S.season"
 CLAUSE_END = re.compile(r"(?<=[.;])\s+(?=[A-Z])")
+CLOCK = re.compile(r"\b\d{1,2}:\d{2}\b")
+KICKOFF = re.compile(r"\bkickoff\b", re.IGNORECASE)
 DECK_WORKERS = 3
 FATES = {"stayed": "He stayed with the team.", "traded": "He was traded away.", "dropped": "He was dropped."}
 STAT_NAMES = {
@@ -40,7 +50,7 @@ STAT_NAMES = {
     "narrow_losses": "narrow losses", "blowout_wins": "blowout wins", "blowout_losses": "blowout losses",
     "bad_breaks": "bad breaks", "transactions": "transactions", "trades": "trades",
     "average_bid": "dollars as the average winning bid", "bench_points": "points on the bench",
-    "luck": "wins over the all-play pace", "best_week": "points in the highest week",
+    "luck": "more wins than its scores earned", "best_week": "points in the highest week",
     "worst_week": "points in the lowest week",
 }
 
@@ -103,7 +113,7 @@ def break_facts(prefix: str, brk: BadBreak) -> list[Fact]:
                                                      week_median=brk.week_median))]
     if "one_score_loss" in brk.kinds:
         n = Nums(totals=True)
-        facts.append(fact(f"{prefix}.margin", f"{team} lost that game by {n(abs(brk.margin))}.", n, teams, []))
+        facts.append(fact(f"{prefix}.margin", f"In week {n(brk.week)}, {team} lost that game by {n(abs(brk.margin))}.", n, teams, []))
     if brk.collapse is not None:
         c = brk.collapse
         n = Nums(totals=True)
@@ -119,12 +129,13 @@ def break_facts(prefix: str, brk: BadBreak) -> list[Fact]:
     if "lost_as_favorite" in brk.kinds:
         n = Nums(totals=True)
         facts.append(fact(f"{prefix}.upset",
-                          f"{team} was the favorite, projected for {n(brk.projection)} to {n(brk.opponent_projection)}, "
-                          f"and lost in an upset.", n, teams, []))
+                          f"In week {n(brk.week)}, {team} was the favorite, projected for {n(brk.projection)} to "
+                          f"{n(brk.opponent_projection)}, and lost in an upset.", n, teams, []))
     if "above_median_loss" in brk.kinds:
         n = Nums(totals=True)
         facts.append(fact(f"{prefix}.median",
-                          f"{team} scored {n(brk.score)}, above the week median of {n(brk.week_median)}, and still lost.",
+                          f"In week {n(brk.week)}, {team} scored {n(brk.score)}, above the week median of "
+                          f"{n(brk.week_median)}, and still lost.",
                           n, teams, []))
     if brk.lost_starters:
         n = Nums(totals=True)
@@ -274,6 +285,7 @@ def _l3(f: LeagueFacts) -> CardFacts:
 
 
 def _l4(f: LeagueFacts) -> CardFacts | None:
+    """The chart draws the worst bad break, so its game leads, and the team with the most bad breaks comes after it."""
     b = f.bad_breaks
     if b is None:
         return None
@@ -284,7 +296,7 @@ def _l4(f: LeagueFacts) -> CardFacts | None:
     worst = break_facts("L4.worst", b.worst)
     first = worst[0]
     worst[0] = first.model_copy(update={"text": f"The worst bad break of the season: {first.text}"})
-    return CardFacts("L4", "Bad breaks", [*facts, *worst], _dump(b))
+    return CardFacts("L4", "Bad breaks", [*worst, *facts], _dump(b))
 
 
 def _l5(f: LeagueFacts) -> CardFacts | None:
@@ -352,15 +364,15 @@ def _l8(f: LeagueFacts) -> CardFacts:
 
 def _l9(f: LeagueFacts) -> CardFacts:
     d = f.draft
-    facts = [draft_tile_fact(f"L9.steal.{i}", "A steal", t) for i, t in enumerate(d.steals, start=1)]
-    facts += [draft_tile_fact(f"L9.bust.{i}", "A bust", t) for i, t in enumerate(d.busts, start=1)]
+    facts = [draft_tile_fact("L9.steal.1", "A steal", t) for t in d.steals[:1]]
+    facts += [draft_tile_fact("L9.bust.1", "A bust", t) for t in d.busts[:1]]
     return CardFacts("L9", "The draft", facts, _dump(d))
 
 
 def _l10(f: LeagueFacts) -> CardFacts:
     p = f.projections
-    facts = [gap_fact(f"L10.surprise.{i}", g) for i, g in enumerate(p.surprises, start=1)]
-    facts += [gap_fact(f"L10.letdown.{i}", g) for i, g in enumerate(p.letdowns, start=1)]
+    facts = [gap_fact(f"L10.surprise.{i}", g) for i, g in enumerate(p.surprises[:CHART_ROWS], start=1)]
+    facts += [gap_fact(f"L10.letdown.{i}", g) for i, g in enumerate(p.letdowns[:CHART_ROWS], start=1)]
     return CardFacts("L10", "Surprises and letdowns", facts, _dump(p))
 
 
@@ -370,8 +382,7 @@ def _l11(f: LeagueFacts) -> CardFacts | None:
         return None
     n = Nums(totals=True)
     facts = [fact("L11.count", f"The league made {n(t.count)} trades.", n, [], []),
-             trade_fact("L11.year", "The trade of the year by starter points after it", t.trade_of_the_year),
-             trade_fact("L11.lopsided", "The most lopsided trade", t.most_lopsided)]
+             trade_fact("L11.year", "The trade of the year by starter points after it", t.trade_of_the_year)]
     return CardFacts("L11", "Trades", facts, _dump(t))
 
 
@@ -443,21 +454,25 @@ def _m3(m: ManagerFacts) -> CardFacts | None:
     return CardFacts("M3", "Best performance", facts, _dump(b))
 
 
+def _games(count: int) -> str:
+    return "game" if count == 1 else "games"
+
+
 def _m4(m: ManagerFacts) -> CardFacts:
     c, t = m.close_calls, m.team.team
     n = Nums(totals=True)
-    facts = [fact("M4.narrow", f"{t} won {n(c.narrow_wins)} games and lost {n(c.narrow_losses)} by less than {n(10)} "
-                               f"points.", n, [t], [])]
+    facts = [fact("M4.narrow", f"{t} won {n(c.narrow_wins)} {_games(c.narrow_wins)} and lost {n(c.narrow_losses)} "
+                               f"by less than {n(10)} points.", n, [t], [])]
     n = Nums(totals=True)
-    facts.append(fact("M4.blowout", f"{t} won {n(c.blowout_wins)} games and lost {n(c.blowout_losses)} by {n(20)} "
-                                    f"points or more.", n, [t], []))
+    facts.append(fact("M4.blowout", f"{t} won {n(c.blowout_wins)} {_games(c.blowout_wins)} and lost "
+                                    f"{n(c.blowout_losses)} by {n(20)} points or more.", n, [t], []))
     return CardFacts("M4", "Close calls", facts, _dump(c))
 
 
 def _m5(m: ManagerFacts) -> CardFacts:
     lk, t = m.luck, m.team.team
     n = Nums(totals=True)
-    facts = [fact("M5.all_play", f"Against every team each week, {t} went {n.record(lk.all_play_wins, lk.all_play_losses)}.",
+    facts = [fact("M5.all_play", f"Wins if you played everyone: {t} went {n.record(lk.all_play_wins, lk.all_play_losses)}.",
                   n, [t], [])]
     n = Nums(totals=True)
     facts.append(fact("M5.against", f"{t} had {n(lk.points_against)} points scored against it, the "
@@ -533,8 +548,9 @@ def _m10(m: ManagerFacts) -> CardFacts:
     if v.average_bid is not None:
         n = Nums(totals=True)
         facts.append(fact("M10.average", f"The average winning bid of {t} was ${n(v.average_bid)}.", n, [t], []))
-    facts += [pickup_fact(f"M10.best.{i}", p) for i, p in enumerate(v.best, start=1)]
-    facts += [pickup_fact(f"M10.worst.{i}", p) for i, p in enumerate(v.worst, start=1)]
+    facts += [pickup_fact("M10.best.1", p) for p in v.best[:1]]
+    if v.got_away is None:
+        facts += [pickup_fact("M10.worst.1", p) for p in v.worst[:1]]
     if v.got_away is not None:
         g = v.got_away
         n = Nums(totals=True)
@@ -550,7 +566,8 @@ def _m11(m: ManagerFacts) -> CardFacts | None:
         return None
     n = Nums(totals=True)
     facts = [fact("M11.count", f"{t} made {n(len(tr.trades))} trade{'s' if len(tr.trades) != 1 else ''}.", n, [t], [])]
-    facts += [trade_fact(f"M11.trade.{i}", "A trade", card) for i, card in enumerate(tr.trades, start=1)]
+    shown = tr.hurt or max(tr.trades, key=lambda card: card.total)
+    facts.append(trade_fact("M11.trade.1", "A trade", shown))
     if tr.hurt is not None and tr.hurt_gap is not None:
         n = Nums(totals=True)
         facts.append(fact("M11.hurt", f"The trade that hurt {t} the most was in week {n(tr.hurt.week)}: another side "
@@ -582,17 +599,23 @@ def _m13(m: ManagerFacts) -> CardFacts:
 
 
 def _m14(m: ManagerFacts) -> CardFacts:
-    """The season of the team in one line. The facts never name the title, so the line is not the name of a stat."""
+    """The title of the team: the stat that sets it most apart from the league, then the season around it. The facts
+    never name the award, so the line says what the award means in the voice."""
     s, title, t = m.season, m.title, m.team.team
     n = Nums(totals=True)
-    place = f"finished {n.ord(s.final_place)} of {n(s.teams)}" if s.final_place else "has no final place"
-    facts = [fact("M14.season", f"{t} went {n.record(s.wins, s.losses)} in the regular season, the {n.ord(s.seed)} "
-                                f"seed, and {place}.", n, [t], [])]
+    rank = f"{n.ord(title.rank)} " if title.rank > 1 else ""
+    award = title.label.split(" ", 2 if title.rank > 1 else 1)[-1]
+    value, stat = title.value, STAT_NAMES[title.stat]
+    if title.stat == "luck" and value < 0:
+        value, stat = -value, stat.replace("more", "fewer", 1)
+    facts = [fact("M14.stat", f"{t} had {n(value)} {stat}, the {rank}{award} in the league, "
+                              f"against a league average of {n(title.league_average)}. No stat of {t} stood further "
+                              f"from the league average.", n, [t], [])]
     n = Nums(totals=True)
-    facts.append(fact("M14.stat", f"{t} had {n(title.value)} {STAT_NAMES[title.stat]}, against a league "
-                                  f"average of {n(title.league_average)}. No stat of {t} stood further from the league "
-                                  f"average.", n, [t], []))
-    return CardFacts("M14", "Your season in one line", facts, _dump(title))
+    place = f"finished {n.ord(s.final_place)} of {n(s.teams)}" if s.final_place else "has no final place"
+    facts.append(fact("M14.season", f"{t} went {n.record(s.wins, s.losses)} in the regular season, the "
+                                    f"{n.ord(s.seed)} seed, and {place}.", n, [t], []))
+    return CardFacts("M14", "Your title", facts, _dump(title))
 
 
 MANAGER_CARDS: dict[str, Callable[[ManagerFacts], CardFacts | None]] = {
@@ -628,8 +651,89 @@ def deck_terms(team: Team | None) -> list[str]:
              f"\"your\" mean {team.team}. Name {team.team} at most once in a card.")]
 
 
-def card_failures(out: WriterOut) -> list[str]:
-    """The word limits of a card: a title of 6 words or fewer, then a text of 30 words or fewer."""
+def clock_failures(out: WriterOut) -> list[str]:
+    """A clock time never stands alone: a title holds none, and a sentence of the text with one names its kickoff."""
+    title, *text = out.sentences
+    failures = [f"[0] the title has the clock time {clock}; say what happened, and put the time in the text with its "
+                f"kickoff" for clock in CLOCK.findall(title.text)]
+    for index, sentence in enumerate(text, start=1):
+        if not KICKOFF.search(sentence.text):
+            failures += [f"[{index}] the clock time {clock} stands alone; say which kickoff it is, such as "
+                         f"\"at the Sunday 4:25 pm kickoff\"" for clock in CLOCK.findall(sentence.text)]
+    return failures
+
+
+def award_failures(out: WriterOut, card: CardFacts | None) -> list[str]:
+    """The title of the card of your title says what the award means, so it never repeats the award name."""
+    if card is None or card.id != "M14":
+        return []
+    label = card.data["label"]
+    name = re.sub(r"^the ", "", label.lower())
+    if name not in out.sentences[0].text.lower():
+        return []
+    return [(f"[0] the title repeats the award name \"{label}\"; say what the award means for this team, in your "
+             f"own words")]
+
+
+def number_failures(out: WriterOut, card: CardFacts | None) -> list[str]:
+    """Each sentence of the text holds at most 2 numbers. A digit in the name of a team or a player is no number."""
+    names = sorted({name for f in card.facts for name in [*f.teams, *f.players]}) if card else []
+    counts = ((index, number_count(remove_names(s.text, names))) for index, s in enumerate(out.sentences))
+    return [f"[{index}] the sentence holds {count} numbers; the limit is {SENTENCE_NUMBER_LIMIT}"
+            for index, count in counts if count > SENTENCE_NUMBER_LIMIT]
+
+
+def banned_words() -> list[str]:
+    """The comma list of the heading "## Banned words" of the vocabulary of Wrapped."""
+    text = (PROMPTS / "vocabulary.md").read_text(encoding="utf-8")
+    line = text.split("## Banned words", 1)[1].strip().splitlines()[0]
+    return [word.strip().rstrip(".") for word in line.split(":", 1)[1].split(",")]
+
+
+def banned_failures(out: WriterOut, card: CardFacts | None) -> list[str]:
+    """No sentence holds a banned word. A name of the facts, such as a player named Brian, is no banned word."""
+    names = sorted({name for f in card.facts for name in [*f.teams, *f.players]}) if card else []
+    return [f"[{index}] banned word '{word}'" for index, sentence in enumerate(out.sentences)
+            for word in banned_words() if whole_word(word, remove_names(sentence.text, names))]
+
+
+def number_word_failures(out: WriterOut, card: CardFacts | None) -> list[str]:
+    """Each number is written as digits: a number word such as "two" fails unless a fact of the card holds it."""
+    facts = " ".join(f.text for f in card.facts) if card else ""
+    return [f"[{index}] the number word '{match.group(0)}' is not in the facts; write the number as digits"
+            for index, sentence in enumerate(out.sentences) for word in NUMBER_WORDS
+            if not whole_word(word, facts)
+            for match in [re.search(rf"\b{word}\b", sentence.text, re.IGNORECASE)] if match]
+
+
+TIME_SPANS = ["all year", "all season", "the whole season", "start to finish", "wire to wire", "all along"]
+
+
+def time_span_failures(out: WriterOut, card: CardFacts | None) -> list[str]:
+    """No sentence gives a length of time, such as "all year", that no fact of the card gives (rule 18)."""
+    facts = " ".join(f.text for f in card.facts) if card else ""
+    return [f"[{index}] the length of time '{span}' is in no fact; say only what the facts give"
+            for index, sentence in enumerate(out.sentences) for span in TIME_SPANS
+            if whole_word(span, sentence.text) and not whole_word(span, facts)]
+
+
+def _title_key(title: str) -> str:
+    return title.strip().rstrip(".").lower()
+
+
+def title_failures(out: WriterOut, titles: Sequence[str]) -> list[str]:
+    """Two cards of one deck never share a title: the title fails when a card before it in the deck holds it, in any
+    case."""
+    title = out.sentences[0].text
+    if _title_key(title) not in {_title_key(held) for held in titles}:
+        return []
+    return [f"[0] the title \"{title}\" is the title of a card before it in the deck; write a title of its own"]
+
+
+def card_failures(out: WriterOut, card: CardFacts | None = None, titles: Sequence[str] = ()) -> list[str]:
+    """The word limits of a card: a title of 6 words or fewer, then a text of 30 words or fewer. Then the clock rule,
+    the award rule, the limit of numbers in a sentence, the banned words, the number words, the lengths of time, and
+    the titles of the cards before it in the deck."""
     if not out.sentences:
         return ["[0] the card has no sentence; write the title, then the text"]
     failures = []
@@ -639,16 +743,24 @@ def card_failures(out: WriterOut) -> list[str]:
         failures.append(f"[0] the title has {title} words; the limit is {TITLE_WORDS}")
     if text > TEXT_WORDS:
         failures.append(f"[1] the text has {text} words; the limit is {TEXT_WORDS}")
-    return failures
+    return (failures + clock_failures(out) + award_failures(out, card) + number_failures(out, card)
+            + banned_failures(out, card) + number_word_failures(out, card) + time_span_failures(out, card)
+            + title_failures(out, titles))
 
 
-def card_call(call: ClaudeCall, sizes: list[int]) -> ClaudeCall:
-    """The call of one deck: it keeps the size in characters of each prompt, and it fails a card over its word limits,
-    so the writer gets the limits as feedback for its second attempt."""
+def card_call(call: ClaudeCall, sizes: list[int], card: CardFacts, titles: Sequence[str] = ()) -> ClaudeCall:
+    """The call of one card: it keeps the size in characters of each prompt. `titles` holds the titles of the cards
+    before it in the deck. A card that breaks a check of
+    `card_failures` goes back to the writer once with the failures. A second break fails the attempt, so the writer
+    gets the failures as feedback for its next attempt."""
     def checked(system: str, user: str, output_model: type[BaseModel]) -> BaseModel:
         sizes.append(len(system) + len(user))
         out = call(system, user, output_model)
-        if isinstance(out, WriterOut) and (failures := card_failures(out)):
+        if not isinstance(out, WriterOut) or not (failures := card_failures(out, card, titles)):
+            return out
+        out = call(system, f"{user}\n\n## Fix these failures of your last answer\n\n" + "\n".join(failures),
+                   output_model)
+        if isinstance(out, WriterOut) and (failures := card_failures(out, card, titles)):
             raise WriterError("; ".join(failures))
         return out
     return checked
@@ -678,26 +790,73 @@ def _written(card: CardFacts, blurb: Blurb, results: list[VerifyResult], sheet: 
 
 
 def write_deck(team: Team | None, cards: Sequence[CardFacts], season: Fact, call: ClaudeCall) -> DeckRun:
-    """Write and check each card of one deck in order. A card that fails twice takes its template text."""
+    """Write and check each card of one deck in order. A card that fails twice takes its template text. Each card
+    gets the titles of the cards before it, so no two cards share a title."""
     sheet = deck_sheet(cards, season)
     chapters = {chapter.key: chapter for chapter in sheet.chapters}
     sizes: list[int] = []
-    checked = card_call(call, sizes)
     written = []
     for card in cards:
-        blurb, results = write_and_verify(chapters[card.id], sheet, checked, prompts_dir=PROMPTS,
+        titles = [each.card.title for each in written]
+        blurb, results = write_and_verify(chapters[card.id], sheet, card_call(call, sizes, card, titles),
+                                          prompts_dir=PROMPTS,
                                           terms=deck_terms(team), files=PROMPT_FILES, rules_dir=PROMPTS)
         written.append(_written(card, blurb, results, sheet))
     return DeckRun(team=team, cards=written, largest_prompt=max(sizes, default=0))
 
 
+def _season_of(league: LeagueFacts, managers: dict[int, ManagerFacts]) -> Fact:
+    return season_fact(league.season, league.league_name, league.numbers.regular_games * 2 // len(managers),
+                       league.last_week)
+
+
 def write_decks(league: LeagueFacts, managers: dict[int, ManagerFacts], call: ClaudeCall, *,
                 workers: int = DECK_WORKERS) -> tuple[DeckRun, list[DeckRun]]:
     """The league deck and the deck of each manager, by roster. `workers` decks write at one time."""
-    season = season_fact(league.season, league.league_name, league.numbers.regular_games * 2 // len(managers),
-                         league.last_week)
+    season = _season_of(league, managers)
     jobs: list[tuple[Team | None, list[CardFacts]]] = [(None, league_cards(league, managers))]
     jobs += [(m.team, manager_cards(m)) for _, m in sorted(managers.items())]
     with ThreadPoolExecutor(max_workers=workers) as pool:
         runs = list(pool.map(lambda job: write_deck(job[0], job[1], season, call), jobs))
+    return runs[0], runs[1:]
+
+
+def changed_cards(cards: Sequence[CardFacts], deck: Deck, also: Collection[str] = ()) -> set[str]:
+    """The ids of the cards to write again: a card that the published deck lacks, a card whose data differs from the
+    published card, and each card of `also`."""
+    published = {card.id: card.data for card in deck.cards}
+    return {card.id for card in cards if card.id in also or card.id not in published or published[card.id] != card.data}
+
+
+def rewrite_deck(deck: Deck, cards: Sequence[CardFacts], season: Fact, call: ClaudeCall,
+                 ids: Collection[str]) -> DeckRun:
+    """Write again each card of `ids` of a published deck, and keep the title and the text of each other card. The
+    cards come from the facts, so a card with no story drops out and a new card joins. Each written card gets the
+    titles of the other cards of the deck, so no two cards share a title."""
+    sheet = deck_sheet(cards, season)
+    chapters = {chapter.key: chapter for chapter in sheet.chapters}
+    published = {card.id: card for card in deck.cards}
+    kept = {card.id: WrittenCard(card=published[card.id].model_copy(update={"data": card.data}), cited=[], results=[])
+            for card in cards if card.id not in ids and card.id in published}
+    sizes: list[int] = []
+    written: list[WrittenCard] = []
+    for card in cards:
+        if card.id in kept:
+            written.append(kept[card.id])
+            continue
+        titles = [each.card.title for each in [*written, *kept.values()]]
+        blurb, results = write_and_verify(chapters[card.id], sheet, card_call(call, sizes, card, titles),
+                                          prompts_dir=PROMPTS,
+                                          terms=deck_terms(deck.team), files=PROMPT_FILES, rules_dir=PROMPTS)
+        written.append(_written(card, blurb, results, sheet))
+    return DeckRun(team=deck.team, cards=written, largest_prompt=max(sizes, default=0))
+
+
+def rewrite_decks(published: Wrapped, league: LeagueFacts, managers: dict[int, ManagerFacts], call: ClaudeCall,
+                  also: Collection[str] = ()) -> tuple[DeckRun, list[DeckRun]]:
+    """Each deck of a published Wrapped, with only its changed cards written again. See `changed_cards`."""
+    season = _season_of(league, managers)
+    jobs = [(published.league, league_cards(league, managers))]
+    jobs += [(deck, manager_cards(managers[deck.team.roster_id])) for deck in published.managers if deck.team]
+    runs = [rewrite_deck(deck, cards, season, call, changed_cards(cards, deck, also)) for deck, cards in jobs]
     return runs[0], runs[1:]

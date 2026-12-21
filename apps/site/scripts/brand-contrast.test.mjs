@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "bun:test";
-import { setsOf, TEXT_PAIRS, textPairsOf } from "@cpc/design/brand/brand.ts";
+import { setsOf, TEXT_PAIRS, textPairsOf, wrappedPairsOf } from "@cpc/design/brand/brand.ts";
 import { readBrand, REPO_ROOT } from "./client-build.mjs";
 
 const AA = 4.5;
@@ -34,6 +34,17 @@ describe("the contrast of each text pair of each brand (AT-17)", () => {
     const pairs = pairLines(REPO_ROOT, slug);
     console.log(pairs.map(({ line }) => line).join("\n"));
     expect(pairs.length).toBe(TEXT_PAIRS.length * 2);
+    expect(pairs.filter(({ ratio }) => ratio < AA).map(({ line }) => line)).toEqual([]);
+  });
+
+  it.each(slugs)("gives each text of the Wrapped deck of %s 4.5 or more", (slug) => {
+    const pairs = wrappedPairsOf(readBrand(REPO_ROOT, slug).wrapped).map(
+      ({ text, surface, ratio }) => ({
+        line: `${slug} wrapped: ${text} on ${surface} ${ratio.toFixed(2)}`,
+        ratio,
+      }),
+    );
+    console.log(pairs.map(({ line }) => line).join("\n"));
     expect(pairs.filter(({ ratio }) => ratio < AA).map(({ line }) => line)).toEqual([]);
   });
 

@@ -4,7 +4,7 @@ import { parse } from "smol-toml";
 import { cleanup, render, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { fixturePublished, readFixtureSite } from "@/fixtures/sites";
-import type { MenuItem, PackageName } from "@/lib/client-values";
+import type { ClientPackage, MenuItem } from "@/lib/client-values";
 import { clientValues } from "@/generated/client-values";
 import { menuLinks, siteLines } from "@/generated/registry";
 import { SiteAnswer } from "./front-door/site-answer";
@@ -56,7 +56,7 @@ describe("the pages of the Site answer", () => {
   });
 
   it("shows the sim with no Menu link only when the client has both the sim and the midseason packages", () => {
-    const keys = (packages: PackageName[]) =>
+    const keys = (packages: ClientPackage[]) =>
       sitePages(items, menuLinks, siteLines, packages).map((page) => page.key);
     expect(keys(clientValues.packages)).toContain("sim");
     expect(keys(clientValues.packages.filter((name) => name !== "midseason"))).not.toContain("sim");
@@ -88,9 +88,9 @@ describe("the pages of the Site answer", () => {
 
 const REPO = join(__dirname, "..", "..", "..", "..");
 
-function norcalMenu(): { packages: PackageName[]; items: MenuItem[] } {
+function norcalMenu(): { packages: ClientPackage[]; items: MenuItem[] } {
   const values = parse(readFileSync(join(REPO, "clients", "norcal", "client.toml"), "utf8")) as {
-    packages: PackageName[];
+    packages: ClientPackage[];
     front_door: boolean;
     menu: { items?: MenuItem[]; front_door_items?: MenuItem[] };
   };

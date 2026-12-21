@@ -1,0 +1,404 @@
+import { Button } from "@cpc/design/ui/button";
+import { type CSSProperties, useState } from "react";
+import type { CardOf, PlayoffGame } from "../schema/wrapped";
+import { dollars, ordinal, points, tenths, thousands } from "./format";
+import {
+  BigNumber,
+  ChanceChart,
+  GapBars,
+  Hero,
+  MAX_ROWS,
+  MarginBars,
+  Path,
+  PlayerHero,
+  Rows,
+  Shot,
+  TeamMark,
+  Versus,
+  collapseOf,
+  m,
+  playoffStep,
+} from "./parts";
+import type { VizProps as Props } from "./props";
+
+const ROUND_NAMES = ["Final", "Semifinal", "Quarterfinal"];
+
+function roundName(games: PlayoffGame[], game: PlayoffGame): string {
+  const fromEnd = games.length - 1 - games.indexOf(game);
+  return ROUND_NAMES[fromEnd] ?? `Round ${game.round}`;
+}
+
+export function L1({ card }: Props<CardOf<"L1">>) {
+  return (
+    <Hero className="wr-number">
+      <BigNumber
+        value={thousands(Math.round(card.data.total_points))}
+        unit="Points scored"
+        sub={`by every team, in ${thousands(card.data.games)} games`}
+      />
+    </Hero>
+  );
+}
+
+export function L2({ card }: Props<CardOf<"L2">>) {
+  const data = card.data;
+  const games = [...data.games].reverse();
+  return (
+    <Path
+      way="up"
+      crown
+      head={
+        <>
+          <p className="wr-path-word">{data.team.team}</p>
+          <p className="wr-path-meta">
+            {ordinal(data.seed)} seed{data.bye ? ", with a bye" : ""}
+          </p>
+        </>
+      }
+      steps={games.map((game, index) =>
+        playoffStep(game, roundName(data.games, game), index === 0),
+      )}
+    />
+  );
+}
+
+export function L3({ card }: Props<CardOf<"L3">>) {
+  const data = card.data;
+  const row = (
+    key: string,
+    mark: string,
+    each: { team: { roster_id: number; team: string; manager: string }; points: number },
+  ) => ({
+    key,
+    mark,
+    lead: <TeamMark team={each.team} />,
+    name: each.team.team,
+    value: thousands(Math.round(each.points)),
+  });
+  return (
+    <Hero className="wr-list">
+      <Rows
+        at={200}
+        label="Where the points went, in the regular season"
+        rows={[
+          row("most-for", "Most points for", data.most_for),
+          row("least-for", "Fewest points for", data.least_for),
+          row("most-against", "Most points against", data.most_against),
+        ]}
+      />
+    </Hero>
+  );
+}
+
+export function L4({ card }: Props<CardOf<"L4">>) {
+  const worst = collapseOf([card.data.worst]);
+  return worst ? (
+    <ChanceChart brk={worst} who={`${worst.team.team}:`} />
+  ) : (
+    <MarginBars breaks={[card.data.worst]} />
+  );
+}
+
+export function L5({ card }: Props<CardOf<"L5">>) {
+  const data = card.data;
+  const top = Math.max(
+    data.favorite_projection,
+    data.underdog_projection,
+    data.score,
+    data.opponent_score,
+  );
+  const bars = (projection: number, score: number, at: number) => (
+    <span className="wr-vs-bars" aria-hidden>
+      <span
+        className="wr-vs-proj"
+        {...m("grow-y", at, { "--h": (projection / top).toFixed(4) } as CSSProperties)}
+      />
+      <span
+        className="wr-vs-real"
+        {...m("grow-y", at + 900, { "--h": (score / top).toFixed(4) } as CSSProperties)}
+      />
+    </span>
+  );
+  return (
+    <Versus
+      at={100}
+      left={{
+        name: data.underdog.team,
+        value: points(data.score),
+        note: `Won · projected ${points(data.underdog_projection)}`,
+        won: true,
+        extra: bars(data.underdog_projection, data.score, 500),
+      }}
+      right={{
+        name: data.favorite.team,
+        value: points(data.opponent_score),
+        note: `Lost · projected ${points(data.favorite_projection)}`,
+        won: false,
+        extra: bars(data.favorite_projection, data.opponent_score, 620),
+      }}
+    >
+      <p className="wr-stamp" aria-hidden {...m("stamp", 2000)}>
+        Upset
+      </p>
+    </Versus>
+  );
+}
+
+export function L6({ card }: Props<CardOf<"L6">>) {
+  const { closest, biggest } = card.data;
+  return (
+    <Hero className="wr-number wr-beats">
+      <div className="wr-beat" data-beat="1" {...m("swing", 200)}>
+        <p className="wr-big-unit">Closest game, week {closest.week}</p>
+        <p className="wr-beat-num">{points(closest.margin)}</p>
+        <p className="wr-big-sub">
+          {closest.winner.team} over {closest.loser.team}
+        </p>
+      </div>
+      <div className="wr-beat" data-beat="2" {...m("slam", 1900)}>
+        <p className="wr-big-unit">Biggest blowout, week {biggest.week}</p>
+        <p className="wr-beat-num">{points(biggest.margin)}</p>
+        <p className="wr-big-sub">
+          {biggest.winner.team} over {biggest.loser.team}
+        </p>
+      </div>
+    </Hero>
+  );
+}
+
+export function L7({ card }: Props<CardOf<"L7">>) {
+  const data = card.data;
+  const bid = data.biggest_bid;
+  return (
+    <Hero className="wr-list">
+      <Rows
+        at={200}
+        label="The busiest managers"
+        rows={[
+          {
+            key: "moves",
+            mark: "Most moves",
+            lead: <TeamMark team={data.most_transactions.team} />,
+            name: data.most_transactions.team.team,
+            value: thousands(data.most_transactions.count),
+          },
+          {
+            key: "trades",
+            mark: "Most trades",
+            lead: <TeamMark team={data.most_trades.team} />,
+            name: data.most_trades.team.team,
+            value: thousands(data.most_trades.count),
+          },
+          {
+            key: "bid",
+            mark: "Biggest bid",
+            lead: <Shot player={bid.player} className="wr-face" />,
+            name: bid.player.name,
+            sub: `${bid.team.team}, week ${bid.week}`,
+            value: dollars(bid.bid),
+          },
+        ]}
+      />
+    </Hero>
+  );
+}
+
+export function L8({ card }: Props<CardOf<"L8">>) {
+  const [best] = card.data.best;
+  if (!best) return null;
+  return (
+    <PlayerHero
+      player={best.player}
+      value={tenths(best.starter_points)}
+      unit={`Starter points for ${dollars(best.bid)}`}
+      tag={dollars(best.bid)}
+      meta={`${best.team.team} · week ${best.week}`}
+    />
+  );
+}
+
+function cost(tile: { price: number | null; round: number; pick: number }): string {
+  return tile.price === null ? `Round ${tile.round}, pick ${tile.pick}` : dollars(tile.price);
+}
+
+export function L9({ card }: Props<CardOf<"L9">>) {
+  const [steal] = card.data.steals;
+  const [bust] = card.data.busts;
+  if (!steal || !bust) return null;
+  const side = (tile: typeof steal, word: string, won: boolean) => ({
+    name: tile.player.name,
+    value: `${tile.player.position}${tile.points_rank}`,
+    note: `${word} · ${cost(tile)} · ${tile.team.team}`,
+    won,
+    lead: <Shot player={tile.player} className="wr-vs-shot" />,
+  });
+  return <Versus at={100} left={side(steal, "Steal", true)} right={side(bust, "Bust", false)} />;
+}
+
+export function L10({ card }: Props<CardOf<"L10">>) {
+  const gap = (each: CardOf<"L10">["data"]["surprises"][number]) => ({
+    key: each.player.player_id,
+    player: each.player,
+    gap: each.gap,
+    sub: `${tenths(each.points)} points, projected ${tenths(each.projection)}`,
+  });
+  return (
+    <GapBars
+      gaps={[
+        ...card.data.surprises.slice(0, 2).map(gap),
+        ...card.data.letdowns.slice(0, 2).map(gap),
+      ]}
+    />
+  );
+}
+
+type TradeSide = CardOf<"L11">["data"]["trade_of_the_year"]["sides"][number];
+
+export function gotList(side: TradeSide) {
+  const shown = side.got.slice(0, 3);
+  const more = side.got.length - shown.length;
+  return (
+    <ul className="wr-got">
+      {shown.map((got) => (
+        <li key={got.player.player_id}>
+          <Shot player={got.player} className="wr-face wr-face--small" />
+          <span>{got.player.name}</span>
+        </li>
+      ))}
+      {more > 0 || side.picks > 0 ? (
+        <li className="wr-got-more">
+          {[
+            more > 0 ? `and ${more} more` : null,
+            side.picks > 0 ? `${side.picks} ${side.picks === 1 ? "pick" : "picks"}` : null,
+          ]
+            .filter(Boolean)
+            .join(", ")}
+        </li>
+      ) : null}
+    </ul>
+  );
+}
+
+export function L11({ card }: Props<CardOf<"L11">>) {
+  const [left, right] = card.data.trade_of_the_year.sides;
+  if (!left || !right) return null;
+  const side = (each: TradeSide, other: TradeSide) => ({
+    name: `${each.team.team} got`,
+    value: tenths(each.starter_points),
+    note: "starter points after the trade",
+    won: each.starter_points >= other.starter_points,
+    extra: gotList(each),
+  });
+  return <Versus at={100} middle="for" left={side(left, right)} right={side(right, left)} />;
+}
+
+function lastPlace(games: PlayoffGame[]): number {
+  const final = games.at(-1);
+  if (!final || final.place === null) return 0;
+  return final.won ? final.place : final.place + 1;
+}
+
+export function L12({ card }: Props<CardOf<"L12">>) {
+  const data = card.data;
+  return (
+    <Path
+      way="down"
+      head={
+        <>
+          <p className="wr-path-word">{ordinal(lastPlace(data.toilet_bowl))}</p>
+          <p className="wr-path-meta">{data.last.team} finished last</p>
+        </>
+      }
+      steps={data.toilet_bowl.map((game, index) =>
+        playoffStep(
+          game,
+          game.place === null ? "Toilet bowl" : `For ${ordinal(game.place)} place`,
+          index === data.toilet_bowl.length - 1,
+        ),
+      )}
+    />
+  );
+}
+
+type Award = CardOf<"L13">["data"][number];
+
+function pagesOf(awards: Award[], yourTeam: number | null): Award[][] {
+  const yours = awards.find((award) => award.team.roster_id === yourTeam) ?? awards[0];
+  const rest = awards.filter((award) => award !== yours);
+  const pages: Award[][] = yours ? [[yours]] : [];
+  for (let start = 0; start < rest.length; start += MAX_ROWS)
+    pages.push(rest.slice(start, start + MAX_ROWS));
+  return pages;
+}
+
+function rangeOf(pages: Award[][], page: number): string {
+  const first = pages.slice(0, page).flat().length + 1;
+  const last = first + pages[page]!.length - 1;
+  return first === last ? String(first) : `${first}–${last}`;
+}
+
+export function L13({ card, openDeck, yourTeam }: Props<CardOf<"L13">>) {
+  const pages = pagesOf(card.data, yourTeam);
+  const [shown, show] = useState(0);
+  const total = card.data.length;
+  if (pages.length === 0) return null;
+  return (
+    <Hero className="wr-titles">
+      {pages.map((page, number) => (
+        <ol
+          key={number}
+          className="wr-awards"
+          data-hero-page={number === 0}
+          aria-label={`Titles ${rangeOf(pages, number)} of ${total}`}
+          data-shown={number === shown}
+          hidden={number !== shown}
+        >
+          {page.map((award, index) => (
+            <li
+              key={award.team.roster_id}
+              className="wr-award-row"
+              data-yours={award.team.roster_id === yourTeam}
+              {...m("deal", number === 0 ? 300 : index * 140, {
+                "--tilt": `${index % 2 === 0 ? -2 : 2}deg`,
+              } as CSSProperties)}
+            >
+              <Button
+                variant="plain"
+                className="wr-award"
+                aria-label={`Play the deck of ${award.team.team}: ${award.title}`}
+                onClick={() => openDeck(award.team.roster_id)}
+              >
+                {number === 0 ? (
+                  <span className="wr-award-who">
+                    {award.team.roster_id === yourTeam ? "Your title · " : ""}
+                    <span className="wr-award-team">{award.team.team}</span>
+                  </span>
+                ) : null}
+                <span className="wr-award-title">{award.title}</span>
+                {number === 0 ? null : <span className="wr-award-team">{award.team.team}</span>}
+              </Button>
+            </li>
+          ))}
+        </ol>
+      ))}
+      {pages.length > 1 ? (
+        <div className="wr-pager" {...m("rise", 900)}>
+          <span className="wr-pager-count">
+            {rangeOf(pages, shown)} of {total}
+          </span>
+          <Button
+            variant="plain"
+            className="wr-pager-next"
+            aria-label={
+              shown < pages.length - 1 ? "Show more titles" : "Show the first title again"
+            }
+            onClick={() => show((shown + 1) % pages.length)}
+          >
+            {shown < pages.length - 1 ? "More titles" : "Back to the start"}
+            <span aria-hidden> →</span>
+          </Button>
+        </div>
+      ) : null}
+    </Hero>
+  );
+}

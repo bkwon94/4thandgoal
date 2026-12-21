@@ -37,7 +37,7 @@ V = TypeVar("V", bound=PackageValues)
 
 TABLES_SCHEMA = {"type": "object", "additionalProperties": {"type": "object"}}
 
-PackageName = Literal["week", "rankings", "managers", "waiver", "analyzer", "sim", "midseason"]
+PackageName = Literal["week", "rankings", "managers", "waiver", "analyzer", "sim", "midseason", "wrapped"]
 PACKAGE_NEEDS: dict[PackageName, PackageName] = {"midseason": "sim"}
 
 

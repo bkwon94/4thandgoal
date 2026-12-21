@@ -51,7 +51,7 @@ def _drop_sim_menu_item(folder: Path) -> None:
 
 def test_the_cpc_client_reads_the_values_of_the_spec():
     values = read_client_values(CPC, VALUE_MODELS)
-    assert values.packages == ["week", "rankings", "managers", "analyzer", "midseason", "sim"]
+    assert values.packages == ["week", "rankings", "managers", "analyzer", "midseason", "sim", "wrapped"]
     assert values.timezone == "America/New_York"
     assert values.usage_code == "cpcfantasy"
     assert values.seasons[2026].provider == "sleeper"
@@ -166,8 +166,8 @@ def test_a_menu_item_for_an_omitted_package_fails_with_the_item_and_the_package(
 
 
 def test_a_client_with_midseason_and_no_sim_fails_and_names_sim(tmp_path):
-    folder = _copy(tmp_path, 'packages = ["week", "rankings", "managers", "analyzer", "midseason", "sim"]',
-                   'packages = ["week", "rankings", "managers", "analyzer", "midseason"]')
+    folder = _copy(tmp_path, 'packages = ["week", "rankings", "managers", "analyzer", "midseason", "sim", "wrapped"]',
+                   'packages = ["week", "rankings", "managers", "analyzer", "midseason", "wrapped"]')
     _drop_sim_menu_item(folder)
     with pytest.raises(ClientError) as err:
         read_client_values(folder, VALUE_MODELS)
@@ -176,17 +176,17 @@ def test_a_client_with_midseason_and_no_sim_fails_and_names_sim(tmp_path):
 
 
 def test_a_client_with_midseason_and_sim_passes(tmp_path):
-    folder = _copy(tmp_path, 'packages = ["week", "rankings", "managers", "analyzer", "midseason", "sim"]',
-                   'packages = ["week", "rankings", "managers", "analyzer", "sim", "midseason"]')
-    assert read_client_values(folder, VALUE_MODELS).packages[-2:] == ["sim", "midseason"]
+    folder = _copy(tmp_path, 'packages = ["week", "rankings", "managers", "analyzer", "midseason", "sim", "wrapped"]',
+                   'packages = ["week", "rankings", "managers", "analyzer", "sim", "midseason", "wrapped"]')
+    assert read_client_values(folder, VALUE_MODELS).packages[-3:] == ["sim", "midseason", "wrapped"]
 
 
 def test_a_client_with_the_eggs_package_fails_and_names_eggs(tmp_path):
-    folder = _copy(tmp_path, '"midseason", "sim"]', '"midseason", "sim", "eggs"]')
+    folder = _copy(tmp_path, '"midseason", "sim", "wrapped"]', '"midseason", "sim", "wrapped", "eggs"]')
     with pytest.raises(ClientError) as err:
         read_client_values(folder, VALUE_MODELS)
-    assert "- packages.6: 'eggs' is not a value it accepts. Input should be 'week', 'rankings', 'managers', " \
-        "'waiver', 'analyzer', 'sim' or 'midseason'" in str(err.value)
+    assert "- packages.7: 'eggs' is not a value it accepts. Input should be 'week', 'rankings', 'managers', " \
+        "'waiver', 'analyzer', 'sim', 'midseason' or 'wrapped'" in str(err.value)
     assert str(folder / "client.toml") in str(err.value)
 
 

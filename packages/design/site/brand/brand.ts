@@ -32,7 +32,18 @@ export type ColorSet = Record<BaseRole, Hex> & {
   derived?: Partial<Record<DerivedRole, Hex | Mix>>;
 };
 
-export type BrandFile = { light: ColorSet; dark: ColorSet };
+type WrappedColor = { fill: Hex; tint: Hex };
+
+export type WrappedPalette = {
+  ink: Hex;
+  raised: Hex;
+  paper: Hex;
+  muted: Hex;
+  brand: WrappedColor[];
+  extras: WrappedColor[];
+};
+
+export type BrandFile = { light: ColorSet; dark: ColorSet; wrapped: WrappedPalette };
 
 const TOKEN: Record<Role, string> = {
   accent: "accent",
@@ -118,6 +129,71 @@ function colorLines(brand: BrandFile, name: SetName): string[] {
   ];
 }
 
+const WRAPPED_GROUNDS = ["brand", "accent", "cool-1", "cool-2"] as const;
+
+export type WrappedGround = (typeof WRAPPED_GROUNDS)[number];
+
+function groundColors(palette: WrappedPalette): [WrappedGround, WrappedColor][] {
+  const [accent, cool1, cool2] = palette.extras;
+  return [
+    ["brand", palette.brand[0]!],
+    ["accent", accent!],
+    ["cool-1", cool1!],
+    ["cool-2", cool2!],
+  ];
+}
+
+function colorsOfDeck(palette: WrappedPalette): WrappedColor[] {
+  return groundColors(palette).map(([, color]) => color);
+}
+
+function onFill(palette: WrappedPalette, fill: Hex): Hex {
+  const ratio = (text: Hex) => contrastRatio(hexToRgba(text), hexToRgba(fill));
+  return ratio(palette.paper) >= ratio(palette.ink) ? palette.paper : palette.ink;
+}
+
+function wrappedLines(palette: WrappedPalette): string[] {
+  return [
+    ".wr-player {",
+    `    --wr-ink: ${palette.ink};`,
+    `    --wr-raised: ${palette.raised};`,
+    `    --wr-paper: ${palette.paper};`,
+    `    --wr-muted: ${palette.muted};`,
+    ...groundColors(palette).flatMap(([ground, color]) => [
+      `    --wr-${ground}: ${color.fill};`,
+      `    --wr-${ground}-on: ${onFill(palette, color.fill)};`,
+      `    --wr-${ground}-tint: ${color.tint};`,
+    ]),
+    "}",
+  ];
+}
+
+export function wrappedPairsOf(
+  palette: WrappedPalette,
+): { text: string; surface: string; ratio: number }[] {
+  const ratio = (text: Hex, surface: Hex) => contrastRatio(hexToRgba(text), hexToRgba(surface));
+  const grounds = [
+    ["ink", palette.ink],
+    ["raised", palette.raised],
+  ] as const;
+  return [
+    ...grounds.flatMap(([surface, ground]) => [
+      { text: "paper", surface, ratio: ratio(palette.paper, ground) },
+      { text: "muted", surface, ratio: ratio(palette.muted, ground) },
+      ...colorsOfDeck(palette).map((color) => ({
+        text: `tint ${color.tint}`,
+        surface,
+        ratio: ratio(color.tint, ground),
+      })),
+    ]),
+    ...colorsOfDeck(palette).map((color) => ({
+      text: "on",
+      surface: `fill ${color.fill}`,
+      ratio: ratio(onFill(palette, color.fill), color.fill),
+    })),
+  ];
+}
+
 export function brandCss(brand: BrandFile, { source }: { source: string }): string {
   const [first, second] = setsOf(brand);
   const lines = [
@@ -128,6 +204,7 @@ export function brandCss(brand: BrandFile, { source }: { source: string }): stri
     ".dark {",
     ...colorLines(brand, second),
     "}",
+    ...wrappedLines(brand.wrapped),
   ];
   return `${lines.join("\n")}\n`;
 }
@@ -237,15 +314,35 @@ const COLOR_SET = {
     },
   },
 };
+const WRAPPED_COLOR = {
+  type: "object",
+  additionalProperties: false,
+  required: ["fill", "tint"],
+  properties: { fill: HEX, tint: HEX },
+};
+const WRAPPED = {
+  type: "object",
+  additionalProperties: false,
+  required: ["ink", "raised", "paper", "muted", "brand", "extras"],
+  properties: {
+    ink: HEX,
+    raised: HEX,
+    paper: HEX,
+    muted: HEX,
+    brand: { type: "array", minItems: 1, items: WRAPPED_COLOR },
+    extras: { type: "array", minItems: 3, maxItems: 3, items: WRAPPED_COLOR },
+  },
+};
 export const BRAND_SCHEMA = {
   $schema: "http://json-schema.org/draft-07/schema#",
   title: "brand.toml",
   type: "object",
   additionalProperties: false,
-  required: ["light", "dark"],
+  required: ["light", "dark", "wrapped"],
   properties: {
     light: COLOR_SET,
     dark: COLOR_SET,
+    wrapped: WRAPPED,
   },
 };
 
