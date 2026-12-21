@@ -155,6 +155,45 @@ describe("the nearest-name message", () => {
     expect(stopOf(["run", "--out", "x"]).message).toBe("run needs a command after --");
   });
 
+  it("reads --at of click as two shares of the element box, and --hold as seconds", () => {
+    expect(
+      parseCommand(["browser", "click", "--selector", ".stage", "--at", "0.8,0.5", "--hold", "8"])
+        .flags,
+    ).toEqual({ selector: ".stage", at: "0.8,0.5", hold: "8" });
+    expect(stopOf(["browser", "click", "--selector", ".stage", "--at", "80,50"]).message).toBe(
+      '--at takes two shares from 0 to 1, such as 0.8,0.5, not "80,50"',
+    );
+    expect(stopOf(["browser", "click", "--selector", ".stage", "--hold", "1.5"]).message).toBe(
+      '--hold takes a whole count of seconds, not "1.5"',
+    );
+  });
+
+  it("takes --rest on a shot, so the shot waits for the animations to end", () => {
+    expect(parseCommand(["browser", "screenshot", "--path", "a.png", "--rest"]).flags).toEqual({
+      path: "a.png",
+      rest: true,
+    });
+  });
+
+  it("lists the JavaScript of the page with no flag", () => {
+    expect(parseCommand(["browser", "network"])).toMatchObject({ action: "network", flags: {} });
+    expect(stopOf(["browser", "network", "--size", "phone"]).message).toBe(
+      'unknown flag "--size". This command takes no flag.',
+    );
+  });
+
+  it("reads one CSS property of the element of the handle", () => {
+    expect(
+      parseCommand(["browser", "read", "--selector", ".bar", "--property", "transform"]).flags,
+    ).toEqual({ selector: ".bar", property: "transform" });
+    expect(stopOf(["browser", "read", "--selector", ".bar"]).message).toBe(
+      "browser read needs --property",
+    );
+    expect(stopOf(["browser", "read", "--property", "transform"]).message).toBe(
+      "browser read needs --role, --text, or --selector",
+    );
+  });
+
   it("reads --wait of expect as seconds, and stops on a value that is no whole count", () => {
     expect(parseCommand(["browser", "expect", "--text", "Checked", "--wait", "120"]).flags).toEqual(
       {

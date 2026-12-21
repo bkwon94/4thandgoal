@@ -1,6 +1,7 @@
 import { chromium, webkit } from "@playwright/test";
 import { rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
+import { gzipSync } from "node:zlib";
 import { openPage } from "../../e2e/floor.ts";
 import { sizesOf } from "../../e2e/smoke.ts";
 import { act } from "./actions.mjs";
@@ -41,6 +42,27 @@ function noteSentBody(request) {
 }
 if (record) page.on("request", noteSentBody);
 
+const scripts = [];
+page.on("response", (response) => {
+  if (response.request().resourceType() !== "script") return;
+  scripts.push(
+    response
+      .body()
+      .then((body) => ({ path: new URL(response.url()).pathname, gzip: gzipSync(body).length }))
+      .catch(() => null),
+  );
+});
+
+async function networkLines() {
+  const loaded = (await Promise.all(scripts)).filter(Boolean);
+  const total = loaded.reduce((sum, script) => sum + script.gzip, 0);
+  return [
+    ...loaded.map((script) => `script: ${script.path} ${script.gzip} B gzip`),
+    `total: ${loaded.length} scripts, ${total} B gzip`,
+    `ok: listed the JavaScript of ${page.url()}`,
+  ];
+}
+
 let closing = false;
 async function shutdown(code) {
   if (closing) return;
@@ -72,7 +94,9 @@ const http = createServer((request, response) => {
       const reply =
         action === "close"
           ? { code: 0, lines: [`ok: closed the ${browserName} session at ${page.url()}`] }
-          : await act(page, action, flags);
+          : action === "network"
+            ? { code: 0, lines: await networkLines() }
+            : await act(page, action, flags);
       reply.lines.splice(-1, 0, ...notes.splice(0));
       response.setHeader("content-type", "application/json");
       response.end(JSON.stringify(reply));
