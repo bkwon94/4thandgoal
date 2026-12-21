@@ -1,0 +1,9 @@
+$ env CLIENT=cpc pnpm --dir apps/site exec playwright test e2e/wrapped-fit.spec.ts -g 'tablet 810x980' --reporter=line
+--- stdout
+
+Running 1 test using 1 worker
+
+[1/1] [floor] › e2e/wrapped-fit.spec.ts:138:7 › each card of each Wrapped deck fits at tablet 810x980, data area included
+  1 passed (16.7s)
+--- stderr
+exit code: 0

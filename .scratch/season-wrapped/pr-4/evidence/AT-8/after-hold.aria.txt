@@ -1,0 +1,68 @@
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-4/evidence/AT-8/after-hold.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Power Rankings":
+      - /url: /rankings/
+    - link "Managers":
+      - /url: /2025/managers/
+    - link "Trade Analyzer":
+      - /url: /analyze/
+  - button "Show the tour"
+  - button "Switch to dark theme"
+- main:
+  - region "Thread"
+- alert
+- dialog "Which team is yours?":
+  - text: Cornerstone Fantasy Football League
+  - heading "Which team is yours?" [level=2]
+  - paragraph: Pick once. This page then answers for your team.
+  - radiogroup "Which team is yours?":
+    - radio "Hooked on BoNix 5-9 · 12th"
+    - radio "Lieutenant Dan's Legs 7-7 · 8th"
+    - radio "Lil Fridge 8-6 · 6th"
+    - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+    - radio "Pukachu 9-5 · 1st"
+    - radio "Super Lamario Bros 7-7 · 7th"
+    - radio "Tet2 Holiday 8-6 · 3rd"
+    - radio "To Infinity and Bijan 8-6 · 2nd"
+    - radio "toot toot 5-9 · 11th"
+    - radio "TOP HEAVY 8-6 · 5th"
+    - radio "Woody's World 6-8 · 9th"
+    - radio "Worst Chase Scenario 5-9 · 10th"
+- 'dialog "Wrapped: Woody''s World 2025"':
+  - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+  - group "Card 2 of 14":
+    - paragraph: Woody's World · 2025
+    - banner:
+      - paragraph: Peak and floor
+      - heading "The peak and the floor" [level=3]
+    - figure:
+      - 'img "Your score each week. Peak: week 7, 152.52. Floor: week 13, 86.86."'
+      - text: 152.52 Peak, week 7 86.86 Floor, week 13
+    - paragraph: Your score in each week, wins in the solid dots
+    - paragraph: In week 7, you put up 152.52 against Tet2 Holiday. Week 13 brought 86.86, a loss to toot toot. That one stung.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: now"'
+    - 'listitem "Card 3: to come"'
+    - 'listitem "Card 4: to come"'
+    - 'listitem "Card 5: to come"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: The peak and the floor

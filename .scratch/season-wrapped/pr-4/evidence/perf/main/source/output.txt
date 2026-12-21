@@ -1,0 +1,5 @@
+$ git -C /private/tmp/claude-503/s/765449948995/scratchpad/base log --oneline -1
+--- stdout
+b5f3ad206 feat(wrapped): write the text of each deck and add the publish command (#220)
+--- stderr
+exit code: 0

@@ -1,0 +1,37 @@
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-4/evidence/AT-8/after-esc.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Power Rankings":
+      - /url: /rankings/
+    - link "Managers":
+      - /url: /2025/managers/
+    - link "Trade Analyzer":
+      - /url: /analyze/
+  - button "Show the tour"
+  - button "Switch to dark theme"
+- main:
+  - region "Thread"
+- alert
+- dialog "Which team is yours?":
+  - text: Cornerstone Fantasy Football League
+  - heading "Which team is yours?" [level=2]
+  - paragraph: Pick once. This page then answers for your team.
+  - radiogroup "Which team is yours?":
+    - radio "Hooked on BoNix 5-9 · 12th"
+    - radio "Lieutenant Dan's Legs 7-7 · 8th"
+    - radio "Lil Fridge 8-6 · 6th"
+    - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+    - radio "Pukachu 9-5 · 1st"
+    - radio "Super Lamario Bros 7-7 · 7th"
+    - radio "Tet2 Holiday 8-6 · 3rd"
+    - radio "To Infinity and Bijan 8-6 · 2nd"
+    - radio "toot toot 5-9 · 11th"
+    - radio "TOP HEAVY 8-6 · 5th"
+    - radio "Woody's World 6-8 · 9th"
+    - radio "Worst Chase Scenario 5-9 · 10th"

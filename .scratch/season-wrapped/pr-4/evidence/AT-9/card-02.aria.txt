@@ -1,0 +1,55 @@
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-4/evidence/AT-9/card-02.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread"
+- alert
+- dialog "Which team is yours?":
+  - text: Cornerstone Fantasy Football League
+  - heading "Which team is yours?" [level=2]
+  - paragraph: Pick once. This page then answers for your team.
+  - radiogroup "Which team is yours?":
+    - radio "Hooked on BoNix 5-9 · 12th"
+    - radio "Lieutenant Dan's Legs 7-7 · 8th"
+    - radio "Lil Fridge 8-6 · 6th"
+    - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+    - radio "Pukachu 9-5 · 1st"
+    - radio "Super Lamario Bros 7-7 · 7th"
+    - radio "Tet2 Holiday 8-6 · 3rd"
+    - radio "To Infinity and Bijan 8-6 · 2nd"
+    - radio "toot toot 5-9 · 11th"
+    - radio "TOP HEAVY 8-6 · 5th"
+    - radio "Woody's World 6-8 · 9th"
+    - radio "Worst Chase Scenario 5-9 · 10th"
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 2 of 13":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Champion
+      - heading "Nobody stopped Tet2 Holiday" [level=3]
+    - paragraph: Tet2 Holiday
+    - paragraph: 3rd seed
+    - text: Final Beat Pukachu 143.92–80.04 Semifinal Beat To Infinity and Bijan 124.50–106.96 Quarterfinal Beat Lil Fridge 115.80–80.80
+    - paragraph: Tet2 Holiday came in as the 3rd seed with an 8-6 record. In the week 17 final, they beat Pukachu by 63.88. It wasn't close.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: now"'
+    - 'listitem "Card 3: to come"'
+    - 'listitem "Card 4: to come"'
+    - 'listitem "Card 5: to come"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: Nobody stopped Tet2 Holiday

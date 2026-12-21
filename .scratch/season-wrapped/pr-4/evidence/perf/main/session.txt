@@ -1,0 +1,49 @@
+$ bin/verify browser open / --size phone --record /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/season-wrapped-pr-4/.scratch/season-wrapped/pr-4/evidence/perf/main --feature door-team-pick --entry 'the route /'
+feature: door-team-pick of front-door.md (Front door)
+entry: the route /
+ok: opened http://127.0.0.1:60725/ ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 69190
+state: the ARIA snapshot of http://127.0.0.1:60725/ after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "Hooked on BoNix 5-9 · 12th"
+      - radio "Lieutenant Dan's Legs 7-7 · 8th"
+      - radio "Lil Fridge 8-6 · 6th"
+      - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+      - radio "Pukachu 9-5 · 1st"
+      - radio "Super Lamario Bros 7-7 · 7th"
+      - radio "Tet2 Holiday 8-6 · 3rd"
+      - radio "To Infinity and Bijan 8-6 · 2nd"
+      - radio "toot toot 5-9 · 11th"
+      - radio "TOP HEAVY 8-6 · 5th"
+      - radio "Woody's World 6-8 · 9th"
+      - radio "Worst Chase Scenario 5-9 · 10th"
+$ bin/verify browser network
+script: /_next/static/chunks/1lhjse--97h3w.js 46056 B gzip
+script: /_next/static/chunks/11o6rkh4ukjvp.js 1970 B gzip
+script: /_next/static/chunks/2wd_3sqx2dn5d.js 8390 B gzip
+script: /_next/static/chunks/0u-_r-em9vyy0.js 71765 B gzip
+script: /_next/static/chunks/turbopack-2u1d16houkiyo.js 3905 B gzip
+script: /_next/static/chunks/3arqs_8azb_ww.js 5199 B gzip
+script: /_next/static/chunks/0l-81w52ruezx.js 2100 B gzip
+script: /_next/static/chunks/3vz2j511n7ael.js 15885 B gzip
+script: /_next/static/chunks/1_g_eis6qtd0n.js 199321 B gzip
+script: /_next/static/chunks/16c62x7rj3gom.js 101334 B gzip
+script: /_next/static/chunks/2ofqkyc7ou803.js 11859 B gzip
+script: /count.js 3325 B gzip
+total: 12 scripts, 471109 B gzip
+ok: listed the JavaScript of http://127.0.0.1:60725/
+$ bin/verify browser screenshot --path /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/season-wrapped-pr-4/.scratch/season-wrapped/pr-4/evidence/perf/main/home.png
+ok: wrote a 390x660 shot of http://127.0.0.1:60725/ to /Users/brian.kwon/repos/4thandgoal/.claude/worktrees/season-wrapped-pr-4/.scratch/season-wrapped/pr-4/evidence/perf/main/home.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:60725/

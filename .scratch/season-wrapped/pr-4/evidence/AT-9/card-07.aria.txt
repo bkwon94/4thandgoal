@@ -1,0 +1,59 @@
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-4/evidence/AT-9/card-07.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - region "Thread"
+- alert
+- dialog "Which team is yours?":
+  - text: Cornerstone Fantasy Football League
+  - heading "Which team is yours?" [level=2]
+  - paragraph: Pick once. This page then answers for your team.
+  - radiogroup "Which team is yours?":
+    - radio "Hooked on BoNix 5-9 · 12th"
+    - radio "Lieutenant Dan's Legs 7-7 · 8th"
+    - radio "Lil Fridge 8-6 · 6th"
+    - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+    - radio "Pukachu 9-5 · 1st"
+    - radio "Super Lamario Bros 7-7 · 7th"
+    - radio "Tet2 Holiday 8-6 · 3rd"
+    - radio "To Infinity and Bijan 8-6 · 2nd"
+    - radio "toot toot 5-9 · 11th"
+    - radio "TOP HEAVY 8-6 · 5th"
+    - radio "Woody's World 6-8 · 9th"
+    - radio "Worst Chase Scenario 5-9 · 10th"
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 7 of 13":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Busiest
+      - heading "Never off the phone" [level=3]
+    - list "The busiest managers":
+      - listitem: Most moves Hooked on BoNix 60
+      - listitem: Most trades Super Lamario Bros 9
+      - listitem:
+        - text: Biggest bid
+        - img "Tyrone Tracy Jr."
+        - text: Tyrone Tracy Jr. Woody's World, week 8 $61
+    - paragraph: Hooked on BoNix made the most transactions, 60. Super Lamario Bros made the most trades, 9. Woody's World paid $61 for Tyrone Tracy Jr. in week 8.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: now"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: Never off the phone

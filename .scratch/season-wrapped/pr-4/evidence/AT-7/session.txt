@@ -1,0 +1,134 @@
+$ bin/verify browser open '/?wrapped=league' --size phone --record .scratch/season-wrapped/pr-4/evidence/AT-7 --feature door-wrapped-league --entry 'the route /?wrapped=league'
+feature: door-wrapped-league of front-door.md (Front door)
+entry: the route /?wrapped=league
+ok: opened http://127.0.0.1:60750/?wrapped=league ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 69848
+state: the ARIA snapshot of http://127.0.0.1:60750/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "Hooked on BoNix 5-9 · 12th"
+      - radio "Lieutenant Dan's Legs 7-7 · 8th"
+      - radio "Lil Fridge 8-6 · 6th"
+      - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+      - radio "Pukachu 9-5 · 1st"
+      - radio "Super Lamario Bros 7-7 · 7th"
+      - radio "Tet2 Holiday 8-6 · 3rd"
+      - radio "To Infinity and Bijan 8-6 · 2nd"
+      - radio "toot toot 5-9 · 11th"
+      - radio "TOP HEAVY 8-6 · 5th"
+      - radio "Woody's World 6-8 · 9th"
+      - radio "Worst Chase Scenario 5-9 · 10th"
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 1 of 13":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: The season
+        - heading "The season, counted" [level=3]
+      - paragraph: Points scored
+      - paragraph: 20,518
+      - paragraph: by every team, in 98 games
+      - paragraph: 98 games. 20,518 points. The managers made 451 transactions, and 21 of them were trades. They won 160 waiver bids for $1,084.
+    - list "Cards":
+      - 'listitem "Card 1: now"'
+      - 'listitem "Card 2: to come"'
+      - 'listitem "Card 3: to come"'
+      - 'listitem "Card 4: to come"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The season, counted
+$ bin/verify browser expect --role listitem --name 'Card 2: now' --wait 12
+ok: role listitem "Card 2: now" is visible
+$ bin/verify browser screenshot --rest --path .scratch/season-wrapped/pr-4/evidence/AT-7/champion.png
+ok: wrote a 390x660 shot of http://127.0.0.1:60750/?wrapped=league to .scratch/season-wrapped/pr-4/evidence/AT-7/champion.png
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-4/evidence/AT-7/champion.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:60750/?wrapped=league to .scratch/season-wrapped/pr-4/evidence/AT-7/champion.aria.txt (54 lines)
+$ bin/verify browser expect --role listitem --name 'Card 3: now' --wait 12
+ok: role listitem "Card 3: now" is visible
+$ bin/verify browser click --selector '[data-testid=wrapped-stage]' --at 0.8,0.5
+ok: clicked selector [data-testid=wrapped-stage] at 0.8,0.5
+state: the ARIA snapshot of http://127.0.0.1:60750/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - main:
+    - region "Thread"
+  - alert
+  - dialog "Which team is yours?":
+    - text: Cornerstone Fantasy Football League
+    - heading "Which team is yours?" [level=2]
+    - paragraph: Pick once. This page then answers for your team.
+    - radiogroup "Which team is yours?":
+      - radio "Hooked on BoNix 5-9 · 12th"
+      - radio "Lieutenant Dan's Legs 7-7 · 8th"
+      - radio "Lil Fridge 8-6 · 6th"
+      - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+      - radio "Pukachu 9-5 · 1st"
+      - radio "Super Lamario Bros 7-7 · 7th"
+      - radio "Tet2 Holiday 8-6 · 3rd"
+      - radio "To Infinity and Bijan 8-6 · 2nd"
+      - radio "toot toot 5-9 · 11th"
+      - radio "TOP HEAVY 8-6 · 5th"
+      - radio "Woody's World 6-8 · 9th"
+      - radio "Worst Chase Scenario 5-9 · 10th"
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 4 of 13":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Bad breaks
+        - heading "The lead that slipped away" [level=3]
+      - paragraph: 95.4% win chance
+      - paragraph: "Pukachu: win chance at the Sunday 4:05 pm kickoff, up 16.70"
+      - figure:
+        - 'img "The win chance at each kickoff of week 12: 95.4% at the Sunday 4:05 pm kickoff, then a loss."'
+      - paragraph: Win chance at each kickoff of week 12
+      - paragraph: At the Sunday 4:05 pm kickoff, Pukachu led by 16.7. They lost to TOP HEAVY by 0.72. Woody's World had 7 bad breaks, most in the league.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: now"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The lead that slipped away
+$ bin/verify browser expect --role group --name 'Card 4 of 13'
+ok: role group "Card 4 of 13" is visible
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-4/evidence/AT-7/after-tap.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:60750/?wrapped=league to .scratch/season-wrapped/pr-4/evidence/AT-7/after-tap.aria.txt (56 lines)
+$ bin/verify browser screenshot --path .scratch/season-wrapped/pr-4/evidence/AT-7/after-tap.png
+ok: wrote a 390x660 shot of http://127.0.0.1:60750/?wrapped=league to .scratch/season-wrapped/pr-4/evidence/AT-7/after-tap.png
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:60750/?wrapped=league
