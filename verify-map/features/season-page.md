@@ -12,8 +12,8 @@ The season page of one season lists the pages of that season: the power rankings
 ## How to get to it (user POV)
 
 - Open the route `/<season>/`.
-- Choose `Open the menu`, then the link of a past season under the week row. Only a client with a past season shows it.
-- Choose the row of a past season at the end of the chapter "Weekly Reports" of the home page. Only a client with a past season shows it.
+- Choose `Open the menu`, then the link of a past season under the week row. Only a client with a past season shows it, and only on a phone or an upright tablet. The "Site menu" of a wider page has no season link.
+- Choose the row of a past season at the end of the chapter "Weekly Reports" of the home page. Only a client with a past season and `front_door = false` in `client.toml` shows it. `cpc` and `norcal` set `front_door = true`, so no client reaches this entry now.
 
 ## Driving it with verify
 
@@ -30,7 +30,7 @@ Preconditions:
 
 ## Gotchas
 
-- The data of `cpc` has one season, so its menu and its home page show no season link. Open the route, or launch with `--season-state two-seasons` to see the link.
+- The data of `cpc` has one season, so its menu shows no season link. Open the route, or launch with `--season-state two-seasons` to see the link in the menu sheet of a phone.
 - With `--season-state two-seasons`, the next season is the current season. The menu then links the season before, and the season page of the next season lists no midseason report.
 - The name of each tile holds its line of copy, such as "Managers One page per team: grade, odds, moves, and performers.", so the handle matches the start of the name.
 - The tile "The Race" shows only when `client.toml` sets `page = true` under `[values.sim]`. `cpc` and `norcal` set `page = false`, so the page shows three tiles.

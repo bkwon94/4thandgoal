@@ -31,10 +31,11 @@ Preconditions:
 
 ## Gotchas
 
-- The menu of `cpc` has no row for the report. The route and the tile of the season page reach it.
+- The menu of `cpc` has no row for the report. The route, the tile of the season page, and the answer of the front door reach it.
 - The old URL `/midseason/<season>/` answers 301 on the Worker only. The site server of `bin/verify launch` reads no `_redirects`, so it answers 404 there.
 - The report of the current season stays on the week of the midseason in the data of `cpc`. A later week does not change it, so the recipe names no week of the report.
 - A season with no report gives the 404 page, such as the next season of the state `two-seasons`.
 - The status of the replay is empty before the first sim. Each sim draws again, so the champion of the status can differ.
-- The replay runs about 21 s. A red PLAYOFFS band crosses the standings in the middle of it. Wait for the end before a proof, so the page is at rest.
+- The replay runs about 21 s. A red PLAYOFFS band crosses the standings in the middle of it. Wait for the end before a proof, so the page is at rest. The button "Skip to the end" shows during the run and goes to the champion at once.
+- The link "See the sim" at the top of the report jumps to the sim.
 - The page is long. Scroll to a heading before a shot of a lower part.

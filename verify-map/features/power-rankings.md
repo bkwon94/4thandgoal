@@ -12,6 +12,7 @@ The power rankings rank each team of the league for the latest week, with a hero
 ## How to get to it (user POV)
 
 - Open the route `/rankings/`.
+- Open the route `/rankings/#week-<n>`, which opens the ladder on the tab of that week. A tap on a tab writes this hash.
 - Open the route `/<season>/rankings/`, the rankings of one season.
 - Choose the tile `Power Rankings` of the season page `/<season>/`.
 - Choose `Open the menu`, then the link `Power Rankings The league, ranked`.

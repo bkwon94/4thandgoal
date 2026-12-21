@@ -13,7 +13,8 @@ The managers index lists each team with its playoff odds. A tap on a row opens i
 - Choose `Open the menu`, then the link `Managers Grades and records`.
 - Open the route `/<season>/managers/`.
 - Choose the tile `Managers` of the season page `/<season>/`.
-- Choose a row of the list "Standings" of a week report, which opens the manager page of that team.
+- Choose a row of the list "Standings" of the report of a regular week, which opens the manager page of that team. A playoff week has no Standings.
+- Choose the link `← All Managers` on a manager page, which opens the index.
 - Choose the link `Manager page` on the hero card of the power rankings.
 
 ## Driving it with verify
@@ -37,7 +38,7 @@ Preconditions:
 
 - The name of each row spells the team name with a space between the letters, such as "1 L i l F r i d g e 100%". Use the list as the handle, not the name.
 - The link of a card has the name "Manager page Manager page of" and the team name. Scope each handle of the card to the list "Index List".
-- From 1024 px, a stage beside the list shows the staged row with its own list "Grade Dial" and its own link "Manager page", before any tap. An unscoped handle can match the stage.
+- From 1024 px, a stage beside the list shows the staged row with its own list "Grade Dial" and its own link, named "Manager page of" and the team name, before any tap. An unscoped handle can match the stage.
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place, with the link "Managers".
 - The filter buttons "All", "In", "Bubble", and "Out" name a count that changes each week. A filter with a count of 0, such as "Bubble 0", is disabled.
 - Once the newest week of the season is a playoff week, the index shows only "All", "In", and "Out", and each row shows "Seed <n>" in place of its odds. The hero of the manager page shows the tile "Final seed" in place of "Playoff", "Bye", and "Seed". With `--season-state playoff-15`, the menu opens the managers index of the season of the fixture.
