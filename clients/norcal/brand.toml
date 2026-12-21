@@ -63,7 +63,6 @@ rule_dark = "#2e2e2e"
 chip_dark = "#232323"
 
 [wrapped]
-# The short name of the league on the Wrapped home, such as "2026 NorCal Apex 6 Wrapped".
 league = "NorCal Apex 6"
 ink = "#0a0a0a"
 raised = "#232323"
