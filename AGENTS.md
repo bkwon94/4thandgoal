@@ -7,7 +7,7 @@ This repo holds three apps. The site and the pipeline each have an AGENTS.md wit
 - `apps/api/` is the API of the trade analyzer. It imports the pipeline and deploys to Fly. Run `make help` in it.
 
 The root holds one uv workspace and one pnpm workspace.
-Run `uv sync --all-packages` and `pnpm install` at the root. A member runs with `uv run --exact --package <name>`.
+Run `uv sync --all-packages` at the root and `pnpm install` in `apps/site/`, which pins the pnpm version. A member runs with `uv run --exact --package <name>`.
 
 ## Style
 
@@ -63,6 +63,7 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 | --- | --- |
 | A git child process drops each `GIT_*` variable of the hook. | `scripts/git_env_rule.py` |
 | A browser test adds no fixed wait. | The lint rule `design/e2e-no-fixed-wait` |
+| `scripts/worktree.py` runs `pnpm install` in the folder that pins the pnpm version. | `scripts/test_worktree.py` |
 | A Python test reads no live file of a real client. | `scripts/live_data_rule.py` |
 | Each route folder that a client builds has a flow. | `apps/site/scripts/flow-pick.test.mjs` |
 | No config sets a retry. | `scripts/retry_rule.py` |

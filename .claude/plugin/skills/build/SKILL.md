@@ -45,7 +45,7 @@ finds the plan file and the section from the branch name. Never change `PLAN.md`
 
 1. The base of a section is the branch of the section that its Depends on box names. Otherwise the base is `<feature>`.
 2. Run `python3 scripts/worktree.py <branch> <base>`. A plan with one section reuses the worktree of `<feature>`.
-3. The script runs `pnpm install` and `uv sync --all-packages`. If it fails, run both at the root of the worktree. The hook fails without them.
+3. The script runs `pnpm install` and `uv sync --all-packages`. If it fails, run `pnpm install` in `apps/site/` and `uv sync --all-packages` at the root of the worktree. The hook fails without them.
 4. If `main` has commits that the base does not have, run `git merge --no-edit main` in the worktree. A conflict stops the section. Tell Brian.
 
 ## Step 4: the builder

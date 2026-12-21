@@ -29,7 +29,7 @@ A change that needs a new term in `GLOSSARY.md`, an ADR, a new page, or a new sh
 3. Try the input as a queue task: `python3 scripts/queue.py take "<name>" bugs/probe --dry-run`. It prints the title and the text of the task.
    The warning "the queue has no open task" means the input is the words of Brian. A failed call prints a warning and exits 0. Go on.
 4. Write one done condition of one sentence. Choose a slug of two to four lowercase words with hyphens.
-5. Run `python3 scripts/worktree.py <branch> main`. If it fails to install, run `pnpm install` and `uv sync --all-packages` in the worktree.
+5. Run `python3 scripts/worktree.py <branch> main`. If it fails to install, run `pnpm install` in `apps/site/` and `uv sync --all-packages` at the root of the worktree.
 
 ## Step 2: the builder
 
