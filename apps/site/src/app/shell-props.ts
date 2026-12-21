@@ -21,7 +21,15 @@ const SHORT: Record<Exclude<NavKind, "home" | "week">, string> = {
 export function menuPages(items: MenuItem[], links: MenuLinks, home: string): NavItem[] {
   return items.flatMap((item): NavItem[] => {
     if ("page" in item)
-      return [{ kind: "home", label: item.label ?? "Home", short: "Home", href: home }];
+      return [
+        {
+          kind: "home",
+          label: item.label ?? "Home",
+          short: "Home",
+          href: home,
+          ...(item.note ? { note: item.note } : {}),
+        },
+      ];
     if (item.package === "midseason") return [];
     const link = links[item.package]?.();
     if (!link) return [];

@@ -1,12 +1,13 @@
 # Managers
 
-The managers index lists each team with its playoff odds. A tap on a row opens its card with the record, the grade, and a link to the manager page, which shows the Season So Far, the roster, and the moves of that team. The smoke run drives this recipe as `Managers`.
+The managers index lists each team with its playoff odds. A tap on a row opens its card with the record, the grade, and a link to the manager page, which shows the Season So Far, the roster, and the moves of that team. After the final, the manager page also plays the Wrapped deck of its team. The smoke run drives this recipe as `Managers`.
 
 ## Sub-features
 
 - `managers-index` lists each team with its odds, from the menu.
 - `managers-card` opens the card of one row with its grade dial.
 - `managers-page` opens the manager page of one team.
+- `managers-wrapped` plays the Wrapped deck of the team from the button "Your <season> Fantasy Season Wrapped" of its manager page, when the season has its Wrapped file.
 
 ## How to get to it (user POV)
 
@@ -15,6 +16,7 @@ The managers index lists each team with its playoff odds. A tap on a row opens i
 - Choose the tile `Managers` of the season page `/<season>/`.
 - Choose a row of the list "Standings" of a week report, which opens the manager page of that team.
 - Choose the link `Manager page` on the hero card of the power rankings.
+- Choose `Open the menu`, then the link `Managers Grades and records`, on the Wrapped home after the final.
 
 ## Driving it with verify
 
@@ -41,4 +43,5 @@ Preconditions:
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place, with the link "Managers".
 - The filter buttons "All", "In", "Bubble", and "Out" name a count that changes each week. A filter with a count of 0, such as "Bubble 0", is disabled.
 - Once the newest week of the season is a playoff week, the index shows only "All", "In", and "Out", and each row shows "Seed <n>" in place of its odds. The hero of the manager page shows the tile "Final seed" in place of "Playoff", "Bye", and "Seed". With `--season-state playoff-15`, the menu opens the managers index of the season of the fixture.
+- The button "Your <season> Fantasy Season Wrapped" shows only on a manager page of a season with `wrapped.json`. Launch `--season-state playoff-17`, open `/<season>/managers/<roster id>/`, and run `bin/verify browser click --role button --name "Your <season> Fantasy Season Wrapped"`. The deck of that team opens over the manager page, and Esc closes it back to the page.
 - Each season with a managers file has its managers pages. The menu links the index of the current season: the newest season with a published week (ADR 0045). With `--season-state table-only`, the menu opens the managers index of the season of the repo. With `two-seasons`, the menu opens the managers index of the next season, and a week page of the season before links to a manager page of that season. The smoke log names the route after each bullet.

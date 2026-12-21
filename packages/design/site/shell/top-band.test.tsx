@@ -255,6 +255,17 @@ describe("The menu sheet and the top band of the front door (AT-45, AT-47)", () 
     expect(screen.queryByRole("navigation", { name: "Pages" })).toBeNull();
   });
 
+  it("shows the note of an item over the note of its kind, as on the Wrapped home", () => {
+    const items = MENU.items.map((item) =>
+      item.kind === "home" ? { ...item, note: "The season, wrapped" } : item,
+    );
+    renderDoorBand("/", { ...MENU, items });
+    fireEvent.click(menuButton());
+    expect(within(sheet()).getByRole("link", { name: /^Home/ }).textContent).toBe(
+      "HomeThe season, wrapped",
+    );
+  });
+
   it("opens the sheet as a modal dialog named Pages, so the page under the dim takes no focus", () => {
     renderDoorBand();
     fireEvent.click(menuButton());

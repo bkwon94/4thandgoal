@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import wrapped from "@cpc/wrapped/fixtures/cpc-2025.json";
 import week17 from "../../../../pipeline/tests/fixtures/golden/playoffs-2025/week-17/page.json";
-import { loadWrapped } from "./wrapped-data";
+import { loadWrapped, loadWrappedHome } from "./wrapped-data";
 
 const roots: string[] = [];
 afterEach(() => {
@@ -45,5 +45,36 @@ describe("loadWrapped", () => {
   it("refuses a wrapped.json that breaks the schema", () => {
     publicWith({ "2025/wrapped.json": { season: 2025 } });
     expect(() => loadWrapped("2025")).toThrow();
+  });
+});
+
+describe("loadWrappedHome", () => {
+  it("gives the season, the league name with no space at either end, and each team of the latest week for the picker", () => {
+    publicWith({
+      "2025/wrapped.json": { ...wrapped, league_name: " Cornerstone League " },
+      "2025/week-17/page.json": week17,
+    });
+    const home = loadWrappedHome("2025");
+    expect(home?.season).toBe(2025);
+    expect(home?.leagueName).toBe("Cornerstone League");
+    expect(home?.src).toBe("/2025/wrapped.json");
+    expect(home?.teams).toHaveLength(12);
+    const names = home!.teams.map((team) => team.name);
+    expect(names).toEqual(
+      [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
+    );
+    expect(home?.teams.find((team) => team.id === 8)).toEqual({
+      id: 8,
+      name: "Tet2 Holiday",
+      avatar: "/images/avatar-default.svg",
+      wins: 8,
+      losses: 6,
+      rank: 3,
+    });
+  });
+
+  it("gives nothing for a season with no wrapped.json", () => {
+    publicWith({ "2025/week-17/page.json": week17 });
+    expect(loadWrappedHome("2025")).toBeNull();
   });
 });

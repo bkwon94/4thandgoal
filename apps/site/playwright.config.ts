@@ -13,6 +13,7 @@ const FLOOR_SPECS = [
   "playoff-week.spec.ts",
   "wrapped-tap.spec.ts",
   "wrapped-fit.spec.ts",
+  "wrapped-home.spec.ts",
 ];
 
 export default defineConfig({

@@ -154,7 +154,8 @@ function onFill(palette: WrappedPalette, fill: Hex): Hex {
 
 function wrappedLines(palette: WrappedPalette): string[] {
   return [
-    ".wr-player {",
+    ".wr-player,",
+    ".wr-palette {",
     `    --wr-ink: ${palette.ink};`,
     `    --wr-raised: ${palette.raised};`,
     `    --wr-paper: ${palette.paper};`,

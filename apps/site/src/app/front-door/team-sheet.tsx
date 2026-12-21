@@ -31,12 +31,16 @@ export function TeamSheet({
   current,
   onPick,
   onClose,
+  line = "Pick once. This page then answers for your team.",
+  className = "",
 }: {
   siteName: string;
   teams: DoorTeam[];
   current: number | null;
   onPick: (id: number) => void;
   onClose?: () => void;
+  line?: string;
+  className?: string;
 }) {
   const off = useMotionOff();
   const [chosen, setChosen] = useState<number | null>(current);
@@ -68,7 +72,7 @@ export function TeamSheet({
       <SheetBackdrop />
       <SheetContent
         aria-describedby="your-team-line"
-        className="max-w-sheet rounded-t-hero border-rule bg-card shadow-sheet tablet:max-h-[80dvh] mx-auto flex max-h-[88dvh] w-full flex-col border border-b-0"
+        className={`max-w-sheet rounded-t-hero border-rule bg-card shadow-sheet tablet:max-h-[80dvh] mx-auto flex max-h-[88dvh] w-full flex-col border border-b-0 ${className}`}
       >
         <SheetGrip className="mt-sp-2 w-sp-6 h-sp-1" />
         <div
@@ -93,7 +97,7 @@ export function TeamSheet({
             Which team is yours?
           </SheetTitle>
           <p id="your-team-line" className="text-lead leading-body text-ink-2 m-0">
-            Pick once. This page then answers for your team.
+            {line}
           </p>
         </div>
         <RadioGroup

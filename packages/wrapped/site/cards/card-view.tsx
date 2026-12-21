@@ -105,6 +105,7 @@ export function CardView({
   avatars,
   openDeck,
   yourTeam,
+  season,
 }: {
   card: Card;
   deck: readonly Card[];
@@ -114,6 +115,7 @@ export function CardView({
   avatars: Avatars;
   openDeck: (rosterId: number) => void;
   yourTeam: number | null;
+  season: number;
 }) {
   const Viz = VIZ[card.id] as ComponentType<VizProps<Card>>;
   const viz = useRef<HTMLDivElement>(null);
@@ -147,6 +149,7 @@ export function CardView({
           avatars={avatars}
           openDeck={openDeck}
           yourTeam={yourTeam}
+          season={season}
         />
       </div>
       <p className="wr-text" {...m("fade", TEXT_AT[look.family])}>

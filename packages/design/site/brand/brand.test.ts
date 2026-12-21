@@ -158,7 +158,8 @@ describe("the status tints of The Race", () => {
 
 describe("the Wrapped palette", () => {
   it("writes the ground, the raised surface, the text, and the muted text of the deck", () => {
-    const deck = rule(css(brand()), ".wr-player");
+    expect(css(brand())).toContain(".wr-player,\n.wr-palette {");
+    const deck = rule(css(brand()), ".wr-palette");
     expect(deck).toContain("--wr-ink: #101010;");
     expect(deck).toContain("--wr-raised: #222222;");
     expect(deck).toContain("--wr-paper: #f5f0e6;");
@@ -166,18 +167,18 @@ describe("the Wrapped palette", () => {
   });
 
   it("names the first brand color the brand ground, and the 3 extra colors the accent, cool 1, and cool 2 grounds", () => {
-    const deck = rule(css(brand()), ".wr-player");
+    const deck = rule(css(brand()), ".wr-palette");
     expect(deck).toContain("--wr-brand: #1d4ed8;");
     expect(deck).toContain("--wr-brand-tint: #a9b6ff;");
     expect(deck).toContain("--wr-accent: #f2c14e;");
     expect(deck).toContain("--wr-cool-1: #b91c1c;");
     expect(deck).toContain("--wr-cool-2: #0f766e;");
     const two = { ...WRAPPED, brand: [...WRAPPED.brand, { fill: "#c2410c", tint: "#fb923c" }] };
-    expect(rule(css(brand({ wrapped: two })), ".wr-player")).toContain("--wr-brand: #1d4ed8;");
+    expect(rule(css(brand({ wrapped: two })), ".wr-palette")).toContain("--wr-brand: #1d4ed8;");
   });
 
   it("puts the paper or the ink on each ground, the one with more contrast", () => {
-    const deck = rule(css(brand()), ".wr-player");
+    const deck = rule(css(brand()), ".wr-palette");
     expect(deck).toContain("--wr-brand-on: #f5f0e6;");
     expect(deck).toContain("--wr-accent-on: #101010;");
   });

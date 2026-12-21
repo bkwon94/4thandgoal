@@ -3,7 +3,7 @@ export type Destination = { label: string; href: string };
 export type NavKind =
   "home" | "week" | "rankings" | "managers" | "analyzer" | "waiver" | "sim" | "midseason";
 
-export type NavItem = Destination & { kind: NavKind; short: string };
+export type NavItem = Destination & { kind: NavKind; short: string; note?: string };
 
 export type WeekLink = { number: number; href: string };
 

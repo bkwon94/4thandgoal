@@ -1,10 +1,22 @@
-import { storeSeasons } from "@/lib/config";
+import { TopBand } from "@cpc/design/shell/top-band";
 import { clientValues } from "@/generated/client-values";
-import { loadWrapped } from "@/lib/data/wrapped-data";
-import { Launcher } from "./launcher";
+import { loadWrappedHome } from "@/lib/data/wrapped-data";
+import { storeSeasons } from "@/lib/config";
+import { homeHref } from "@/lib/routes";
+import { shellProps } from "@/app/shell-props";
+import { HomeView } from "./home-view";
 
-export function HomeOverlay() {
-  const wrapped = loadWrapped(String(clientValues.season));
-  if (!wrapped) return null;
-  return <Launcher src={wrapped.src} avatars={wrapped.avatars} seasons={storeSeasons} />;
+export function WrappedHomePage({ season }: { season: string }) {
+  const home = loadWrappedHome(season);
+  if (!home) return null;
+  return (
+    <>
+      <TopBand {...shellProps(season)} pageHref={homeHref()} />
+      <HomeView home={home} siteName={clientValues.copy.siteName} seasons={storeSeasons} />
+    </>
+  );
+}
+
+export function HomeTakeover() {
+  return <WrappedHomePage season={String(clientValues.season)} />;
 }

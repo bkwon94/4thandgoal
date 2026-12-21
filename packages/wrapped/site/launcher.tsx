@@ -19,6 +19,11 @@ function addressWith(deckKey: string | null): string {
   return `${window.location.pathname}${search ? `?${search}` : ""}${window.location.hash}`;
 }
 
+export function openWrapped(deckKey: string): void {
+  window.history.pushState(window.history.state, "", addressWith(deckKey));
+  window.dispatchEvent(new PopStateEvent("popstate", { state: window.history.state }));
+}
+
 export function WrappedLauncher({
   src,
   avatars,

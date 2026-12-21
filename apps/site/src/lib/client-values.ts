@@ -25,7 +25,8 @@ export type ClientValues = {
   copy: { siteName: string; masthead: string; tagline: string };
 };
 
-export type MenuItem = { page: "home"; label?: string } | { package: PackageName; label?: string };
+export type MenuItem =
+  { page: "home"; label?: string; note?: string } | { package: PackageName; label?: string };
 
 type ClientMenu = { items: MenuItem[] };
 
@@ -44,7 +45,9 @@ export type WeekTile = (
 
 export type HomeTool = ComponentType;
 
-export type HomeOverlay = ComponentType;
+export type HomeTakeover = ComponentType;
+
+export type ManagerPart = ComponentType<{ season: string; rosterId: number }>;
 
 export type HomePlace = "takeover" | "top" | "middle" | "bottom";
 

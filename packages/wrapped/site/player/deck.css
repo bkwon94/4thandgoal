@@ -1492,7 +1492,42 @@
   transform: translateX(2px);
 }
 
+.wr-offer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--panel-fg);
+  font-size: max(15px, calc(var(--u) * 4));
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms var(--wr-ease);
+}
+
+.wr-offer:active {
+  transform: scale(0.97);
+}
+
+.wr-offer-arrow {
+  transition: transform 160ms var(--wr-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wr-offer:hover .wr-offer-arrow {
+    transform: translateX(3px);
+  }
+}
+
 .wr-award:focus-visible,
+.wr-offer:focus-visible,
 .wr-pager-next:focus-visible,
 .wr-close:focus-visible,
 .wr-nav:focus-visible {
