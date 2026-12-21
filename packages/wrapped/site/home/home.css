@@ -10,8 +10,14 @@
   -webkit-font-smoothing: antialiased;
 }
 
-.wr-home::before {
-  content: "";
+.wr-home-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wr-home-glow {
   position: absolute;
   inset: -20% -30% auto auto;
   width: 90vmax;
@@ -21,7 +27,6 @@
     color-mix(in srgb, var(--wr-brand) 34%, transparent),
     transparent
   );
-  pointer-events: none;
 }
 
 .wr-home-in {
@@ -42,7 +47,7 @@
 .wr-home-label {
   margin: 0;
   color: var(--wr-brand-tint);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -95,7 +100,7 @@
 .wr-home-foot {
   margin: 0;
   color: var(--wr-muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.4;
 }
 
@@ -184,7 +189,8 @@
   overflow: hidden;
 }
 
-.wr-tile-mark {
+.wr-tile-art::before {
+  content: attr(data-mark);
   position: absolute;
   left: 6px;
   bottom: -0.32em;
@@ -322,7 +328,7 @@
     margin: 0 -22px -22px 0;
   }
 
-  .wr-tile-mark {
+  .wr-tile-art::before {
     font-size: 96px;
   }
 }

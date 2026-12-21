@@ -1,8 +1,8 @@
 $ bin/verify browser open / --size phone --record .scratch/season-wrapped/pr-5/evidence/AT-10 --feature door-wrapped-home --entry 'Open the route /'
 feature: door-wrapped-home of front-door.md (Front door)
 entry: Open the route /
-ok: opened http://127.0.0.1:54162/ ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 42297
-state: the ARIA snapshot of http://127.0.0.1:54162/ after the command:
+ok: opened http://127.0.0.1:63612/ ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 55950
+state: the ARIA snapshot of http://127.0.0.1:63612/ after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -17,12 +17,12 @@ state: the ARIA snapshot of http://127.0.0.1:54162/ after the command:
     - paragraph: The weekly reports and the manager pages stay in the menu.
   - alert
 $ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-5/evidence/AT-10/home.aria.txt
-ok: wrote the ARIA snapshot of http://127.0.0.1:54162/ to .scratch/season-wrapped/pr-5/evidence/AT-10/home.aria.txt (13 lines)
+ok: wrote the ARIA snapshot of http://127.0.0.1:63612/ to .scratch/season-wrapped/pr-5/evidence/AT-10/home.aria.txt (13 lines)
 $ bin/verify browser screenshot --path .scratch/season-wrapped/pr-5/evidence/AT-10/home.png
-ok: wrote a 390x660 shot of http://127.0.0.1:54162/ to .scratch/season-wrapped/pr-5/evidence/AT-10/home.png
+ok: wrote a 390x660 shot of http://127.0.0.1:63612/ to .scratch/season-wrapped/pr-5/evidence/AT-10/home.png
 $ bin/verify browser click --role button --name 'Your 2025 Fantasy Season Wrapped'
 ok: clicked role button "Your 2025 Fantasy Season Wrapped"
-state: the ARIA snapshot of http://127.0.0.1:54162/ after the command:
+state: the ARIA snapshot of http://127.0.0.1:63612/ after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -57,12 +57,12 @@ state: the ARIA snapshot of http://127.0.0.1:54162/ after the command:
 $ bin/verify browser expect --role dialog --name 'Which team is yours?'
 ok: role dialog "Which team is yours?" is visible
 $ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-5/evidence/AT-10/picker.aria.txt
-ok: wrote the ARIA snapshot of http://127.0.0.1:54162/ to .scratch/season-wrapped/pr-5/evidence/AT-10/picker.aria.txt (31 lines)
+ok: wrote the ARIA snapshot of http://127.0.0.1:63612/ to .scratch/season-wrapped/pr-5/evidence/AT-10/picker.aria.txt (31 lines)
 $ bin/verify browser screenshot --path .scratch/season-wrapped/pr-5/evidence/AT-10/picker.png
-ok: wrote a 390x660 shot of http://127.0.0.1:54162/ to .scratch/season-wrapped/pr-5/evidence/AT-10/picker.png
+ok: wrote a 390x660 shot of http://127.0.0.1:63612/ to .scratch/season-wrapped/pr-5/evidence/AT-10/picker.png
 $ bin/verify browser click --role radio --name 'Woody'\''s World 6-8 · 9th'
 ok: clicked role radio "Woody's World 6-8 · 9th"
-state: the ARIA snapshot of http://127.0.0.1:54162/ after the command:
+state: the ARIA snapshot of http://127.0.0.1:63612/ after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -97,8 +97,8 @@ state: the ARIA snapshot of http://127.0.0.1:54162/ after the command:
 $ bin/verify browser expect --role group --name 'Card 1 of 14' --wait 10
 ok: role group "Card 1 of 14" is visible
 $ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-5/evidence/AT-10/first-card.aria.txt
-ok: wrote the ARIA snapshot of http://127.0.0.1:54162/?wrapped=9 to .scratch/season-wrapped/pr-5/evidence/AT-10/first-card.aria.txt (43 lines)
+ok: wrote the ARIA snapshot of http://127.0.0.1:63612/?wrapped=9 to .scratch/season-wrapped/pr-5/evidence/AT-10/first-card.aria.txt (43 lines)
 $ bin/verify browser screenshot --path .scratch/season-wrapped/pr-5/evidence/AT-10/first-card.png
-ok: wrote a 390x660 shot of http://127.0.0.1:54162/?wrapped=9 to .scratch/season-wrapped/pr-5/evidence/AT-10/first-card.png
+ok: wrote a 390x660 shot of http://127.0.0.1:63612/?wrapped=9 to .scratch/season-wrapped/pr-5/evidence/AT-10/first-card.png
 $ bin/verify browser close
-ok: closed the webkit session at http://127.0.0.1:54162/?wrapped=9
+ok: closed the webkit session at http://127.0.0.1:63612/?wrapped=9

@@ -46,8 +46,7 @@ export function WrappedTile({
         <span id={`${id}-line`} className="wr-tile-line">
           {line}
         </span>
-        <span aria-hidden className="wr-tile-art">
-          {mark ? <span className="wr-tile-mark">{mark}</span> : null}
+        <span aria-hidden className="wr-tile-art" data-mark={mark}>
           <span className="wr-tile-play">
             <svg viewBox="0 0 16 16">
               <path d="M5 3.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L5.92 2.7A.6.6 0 0 0 5 3.2Z" />
@@ -74,6 +73,9 @@ export function WrappedHome({
 }) {
   return (
     <section className="wr-palette wr-home" aria-labelledby="wr-home-title">
+      <div aria-hidden="true" className="wr-home-art">
+        <div data-hero-art="texture" className="wr-home-glow" />
+      </div>
       <div className="wr-home-in">
         <header className="wr-home-head">
           <p className="wr-home-label" {...rise(0)}>

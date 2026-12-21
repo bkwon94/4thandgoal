@@ -30,7 +30,10 @@ test.beforeAll(async () => {
 });
 test.afterAll(async () => {
   await server?.close();
-  for (const browser of Object.values(browsers)) await browser?.close();
+  for (const name of ["webkit", "chromium"] as const) {
+    await browsers[name]?.close();
+    delete browsers[name];
+  }
 });
 
 async function openHome(size: (typeof SIZES)[number]): Promise<Page> {
@@ -86,6 +89,14 @@ function layoutFaults(page: Page): Promise<string[]> {
         const y = Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top);
         if (x > 1 && y > 1) faults.push(`"${a.text}" overlaps "${b.text}"`);
       }
+    for (const art of document.querySelectorAll(".wr-tile-art")) {
+      const box = art.getBoundingClientRect();
+      for (const text of boxes) {
+        const x = Math.min(box.right, text.rect.right) - Math.max(box.left, text.rect.left);
+        const y = Math.min(box.bottom, text.rect.bottom) - Math.max(box.top, text.rect.top);
+        if (x > 1 && y > 1) faults.push(`"${text.text}" sits on the outline year`);
+      }
+    }
     if (document.documentElement.scrollWidth > edge)
       faults.push(`the page scrolls sideways by ${document.documentElement.scrollWidth - edge}px`);
     return faults;

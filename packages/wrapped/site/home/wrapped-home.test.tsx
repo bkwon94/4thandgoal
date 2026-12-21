@@ -38,10 +38,18 @@ describe("WrappedHome", () => {
     );
   });
 
-  it("keeps the outline year of the brand button out of the text, as a part of its own", () => {
+  it("draws the outline year in the CSS of its own box, so the readability floor reads no text in it", () => {
     const { container } = renderHome(null);
-    const mark = container.querySelector(".wr-tile-mark");
-    expect(mark?.textContent).toBe("2025");
-    expect(mark?.closest(".wr-tile-art")).not.toBeNull();
+    const art = container.querySelector("button[data-ground=brand] .wr-tile-art")!;
+    expect(art.getAttribute("data-mark")).toBe("2025");
+    expect(art.textContent).toBe("");
+  });
+
+  it("puts the glow in the art of a hero, hidden from a screen reader, not in a pseudo element", () => {
+    const { container } = renderHome(null);
+    const glow = container.querySelector(
+      'section.wr-home > [aria-hidden="true"] > [data-hero-art="texture"]',
+    );
+    expect(glow).not.toBeNull();
   });
 });
