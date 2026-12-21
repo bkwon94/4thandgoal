@@ -58,8 +58,19 @@ const statesOf = (page: Page) =>
     () => (window as unknown as { sceneStates: { state: string; at: number }[] }).sceneStates,
   );
 
-const frameOf = (page: Page) =>
-  page.locator(CANVAS).evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+const framesAt = (page: Page, times: number[]) =>
+  page.locator(CANVAS).evaluate(
+    (canvas: HTMLCanvasElement, times) =>
+      Promise.all(
+        times.map(
+          (time) =>
+            new Promise<string>((done) => {
+              setTimeout(() => done(canvas.toDataURL()), time - performance.now());
+            }),
+        ),
+      ),
+    times,
+  );
 
 async function expectStatic(page: Page, name: string): Promise<void> {
   const hero = page.locator(`section[aria-label="${name}"]`);
@@ -156,12 +167,7 @@ test.describe(`the 404 scene of ${CLIENT}, with motion`, () => {
     );
     await expect(page.locator(CANVAS)).toHaveAttribute("data-scene-state", "drift");
     const entry = (await statesOf(page)).find((change) => change.state === "drift")!.at;
-    const at = (ms: number) =>
-      page.waitForFunction((time) => performance.now() >= time, entry + ms);
-    await at(2000);
-    const early = await frameOf(page);
-    await at(6000);
-    const late = await frameOf(page);
+    const [early, late] = await framesAt(page, [entry + 2000, entry + 6000]);
     expect(late).not.toBe(early);
     expect(
       (await statesOf(page)).map((change) => change.state).filter((state) => state !== "idle"),

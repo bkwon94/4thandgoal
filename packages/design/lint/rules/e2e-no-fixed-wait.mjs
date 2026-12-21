@@ -24,6 +24,17 @@ function isPromiseSleep(node) {
   return false;
 }
 
+const PAGE_CLOCK = /\b(?:performance|Date)\.now\s*\(/;
+
+function isClockWait(node, sourceCode) {
+  const [predicate] = node.arguments;
+  return (
+    calledName(node) === "waitForFunction" &&
+    predicate !== undefined &&
+    PAGE_CLOCK.test(sourceCode.getText(predicate))
+  );
+}
+
 export default {
   meta: {
     type: "problem",
@@ -38,7 +49,12 @@ export default {
     const waits = [];
     return {
       CallExpression(node) {
-        if (calledName(node) === "waitForTimeout" || isPromiseSleep(node)) waits.push(node);
+        if (
+          calledName(node) === "waitForTimeout" ||
+          isPromiseSleep(node) ||
+          isClockWait(node, context.sourceCode)
+        )
+          waits.push(node);
       },
       "Program:exit"(program) {
         if (waits.length > allowed) {

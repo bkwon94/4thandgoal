@@ -63,6 +63,7 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 | --- | --- |
 | A git child process drops each `GIT_*` variable of the hook. | `scripts/git_env_rule.py` |
 | A browser test adds no fixed wait. | The lint rule `design/e2e-no-fixed-wait` |
+| A browser test calls no `waitForFunction` on `performance.now()` or `Date.now()`. It records the state inside the page. | The lint rule `design/e2e-no-fixed-wait` |
 | `scripts/worktree.py` runs `pnpm install` in the folder that pins the pnpm version. | `scripts/test_worktree.py` |
 | A Python test reads no live file of a real client. | `scripts/live_data_rule.py` |
 | Each route folder that a client builds has a flow. | `apps/site/scripts/flow-pick.test.mjs` |
