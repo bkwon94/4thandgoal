@@ -1,6 +1,6 @@
 # Wrapped facts
 
-The pipeline reads one whole season of a league live from Sleeper, with the kickoffs of the nflverse schedule, and writes the facts of the league deck and of the deck of each manager of Wrapped. It prints one line per league card and one line per manager, and writes `wrapped-facts.json` into the build folder of the season. It keeps no copy of the raw data and calls no model. No page shows the facts yet.
+The pipeline reads one whole season of a league live from Sleeper, with the kickoffs of the nflverse schedule, and writes the facts of the league deck and of the deck of each manager of Wrapped. It prints one line per league card and one line per manager, and writes `wrapped-facts.json` into the build folder of the season. It keeps no copy of the raw data and calls no model. No page reads this file. The home page shows the facts inside the decks of `wrapped.json`: see the feature `Wrapped decks`.
 
 ## Sub-features
 
@@ -35,6 +35,6 @@ Preconditions:
 - A season of the past needs no table in `client.toml`: the fetch steps back from the newest league through `previous_league_id`. The tests of a plan pass the year of a finished season of cpc.
 - A season in progress gives the facts up to its last scored week, with no champion and no bottom card.
 - Never commit `wrapped-facts.json`. The last bullet removes it.
-- The read downloads the nflverse schedule into `data/nfl/cache/nflverse/games.csv` when that copy is older than one day. With no network and no copy, the command stops and names the schedule.
+- The read downloads the nflverse schedule into `data/nfl/cache/nflverse/games.csv` when that copy is older than one day. With no network, the command stops before that download with `Sleeper request failed:`. It names the schedule only when Sleeper answers, the download fails, and no copy exists.
 - A season in progress has no final place for each manager, and a card with no story yet drops out.
 - The read takes a few seconds and fetches the players file again when its cache under `data/nfl/cache/` is older than one day.

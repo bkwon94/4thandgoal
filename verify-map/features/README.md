@@ -49,7 +49,7 @@ Keep the details of the code out of the map. Name only the user paths, the stabl
 
 ## Features
 
-- [Front door](./front-door.md) covers the team pick, the Tour, the passphrase sheet, and one answer of Claude.
+- [Front door](./front-door.md) covers the team pick, the Tour, the passphrase sheet, one answer of Claude, and the decks of Wrapped over the home page.
 - [Week report](./week-report.md) covers the report of the latest week, the chapters, and the past weeks.
 - [Season page](./season-page.md) covers the season page of one season, its pages, and its weeks.
 - [Managers](./managers.md) covers the managers index, the card of one team, and the manager page.

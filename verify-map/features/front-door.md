@@ -9,7 +9,7 @@ The front door is the home page of the site. A first-visit reader picks a team, 
 - `door-passphrase` asks for the league passphrase on the first question, with the focus in its field.
 - `door-answer` sends the question to Claude and shows one answer marked Checked.
 - `door-wrapped-league` plays the league deck of Wrapped over the home page at `/?wrapped=league`, one card at a time, with one bar per card.
-- `door-wrapped-manager` plays the deck of one manager at `/?wrapped=<roster id>`, moves by tap, key, or swipe, pauses on a press, and closes on Esc, the close button, or a swipe down.
+- `door-wrapped-manager` plays the deck of one manager at `/?wrapped=<roster id>`, moves by tap, arrow key, or the buttons "Back" and "Next card", pauses on a press, and closes on Esc, the close button, or a swipe down.
 - `door-playoffs` answers the chip "Playoffs" in a playoff week with the seed, the bracket, a bye of the week, and the next game or the final place of the team, with no odds.
 
 ## How to get to it (user POV)
@@ -18,7 +18,7 @@ The front door is the home page of the site. A first-visit reader picks a team, 
 - Choose the link `Cornerstone Fantasy Football League` in the banner of any page.
 - Choose `Open the menu`, then the link `Home Ask about your team`.
 - Open the route `/?wrapped=league` for the league deck, or `/?wrapped=<roster id>` for the deck of one manager.
-- Choose an award on the last card of the league deck to play the deck of that manager.
+- Choose a title on the last card of the league deck to play the deck of that manager. The card shows one title first. The button `Show more titles` shows the next titles, up to four at a time.
 
 ## Driving it with verify
 
@@ -48,5 +48,8 @@ Preconditions:
 - Each request of the front door holds the season of the build, such as `"season":<season>`. The API answers 422 "The season <n> is not the current season." for another season, so an instance that builds one season against an API of another season gets no answer.
 - In a playoff week, the chip "Playoffs" answers from the brackets of the weekly build, with no model key. Launch `--season-state playoff-15`, `playoff-16`, or `playoff-17`, pick a team, and skip the Tour. The chip "Playoffs" has the name "Playoff race: <fact>". Choose it, give the passphrase, then choose "Open Playoff race". The answer is the article "Playoff race". Its link "Read the full report" goes to `#winners-bracket` or `#toilet-bowl` of the week. After a tied game, the answer says that the next game waits for a result from Sleeper.
 - Wrapped plays only when the published folder of the current season holds `wrapped.json`. Launch `--season-state playoff-17`: it holds the decks of the finished season of the fixture. Open `/?wrapped=league`, then find the bars with `bin/verify browser snapshot`: the list "Cards" holds one item per card, such as "Card 1: now". A card shows for 8 seconds. Press Space or hold the pointer down to pause it. Tap the right half with `bin/verify browser click --selector "[data-testid=wrapped-stage]" --at 0.8,0.5`, and hold with `--at 0.5,0.5 --hold 8`. Read the bar of the card with `bin/verify browser read --selector ".wr-fill[data-state=now]" --property transform`, before and after the hold.
+- Space pauses the deck until a second Space. The pause also stops the entry of the next card, so that card stays blank, and a click on its buttons fails. Press Space again before you go to another card. The pause does not change the ARIA snapshot, so check the shot.
+- The last card stays when its time ends. A next action on it closes the deck.
+- In a session with no kept team, the dialog "Which team is yours?" sits under the deck and shows after the deck closes.
 - The deck loads its file only when it opens, so the first card shows after one fetch of `/<season>/wrapped.json`. An unknown roster id plays the league deck.
 - After Sleeper leaves the current season, the API answers from the last saved week of that season. The state `past-season` of `bin/verify launch --season-state` shows it: Sleeper is in a later season than the current season of the temp root. The Start or sit facts need the live week, so they do not show then.

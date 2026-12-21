@@ -36,7 +36,7 @@ Preconditions:
 
 ## Gotchas
 
-- The old URL `/sim/<season>/` answers 301 on the Worker only. The site server of `bin/verify launch` reads no `_redirects`, so it answers 404 there.
+- The old URL `/sim/<season>/` answers 301 on the Worker only, and only for a client with `page = true`. The site server of `bin/verify launch` reads no `_redirects`, so it answers 404 there.
 - A kept team skips the pick. Each fresh session has no kept team.
 - A phone and an upright tablet show the button "Open the menu". From 1024 px, the banner shows the navigation "Site menu" in its place, with the link "The Race".
 - The buttons of the list "Teams" carry team names, so the handle is the list. The first team is the first name in alphabetic order.
