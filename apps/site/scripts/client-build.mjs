@@ -540,7 +540,15 @@ export function buildClient({
   const logo = copyAssets(root, slug, site);
   writeFile(
     join(site, GENERATED_DIR, "client-values.ts"),
-    clientValuesText(slug, values, { sets: setsOf(brand), logo }, copy, now, season, wrappedHome),
+    clientValuesText(
+      slug,
+      values,
+      { sets: setsOf(brand), logo, league: brand.wrapped.league.trim() },
+      copy,
+      now,
+      season,
+      wrappedHome,
+    ),
   );
   writeFile(
     join(site, GENERATED_DIR, "brand.css"),

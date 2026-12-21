@@ -2,12 +2,13 @@
   "name": "@cpc/league",
   "version": "0.1.0",
   "private": true,
-  "description": "The site side of the league package: the player headshot, the team avatar, their default images, and the manager page hrefs.",
+  "description": "The site side of the league package: the player headshot, the team avatar, the initials of a team, their default images, and the manager page hrefs.",
   "exports": {
     "./avatar": "./avatar.tsx",
     "./headshot": "./headshot.tsx",
     "./hrefs": "./hrefs.ts",
     "./images": "./images.ts",
+    "./initials": "./initials.ts",
     "./live-names": "./live-names.tsx",
     "./stored-season": "./stored-season.ts"
   },

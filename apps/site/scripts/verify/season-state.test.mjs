@@ -239,6 +239,19 @@ describe("the state playoff-17", () => {
     root = make("playoff-17");
   });
 
+  it("gives each team whose manager plays in the season of the repo the avatar file of that manager", () => {
+    const week = join(root, "clients", SLUG, "published", "2025", "week-17");
+    const avatars = JSON.parse(readFileSync(join(week, "page.json"), "utf8")).avatars;
+    const own = Object.entries(avatars).filter(([, path]) => path.startsWith("avatars/"));
+    expect(own.length).toBe(10);
+    for (const [rosterId, path] of own) {
+      expect(path).toMatch(new RegExp(`^avatars/${rosterId}\\.(jpg|webp|png)$`));
+      expect(existsSync(join(week, path))).toBe(true);
+    }
+    const rest = Object.values(avatars).filter((path) => !path.startsWith("avatars/"));
+    expect(rest).toEqual(["../../images/avatar-default.svg", "../../images/avatar-default.svg"]);
+  });
+
   it("holds the published decks of Wrapped of the fixture season beside week 17", () => {
     const published = join(root, "clients", SLUG, "published", "2025");
     expect(listOf(published)).toContain("week-17");

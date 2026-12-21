@@ -3,6 +3,7 @@
 import "./home.css";
 import { Button } from "@cpc/design/ui/button";
 import { type CSSProperties, type ReactNode, useId } from "react";
+import { initialsOf } from "@cpc/league/initials";
 import { leagueWrappedLabel, yourWrappedLabel } from "../labels";
 
 export type HomeTeam = { name: string; avatar: string | null };
@@ -32,7 +33,6 @@ export function WrappedTile({
       variant="plain"
       className="wr-palette wr-tile"
       data-ground={ground}
-      data-mark={mark}
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-line`}
       onClick={onPress}
@@ -46,10 +46,13 @@ export function WrappedTile({
         <span id={`${id}-line`} className="wr-tile-line">
           {line}
         </span>
-        <span aria-hidden className="wr-tile-play">
-          <svg viewBox="0 0 16 16">
-            <path d="M5 3.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L5.92 2.7A.6.6 0 0 0 5 3.2Z" />
-          </svg>
+        <span aria-hidden className="wr-tile-art">
+          {mark ? <span className="wr-tile-mark">{mark}</span> : null}
+          <span className="wr-tile-play">
+            <svg viewBox="0 0 16 16">
+              <path d="M5 3.2v9.6a.6.6 0 0 0 .92.5l7.4-4.8a.6.6 0 0 0 0-1L5.92 2.7A.6.6 0 0 0 5 3.2Z" />
+            </svg>
+          </span>
         </span>
       </span>
     </Button>
@@ -100,7 +103,11 @@ export function WrappedHome({
                 <>
                   {yourTeam.avatar ? (
                     <img className="wr-tile-avatar" src={yourTeam.avatar} alt="" />
-                  ) : null}
+                  ) : (
+                    <span className="wr-tile-avatar wr-tile-initials" data-initials aria-hidden>
+                      {initialsOf(yourTeam.name)}
+                    </span>
+                  )}
                   {yourTeam.name}
                 </>
               ) : (

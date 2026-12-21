@@ -89,6 +89,8 @@ rule_dark = "#444444"
 chip_dark = "#313131"
 
 [wrapped]
+# The short name of the league on the Wrapped home, such as "2026 Cornerstone League Wrapped".
+league = "Cornerstone League"
 ink = "#141414"
 raised = "#262626"
 paper = "#f5f0e6"

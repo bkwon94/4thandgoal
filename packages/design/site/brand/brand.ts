@@ -35,6 +35,7 @@ export type ColorSet = Record<BaseRole, Hex> & {
 type WrappedColor = { fill: Hex; tint: Hex };
 
 export type WrappedPalette = {
+  league: string;
   ink: Hex;
   raised: Hex;
   paper: Hex;
@@ -324,8 +325,9 @@ const WRAPPED_COLOR = {
 const WRAPPED = {
   type: "object",
   additionalProperties: false,
-  required: ["ink", "raised", "paper", "muted", "brand", "extras"],
+  required: ["league", "ink", "raised", "paper", "muted", "brand", "extras"],
   properties: {
+    league: { type: "string", pattern: "\\S" },
     ink: HEX,
     raised: HEX,
     paper: HEX,

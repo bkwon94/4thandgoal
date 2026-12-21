@@ -164,6 +164,37 @@ describe("the client build", () => {
     expect(registry).toContain("export const homeBanners: HomeBanner[] = [simHomeBanner];");
   });
 
+  it("gives the site the short league name of the [wrapped] table of brand.toml, with no space at either end", () => {
+    const brand = CPC_BRAND.replace(
+      'league = "Cornerstone League"',
+      'league = "  Cornerstone League "',
+    );
+    const repo = tempRepo(CPC_TOML, "cpc", { brand });
+    buildClient(repo);
+    expect(clientValuesOf(repo.site).brand.league).toBe("Cornerstone League");
+  });
+
+  it("fails on a [wrapped] table with no league name, and on a blank one", () => {
+    const none = tempRepo(CPC_TOML, "cpc", {
+      brand: CPC_BRAND.replace('league = "Cornerstone League"\n', ""),
+    });
+    expect(() => buildClient(none)).toThrow("league");
+    const blank = tempRepo(CPC_TOML, "cpc", {
+      brand: CPC_BRAND.replace('league = "Cornerstone League"', 'league = "  "'),
+    });
+    expect(() => buildClient(blank)).toThrow("league");
+  });
+
+  it("gives each client of the repo its short league name", () => {
+    for (const [slug, league] of [
+      ["cpc", "Cornerstone League"],
+      ["norcal", "NorCal Apex 6"],
+    ]) {
+      const text = readFileSync(join(REPO_ROOT, "clients", slug, "brand.toml"), "utf8");
+      expect(text, slug).toContain(`league = "${league}"`);
+    }
+  });
+
   describe("the Wrapped home", () => {
     const toml = (packages, seasons = [2025]) =>
       [

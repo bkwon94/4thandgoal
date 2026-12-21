@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import {
+  BRAND_SCHEMA,
   brandCss,
   colorsOf,
   contrastRatio,
@@ -35,6 +36,7 @@ const DARK: ColorSet = {
 };
 
 const WRAPPED: WrappedPalette = {
+  league: "Test League",
   ink: "#101010",
   raised: "#222222",
   paper: "#f5f0e6",
@@ -157,6 +159,15 @@ describe("the status tints of The Race", () => {
 });
 
 describe("the Wrapped palette", () => {
+  it("asks each [wrapped] table for a short league name with at least one letter", () => {
+    const wrapped = BRAND_SCHEMA.properties.wrapped;
+    expect(wrapped.required).toContain("league");
+    const pattern = new RegExp(wrapped.properties.league.pattern);
+    expect(pattern.test("Cornerstone League")).toBe(true);
+    expect(pattern.test("   ")).toBe(false);
+    expect(pattern.test("")).toBe(false);
+  });
+
   it("writes the ground, the raised surface, the text, and the muted text of the deck", () => {
     expect(css(brand())).toContain(".wr-player,\n.wr-palette {");
     const deck = rule(css(brand()), ".wr-palette");

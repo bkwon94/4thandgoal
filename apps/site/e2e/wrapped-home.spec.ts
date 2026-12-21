@@ -52,14 +52,26 @@ async function openHome(size: (typeof SIZES)[number]): Promise<Page> {
 function layoutFaults(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const boxes: { el: Element; rect: DOMRect; text: string }[] = [];
+    const shown = (el: Element, rect: DOMRect): DOMRect => {
+      let [left, top, right, bottom] = [rect.left, rect.top, rect.right, rect.bottom];
+      for (let up = el.parentElement; up; up = up.parentElement) {
+        if (getComputedStyle(up).overflow === "visible") continue;
+        const clip = up.getBoundingClientRect();
+        [left, top] = [Math.max(left, clip.left), Math.max(top, clip.top)];
+        [right, bottom] = [Math.min(right, clip.right), Math.min(bottom, clip.bottom)];
+      }
+      return new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
+    };
     for (const el of document.querySelectorAll(".wr-home *")) {
       const own = [...el.childNodes].some(
         (node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim() !== "",
       );
       if (!own) continue;
-      for (const rect of el.getClientRects())
+      for (const whole of el.getClientRects()) {
+        const rect = shown(el, whole);
         if (rect.width > 1 && rect.height > 1)
           boxes.push({ el, rect, text: el.textContent!.trim().slice(0, 40) });
+      }
     }
     const faults: string[] = boxes.length < 8 ? [`only ${boxes.length} text boxes`] : [];
     const edge = document.documentElement.clientWidth;

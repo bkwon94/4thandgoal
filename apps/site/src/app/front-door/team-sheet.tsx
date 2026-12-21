@@ -1,6 +1,7 @@
 "use client";
 
 import { Avatar } from "@cpc/league/avatar";
+import { initialsOf } from "@cpc/league/initials";
 import { motion } from "framer-motion";
 import { XIcon } from "lucide-react";
 import { useRef, useState } from "react";
@@ -128,7 +129,13 @@ export function TeamSheet({
                       className="bg-raised flex-none rounded-full object-cover"
                     />
                   ) : (
-                    <span aria-hidden className="size-avatar bg-raised flex-none rounded-full" />
+                    <span
+                      aria-hidden
+                      data-initials
+                      className="size-avatar bg-raised text-meta text-ink-2 flex flex-none items-center justify-center rounded-full font-bold"
+                    >
+                      {initialsOf(team.name)}
+                    </span>
                   )}
                   <span className="text-body min-w-0 flex-1 truncate leading-tight font-semibold">
                     {team.name}

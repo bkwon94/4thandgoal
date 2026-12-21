@@ -21,7 +21,7 @@ export type ClientValues = {
   deadlineWeek: boolean;
   frontDoor: boolean;
   menu: ClientMenu;
-  brand: { sets: BrandSets; logo: string | null };
+  brand: { sets: BrandSets; logo: string | null; league: string };
   copy: { siteName: string; masthead: string; tagline: string };
 };
 
