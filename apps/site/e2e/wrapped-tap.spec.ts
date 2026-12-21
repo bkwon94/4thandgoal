@@ -1,8 +1,18 @@
 import { type Page, devices, expect, test } from "@playwright/test";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { serveDir } from "./serve";
 
 const OUT = join(process.cwd(), "out");
+
+function hasWrapped(): boolean {
+  if (!existsSync(OUT)) return false;
+  return readdirSync(OUT)
+    .filter((name) => /^\d{4}$/.test(name))
+    .some((season) => existsSync(join(OUT, season, "wrapped.json")));
+}
+
+const WRAPPED = hasWrapped();
 
 const { defaultBrowserType: _browser, ...phone } = devices["iPhone 13"];
 test.use({
@@ -36,6 +46,7 @@ async function tapStage(page: Page, side: "left" | "right") {
 test("a touch tap on the right half of a card shows the next card, and the left half goes back", async ({
   page,
 }) => {
+  test.skip(!WRAPPED, "this build has no wrapped.json");
   await page.goto(`${server.url}/?wrapped=league`);
   const player = page.getByTestId("wrapped-player");
   await expect(player).toBeVisible();

@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install test live lint typecheck rules check check-fast
+.PHONY: help install test live lint typecheck rules check check-fast schema
 
 RUN = uv run --exact --package cpc-wrapped
 
@@ -28,3 +28,6 @@ check: lint typecheck test ## Run lint, typecheck, and all the tests
 
 check-fast: lint typecheck test ## Run lint, typecheck, and the tests
 
+
+schema: ## Rewrite the exported JSON Schema of the package values
+	$(RUN) python -c "from league.client import write_schema_file; from wrapped.values import WrappedValues; print(write_schema_file(WrappedValues))"
