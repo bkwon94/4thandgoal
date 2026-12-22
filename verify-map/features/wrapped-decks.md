@@ -8,7 +8,7 @@ The pipeline writes the text of each card of Wrapped of a finished season: the l
 - `wrapped-decks-read` reads the count of decks and cards back from the written file.
 - `wrapped-decks-review` names the writer and each template card in the review file.
 - `wrapped-decks-refuse` refuses a season in progress and names its last scored week.
-- `wrapped-decks-publish` copies `wrapped.json` to the published folder, then commits and pushes it.
+- `wrapped-decks-publish` asks `[y/N]` first, then copies `wrapped.json` to the published folder, commits it, and pushes it. An answer other than `y` prints `Not published.`.
 
 ## How to get to it (user POV)
 
@@ -20,9 +20,9 @@ The pipeline writes the text of each card of Wrapped of a finished season: the l
 Preconditions:
 
 - `uv` is on PATH, and `uv sync --all-packages` ran at the root.
-- `claude` is on PATH and logged in, for a run with no `ANTHROPIC_API_KEY`.
+- `claude` is on PATH and logged in, for the build of a finished season with no `ANTHROPIC_API_KEY`. The refusal calls no writer.
 - The network reaches `api.sleeper.app` and `github.com` for the nflverse schedule.
-- `clients/cpc/build/<season>/` holds no `wrapped.json`, so the last bullet removes only the files of this run.
+- `clients/cpc/build/<season>/` holds no `wrapped.json`, so the last bullet proves that the refusal wrote no deck.
 - No instance is needed.
 
 - **Refuse the season in progress.** Run the build on the current season, and print its exit code. Run `bin/verify run --out <proof>/refuse -- sh -c 'env -u ANTHROPIC_API_KEY make -C apps/pipeline wrapped CLIENT=cpc SEASON=<season>; echo "exit code of the build: $?"'`. Before the final, the stdout says `season of cpc is not finished`, names the last scored week, and ends with `exit code of the build: 2`. After the final, it writes the decks and ends with `exit code of the build: 0`.

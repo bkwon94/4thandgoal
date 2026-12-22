@@ -47,7 +47,7 @@
   },
   {
     "name": "Midseason report",
-    "globs": ["apps/site/src/app/_routes/midseason/**", "packages/midseason/site/**"],
+    "globs": ["apps/site/src/app/_routes/midseason/**", "packages/midseason/site/**", "packages/sim/site/replay/**"],
     "claude": false,
     "layout": false
   },
