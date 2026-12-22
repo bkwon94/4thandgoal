@@ -21,6 +21,7 @@ import type { VizProps as Props } from "./props";
 
 export function M1({ card }: Props<CardOf<"M1">>) {
   const data = card.data;
+  const split = data.median;
   return (
     <Hero className="wr-number">
       <BigNumber
@@ -28,7 +29,60 @@ export function M1({ card }: Props<CardOf<"M1">>) {
         unit="Your record"
         sub={`in the regular season, the ${ordinal(data.seed)} seed of ${data.teams}`}
       />
+      {split ? (
+        <p className="wr-split" {...m("rise", 1300)}>
+          <span>
+            <b>{record(split.head_to_head_wins, split.head_to_head_losses)}</b> head-to-head
+          </span>
+          <span>
+            <b>{record(split.median_wins, split.median_losses)}</b> against the median
+          </span>
+        </p>
+      ) : null}
     </Hero>
+  );
+}
+
+export function M15({ card }: Props<CardOf<"M15">>) {
+  const data = card.data;
+  const moved = data.seed !== data.seed_without;
+  return (
+    <Versus
+      at={100}
+      middle="vs"
+      left={{
+        name: "Median wins",
+        value: String(data.wins),
+        note: "above the week median",
+        won: data.wins >= data.losses,
+      }}
+      right={{
+        name: "Median losses",
+        value: String(data.losses),
+        note: "below the week median",
+        won: data.losses > data.wins,
+      }}
+    >
+      <ol className="wr-facts" aria-label="What the median game changed" {...m("rise", 1200)}>
+        <li>
+          <span className="wr-facts-name">Your seed</span>
+          <span className="wr-facts-value">{ordinal(data.seed)}</span>
+          <span className="wr-facts-sub">
+            {moved ? `${ordinal(data.seed_without)} without it` : "the same without it"}
+          </span>
+        </li>
+        <li>
+          <span className="wr-facts-name">Lucky wins</span>
+          <span className="wr-facts-value">{data.lucky_wins.length}</span>
+          <span className="wr-facts-sub">won under the median</span>
+        </li>
+        <li>
+          <span className="wr-facts-name">Unlucky losses</span>
+          <span className="wr-facts-value">{data.unlucky_losses.length}</span>
+          <span className="wr-facts-sub">lost over the median</span>
+        </li>
+      </ol>
+    </Versus>
   );
 }
 
@@ -78,36 +132,46 @@ export function M4({ card }: Props<CardOf<"M4">>) {
   );
 }
 
-export function M5({ card, deck }: Props<CardOf<"M5">>) {
+function luckiest(rank: number, teams: number): string {
+  return `${rank === 1 ? "The luckiest" : `${ordinal(rank)} luckiest`} of ${teams}`;
+}
+
+export function M5({ card }: Props<CardOf<"M5">>) {
   const data = card.data;
-  const season = deck.find((each) => each.id === "M1");
+  const over = data.opponents_over_projection;
   return (
-    <Hero className="wr-list">
+    <Hero className="wr-list wr-luck">
+      <div className="wr-rank" {...m("slam", 150)}>
+        <p className="wr-rank-unit">Your luck rank</p>
+        <p className="wr-rank-num">
+          {ordinal(data.rank)}
+          <span className="wr-rank-of"> of {data.teams}</span>
+        </p>
+      </div>
       <Rows
-        at={200}
-        label="Your record with the schedule you drew, the best one, and the worst one"
+        at={500}
+        label="The three luck factors on your rows: points against, your opponents against their projections, and your starts under projection"
         rows={[
-          ...(season?.id === "M1"
-            ? [
-                {
-                  key: "yours",
-                  mark: "Your schedule",
-                  name: "The one you drew",
-                  value: record(season.data.wins, season.data.losses),
-                },
-              ]
-            : []),
           {
-            key: "best",
-            mark: "The best schedule",
-            name: `The one of ${data.best_schedule.of.team}`,
-            value: record(data.best_schedule.wins, data.best_schedule.losses),
+            key: "against",
+            mark: "Points against",
+            name: "Scored against you",
+            sub: luckiest(data.points_against_rank, data.teams),
+            value: points(data.points_against),
           },
           {
-            key: "worst",
-            mark: "The worst schedule",
-            name: `The one of ${data.worst_schedule.of.team}`,
-            value: record(data.worst_schedule.wins, data.worst_schedule.losses),
+            key: "opponents",
+            mark: "Opponents against projection",
+            name: over < 0 ? "Under their projections" : "Over their projections",
+            sub: luckiest(data.opponents_rank, data.teams),
+            value: `${over < 0 ? "−" : "+"}${points(Math.abs(over))}`,
+          },
+          {
+            key: "starts",
+            mark: "Starts under projection",
+            name: `Of your ${data.starts} starts`,
+            sub: luckiest(data.starts_rank, data.teams),
+            value: String(data.starts_under),
           },
         ]}
       />
@@ -169,20 +233,44 @@ export function M8({ card }: Props<CardOf<"M8">>) {
 }
 
 function cost(tile: { price: number | null; round: number; pick: number }): string {
-  return tile.price === null ? `round ${tile.round}, pick ${tile.pick}` : dollars(tile.price);
+  return tile.price === null ? `Round ${tile.round}, pick ${tile.pick}` : dollars(tile.price);
 }
 
 export function M9({ card }: Props<CardOf<"M9">>) {
-  const [best] = card.data.best;
-  if (!best) return null;
+  const data = card.data;
+  const picks = [
+    ...data.best.map((pick) => ({ pick, mark: "Best pick" })),
+    ...data.worst.map((pick) => ({ pick, mark: "Worst pick" })),
+  ];
   return (
-    <PlayerHero
-      player={best.player}
-      value={tenths(best.starter_points)}
-      unit={`Starter points for ${cost(best)}`}
-      tag={best.price === null ? `Rd ${best.round}` : dollars(best.price)}
-      meta={`${[best.player.position, best.player.nfl_team].filter(Boolean).join(" · ")} · ${best.fate}`}
-    />
+    <Hero className="wr-number wr-grade">
+      <div className="wr-grade-head">
+        <p className="wr-grade-letter" {...m("stamp", 200)}>
+          {data.grade}
+        </p>
+        <p className="wr-grade-rank" {...m("fade", 700)}>
+          <span className="wr-grade-unit">Your draft grade</span>
+          <span>
+            {ordinal(data.rank)} of {data.teams}
+          </span>
+        </p>
+      </div>
+      <Rows
+        at={900}
+        label="Your two best picks and your two worst picks against what their cost usually buys"
+        rows={picks.map(({ pick, mark }) => ({
+          key: `${mark} ${pick.player.player_id}`,
+          mark,
+          lead: <Shot player={pick.player} className="wr-face" />,
+          name: pick.player.name,
+          sub: cost(pick),
+          value: tenths(pick.starter_points),
+        }))}
+      />
+      <p className="wr-list-key" {...m("fade", 1900)}>
+        Starter points for you
+      </p>
+    </Hero>
   );
 }
 
@@ -331,34 +419,28 @@ const STAT_UNIT: Record<string, string> = {
   trades: "Your trades",
   average_bid: "Your average winning bid",
   bench_points: "Your points on the bench",
-  luck: "More wins than your scores earned",
+  luck: "Your luck score",
   best_week: "Your highest week",
   worst_week: "Your lowest week",
 };
 
-function unitOf(stat: string, value: number): string {
-  const unit = STAT_UNIT[stat] ?? "Your number";
-  return stat === "luck" && value < 0 ? "Fewer wins than your scores earned" : unit;
-}
-
-function statValue(stat: string, value: number): string {
-  const shown = stat === "luck" ? Math.abs(value) : value;
-  const text = Number.isInteger(shown) ? thousands(shown) : points(shown);
-  return stat === "average_bid" ? `${text}` : text;
+function statValue(data: CardOf<"M14">["data"]): string {
+  if (data.luck_rank !== null) return ordinal(data.luck_rank);
+  return Number.isInteger(data.value) ? thousands(data.value) : points(data.value);
 }
 
 export function M14({ card, team }: Props<CardOf<"M14">>) {
   const data = card.data;
+  const unit =
+    data.luck_rank !== null
+      ? `Your luck rank of ${data.league.length}`
+      : (STAT_UNIT[data.stat] ?? "Your number");
   return (
     <Hero className="wr-number wr-title-stat">
       <p className="wr-award-name" {...m("drop", 100)}>
         {data.label}
       </p>
-      <BigNumber
-        value={statValue(data.stat, data.value)}
-        unit={unitOf(data.stat, data.value)}
-        at={500}
-      />
+      <BigNumber value={statValue(data)} unit={unit} at={500} />
       <LeagueBars
         values={data.league}
         yours={team?.roster_id ?? null}

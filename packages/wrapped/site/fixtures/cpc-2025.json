@@ -517,9 +517,9 @@
       },
       {
         "id": "L9",
-        "title": "The bargain and the price",
-        "text": "Mr. Steinfeld & Sons paid $3 for Chris Olave. He finished WR6 with 219 points. Then $48 for Malik Nabers: 48.1 points. Both were traded away.",
-        "template": false,
+        "title": "The draft",
+        "text": "A steal: Mr. Steinfeld & Sons drafted Chris Olave for $3. He was WR40 by price and WR6 by points, with 219 points. He was traded away.",
+        "template": true,
         "data": {
           "draft_type": "auction",
           "steals": [
@@ -645,7 +645,29 @@
               "points_rank": 64,
               "fate": "dropped"
             }
-          ]
+          ],
+          "best_draft": {
+            "team": {
+              "roster_id": 2,
+              "team": "To Infinity and Bijan",
+              "manager": "wsh5022"
+            },
+            "rank": 1,
+            "teams": 12,
+            "grade": "A",
+            "surplus": 527.03
+          },
+          "worst_draft": {
+            "team": {
+              "roster_id": 10,
+              "team": "TOP HEAVY",
+              "manager": "steveekimm"
+            },
+            "rank": 12,
+            "teams": 12,
+            "grade": "F",
+            "surplus": -308.34
+          }
         }
       },
       {
@@ -976,10 +998,57 @@
         }
       },
       {
+        "id": "L14",
+        "title": "The luck of the league",
+        "text": "Super Lamario Bros was the luckiest team in the league, 1st of 12 in the luck rank.",
+        "template": true,
+        "data": {
+          "teams": 12,
+          "rows": [
+            {
+              "team": {
+                "roster_id": 6,
+                "team": "Super Lamario Bros",
+                "manager": "bkwon"
+              },
+              "rank": 1,
+              "score": 2.5
+            },
+            {
+              "team": {
+                "roster_id": 5,
+                "team": "Lieutenant Dan's Legs",
+                "manager": "DumpsterFiresRUs"
+              },
+              "rank": 2,
+              "score": 3.5
+            },
+            {
+              "team": {
+                "roster_id": 11,
+                "team": "Worst Chase Scenario",
+                "manager": "markim93"
+              },
+              "rank": 11,
+              "score": 8.5
+            },
+            {
+              "team": {
+                "roster_id": 9,
+                "team": "Woody's World",
+                "manager": "dkim475"
+              },
+              "rank": 12,
+              "score": 9.25
+            }
+          ]
+        }
+      },
+      {
         "id": "L13",
-        "title": "One title for every manager",
-        "text": "The 2025 season ran 17 weeks. Now 12 managers each take one title. Each marks the stat furthest from the league average.",
-        "template": false,
+        "title": "The awards",
+        "text": "Each of the 12 managers takes one title: the stat that set the team furthest from the league average.",
+        "template": true,
         "data": [
           {
             "team": {
@@ -1075,7 +1144,7 @@
               "team": "Lil Fridge",
               "manager": "TeamJu"
             },
-            "title": "The luckiest team"
+            "title": "The fewest points against"
           }
         ]
       }
@@ -1102,7 +1171,8 @@
             "seed": 1,
             "final_place": 2,
             "points_for_rank": 1,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -1347,15 +1417,60 @@
           }
         },
         {
-          "id": "M5",
-          "title": "Every other schedule, a winning record",
-          "text": "Wins if you played everyone, you went 102-52. Swap in the schedule of toot toot: 10-4. The worst swap, Lieutenant Dan's Legs, still gave you 8-6.",
+          "id": "M8",
+          "title": "The lineup that wasn't",
+          "text": "Week 12, TOP HEAVY won by 0.72. Brenton Strange sat with 11.8. Sean Tucker started with 5.1. The best lineup each week: 11-3, not 9-5.",
           "template": false,
           "data": {
-            "all_play_wins": 102,
-            "all_play_losses": 52,
+            "best_lineup_wins": 11,
+            "best_lineup_losses": 3,
+            "wins": 9,
+            "bench_points": 209.56,
+            "losses_won": 2,
+            "bench_save": {
+              "week": 12,
+              "opponent": {
+                "roster_id": 10,
+                "team": "TOP HEAVY",
+                "manager": "steveekimm"
+              },
+              "margin": 0.72,
+              "bench": {
+                "player_id": "9480",
+                "name": "Brenton Strange",
+                "position": "TE",
+                "nfl_team": "JAX"
+              },
+              "bench_points": 11.8,
+              "starter": {
+                "player_id": "9506",
+                "name": "Sean Tucker",
+                "position": "RB",
+                "nfl_team": "TB"
+              },
+              "starter_points": 5.1
+            }
+          }
+        },
+        {
+          "id": "M5",
+          "title": "Your luck",
+          "text": "Pukachu was 7th of 12 in the luck rank, from 4 factors.",
+          "template": true,
+          "data": {
+            "rank": 7,
+            "teams": 12,
+            "score": 7.75,
             "points_against": 1462.12,
-            "points_against_rank": 8,
+            "points_against_rank": 5,
+            "opponents_over_projection": -15.84,
+            "opponents_rank": 12,
+            "starts_under": 76,
+            "starts": 126,
+            "starts_rank": 8,
+            "wins": 9,
+            "all_play_wins": 9.27,
+            "schedule_rank": 6,
             "best_schedule": {
               "of": {
                 "roster_id": 3,
@@ -1655,63 +1770,30 @@
           }
         },
         {
-          "id": "M8",
-          "title": "The lineup that wasn't",
-          "text": "Week 12, TOP HEAVY won by 0.72. Brenton Strange sat with 11.8. Sean Tucker started with 5.1. The best lineup each week: 11-3, not 9-5.",
-          "template": false,
-          "data": {
-            "best_lineup_wins": 11,
-            "best_lineup_losses": 3,
-            "wins": 9,
-            "bench_points": 209.56,
-            "losses_won": 2,
-            "bench_save": {
-              "week": 12,
-              "opponent": {
-                "roster_id": 10,
-                "team": "TOP HEAVY",
-                "manager": "steveekimm"
-              },
-              "margin": 0.72,
-              "bench": {
-                "player_id": "9480",
-                "name": "Brenton Strange",
-                "position": "TE",
-                "nfl_team": "JAX"
-              },
-              "bench_points": 11.8,
-              "starter": {
-                "player_id": "9506",
-                "name": "Sean Tucker",
-                "position": "RB",
-                "nfl_team": "TB"
-              },
-              "starter_points": 5.1
-            }
-          }
-        },
-        {
           "id": "M9",
-          "title": "Where the value hid",
-          "text": "You drafted Jaylen Waddle for $5. He gave you 162.12 starter points. You paid $52 for Ashton Jeanty. He finished RB14 by points.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: Pukachu got the draft grade A, 2nd of 12. Its picks scored 363.01 more starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "A",
+            "rank": 2,
+            "teams": 12,
+            "surplus": 363.01,
             "best": [
               {
                 "player": {
-                  "player_id": "5850",
-                  "name": "Josh Jacobs",
-                  "position": "RB",
-                  "nfl_team": "GB"
+                  "player_id": "9488",
+                  "name": "Jaxon Smith-Njigba",
+                  "position": "WR",
+                  "nfl_team": "SEA"
                 },
-                "round": 1,
-                "pick": 12,
-                "price": 50,
-                "starter_points": 219.1,
-                "cost_rank": 8,
-                "points_rank": 12,
-                "fate": "stayed"
+                "round": 5,
+                "pick": 3,
+                "price": 20,
+                "starter_points": 289.0,
+                "expected": 56.42,
+                "surplus": 232.58
               },
               {
                 "player": {
@@ -1724,71 +1806,38 @@
                 "pick": 9,
                 "price": 5,
                 "starter_points": 162.12,
-                "cost_rank": 33,
-                "points_rank": 17,
-                "fate": "stayed"
-              },
-              {
-                "player": {
-                  "player_id": "4892",
-                  "name": "Baker Mayfield",
-                  "position": "QB",
-                  "nfl_team": "TB"
-                },
-                "round": 8,
-                "pick": 6,
-                "price": 5,
-                "starter_points": 135.56,
-                "cost_rank": 9,
-                "points_rank": 10,
-                "fate": "stayed"
+                "expected": 44.42,
+                "surplus": 117.7
               }
             ],
             "worst": [
               {
                 "player": {
-                  "player_id": "11628",
-                  "name": "Marvin Harrison Jr.",
+                  "player_id": "6804",
+                  "name": "Jordan Love",
+                  "position": "QB",
+                  "nfl_team": "GB"
+                },
+                "round": 14,
+                "pick": 6,
+                "price": 1,
+                "starter_points": 0.0,
+                "expected": 61.89,
+                "surplus": -61.89
+              },
+              {
+                "player": {
+                  "player_id": "6803",
+                  "name": "Brandon Aiyuk",
                   "position": "WR",
-                  "nfl_team": "HOU"
+                  "nfl_team": "WAS"
                 },
-                "round": 5,
-                "pick": 2,
-                "price": 22,
-                "starter_points": 25.2,
-                "cost_rank": 16,
-                "points_rank": 36,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "12527",
-                  "name": "Ashton Jeanty",
-                  "position": "RB",
-                  "nfl_team": "LV"
-                },
-                "round": 1,
-                "pick": 4,
-                "price": 52,
-                "starter_points": 119.8,
-                "cost_rank": 6,
-                "points_rank": 14,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "4217",
-                  "name": "George Kittle",
-                  "position": "TE",
-                  "nfl_team": "SF"
-                },
-                "round": 5,
-                "pick": 10,
-                "price": 19,
-                "starter_points": 127.6,
-                "cost_rank": 3,
-                "points_rank": 9,
-                "fate": "stayed"
+                "round": 14,
+                "pick": 1,
+                "price": 1,
+                "starter_points": 0.0,
+                "expected": 41.22,
+                "surplus": -41.22
               }
             ]
           }
@@ -2255,7 +2304,8 @@
                 "value": 4.0
               }
             ],
-            "rank": 1
+            "rank": 1,
+            "luck_rank": null
           }
         }
       ]
@@ -2280,7 +2330,8 @@
             "seed": 2,
             "final_place": 3,
             "points_for_rank": 2,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -2525,15 +2576,60 @@
           }
         },
         {
-          "id": "M5",
-          "title": "The schedule had a say",
-          "text": "Wins if you played everyone: 93-61. 1,525 points came against you, the 2nd most in the league. With the schedule of Lieutenant Dan's Legs, you go 11-3.",
+          "id": "M8",
+          "title": "The one left on the bench",
+          "text": "Week 3, you lost to Tet2 Holiday by 19.08. Hunter Henry scored 25 on the bench. The best lineup would have gone 9-5, not 8-6.",
           "template": false,
           "data": {
-            "all_play_wins": 93,
-            "all_play_losses": 61,
+            "best_lineup_wins": 9,
+            "best_lineup_losses": 5,
+            "wins": 8,
+            "bench_points": 213.88,
+            "losses_won": 1,
+            "bench_save": {
+              "week": 3,
+              "opponent": {
+                "roster_id": 8,
+                "team": "Tet2 Holiday",
+                "manager": "jkwak03"
+              },
+              "margin": 19.08,
+              "bench": {
+                "player_id": "3214",
+                "name": "Hunter Henry",
+                "position": "TE",
+                "nfl_team": "NE"
+              },
+              "bench_points": 25.0,
+              "starter": {
+                "player_id": "9484",
+                "name": "Tucker Kraft",
+                "position": "TE",
+                "nfl_team": "GB"
+              },
+              "starter_points": 4.4
+            }
+          }
+        },
+        {
+          "id": "M5",
+          "title": "Your luck",
+          "text": "To Infinity and Bijan was 8th of 12 in the luck rank, from 4 factors.",
+          "template": true,
+          "data": {
+            "rank": 8,
+            "teams": 12,
+            "score": 7.75,
             "points_against": 1525.04,
-            "points_against_rank": 2,
+            "points_against_rank": 11,
+            "opponents_over_projection": -29.85,
+            "opponents_rank": 11,
+            "starts_under": 71,
+            "starts": 126,
+            "starts_rank": 1,
+            "wins": 8,
+            "all_play_wins": 8.45,
+            "schedule_rank": 8,
             "best_schedule": {
               "of": {
                 "roster_id": 5,
@@ -2722,48 +2818,16 @@
           }
         },
         {
-          "id": "M8",
-          "title": "The one left on the bench",
-          "text": "Week 3, you lost to Tet2 Holiday by 19.08. Hunter Henry scored 25 on the bench. The best lineup would have gone 9-5, not 8-6.",
-          "template": false,
-          "data": {
-            "best_lineup_wins": 9,
-            "best_lineup_losses": 5,
-            "wins": 8,
-            "bench_points": 213.88,
-            "losses_won": 1,
-            "bench_save": {
-              "week": 3,
-              "opponent": {
-                "roster_id": 8,
-                "team": "Tet2 Holiday",
-                "manager": "jkwak03"
-              },
-              "margin": 19.08,
-              "bench": {
-                "player_id": "3214",
-                "name": "Hunter Henry",
-                "position": "TE",
-                "nfl_team": "NE"
-              },
-              "bench_points": 25.0,
-              "starter": {
-                "player_id": "9484",
-                "name": "Tucker Kraft",
-                "position": "TE",
-                "nfl_team": "GB"
-              },
-              "starter_points": 4.4
-            }
-          }
-        },
-        {
           "id": "M9",
-          "title": "The bargain and the miss",
-          "text": "You paid $13 for Davante Adams. He finished WR7 by points. You paid $30 for Tyreek Hill. He gave you 33.3 starter points.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: To Infinity and Bijan got the draft grade A, 1st of 12. Its picks scored 527.03 more starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "A",
+            "rank": 1,
+            "teams": 12,
+            "surplus": 527.03,
             "best": [
               {
                 "player": {
@@ -2776,24 +2840,8 @@
                 "pick": 8,
                 "price": 7,
                 "starter_points": 282.12,
-                "cost_rank": 7,
-                "points_rank": 8,
-                "fate": "dropped"
-              },
-              {
-                "player": {
-                  "player_id": "8155",
-                  "name": "Breece Hall",
-                  "position": "RB",
-                  "nfl_team": "NYJ"
-                },
-                "round": 5,
-                "pick": 1,
-                "price": 22,
-                "starter_points": 184.96,
-                "cost_rank": 21,
-                "points_rank": 16,
-                "fate": "stayed"
+                "expected": 90.77,
+                "surplus": 191.35
               },
               {
                 "player": {
@@ -2806,42 +2854,11 @@
                 "pick": 3,
                 "price": 13,
                 "starter_points": 164.2,
-                "cost_rank": 25,
-                "points_rank": 7,
-                "fate": "stayed"
+                "expected": 50.82,
+                "surplus": 113.38
               }
             ],
             "worst": [
-              {
-                "player": {
-                  "player_id": "3321",
-                  "name": "Tyreek Hill",
-                  "position": "WR",
-                  "nfl_team": null
-                },
-                "round": 2,
-                "pick": 7,
-                "price": 30,
-                "starter_points": 33.3,
-                "cost_rank": 12,
-                "points_rank": 61,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "2216",
-                  "name": "Mike Evans",
-                  "position": "WR",
-                  "nfl_team": "SF"
-                },
-                "round": 4,
-                "pick": 10,
-                "price": 26,
-                "starter_points": 49.2,
-                "cost_rank": 14,
-                "points_rank": 51,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "12501",
@@ -2853,9 +2870,22 @@
                 "pick": 12,
                 "price": 5,
                 "starter_points": 0.0,
-                "cost_rank": 36,
-                "points_rank": 54,
-                "fate": "dropped"
+                "expected": 44.42,
+                "surplus": -44.42
+              },
+              {
+                "player": {
+                  "player_id": "3321",
+                  "name": "Tyreek Hill",
+                  "position": "WR",
+                  "nfl_team": null
+                },
+                "round": 2,
+                "pick": 7,
+                "price": 30,
+                "starter_points": 33.3,
+                "expected": 64.42,
+                "surplus": -31.12
               }
             ]
           }
@@ -3316,7 +3346,8 @@
                 "value": 159.08
               }
             ],
-            "rank": 2
+            "rank": 2,
+            "luck_rank": null
           }
         }
       ]
@@ -3341,7 +3372,8 @@
             "seed": 11,
             "final_place": 12,
             "points_for_rank": 10,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -3586,15 +3618,60 @@
           }
         },
         {
-          "id": "M5",
-          "title": "The schedule you drew",
-          "text": "1,486 points came at you, the 4th most in the league. With the schedule of Hooked on BoNix, you would have gone 8-6. Same team. Different weeks.",
+          "id": "M8",
+          "title": "The bench held the answer",
+          "text": "Your best lineup would have gone 7-7, not 5-9. In week 5, you lost by 4.78. Calvin Ridley scored 15.6 on the bench.",
           "template": false,
           "data": {
-            "all_play_wins": 60,
-            "all_play_losses": 94,
+            "best_lineup_wins": 7,
+            "best_lineup_losses": 7,
+            "wins": 5,
+            "bench_points": 151.6,
+            "losses_won": 2,
+            "bench_save": {
+              "week": 5,
+              "opponent": {
+                "roster_id": 5,
+                "team": "Lieutenant Dan's Legs",
+                "manager": "DumpsterFiresRUs"
+              },
+              "margin": 4.78,
+              "bench": {
+                "player_id": "4981",
+                "name": "Calvin Ridley",
+                "position": "WR",
+                "nfl_team": "TEN"
+              },
+              "bench_points": 15.6,
+              "starter": {
+                "player_id": "12529",
+                "name": "TreVeyon Henderson",
+                "position": "RB",
+                "nfl_team": "NE"
+              },
+              "starter_points": 3.7
+            }
+          }
+        },
+        {
+          "id": "M5",
+          "title": "Your luck",
+          "text": "toot toot was 10th of 12 in the luck rank, from 4 factors.",
+          "template": true,
+          "data": {
+            "rank": 10,
+            "teams": 12,
+            "score": 8.25,
             "points_against": 1486.04,
-            "points_against_rank": 4,
+            "points_against_rank": 9,
+            "opponents_over_projection": -90.56,
+            "opponents_rank": 6,
+            "starts_under": 80,
+            "starts": 126,
+            "starts_rank": 10,
+            "wins": 5,
+            "all_play_wins": 5.45,
+            "schedule_rank": 8,
             "best_schedule": {
               "of": {
                 "roster_id": 7,
@@ -3802,49 +3879,31 @@
           }
         },
         {
-          "id": "M8",
-          "title": "The bench held the answer",
-          "text": "Your best lineup would have gone 7-7, not 5-9. In week 5, you lost by 4.78. Calvin Ridley scored 15.6 on the bench.",
-          "template": false,
-          "data": {
-            "best_lineup_wins": 7,
-            "best_lineup_losses": 7,
-            "wins": 5,
-            "bench_points": 151.6,
-            "losses_won": 2,
-            "bench_save": {
-              "week": 5,
-              "opponent": {
-                "roster_id": 5,
-                "team": "Lieutenant Dan's Legs",
-                "manager": "DumpsterFiresRUs"
-              },
-              "margin": 4.78,
-              "bench": {
-                "player_id": "4981",
-                "name": "Calvin Ridley",
-                "position": "WR",
-                "nfl_team": "TEN"
-              },
-              "bench_points": 15.6,
-              "starter": {
-                "player_id": "12529",
-                "name": "TreVeyon Henderson",
-                "position": "RB",
-                "nfl_team": "NE"
-              },
-              "starter_points": 3.7
-            }
-          }
-        },
-        {
           "id": "M9",
-          "title": "The bargain and the big bill",
-          "text": "You paid $1 for Khalil Shakir. He gave you 73.4 starter points. You paid $50 for Bucky Irving. He finished RB33 by points.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: toot toot got the draft grade D, 10th of 12. Its picks scored 236.93 fewer starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "D",
+            "rank": 10,
+            "teams": 12,
+            "surplus": -236.93,
             "best": [
+              {
+                "player": {
+                  "player_id": "8228",
+                  "name": "Jaylen Warren",
+                  "position": "RB",
+                  "nfl_team": "PIT"
+                },
+                "round": 9,
+                "pick": 12,
+                "price": 2,
+                "starter_points": 169.3,
+                "expected": 24.02,
+                "surplus": 145.28
+              },
               {
                 "player": {
                   "player_id": "8134",
@@ -3856,59 +3915,13 @@
                 "pick": 4,
                 "price": 1,
                 "starter_points": 73.4,
-                "cost_rank": 52,
-                "points_rank": 30,
-                "fate": "stayed"
-              },
-              {
-                "player": {
-                  "player_id": "6790",
-                  "name": "D'Andre Swift",
-                  "position": "RB",
-                  "nfl_team": "CHI"
-                },
-                "round": 7,
-                "pick": 4,
-                "price": 11,
-                "starter_points": 68.2,
-                "cost_rank": 25,
-                "points_rank": 15,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "11584",
-                  "name": "Bucky Irving",
-                  "position": "RB",
-                  "nfl_team": "TB"
-                },
-                "round": 2,
-                "pick": 12,
-                "price": 50,
-                "starter_points": 62.5,
-                "cost_rank": 9,
-                "points_rank": 33,
-                "fate": "traded"
+                "expected": 41.22,
+                "surplus": 32.18
               }
             ],
             "worst": [
               {
                 "player": {
-                  "player_id": "4981",
-                  "name": "Calvin Ridley",
-                  "position": "WR",
-                  "nfl_team": "TEN"
-                },
-                "round": 6,
-                "pick": 7,
-                "price": 19,
-                "starter_points": 12.7,
-                "cost_rank": 20,
-                "points_rank": 64,
-                "fate": "dropped"
-              },
-              {
-                "player": {
                   "player_id": "11584",
                   "name": "Bucky Irving",
                   "position": "RB",
@@ -3918,24 +3931,22 @@
                 "pick": 12,
                 "price": 50,
                 "starter_points": 62.5,
-                "cost_rank": 9,
-                "points_rank": 33,
-                "fate": "traded"
+                "expected": 146.61,
+                "surplus": -84.11
               },
               {
                 "player": {
-                  "player_id": "4663",
-                  "name": "Austin Ekeler",
-                  "position": "RB",
-                  "nfl_team": "WAS"
+                  "player_id": "12517",
+                  "name": "Colston Loveland",
+                  "position": "TE",
+                  "nfl_team": "CHI"
                 },
-                "round": 10,
+                "round": 8,
                 "pick": 4,
-                "price": 3,
-                "starter_points": 0.0,
-                "cost_rank": 32,
-                "points_rank": 51,
-                "fate": "dropped"
+                "price": 7,
+                "starter_points": 2.2,
+                "expected": 61.91,
+                "surplus": -59.71
               }
             ]
           }
@@ -4437,7 +4448,8 @@
                 "value": 8.0
               }
             ],
-            "rank": 1
+            "rank": 1,
+            "luck_rank": null
           }
         }
       ]
@@ -4462,7 +4474,8 @@
             "seed": 4,
             "final_place": 4,
             "points_for_rank": 4,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -4707,15 +4720,60 @@
           }
         },
         {
-          "id": "M5",
-          "title": "The schedule you drew",
-          "text": "Wins if you played everyone: you went 96-58. With the schedule of Lieutenant Dan's Legs, you would have gone 10-4. With the schedule of TOP HEAVY, 7-7.",
+          "id": "M8",
+          "title": "The points left on the bench",
+          "text": "The best lineup would have gone 10-4, not 8-6. Week 14, you lost to TOP HEAVY by 3.8. Jerry Jeudy scored 15.1 on the bench.",
           "template": false,
           "data": {
-            "all_play_wins": 96,
-            "all_play_losses": 58,
+            "best_lineup_wins": 10,
+            "best_lineup_losses": 4,
+            "wins": 8,
+            "bench_points": 142.7,
+            "losses_won": 2,
+            "bench_save": {
+              "week": 14,
+              "opponent": {
+                "roster_id": 10,
+                "team": "TOP HEAVY",
+                "manager": "steveekimm"
+              },
+              "margin": 3.8,
+              "bench": {
+                "player_id": "6783",
+                "name": "Jerry Jeudy",
+                "position": "WR",
+                "nfl_team": "CLE"
+              },
+              "bench_points": 15.1,
+              "starter": {
+                "player_id": "1479",
+                "name": "Keenan Allen",
+                "position": "WR",
+                "nfl_team": "SF"
+              },
+              "starter_points": 3.7
+            }
+          }
+        },
+        {
+          "id": "M5",
+          "title": "Your luck",
+          "text": "Mr. Steinfeld & Sons was 9th of 12 in the luck rank, from 4 factors.",
+          "template": true,
+          "data": {
+            "rank": 9,
+            "teams": 12,
+            "score": 8.25,
             "points_against": 1471.1,
-            "points_against_rank": 7,
+            "points_against_rank": 6,
+            "opponents_over_projection": -76.15,
+            "opponents_rank": 7,
+            "starts_under": 79,
+            "starts": 126,
+            "starts_rank": 9,
+            "wins": 8,
+            "all_play_wins": 8.73,
+            "schedule_rank": 11,
             "best_schedule": {
               "of": {
                 "roster_id": 5,
@@ -4970,49 +5028,31 @@
           }
         },
         {
-          "id": "M8",
-          "title": "The points left on the bench",
-          "text": "The best lineup would have gone 10-4, not 8-6. Week 14, you lost to TOP HEAVY by 3.8. Jerry Jeudy scored 15.1 on the bench.",
-          "template": false,
-          "data": {
-            "best_lineup_wins": 10,
-            "best_lineup_losses": 4,
-            "wins": 8,
-            "bench_points": 142.7,
-            "losses_won": 2,
-            "bench_save": {
-              "week": 14,
-              "opponent": {
-                "roster_id": 10,
-                "team": "TOP HEAVY",
-                "manager": "steveekimm"
-              },
-              "margin": 3.8,
-              "bench": {
-                "player_id": "6783",
-                "name": "Jerry Jeudy",
-                "position": "WR",
-                "nfl_team": "CLE"
-              },
-              "bench_points": 15.1,
-              "starter": {
-                "player_id": "1479",
-                "name": "Keenan Allen",
-                "position": "WR",
-                "nfl_team": "SF"
-              },
-              "starter_points": 3.7
-            }
-          }
-        },
-        {
           "id": "M9",
-          "title": "A dollar well spent",
-          "text": "You paid $1 for Dallas Goedert. He finished TE3 by points. Malik Nabers went for $48, then finished WR56 by points.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: Mr. Steinfeld & Sons got the draft grade B, 4th of 12. Its picks scored 111.93 more starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "B",
+            "rank": 4,
+            "teams": 12,
+            "surplus": 111.93,
             "best": [
+              {
+                "player": {
+                  "player_id": "4984",
+                  "name": "Josh Allen",
+                  "position": "QB",
+                  "nfl_team": "BUF"
+                },
+                "round": 2,
+                "pick": 6,
+                "price": 30,
+                "starter_points": 374.62,
+                "expected": 201.47,
+                "surplus": 173.15
+              },
               {
                 "player": {
                   "player_id": "5947",
@@ -5024,56 +5064,24 @@
                 "pick": 2,
                 "price": 5,
                 "starter_points": 119.9,
-                "cost_rank": 34,
-                "points_rank": 29,
-                "fate": "stayed"
-              },
-              {
-                "player": {
-                  "player_id": "5022",
-                  "name": "Dallas Goedert",
-                  "position": "TE",
-                  "nfl_team": "PHI"
-                },
-                "round": 12,
-                "pick": 2,
-                "price": 1,
-                "starter_points": 88.8,
-                "cost_rank": 15,
-                "points_rank": 3,
-                "fate": "stayed"
-              },
-              {
-                "player": {
-                  "player_id": "10859",
-                  "name": "Sam LaPorta",
-                  "position": "TE",
-                  "nfl_team": "DET"
-                },
-                "round": 5,
-                "pick": 12,
-                "price": 16,
-                "starter_points": 86.9,
-                "cost_rank": 4,
-                "points_rank": 16,
-                "fate": "stayed"
+                "expected": 44.42,
+                "surplus": 75.48
               }
             ],
             "worst": [
               {
                 "player": {
-                  "player_id": "11632",
-                  "name": "Malik Nabers",
-                  "position": "WR",
-                  "nfl_team": "NYG"
+                  "player_id": "9224",
+                  "name": "Chase Brown",
+                  "position": "RB",
+                  "nfl_team": "CIN"
                 },
-                "round": 1,
-                "pick": 10,
-                "price": 48,
-                "starter_points": 45.1,
-                "cost_rank": 7,
-                "points_rank": 56,
-                "fate": "traded"
+                "round": 2,
+                "pick": 5,
+                "price": 52,
+                "starter_points": 72.4,
+                "expected": 151.72,
+                "surplus": -79.32
               },
               {
                 "player": {
@@ -5086,24 +5094,8 @@
                 "pick": 2,
                 "price": 27,
                 "starter_points": 34.3,
-                "cost_rank": 17,
-                "points_rank": 38,
-                "fate": "stayed"
-              },
-              {
-                "player": {
-                  "player_id": "10859",
-                  "name": "Sam LaPorta",
-                  "position": "TE",
-                  "nfl_team": "DET"
-                },
-                "round": 5,
-                "pick": 12,
-                "price": 16,
-                "starter_points": 86.9,
-                "cost_rank": 4,
-                "points_rank": 16,
-                "fate": "stayed"
+                "expected": 87.87,
+                "surplus": -53.57
               }
             ]
           }
@@ -5720,7 +5712,8 @@
                 "value": 6.0
               }
             ],
-            "rank": 2
+            "rank": 2,
+            "luck_rank": null
           }
         }
       ]
@@ -5745,7 +5738,8 @@
             "seed": 8,
             "final_place": 10,
             "points_for_rank": 7,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -5990,15 +5984,60 @@
           }
         },
         {
-          "id": "M5",
-          "title": "The schedule you drew",
-          "text": "Wins if you played everyone: you went 80-74. With the schedule of Super Lamario Bros, 10-4. With the schedule of Pukachu, 5-9.",
+          "id": "M8",
+          "title": "The lineup you never set",
+          "text": "The best lineup would have gone 10-4, not 7-7. Week 1, you lost by 7.14. Marquise Brown scored 14.9 on the bench.",
           "template": false,
           "data": {
-            "all_play_wins": 80,
-            "all_play_losses": 74,
+            "best_lineup_wins": 10,
+            "best_lineup_losses": 4,
+            "wins": 7,
+            "bench_points": 161.44,
+            "losses_won": 3,
+            "bench_save": {
+              "week": 1,
+              "opponent": {
+                "roster_id": 2,
+                "team": "To Infinity and Bijan",
+                "manager": "wsh5022"
+              },
+              "margin": 7.14,
+              "bench": {
+                "player_id": "5848",
+                "name": "Marquise Brown",
+                "position": "WR",
+                "nfl_team": null
+              },
+              "bench_points": 14.9,
+              "starter": {
+                "player_id": "12504",
+                "name": "Kaleb Johnson",
+                "position": "RB",
+                "nfl_team": "GB"
+              },
+              "starter_points": -0.2
+            }
+          }
+        },
+        {
+          "id": "M5",
+          "title": "Your luck",
+          "text": "Lieutenant Dan's Legs was 2nd of 12 in the luck rank, from 4 factors.",
+          "template": true,
+          "data": {
+            "rank": 2,
+            "teams": 12,
+            "score": 3.5,
             "points_against": 1407.62,
-            "points_against_rank": 10,
+            "points_against_rank": 3,
+            "opponents_over_projection": -146.46,
+            "opponents_rank": 3,
+            "starts_under": 72,
+            "starts": 126,
+            "starts_rank": 2,
+            "wins": 7,
+            "all_play_wins": 7.27,
+            "schedule_rank": 6,
             "best_schedule": {
               "of": {
                 "roster_id": 6,
@@ -6147,78 +6186,30 @@
           }
         },
         {
-          "id": "M8",
-          "title": "The lineup you never set",
-          "text": "The best lineup would have gone 10-4, not 7-7. Week 1, you lost by 7.14. Marquise Brown scored 14.9 on the bench.",
-          "template": false,
-          "data": {
-            "best_lineup_wins": 10,
-            "best_lineup_losses": 4,
-            "wins": 7,
-            "bench_points": 161.44,
-            "losses_won": 3,
-            "bench_save": {
-              "week": 1,
-              "opponent": {
-                "roster_id": 2,
-                "team": "To Infinity and Bijan",
-                "manager": "wsh5022"
-              },
-              "margin": 7.14,
-              "bench": {
-                "player_id": "5848",
-                "name": "Marquise Brown",
-                "position": "WR",
-                "nfl_team": null
-              },
-              "bench_points": 14.9,
-              "starter": {
-                "player_id": "12504",
-                "name": "Kaleb Johnson",
-                "position": "RB",
-                "nfl_team": "GB"
-              },
-              "starter_points": -0.2
-            }
-          }
-        },
-        {
           "id": "M9",
-          "title": "Hits and misses at the table",
-          "text": "Puka Nacua went for $49 and finished WR1 by points. Justin Jefferson went for $74 and finished WR25 by points.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: Lieutenant Dan's Legs got the draft grade C, 7th of 12. Its picks scored 117.73 fewer starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "C",
+            "rank": 7,
+            "teams": 12,
+            "surplus": -117.73,
             "best": [
               {
                 "player": {
-                  "player_id": "9493",
-                  "name": "Puka Nacua",
+                  "player_id": "9997",
+                  "name": "Zay Flowers",
                   "position": "WR",
-                  "nfl_team": "LAR"
+                  "nfl_team": "BAL"
                 },
-                "round": 1,
-                "pick": 11,
-                "price": 49,
-                "starter_points": 146.0,
-                "cost_rank": 5,
-                "points_rank": 1,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "PHI",
-                  "name": "Philadelphia Eagles",
-                  "position": "DEF",
-                  "nfl_team": "PHI"
-                },
-                "round": 7,
-                "pick": 9,
-                "price": 3,
-                "starter_points": 142.0,
-                "cost_rank": null,
-                "points_rank": null,
-                "fate": "stayed"
+                "round": 4,
+                "pick": 8,
+                "price": 10,
+                "starter_points": 172.5,
+                "expected": 48.42,
+                "surplus": 124.08
               },
               {
                 "player": {
@@ -6231,26 +6222,24 @@
                 "pick": 12,
                 "price": 1,
                 "starter_points": 100.9,
-                "cost_rank": 49,
-                "points_rank": 31,
-                "fate": "dropped"
+                "expected": 21.47,
+                "surplus": 79.43
               }
             ],
             "worst": [
               {
                 "player": {
-                  "player_id": "12504",
-                  "name": "Kaleb Johnson",
-                  "position": "RB",
-                  "nfl_team": "GB"
+                  "player_id": "5844",
+                  "name": "T.J. Hockenson",
+                  "position": "TE",
+                  "nfl_team": "MIN"
                 },
-                "round": 7,
-                "pick": 12,
-                "price": 7,
-                "starter_points": -0.2,
-                "cost_rank": 27,
-                "points_rank": 53,
-                "fate": "dropped"
+                "round": 6,
+                "pick": 1,
+                "price": 13,
+                "starter_points": 18.1,
+                "expected": 87.26,
+                "surplus": -69.16
               },
               {
                 "player": {
@@ -6263,24 +6252,8 @@
                 "pick": 6,
                 "price": 74,
                 "starter_points": 32.4,
-                "cost_rank": 1,
-                "points_rank": 25,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "7594",
-                  "name": "Chuba Hubbard",
-                  "position": "RB",
-                  "nfl_team": "CAR"
-                },
-                "round": 3,
-                "pick": 12,
-                "price": 32,
-                "starter_points": 67.5,
-                "cost_rank": 16,
-                "points_rank": 36,
-                "fate": "dropped"
+                "expected": 99.61,
+                "surplus": -67.21
               }
             ]
           }
@@ -6817,7 +6790,8 @@
                 "value": 0.0
               }
             ],
-            "rank": 1
+            "rank": 1,
+            "luck_rank": null
           }
         }
       ]
@@ -6842,7 +6816,8 @@
             "seed": 7,
             "final_place": 8,
             "points_for_rank": 6,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -7087,15 +7062,60 @@
           }
         },
         {
-          "id": "M5",
-          "title": "The schedule you drew",
-          "text": "Wins if you played everyone: 78-76. The schedule of Lil Fridge would have given you 9-5. The schedule of Lieutenant Dan's Legs would have given you 6-8.",
+          "id": "M8",
+          "title": "The lineup that never was",
+          "text": "The best lineup each week would have gone 12-2, not 7-7. Week 4. Xavier Worthy scored 14.6 on the bench. You lost by 6.64.",
           "template": false,
           "data": {
-            "all_play_wins": 78,
-            "all_play_losses": 76,
+            "best_lineup_wins": 12,
+            "best_lineup_losses": 2,
+            "wins": 7,
+            "bench_points": 167.3,
+            "losses_won": 5,
+            "bench_save": {
+              "week": 4,
+              "opponent": {
+                "roster_id": 5,
+                "team": "Lieutenant Dan's Legs",
+                "manager": "DumpsterFiresRUs"
+              },
+              "margin": 6.64,
+              "bench": {
+                "player_id": "11624",
+                "name": "Xavier Worthy",
+                "position": "WR",
+                "nfl_team": "KC"
+              },
+              "bench_points": 14.6,
+              "starter": {
+                "player_id": "5859",
+                "name": "A.J. Brown",
+                "position": "WR",
+                "nfl_team": "NE"
+              },
+              "starter_points": 1.7
+            }
+          }
+        },
+        {
+          "id": "M5",
+          "title": "Your luck",
+          "text": "Super Lamario Bros was 1st of 12 in the luck rank, from 4 factors.",
+          "template": true,
+          "data": {
+            "rank": 1,
+            "teams": 12,
+            "score": 2.5,
             "points_against": 1370.46,
-            "points_against_rank": 11,
+            "points_against_rank": 2,
+            "opponents_over_projection": -190.13,
+            "opponents_rank": 1,
+            "starts_under": 72,
+            "starts": 126,
+            "starts_rank": 2,
+            "wins": 7,
+            "all_play_wins": 7.09,
+            "schedule_rank": 5,
             "best_schedule": {
               "of": {
                 "roster_id": 12,
@@ -7490,49 +7510,31 @@
           }
         },
         {
-          "id": "M8",
-          "title": "The lineup that never was",
-          "text": "The best lineup each week would have gone 12-2, not 7-7. Week 4. Xavier Worthy scored 14.6 on the bench. You lost by 6.64.",
-          "template": false,
-          "data": {
-            "best_lineup_wins": 12,
-            "best_lineup_losses": 2,
-            "wins": 7,
-            "bench_points": 167.3,
-            "losses_won": 5,
-            "bench_save": {
-              "week": 4,
-              "opponent": {
-                "roster_id": 5,
-                "team": "Lieutenant Dan's Legs",
-                "manager": "DumpsterFiresRUs"
-              },
-              "margin": 6.64,
-              "bench": {
-                "player_id": "11624",
-                "name": "Xavier Worthy",
-                "position": "WR",
-                "nfl_team": "KC"
-              },
-              "bench_points": 14.6,
-              "starter": {
-                "player_id": "5859",
-                "name": "A.J. Brown",
-                "position": "WR",
-                "nfl_team": "NE"
-              },
-              "starter_points": 1.7
-            }
-          }
-        },
-        {
           "id": "M9",
-          "title": "The draft, both ways",
-          "text": "You paid $12 for George Pickens, and he finished WR4 by points. You paid $35 for Kenneth Walker III. He finished RB21 by points.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: Super Lamario Bros got the draft grade C, 6th of 12. Its picks scored 7.31 more starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "C",
+            "rank": 6,
+            "teams": 12,
+            "surplus": 7.31,
             "best": [
+              {
+                "player": {
+                  "player_id": "8138",
+                  "name": "James Cook III",
+                  "position": "RB",
+                  "nfl_team": "BUF"
+                },
+                "round": 2,
+                "pick": 10,
+                "price": 33,
+                "starter_points": 284.2,
+                "expected": 103.19,
+                "surplus": 181.01
+              },
               {
                 "player": {
                   "player_id": "8137",
@@ -7544,72 +7546,11 @@
                 "pick": 7,
                 "price": 12,
                 "starter_points": 110.2,
-                "cost_rank": 26,
-                "points_rank": 4,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "12518",
-                  "name": "Tyler Warren",
-                  "position": "TE",
-                  "nfl_team": "IND"
-                },
-                "round": 8,
-                "pick": 1,
-                "price": 7,
-                "starter_points": 92.3,
-                "cost_rank": 7,
-                "points_rank": 6,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "DEN",
-                  "name": "Denver Broncos",
-                  "position": "DEF",
-                  "nfl_team": "DEN"
-                },
-                "round": 11,
-                "pick": 7,
-                "price": 1,
-                "starter_points": 74.0,
-                "cost_rank": null,
-                "points_rank": null,
-                "fate": "dropped"
+                "expected": 50.02,
+                "surplus": 60.18
               }
             ],
             "worst": [
-              {
-                "player": {
-                  "player_id": "11631",
-                  "name": "Brian Thomas Jr.",
-                  "position": "WR",
-                  "nfl_team": "JAX"
-                },
-                "round": 2,
-                "pick": 1,
-                "price": 42,
-                "starter_points": 49.0,
-                "cost_rank": 8,
-                "points_rank": 35,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "11624",
-                  "name": "Xavier Worthy",
-                  "position": "WR",
-                  "nfl_team": "KC"
-                },
-                "round": 6,
-                "pick": 9,
-                "price": 9,
-                "starter_points": 24.0,
-                "cost_rank": 30,
-                "points_rank": 43,
-                "fate": "traded"
-              },
               {
                 "player": {
                   "player_id": "8151",
@@ -7621,9 +7562,22 @@
                 "pick": 9,
                 "price": 35,
                 "starter_points": 32.9,
-                "cost_rank": 14,
-                "points_rank": 21,
-                "fate": "traded"
+                "expected": 108.3,
+                "surplus": -75.4
+              },
+              {
+                "player": {
+                  "player_id": "5859",
+                  "name": "A.J. Brown",
+                  "position": "WR",
+                  "nfl_team": "NE"
+                },
+                "round": 3,
+                "pick": 6,
+                "price": 39,
+                "starter_points": 28.1,
+                "expected": 71.62,
+                "surplus": -43.52
               }
             ]
           }
@@ -8517,7 +8471,8 @@
                 "value": 4.0
               }
             ],
-            "rank": 1
+            "rank": 1,
+            "luck_rank": null
           }
         }
       ]
@@ -8542,7 +8497,8 @@
             "seed": 12,
             "final_place": 11,
             "points_for_rank": 12,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -8787,15 +8743,60 @@
           }
         },
         {
-          "id": "M5",
-          "title": "The schedule you never got",
-          "text": "Wins if you played everyone: 54-100. With the schedule of Pukachu, you would have gone 7-7. With the schedule of To Infinity and Bijan, 3-11.",
+          "id": "M8",
+          "title": "The points on the bench",
+          "text": "You lost week 5 to Worst Chase Scenario by 5. Jacory Croskey-Merritt scored 26 on the bench. Jerry Jeudy started and scored 2.5.",
           "template": false,
           "data": {
-            "all_play_wins": 54,
-            "all_play_losses": 100,
+            "best_lineup_wins": 6,
+            "best_lineup_losses": 8,
+            "wins": 5,
+            "bench_points": 96.5,
+            "losses_won": 1,
+            "bench_save": {
+              "week": 5,
+              "opponent": {
+                "roster_id": 11,
+                "team": "Worst Chase Scenario",
+                "manager": "markim93"
+              },
+              "margin": 5.0,
+              "bench": {
+                "player_id": "12533",
+                "name": "Jacory Croskey-Merritt",
+                "position": "RB",
+                "nfl_team": "WAS"
+              },
+              "bench_points": 26.0,
+              "starter": {
+                "player_id": "6783",
+                "name": "Jerry Jeudy",
+                "position": "WR",
+                "nfl_team": "CLE"
+              },
+              "starter_points": 2.5
+            }
+          }
+        },
+        {
+          "id": "M5",
+          "title": "Your luck",
+          "text": "Hooked on BoNix was 6th of 12 in the luck rank, from 4 factors.",
+          "template": true,
+          "data": {
+            "rank": 6,
+            "teams": 12,
+            "score": 7.0,
             "points_against": 1476.38,
-            "points_against_rank": 5,
+            "points_against_rank": 8,
+            "opponents_over_projection": -106.38,
+            "opponents_rank": 5,
+            "starts_under": 83,
+            "starts": 126,
+            "starts_rank": 11,
+            "wins": 5,
+            "all_play_wins": 4.91,
+            "schedule_rank": 4,
             "best_schedule": {
               "of": {
                 "roster_id": 1,
@@ -8948,63 +8949,30 @@
           }
         },
         {
-          "id": "M8",
-          "title": "The points on the bench",
-          "text": "You lost week 5 to Worst Chase Scenario by 5. Jacory Croskey-Merritt scored 26 on the bench. Jerry Jeudy started and scored 2.5.",
-          "template": false,
-          "data": {
-            "best_lineup_wins": 6,
-            "best_lineup_losses": 8,
-            "wins": 5,
-            "bench_points": 96.5,
-            "losses_won": 1,
-            "bench_save": {
-              "week": 5,
-              "opponent": {
-                "roster_id": 11,
-                "team": "Worst Chase Scenario",
-                "manager": "markim93"
-              },
-              "margin": 5.0,
-              "bench": {
-                "player_id": "12533",
-                "name": "Jacory Croskey-Merritt",
-                "position": "RB",
-                "nfl_team": "WAS"
-              },
-              "bench_points": 26.0,
-              "starter": {
-                "player_id": "6783",
-                "name": "Jerry Jeudy",
-                "position": "WR",
-                "nfl_team": "CLE"
-              },
-              "starter_points": 2.5
-            }
-          }
-        },
-        {
           "id": "M9",
-          "title": "The $2 bargain",
-          "text": "You paid $2 for Quinshon Judkins. He scored 91.5 starter points, RB22 by points. You paid $37 for Omarion Hampton, and he scored 45.1. Both were traded away.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: Hooked on BoNix got the draft grade D, 9th of 12. Its picks scored 159.22 fewer starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "D",
+            "rank": 9,
+            "teams": 12,
+            "surplus": -159.22,
             "best": [
               {
                 "player": {
-                  "player_id": "11566",
-                  "name": "Jayden Daniels",
-                  "position": "QB",
-                  "nfl_team": "WAS"
+                  "player_id": "8112",
+                  "name": "Drake London",
+                  "position": "WR",
+                  "nfl_team": "ATL"
                 },
-                "round": 2,
-                "pick": 9,
-                "price": 27,
-                "starter_points": 97.34,
-                "cost_rank": 4,
-                "points_rank": 18,
-                "fate": "dropped"
+                "round": 3,
+                "pick": 8,
+                "price": 39,
+                "starter_points": 152.1,
+                "expected": 71.62,
+                "surplus": 80.48
               },
               {
                 "player": {
@@ -9017,41 +8985,24 @@
                 "pick": 2,
                 "price": 2,
                 "starter_points": 91.5,
-                "cost_rank": 35,
-                "points_rank": 22,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "8146",
-                  "name": "Garrett Wilson",
-                  "position": "WR",
-                  "nfl_team": "NYJ"
-                },
-                "round": 5,
-                "pick": 6,
-                "price": 19,
-                "starter_points": 81.5,
-                "cost_rank": 19,
-                "points_rank": 45,
-                "fate": "stayed"
+                "expected": 24.02,
+                "surplus": 67.48
               }
             ],
             "worst": [
               {
                 "player": {
-                  "player_id": "8146",
-                  "name": "Garrett Wilson",
-                  "position": "WR",
-                  "nfl_team": "NYJ"
+                  "player_id": "11566",
+                  "name": "Jayden Daniels",
+                  "position": "QB",
+                  "nfl_team": "WAS"
                 },
-                "round": 5,
-                "pick": 6,
-                "price": 19,
-                "starter_points": 81.5,
-                "cost_rank": 19,
-                "points_rank": 45,
-                "fate": "stayed"
+                "round": 2,
+                "pick": 9,
+                "price": 27,
+                "starter_points": 97.34,
+                "expected": 187.03,
+                "surplus": -89.69
               },
               {
                 "player": {
@@ -9064,24 +9015,8 @@
                 "pick": 10,
                 "price": 37,
                 "starter_points": 45.1,
-                "cost_rank": 13,
-                "points_rank": 28,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "11566",
-                  "name": "Jayden Daniels",
-                  "position": "QB",
-                  "nfl_team": "WAS"
-                },
-                "round": 2,
-                "pick": 9,
-                "price": 27,
-                "starter_points": 97.34,
-                "cost_rank": 4,
-                "points_rank": 18,
-                "fate": "dropped"
+                "expected": 113.41,
+                "surplus": -68.31
               }
             ]
           }
@@ -9649,7 +9584,8 @@
                 "value": 159.08
               }
             ],
-            "rank": 1
+            "rank": 1,
+            "luck_rank": null
           }
         }
       ]
@@ -9674,7 +9610,8 @@
             "seed": 3,
             "final_place": 1,
             "points_for_rank": 3,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -9919,15 +9856,38 @@
           }
         },
         {
-          "id": "M5",
-          "title": "The schedule you drew",
-          "text": "Wins if you played everyone: 81-73. With the schedule of Super Lamario Bros, you would have gone 9-5. With toot toot's, 6-8.",
+          "id": "M8",
+          "title": "The lineup that never was",
+          "text": "With the best lineup each week, you finish 11-3, not 8-6. You left 223.1 points on the bench. 3 of your losses turn into wins.",
           "template": false,
           "data": {
-            "all_play_wins": 81,
-            "all_play_losses": 73,
+            "best_lineup_wins": 11,
+            "best_lineup_losses": 3,
+            "wins": 8,
+            "bench_points": 223.1,
+            "losses_won": 3,
+            "bench_save": null
+          }
+        },
+        {
+          "id": "M5",
+          "title": "Your luck",
+          "text": "Tet2 Holiday was 4th of 12 in the luck rank, from 4 factors.",
+          "template": true,
+          "data": {
+            "rank": 4,
+            "teams": 12,
+            "score": 4.0,
             "points_against": 1426.84,
-            "points_against_rank": 9,
+            "points_against_rank": 4,
+            "opponents_over_projection": -145.83,
+            "opponents_rank": 4,
+            "starts_under": 73,
+            "starts": 126,
+            "starts_rank": 5,
+            "wins": 8,
+            "all_play_wins": 7.36,
+            "schedule_rank": 3,
             "best_schedule": {
               "of": {
                 "roster_id": 6,
@@ -10098,41 +10058,30 @@
           }
         },
         {
-          "id": "M8",
-          "title": "The lineup that never was",
-          "text": "With the best lineup each week, you finish 11-3, not 8-6. You left 223.1 points on the bench. 3 of your losses turn into wins.",
-          "template": false,
-          "data": {
-            "best_lineup_wins": 11,
-            "best_lineup_losses": 3,
-            "wins": 8,
-            "bench_points": 223.1,
-            "losses_won": 3,
-            "bench_save": null
-          }
-        },
-        {
           "id": "M9",
-          "title": "The tight end paid off",
-          "text": "You paid $25 for Trey McBride. He finished TE1 by points, with 242.9 starter points. Travis Hunter, for $5, scored 14.2 and was dropped.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: Tet2 Holiday got the draft grade B, 3rd of 12. Its picks scored 177.9 more starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "B",
+            "rank": 3,
+            "teams": 12,
+            "surplus": 177.9,
             "best": [
               {
                 "player": {
-                  "player_id": "8130",
-                  "name": "Trey McBride",
-                  "position": "TE",
-                  "nfl_team": "ARI"
+                  "player_id": "6813",
+                  "name": "Jonathan Taylor",
+                  "position": "RB",
+                  "nfl_team": "IND"
                 },
                 "round": 3,
-                "pick": 3,
-                "price": 25,
-                "starter_points": 242.9,
-                "cost_rank": 2,
-                "points_rank": 1,
-                "fate": "stayed"
+                "pick": 7,
+                "price": 46,
+                "starter_points": 334.4,
+                "expected": 136.39,
+                "surplus": 198.01
               },
               {
                 "player": {
@@ -10145,56 +10094,24 @@
                 "pick": 1,
                 "price": 21,
                 "starter_points": 167.9,
-                "cost_rank": 17,
-                "points_rank": 13,
-                "fate": "stayed"
-              },
-              {
-                "player": {
-                  "player_id": "6801",
-                  "name": "Tee Higgins",
-                  "position": "WR",
-                  "nfl_team": "CIN"
-                },
-                "round": 4,
-                "pick": 5,
-                "price": 34,
-                "starter_points": 166.4,
-                "cost_rank": 11,
-                "points_rank": 14,
-                "fate": "stayed"
+                "expected": 57.22,
+                "surplus": 110.68
               }
             ],
             "worst": [
               {
                 "player": {
-                  "player_id": "12530",
-                  "name": "Travis Hunter",
-                  "position": "DB",
-                  "nfl_team": "JAX"
-                },
-                "round": 7,
-                "pick": 7,
-                "price": 5,
-                "starter_points": 14.2,
-                "cost_rank": 35,
-                "points_rank": 55,
-                "fate": "dropped"
-              },
-              {
-                "player": {
-                  "player_id": "12495",
-                  "name": "Ollie Gordon II",
+                  "player_id": "9226",
+                  "name": "De'Von Achane",
                   "position": "RB",
                   "nfl_team": "MIA"
                 },
-                "round": 8,
-                "pick": 7,
-                "price": 2,
-                "starter_points": 0.0,
-                "cost_rank": 34,
-                "points_rank": 44,
-                "fate": "dropped"
+                "round": 2,
+                "pick": 11,
+                "price": 44,
+                "starter_points": 49.8,
+                "expected": 131.28,
+                "surplus": -81.48
               },
               {
                 "player": {
@@ -10207,9 +10124,8 @@
                 "pick": 6,
                 "price": 1,
                 "starter_points": 0.0,
-                "cost_rank": 54,
-                "points_rank": 63,
-                "fate": "dropped"
+                "expected": 41.22,
+                "surplus": -41.22
               }
             ]
           }
@@ -10782,7 +10698,8 @@
                 "value": 140.26
               }
             ],
-            "rank": 1
+            "rank": 1,
+            "luck_rank": null
           }
         }
       ]
@@ -10807,7 +10724,8 @@
             "seed": 9,
             "final_place": 7,
             "points_for_rank": 5,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -11052,15 +10970,60 @@
           }
         },
         {
-          "id": "M5",
-          "title": "Same roster, a different road",
-          "text": "You faced 1,487 points, the 3rd most in the league. With the schedule of Tet2 Holiday, you would have gone 10-4. Same team. Different weeks.",
+          "id": "M8",
+          "title": "The lineup left on the bench",
+          "text": "Your best lineup would have gone 10-4, not 6-8. Week 13, you lost to toot toot by 4.08. Kyle Monangai scored 19 on the bench.",
           "template": false,
           "data": {
-            "all_play_wins": 87,
-            "all_play_losses": 67,
+            "best_lineup_wins": 10,
+            "best_lineup_losses": 4,
+            "wins": 6,
+            "bench_points": 166.8,
+            "losses_won": 4,
+            "bench_save": {
+              "week": 13,
+              "opponent": {
+                "roster_id": 3,
+                "team": "toot toot",
+                "manager": "heyyitsjk"
+              },
+              "margin": 4.08,
+              "bench": {
+                "player_id": "12534",
+                "name": "Kyle Monangai",
+                "position": "RB",
+                "nfl_team": "CHI"
+              },
+              "bench_points": 19.0,
+              "starter": {
+                "player_id": "11655",
+                "name": "Tyrone Tracy Jr.",
+                "position": "RB",
+                "nfl_team": "NYG"
+              },
+              "starter_points": 3.8
+            }
+          }
+        },
+        {
+          "id": "M5",
+          "title": "Your luck",
+          "text": "Woody's World was 12th of 12 in the luck rank, from 4 factors.",
+          "template": true,
+          "data": {
+            "rank": 12,
+            "teams": 12,
+            "score": 9.25,
             "points_against": 1486.5,
-            "points_against_rank": 3,
+            "points_against_rank": 10,
+            "opponents_over_projection": -57.46,
+            "opponents_rank": 9,
+            "starts_under": 74,
+            "starts": 126,
+            "starts_rank": 6,
+            "wins": 6,
+            "all_play_wins": 7.91,
+            "schedule_rank": 12,
             "best_schedule": {
               "of": {
                 "roster_id": 8,
@@ -11467,49 +11430,31 @@
           }
         },
         {
-          "id": "M8",
-          "title": "The lineup left on the bench",
-          "text": "Your best lineup would have gone 10-4, not 6-8. Week 13, you lost to toot toot by 4.08. Kyle Monangai scored 19 on the bench.",
-          "template": false,
-          "data": {
-            "best_lineup_wins": 10,
-            "best_lineup_losses": 4,
-            "wins": 6,
-            "bench_points": 166.8,
-            "losses_won": 4,
-            "bench_save": {
-              "week": 13,
-              "opponent": {
-                "roster_id": 3,
-                "team": "toot toot",
-                "manager": "heyyitsjk"
-              },
-              "margin": 4.08,
-              "bench": {
-                "player_id": "12534",
-                "name": "Kyle Monangai",
-                "position": "RB",
-                "nfl_team": "CHI"
-              },
-              "bench_points": 19.0,
-              "starter": {
-                "player_id": "11655",
-                "name": "Tyrone Tracy Jr.",
-                "position": "RB",
-                "nfl_team": "NYG"
-              },
-              "starter_points": 3.8
-            }
-          }
-        },
-        {
           "id": "M9",
-          "title": "The dollar that paid off",
-          "text": "You drafted Rhamondre Stevenson for $1. He gave you 79.3 starter points. Joe Burrow went for $24 and scored 15.86 starter points.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: Woody's World got the draft grade F, 11th of 12. Its picks scored 266.31 fewer starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "F",
+            "rank": 11,
+            "teams": 12,
+            "surplus": -266.31,
             "best": [
+              {
+                "player": {
+                  "player_id": "4034",
+                  "name": "Christian McCaffrey",
+                  "position": "RB",
+                  "nfl_team": "SF"
+                },
+                "round": 2,
+                "pick": 3,
+                "price": 64,
+                "starter_points": 356.9,
+                "expected": 182.36,
+                "surplus": 174.54
+              },
               {
                 "player": {
                   "player_id": "7611",
@@ -11521,57 +11466,11 @@
                 "pick": 2,
                 "price": 1,
                 "starter_points": 79.3,
-                "cost_rank": 54,
-                "points_rank": 27,
-                "fate": "stayed"
-              },
-              {
-                "player": {
-                  "player_id": "7543",
-                  "name": "Travis Etienne Jr.",
-                  "position": "RB",
-                  "nfl_team": "NO"
-                },
-                "round": 9,
-                "pick": 7,
-                "price": 6,
-                "starter_points": 63.6,
-                "cost_rank": 29,
-                "points_rank": 9,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "5846",
-                  "name": "DK Metcalf",
-                  "position": "WR",
-                  "nfl_team": "PIT"
-                },
-                "round": 6,
-                "pick": 6,
-                "price": 14,
-                "starter_points": 51.6,
-                "cost_rank": 24,
-                "points_rank": 20,
-                "fate": "traded"
+                "expected": 21.47,
+                "surplus": 57.83
               }
             ],
             "worst": [
-              {
-                "player": {
-                  "player_id": "11638",
-                  "name": "Ricky Pearsall",
-                  "position": "WR",
-                  "nfl_team": "SF"
-                },
-                "round": 5,
-                "pick": 7,
-                "price": 16,
-                "starter_points": 44.6,
-                "cost_rank": 22,
-                "points_rank": 49,
-                "fate": "stayed"
-              },
               {
                 "player": {
                   "player_id": "6770",
@@ -11583,24 +11482,22 @@
                 "pick": 11,
                 "price": 24,
                 "starter_points": 15.86,
-                "cost_rank": 5,
-                "points_rank": 17,
-                "fate": "dropped"
+                "expected": 172.59,
+                "surplus": -156.73
               },
               {
                 "player": {
-                  "player_id": "12457",
-                  "name": "Jaydon Blue",
+                  "player_id": "3198",
+                  "name": "Derrick Henry",
                   "position": "RB",
-                  "nfl_team": "NO"
+                  "nfl_team": "BAL"
                 },
-                "round": 11,
-                "pick": 11,
-                "price": 1,
-                "starter_points": 0.0,
-                "cost_rank": 48,
-                "points_rank": 54,
-                "fate": "dropped"
+                "round": 1,
+                "pick": 8,
+                "price": 63,
+                "starter_points": 48.0,
+                "expected": 179.81,
+                "surplus": -131.81
               }
             ]
           }
@@ -11964,7 +11861,8 @@
                 "value": 3.0
               }
             ],
-            "rank": 1
+            "rank": 1,
+            "luck_rank": null
           }
         }
       ]
@@ -11989,7 +11887,8 @@
             "seed": 5,
             "final_place": 5,
             "points_for_rank": 8,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -12235,14 +12134,23 @@
         },
         {
           "id": "M5",
-          "title": "The schedule you drew",
-          "text": "With the schedule of Lil Fridge, you would have gone 9-5. With the schedule of To Infinity and Bijan, 5-9. Same team. Different weeks.",
-          "template": false,
+          "title": "Your luck",
+          "text": "TOP HEAVY was 5th of 12 in the luck rank, from 4 factors.",
+          "template": true,
           "data": {
-            "all_play_wins": 74,
-            "all_play_losses": 80,
+            "rank": 5,
+            "teams": 12,
+            "score": 5.75,
             "points_against": 1471.9,
-            "points_against_rank": 6,
+            "points_against_rank": 7,
+            "opponents_over_projection": -71.94,
+            "opponents_rank": 8,
+            "starts_under": 74,
+            "starts": 126,
+            "starts_rank": 6,
+            "wins": 8,
+            "all_play_wins": 6.73,
+            "schedule_rank": 2,
             "best_schedule": {
               "of": {
                 "roster_id": 12,
@@ -12428,26 +12336,29 @@
         },
         {
           "id": "M9",
-          "title": "Bargains and big bills",
-          "text": "Jake Ferguson went for $1 and finished TE5. Lamar Jackson: QB1 by price, QB12 by points. James Conner went for $24 and finished RB47.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: TOP HEAVY got the draft grade F, 12th of 12. Its picks scored 308.34 fewer starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "F",
+            "rank": 12,
+            "teams": 12,
+            "surplus": -308.34,
             "best": [
               {
                 "player": {
-                  "player_id": "4881",
-                  "name": "Lamar Jackson",
-                  "position": "QB",
-                  "nfl_team": "BAL"
+                  "player_id": "4866",
+                  "name": "Saquon Barkley",
+                  "position": "RB",
+                  "nfl_team": "PHI"
                 },
-                "round": 4,
-                "pick": 3,
-                "price": 35,
-                "starter_points": 136.56,
-                "cost_rank": 1,
-                "points_rank": 12,
-                "fate": "traded"
+                "round": 1,
+                "pick": 1,
+                "price": 62,
+                "starter_points": 213.8,
+                "expected": 177.25,
+                "surplus": 36.55
               },
               {
                 "player": {
@@ -12460,57 +12371,11 @@
                 "pick": 4,
                 "price": 56,
                 "starter_points": 121.7,
-                "cost_rank": 4,
-                "points_rank": 3,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "8110",
-                  "name": "Jake Ferguson",
-                  "position": "TE",
-                  "nfl_team": "DAL"
-                },
-                "round": 12,
-                "pick": 3,
-                "price": 1,
-                "starter_points": 67.9,
-                "cost_rank": 16,
-                "points_rank": 5,
-                "fate": "traded"
+                "expected": 85.22,
+                "surplus": 36.48
               }
             ],
             "worst": [
-              {
-                "player": {
-                  "player_id": "4137",
-                  "name": "James Conner",
-                  "position": "RB",
-                  "nfl_team": "ARI"
-                },
-                "round": 4,
-                "pick": 12,
-                "price": 24,
-                "starter_points": 29.3,
-                "cost_rank": 20,
-                "points_rank": 47,
-                "fate": "dropped"
-              },
-              {
-                "player": {
-                  "player_id": "8205",
-                  "name": "Isiah Pacheco",
-                  "position": "RB",
-                  "nfl_team": "DET"
-                },
-                "round": 4,
-                "pick": 1,
-                "price": 14,
-                "starter_points": 24.9,
-                "cost_rank": 24,
-                "points_rank": 40,
-                "fate": "dropped"
-              },
               {
                 "player": {
                   "player_id": "4881",
@@ -12522,9 +12387,22 @@
                 "pick": 3,
                 "price": 35,
                 "starter_points": 136.56,
-                "cost_rank": 1,
-                "points_rank": 12,
-                "fate": "traded"
+                "expected": 225.54,
+                "surplus": -88.98
+              },
+              {
+                "player": {
+                  "player_id": "11565",
+                  "name": "J.J. McCarthy",
+                  "position": "QB",
+                  "nfl_team": "NYG"
+                },
+                "round": 14,
+                "pick": 10,
+                "price": 1,
+                "starter_points": 0.0,
+                "expected": 61.89,
+                "surplus": -61.89
               }
             ]
           }
@@ -13097,7 +12975,8 @@
                 "value": 3.0
               }
             ],
-            "rank": 1
+            "rank": 1,
+            "luck_rank": null
           }
         }
       ]
@@ -13122,7 +13001,8 @@
             "seed": 10,
             "final_place": 9,
             "points_for_rank": 9,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -13367,15 +13247,60 @@
           }
         },
         {
-          "id": "M5",
-          "title": "The schedule that hit back",
-          "text": "1,526 points came at you, the league's most. With the schedule of Super Lamario Bros, you would have gone 8-6. Same team. Different weeks.",
+          "id": "M8",
+          "title": "The points that sat",
+          "text": "In week 13, you lost to To Infinity and Bijan by 10.06. Tyler Allgeier scored 12.5 on the bench. Chimere Dike scored -0.6 as a starter.",
           "template": false,
           "data": {
-            "all_play_wins": 61,
-            "all_play_losses": 93,
+            "best_lineup_wins": 6,
+            "best_lineup_losses": 8,
+            "wins": 5,
+            "bench_points": 151.82,
+            "losses_won": 1,
+            "bench_save": {
+              "week": 13,
+              "opponent": {
+                "roster_id": 2,
+                "team": "To Infinity and Bijan",
+                "manager": "wsh5022"
+              },
+              "margin": 10.06,
+              "bench": {
+                "player_id": "8132",
+                "name": "Tyler Allgeier",
+                "position": "RB",
+                "nfl_team": "ARI"
+              },
+              "bench_points": 12.5,
+              "starter": {
+                "player_id": "12540",
+                "name": "Chimere Dike",
+                "position": "WR",
+                "nfl_team": "TEN"
+              },
+              "starter_points": -0.6
+            }
+          }
+        },
+        {
+          "id": "M5",
+          "title": "Your luck",
+          "text": "Worst Chase Scenario was 11th of 12 in the luck rank, from 4 factors.",
+          "template": true,
+          "data": {
+            "rank": 11,
+            "teams": 12,
+            "score": 8.5,
             "points_against": 1526.04,
-            "points_against_rank": 1,
+            "points_against_rank": 12,
+            "opponents_over_projection": -48.31,
+            "opponents_rank": 10,
+            "starts_under": 72,
+            "starts": 126,
+            "starts_rank": 2,
+            "wins": 5,
+            "all_play_wins": 5.55,
+            "schedule_rank": 10,
             "best_schedule": {
               "of": {
                 "roster_id": 6,
@@ -13580,49 +13505,31 @@
           }
         },
         {
-          "id": "M8",
-          "title": "The points that sat",
-          "text": "In week 13, you lost to To Infinity and Bijan by 10.06. Tyler Allgeier scored 12.5 on the bench. Chimere Dike scored -0.6 as a starter.",
-          "template": false,
-          "data": {
-            "best_lineup_wins": 6,
-            "best_lineup_losses": 8,
-            "wins": 5,
-            "bench_points": 151.82,
-            "losses_won": 1,
-            "bench_save": {
-              "week": 13,
-              "opponent": {
-                "roster_id": 2,
-                "team": "To Infinity and Bijan",
-                "manager": "wsh5022"
-              },
-              "margin": 10.06,
-              "bench": {
-                "player_id": "8132",
-                "name": "Tyler Allgeier",
-                "position": "RB",
-                "nfl_team": "ARI"
-              },
-              "bench_points": 12.5,
-              "starter": {
-                "player_id": "12540",
-                "name": "Chimere Dike",
-                "position": "WR",
-                "nfl_team": "TEN"
-              },
-              "starter_points": -0.6
-            }
-          }
-        },
-        {
           "id": "M9",
-          "title": "The $3 tight end",
-          "text": "You paid $3 for Travis Kelce, and he finished TE4 by points. CeeDee Lamb, at $68, gave you 30.2 starter points. The big bid missed.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: Worst Chase Scenario got the draft grade B, 5th of 12. Its picks scored 29.94 more starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "B",
+            "rank": 5,
+            "teams": 12,
+            "surplus": 29.94,
             "best": [
+              {
+                "player": {
+                  "player_id": "11564",
+                  "name": "Drake Maye",
+                  "position": "QB",
+                  "nfl_team": "NE"
+                },
+                "round": 11,
+                "pick": 5,
+                "price": 1,
+                "starter_points": 316.48,
+                "expected": 61.89,
+                "surplus": 254.59
+              },
               {
                 "player": {
                   "player_id": "1466",
@@ -13634,42 +13541,25 @@
                 "pick": 6,
                 "price": 3,
                 "starter_points": 152.5,
-                "cost_rank": 11,
-                "points_rank": 4,
-                "fate": "stayed"
-              },
-              {
-                "player": {
-                  "player_id": "12489",
-                  "name": "RJ Harvey",
-                  "position": "RB",
-                  "nfl_team": "DEN"
-                },
-                "round": 4,
-                "pick": 4,
-                "price": 27,
-                "starter_points": 149.0,
-                "cost_rank": 18,
-                "points_rank": 18,
-                "fate": "stayed"
-              },
-              {
-                "player": {
-                  "player_id": "12514",
-                  "name": "Emeka Egbuka",
-                  "position": "WR",
-                  "nfl_team": "TB"
-                },
-                "round": 3,
-                "pick": 5,
-                "price": 18,
-                "starter_points": 101.1,
-                "cost_rank": 21,
-                "points_rank": 15,
-                "fate": "traded"
+                "expected": 45.01,
+                "surplus": 107.49
               }
             ],
             "worst": [
+              {
+                "player": {
+                  "player_id": "8150",
+                  "name": "Kyren Williams",
+                  "position": "RB",
+                  "nfl_team": "LAR"
+                },
+                "round": 4,
+                "pick": 6,
+                "price": 39,
+                "starter_points": 49.5,
+                "expected": 118.52,
+                "surplus": -69.02
+              },
               {
                 "player": {
                   "player_id": "6786",
@@ -13681,39 +13571,8 @@
                 "pick": 9,
                 "price": 68,
                 "starter_points": 30.2,
-                "cost_rank": 3,
-                "points_rank": 16,
-                "fate": "traded"
-              },
-              {
-                "player": {
-                  "player_id": "4066",
-                  "name": "Evan Engram",
-                  "position": "TE",
-                  "nfl_team": "DEN"
-                },
-                "round": 6,
-                "pick": 5,
-                "price": 10,
-                "starter_points": 13.2,
-                "cost_rank": 6,
-                "points_rank": 17,
-                "fate": "stayed"
-              },
-              {
-                "player": {
-                  "player_id": "7670",
-                  "name": "Joshua Palmer",
-                  "position": "WR",
-                  "nfl_team": "BUF"
-                },
-                "round": 12,
-                "pick": 5,
-                "price": 1,
-                "starter_points": 0.0,
-                "cost_rank": 53,
-                "points_rank": 62,
-                "fate": "dropped"
+                "expected": 94.81,
+                "surplus": -64.61
               }
             ]
           }
@@ -14281,7 +14140,8 @@
                 "value": 34.0
               }
             ],
-            "rank": 1
+            "rank": 1,
+            "luck_rank": null
           }
         }
       ]
@@ -14306,7 +14166,8 @@
             "seed": 6,
             "final_place": 6,
             "points_for_rank": 11,
-            "teams": 12
+            "teams": 12,
+            "median": null
           }
         },
         {
@@ -14552,14 +14413,23 @@
         },
         {
           "id": "M5",
-          "title": "Other schedules, other seasons",
-          "text": "Wins if you played everyone: 58-96. With the schedule of toot toot, 8-6. With the schedule of To Infinity and Bijan, 3-11.",
-          "template": false,
+          "title": "Your luck",
+          "text": "Lil Fridge was 3rd of 12 in the luck rank, from 4 factors.",
+          "template": true,
           "data": {
-            "all_play_wins": 58,
-            "all_play_losses": 96,
+            "rank": 3,
+            "teams": 12,
+            "score": 4.0,
             "points_against": 1352.24,
-            "points_against_rank": 12,
+            "points_against_rank": 1,
+            "opponents_over_projection": -161.05,
+            "opponents_rank": 2,
+            "starts_under": 85,
+            "starts": 126,
+            "starts_rank": 12,
+            "wins": 8,
+            "all_play_wins": 5.27,
+            "schedule_rank": 1,
             "best_schedule": {
               "of": {
                 "roster_id": 3,
@@ -14704,11 +14574,15 @@
         },
         {
           "id": "M9",
-          "title": "A dollar well spent",
-          "text": "You paid $1 for Stefon Diggs. He gave you 145.1 starter points. Terry McLaurin went for $25 and finished WR44 by points.",
-          "template": false,
+          "title": "Your draft",
+          "text": "The draft: Lil Fridge got the draft grade C, 8th of 12. Its picks scored 128.59 fewer starter points than their prices usually buy in this league.",
+          "template": true,
           "data": {
             "draft_type": "auction",
+            "grade": "C",
+            "rank": 8,
+            "teams": 12,
+            "surplus": -128.59,
             "best": [
               {
                 "player": {
@@ -14721,25 +14595,25 @@
                 "pick": 8,
                 "price": 1,
                 "starter_points": 145.1,
-                "cost_rank": 48,
-                "points_rank": 18,
-                "fate": "stayed"
+                "expected": 41.22,
+                "surplus": 103.88
               },
               {
                 "player": {
-                  "player_id": "11604",
-                  "name": "Brock Bowers",
-                  "position": "TE",
-                  "nfl_team": "LV"
+                  "player_id": "6904",
+                  "name": "Jalen Hurts",
+                  "position": "QB",
+                  "nfl_team": "PHI"
                 },
-                "round": 1,
-                "pick": 7,
-                "price": 33,
-                "starter_points": 144.2,
-                "cost_rank": 1,
-                "points_rank": 7,
-                "fate": "stayed"
-              },
+                "round": 2,
+                "pick": 8,
+                "price": 30,
+                "starter_points": 305.06,
+                "expected": 201.47,
+                "surplus": 103.59
+              }
+            ],
+            "worst": [
               {
                 "player": {
                   "player_id": "9221",
@@ -14751,56 +14625,22 @@
                 "pick": 2,
                 "price": 67,
                 "starter_points": 69.0,
-                "cost_rank": 2,
-                "points_rank": 4,
-                "fate": "traded"
-              }
-            ],
-            "worst": [
-              {
-                "player": {
-                  "player_id": "5927",
-                  "name": "Terry McLaurin",
-                  "position": "WR",
-                  "nfl_team": "WAS"
-                },
-                "round": 5,
-                "pick": 8,
-                "price": 25,
-                "starter_points": 68.4,
-                "cost_rank": 15,
-                "points_rank": 44,
-                "fate": "stayed"
+                "expected": 190.02,
+                "surplus": -121.02
               },
               {
                 "player": {
-                  "player_id": "4018",
-                  "name": "Joe Mixon",
-                  "position": "RB",
-                  "nfl_team": "SEA"
+                  "player_id": "6797",
+                  "name": "Justin Herbert",
+                  "position": "QB",
+                  "nfl_team": "LAC"
                 },
-                "round": 9,
-                "pick": 9,
-                "price": 2,
+                "round": 12,
+                "pick": 7,
+                "price": 1,
                 "starter_points": 0.0,
-                "cost_rank": 36,
-                "points_rank": 55,
-                "fate": "dropped"
-              },
-              {
-                "player": {
-                  "player_id": "4037",
-                  "name": "Chris Godwin Jr.",
-                  "position": "WR",
-                  "nfl_team": "TB"
-                },
-                "round": 8,
-                "pick": 2,
-                "price": 3,
-                "starter_points": 8.2,
-                "cost_rank": 39,
-                "points_rank": 52,
-                "fate": "stayed"
+                "expected": 61.89,
+                "surplus": -61.89
               }
             ]
           }
@@ -15319,65 +15159,66 @@
         },
         {
           "id": "M14",
-          "title": "Wins the scoreboard never promised",
-          "text": "You won 2.73 more games than your scores earned, against a league average of 0.",
-          "template": false,
+          "title": "Your title",
+          "text": "Lil Fridge had 1,352 points against, the fewest points against in the league, against a league average of 1,455. No stat of Lil Fridge stood further from the league average.",
+          "template": true,
           "data": {
-            "stat": "luck",
-            "label": "The luckiest team",
-            "value": 2.73,
-            "league_average": 0.0,
+            "stat": "points_against",
+            "label": "The fewest points against",
+            "value": 1352.24,
+            "league_average": 1455.19,
             "league": [
               {
                 "roster_id": 1,
-                "value": -0.27
+                "value": 1462.12
               },
               {
                 "roster_id": 2,
-                "value": -0.45
+                "value": 1525.04
               },
               {
                 "roster_id": 3,
-                "value": -0.45
+                "value": 1486.04
               },
               {
                 "roster_id": 4,
-                "value": -0.73
+                "value": 1471.1
               },
               {
                 "roster_id": 5,
-                "value": -0.27
+                "value": 1407.62
               },
               {
                 "roster_id": 6,
-                "value": -0.09
+                "value": 1370.46
               },
               {
                 "roster_id": 7,
-                "value": 0.09
+                "value": 1476.38
               },
               {
                 "roster_id": 8,
-                "value": 0.64
+                "value": 1426.84
               },
               {
                 "roster_id": 9,
-                "value": -1.91
+                "value": 1486.5
               },
               {
                 "roster_id": 10,
-                "value": 1.27
+                "value": 1471.9
               },
               {
                 "roster_id": 11,
-                "value": -0.55
+                "value": 1526.04
               },
               {
                 "roster_id": 12,
-                "value": 2.73
+                "value": 1352.24
               }
             ],
-            "rank": 1
+            "rank": 1,
+            "luck_rank": null
           }
         }
       ]

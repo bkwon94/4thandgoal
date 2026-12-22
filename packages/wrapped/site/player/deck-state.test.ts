@@ -82,7 +82,7 @@ describe("looksOf", () => {
   });
 });
 
-const DROPS = ["L2", "L4", "L5", "L11", "L12", "M3", "M6", "M7", "M8", "M11"];
+const DROPS = ["L2", "L4", "L5", "L11", "L12", "M3", "M6", "M7", "M8", "M11", "M15"];
 const LEAGUE_IDS = [
   "L1",
   "L2",
@@ -96,17 +96,19 @@ const LEAGUE_IDS = [
   "L10",
   "L11",
   "L12",
+  "L14",
   "L13",
 ] as const;
 const MANAGER_IDS = [
   "M1",
+  "M15",
   "M2",
   "M3",
   "M4",
+  "M8",
   "M5",
   "M6",
   "M7",
-  "M8",
   "M9",
   "M10",
   "M11",

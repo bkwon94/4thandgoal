@@ -4,6 +4,7 @@ kickoffs of 2025.
 """
 import pytest
 
+from league.provider.raw import RawSeason
 from wrapped.league_facts import TradeCard, TradeSide
 from wrapped.manager_facts import (
     CARDS,
@@ -20,10 +21,9 @@ from wrapped.manager_facts import (
     starter_points,
     swing_game,
     titles,
-    your_draft,
     your_trades,
 )
-from wrapped.season import Season, Team
+from wrapped.season import Season, Team, season_of
 
 ALWAYS = ["M1", "M2", "M3", "M4", "M5", "M9", "M10", "M12", "M13", "M14"]
 A = Team(roster_id=1, team="A", manager="a")
@@ -67,7 +67,8 @@ def test_the_facts_of_dkim475(season: Season, facts):
 def test_each_manager_has_the_cards_that_always_show(facts):
     assert len(facts) == 12
     assert all(set(ALWAYS) <= set(f.cards()) for f in facts.values())
-    assert list(CARDS) == [f"M{n}" for n in range(1, 15)]
+    assert list(CARDS) == ["M1", "M15", "M2", "M3", "M4", "M8", "M5", "M6", "M7", "M9", "M10", "M11", "M12", "M13",
+                           "M14"]
 
 
 def test_each_title_holds_the_value_of_each_team_for_its_stat(facts, season: Season):
@@ -96,9 +97,13 @@ def test_the_best_performance_is_the_most_starter_points_of_one_player_in_one_we
     assert (best.player.name, best.points, best.game.week, best.game.won) == ("Jahmyr Gibbs", 49.9, 12, False)
 
 
-def test_the_luck_card_has_the_all_play_record_and_the_schedules(season: Season, facts):
+def test_the_luck_card_has_the_luck_rank_its_4_factors_and_the_schedules(season: Season, facts):
     luck = facts[_roster(season, "dkim475")].luck
-    assert (luck.all_play_wins, luck.all_play_losses, luck.points_against_rank) == (87, 67, 3)
+    assert (luck.rank, luck.teams, luck.score) == (12, 12, 9.25)
+    assert (luck.points_against, luck.points_against_rank, luck.opponents_over_projection, luck.opponents_rank) == (
+        1486.5, 10, -57.46, 9)
+    assert (luck.starts_under, luck.starts, luck.starts_rank, luck.wins, luck.all_play_wins, luck.schedule_rank) == (
+        74, 126, 6, 6, 7.91, 12)
     assert (luck.best_schedule.of.manager, luck.best_schedule.wins) == ("jkwak03", 10)
     assert (luck.worst_schedule.of.manager, luck.worst_schedule.wins) == ("wsh5022", 6)
 
@@ -134,24 +139,95 @@ def test_the_bad_breaks_card_shows_the_collapse_or_else_the_closest_loss(facts):
             assert shown == min(losses, key=lambda b: (abs(b.margin), b.week)), m.team.team
 
 
-def test_the_draft_card_never_names_the_player_of_ride_or_die(season: Season, facts):
-    lamario = next(m for m in facts.values() if m.team.roster_id == 6)
-    assert lamario.ride_or_die.ride.name == "James Cook III"
-    assert [t.player.name for t in lamario.draft.best] == ["George Pickens", "Tyler Warren", "Denver Broncos"]
-    for rid, m in facts.items():
-        ride = m.ride_or_die.ride.player_id
-        assert ride not in {t.player.player_id for t in m.draft.best + m.draft.worst}, m.team.team
-        assert m.draft == your_draft(season, rid, {ride}), m.team.team
+def test_the_draft_card_keeps_the_player_of_ride_or_die_among_its_picks(season: Season, facts):
+    mine = facts[_roster(season, "dkim475")]
+    assert mine.ride_or_die.ride.name == "Christian McCaffrey"
+    assert [p.player.name for p in mine.draft.best] == ["Christian McCaffrey", "Rhamondre Stevenson"]
 
 
-def test_the_luck_title_reads_the_luckiest_team_and_a_rank_reads_before_it():
-    assert TITLES["luck"] == ("The luckiest team", "The unluckiest team")
-    stats = {rid: {stat: 0.0 for stat in TITLES} for rid in (1, 2, 3, 4)}
-    for rid, value in ((1, 3.0), (2, 2.5), (3, -2.0), (4, -3.5)):
-        stats[rid]["luck"] = value
-    stats[1]["wins"] = 10.0
-    labels = {rid: t.label for rid, t in titles(stats).items()}
-    assert labels == {1: "The most wins", 2: "The 2nd luckiest team", 3: "The fewest wins", 4: "The unluckiest team"}
+def _luck_stats(scores: dict[int, float]) -> dict[int, dict[str, float]]:
+    stats = {rid: {stat: 0.0 for stat in TITLES} for rid in scores}
+    for rid, score in scores.items():
+        stats[rid]["luck"] = score
+        stats[rid]["points_against"] = 1000.0
+    return stats
+
+
+def test_the_luck_titles_go_to_luck_ranks_1_and_12_with_the_luck_score_as_the_stat():
+    assert TITLES["luck"] == ("The unluckiest team", "The luckiest team")
+    won = titles(_luck_stats({rid: float(rid) for rid in range(1, 13)}))
+    assert {rid: (t.label, t.luck_rank) for rid, t in won.items()} == {
+        1: ("The luckiest team", 1), 12: ("The unluckiest team", 12)}
+
+
+def test_a_luck_title_at_luck_rank_2_or_11_names_its_luck_rank_even_on_a_tie_of_the_luck_score():
+    stats = _luck_stats({1: 1.0, 2: 3.0, 3: 3.0, 4: 4.0, 5: 5.0, 6: 6.0, 7: 7.0, 8: 8.0, 9: 9.0, 10: 10.0, 11: 11.0,
+                         12: 12.0})
+    stats[1]["wins"], stats[12]["wins"] = 30.0, -30.0
+    won = titles(stats)
+    assert (won[1].label, won[12].label) == ("The most wins", "The fewest wins")
+    assert {rid: (t.label, t.luck_rank) for rid, t in won.items() if t.stat == "luck"} == {
+        2: ("The 2nd luckiest team", 2), 11: ("The 2nd unluckiest team", 11)}
+
+
+def test_no_team_of_cpc_2025_holds_a_luck_title(facts):
+    labels = {f.team.manager: f.title.label for f in facts.values()}
+    assert labels["TeamJu"] == "The fewest points against"
+    assert not any("lucki" in label for label in labels.values())
+
+
+def _median_season(sample: RawSeason) -> Season:
+    settings = sample.league.settings.model_copy(update={"league_average_match": 1})
+    return season_of(sample.model_copy(update={"league": sample.league.model_copy(update={"settings": settings})}))
+
+
+@pytest.fixture(scope="module")
+def median_facts(sample: RawSeason):
+    season = _median_season(sample)
+    return {f.team.manager: f for f in manager_facts(season).values()}
+
+
+def test_a_season_with_no_median_game_has_no_median_card_and_no_median_record(facts):
+    assert all(f.median_game is None and f.season.median is None and "M15" not in f.cards() for f in facts.values())
+
+
+def test_the_median_card_has_the_median_record_and_the_seed_without_the_median_game(median_facts):
+    woody = median_facts["dkim475"]
+    m = woody.median_game
+    assert m is not None and woody.cards()[:2] == ["M1", "M15"]
+    assert (woody.season.wins, woody.season.losses) == (13, 15)
+    assert (m.head_to_head_wins, m.head_to_head_losses, m.wins, m.losses) == (6, 8, 7, 7)
+    assert woody.season.median is not None and woody.season.median.median_wins == 7
+    assert (m.seed, m.seed_without) == (7, 9)
+    assert (median_facts["TeamJu"].median_game.seed, median_facts["TeamJu"].median_game.seed_without) == (10, 6)
+
+
+def test_the_median_card_counts_the_lucky_wins_and_the_unlucky_losses(median_facts):
+    m = median_facts["dkim475"].median_game
+    assert [g.week for g in m.lucky_wins] == [14] and m.lucky_wins[0].won
+    assert m.lucky_wins[0].score < m.lucky_wins[0].week_median
+    assert [g.week for g in m.unlucky_losses] == [8, 12]
+    assert all(not g.won and g.score > g.week_median for g in m.unlucky_losses)
+
+
+def test_the_week_of_the_median_card_has_the_largest_gap_to_the_median(median_facts):
+    m = median_facts["dkim475"].median_game
+    assert m.biggest is not None and (m.biggest.week, m.biggest.score, m.biggest.week_median) == (12, 118.72, 102.16)
+    fridge = median_facts["TeamJu"].median_game
+    assert fridge.biggest is not None and (fridge.biggest.week, fridge.biggest.won) == (10, True)
+
+
+def test_a_team_with_no_lucky_win_and_no_unlucky_loss_has_no_week(median_facts):
+    m = median_facts["wsh5022"].median_game
+    assert m is not None and (m.lucky_wins, m.unlucky_losses, m.biggest) == ([], [], None)
+
+
+def test_the_manager_lines_of_a_median_season_split_the_record(median_facts):
+    lines = manager_lines({f.team.roster_id: f for f in median_facts.values()})
+    line = next(line for line in lines if line.startswith("dkim475"))
+    assert line.startswith("dkim475 (Woody's World): 13-15, head-to-head 6-8, median 7-7, seed 7, seed 9 without the "
+                           "median game, place 7,")
+    assert "Cards: M1 M15 M2" in line
 
 
 def test_a_flip_that_moves_no_seed_across_a_line_gives_no_swing_game(season: Season):
@@ -204,11 +280,11 @@ def test_the_moves_card_counts_adds_and_bids(season: Season, facts):
     assert len(moves.best) == 3 and len(moves.worst) <= 3
 
 
-def test_the_draft_card_ranks_the_best_picks_by_starter_points_for_the_team(season: Season, facts):
+def test_the_draft_card_has_the_grade_the_rank_and_2_best_and_2_worst_picks(season: Season, facts):
     card = facts[_roster(season, "dkim475")].draft
-    assert card.draft_type == "auction"
-    assert [t.starter_points for t in card.best] == sorted((t.starter_points for t in card.best), reverse=True)
-    assert all(t.price is not None and t.fate in ("stayed", "traded", "dropped") for t in card.best + card.worst)
+    assert (card.draft_type, card.grade, card.rank, card.teams, card.surplus) == ("auction", "F", 11, 12, -266.31)
+    assert [t.player.name for t in card.worst] == ["Joe Burrow", "Derrick Henry"]
+    assert all(t.price is not None for t in card.best + card.worst)
 
 
 def test_the_trade_that_hurt_compares_each_other_side_of_a_trade_of_three_teams():
@@ -227,4 +303,6 @@ def test_the_trade_that_hurt_compares_each_other_side_of_a_trade_of_three_teams(
 def test_the_manager_lines_give_one_line_per_manager(facts):
     lines = manager_lines(facts)
     assert len(lines) == 12
-    assert any(line.startswith("dkim475 (Woody's World): 6-8, seed 9, place 7") for line in lines)
+    assert any(line.startswith("dkim475 (Woody's World): 6-8, seed 9, place 7, The most bad breaks, luck rank 12, "
+                               "draft grade F (11th). Cards: M1 M2 M3 M4 M8 M5 M6 M7 M9") for line in lines)
+    assert not any("M15" in line or "median" in line for line in lines)

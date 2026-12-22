@@ -1,7 +1,7 @@
 """
-The facts of the 14 cards of the deck of each manager of Wrapped: the season, the highs and lows, the best performance,
-the close calls, the luck, the bad breaks, the swing game, what could have been, the draft, the moves, the trades,
-ride or die, the playoffs, and the title. A card with no story for that manager is None and drops out of the deck.
+The facts of the 15 cards of the deck of each manager of Wrapped: the season, the median game, the highs and lows, the
+best performance, the close calls, what could have been, the luck, the bad breaks, the swing game, the draft, the
+moves, the trades, ride or die, the playoffs, and the title. A card with no story for that manager is None and drops out of the deck.
 GLOSSARY.md, "Wrapped", "Deck", and "Card".
 """
 from collections import Counter
@@ -16,25 +16,22 @@ from league.lineup import allowed_positions
 from league.numbers import ordinal, r2
 from league.parse import EMPTY_SLOT
 from league.standings_table import season_records, standings_order, week_median
-from midseason.draft import draft_rows
 from midseason.lineups import best_score, lineup_choices
 from wrapped.breaks import BadBreak, BreakCount, bad_breaks_by_team, break_key, losses
+from wrapped.draft_grade import DraftGrade, GradedPick, draft_grades, starter_points
 from wrapped.league_facts import (
-    Fate,
     Pickup,
     PlayoffGame,
     TradeCard,
     bracket_games,
     complete_transactions,
-    draft_picks,
-    fate,
-    pick_in_round,
     pickups,
     playoff_game,
     trade_cards,
     transaction_counts,
     worst_key,
 )
+from wrapped.luck import TeamLuck, luck_table
 from wrapped.season import Player, Season, Team
 
 NARROW = Decimal(10)
@@ -55,8 +52,17 @@ class WeekScore(BaseModel):
     week_median: float
 
 
+class MedianSplit(BaseModel):
+    """The head-to-head record and the median record, which sum to the record in a season with the median game."""
+    head_to_head_wins: int
+    head_to_head_losses: int
+    median_wins: int
+    median_losses: int
+
+
 class YourSeason(BaseModel):
-    """M1: the record, the points, the seed, the final place, and the rank of points for over the regular season."""
+    """M1: the record, the points, the seed, the final place, and the rank of points for over the regular season. A
+    season with the median game splits the record."""
     wins: int
     losses: int
     points_for: float
@@ -65,6 +71,22 @@ class YourSeason(BaseModel):
     final_place: int | None
     points_for_rank: int
     teams: int
+    median: MedianSplit | None = None
+
+
+class MedianGame(BaseModel):
+    """M15: the median record, the seed with the median game and without it, the lucky wins, the unlucky losses, and
+    the week where the median game helped or hurt the most: the lucky win or the unlucky loss with the largest gap
+    between the score and the week median."""
+    wins: int
+    losses: int
+    head_to_head_wins: int
+    head_to_head_losses: int
+    seed: int
+    seed_without: int
+    lucky_wins: list[WeekScore]
+    unlucky_losses: list[WeekScore]
+    biggest: WeekScore | None
 
 
 class HighsAndLows(BaseModel):
@@ -96,13 +118,8 @@ class ScheduleRecord(BaseModel):
     losses: int
 
 
-class Luck(BaseModel):
-    """M5: the record against all teams each week, the rank of points against, and the record with the best and the
-    worst schedule of another team."""
-    all_play_wins: int
-    all_play_losses: int
-    points_against: float
-    points_against_rank: int
+class Luck(TeamLuck):
+    """M5: the luck rank with its 4 factors, and the record with the best and the worst schedule of another team."""
     best_schedule: ScheduleRecord
     worst_schedule: ScheduleRecord
 
@@ -144,24 +161,15 @@ class WhatCouldHaveBeen(BaseModel):
     bench_save: BenchSave | None
 
 
-class PickTile(BaseModel):
-    """One pick of the draft of the team: his starter points for the team, his ranks at the position, and his fate.
-    A pick of a position with no rank, such as a defense, has no ranks."""
-    player: Player
-    round: int
-    pick: int
-    price: int | None
-    starter_points: float
-    cost_rank: int | None
-    points_rank: int | None
-    fate: Fate
-
-
 class YourDraft(BaseModel):
-    """M9: the three best picks by starter points for the team, and the three worst by cost rank against points rank."""
+    """M9: the draft grade, the draft rank, the draft surplus, and the 2 best and the 2 worst picks by pick surplus."""
     draft_type: str
-    best: list[PickTile]
-    worst: list[PickTile]
+    grade: str
+    rank: int
+    teams: int
+    surplus: float
+    best: list[GradedPick]
+    worst: list[GradedPick]
 
 
 class GotAway(BaseModel):
@@ -223,12 +231,14 @@ class YourTitle(BaseModel):
     league_average: float
     league: list[TeamValue]
     rank: int
+    luck_rank: int | None = None
 
 
 class ManagerFacts(BaseModel):
     """The facts of the cards of the deck of one manager. A card with no story is None."""
     team: Team
     season: YourSeason
+    median_game: MedianGame | None
     highs_and_lows: HighsAndLows
     best_performance: BestPerformance | None
     close_calls: CloseCalls
@@ -249,9 +259,9 @@ class ManagerFacts(BaseModel):
 
 
 CARDS: dict[str, str] = {
-    "M1": "season", "M2": "highs_and_lows", "M3": "best_performance", "M4": "close_calls", "M5": "luck",
-    "M6": "bad_breaks", "M7": "swing_game", "M8": "what_could_have_been", "M9": "draft", "M10": "moves",
-    "M11": "trades", "M12": "ride_or_die", "M13": "playoffs", "M14": "title",
+    "M1": "season", "M15": "median_game", "M2": "highs_and_lows", "M3": "best_performance", "M4": "close_calls",
+    "M8": "what_could_have_been", "M5": "luck", "M6": "bad_breaks", "M7": "swing_game", "M9": "draft",
+    "M10": "moves", "M11": "trades", "M12": "ride_or_die", "M13": "playoffs", "M14": "title",
 }
 
 
@@ -283,13 +293,34 @@ def regular_games(season: Season, roster_id: int) -> list[WeekScore]:
     return [game for n in season.regular_weeks() if (game := week_score(season, n, roster_id)) is not None]
 
 
-def your_season(season: Season, roster_id: int, records: Records) -> YourSeason:
+def your_season(season: Season, roster_id: int, records: Records, median: MedianGame | None = None) -> YourSeason:
     wins, lost, points_for, against = records[roster_id]
+    split = None if median is None else MedianSplit(
+        head_to_head_wins=median.head_to_head_wins, head_to_head_losses=median.head_to_head_losses,
+        median_wins=median.wins, median_losses=median.losses)
     return YourSeason(wins=wins, losses=lost, points_for=points_for, points_against=against,
                       seed=season.seeds[roster_id],
                       final_place=season.brackets.places(season.settings.team_count).get(roster_id),
                       points_for_rank=1 + sum(r[2] > points_for for r in records.values()),
-                      teams=season.settings.team_count)
+                      teams=season.settings.team_count, median=split)
+
+
+def median_game(season: Season, roster_id: int, games: list[WeekScore]) -> MedianGame | None:
+    """The median card of the team, or None in a season with no median game. The median of each week is exact, so a
+    score is never compared to a rounded median."""
+    if not season.settings.median_game:
+        return None
+    head_to_head = season_records(season.history, season.last_regular_week, median_game=False)
+    medians = {g.week: week_median(season.history.weeks[g.week]) for g in games}
+    above = [g for g in games if _d(g.score) > medians[g.week]]
+    below = [g for g in games if _d(g.score) < medians[g.week]]
+    lucky = [g for g in below if g.won]
+    unlucky = [g for g in above if _d(g.score) < _d(g.opponent_score)]
+    biggest = max([*lucky, *unlucky], key=lambda g: (abs(_d(g.score) - medians[g.week]), -g.week), default=None)
+    wins, lost, _, _ = head_to_head[roster_id]
+    return MedianGame(wins=len(above), losses=len(below), head_to_head_wins=wins, head_to_head_losses=lost,
+                      seed=season.seeds[roster_id], seed_without=standings_order(head_to_head).index(roster_id) + 1,
+                      lucky_wins=lucky, unlucky_losses=unlucky, biggest=biggest)
 
 
 def highs_and_lows(season: Season, roster_id: int) -> HighsAndLows:
@@ -337,19 +368,11 @@ def _schedule_wins(season: Season, roster_id: int, schedule_of: int) -> tuple[in
     return wins, lost
 
 
-def luck(season: Season, roster_id: int, records: Records) -> Luck:
-    wins = lost = 0
-    for number in season.regular_weeks():
-        scores = season.history.weeks[number].scores
-        mine = _d(scores[roster_id])
-        wins += sum(mine > _d(score) for rid, score in scores.items() if rid != roster_id)
-        lost += sum(mine < _d(score) for rid, score in scores.items() if rid != roster_id)
+def luck(season: Season, roster_id: int, table: dict[int, TeamLuck]) -> Luck:
     swaps = {other: _schedule_wins(season, roster_id, other) for other in season.teams if other != roster_id}
     best = max(swaps, key=lambda o: (swaps[o][0], -o))
     worst = min(swaps, key=lambda o: (swaps[o][0], o))
-    against = records[roster_id][3]
-    return Luck(all_play_wins=wins, all_play_losses=lost, points_against=against,
-                points_against_rank=1 + sum(r[3] > against for r in records.values()),
+    return Luck(**table[roster_id].model_dump(),
                 best_schedule=ScheduleRecord(of=season.teams[best], wins=swaps[best][0], losses=swaps[best][1]),
                 worst_schedule=ScheduleRecord(of=season.teams[worst], wins=swaps[worst][0], losses=swaps[worst][1]))
 
@@ -455,34 +478,9 @@ def what_could_have_been(season: Season, roster_id: int, games: list[WeekScore])
                                             default=None))
 
 
-def starter_points(season: Season, roster_id: int, player_id: str, first: int = 1) -> float:
-    """The points of the player as a starter of the roster from week `first` to the last week."""
-    return r2(float(sum((_d(season.points(n, player_id)) for n in range(first, season.last_week + 1)
-                         if player_id in season.history.weeks[n].starters.get(roster_id, [])), Decimal(0))))
-
-
-def your_draft(season: Season, roster_id: int, skip: Collection[str] = ()) -> YourDraft:
-    """The best picks by starter points for the team, and the worst by the cost rank against the points rank. A
-    player in `skip`, such as a player of ride or die, never shows."""
-    raw = season.raw.draft
-    rows = {row.player_id: row for row in draft_rows(draft_picks(season), raw.type, season.history,
-                                                      season.last_week, season.names) if row.roster_id == roster_id}
-    mine = [pick for pick in raw.picks if pick.roster_id == roster_id and pick.player_id not in skip]
-
-    def tile(pick) -> PickTile:
-        row = rows.get(pick.player_id)
-        return PickTile(player=season.player(pick.player_id), round=pick.round,
-                        pick=pick_in_round(season, pick.pick_no, pick.round),
-                        price=int(pick.metadata.amount) if raw.type == "auction" and pick.metadata.amount else None,
-                        starter_points=starter_points(season, roster_id, pick.player_id),
-                        cost_rank=row.cost_rank if row else None, points_rank=row.points_rank if row else None,
-                        fate=fate(season, pick.player_id, roster_id))
-
-    tiles = [tile(pick) for pick in mine]
-    best = sorted(tiles, key=lambda t: (-t.starter_points, t.round))[:LIST_SIZE]
-    ranked = [t for t in tiles if t.cost_rank is not None and t.points_rank is not None]
-    worst = sorted(ranked, key=lambda t: ((t.cost_rank or 0) - (t.points_rank or 0), t.cost_rank))[:LIST_SIZE]
-    return YourDraft(draft_type=raw.type, best=best, worst=worst)
+def your_draft(season: Season, grade: DraftGrade) -> YourDraft:
+    return YourDraft(draft_type=season.raw.draft.type, grade=grade.grade, rank=grade.rank, teams=grade.teams,
+                     surplus=grade.surplus, best=grade.best, worst=grade.worst)
 
 
 def got_away(season: Season, roster_id: int) -> GotAway | None:
@@ -568,20 +566,18 @@ TITLES: dict[str, tuple[str | None, str | None]] = {
     "trades": ("The most trades", None),
     "average_bid": ("The highest average winning bid", None),
     "bench_points": ("The most points on the bench", "The fewest points on the bench"),
-    "luck": ("The luckiest team", "The unluckiest team"),
+    "luck": ("The unluckiest team", "The luckiest team"),
     "best_week": ("The highest week", None),
     "worst_week": (None, "The lowest week"),
 }
 
 
 def _title_stats(season: Season, cards: dict[int, dict], records: Records) -> dict[int, dict[str, float]]:
-    """The stats of each team that a title can name. The luck is the wins over the wins that the scores earned: the
-    all-play wins over the count of the other teams."""
+    """The stats of each team that a title can name. The luck is the luck score, so a high value is unlucky."""
     moves = transaction_counts(season)
     bench = {t.roster_id: t.bench_points for t in lineup_choices(
         season.history, season.last_regular_week, season.names, list(season.settings.roster_slots),
         _positions(season)).teams}
-    others = season.settings.team_count - 1
     stats = {}
     for rid, card in cards.items():
         calls: CloseCalls = card["close_calls"]
@@ -594,14 +590,23 @@ def _title_stats(season: Season, cards: dict[int, dict], records: Records) -> di
             "blowout_wins": calls.blowout_wins, "blowout_losses": calls.blowout_losses,
             "bad_breaks": breaks.count if breaks else 0, "transactions": moves[rid],
             "trades": len(trades.trades) if trades else 0, "average_bid": card["moves"].average_bid or 0.0,
-            "bench_points": bench[rid], "luck": r2(records[rid][0] - card["luck"].all_play_wins / others),
+            "bench_points": bench[rid], "luck": card["luck"].score,
             "best_week": highs.best.score, "worst_week": highs.worst.score,
         }
     return stats
 
 
+def _luck_rank(stats: dict[int, dict[str, float]], rid: int) -> int:
+    """The luck rank: the luck score, the lowest first, then the fewer points against, then the lower roster id."""
+    return sorted(stats, key=lambda r: (stats[r]["luck"], stats[r]["points_against"], r)).index(rid) + 1
+
+
 def _rank(label: str, stats: dict[int, dict[str, float]], rid: int, stat: str) -> int:
-    """The rank of the team in the direction of the label: 1 for the team that holds the extreme."""
+    """The rank of the team in the direction of the label: 1 for the team that holds the extreme. The rank of a luck
+    title follows the luck rank, so "The unluckiest team" is the last luck rank."""
+    if stat == "luck":
+        luck = _luck_rank(stats, rid)
+        return luck if label == TITLES["luck"][1] else len(stats) + 1 - luck
     value = stats[rid][stat]
     high = label == TITLES[stat][0]
     return 1 + sum(1 for row in stats.values() if (row[stat] > value if high else row[stat] < value))
@@ -632,7 +637,8 @@ def titles(stats: dict[int, dict[str, float]]) -> dict[int, YourTitle]:
         taken.add(label)
         rank = _rank(label, stats, rid, stat)
         out[rid] = YourTitle(stat=stat, label=_ranked(label, rank), value=stats[rid][stat], league_average=average,
-                             league=[TeamValue(roster_id=r, value=stats[r][stat]) for r in sorted(stats)], rank=rank)
+                             league=[TeamValue(roster_id=r, value=stats[r][stat]) for r in sorted(stats)], rank=rank,
+                             luck_rank=_luck_rank(stats, rid) if stat == "luck" else None)
     return out
 
 
@@ -641,30 +647,40 @@ def manager_facts(season: Season) -> dict[int, ManagerFacts]:
     records = records_of(season)
     breaks = bad_breaks_by_team(season)
     trades = trade_cards(season)
+    lucks = luck_table(season)
+    grades = draft_grades(season)
     cards: dict[int, dict] = {}
     for rid, team in season.teams.items():
         games = regular_games(season, rid)
-        ride = ride_or_die(season, rid)
+        median = median_game(season, rid, games)
         mine = bad_breaks(breaks[rid])
         shown = shown_break(mine.breaks) if mine else None
         cards[rid] = {
-            "team": team, "season": your_season(season, rid, records), "highs_and_lows": highs_and_lows(season, rid),
+            "team": team, "season": your_season(season, rid, records, median), "median_game": median,
+            "highs_and_lows": highs_and_lows(season, rid),
             "best_performance": best_performance(season, rid), "close_calls": close_calls(games),
-            "luck": luck(season, rid, records), "bad_breaks": mine,
+            "luck": luck(season, rid, lucks), "bad_breaks": mine,
             "swing_game": swing_game(season, rid, records, games, {shown.week} if shown else set()),
             "what_could_have_been": what_could_have_been(season, rid, games),
-            "draft": your_draft(season, rid, {ride.ride.player_id}),
+            "draft": your_draft(season, grades[rid]),
             "moves": your_moves(season, rid), "trades": your_trades(trades, rid),
-            "ride_or_die": ride, "playoffs": your_playoffs(season, rid)}
+            "ride_or_die": ride_or_die(season, rid), "playoffs": your_playoffs(season, rid)}
     won = titles(_title_stats(season, cards, records))
     return {rid: ManagerFacts(**card, title=won[rid]) for rid, card in cards.items()}
 
 
 def manager_lines(facts: dict[int, ManagerFacts]) -> list[str]:
-    """One line per manager: the record, the seed, the final place, the title, and the cards with a story."""
+    """One line per manager: the record, the seed, the final place, the title, the luck rank, the draft grade with its
+    rank, and the cards with a story. A season with the median game adds the head-to-head record, the median record,
+    and the seed without the median game."""
     lines = []
     for f in facts.values():
         place = f"place {f.season.final_place}" if f.season.final_place else "no final place"
-        lines.append(f"{f.team.manager} ({f.team.team}): {f.season.wins}-{f.season.losses}, seed {f.season.seed}, "
-                     f"{place}, {f.title.label}. Cards: {' '.join(f.cards())}.")
+        m = f.median_game
+        split = "" if m is None else (f", head-to-head {m.head_to_head_wins}-{m.head_to_head_losses}, median "
+                                      f"{m.wins}-{m.losses}")
+        without = "" if m is None else f", seed {m.seed_without} without the median game"
+        lines.append(f"{f.team.manager} ({f.team.team}): {f.season.wins}-{f.season.losses}{split}, seed "
+                     f"{f.season.seed}{without}, {place}, {f.title.label}, luck rank {f.luck.rank}, draft grade "
+                     f"{f.draft.grade} ({ordinal(f.draft.rank)}). Cards: {' '.join(f.cards())}.")
     return lines

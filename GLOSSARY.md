@@ -1259,8 +1259,20 @@ One ordered set of cards of Wrapped: the league deck of the whole league, or the
 _Avoid_: Story (alone), slideshow, carousel
 
 **Card**:
-One page of a deck with one theme, one set of data, and one visual form, such as a big number or a game row. The league deck numbers its cards L1 to L13, and the deck of a manager M1 to M14.
+One page of a deck with one theme, one set of data, and one visual form, such as a big number or a game row. The league deck numbers its cards L1 to L14, and the deck of a manager M1 to M15.
 _Avoid_: Slide, chapter (that is a part of the week report), tile (that is one player on a card)
+
+**Luck rank**:
+The place of a team in the luck of the regular season, from 1, the luckiest, to the count of teams. It orders the teams by the mean of four factor ranks: points against, opponent points against projection, own starts under projection, and Schedule luck. A tie goes to the team with fewer points against.
+_Avoid_: Luck (alone), all-play pace, luck score (that is the mean, not the place)
+
+**Median record**:
+The wins and the losses of a team in the median games of the regular season. Only a season with the median game has it. The head-to-head record and the median record sum to the record.
+_Avoid_: Median wins (alone), league average record
+
+**Draft grade**:
+The letter of the draft of a manager: A for draft ranks 1 and 2, B for 3 to 5, C for 6 to 8, D for 9 and 10, F for 11 and 12. The draft rank orders the managers by the draft surplus, the sum of the pick surpluses. A pick surplus is the starter points of a pick for the team that drafted him minus the points that his price usually buys, from one least-squares line per position on the league draft.
+_Avoid_: Draft value (that is the cost rank against the points rank of one player), draft score
 
 **Bad break**:
 A game of the regular season with one of these kinds: a loss by 2 points or less, a collapse, a loss as the favorite, a loss with a score above the median of the week, or an early exit. An early exit is a bad break in a win too. One loss can be more than one kind, so the count of bad breaks counts losses.

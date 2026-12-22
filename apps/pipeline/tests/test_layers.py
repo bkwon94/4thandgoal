@@ -173,6 +173,8 @@ LAYER_OF: dict[str, str] = {
     "wrapped.league_facts": "facts",
     "wrapped.breaks": "facts",
     "wrapped.manager_facts": "facts",
+    "wrapped.luck": "facts",
+    "wrapped.draft_grade": "facts",
     "analyzer.trade_facts": "facts",
     "analyzer.team_facts": "facts",
     "analyzer.measures": "facts",

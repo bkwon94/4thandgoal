@@ -36,9 +36,9 @@ def test_the_wrapped_facts_command_writes_the_facts_and_prints_one_line_per_card
     assert asked == [(seasons[max(seasons)].league_id, 2025)]
     lines = capsys.readouterr().out.splitlines()
     out = tmp_path / "clients" / "cpc" / "build" / "2025" / "wrapped-facts.json"
-    assert [line.split(" ")[0] for line in lines[:12]] == [f"L{n}" for n in range(1, 13)]
-    assert len(lines) == 25 and lines[24] == str(out)
-    assert any(line.startswith("dkim475 (Woody's World): 6-8") for line in lines[12:24])
+    assert [line.split(" ")[0] for line in lines[:13]] == [*(f"L{n}" for n in range(1, 13)), "L14"]
+    assert len(lines) == 26 and lines[25] == str(out)
+    assert any(line.startswith("dkim475 (Woody's World): 6-8") for line in lines[13:25])
     written = json.loads(out.read_text(encoding="utf-8"))
     league = written["league"]
     assert len(written["managers"]) == 12

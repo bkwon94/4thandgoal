@@ -233,7 +233,19 @@ export function L9({ card }: Props<CardOf<"L9">>) {
     won,
     lead: <Shot player={tile.player} className="wr-vs-shot" />,
   });
-  return <Versus at={100} left={side(steal, "Steal", true)} right={side(bust, "Bust", false)} />;
+  const { best_draft: best, worst_draft: worst } = card.data;
+  return (
+    <Versus at={100} left={side(steal, "Steal", true)} right={side(bust, "Bust", false)}>
+      <p className="wr-draft-line" {...m("rise", 1300)}>
+        <span>
+          Best draft <b>{best.grade}</b> {best.team.team}
+        </span>
+        <span>
+          Worst draft <b>{worst.grade}</b> {worst.team.team}
+        </span>
+      </p>
+    </Versus>
+  );
 }
 
 export function L10({ card }: Props<CardOf<"L10">>) {
@@ -336,6 +348,36 @@ function rangeOf(pages: Award[][], page: number): string {
   const first = pages.slice(0, page).flat().length + 1;
   const last = first + pages[page]!.length - 1;
   return first === last ? String(first) : `${first}–${last}`;
+}
+
+function luckWord(rank: number, teams: number): string {
+  const lucky = rank <= teams / 2;
+  const place = lucky ? rank : teams + 1 - rank;
+  const word = lucky ? "luckiest" : "unluckiest";
+  return place === 1 ? `The ${word}` : `${ordinal(place)} ${word}`;
+}
+
+export function L14({ card }: Props<CardOf<"L14">>) {
+  const { rows, teams } = card.data;
+  return (
+    <Hero className="wr-list">
+      <Rows
+        at={200}
+        label={`The two luckiest and the two unluckiest teams of ${teams}, by the luck rank`}
+        rows={rows.map((row) => ({
+          key: String(row.team.roster_id),
+          mark: luckWord(row.rank, teams),
+          lead: <TeamMark team={row.team} />,
+          name: row.team.team,
+          sub: row.team.manager,
+          value: ordinal(row.rank),
+        }))}
+      />
+      <p className="wr-list-key" {...m("fade", 1300)}>
+        Luck rank of {teams}: the 1st is the luckiest
+      </p>
+    </Hero>
+  );
 }
 
 export function L13({ card, openDeck, yourTeam, season }: Props<CardOf<"L13">>) {

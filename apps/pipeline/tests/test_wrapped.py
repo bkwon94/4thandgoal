@@ -57,7 +57,7 @@ def test_the_wrapped_command_writes_both_decks_and_the_review_and_prints_the_pro
     assert code == 0
     build = tmp_path / "clients" / "cpc" / "build" / "2025"
     written = json.loads((build / "wrapped.json").read_text(encoding="utf-8"))
-    assert [card["id"] for card in written["league"]["cards"]] == [f"L{n}" for n in range(1, 14)]
+    assert [card["id"] for card in written["league"]["cards"]] == [*(f"L{n}" for n in range(1, 13)), "L14", "L13"]
     assert len(written["managers"]) == 12
     assert (build / "wrapped-facts.json").exists()
     review = (build / "wrapped-review.md").read_text(encoding="utf-8")

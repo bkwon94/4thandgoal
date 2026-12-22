@@ -1,0 +1,147 @@
+{
+  "season": 2026,
+  "league_name": "Cornerstone League",
+  "team": {
+    "roster_id": 2,
+    "team": "Bengals Buddies",
+    "manager": "wsh5022"
+  },
+  "cards": [
+    {
+      "id": "M1",
+      "title": "Your season",
+      "text": "Bengals Buddies went 17-11 in the regular season, the 5th seed.",
+      "template": true,
+      "data": {
+        "wins": 17,
+        "losses": 11,
+        "points_for": 1471.68,
+        "points_against": 1445.45,
+        "seed": 5,
+        "final_place": null,
+        "points_for_rank": 8,
+        "teams": 12,
+        "median": {
+          "head_to_head_wins": 10,
+          "head_to_head_losses": 4,
+          "median_wins": 7,
+          "median_losses": 7
+        }
+      }
+    },
+    {
+      "id": "M15",
+      "title": "The median game",
+      "text": "Bengals Buddies went 7-7 in the median games, against the week median, and 10-4 head-to-head.",
+      "template": true,
+      "data": {
+        "wins": 7,
+        "losses": 7,
+        "head_to_head_wins": 10,
+        "head_to_head_losses": 4,
+        "seed": 5,
+        "seed_without": 3,
+        "lucky_wins": [
+          {
+            "week": 2,
+            "opponent": {
+              "roster_id": 12,
+              "team": "Omarion Himpton",
+              "manager": "pdurkim"
+            },
+            "score": 91.43,
+            "opponent_score": 79.36,
+            "won": true,
+            "week_median": 96.34
+          },
+          {
+            "week": 4,
+            "opponent": {
+              "roster_id": 9,
+              "team": "Chili's Baby Back Gibbs",
+              "manager": "dkim475"
+            },
+            "score": 103.42,
+            "opponent_score": 87.93,
+            "won": true,
+            "week_median": 104.58
+          },
+          {
+            "week": 6,
+            "opponent": {
+              "roster_id": 4,
+              "team": "NFC Least",
+              "manager": "justinjjoo"
+            },
+            "score": 97.02,
+            "opponent_score": 84.07,
+            "won": true,
+            "week_median": 106.83
+          },
+          {
+            "week": 12,
+            "opponent": {
+              "roster_id": 7,
+              "team": "Immaculate Concepcion",
+              "manager": "bjpicard96"
+            },
+            "score": 96.49,
+            "opponent_score": 95.06,
+            "won": true,
+            "week_median": 109.78
+          },
+          {
+            "week": 13,
+            "opponent": {
+              "roster_id": 12,
+              "team": "Omarion Himpton",
+              "manager": "pdurkim"
+            },
+            "score": 95.24,
+            "opponent_score": 74.26,
+            "won": true,
+            "week_median": 96.58
+          }
+        ],
+        "unlucky_losses": [
+          {
+            "week": 9,
+            "opponent": {
+              "roster_id": 8,
+              "team": "💿 🐑",
+              "manager": "jkwak03"
+            },
+            "score": 106.39,
+            "opponent_score": 144.03,
+            "won": false,
+            "week_median": 97.86
+          },
+          {
+            "week": 10,
+            "opponent": {
+              "roster_id": 10,
+              "team": "Nico Collinsizer",
+              "manager": "steveekimm"
+            },
+            "score": 117.46,
+            "opponent_score": 120.81,
+            "won": false,
+            "week_median": 117.23
+          }
+        ],
+        "biggest": {
+          "week": 12,
+          "opponent": {
+            "roster_id": 7,
+            "team": "Immaculate Concepcion",
+            "manager": "bjpicard96"
+          },
+          "score": 96.49,
+          "opponent_score": 95.06,
+          "won": true,
+          "week_median": 109.78
+        }
+      }
+    }
+  ]
+}

@@ -1285,6 +1285,162 @@
   line-height: 1.3;
 }
 
+.wr-split,
+.wr-draft-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 1.6) calc(var(--u) * 5);
+  margin: 0;
+  font-size: max(16px, calc(var(--u) * 4.2));
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.wr-split {
+  margin-top: calc(var(--u) * 5);
+  padding-top: calc(var(--u) * 3.6);
+  border-top: 2px solid var(--line);
+}
+
+.wr-split b,
+.wr-draft-line b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wr-draft-line {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  padding: calc(var(--u) * 3.6) calc(var(--u) * 4);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--panel-fg);
+}
+
+.wr-draft-line b {
+  display: inline-block;
+  min-width: 1.4em;
+  margin: 0 calc(var(--u) * 1.2);
+  text-align: center;
+}
+
+.wr-facts {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--u) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wr-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 1);
+  min-width: 0;
+  padding-top: calc(var(--u) * 3);
+  border-top: 2px solid var(--line);
+}
+
+.wr-facts-name,
+.wr-facts-sub {
+  font-size: max(16px, calc(var(--u) * 3.6));
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.wr-facts-name {
+  font-weight: 700;
+}
+
+.wr-facts-sub {
+  font-weight: 500;
+}
+
+.wr-facts-value {
+  font-size: calc(var(--u) * 12 * var(--fit));
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.wr-luck,
+.wr-grade {
+  justify-content: space-evenly;
+  gap: calc(var(--u) * 4);
+}
+
+.wr-rank,
+.wr-grade-head {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--u) * 4);
+}
+
+.wr-rank {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--u) * 1.6);
+}
+
+.wr-rank-unit {
+  margin: 0;
+  font-size: max(16px, calc(var(--u) * 4.6));
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wr-rank-num,
+.wr-grade-letter {
+  margin: 0;
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.wr-rank-num {
+  font-size: calc(var(--u) * 22 * var(--fit));
+}
+
+.wr-rank-of {
+  font-size: max(16px, calc(var(--u) * 6 * var(--fit)));
+  letter-spacing: -0.01em;
+}
+
+.wr-grade-letter {
+  font-size: calc(var(--u) * 30 * var(--fit));
+}
+
+.wr-grade-rank {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 1);
+  margin: 0 0 calc(var(--u) * 2);
+  font-size: max(18px, calc(var(--u) * 6.4 * var(--fit)));
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.wr-grade-unit {
+  font-size: max(16px, calc(var(--u) * 4.2));
+  font-weight: 600;
+}
+
+.wr-luck .wr-row,
+.wr-grade .wr-row {
+  padding: calc(var(--u) * 2.6) 0;
+}
+
+.wr-grade .wr-row-value,
+.wr-luck .wr-row-value {
+  font-size: calc(var(--u) * 8 * var(--fit));
+}
+
 .wr-card-in[data-family="player"] .wr-viz {
   margin: 0 calc(var(--pad) * -1);
 }
