@@ -11,6 +11,7 @@ from cpc import ROOT
 
 from cornerstone.topics import team_answers
 from league.client import Client
+from league.numbers import ordinal
 from league.paths import build_dir
 
 SEASON = 2025
@@ -111,3 +112,18 @@ def test_a_client_with_no_fees_names_no_fee_in_any_answer(built, week):
     for rid in range(1, 13):
         for answer in team_answers(rid, page, None, None):
             assert "$" not in _words(answer.model_dump()) and "fee" not in _words(answer.model_dump()).lower()
+
+
+@pytest.mark.parametrize("week", playoffs.PLAYOFF_WEEKS)
+def test_power_rankings_gives_the_last_regular_week_at_the_end_of_the_regular_season(built, week):
+    rankings = json.loads((build_dir(built.folder) / str(SEASON) / "rankings.json").read_text())
+    assert max(w["week"] for w in rankings["weeks"]) == playoffs.FIRST_WEEK
+    page = _week_file(built, week, "page.json")
+    answers = {answer.topic: answer for answer in team_answers(PUKACHU, page, rankings, None)}
+    ranked = next(w for w in rankings["weeks"] if w["week"] == playoffs.FIRST_WEEK)
+    row = next(r for r in ranked["rows"] if r["roster_id"] == PUKACHU)
+    answer = answers["power_rankings"]
+    assert answer.fact == f"{ordinal(row['rank'])} at the end of the regular season"
+    assert [s.label for s in answer.stats] == ["Rank", "Record"]
+    assert answer.text[0] == "The ranking ends with the regular season."
+    assert "this week" not in _words(answer.model_dump())
