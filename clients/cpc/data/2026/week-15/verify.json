@@ -1,0 +1,570 @@
+{
+  "build": {
+    "started": "2026-12-22T10:13:52.645554-05:00",
+    "sources": {
+      "history": true,
+      "nflverse_pbp": false,
+      "nflverse_ftn": false,
+      "nflverse_injuries": true,
+      "ffverse": true,
+      "nflverse_snaps": true,
+      "ffopportunity": true,
+      "nflverse_stats_player": true
+    },
+    "fetched": "2026-12-22T08:00:07.497616-05:00"
+  },
+  "chapters": {
+    "recap_1": [
+      {
+        "chapter": "recap_1",
+        "code_failures": [
+          "[0] every sentence has a number (sentences 0, 1, 2); write at least one sentence with no number"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "The Blue Tent rolled 💿 🐑 134.93 to 94.75 in the winners bracket and goes on.",
+          "Carnell Tate was hurt in the 1st quarter of his game and is now listed Out, while Bijan Robinson is now listed Questionable.",
+          "CeeDee Lamb managed 3.1 on a 16.19 projection, and the lead never changed hands from Thursday on."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "recap_1",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M1.result gives the score and the winners bracket advance; M1.lead says The Blue Tent led at every checkpoint and the lead never changed."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M1.starter.8.6786 gives Lamb 3.1 on a 16.19 projection, and M1.result places the game in the winners bracket."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M1.hurt.13279 says Tate was hurt in his game, M1.inj.13279 lists him Out, and M1.inj.9509 lists Robinson Questionable; the sentence cites both .inj. facts."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "The Blue Tent never trailed and rolled 💿 🐑 134.93 to 94.75 to move on in the winners bracket.",
+          "CeeDee Lamb handed this side 3.1 points on a 16.19 projection in a playoff game.",
+          "Carnell Tate was hurt in his game and is now listed Out, and Bijan Robinson is now listed Questionable."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.97
+            },
+            {
+              "index": 1,
+              "yes": 0.69
+            },
+            {
+              "index": 2,
+              "yes": 0.95
+            }
+          ],
+          "input_tokens": 4339,
+          "error": null
+        }
+      }
+    ],
+    "recap_2": [
+      {
+        "chapter": "recap_2",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M2.lead says Teez Nuts led after Thursday and the lead never changed, and M2.result gives the 133.09 to 93.58 score and the winners bracket advance."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M2.move.7694 and M2.move.12787 name Tremble (14) and Williams (6.2) as recent adds for Bengals Buddies, which M2.result shows lost."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "M2.inj.9753 and M2.inj.12533 give the Out and Questionable statuses; both players are running backs who started for Bengals Buddies, so 'same backfield' reads as that fantasy roster."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Teez Nuts led from Thursday on and never let go, beating Bengals Buddies 133.09 to 93.58 to move on in the winners bracket.",
+          "The losing side got 14 from new pickup Tommy Tremble and 6.2 from fellow recent add Josh Williams.",
+          "From that same backfield, Zach Charbonnet is now listed Out and Jacory Croskey-Merritt is now listed Questionable."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.97
+            },
+            {
+              "index": 1,
+              "yes": 0.93
+            },
+            {
+              "index": 2,
+              "yes": 0.86
+            }
+          ],
+          "input_tokens": 4393,
+          "error": null
+        }
+      }
+    ],
+    "recap_101": [
+      {
+        "chapter": "recap_101",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M101.lead gives Nico Collinsizer up 29.1 after Saturday, and M101.result gives 117.55 for Bo Girds, Nico Collinsizer going on toward last place and Bo Girds safe."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M101.move.NYJ names the Jets a recent add with 12.35, and Nico Collins scored 6.2 per M101.starter.10.7569. 'Namesake' is flavor, not a claim."
+          },
+          {
+            "index": 2,
+            "supported": false,
+            "reason": "The statuses match the facts, but the sentence ties them to getting hurt in this game. The inj facts only say the status 'may have come from this game', no fact says London was hurt in this game, and Samuel was already Questionable before kickoff."
+          }
+        ],
+        "passed": false,
+        "sentences": [
+          "Nico Collinsizer was up 29.1 after Saturday and still goes on toward last place, with Bo Girds safe at 117.55.",
+          "The new pickup, the New York Jets defense, put up 12.35, while the namesake Nico Collins managed 6.2.",
+          "Drake London is now listed Out and Deebo Samuel Sr. is now listed Questionable after getting hurt in this game."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.9
+            },
+            {
+              "index": 1,
+              "yes": 0.95
+            },
+            {
+              "index": 2,
+              "yes": 0.23
+            }
+          ],
+          "input_tokens": 4707,
+          "error": null
+        }
+      },
+      {
+        "chapter": "recap_101",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M101.lead shows Nico Collinsizer led after Saturday, Bo Girds led after early Sunday, and the lead changed only once. M101.result says Bo Girds is safe, and M101.move.9229 makes Richardson a recent add at QB."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M101.result, M101.starter.10.7569 and M101.starter.10.8112 give Collins 6.2 and London 0, and M101.inj.8112 says London is now listed Out (Concussion)."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "The move facts confirm the Jets (12.35), Johnston (9.2) and Otton are recent adds. M101.inj.5872 lists Deebo Samuel Sr. as Questionable."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Bo Girds trailed after Saturday, grabbed the lead in the early Sunday games, never gave it back, and is safe with recent add Anthony Richardson Sr. at quarterback.",
+          "Nico Collinsizer goes on toward last place with its namesake Nico Collins at 6.2 and Drake London, now listed Out (Concussion), at 0.",
+          "The new pickups put up 12.35 from the Jets defense and 9.2 from Quentin Johnston, with Cade Otton along for the ride, and Deebo Samuel Sr. is now listed Questionable."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.32
+            },
+            {
+              "index": 1,
+              "yes": 0.91
+            },
+            {
+              "index": 2,
+              "yes": 0.91
+            }
+          ],
+          "input_tokens": 4757,
+          "error": null
+        }
+      }
+    ],
+    "recap_102": [
+      {
+        "chapter": "recap_102",
+        "code_failures": [
+          "[0] every sentence has a number (sentences 0, 1, 2); write at least one sentence with no number"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "Omarion Himpton led by 35 after Saturday and still goes on toward last place, as Immaculate Concepcion took it back on Monday and is safe.",
+          "The namesake Omarion Hampton put up 6.6, and Amon-Ra St. Brown, now listed Out (Ribs), blew it with 4.9.",
+          "The new pickup Geno Smith gave them 13.34, while the Washington Commanders defense, a recent add on the safe side, posted 13.3 and Mike Evans is now listed Out (Achilles)."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "recap_102",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M102.lead gives a 35-point Omarion Himpton lead after Saturday and a final 7.57 deficit, and M102.result says they go on toward last place."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "St. Brown is a margin driver on the losing side, so 'blew it' fits; he scored 4.9 and is now listed Out (Ribs) per the inj fact; Kupp sat on the bench with 13.6 per the regret fact."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "Evans is listed Out (Achilles) per the inj fact, and the three move facts name Geno Smith, Ted Hurst III and Washington as recent adds who started."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Omarion Himpton led by 35 after Saturday and still ended 7.57 behind, so they go on toward last place.",
+          "Amon-Ra St. Brown blew it with 4.9 and is now listed Out with a ribs injury, while Cooper Kupp sat on the bench with 13.6.",
+          "Mike Evans is now listed Out with an Achilles injury, and the new pickups Geno Smith, Ted Hurst III and the Washington Commanders all started in this one."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.73
+            },
+            {
+              "index": 1,
+              "yes": 0.91
+            },
+            {
+              "index": 2,
+              "yes": 0.9
+            }
+          ],
+          "input_tokens": 5295,
+          "error": null
+        }
+      }
+    ],
+    "game_changer": [
+      {
+        "chapter": "game_changer",
+        "code_failures": [
+          "[1] the sentence holds 3 numbers; the limit is 2",
+          "[4] 'new pickup' needs a cited .move. or W.adds fact"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "The Washington Commanders defense, a free agent pickup in week 15, put up 13.3 for Immaculate Concepcion.",
+          "That cleared an 8.37 projection and ranked 1st of 8 among started defenses this week.",
+          "The Commanders outscored the 7.57 margin on their own, and Omarion Himpton goes on toward last place while this side is safe.",
+          "Not bad for a waiver-wire defense.",
+          "The new pickup had missed projection in 2 of the last 3 weeks, so the timing was something."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "game_changer",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "M102.move.WAS states a free agent add in week 15 and a score of 13.3."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "M102.swing.WAS gives 13.3 exceeding the 7.57 margin, which makes it a swing player, and M102.result states the safe and toward-last-place outcomes."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "RANK.WAS states it ranked 1 of 8 among started DEFs this week."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "This is an attitude remark with no factual claim, and the free agent add is supported."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "The Washington Commanders defense, a recent add in week 15, scored 13.3.",
+          "That outscored the 7.57 margin on its own, so Immaculate Concepcion is safe and Omarion Himpton goes on toward last place.",
+          "It ranked 1st of 8 among started defenses this week.",
+          "Free agency delivers."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.98
+            },
+            {
+              "index": 1,
+              "yes": 0.93
+            },
+            {
+              "index": 2,
+              "yes": 0.98
+            },
+            {
+              "index": 3,
+              "yes": 0.89
+            }
+          ],
+          "input_tokens": 3013,
+          "error": null
+        }
+      }
+    ],
+    "awards": [
+      {
+        "chapter": "awards",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "AW.top_scorer gives Josh Allen 33.54 as the most of any starter for Teez Nuts, and AW.overachiever gives DJ Moore 14.34 over projection."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "AW.underperformer gives Drake London 0 for Nico Collinsizer, and RANK.8112 ranks him 26 of 26 among started WRs."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "This is a reaction with no factual claim."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "W.adds lists Tommy Tremble as a week 15 free agent add for Bengals Buddies who scored 14 on an 8.58 projection."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Teez Nuts got the week's top score from Josh Allen at 33.54, and DJ Moore cleared his projection by 14.34.",
+          "Drake London posted a 0 for Nico Collinsizer, last of 26 started receivers.",
+          "Not a typo.",
+          "Tommy Tremble, the new pickup for Bengals Buddies, scored 14 on an 8.58 projection."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.96
+            },
+            {
+              "index": 1,
+              "yes": 0.93
+            },
+            {
+              "index": 2,
+              "yes": 0.94
+            },
+            {
+              "index": 3,
+              "yes": 0.97
+            }
+          ],
+          "input_tokens": 3784,
+          "error": null
+        }
+      }
+    ],
+    "position_leaders": [
+      {
+        "chapter": "position_leaders",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "LEAD.QB.1, LEAD.RB.1, and LEAD.WR.1 each rank a Teez Nuts player 1st at QB, RB, and WR. Allen's 33.54 matches."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "LEAD.RB.2 and LEAD.RB.3 put Walker (24.3) 2nd and Corum (22.4) 3rd among started RBs, both for Bo Girds."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "LEAD.WR.4.volume ranks Nabers 1st in target and air-yard share among started WRs. LEAD.WR.4 has him 4th at 18.4."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "LEAD.TE.1 ranks Bowers 1st in points and LEAD.TE.1.volume ranks him 1st in target and air-yard share among started TEs."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Teez Nuts swept the top spot at quarterback, running back, and receiver, with Josh Allen leading every started QB at 33.54 and Chuba Hubbard and DJ Moore topping their positions.",
+          "Bo Girds owned the next rungs at running back, with Kenneth Walker III at 24.3 and Blake Corum at 22.4.",
+          "Malik Nabers had the biggest share of his team's targets and air yards among started WRs and still finished 4th at 18.4.",
+          "Brock Bowers led all started tight ends in points and in his share of his team's targets and air yards."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.9
+            },
+            {
+              "index": 1,
+              "yes": 0.88
+            },
+            {
+              "index": 2,
+              "yes": 0.93
+            },
+            {
+              "index": 3,
+              "yes": 0.97
+            }
+          ],
+          "input_tokens": 4529,
+          "error": null
+        }
+      }
+    ],
+    "next_week": [
+      {
+        "chapter": "next_week",
+        "code_failures": [
+          "[1] number word 'two' is not in the cited facts"
+        ],
+        "verdicts": [],
+        "passed": false,
+        "sentences": [
+          "Lil Fridge, the 1 seed at 21-7, gets The Blue Tent in one semifinal, with a spot in the final on the line.",
+          "The other semifinal pits Chili's Baby Back Gibbs against Teez Nuts, two sides sitting at 18-10.",
+          "Green Bay at Chicago shapes up as the shootout to watch, with Jordan Love and Rome Odunze on one roster and Christian Watson on another.",
+          "Down in the toilet bowl, Unsolicited Dak Picks (6-22) draws Omarion Himpton (14-14), and the lower score keeps sliding toward last place.",
+          "NFC Least (7-21) and Nico Collinsizer (10-18) play the other toilet bowl game, the lower score again heading for the basement.",
+          "Bo Girds (13-15) and Immaculate Concepcion (9-19) settle the middle of the toilet bowl, the higher score taking the better place."
+        ],
+        "jev": null
+      },
+      {
+        "chapter": "next_week",
+        "code_failures": [],
+        "verdicts": [
+          {
+            "index": 0,
+            "supported": true,
+            "reason": "NX.3 and S.1 give the 1 seed, the 21-7 record, the opponent, and that the winner goes to the final."
+          },
+          {
+            "index": 1,
+            "supported": true,
+            "reason": "NX.4 gives the matchup, and S.2 and S.3 both list an 18-10 record."
+          },
+          {
+            "index": 2,
+            "supported": true,
+            "reason": "NX.103 gives the toilet bowl matchup and that the lower score moves toward last place; S.12 and S.7 give the records."
+          },
+          {
+            "index": 3,
+            "supported": true,
+            "reason": "NX.104 gives the matchup and the same lower-score rule; S.11 and S.9 give the records."
+          },
+          {
+            "index": 4,
+            "supported": true,
+            "reason": "FEE.rule states that last place pays $50."
+          },
+          {
+            "index": 5,
+            "supported": true,
+            "reason": "NX.shootout.GBvCHI calls the game a shootout and lists Rome Odunze and Jordan Love as starters for 💿 🐑."
+          }
+        ],
+        "passed": true,
+        "sentences": [
+          "Lil Fridge, the 1 seed at 21-7, gets The Blue Tent in one semifinal, and the winner goes to the final.",
+          "The other semifinal pits Chili's Baby Back Gibbs against Teez Nuts, both sitting at 18-10.",
+          "Down in the toilet bowl, Unsolicited Dak Picks, 6-22, face Omarion Himpton, 14-14, and the lower score keeps sliding toward last place.",
+          "NFC Least, 7-21, draws Nico Collinsizer, 10-18, with the same trapdoor waiting.",
+          "Whoever finishes last pays $50 for the privilege.",
+          "GB at CHI shapes up as a shootout, and 💿 🐑 has Jordan Love and Rome Odunze in it."
+        ],
+        "jev": {
+          "model": "jev-1.14.0",
+          "answers": [
+            {
+              "index": 0,
+              "yes": 0.98
+            },
+            {
+              "index": 1,
+              "yes": 0.98
+            },
+            {
+              "index": 2,
+              "yes": 0.95
+            },
+            {
+              "index": 3,
+              "yes": 0.88
+            },
+            {
+              "index": 4,
+              "yes": 0.94
+            },
+            {
+              "index": 5,
+              "yes": 0.95
+            }
+          ],
+          "input_tokens": 4164,
+          "error": null
+        }
+      }
+    ]
+  }
+}
