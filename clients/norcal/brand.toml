@@ -63,6 +63,7 @@ rule_dark = "#2e2e2e"
 chip_dark = "#232323"
 
 [wrapped]
+league = "NorCal Apex 6"
 ink = "#0a0a0a"
 raised = "#232323"
 paper = "#f5f0e6"

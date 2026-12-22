@@ -89,6 +89,7 @@ rule_dark = "#444444"
 chip_dark = "#313131"
 
 [wrapped]
+league = "Cornerstone League"
 ink = "#141414"
 raised = "#262626"
 paper = "#f5f0e6"

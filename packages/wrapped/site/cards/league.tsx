@@ -20,6 +20,7 @@ import {
   playoffStep,
 } from "./parts";
 import type { VizProps as Props } from "./props";
+import { yourWrappedLabel } from "../labels";
 
 const ROUND_NAMES = ["Final", "Semifinal", "Quarterfinal"];
 
@@ -337,7 +338,7 @@ function rangeOf(pages: Award[][], page: number): string {
   return first === last ? String(first) : `${first}–${last}`;
 }
 
-export function L13({ card, openDeck, yourTeam }: Props<CardOf<"L13">>) {
+export function L13({ card, openDeck, yourTeam, season }: Props<CardOf<"L13">>) {
   const pages = pagesOf(card.data, yourTeam);
   const [shown, show] = useState(0);
   const total = card.data.length;
@@ -399,6 +400,19 @@ export function L13({ card, openDeck, yourTeam }: Props<CardOf<"L13">>) {
           </Button>
         </div>
       ) : null}
+      {yourTeam === null ? null : (
+        <Button
+          variant="plain"
+          className="wr-offer"
+          {...m("rise", 1100)}
+          onClick={() => openDeck(yourTeam)}
+        >
+          {yourWrappedLabel(season)}
+          <span aria-hidden className="wr-offer-arrow">
+            →
+          </span>
+        </Button>
+      )}
     </Hero>
   );
 }

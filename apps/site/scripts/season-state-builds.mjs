@@ -11,6 +11,7 @@ const PLAYOFF_SPECS = [
   "e2e/playoff-week.spec.ts",
   "e2e/wrapped-fit.spec.ts",
   "e2e/wrapped-tap.spec.ts",
+  "e2e/wrapped-home.spec.ts",
 ];
 
 for (const state of SEASON_STATES) {

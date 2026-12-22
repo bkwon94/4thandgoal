@@ -12,6 +12,7 @@ import { latestAvatars } from "@/lib/data/rankings-data";
 import { finalSeeds } from "@/lib/data/season-end";
 import { managerHref, managersHref } from "@/lib/routes";
 import { shellProps, pageTitle } from "@/app/shell-props";
+import { managerParts } from "@/generated/registry";
 
 type Params = { season: string; roster: string };
 type Props = { params: Promise<Params> };
@@ -63,6 +64,9 @@ export default async function ManagerPage({ params }: Props) {
             scene={managerScene(manager)}
             finalSeed={finalSeeds(season)?.[manager.roster_id]}
           />
+          {managerParts.map((Part, index) => (
+            <Part key={index} season={season} rosterId={manager.roster_id} />
+          ))}
         </div>
         <ManagerChapters
           manager={manager}

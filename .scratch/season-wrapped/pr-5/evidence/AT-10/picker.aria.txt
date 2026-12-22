@@ -1,0 +1,32 @@
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-5/evidence/AT-10/picker.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- dialog "Which team is yours?":
+  - button "Close"
+  - text: Cornerstone Fantasy Football League
+  - heading "Which team is yours?" [level=2]
+  - paragraph: Pick once. Your season then plays.
+  - radiogroup "Which team is yours?":
+    - radio "Hooked on BoNix 5-9 · 12th"
+    - radio "Lieutenant Dan's Legs 7-7 · 8th"
+    - radio "Lil Fridge 8-6 · 6th"
+    - radio "Mr. Steinfeld & Sons 8-6 · 4th"
+    - radio "Pukachu 9-5 · 1st"
+    - radio "Super Lamario Bros 7-7 · 7th"
+    - radio "Tet2 Holiday 8-6 · 3rd"
+    - radio "To Infinity and Bijan 8-6 · 2nd"
+    - radio "toot toot 5-9 · 11th"
+    - radio "TOP HEAVY 8-6 · 5th"
+    - radio "Woody's World 6-8 · 9th"
+    - radio "Worst Chase Scenario 5-9 · 10th"

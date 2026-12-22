@@ -8,4 +8,5 @@ export type VizProps<Shown> = {
   avatars: Avatars;
   openDeck: (rosterId: number) => void;
   yourTeam: number | null;
+  season: number;
 };

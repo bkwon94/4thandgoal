@@ -9,6 +9,7 @@ import { managers as fixture } from "@cpc/managers/fixtures/managers";
 import { rankings as rankingsFixture } from "@cpc/rankings/fixtures/rankings";
 import { twoSeasonPublic } from "@/fixtures/two-season-public";
 import { clientValues } from "@/generated/client-values";
+import wrappedFixture from "@cpc/wrapped/fixtures/cpc-2025.json";
 
 const roots: string[] = [];
 afterEach(() => {
@@ -34,7 +35,8 @@ function rankingsWithWeek5(shift: (rosterId: number) => number) {
 async function routeOver({
   managers = true,
   rankings,
-}: { managers?: boolean | object; rankings?: unknown } = {}) {
+  wrapped = false,
+}: { managers?: boolean | object; rankings?: unknown; wrapped?: boolean } = {}) {
   const root = mkdtempSync(join(tmpdir(), "manager-page-"));
   roots.push(root);
   mkdirSync(join(root, "public", "2026", "week-06"), { recursive: true });
@@ -49,6 +51,8 @@ async function routeOver({
     );
   if (rankings !== undefined)
     writeFileSync(join(root, "public", "2026", "rankings.json"), JSON.stringify(rankings));
+  if (wrapped)
+    writeFileSync(join(root, "public", "2026", "wrapped.json"), JSON.stringify(wrappedFixture));
   spyOn(process, "cwd").mockReturnValue(root);
   return import("./manager-page");
 }
@@ -404,5 +408,17 @@ describe("The Trend tiles of Moves", () => {
       "The most drops in one week: 6, in week 7.",
     );
     expect(chartOf("Trades").getAttribute("aria-label")).toBe("Trades in week 1 and week 4.");
+  });
+});
+
+describe("the Wrapped button of the manager page", () => {
+  it("shows the button of the deck of the manager when the season has wrapped.json", async () => {
+    await renderManager("9", { wrapped: true });
+    expect(screen.getByRole("button", { name: "Your 2026 Fantasy Season Wrapped" })).toBeTruthy();
+  });
+
+  it("shows no Wrapped button for a season with no wrapped.json", async () => {
+    await renderManager("9");
+    expect(screen.queryByRole("button", { name: /Fantasy Season Wrapped/ })).toBeNull();
   });
 });

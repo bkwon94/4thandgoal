@@ -276,7 +276,13 @@ const HOME_BANNERS = {
   sim: "@/app/_routes/sim/home-banner",
 };
 
-const HOME_OVERLAYS = { wrapped: "@/app/_routes/wrapped/home" };
+const HOME_TAKEOVERS = { wrapped: "@/app/_routes/wrapped/home" };
+
+const MANAGER_PARTS = { wrapped: "@/app/_routes/wrapped/manager-part" };
+
+const WRAPPED_MENU = ["week", "managers"];
+
+const WRAPPED_HOME_NOTE = "The season, wrapped";
 
 const NO_PAGE = ["wrapped"];
 
@@ -311,7 +317,7 @@ const HOME_SECTIONS = ["midseason", "rankings", "week"];
 
 const SITE_LINES = ["week", "rankings", "managers", "analyzer", "midseason", "sim"];
 
-function registryText(slug, values, closed = [], hidden = []) {
+function registryText(slug, values, closed = [], hidden = [], wrappedHome = false) {
   const open = values.packages.filter((name) => !closed.includes(name));
   const linked = open.filter((name) => !hidden.includes(name) && !NO_PAGE.includes(name));
   const shown = values.packages.filter((name) => !hidden.includes(name));
@@ -319,11 +325,12 @@ function registryText(slug, values, closed = [], hidden = []) {
   const home = HOME_SECTIONS.filter((name) => values.packages.includes(name));
   const banners = Object.keys(HOME_BANNERS).filter((name) => shown.includes(name));
   const weekTiles = Object.keys(WEEK_TILES).filter((name) => shown.includes(name));
-  const overlays = Object.keys(HOME_OVERLAYS).filter((name) => shown.includes(name));
+  const takeover = wrappedHome ? "wrapped" : null;
+  const managerParts = Object.keys(MANAGER_PARTS).filter((name) => shown.includes(name));
   const lines = SITE_LINES.filter((name) => open.includes(name));
   return [
     headerLine(slug),
-    `import type { HomeBanner, HomeOverlay, HomeSections, HomeTool, MenuLinks, SiteLines, WeekTile } from "@/lib/client-values";`,
+    `import type { HomeBanner, HomeSections, HomeTakeover, HomeTool, ManagerPart, MenuLinks, SiteLines, WeekTile } from "@/lib/client-values";`,
     ...linked.map(
       (name) => `import { menuLink as ${name}MenuLink } from "@/app/_routes/${name}/menu";`,
     ),
@@ -340,8 +347,11 @@ function registryText(slug, values, closed = [], hidden = []) {
     ...weekTiles.map(
       (name) => `import { weekTile as ${name}WeekTile } from "${WEEK_TILES[name]}";`,
     ),
-    ...overlays.map(
-      (name) => `import { HomeOverlay as ${name}HomeOverlay } from "${HOME_OVERLAYS[name]}";`,
+    ...(takeover
+      ? [`import { HomeTakeover as ${takeover}HomeTakeover } from "${HOME_TAKEOVERS[takeover]}";`]
+      : []),
+    ...managerParts.map(
+      (name) => `import { ManagerPart as ${name}ManagerPart } from "${MANAGER_PARTS[name]}";`,
     ),
     "",
     "/* The menu link of each package of the client. */",
@@ -368,18 +378,35 @@ function registryText(slug, values, closed = [], hidden = []) {
     "/* The tile of each package of the client on each week page, after Standings. */",
     `export const weekTiles: WeekTile[] = [${weekTiles.map((name) => `${name}WeekTile`).join(", ")}];`,
     "",
-    "/* The layer of each package of the client over the home page, such as the story player of Wrapped. */",
-    `export const homeOverlays: HomeOverlay[] = [${overlays.map((name) => `${name}HomeOverlay`).join(", ")}];`,
+    "/* The page that replaces the home page, such as the Wrapped home of a finished season. */",
+    `export const homeTakeover: HomeTakeover | null = ${takeover ? `${takeover}HomeTakeover` : "null"};`,
+    "",
+    "/* The part of each package of the client on each manager page. */",
+    `export const managerParts: ManagerPart[] = [${managerParts.map((name) => `${name}ManagerPart`).join(", ")}];`,
     "",
   ].join("\n");
 }
 
-function menuOf(values) {
+function menuOf(values, wrappedHome) {
   const items = values.menu?.items ?? [
     { page: "home" },
     ...values.packages.filter((name) => !NO_PAGE.includes(name)).map((name) => ({ package: name })),
   ];
-  return { items: (frontDoorOf(values) && values.menu?.front_door_items) || items };
+  const shown = (frontDoorOf(values) && values.menu?.front_door_items) || items;
+  if (!wrappedHome) return { items: shown };
+  return {
+    items: shown.flatMap((item) => {
+      if ("page" in item) return [{ ...item, note: WRAPPED_HOME_NOTE }];
+      return WRAPPED_MENU.includes(item.package) ? [item] : [];
+    }),
+  };
+}
+
+function wrappedHomeOf(values, published, season) {
+  return (
+    values.packages.includes("wrapped") &&
+    existsSync(join(published, String(season), "wrapped.json"))
+  );
 }
 
 function frontDoorOf(values) {
@@ -391,7 +418,7 @@ function lockOf(values, season) {
   return lock === undefined ? null : Date.parse(lock);
 }
 
-function clientValuesText(slug, values, brand, copy, now, season) {
+function clientValuesText(slug, values, brand, copy, now, season, wrappedHome) {
   const site = {
     slug,
     packages: values.packages,
@@ -405,7 +432,7 @@ function clientValuesText(slug, values, brand, copy, now, season) {
     tradesClosed: tradesClosed(lockOf(values, season), now),
     deadlineWeek: values.seasons[String(season)].deadline_week ?? false,
     frontDoor: frontDoorOf(values),
-    menu: menuOf(values),
+    menu: menuOf(values, wrappedHome),
     brand,
     copy: { siteName: copy.site_name, masthead: copy.masthead, tagline: copy.tagline },
   };
@@ -505,11 +532,23 @@ export function buildClient({
   }
   if (!frontDoorOf(values))
     writeFile(join(site, ROUTE_GROUP, ASK_ROUTE.path), routeText(slug, ASK_ROUTE));
-  writeFile(join(site, GENERATED_DIR, "registry.ts"), registryText(slug, values, closed, hidden));
+  const wrappedHome = wrappedHomeOf(values, published, season);
+  writeFile(
+    join(site, GENERATED_DIR, "registry.ts"),
+    registryText(slug, values, closed, hidden, wrappedHome),
+  );
   const logo = copyAssets(root, slug, site);
   writeFile(
     join(site, GENERATED_DIR, "client-values.ts"),
-    clientValuesText(slug, values, { sets: setsOf(brand), logo }, copy, now, season),
+    clientValuesText(
+      slug,
+      values,
+      { sets: setsOf(brand), logo, league: brand.wrapped.league.trim() },
+      copy,
+      now,
+      season,
+      wrappedHome,
+    ),
   );
   writeFile(
     join(site, GENERATED_DIR, "brand.css"),

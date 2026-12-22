@@ -164,32 +164,139 @@ describe("the client build", () => {
     expect(registry).toContain("export const homeBanners: HomeBanner[] = [simHomeBanner];");
   });
 
-  it("gives a client of the wrapped package the story player over the home page, with no route and no menu item", () => {
-    const toml = (packages) =>
+  it("gives the site the short league name of the [wrapped] table of brand.toml, with no space at either end", () => {
+    const brand = CPC_BRAND.replace(
+      'league = "Cornerstone League"',
+      'league = "  Cornerstone League "',
+    );
+    const repo = tempRepo(CPC_TOML, "cpc", { brand });
+    buildClient(repo);
+    expect(clientValuesOf(repo.site).brand.league).toBe("Cornerstone League");
+  });
+
+  it("fails on a [wrapped] table with no league name, and on a blank one", () => {
+    const none = tempRepo(CPC_TOML, "cpc", {
+      brand: CPC_BRAND.replace('league = "Cornerstone League"\n', ""),
+    });
+    expect(() => buildClient(none)).toThrow("league");
+    const blank = tempRepo(CPC_TOML, "cpc", {
+      brand: CPC_BRAND.replace('league = "Cornerstone League"', 'league = "  "'),
+    });
+    expect(() => buildClient(blank)).toThrow("league");
+  });
+
+  it("gives each client of the repo its short league name", () => {
+    for (const [slug, league] of [
+      ["cpc", "Cornerstone League"],
+      ["norcal", "NorCal Apex 6"],
+    ]) {
+      const text = readFileSync(join(REPO_ROOT, "clients", slug, "brand.toml"), "utf8");
+      expect(text, slug).toContain(`league = "${league}"`);
+    }
+  });
+
+  describe("the Wrapped home", () => {
+    const toml = (packages, seasons = [2025]) =>
       [
         `packages = ${packages}`,
         'timezone = "America/New_York"',
+        "front_door = true",
         "",
-        "[seasons.2026]",
-        'provider = "sleeper"',
-        'league_id = "1"',
+        ...seasons.flatMap((season) => [
+          `[seasons.${season}]`,
+          'provider = "sleeper"',
+          'league_id = "1"',
+          "",
+        ]),
+        "[menu]",
+        "front_door_items = [",
+        '  { page = "home", label = "Home" },',
+        '  { package = "week" },',
+        '  { package = "rankings", label = "Power Rankings" },',
+        '  { package = "managers", label = "Managers" },',
+        '  { package = "analyzer", label = "Trade Analyzer" },',
+        "]",
         "",
       ].join("\n");
-    const repo = tempRepo(toml('["week", "wrapped"]'), "wrapped-home");
-    buildClient(repo);
-    const registry = readFileSync(join(repo.site, "src", "generated", "registry.ts"), "utf8");
-    expect(registry).toContain(
-      'import { HomeOverlay as wrappedHomeOverlay } from "@/app/_routes/wrapped/home";',
-    );
-    expect(registry).toContain("export const homeOverlays: HomeOverlay[] = [wrappedHomeOverlay];");
-    expect(registry).not.toContain("wrappedMenuLink");
-    expect(routeFiles(repo.site).filter((file) => file.includes("wrapped"))).toEqual([]);
-    expect(clientValuesOf(repo.site).menu.items).toEqual([{ page: "home" }, { package: "week" }]);
-    const without = tempRepo(toml('["week"]'), "no-wrapped");
-    buildClient(without);
-    expect(readFileSync(join(without.site, "src", "generated", "registry.ts"), "utf8")).toContain(
-      "export const homeOverlays: HomeOverlay[] = [];",
-    );
+    const PACKAGES = '["week", "rankings", "managers", "analyzer", "wrapped"]';
+    const FULL_MENU = [
+      { page: "home", label: "Home" },
+      { package: "week" },
+      { package: "rankings", label: "Power Rankings" },
+      { package: "managers", label: "Managers" },
+      { package: "analyzer", label: "Trade Analyzer" },
+    ];
+    const WRAPPED_MENU = [
+      { page: "home", label: "Home", note: "The season, wrapped" },
+      { package: "week" },
+      { package: "managers", label: "Managers" },
+    ];
+    const registryOf = (site) =>
+      readFileSync(join(site, "src", "generated", "registry.ts"), "utf8");
+    const finishedSeason = (repo) => {
+      published(repo.root, repo.slug, "2025/week-17/page.json");
+      published(repo.root, repo.slug, "2025/wrapped.json");
+    };
+
+    it("takes over the home page and keeps only Home, the weekly reports, and Managers in the menu when the current season has wrapped.json", () => {
+      const repo = tempRepo(toml(PACKAGES), "wrapped-home");
+      finishedSeason(repo);
+      buildClient(repo);
+      const registry = registryOf(repo.site);
+      expect(registry).toContain(
+        'import { HomeTakeover as wrappedHomeTakeover } from "@/app/_routes/wrapped/home";',
+      );
+      expect(registry).toContain(
+        "export const homeTakeover: HomeTakeover | null = wrappedHomeTakeover;",
+      );
+      expect(clientValuesOf(repo.site).menu.items).toEqual(WRAPPED_MENU);
+      expect(registry).not.toContain("wrappedMenuLink");
+      expect(routeFiles(repo.site).filter((file) => file.includes("wrapped"))).toEqual([]);
+    });
+
+    it("keeps the front door and its menu for a season with no wrapped.json", () => {
+      const repo = tempRepo(toml(PACKAGES), "no-wrapped-file");
+      published(repo.root, repo.slug, "2025/week-17/page.json");
+      buildClient(repo);
+      expect(registryOf(repo.site)).toContain(
+        "export const homeTakeover: HomeTakeover | null = null;",
+      );
+      expect(clientValuesOf(repo.site).menu.items).toEqual(FULL_MENU);
+    });
+
+    it("gives back the front door and its menu when the first week of the next season publishes", () => {
+      const repo = tempRepo(toml(PACKAGES, [2025, 2026]), "next-season");
+      finishedSeason(repo);
+      buildClient(repo);
+      expect(clientValuesOf(repo.site).season).toBe(2025);
+      expect(registryOf(repo.site)).toContain("= wrappedHomeTakeover;");
+      published(repo.root, repo.slug, "2026/week-01/page.json");
+      buildClient(repo);
+      expect(clientValuesOf(repo.site).season).toBe(2026);
+      expect(registryOf(repo.site)).toContain(
+        "export const homeTakeover: HomeTakeover | null = null;",
+      );
+      expect(clientValuesOf(repo.site).menu.items).toEqual(FULL_MENU);
+    });
+
+    it("gives each manager page the part of the wrapped package, and a client with no wrapped package neither part", () => {
+      const repo = tempRepo(toml(PACKAGES), "manager-part");
+      buildClient(repo);
+      const registry = registryOf(repo.site);
+      expect(registry).toContain(
+        'import { ManagerPart as wrappedManagerPart } from "@/app/_routes/wrapped/manager-part";',
+      );
+      expect(registry).toContain(
+        "export const managerParts: ManagerPart[] = [wrappedManagerPart];",
+      );
+      const without = tempRepo(toml('["week", "rankings", "managers", "analyzer"]'), "no-wrapped");
+      finishedSeason(without);
+      buildClient(without);
+      const plain = registryOf(without.site);
+      expect(plain).toContain("export const homeTakeover: HomeTakeover | null = null;");
+      expect(plain).toContain("export const managerParts: ManagerPart[] = [];");
+      expect(clientValuesOf(without.site).menu.items).toEqual(FULL_MENU);
+    });
   });
 
   it("gives a client of the sim package the Announcement of the season sim on the home page", () => {

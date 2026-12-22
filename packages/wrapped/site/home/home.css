@@ -1,0 +1,358 @@
+.wr-home {
+  --wr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: clamp(20px, 5.5vw, 48px);
+  position: relative;
+  min-height: calc(100dvh - var(--wr-home-top, 0px));
+  overflow: hidden;
+  background: var(--wr-ink);
+  color: var(--wr-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wr-home-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wr-home-glow {
+  position: absolute;
+  inset: -20% -30% auto auto;
+  width: 90vmax;
+  height: 90vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--wr-brand) 34%, transparent),
+    transparent
+  );
+}
+
+.wr-home-in {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(22px, 6vw, 72px) var(--pad) calc(28px + env(safe-area-inset-bottom));
+}
+
+.wr-home-head {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.wr-home-label {
+  margin: 0;
+  color: var(--wr-brand-tint);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wr-home-hero {
+  display: grid;
+  margin: 0;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.wr-home-year-clip {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.wr-home-year {
+  display: block;
+  font-size: clamp(84px, 25vw, 232px);
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wr-home-word {
+  display: block;
+  margin-top: 6px;
+  color: var(--wr-brand-tint);
+  font-size: clamp(24px, 7vw, 60px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.wr-home-line {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--wr-muted);
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.wr-home-tiles {
+  display: grid;
+  gap: 12px;
+}
+
+.wr-home-foot {
+  margin: 0;
+  color: var(--wr-muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.wr-tile {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-height: 0;
+  padding: 16px 16px 14px 18px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 22px;
+  color: var(--fg);
+  background: var(--bg);
+  font-family: var(--font-sans);
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 180ms var(--wr-ease, ease),
+    box-shadow 180ms var(--wr-ease, ease);
+}
+
+.wr-tile[data-ground="brand"] {
+  --bg: var(--wr-brand);
+  --fg: var(--wr-brand-on);
+  --soft: var(--wr-brand-on);
+  --play-bg: var(--wr-brand-on);
+  --play-fg: var(--wr-brand);
+}
+
+.wr-tile[data-ground="raised"] {
+  --bg: var(--wr-raised);
+  --fg: var(--wr-paper);
+  --soft: var(--wr-muted);
+  --play-bg: var(--wr-accent);
+  --play-fg: var(--wr-accent-on);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wr-paper) 10%, transparent);
+}
+
+.wr-tile-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wr-tile-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.wr-tile-title {
+  position: relative;
+  max-width: 15ch;
+  font-size: clamp(23px, 6.4vw, 34px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.wr-tile-foot {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.wr-tile-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 58px;
+  margin: 0 -16px -14px 0;
+  overflow: hidden;
+}
+
+.wr-tile-art::before {
+  content: attr(data-mark);
+  position: absolute;
+  left: 6px;
+  bottom: -0.32em;
+  color: transparent;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--fg) 24%, transparent);
+  pointer-events: none;
+}
+
+.wr-tile-initials {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--fg) 18%, transparent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.wr-tile-line {
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.wr-tile-play {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--play-bg);
+  color: var(--play-fg);
+  transition: transform 180ms var(--wr-ease, ease);
+}
+
+.wr-tile-play svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  fill: currentColor;
+}
+
+.wr-tile:active {
+  transform: scale(0.98);
+}
+
+.wr-tile:focus-visible {
+  outline: 3px solid var(--wr-accent-tint);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wr-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--bg) 80%, black);
+  }
+
+  .wr-tile:hover .wr-tile-play {
+    transform: scale(1.08);
+  }
+}
+
+.wr-home [data-rise],
+.wr-tile[data-rise] {
+  animation: wr-home-rise 640ms var(--wr-ease, ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.wr-home-year[data-rise] {
+  animation-name: wr-home-reveal;
+  animation-duration: 760ms;
+}
+
+@keyframes wr-home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes wr-home-reveal {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes wr-home-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-home [data-rise],
+  .wr-tile[data-rise],
+  .wr-home-year[data-rise] {
+    animation-name: wr-home-fade;
+    animation-duration: 240ms;
+  }
+
+  .wr-tile,
+  .wr-tile-play {
+    transition: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .wr-home {
+    display: grid;
+    align-content: center;
+  }
+
+  .wr-home-in {
+    width: 100%;
+  }
+
+  .wr-home-tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wr-tile {
+    min-height: 196px;
+    padding: 22px;
+  }
+
+  .wr-tile-art {
+    width: 128px;
+    height: 92px;
+    margin: 0 -22px -22px 0;
+  }
+
+  .wr-tile-art::before {
+    font-size: 96px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .wr-home-in {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: center;
+  }
+
+  .wr-home-year {
+    font-size: clamp(120px, 14.5vw, 200px);
+  }
+
+  .wr-home-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .wr-home-foot {
+    grid-column: 1 / -1;
+  }
+
+  .wr-tile {
+    min-height: 168px;
+  }
+}

@@ -238,6 +238,7 @@ export function WrappedPlayer({
           avatars={avatars}
           openDeck={openDeck}
           yourTeam={yourTeam}
+          season={wrapped.season}
         />
       </section>
     );

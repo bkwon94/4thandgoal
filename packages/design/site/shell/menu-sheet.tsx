@@ -179,7 +179,7 @@ export function MenuSheet({
                         {item.label}
                       </span>
                       <span className="text-meta text-mute truncate leading-tight">
-                        {NOTES[item.kind]}
+                        {item.note ?? NOTES[item.kind]}
                       </span>
                     </span>
                     {here && (

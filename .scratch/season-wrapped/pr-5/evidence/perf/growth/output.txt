@@ -1,0 +1,5 @@
+$ python3 -c 'import re;t=lambda p:int(re.search(r"total: \d+ scripts, (\d+) B gzip",open(p).read()).group(1));m=t(".scratch/season-wrapped/pr-5/evidence/perf/main/session.txt");b=t(".scratch/season-wrapped/pr-5/evidence/perf/branch/session.txt");v="under" if b-m<=3072 else "over";print(f"main {m} B gzip, branch {b} B gzip, growth {b-m} B, limit 3072 B: {v}")'
+--- stdout
+main 473598 B gzip, branch 475043 B gzip, growth 1445 B, limit 3072 B: under
+--- stderr
+exit code: 0

@@ -1,5 +1,5 @@
-import { cleanup, render } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "bun:test";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, mock } from "bun:test";
 import fixture from "../fixtures/cpc-2025.json";
 import { looksOf } from "../player/deck-state";
 import { type Card, type Deck, wrappedSchema } from "../schema/wrapped";
@@ -22,6 +22,7 @@ function renderCard(deck: Deck, card: Card) {
       team={deck.team}
       avatars={{}}
       openDeck={() => {}}
+      season={2025}
       yourTeam={deck.team?.roster_id ?? null}
     />,
   );
@@ -97,6 +98,7 @@ describe("CardView", () => {
         team={null}
         avatars={{}}
         openDeck={() => {}}
+        season={2025}
         yourTeam={yours}
       />,
     );
@@ -212,5 +214,35 @@ describe("CardView", () => {
       expect(node.querySelector("h3")!.textContent).toBe(card.title);
       expect(node.querySelector(".wr-text")!.textContent).toBe(card.text);
     });
+  });
+});
+
+describe("the last card of the league deck", () => {
+  const last = wrapped.league.cards.at(-1)!;
+  const renderLast = (yourTeam: number | null, openDeck: (rosterId: number) => void) =>
+    render(
+      <CardView
+        card={last}
+        deck={wrapped.league.cards}
+        look={looksOf(wrapped.league.cards.map((each) => each.id)).at(-1)!}
+        scope="Cornerstone League · 2025"
+        team={null}
+        avatars={{}}
+        openDeck={openDeck}
+        season={2025}
+        yourTeam={yourTeam}
+      />,
+    );
+
+  it("offers the deck of Your team", () => {
+    const openDeck = mock((_rosterId: number) => {});
+    renderLast(6, openDeck);
+    fireEvent.click(screen.getByRole("button", { name: "Your 2025 Fantasy Season Wrapped" }));
+    expect(openDeck).toHaveBeenCalledWith(6);
+  });
+
+  it("offers no deck with no Your team", () => {
+    renderLast(null, () => {});
+    expect(screen.queryByRole("button", { name: "Your 2025 Fantasy Season Wrapped" })).toBeNull();
   });
 });

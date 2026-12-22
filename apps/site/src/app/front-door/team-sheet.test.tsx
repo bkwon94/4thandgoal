@@ -94,3 +94,11 @@ describe("the team sheet", () => {
     expect(screen.getByRole("dialog", { name: "Which team is yours?" })).toBeTruthy();
   });
 });
+
+describe("the team sheet with no team picture", () => {
+  it("shows the initials of a team with no avatar, never a blank circle", () => {
+    render(<TeamSheet siteName="Test league" teams={TEAMS} current={null} onPick={() => {}} />);
+    const row = screen.getByRole("radio", { name: /^Alpha/ });
+    expect(row.querySelector("[data-initials]")?.textContent).toBe("A");
+  });
+});

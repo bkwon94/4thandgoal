@@ -1,0 +1,44 @@
+$ bin/verify browser snapshot --aria --path .scratch/season-wrapped/pr-5/evidence/AT-10/first-card.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Woody's World Your 2025 Fantasy Season Wrapped Your season, card by card.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Woody''s World 2025"':
+  - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+  - group "Card 1 of 14":
+    - paragraph: Woody's World · 2025
+    - banner:
+      - paragraph: Your season
+      - heading "The points came, the wins lagged" [level=3]
+    - paragraph: Your record
+    - paragraph: 6-8
+    - paragraph: in the regular season, the 9th seed of 12
+    - paragraph: You went 6-8, the 9th seed. You scored 1,522 points, 5th in points for. Woody's World finished 7th.
+  - list "Cards":
+    - 'listitem "Card 1: now"'
+    - 'listitem "Card 2: to come"'
+    - 'listitem "Card 3: to come"'
+    - 'listitem "Card 4: to come"'
+    - 'listitem "Card 5: to come"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: The points came, the wins lagged

@@ -10,7 +10,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { extname, join } from "node:path";
 import { parse, stringify } from "smol-toml";
 import { currentSeason, REPO_ROOT } from "../client-build.mjs";
 import { tempClientRoot } from "../midseason-fixture.mjs";
@@ -111,11 +111,62 @@ function playoffSeason(values, root, slug, week) {
       1,
       `the pipeline build of the state playoff-${week} failed: ${run.error?.message ?? run.stderr.trim().split("\n").at(-1)}`,
     );
-  if (week === FINAL_WEEK)
+  if (week === FINAL_WEEK) {
+    borrowAvatars(root, slug, String(league.season));
     copy(
       WRAPPED_FIXTURE,
       join(root, "clients", slug, "published", String(league.season), "wrapped.json"),
     );
+  }
+}
+
+function newestWeek(dir) {
+  const weeks = existsSync(dir) ? readdirSync(dir).filter((name) => WEEK_FOLDER.test(name)) : [];
+  return weeks.sort().at(-1) ?? null;
+}
+
+function ownersOf(rostersFile) {
+  const rosters = JSON.parse(readFileSync(rostersFile, "utf8"));
+  return new Map(rosters.map((roster) => [String(roster.roster_id), roster.owner_id]));
+}
+
+function repoAvatars(slug) {
+  const published = join(REPO_ROOT, "clients", slug, "published");
+  const season = readdirSync(published)
+    .filter((name) => /^\d{4}$/.test(name))
+    .sort()
+    .at(-1);
+  const week = newestWeek(join(published, season));
+  const folder = join(published, season, week);
+  const avatars = JSON.parse(readFileSync(join(folder, "page.json"), "utf8")).avatars;
+  const owners = ownersOf(
+    join(REPO_ROOT, "clients", slug, "data", season, week, "raw", "rosters.json"),
+  );
+  return new Map(
+    Object.entries(avatars)
+      .filter(([, path]) => path.startsWith("avatars/"))
+      .map(([rosterId, path]) => [owners.get(rosterId), join(folder, path)]),
+  );
+}
+
+function borrowAvatars(root, slug, season) {
+  const files = repoAvatars(slug);
+  const owners = ownersOf(join(PLAYOFF_FIXTURE, `week-${FINAL_WEEK}`, "raw", "rosters.json"));
+  const published = join(root, "clients", slug, "published", season);
+  for (const week of readdirSync(published).filter((name) => WEEK_FOLDER.test(name))) {
+    const page = join(published, week, "page.json");
+    if (!existsSync(page)) continue;
+    const data = JSON.parse(readFileSync(page, "utf8"));
+    for (const rosterId of Object.keys(data.avatars)) {
+      const from = files.get(owners.get(rosterId));
+      if (!from) continue;
+      const path = `avatars/${rosterId}${extname(from)}`;
+      mkdirSync(join(published, week, "avatars"), { recursive: true });
+      copy(from, join(published, week, path));
+      data.avatars[rosterId] = path;
+    }
+    writeFileSync(page, JSON.stringify(data));
+  }
 }
 
 export function seasonRoot(state, slug = "cpc") {
