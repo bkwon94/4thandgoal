@@ -215,8 +215,8 @@ function TreeSide({
         <span className="sr-only">Seed </span>
         {side.seed}
       </span>
-      {/* oxlint-disable-next-line design/no-arbitrary-value -- two lines of the name, the clamp of the float layout */}
-      <div className="gap-sp-1 text-row tablet:block tablet:max-h-[2lh] tablet:overflow-hidden flex min-w-0 flex-col-reverse leading-tight">
+      {/* oxlint-disable-next-line design/no-arbitrary-value -- a name of two lines below the score, the clamp of the float layout */}
+      <div className="gap-sp-1 text-row tablet:block tablet:max-h-[3lh] tablet:overflow-hidden flex min-w-0 flex-col-reverse leading-tight">
         {side.score !== null && (
           <span
             aria-hidden="true"
@@ -228,7 +228,7 @@ function TreeSide({
             {score(side.score)}
           </span>
         )}
-        <span data-tree-name className="max-tablet:line-clamp-2 break-words">
+        <span data-tree-name className="max-tablet:line-clamp-2 tablet:wrap-normal break-words">
           {side.team.name}
         </span>
         {side.score !== null && (

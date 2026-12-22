@@ -219,11 +219,18 @@ def _rankings_week(rankings: dict | None, week: int) -> dict | None:
     return next((w for w in rankings["weeks"] if w["week"] == week), None)
 
 
+def _last_regular_rankings(rankings: dict | None, week: int) -> dict | None:
+    """The rankings of the last ranked week before the playoff week `week`. The ranking ends with the regular season."""
+    if rankings is None:
+        return None
+    return max((w for w in rankings["weeks"] if w["week"] < week), key=lambda w: w["week"], default=None)
+
+
 def _movement(move: int) -> str:
     return f"up {move}" if move > 0 else f"down {-move}" if move < 0 else "no change"
 
 
-def _power_rankings(rid: int, ranked: dict | None) -> TopicAnswer | None:
+def _power_rankings(rid: int, ranked: dict | None, final: bool = False) -> TopicAnswer | None:
     if ranked is None:
         return None
     rows_by_rank = sorted(ranked["rows"], key=lambda r: r["rank"])
@@ -234,12 +241,16 @@ def _power_rankings(rid: int, ranked: dict | None) -> TopicAnswer | None:
     near = rows_by_rank[max(at - 1, 0):at + 2]
     rows = [Row(label=r["name"], value=ordinal(r["rank"]), note=f"{r['wins']}-{r['losses']}",
                 roster_id=r["roster_id"], you=r is row) for r in near]
-    stats = [Stat(label="Rank", value=ordinal(row["rank"])),
-             Stat(label="Move", value=_movement(row["movement"]).capitalize()),
-             Stat(label="Record", value=f"{row['wins']}-{row['losses']}")]
-    text = " ".join(sentence["text"] for sentence in row["blurb"])
+    rank, record = Stat(label="Rank", value=ordinal(row["rank"])), Stat(label="Record", value=f"{row['wins']}-{row['losses']}")
+    blurb = " ".join(sentence["text"] for sentence in row["blurb"])
+    text = [blurb] if blurb else []
+    if final:
+        return TopicAnswer(topic="power_rankings", fact=f"{ordinal(row['rank'])} at the end of the regular season",
+                           stats=[rank, record], rows=rows, text=["The ranking ends with the regular season.", *text],
+                           block=rank_movers_block(rid, ranked))
+    stats = [rank, Stat(label="Move", value=_movement(row["movement"]).capitalize()), record]
     return TopicAnswer(topic="power_rankings", fact=f"{ordinal(row['rank'])}, {_movement(row['movement'])}",
-                       stats=stats, rows=rows, text=[text] if text else [], block=rank_movers_block(rid, ranked))
+                       stats=stats, rows=rows, text=text, block=rank_movers_block(rid, ranked))
 
 
 def _playoff_race(rid: int, ranked: dict | None, page: dict, sim: dict | None) -> TopicAnswer | None:
@@ -314,8 +325,10 @@ def team_answers(rid: int, page: dict, rankings: dict | None, managers: dict | N
     The matchup cards and the schedule strip read the parsed raw `league_week`. With None, those Topics have no block.
     The race Answer reads the Finishes and the pill from `sim`, the week-NN/sim.json of the week, when it exists."""
     ranked = _rankings_week(rankings, page["week"])
+    playoff = page.get("edition") == PLAYOFF_EDITION
     answers = [_week_recap(rid, page), _last_matchup(rid, page, league_week), _next_matchup(rid, page, league_week),
-               _power_rankings(rid, ranked),
+               _power_rankings(rid, _last_regular_rankings(rankings, page["week"]), final=True) if playoff
+               else _power_rankings(rid, ranked),
                _playoffs(rid, page) if page.get("edition") == PLAYOFF_EDITION else _playoff_race(rid, ranked, page, sim),
                _your_season(rid, page, managers, league_week), _leaders_trades(rid, page)]
     return [answer for answer in answers if answer is not None]
