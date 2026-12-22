@@ -1,0 +1,5301 @@
+{
+  "schema_version": 2,
+  "season": 2026,
+  "week": 15,
+  "teams": {
+    "1": [
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Mitseeker5000, 8-6",
+        "stats": [],
+        "rows": [
+          {
+            "label": "puurdygood",
+            "value": "10-4",
+            "note": null,
+            "roster_id": 1,
+            "you": true
+          },
+          {
+            "label": "Mitseeker5000",
+            "value": "8-6",
+            "note": null,
+            "roster_id": 6,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "2nd at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "2nd"
+          },
+          {
+            "label": "Record",
+            "value": "10-4"
+          }
+        ],
+        "rows": [
+          {
+            "label": "kaiedmonds",
+            "value": "1st",
+            "note": "9-5",
+            "roster_id": 9,
+            "you": false
+          },
+          {
+            "label": "puurdygood",
+            "value": "2nd",
+            "note": "10-4",
+            "roster_id": 1,
+            "you": true
+          },
+          {
+            "label": "Hock Tua 💦",
+            "value": "3rd",
+            "note": "9-5",
+            "roster_id": 8,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "puurdygood owns the top seed at 10-4, yet sits 2nd here. Winning 3 straight while ranking 7th in scoring takes some nerve. The playoff spot is clinched anyway."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": true
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: semifinal",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "1"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          }
+        ],
+        "rows": [
+          {
+            "label": "puurdygood",
+            "value": "Seed 1",
+            "note": null,
+            "roster_id": 1,
+            "you": true
+          },
+          {
+            "label": "Mitseeker5000",
+            "value": "Seed 4",
+            "note": null,
+            "roster_id": 6,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood has the 1 seed in the winners bracket. It had a bye in week 15. It plays Mitseeker5000 in the semifinal of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "10-4, 1st of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "10-4"
+          },
+          {
+            "label": "Standing",
+            "value": "1st of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1708.54"
+          },
+          {
+            "label": "Roster grade",
+            "value": "B"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Christian McCaffrey",
+            "value": "284.7",
+            "note": "RB · 21.9 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Tetairoa McMillan",
+            "value": "204.3",
+            "note": "WR · 15.7 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Kirk Cousins",
+            "value": "189.7",
+            "note": "QB · 19 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Deep at TE."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "0 trades this week",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ],
+    "2": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 119.34, 5th of 8",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "119.34"
+          },
+          {
+            "label": "Place",
+            "value": "5th of 8"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "22.76",
+            "note": "Cam Ward · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "0",
+            "note": "Drake London · Davlionman",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 119.34,
+          "place": 5,
+          "teams": 8,
+          "opponent": "Skol Daddy",
+          "opponent_score": 159.88,
+          "strip": [
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "score": 159.88,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "score": 149.56,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "score": 146.44,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "score": 143.9,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "score": 119.34,
+              "you": true
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "score": 116.08,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "score": 105.6,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "score": 83.36,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Dak Prescott",
+            "position": "QB",
+            "points": 28.04,
+            "projection": 17.78
+          },
+          "sentence": "VarsityBlue2 led by 34.2 after Saturday, then Skol Daddy took over in the early Sunday games and stayed safe, leaving this side to go on toward last place."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Lost 119.34 to 159.88",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Skol Daddy",
+            "value": "159.88",
+            "note": "Ja'Marr Chase 27.1",
+            "roster_id": 5,
+            "you": false
+          },
+          {
+            "label": "VarsityBlue2",
+            "value": "119.34",
+            "note": "Dak Prescott 28.04",
+            "roster_id": 2,
+            "you": true
+          }
+        ],
+        "text": [
+          "VarsityBlue2 led by 34.2 after Saturday, then Skol Daddy took over in the early Sunday games and stayed safe, leaving this side to go on toward last place. Saquon Barkley was hurt in the 2nd quarter with 4:03 left and is now listed Out with a shoulder injury, Mike Evans is now listed Out with an Achilles injury, and DeVonta Smith on the safe side is now listed Questionable. Dak Prescott led them and Khalil Shakir blew past his projection, and the race to the bottom still wants this roster back."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 2,
+            "name": "VarsityBlue2",
+            "score": 119.34
+          },
+          "them": {
+            "roster_id": 5,
+            "name": "Skol Daddy",
+            "score": 159.88
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Dak Prescott",
+                "position": "QB",
+                "nfl_team": "DAL",
+                "points": 28.04
+              },
+              "them": {
+                "name": "Joe Burrow",
+                "position": "QB",
+                "nfl_team": "CIN",
+                "points": 21.18
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Cam Skattebo",
+                "position": "RB",
+                "nfl_team": "NYG",
+                "points": 19.2
+              },
+              "them": {
+                "name": "Blake Corum",
+                "position": "RB",
+                "nfl_team": "LAR",
+                "points": 23.4
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Saquon Barkley",
+                "position": "RB",
+                "nfl_team": "PHI",
+                "points": 7.6
+              },
+              "them": {
+                "name": "Jaylen Warren",
+                "position": "RB",
+                "nfl_team": "PIT",
+                "points": 4.9
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Khalil Shakir",
+                "position": "WR",
+                "nfl_team": "BUF",
+                "points": 25.0
+              },
+              "them": {
+                "name": "Ja'Marr Chase",
+                "position": "WR",
+                "nfl_team": "CIN",
+                "points": 27.1
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Mike Evans",
+                "position": "WR",
+                "nfl_team": "SF",
+                "points": 15.6
+              },
+              "them": {
+                "name": "DeVonta Smith",
+                "position": "WR",
+                "nfl_team": "PHI",
+                "points": 19.9
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Sam LaPorta",
+                "position": "TE",
+                "nfl_team": "DET",
+                "points": 6.3
+              },
+              "them": {
+                "name": "T.J. Hockenson",
+                "position": "TE",
+                "nfl_team": "MIN",
+                "points": 15.2
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "RJ Harvey",
+                "position": "RB",
+                "nfl_team": "DEN",
+                "points": 11.7
+              },
+              "them": {
+                "name": "Jordan Addison",
+                "position": "WR",
+                "nfl_team": "MIN",
+                "points": 23.6
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Ladd McConkey",
+                "position": "WR",
+                "nfl_team": "LAC",
+                "points": 4.3
+              },
+              "them": {
+                "name": "Brock Bowers",
+                "position": "TE",
+                "nfl_team": "LV",
+                "points": 20.0
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Dalton Kincaid",
+                "position": "TE",
+                "nfl_team": "BUF",
+                "points": 1.6
+              },
+              "them": {
+                "name": "Woody Marks",
+                "position": "RB",
+                "nfl_team": "HOU",
+                "points": 4.6
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: The Dart Side, 4-10",
+        "stats": [],
+        "rows": [
+          {
+            "label": "VarsityBlue2",
+            "value": "5-9",
+            "note": null,
+            "roster_id": 2,
+            "you": true
+          },
+          {
+            "label": "The Dart Side",
+            "value": "4-10",
+            "note": null,
+            "roster_id": 12,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "10th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "10th"
+          },
+          {
+            "label": "Record",
+            "value": "5-9"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Bo Girds",
+            "value": "9th",
+            "note": "7-7",
+            "roster_id": 7,
+            "you": false
+          },
+          {
+            "label": "VarsityBlue2",
+            "value": "10th",
+            "note": "5-9",
+            "roster_id": 2,
+            "you": true
+          },
+          {
+            "label": "The Dart Side",
+            "value": "11th",
+            "note": "4-10",
+            "roster_id": 12,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "VarsityBlue2 tumbled to 10th. The fall followed a 43-point loss to the 9th-place team. Season over, out of the playoff race."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": true
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: round 2 of the toilet bowl",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "10"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          }
+        ],
+        "rows": [
+          {
+            "label": "The Dart Side",
+            "value": "Seed 11",
+            "note": null,
+            "roster_id": 12,
+            "you": false
+          },
+          {
+            "label": "VarsityBlue2",
+            "value": "Seed 10",
+            "note": null,
+            "roster_id": 2,
+            "you": true
+          }
+        ],
+        "text": [
+          "VarsityBlue2 has the 10 seed in the toilet bowl. It plays The Dart Side in round 2 of the toilet bowl of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "5-9, 10th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "5-9"
+          },
+          {
+            "label": "Standing",
+            "value": "10th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1577.44"
+          },
+          {
+            "label": "Roster grade",
+            "value": "D"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Dak Prescott",
+            "value": "291.82",
+            "note": "QB · 26.5 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "CeeDee Lamb",
+            "value": "155.5",
+            "note": "WR · 22.2 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Sam LaPorta",
+            "value": "130.4",
+            "note": "TE · 10 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at TE. Soft at RB and WR."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Khalil Shakir, 2nd at WR",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ],
+    "3": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 146.44, 3rd of 8",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "146.44"
+          },
+          {
+            "label": "Place",
+            "value": "3rd of 8"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "22.76",
+            "note": "Cam Ward · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "0",
+            "note": "Drake London · Davlionman",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 146.44,
+          "place": 3,
+          "teams": 8,
+          "opponent": "Hock Tua 💦",
+          "opponent_score": 83.36,
+          "strip": [
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "score": 159.88,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "score": 149.56,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "score": 146.44,
+              "you": true
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "score": 143.9,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "score": 119.34,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "score": 116.08,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "score": 105.6,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "score": 83.36,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Josh Allen",
+            "position": "QB",
+            "points": 41.54,
+            "projection": 23.67
+          },
+          "sentence": "BobBuckstein trailed only after Thursday, then rolled 146.44 to 83.36 and goes on in the winners bracket."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Won 146.44 to 83.36",
+        "stats": [],
+        "rows": [
+          {
+            "label": "BobBuckstein",
+            "value": "146.44",
+            "note": "Josh Allen 41.54",
+            "roster_id": 3,
+            "you": true
+          },
+          {
+            "label": "Hock Tua 💦",
+            "value": "83.36",
+            "note": "George Pickens 14",
+            "roster_id": 8,
+            "you": false
+          }
+        ],
+        "text": [
+          "BobBuckstein trailed only after Thursday, then rolled 146.44 to 83.36 and goes on in the winners bracket. Tommy Tremble, the new waiver pickup, added 17 at tight end, handy with Amon-Ra St. Brown now listed Out. Hock Tua 💦 bottomed out at a season low, and Deebo Samuel Sr., hurt late in his game, and Bijan Robinson are now listed Questionable, with Zach Charbonnet and Ollie Gordon II now listed Out."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 3,
+            "name": "BobBuckstein",
+            "score": 146.44
+          },
+          "them": {
+            "roster_id": 8,
+            "name": "Hock Tua 💦",
+            "score": 83.36
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Josh Allen",
+                "position": "QB",
+                "nfl_team": "BUF",
+                "points": 41.54
+              },
+              "them": {
+                "name": "Patrick Mahomes",
+                "position": "QB",
+                "nfl_team": "KC",
+                "points": 6.46
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Jonah Coleman",
+                "position": "RB",
+                "nfl_team": "DEN",
+                "points": 18.2
+              },
+              "them": {
+                "name": "Bijan Robinson",
+                "position": "RB",
+                "nfl_team": "ATL",
+                "points": 11.5
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Tony Pollard",
+                "position": "RB",
+                "nfl_team": "TEN",
+                "points": 17.8
+              },
+              "them": {
+                "name": "Zach Charbonnet",
+                "position": "RB",
+                "nfl_team": "SEA",
+                "points": 7.7
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Luther Burden III",
+                "position": "WR",
+                "nfl_team": "CHI",
+                "points": 21.2
+              },
+              "them": {
+                "name": "George Pickens",
+                "position": "WR",
+                "nfl_team": "DAL",
+                "points": 14.0
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Amon-Ra St. Brown",
+                "position": "WR",
+                "nfl_team": "DET",
+                "points": 6.4
+              },
+              "them": {
+                "name": "Matthew Golden",
+                "position": "WR",
+                "nfl_team": "GB",
+                "points": 8.4
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Tommy Tremble",
+                "position": "TE",
+                "nfl_team": "CAR",
+                "points": 17.0
+              },
+              "them": {
+                "name": "Trey McBride",
+                "position": "TE",
+                "nfl_team": "ARI",
+                "points": 13.1
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Bhayshul Tuten",
+                "position": "RB",
+                "nfl_team": "JAX",
+                "points": 13.9
+              },
+              "them": {
+                "name": "DK Metcalf",
+                "position": "WR",
+                "nfl_team": "PIT",
+                "points": 12.7
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "KC Concepcion Jr.",
+                "position": "WR",
+                "nfl_team": "CLE",
+                "points": 5.6
+              },
+              "them": {
+                "name": "Deebo Samuel Sr.",
+                "position": "WR",
+                "nfl_team": "SF",
+                "points": 9.5
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Jalen Coker",
+                "position": "WR",
+                "nfl_team": "CAR",
+                "points": 4.8
+              },
+              "them": {
+                "name": "Ollie Gordon II",
+                "position": "RB",
+                "nfl_team": "MIA",
+                "points": 0.0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: kaiedmonds, 9-5",
+        "stats": [],
+        "rows": [
+          {
+            "label": "BobBuckstein",
+            "value": "8-6",
+            "note": null,
+            "roster_id": 3,
+            "you": true
+          },
+          {
+            "label": "kaiedmonds",
+            "value": "9-5",
+            "note": null,
+            "roster_id": 9,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "4th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "4th"
+          },
+          {
+            "label": "Record",
+            "value": "8-6"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Hock Tua 💦",
+            "value": "3rd",
+            "note": "9-5",
+            "roster_id": 8,
+            "you": false
+          },
+          {
+            "label": "BobBuckstein",
+            "value": "4th",
+            "note": "8-6",
+            "roster_id": 3,
+            "you": true
+          },
+          {
+            "label": "Skol Daddy",
+            "value": "5th",
+            "note": "7-7",
+            "roster_id": 5,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "BobBuckstein jumped 4 places to 4th. The jump followed a 22-point win over the 5th-place team. A playoff spot is clinched from the 6 seed."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": true
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: semifinal",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "6"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          }
+        ],
+        "rows": [
+          {
+            "label": "kaiedmonds",
+            "value": "Seed 2",
+            "note": null,
+            "roster_id": 9,
+            "you": false
+          },
+          {
+            "label": "BobBuckstein",
+            "value": "Seed 6",
+            "note": null,
+            "roster_id": 3,
+            "you": true
+          }
+        ],
+        "text": [
+          "BobBuckstein has the 6 seed in the winners bracket. It plays kaiedmonds in the semifinal of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "8-6, 6th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "8-6"
+          },
+          {
+            "label": "Standing",
+            "value": "6th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1716"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Amon-Ra St. Brown",
+            "value": "257",
+            "note": "WR · 19.8 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Josh Allen",
+            "value": "187.58",
+            "note": "QB · 23.4 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Tony Pollard",
+            "value": "158.4",
+            "note": "RB · 19.8 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at QB and WR. Soft at TE."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Josh Allen, 1st at QB",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ],
+    "4": [
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Breece Mode, 6-8",
+        "stats": [],
+        "rows": [
+          {
+            "label": "The Mean Machine",
+            "value": "3-11",
+            "note": null,
+            "roster_id": 4,
+            "you": true
+          },
+          {
+            "label": "Breece Mode",
+            "value": "6-8",
+            "note": null,
+            "roster_id": 11,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "12th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "12th"
+          },
+          {
+            "label": "Record",
+            "value": "3-11"
+          }
+        ],
+        "rows": [
+          {
+            "label": "The Dart Side",
+            "value": "11th",
+            "note": "4-10",
+            "roster_id": 12,
+            "you": false
+          },
+          {
+            "label": "The Mean Machine",
+            "value": "12th",
+            "note": "3-11",
+            "roster_id": 4,
+            "you": true
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "The Mean Machine holds down 12th for another week. They have lost 7 straight, and the name has aged poorly. A 3-11 record ends the season."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": true
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: round 2 of the toilet bowl",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "12"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          }
+        ],
+        "rows": [
+          {
+            "label": "The Mean Machine",
+            "value": "Seed 12",
+            "note": null,
+            "roster_id": 4,
+            "you": true
+          },
+          {
+            "label": "Breece Mode",
+            "value": "Seed 9",
+            "note": null,
+            "roster_id": 11,
+            "you": false
+          }
+        ],
+        "text": [
+          "The Mean Machine has the 12 seed in the toilet bowl. It had a bye in week 15. It plays Breece Mode in round 2 of the toilet bowl of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "3-11, 12th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "3-11"
+          },
+          {
+            "label": "Standing",
+            "value": "12th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1489.2"
+          },
+          {
+            "label": "Roster grade",
+            "value": "C"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Brock Purdy",
+            "value": "255.22",
+            "note": "QB · 28.4 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Jonathan Taylor",
+            "value": "229",
+            "note": "RB · 17.6 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Tee Higgins",
+            "value": "191.3",
+            "note": "WR · 14.7 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at QB. Soft at WR."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "0 trades this week",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ],
+    "5": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 159.88, 1st of 8",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "159.88"
+          },
+          {
+            "label": "Place",
+            "value": "1st of 8"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "22.76",
+            "note": "Cam Ward · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "0",
+            "note": "Drake London · Davlionman",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 159.88,
+          "place": 1,
+          "teams": 8,
+          "opponent": "VarsityBlue2",
+          "opponent_score": 119.34,
+          "strip": [
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "score": 159.88,
+              "you": true
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "score": 149.56,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "score": 146.44,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "score": 143.9,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "score": 119.34,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "score": 116.08,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "score": 105.6,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "score": 83.36,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Ja'Marr Chase",
+            "position": "WR",
+            "points": 27.1,
+            "projection": 20.1
+          },
+          "sentence": "VarsityBlue2 led by 34.2 after Saturday, then Skol Daddy took over in the early Sunday games and stayed safe, leaving this side to go on toward last place."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Won 159.88 to 119.34",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Skol Daddy",
+            "value": "159.88",
+            "note": "Ja'Marr Chase 27.1",
+            "roster_id": 5,
+            "you": true
+          },
+          {
+            "label": "VarsityBlue2",
+            "value": "119.34",
+            "note": "Dak Prescott 28.04",
+            "roster_id": 2,
+            "you": false
+          }
+        ],
+        "text": [
+          "VarsityBlue2 led by 34.2 after Saturday, then Skol Daddy took over in the early Sunday games and stayed safe, leaving this side to go on toward last place. Saquon Barkley was hurt in the 2nd quarter with 4:03 left and is now listed Out with a shoulder injury, Mike Evans is now listed Out with an Achilles injury, and DeVonta Smith on the safe side is now listed Questionable. Dak Prescott led them and Khalil Shakir blew past his projection, and the race to the bottom still wants this roster back."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 5,
+            "name": "Skol Daddy",
+            "score": 159.88
+          },
+          "them": {
+            "roster_id": 2,
+            "name": "VarsityBlue2",
+            "score": 119.34
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Joe Burrow",
+                "position": "QB",
+                "nfl_team": "CIN",
+                "points": 21.18
+              },
+              "them": {
+                "name": "Dak Prescott",
+                "position": "QB",
+                "nfl_team": "DAL",
+                "points": 28.04
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Blake Corum",
+                "position": "RB",
+                "nfl_team": "LAR",
+                "points": 23.4
+              },
+              "them": {
+                "name": "Cam Skattebo",
+                "position": "RB",
+                "nfl_team": "NYG",
+                "points": 19.2
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Jaylen Warren",
+                "position": "RB",
+                "nfl_team": "PIT",
+                "points": 4.9
+              },
+              "them": {
+                "name": "Saquon Barkley",
+                "position": "RB",
+                "nfl_team": "PHI",
+                "points": 7.6
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Ja'Marr Chase",
+                "position": "WR",
+                "nfl_team": "CIN",
+                "points": 27.1
+              },
+              "them": {
+                "name": "Khalil Shakir",
+                "position": "WR",
+                "nfl_team": "BUF",
+                "points": 25.0
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "DeVonta Smith",
+                "position": "WR",
+                "nfl_team": "PHI",
+                "points": 19.9
+              },
+              "them": {
+                "name": "Mike Evans",
+                "position": "WR",
+                "nfl_team": "SF",
+                "points": 15.6
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "T.J. Hockenson",
+                "position": "TE",
+                "nfl_team": "MIN",
+                "points": 15.2
+              },
+              "them": {
+                "name": "Sam LaPorta",
+                "position": "TE",
+                "nfl_team": "DET",
+                "points": 6.3
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Jordan Addison",
+                "position": "WR",
+                "nfl_team": "MIN",
+                "points": 23.6
+              },
+              "them": {
+                "name": "RJ Harvey",
+                "position": "RB",
+                "nfl_team": "DEN",
+                "points": 11.7
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Brock Bowers",
+                "position": "TE",
+                "nfl_team": "LV",
+                "points": 20.0
+              },
+              "them": {
+                "name": "Ladd McConkey",
+                "position": "WR",
+                "nfl_team": "LAC",
+                "points": 4.3
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Woody Marks",
+                "position": "RB",
+                "nfl_team": "HOU",
+                "points": 4.6
+              },
+              "them": {
+                "name": "Dalton Kincaid",
+                "position": "TE",
+                "nfl_team": "BUF",
+                "points": 1.6
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Bo Girds, 7-7",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Skol Daddy",
+            "value": "7-7",
+            "note": null,
+            "roster_id": 5,
+            "you": true
+          },
+          {
+            "label": "Bo Girds",
+            "value": "7-7",
+            "note": null,
+            "roster_id": 7,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "5th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "5th"
+          },
+          {
+            "label": "Record",
+            "value": "7-7"
+          }
+        ],
+        "rows": [
+          {
+            "label": "BobBuckstein",
+            "value": "4th",
+            "note": "8-6",
+            "roster_id": 3,
+            "you": false
+          },
+          {
+            "label": "Skol Daddy",
+            "value": "5th",
+            "note": "7-7",
+            "roster_id": 5,
+            "you": true
+          },
+          {
+            "label": "Breece Mode",
+            "value": "6th",
+            "note": "6-8",
+            "roster_id": 11,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Skol Daddy slid 1 place to 5th. They finish 7-7 and out of the playoffs despite ranking 3rd in scoring. All that scoring, no postseason."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": true
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: game for 7th place",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "7"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Bo Girds",
+            "value": "Seed 8",
+            "note": null,
+            "roster_id": 7,
+            "you": false
+          },
+          {
+            "label": "Skol Daddy",
+            "value": "Seed 7",
+            "note": null,
+            "roster_id": 5,
+            "you": true
+          }
+        ],
+        "text": [
+          "Skol Daddy has the 7 seed in the toilet bowl. It plays Bo Girds in the game for 7th place of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "7-7, 7th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "7-7"
+          },
+          {
+            "label": "Standing",
+            "value": "7th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1808.44"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Ja'Marr Chase",
+            "value": "248.6",
+            "note": "WR · 19.1 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Joe Burrow",
+            "value": "237.02",
+            "note": "QB · 29.6 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Jaylen Warren",
+            "value": "181.5",
+            "note": "RB · 14 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at QB and TE. Soft at RB."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Ja'Marr Chase, 1st at WR",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ],
+    "6": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 116.08, 6th of 8",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "116.08"
+          },
+          {
+            "label": "Place",
+            "value": "6th of 8"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "22.76",
+            "note": "Cam Ward · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "0",
+            "note": "Drake London · Davlionman",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 116.08,
+          "place": 6,
+          "teams": 8,
+          "opponent": "Davlionman",
+          "opponent_score": 105.6,
+          "strip": [
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "score": 159.88,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "score": 149.56,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "score": 146.44,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "score": 143.9,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "score": 119.34,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "score": 116.08,
+              "you": true
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "score": 105.6,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "score": 83.36,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Jayden Daniels",
+            "position": "QB",
+            "points": 19.78,
+            "projection": 18.4
+          },
+          "sentence": "Davlionman took a 0.72 lead into Monday, then Travis Kelce dropped 11.2 and Mitseeker5000 moved on in the winners bracket anyway."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Won 116.08 to 105.6",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Mitseeker5000",
+            "value": "116.08",
+            "note": "Jayden Daniels 19.78",
+            "roster_id": 6,
+            "you": true
+          },
+          {
+            "label": "Davlionman",
+            "value": "105.6",
+            "note": "Jahmyr Gibbs 30.2",
+            "roster_id": 10,
+            "you": false
+          }
+        ],
+        "text": [
+          "Davlionman took a 0.72 lead into Monday, then Travis Kelce dropped 11.2 and Mitseeker5000 moved on in the winners bracket anyway. The new pickup Colby Parkinson posted 15.1, while trade acquisition CeeDee Lamb blew it with 4.1. Carnell Tate was hurt in the opening quarter and is now listed Out, as is Drake London, with Jayden Daniels, Jacory Croskey-Merritt and Josh Jacobs now listed Questionable."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 6,
+            "name": "Mitseeker5000",
+            "score": 116.08
+          },
+          "them": {
+            "roster_id": 10,
+            "name": "Davlionman",
+            "score": 105.6
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Jayden Daniels",
+                "position": "QB",
+                "nfl_team": "WAS",
+                "points": 19.78
+              },
+              "them": {
+                "name": "C.J. Stroud",
+                "position": "QB",
+                "nfl_team": "HOU",
+                "points": 12.9
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "D'Andre Swift",
+                "position": "RB",
+                "nfl_team": "CHI",
+                "points": 16.5
+              },
+              "them": {
+                "name": "Jahmyr Gibbs",
+                "position": "RB",
+                "nfl_team": "DET",
+                "points": 30.2
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Javonte Williams",
+                "position": "RB",
+                "nfl_team": "DAL",
+                "points": 9.8
+              },
+              "them": {
+                "name": "Jacory Croskey-Merritt",
+                "position": "RB",
+                "nfl_team": "WAS",
+                "points": 1.4
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Chris Olave",
+                "position": "WR",
+                "nfl_team": "NO",
+                "points": 19.4
+              },
+              "them": {
+                "name": "CeeDee Lamb",
+                "position": "WR",
+                "nfl_team": "DAL",
+                "points": 4.1
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Stefon Diggs",
+                "position": "WR",
+                "nfl_team": "WAS",
+                "points": 12.4
+              },
+              "them": {
+                "name": "Drake London",
+                "position": "WR",
+                "nfl_team": "ATL",
+                "points": 0.0
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Travis Kelce",
+                "position": "TE",
+                "nfl_team": "KC",
+                "points": 11.2
+              },
+              "them": {
+                "name": "Pat Freiermuth",
+                "position": "TE",
+                "nfl_team": "PIT",
+                "points": 9.4
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Colby Parkinson",
+                "position": "TE",
+                "nfl_team": "LAR",
+                "points": 15.1
+              },
+              "them": {
+                "name": "Braelon Allen",
+                "position": "RB",
+                "nfl_team": "NYJ",
+                "points": 20.6
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Rico Dowdle",
+                "position": "RB",
+                "nfl_team": "PIT",
+                "points": 6.8
+              },
+              "them": {
+                "name": "Josh Jacobs",
+                "position": "RB",
+                "nfl_team": "GB",
+                "points": 17.5
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Carnell Tate",
+                "position": "WR",
+                "nfl_team": "TEN",
+                "points": 5.1
+              },
+              "them": {
+                "name": "Tre Tucker",
+                "position": "WR",
+                "nfl_team": "LV",
+                "points": 9.5
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: puurdygood, 10-4",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Mitseeker5000",
+            "value": "8-6",
+            "note": null,
+            "roster_id": 6,
+            "you": true
+          },
+          {
+            "label": "puurdygood",
+            "value": "10-4",
+            "note": null,
+            "roster_id": 1,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "8th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "8th"
+          },
+          {
+            "label": "Record",
+            "value": "8-6"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Davlionman",
+            "value": "7th",
+            "note": "8-6",
+            "roster_id": 10,
+            "you": false
+          },
+          {
+            "label": "Mitseeker5000",
+            "value": "8th",
+            "note": "8-6",
+            "roster_id": 6,
+            "you": true
+          },
+          {
+            "label": "Bo Girds",
+            "value": "9th",
+            "note": "7-7",
+            "roster_id": 7,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Mitseeker5000 fell 3 places to 8th. The slide followed a 38-point loss to the 3rd-place team. Still the 4 seed, still clinched, still losing."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": true
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: semifinal",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "4"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          }
+        ],
+        "rows": [
+          {
+            "label": "puurdygood",
+            "value": "Seed 1",
+            "note": null,
+            "roster_id": 1,
+            "you": false
+          },
+          {
+            "label": "Mitseeker5000",
+            "value": "Seed 4",
+            "note": null,
+            "roster_id": 6,
+            "you": true
+          }
+        ],
+        "text": [
+          "Mitseeker5000 has the 4 seed in the winners bracket. It plays puurdygood in the semifinal of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "8-6, 4th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "8-6"
+          },
+          {
+            "label": "Standing",
+            "value": "4th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1843.06"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Javonte Williams",
+            "value": "232.3",
+            "note": "RB · 17.9 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Chris Olave",
+            "value": "216",
+            "note": "WR · 16.6 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "D'Andre Swift",
+            "value": "198.4",
+            "note": "RB · 16.5 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Deep at QB. Soft at QB."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Colby Parkinson, 4th at TE",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ],
+    "7": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 149.56, 2nd of 8",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "149.56"
+          },
+          {
+            "label": "Place",
+            "value": "2nd of 8"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "22.76",
+            "note": "Cam Ward · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "0",
+            "note": "Drake London · Davlionman",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 149.56,
+          "place": 2,
+          "teams": 8,
+          "opponent": "Breece Mode",
+          "opponent_score": 143.9,
+          "strip": [
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "score": 159.88,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "score": 149.56,
+              "you": true
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "score": 146.44,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "score": 143.9,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "score": 119.34,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "score": 116.08,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "score": 105.6,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "score": 83.36,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Fernando Mendoza",
+            "position": "QB",
+            "points": 32.96,
+            "projection": 16.07
+          },
+          "sentence": "Bo Girds trailed all weekend, grabbed the lead only into Monday, and stays safe in the toilet bowl while the other side goes on toward last place."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Won 149.56 to 143.9",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Bo Girds",
+            "value": "149.56",
+            "note": "Fernando Mendoza 32.96",
+            "roster_id": 7,
+            "you": true
+          },
+          {
+            "label": "Breece Mode",
+            "value": "143.9",
+            "note": "Jordan Love 31.3",
+            "roster_id": 11,
+            "you": false
+          }
+        ],
+        "text": [
+          "Bo Girds trailed all weekend, grabbed the lead only into Monday, and stays safe in the toilet bowl while the other side goes on toward last place. Recent adds Malik Nabers and Raheim Sanders chipped in 21.4 and 12.2 for the safe side, while Justice Hill and Tyler Warren are now listed Questionable with concussions. Breece Mode sat Sean Tucker's 21.3 on the bench to start Breece Hall's 5.9, the one swap that would have flipped it, so the Breece in the name never showed up."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 7,
+            "name": "Bo Girds",
+            "score": 149.56
+          },
+          "them": {
+            "roster_id": 11,
+            "name": "Breece Mode",
+            "score": 143.9
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Fernando Mendoza",
+                "position": "QB",
+                "nfl_team": "LV",
+                "points": 32.96
+              },
+              "them": {
+                "name": "Jordan Love",
+                "position": "QB",
+                "nfl_team": "GB",
+                "points": 31.3
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Kenneth Walker III",
+                "position": "RB",
+                "nfl_team": "KC",
+                "points": 24.8
+              },
+              "them": {
+                "name": "Rhamondre Stevenson",
+                "position": "RB",
+                "nfl_team": "NE",
+                "points": 16.4
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Ashton Jeanty",
+                "position": "RB",
+                "nfl_team": "LV",
+                "points": 22.5
+              },
+              "them": {
+                "name": "Derrick Henry",
+                "position": "RB",
+                "nfl_team": "BAL",
+                "points": 13.4
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Zay Flowers",
+                "position": "WR",
+                "nfl_team": "BAL",
+                "points": 10.4
+              },
+              "them": {
+                "name": "Jaxon Smith-Njigba",
+                "position": "WR",
+                "nfl_team": "SEA",
+                "points": 17.5
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Parker Washington",
+                "position": "WR",
+                "nfl_team": "JAX",
+                "points": 8.3
+              },
+              "them": {
+                "name": "Jordyn Tyson",
+                "position": "WR",
+                "nfl_team": "NO",
+                "points": 7.8
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Isaiah Likely",
+                "position": "TE",
+                "nfl_team": "NYG",
+                "points": 4.0
+              },
+              "them": {
+                "name": "Tyler Warren",
+                "position": "TE",
+                "nfl_team": "IND",
+                "points": 12.5
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Malik Nabers",
+                "position": "WR",
+                "nfl_team": "NYG",
+                "points": 21.4
+              },
+              "them": {
+                "name": "Pat Bryant",
+                "position": "WR",
+                "nfl_team": "DEN",
+                "points": 21.4
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Justice Hill",
+                "position": "RB",
+                "nfl_team": "BAL",
+                "points": 13.0
+              },
+              "them": {
+                "name": "Garrett Wilson",
+                "position": "WR",
+                "nfl_team": "NYJ",
+                "points": 17.7
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Raheim Sanders",
+                "position": "RB",
+                "nfl_team": "CLE",
+                "points": 12.2
+              },
+              "them": {
+                "name": "Breece Hall",
+                "position": "RB",
+                "nfl_team": "NYJ",
+                "points": 5.9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Skol Daddy, 7-7",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Bo Girds",
+            "value": "7-7",
+            "note": null,
+            "roster_id": 7,
+            "you": true
+          },
+          {
+            "label": "Skol Daddy",
+            "value": "7-7",
+            "note": null,
+            "roster_id": 5,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "9th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "9th"
+          },
+          {
+            "label": "Record",
+            "value": "7-7"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Mitseeker5000",
+            "value": "8th",
+            "note": "8-6",
+            "roster_id": 6,
+            "you": false
+          },
+          {
+            "label": "Bo Girds",
+            "value": "9th",
+            "note": "7-7",
+            "roster_id": 7,
+            "you": true
+          },
+          {
+            "label": "VarsityBlue2",
+            "value": "10th",
+            "note": "5-9",
+            "roster_id": 2,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Bo Girds stayed put at 9th. Scoring has sagged to 106.58 a week over the last 3 weeks. They miss the playoffs at 7-7."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": true
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: game for 7th place",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "8"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Bo Girds",
+            "value": "Seed 8",
+            "note": null,
+            "roster_id": 7,
+            "you": true
+          },
+          {
+            "label": "Skol Daddy",
+            "value": "Seed 7",
+            "note": null,
+            "roster_id": 5,
+            "you": false
+          }
+        ],
+        "text": [
+          "Bo Girds has the 8 seed in the toilet bowl. It plays Skol Daddy in the game for 7th place of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "7-7, 8th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "7-7"
+          },
+          {
+            "label": "Standing",
+            "value": "8th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1750.2"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Kenneth Walker III",
+            "value": "225.9",
+            "note": "RB · 22.6 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Isaiah Likely",
+            "value": "203.3",
+            "note": "TE · 15.6 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Zay Flowers",
+            "value": "196.1",
+            "note": "WR · 16.3 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Thin at WR."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Fernando Mendoza, 2nd at QB",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ],
+    "8": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 83.36, 8th of 8",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "83.36"
+          },
+          {
+            "label": "Place",
+            "value": "8th of 8"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "22.76",
+            "note": "Cam Ward · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "0",
+            "note": "Drake London · Davlionman",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 83.36,
+          "place": 8,
+          "teams": 8,
+          "opponent": "BobBuckstein",
+          "opponent_score": 146.44,
+          "strip": [
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "score": 159.88,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "score": 149.56,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "score": 146.44,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "score": 143.9,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "score": 119.34,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "score": 116.08,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "score": 105.6,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "score": 83.36,
+              "you": true
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "George Pickens",
+            "position": "WR",
+            "points": 14.0,
+            "projection": 13.95
+          },
+          "sentence": "BobBuckstein trailed only after Thursday, then rolled 146.44 to 83.36 and goes on in the winners bracket."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Lost 83.36 to 146.44",
+        "stats": [],
+        "rows": [
+          {
+            "label": "BobBuckstein",
+            "value": "146.44",
+            "note": "Josh Allen 41.54",
+            "roster_id": 3,
+            "you": false
+          },
+          {
+            "label": "Hock Tua 💦",
+            "value": "83.36",
+            "note": "George Pickens 14",
+            "roster_id": 8,
+            "you": true
+          }
+        ],
+        "text": [
+          "BobBuckstein trailed only after Thursday, then rolled 146.44 to 83.36 and goes on in the winners bracket. Tommy Tremble, the new waiver pickup, added 17 at tight end, handy with Amon-Ra St. Brown now listed Out. Hock Tua 💦 bottomed out at a season low, and Deebo Samuel Sr., hurt late in his game, and Bijan Robinson are now listed Questionable, with Zach Charbonnet and Ollie Gordon II now listed Out."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 8,
+            "name": "Hock Tua 💦",
+            "score": 83.36
+          },
+          "them": {
+            "roster_id": 3,
+            "name": "BobBuckstein",
+            "score": 146.44
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Patrick Mahomes",
+                "position": "QB",
+                "nfl_team": "KC",
+                "points": 6.46
+              },
+              "them": {
+                "name": "Josh Allen",
+                "position": "QB",
+                "nfl_team": "BUF",
+                "points": 41.54
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Bijan Robinson",
+                "position": "RB",
+                "nfl_team": "ATL",
+                "points": 11.5
+              },
+              "them": {
+                "name": "Jonah Coleman",
+                "position": "RB",
+                "nfl_team": "DEN",
+                "points": 18.2
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Zach Charbonnet",
+                "position": "RB",
+                "nfl_team": "SEA",
+                "points": 7.7
+              },
+              "them": {
+                "name": "Tony Pollard",
+                "position": "RB",
+                "nfl_team": "TEN",
+                "points": 17.8
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "George Pickens",
+                "position": "WR",
+                "nfl_team": "DAL",
+                "points": 14.0
+              },
+              "them": {
+                "name": "Luther Burden III",
+                "position": "WR",
+                "nfl_team": "CHI",
+                "points": 21.2
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Matthew Golden",
+                "position": "WR",
+                "nfl_team": "GB",
+                "points": 8.4
+              },
+              "them": {
+                "name": "Amon-Ra St. Brown",
+                "position": "WR",
+                "nfl_team": "DET",
+                "points": 6.4
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Trey McBride",
+                "position": "TE",
+                "nfl_team": "ARI",
+                "points": 13.1
+              },
+              "them": {
+                "name": "Tommy Tremble",
+                "position": "TE",
+                "nfl_team": "CAR",
+                "points": 17.0
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "DK Metcalf",
+                "position": "WR",
+                "nfl_team": "PIT",
+                "points": 12.7
+              },
+              "them": {
+                "name": "Bhayshul Tuten",
+                "position": "RB",
+                "nfl_team": "JAX",
+                "points": 13.9
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Deebo Samuel Sr.",
+                "position": "WR",
+                "nfl_team": "SF",
+                "points": 9.5
+              },
+              "them": {
+                "name": "KC Concepcion Jr.",
+                "position": "WR",
+                "nfl_team": "CLE",
+                "points": 5.6
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Ollie Gordon II",
+                "position": "RB",
+                "nfl_team": "MIA",
+                "points": 0.0
+              },
+              "them": {
+                "name": "Jalen Coker",
+                "position": "WR",
+                "nfl_team": "CAR",
+                "points": 4.8
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Davlionman, 8-6",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Hock Tua 💦",
+            "value": "9-5",
+            "note": null,
+            "roster_id": 8,
+            "you": true
+          },
+          {
+            "label": "Davlionman",
+            "value": "8-6",
+            "note": null,
+            "roster_id": 10,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "3rd at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "3rd"
+          },
+          {
+            "label": "Record",
+            "value": "9-5"
+          }
+        ],
+        "rows": [
+          {
+            "label": "puurdygood",
+            "value": "2nd",
+            "note": "10-4",
+            "roster_id": 1,
+            "you": false
+          },
+          {
+            "label": "Hock Tua 💦",
+            "value": "3rd",
+            "note": "9-5",
+            "roster_id": 8,
+            "you": true
+          },
+          {
+            "label": "BobBuckstein",
+            "value": "4th",
+            "note": "8-6",
+            "roster_id": 3,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Hock Tua 💦 holds 3rd with the 2nd-ranked scoring in the league. They have won 2 straight and clinched a playoff spot."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": true
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: game for 5th place",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "3"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Davlionman",
+            "value": "Seed 5",
+            "note": null,
+            "roster_id": 10,
+            "you": false
+          },
+          {
+            "label": "Hock Tua 💦",
+            "value": "Seed 3",
+            "note": null,
+            "roster_id": 8,
+            "you": true
+          }
+        ],
+        "text": [
+          "Hock Tua 💦 has the 3 seed in the winners bracket. It plays Davlionman in the game for 5th place of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "9-5, 3rd of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "9-5"
+          },
+          {
+            "label": "Standing",
+            "value": "3rd of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1866.32"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Bijan Robinson",
+            "value": "253.6",
+            "note": "RB · 19.5 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Bucky Irving",
+            "value": "238.4",
+            "note": "RB · 18.3 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Matthew Golden",
+            "value": "231.8",
+            "note": "WR · 17.8 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at RB and TE. Soft at WR."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Trey McBride, 5th at TE",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ],
+    "9": [
+      {
+        "topic": "next_matchup",
+        "fact": "Next: BobBuckstein, 8-6",
+        "stats": [],
+        "rows": [
+          {
+            "label": "kaiedmonds",
+            "value": "9-5",
+            "note": null,
+            "roster_id": 9,
+            "you": true
+          },
+          {
+            "label": "BobBuckstein",
+            "value": "8-6",
+            "note": null,
+            "roster_id": 3,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "1st at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "1st"
+          },
+          {
+            "label": "Record",
+            "value": "9-5"
+          }
+        ],
+        "rows": [
+          {
+            "label": "kaiedmonds",
+            "value": "1st",
+            "note": "9-5",
+            "roster_id": 9,
+            "you": true
+          },
+          {
+            "label": "puurdygood",
+            "value": "2nd",
+            "note": "10-4",
+            "roster_id": 1,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "kaiedmonds stays on top of the power rankings, riding a 4-game winning streak. Over the last 3 weeks this side has averaged 167.68 a week. Playoff spot clinched, with a bye already in hand."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": true
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: semifinal",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "2"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          }
+        ],
+        "rows": [
+          {
+            "label": "kaiedmonds",
+            "value": "Seed 2",
+            "note": null,
+            "roster_id": 9,
+            "you": true
+          },
+          {
+            "label": "BobBuckstein",
+            "value": "Seed 6",
+            "note": null,
+            "roster_id": 3,
+            "you": false
+          }
+        ],
+        "text": [
+          "kaiedmonds has the 2 seed in the winners bracket. It had a bye in week 15. It plays BobBuckstein in the semifinal of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "9-5, 2nd of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "9-5"
+          },
+          {
+            "label": "Standing",
+            "value": "2nd of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1907.8"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Chuba Hubbard",
+            "value": "303.5",
+            "note": "RB · 23.3 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "James Cook III",
+            "value": "247.8",
+            "note": "RB · 19.1 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Christian Watson",
+            "value": "237.2",
+            "note": "WR · 18.2 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at RB."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "0 trades this week",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ],
+    "10": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 105.6, 7th of 8",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "105.6"
+          },
+          {
+            "label": "Place",
+            "value": "7th of 8"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "22.76",
+            "note": "Cam Ward · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "0",
+            "note": "Drake London · Davlionman",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 105.6,
+          "place": 7,
+          "teams": 8,
+          "opponent": "Mitseeker5000",
+          "opponent_score": 116.08,
+          "strip": [
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "score": 159.88,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "score": 149.56,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "score": 146.44,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "score": 143.9,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "score": 119.34,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "score": 116.08,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "score": 105.6,
+              "you": true
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "score": 83.36,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Jahmyr Gibbs",
+            "position": "RB",
+            "points": 30.2,
+            "projection": 21.92
+          },
+          "sentence": "Davlionman took a 0.72 lead into Monday, then Travis Kelce dropped 11.2 and Mitseeker5000 moved on in the winners bracket anyway."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Lost 105.6 to 116.08",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Mitseeker5000",
+            "value": "116.08",
+            "note": "Jayden Daniels 19.78",
+            "roster_id": 6,
+            "you": false
+          },
+          {
+            "label": "Davlionman",
+            "value": "105.6",
+            "note": "Jahmyr Gibbs 30.2",
+            "roster_id": 10,
+            "you": true
+          }
+        ],
+        "text": [
+          "Davlionman took a 0.72 lead into Monday, then Travis Kelce dropped 11.2 and Mitseeker5000 moved on in the winners bracket anyway. The new pickup Colby Parkinson posted 15.1, while trade acquisition CeeDee Lamb blew it with 4.1. Carnell Tate was hurt in the opening quarter and is now listed Out, as is Drake London, with Jayden Daniels, Jacory Croskey-Merritt and Josh Jacobs now listed Questionable."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 10,
+            "name": "Davlionman",
+            "score": 105.6
+          },
+          "them": {
+            "roster_id": 6,
+            "name": "Mitseeker5000",
+            "score": 116.08
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "C.J. Stroud",
+                "position": "QB",
+                "nfl_team": "HOU",
+                "points": 12.9
+              },
+              "them": {
+                "name": "Jayden Daniels",
+                "position": "QB",
+                "nfl_team": "WAS",
+                "points": 19.78
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Jahmyr Gibbs",
+                "position": "RB",
+                "nfl_team": "DET",
+                "points": 30.2
+              },
+              "them": {
+                "name": "D'Andre Swift",
+                "position": "RB",
+                "nfl_team": "CHI",
+                "points": 16.5
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Jacory Croskey-Merritt",
+                "position": "RB",
+                "nfl_team": "WAS",
+                "points": 1.4
+              },
+              "them": {
+                "name": "Javonte Williams",
+                "position": "RB",
+                "nfl_team": "DAL",
+                "points": 9.8
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "CeeDee Lamb",
+                "position": "WR",
+                "nfl_team": "DAL",
+                "points": 4.1
+              },
+              "them": {
+                "name": "Chris Olave",
+                "position": "WR",
+                "nfl_team": "NO",
+                "points": 19.4
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Drake London",
+                "position": "WR",
+                "nfl_team": "ATL",
+                "points": 0.0
+              },
+              "them": {
+                "name": "Stefon Diggs",
+                "position": "WR",
+                "nfl_team": "WAS",
+                "points": 12.4
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Pat Freiermuth",
+                "position": "TE",
+                "nfl_team": "PIT",
+                "points": 9.4
+              },
+              "them": {
+                "name": "Travis Kelce",
+                "position": "TE",
+                "nfl_team": "KC",
+                "points": 11.2
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Braelon Allen",
+                "position": "RB",
+                "nfl_team": "NYJ",
+                "points": 20.6
+              },
+              "them": {
+                "name": "Colby Parkinson",
+                "position": "TE",
+                "nfl_team": "LAR",
+                "points": 15.1
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Josh Jacobs",
+                "position": "RB",
+                "nfl_team": "GB",
+                "points": 17.5
+              },
+              "them": {
+                "name": "Rico Dowdle",
+                "position": "RB",
+                "nfl_team": "PIT",
+                "points": 6.8
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Tre Tucker",
+                "position": "WR",
+                "nfl_team": "LV",
+                "points": 9.5
+              },
+              "them": {
+                "name": "Carnell Tate",
+                "position": "WR",
+                "nfl_team": "TEN",
+                "points": 5.1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: Hock Tua 💦, 9-5",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Davlionman",
+            "value": "8-6",
+            "note": null,
+            "roster_id": 10,
+            "you": true
+          },
+          {
+            "label": "Hock Tua 💦",
+            "value": "9-5",
+            "note": null,
+            "roster_id": 8,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "7th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "7th"
+          },
+          {
+            "label": "Record",
+            "value": "8-6"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Breece Mode",
+            "value": "6th",
+            "note": "6-8",
+            "roster_id": 11,
+            "you": false
+          },
+          {
+            "label": "Davlionman",
+            "value": "7th",
+            "note": "8-6",
+            "roster_id": 10,
+            "you": true
+          },
+          {
+            "label": "Mitseeker5000",
+            "value": "8th",
+            "note": "8-6",
+            "roster_id": 6,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Davlionman dipped to 7th on a 22-point loss. They have lost 2 straight but still clinched a playoff spot as the 5 seed."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": true
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: game for 5th place",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "5"
+          },
+          {
+            "label": "Bracket",
+            "value": "Winners bracket"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Davlionman",
+            "value": "Seed 5",
+            "note": null,
+            "roster_id": 10,
+            "you": true
+          },
+          {
+            "label": "Hock Tua 💦",
+            "value": "Seed 3",
+            "note": null,
+            "roster_id": 8,
+            "you": false
+          }
+        ],
+        "text": [
+          "Davlionman has the 5 seed in the winners bracket. It plays Hock Tua 💦 in the game for 5th place of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "8-6, 5th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "8-6"
+          },
+          {
+            "label": "Standing",
+            "value": "5th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1744.34"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Jahmyr Gibbs",
+            "value": "352.9",
+            "note": "RB · 29.4 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "C.J. Stroud",
+            "value": "233.18",
+            "note": "QB · 25.9 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Drake London",
+            "value": "204.7",
+            "note": "WR · 15.7 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at RB. Soft at QB and TE."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Jahmyr Gibbs, 1st at RB",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ],
+    "11": [
+      {
+        "topic": "week_recap",
+        "fact": "You scored 143.9, 4th of 8",
+        "stats": [
+          {
+            "label": "Your score",
+            "value": "143.9"
+          },
+          {
+            "label": "Place",
+            "value": "4th of 8"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Top Scorer",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "MVB · Most Valuable Benchwarmer",
+            "value": "22.76",
+            "note": "Cam Ward · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Underperformer",
+            "value": "0",
+            "note": "Drake London · Davlionman",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Overachiever",
+            "value": "41.54",
+            "note": "Josh Allen · BobBuckstein",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [],
+        "block": {
+          "kind": "recap",
+          "score": 143.9,
+          "place": 4,
+          "teams": 8,
+          "opponent": "Bo Girds",
+          "opponent_score": 149.56,
+          "strip": [
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "score": 159.88,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "score": 149.56,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "score": 146.44,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "score": 143.9,
+              "you": true
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "score": 119.34,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "score": 116.08,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "score": 105.6,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "score": 83.36,
+              "you": false
+            }
+          ],
+          "median": null,
+          "top": {
+            "name": "Jordan Love",
+            "position": "QB",
+            "points": 31.3,
+            "projection": 22.81
+          },
+          "sentence": "Bo Girds trailed all weekend, grabbed the lead only into Monday, and stays safe in the toilet bowl while the other side goes on toward last place."
+        }
+      },
+      {
+        "topic": "last_matchup",
+        "fact": "Lost 143.9 to 149.56",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Bo Girds",
+            "value": "149.56",
+            "note": "Fernando Mendoza 32.96",
+            "roster_id": 7,
+            "you": false
+          },
+          {
+            "label": "Breece Mode",
+            "value": "143.9",
+            "note": "Jordan Love 31.3",
+            "roster_id": 11,
+            "you": true
+          }
+        ],
+        "text": [
+          "Bo Girds trailed all weekend, grabbed the lead only into Monday, and stays safe in the toilet bowl while the other side goes on toward last place. Recent adds Malik Nabers and Raheim Sanders chipped in 21.4 and 12.2 for the safe side, while Justice Hill and Tyler Warren are now listed Questionable with concussions. Breece Mode sat Sean Tucker's 21.3 on the bench to start Breece Hall's 5.9, the one swap that would have flipped it, so the Breece in the name never showed up."
+        ],
+        "block": {
+          "kind": "matchup",
+          "final": true,
+          "you": {
+            "roster_id": 11,
+            "name": "Breece Mode",
+            "score": 143.9
+          },
+          "them": {
+            "roster_id": 7,
+            "name": "Bo Girds",
+            "score": 149.56
+          },
+          "odds": null,
+          "slots": [
+            {
+              "slot": "QB",
+              "you": {
+                "name": "Jordan Love",
+                "position": "QB",
+                "nfl_team": "GB",
+                "points": 31.3
+              },
+              "them": {
+                "name": "Fernando Mendoza",
+                "position": "QB",
+                "nfl_team": "LV",
+                "points": 32.96
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Rhamondre Stevenson",
+                "position": "RB",
+                "nfl_team": "NE",
+                "points": 16.4
+              },
+              "them": {
+                "name": "Kenneth Walker III",
+                "position": "RB",
+                "nfl_team": "KC",
+                "points": 24.8
+              }
+            },
+            {
+              "slot": "RB",
+              "you": {
+                "name": "Derrick Henry",
+                "position": "RB",
+                "nfl_team": "BAL",
+                "points": 13.4
+              },
+              "them": {
+                "name": "Ashton Jeanty",
+                "position": "RB",
+                "nfl_team": "LV",
+                "points": 22.5
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Jaxon Smith-Njigba",
+                "position": "WR",
+                "nfl_team": "SEA",
+                "points": 17.5
+              },
+              "them": {
+                "name": "Zay Flowers",
+                "position": "WR",
+                "nfl_team": "BAL",
+                "points": 10.4
+              }
+            },
+            {
+              "slot": "WR",
+              "you": {
+                "name": "Jordyn Tyson",
+                "position": "WR",
+                "nfl_team": "NO",
+                "points": 7.8
+              },
+              "them": {
+                "name": "Parker Washington",
+                "position": "WR",
+                "nfl_team": "JAX",
+                "points": 8.3
+              }
+            },
+            {
+              "slot": "TE",
+              "you": {
+                "name": "Tyler Warren",
+                "position": "TE",
+                "nfl_team": "IND",
+                "points": 12.5
+              },
+              "them": {
+                "name": "Isaiah Likely",
+                "position": "TE",
+                "nfl_team": "NYG",
+                "points": 4.0
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Pat Bryant",
+                "position": "WR",
+                "nfl_team": "DEN",
+                "points": 21.4
+              },
+              "them": {
+                "name": "Malik Nabers",
+                "position": "WR",
+                "nfl_team": "NYG",
+                "points": 21.4
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Garrett Wilson",
+                "position": "WR",
+                "nfl_team": "NYJ",
+                "points": 17.7
+              },
+              "them": {
+                "name": "Justice Hill",
+                "position": "RB",
+                "nfl_team": "BAL",
+                "points": 13.0
+              }
+            },
+            {
+              "slot": "FLEX",
+              "you": {
+                "name": "Breece Hall",
+                "position": "RB",
+                "nfl_team": "NYJ",
+                "points": 5.9
+              },
+              "them": {
+                "name": "Raheim Sanders",
+                "position": "RB",
+                "nfl_team": "CLE",
+                "points": 12.2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "topic": "next_matchup",
+        "fact": "Next: The Mean Machine, 3-11",
+        "stats": [],
+        "rows": [
+          {
+            "label": "Breece Mode",
+            "value": "6-8",
+            "note": null,
+            "roster_id": 11,
+            "you": true
+          },
+          {
+            "label": "The Mean Machine",
+            "value": "3-11",
+            "note": null,
+            "roster_id": 4,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "6th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "6th"
+          },
+          {
+            "label": "Record",
+            "value": "6-8"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Skol Daddy",
+            "value": "5th",
+            "note": "7-7",
+            "roster_id": 5,
+            "you": false
+          },
+          {
+            "label": "Breece Mode",
+            "value": "6th",
+            "note": "6-8",
+            "roster_id": 11,
+            "you": true
+          },
+          {
+            "label": "Davlionman",
+            "value": "7th",
+            "note": "8-6",
+            "roster_id": 10,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "Breece Mode rocketed up 5 places to 6th. That followed a 43-point demolition of the 10th-place team. Too late to matter, since they already missed the playoffs at 6-8."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": true
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: round 2 of the toilet bowl",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "9"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          }
+        ],
+        "rows": [
+          {
+            "label": "The Mean Machine",
+            "value": "Seed 12",
+            "note": null,
+            "roster_id": 4,
+            "you": false
+          },
+          {
+            "label": "Breece Mode",
+            "value": "Seed 9",
+            "note": null,
+            "roster_id": 11,
+            "you": true
+          }
+        ],
+        "text": [
+          "Breece Mode has the 9 seed in the toilet bowl. It plays The Mean Machine in round 2 of the toilet bowl of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "6-8, 9th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "6-8"
+          },
+          {
+            "label": "Standing",
+            "value": "9th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1769.06"
+          },
+          {
+            "label": "Roster grade",
+            "value": "A"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Jaxon Smith-Njigba",
+            "value": "337.26",
+            "note": "WR · 25.9 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Derrick Henry",
+            "value": "198.58",
+            "note": "RB · 15.3 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Jordan Love",
+            "value": "185.12",
+            "note": "QB · 26.4 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Strong at WR. Deep at TE."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "Jordan Love, 3rd at QB",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ],
+    "12": [
+      {
+        "topic": "next_matchup",
+        "fact": "Next: VarsityBlue2, 5-9",
+        "stats": [],
+        "rows": [
+          {
+            "label": "The Dart Side",
+            "value": "4-10",
+            "note": null,
+            "roster_id": 12,
+            "you": true
+          },
+          {
+            "label": "VarsityBlue2",
+            "value": "5-9",
+            "note": null,
+            "roster_id": 2,
+            "you": false
+          }
+        ],
+        "text": [
+          "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line. In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6. BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it. Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place. Grim stakes. VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat."
+        ],
+        "block": null
+      },
+      {
+        "topic": "power_rankings",
+        "fact": "11th at the end of the regular season",
+        "stats": [
+          {
+            "label": "Rank",
+            "value": "11th"
+          },
+          {
+            "label": "Record",
+            "value": "4-10"
+          }
+        ],
+        "rows": [
+          {
+            "label": "VarsityBlue2",
+            "value": "10th",
+            "note": "5-9",
+            "roster_id": 2,
+            "you": false
+          },
+          {
+            "label": "The Dart Side",
+            "value": "11th",
+            "note": "4-10",
+            "roster_id": 12,
+            "you": true
+          },
+          {
+            "label": "The Mean Machine",
+            "value": "12th",
+            "note": "3-11",
+            "roster_id": 4,
+            "you": false
+          }
+        ],
+        "text": [
+          "The ranking ends with the regular season.",
+          "The Dart Side sits 11th and ranks last in scoring. A 4-10 record, and no playoff trip to show for it."
+        ],
+        "block": {
+          "kind": "rank_movers",
+          "rows": [
+            {
+              "roster_id": 9,
+              "name": "kaiedmonds",
+              "rank": 1,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 1,
+              "name": "puurdygood",
+              "rank": 2,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 8,
+              "name": "Hock Tua 💦",
+              "rank": 3,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 3,
+              "name": "BobBuckstein",
+              "rank": 4,
+              "move": 4,
+              "you": false
+            },
+            {
+              "roster_id": 5,
+              "name": "Skol Daddy",
+              "rank": 5,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 11,
+              "name": "Breece Mode",
+              "rank": 6,
+              "move": 5,
+              "you": false
+            },
+            {
+              "roster_id": 10,
+              "name": "Davlionman",
+              "rank": 7,
+              "move": -1,
+              "you": false
+            },
+            {
+              "roster_id": 6,
+              "name": "Mitseeker5000",
+              "rank": 8,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 7,
+              "name": "Bo Girds",
+              "rank": 9,
+              "move": 0,
+              "you": false
+            },
+            {
+              "roster_id": 2,
+              "name": "VarsityBlue2",
+              "rank": 10,
+              "move": -3,
+              "you": false
+            },
+            {
+              "roster_id": 12,
+              "name": "The Dart Side",
+              "rank": 11,
+              "move": -1,
+              "you": true
+            },
+            {
+              "roster_id": 4,
+              "name": "The Mean Machine",
+              "rank": 12,
+              "move": 0,
+              "you": false
+            }
+          ]
+        }
+      },
+      {
+        "topic": "playoff_race",
+        "fact": "Week 16: round 2 of the toilet bowl",
+        "stats": [
+          {
+            "label": "Seed",
+            "value": "11"
+          },
+          {
+            "label": "Bracket",
+            "value": "Toilet bowl"
+          }
+        ],
+        "rows": [
+          {
+            "label": "The Dart Side",
+            "value": "Seed 11",
+            "note": null,
+            "roster_id": 12,
+            "you": true
+          },
+          {
+            "label": "VarsityBlue2",
+            "value": "Seed 10",
+            "note": null,
+            "roster_id": 2,
+            "you": false
+          }
+        ],
+        "text": [
+          "The Dart Side has the 11 seed in the toilet bowl. It had a bye in week 15. It plays VarsityBlue2 in round 2 of the toilet bowl of week 16."
+        ],
+        "block": null
+      },
+      {
+        "topic": "your_season",
+        "fact": "4-10, 11th of 12",
+        "stats": [
+          {
+            "label": "Record",
+            "value": "4-10"
+          },
+          {
+            "label": "Standing",
+            "value": "11th of 12"
+          },
+          {
+            "label": "Points",
+            "value": "1415.14"
+          },
+          {
+            "label": "Roster grade",
+            "value": "D"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Chase Brown",
+            "value": "173.6",
+            "note": "RB · 13.4 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Rome Odunze",
+            "value": "164.2",
+            "note": "WR · 12.6 a game",
+            "roster_id": null,
+            "you": false
+          },
+          {
+            "label": "Tyler Shough",
+            "value": "140.28",
+            "note": "QB · 20 a game",
+            "roster_id": null,
+            "you": false
+          }
+        ],
+        "text": [
+          "Soft at QB. Thin at RB and TE."
+        ],
+        "block": null
+      },
+      {
+        "topic": "leaders_trades",
+        "fact": "0 trades this week",
+        "stats": [],
+        "rows": [],
+        "text": [
+          "- **QB** Josh Allen, 41.54, BobBuckstein\n- **RB** Jahmyr Gibbs, 30.2, Davlionman\n- **WR** Ja'Marr Chase, 27.1, Skol Daddy\n- **TE** Brock Bowers, 20, Skol Daddy",
+          "Josh Allen topped every started quarterback with 41.54 for BobBuckstein. Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries. Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends. Bowers also drew the biggest share of his team's targets and air yards among started tight ends."
+        ],
+        "block": null
+      }
+    ]
+  }
+}

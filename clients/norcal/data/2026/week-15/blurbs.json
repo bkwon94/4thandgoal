@@ -1,0 +1,314 @@
+{
+  "recap_1": {
+    "chapter": "recap_1",
+    "sentences": [
+      {
+        "text": "Davlionman took a 0.72 lead into Monday, then Travis Kelce dropped 11.2 and Mitseeker5000 moved on in the winners bracket anyway.",
+        "fact_ids": [
+          "M1.turn",
+          "M1.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "The new pickup Colby Parkinson posted 15.1, while trade acquisition CeeDee Lamb blew it with 4.1.",
+        "fact_ids": [
+          "M1.move.6865",
+          "M1.move.6786",
+          "M1.driver.6786"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Carnell Tate was hurt in the opening quarter and is now listed Out, as is Drake London, with Jayden Daniels, Jacory Croskey-Merritt and Josh Jacobs now listed Questionable.",
+        "fact_ids": [
+          "M1.hurt.13279",
+          "M1.inj.13279",
+          "M1.inj.8112",
+          "M1.inj.11566",
+          "M1.inj.12533",
+          "M1.inj.5850"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_2": {
+    "chapter": "recap_2",
+    "sentences": [
+      {
+        "text": "BobBuckstein trailed only after Thursday, then rolled 146.44 to 83.36 and goes on in the winners bracket.",
+        "fact_ids": [
+          "M2.result",
+          "M2.lead"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Tommy Tremble, the new waiver pickup, added 17 at tight end, handy with Amon-Ra St. Brown now listed Out.",
+        "fact_ids": [
+          "M2.move.7694",
+          "M2.inj.7547"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Hock Tua 💦 bottomed out at a season low, and Deebo Samuel Sr., hurt late in his game, and Bijan Robinson are now listed Questionable, with Zach Charbonnet and Ollie Gordon II now listed Out.",
+        "fact_ids": [
+          "H.8.high",
+          "M2.hurt.5872",
+          "M2.inj.5872",
+          "M2.inj.9509",
+          "M2.inj.9753",
+          "M2.inj.12495"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_101": {
+    "chapter": "recap_101",
+    "sentences": [
+      {
+        "text": "Bo Girds trailed all weekend, grabbed the lead only into Monday, and stays safe in the toilet bowl while the other side goes on toward last place.",
+        "fact_ids": [
+          "M101.lead",
+          "M101.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Recent adds Malik Nabers and Raheim Sanders chipped in 21.4 and 12.2 for the safe side, while Justice Hill and Tyler Warren are now listed Questionable with concussions.",
+        "fact_ids": [
+          "M101.move.11632",
+          "M101.move.12472",
+          "M101.inj.5995",
+          "M101.inj.12518"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Breece Mode sat Sean Tucker's 21.3 on the bench to start Breece Hall's 5.9, the one swap that would have flipped it, so the Breece in the name never showed up.",
+        "fact_ids": [
+          "M101.regret.9506",
+          "M101.result"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "recap_102": {
+    "chapter": "recap_102",
+    "sentences": [
+      {
+        "text": "VarsityBlue2 led by 34.2 after Saturday, then Skol Daddy took over in the early Sunday games and stayed safe, leaving this side to go on toward last place.",
+        "fact_ids": [
+          "M102.lead",
+          "M102.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Saquon Barkley was hurt in the 2nd quarter with 4:03 left and is now listed Out with a shoulder injury, Mike Evans is now listed Out with an Achilles injury, and DeVonta Smith on the safe side is now listed Questionable.",
+        "fact_ids": [
+          "M102.hurt.4866",
+          "M102.inj.4866",
+          "M102.inj.2216",
+          "M102.inj.7525"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Dak Prescott led them and Khalil Shakir blew past his projection, and the race to the bottom still wants this roster back.",
+        "fact_ids": [
+          "M102.top.2",
+          "M102.starter.2.8134",
+          "M102.result"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "game_changer": {
+    "chapter": "game_changer",
+    "sentences": [
+      {
+        "text": "Fernando Mendoza dropped 32.96 on a 16.07 projection for Bo Girds.",
+        "fact_ids": [
+          "AW.game_changer",
+          "M101.starter.7.13269"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "That kept them safe with 149.56 and sent Breece Mode on toward last place.",
+        "fact_ids": [
+          "M101.result",
+          "M101.driver.13269"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "He's the decider here: 16.89 over his projection against a 5.66 margin.",
+        "fact_ids": [
+          "M101.driver.13269"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "He outscored the margin on his own and tacked on a rushing touchdown for good measure.",
+        "fact_ids": [
+          "M101.swing.13269",
+          "AW.game_changer.news"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "His line ranked 2nd of 8 among started QBs this week.",
+        "fact_ids": [
+          "RANK.13269"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "awards": {
+    "chapter": "awards",
+    "sentences": [
+      {
+        "text": "Josh Allen was both Top Scorer and Overachiever for BobBuckstein, putting up 41.54 on a 23.67 projection.",
+        "fact_ids": [
+          "AW.top_scorer",
+          "AW.overachiever"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Fernando Mendoza took the Lucky award with 32.96 points from a stat line that usually scores about 16.88, and he was also the Game Changer for Bo Girds, who stayed safe in the toilet bowl.",
+        "fact_ids": [
+          "AW.lucky",
+          "AW.game_changer",
+          "M101.result"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Drake London, the Underperformer, gave Davlionman nothing and is now listed Out.",
+        "fact_ids": [
+          "AW.underperformer",
+          "W.injured"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Malik Nabers, a recent add by trade, put up 21.4 on a 13.89 projection.",
+        "fact_ids": [
+          "W.adds"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "position_leaders": {
+    "chapter": "position_leaders",
+    "sentences": [
+      {
+        "text": "Josh Allen topped every started quarterback with 41.54 for BobBuckstein.",
+        "fact_ids": [
+          "LEAD.QB.1"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Jahmyr Gibbs led the running backs at 30.2 for Davlionman while handling 93 percent of his team's carries.",
+        "fact_ids": [
+          "LEAD.RB.1",
+          "LEAD.RB.1.volume"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Skol Daddy owned the pass catchers, with Ja'Marr Chase on top of the receivers and Brock Bowers on top of the tight ends.",
+        "fact_ids": [
+          "LEAD.WR.1",
+          "LEAD.TE.1"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Bowers also drew the biggest share of his team's targets and air yards among started tight ends.",
+        "fact_ids": [
+          "LEAD.TE.1.volume"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 1,
+    "fallback": false
+  },
+  "next_week": {
+    "chapter": "next_week",
+    "sentences": [
+      {
+        "text": "puurdygood, the 1 seed at 10-4, meets Mitseeker5000 in one semifinal, with a spot in the final on the line.",
+        "fact_ids": [
+          "NX.3",
+          "S.1"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "In the other semifinal, kaiedmonds draws BobBuckstein, the 6 seed at 8-6.",
+        "fact_ids": [
+          "NX.4",
+          "S.6"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "BUF at DEN shapes up as a shootout, with Josh Allen, Dalton Kincaid and Khalil Shakir all in it.",
+        "fact_ids": [
+          "NX.shootout.BUFvDEN"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Down in the toilet bowl, Breece Mode at 6-8 faces The Mean Machine at 3-11, and the lower score goes on toward last place.",
+        "fact_ids": [
+          "NX.103",
+          "S.9",
+          "S.12"
+        ],
+        "roster_id": null
+      },
+      {
+        "text": "Grim stakes.",
+        "fact_ids": [],
+        "roster_id": null
+      },
+      {
+        "text": "VarsityBlue2 at 5-9 and The Dart Side at 4-10, both out of the playoffs, play under the same threat.",
+        "fact_ids": [
+          "NX.104",
+          "S.10",
+          "S.11"
+        ],
+        "roster_id": null
+      }
+    ],
+    "attempt": 2,
+    "fallback": false
+  }
+}
