@@ -132,10 +132,6 @@ export function M4({ card }: Props<CardOf<"M4">>) {
   );
 }
 
-function luckiest(rank: number, teams: number): string {
-  return `${rank === 1 ? "The luckiest" : `${ordinal(rank)} luckiest`} of ${teams}`;
-}
-
 export function M5({ card }: Props<CardOf<"M5">>) {
   const data = card.data;
   const over = data.opponents_over_projection;
@@ -150,31 +146,31 @@ export function M5({ card }: Props<CardOf<"M5">>) {
       </div>
       <Rows
         at={500}
-        label="The three luck factors on your rows: points against, your opponents against their projections, and your starts under projection"
+        label="Three luck factors, each with its rank from the luckiest"
         rows={[
           {
             key: "against",
             mark: "Points against",
-            name: "Scored against you",
-            sub: luckiest(data.points_against_rank, data.teams),
-            value: points(data.points_against),
+            name: points(data.points_against),
+            value: ordinal(data.points_against_rank),
           },
           {
             key: "opponents",
             mark: "Opponents against projection",
-            name: over < 0 ? "Under their projections" : "Over their projections",
-            sub: luckiest(data.opponents_rank, data.teams),
-            value: `${over < 0 ? "−" : "+"}${points(Math.abs(over))}`,
+            name: `${points(Math.abs(over))} ${over < 0 ? "under" : "over"}`,
+            value: ordinal(data.opponents_rank),
           },
           {
             key: "starts",
             mark: "Starts under projection",
-            name: `Of your ${data.starts} starts`,
-            sub: luckiest(data.starts_rank, data.teams),
-            value: String(data.starts_under),
+            name: `${data.starts_under} of ${data.starts}`,
+            value: ordinal(data.starts_rank),
           },
         ]}
       />
+      <p className="wr-list-key" {...m("fade", 1300)}>
+        Each rank of {data.teams} counts from the luckiest
+      </p>
     </Hero>
   );
 }

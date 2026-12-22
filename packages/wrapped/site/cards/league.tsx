@@ -369,13 +369,9 @@ export function L14({ card }: Props<CardOf<"L14">>) {
           mark: luckWord(row.rank, teams),
           lead: <TeamMark team={row.team} />,
           name: row.team.team,
-          sub: row.team.manager,
           value: ordinal(row.rank),
         }))}
       />
-      <p className="wr-list-key" {...m("fade", 1300)}>
-        Luck rank of {teams}: the 1st is the luckiest
-      </p>
     </Hero>
   );
 }

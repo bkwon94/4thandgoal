@@ -1330,16 +1330,19 @@
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(var(--u) * 3);
+  grid-template-rows: repeat(3, auto);
+  gap: 0 calc(var(--u) * 3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .wr-facts li {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 1);
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+  row-gap: calc(var(--u) * 1);
   min-width: 0;
   padding-top: calc(var(--u) * 3);
   border-top: 2px solid var(--line);
@@ -1353,7 +1356,13 @@
 }
 
 .wr-facts-name {
+  align-self: end;
   font-weight: 700;
+}
+
+.wr-card-in[data-id="M15"] .wr-vs-value {
+  font-size: calc(var(--u) * 30 * var(--fit));
+  line-height: 0.85;
 }
 
 .wr-facts-sub {
@@ -1368,7 +1377,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.wr-luck,
+.wr-luck {
+  justify-content: center;
+  gap: calc(var(--u) * 5);
+}
+
 .wr-grade {
   justify-content: space-evenly;
   gap: calc(var(--u) * 3);
@@ -1413,7 +1426,7 @@
 }
 
 .wr-grade-letter {
-  font-size: calc(var(--u) * 26 * var(--fit));
+  font-size: calc(var(--u) * 28 * var(--fit));
 }
 
 .wr-grade-rank {
@@ -1433,6 +1446,15 @@
 
 .wr-luck .wr-row {
   padding: calc(var(--u) * 2.6) 0;
+}
+
+.wr-card-in[data-id="L14"] .wr-row {
+  padding: calc(var(--u) * 2.4) 0;
+}
+
+.wr-card-in:is([data-id="L14"], [data-id="M5"], [data-id="M9"], [data-id="M15"])
+  :is(.wr-row-mark, .wr-row-sub, .wr-list-key, .wr-vs-note) {
+  font-size: max(16px, calc(var(--u) * 3.6));
 }
 
 .wr-grade .wr-row {

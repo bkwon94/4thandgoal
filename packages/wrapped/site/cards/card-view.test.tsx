@@ -126,8 +126,15 @@ describe("CardView", () => {
     expect(rank).toContain("Your luck rank");
     expect(rank).toContain("12th");
     expect(rank).toContain("of 12");
-    const values = [...container.querySelectorAll(".wr-row-value")].map((each) => each.textContent);
-    expect(values).toEqual(["1,486.50", "−57.46", "74"]);
+    const rows = [...container.querySelectorAll(".wr-row")].map((row) => [
+      row.querySelector(".wr-row-name")!.textContent,
+      row.querySelector(".wr-row-value")!.textContent,
+    ]);
+    expect(rows).toEqual([
+      ["1,486.50", "10th"],
+      ["57.46 under", "9th"],
+      ["74 of 126", "6th"],
+    ]);
     expect(container.querySelector(".wr-rows")!.textContent).not.toContain("schedule");
   });
 
