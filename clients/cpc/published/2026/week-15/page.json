@@ -1,0 +1,1618 @@
+{
+  "schema_version": 2,
+  "season": 2026,
+  "week": 15,
+  "edition": "playoff",
+  "dates": "Dec 17 – Dec 21, 2026",
+  "publish_date": "Tue Dec 22, 2026",
+  "teams": {
+    "1": {
+      "roster_id": 1,
+      "name": "The Blue Tent",
+      "owner": "tjhong0104",
+      "avatar_url": "https://sleepercdn.com/uploads/090ef5a064db7159671f14ab9f134d5c.jpg",
+      "wins": 17,
+      "losses": 11,
+      "points_for": 1502.2
+    },
+    "2": {
+      "roster_id": 2,
+      "name": "Bengals Buddies",
+      "owner": "wsh5022",
+      "avatar_url": "https://sleepercdn.com/uploads/e267fe364924cffdea12570f61c79c8d.jpg",
+      "wins": 17,
+      "losses": 11,
+      "points_for": 1471.68
+    },
+    "3": {
+      "roster_id": 3,
+      "name": "Lil Fridge",
+      "owner": "TeamJu",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/7572250c2fb084c434fed0e82229e183",
+      "wins": 21,
+      "losses": 7,
+      "points_for": 1615.02
+    },
+    "4": {
+      "roster_id": 4,
+      "name": "NFC Least",
+      "owner": "justinjjoo",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/578c6b253dd7b4bab45382e1af102204",
+      "wins": 7,
+      "losses": 21,
+      "points_for": 1313.69
+    },
+    "5": {
+      "roster_id": 5,
+      "name": "Teez Nuts",
+      "owner": "DumpsterFiresRUs",
+      "avatar_url": "https://sleepercdn.com/uploads/87d88257eb426ca699881fbb9fe8758c.jpg",
+      "wins": 18,
+      "losses": 10,
+      "points_for": 1593.51
+    },
+    "6": {
+      "roster_id": 6,
+      "name": "Bo Girds",
+      "owner": "bkwon",
+      "avatar_url": "https://sleepercdn.com/uploads/07bb6c8073ecdfa7326fe4f04bbf8983.jpg",
+      "wins": 13,
+      "losses": 15,
+      "points_for": 1537.57
+    },
+    "7": {
+      "roster_id": 7,
+      "name": "Immaculate Concepcion",
+      "owner": "bjpicard96",
+      "avatar_url": "https://sleepercdn.com/uploads/801f44c6516ea12096de19ed69975d95.jpg",
+      "wins": 9,
+      "losses": 19,
+      "points_for": 1300.73
+    },
+    "8": {
+      "roster_id": 8,
+      "name": "💿 🐑",
+      "owner": "jkwak03",
+      "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp",
+      "wins": 18,
+      "losses": 10,
+      "points_for": 1541.62
+    },
+    "9": {
+      "roster_id": 9,
+      "name": "Chili's Baby Back Gibbs",
+      "owner": "dkim475",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/d22e52781a5d7a94bcbf2aa70e748382",
+      "wins": 18,
+      "losses": 10,
+      "points_for": 1636.94
+    },
+    "10": {
+      "roster_id": 10,
+      "name": "Nico Collinsizer",
+      "owner": "steveekimm",
+      "avatar_url": "https://sleepercdn.com/avatars/thumbs/a374de4475aa0061603956504bd345d3",
+      "wins": 10,
+      "losses": 18,
+      "points_for": 1330.06
+    },
+    "11": {
+      "roster_id": 11,
+      "name": "Unsolicited Dak Picks",
+      "owner": "mkim120",
+      "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp",
+      "wins": 6,
+      "losses": 22,
+      "points_for": 1304.6
+    },
+    "12": {
+      "roster_id": 12,
+      "name": "Omarion Himpton",
+      "owner": "pdurkim",
+      "avatar_url": "https://sleepercdn.com/uploads/82f016b067c953a0114de9edf0f22849.jpg",
+      "wins": 14,
+      "losses": 14,
+      "points_for": 1514.01
+    }
+  },
+  "pick": null,
+  "motw": null,
+  "game_changer": {
+    "award": {
+      "key": "game_changer",
+      "line": {
+        "player_id": "WAS",
+        "name": "Washington Commanders",
+        "position": "DEF",
+        "nfl_team": "WAS",
+        "points": 13.3,
+        "projection": 8.37,
+        "season_avg": null,
+        "started": true,
+        "slot": "DEF",
+        "injury_status": null,
+        "injury_body_part": null
+      },
+      "roster_id": 7,
+      "matchup_id": 102,
+      "reason": "Washington Commanders scored 13.3 on a 8.37 projection, 4.93 over, for the higher score of a toilet bowl game, by 7.57 after a recent roster move."
+    },
+    "team": "Immaculate Concepcion"
+  },
+  "awards": [
+    {
+      "title": "Top Scorer",
+      "missing": false,
+      "player": "Josh Allen",
+      "player_id": "4984",
+      "points": 33.54,
+      "team": "Teez Nuts",
+      "projection": null
+    },
+    {
+      "title": "MVB · Most Valuable Benchwarmer",
+      "missing": false,
+      "player": "Fernando Mendoza",
+      "player_id": "13269",
+      "points": 28.96,
+      "team": "Bo Girds",
+      "projection": null
+    },
+    {
+      "title": "Underperformer",
+      "missing": false,
+      "player": "Drake London",
+      "player_id": "8112",
+      "points": 0.0,
+      "team": "Nico Collinsizer",
+      "projection": 15.01
+    },
+    {
+      "title": "Overachiever",
+      "missing": false,
+      "player": "DJ Moore",
+      "player_id": "4983",
+      "points": 26.3,
+      "team": "Teez Nuts",
+      "projection": 11.96
+    }
+  ],
+  "leaders": [
+    {
+      "position": "QB",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Josh Allen",
+          "player_id": "4984",
+          "nfl_team": "BUF",
+          "points": 33.54,
+          "team": "Teez Nuts"
+        },
+        {
+          "rank": 2,
+          "player": "Jordan Love",
+          "player_id": "6804",
+          "nfl_team": "GB",
+          "points": 27.3,
+          "team": "💿 🐑"
+        },
+        {
+          "rank": 3,
+          "player": "Brock Purdy",
+          "player_id": "8183",
+          "nfl_team": "SF",
+          "points": 23.58,
+          "team": "The Blue Tent"
+        },
+        {
+          "rank": 4,
+          "player": "Bo Nix",
+          "player_id": "11563",
+          "nfl_team": "DEN",
+          "points": 23.04,
+          "team": "Nico Collinsizer"
+        },
+        {
+          "rank": 5,
+          "player": "Joe Burrow",
+          "player_id": "6770",
+          "nfl_team": "CIN",
+          "points": 17.18,
+          "team": "Bengals Buddies"
+        }
+      ]
+    },
+    {
+      "position": "RB",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Chuba Hubbard",
+          "player_id": "7594",
+          "nfl_team": "CAR",
+          "points": 24.5,
+          "team": "Teez Nuts"
+        },
+        {
+          "rank": 2,
+          "player": "Kenneth Walker III",
+          "player_id": "8151",
+          "nfl_team": "KC",
+          "points": 24.3,
+          "team": "Bo Girds"
+        },
+        {
+          "rank": 3,
+          "player": "Blake Corum",
+          "player_id": "11586",
+          "nfl_team": "LAR",
+          "points": 22.4,
+          "team": "Bo Girds"
+        },
+        {
+          "rank": 4,
+          "player": "Sean Tucker",
+          "player_id": "9506",
+          "nfl_team": "TB",
+          "points": 21.3,
+          "team": "Immaculate Concepcion"
+        },
+        {
+          "rank": 5,
+          "player": "Braelon Allen",
+          "player_id": "11576",
+          "nfl_team": "NYJ",
+          "points": 19.1,
+          "team": "Immaculate Concepcion"
+        }
+      ]
+    },
+    {
+      "position": "WR",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "DJ Moore",
+          "player_id": "4983",
+          "nfl_team": "BUF",
+          "points": 26.3,
+          "team": "Teez Nuts"
+        },
+        {
+          "rank": 2,
+          "player": "Ja'Marr Chase",
+          "player_id": "7564",
+          "nfl_team": "CIN",
+          "points": 22.6,
+          "team": "Bengals Buddies"
+        },
+        {
+          "rank": 3,
+          "player": "Tee Higgins",
+          "player_id": "6801",
+          "nfl_team": "CIN",
+          "points": 18.6,
+          "team": "Teez Nuts"
+        },
+        {
+          "rank": 4,
+          "player": "Malik Nabers",
+          "player_id": "11632",
+          "nfl_team": "NYG",
+          "points": 18.4,
+          "team": "The Blue Tent"
+        },
+        {
+          "rank": 5,
+          "player": "Luther Burden III",
+          "player_id": "12519",
+          "nfl_team": "CHI",
+          "points": 18.2,
+          "team": "Omarion Himpton"
+        }
+      ]
+    },
+    {
+      "position": "TE",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Brock Bowers",
+          "player_id": "11604",
+          "nfl_team": "LV",
+          "points": 15.5,
+          "team": "The Blue Tent"
+        },
+        {
+          "rank": 2,
+          "player": "Harold Fannin Jr.",
+          "player_id": "12506",
+          "nfl_team": "CLE",
+          "points": 14.9,
+          "team": "Immaculate Concepcion"
+        },
+        {
+          "rank": 3,
+          "player": "Tommy Tremble",
+          "player_id": "7694",
+          "nfl_team": "CAR",
+          "points": 14.0,
+          "team": "Bengals Buddies"
+        },
+        {
+          "rank": 4,
+          "player": "T.J. Hockenson",
+          "player_id": "5844",
+          "nfl_team": "MIN",
+          "points": 12.2,
+          "team": "💿 🐑"
+        },
+        {
+          "rank": 5,
+          "player": "George Kittle",
+          "player_id": "4217",
+          "nfl_team": "SF",
+          "points": 11.8,
+          "team": "Omarion Himpton"
+        }
+      ]
+    },
+    {
+      "position": "DEF",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Washington Commanders",
+          "player_id": "WAS",
+          "nfl_team": "WAS",
+          "points": 13.3,
+          "team": "Immaculate Concepcion"
+        },
+        {
+          "rank": 2,
+          "player": "New York Jets",
+          "player_id": "NYJ",
+          "nfl_team": "NYJ",
+          "points": 12.35,
+          "team": "Nico Collinsizer"
+        },
+        {
+          "rank": 3,
+          "player": "Pittsburgh Steelers",
+          "player_id": "PIT",
+          "nfl_team": "PIT",
+          "points": 10.95,
+          "team": "The Blue Tent"
+        },
+        {
+          "rank": 4,
+          "player": "Green Bay Packers",
+          "player_id": "GB",
+          "nfl_team": "GB",
+          "points": 7.05,
+          "team": "Bo Girds"
+        },
+        {
+          "rank": 5,
+          "player": "Seattle Seahawks",
+          "player_id": "SEA",
+          "nfl_team": "SEA",
+          "points": 7.05,
+          "team": "Teez Nuts"
+        }
+      ]
+    }
+  ],
+  "trades": [],
+  "matchups": [
+    {
+      "id": 1,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 1,
+            "name": "The Blue Tent",
+            "owner": "tjhong0104",
+            "avatar_url": "https://sleepercdn.com/uploads/090ef5a064db7159671f14ab9f134d5c.jpg",
+            "wins": 17,
+            "losses": 11,
+            "points_for": 1502.2
+          },
+          "score": 134.93,
+          "top": {
+            "player_id": "8183",
+            "name": "Brock Purdy",
+            "position": "QB",
+            "nfl_team": "SF",
+            "points": 23.58,
+            "projection": 22.81,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 8,
+            "name": "💿 🐑",
+            "owner": "jkwak03",
+            "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp",
+            "wins": 18,
+            "losses": 10,
+            "points_for": 1541.62
+          },
+          "score": 94.75,
+          "top": {
+            "player_id": "6804",
+            "name": "Jordan Love",
+            "position": "QB",
+            "nfl_team": "GB",
+            "points": 27.3,
+            "projection": 22.81,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "The Blue Tent never trailed and rolled 💿 🐑 134.93 to 94.75 to move on in the winners bracket. CeeDee Lamb handed this side 3.1 points on a 16.19 projection in a playoff game. Carnell Tate was hurt in his game and is now listed Out, and Bijan Robinson is now listed Questionable."
+    },
+    {
+      "id": 2,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 5,
+            "name": "Teez Nuts",
+            "owner": "DumpsterFiresRUs",
+            "avatar_url": "https://sleepercdn.com/uploads/87d88257eb426ca699881fbb9fe8758c.jpg",
+            "wins": 18,
+            "losses": 10,
+            "points_for": 1593.51
+          },
+          "score": 133.09,
+          "top": {
+            "player_id": "4984",
+            "name": "Josh Allen",
+            "position": "QB",
+            "nfl_team": "BUF",
+            "points": 33.54,
+            "projection": 23.67,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 2,
+            "name": "Bengals Buddies",
+            "owner": "wsh5022",
+            "avatar_url": "https://sleepercdn.com/uploads/e267fe364924cffdea12570f61c79c8d.jpg",
+            "wins": 17,
+            "losses": 11,
+            "points_for": 1471.68
+          },
+          "score": 93.58,
+          "top": {
+            "player_id": "7564",
+            "name": "Ja'Marr Chase",
+            "position": "WR",
+            "nfl_team": "CIN",
+            "points": 22.6,
+            "projection": 16.94,
+            "season_avg": null,
+            "started": true,
+            "slot": "WR",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "Teez Nuts led from Thursday on and never let go, beating Bengals Buddies 133.09 to 93.58 to move on in the winners bracket. The losing side got 14 from new pickup Tommy Tremble and 6.2 from fellow recent add Josh Williams. From that same backfield, Zach Charbonnet is now listed Out and Jacory Croskey-Merritt is now listed Questionable."
+    },
+    {
+      "id": 101,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 6,
+            "name": "Bo Girds",
+            "owner": "bkwon",
+            "avatar_url": "https://sleepercdn.com/uploads/07bb6c8073ecdfa7326fe4f04bbf8983.jpg",
+            "wins": 13,
+            "losses": 15,
+            "points_for": 1537.57
+          },
+          "score": 117.55,
+          "top": {
+            "player_id": "8151",
+            "name": "Kenneth Walker III",
+            "position": "RB",
+            "nfl_team": "KC",
+            "points": 24.3,
+            "projection": 20.97,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 10,
+            "name": "Nico Collinsizer",
+            "owner": "steveekimm",
+            "avatar_url": "https://sleepercdn.com/avatars/thumbs/a374de4475aa0061603956504bd345d3",
+            "wins": 10,
+            "losses": 18,
+            "points_for": 1330.06
+          },
+          "score": 83.69,
+          "top": {
+            "player_id": "11563",
+            "name": "Bo Nix",
+            "position": "QB",
+            "nfl_team": "DEN",
+            "points": 23.04,
+            "projection": 16.75,
+            "season_avg": null,
+            "started": true,
+            "slot": "QB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "Bo Girds trailed after Saturday, grabbed the lead in the early Sunday games, never gave it back, and is safe with recent add Anthony Richardson Sr. at quarterback. Nico Collinsizer goes on toward last place with its namesake Nico Collins at 6.2 and Drake London, now listed Out (Concussion), at 0. The new pickups put up 12.35 from the Jets defense and 9.2 from Quentin Johnston, with Cade Otton along for the ride, and Deebo Samuel Sr. is now listed Questionable."
+    },
+    {
+      "id": 102,
+      "sides": [
+        {
+          "team": {
+            "roster_id": 7,
+            "name": "Immaculate Concepcion",
+            "owner": "bjpicard96",
+            "avatar_url": "https://sleepercdn.com/uploads/801f44c6516ea12096de19ed69975d95.jpg",
+            "wins": 9,
+            "losses": 19,
+            "points_for": 1300.73
+          },
+          "score": 109.56,
+          "top": {
+            "player_id": "9506",
+            "name": "Sean Tucker",
+            "position": "RB",
+            "nfl_team": "TB",
+            "points": 21.3,
+            "projection": 13.02,
+            "season_avg": null,
+            "started": true,
+            "slot": "RB",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": true,
+          "loser": false
+        },
+        {
+          "team": {
+            "roster_id": 12,
+            "name": "Omarion Himpton",
+            "owner": "pdurkim",
+            "avatar_url": "https://sleepercdn.com/uploads/82f016b067c953a0114de9edf0f22849.jpg",
+            "wins": 14,
+            "losses": 14,
+            "points_for": 1514.01
+          },
+          "score": 101.99,
+          "top": {
+            "player_id": "12519",
+            "name": "Luther Burden III",
+            "position": "WR",
+            "nfl_team": "CHI",
+            "points": 18.2,
+            "projection": 11.33,
+            "season_avg": null,
+            "started": true,
+            "slot": "WR",
+            "injury_status": null,
+            "injury_body_part": null
+          },
+          "winner": false,
+          "loser": true
+        }
+      ],
+      "is_pick": false,
+      "recap": "Omarion Himpton led by 35 after Saturday and still ended 7.57 behind, so they go on toward last place. Amon-Ra St. Brown blew it with 4.9 and is now listed Out with a ribs injury, while Cooper Kupp sat on the bench with 13.6. Mike Evans is now listed Out with an Achilles injury, and the new pickups Geno Smith, Ted Hurst III and the Washington Commanders all started in this one."
+    }
+  ],
+  "median": null,
+  "table": [
+    {
+      "standing": {
+        "rank": 1,
+        "roster_id": 3,
+        "wins": 21,
+        "losses": 7,
+        "points_for": 1615.02,
+        "in_playoffs": true,
+        "games_from_cut": 4,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 3,
+        "name": "Lil Fridge",
+        "owner": "TeamJu",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/7572250c2fb084c434fed0e82229e183",
+        "wins": 21,
+        "losses": 7,
+        "points_for": 1615.02
+      }
+    },
+    {
+      "standing": {
+        "rank": 2,
+        "roster_id": 9,
+        "wins": 18,
+        "losses": 10,
+        "points_for": 1635.94,
+        "in_playoffs": true,
+        "games_from_cut": 1,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 9,
+        "name": "Chili's Baby Back Gibbs",
+        "owner": "dkim475",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/d22e52781a5d7a94bcbf2aa70e748382",
+        "wins": 18,
+        "losses": 10,
+        "points_for": 1636.94
+      }
+    },
+    {
+      "standing": {
+        "rank": 3,
+        "roster_id": 5,
+        "wins": 18,
+        "losses": 10,
+        "points_for": 1593.51,
+        "in_playoffs": true,
+        "games_from_cut": 1,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 5,
+        "name": "Teez Nuts",
+        "owner": "DumpsterFiresRUs",
+        "avatar_url": "https://sleepercdn.com/uploads/87d88257eb426ca699881fbb9fe8758c.jpg",
+        "wins": 18,
+        "losses": 10,
+        "points_for": 1593.51
+      }
+    },
+    {
+      "standing": {
+        "rank": 4,
+        "roster_id": 8,
+        "wins": 18,
+        "losses": 10,
+        "points_for": 1542.62,
+        "in_playoffs": true,
+        "games_from_cut": 1,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 8,
+        "name": "💿 🐑",
+        "owner": "jkwak03",
+        "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp",
+        "wins": 18,
+        "losses": 10,
+        "points_for": 1541.62
+      }
+    },
+    {
+      "standing": {
+        "rank": 5,
+        "roster_id": 1,
+        "wins": 17,
+        "losses": 11,
+        "points_for": 1502.2,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 1,
+        "name": "The Blue Tent",
+        "owner": "tjhong0104",
+        "avatar_url": "https://sleepercdn.com/uploads/090ef5a064db7159671f14ab9f134d5c.jpg",
+        "wins": 17,
+        "losses": 11,
+        "points_for": 1502.2
+      }
+    },
+    {
+      "standing": {
+        "rank": 6,
+        "roster_id": 2,
+        "wins": 17,
+        "losses": 11,
+        "points_for": 1471.68,
+        "in_playoffs": true,
+        "games_from_cut": 0,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 2,
+        "name": "Bengals Buddies",
+        "owner": "wsh5022",
+        "avatar_url": "https://sleepercdn.com/uploads/e267fe364924cffdea12570f61c79c8d.jpg",
+        "wins": 17,
+        "losses": 11,
+        "points_for": 1471.68
+      }
+    },
+    {
+      "standing": {
+        "rank": 7,
+        "roster_id": 12,
+        "wins": 14,
+        "losses": 14,
+        "points_for": 1514.11,
+        "in_playoffs": false,
+        "games_from_cut": -3,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 12,
+        "name": "Omarion Himpton",
+        "owner": "pdurkim",
+        "avatar_url": "https://sleepercdn.com/uploads/82f016b067c953a0114de9edf0f22849.jpg",
+        "wins": 14,
+        "losses": 14,
+        "points_for": 1514.01
+      }
+    },
+    {
+      "standing": {
+        "rank": 8,
+        "roster_id": 6,
+        "wins": 13,
+        "losses": 15,
+        "points_for": 1537.57,
+        "in_playoffs": false,
+        "games_from_cut": -4,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 6,
+        "name": "Bo Girds",
+        "owner": "bkwon",
+        "avatar_url": "https://sleepercdn.com/uploads/07bb6c8073ecdfa7326fe4f04bbf8983.jpg",
+        "wins": 13,
+        "losses": 15,
+        "points_for": 1537.57
+      }
+    },
+    {
+      "standing": {
+        "rank": 9,
+        "roster_id": 10,
+        "wins": 10,
+        "losses": 18,
+        "points_for": 1330.06,
+        "in_playoffs": false,
+        "games_from_cut": -7,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 10,
+        "name": "Nico Collinsizer",
+        "owner": "steveekimm",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/a374de4475aa0061603956504bd345d3",
+        "wins": 10,
+        "losses": 18,
+        "points_for": 1330.06
+      }
+    },
+    {
+      "standing": {
+        "rank": 10,
+        "roster_id": 7,
+        "wins": 9,
+        "losses": 19,
+        "points_for": 1300.73,
+        "in_playoffs": false,
+        "games_from_cut": -8,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 7,
+        "name": "Immaculate Concepcion",
+        "owner": "bjpicard96",
+        "avatar_url": "https://sleepercdn.com/uploads/801f44c6516ea12096de19ed69975d95.jpg",
+        "wins": 9,
+        "losses": 19,
+        "points_for": 1300.73
+      }
+    },
+    {
+      "standing": {
+        "rank": 11,
+        "roster_id": 4,
+        "wins": 7,
+        "losses": 21,
+        "points_for": 1313.69,
+        "in_playoffs": false,
+        "games_from_cut": -10,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 4,
+        "name": "NFC Least",
+        "owner": "justinjjoo",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/578c6b253dd7b4bab45382e1af102204",
+        "wins": 7,
+        "losses": 21,
+        "points_for": 1313.69
+      }
+    },
+    {
+      "standing": {
+        "rank": 12,
+        "roster_id": 11,
+        "wins": 6,
+        "losses": 22,
+        "points_for": 1304.6,
+        "in_playoffs": false,
+        "games_from_cut": -11,
+        "schedule_strength": null,
+        "strength_rank": null
+      },
+      "team": {
+        "roster_id": 11,
+        "name": "Unsolicited Dak Picks",
+        "owner": "mkim120",
+        "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp",
+        "wins": 6,
+        "losses": 22,
+        "points_for": 1304.6
+      }
+    }
+  ],
+  "next": [
+    {
+      "a": {
+        "roster_id": 1,
+        "name": "The Blue Tent",
+        "owner": "tjhong0104",
+        "avatar_url": "https://sleepercdn.com/uploads/090ef5a064db7159671f14ab9f134d5c.jpg",
+        "wins": 17,
+        "losses": 11,
+        "points_for": 1502.2,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 3,
+        "name": "Lil Fridge",
+        "owner": "TeamJu",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/7572250c2fb084c434fed0e82229e183",
+        "wins": 21,
+        "losses": 7,
+        "points_for": 1615.02,
+        "byes": []
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 5,
+        "name": "Teez Nuts",
+        "owner": "DumpsterFiresRUs",
+        "avatar_url": "https://sleepercdn.com/uploads/87d88257eb426ca699881fbb9fe8758c.jpg",
+        "wins": 18,
+        "losses": 10,
+        "points_for": 1593.51,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 9,
+        "name": "Chili's Baby Back Gibbs",
+        "owner": "dkim475",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/d22e52781a5d7a94bcbf2aa70e748382",
+        "wins": 18,
+        "losses": 10,
+        "points_for": 1636.94,
+        "byes": []
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 2,
+        "name": "Bengals Buddies",
+        "owner": "wsh5022",
+        "avatar_url": "https://sleepercdn.com/uploads/e267fe364924cffdea12570f61c79c8d.jpg",
+        "wins": 17,
+        "losses": 11,
+        "points_for": 1471.68,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 8,
+        "name": "💿 🐑",
+        "owner": "jkwak03",
+        "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp",
+        "wins": 18,
+        "losses": 10,
+        "points_for": 1541.62,
+        "byes": []
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 11,
+        "name": "Unsolicited Dak Picks",
+        "owner": "mkim120",
+        "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp",
+        "wins": 6,
+        "losses": 22,
+        "points_for": 1304.6,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 12,
+        "name": "Omarion Himpton",
+        "owner": "pdurkim",
+        "avatar_url": "https://sleepercdn.com/uploads/82f016b067c953a0114de9edf0f22849.jpg",
+        "wins": 14,
+        "losses": 14,
+        "points_for": 1514.01,
+        "byes": []
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 4,
+        "name": "NFC Least",
+        "owner": "justinjjoo",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/578c6b253dd7b4bab45382e1af102204",
+        "wins": 7,
+        "losses": 21,
+        "points_for": 1313.69,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 10,
+        "name": "Nico Collinsizer",
+        "owner": "steveekimm",
+        "avatar_url": "https://sleepercdn.com/avatars/thumbs/a374de4475aa0061603956504bd345d3",
+        "wins": 10,
+        "losses": 18,
+        "points_for": 1330.06,
+        "byes": []
+      },
+      "must_watch": false,
+      "reason": null
+    },
+    {
+      "a": {
+        "roster_id": 6,
+        "name": "Bo Girds",
+        "owner": "bkwon",
+        "avatar_url": "https://sleepercdn.com/uploads/07bb6c8073ecdfa7326fe4f04bbf8983.jpg",
+        "wins": 13,
+        "losses": 15,
+        "points_for": 1537.57,
+        "byes": []
+      },
+      "b": {
+        "roster_id": 7,
+        "name": "Immaculate Concepcion",
+        "owner": "bjpicard96",
+        "avatar_url": "https://sleepercdn.com/uploads/801f44c6516ea12096de19ed69975d95.jpg",
+        "wins": 9,
+        "losses": 19,
+        "points_for": 1300.73,
+        "byes": []
+      },
+      "must_watch": false,
+      "reason": null
+    }
+  ],
+  "blurbs": {
+    "recap_1": "The Blue Tent never trailed and rolled 💿 🐑 134.93 to 94.75 to move on in the winners bracket. CeeDee Lamb handed this side 3.1 points on a 16.19 projection in a playoff game. Carnell Tate was hurt in his game and is now listed Out, and Bijan Robinson is now listed Questionable.",
+    "recap_2": "Teez Nuts led from Thursday on and never let go, beating Bengals Buddies 133.09 to 93.58 to move on in the winners bracket. The losing side got 14 from new pickup Tommy Tremble and 6.2 from fellow recent add Josh Williams. From that same backfield, Zach Charbonnet is now listed Out and Jacory Croskey-Merritt is now listed Questionable.",
+    "recap_101": "Bo Girds trailed after Saturday, grabbed the lead in the early Sunday games, never gave it back, and is safe with recent add Anthony Richardson Sr. at quarterback. Nico Collinsizer goes on toward last place with its namesake Nico Collins at 6.2 and Drake London, now listed Out (Concussion), at 0. The new pickups put up 12.35 from the Jets defense and 9.2 from Quentin Johnston, with Cade Otton along for the ride, and Deebo Samuel Sr. is now listed Questionable.",
+    "recap_102": "Omarion Himpton led by 35 after Saturday and still ended 7.57 behind, so they go on toward last place. Amon-Ra St. Brown blew it with 4.9 and is now listed Out with a ribs injury, while Cooper Kupp sat on the bench with 13.6. Mike Evans is now listed Out with an Achilles injury, and the new pickups Geno Smith, Ted Hurst III and the Washington Commanders all started in this one.",
+    "game_changer": "The Washington Commanders defense, a recent add in week 15, scored 13.3. That outscored the 7.57 margin on its own, so Immaculate Concepcion is safe and Omarion Himpton goes on toward last place. It ranked 1st of 8 among started defenses this week. Free agency delivers.",
+    "awards": "Teez Nuts got the week's top score from Josh Allen at 33.54, and DJ Moore cleared his projection by 14.34. Drake London posted a 0 for Nico Collinsizer, last of 26 started receivers. Not a typo. Tommy Tremble, the new pickup for Bengals Buddies, scored 14 on an 8.58 projection.",
+    "position_leaders": "Teez Nuts swept the top spot at quarterback, running back, and receiver, with Josh Allen leading every started QB at 33.54 and Chuba Hubbard and DJ Moore topping their positions. Bo Girds owned the next rungs at running back, with Kenneth Walker III at 24.3 and Blake Corum at 22.4. Malik Nabers had the biggest share of his team's targets and air yards among started WRs and still finished 4th at 18.4. Brock Bowers led all started tight ends in points and in his share of his team's targets and air yards.",
+    "next_week": "Lil Fridge, the 1 seed at 21-7, gets The Blue Tent in one semifinal, and the winner goes to the final. The other semifinal pits Chili's Baby Back Gibbs against Teez Nuts, both sitting at 18-10. Down in the toilet bowl, Unsolicited Dak Picks, 6-22, face Omarion Himpton, 14-14, and the lower score keeps sliding toward last place. NFC Least, 7-21, draws Nico Collinsizer, 10-18, with the same trapdoor waiting. Whoever finishes last pays $50 for the privilege. GB at CHI shapes up as a shootout, and 💿 🐑 has Jordan Love and Rome Odunze in it."
+  },
+  "avatars": {
+    "1": "avatars/1.jpg",
+    "2": "avatars/2.jpg",
+    "3": "avatars/3.jpg",
+    "4": "avatars/4.jpg",
+    "5": "avatars/5.jpg",
+    "6": "avatars/6.jpg",
+    "7": "avatars/7.jpg",
+    "8": "avatars/8.webp",
+    "9": "avatars/9.jpg",
+    "10": "avatars/10.jpg",
+    "11": "avatars/11.webp",
+    "12": "avatars/12.jpg"
+  },
+  "headshots": {
+    "WAS": "headshots/WAS.png",
+    "4984": "headshots/4984.png",
+    "13269": "headshots/13269.png",
+    "8112": "headshots/8112.png",
+    "4983": "headshots/4983.png",
+    "6804": "headshots/6804.png",
+    "8183": "headshots/8183.png",
+    "11563": "headshots/11563.png",
+    "6770": "headshots/6770.png",
+    "7594": "headshots/7594.png",
+    "8151": "headshots/8151.png",
+    "11586": "headshots/11586.png",
+    "9506": "headshots/9506.png",
+    "11576": "headshots/11576.png",
+    "7564": "headshots/7564.png",
+    "6801": "headshots/6801.png",
+    "11632": "headshots/11632.png",
+    "12519": "headshots/12519.png",
+    "11604": "headshots/11604.png",
+    "12506": "headshots/12506.png",
+    "7694": "headshots/7694.png",
+    "5844": "headshots/5844.png",
+    "4217": "headshots/4217.png",
+    "NYJ": "headshots/NYJ.png",
+    "PIT": "headshots/PIT.png",
+    "GB": "headshots/GB.png",
+    "SEA": "headshots/SEA.png"
+  },
+  "summary": "Week 15 · Playoffs, round 1",
+  "bracket": {
+    "winners": [
+      {
+        "round": 1,
+        "week": 15,
+        "byes": [
+          {
+            "team": {
+              "roster_id": 3,
+              "name": "Lil Fridge",
+              "owner": "TeamJu",
+              "avatar_url": "https://sleepercdn.com/avatars/thumbs/7572250c2fb084c434fed0e82229e183",
+              "wins": 21,
+              "losses": 7,
+              "points_for": 1615.02
+            },
+            "seed": 1
+          },
+          {
+            "team": {
+              "roster_id": 9,
+              "name": "Chili's Baby Back Gibbs",
+              "owner": "dkim475",
+              "avatar_url": "https://sleepercdn.com/avatars/thumbs/d22e52781a5d7a94bcbf2aa70e748382",
+              "wins": 18,
+              "losses": 10,
+              "points_for": 1636.94
+            },
+            "seed": 2
+          }
+        ],
+        "games": [
+          {
+            "id": 1,
+            "round": 1,
+            "week": 15,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 8,
+                "name": "💿 🐑",
+                "owner": "jkwak03",
+                "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp",
+                "wins": 18,
+                "losses": 10,
+                "points_for": 1541.62
+              },
+              "seed": 4,
+              "score": 94.75
+            },
+            "b": {
+              "team": {
+                "roster_id": 1,
+                "name": "The Blue Tent",
+                "owner": "tjhong0104",
+                "avatar_url": "https://sleepercdn.com/uploads/090ef5a064db7159671f14ab9f134d5c.jpg",
+                "wins": 17,
+                "losses": 11,
+                "points_for": 1502.2
+              },
+              "seed": 5,
+              "score": 134.93
+            },
+            "goes_on": 1,
+            "source": "scores",
+            "recap": "The Blue Tent never trailed and rolled 💿 🐑 134.93 to 94.75 to move on in the winners bracket. CeeDee Lamb handed this side 3.1 points on a 16.19 projection in a playoff game. Carnell Tate was hurt in his game and is now listed Out, and Bijan Robinson is now listed Questionable."
+          },
+          {
+            "id": 2,
+            "round": 1,
+            "week": 15,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 2,
+                "name": "Bengals Buddies",
+                "owner": "wsh5022",
+                "avatar_url": "https://sleepercdn.com/uploads/e267fe364924cffdea12570f61c79c8d.jpg",
+                "wins": 17,
+                "losses": 11,
+                "points_for": 1471.68
+              },
+              "seed": 6,
+              "score": 93.58
+            },
+            "b": {
+              "team": {
+                "roster_id": 5,
+                "name": "Teez Nuts",
+                "owner": "DumpsterFiresRUs",
+                "avatar_url": "https://sleepercdn.com/uploads/87d88257eb426ca699881fbb9fe8758c.jpg",
+                "wins": 18,
+                "losses": 10,
+                "points_for": 1593.51
+              },
+              "seed": 3,
+              "score": 133.09
+            },
+            "goes_on": 5,
+            "source": "scores",
+            "recap": "Teez Nuts led from Thursday on and never let go, beating Bengals Buddies 133.09 to 93.58 to move on in the winners bracket. The losing side got 14 from new pickup Tommy Tremble and 6.2 from fellow recent add Josh Williams. From that same backfield, Zach Charbonnet is now listed Out and Jacory Croskey-Merritt is now listed Questionable."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "week": 16,
+        "byes": [],
+        "games": [
+          {
+            "id": 3,
+            "round": 2,
+            "week": 16,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 3,
+                "name": "Lil Fridge",
+                "owner": "TeamJu",
+                "avatar_url": "https://sleepercdn.com/avatars/thumbs/7572250c2fb084c434fed0e82229e183",
+                "wins": 21,
+                "losses": 7,
+                "points_for": 1615.02
+              },
+              "seed": 1,
+              "score": null
+            },
+            "b": {
+              "team": {
+                "roster_id": 1,
+                "name": "The Blue Tent",
+                "owner": "tjhong0104",
+                "avatar_url": "https://sleepercdn.com/uploads/090ef5a064db7159671f14ab9f134d5c.jpg",
+                "wins": 17,
+                "losses": 11,
+                "points_for": 1502.2
+              },
+              "seed": 5,
+              "score": null
+            },
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          },
+          {
+            "id": 4,
+            "round": 2,
+            "week": 16,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 9,
+                "name": "Chili's Baby Back Gibbs",
+                "owner": "dkim475",
+                "avatar_url": "https://sleepercdn.com/avatars/thumbs/d22e52781a5d7a94bcbf2aa70e748382",
+                "wins": 18,
+                "losses": 10,
+                "points_for": 1636.94
+              },
+              "seed": 2,
+              "score": null
+            },
+            "b": {
+              "team": {
+                "roster_id": 5,
+                "name": "Teez Nuts",
+                "owner": "DumpsterFiresRUs",
+                "avatar_url": "https://sleepercdn.com/uploads/87d88257eb426ca699881fbb9fe8758c.jpg",
+                "wins": 18,
+                "losses": 10,
+                "points_for": 1593.51
+              },
+              "seed": 3,
+              "score": null
+            },
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          },
+          {
+            "id": 5,
+            "round": 2,
+            "week": 16,
+            "place": 5,
+            "a": {
+              "team": {
+                "roster_id": 8,
+                "name": "💿 🐑",
+                "owner": "jkwak03",
+                "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp",
+                "wins": 18,
+                "losses": 10,
+                "points_for": 1541.62
+              },
+              "seed": 4,
+              "score": null
+            },
+            "b": {
+              "team": {
+                "roster_id": 2,
+                "name": "Bengals Buddies",
+                "owner": "wsh5022",
+                "avatar_url": "https://sleepercdn.com/uploads/e267fe364924cffdea12570f61c79c8d.jpg",
+                "wins": 17,
+                "losses": 11,
+                "points_for": 1471.68
+              },
+              "seed": 6,
+              "score": null
+            },
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "week": 17,
+        "byes": [],
+        "games": [
+          {
+            "id": 6,
+            "round": 3,
+            "week": 17,
+            "place": 1,
+            "a": null,
+            "b": null,
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          },
+          {
+            "id": 7,
+            "round": 3,
+            "week": 17,
+            "place": 3,
+            "a": null,
+            "b": null,
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          }
+        ]
+      }
+    ],
+    "losers": [
+      {
+        "round": 1,
+        "week": 15,
+        "byes": [
+          {
+            "team": {
+              "roster_id": 4,
+              "name": "NFC Least",
+              "owner": "justinjjoo",
+              "avatar_url": "https://sleepercdn.com/avatars/thumbs/578c6b253dd7b4bab45382e1af102204",
+              "wins": 7,
+              "losses": 21,
+              "points_for": 1313.69
+            },
+            "seed": 11
+          },
+          {
+            "team": {
+              "roster_id": 11,
+              "name": "Unsolicited Dak Picks",
+              "owner": "mkim120",
+              "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp",
+              "wins": 6,
+              "losses": 22,
+              "points_for": 1304.6
+            },
+            "seed": 12
+          }
+        ],
+        "games": [
+          {
+            "id": 101,
+            "round": 1,
+            "week": 15,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 10,
+                "name": "Nico Collinsizer",
+                "owner": "steveekimm",
+                "avatar_url": "https://sleepercdn.com/avatars/thumbs/a374de4475aa0061603956504bd345d3",
+                "wins": 10,
+                "losses": 18,
+                "points_for": 1330.06
+              },
+              "seed": 9,
+              "score": 83.69
+            },
+            "b": {
+              "team": {
+                "roster_id": 6,
+                "name": "Bo Girds",
+                "owner": "bkwon",
+                "avatar_url": "https://sleepercdn.com/uploads/07bb6c8073ecdfa7326fe4f04bbf8983.jpg",
+                "wins": 13,
+                "losses": 15,
+                "points_for": 1537.57
+              },
+              "seed": 8,
+              "score": 117.55
+            },
+            "goes_on": 10,
+            "source": "scores",
+            "recap": "Bo Girds trailed after Saturday, grabbed the lead in the early Sunday games, never gave it back, and is safe with recent add Anthony Richardson Sr. at quarterback. Nico Collinsizer goes on toward last place with its namesake Nico Collins at 6.2 and Drake London, now listed Out (Concussion), at 0. The new pickups put up 12.35 from the Jets defense and 9.2 from Quentin Johnston, with Cade Otton along for the ride, and Deebo Samuel Sr. is now listed Questionable."
+          },
+          {
+            "id": 102,
+            "round": 1,
+            "week": 15,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 12,
+                "name": "Omarion Himpton",
+                "owner": "pdurkim",
+                "avatar_url": "https://sleepercdn.com/uploads/82f016b067c953a0114de9edf0f22849.jpg",
+                "wins": 14,
+                "losses": 14,
+                "points_for": 1514.01
+              },
+              "seed": 7,
+              "score": 101.99
+            },
+            "b": {
+              "team": {
+                "roster_id": 7,
+                "name": "Immaculate Concepcion",
+                "owner": "bjpicard96",
+                "avatar_url": "https://sleepercdn.com/uploads/801f44c6516ea12096de19ed69975d95.jpg",
+                "wins": 9,
+                "losses": 19,
+                "points_for": 1300.73
+              },
+              "seed": 10,
+              "score": 109.56
+            },
+            "goes_on": 12,
+            "source": "scores",
+            "recap": "Omarion Himpton led by 35 after Saturday and still ended 7.57 behind, so they go on toward last place. Amon-Ra St. Brown blew it with 4.9 and is now listed Out with a ribs injury, while Cooper Kupp sat on the bench with 13.6. Mike Evans is now listed Out with an Achilles injury, and the new pickups Geno Smith, Ted Hurst III and the Washington Commanders all started in this one."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "week": 16,
+        "byes": [],
+        "games": [
+          {
+            "id": 103,
+            "round": 2,
+            "week": 16,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 12,
+                "name": "Omarion Himpton",
+                "owner": "pdurkim",
+                "avatar_url": "https://sleepercdn.com/uploads/82f016b067c953a0114de9edf0f22849.jpg",
+                "wins": 14,
+                "losses": 14,
+                "points_for": 1514.01
+              },
+              "seed": 7,
+              "score": null
+            },
+            "b": {
+              "team": {
+                "roster_id": 11,
+                "name": "Unsolicited Dak Picks",
+                "owner": "mkim120",
+                "avatar_url": "https://sleepercdn.com/images/v4/avatars/avatar_default_blue.webp",
+                "wins": 6,
+                "losses": 22,
+                "points_for": 1304.6
+              },
+              "seed": 12,
+              "score": null
+            },
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          },
+          {
+            "id": 104,
+            "round": 2,
+            "week": 16,
+            "place": null,
+            "a": {
+              "team": {
+                "roster_id": 10,
+                "name": "Nico Collinsizer",
+                "owner": "steveekimm",
+                "avatar_url": "https://sleepercdn.com/avatars/thumbs/a374de4475aa0061603956504bd345d3",
+                "wins": 10,
+                "losses": 18,
+                "points_for": 1330.06
+              },
+              "seed": 9,
+              "score": null
+            },
+            "b": {
+              "team": {
+                "roster_id": 4,
+                "name": "NFC Least",
+                "owner": "justinjjoo",
+                "avatar_url": "https://sleepercdn.com/avatars/thumbs/578c6b253dd7b4bab45382e1af102204",
+                "wins": 7,
+                "losses": 21,
+                "points_for": 1313.69
+              },
+              "seed": 11,
+              "score": null
+            },
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          },
+          {
+            "id": 105,
+            "round": 2,
+            "week": 16,
+            "place": 5,
+            "a": {
+              "team": {
+                "roster_id": 6,
+                "name": "Bo Girds",
+                "owner": "bkwon",
+                "avatar_url": "https://sleepercdn.com/uploads/07bb6c8073ecdfa7326fe4f04bbf8983.jpg",
+                "wins": 13,
+                "losses": 15,
+                "points_for": 1537.57
+              },
+              "seed": 8,
+              "score": null
+            },
+            "b": {
+              "team": {
+                "roster_id": 7,
+                "name": "Immaculate Concepcion",
+                "owner": "bjpicard96",
+                "avatar_url": "https://sleepercdn.com/uploads/801f44c6516ea12096de19ed69975d95.jpg",
+                "wins": 9,
+                "losses": 19,
+                "points_for": 1300.73
+              },
+              "seed": 10,
+              "score": null
+            },
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "week": 17,
+        "byes": [],
+        "games": [
+          {
+            "id": 106,
+            "round": 3,
+            "week": 17,
+            "place": 1,
+            "a": null,
+            "b": null,
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          },
+          {
+            "id": 107,
+            "round": 3,
+            "week": 17,
+            "place": 3,
+            "a": null,
+            "b": null,
+            "goes_on": null,
+            "source": "open",
+            "recap": null
+          }
+        ]
+      }
+    ]
+  },
+  "fees": {
+    "last_place": 50,
+    "second_last_place": 25,
+    "owed": []
+  }
+}
