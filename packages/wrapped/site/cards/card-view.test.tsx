@@ -128,7 +128,7 @@ describe("CardView", () => {
     expect(rank).toContain("of 12");
     const values = [...container.querySelectorAll(".wr-row-value")].map((each) => each.textContent);
     expect(values).toEqual(["1,486.50", "−57.46", "74"]);
-    expect(container.textContent).not.toContain("schedule");
+    expect(container.querySelector(".wr-rows")!.textContent).not.toContain("schedule");
   });
 
   it("shows the draft grade of dkim475 with its 2 best and its 2 worst picks, each with a headshot", () => {

@@ -517,9 +517,9 @@
       },
       {
         "id": "L9",
-        "title": "The draft",
-        "text": "A steal: Mr. Steinfeld & Sons drafted Chris Olave for $3. He was WR40 by price and WR6 by points, with 219 points. He was traded away.",
-        "template": true,
+        "title": "Draft day, from A to F",
+        "text": "To Infinity and Bijan earned the A. Mr. Steinfeld & Sons paid $3 for Chris Olave. He finished as WR6.",
+        "template": false,
         "data": {
           "draft_type": "auction",
           "steals": [
@@ -999,9 +999,9 @@
       },
       {
         "id": "L14",
-        "title": "The luck of the league",
-        "text": "Super Lamario Bros was the luckiest team in the league, 1st of 12 in the luck rank.",
-        "template": true,
+        "title": "The way the ball bounced",
+        "text": "Super Lamario Bros finished 1st of 12 in the luck rank. Woody's World finished 12th. They played on through every bad bounce.",
+        "template": false,
         "data": {
           "teams": 12,
           "rows": [
@@ -1046,9 +1046,9 @@
       },
       {
         "id": "L13",
-        "title": "The awards",
-        "text": "Each of the 12 managers takes one title: the stat that set the team furthest from the league average.",
-        "template": true,
+        "title": "Every manager gets a title",
+        "text": "The 2025 season is over. Now, the awards. 12 managers, and each takes the title for the stat that set the team furthest from the league average.",
+        "template": false,
         "data": [
           {
             "team": {
@@ -1454,9 +1454,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "Pukachu was 7th of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "The schedule you never had",
+          "text": "You finished 7th of 12 in the luck rank. With the schedule of toot toot, you would have gone 10-4. That road belonged to another team.",
+          "template": false,
           "data": {
             "rank": 7,
             "teams": 12,
@@ -1771,9 +1771,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: Pukachu got the draft grade A, 2nd of 12. Its picks scored 363.01 more starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "An A on draft day",
+          "text": "Your draft ranked 2nd of 12. You paid $20 for Jaxon Smith-Njigba. He gave you 289 starter points. That is a draft to remember.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "A",
@@ -2613,9 +2613,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "To Infinity and Bijan was 8th of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "Same scores, a different schedule",
+          "text": "You finished 8th of 12 in the luck rank. With the schedule of Lieutenant Dan's Legs, you go 11-3. With the schedule of Hooked on BoNix, 7-7.",
+          "template": false,
           "data": {
             "rank": 8,
             "teams": 12,
@@ -2819,9 +2819,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: To Infinity and Bijan got the draft grade A, 1st of 12. Its picks scored 527.03 more starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "The best draft in the room",
+          "text": "Grade A, 1st of 12. You paid $7 for Patrick Mahomes, and he scored 282.12 starter points. Tyreek Hill, at $30, gave you 33.3.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "A",
@@ -2892,8 +2892,8 @@
         },
         {
           "id": "M10",
-          "title": "Working the wire",
-          "text": "You made 24 adds and won 12 waiver bids. Hunter Henry arrived in week 3 as a free agent. He gave you 67.6 starter points.",
+          "title": "The one that got away",
+          "text": "Week 3. Hunter Henry arrived as a free agent and gave you 67.6 starter points. Week 7. You dropped Seattle Seahawks, then watched 106 land for Pukachu.",
           "template": false,
           "data": {
             "adds": 24,
@@ -2985,7 +2985,7 @@
                   "player_id": "6149",
                   "name": "Darius Slayton",
                   "position": "WR",
-                  "nfl_team": null
+                  "nfl_team": "MIN"
                 },
                 "week": 4,
                 "bid": 20,
@@ -3655,9 +3655,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "toot toot was 10th of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "The breaks went elsewhere",
+          "text": "You finished 10th of 12 in the luck rank. With the schedule of Hooked on BoNix, you would have gone 8-6. That schedule was never yours.",
+          "template": false,
           "data": {
             "rank": 10,
             "teams": 12,
@@ -3880,9 +3880,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: toot toot got the draft grade D, 10th of 12. Its picks scored 236.93 fewer starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "The $2 pick that delivered",
+          "text": "You paid $50 for Bucky Irving and got 62.5 starter points. Jaylen Warren went for $2. He gave you 169.3. The draft grade was a D.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "D",
@@ -4757,9 +4757,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "Mr. Steinfeld & Sons was 9th of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "The schedule you never had",
+          "text": "Your scores earned 8.73 wins, and you won 8. With the schedule of Lieutenant Dan's Legs, you would have gone 10-4. Same scores, different season.",
+          "template": false,
           "data": {
             "rank": 9,
             "teams": 12,
@@ -5029,9 +5029,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: Mr. Steinfeld & Sons got the draft grade B, 4th of 12. Its picks scored 111.93 more starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "Josh Allen was the right call",
+          "text": "You paid $30, and he scored 374.62 starter points. Chase Brown went for $52 and gave you 72.4. The draft still earned a B, 4th of 12.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "B",
@@ -6021,9 +6021,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "Lieutenant Dan's Legs was 2nd of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "Fortune leaned your way",
+          "text": "You finished 2nd of 12 in the luck rank. With the schedule of Super Lamario Bros, you'd have gone 10-4. With the schedule of Pukachu, 5-9.",
+          "template": false,
           "data": {
             "rank": 2,
             "teams": 12,
@@ -6187,9 +6187,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: Lieutenant Dan's Legs got the draft grade C, 7th of 12. Its picks scored 117.73 fewer starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "The $10 pick that paid off",
+          "text": "Zay Flowers, for $10, gave you 172.5 starter points. Justin Jefferson, for $74, gave you 32.4. The draft grade was a C.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "C",
@@ -7099,9 +7099,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "Super Lamario Bros was 1st of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "The breaks went your way",
+          "text": "You finished 1st of 12 in the luck rank. Your opponents scored 190.13 points under their projections. Week after week, the door stayed open.",
+          "template": false,
           "data": {
             "rank": 1,
             "teams": 12,
@@ -7511,9 +7511,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: Super Lamario Bros got the draft grade C, 6th of 12. Its picks scored 7.31 more starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "The $33 that ran deep",
+          "text": "You paid $33 for James Cook III. He gave you 284.2 starter points. Kenneth Walker III, for $35, gave you 32.9. The draft grade: C.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "C",
@@ -8780,9 +8780,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "Hooked on BoNix was 6th of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "Same scores, a different schedule",
+          "text": "With the schedule of Pukachu, you go 7-7. With the schedule of To Infinity and Bijan, you go 3-11. You won 5.",
+          "template": false,
           "data": {
             "rank": 6,
             "teams": 12,
@@ -8950,9 +8950,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: Hooked on BoNix got the draft grade D, 9th of 12. Its picks scored 159.22 fewer starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "London answered the call",
+          "text": "You paid $39 for Drake London, and he gave you 152.1 starter points. Jayden Daniels, for $27, gave you 97.34. The draft grade: D.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "D",
@@ -9871,9 +9871,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "Tet2 Holiday was 4th of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "The schedule leaned your way",
+          "text": "Your scores earned 7.36 wins if you played everyone. You won 8. With the schedule of toot toot, you go 6-8.",
+          "template": false,
           "data": {
             "rank": 4,
             "teams": 12,
@@ -10059,9 +10059,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: Tet2 Holiday got the draft grade B, 3rd of 12. Its picks scored 177.9 more starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "The $46 that paid off",
+          "text": "You paid $46 for Jonathan Taylor. He gave you 334.4 starter points. De'Von Achane, for $44, gave you 49.8. Your draft grade: B.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "B",
@@ -11007,9 +11007,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "Woody's World was 12th of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "The breaks went elsewhere",
+          "text": "You finished 12th of 12 in the luck rank. With the schedule of Tet2 Holiday, you would have gone 10-4. You had to play your own.",
+          "template": false,
           "data": {
             "rank": 12,
             "teams": 12,
@@ -11431,9 +11431,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: Woody's World got the draft grade F, 11th of 12. Its picks scored 266.31 fewer starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "One pick stood tall",
+          "text": "You paid $64 for Christian McCaffrey, and he gave you 356.9 starter points. Joe Burrow, for $24, gave you 15.86. The draft grade was F.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "F",
@@ -12134,9 +12134,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "TOP HEAVY was 5th of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "The schedule had a say",
+          "text": "Your weekly scores earned 6.73 wins. You won 8. With the schedule of To Infinity and Bijan, you would have gone 5-9.",
+          "template": false,
           "data": {
             "rank": 5,
             "teams": 12,
@@ -12336,9 +12336,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: TOP HEAVY got the draft grade F, 12th of 12. Its picks scored 308.34 fewer starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "A hard day at the draft",
+          "text": "The grade was an F, 12th of 12. You paid $35 for Lamar Jackson and got 136.56 starter points. But Saquon Barkley gave you 213.8.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "F",
@@ -13284,9 +13284,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "Worst Chase Scenario was 11th of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "The schedule showed no mercy",
+          "text": "You ranked 11th of 12 in luck. Opponents scored 1,526 points against you. With the schedule of Super Lamario Bros, you go 8-6.",
+          "template": false,
           "data": {
             "rank": 11,
             "teams": 12,
@@ -13506,9 +13506,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: Worst Chase Scenario got the draft grade B, 5th of 12. Its picks scored 29.94 more starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "The $1 pick that delivered",
+          "text": "You paid $1 for Drake Maye. He gave you 316.48 starter points. CeeDee Lamb, at $68, gave you 30.2. The draft earned a B.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "B",
@@ -14413,9 +14413,9 @@
         },
         {
           "id": "M5",
-          "title": "Your luck",
-          "text": "Lil Fridge was 3rd of 12 in the luck rank, from 4 factors.",
-          "template": true,
+          "title": "The schedule was kind",
+          "text": "Your scores earned 5.27 wins if you played everyone. You won 8. With the schedule of To Infinity and Bijan, you go 3-11.",
+          "template": false,
           "data": {
             "rank": 3,
             "teams": 12,
@@ -14574,9 +14574,9 @@
         },
         {
           "id": "M9",
-          "title": "Your draft",
-          "text": "The draft: Lil Fridge got the draft grade C, 8th of 12. Its picks scored 128.59 fewer starter points than their prices usually buy in this league.",
-          "template": true,
+          "title": "The $1 pick that delivered",
+          "text": "Stefon Diggs gave you 145.1 starter points for $1. Jahmyr Gibbs, at $67, gave you 69. The draft grade was a C.",
+          "template": false,
           "data": {
             "draft_type": "auction",
             "grade": "C",
@@ -15159,9 +15159,9 @@
         },
         {
           "id": "M14",
-          "title": "Your title",
-          "text": "Lil Fridge had 1,352 points against, the fewest points against in the league, against a league average of 1,455. No stat of Lil Fridge stood further from the league average.",
-          "template": true,
+          "title": "The quiet side of the scoreboard",
+          "text": "Your opponents scored 1,352 points against you, and the league average was 1,455.",
+          "template": false,
           "data": {
             "stat": "points_against",
             "label": "The fewest points against",
