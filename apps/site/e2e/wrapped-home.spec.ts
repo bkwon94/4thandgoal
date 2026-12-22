@@ -14,8 +14,8 @@ function hasWrapped(): boolean {
 }
 
 const WRAPPED = hasWrapped();
-const MAIN_HOME_GZIP_BYTES = 473628;
-const GROWTH_LIMIT_BYTES = 3 * 1024;
+const MAIN_HOME_GZIP_BYTES = 475077;
+const GROWTH_LIMIT_BYTES = 1024;
 const SIZES = [
   { width: 390, height: 660, browser: "webkit" },
   { width: 810, height: 980, browser: "webkit" },
@@ -103,7 +103,7 @@ function layoutFaults(page: Page): Promise<string[]> {
   });
 }
 
-test("the JavaScript that / loads before a deck opens grows at most 3 KB over main", async () => {
+test("the JavaScript that / loads before a deck opens grows at most 1 KB over main", async () => {
   test.skip(!WRAPPED, "this build has no wrapped.json");
   browsers.webkit ??= await webkit.launch();
   const context = await browsers.webkit.newContext({ viewport: { width: 390, height: 660 } });

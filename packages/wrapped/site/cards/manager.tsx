@@ -260,10 +260,10 @@ export function M9({ card }: Props<CardOf<"M9">>) {
         label="Your two best picks and your two worst picks against what their cost usually buys"
         rows={picks.map(({ pick, mark }) => ({
           key: `${mark} ${pick.player.player_id}`,
-          mark,
+          mark: "",
           lead: <Shot player={pick.player} className="wr-face" />,
           name: pick.player.name,
-          sub: cost(pick),
+          sub: `${mark} · ${cost(pick)}`,
           value: tenths(pick.starter_points),
         }))}
       />

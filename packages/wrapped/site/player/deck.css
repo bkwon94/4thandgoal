@@ -1371,7 +1371,7 @@
 .wr-luck,
 .wr-grade {
   justify-content: space-evenly;
-  gap: calc(var(--u) * 4);
+  gap: calc(var(--u) * 3);
 }
 
 .wr-rank,
@@ -1413,7 +1413,7 @@
 }
 
 .wr-grade-letter {
-  font-size: calc(var(--u) * 30 * var(--fit));
+  font-size: calc(var(--u) * 26 * var(--fit));
 }
 
 .wr-grade-rank {
@@ -1431,9 +1431,22 @@
   font-weight: 600;
 }
 
-.wr-luck .wr-row,
-.wr-grade .wr-row {
+.wr-luck .wr-row {
   padding: calc(var(--u) * 2.6) 0;
+}
+
+.wr-grade .wr-row {
+  grid-template-areas: "main value";
+  align-items: center;
+  padding: calc(var(--u) * 2) 0;
+}
+
+.wr-grade .wr-row-mark:empty {
+  display: none;
+}
+
+.wr-grade .wr-row-value {
+  align-self: center;
 }
 
 .wr-grade .wr-row-value,

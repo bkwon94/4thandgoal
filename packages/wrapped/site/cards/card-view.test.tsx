@@ -145,10 +145,10 @@ describe("CardView", () => {
       "Derrick Henry",
     ]);
     expect(rows.map((row) => row.querySelector(".wr-row-sub")!.textContent)).toEqual([
-      "$64",
-      "$1",
-      "$24",
-      "$63",
+      "Best pick · $64",
+      "Best pick · $1",
+      "Worst pick · $24",
+      "Worst pick · $63",
     ]);
     expect(rows.every((row) => row.querySelector(".wr-face"))).toBe(true);
   });
