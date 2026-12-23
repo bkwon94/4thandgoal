@@ -118,60 +118,96 @@ describe("CardView", () => {
     expect(woody.cards.map((card) => card.id)).toEqual(MANAGER_ORDER.filter((id) => id !== "M15"));
   });
 
-  it("shows the luck rank of dkim475 over its 3 factor rows", () => {
+  it("shows the luck rank of dkim475 over 3 rails, each with a plain line and a puck at its factor rank", () => {
     const woody = wrapped.managers.find((deck) => deck.team?.manager === "dkim475")!;
     const card = woody.cards.find((each) => each.id === "M5")!;
     const { container } = renderCard(woody, card);
     const rank = container.querySelector(".wr-rank")!.textContent;
-    expect(rank).toContain("Your luck rank");
     expect(rank).toContain("12th");
+    expect(rank).toContain("Your luck rank");
     expect(rank).toContain("of 12");
-    const rows = [...container.querySelectorAll(".wr-row")].map((row) => [
-      row.querySelector(".wr-row-name")!.textContent,
-      row.querySelector(".wr-row-value")!.textContent,
+    const rails = [...container.querySelectorAll(".wr-rail")].map((rail) => [
+      rail.querySelector(".wr-rail-name")!.textContent,
+      rail.querySelector(".wr-puck")!.textContent,
     ]);
-    expect(rows).toEqual([
-      ["1,486.50", "10th"],
-      ["57.46 under", "9th"],
-      ["74 of 126", "6th"],
+    expect(rails).toEqual([
+      ["Opponents scored 1,486.50 against you", "10"],
+      ["Your opponents scored 57.46 under their projections", "9"],
+      ["74 of your 126 starts scored under projection", "6"],
     ]);
-    expect(container.querySelector(".wr-rows")!.textContent).not.toContain("schedule");
+    expect(container.querySelector(".wr-rail-ends")!.textContent).toBe("LuckiestUnluckiest");
+    expect(container.querySelector(".wr-viz")!.textContent).not.toContain("schedule");
   });
 
-  it("shows the draft grade of dkim475 with its 2 best and its 2 worst picks, each with a headshot", () => {
+  it("shows the draft grade of dkim475 with its 2 best and its 2 worst picks, each with a headshot and a surplus bar", () => {
     const woody = wrapped.managers.find((deck) => deck.team?.manager === "dkim475")!;
     const card = woody.cards.find((each) => each.id === "M9")!;
     const { container } = renderCard(woody, card);
     expect(container.querySelector(".wr-grade-letter")!.textContent).toBe("F");
-    expect(container.querySelector(".wr-grade-rank")!.textContent).toContain("11th of 12");
-    const rows = [...container.querySelectorAll(".wr-row")];
-    expect(rows.map((row) => row.querySelector(".wr-row-name")!.textContent)).toEqual([
-      "Christian McCaffrey",
-      "Rhamondre Stevenson",
-      "Joe Burrow",
-      "Derrick Henry",
+    expect(container.querySelector(".wr-grade-rank")!.textContent).toBe(
+      "Your draft grade11th of 12",
+    );
+    const picks = [...container.querySelectorAll(".wr-pick")].map((pick) => [
+      pick.querySelector(".wr-pick-name")!.textContent,
+      pick.querySelector(".wr-pick-meta")!.textContent,
+      pick.querySelector(".wr-pick-surplus")!.textContent,
+      pick.querySelector(".wr-pick-bar")!.getAttribute("data-sign"),
     ]);
-    expect(rows.map((row) => row.querySelector(".wr-row-sub")!.textContent)).toEqual([
-      "Best pick · $64",
-      "Best pick · $1",
-      "Worst pick · $24",
-      "Worst pick · $63",
+    expect(picks).toEqual([
+      ["Christian McCaffrey", "$64 · 356.9 pts", "+174.5", "over"],
+      ["Rhamondre Stevenson", "$1 · 79.3 pts", "+57.8", "over"],
+      ["Joe Burrow", "$24 · 15.9 pts", "−156.7", "under"],
+      ["Derrick Henry", "$63 · 48.0 pts", "−131.8", "under"],
     ]);
-    expect(rows.every((row) => row.querySelector(".wr-face"))).toBe(true);
+    expect(
+      [...container.querySelectorAll(".wr-pick")].every((pick) => pick.querySelector(".wr-face")),
+    ).toBe(true);
+    expect(container.querySelector(".wr-viz-key")!.textContent).toBe(
+      "Bars: over or under what the price buys.",
+    );
   });
 
-  it("names the 2 luckiest and the 2 unluckiest teams on the luck card of the league", () => {
+  it("draws one step per team by its luck score and names the 2 luckiest and the 2 unluckiest teams", () => {
     const card = wrapped.league.cards.find((each) => each.id === "L14")!;
     const { container } = renderCard(wrapped.league, card);
-    const rows = [...container.querySelectorAll(".wr-row")].map((row) => [
-      row.querySelector(".wr-row-name")!.textContent,
-      row.querySelector(".wr-row-value")!.textContent,
+    const steps = [...container.querySelectorAll<HTMLElement>(".wr-step")];
+    expect(steps.map((step) => step.style.getPropertyValue("--f"))).toEqual([
+      "0",
+      "0.1481",
+      "0.2222",
+      "0.2222",
+      "0.4815",
+      "0.6667",
+      "0.7778",
+      "0.7778",
+      "0.8519",
+      "0.8519",
+      "0.8889",
+      "1",
     ]);
-    expect(rows).toEqual([
-      ["Super Lamario Bros", "1st"],
-      ["Lieutenant Dan's Legs", "2nd"],
-      ["Worst Chase Scenario", "11th"],
-      ["Woody's World", "12th"],
+    expect(steps.map((step) => step.getAttribute("data-lit"))).toEqual([
+      "lucky",
+      "lucky",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "unlucky",
+      "unlucky",
+    ]);
+    const ends = [...container.querySelectorAll(".wr-end")].map((end) => [
+      end.querySelector(".wr-end-rank")!.textContent,
+      end.querySelector(".wr-end-name")!.textContent,
+    ]);
+    expect(ends).toEqual([
+      ["1st", "Super Lamario Bros"],
+      ["2nd", "Lieutenant Dan's Legs"],
+      ["11th", "Worst Chase Scenario"],
+      ["12th", "Woody's World"],
     ]);
   });
 
@@ -191,16 +227,46 @@ describe("CardView", () => {
     );
     first.unmount();
     const { container } = renderCard(medianDeck, m15!);
+    expect(container.querySelector(".wr-card-in")!.getAttribute("data-family")).toBe("path");
     expect(container.querySelectorAll("[data-hero]")).toHaveLength(1);
-    expect([...container.querySelectorAll(".wr-vs-value")].map((each) => each.textContent)).toEqual(
-      ["7", "7"],
+    expect(container.querySelector(".wr-seed-num")!.textContent).toBe("5th");
+    expect(container.querySelector(".wr-seed-was")!.textContent).toBe("3rd on head-to-head alone");
+    const weeks = [...container.querySelectorAll(".wr-median-week")];
+    expect(weeks.map((week) => week.textContent)).toEqual(
+      Array.from({ length: 14 }, (_, index) => String(index + 1)),
     );
-    const facts = [...container.querySelectorAll(".wr-facts li")].map((each) => each.textContent);
-    expect(facts).toEqual([
-      "Your seed5th3rd without it",
-      "Lucky wins5won under the median",
-      "Unlucky losses2lost over the median",
-    ]);
+    const lit = (kind: string) =>
+      weeks
+        .filter((week) => week.getAttribute("data-lit") === kind)
+        .map((week) => week.textContent);
+    expect(lit("lucky")).toEqual(["2", "4", "6", "12", "13"]);
+    expect(lit("unlucky")).toEqual(["9", "10"]);
+    expect(
+      weeks.filter((week) => week.hasAttribute("data-ring")).map((week) => week.textContent),
+    ).toEqual(["12"]);
+    expect(container.querySelector(".wr-viz-key")!.textContent).toBe(
+      "Gold: won under the median. Rose: lost over it.",
+    );
+  });
+
+  it("shows no struck seed and no ring on the median card of a team with the same seed and no such week", () => {
+    const [, m15] = medianDeck.cards;
+    if (m15?.id !== "M15") throw new Error("no M15 card");
+    const flat = {
+      ...m15,
+      data: {
+        ...m15.data,
+        seed_without: m15.data.seed,
+        lucky_wins: [],
+        unlucky_losses: [],
+        biggest: null,
+        weeks: m15.data.weeks.map((week) => ({ ...week, median_won: week.won })),
+      },
+    };
+    const { container } = renderCard({ ...medianDeck, cards: [medianDeck.cards[0]!, flat] }, flat);
+    expect(container.querySelector(".wr-seed-was")).toBeNull();
+    expect(container.querySelector("[data-ring]")).toBeNull();
+    expect(container.querySelector("[data-lit]")).toBeNull();
   });
 
   it("shows no split record on the record card of a season with no median game", () => {

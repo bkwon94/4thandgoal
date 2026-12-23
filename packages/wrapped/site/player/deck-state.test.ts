@@ -64,6 +64,14 @@ describe("looksOf", () => {
     ]);
   });
 
+  it("gives the median card the path family between the record and the chart of each week", () => {
+    expect(looksOf(["M1", "M15", "M2"]).map((look) => look.family)).toEqual([
+      "number",
+      "path",
+      "chart",
+    ]);
+  });
+
   it("moves a card to another ground when a dropped card puts two dark grounds in a row", () => {
     const looks = looksOf(["M2", "M4", "M5"]);
     expect(looks.map((look) => look.ground)).toEqual(["dark", "brand", "cool-1"]);
