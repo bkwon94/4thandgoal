@@ -140,7 +140,107 @@
           "opponent_score": 95.06,
           "won": true,
           "week_median": 109.78
-        }
+        },
+        "weeks": [
+          {
+            "week": 1,
+            "score": 113.51,
+            "week_median": 111.36,
+            "won": true,
+            "median_won": true
+          },
+          {
+            "week": 2,
+            "score": 91.43,
+            "week_median": 96.34,
+            "won": true,
+            "median_won": false
+          },
+          {
+            "week": 3,
+            "score": 114.33,
+            "week_median": 107.14,
+            "won": true,
+            "median_won": true
+          },
+          {
+            "week": 4,
+            "score": 103.42,
+            "week_median": 104.58,
+            "won": true,
+            "median_won": false
+          },
+          {
+            "week": 5,
+            "score": 92,
+            "week_median": 107.35,
+            "won": false,
+            "median_won": false
+          },
+          {
+            "week": 6,
+            "score": 97.02,
+            "week_median": 106.83,
+            "won": true,
+            "median_won": false
+          },
+          {
+            "week": 7,
+            "score": 121.63,
+            "week_median": 103.37,
+            "won": true,
+            "median_won": true
+          },
+          {
+            "week": 8,
+            "score": 116.83,
+            "week_median": 99.6,
+            "won": true,
+            "median_won": true
+          },
+          {
+            "week": 9,
+            "score": 106.39,
+            "week_median": 97.86,
+            "won": false,
+            "median_won": true
+          },
+          {
+            "week": 10,
+            "score": 117.46,
+            "week_median": 117.23,
+            "won": false,
+            "median_won": true
+          },
+          {
+            "week": 11,
+            "score": 92.2,
+            "week_median": 92.71,
+            "won": false,
+            "median_won": false
+          },
+          {
+            "week": 12,
+            "score": 96.49,
+            "week_median": 109.78,
+            "won": true,
+            "median_won": false
+          },
+          {
+            "week": 13,
+            "score": 95.24,
+            "week_median": 96.58,
+            "won": true,
+            "median_won": false
+          },
+          {
+            "week": 14,
+            "score": 113.73,
+            "week_median": 108.91,
+            "won": true,
+            "median_won": true
+          }
+        ]
       }
     }
   ]

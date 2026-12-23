@@ -42,6 +42,25 @@ describe("wrappedSchema", () => {
       median_losses: 7,
     });
     expect([m15.data.seed, m15.data.seed_without, m15.data.biggest?.week]).toEqual([5, 3, 12]);
+    expect(m15.data.weeks.map((week) => week.week)).toEqual([
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    ]);
+    expect(m15.data.weeks[11]).toEqual({
+      week: 12,
+      score: 96.49,
+      week_median: 109.78,
+      won: true,
+      median_won: false,
+    });
+  });
+
+  it("takes the luck score of each team of the league luck card, in rank order", () => {
+    const wrapped = wrappedSchema.parse(fixture);
+    const l14 = wrapped.league.cards.find((card) => card.id === "L14");
+    if (l14?.id !== "L14") throw new Error("no L14 card");
+    expect(l14.data.league.map((row) => row.score)).toEqual([
+      2.5, 3.5, 4, 4, 5.75, 7, 7.75, 7.75, 8.25, 8.25, 8.5, 9.25,
+    ]);
   });
 
   it("refuses a card whose data does not fit its id", () => {

@@ -217,6 +217,17 @@ def test_the_week_of_the_median_card_has_the_largest_gap_to_the_median(median_fa
     assert fridge.biggest is not None and (fridge.biggest.week, fridge.biggest.won) == (10, True)
 
 
+def test_the_median_card_has_each_week_with_its_score_its_median_and_both_results(median_facts):
+    m = median_facts["dkim475"].median_game
+    assert [w.week for w in m.weeks] == list(range(1, 15))
+    week_12 = m.weeks[11]
+    assert (week_12.score, week_12.week_median, week_12.won, week_12.median_won) == (118.72, 102.16, False, True)
+    week_14 = m.weeks[13]
+    assert (week_14.won, week_14.median_won) == (True, False)
+    assert sum(w.median_won for w in m.weeks) == m.wins
+    assert sum(w.won for w in m.weeks) == m.head_to_head_wins
+
+
 def test_a_team_with_no_lucky_win_and_no_unlucky_loss_has_no_week(median_facts):
     m = median_facts["wsh5022"].median_game
     assert m is not None and (m.lucky_wins, m.unlucky_losses, m.biggest) == ([], [], None)

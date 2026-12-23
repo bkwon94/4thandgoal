@@ -74,6 +74,15 @@ class YourSeason(BaseModel):
     median: MedianSplit | None = None
 
 
+class MedianWeek(BaseModel):
+    """One week of the median card: the score, the week median, the head-to-head result, and the median result."""
+    week: int
+    score: float
+    week_median: float
+    won: bool
+    median_won: bool
+
+
 class MedianGame(BaseModel):
     """M15: the median record, the seed with the median game and without it, the lucky wins, the unlucky losses, and
     the week where the median game helped or hurt the most: the lucky win or the unlucky loss with the largest gap
@@ -87,6 +96,7 @@ class MedianGame(BaseModel):
     lucky_wins: list[WeekScore]
     unlucky_losses: list[WeekScore]
     biggest: WeekScore | None
+    weeks: list[MedianWeek]
 
 
 class HighsAndLows(BaseModel):
@@ -320,7 +330,9 @@ def median_game(season: Season, roster_id: int, games: list[WeekScore]) -> Media
     wins, lost, _, _ = head_to_head[roster_id]
     return MedianGame(wins=len(above), losses=len(below), head_to_head_wins=wins, head_to_head_losses=lost,
                       seed=season.seeds[roster_id], seed_without=standings_order(head_to_head).index(roster_id) + 1,
-                      lucky_wins=lucky, unlucky_losses=unlucky, biggest=biggest)
+                      lucky_wins=lucky, unlucky_losses=unlucky, biggest=biggest,
+                      weeks=[MedianWeek(week=g.week, score=g.score, week_median=g.week_median, won=g.won,
+                                        median_won=g in above) for g in games])
 
 
 def highs_and_lows(season: Season, roster_id: int) -> HighsAndLows:

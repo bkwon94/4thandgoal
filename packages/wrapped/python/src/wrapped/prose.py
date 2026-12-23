@@ -8,6 +8,7 @@ import re
 from collections.abc import Callable, Collection, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -37,6 +38,8 @@ PROMPT_FILES = ("vocabulary.md", "voice.md", "notes.md")
 TITLE_WORDS = 6
 CHART_ROWS = 2
 TEXT_WORDS = 30
+SHORT_TEXT_WORDS = 18
+SHORT_TEXT_CARDS = frozenset({"L14", "M5", "M9", "M15"})
 MIN_SENTENCES = 2
 MAX_SENTENCES = 5
 MAX_REACTIONS = 2
@@ -190,11 +193,16 @@ def _buys(price: int | None) -> str:
     return "that price usually buys" if price is not None else "that draft spot usually buys"
 
 
+def _tenth(x: float) -> float:
+    """The value with one decimal, as a pick row of the draft card shows it."""
+    return float(Decimal(str(x)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
 def pick_fact(fid: str, label: str, team: Team, pick: GradedPick) -> Fact:
     n = Nums(totals=True)
     side = "more" if pick.surplus >= 0 else "fewer"
     text = (f"{label}: {team.team} drafted {pick.player.name} {_cost(n, pick.price, pick.round, pick.pick)}. He scored "
-            f"{n(pick.starter_points)} starter points for {team.team}, {n(abs(pick.surplus))} {side} than "
+            f"{n(_tenth(pick.starter_points))} starter points for {team.team}, {n(_tenth(abs(pick.surplus)))} {side} than "
             f"{_buys(pick.price)} in this league.")
     return fact(fid, text, n, [team.team], [pick.player.name])
 
@@ -725,6 +733,11 @@ def manager_cards(m: ManagerFacts) -> list[CardFacts]:
     return [card for card_id in m.cards() if (card := MANAGER_CARDS[card_id](m)) is not None]
 
 
+def text_words(card_id: str) -> int:
+    """The word limit of the text of a card. A card whose visual fills the card keeps its text to 2 lines on a phone."""
+    return SHORT_TEXT_WORDS if card_id in SHORT_TEXT_CARDS else TEXT_WORDS
+
+
 def deck_sheet(cards: Sequence[CardFacts], season: Fact) -> FactSheet:
     """The fact sheet of one deck: one prose block per card, and the season fact in each block."""
     facts = {season.id: season}
@@ -735,7 +748,8 @@ def deck_sheet(cards: Sequence[CardFacts], season: Fact) -> FactSheet:
             key=card.id, title=card.theme, fact_ids=[*(f.id for f in card.facts), season.id],
             scope_teams=sorted({t for f in card.facts for t in f.teams}),
             scope_players=sorted({p for f in card.facts for p in f.players}),
-            min_sentences=MIN_SENTENCES, max_sentences=MAX_SENTENCES, max_reactions=MAX_REACTIONS))
+            min_sentences=MIN_SENTENCES, max_sentences=MAX_SENTENCES, max_reactions=MAX_REACTIONS,
+            max_words=TITLE_WORDS + SHORT_TEXT_WORDS if card.id in SHORT_TEXT_CARDS else None))
     return FactSheet(facts=facts, chapters=chapters)
 
 
@@ -827,7 +841,7 @@ def title_failures(out: WriterOut, titles: Sequence[str]) -> list[str]:
 
 
 def card_failures(out: WriterOut, card: CardFacts | None = None, titles: Sequence[str] = ()) -> list[str]:
-    """The word limits of a card: a title of 6 words or fewer, then a text of 30 words or fewer. Then the clock rule,
+    """The word limits of a card: a title of 6 words or fewer, then a text within `text_words`. Then the clock rule,
     the award rule, the limit of numbers in a sentence, the banned words, the number words, the lengths of time, and
     the titles of the cards before it in the deck."""
     if not out.sentences:
@@ -837,8 +851,9 @@ def card_failures(out: WriterOut, card: CardFacts | None = None, titles: Sequenc
     text = sum(len(s.text.split()) for s in out.sentences[1:])
     if title > TITLE_WORDS:
         failures.append(f"[0] the title has {title} words; the limit is {TITLE_WORDS}")
-    if text > TEXT_WORDS:
-        failures.append(f"[1] the text has {text} words; the limit is {TEXT_WORDS}")
+    limit = text_words(card.id) if card else TEXT_WORDS
+    if text > limit:
+        failures.append(f"[1] the text has {text} words; the limit is {limit}")
     return (failures + clock_failures(out) + award_failures(out, card) + number_failures(out, card)
             + banned_failures(out, card) + number_word_failures(out, card) + time_span_failures(out, card)
             + title_failures(out, titles))
@@ -865,13 +880,14 @@ def card_call(call: ClaudeCall, sizes: list[int], card: CardFacts, titles: Seque
 def template_card(card: CardFacts) -> Card:
     """The template text of a card: its theme as the title, and its first fact, cut to its first sentences or clauses
     that fit."""
+    limit = text_words(card.id)
     words: list[str] = []
     for part in CLAUSE_END.split(card.facts[0].text):
         more = part.split()
-        if words and len(words) + len(more) > TEXT_WORDS:
+        if words and len(words) + len(more) > limit:
             break
         words += more
-    text = " ".join(words[:TEXT_WORDS]).rstrip(";.,:") + "."
+    text = " ".join(words[:limit]).rstrip(";.,:") + "."
     return Card(id=card.id, title=card.theme, text=text, template=True, data=card.data)
 
 

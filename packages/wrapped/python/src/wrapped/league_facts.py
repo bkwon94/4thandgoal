@@ -192,9 +192,11 @@ class LuckRow(BaseModel):
 
 
 class LeagueLuck(BaseModel):
-    """L14: the 2 luckiest and the 2 unluckiest teams by the luck rank, in the order of the rank."""
+    """L14: the 2 luckiest and the 2 unluckiest teams by the luck rank, and each team with its luck score, in the order
+    of the rank."""
     teams: int
     rows: list[LuckRow]
+    league: list[LuckRow]
 
 
 class ProjectionGap(BaseModel):
@@ -521,9 +523,9 @@ def draft(season: Season) -> Draft:
 def league_luck(season: Season) -> LeagueLuck:
     table = luck_table(season)
     ends = {1, 2, len(table) - 1, len(table)}
-    rows = sorted((LuckRow(team=season.teams[rid], rank=row.rank, score=row.score)
-                   for rid, row in table.items() if row.rank in ends), key=lambda row: row.rank)
-    return LeagueLuck(teams=len(table), rows=rows)
+    league = sorted((LuckRow(team=season.teams[rid], rank=row.rank, score=row.score) for rid, row in table.items()),
+                    key=lambda row: row.rank)
+    return LeagueLuck(teams=len(table), rows=[row for row in league if row.rank in ends], league=league)
 
 
 def projections(season: Season) -> Projections:

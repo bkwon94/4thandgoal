@@ -236,6 +236,7 @@ const leagueCards = [
     z.object({
       teams: z.number().int(),
       rows: z.array(z.object({ team, rank: z.number().int(), score: z.number() })),
+      league: z.array(z.object({ team, rank: z.number().int(), score: z.number() })),
     }),
   ),
 ] as const;
@@ -399,6 +400,15 @@ const managerCards = [
       lucky_wins: z.array(weekScore),
       unlucky_losses: z.array(weekScore),
       biggest: weekScore.nullable(),
+      weeks: z.array(
+        z.object({
+          week: z.number().int(),
+          score: z.number(),
+          week_median: z.number(),
+          won: z.boolean(),
+          median_won: z.boolean(),
+        }),
+      ),
     }),
   ),
 ] as const;

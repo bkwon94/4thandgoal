@@ -163,6 +163,13 @@ def test_the_luck_card_of_the_league_has_the_2_luckiest_and_the_2_unluckiest_tea
     assert [row.score for row in card.rows] == [2.5, 3.5, 8.5, 9.25]
 
 
+def test_the_luck_card_of_the_league_has_the_luck_score_of_each_team_in_rank_order(season: Season):
+    card = league_luck(season)
+    assert [row.rank for row in card.league] == list(range(1, 13))
+    assert [row.score for row in card.league] == [2.5, 3.5, 4.0, 4.0, 5.75, 7.0, 7.75, 7.75, 8.25, 8.25, 8.5, 9.25]
+    assert card.league[7].team.team == "To Infinity and Bijan"
+
+
 def test_a_snake_draft_with_no_price_names_the_round_and_the_pick(sample: RawSeason):
     snake = sample.draft.model_copy(update={"type": "snake", "picks": [
         p.model_copy(update={"metadata": p.metadata.model_copy(update={"amount": None})}) for p in sample.draft.picks]})

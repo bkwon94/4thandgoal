@@ -21,11 +21,13 @@ from wrapped.prose import (
     card_call,
     card_failures,
     changed_cards,
+    deck_sheet,
     league_cards,
     manager_cards,
     rewrite_deck,
     season_fact,
     template_card,
+    text_words,
     write_deck,
     write_decks,
 )
@@ -83,6 +85,23 @@ def test_a_title_of_6_words_and_a_text_of_30_words_pass_and_one_more_word_fails(
     assert card_failures(_out(" ".join(["Title"] * (TITLE_WORDS + 1)), text)) == [
         "[0] the title has 7 words; the limit is 6"]
     assert card_failures(_out("Title", text + " more")) == ["[1] the text has 31 words; the limit is 30"]
+
+
+@pytest.mark.parametrize("card_id", ["L14", "M5", "M9", "M15"])
+def test_a_card_with_a_visual_that_fills_the_card_has_a_text_of_18_words_or_fewer(card_id):
+    card = CardFacts(card_id, "A theme", [], {})
+    assert text_words(card_id) == 18
+    assert card_failures(_out("Title", " ".join(["word"] * 18)), card) == []
+    assert card_failures(_out("Title", " ".join(["word"] * 19)), card) == ["[1] the text has 19 words; the limit is 18"]
+    assert card_failures(_out("Title", " ".join(["word"] * 19)), CardFacts("L3", "A theme", [], {})) == []
+
+
+def test_the_writer_gets_the_word_limit_of_a_short_card_with_its_title(managers):
+    cards = manager_cards(next(iter(managers.values())))
+    sheet = deck_sheet(cards, season_fact(2025, "Cornerstone League", 14, 17))
+    limits = {chapter.key: chapter.max_words for chapter in sheet.chapters}
+    assert limits["M5"] == limits["M9"] == TITLE_WORDS + 18
+    assert limits["M1"] is None
 
 
 def test_a_kickoff_time_in_the_title_fails_because_a_title_says_what_happened():
@@ -233,7 +252,7 @@ def test_each_template_card_fits_the_word_limits(league, managers):
     for card in cards:
         template = template_card(card)
         assert len(template.title.split()) <= TITLE_WORDS, card.id
-        assert 0 < len(template.text.split()) <= TEXT_WORDS, card.id
+        assert 0 < len(template.text.split()) <= text_words(card.id), card.id
 
 
 def test_each_stat_of_a_title_has_a_name():
@@ -357,8 +376,9 @@ def test_the_draft_card_of_a_manager_gives_the_grade_and_its_4_picks(managers):
     assert [f.id for f in m9.facts] == ["M9.grade", "M9.best.1", "M9.best.2", "M9.worst.1", "M9.worst.2"]
     assert m9.facts[0].text == ("The draft: Woody's World got the draft grade F, 11th of 12. Its picks scored 266.31 "
                                 "fewer starter points than their prices usually buy in this league.")
-    assert m9.facts[3].text == ("A pick that missed: Woody's World drafted Joe Burrow for $24. He scored 15.86 starter "
-                                "points for Woody's World, 156.73 fewer than that price usually buys in this league.")
+    assert "356.9 starter points" in m9.facts[1].text and "174.5 more" in m9.facts[1].text
+    assert m9.facts[3].text == ("A pick that missed: Woody's World drafted Joe Burrow for $24. He scored 15.9 starter "
+                                "points for Woody's World, 156.7 fewer than that price usually buys in this league.")
     assert m9.data["grade"] == "F" and len(m9.data["best"]) == len(m9.data["worst"]) == 2
 
 
