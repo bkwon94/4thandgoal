@@ -41,7 +41,6 @@ TEXT_WORDS = 30
 SHORT_TEXT_WORDS = 14
 SHORT_TEXT_CARDS = frozenset({"L9", "L14", "M5", "M9", "M15"})
 EVERYONE = "Wins if you played everyone"
-REQUIRED = {"M5": ["M5.everyone"]}
 MIN_SENTENCES = 2
 MAX_SENTENCES = 5
 MAX_REACTIONS = 2
@@ -753,8 +752,7 @@ def deck_sheet(cards: Sequence[CardFacts], season: Fact) -> FactSheet:
             scope_teams=sorted({t for f in card.facts for t in f.teams}),
             scope_players=sorted({p for f in card.facts for p in f.players}),
             min_sentences=MIN_SENTENCES, max_sentences=MAX_SENTENCES, max_reactions=MAX_REACTIONS,
-            max_words=TITLE_WORDS + SHORT_TEXT_WORDS if card.id in SHORT_TEXT_CARDS else None,
-            required=REQUIRED.get(card.id, [])))
+            max_words=TITLE_WORDS + SHORT_TEXT_WORDS if card.id in SHORT_TEXT_CARDS else None))
     return FactSheet(facts=facts, chapters=chapters)
 
 

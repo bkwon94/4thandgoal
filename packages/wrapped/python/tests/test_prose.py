@@ -111,8 +111,11 @@ def test_the_text_of_the_luck_card_says_wins_if_you_played_everyone(managers):
     assert card_failures(_out("Title", said, ids=("M5.everyone",)), m5) == []
     assert card_failures(_out("Title", "You won 6. Your scores earned 7.91 wins.", ids=("M5.everyone",)), m5) == [
         '[1] the text does not say "Wins if you played everyone"; say it with the wins of M5.everyone']
-    chapter = next(c for c in deck_sheet([m5], season_fact(2025, "Cornerstone League", 14, 17)).chapters)
-    assert chapter.required == ["M5.everyone"]
+    out = _out("The schedule had other plans", said, ids=("M5.everyone",))
+    writer = FakeWriter([out, _passed(2)])
+    run = write_deck(TEAM, [m5], season_fact(2025, "Cornerstone League", 14, 17), partial(claude_call, writer=writer))
+    assert run.cards[0].card.text == said and not run.cards[0].card.template
+    assert '"Wins if you played everyone"' in str(writer.calls[0])
 
 
 def test_the_template_text_of_the_luck_card_says_wins_if_you_played_everyone(managers):
