@@ -1,0 +1,36 @@
+$ sed -n '/^Cards written again:/,/^Template cards:/p' .scratch/wrapped-stats/evidence/AT-5/run.txt; echo "league cards: $(grep -c '^- the league deck' .scratch/wrapped-stats/evidence/AT-5/run.txt)"; echo "M5 lines: $(grep -c '^- the deck of .* M5$' .scratch/wrapped-stats/evidence/AT-5/run.txt)"; echo "M9 lines: $(grep -c '^- the deck of .* M9$' .scratch/wrapped-stats/evidence/AT-5/run.txt)"
+Cards written again: 29.
+- the league deck L9
+- the league deck L14
+- the league deck L13
+- the deck of Pukachu M5
+- the deck of Pukachu M9
+- the deck of To Infinity and Bijan M5
+- the deck of To Infinity and Bijan M9
+- the deck of To Infinity and Bijan M10
+- the deck of toot toot M5
+- the deck of toot toot M9
+- the deck of Mr. Steinfeld & Sons M5
+- the deck of Mr. Steinfeld & Sons M9
+- the deck of Lieutenant Dan's Legs M5
+- the deck of Lieutenant Dan's Legs M9
+- the deck of Super Lamario Bros M5
+- the deck of Super Lamario Bros M9
+- the deck of Hooked on BoNix M5
+- the deck of Hooked on BoNix M9
+- the deck of Tet2 Holiday M5
+- the deck of Tet2 Holiday M9
+- the deck of Woody's World M5
+- the deck of Woody's World M9
+- the deck of TOP HEAVY M5
+- the deck of TOP HEAVY M9
+- the deck of Worst Chase Scenario M5
+- the deck of Worst Chase Scenario M9
+- the deck of Lil Fridge M5
+- the deck of Lil Fridge M9
+- the deck of Lil Fridge M14
+Template cards: 0.
+league cards: 3
+M5 lines: 12
+M9 lines: 12
+exit code: 0

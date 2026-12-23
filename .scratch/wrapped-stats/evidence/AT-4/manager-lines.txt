@@ -1,0 +1,21 @@
+$ grep 'Cards:' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts/output.txt; echo "lines: $(grep -c 'Cards:' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts/output.txt)"; echo "lines with M15: $(grep 'Cards:' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts/output.txt | grep -c M15)"; echo "lines with a median record: $(grep 'Cards:' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts/output.txt | grep -ci median)"; echo "lines with M5 and M9: $(grep 'Cards:' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts/output.txt | grep ' M5 ' | grep -c ' M9 ')"; echo "lines with a luck rank: $(grep 'Cards:' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts/output.txt | grep -c 'luck rank [0-9]')"; echo "lines with a draft grade: $(grep 'Cards:' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts/output.txt | grep -cE 'draft grade [A-F] ')"; echo "median_game values that are not null: $(jq '[.managers[] | select(.median_game != null)] | length' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts.json)"
+puurdygood (puurdygood): 10-4, seed 1, no final place, The fewest bad breaks, luck rank 1, draft grade B (4th). Cards: M1 M2 M3 M4 M5 M6 M9 M10 M12 M13 M14.
+VarsityBlue2 (VarsityBlue2): 5-9, seed 10, no final place, The highest average winning bid, luck rank 4, draft grade C (8th). Cards: M1 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+BobBuckstein (BobBuckstein): 8-6, seed 6, no final place, The most blowout wins, luck rank 3, draft grade F (11th). Cards: M1 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+ebashrr (The Mean Machine): 3-11, seed 12, no final place, The most points on the bench, luck rank 9, draft grade C (7th). Cards: M1 M2 M3 M4 M8 M5 M6 M9 M10 M12 M13 M14.
+CoachOpa (Skol Daddy): 7-7, seed 7, no final place, The most narrow losses, luck rank 5, draft grade C (6th). Cards: M1 M2 M3 M4 M8 M5 M6 M7 M9 M10 M11 M12 M13 M14.
+Mitseeker5000 (Mitseeker5000): 8-6, seed 4, no final place, The most points against, luck rank 10, draft grade A (2nd). Cards: M1 M2 M3 M4 M5 M6 M9 M10 M12 M13 M14.
+bkwon (Bo Girds): 7-7, seed 8, no final place, The most trades, luck rank 2, draft grade F (12th). Cards: M1 M2 M3 M4 M8 M5 M6 M7 M9 M10 M11 M12 M13 M14.
+JuJuCase (Hock Tua 💦): 9-5, seed 3, no final place, The highest week, luck rank 11, draft grade B (3rd). Cards: M1 M2 M3 M4 M8 M5 M6 M7 M9 M10 M12 M13 M14.
+kaiedmonds (kaiedmonds): 9-5, seed 2, no final place, The most points for, luck rank 8, draft grade A (1st). Cards: M1 M2 M3 M4 M8 M5 M6 M9 M10 M12 M13 M14.
+Davlionman (Davlionman): 8-6, seed 5, no final place, The 2nd most moves, luck rank 7, draft grade D (10th). Cards: M1 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+smiddyj7 (Breece Mode): 6-8, seed 9, no final place, The unluckiest team, luck rank 12, draft grade B (5th). Cards: M1 M2 M3 M4 M8 M5 M6 M9 M10 M12 M13 M14.
+rgomes7 (The Dart Side): 4-10, seed 11, no final place, The fewest points for, luck rank 6, draft grade D (9th). Cards: M1 M2 M3 M4 M8 M5 M6 M9 M10 M12 M13 M14.
+lines: 12
+lines with M15: 0
+lines with a median record: 0
+lines with M5 and M9: 12
+lines with a luck rank: 12
+lines with a draft grade: 12
+median_game values that are not null: 0
+exit code: 0

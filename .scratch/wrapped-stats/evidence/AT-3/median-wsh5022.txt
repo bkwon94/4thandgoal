@@ -1,0 +1,25 @@
+$ grep '^wsh5022 ' .scratch/wrapped-stats/evidence/AT-3/wrapped-facts/output.txt; jq '.managers[] | select(.team.manager=="wsh5022") | .median_game | {wins, losses, head_to_head_wins, head_to_head_losses, seed, seed_without, lucky_wins: (.lucky_wins|length), unlucky_losses: (.unlucky_losses|length), biggest}' .scratch/wrapped-stats/evidence/AT-3/wrapped-facts.json
+wsh5022 (Bengals Buddies): 17-11, head-to-head 10-4, median 7-7, seed 5, seed 3 without the median game, no final place, The 2nd fewest bad breaks, luck rank 2, draft grade A (1st). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+{
+  "wins": 7,
+  "losses": 7,
+  "head_to_head_wins": 10,
+  "head_to_head_losses": 4,
+  "seed": 5,
+  "seed_without": 3,
+  "lucky_wins": 5,
+  "unlucky_losses": 2,
+  "biggest": {
+    "week": 12,
+    "opponent": {
+      "roster_id": 7,
+      "team": "Immaculate Concepcion",
+      "manager": "bjpicard96"
+    },
+    "score": 96.49,
+    "opponent_score": 95.06,
+    "won": true,
+    "week_median": 109.78
+  }
+}
+exit code: 0

@@ -1,0 +1,5 @@
+$ echo "manager lines: $(grep -c 'Cards:' .scratch/wrapped-stats/evidence/AT-1/wrapped-facts/output.txt)"; echo "manager lines with M15: $(grep 'Cards:' .scratch/wrapped-stats/evidence/AT-1/wrapped-facts/output.txt | grep -c M15)"; echo "M15 in the facts: $(grep -c M15 .scratch/wrapped-stats/evidence/AT-1/wrapped-facts.json)"
+manager lines: 12
+manager lines with M15: 0
+M15 in the facts: 0
+exit code: 0

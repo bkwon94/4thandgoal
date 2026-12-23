@@ -1,0 +1,7 @@
+$ git status --short --untracked-files=all clients/norcal/build/2026/ ; git clean -n clients/norcal/build/2026/ ; git clean -f clients/norcal/build/2026/ ; git checkout -- clients/norcal/build/ 2>/dev/null; echo '--- after cleanup: git status --short --untracked-files=all clients/'; git status --short --untracked-files=all clients/; echo '--- git diff --stat HEAD -- clients/'; git diff --stat HEAD -- clients/
+?? clients/norcal/build/2026/wrapped-facts.json
+Would remove clients/norcal/build/2026/wrapped-facts.json
+Removing clients/norcal/build/2026/wrapped-facts.json
+--- after cleanup: git status --short --untracked-files=all clients/
+--- git diff --stat HEAD -- clients/
+exit code: 0

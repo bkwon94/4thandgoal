@@ -1,0 +1,10 @@
+$ cd .verify && ../apps/site/node_modules/.bin/playwright test -c ../apps/site/playwright.config.ts --project=floor --reporter=list wrapped-fit.spec.ts
+Running 4 tests using 2 workers
+
+  ✓  1 [floor] › ../apps/site/e2e/wrapped-fit.spec.ts:196:7 › each card of each Wrapped deck fits at tablet 810x980, data area included (25.8s)
+  ✓  2 [floor] › ../apps/site/e2e/wrapped-fit.spec.ts:196:7 › each card of each Wrapped deck fits at phone 390x660, data area included (27.2s)
+  ✓  3 [floor] › ../apps/site/e2e/wrapped-fit.spec.ts:196:7 › each card of each Wrapped deck fits at tablet 1080x740, data area included (24.7s)
+  ✓  4 [floor] › ../apps/site/e2e/wrapped-fit.spec.ts:196:7 › each card of each Wrapped deck fits at desktop 1280x800, data area included (24.7s)
+
+  4 passed (52.6s)
+exit code: 0

@@ -1,0 +1,7 @@
+$ jq -r '.league.luck.rows[] | [.rank, .team.team, .team.manager] | @tsv' .scratch/wrapped-stats/evidence/AT-1/wrapped-facts.json; grep '^L14 ' .scratch/wrapped-stats/evidence/AT-1/wrapped-facts/output.txt
+1	Super Lamario Bros	bkwon
+2	Lieutenant Dan's Legs	DumpsterFiresRUs
+11	Worst Chase Scenario	markim93
+12	Woody's World	dkim475
+L14 The luck of the league: 1st Super Lamario Bros (bkwon), 2nd Lieutenant Dan's Legs (DumpsterFiresRUs), 11th Worst Chase Scenario (markim93), 12th Woody's World (dkim475).
+exit code: 0

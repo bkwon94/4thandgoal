@@ -1,0 +1,5 @@
+$ grep -n '^Template cards:' .scratch/wrapped-stats/evidence/AT-5/wrapped-review.md .scratch/wrapped-stats/evidence/AT-5/run.txt; echo "cards with template true in wrapped.json: $(jq '[.league.cards[], (.managers | if type=="object" then .[] else .[] end | .cards[]) | select(.template == true)] | length' .scratch/wrapped-stats/evidence/AT-5/wrapped.json)"
+.scratch/wrapped-stats/evidence/AT-5/wrapped-review.md:6:Template cards: 0.
+.scratch/wrapped-stats/evidence/AT-5/run.txt:112:Template cards: 0.
+cards with template true in wrapped.json: 0
+exit code: 0

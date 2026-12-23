@@ -1,0 +1,5 @@
+$ grep -h 'total:' .scratch/wrapped-stats/evidence/perf/main/network.txt .scratch/wrapped-stats/evidence/perf/branch/network.txt; m=$(grep -h 'total:' .scratch/wrapped-stats/evidence/perf/main/network.txt | sed 's/.*, \([0-9]*\) B gzip/\1/'); b=$(grep -h 'total:' .scratch/wrapped-stats/evidence/perf/branch/network.txt | sed 's/.*, \([0-9]*\) B gzip/\1/'); echo "main $m B, branch $b B, growth $((b - m)) B"
+total: 13 scripts, 475043 B gzip
+total: 13 scripts, 475043 B gzip
+main 475043 B, branch 475043 B, growth 0 B
+exit code: 0

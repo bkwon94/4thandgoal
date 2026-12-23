@@ -1,0 +1,5 @@
+$ grep -n '^Writer:' .scratch/wrapped-stats/evidence/AT-5/wrapped-review.md .scratch/wrapped-stats/evidence/AT-5/run.txt; echo "ANTHROPIC_API_KEY in the command: $(head -1 .scratch/wrapped-stats/evidence/AT-5/run.txt)"
+.scratch/wrapped-stats/evidence/AT-5/wrapped-review.md:3:Writer: claude -p.
+.scratch/wrapped-stats/evidence/AT-5/run.txt:81:Writer: claude -p.
+ANTHROPIC_API_KEY in the command: $ env -u ANTHROPIC_API_KEY make -C apps/pipeline wrapped-cards CLIENT=cpc SEASON=2025 CARDS=L9,M5,M9
+exit code: 0

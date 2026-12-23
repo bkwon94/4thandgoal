@@ -1,0 +1,28 @@
+$ grep '^L9 ' .scratch/wrapped-stats/evidence/AT-2/wrapped-facts/output.txt; jq '.league.draft | del(.steals, .busts)' .scratch/wrapped-stats/evidence/AT-2/wrapped-facts.json
+L9 The draft (auction): steals Chris Olave $3, WR40 by cost and WR6 by points, traded; Stefon Diggs $1, WR48 by cost and WR18 by points, stayed; Javonte Williams $2, RB41 by cost and RB11 by points, traded. Busts Malik Nabers $48, WR7 by cost and WR56 by points, traded; Tyreek Hill $30, WR12 by cost and WR61 by points, traded; Calvin Ridley $19, WR20 by cost and WR64 by points, dropped. The best draft: To Infinity and Bijan (wsh5022), grade A, +527.03. The worst draft: TOP HEAVY (steveekimm), grade F, -308.34.
+{
+  "draft_type": "auction",
+  "best_draft": {
+    "team": {
+      "roster_id": 2,
+      "team": "To Infinity and Bijan",
+      "manager": "wsh5022"
+    },
+    "rank": 1,
+    "teams": 12,
+    "grade": "A",
+    "surplus": 527.03
+  },
+  "worst_draft": {
+    "team": {
+      "roster_id": 10,
+      "team": "TOP HEAVY",
+      "manager": "steveekimm"
+    },
+    "rank": 12,
+    "teams": 12,
+    "grade": "F",
+    "surplus": -308.34
+  }
+}
+exit code: 0

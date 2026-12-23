@@ -1,0 +1,54 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Woody''s World 2025"':
+  - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+  - group "Card 10 of 14":
+    - paragraph: Woody's World · 2025
+    - banner:
+      - paragraph: Waiver wire
+      - heading "The quarterback off the wire" [level=3]
+    - list "Your best add, your worst add, and the one you dropped":
+      - listitem:
+        - text: Best add
+        - img "Trevor Lawrence"
+        - text: Trevor Lawrence $1, week 12 140.6
+      - listitem:
+        - text: Worst add
+        - img "Isaiah Likely"
+        - text: Isaiah Likely $5, week 3 0.0
+      - listitem:
+        - text: The one you dropped
+        - img "Rico Dowdle"
+        - text: Rico Dowdle dropped in week 4 150.0
+    - paragraph: Starter points for each player
+    - paragraph: Week 12. Trevor Lawrence for $1. He gave you 140.6 points in 5 starts. Rico Dowdle, dropped in week 4, scored 150 for toot toot.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: now"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: The quarterback off the wire

@@ -1,0 +1,15 @@
+$ jq -r '.managers[] | [.team.manager, .team.team, .title.label] | @tsv' .scratch/wrapped-stats/evidence/AT-1/wrapped-facts.json; echo "titles with luckiest or unluckiest: $(jq '[.managers[].title.label | select(test("luckiest";"i"))] | length' .scratch/wrapped-stats/evidence/AT-1/wrapped-facts.json)"
+tjhong0104	Pukachu	The most blowout wins
+wsh5022	To Infinity and Bijan	The 2nd most points on the bench
+heyyitsjk	toot toot	The fewest wins
+justinjjoo	Mr. Steinfeld & Sons	The 2nd highest average winning bid
+DumpsterFiresRUs	Lieutenant Dan's Legs	The most narrow losses
+bkwon	Super Lamario Bros	The most trades
+bjpicard96	Hooked on BoNix	The fewest points on the bench
+jkwak03	Tet2 Holiday	The highest week
+dkim475	Woody's World	The most bad breaks
+steveekimm	TOP HEAVY	The fewest bad breaks
+markim93	Worst Chase Scenario	The fewest moves
+TeamJu	Lil Fridge	The fewest points against
+titles with luckiest or unluckiest: 0
+exit code: 0

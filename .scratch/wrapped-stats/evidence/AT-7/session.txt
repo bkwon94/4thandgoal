@@ -1,0 +1,508 @@
+$ bin/verify browser open '/?wrapped=9' --size tablet --record .scratch/wrapped-stats/evidence/AT-7 --feature door-wrapped-manager --entry 'Open the route /?wrapped=<roster id> for the deck of one manager'
+feature: door-wrapped-manager of front-door.md (Front door)
+entry: Open the route /?wrapped=<roster id> for the deck of one manager
+ok: opened http://127.0.0.1:62624/?wrapped=9 ("Cornerstone Fantasy Football League") in webkit at 810x980 in the light theme; session pid 50787
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Woody''s World 2025"':
+    - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+    - group "Card 1 of 14":
+      - paragraph: Woody's World · 2025
+      - banner:
+        - paragraph: Your season
+        - heading "The points came, the wins lagged" [level=3]
+      - paragraph: Your record
+      - paragraph: 6-8
+      - paragraph: in the regular season, the 9th seed of 12
+      - paragraph: You went 6-8, the 9th seed. You scored 1,522 points, 5th in points for. Woody's World finished 7th.
+    - list "Cards":
+      - 'listitem "Card 1: now"'
+      - 'listitem "Card 2: to come"'
+      - 'listitem "Card 3: to come"'
+      - 'listitem "Card 4: to come"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The points came, the wins lagged
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Woody''s World 2025"':
+    - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+    - group "Card 2 of 14":
+      - paragraph: Woody's World · 2025
+      - banner:
+        - paragraph: Peak and floor
+        - heading "The peak and the floor" [level=3]
+      - figure:
+        - 'img "Your score each week. Peak: week 7, 152.52. Floor: week 13, 86.86."'
+        - text: 152.52 Peak, week 7 86.86 Floor, week 13
+      - paragraph: Your score in each week, wins in the solid dots
+      - paragraph: In week 7, you put up 152.52 against Tet2 Holiday. Week 13 brought 86.86, a loss to toot toot. That one stung.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: now"'
+      - 'listitem "Card 3: to come"'
+      - 'listitem "Card 4: to come"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The peak and the floor
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Woody''s World 2025"':
+    - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+    - group "Card 3 of 14":
+      - paragraph: Woody's World · 2025
+      - banner:
+        - paragraph: Best game
+        - heading "Week 12 belonged to Gibbs" [level=3]
+      - img "Jahmyr Gibbs"
+      - paragraph: Points in week 12
+      - paragraph: "49.9"
+      - paragraph: Jahmyr Gibbs
+      - paragraph: RB · DET · lost 118.72–140.26
+      - paragraph: Jahmyr Gibbs scored 49.9 in week 12, your best by one player. You lost to Lil Fridge 118.72 to 140.26. It was not enough.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: now"'
+      - 'listitem "Card 4: to come"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Week 12 belonged to Gibbs
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Woody''s World 2025"':
+    - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+    - group "Card 4 of 14":
+      - paragraph: Woody's World · 2025
+      - banner:
+        - paragraph: Close games
+        - heading "Wide margins, both ways" [level=3]
+      - paragraph: Close wins
+      - paragraph: "1"
+      - paragraph: by less than 10
+      - paragraph: Close losses
+      - paragraph: "3"
+      - paragraph: by less than 10
+      - paragraph: Inside 10 points, you won 1. Inside that margin, you lost 3. By 20 or more, you won 4. You lost 3 by that much too.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: now"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Wide margins, both ways
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Woody''s World 2025"':
+    - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+    - group "Card 5 of 14":
+      - paragraph: Woody's World · 2025
+      - banner:
+        - paragraph: Best lineup
+        - heading "The lineup left on the bench" [level=3]
+      - paragraph: With the best lineup each week
+      - paragraph: 10-4
+      - paragraph: You went 6-8 with the one you set
+      - paragraph: Your best lineup would have gone 10-4, not 6-8. Week 13, you lost to toot toot by 4.08. Kyle Monangai scored 19 on the bench.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: now"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The lineup left on the bench
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Woody''s World 2025"':
+    - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+    - group "Card 6 of 14":
+      - paragraph: Woody's World · 2025
+      - banner:
+        - paragraph: Your luck
+        - heading "Last in the luck rank" [level=3]
+      - paragraph: 12th
+      - paragraph: Your luck rank of 12
+      - list "Three luck factors, each ranked from the luckiest":
+        - listitem: Opponents scored 1,486.50 against you 10
+        - listitem: Your opponents scored 57.46 under their projections 9
+        - listitem: 74 of your 126 starts scored under projection 6
+      - paragraph: Luckiest Unluckiest
+      - paragraph: "You won 6. Wins if you played everyone: 7.91. It never evened out."
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: now"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Last in the luck rank
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Woody''s World 2025"':
+    - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+    - group "Card 7 of 14":
+      - paragraph: Woody's World · 2025
+      - banner:
+        - paragraph: Bad break
+        - heading "Favored, and still beaten" [level=3]
+      - paragraph: 95.8% win chance
+      - paragraph: Your win chance at the Sunday 4:25 pm kickoff, up 44.04
+      - figure:
+        - 'img "The win chance at each kickoff of week 4: 95.8% at the Sunday 4:25 pm kickoff, then a loss."'
+      - paragraph: Win chance at each kickoff of week 4
+      - paragraph: You had 7 bad breaks, 5 of them as the favorite. In week 9, you lost to Hooked on BoNix by 0.14.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: now"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Favored, and still beaten
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Woody''s World 2025"':
+    - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+    - group "Card 8 of 14":
+      - paragraph: Woody's World · 2025
+      - banner:
+        - paragraph: Swing game
+        - heading "The one that got away" [level=3]
+      - paragraph: Woody's World
+      - paragraph: "118.72"
+      - paragraph: Lost
+      - paragraph: Lil Fridge
+      - paragraph: "140.26"
+      - paragraph: Won
+      - paragraph: 6th The seed a win would have given you, not the 9th, and the playoffs
+      - paragraph: Week 12. You lost to Lil Fridge, 118.72 to 140.26. A win there makes you the 6th seed, not the 9th, and puts you in the playoffs.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: now"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The one that got away
+$ bin/verify browser screenshot --path .scratch/wrapped-stats/evidence/AT-7/card-8.png
+ok: wrote a 810x980 shot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-8.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-stats/evidence/AT-7/card-8.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-8.aria.txt (47 lines)
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Woody''s World 2025"':
+    - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+    - group "Card 9 of 14":
+      - paragraph: Woody's World · 2025
+      - banner:
+        - paragraph: Your draft
+        - heading "An F on draft day" [level=3]
+      - paragraph: F
+      - paragraph: Your draft grade 11th of 12
+      - list "Your two best picks and your two worst picks against what their cost usually buys":
+        - listitem: Christian McCaffrey +174.5 $64 · 356.9 pts
+        - listitem: Rhamondre Stevenson +57.8 $1 · 79.3 pts
+        - listitem: Joe Burrow −156.7 $24 · 15.9 pts
+        - listitem: Derrick Henry −131.8 $63 · 48.0 pts
+      - paragraph: "Bars: over or under what the price buys."
+      - paragraph: "Christian McCaffrey: $64, 356.9 starter points. Joe Burrow went for $24 and scored 15.9."
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: now"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: An F on draft day
+$ bin/verify browser screenshot --path .scratch/wrapped-stats/evidence/AT-7/card-9-draft.png
+ok: wrote a 810x980 shot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-9-draft.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-stats/evidence/AT-7/card-9-draft.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-9-draft.aria.txt (56 lines)
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Woody''s World 2025"':
+    - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+    - group "Card 10 of 14":
+      - paragraph: Woody's World · 2025
+      - banner:
+        - paragraph: Waiver wire
+        - heading "The quarterback off the wire" [level=3]
+      - list "Your best add, your worst add, and the one you dropped":
+        - listitem:
+          - text: Best add
+          - img "Trevor Lawrence"
+          - text: Trevor Lawrence $1, week 12 140.6
+        - listitem:
+          - text: Worst add
+          - img "Isaiah Likely"
+          - text: Isaiah Likely $5, week 3 0.0
+        - listitem:
+          - text: The one you dropped
+          - img "Rico Dowdle"
+          - text: Rico Dowdle dropped in week 4 150.0
+      - paragraph: Starter points for each player
+      - paragraph: Week 12. Trevor Lawrence for $1. He gave you 140.6 points in 5 starts. Rico Dowdle, dropped in week 4, scored 150 for toot toot.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: done"'
+      - 'listitem "Card 10: now"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The quarterback off the wire
+$ bin/verify browser screenshot --path .scratch/wrapped-stats/evidence/AT-7/card-10.png
+ok: wrote a 810x980 shot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-10.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-stats/evidence/AT-7/card-10.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-10.aria.txt (54 lines)
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:62624/?wrapped=9

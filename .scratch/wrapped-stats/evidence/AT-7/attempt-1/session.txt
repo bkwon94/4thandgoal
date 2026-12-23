@@ -1,0 +1,62 @@
+$ bin/verify browser open '/?wrapped=9' --size tablet --record .scratch/wrapped-stats/evidence/AT-7 --feature door-wrapped-manager --entry 'Open the route /?wrapped=<roster id> for the deck of one manager'
+feature: door-wrapped-manager of front-door.md (Front door)
+entry: Open the route /?wrapped=<roster id> for the deck of one manager
+ok: opened http://127.0.0.1:62624/?wrapped=9 ("Cornerstone Fantasy Football League") in webkit at 810x980 in the light theme; session pid 50422
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - button "Switch to dark theme"
+    - button "Open the menu"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Woody''s World 2025"':
+    - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+    - group "Card 1 of 14":
+      - paragraph: Woody's World · 2025
+      - banner:
+        - paragraph: Your season
+        - heading "The points came, the wins lagged" [level=3]
+      - paragraph: Your record
+      - paragraph: 6-8
+      - paragraph: in the regular season, the 9th seed of 12
+      - paragraph: You went 6-8, the 9th seed. You scored 1,522 points, 5th in points for. Woody's World finished 7th.
+    - list "Cards":
+      - 'listitem "Card 1: now"'
+      - 'listitem "Card 2: to come"'
+      - 'listitem "Card 3: to come"'
+      - 'listitem "Card 4: to come"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The points came, the wins lagged
+$ bin/verify browser screenshot --path .scratch/wrapped-stats/evidence/AT-7/card-8.png
+ok: wrote a 810x980 shot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-8.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-stats/evidence/AT-7/card-8.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-8.aria.txt (43 lines)
+$ bin/verify browser screenshot --path .scratch/wrapped-stats/evidence/AT-7/card-9-draft.png
+ok: wrote a 810x980 shot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-9-draft.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-stats/evidence/AT-7/card-9-draft.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-9-draft.aria.txt (43 lines)
+$ bin/verify browser screenshot --path .scratch/wrapped-stats/evidence/AT-7/card-10.png
+ok: wrote a 810x980 shot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-10.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-stats/evidence/AT-7/card-10.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:62624/?wrapped=9 to .scratch/wrapped-stats/evidence/AT-7/card-10.aria.txt (43 lines)
+$ bin/verify browser close
+ok: closed the webkit session at http://127.0.0.1:62624/?wrapped=9

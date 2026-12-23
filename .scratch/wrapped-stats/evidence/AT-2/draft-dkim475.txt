@@ -1,0 +1,32 @@
+$ jq '.managers[] | select(.team.manager=="dkim475") | .draft | {draft_type, grade, rank, surplus, best: [.best[] | {name: .player.name, price, starter_points}], worst: [.worst[] | {name: .player.name, price, starter_points}]}' .scratch/wrapped-stats/evidence/AT-2/wrapped-facts.json
+{
+  "draft_type": "auction",
+  "grade": "F",
+  "rank": 11,
+  "surplus": -266.31,
+  "best": [
+    {
+      "name": "Christian McCaffrey",
+      "price": 64,
+      "starter_points": 356.9
+    },
+    {
+      "name": "Rhamondre Stevenson",
+      "price": 1,
+      "starter_points": 79.3
+    }
+  ],
+  "worst": [
+    {
+      "name": "Joe Burrow",
+      "price": 24,
+      "starter_points": 15.86
+    },
+    {
+      "name": "Derrick Henry",
+      "price": 63,
+      "starter_points": 48.0
+    }
+  ]
+}
+exit code: 0

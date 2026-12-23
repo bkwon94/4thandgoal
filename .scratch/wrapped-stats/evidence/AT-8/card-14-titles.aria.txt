@@ -1,0 +1,51 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 1 of 12":
+      - listitem:
+        - 'button "Play the deck of Pukachu: The most blowout wins"': Pukachu The most blowout wins
+    - text: 1 of 12
+    - button "Show more titles": More titles
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: now"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
