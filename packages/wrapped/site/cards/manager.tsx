@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { CardOf, Trade } from "../schema/wrapped";
 import { gotList } from "./league";
 import { average, dollars, ordinal, points, record, tenths, thousands } from "./format";
@@ -21,6 +22,7 @@ import type { VizProps as Props } from "./props";
 
 export function M1({ card }: Props<CardOf<"M1">>) {
   const data = card.data;
+  const split = data.median;
   return (
     <Hero className="wr-number">
       <BigNumber
@@ -28,6 +30,76 @@ export function M1({ card }: Props<CardOf<"M1">>) {
         unit="Your record"
         sub={`in the regular season, the ${ordinal(data.seed)} seed of ${data.teams}`}
       />
+      {split ? (
+        <p className="wr-split" {...m("rise", 1300)}>
+          <span>
+            <b>{record(split.head_to_head_wins, split.head_to_head_losses)}</b> head-to-head
+          </span>
+          <span>
+            <b>{record(split.median_wins, split.median_losses)}</b> against the median
+          </span>
+        </p>
+      ) : null}
+    </Hero>
+  );
+}
+
+type MedianWeek = CardOf<"M15">["data"]["weeks"][number];
+
+function luckOf(week: MedianWeek): "lucky" | "unlucky" | undefined {
+  if (week.won && !week.median_won) return "lucky";
+  if (!week.won && week.median_won) return "unlucky";
+  return undefined;
+}
+
+const WEEK_STEP = 55;
+
+export function M15({ card }: Props<CardOf<"M15">>) {
+  const data = card.data;
+  const moved = data.seed !== data.seed_without;
+  const biggest = data.biggest?.week ?? null;
+  const lit = data.weeks.some((week) => luckOf(week));
+  const seedAt = 300 + data.weeks.length * WEEK_STEP + 250;
+  return (
+    <Hero className="wr-median">
+      <div className="wr-seed">
+        <p className="wr-seed-unit" {...m("fade", 100)}>
+          Your seed
+        </p>
+        <p className="wr-seed-num" {...m("slam", seedAt)}>
+          {ordinal(data.seed)}
+        </p>
+        {moved ? (
+          <p className="wr-seed-was" {...m("rise", seedAt + 520)}>
+            <s>{ordinal(data.seed_without)}</s> on head-to-head alone
+          </p>
+        ) : null}
+      </div>
+      <div className="wr-median-box">
+        <div
+          className="wr-median-weeks"
+          role="img"
+          aria-label={`${data.weeks.length} weeks: ${data.lucky_wins.length} won under the median, ${data.unlucky_losses.length} lost over it`}
+        >
+          {data.weeks.map((week, index) => (
+            <span
+              key={week.week}
+              className="wr-median-week"
+              data-mark
+              data-lit={luckOf(week)}
+              data-ring={week.week === biggest ? "" : undefined}
+              {...m("pop", 300 + index * WEEK_STEP)}
+            >
+              {week.week}
+            </span>
+          ))}
+        </div>
+        {lit ? (
+          <p className="wr-viz-key" {...m("fade", seedAt)}>
+            Gold: won under the median. Rose: lost over it.
+          </p>
+        ) : null}
+      </div>
     </Hero>
   );
 }
@@ -78,39 +150,79 @@ export function M4({ card }: Props<CardOf<"M4">>) {
   );
 }
 
-export function M5({ card, deck }: Props<CardOf<"M5">>) {
+function opponentsLine(over: number): string {
+  return `Your opponents scored ${points(Math.abs(over))} ${over < 0 ? "under" : "over"} their projections`;
+}
+
+const RAIL_STEP = 420;
+
+export function M5({ card }: Props<CardOf<"M5">>) {
   const data = card.data;
-  const season = deck.find((each) => each.id === "M1");
+  const rails = [
+    {
+      key: "against",
+      name: `Opponents scored ${points(data.points_against)} against you`,
+      rank: data.points_against_rank,
+    },
+    {
+      key: "opponents",
+      name: opponentsLine(data.opponents_over_projection),
+      rank: data.opponents_rank,
+    },
+    {
+      key: "starts",
+      name: `${data.starts_under} of your ${data.starts} starts scored under projection`,
+      rank: data.starts_rank,
+    },
+  ];
+  const heroAt = 300 + rails.length * RAIL_STEP + 500;
+  const along = (rank: number) => (data.teams > 1 ? (rank - 1) / (data.teams - 1) : 0);
   return (
-    <Hero className="wr-list">
-      <Rows
-        at={200}
-        label="Your record with the schedule you drew, the best one, and the worst one"
-        rows={[
-          ...(season?.id === "M1"
-            ? [
-                {
-                  key: "yours",
-                  mark: "Your schedule",
-                  name: "The one you drew",
-                  value: record(season.data.wins, season.data.losses),
-                },
-              ]
-            : []),
-          {
-            key: "best",
-            mark: "The best schedule",
-            name: `The one of ${data.best_schedule.of.team}`,
-            value: record(data.best_schedule.wins, data.best_schedule.losses),
-          },
-          {
-            key: "worst",
-            mark: "The worst schedule",
-            name: `The one of ${data.worst_schedule.of.team}`,
-            value: record(data.worst_schedule.wins, data.worst_schedule.losses),
-          },
-        ]}
-      />
+    <Hero className="wr-luck">
+      <div className="wr-rank">
+        <p className="wr-rank-num" {...m("slam", heroAt)}>
+          {ordinal(data.rank)}
+        </p>
+        <p className="wr-rank-unit" {...m("fade", 100)}>
+          <span>Your luck rank</span> <span>of {data.teams}</span>
+        </p>
+      </div>
+      <div className="wr-rails-box">
+        <ol
+          className="wr-rails"
+          aria-label="Three luck factors, each ranked from the luckiest"
+          style={{ "--n": data.teams } as CSSProperties}
+        >
+          {rails.map((rail, index) => (
+            <li key={rail.key} className="wr-rail" {...m("fade", 200 + index * RAIL_STEP)}>
+              <span className="wr-rail-name">{rail.name}</span>
+              <span
+                className="wr-rail-track"
+                data-mark
+                style={
+                  {
+                    "--at": along(rail.rank).toFixed(4),
+                    "--d": `${300 + index * RAIL_STEP}ms`,
+                  } as CSSProperties
+                }
+              >
+                <i className="wr-rail-trail" aria-hidden />
+                <span
+                  className="wr-puck"
+                  data-mark
+                  aria-label={`${ordinal(rail.rank)} of ${data.teams}`}
+                >
+                  {rail.rank}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="wr-rail-ends" {...m("fade", 200)}>
+          <span>Luckiest</span>
+          <span>Unluckiest</span>
+        </p>
+      </div>
     </Hero>
   );
 }
@@ -168,21 +280,74 @@ export function M8({ card }: Props<CardOf<"M8">>) {
   );
 }
 
-function cost(tile: { price: number | null; round: number; pick: number }): string {
-  return tile.price === null ? `round ${tile.round}, pick ${tile.pick}` : dollars(tile.price);
+function cost(pick: { price: number | null; round: number; pick: number }): string {
+  return pick.price === null ? `Rd ${pick.round}, pick ${pick.pick}` : dollars(pick.price);
 }
 
+function signed(x: number): string {
+  return `${x < 0 ? "−" : "+"}${tenths(Math.abs(x))}`;
+}
+
+const PICK_STEP = 140;
+
 export function M9({ card }: Props<CardOf<"M9">>) {
-  const [best] = card.data.best;
-  if (!best) return null;
+  const data = card.data;
+  const picks = [...data.best, ...data.worst];
+  const widest = Math.max(...picks.map((pick) => Math.abs(pick.surplus)), 1);
+  const auction = picks.some((pick) => pick.price !== null);
   return (
-    <PlayerHero
-      player={best.player}
-      value={tenths(best.starter_points)}
-      unit={`Starter points for ${cost(best)}`}
-      tag={best.price === null ? `Rd ${best.round}` : dollars(best.price)}
-      meta={`${[best.player.position, best.player.nfl_team].filter(Boolean).join(" · ")} · ${best.fate}`}
-    />
+    <Hero className="wr-grade">
+      <div className="wr-grade-head">
+        <p className="wr-grade-letter" data-mark data-grade={data.grade} {...m("stamp", 200)}>
+          {data.grade}
+        </p>
+        <p className="wr-grade-rank" {...m("fade", 650)}>
+          <span className="wr-grade-unit">Your draft grade</span>
+          <span>
+            {ordinal(data.rank)} of {data.teams}
+          </span>
+        </p>
+      </div>
+      <div className="wr-picks-box">
+        <ol
+          className="wr-picks"
+          aria-label="Your two best picks and your two worst picks against what their cost usually buys"
+        >
+          {picks.map((pick, index) => (
+            <li
+              key={`${index} ${pick.player.player_id}`}
+              className="wr-pick"
+              {...m("rise", 900 + index * PICK_STEP)}
+            >
+              <Shot player={pick.player} className="wr-face" />
+              <span className="wr-pick-name">{pick.player.name}</span>
+              <span className="wr-pick-surplus" data-sign={pick.surplus < 0 ? "under" : "over"}>
+                {signed(pick.surplus)}
+              </span>
+              <span className="wr-pick-meta">
+                {cost(pick)} · {tenths(pick.starter_points)} pts
+              </span>
+              <span
+                className="wr-pick-bar"
+                data-mark
+                data-sign={pick.surplus < 0 ? "under" : "over"}
+                style={{ "--w": (Math.abs(pick.surplus) / widest).toFixed(4) } as CSSProperties}
+              >
+                <i className="wr-pick-zero" aria-hidden />
+                <i
+                  className="wr-pick-fill"
+                  aria-hidden
+                  {...m("grow-x", 1150 + index * PICK_STEP, { "--dur": "620ms" } as CSSProperties)}
+                />
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="wr-viz-key" {...m("fade", 1150 + picks.length * PICK_STEP)}>
+          Bars: over or under what {auction ? "the price" : "the pick"} buys.
+        </p>
+      </div>
+    </Hero>
   );
 }
 
@@ -331,34 +496,28 @@ const STAT_UNIT: Record<string, string> = {
   trades: "Your trades",
   average_bid: "Your average winning bid",
   bench_points: "Your points on the bench",
-  luck: "More wins than your scores earned",
+  luck: "Your luck score",
   best_week: "Your highest week",
   worst_week: "Your lowest week",
 };
 
-function unitOf(stat: string, value: number): string {
-  const unit = STAT_UNIT[stat] ?? "Your number";
-  return stat === "luck" && value < 0 ? "Fewer wins than your scores earned" : unit;
-}
-
-function statValue(stat: string, value: number): string {
-  const shown = stat === "luck" ? Math.abs(value) : value;
-  const text = Number.isInteger(shown) ? thousands(shown) : points(shown);
-  return stat === "average_bid" ? `${text}` : text;
+function statValue(data: CardOf<"M14">["data"]): string {
+  if (data.luck_rank !== null) return ordinal(data.luck_rank);
+  return Number.isInteger(data.value) ? thousands(data.value) : points(data.value);
 }
 
 export function M14({ card, team }: Props<CardOf<"M14">>) {
   const data = card.data;
+  const unit =
+    data.luck_rank !== null
+      ? `Your luck rank of ${data.league.length}`
+      : (STAT_UNIT[data.stat] ?? "Your number");
   return (
     <Hero className="wr-number wr-title-stat">
       <p className="wr-award-name" {...m("drop", 100)}>
         {data.label}
       </p>
-      <BigNumber
-        value={statValue(data.stat, data.value)}
-        unit={unitOf(data.stat, data.value)}
-        at={500}
-      />
+      <BigNumber value={statValue(data)} unit={unit} at={500} />
       <LeagueBars
         values={data.league}
         yours={team?.roster_id ?? null}

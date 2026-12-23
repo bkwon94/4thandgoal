@@ -1,7 +1,7 @@
 """
-The facts of the 12 data cards of the league deck of Wrapped: the season in numbers, the champion, the points, the bad
-breaks, the upset, the margins, the busiest managers, the waiver wire, the draft, the projections, the trades, and the
-bottom. The awards card needs the titles of the managers, so it is not here. GLOSSARY.md, "Wrapped", "Deck", "Card".
+The facts of the 13 data cards of the league deck of Wrapped: the season in numbers, the champion, the points, the bad
+breaks, the upset, the margins, the busiest managers, the waiver wire, the draft, the projections, the trades, the
+bottom, and the luck of the league. The awards card needs the titles of the managers, so it is not here. GLOSSARY.md, "Wrapped", "Deck", "Card".
 """
 from collections import Counter
 from collections.abc import Collection
@@ -12,12 +12,14 @@ from pydantic import BaseModel
 
 from league.history import scored_weeks
 from league.models import BracketGame
-from league.numbers import r2
+from league.numbers import ordinal, r2
 from league.provider.raw import RawTransaction
 from midseason.draft import DraftPick, DraftRow, draft_value
 from midseason.moves import stint
 from midseason.records import head_to_head_games
 from wrapped.breaks import BadBreak, BreakCount, bad_breaks_by_team, break_key, losses, projection
+from wrapped.draft_grade import DraftRank, draft_grades
+from wrapped.luck import luck_table
 from wrapped.season import Player, Season, Team
 
 Fate = Literal["stayed", "traded", "dropped"]
@@ -174,10 +176,27 @@ class DraftTile(BaseModel):
 
 
 class Draft(BaseModel):
-    """L9: the three steals and the three busts. An auction shows the price, and a snake shows the round and pick."""
+    """L9: the three steals, the three busts, and the best and the worst draft by draft grade. An auction shows the
+    price, and a snake shows the round and pick."""
     draft_type: str
     steals: list[DraftTile]
     busts: list[DraftTile]
+    best_draft: DraftRank
+    worst_draft: DraftRank
+
+
+class LuckRow(BaseModel):
+    team: Team
+    rank: int
+    score: float
+
+
+class LeagueLuck(BaseModel):
+    """L14: the 2 luckiest and the 2 unluckiest teams by the luck rank, and each team with its luck score, in the order
+    of the rank."""
+    teams: int
+    rows: list[LuckRow]
+    league: list[LuckRow]
 
 
 class ProjectionGap(BaseModel):
@@ -253,6 +272,7 @@ class LeagueFacts(BaseModel):
     projections: Projections
     trades: Trades | None
     bottom: Bottom | None
+    luck: LeagueLuck
 
 
 def complete_transactions(season: Season) -> list[RawTransaction]:
@@ -493,8 +513,19 @@ def draft(season: Season) -> Draft:
                          points=row.points, points_rank=row.points_rank,
                          fate=fate(season, row.player_id, row.roster_id))
 
+    grades = sorted(draft_grades(season).values(), key=lambda g: g.rank)
     return Draft(draft_type=raw.type, steals=[tile(r) for r in rows.steals[:LIST_SIZE]],
-                 busts=[tile(r) for r in rows.busts[:LIST_SIZE]])
+                 busts=[tile(r) for r in rows.busts[:LIST_SIZE]],
+                 best_draft=DraftRank(**grades[0].model_dump(include=set(DraftRank.model_fields))),
+                 worst_draft=DraftRank(**grades[-1].model_dump(include=set(DraftRank.model_fields))))
+
+
+def league_luck(season: Season) -> LeagueLuck:
+    table = luck_table(season)
+    ends = {1, 2, len(table) - 1, len(table)}
+    league = sorted((LuckRow(team=season.teams[rid], rank=row.rank, score=row.score) for rid, row in table.items()),
+                    key=lambda row: row.rank)
+    return LeagueLuck(teams=len(table), rows=[row for row in league if row.rank in ends], league=league)
 
 
 def projections(season: Season) -> Projections:
@@ -569,7 +600,7 @@ def league_facts(season: Season, *, fees: tuple[int, int] | None = None) -> Leag
         numbers=season_numbers(season), champion=champion(season), points=points(season),
         bad_breaks=breaks, upset=shown, margins=margins(season, games), busiest=busiest(season),
         waiver_wire=waiver_wire(season), draft=draft(season), projections=projections(season),
-        trades=trades(season), bottom=bottom(season, fees))
+        trades=trades(season), bottom=bottom(season, fees), luck=league_luck(season))
 
 
 def _who(team: Team) -> str:
@@ -631,7 +662,9 @@ def card_lines(facts: LeagueFacts) -> list[str]:
     d = facts.draft
     lines.append(f"L9 The draft ({d.draft_type}): steals " + "; ".join(
         f"{t.player.name} {_cost(t)}, {t.position_line()}, {t.fate}" for t in d.steals) + ". Busts " + "; ".join(
-        f"{t.player.name} {_cost(t)}, {t.position_line()}, {t.fate}" for t in d.busts) + ".")
+        f"{t.player.name} {_cost(t)}, {t.position_line()}, {t.fate}" for t in d.busts) + ". "
+        + f"The best draft: {_who(d.best_draft.team)}, grade {d.best_draft.grade}, {d.best_draft.surplus:+.2f}. "
+        + f"The worst draft: {_who(d.worst_draft.team)}, grade {d.worst_draft.grade}, {d.worst_draft.surplus:+.2f}.")
     pr = facts.projections
     lines.append("L10 Surprises: " + "; ".join(f"{g.player.name} {g.gap:+.2f}" for g in pr.surprises)
                  + ". Letdowns: " + "; ".join(f"{g.player.name} {g.gap:+.2f}" for g in pr.letdowns) + ".")
@@ -643,4 +676,6 @@ def card_lines(facts: LeagueFacts) -> list[str]:
     lines.append("L12 The bottom: " + (
         f"last place is {_who(bt.last)}, and 11th place is {_who(bt.second_last)}."
         + "".join(f" {_who(fee.team)} owes ${fee.amount}." for fee in bt.fees) if bt else "no toilet bowl final yet."))
+    lines.append("L14 The luck of the league: " + ", ".join(
+        f"{ordinal(row.rank)} {_who(row.team)}" for row in facts.luck.rows) + ".")
     return lines

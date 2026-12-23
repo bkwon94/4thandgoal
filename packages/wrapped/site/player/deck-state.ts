@@ -62,6 +62,7 @@ const LOOKS: Readonly<Record<CardId, Look>> = {
   L11: { family: "versus", ground: "cool-2" },
   L12: { family: "path", ground: "dark" },
   L13: { family: "number", ground: "brand" },
+  L14: { family: "list", ground: "cool-1" },
   M1: { family: "number", ground: "brand" },
   M2: { family: "chart", ground: "dark" },
   M3: { family: "player", ground: "accent" },
@@ -70,12 +71,13 @@ const LOOKS: Readonly<Record<CardId, Look>> = {
   M6: { family: "chart", ground: "dark" },
   M7: { family: "versus", ground: "accent" },
   M8: { family: "number", ground: "cool-2" },
-  M9: { family: "player", ground: "dark" },
+  M9: { family: "number", ground: "dark" },
   M10: { family: "list", ground: "accent" },
   M11: { family: "versus", ground: "brand" },
   M12: { family: "player", ground: "dark" },
   M13: { family: "path", ground: "cool-1" },
   M14: { family: "number", ground: "cool-2" },
+  M15: { family: "path", ground: "cool-1" },
 };
 
 export function looksOf(ids: readonly CardId[]): Look[] {

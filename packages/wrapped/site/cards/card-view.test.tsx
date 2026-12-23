@@ -1,8 +1,9 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, mock } from "bun:test";
 import fixture from "../fixtures/cpc-2025.json";
+import median from "../fixtures/cpc-2026-median.json";
 import { looksOf } from "../player/deck-state";
-import { type Card, type Deck, wrappedSchema } from "../schema/wrapped";
+import { type Card, type CardId, type Deck, wrappedSchema } from "../schema/wrapped";
 import { CardView } from "./card-view";
 import { MAX_ROWS, collapseOf } from "./parts";
 
@@ -43,7 +44,240 @@ function lookOf(node: HTMLElement) {
   return { family: frame.getAttribute("data-family"), ground: frame.getAttribute("data-ground") };
 }
 
+const LEAGUE_ORDER: CardId[] = [
+  "L1",
+  "L2",
+  "L3",
+  "L4",
+  "L5",
+  "L6",
+  "L7",
+  "L8",
+  "L9",
+  "L10",
+  "L11",
+  "L12",
+  "L14",
+  "L13",
+];
+const MANAGER_ORDER: CardId[] = [
+  "M1",
+  "M15",
+  "M2",
+  "M3",
+  "M4",
+  "M8",
+  "M5",
+  "M6",
+  "M7",
+  "M9",
+  "M10",
+  "M11",
+  "M12",
+  "M13",
+  "M14",
+];
+const LEAGUE_DROPS: CardId[] = ["L2", "L4", "L5", "L11", "L12"];
+const MANAGER_DROPS: CardId[] = ["M3", "M6", "M7", "M8", "M11", "M15"];
+
+function decksDropping(order: CardId[], drops: CardId[]): CardId[][] {
+  return Array.from({ length: 2 ** drops.length }, (_, mask) => {
+    const dropped = new Set(drops.filter((_, bit) => mask & (2 ** bit)));
+    return order.filter((id) => !dropped.has(id));
+  });
+}
+
+const medianDeck: Deck = {
+  team: median.team,
+  cards: median.cards.map((card) => wrappedSchema.shape.league.shape.cards.element.parse(card)),
+};
+
 describe("CardView", () => {
+  it("keeps the neighbor rule in each of the 64 manager decks and the 32 league decks that drop cards", () => {
+    const decksOf = [
+      ...decksDropping(MANAGER_ORDER, MANAGER_DROPS),
+      ...decksDropping(LEAGUE_ORDER, LEAGUE_DROPS),
+    ];
+    expect(decksOf).toHaveLength(96);
+    const faults = decksOf.flatMap((ids) => {
+      const looks = looksOf(ids);
+      return looks
+        .slice(1)
+        .flatMap((look, index) =>
+          look.family === looks[index]!.family || look.ground === looks[index]!.ground
+            ? [`${ids[index]} ${ids[index + 1]} in ${ids.join(" ")}`]
+            : [],
+        );
+    });
+    expect(faults).toEqual([]);
+  });
+
+  it("puts the luck card of the league before the titles, and the median card after the record", () => {
+    expect(wrapped.league.cards.map((card) => card.id).slice(-2)).toEqual(["L14", "L13"]);
+    const woody = wrapped.managers.find((deck) => deck.team?.manager === "dkim475")!;
+    expect(woody.cards.map((card) => card.id)).toEqual(MANAGER_ORDER.filter((id) => id !== "M15"));
+  });
+
+  it("shows the luck rank of dkim475 over 3 rails, each with a plain line and a puck at its factor rank", () => {
+    const woody = wrapped.managers.find((deck) => deck.team?.manager === "dkim475")!;
+    const card = woody.cards.find((each) => each.id === "M5")!;
+    const { container } = renderCard(woody, card);
+    const rank = container.querySelector(".wr-rank")!.textContent;
+    expect(rank).toContain("12th");
+    expect(rank).toContain("Your luck rank");
+    expect(rank).toContain("of 12");
+    const rails = [...container.querySelectorAll(".wr-rail")].map((rail) => [
+      rail.querySelector(".wr-rail-name")!.textContent,
+      rail.querySelector(".wr-puck")!.textContent,
+    ]);
+    expect(rails).toEqual([
+      ["Opponents scored 1,486.50 against you", "10"],
+      ["Your opponents scored 57.46 under their projections", "9"],
+      ["74 of your 126 starts scored under projection", "6"],
+    ]);
+    expect(container.querySelector(".wr-rail-ends")!.textContent).toBe("LuckiestUnluckiest");
+    expect(container.querySelector(".wr-viz")!.textContent).not.toContain("schedule");
+  });
+
+  it("shows the draft grade of dkim475 with its 2 best and its 2 worst picks, each with a headshot and a surplus bar", () => {
+    const woody = wrapped.managers.find((deck) => deck.team?.manager === "dkim475")!;
+    const card = woody.cards.find((each) => each.id === "M9")!;
+    const { container } = renderCard(woody, card);
+    expect(container.querySelector(".wr-grade-letter")!.textContent).toBe("F");
+    expect(container.querySelector(".wr-grade-rank")!.textContent).toBe(
+      "Your draft grade11th of 12",
+    );
+    const picks = [...container.querySelectorAll(".wr-pick")].map((pick) => [
+      pick.querySelector(".wr-pick-name")!.textContent,
+      pick.querySelector(".wr-pick-meta")!.textContent,
+      pick.querySelector(".wr-pick-surplus")!.textContent,
+      pick.querySelector(".wr-pick-bar")!.getAttribute("data-sign"),
+    ]);
+    expect(picks).toEqual([
+      ["Christian McCaffrey", "$64 · 356.9 pts", "+174.5", "over"],
+      ["Rhamondre Stevenson", "$1 · 79.3 pts", "+57.8", "over"],
+      ["Joe Burrow", "$24 · 15.9 pts", "−156.7", "under"],
+      ["Derrick Henry", "$63 · 48.0 pts", "−131.8", "under"],
+    ]);
+    expect(
+      [...container.querySelectorAll(".wr-pick")].every((pick) => pick.querySelector(".wr-face")),
+    ).toBe(true);
+    expect(container.querySelector(".wr-viz-key")!.textContent).toBe(
+      "Bars: over or under what the price buys.",
+    );
+  });
+
+  it("draws one step per team by its luck score and names the 2 luckiest and the 2 unluckiest teams", () => {
+    const card = wrapped.league.cards.find((each) => each.id === "L14")!;
+    const { container } = renderCard(wrapped.league, card);
+    const steps = [...container.querySelectorAll<HTMLElement>(".wr-step")];
+    expect(steps.map((step) => step.style.getPropertyValue("--f"))).toEqual([
+      "0",
+      "0.1481",
+      "0.2222",
+      "0.2222",
+      "0.4815",
+      "0.6667",
+      "0.7778",
+      "0.7778",
+      "0.8519",
+      "0.8519",
+      "0.8889",
+      "1",
+    ]);
+    expect(steps.map((step) => step.getAttribute("data-lit"))).toEqual([
+      "lucky",
+      "lucky",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "unlucky",
+      "unlucky",
+    ]);
+    const ends = [...container.querySelectorAll(".wr-end")].map((end) => [
+      end.querySelector(".wr-end-rank")!.textContent,
+      end.querySelector(".wr-end-name")!.textContent,
+    ]);
+    expect(ends).toEqual([
+      ["1st", "Super Lamario Bros"],
+      ["2nd", "Lieutenant Dan's Legs"],
+      ["11th", "Worst Chase Scenario"],
+      ["12th", "Woody's World"],
+    ]);
+  });
+
+  it("names the best and the worst draft under the steal and the bust", () => {
+    const card = wrapped.league.cards.find((each) => each.id === "L9")!;
+    const { container } = renderCard(wrapped.league, card);
+    const line = container.querySelector(".wr-draft-line")!.textContent;
+    expect(line).toContain("Best draft A To Infinity and Bijan");
+    expect(line).toContain("Worst draft F TOP HEAVY");
+  });
+
+  it("renders the median card and the split record from the real facts of cpc 2026", () => {
+    const [m1, m15] = medianDeck.cards;
+    const first = renderCard(medianDeck, m1!);
+    expect(first.container.querySelector(".wr-split")!.textContent).toBe(
+      "10-4 head-to-head7-7 against the median",
+    );
+    first.unmount();
+    const { container } = renderCard(medianDeck, m15!);
+    expect(container.querySelector(".wr-card-in")!.getAttribute("data-family")).toBe("path");
+    expect(container.querySelectorAll("[data-hero]")).toHaveLength(1);
+    expect(container.querySelector(".wr-seed-num")!.textContent).toBe("5th");
+    expect(container.querySelector(".wr-seed-was")!.textContent).toBe("3rd on head-to-head alone");
+    const weeks = [...container.querySelectorAll(".wr-median-week")];
+    expect(weeks.map((week) => week.textContent)).toEqual(
+      Array.from({ length: 14 }, (_, index) => String(index + 1)),
+    );
+    const lit = (kind: string) =>
+      weeks
+        .filter((week) => week.getAttribute("data-lit") === kind)
+        .map((week) => week.textContent);
+    expect(lit("lucky")).toEqual(["2", "4", "6", "12", "13"]);
+    expect(lit("unlucky")).toEqual(["9", "10"]);
+    expect(
+      weeks.filter((week) => week.hasAttribute("data-ring")).map((week) => week.textContent),
+    ).toEqual(["12"]);
+    expect(container.querySelector(".wr-viz-key")!.textContent).toBe(
+      "Gold: won under the median. Rose: lost over it.",
+    );
+  });
+
+  it("shows no struck seed and no ring on the median card of a team with the same seed and no such week", () => {
+    const [, m15] = medianDeck.cards;
+    if (m15?.id !== "M15") throw new Error("no M15 card");
+    const flat = {
+      ...m15,
+      data: {
+        ...m15.data,
+        seed_without: m15.data.seed,
+        lucky_wins: [],
+        unlucky_losses: [],
+        biggest: null,
+        weeks: m15.data.weeks.map((week) => ({ ...week, median_won: week.won })),
+      },
+    };
+    const { container } = renderCard({ ...medianDeck, cards: [medianDeck.cards[0]!, flat] }, flat);
+    expect(container.querySelector(".wr-seed-was")).toBeNull();
+    expect(container.querySelector("[data-ring]")).toBeNull();
+    expect(container.querySelector("[data-lit]")).toBeNull();
+  });
+
+  it("shows no split record on the record card of a season with no median game", () => {
+    for (const deck of wrapped.managers) {
+      const card = deck.cards[0]!;
+      const { container, unmount } = renderCard(deck, card);
+      expect(container.querySelector(".wr-split")).toBeNull();
+      unmount();
+    }
+  });
+
   it("never shows two neighbor cards of a deck with the same family or the same ground", () => {
     for (const deck of decks) {
       const looks = deck.cards.map((card) => {

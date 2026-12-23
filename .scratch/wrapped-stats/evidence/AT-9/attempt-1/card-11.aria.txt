@@ -1,0 +1,72 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Woody''s World 2025"':
+  - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+  - group "Card 11 of 14":
+    - paragraph: Woody's World · 2025
+    - banner:
+      - paragraph: Trades
+      - heading "Your only deal" [level=3]
+    - paragraph: Lil Fridge got
+    - paragraph: "348.7"
+    - paragraph: their starter points after
+    - list:
+      - listitem:
+        - img "Derrick Henry"
+        - text: Derrick Henry
+      - listitem:
+        - img "DK Metcalf"
+        - text: DK Metcalf
+      - listitem:
+        - img "Travis Etienne Jr."
+        - text: Travis Etienne Jr.
+    - paragraph: You got
+    - paragraph: "471.3"
+    - paragraph: your starter points after
+    - list:
+      - listitem:
+        - img "Ladd McConkey"
+        - text: Ladd McConkey
+      - listitem:
+        - img "Kyle Pitts Sr."
+        - text: Kyle Pitts Sr.
+      - listitem:
+        - img "Jahmyr Gibbs"
+        - text: Jahmyr Gibbs
+    - paragraph: Week 4. Jahmyr Gibbs, Ladd McConkey and Kyle Pitts Sr. came in. They gave you 471.3 starter points after it. Lil Fridge got 348.7.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: now"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: Your only deal

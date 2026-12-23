@@ -1,0 +1,150 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- main:
+  - text: Week 15 // Playoffs
+  - heading "Round 1" [level=1]
+  - text: Dec 17 – Dec 21, 2026
+  - region "Winners bracket":
+    - heading "Winners bracket" [level=2]
+    - text: 6 teams
+    - paragraph: The high score moves on. Seeds 1 and 2 have a bye in round 1.
+    - list "The tree":
+      - listitem:
+        - heading "Round 1 · Wk 15" [level=3]
+        - list:
+          - listitem: Seed 4 💿 🐑 94.75, Out of the title race Seed 5 The Blue Tent 134.93, Goes on
+          - listitem: Seed 6 Bengals Buddies 93.58, Out of the title race Seed 3 Teez Nuts 133.09, Goes on
+      - listitem:
+        - heading "Semifinals · Wk 16 Next" [level=3]
+        - list:
+          - listitem: Seed 1 Lil Fridge Seed 5 The Blue Tent
+          - listitem: Seed 2 Chili's Baby Back Gibbs Seed 3 Teez Nuts
+      - listitem:
+        - heading "Final · Wk 17" [level=3]
+        - list:
+          - listitem: Winner of a semifinal Winner of a semifinal
+    - heading "Place games" [level=3]
+    - list "Place games":
+      - listitem: 5th place · Wk 16 Next Seed 4 💿 🐑 Seed 6 Bengals Buddies
+      - listitem: 3rd place · Wk 17 Loser of a semifinal Loser of a semifinal
+    - heading "Week 15 games" [level=3]
+    - list "Week 15 games":
+      - listitem:
+        - button "Round 1 💿 🐑 Seed 4 Out of the title race 94.75 The Blue Tent Seed 5 Goes on 134.93"
+        - button "Show the details"
+      - listitem:
+        - button "Round 1 Bengals Buddies Seed 6 Out of the title race 93.58 Teez Nuts Seed 3 Goes on 133.09"
+        - button "Show the details"
+      - listitem: Bye Lil Fridge Seed 1 Bye Chili's Baby Back Gibbs Seed 2 Bye
+  - region "Toilet bowl":
+    - heading "Toilet bowl" [level=2]
+    - text: 6 teams
+    - paragraph: The low score moves on, toward last place. Last place pays $50, and 11th place pays $25.
+    - list "The tree":
+      - listitem:
+        - heading "Round 1 · Wk 15" [level=3]
+        - list:
+          - listitem: Seed 9 Nico Collinsizer 83.69, One step closer to last Seed 8 Bo Girds 117.55, Safe
+          - listitem: Seed 7 Omarion Himpton 101.99, One step closer to last Seed 10 Immaculate Concepcion 109.56, Safe
+      - listitem:
+        - heading "Round 2 · Wk 16 Next" [level=3]
+        - list:
+          - listitem: Seed 7 Omarion Himpton Seed 12 Unsolicited Dak Picks
+          - listitem: Seed 9 Nico Collinsizer Seed 11 NFC Least
+      - listitem:
+        - heading "Last place · Wk 17" [level=3]
+        - list:
+          - listitem: Low score of round 2 Low score of round 2
+    - heading "Place games" [level=3]
+    - list "Place games":
+      - listitem: 7th place · Wk 16 Next Seed 8 Bo Girds Seed 10 Immaculate Concepcion
+      - listitem: 9th place · Wk 17 High score of round 2 High score of round 2
+    - heading "Week 15 games" [level=3]
+    - list "Week 15 games":
+      - listitem:
+        - button "Round 1 Nico Collinsizer Seed 9 One step closer to last 83.69 Bo Girds Seed 8 Safe 117.55"
+        - button "Show the details"
+      - listitem:
+        - button "Round 1 Omarion Himpton Seed 7 One step closer to last 101.99 Immaculate Concepcion Seed 10 Safe 109.56"
+        - button "Show the details"
+      - listitem: Bye NFC Least Seed 11 Bye Unsolicited Dak Picks Seed 12 Bye
+  - region "Game Changer":
+    - heading "Game Changer" [level=2]
+    - img "Washington Commanders"
+    - text: Washington Commanders DEF · WAS · Immaculate Concepcion
+    - list:
+      - listitem: Scored 13.3
+      - listitem: Projected 8.37
+      - listitem: Over +4.93
+    - paragraph: The Washington Commanders defense, a recent add in week 15, scored 13.3. That outscored the 7.57 margin on its own, so Immaculate Concepcion is safe and Omarion Himpton goes on toward last place. It ranked 1st of 8 among started defenses this week. Free agency delivers.
+  - region "Awards":
+    - heading "Awards" [level=2]
+    - list:
+      - listitem:
+        - text: Top Scorer 33.54
+        - img "Josh Allen"
+        - text: Josh Allen Teez Nuts
+      - listitem:
+        - text: MVB · Most Valuable Benchwarmer 28.96
+        - img "Fernando Mendoza"
+        - text: Fernando Mendoza Bo Girds
+      - listitem:
+        - text: Underperformer 0
+        - img "Drake London"
+        - text: Drake London Nico Collinsizer · proj 15.01
+      - listitem:
+        - text: Overachiever 26.3
+        - img "DJ Moore"
+        - text: DJ Moore Teez Nuts · proj 11.96
+    - paragraph: Teez Nuts got the week's top score from Josh Allen at 33.54, and DJ Moore cleared his projection by 14.34. Drake London posted a 0 for Nico Collinsizer, last of 26 started receivers. Not a typo. Tommy Tremble, the new pickup for Bengals Buddies, scored 14 on an 8.58 projection.
+  - region "Position leaders":
+    - heading "Position leaders" [level=2]
+    - tablist "Position":
+      - tab "QB" [selected]
+      - tab "RB"
+      - tab "WR"
+      - tab "TE"
+      - tab "DEF"
+    - tabpanel "QB":
+      - list "QB leaders":
+        - listitem:
+          - text: "1"
+          - img "Josh Allen"
+          - text: Josh Allen Teez Nuts 33.54
+        - listitem:
+          - text: "2"
+          - img "Jordan Love"
+          - text: Jordan Love 💿 🐑 27.3
+        - listitem:
+          - text: "3"
+          - img "Brock Purdy"
+          - text: Brock Purdy The Blue Tent 23.58
+        - listitem:
+          - text: "4"
+          - img "Bo Nix"
+          - text: Bo Nix Nico Collinsizer 23.04
+        - listitem:
+          - text: "5"
+          - img "Joe Burrow"
+          - text: Joe Burrow Bengals Buddies 17.18
+    - paragraph: Teez Nuts swept the top spot at quarterback, running back, and receiver, with Josh Allen leading every started QB at 33.54 and Chuba Hubbard and DJ Moore topping their positions.
+  - region "Next week":
+    - heading "Next week" [level=2]
+    - text: Week 16
+    - paragraph: Lil Fridge, the 1 seed at 21-7, gets The Blue Tent in one semifinal, and the winner goes to the final. The other semifinal pits Chili's Baby Back Gibbs against Teez Nuts, both sitting at 18-10. Down in the toilet bowl, Unsolicited Dak Picks, 6-22, face Omarion Himpton, 14-14, and the lower score keeps sliding toward last place. NFC Least, 7-21, draws Nico Collinsizer, 10-18, with the same trapdoor waiting. Whoever finishes last pays $50 for the privilege. GB at CHI shapes up as a shootout, and 💿 🐑 has Jordan Love and Rome Odunze in it.
+    - article: Semifinal The Blue Tent 17-11 Lil Fridge 21-7
+    - article: Semifinal Teez Nuts 18-10 Chili's Baby Back Gibbs 18-10
+    - article: 5th place Bengals Buddies 17-11 💿 🐑 18-10
+    - article: Toilet bowl, round 2 Unsolicited Dak Picks 6-22 Omarion Himpton 14-14
+    - article: Toilet bowl, round 2 NFC Least 7-21 Nico Collinsizer 10-18
+    - article: 7th place Bo Girds 13-15 Immaculate Concepcion 9-19
+  - navigation "Weeks":
+    - list:
+      - listitem:
+        - link "Previous Week 14 Dec 10 – Dec 14, 2026":
+          - /url: /2026/week-14/
+      - listitem
+- alert

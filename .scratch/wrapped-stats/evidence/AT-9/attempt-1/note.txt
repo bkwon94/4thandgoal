@@ -1,0 +1,1 @@
+This attempt is not the proof. The shots came 1.5 s after each press, before the motion of some cards ended, so cards 2, 3, 6, and 7 show half drawn. The proof is ../session.txt and the shots in ../, taken 3.5 s after each press.

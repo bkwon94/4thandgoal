@@ -1,0 +1,15 @@
+$ jq -r '.managers[] | [.team.manager, .median_game.seed, .median_game.seed_without, (if .median_game.seed == .median_game.seed_without then "same" else "differs" end)] | @tsv' .scratch/wrapped-stats/evidence/AT-3/wrapped-facts.json; echo "managers with a different seed: $(jq '[.managers[] | select(.median_game.seed != .median_game.seed_without)] | length' .scratch/wrapped-stats/evidence/AT-3/wrapped-facts.json)"
+tjhong0104	4	5	differs
+wsh5022	5	3	differs
+TeamJu	1	1	same
+justinjjoo	11	11	same
+DumpsterFiresRUs	6	6	same
+bkwon	8	8	same
+bjpicard96	10	10	same
+jkwak03	3	4	differs
+dkim475	2	2	same
+steveekimm	9	9	same
+mkim120	12	12	same
+pdurkim	7	7	same
+managers with a different seed: 3
+exit code: 0

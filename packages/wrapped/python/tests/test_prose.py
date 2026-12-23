@@ -21,16 +21,18 @@ from wrapped.prose import (
     card_call,
     card_failures,
     changed_cards,
+    deck_sheet,
     league_cards,
     manager_cards,
     rewrite_deck,
     season_fact,
     template_card,
+    text_words,
     write_deck,
     write_decks,
 )
 from wrapped.published import Card, Deck, read_wrapped, review_text, template_cards, wrapped_of, write_wrapped
-from wrapped.season import Season, Team
+from wrapped.season import Season, Team, season_of
 
 ALWAYS = ["M1", "M2", "M3", "M4", "M5", "M9", "M10", "M12", "M13", "M14"]
 PROMPT_LIMIT = 120_000
@@ -83,6 +85,42 @@ def test_a_title_of_6_words_and_a_text_of_30_words_pass_and_one_more_word_fails(
     assert card_failures(_out(" ".join(["Title"] * (TITLE_WORDS + 1)), text)) == [
         "[0] the title has 7 words; the limit is 6"]
     assert card_failures(_out("Title", text + " more")) == ["[1] the text has 31 words; the limit is 30"]
+
+
+@pytest.mark.parametrize("card_id", ["L9", "L14", "M9", "M15"])
+def test_a_card_with_a_visual_that_fills_the_card_has_a_text_of_14_words_or_fewer(card_id):
+    card = CardFacts(card_id, "A theme", [], {})
+    assert text_words(card_id) == 14
+    assert card_failures(_out("Title", " ".join(["word"] * 14)), card) == []
+    assert card_failures(_out("Title", " ".join(["word"] * 15)), card) == ["[1] the text has 15 words; the limit is 14"]
+    assert card_failures(_out("Title", " ".join(["word"] * 19)), CardFacts("L3", "A theme", [], {})) == []
+
+
+def test_the_writer_gets_the_word_limit_of_a_short_card_with_its_title(managers):
+    cards = manager_cards(next(iter(managers.values())))
+    sheet = deck_sheet(cards, season_fact(2025, "Cornerstone League", 14, 17))
+    limits = {chapter.key: chapter.max_words for chapter in sheet.chapters}
+    assert limits["M5"] == limits["M9"] == TITLE_WORDS + 14
+    assert limits["M1"] is None
+
+
+def test_the_text_of_the_luck_card_says_wins_if_you_played_everyone(managers):
+    m5 = _manager_cards(managers, "dkim475")["M5"]
+    assert text_words("M5") == 14
+    said = "You won 6. Wins if you played everyone: 7.91."
+    assert card_failures(_out("Title", said, ids=("M5.everyone",)), m5) == []
+    assert card_failures(_out("Title", "You won 6. Your scores earned 7.91 wins.", ids=("M5.everyone",)), m5) == [
+        '[1] the text does not say "Wins if you played everyone"; say it with the wins of M5.everyone']
+    out = _out("The schedule had other plans", said, ids=("M5.everyone",))
+    writer = FakeWriter([out, _passed(2)])
+    run = write_deck(TEAM, [m5], season_fact(2025, "Cornerstone League", 14, 17), partial(claude_call, writer=writer))
+    assert run.cards[0].card.text == said and not run.cards[0].card.template
+    assert '"Wins if you played everyone"' in str(writer.calls[0])
+
+
+def test_the_template_text_of_the_luck_card_says_wins_if_you_played_everyone(managers):
+    m5 = _manager_cards(managers, "dkim475")["M5"]
+    assert template_card(m5).text == "Woody's World won 6. Wins if you played everyone: 7.91."
 
 
 def test_a_kickoff_time_in_the_title_fails_because_a_title_says_what_happened():
@@ -218,11 +256,14 @@ def test_two_failed_writes_give_the_template_text_and_the_review_names_the_card(
     assert "- the league deck L1" in review
 
 
-def test_the_league_deck_of_cpc_2025_has_13_cards_and_each_manager_deck_has_the_cards_that_always_show(
+def test_the_league_deck_of_cpc_2025_has_14_cards_and_each_manager_deck_has_the_cards_that_always_show(
         league, managers):
-    assert [card.id for card in league_cards(league, managers)] == [f"L{n}" for n in range(1, 14)]
+    assert [card.id for card in league_cards(league, managers)] == [*(f"L{n}" for n in range(1, 13)), "L14", "L13"]
     for m in managers.values():
         assert set(ALWAYS) <= {card.id for card in manager_cards(m)}
+    woody = next(m for m in managers.values() if m.team.manager == "dkim475")
+    assert [card.id for card in manager_cards(woody)] == [
+        "M1", "M2", "M3", "M4", "M8", "M5", "M6", "M7", "M9", "M10", "M11", "M12", "M13", "M14"]
 
 
 def test_each_template_card_fits_the_word_limits(league, managers):
@@ -230,12 +271,12 @@ def test_each_template_card_fits_the_word_limits(league, managers):
     for card in cards:
         template = template_card(card)
         assert len(template.title.split()) <= TITLE_WORDS, card.id
-        assert 0 < len(template.text.split()) <= TEXT_WORDS, card.id
+        assert 0 < len(template.text.split()) <= text_words(card.id), card.id
 
 
 def test_each_stat_of_a_title_has_a_name():
     assert set(STAT_NAMES) == set(TITLES)
-    assert STAT_NAMES["luck"] == "more wins than its scores earned"
+    assert STAT_NAMES["luck"] == "as its luck score, the mean of its 4 luck factor ranks"
 
 
 def test_the_wrapped_file_holds_the_league_deck_and_each_manager_deck(league, managers, tmp_path):
@@ -244,12 +285,12 @@ def test_the_wrapped_file_holds_the_league_deck_and_each_manager_deck(league, ma
     back = read_wrapped(tmp_path)
     assert out.name == "wrapped.json"
     assert (back.season, back.card_seconds, back.league.team) == (2025, 8, None)
-    assert [card.id for card in back.league.cards] == [f"L{n}" for n in range(1, 14)]
+    assert [card.id for card in back.league.cards] == [*(f"L{n}" for n in range(1, 13)), "L14", "L13"]
     assert len(back.managers) == 12
     woody = next(deck for deck in back.managers if deck.team and deck.team.manager == "dkim475")
     m1 = woody.cards[0]
     assert (m1.id, m1.data["wins"], m1.data["losses"]) == ("M1", 6, 8)
-    assert back.league.cards[12].data[0]["title"]
+    assert back.league.cards[13].data[0]["title"]
 
 
 def test_the_largest_prompt_of_each_deck_stays_under_120000_characters(league, managers):
@@ -316,21 +357,72 @@ def test_the_bad_breaks_card_leads_with_the_game_of_its_chart(league, managers):
     assert template_card(l4).text.startswith("The worst bad break of the season: In week 12, Pukachu lost to")
 
 
-def test_the_luck_card_says_wins_if_you_played_everyone(managers):
+def test_the_luck_card_leads_with_the_luck_rank_and_says_wins_if_you_played_everyone(managers):
     m5 = _manager_cards(managers, "dkim475")["M5"]
-    assert m5.facts[0].text == "Wins if you played everyone: Woody's World went 87-67."
+    assert m5.theme == "Your luck"
+    texts = {f.id: f.text for f in m5.facts}
+    assert list(texts)[:6] == ["M5.everyone", "M5.rank", "M5.against", "M5.opponents", "M5.starts", "M5.schedule"]
+    assert texts["M5.rank"] == "Woody's World was 12th of 12 in the luck rank, from 4 factors."
+    assert texts["M5.opponents"] == ("The opponents of Woody's World scored 57.46 points under their projections in "
+                                     "all, the 9th luckiest of 12.")
+    assert texts["M5.everyone"] == "Woody's World won 6. Wins if you played everyone: 7.91."
+    assert texts["M5.schedule"] == ("By its scores each week, Woody's World earned 7.91 wins against everyone, and it won "
+                                    "6 head-to-head. That gap was the 12th luckiest of 12.")
+    assert not any("all-play" in text.lower() for text in texts.values())
 
 
-def test_the_title_card_of_the_luckiest_team_says_how_many_more_wins_than_its_scores_earned(managers):
-    fridge = next(m for m in managers.values() if m.team.team == "Lil Fridge")
-    assert fridge.title.label == "The luckiest team"
-    m14 = _manager_cards(managers, fridge.team.manager)["M14"]
+def test_the_title_card_of_a_luck_title_gives_the_luck_rank(managers):
+    woody = next(m for m in managers.values() if m.team.manager == "dkim475")
+    unlucky = woody.title.model_copy(update={"stat": "luck", "label": "The 2nd unluckiest team", "value": 8.5,
+                                             "rank": 2, "luck_rank": 11})
+    m14 = manager_cards(woody.model_copy(update={"title": unlucky}))[-1]
     assert m14.facts[0].text.startswith(
-        "Lil Fridge had 2.73 more wins than its scores earned, the luckiest team in the league,")
-    unlucky = fridge.title.model_copy(update={"label": "The 2nd unluckiest team", "value": -1.5, "rank": 2})
-    m14 = manager_cards(fridge.model_copy(update={"title": unlucky}))[-1]
-    assert m14.facts[0].text.startswith(
-        "Lil Fridge had 1.5 fewer wins than its scores earned, the 2nd unluckiest team in the league,")
+        "Woody's World was 11th of 12 in the luck rank, the 2nd unluckiest team in the league.")
+
+
+def test_the_luck_card_of_the_league_names_the_2_luckiest_and_the_2_unluckiest_teams(league, managers):
+    l14 = next(card for card in league_cards(league, managers) if card.id == "L14")
+    assert l14.theme == "The luck of the league"
+    assert [f.text for f in l14.facts[:4]] == [
+        "Super Lamario Bros was the luckiest team in the league, 1st of 12 in the luck rank.",
+        "Lieutenant Dan's Legs was the 2nd luckiest team in the league, 2nd of 12 in the luck rank.",
+        "Worst Chase Scenario was the 2nd unluckiest team in the league, 11th of 12 in the luck rank.",
+        "Woody's World was the unluckiest team in the league, 12th of 12 in the luck rank."]
+    assert [row["rank"] for row in l14.data["rows"]] == [1, 2, 11, 12]
+
+
+def test_the_draft_card_of_a_manager_gives_the_grade_and_its_4_picks(managers):
+    m9 = _manager_cards(managers, "dkim475")["M9"]
+    assert [f.id for f in m9.facts] == ["M9.grade", "M9.best.1", "M9.best.2", "M9.worst.1", "M9.worst.2"]
+    assert m9.facts[0].text == ("The draft: Woody's World got the draft grade F, 11th of 12. Its picks scored 266.31 "
+                                "fewer starter points than their prices usually buy in this league.")
+    assert "356.9 starter points" in m9.facts[1].text and "174.5 more" in m9.facts[1].text
+    assert m9.facts[3].text == ("A pick that missed: Woody's World drafted Joe Burrow for $24. He scored 15.9 starter "
+                                "points for Woody's World, 156.7 fewer than that price usually buys in this league.")
+    assert m9.data["grade"] == "F" and len(m9.data["best"]) == len(m9.data["worst"]) == 2
+
+
+def test_the_median_card_and_the_median_line_of_the_season_card_show_only_in_a_median_season(sample, managers):
+    assert all("M15" not in [c.id for c in manager_cards(m)] for m in managers.values())
+    woody = _manager_cards(managers, "dkim475")
+    assert "M1.median" not in [f.id for f in woody["M1"].facts]
+    settings = sample.league.settings.model_copy(update={"league_average_match": 1})
+    season = season_of(sample.model_copy(update={"league": sample.league.model_copy(update={"settings": settings})}))
+    median = manager_facts(season)
+    cards = _manager_cards(median, "dkim475")
+    assert [c.id for c in manager_cards(next(m for m in median.values() if m.team.manager == "dkim475"))][:3] == [
+        "M1", "M15", "M2"]
+    m1 = {f.id: f.text for f in cards["M1"].facts}
+    assert m1["M1.median"] == "Woody's World went 6-8 head-to-head and 7-7 in the median games."
+    m15 = {f.id: f.text for f in cards["M15"].facts}
+    assert cards["M15"].theme == "The median game"
+    assert m15["M15.seed"] == "Woody's World was the 7th seed. Without the median game, it would have been the 9th seed."
+    assert m15["M15.split"].startswith("Woody's World had 1 lucky win, head-to-head wins")
+    assert m15["M15.week"] == ("The median game helped Woody's World the most in week 12: Woody's World lost to Lil "
+                               "Fridge with 118.72, over the week median of 102.16, so it won the median game.")
+    fridge = {f.id: f.text for f in _manager_cards(median, "TeamJu")["M15"].facts}
+    assert fridge["M15.week"].startswith("The median game hurt Lil Fridge the most in week 10:")
+    assert "M15.week" not in {f.id for f in _manager_cards(median, "wsh5022")["M15"].facts}
 
 
 def test_the_trades_card_gives_only_the_trade_that_its_hero_shows(league, managers):
@@ -349,9 +441,12 @@ def test_the_moves_and_trades_cards_give_only_what_their_rows_show(managers):
             assert len([f for f in cards["M11"].facts if f.id.startswith("M11.trade")]) == 1
 
 
-def test_the_draft_card_gives_only_the_steal_and_the_bust_that_its_hero_shows(league, managers):
+def test_the_draft_card_gives_the_steal_and_the_bust_of_its_hero_and_the_best_and_the_worst_draft(league, managers):
     l9 = next(card for card in league_cards(league, managers) if card.id == "L9")
-    assert [f.id for f in l9.facts] == ["L9.steal.1", "L9.bust.1"]
+    assert [f.id for f in l9.facts] == ["L9.steal.1", "L9.bust.1", "L9.best_draft", "L9.worst_draft"]
+    assert l9.facts[2].text == ("The best draft: To Infinity and Bijan got the draft grade A, 1st of 12. Its picks "
+                                "scored 527.03 more starter points than their prices usually buy in this league.")
+    assert l9.facts[3].text.startswith("The worst draft: TOP HEAVY got the draft grade F, 12th of 12.")
     steal, bust = l9.data["steals"][0], l9.data["busts"][0]
     assert steal["player"]["name"] in l9.facts[0].text and bust["player"]["name"] in l9.facts[1].text
 
@@ -392,6 +487,13 @@ def test_only_a_new_card_a_card_with_changed_data_or_a_named_card_is_written_aga
     moved = trades._replace(data={"week": 7})
     assert changed_cards([moved, ride], deck) == {"M11"}
     assert changed_cards([trades], Deck(team=TEAM, cards=[])) == {"M11"}
+
+
+def test_a_new_field_that_holds_none_is_no_change_but_a_new_field_with_a_value_is():
+    trades, ride = _cards()
+    deck = _published(trades._replace(data={"week": 6}), ride)
+    assert changed_cards([trades._replace(data={"week": 6, "median": None}), ride], deck) == set()
+    assert changed_cards([trades._replace(data={"week": 6, "median": {"wins": 7}}), ride], deck) == {"M11"}
 
 
 def test_writing_one_card_again_keeps_the_title_and_the_text_of_each_other_card():

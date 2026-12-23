@@ -1,0 +1,6 @@
+$ git rev-parse HEAD; cmp packages/wrapped/site/fixtures/cpc-2025.json .scratch/wrapped-stats/evidence/AT-5/wrapped.json && echo "cmp: the fixture and wrapped.json are the same bytes"; shasum -a 256 packages/wrapped/site/fixtures/cpc-2025.json .scratch/wrapped-stats/evidence/AT-5/wrapped.json
+862190843ad0b6835c54b4569c43c121fe7bdcaf
+cmp: the fixture and wrapped.json are the same bytes
+1991b1687e9f6d7f3b1418df34869391c9692ddcabf06fa7fee46c2e350195cd  packages/wrapped/site/fixtures/cpc-2025.json
+1991b1687e9f6d7f3b1418df34869391c9692ddcabf06fa7fee46c2e350195cd  .scratch/wrapped-stats/evidence/AT-5/wrapped.json
+exit code: 0

@@ -14,6 +14,7 @@ from wrapped.league_facts import (
     draft,
     has_bye,
     league_facts,
+    league_luck,
     margins,
     playoff_game,
     playoff_games,
@@ -146,6 +147,29 @@ def test_the_auction_draft_names_the_price_and_the_fate_of_each_pick(season: Sea
         ("Malik Nabers", 48, "traded"), ("Tyreek Hill", 30, "traded"), ("Calvin Ridley", 19, "dropped")]
 
 
+def test_the_draft_card_names_the_best_and_the_worst_draft_by_draft_grade(season: Season):
+    card = draft(season)
+    assert (card.best_draft.team.manager, card.best_draft.grade, card.best_draft.rank, card.best_draft.surplus) == (
+        "wsh5022", "A", 1, 527.03)
+    assert (card.worst_draft.team.manager, card.worst_draft.grade, card.worst_draft.rank,
+            card.worst_draft.surplus) == ("steveekimm", "F", 12, -308.34)
+
+
+def test_the_luck_card_of_the_league_has_the_2_luckiest_and_the_2_unluckiest_teams(season: Season):
+    card = league_luck(season)
+    assert card.teams == 12
+    assert [(row.rank, row.team.team) for row in card.rows] == [
+        (1, "Super Lamario Bros"), (2, "Lieutenant Dan's Legs"), (11, "Worst Chase Scenario"), (12, "Woody's World")]
+    assert [row.score for row in card.rows] == [2.5, 3.5, 8.5, 9.25]
+
+
+def test_the_luck_card_of_the_league_has_the_luck_score_of_each_team_in_rank_order(season: Season):
+    card = league_luck(season)
+    assert [row.rank for row in card.league] == list(range(1, 13))
+    assert [row.score for row in card.league] == [2.5, 3.5, 4.0, 4.0, 5.75, 7.0, 7.75, 7.75, 8.25, 8.25, 8.5, 9.25]
+    assert card.league[7].team.team == "To Infinity and Bijan"
+
+
 def test_a_snake_draft_with_no_price_names_the_round_and_the_pick(sample: RawSeason):
     snake = sample.draft.model_copy(update={"type": "snake", "picks": [
         p.model_copy(update={"metadata": p.metadata.model_copy(update={"amount": None})}) for p in sample.draft.picks]})
@@ -209,7 +233,11 @@ def test_each_place_game_names_the_place_that_its_winner_takes(season: Season):
 
 def test_the_card_lines_give_one_line_per_card_in_deck_order(season: Season):
     lines = card_lines(league_facts(season, fees=(50, 25)))
-    assert [line.split(" ")[0] for line in lines] == [f"L{n}" for n in range(1, 13)]
+    assert [line.split(" ")[0] for line in lines] == [*(f"L{n}" for n in range(1, 13)), "L14"]
+    assert lines[-1] == ("L14 The luck of the league: 1st Super Lamario Bros (bkwon), 2nd Lieutenant Dan's Legs "
+                         "(DumpsterFiresRUs), 11th Worst Chase Scenario (markim93), 12th Woody's World (dkim475).")
+    assert lines[8].endswith("The best draft: To Infinity and Bijan (wsh5022), grade A, +527.03. The worst draft: "
+                             "TOP HEAVY (steveekimm), grade F, -308.34.")
     assert "Tet2 Holiday (jkwak03), seed 3, week 17, Tet2 Holiday (jkwak03) beat Pukachu (tjhong0104) 143.92 to 80.04" \
         in lines[1]
     assert "the most points for are 1622.80 by Pukachu (tjhong0104)" in lines[2]

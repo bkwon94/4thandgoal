@@ -233,7 +233,19 @@ export function L9({ card }: Props<CardOf<"L9">>) {
     won,
     lead: <Shot player={tile.player} className="wr-vs-shot" />,
   });
-  return <Versus at={100} left={side(steal, "Steal", true)} right={side(bust, "Bust", false)} />;
+  const { best_draft: best, worst_draft: worst } = card.data;
+  return (
+    <Versus at={100} left={side(steal, "Steal", true)} right={side(bust, "Bust", false)}>
+      <p className="wr-draft-line" {...m("rise", 1300)}>
+        <span>
+          Best draft <b>{best.grade}</b> {best.team.team}
+        </span>
+        <span>
+          Worst draft <b>{worst.grade}</b> {worst.team.team}
+        </span>
+      </p>
+    </Versus>
+  );
 }
 
 export function L10({ card }: Props<CardOf<"L10">>) {
@@ -336,6 +348,103 @@ function rangeOf(pages: Award[][], page: number): string {
   const first = pages.slice(0, page).flat().length + 1;
   const last = first + pages[page]!.length - 1;
   return first === last ? String(first) : `${first}–${last}`;
+}
+
+const HOP = 230;
+const FIRST_HOP = 500;
+
+function shareOf(value: number, low: number, high: number): string {
+  return String(Number((high > low ? (value - low) / (high - low) : 0).toFixed(4)));
+}
+
+export function L14({ card }: Props<CardOf<"L14">>) {
+  const { league, teams } = card.data;
+  const scores = league.map((row) => row.score);
+  const [low, high] = [Math.min(...scores), Math.max(...scores)];
+  const shares = league.map((row) => shareOf(row.score, low, high));
+  const ends = new Set([1, 2, teams - 1, teams]);
+  const lastIndex = league.length - 1;
+  const landAt = (index: number) => FIRST_HOP + (index + 1) * HOP;
+  const centerOf = (index: number) => ((index + 0.5) / league.length).toFixed(4);
+  return (
+    <Hero className="wr-bounce">
+      <div
+        className="wr-stairs"
+        style={
+          {
+            "--n": league.length,
+            "--g": Math.max(Number(shares[league.length - 2] ?? 1), 0.01),
+          } as CSSProperties
+        }
+      >
+        <div
+          className="wr-steps"
+          role="img"
+          aria-label={`${teams} teams as steps from the luckiest to the unluckiest. Each drop is the gap in luck score.`}
+        >
+          {league.map((row, index) => (
+            <span
+              key={row.team.roster_id}
+              className="wr-step"
+              data-mark
+              data-lit={row.rank <= 2 ? "lucky" : row.rank >= teams - 1 ? "unlucky" : undefined}
+              style={{ "--i": index, "--f": shares[index] } as CSSProperties}
+            >
+              {index > 0 ? (
+                <i
+                  className="wr-riser"
+                  data-mark
+                  style={{ "--f0": shares[index - 1] } as CSSProperties}
+                />
+              ) : null}
+            </span>
+          ))}
+          {league.map((row, index) => (
+            <span
+              key={`hop ${row.team.roster_id}`}
+              className="wr-hop"
+              data-last={index === lastIndex ? "" : undefined}
+              style={
+                {
+                  "--x0": index === 0 ? (-0.5 / league.length).toFixed(4) : centerOf(index - 1),
+                  "--f0": index === 0 ? "-0.4" : shares[index - 1],
+                  "--x1": centerOf(index),
+                  "--f1": shares[index],
+                  "--d": `${FIRST_HOP + index * HOP}ms`,
+                } as CSSProperties
+              }
+            >
+              <i className="wr-ball" data-mark />
+            </span>
+          ))}
+        </div>
+        <ol
+          className="wr-ends"
+          aria-label={`The two luckiest and the two unluckiest teams of ${teams}, by the luck rank`}
+        >
+          {league
+            .map((row, index) => ({ row, index }))
+            .filter(({ row }) => ends.has(row.rank))
+            .map(({ row, index }) => (
+              <li
+                key={row.team.roster_id}
+                className="wr-end"
+                data-end={row.rank <= 2 ? "top" : "bottom"}
+                data-lit={row.rank <= 2 ? "lucky" : "unlucky"}
+                {...m("fade", landAt(index), {
+                  "--i": index,
+                  "--f": shares[index],
+                  "--f-near": row.rank === 1 || row.rank === teams - 1 ? "-9" : shares[index - 1],
+                } as CSSProperties)}
+              >
+                <span className="wr-end-rank">{ordinal(row.rank)}</span>
+                <span className="wr-end-name">{row.team.team}</span>
+              </li>
+            ))}
+        </ol>
+      </div>
+    </Hero>
+  );
 }
 
 export function L13({ card, openDeck, yourTeam, season }: Props<CardOf<"L13">>) {

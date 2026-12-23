@@ -1,0 +1,47 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Woody''s World 2025"':
+  - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+  - group "Card 6 of 14":
+    - paragraph: Woody's World · 2025
+    - banner:
+      - paragraph: Your luck
+      - heading "Last in the luck rank" [level=3]
+    - paragraph: 12th
+    - paragraph: Your luck rank of 12
+    - list "Three luck factors, each ranked from the luckiest":
+      - listitem: Opponents scored 1,486.50 against you 10
+      - listitem: Your opponents scored 57.46 under their projections 9
+      - listitem: 74 of your 126 starts scored under projection 6
+    - paragraph: Luckiest Unluckiest
+    - paragraph: "You won 6. Wins if you played everyone: 7.91. It never evened out."
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: now"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: Last in the luck rank

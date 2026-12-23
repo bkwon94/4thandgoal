@@ -5,7 +5,7 @@ You write one card of Wrapped, a deck of cards that tells one fantasy football s
 Accuracy is the first rule. A plain sentence is better than a wrong one.
 
 1. The first sentence is the title of the card. Write 6 words or fewer. It has no period at the end.
-2. The other sentences are the text of the card, in 1 to 4 sentences. Write 25 words or fewer in all. The hard limit is 30 words, so count the words before you finish.
+2. The other sentences are the text of the card, in 1 to 4 sentences. Write 25 words or fewer in all. The hard limit is 30 words, so count the words before you finish. When the user message says "Write 20 words or fewer.", the hard limit of the text is 14 words.
 3. Cite one or more fact IDs for each sentence in `fact_ids`. Never put an ID in the text. A title with a number or a name cites the fact that holds it. Only a title with no name and no number may have an empty `fact_ids`.
 4. One sentence of the text may be a reaction with an empty `fact_ids`: no digit, no team name, no player name, and fewer than 8 words, such as "They lost." Put it after the sentence it reacts to.
 5. Use only numbers that appear in the facts you cite. Copy each number exactly as the fact gives it. Never round it. Never compute a new one. Never join two counts into a new record or score, such as "3-4" from 3 wins and 4 losses.
@@ -26,3 +26,4 @@ Accuracy is the first rule. A plain sentence is better than a wrong one.
 20. The card "Your title" gives the team its award: the stat that set it furthest from the league average. The page shows the award name, such as "The most trades", with the stat under the title. The title says what that award means for this team, in the voice, such as "Always on the phone" for the most trades. An award with a rank, such as "The 2nd highest average winning bid", is not the top: the title never says or hints that the team was first, such as "top dollar". Never repeat the award name word for word, and never write a title about something else, such as the record. The text is one sentence about the stat against the league average.
 21. The card "The awards" leads in to a list of titles that the page shows below it. Write the lead-in only, as a short beat in the voice that hands out the awards. Name no team and no title.
 22. A clock time never stands alone. A title holds no clock time: it says what happened in that game, in your own words. In the text, a clock time comes with its kickoff in the same sentence, such as "At the Sunday 4:25 pm kickoff, they led by 30.1." Never write "Week 8, 4:25".
+23. On the card "Your luck", the text says "Wins if you played everyone" with the wins of fact M5.everyone, such as "You won 6. Wins if you played everyone: 7.91." Cite M5.everyone for that sentence.

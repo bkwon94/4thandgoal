@@ -8,6 +8,7 @@ import re
 from collections.abc import Callable, Collection, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -26,8 +27,9 @@ from facts.writer import ClaudeCall
 from league.claude_errors import WriterError
 from league.models import Blurb, Chapter, Fact, FactSheet, VerifyResult, WriterOut
 from wrapped.breaks import BadBreak, BreakCount
+from wrapped.draft_grade import DraftRank, GradedPick
 from wrapped.league_facts import DraftTile, LeagueFacts, Pickup, PlayoffGame, ProjectionGap, TradeCard
-from wrapped.manager_facts import ManagerFacts, PickTile, WeekScore
+from wrapped.manager_facts import ManagerFacts, WeekScore
 from wrapped.published import Card, Deck, DeckRun, Wrapped, WrittenCard
 from wrapped.season import Player, Team
 
@@ -36,6 +38,9 @@ PROMPT_FILES = ("vocabulary.md", "voice.md", "notes.md")
 TITLE_WORDS = 6
 CHART_ROWS = 2
 TEXT_WORDS = 30
+SHORT_TEXT_WORDS = 14
+SHORT_TEXT_CARDS = frozenset({"L9", "L14", "M5", "M9", "M15"})
+EVERYONE = "Wins if you played everyone"
 MIN_SENTENCES = 2
 MAX_SENTENCES = 5
 MAX_REACTIONS = 2
@@ -50,7 +55,7 @@ STAT_NAMES = {
     "narrow_losses": "narrow losses", "blowout_wins": "blowout wins", "blowout_losses": "blowout losses",
     "bad_breaks": "bad breaks", "transactions": "transactions", "trades": "trades",
     "average_bid": "dollars as the average winning bid", "bench_points": "points on the bench",
-    "luck": "more wins than its scores earned", "best_week": "points in the highest week",
+    "luck": "as its luck score, the mean of its 4 luck factor ranks", "best_week": "points in the highest week",
     "worst_week": "points in the lowest week",
 }
 
@@ -185,14 +190,31 @@ def draft_tile_fact(fid: str, label: str, tile: DraftTile) -> Fact:
     return fact(fid, text, n, [tile.team.team], [tile.player.name])
 
 
-def pick_tile_fact(fid: str, label: str, team: Team, tile: PickTile) -> Fact:
+def _buys(price: int | None) -> str:
+    return "that price usually buys" if price is not None else "that draft spot usually buys"
+
+
+def _tenth(x: float) -> float:
+    """The value with one decimal, as a pick row of the draft card shows it."""
+    return float(Decimal(str(x)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
+def pick_fact(fid: str, label: str, team: Team, pick: GradedPick) -> Fact:
     n = Nums(totals=True)
-    pos = tile.player.position
-    text = (f"{label}: {team.team} drafted {tile.player.name} {_cost(n, tile.price, tile.round, tile.pick)}. He scored "
-            f"{n(tile.starter_points)} starter points for {team.team}.")
-    if tile.cost_rank is not None and tile.points_rank is not None:
-        text += f" He was {n.text(f'{pos}{tile.cost_rank}')} by price and {n.text(f'{pos}{tile.points_rank}')} by points."
-    return fact(fid, f"{text} {FATES[tile.fate]}", n, [team.team], [tile.player.name])
+    side = "more" if pick.surplus >= 0 else "fewer"
+    text = (f"{label}: {team.team} drafted {pick.player.name} {_cost(n, pick.price, pick.round, pick.pick)}. He scored "
+            f"{n(_tenth(pick.starter_points))} starter points for {team.team}, {n(_tenth(abs(pick.surplus)))} {side} than "
+            f"{_buys(pick.price)} in this league.")
+    return fact(fid, text, n, [team.team], [pick.player.name])
+
+
+def draft_rank_fact(fid: str, label: str, draft: DraftRank, auction: bool) -> Fact:
+    n = Nums(totals=True)
+    side = "more" if draft.surplus >= 0 else "fewer"
+    spots = "their prices" if auction else "their draft spots"
+    text = (f"{label}: {draft.team.team} got the draft grade {draft.grade}, {n.ord(draft.rank)} of {n(draft.teams)}. "
+            f"Its picks scored {n(abs(draft.surplus))} {side} starter points than {spots} usually buy in this league.")
+    return fact(fid, text, n, [draft.team.team], [])
 
 
 def gap_fact(fid: str, gap: ProjectionGap) -> Fact:
@@ -366,6 +388,9 @@ def _l9(f: LeagueFacts) -> CardFacts:
     d = f.draft
     facts = [draft_tile_fact("L9.steal.1", "A steal", t) for t in d.steals[:1]]
     facts += [draft_tile_fact("L9.bust.1", "A bust", t) for t in d.busts[:1]]
+    auction = d.draft_type == "auction"
+    facts += [draft_rank_fact("L9.best_draft", "The best draft", d.best_draft, auction),
+              draft_rank_fact("L9.worst_draft", "The worst draft", d.worst_draft, auction)]
     return CardFacts("L9", "The draft", facts, _dump(d))
 
 
@@ -411,10 +436,28 @@ def _l13(managers: dict[int, ManagerFacts]) -> CardFacts:
     return CardFacts("L13", "The awards", facts, data)
 
 
+def _l14(f: LeagueFacts) -> CardFacts:
+    """The luckiest team leads, so the template text names it."""
+    luck = f.luck
+    facts = []
+    for row in luck.rows:
+        n = Nums(totals=True)
+        lucky = "luckiest" if row.rank <= luck.teams // 2 else "unluckiest"
+        place = row.rank if lucky == "luckiest" else luck.teams + 1 - row.rank
+        which = f"the {n.ord(place)} {lucky} team" if place > 1 else f"the {lucky} team"
+        facts.append(fact(f"L14.rank.{row.rank}", f"{row.team.team} was {which} in the league, {n.ord(row.rank)} of "
+                                                  f"{n(luck.teams)} in the luck rank.", n, [row.team.team], []))
+    n = Nums(totals=True)
+    facts.append(fact("L14.factors", f"The luck rank orders the {n(luck.teams)} teams by {n(4)} factors: points "
+                                     f"against, the scores of the opponents against their projections, the starts "
+                                     f"under projection, and the wins if you played everyone.", n, [], []))
+    return CardFacts("L14", "The luck of the league", facts, _dump(luck))
+
+
 def league_cards(f: LeagueFacts, managers: dict[int, ManagerFacts]) -> list[CardFacts]:
     """The cards of the league deck with a story in the season, in the order of the deck."""
     cards = [_l1(f), _l2(f, managers), _l3(f), _l4(f), _l5(f), _l6(f), _l7(f), _l8(f), _l9(f), _l10(f), _l11(f),
-             _l12(f, len(managers)), _l13(managers)]
+             _l12(f, len(managers)), _l14(f), _l13(managers)]
     return [card for card in cards if card is not None]
 
 
@@ -429,7 +472,48 @@ def _m1(m: ManagerFacts) -> CardFacts:
     n = Nums(totals=True)
     place = f"finished {n.ord(s.final_place)} of {n(s.teams)}" if s.final_place else "has no final place"
     facts.append(fact("M1.place", f"{t} {place}.", n, [t], []))
+    if s.median is not None:
+        n = Nums(totals=True)
+        facts.append(fact("M1.median", f"{t} went {n.record(s.median.head_to_head_wins, s.median.head_to_head_losses)} "
+                                       f"head-to-head and {n.record(s.median.median_wins, s.median.median_losses)} "
+                                       f"in the median games.", n, [t], []))
     return CardFacts("M1", "Your season", facts, _dump(s))
+
+
+def _m15(m: ManagerFacts) -> CardFacts | None:
+    """In an unlucky loss the median game helped: it gave a win in a lost week. In a lucky win it hurt: it took a win
+    from a won week."""
+    g, t = m.median_game, m.team.team
+    if g is None:
+        return None
+    n = Nums(totals=True)
+    facts = [fact("M15.record", f"{t} went {n.record(g.wins, g.losses)} in the median games, against the week median, "
+                                f"and {n.record(g.head_to_head_wins, g.head_to_head_losses)} head-to-head.",
+                  n, [t], [])]
+    n = Nums(totals=True)
+    if g.seed == g.seed_without:
+        seed = f"{t} was the {n.ord(g.seed)} seed, the same seed it would have had without the median game."
+    else:
+        seed = (f"{t} was the {n.ord(g.seed)} seed. Without the median game, it would have been the "
+                f"{n.ord(g.seed_without)} seed.")
+    facts.append(fact("M15.seed", seed, n, [t], []))
+    n = Nums(totals=True)
+    lucky, unlucky = len(g.lucky_wins), len(g.unlucky_losses)
+    facts.append(fact("M15.split", f"{t} had {n(lucky)} lucky {'win' if lucky == 1 else 'wins'}, head-to-head wins "
+                                   f"with a score under the week median, and {n(unlucky)} unlucky "
+                                   f"{'loss' if unlucky == 1 else 'losses'}, head-to-head losses with a score over it.",
+                      n, [t], []))
+    if g.biggest is not None:
+        b = g.biggest
+        n = Nums(totals=True)
+        if b.won:
+            text = (f"The median game hurt {t} the most in week {n(b.week)}: {t} beat {b.opponent.team} with "
+                    f"{n(b.score)}, under the week median of {n(b.week_median)}, so it lost the median game.")
+        else:
+            text = (f"The median game helped {t} the most in week {n(b.week)}: {t} lost to {b.opponent.team} with "
+                    f"{n(b.score)}, over the week median of {n(b.week_median)}, so it won the median game.")
+        facts.append(fact("M15.week", text, n, [t, b.opponent.team], []))
+    return CardFacts("M15", "The median game", facts, _dump(g))
 
 
 def _m2(m: ManagerFacts) -> CardFacts:
@@ -470,18 +554,37 @@ def _m4(m: ManagerFacts) -> CardFacts:
 
 
 def _m5(m: ManagerFacts) -> CardFacts:
+    """The wins if you played everyone lead, so the text and its template say them. Each factor names its rank from 1,
+    the luckiest, and the schedules of other teams come last."""
     lk, t = m.luck, m.team.team
+
+    def ranked(rank: int) -> str:
+        return f"the {n.ord(rank)} luckiest of {n(lk.teams)}" if rank > 1 else f"the luckiest of {n(lk.teams)}"
+
     n = Nums(totals=True)
-    facts = [fact("M5.all_play", f"Wins if you played everyone: {t} went {n.record(lk.all_play_wins, lk.all_play_losses)}.",
-                  n, [t], [])]
+    facts = [fact("M5.everyone", f"{t} won {n(lk.wins)}. {EVERYONE}: {n(lk.all_play_wins)}.", n, [t], [])]
     n = Nums(totals=True)
-    facts.append(fact("M5.against", f"{t} had {n(lk.points_against)} points scored against it, the "
-                                    f"{n.ord(lk.points_against_rank)} most in the league.", n, [t], []))
+    facts.append(fact("M5.rank", f"{t} was {n.ord(lk.rank)} of {n(lk.teams)} in the luck rank, from {n(4)} factors.",
+                      n, [t], []))
+    n = Nums(totals=True)
+    facts.append(fact("M5.against", f"{t} had {n(lk.points_against)} points scored against it, "
+                                    f"{ranked(lk.points_against_rank)}.", n, [t], []))
+    n = Nums(totals=True)
+    side = "under" if lk.opponents_over_projection < 0 else "over"
+    facts.append(fact("M5.opponents", f"The opponents of {t} scored {n(abs(lk.opponents_over_projection))} points "
+                                      f"{side} their projections in all, {ranked(lk.opponents_rank)}.", n, [t], []))
+    n = Nums(totals=True)
+    facts.append(fact("M5.starts", f"{n(lk.starts_under)} of the {n(lk.starts)} starts of {t} scored under their "
+                                   f"projection, {ranked(lk.starts_rank)}.", n, [t], []))
+    n = Nums(totals=True)
+    facts.append(fact("M5.schedule", f"By its scores each week, {t} earned {n(lk.all_play_wins)} wins against "
+                                     f"everyone, and it won {n(lk.wins)} head-to-head. That gap was "
+                                     f"{ranked(lk.schedule_rank)}.", n, [t], []))
     for fid, row, words in (("M5.best", lk.best_schedule, "the best"), ("M5.worst", lk.worst_schedule, "the worst")):
         n = Nums(totals=True)
         facts.append(fact(fid, f"With the schedule of {row.of.team}, {t} would have gone {n.record(row.wins, row.losses)}, "
                                f"{words} record with the schedule of another team.", n, [t, row.of.team], []))
-    return CardFacts("M5", "Luck", facts, _dump(lk))
+    return CardFacts("M5", "Your luck", facts, _dump(lk))
 
 
 def _m6(m: ManagerFacts) -> CardFacts | None:
@@ -535,8 +638,10 @@ def _m8(m: ManagerFacts) -> CardFacts | None:
 
 def _m9(m: ManagerFacts) -> CardFacts:
     d, t = m.draft, m.team
-    facts = [pick_tile_fact(f"M9.best.{i}", "A top pick", t, p) for i, p in enumerate(d.best, start=1)]
-    facts += [pick_tile_fact(f"M9.worst.{i}", "A pick that missed", t, p) for i, p in enumerate(d.worst, start=1)]
+    rank = DraftRank(team=t, rank=d.rank, teams=d.teams, grade=d.grade, surplus=d.surplus)
+    facts = [draft_rank_fact("M9.grade", "The draft", rank, d.draft_type == "auction")]
+    facts += [pick_fact(f"M9.best.{i}", "A top pick", t, p) for i, p in enumerate(d.best, start=1)]
+    facts += [pick_fact(f"M9.worst.{i}", "A pick that missed", t, p) for i, p in enumerate(d.worst, start=1)]
     return CardFacts("M9", "Your draft", facts, _dump(d))
 
 
@@ -605,12 +710,14 @@ def _m14(m: ManagerFacts) -> CardFacts:
     n = Nums(totals=True)
     rank = f"{n.ord(title.rank)} " if title.rank > 1 else ""
     award = title.label.split(" ", 2 if title.rank > 1 else 1)[-1]
-    value, stat = title.value, STAT_NAMES[title.stat]
-    if title.stat == "luck" and value < 0:
-        value, stat = -value, stat.replace("more", "fewer", 1)
-    facts = [fact("M14.stat", f"{t} had {n(value)} {stat}, the {rank}{award} in the league, "
-                              f"against a league average of {n(title.league_average)}. No stat of {t} stood further "
-                              f"from the league average.", n, [t], [])]
+    if title.stat == "luck" and title.luck_rank is not None:
+        facts = [fact("M14.stat", f"{t} was {n.ord(title.luck_rank)} of {n(s.teams)} in the luck rank, the "
+                                  f"{rank}{award} in the league. No stat of {t} stood further from the league "
+                                  f"average.", n, [t], [])]
+    else:
+        facts = [fact("M14.stat", f"{t} had {n(title.value)} {STAT_NAMES[title.stat]}, the {rank}{award} in the "
+                                  f"league, against a league average of {n(title.league_average)}. No stat of {t} "
+                                  f"stood further from the league average.", n, [t], [])]
     n = Nums(totals=True)
     place = f"finished {n.ord(s.final_place)} of {n(s.teams)}" if s.final_place else "has no final place"
     facts.append(fact("M14.season", f"{t} went {n.record(s.wins, s.losses)} in the regular season, the "
@@ -619,7 +726,7 @@ def _m14(m: ManagerFacts) -> CardFacts:
 
 
 MANAGER_CARDS: dict[str, Callable[[ManagerFacts], CardFacts | None]] = {
-    "M1": _m1, "M2": _m2, "M3": _m3, "M4": _m4, "M5": _m5, "M6": _m6, "M7": _m7, "M8": _m8, "M9": _m9, "M10": _m10,
+    "M1": _m1, "M15": _m15, "M2": _m2, "M3": _m3, "M4": _m4, "M5": _m5, "M6": _m6, "M7": _m7, "M8": _m8, "M9": _m9, "M10": _m10,
     "M11": _m11, "M12": _m12, "M13": _m13, "M14": _m14,
 }
 
@@ -627,6 +734,11 @@ MANAGER_CARDS: dict[str, Callable[[ManagerFacts], CardFacts | None]] = {
 def manager_cards(m: ManagerFacts) -> list[CardFacts]:
     """The cards of the deck of one manager with a story, in the order of the deck."""
     return [card for card_id in m.cards() if (card := MANAGER_CARDS[card_id](m)) is not None]
+
+
+def text_words(card_id: str) -> int:
+    """The word limit of the text of a card. A card whose visual fills the card keeps its text to 2 lines on a phone."""
+    return SHORT_TEXT_WORDS if card_id in SHORT_TEXT_CARDS else TEXT_WORDS
 
 
 def deck_sheet(cards: Sequence[CardFacts], season: Fact) -> FactSheet:
@@ -639,7 +751,8 @@ def deck_sheet(cards: Sequence[CardFacts], season: Fact) -> FactSheet:
             key=card.id, title=card.theme, fact_ids=[*(f.id for f in card.facts), season.id],
             scope_teams=sorted({t for f in card.facts for t in f.teams}),
             scope_players=sorted({p for f in card.facts for p in f.players}),
-            min_sentences=MIN_SENTENCES, max_sentences=MAX_SENTENCES, max_reactions=MAX_REACTIONS))
+            min_sentences=MIN_SENTENCES, max_sentences=MAX_SENTENCES, max_reactions=MAX_REACTIONS,
+            max_words=TITLE_WORDS + SHORT_TEXT_WORDS if card.id in SHORT_TEXT_CARDS else None))
     return FactSheet(facts=facts, chapters=chapters)
 
 
@@ -730,8 +843,15 @@ def title_failures(out: WriterOut, titles: Sequence[str]) -> list[str]:
     return [f"[0] the title \"{title}\" is the title of a card before it in the deck; write a title of its own"]
 
 
+def phrase_failures(out: WriterOut, card: CardFacts | None) -> list[str]:
+    """The text of the luck card says the Schedule luck in the words of its fact."""
+    if card is None or card.id != "M5" or any(EVERYONE in s.text for s in out.sentences[1:]):
+        return []
+    return [f'[1] the text does not say "{EVERYONE}"; say it with the wins of M5.everyone']
+
+
 def card_failures(out: WriterOut, card: CardFacts | None = None, titles: Sequence[str] = ()) -> list[str]:
-    """The word limits of a card: a title of 6 words or fewer, then a text of 30 words or fewer. Then the clock rule,
+    """The word limits of a card: a title of 6 words or fewer, then a text within `text_words`. Then the clock rule,
     the award rule, the limit of numbers in a sentence, the banned words, the number words, the lengths of time, and
     the titles of the cards before it in the deck."""
     if not out.sentences:
@@ -741,9 +861,10 @@ def card_failures(out: WriterOut, card: CardFacts | None = None, titles: Sequenc
     text = sum(len(s.text.split()) for s in out.sentences[1:])
     if title > TITLE_WORDS:
         failures.append(f"[0] the title has {title} words; the limit is {TITLE_WORDS}")
-    if text > TEXT_WORDS:
-        failures.append(f"[1] the text has {text} words; the limit is {TEXT_WORDS}")
-    return (failures + clock_failures(out) + award_failures(out, card) + number_failures(out, card)
+    limit = text_words(card.id) if card else TEXT_WORDS
+    if text > limit:
+        failures.append(f"[1] the text has {text} words; the limit is {limit}")
+    return (failures + phrase_failures(out, card) + clock_failures(out) + award_failures(out, card) + number_failures(out, card)
             + banned_failures(out, card) + number_word_failures(out, card) + time_span_failures(out, card)
             + title_failures(out, titles))
 
@@ -769,13 +890,14 @@ def card_call(call: ClaudeCall, sizes: list[int], card: CardFacts, titles: Seque
 def template_card(card: CardFacts) -> Card:
     """The template text of a card: its theme as the title, and its first fact, cut to its first sentences or clauses
     that fit."""
+    limit = text_words(card.id)
     words: list[str] = []
     for part in CLAUSE_END.split(card.facts[0].text):
         more = part.split()
-        if words and len(words) + len(more) > TEXT_WORDS:
+        if words and len(words) + len(more) > limit:
             break
         words += more
-    text = " ".join(words[:TEXT_WORDS]).rstrip(";.,:") + "."
+    text = " ".join(words[:limit]).rstrip(";.,:") + "."
     return Card(id=card.id, title=card.theme, text=text, template=True, data=card.data)
 
 
@@ -821,11 +943,20 @@ def write_decks(league: LeagueFacts, managers: dict[int, ManagerFacts], call: Cl
     return runs[0], runs[1:]
 
 
+def _without_new_nulls(published: Any, data: Any) -> Any:
+    """The data without each field that the published data lacks and that holds None: a new empty field tells no new
+    story."""
+    if isinstance(published, dict) and isinstance(data, dict):
+        return {key: value for key, value in data.items() if key in published or value is not None}
+    return data
+
+
 def changed_cards(cards: Sequence[CardFacts], deck: Deck, also: Collection[str] = ()) -> set[str]:
     """The ids of the cards to write again: a card that the published deck lacks, a card whose data differs from the
-    published card, and each card of `also`."""
+    published card, and each card of `also`. A new field that holds None is no difference."""
     published = {card.id: card.data for card in deck.cards}
-    return {card.id for card in cards if card.id in also or card.id not in published or published[card.id] != card.data}
+    return {card.id for card in cards if card.id in also or card.id not in published
+            or published[card.id] != _without_new_nulls(published[card.id], card.data)}
 
 
 def rewrite_deck(deck: Deck, cards: Sequence[CardFacts], season: Fact, call: ClaudeCall,

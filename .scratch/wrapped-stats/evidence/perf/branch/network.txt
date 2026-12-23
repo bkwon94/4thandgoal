@@ -1,0 +1,16 @@
+$ bin/verify browser network
+script: /_next/static/chunks/2wd_3sqx2dn5d.js 8390 B gzip
+script: /_next/static/chunks/1lhjse--97h3w.js 46056 B gzip
+script: /_next/static/chunks/turbopack-2u1d16houkiyo.js 3905 B gzip
+script: /_next/static/chunks/11o6rkh4ukjvp.js 1970 B gzip
+script: /_next/static/chunks/0u-_r-em9vyy0.js 71765 B gzip
+script: /_next/static/chunks/2x5fm-ovpkpj3.js 267 B gzip
+script: /_next/static/chunks/3arqs_8azb_ww.js 5199 B gzip
+script: /_next/static/chunks/402tsnoud2sr3.js 14226 B gzip
+script: /_next/static/chunks/2zq1gclzfdf6t.js 12595 B gzip
+script: /_next/static/chunks/0u0iuhuq67i1v.js 99233 B gzip
+script: /_next/static/chunks/1b_1d5bo6gcpn.js 113475 B gzip
+script: /_next/static/chunks/10pg2xfejhh3z.js 94637 B gzip
+script: /count.js 3325 B gzip
+total: 13 scripts, 475043 B gzip
+ok: listed the JavaScript of http://127.0.0.1:62624/

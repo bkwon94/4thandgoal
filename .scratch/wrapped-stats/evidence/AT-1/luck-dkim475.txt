@@ -1,0 +1,35 @@
+$ jq '.managers[] | select(.team.manager=="dkim475") | .luck' .scratch/wrapped-stats/evidence/AT-1/wrapped-facts.json
+{
+  "rank": 12,
+  "teams": 12,
+  "score": 9.25,
+  "points_against": 1486.5,
+  "points_against_rank": 10,
+  "opponents_over_projection": -57.46,
+  "opponents_rank": 9,
+  "starts_under": 74,
+  "starts": 126,
+  "starts_rank": 6,
+  "wins": 6,
+  "all_play_wins": 7.91,
+  "schedule_rank": 12,
+  "best_schedule": {
+    "of": {
+      "roster_id": 8,
+      "team": "Tet2 Holiday",
+      "manager": "jkwak03"
+    },
+    "wins": 10,
+    "losses": 4
+  },
+  "worst_schedule": {
+    "of": {
+      "roster_id": 2,
+      "team": "To Infinity and Bijan",
+      "manager": "wsh5022"
+    },
+    "wins": 6,
+    "losses": 8
+  }
+}
+exit code: 0

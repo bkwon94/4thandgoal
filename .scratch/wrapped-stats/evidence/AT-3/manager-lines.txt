@@ -1,0 +1,16 @@
+$ grep 'Cards:' .scratch/wrapped-stats/evidence/AT-3/wrapped-facts/output.txt; echo "lines: $(grep -c 'Cards:' .scratch/wrapped-stats/evidence/AT-3/wrapped-facts/output.txt)"; echo "lines with M15 right after M1: $(grep -c 'Cards: M1 M15 ' .scratch/wrapped-stats/evidence/AT-3/wrapped-facts/output.txt)"
+tjhong0104 (The Blue Tent): 17-11, head-to-head 8-6, median 9-5, seed 4, seed 5 without the median game, no final place, The fewest points on the bench, luck rank 4, draft grade B (4th). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+wsh5022 (Bengals Buddies): 17-11, head-to-head 10-4, median 7-7, seed 5, seed 3 without the median game, no final place, The 2nd fewest bad breaks, luck rank 2, draft grade A (1st). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+TeamJu (Lil Fridge): 21-7, head-to-head 11-3, median 10-4, seed 1, seed 1 without the median game, no final place, The most blowout wins, luck rank 1, draft grade B (3rd). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+justinjjoo (NFC Least): 7-21, head-to-head 4-10, median 3-11, seed 11, seed 11 without the median game, no final place, The most trades, luck rank 10, draft grade D (10th). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+DumpsterFiresRUs (Teez Nuts): 16-12, head-to-head 7-7, median 9-5, seed 6, seed 6 without the median game, no final place, The highest average winning bid, luck rank 6, draft grade A (2nd). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+bkwon (Bo Girds): 13-15, head-to-head 5-9, median 8-6, seed 8, seed 8 without the median game, no final place, The most moves, luck rank 12, draft grade C (6th). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+bjpicard96 (Immaculate Concepcion): 9-19, head-to-head 5-9, median 4-10, seed 10, seed 10 without the median game, no final place, The lowest week, luck rank 9, draft grade F (11th). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+jkwak03 (💿 🐑): 18-10, head-to-head 9-5, median 9-5, seed 3, seed 4 without the median game, no final place, The 3rd most wins, luck rank 5, draft grade F (12th). Cards: M1 M15 M2 M3 M4 M5 M6 M7 M9 M10 M11 M12 M13 M14.
+dkim475 (Chili's Baby Back Gibbs): 19-9, head-to-head 10-4, median 9-5, seed 2, seed 2 without the median game, no final place, The fewest points against, luck rank 3, draft grade B (5th). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+steveekimm (Nico Collinsizer): 10-18, head-to-head 5-9, median 5-9, seed 9, seed 9 without the median game, no final place, The most narrow wins, luck rank 7, draft grade C (8th). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+mkim120 (Unsolicited Dak Picks): 6-22, head-to-head 3-11, median 3-11, seed 12, seed 12 without the median game, no final place, The fewest wins, luck rank 11, draft grade C (7th). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M9 M10 M11 M12 M13 M14.
+pdurkim (Omarion Himpton): 15-13, head-to-head 7-7, median 8-6, seed 7, seed 7 without the median game, no final place, The 3rd fewest moves, luck rank 8, draft grade D (9th). Cards: M1 M15 M2 M3 M4 M8 M5 M6 M7 M9 M10 M11 M12 M13 M14.
+lines: 12
+lines with M15 right after M1: 12
+exit code: 0

@@ -1,0 +1,52 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Woody''s World 2025"':
+  - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+  - group "Card 4 of 14":
+    - paragraph: Woody's World · 2025
+    - banner:
+      - paragraph: Close games
+      - heading "Wide margins, both ways" [level=3]
+    - paragraph: Close wins
+    - paragraph: "1"
+    - paragraph: by less than 10
+    - paragraph: Close losses
+    - paragraph: "3"
+    - paragraph: by less than 10
+    - paragraph: Inside 10 points, you won 1. Inside that margin, you lost 3. By 20 or more, you won 4. You lost 3 by that much too.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: now"'
+    - 'listitem "Card 5: to come"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: Wide margins, both ways

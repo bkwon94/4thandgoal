@@ -1,0 +1,1 @@
+This attempt is not the proof. The shot used screenshot --rest. The wait let the 8 s card timer run out, so card-6-luck.png shows card 7. session.txt of this attempt shows "Card 6 of 14" after the fifth tap. The proof is ../session.txt and ../card-6-luck.png.

@@ -1,0 +1,2128 @@
+$ bin/verify browser open '/?wrapped=league' --size desktop --record .scratch/wrapped-stats/evidence/AT-8 --feature door-wrapped-league --entry 'Open the route /?wrapped=league for the league deck'
+feature: door-wrapped-league of front-door.md (Front door)
+entry: Open the route /?wrapped=league for the league deck
+ok: opened http://127.0.0.1:62624/?wrapped=league ("Cornerstone Fantasy Football League") in chromium at 1280x800 in the light theme; session pid 50997
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 1 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: The season
+        - heading "The season, counted" [level=3]
+      - paragraph: Points scored
+      - paragraph: 20,518
+      - paragraph: by every team, in 98 games
+      - paragraph: 98 games. 20,518 points. The managers made 451 transactions, and 21 of them were trades. They won 160 waiver bids for $1,084.
+    - list "Cards":
+      - 'listitem "Card 1: now"'
+      - 'listitem "Card 2: to come"'
+      - 'listitem "Card 3: to come"'
+      - 'listitem "Card 4: to come"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The season, counted
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 2 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Champion
+        - heading "Nobody stopped Tet2 Holiday" [level=3]
+      - paragraph: Tet2 Holiday
+      - paragraph: 3rd seed
+      - text: Final Beat Pukachu 143.92–80.04 Semifinal Beat To Infinity and Bijan 124.50–106.96 Quarterfinal Beat Lil Fridge 115.80–80.80
+      - paragraph: Tet2 Holiday came in as the 3rd seed with an 8-6 record. In the week 17 final, they beat Pukachu by 63.88. It wasn't close.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: now"'
+      - 'listitem "Card 3: to come"'
+      - 'listitem "Card 4: to come"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Nobody stopped Tet2 Holiday
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 3 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Points
+        - heading "Where the points went" [level=3]
+      - list "Where the points went, in the regular season":
+        - listitem: Most points for Pukachu 1,623
+        - listitem: Fewest points for Hooked on BoNix 1,292
+        - listitem: Most points against Worst Chase Scenario 1,526
+      - paragraph: Pukachu scored the most points of the regular season, 1,623. Hooked on BoNix scored the fewest, 1,292. Worst Chase Scenario faced the most against, 1,526.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: now"'
+      - 'listitem "Card 4: to come"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Where the points went
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 4 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Bad breaks
+        - heading "The lead that slipped away" [level=3]
+      - paragraph: 95.4% win chance
+      - paragraph: "Pukachu: win chance at the Sunday 4:05 pm kickoff, up 16.70"
+      - figure:
+        - 'img "The win chance at each kickoff of week 12: 95.4% at the Sunday 4:05 pm kickoff, then a loss."'
+      - paragraph: Win chance at each kickoff of week 12
+      - paragraph: At the Sunday 4:05 pm kickoff, Pukachu led by 16.7. They lost to TOP HEAVY by 0.72. Woody's World had 7 bad breaks, most in the league.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: now"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The lead that slipped away
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 5 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Upset
+        - heading "Underdogs by a mile" [level=3]
+      - paragraph: Hooked on BoNix
+      - paragraph: "101.52"
+      - paragraph: Won · projected 93.33
+      - paragraph: Woody's World
+      - paragraph: "101.38"
+      - paragraph: Lost · projected 123.27
+      - paragraph: Woody's World was projected for 123.27, Hooked on BoNix for 93.33. Drake London answered with 34.3. Hooked on BoNix won, 101.52 to 101.38.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: now"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Underdogs by a mile
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 6 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Margins
+        - heading "TOP HEAVY at both edges" [level=3]
+      - paragraph: Closest game, week 13
+      - paragraph: "1.76"
+      - paragraph: TOP HEAVY over Hooked on BoNix
+      - paragraph: Biggest blowout, week 10
+      - paragraph: "97.04"
+      - paragraph: Tet2 Holiday over TOP HEAVY
+      - paragraph: "Week 13: TOP HEAVY beat Hooked on BoNix by 1.76. Week 10: Tet2 Holiday beat TOP HEAVY by 97.04. Same team, both extremes."
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: now"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: TOP HEAVY at both edges
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 7 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Busiest
+        - heading "Never off the phone" [level=3]
+      - list "The busiest managers":
+        - listitem: Most moves Hooked on BoNix 60
+        - listitem: Most trades Super Lamario Bros 9
+        - listitem: Biggest bid Tyrone Tracy Jr. Woody's World, week 8 $61
+      - paragraph: Hooked on BoNix made the most transactions, 60. Super Lamario Bros made the most trades, 9. Woody's World paid $61 for Tyrone Tracy Jr. in week 8.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: now"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Never off the phone
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 8 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Waiver wire
+        - heading "The dollar and the bench" [level=3]
+      - text: $1
+      - paragraph: Starter points for $1
+      - paragraph: "150.0"
+      - paragraph: Rico Dowdle
+      - paragraph: toot toot · week 5
+      - paragraph: Week 5, toot toot added Rico Dowdle for $1. He scored 150 starter points. To Infinity and Bijan paid $41 for Jaylen Wright. He never started.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: now"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The dollar and the bench
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 9 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: The draft
+        - heading "A steal on draft day" [level=3]
+      - paragraph: Chris Olave
+      - paragraph: WR6
+      - paragraph: Steal · $3 · Mr. Steinfeld & Sons
+      - paragraph: Malik Nabers
+      - paragraph: WR56
+      - paragraph: Bust · $48 · Mr. Steinfeld & Sons
+      - paragraph: Best draft A To Infinity and Bijan Worst draft F TOP HEAVY
+      - paragraph: Mr. Steinfeld & Sons paid $3 for Chris Olave. He scored 219 points.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: now"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: A steal on draft day
+$ bin/verify browser screenshot --path .scratch/wrapped-stats/evidence/AT-8/card-9-draft.png
+ok: wrote a 1280x800 shot of http://127.0.0.1:62624/?wrapped=league to .scratch/wrapped-stats/evidence/AT-8/card-9-draft.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-stats/evidence/AT-8/card-9-draft.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league to .scratch/wrapped-stats/evidence/AT-8/card-9-draft.aria.txt (55 lines)
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 10 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Projections
+        - heading "Above the line, and below it" [level=3]
+      - list "Points above or below the projection":
+        - listitem: Seattle Seahawks 174.0 points, projected 114.1
+        - listitem: Parker Washington 138.5 points, projected 87.0
+        - listitem: Lamar Jackson 200.4 points, projected 289.9
+        - listitem: Baker Mayfield 268.7 points, projected 342.5
+      - paragraph: Seattle Seahawks beat their projections by 59.88. Parker Washington ran 51.54 past his. Lamar Jackson finished 89.43 below his projections. Baker Mayfield fell 73.84 short.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: done"'
+      - 'listitem "Card 10: now"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Above the line, and below it
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 11 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Trade of the year
+        - heading "The deal of the year" [level=3]
+      - paragraph: Woody's World got
+      - paragraph: "471.3"
+      - paragraph: starter points after the trade
+      - list:
+        - listitem: Ladd McConkey
+        - listitem: Kyle Pitts Sr.
+        - listitem: Jahmyr Gibbs
+      - paragraph: Lil Fridge got
+      - paragraph: "348.7"
+      - paragraph: starter points after the trade
+      - list:
+        - listitem: Derrick Henry
+        - listitem: DK Metcalf
+        - listitem: Travis Etienne Jr.
+      - paragraph: The league made 21 trades. The best came in week 4. Woody's World got 471.3 starter points after it. Lil Fridge got 348.7.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: done"'
+      - 'listitem "Card 10: done"'
+      - 'listitem "Card 11: now"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The deal of the year
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 12 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Last place
+        - heading "Down to the last game" [level=3]
+      - paragraph: 12th
+      - paragraph: toot toot finished last
+      - text: Toilet bowl Lost to Worst Chase Scenario 70.00–102.50 For 11th place Lost to Hooked on BoNix 66.50–102.90
+      - paragraph: In the toilet bowl, toot toot fell to Worst Chase Scenario 70 to 102.5. Then Hooked on BoNix beat them 102.9 to 66.5. toot toot finished 12th.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: done"'
+      - 'listitem "Card 10: done"'
+      - 'listitem "Card 11: done"'
+      - 'listitem "Card 12: now"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Down to the last game
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 13 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Luck
+        - heading "Where the breaks fell" [level=3]
+      - img "12 teams as steps from the luckiest to the unluckiest. Each drop is the gap in luck score."
+      - list "The two luckiest and the two unluckiest teams of 12, by the luck rank":
+        - listitem: 1st Super Lamario Bros
+        - listitem: 2nd Lieutenant Dan's Legs
+        - listitem: 11th Worst Chase Scenario
+        - listitem: 12th Woody's World
+      - paragraph: Super Lamario Bros ranked 1st in luck. Woody's World ranked 12th of 12.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: done"'
+      - 'listitem "Card 10: done"'
+      - 'listitem "Card 11: done"'
+      - 'listitem "Card 12: done"'
+      - 'listitem "Card 13: now"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Where the breaks fell
+$ bin/verify browser screenshot --path .scratch/wrapped-stats/evidence/AT-8/card-13-luck.png
+ok: wrote a 1280x800 shot of http://127.0.0.1:62624/?wrapped=league to .scratch/wrapped-stats/evidence/AT-8/card-13-luck.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-stats/evidence/AT-8/card-13-luck.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league to .scratch/wrapped-stats/evidence/AT-8/card-13-luck.aria.txt (52 lines)
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 14 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Titles
+        - heading "One title for every team" [level=3]
+      - list "Titles 1 of 12":
+        - listitem:
+          - 'button "Play the deck of Pukachu: The most blowout wins"': Pukachu The most blowout wins
+      - text: 1 of 12
+      - button "Show more titles": More titles
+      - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: done"'
+      - 'listitem "Card 10: done"'
+      - 'listitem "Card 11: done"'
+      - 'listitem "Card 12: done"'
+      - 'listitem "Card 13: done"'
+      - 'listitem "Card 14: now"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: One title for every team
+$ bin/verify browser screenshot --path .scratch/wrapped-stats/evidence/AT-8/card-14-titles.png
+ok: wrote a 1280x800 shot of http://127.0.0.1:62624/?wrapped=league to .scratch/wrapped-stats/evidence/AT-8/card-14-titles.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-stats/evidence/AT-8/card-14-titles.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league to .scratch/wrapped-stats/evidence/AT-8/card-14-titles.aria.txt (51 lines)
+$ bin/verify browser click --role button --name 'Show more titles'
+ok: clicked role button "Show more titles"
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 14 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Titles
+        - heading "One title for every team" [level=3]
+      - list "Titles 2–5 of 12":
+        - listitem:
+          - 'button "Play the deck of To Infinity and Bijan: The 2nd most points on the bench"': The 2nd most points on the bench To Infinity and Bijan
+        - listitem:
+          - 'button "Play the deck of toot toot: The fewest wins"': The fewest wins toot toot
+        - listitem:
+          - 'button "Play the deck of Mr. Steinfeld & Sons: The 2nd highest average winning bid"': The 2nd highest average winning bid Mr. Steinfeld & Sons
+        - listitem:
+          - 'button "Play the deck of Lieutenant Dan''s Legs: The most narrow losses"': The most narrow losses Lieutenant Dan's Legs
+      - text: 2–5 of 12
+      - button "Show more titles": More titles
+      - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: done"'
+      - 'listitem "Card 10: done"'
+      - 'listitem "Card 11: done"'
+      - 'listitem "Card 12: done"'
+      - 'listitem "Card 13: done"'
+      - 'listitem "Card 14: done"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: One title for every team
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 2–5 of 12":
+      - listitem:
+        - 'button "Play the deck of To Infinity and Bijan: The 2nd most points on the bench"': The 2nd most points on the bench To Infinity and Bijan
+      - listitem:
+        - 'button "Play the deck of toot toot: The fewest wins"': The fewest wins toot toot
+      - listitem:
+        - 'button "Play the deck of Mr. Steinfeld & Sons: The 2nd highest average winning bid"': The 2nd highest average winning bid Mr. Steinfeld & Sons
+      - listitem:
+        - 'button "Play the deck of Lieutenant Dan''s Legs: The most narrow losses"': The most narrow losses Lieutenant Dan's Legs
+    - text: 2–5 of 12
+    - button "Show more titles": More titles
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 57 lines
+$ bin/verify browser click --role button --name 'Show more titles'
+ok: clicked role button "Show more titles"
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 14 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Titles
+        - heading "One title for every team" [level=3]
+      - list "Titles 6–9 of 12":
+        - listitem:
+          - 'button "Play the deck of Super Lamario Bros: The most trades"': The most trades Super Lamario Bros
+        - listitem:
+          - 'button "Play the deck of Hooked on BoNix: The fewest points on the bench"': The fewest points on the bench Hooked on BoNix
+        - listitem:
+          - 'button "Play the deck of Tet2 Holiday: The highest week"': The highest week Tet2 Holiday
+        - listitem:
+          - 'button "Play the deck of Woody''s World: The most bad breaks"': The most bad breaks Woody's World
+      - text: 6–9 of 12
+      - button "Show more titles": More titles
+      - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: done"'
+      - 'listitem "Card 10: done"'
+      - 'listitem "Card 11: done"'
+      - 'listitem "Card 12: done"'
+      - 'listitem "Card 13: done"'
+      - 'listitem "Card 14: done"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: One title for every team
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 6–9 of 12":
+      - listitem:
+        - 'button "Play the deck of Super Lamario Bros: The most trades"': The most trades Super Lamario Bros
+      - listitem:
+        - 'button "Play the deck of Hooked on BoNix: The fewest points on the bench"': The fewest points on the bench Hooked on BoNix
+      - listitem:
+        - 'button "Play the deck of Tet2 Holiday: The highest week"': The highest week Tet2 Holiday
+      - listitem:
+        - 'button "Play the deck of Woody''s World: The most bad breaks"': The most bad breaks Woody's World
+    - text: 6–9 of 12
+    - button "Show more titles": More titles
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 57 lines
+$ bin/verify browser click --role button --name 'Show more titles'
+ok: clicked role button "Show more titles"
+state: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 14 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Titles
+        - heading "One title for every team" [level=3]
+      - list "Titles 10–12 of 12":
+        - listitem:
+          - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+        - listitem:
+          - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+        - listitem:
+          - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+      - text: 10–12 of 12
+      - button "Show the first title again": Back to the start
+      - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: done"'
+      - 'listitem "Card 7: done"'
+      - 'listitem "Card 8: done"'
+      - 'listitem "Card 9: done"'
+      - 'listitem "Card 10: done"'
+      - 'listitem "Card 11: done"'
+      - 'listitem "Card 12: done"'
+      - 'listitem "Card 13: done"'
+      - 'listitem "Card 14: done"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: One title for every team
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 55 lines
+$ bin/verify browser click --role button --name 'Show more titles'
+error: locator.click: Timeout 3000ms exceeded.
+log:   - waiting for getByRole('button', { name: 'Show more titles', exact: true }).first()
+The ARIA snapshot of http://127.0.0.1:62624/?wrapped=league:
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+fail: click role button "Show more titles" failed
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 55 lines
+$ bin/verify browser click --role button --name 'Show more titles'
+error: locator.click: Timeout 3000ms exceeded.
+log:   - waiting for getByRole('button', { name: 'Show more titles', exact: true }).first()
+The ARIA snapshot of http://127.0.0.1:62624/?wrapped=league:
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+fail: click role button "Show more titles" failed
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 55 lines
+$ bin/verify browser click --role button --name 'Show more titles'
+error: locator.click: Timeout 3000ms exceeded.
+log:   - waiting for getByRole('button', { name: 'Show more titles', exact: true }).first()
+The ARIA snapshot of http://127.0.0.1:62624/?wrapped=league:
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+fail: click role button "Show more titles" failed
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 55 lines
+$ bin/verify browser click --role button --name 'Show more titles'
+error: locator.click: Timeout 3000ms exceeded.
+log:   - waiting for getByRole('button', { name: 'Show more titles', exact: true }).first()
+The ARIA snapshot of http://127.0.0.1:62624/?wrapped=league:
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+fail: click role button "Show more titles" failed
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 55 lines
+$ bin/verify browser click --role button --name 'Show more titles'
+error: locator.click: Timeout 3000ms exceeded.
+log:   - waiting for getByRole('button', { name: 'Show more titles', exact: true }).first()
+The ARIA snapshot of http://127.0.0.1:62624/?wrapped=league:
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+fail: click role button "Show more titles" failed
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 55 lines
+$ bin/verify browser click --role button --name 'Show more titles'
+error: locator.click: Timeout 3000ms exceeded.
+log:   - waiting for getByRole('button', { name: 'Show more titles', exact: true }).first()
+The ARIA snapshot of http://127.0.0.1:62624/?wrapped=league:
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+fail: click role button "Show more titles" failed
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 55 lines
+$ bin/verify browser click --role button --name 'Show more titles'
+error: locator.click: Timeout 3000ms exceeded.
+log:   - waiting for getByRole('button', { name: 'Show more titles', exact: true }).first()
+The ARIA snapshot of http://127.0.0.1:62624/?wrapped=league:
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+fail: click role button "Show more titles" failed
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 55 lines
+$ bin/verify browser click --role button --name 'Show more titles'
+error: locator.click: Timeout 3000ms exceeded.
+log:   - waiting for getByRole('button', { name: 'Show more titles', exact: true }).first()
+The ARIA snapshot of http://127.0.0.1:62624/?wrapped=league:
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+fail: click role button "Show more titles" failed
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 55 lines
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Titles
+      - heading "One title for every team" [level=3]
+    - list "Titles 10–12 of 12":
+      - listitem:
+        - 'button "Play the deck of TOP HEAVY: The fewest bad breaks"': The fewest bad breaks TOP HEAVY
+      - listitem:
+        - 'button "Play the deck of Worst Chase Scenario: The fewest moves"': The fewest moves Worst Chase Scenario
+      - listitem:
+        - 'button "Play the deck of Lil Fridge: The fewest points against"': The fewest points against Lil Fridge
+    - text: 10–12 of 12
+    - button "Show the first title again": Back to the start
+    - paragraph: The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: done"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: One title for every team
+ok: the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league has 55 lines
+$ bin/verify browser screenshot --path .scratch/wrapped-stats/evidence/AT-8/card-14-lil-fridge.png
+ok: wrote a 1280x800 shot of http://127.0.0.1:62624/?wrapped=league to .scratch/wrapped-stats/evidence/AT-8/card-14-lil-fridge.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-stats/evidence/AT-8/card-14-lil-fridge.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:62624/?wrapped=league to .scratch/wrapped-stats/evidence/AT-8/card-14-lil-fridge.aria.txt (55 lines)
+$ bin/verify browser close
+ok: closed the chromium session at http://127.0.0.1:62624/?wrapped=league

@@ -1,0 +1,1 @@
+This attempt is not the proof. Each press used the wrong syntax "press ArrowRight" and failed with a usage error, so the deck stayed on card 1.

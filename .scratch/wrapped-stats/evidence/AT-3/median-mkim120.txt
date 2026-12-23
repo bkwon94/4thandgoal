@@ -1,0 +1,9 @@
+$ jq '.managers[] | select(.team.manager=="mkim120") | .median_game | {wins, losses, lucky_wins: (.lucky_wins|length), unlucky_losses: (.unlucky_losses|length), biggest}' .scratch/wrapped-stats/evidence/AT-3/wrapped-facts.json
+{
+  "wins": 3,
+  "losses": 11,
+  "lucky_wins": 0,
+  "unlucky_losses": 0,
+  "biggest": null
+}
+exit code: 0

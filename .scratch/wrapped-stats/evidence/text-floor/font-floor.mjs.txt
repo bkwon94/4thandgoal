@@ -1,0 +1,56 @@
+
+import { createRequire } from "node:module";
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import { join, extname } from "node:path";
+const require = createRequire("/Users/brian.kwon/repos/4thandgoal/.claude/worktrees/wrapped-stats/apps/site/package.json");
+const { webkit, devices } = require("@playwright/test");
+const [root, plan] = [process.argv[2], JSON.parse(process.argv[3])];
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".txt": "text/plain" };
+const server = createServer(async (req, res) => {
+  let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  let f = join(root, p);
+  try { if ((await stat(f)).isDirectory()) f = join(f, "index.html"); } catch { try { await stat(f + ".html"); f = f + ".html"; } catch {} }
+  try { const b = await readFile(f); res.writeHead(200, { "content-type": types[extname(f)] ?? "application/octet-stream" }); res.end(b); }
+  catch { res.writeHead(404); res.end("no"); }
+}).listen(0, "127.0.0.1");
+await new Promise((r) => server.on("listening", r));
+const url = "http://127.0.0.1:" + server.address().port;
+const { defaultBrowserType: _b, ...IPHONE } = devices["iPhone 13"];
+const browser = await webkit.launch();
+const context = await browser.newContext({ ...IPHONE, viewport: { width: 390, height: 660 }, reducedMotion: "reduce" });
+const page = await context.newPage();
+const measure = () => {
+  const card = document.querySelector('.wr-card[data-role="current"]');
+  const id = card?.querySelector(".wr-card-in")?.getAttribute("data-id");
+  const rows = [];
+  for (const el of card ? card.querySelectorAll("*") : []) {
+    if (el.closest(".sr-only")) continue;
+    const st = getComputedStyle(el);
+    if (st.visibility === "hidden" || st.display === "none" || el.getBoundingClientRect().width === 0) continue;
+    for (const n of el.childNodes) {
+      if (n.nodeType !== Node.TEXT_NODE || !n.textContent.trim()) continue;
+      rows.push({ px: parseFloat(st.fontSize), tag: el.tagName.toLowerCase(), cls: String(el.getAttribute("class") ?? "").split(" ")[0], text: n.textContent.trim().slice(0, 50) });
+    }
+  }
+  return { id, rows };
+};
+for (const { deck, ids } of plan) {
+  await page.goto(url + "/?wrapped=" + deck);
+  await page.getByTestId("wrapped-player").waitFor();
+  const count = await page.locator(".wr-bar").count();
+  for (let n = 1; n <= count; n++) {
+    await page.getByRole("group", { name: "Card " + n + " of " + count }).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(400);
+    const { id, rows } = await page.evaluate(measure);
+    if (ids.includes(id)) {
+      const min = Math.min(...rows.map((r) => r.px));
+      console.log("deck " + deck + ", card " + n + " " + id + ": smallest font size " + min + " px, " + rows.length + " text nodes");
+      for (const r of rows) console.log("  " + r.px + " px " + (r.px < 16 ? "UNDER 16 " : "") + r.tag + "." + r.cls + ' "' + r.text + '"');
+    }
+    if (n < count) await page.keyboard.press("ArrowRight");
+  }
+}
+await browser.close();
+server.close();

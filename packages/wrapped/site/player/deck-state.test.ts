@@ -64,6 +64,14 @@ describe("looksOf", () => {
     ]);
   });
 
+  it("gives the median card the path family between the record and the chart of each week", () => {
+    expect(looksOf(["M1", "M15", "M2"]).map((look) => look.family)).toEqual([
+      "number",
+      "path",
+      "chart",
+    ]);
+  });
+
   it("moves a card to another ground when a dropped card puts two dark grounds in a row", () => {
     const looks = looksOf(["M2", "M4", "M5"]);
     expect(looks.map((look) => look.ground)).toEqual(["dark", "brand", "cool-1"]);
@@ -82,7 +90,7 @@ describe("looksOf", () => {
   });
 });
 
-const DROPS = ["L2", "L4", "L5", "L11", "L12", "M3", "M6", "M7", "M8", "M11"];
+const DROPS = ["L2", "L4", "L5", "L11", "L12", "M3", "M6", "M7", "M8", "M11", "M15"];
 const LEAGUE_IDS = [
   "L1",
   "L2",
@@ -96,17 +104,19 @@ const LEAGUE_IDS = [
   "L10",
   "L11",
   "L12",
+  "L14",
   "L13",
 ] as const;
 const MANAGER_IDS = [
   "M1",
+  "M15",
   "M2",
   "M3",
   "M4",
+  "M8",
   "M5",
   "M6",
   "M7",
-  "M8",
   "M9",
   "M10",
   "M11",

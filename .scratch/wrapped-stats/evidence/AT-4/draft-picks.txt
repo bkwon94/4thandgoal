@@ -1,0 +1,54 @@
+$ jq -r '.managers[] | .team.manager as $m | .draft.draft_type as $t | (.draft.best + .draft.worst)[] | [$m, $t, .player.name, "round \(.round)", "pick \(.pick)", "price \(.price)"] | @tsv' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts.json; echo "picks: $(jq '[.managers[] | (.draft.best + .draft.worst)[]] | length' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts.json)"; echo "picks with a round and a pick: $(jq '[.managers[] | (.draft.best + .draft.worst)[] | select(.round != null and .pick != null)] | length' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts.json)"; echo "picks with a price: $(jq '[.managers[] | (.draft.best + .draft.worst)[] | select(.price != null)] | length' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts.json)"; echo "manager lines with a dollar sign: $(grep 'Cards:' .scratch/wrapped-stats/evidence/AT-4/wrapped-facts/output.txt | grep -c '[$]')"
+puurdygood	snake	Christian McCaffrey	round 1	pick 5	price null
+puurdygood	snake	Tetairoa McMillan	round 4	pick 8	price null
+puurdygood	snake	Kenny Gainwell	round 8	pick 8	price null
+puurdygood	snake	Wan'Dale Robinson	round 7	pick 5	price null
+VarsityBlue2	snake	Dak Prescott	round 4	pick 2	price null
+VarsityBlue2	snake	Khalil Shakir	round 11	pick 11	price null
+VarsityBlue2	snake	De'Von Achane	round 2	pick 2	price null
+VarsityBlue2	snake	Jayden Reed	round 7	pick 11	price null
+BobBuckstein	snake	Jonah Coleman	round 11	pick 7	price null
+BobBuckstein	snake	Amon-Ra St. Brown	round 1	pick 7	price null
+BobBuckstein	snake	DeVonta Smith	round 3	pick 7	price null
+BobBuckstein	snake	De'Zhaun Stribling	round 8	pick 6	price null
+ebashrr	snake	Brock Purdy	round 14	pick 5	price null
+ebashrr	snake	Jameson Williams	round 6	pick 5	price null
+ebashrr	snake	A.J. Brown	round 2	pick 5	price null
+ebashrr	snake	Terry McLaurin	round 5	pick 8	price null
+CoachOpa	snake	T.J. Hockenson	round 15	pick 3	price null
+CoachOpa	snake	Ja'Marr Chase	round 1	pick 3	price null
+CoachOpa	snake	Kyler Murray	round 13	pick 3	price null
+CoachOpa	snake	Tony Pollard	round 6	pick 10	price null
+Mitseeker5000	snake	Jared Goff	round 14	pick 9	price null
+Mitseeker5000	snake	Chris Olave	round 3	pick 4	price null
+Mitseeker5000	snake	Rico Dowdle	round 7	pick 4	price null
+Mitseeker5000	snake	Davante Adams	round 5	pick 4	price null
+bkwon	snake	Isaiah Likely	round 9	pick 12	price null
+bkwon	snake	Kenneth Walker III	round 2	pick 1	price null
+bkwon	snake	Saquon Barkley	round 1	pick 12	price null
+bkwon	snake	Ladd McConkey	round 3	pick 12	price null
+JuJuCase	snake	Matthew Golden	round 9	pick 2	price null
+JuJuCase	snake	Bucky Irving	round 4	pick 11	price null
+JuJuCase	snake	TreVeyon Henderson	round 6	pick 11	price null
+JuJuCase	snake	Jake Ferguson	round 10	pick 11	price null
+kaiedmonds	snake	Chuba Hubbard	round 7	pick 9	price null
+kaiedmonds	snake	Christian Watson	round 6	pick 4	price null
+kaiedmonds	snake	Jadarian Price	round 5	pick 9	price null
+kaiedmonds	snake	Travis Etienne Jr.	round 4	pick 4	price null
+Davlionman	snake	Jahmyr Gibbs	round 1	pick 1	price null
+Davlionman	snake	Braelon Allen	round 13	pick 1	price null
+Davlionman	snake	Marvin Harrison Jr.	round 5	pick 1	price null
+Davlionman	snake	Brian Thomas Jr.	round 7	pick 1	price null
+smiddyj7	snake	Jaxon Smith-Njigba	round 1	pick 6	price null
+smiddyj7	snake	Rhamondre Stevenson	round 6	pick 7	price null
+smiddyj7	snake	Jordan Mason	round 8	pick 7	price null
+smiddyj7	snake	Breece Hall	round 3	pick 6	price null
+rgomes7	snake	Caleb Douglas	round 14	pick 3	price null
+rgomes7	snake	Rome Odunze	round 6	pick 3	price null
+rgomes7	snake	Jonathon Brooks	round 8	pick 3	price null
+rgomes7	snake	Jaxson Dart	round 10	pick 3	price null
+picks: 48
+picks with a round and a pick: 48
+picks with a price: 0
+manager lines with a dollar sign: 0
+exit code: 0

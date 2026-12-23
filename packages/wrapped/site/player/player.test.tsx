@@ -49,7 +49,7 @@ describe("WrappedPlayer", () => {
   it("names the league deck and shows one bar per card", () => {
     play("league");
     expect(screen.getByRole("dialog", { name: "Wrapped: Cornerstone League 2025" })).toBeTruthy();
-    expect(bars()).toHaveLength(13);
+    expect(bars()).toHaveLength(14);
     expect(bars()[0]).toBe("Card 1: now");
     expect(title()).toBe(wrapped.league.cards[0]!.title);
   });
@@ -57,7 +57,7 @@ describe("WrappedPlayer", () => {
   it("moves to the next card when the time of a card ends", async () => {
     play("league", 80);
     await wait(500);
-    expect(current().getAttribute("aria-label")).toMatch(/^Card [3-9] of 13$/);
+    expect(current().getAttribute("aria-label")).toMatch(/^Card [3-9] of 14$/);
     expect(bars()[0]).toBe("Card 1: done");
   });
 
@@ -65,9 +65,9 @@ describe("WrappedPlayer", () => {
     play("league");
     tap("right");
     tap("right");
-    expect(current().getAttribute("aria-label")).toBe("Card 3 of 13");
+    expect(current().getAttribute("aria-label")).toBe("Card 3 of 14");
     tap("left");
-    expect(current().getAttribute("aria-label")).toBe("Card 2 of 13");
+    expect(current().getAttribute("aria-label")).toBe("Card 2 of 14");
     expect(title()).toBe(wrapped.league.cards[1]!.title);
   });
 
@@ -85,9 +85,9 @@ describe("WrappedPlayer", () => {
     fireEvent.pointerDown(stage, { pointerId: 1, button: 0, clientX: 300, clientY: 300 });
     await wait(450);
     expect(screen.getByTestId("wrapped-player").getAttribute("data-paused")).toBe("true");
-    expect(current().getAttribute("aria-label")).toBe("Card 1 of 13");
+    expect(current().getAttribute("aria-label")).toBe("Card 1 of 14");
     fireEvent.pointerUp(stage, { pointerId: 1, button: 0, clientX: 300, clientY: 300 });
-    expect(current().getAttribute("aria-label")).toBe("Card 1 of 13");
+    expect(current().getAttribute("aria-label")).toBe("Card 1 of 14");
     expect(screen.getByTestId("wrapped-player").getAttribute("data-paused")).toBe("false");
   });
 
@@ -99,10 +99,10 @@ describe("WrappedPlayer", () => {
 
   it("stays on the last card when its time ends, and closes on the next tap", async () => {
     const { dialog, onClose } = play("league", 60);
-    for (let card = 1; card < 13; card++) fireEvent.keyDown(dialog, { key: "ArrowRight" });
+    for (let card = 1; card < 14; card++) fireEvent.keyDown(dialog, { key: "ArrowRight" });
     await wait(200);
-    expect(current().getAttribute("aria-label")).toBe("Card 13 of 13");
-    expect(bars().at(-1)).toBe("Card 13: done");
+    expect(current().getAttribute("aria-label")).toBe("Card 14 of 14");
+    expect(bars().at(-1)).toBe("Card 14: done");
     expect(onClose).not.toHaveBeenCalled();
     tap("right");
     expect(onClose).toHaveBeenCalledTimes(1);
@@ -116,7 +116,7 @@ describe("WrappedPlayer", () => {
 
   it("opens the deck of a manager from an award of the last league card", () => {
     const { dialog, onDeck } = play("league");
-    for (let card = 1; card < 13; card++) fireEvent.keyDown(dialog, { key: "ArrowRight" });
+    for (let card = 1; card < 14; card++) fireEvent.keyDown(dialog, { key: "ArrowRight" });
     fireEvent.click(within(current()).getByRole("button", { name: /^Play the deck of Pukachu/ }));
     expect(onDeck).toHaveBeenCalledWith("1");
   });

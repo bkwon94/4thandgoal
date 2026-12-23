@@ -4,9 +4,9 @@ The pipeline reads one whole season of a league live from Sleeper, with the kick
 
 ## Sub-features
 
-- `wrapped-facts-lines` prints one line per data card of the league deck, from L1 to L12.
+- `wrapped-facts-lines` prints one line per data card of the league deck, from L1 to L12, then L14, the luck of the league.
 - `wrapped-facts-file` writes `wrapped-facts.json` of the season into the build folder.
-- `wrapped-facts-managers` prints one line per manager with the record, the seed, the title, and the cards with a story.
+- `wrapped-facts-managers` prints one line per manager with the record, the seed, the title, the luck rank, the draft grade, and the cards with a story. In a season with the median game, the line also gives the head-to-head record, the median record, and the seed without the median game.
 - `wrapped-facts-read` reads the season and the last week back from the written file.
 - `wrapped-facts-manager-read` reads the count of managers and the cards of one manager back from the written file.
 
@@ -24,7 +24,7 @@ Preconditions:
 - `clients/cpc/build/<season>/wrapped-facts.json` does not exist, so the last bullet removes only the file of this run.
 - No instance is needed.
 
-- **Write the league facts.** Read the season of cpc live and write its facts. Run `bin/verify run --out <proof>/facts -- make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=<season>`. The stdout has one line for each card from `L1 The season in numbers:` to `L12 The bottom:`, then one line per manager that ends with `Cards: M1 M2` and the other cards with a story. The output ends with `clients/cpc/build/<season>/wrapped-facts.json` and `exit code: 0`.
+- **Write the league facts.** Read the season of cpc live and write its facts. Run `bin/verify run --out <proof>/facts -- make -C apps/pipeline wrapped-facts CLIENT=cpc SEASON=<season>`. The stdout has one line for each card from `L1 The season in numbers:` to `L12 The bottom:`, then `L14 The luck of the league:` with 4 teams. Then it has one line per manager with `luck rank` and `draft grade`, which ends with `Cards: M1` and the other cards with a story. In a season with the median game, `M15` follows `M1`, and the line holds `head-to-head`, `median`, and `without the median game`. The output ends with `clients/cpc/build/<season>/wrapped-facts.json` and `exit code: 0`.
 - **Read the facts back.** Read the season, the last week, and the count of games of the written file. Run `bin/verify run --out <proof>/read -- python3 -c "import json, sys; league = json.load(open(sys.argv[1]))['league']; print(sys.argv[1], league['season'], league['last_week'], league['numbers']['games'])" clients/cpc/build/<season>/wrapped-facts.json`. The stdout reads `clients/cpc/build/<season>/wrapped-facts.json <season>`, then the last scored week and the count of games.
 - **Read the facts of the managers.** Read the count of managers and the cards of the first manager of the written file. Run `bin/verify run --out <proof>/managers -- python3 -c "import json, sys; managers = json.load(open(sys.argv[1]))['managers']; first = next(iter(managers.values())); print(len(managers), first['team']['manager'], first['season']['wins'], first['season']['losses'], sorted(key for key, value in first.items() if value is not None))" clients/cpc/build/<season>/wrapped-facts.json`. The stdout starts with the count of rosters, `12` in cpc, then the manager, the wins, the losses, and the names of the facts with a value.
 - **Remove the file.** Remove the file that the run wrote. Run `bin/verify run --out <proof>/restore -- rm clients/cpc/build/<season>/wrapped-facts.json`. The output ends with `exit code: 0`, and `git status --short clients/` prints nothing.

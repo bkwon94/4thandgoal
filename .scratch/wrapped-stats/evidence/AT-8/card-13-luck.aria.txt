@@ -1,0 +1,52 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 13 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Luck
+      - heading "Where the breaks fell" [level=3]
+    - img "12 teams as steps from the luckiest to the unluckiest. Each drop is the gap in luck score."
+    - list "The two luckiest and the two unluckiest teams of 12, by the luck rank":
+      - listitem: 1st Super Lamario Bros
+      - listitem: 2nd Lieutenant Dan's Legs
+      - listitem: 11th Worst Chase Scenario
+      - listitem: 12th Woody's World
+    - paragraph: Super Lamario Bros ranked 1st in luck. Woody's World ranked 12th of 12.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: now"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: Where the breaks fell

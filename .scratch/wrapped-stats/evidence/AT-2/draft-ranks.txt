@@ -1,0 +1,14 @@
+$ jq -r '.managers[] | [.draft.rank, .team.manager, .draft.grade, .draft.surplus] | @tsv' .scratch/wrapped-stats/evidence/AT-2/wrapped-facts.json | sort -n
+1	wsh5022	A	527.03
+2	tjhong0104	A	363.01
+3	jkwak03	B	177.9
+4	justinjjoo	B	111.93
+5	markim93	B	29.94
+6	bkwon	C	7.31
+7	DumpsterFiresRUs	C	-117.73
+8	TeamJu	C	-128.59
+9	bjpicard96	D	-159.22
+10	heyyitsjk	D	-236.93
+11	dkim475	F	-266.31
+12	steveekimm	F	-308.34
+exit code: 0

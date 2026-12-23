@@ -89,6 +89,56 @@ function faultsOfCard(): string[] {
       faults.push(`text on a headshot: ${name(text)}`);
     }
   }
+  const lineOf = (glyphs: DOMRect, element: Element) => {
+    const lineHeight = parseFloat(getComputedStyle(element).lineHeight);
+    const height = Number.isFinite(lineHeight)
+      ? Math.min(glyphs.height, lineHeight)
+      : glyphs.height;
+    const middle = glyphs.top + glyphs.height / 2;
+    return new DOMRect(glyphs.left, middle - height / 2, glyphs.width, height);
+  };
+  const opaque = (element: Element) => {
+    for (let node: Element | null = element; node && node !== card; node = node.parentElement) {
+      if (Number(getComputedStyle(node).opacity) < 0.05) return false;
+    }
+    return true;
+  };
+  const lines: { rect: DOMRect; block: Element; text: string }[] = [];
+  for (const element of texts.filter(opaque)) {
+    for (const node of element.childNodes) {
+      if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const glyphs of range.getClientRects()) {
+        if (glyphs.width < 0.5 || glyphs.height < 0.5) continue;
+        lines.push({
+          rect: lineOf(glyphs, element),
+          block: element.closest("p, h1, h2, h3") ?? element,
+          text: `${name(element)} line "${node.textContent.trim().slice(0, 24)}"`,
+        });
+      }
+    }
+  }
+  const touch = (a: DOMRect, b: DOMRect) =>
+    Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 &&
+    Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+  const related = (a: Element, b: Element) => a === b || a.contains(b) || b.contains(a);
+  const marks = [...card.querySelectorAll("[data-mark]")]
+    .filter((mark) => shown(mark) && opaque(mark))
+    .map((mark) => ({ mark, rect: mark.getBoundingClientRect() }));
+  lines.forEach((line, index) => {
+    if (!inside(line.rect, box)) faults.push(`a text line leaves the card: ${line.text}`);
+    for (const other of lines.slice(index + 1)) {
+      if (!related(line.block, other.block) && touch(line.rect, other.rect)) {
+        faults.push(`a text line touches a text line: ${line.text} and ${other.text}`);
+      }
+    }
+    for (const { mark, rect } of marks) {
+      if (!related(line.block, mark) && touch(line.rect, rect)) {
+        faults.push(`a text line touches a mark: ${line.text} and ${name(mark)}`);
+      }
+    }
+  });
   const chrome = [...document.querySelectorAll(".wr-bars, .wr-close")].map((element) =>
     element.getBoundingClientRect(),
   );
@@ -108,6 +158,14 @@ async function faultsOfDeck(page: Page, url: string, key: string): Promise<strin
   for (let number = 1; number <= count; number++) {
     await expect(page.getByRole("group", { name: `Card ${number} of ${count}` })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
+    await page.locator('.wr-card[data-role="current"]').evaluate((card) =>
+      Promise.all(
+        card
+          .getAnimations({ subtree: true })
+          .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+          .map((animation) => animation.finished),
+      ),
+    );
     let last: string[] = [];
     await expect
       .poll(async () => (last = await page.evaluate(faultsOfCard)), { timeout: 3000 })

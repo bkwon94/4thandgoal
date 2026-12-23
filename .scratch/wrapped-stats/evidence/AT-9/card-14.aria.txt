@@ -1,0 +1,50 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Woody''s World 2025"':
+  - 'heading "Wrapped: Woody''s World 2025" [level=2]'
+  - group "Card 14 of 14":
+    - paragraph: Woody's World · 2025
+    - banner:
+      - paragraph: Your title
+      - heading "The bounces went the other way" [level=3]
+    - paragraph: The most bad breaks
+    - paragraph: Your bad breaks
+    - paragraph: "7"
+    - figure "Each bar is one manager, high to low. League average 4.42.": Each bar is one manager. The line is the league average, 4.42.
+    - paragraph: You took 7 bad breaks, the most in the league, against a league average of 4.42. Each one hurt.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: done"'
+    - 'listitem "Card 7: done"'
+    - 'listitem "Card 8: done"'
+    - 'listitem "Card 9: done"'
+    - 'listitem "Card 10: done"'
+    - 'listitem "Card 11: done"'
+    - 'listitem "Card 12: done"'
+    - 'listitem "Card 13: done"'
+    - 'listitem "Card 14: now"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: The bounces went the other way

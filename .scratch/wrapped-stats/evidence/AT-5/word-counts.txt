@@ -1,0 +1,5 @@
+$ jq -r '[.league.cards[], (.managers | if type=="object" then .[] else .[] end | .cards[])] | "largest title word count: \(map(.title | split(" ") | map(select(length>0)) | length) | max)\nlargest text word count: \(map(.text | split(" ") | map(select(length>0)) | length) | max)\ncards: \(length)"' .scratch/wrapped-stats/evidence/AT-5/wrapped.json
+largest title word count: 6
+largest text word count: 30
+cards: 175
+exit code: 0

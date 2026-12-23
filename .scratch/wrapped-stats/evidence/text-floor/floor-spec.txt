@@ -1,0 +1,259 @@
+$ cd .verify && CLIENT=cpc ../apps/site/node_modules/.bin/playwright test -c ../apps/site/playwright.config.ts --project=floor --reporter=list floor.spec.ts
+Running 108 tests using 2 workers
+
+  ✓    1 [floor] › ../apps/site/e2e/floor.spec.ts:109:5 › each page of the full floor is a built page (2ms)
+  ✓    3 [floor] › ../apps/site/e2e/floor.spec.ts:113:5 › the full floor holds the 7 pages and the 3 open states of the spec (0ms)
+  ✓    4 [floor] › ../apps/site/e2e/floor.spec.ts:121:5 › no waiver page is built, and its URL shows the 404 page (259ms)
+cpc /2025/ dark 390px: prose 0, other text 26, in 221 ms
+  ✓    5 [floor] › ../apps/site/e2e/floor.spec.ts:128:5 › the built CSS keeps the empty alt text of the rolled letters of the Index list (1ms)
+  ✓    2 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/ dark 390px (412ms)
+cpc /404-floor-check/ dark 390px: prose 0, other text 6, in 151 ms
+cpc /404-floor-check/ dark 390px: exempt links inside prose: none
+cpc /2025/managers/1/ dark 390px: prose 2, other text 271, in 222 ms
+  ✓    7 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/managers/1/ dark 390px (288ms)
+pixel scan: hero "Page not found": 5 texts, worst 5.89:1
+cpc /2025/managers/10/ dark 390px: prose 2, other text 344, in 222 ms
+  ✓    6 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /404-floor-check/ dark 390px (600ms)
+  ✓    8 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/managers/10/ dark 390px (289ms)
+cpc /404-floor-check/ dark 1280px: prose 0, other text 9, in 150 ms
+cpc /404-floor-check/ dark 1280px: exempt links inside prose: none
+cpc /2025/managers/11/ dark 390px: prose 2, other text 239, in 275 ms
+  ✓   10 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/managers/11/ dark 390px (349ms)
+cpc /2025/managers/12/ dark 390px: prose 2, other text 283, in 279 ms
+  ✓   11 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/managers/12/ dark 390px (397ms)
+pixel scan: hero "Page not found": 5 texts, worst 5.89:1
+  ✓    9 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /404-floor-check/ dark 1280px (817ms)
+cpc /404-floor-check/ light 390px: prose 0, other text 6, in 214 ms
+cpc /404-floor-check/ light 390px: exempt links inside prose: none
+cpc /2025/managers/3/ dark 390px: prose 2, other text 267, in 311 ms
+  ✓   12 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/managers/3/ dark 390px (457ms)
+cpc /2025/managers/4/ dark 390px: prose 2, other text 266, in 299 ms
+  ✓   14 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/managers/4/ dark 390px (410ms)
+pixel scan: hero "Page not found": 5 texts, worst 5.89:1
+  ✓   13 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /404-floor-check/ light 390px (898ms)
+cpc /404-floor-check/ light 1280px: prose 0, other text 9, in 236 ms
+cpc /404-floor-check/ light 1280px: exempt links inside prose: none
+cpc /2025/managers/5/ dark 390px: prose 2, other text 267, in 363 ms
+  ✓   15 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/managers/5/ dark 390px (452ms)
+cpc /2025/managers/6/ dark 390px: prose 2, other text 374, in 342 ms
+  ✓   17 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/managers/6/ dark 390px (425ms)
+pixel scan: hero "Page not found": 5 texts, worst 5.89:1
+  ✓   16 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /404-floor-check/ light 1280px (864ms)
+cpc /2025/managers/7/ dark 390px: prose 2, other text 362, in 351 ms
+cpc /rankings/ dark 390px: prose 57, other text 190, in 295 ms
+cpc /rankings/ dark 390px: exempt links inside prose: none
+  ✓   18 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/managers/7/ dark 390px (456ms)
+cpc /2025/managers/8/ dark 390px: prose 2, other text 301, in 288 ms
+  ✓   20 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/managers/8/ dark 390px (398ms)
+pixel scan: hero "Rank 1": 8 texts, worst 4.57:1
+cpc /2025/managers/9/ dark 390px: prose 2, other text 332, in 311 ms
+  ✓   19 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /rankings/ dark 390px (1.2s)
+  ✓   21 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/managers/9/ dark 390px (400ms)
+cpc /rankings/ dark 1280px: prose 57, other text 193, in 309 ms
+cpc /rankings/ dark 1280px: exempt links inside prose: none
+cpc /2025/rankings/ dark 390px: prose 57, other text 190, in 271 ms
+  ✓   23 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/rankings/ dark 390px (425ms)
+cpc /2025/week-14/ dark 390px: prose 11, other text 204, in 338 ms
+  ✓   24 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/week-14/ dark 390px (485ms)
+pixel scan: hero "Rank 1": 8 texts, worst 4.57:1
+  ✓   22 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /rankings/ dark 1280px (1.3s)
+cpc /2025/week-15/ dark 390px: prose 10, other text 256, in 278 ms
+  ✓   25 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/week-15/ dark 390px (387ms)
+cpc /rankings/ light 390px: prose 57, other text 190, in 296 ms
+cpc /rankings/ light 390px: exempt links inside prose: none
+cpc /2025/week-16/ dark 390px: prose 13, other text 294, in 330 ms
+  ✓   27 [floor] › ../apps/site/e2e/floor.spec.ts:289:7 › fast sweep: cpc /2025/week-16/ dark 390px (460ms)
+  ✓   28 [floor] › ../apps/site/e2e/floor.spec.ts:318:7 › the top band of cpc is one row at 768px, with the menu button (459ms)
+pixel scan: hero "Rank 1": 8 texts, worst 5.31:1
+  ✓   26 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /rankings/ light 390px (1.2s)
+  ✓   29 [floor] › ../apps/site/e2e/floor.spec.ts:318:7 › the top band of cpc is one row at 1024px, with the pill bar (530ms)
+cpc /rankings/ light 1280px: prose 57, other text 193, in 294 ms
+cpc /rankings/ light 1280px: exempt links inside prose: none
+  ✓   31 [floor] › ../apps/site/e2e/floor.spec.ts:318:7 › the top band of cpc is one row at 1280px, with the pill bar (577ms)
+pixel scan: hero "Rank 1": 8 texts, worst 5.31:1
+  ✓   32 [floor] › ../apps/site/e2e/floor.spec.ts:335:5 › the week chips of the Ladder of cpc stay on one row at 375px (407ms)
+  ✓   30 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /rankings/ light 1280px (1.4s)
+  -   33 [floor] › ../apps/site/e2e/floor.spec.ts:358:9 › midseason floor: cpc /2025/midseason/ dark 375px
+  -   35 [floor] › ../apps/site/e2e/floor.spec.ts:372:9 › midseason rail: cpc /2025/midseason/ jumps to Act III and stays at the top, dark 375px
+  -   36 [floor] › ../apps/site/e2e/floor.spec.ts:358:9 › midseason floor: cpc /2025/midseason/ dark 768px
+  -   37 [floor] › ../apps/site/e2e/floor.spec.ts:372:9 › midseason rail: cpc /2025/midseason/ jumps to Act III and stays at the top, dark 768px
+cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) dark 390px: prose 57, other text 190, in 415 ms
+cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) dark 390px: exempt links inside prose: none
+  -   38 [floor] › ../apps/site/e2e/floor.spec.ts:358:9 › midseason floor: cpc /2025/midseason/ dark 1280px
+  -   39 [floor] › ../apps/site/e2e/floor.spec.ts:372:9 › midseason rail: cpc /2025/midseason/ jumps to Act III and stays at the top, dark 1280px
+  -   40 [floor] › ../apps/site/e2e/floor.spec.ts:358:9 › midseason floor: cpc /2025/midseason/ light 375px
+  -   41 [floor] › ../apps/site/e2e/floor.spec.ts:372:9 › midseason rail: cpc /2025/midseason/ jumps to Act III and stays at the top, light 375px
+  -   42 [floor] › ../apps/site/e2e/floor.spec.ts:358:9 › midseason floor: cpc /2025/midseason/ light 768px
+  -   43 [floor] › ../apps/site/e2e/floor.spec.ts:372:9 › midseason rail: cpc /2025/midseason/ jumps to Act III and stays at the top, light 768px
+pixel scan: hero "Rank 1": 8 texts, worst 4.57:1
+  ✓   34 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) dark 390px (1.2s)
+  -   44 [floor] › ../apps/site/e2e/floor.spec.ts:358:9 › midseason floor: cpc /2025/midseason/ light 1280px
+  -   46 [floor] › ../apps/site/e2e/floor.spec.ts:372:9 › midseason rail: cpc /2025/midseason/ jumps to Act III and stays at the top, light 1280px
+  -   47 [floor] › ../apps/site/e2e/floor.spec.ts:395:9 › midseason takeover: cpc / dark 375px
+cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) dark 1280px: prose 57, other text 193, in 338 ms
+cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) dark 1280px: exempt links inside prose: none
+  -   48 [floor] › ../apps/site/e2e/floor.spec.ts:395:9 › midseason takeover: cpc / dark 768px
+  -   49 [floor] › ../apps/site/e2e/floor.spec.ts:395:9 › midseason takeover: cpc / dark 1280px
+  -   50 [floor] › ../apps/site/e2e/floor.spec.ts:395:9 › midseason takeover: cpc / light 375px
+  -   51 [floor] › ../apps/site/e2e/floor.spec.ts:395:9 › midseason takeover: cpc / light 768px
+  -   52 [floor] › ../apps/site/e2e/floor.spec.ts:395:9 › midseason takeover: cpc / light 1280px
+  -   53 [floor] › ../apps/site/e2e/floor.spec.ts:414:7 › midseason swap rows: cpc /2025/midseason/ text rows and no All-play, 375px
+  -   54 [floor] › ../apps/site/e2e/floor.spec.ts:414:7 › midseason swap rows: cpc /2025/midseason/ text rows and no All-play, 768px
+pixel scan: hero "Rank 1": 8 texts, worst 4.57:1
+  -   55 [floor] › ../apps/site/e2e/floor.spec.ts:414:7 › midseason swap rows: cpc /2025/midseason/ text rows and no All-play, 1280px
+  ✓   45 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) dark 1280px (1.3s)
+  -   56 [floor] › ../apps/site/e2e/floor.spec.ts:428:5 › midseason tables: cpc /2025/midseason/ fit their cards or scroll with the team column fixed, 375px
+  -   58 [floor] › ../apps/site/e2e/floor.spec.ts:455:5 › midseason top 10: cpc /2025/midseason/ opens on RB at 375px
+  -   59 [floor] › ../apps/site/e2e/floor.spec.ts:465:5 › midseason top 10 tabs: cpc /2025/midseason/ the position switch is a tablist at 375px
+cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) light 390px: prose 57, other text 190, in 458 ms
+  -   60 [floor] › ../apps/site/e2e/floor.spec.ts:483:7 › sim odds: cpc /2025/midseason/ below the replay at full width, 375px
+cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) light 390px: exempt links inside prose: none
+  -   61 [floor] › ../apps/site/e2e/floor.spec.ts:483:7 › sim odds: cpc /2025/midseason/ below the replay at full width, 768px
+  -   62 [floor] › ../apps/site/e2e/floor.spec.ts:483:7 › sim odds: cpc /2025/midseason/ below the replay at full width, 1280px
+  -   63 [floor] › ../apps/site/e2e/floor.spec.ts:503:7 › sim bracket: cpc /2025/midseason/ shows full team names and no chip on a card, 375px
+  -   64 [floor] › ../apps/site/e2e/floor.spec.ts:503:7 › sim bracket: cpc /2025/midseason/ shows full team names and no chip on a card, 768px
+  -   65 [floor] › ../apps/site/e2e/floor.spec.ts:503:7 › sim bracket: cpc /2025/midseason/ shows full team names and no chip on a card, 1280px
+  -   66 [floor] › ../apps/site/e2e/floor.spec.ts:551:7 › sim replay: cpc /2025/midseason/ plays a run and skips to the champion and the bracket at 375px
+pixel scan: hero "Rank 1": 8 texts, worst 5.31:1
+  ✓   57 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) light 390px (1.3s)
+  -   67 [floor] › ../apps/site/e2e/floor.spec.ts:551:7 › sim replay: cpc /2025/midseason/ plays a run and skips to the champion and the bracket at 1280px
+cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) light 1280px: prose 57, other text 193, in 413 ms
+cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) light 1280px: exempt links inside prose: none
+  ✓   69 [floor] › ../apps/site/e2e/floor.spec.ts:583:5 › the home page shows no egg banner (618ms)
+  ✓   70 [floor] › ../apps/site/e2e/floor.spec.ts:589:5 › the old egg board path shows the same 404 page as a path that no page has (493ms)
+pixel scan: hero "Rank 1": 8 texts, worst 5.31:1
+  ✓   68 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /rankings/ tap main ol > li:first-child button[aria-expanded]:not([aria-label]) light 1280px (1.4s)
+cpc /2025/managers/ dark 390px: prose 24, other text 333, in 259 ms
+cpc /2025/managers/ dark 390px: exempt links inside prose: none
+  ✓   71 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/ dark 390px (951ms)
+cpc /2025/managers/ dark 1280px: prose 24, other text 352, in 251 ms
+cpc /2025/managers/ dark 1280px: exempt links inside prose: none
+pixel scan: hero "Stage: Pukachu": 15 texts, worst 4.57:1
+  ✓   72 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/ dark 1280px (1.1s)
+cpc /2025/managers/ light 390px: prose 24, other text 333, in 256 ms
+cpc /2025/managers/ light 390px: exempt links inside prose: none
+  ✓   73 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/ light 390px (903ms)
+cpc /2025/managers/ light 1280px: prose 24, other text 352, in 212 ms
+cpc /2025/managers/ light 1280px: exempt links inside prose: none
+pixel scan: hero "Stage: Pukachu": 15 texts, worst 5.31:1
+  ✓   74 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/ light 1280px (856ms)
+cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] dark 390px: prose 24, other text 333, in 274 ms
+cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] dark 390px: exempt links inside prose: none
+  ✓   75 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] dark 390px (789ms)
+cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] dark 1280px: prose 24, other text 352, in 305 ms
+cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] dark 1280px: exempt links inside prose: none
+pixel scan: hero "Stage: Pukachu": 15 texts, worst 4.57:1
+  ✓   76 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] dark 1280px (986ms)
+cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] light 390px: prose 24, other text 333, in 272 ms
+cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] light 390px: exempt links inside prose: none
+  ✓   77 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] light 390px (792ms)
+cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] light 1280px: prose 24, other text 352, in 274 ms
+cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] light 1280px: exempt links inside prose: none
+pixel scan: hero "Stage: Pukachu": 15 texts, worst 5.31:1
+  ✓   78 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/ tap ul[aria-label="Index List"] > li:first-child > button[aria-expanded] light 1280px (1.0s)
+cpc /2025/managers/2/ dark 390px: prose 2, other text 248, in 197 ms
+cpc /2025/managers/2/ dark 390px: exempt links inside prose: none
+pixel scan: hero "To Infinity and Bijan": 37 texts, worst 4.57:1
+  ✓   79 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/2/ dark 390px (893ms)
+cpc /2025/managers/2/ dark 1280px: prose 2, other text 256, in 194 ms
+cpc /2025/managers/2/ dark 1280px: exempt links inside prose: none
+pixel scan: hero "To Infinity and Bijan": 37 texts, worst 4.57:1
+  ✓   80 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/2/ dark 1280px (1.0s)
+cpc /2025/managers/2/ light 390px: prose 2, other text 248, in 191 ms
+cpc /2025/managers/2/ light 390px: exempt links inside prose: none
+pixel scan: hero "To Infinity and Bijan": 37 texts, worst 5.31:1
+  ✓   81 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/2/ light 390px (884ms)
+cpc /2025/managers/2/ light 1280px: prose 2, other text 256, in 203 ms
+cpc /2025/managers/2/ light 1280px: exempt links inside prose: none
+pixel scan: hero "To Infinity and Bijan": 37 texts, worst 5.31:1
+  ✓   82 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/managers/2/ light 1280px (1.1s)
+cpc /analyze/ dark 390px: prose 2, other text 21, in 320 ms
+cpc /analyze/ dark 390px: exempt links inside prose: none
+cpc /analyze/ dark 390px: skipped form proxy: input "" is the form proxy of button.press "Grade a trade" at 148x44px
+cpc /analyze/ dark 390px: skipped form proxy: input "" is the form proxy of button.press "Find a trade" at 148x44px
+pixel scan: hero "Trade Analyzer": 5 texts, worst 5.48:1
+  ✓   83 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /analyze/ dark 390px (715ms)
+cpc /analyze/ dark 1280px: prose 2, other text 24, in 295 ms
+cpc /analyze/ dark 1280px: exempt links inside prose: none
+cpc /analyze/ dark 1280px: skipped form proxy: input "" is the form proxy of button.press "Grade a trade" at 313x44px
+cpc /analyze/ dark 1280px: skipped form proxy: input "" is the form proxy of button.press "Find a trade" at 313x44px
+pixel scan: hero "Trade Analyzer": 5 texts, worst 5.48:1
+  ✓   84 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /analyze/ dark 1280px (724ms)
+cpc /analyze/ light 390px: prose 2, other text 21, in 295 ms
+cpc /analyze/ light 390px: exempt links inside prose: none
+cpc /analyze/ light 390px: skipped form proxy: input "" is the form proxy of button.press "Grade a trade" at 148x44px
+cpc /analyze/ light 390px: skipped form proxy: input "" is the form proxy of button.press "Find a trade" at 148x44px
+pixel scan: hero "Trade Analyzer": 5 texts, worst 5.48:1
+  ✓   85 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /analyze/ light 390px (689ms)
+cpc /analyze/ light 1280px: prose 2, other text 24, in 322 ms
+cpc /analyze/ light 1280px: exempt links inside prose: none
+cpc /analyze/ light 1280px: skipped form proxy: input "" is the form proxy of button.press "Grade a trade" at 313x44px
+cpc /analyze/ light 1280px: skipped form proxy: input "" is the form proxy of button.press "Find a trade" at 313x44px
+pixel scan: hero "Trade Analyzer": 5 texts, worst 5.48:1
+  ✓   86 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /analyze/ light 1280px (768ms)
+cpc /2025/week-17/ dark 390px: prose 11, other text 317, in 202 ms
+cpc /2025/week-17/ dark 390px: exempt links inside prose: none
+pixel scan: hero "Champion": 17 texts, worst 5.52:1
+  ✓   87 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/week-17/ dark 390px (946ms)
+cpc /2025/week-17/ dark 1280px: prose 11, other text 327, in 207 ms
+cpc /2025/week-17/ dark 1280px: exempt links inside prose: none
+pixel scan: hero "Champion": 17 texts, worst 5.33:1
+  ✓   88 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/week-17/ dark 1280px (1.1s)
+cpc /2025/week-17/ light 390px: prose 11, other text 317, in 199 ms
+cpc /2025/week-17/ light 390px: exempt links inside prose: none
+pixel scan: hero "Champion": 17 texts, worst 5.52:1
+  ✓   89 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/week-17/ light 390px (950ms)
+cpc /2025/week-17/ light 1280px: prose 11, other text 327, in 241 ms
+cpc /2025/week-17/ light 1280px: exempt links inside prose: none
+pixel scan: hero "Champion": 17 texts, worst 5.33:1
+  ✓   90 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/week-17/ light 1280px (1.4s)
+cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 dark 390px: prose 11, other text 317, in 338 ms
+cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 dark 390px: exempt links inside prose: none
+pixel scan: hero "Champion": 17 texts, worst 5.52:1
+  ✓   91 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 dark 390px (1.3s)
+cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 dark 1280px: prose 11, other text 327, in 319 ms
+cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 dark 1280px: exempt links inside prose: none
+pixel scan: hero "Champion": 17 texts, worst 5.33:1
+  ✓   92 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 dark 1280px (1.4s)
+cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 light 390px: prose 11, other text 317, in 317 ms
+cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 light 390px: exempt links inside prose: none
+pixel scan: hero "Champion": 17 texts, worst 5.52:1
+  ✓   93 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 light 390px (1.3s)
+cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 light 1280px: prose 11, other text 327, in 311 ms
+cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 light 1280px: exempt links inside prose: none
+pixel scan: hero "Champion": 17 texts, worst 5.33:1
+  ✓   94 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc /2025/week-17/ tap button[aria-controls^="recap-"]:not([aria-label]) >> nth=0 light 1280px (1.4s)
+cpc / dark 390px: prose 3, other text 9, in 491 ms
+cpc / dark 390px: exempt links inside prose: none
+pixel scan: hero "section.wr-palette "Cornerstone League2025is in the booksEve"": 11 texts, worst 5.19:1
+  ✓   95 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc / dark 390px (1.1s)
+cpc / dark 1280px: prose 3, other text 12, in 458 ms
+cpc / dark 1280px: exempt links inside prose: none
+pixel scan: hero "section.wr-palette "Cornerstone League2025is in the booksEve"": 11 texts, worst 5.19:1
+  ✓   96 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc / dark 1280px (1.1s)
+cpc / light 390px: prose 3, other text 9, in 462 ms
+cpc / light 390px: exempt links inside prose: none
+pixel scan: hero "section.wr-palette "Cornerstone League2025is in the booksEve"": 11 texts, worst 5.19:1
+  ✓   97 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc / light 390px (1.0s)
+cpc / light 1280px: prose 3, other text 12, in 462 ms
+cpc / light 1280px: exempt links inside prose: none
+pixel scan: hero "section.wr-palette "Cornerstone League2025is in the booksEve"": 11 texts, worst 5.19:1
+  ✓   98 [floor] › ../apps/site/e2e/floor.spec.ts:147:11 › full floor: cpc / light 1280px (1.1s)
+cpc /2025/managers/ stage dark 1280px: prose 24, other text 352, in 384 ms
+pixel scan: hero "Stage: TOP HEAVY": 15 texts, worst 4.57:1
+  ✓   99 [floor] › ../apps/site/e2e/floor.spec.ts:185:7 › stage floor: cpc /2025/managers/ hover on row 2 dark 1280px (1.2s)
+cpc /2025/managers/ stage light 1280px: prose 24, other text 352, in 353 ms
+pixel scan: hero "Stage: TOP HEAVY": 15 texts, worst 5.31:1
+  ✓  100 [floor] › ../apps/site/e2e/floor.spec.ts:185:7 › stage floor: cpc /2025/managers/ hover on row 2 light 1280px (1.1s)
+  ✓  101 [floor] › ../apps/site/e2e/floor.spec.ts:206:5 › stage swap: cpc /2025/managers/ on a hover and a focus at 1280px (493ms)
+  ✓  102 [floor] › ../apps/site/e2e/floor.spec.ts:236:7 › no stage: cpc /2025/managers/ shows the ledger alone at 390px (295ms)
+  ✓  103 [floor] › ../apps/site/e2e/floor.spec.ts:236:7 › no stage: cpc /2025/managers/ shows the ledger alone at 768px (300ms)
+  ✓  104 [floor] › ../apps/site/e2e/floor.spec.ts:249:7 › no split word: cpc /2025/week-17/ 375px (282ms)
+  ✓  105 [floor] › ../apps/site/e2e/floor.spec.ts:249:7 › no split word: cpc /2025/week-17/ 768px (265ms)
+  ✓  106 [floor] › ../apps/site/e2e/floor.spec.ts:249:7 › no split word: cpc /2025/week-17/ 1280px (292ms)
+  ✓  107 [floor] › ../apps/site/e2e/floor.spec.ts:262:5 › chapter rail: cpc /2025/week-17/ marks Position leaders in view at 1280px (296ms)
+  ✓  108 [floor] › ../apps/site/e2e/floor.spec.ts:275:5 › chapter rail: cpc /2025/week-17/ marks each chapter after a jump at 1280px (686ms)
+
+  32 skipped
+  76 passed (48.4s)
+exit code: 0

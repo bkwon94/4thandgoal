@@ -95,15 +95,21 @@ const draftTile = z.object({
   points_rank: z.number().int(),
   fate,
 });
-const pickTile = z.object({
+const gradedPick = z.object({
   player,
   round: z.number().int(),
   pick: z.number().int(),
   price: z.number().int().nullable(),
   starter_points: z.number(),
-  cost_rank: z.number().int().nullable(),
-  points_rank: z.number().int().nullable(),
-  fate,
+  expected: z.number(),
+  surplus: z.number(),
+});
+const draftRank = z.object({
+  team,
+  rank: z.number().int(),
+  teams: z.number().int(),
+  grade: z.string(),
+  surplus: z.number(),
 });
 const projectionGap = z.object({
   player,
@@ -202,7 +208,13 @@ const leagueCards = [
   card("L8", z.object({ best: z.array(pickup), worst: z.array(pickup) })),
   card(
     "L9",
-    z.object({ draft_type: z.string(), steals: z.array(draftTile), busts: z.array(draftTile) }),
+    z.object({
+      draft_type: z.string(),
+      steals: z.array(draftTile),
+      busts: z.array(draftTile),
+      best_draft: draftRank,
+      worst_draft: draftRank,
+    }),
   ),
   card("L10", z.object({ surprises: z.array(projectionGap), letdowns: z.array(projectionGap) })),
   card(
@@ -219,6 +231,14 @@ const leagueCards = [
     }),
   ),
   card("L13", z.array(z.object({ team, title: z.string() }))),
+  card(
+    "L14",
+    z.object({
+      teams: z.number().int(),
+      rows: z.array(z.object({ team, rank: z.number().int(), score: z.number() })),
+      league: z.array(z.object({ team, rank: z.number().int(), score: z.number() })),
+    }),
+  ),
 ] as const;
 
 const managerCards = [
@@ -233,6 +253,15 @@ const managerCards = [
       final_place: z.number().int().nullable(),
       points_for_rank: z.number().int(),
       teams: z.number().int(),
+      median: z
+        .object({
+          head_to_head_wins: z.number().int(),
+          head_to_head_losses: z.number().int(),
+          median_wins: z.number().int(),
+          median_losses: z.number().int(),
+        })
+        .nullable()
+        .default(null),
     }),
   ),
   card("M2", z.object({ best: weekScore, worst: weekScore, weeks: z.array(weekScore) })),
@@ -249,10 +278,19 @@ const managerCards = [
   card(
     "M5",
     z.object({
-      all_play_wins: z.number().int(),
-      all_play_losses: z.number().int(),
+      rank: z.number().int(),
+      teams: z.number().int(),
+      score: z.number(),
       points_against: z.number(),
       points_against_rank: z.number().int(),
+      opponents_over_projection: z.number(),
+      opponents_rank: z.number().int(),
+      starts_under: z.number().int(),
+      starts: z.number().int(),
+      starts_rank: z.number().int(),
+      wins: z.number().int(),
+      all_play_wins: z.number(),
+      schedule_rank: z.number().int(),
       best_schedule: z.object({ of: team, wins: z.number().int(), losses: z.number().int() }),
       worst_schedule: z.object({ of: team, wins: z.number().int(), losses: z.number().int() }),
     }),
@@ -293,7 +331,15 @@ const managerCards = [
   ),
   card(
     "M9",
-    z.object({ draft_type: z.string(), best: z.array(pickTile), worst: z.array(pickTile) }),
+    z.object({
+      draft_type: z.string(),
+      grade: z.string(),
+      rank: z.number().int(),
+      teams: z.number().int(),
+      surplus: z.number(),
+      best: z.array(gradedPick),
+      worst: z.array(gradedPick),
+    }),
   ),
   card(
     "M10",
@@ -339,6 +385,30 @@ const managerCards = [
       value: z.number(),
       league_average: z.number(),
       league: z.array(z.object({ roster_id: z.number().int(), value: z.number() })),
+      luck_rank: z.number().int().nullable().default(null),
+    }),
+  ),
+  card(
+    "M15",
+    z.object({
+      wins: z.number().int(),
+      losses: z.number().int(),
+      head_to_head_wins: z.number().int(),
+      head_to_head_losses: z.number().int(),
+      seed: z.number().int(),
+      seed_without: z.number().int(),
+      lucky_wins: z.array(weekScore),
+      unlucky_losses: z.array(weekScore),
+      biggest: weekScore.nullable(),
+      weeks: z.array(
+        z.object({
+          week: z.number().int(),
+          score: z.number(),
+          week_median: z.number(),
+          won: z.boolean(),
+          median_won: z.boolean(),
+        }),
+      ),
     }),
   ),
 ] as const;

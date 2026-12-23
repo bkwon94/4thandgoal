@@ -1,0 +1,14 @@
+$ jq -r '.managers[] | [.luck.rank, .team.manager, .luck.score] | @tsv' .scratch/wrapped-stats/evidence/AT-1/wrapped-facts.json | sort -n
+1	bkwon	2.5
+2	DumpsterFiresRUs	3.5
+3	TeamJu	4.0
+4	jkwak03	4.0
+5	steveekimm	5.75
+6	bjpicard96	7.0
+7	tjhong0104	7.75
+8	wsh5022	7.75
+9	justinjjoo	8.25
+10	heyyitsjk	8.25
+11	markim93	8.5
+12	dkim475	9.25
+exit code: 0
