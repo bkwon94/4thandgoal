@@ -1,0 +1,59 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 15":
+      - /url: /2026/week-15/
+    - link "Power Rankings":
+      - /url: /rankings/
+    - link "Managers":
+      - /url: /2026/managers/
+  - button "Switch to dark theme"
+- main:
+  - text: Cornerstone Fantasy Football League
+  - heading "2026 season" [level=1]
+  - region "Season pages":
+    - heading "Season pages" [level=2]
+    - link "Power Rankings The league, ranked, with the playoff odds.":
+      - /url: /2026/rankings/
+    - 'link "Managers One page per team: grade, odds, moves, and performers."':
+      - /url: /2026/managers/
+    - link "Midseason Report The midseason awards, grades, and roasts.":
+      - /url: /2026/midseason/
+  - region "Weekly Reports":
+    - heading "Weekly Reports" [level=2]
+    - text: 10 weeks
+    - list:
+      - listitem:
+        - link "Week 15 Dec 17 – Dec 21, 2026 Playoffs · Round 1":
+          - /url: /2026/week-15/
+      - listitem:
+        - link "Week 14 Dec 10 – Dec 14, 2026 Bengals Buddies vs The Blue Tent":
+          - /url: /2026/week-14/
+      - listitem:
+        - link "Week 13 Dec 3 – Dec 7, 2026 Teez Nuts vs Unsolicited Dak Picks":
+          - /url: /2026/week-13/
+      - listitem:
+        - link "Week 12 Nov 26 – Nov 30, 2026 Bengals Buddies vs Immaculate Concepcion":
+          - /url: /2026/week-12/
+      - listitem:
+        - link "Week 11 Nov 19 – Nov 23, 2026 NFC Least vs Teez Nuts":
+          - /url: /2026/week-11/
+      - listitem:
+        - link "Week 10 Nov 12 – Nov 16, 2026 Lil Fridge vs Teez Nuts":
+          - /url: /2026/week-10/
+      - listitem:
+        - link "Week 9 Nov 5 – Nov 9, 2026 Teez Nuts vs Chili's Baby Back Gibbs":
+          - /url: /2026/week-09/
+      - listitem:
+        - link "Week 8 Oct 29 – Nov 2, 2026 The Blue Tent vs Teez Nuts":
+          - /url: /2026/week-08/
+      - listitem:
+        - link "Week 7 Oct 22 – Oct 26, 2026 💿 🐑 vs Lil Fridge":
+          - /url: /2026/week-07/
+      - listitem:
+        - link "Week 6 Oct 15 – Oct 19, 2026 Nico Collinsizer vs Bo Girds":
+          - /url: /2026/week-06/
+- alert

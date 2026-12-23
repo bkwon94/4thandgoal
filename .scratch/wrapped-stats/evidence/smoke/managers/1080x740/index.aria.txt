@@ -1,0 +1,66 @@
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 15":
+      - /url: /2026/week-15/
+    - link "Power Rankings":
+      - /url: /rankings/
+    - link "Managers":
+      - /url: /2026/managers/
+  - button "Switch to dark theme"
+- main:
+  - heading "Managers" [level=1]
+  - text: 12 teams · through week 14
+  - group "Playoff Race":
+    - button "All 12" [pressed]:
+      - text: All
+      - superscript: "12"
+    - button "In 6":
+      - text: In
+      - superscript: "6"
+    - button "Out 6":
+      - text: Out
+      - superscript: "6"
+  - list "Index List":
+    - listitem:
+      - button "1 L i l F r i d g e Seed 1"
+    - listitem:
+      - button "2 T e e z N u t s Seed 3"
+    - listitem:
+      - button "3 💿 🐑 Seed 4"
+    - listitem:
+      - button "4 C h i l i ' s B a b y B a c k G i b b s Seed 2"
+    - listitem:
+      - button "5 O m a r i o n H i m p t o n Seed 7"
+    - listitem:
+      - button "6 T h e B l u e T e n t Seed 5"
+    - listitem:
+      - button "7 B e n g a l s B u d d i e s Seed 6"
+    - listitem:
+      - button "8 B o G i r d s Seed 8"
+    - listitem:
+      - button "9 N F C L e a s t Seed 11"
+    - listitem:
+      - button "10 N i c o C o l l i n s i z e r Seed 9"
+    - listitem:
+      - button "11 I m m a c u l a t e C o n c e p c i o n Seed 10"
+    - listitem:
+      - button "12 U n s o l i c i t e d D a k P i c k s Seed 12"
+  - 'region "Stage: Lil Fridge"':
+    - text: In
+    - heading "Lil Fridge" [level=2]
+    - text: "21-7 · Power #1 · Seed 1"
+    - list "Grade Dial":
+      - listitem:
+        - 'img "Projection Ahead: 7th of 12, 50% of the grade"': 7th Projection Ahead 50%
+      - listitem:
+        - 'img "Season Production: 2nd of 12, 33% of the grade"': 2nd Season Production 33%
+      - listitem:
+        - 'img "Depth And Holes: 11th of 12, 17% of the grade"': 11th Depth And Holes 17%
+    - text: Grade B
+    - link "Manager page of Lil Fridge":
+      - /url: /2026/managers/3/
+- alert
