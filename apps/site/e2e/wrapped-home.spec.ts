@@ -145,6 +145,16 @@ test("the button of Your team opens the team picker first, then the deck of the 
   await page.getByRole("button", { name: /^Your \d{4} Fantasy Season Wrapped$/ }).tap();
   const picker = page.getByRole("dialog", { name: "Which team is yours?" });
   await expect(picker).toBeVisible();
+  const rows = picker.getByRole("radiogroup");
+  await rows.evaluate((group) => {
+    for (const rise of group.getAnimations({ subtree: true })) {
+      rise.effect!.updateTiming({ delay: 0, duration: 600 });
+      rise.currentTime = 0;
+    }
+  });
+  await rows.evaluate((group) =>
+    Promise.all(group.getAnimations({ subtree: true }).map((rise) => rise.finished)),
+  );
   const first = picker.getByRole("radio").first();
   const name = (await first.textContent())!.replace(/\s*\d+-\d+.*$/, "").trim();
   await first.tap();
