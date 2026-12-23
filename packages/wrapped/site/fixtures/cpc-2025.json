@@ -517,8 +517,8 @@
       },
       {
         "id": "L9",
-        "title": "Where the season began",
-        "text": "Mr. Steinfeld & Sons paid $3 for Chris Olave. He finished WR6 with 219 points. The best draft belonged to To Infinity and Bijan.",
+        "title": "A steal on draft day",
+        "text": "Mr. Steinfeld & Sons paid $3 for Chris Olave. He scored 219 points.",
         "template": false,
         "data": {
           "draft_type": "auction",
@@ -1000,7 +1000,7 @@
       {
         "id": "L14",
         "title": "Where the breaks fell",
-        "text": "Super Lamario Bros ranked 1st of 12 in luck. Woody's World finished 12th. The bounces never came.",
+        "text": "Super Lamario Bros ranked 1st in luck. Woody's World ranked 12th of 12.",
         "template": false,
         "data": {
           "teams": 12,
@@ -1156,8 +1156,8 @@
       },
       {
         "id": "L13",
-        "title": "Every team gets its title",
-        "text": "The 2025 season is in the books. Each of the 12 managers takes a title. The stat that set each team furthest from the league average.",
+        "title": "One title for every team",
+        "text": "The 2025 season is in the books. Now each of the 12 managers takes one title, the stat that set the team furthest from the league average. Here they are.",
         "template": false,
         "data": [
           {
@@ -1564,8 +1564,8 @@
         },
         {
           "id": "M5",
-          "title": "Right down the middle",
-          "text": "You finished 7th of 12 in luck. If you played everyone, you earned 9.27 wins. You won 9.",
+          "title": "Almost exactly what you earned",
+          "text": "You won 9. Wins if you played everyone: 9.27. Luck rank: 7th of 12.",
           "template": false,
           "data": {
             "rank": 7,
@@ -1882,7 +1882,7 @@
         {
           "id": "M9",
           "title": "An A on draft day",
-          "text": "Jaxon Smith-Njigba, for $20. He gave you 289 starter points. Jaylen Waddle, for $5, added 162.1.",
+          "text": "$20 for Jaxon Smith-Njigba. He scored 289 starter points. The pick paid off.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -2723,8 +2723,8 @@
         },
         {
           "id": "M5",
-          "title": "The schedule you drew",
-          "text": "You ranked 8th of 12 in luck. With the schedule of Lieutenant Dan's Legs, you go 11-3.",
+          "title": "Close to what you earned",
+          "text": "You won 8. Wins if you played everyone: 8.45. Nearly even.",
           "template": false,
           "data": {
             "rank": 8,
@@ -2929,8 +2929,8 @@
         },
         {
           "id": "M9",
-          "title": "A draft graded A",
-          "text": "Your draft ranked 1st of 12. Patrick Mahomes for $7. He scored 282.1 starter points.",
+          "title": "An A on draft day",
+          "text": "Patrick Mahomes for $7. He gave you 282.1 starter points. That was the draft.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -3002,8 +3002,8 @@
         },
         {
           "id": "M10",
-          "title": "Always working the wire",
-          "text": "24 adds, 12 waiver bids won. Week 3, you added Hunter Henry: 67.6 starter points. Seattle Seahawks, dropped in week 7, scored 106 starter points for Pukachu.",
+          "title": "Working the wire",
+          "text": "Week 3 free agent Hunter Henry gave you 67.6 starter points. You dropped Seattle Seahawks in week 7. They scored 106 starter points for Pukachu.",
           "template": false,
           "data": {
             "adds": 24,
@@ -3765,8 +3765,8 @@
         },
         {
           "id": "M5",
-          "title": "The breaks went the other way",
-          "text": "You finished 10th of 12 in luck. 80 of your 126 starts came in under projection.",
+          "title": "What the schedule handed you",
+          "text": "You won 5. Wins if you played everyone: 5.45. Hooked on BoNix's schedule: 8-6.",
           "template": false,
           "data": {
             "rank": 10,
@@ -3991,7 +3991,7 @@
         {
           "id": "M9",
           "title": "A D on draft day",
-          "text": "Jaylen Warren for $2. He gave you 169.3 starter points. Bucky Irving, paid $50, scored 62.5.",
+          "text": "You paid $2 for Jaylen Warren. He gave you 169.3. Bucky Irving, $50: 62.5.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -4867,8 +4867,8 @@
         },
         {
           "id": "M5",
-          "title": "The breaks went elsewhere",
-          "text": "You finished 9th of 12 in the luck rank. 79 of your 126 starts scored under projection.",
+          "title": "Close to what you earned",
+          "text": "You won 8. Wins if you played everyone: 8.73. Almost even.",
           "template": false,
           "data": {
             "rank": 9,
@@ -5139,8 +5139,8 @@
         },
         {
           "id": "M9",
-          "title": "Where the money went",
-          "text": "Josh Allen, for $30: 374.6 starter points. Chase Brown, for $52: 72.4. Graded B, 4th of 12.",
+          "title": "A B on draft day",
+          "text": "Josh Allen for $30 scored 374.6 starter points. Chase Brown for $52 scored 72.4.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -6132,7 +6132,7 @@
         {
           "id": "M5",
           "title": "The breaks went your way",
-          "text": "You finished 2nd of 12 in the luck rank. Your opponents scored 146.46 under their projections.",
+          "text": "You won 7. Wins if you played everyone: 7.27. Luck rank: 2nd of 12.",
           "template": false,
           "data": {
             "rank": 2,
@@ -6297,8 +6297,8 @@
         },
         {
           "id": "M9",
-          "title": "Graded C on draft day",
-          "text": "You paid $74 for Justin Jefferson. He scored 32.4 starter points. Zay Flowers, for $10, scored 172.5.",
+          "title": "The dollar and the big check",
+          "text": "Cam Skattebo went for $1. He scored 100.9. Justin Jefferson, for $74, scored 32.4.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -7209,8 +7209,8 @@
         },
         {
           "id": "M5",
-          "title": "The breaks went your way",
-          "text": "You finished 1st of 12 in the luck rank. Your opponents fell 190.13 points short of their projections.",
+          "title": "First in the luck rank",
+          "text": "You won 7. Wins if you played everyone: 7.09. Opponents scored 190.13 under projections.",
           "template": false,
           "data": {
             "rank": 1,
@@ -7621,8 +7621,8 @@
         },
         {
           "id": "M9",
-          "title": "A C for the draft",
-          "text": "James Cook III, for $33: 284.2 starter points. Kenneth Walker III, for $35: 32.9 points. The draft split.",
+          "title": "A C grade, one big hit",
+          "text": "James Cook III, for $33: 284.2 points. Kenneth Walker III, for $35: 32.9.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -8891,7 +8891,7 @@
         {
           "id": "M5",
           "title": "Right down the middle",
-          "text": "6th of 12 in luck. 83 of your 126 starts scored under projection. Few broke your way.",
+          "text": "You won 5. Wins if you played everyone: 4.91. Almost dead even.",
           "template": false,
           "data": {
             "rank": 6,
@@ -9060,8 +9060,8 @@
         },
         {
           "id": "M9",
-          "title": "A D on draft day",
-          "text": "Drake London, for $39, scored 152.1 starter points. Jayden Daniels, for $27, scored 97.3.",
+          "title": "The draft graded a D",
+          "text": "Drake London for $39: 152.1 points. Jayden Daniels for $27: 97.3 points.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -9981,8 +9981,8 @@
         },
         {
           "id": "M5",
-          "title": "The breaks went your way",
-          "text": "Your scores earned 7.36 wins. You won 8. Your opponents fell 145.83 points under their projections.",
+          "title": "A little help from the schedule",
+          "text": "You won 8. Wins if you played everyone: 7.36. 4th of 12 in luck.",
           "template": false,
           "data": {
             "rank": 4,
@@ -10170,7 +10170,7 @@
         {
           "id": "M9",
           "title": "A B on draft day",
-          "text": "You paid $46 for Jonathan Taylor. He gave you 334.4 starter points. De'Von Achane, $44, gave 49.8.",
+          "text": "Jonathan Taylor for $46: 334.4 starter points. De'Von Achane for $44: 49.8.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -11117,8 +11117,8 @@
         },
         {
           "id": "M5",
-          "title": "The schedule had other plans",
-          "text": "You were 12th of 12 in the luck rank. Your scores earned 7.91 wins. You won 6.",
+          "title": "Last in the luck rank",
+          "text": "You won 6. Wins if you played everyone: 7.91. It never evened out.",
           "template": false,
           "data": {
             "rank": 12,
@@ -11542,7 +11542,7 @@
         {
           "id": "M9",
           "title": "An F on draft day",
-          "text": "Christian McCaffrey gave you 356.9 starter points for $64. Derrick Henry gave you 48 for $63.",
+          "text": "Christian McCaffrey: $64, 356.9 starter points. Joe Burrow went for $24 and scored 15.9.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -12244,8 +12244,8 @@
         },
         {
           "id": "M5",
-          "title": "More wins than the scores",
-          "text": "Your scores earned 6.73 wins. You won 8. The breaks came your way.",
+          "title": "More wins than the scores earned",
+          "text": "You won 8. Wins if you played everyone: 6.73. That gap ranked 2nd luckiest.",
           "template": false,
           "data": {
             "rank": 5,
@@ -12446,8 +12446,8 @@
         },
         {
           "id": "M9",
-          "title": "The auction that got away",
-          "text": "An F, 12th of 12. Saquon Barkley returned 213.8 for $62. Lamar Jackson missed his price by 89.",
+          "title": "A draft that missed",
+          "text": "Grade F, 12th of 12. Saquon Barkley gave you 213.8 points for $62.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -13394,8 +13394,8 @@
         },
         {
           "id": "M5",
-          "title": "The schedule had other plans",
-          "text": "You ranked 11th of 12 in luck. Opponents scored 1,526 against you. With another schedule, you go 8-6.",
+          "title": "The points kept coming",
+          "text": "You won 5. Wins if you played everyone: 5.55. You faced 1,526 points.",
           "template": false,
           "data": {
             "rank": 11,
@@ -13616,8 +13616,8 @@
         },
         {
           "id": "M9",
-          "title": "A dollar for Drake Maye",
-          "text": "You paid $1 for Drake Maye. He gave you 316.5 starter points. CeeDee Lamb, for $68, gave 30.2.",
+          "title": "Both ends of the board",
+          "text": "$1 for Drake Maye: 316.5 starter points. $68 for CeeDee Lamb: 30.2.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -14523,8 +14523,8 @@
         },
         {
           "id": "M5",
-          "title": "The schedule broke your way",
-          "text": "Your scores earned 5.27 wins, and you won 8. Opponents fell 161.05 under projections. The breaks found you.",
+          "title": "The wins came anyway",
+          "text": "You won 8. Wins if you played everyone: 5.27. The schedule smiled on you.",
           "template": false,
           "data": {
             "rank": 3,
@@ -14684,8 +14684,8 @@
         },
         {
           "id": "M9",
-          "title": "The draft earned a C",
-          "text": "Stefon Diggs, for $1, gave you 145.1 starter points. Jahmyr Gibbs, for $67, gave you 69.",
+          "title": "The bargain bin delivered",
+          "text": "Stefon Diggs, for $1, scored 145.1 starter points. Jahmyr Gibbs, for $67, scored 69.",
           "template": false,
           "data": {
             "draft_type": "auction",
@@ -15269,8 +15269,8 @@
         },
         {
           "id": "M14",
-          "title": "Nobody lit up your scoreboard",
-          "text": "Opponents scored 1,352 points against you, the fewest in the league, next to a league average of 1,455.",
+          "title": "The opponents went quiet",
+          "text": "Teams that faced you scored 1,352 points, against a league average of 1,455.",
           "template": false,
           "data": {
             "stat": "points_against",
