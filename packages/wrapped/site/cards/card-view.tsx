@@ -84,7 +84,7 @@ const FIT_STEPS = 7;
 const SMALLEST_FIT = 0.6;
 
 function overflows(node: HTMLElement): boolean {
-  return node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1;
+  return node.scrollHeight > node.clientHeight || node.scrollWidth > node.clientWidth;
 }
 
 function fitToRoom(node: HTMLElement) {
