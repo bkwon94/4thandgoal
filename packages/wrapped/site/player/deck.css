@@ -1327,6 +1327,7 @@
 
 .wr-viz-key {
   margin: 0;
+  text-wrap: balance;
   font-size: max(16px, calc(var(--u) * 3.8));
   font-weight: 500;
   line-height: 1.3;
