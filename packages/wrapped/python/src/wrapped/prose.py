@@ -38,8 +38,10 @@ PROMPT_FILES = ("vocabulary.md", "voice.md", "notes.md")
 TITLE_WORDS = 6
 CHART_ROWS = 2
 TEXT_WORDS = 30
-SHORT_TEXT_WORDS = 18
-SHORT_TEXT_CARDS = frozenset({"L14", "M5", "M9", "M15"})
+SHORT_TEXT_WORDS = 14
+SHORT_TEXT_CARDS = frozenset({"L9", "L14", "M5", "M9", "M15"})
+EVERYONE = "Wins if you played everyone"
+REQUIRED = {"M5": ["M5.everyone"]}
 MIN_SENTENCES = 2
 MAX_SENTENCES = 5
 MAX_REACTIONS = 2
@@ -553,16 +555,18 @@ def _m4(m: ManagerFacts) -> CardFacts:
 
 
 def _m5(m: ManagerFacts) -> CardFacts:
-    """The luck rank leads. Each factor names its rank from 1, the luckiest. The last factor reads as wins if you
-    played everyone, and the schedules of other teams come last."""
+    """The wins if you played everyone lead, so the text and its template say them. Each factor names its rank from 1,
+    the luckiest, and the schedules of other teams come last."""
     lk, t = m.luck, m.team.team
 
     def ranked(rank: int) -> str:
         return f"the {n.ord(rank)} luckiest of {n(lk.teams)}" if rank > 1 else f"the luckiest of {n(lk.teams)}"
 
     n = Nums(totals=True)
-    facts = [fact("M5.rank", f"{t} was {n.ord(lk.rank)} of {n(lk.teams)} in the luck rank, from {n(4)} factors.",
-                  n, [t], [])]
+    facts = [fact("M5.everyone", f"{t} won {n(lk.wins)}. {EVERYONE}: {n(lk.all_play_wins)}.", n, [t], [])]
+    n = Nums(totals=True)
+    facts.append(fact("M5.rank", f"{t} was {n.ord(lk.rank)} of {n(lk.teams)} in the luck rank, from {n(4)} factors.",
+                      n, [t], []))
     n = Nums(totals=True)
     facts.append(fact("M5.against", f"{t} had {n(lk.points_against)} points scored against it, "
                                     f"{ranked(lk.points_against_rank)}.", n, [t], []))
@@ -574,8 +578,8 @@ def _m5(m: ManagerFacts) -> CardFacts:
     facts.append(fact("M5.starts", f"{n(lk.starts_under)} of the {n(lk.starts)} starts of {t} scored under their "
                                    f"projection, {ranked(lk.starts_rank)}.", n, [t], []))
     n = Nums(totals=True)
-    facts.append(fact("M5.everyone", f"Wins if you played everyone: by its scores each week, {t} earned "
-                                     f"{n(lk.all_play_wins)} wins, and it won {n(lk.wins)} head-to-head. That gap was "
+    facts.append(fact("M5.schedule", f"By its scores each week, {t} earned {n(lk.all_play_wins)} wins against "
+                                     f"everyone, and it won {n(lk.wins)} head-to-head. That gap was "
                                      f"{ranked(lk.schedule_rank)}.", n, [t], []))
     for fid, row, words in (("M5.best", lk.best_schedule, "the best"), ("M5.worst", lk.worst_schedule, "the worst")):
         n = Nums(totals=True)
@@ -749,7 +753,8 @@ def deck_sheet(cards: Sequence[CardFacts], season: Fact) -> FactSheet:
             scope_teams=sorted({t for f in card.facts for t in f.teams}),
             scope_players=sorted({p for f in card.facts for p in f.players}),
             min_sentences=MIN_SENTENCES, max_sentences=MAX_SENTENCES, max_reactions=MAX_REACTIONS,
-            max_words=TITLE_WORDS + SHORT_TEXT_WORDS if card.id in SHORT_TEXT_CARDS else None))
+            max_words=TITLE_WORDS + SHORT_TEXT_WORDS if card.id in SHORT_TEXT_CARDS else None,
+            required=REQUIRED.get(card.id, [])))
     return FactSheet(facts=facts, chapters=chapters)
 
 
@@ -840,6 +845,13 @@ def title_failures(out: WriterOut, titles: Sequence[str]) -> list[str]:
     return [f"[0] the title \"{title}\" is the title of a card before it in the deck; write a title of its own"]
 
 
+def phrase_failures(out: WriterOut, card: CardFacts | None) -> list[str]:
+    """The text of the luck card says the Schedule luck in the words of its fact."""
+    if card is None or card.id != "M5" or any(EVERYONE in s.text for s in out.sentences[1:]):
+        return []
+    return [f'[1] the text does not say "{EVERYONE}"; say it with the wins of M5.everyone']
+
+
 def card_failures(out: WriterOut, card: CardFacts | None = None, titles: Sequence[str] = ()) -> list[str]:
     """The word limits of a card: a title of 6 words or fewer, then a text within `text_words`. Then the clock rule,
     the award rule, the limit of numbers in a sentence, the banned words, the number words, the lengths of time, and
@@ -854,7 +866,7 @@ def card_failures(out: WriterOut, card: CardFacts | None = None, titles: Sequenc
     limit = text_words(card.id) if card else TEXT_WORDS
     if text > limit:
         failures.append(f"[1] the text has {text} words; the limit is {limit}")
-    return (failures + clock_failures(out) + award_failures(out, card) + number_failures(out, card)
+    return (failures + phrase_failures(out, card) + clock_failures(out) + award_failures(out, card) + number_failures(out, card)
             + banned_failures(out, card) + number_word_failures(out, card) + time_span_failures(out, card)
             + title_failures(out, titles))
 

@@ -87,12 +87,12 @@ def test_a_title_of_6_words_and_a_text_of_30_words_pass_and_one_more_word_fails(
     assert card_failures(_out("Title", text + " more")) == ["[1] the text has 31 words; the limit is 30"]
 
 
-@pytest.mark.parametrize("card_id", ["L14", "M5", "M9", "M15"])
-def test_a_card_with_a_visual_that_fills_the_card_has_a_text_of_18_words_or_fewer(card_id):
+@pytest.mark.parametrize("card_id", ["L9", "L14", "M9", "M15"])
+def test_a_card_with_a_visual_that_fills_the_card_has_a_text_of_14_words_or_fewer(card_id):
     card = CardFacts(card_id, "A theme", [], {})
-    assert text_words(card_id) == 18
-    assert card_failures(_out("Title", " ".join(["word"] * 18)), card) == []
-    assert card_failures(_out("Title", " ".join(["word"] * 19)), card) == ["[1] the text has 19 words; the limit is 18"]
+    assert text_words(card_id) == 14
+    assert card_failures(_out("Title", " ".join(["word"] * 14)), card) == []
+    assert card_failures(_out("Title", " ".join(["word"] * 15)), card) == ["[1] the text has 15 words; the limit is 14"]
     assert card_failures(_out("Title", " ".join(["word"] * 19)), CardFacts("L3", "A theme", [], {})) == []
 
 
@@ -100,8 +100,24 @@ def test_the_writer_gets_the_word_limit_of_a_short_card_with_its_title(managers)
     cards = manager_cards(next(iter(managers.values())))
     sheet = deck_sheet(cards, season_fact(2025, "Cornerstone League", 14, 17))
     limits = {chapter.key: chapter.max_words for chapter in sheet.chapters}
-    assert limits["M5"] == limits["M9"] == TITLE_WORDS + 18
+    assert limits["M5"] == limits["M9"] == TITLE_WORDS + 14
     assert limits["M1"] is None
+
+
+def test_the_text_of_the_luck_card_says_wins_if_you_played_everyone(managers):
+    m5 = _manager_cards(managers, "dkim475")["M5"]
+    assert text_words("M5") == 14
+    said = "You won 6. Wins if you played everyone: 7.91."
+    assert card_failures(_out("Title", said, ids=("M5.everyone",)), m5) == []
+    assert card_failures(_out("Title", "You won 6. Your scores earned 7.91 wins.", ids=("M5.everyone",)), m5) == [
+        '[1] the text does not say "Wins if you played everyone"; say it with the wins of M5.everyone']
+    chapter = next(c for c in deck_sheet([m5], season_fact(2025, "Cornerstone League", 14, 17)).chapters)
+    assert chapter.required == ["M5.everyone"]
+
+
+def test_the_template_text_of_the_luck_card_says_wins_if_you_played_everyone(managers):
+    m5 = _manager_cards(managers, "dkim475")["M5"]
+    assert template_card(m5).text == "Woody's World won 6. Wins if you played everyone: 7.91."
 
 
 def test_a_kickoff_time_in_the_title_fails_because_a_title_says_what_happened():
@@ -342,12 +358,13 @@ def test_the_luck_card_leads_with_the_luck_rank_and_says_wins_if_you_played_ever
     m5 = _manager_cards(managers, "dkim475")["M5"]
     assert m5.theme == "Your luck"
     texts = {f.id: f.text for f in m5.facts}
-    assert list(texts)[:5] == ["M5.rank", "M5.against", "M5.opponents", "M5.starts", "M5.everyone"]
+    assert list(texts)[:6] == ["M5.everyone", "M5.rank", "M5.against", "M5.opponents", "M5.starts", "M5.schedule"]
     assert texts["M5.rank"] == "Woody's World was 12th of 12 in the luck rank, from 4 factors."
     assert texts["M5.opponents"] == ("The opponents of Woody's World scored 57.46 points under their projections in "
                                      "all, the 9th luckiest of 12.")
-    assert texts["M5.everyone"] == ("Wins if you played everyone: by its scores each week, Woody's World earned 7.91 "
-                                    "wins, and it won 6 head-to-head. That gap was the 12th luckiest of 12.")
+    assert texts["M5.everyone"] == "Woody's World won 6. Wins if you played everyone: 7.91."
+    assert texts["M5.schedule"] == ("By its scores each week, Woody's World earned 7.91 wins against everyone, and it won "
+                                    "6 head-to-head. That gap was the 12th luckiest of 12.")
     assert not any("all-play" in text.lower() for text in texts.values())
 
 
