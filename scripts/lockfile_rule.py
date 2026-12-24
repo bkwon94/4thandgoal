@@ -17,7 +17,7 @@ RULE = (
     "Rule: each language has one workspace and one lock file at the root, uv.lock and pnpm-lock.yaml "
     "(docs/adr/0023-a-package-holds-one-domain-in-both-languages.md)."
 )
-FIX = "Fix: delete the file, and install from the root with uv sync --all-packages or pnpm install."
+FIX = "Fix: delete the file, and run uv sync --all-packages at the root or pnpm install in apps/site."
 
 
 def tracked(root: Path) -> list[str]:

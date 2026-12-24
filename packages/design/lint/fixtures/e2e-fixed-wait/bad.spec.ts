@@ -9,3 +9,9 @@ test("wait dips (AT-5)", async ({ page }) => {
   await new Promise((done) => setTimeout(done, 50));
   await expect(page.locator("canvas")).toBeVisible();
 });
+
+test("moves during the settle", async ({ page }) => {
+  const entry = Number(await page.locator("canvas").getAttribute("data-scene-start"));
+  await page.waitForFunction((at) => performance.now() >= at + 400, entry);
+  await page.waitForFunction((end) => Date.now() > end, entry);
+});
