@@ -3,6 +3,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { serveDir } from "./serve";
+import { settledTeamPicker } from "./team-picker";
 
 const OUT = join(process.cwd(), "out");
 
@@ -145,17 +146,13 @@ test("the button of Your team opens the team picker first, then the deck of the 
   await page.getByRole("button", { name: /^Your \d{4} Fantasy Season Wrapped$/ }).tap();
   const picker = page.getByRole("dialog", { name: "Which team is yours?" });
   await expect(picker).toBeVisible();
-  const rows = picker.getByRole("radiogroup");
-  await rows.evaluate((group) => {
+  await picker.getByRole("radiogroup").evaluate((group) => {
     for (const rise of group.getAnimations({ subtree: true })) {
       rise.effect!.updateTiming({ delay: 0, duration: 600 });
       rise.currentTime = 0;
     }
   });
-  await rows.evaluate((group) =>
-    Promise.all(group.getAnimations({ subtree: true }).map((rise) => rise.finished)),
-  );
-  const first = picker.getByRole("radio").first();
+  const first = (await settledTeamPicker(page)).getByRole("radio").first();
   const name = (await first.textContent())!.replace(/\s*\d+-\d+.*$/, "").trim();
   await first.tap();
   await expect(

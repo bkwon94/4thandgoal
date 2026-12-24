@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { TOPICS } from "../src/app/front-door/topics";
 import { serveDir } from "./serve";
+import { settledTeamPicker } from "./team-picker";
 import { skipTour } from "./tour";
 
 test.beforeEach(({ page }) => skipTour(page));
@@ -47,7 +48,7 @@ for (const width of [375, 768, 1280]) {
   }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${server.url}${DOOR}`);
-    await page.getByRole("dialog").getByRole("radio").first().click();
+    await (await settledTeamPicker(page)).getByRole("radio").first().click();
     const row = page.getByRole("group", { name: "Suggestions" });
     await expect(row).toBeVisible();
     const chips = row.getByRole("button").filter({ hasNotText: /^More$/ });
@@ -84,7 +85,7 @@ test("the 3 widest chip labels show whole in one row with More at 375px (AT-42)"
   await page.addInitScript(() => localStorage.setItem("cpc.passphrase", "test"));
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(`${server.url}${DOOR}`);
-  await page.getByRole("dialog").getByRole("radio").first().click();
+  await (await settledTeamPicker(page)).getByRole("radio").first().click();
   const row = page.getByRole("group", { name: "Suggestions" });
   widest = await row
     .getByRole("button", { name: "More" })
@@ -141,7 +142,7 @@ test.describe("Send on a phone with the keyboard open", () => {
   test("one tap on Send sends while the field has the focus (ticket 34)", async ({ page }) => {
     await fakeKeyboard(page);
     await page.goto(`${server.url}${DOOR}`);
-    await page.getByRole("dialog").getByRole("radio").first().tap();
+    await (await settledTeamPicker(page)).getByRole("radio").first().tap();
     const field = page.getByRole("textbox", { name: "Ask a question" });
     const send = page.getByRole("button", { name: "Send" });
     const thread = page.getByRole("region", { name: "Thread" });
@@ -164,7 +165,7 @@ test.describe("Send on a phone with the keyboard open", () => {
   }) => {
     await fakeKeyboard(page);
     await page.goto(`${server.url}${DOOR}`);
-    await page.getByRole("dialog").getByRole("radio").first().tap();
+    await (await settledTeamPicker(page)).getByRole("radio").first().tap();
     const field = page.getByRole("textbox", { name: "Ask a question" });
     const row = page.getByRole("group", { name: "Suggestions" });
     await field.tap();
@@ -212,7 +213,7 @@ test.describe("the ask box on a phone with the keyboard open", () => {
   }) => {
     await fakeKeyboard(page);
     await page.goto(`${server.url}${DOOR}`);
-    await page.getByRole("dialog").getByRole("radio").first().tap();
+    await (await settledTeamPicker(page)).getByRole("radio").first().tap();
     const field = page.getByRole("textbox", { name: "Ask a question" });
     await field.tap();
     await expect
@@ -246,7 +247,7 @@ test.describe("the ask box on a phone with the keyboard open", () => {
     await page.addInitScript(() => localStorage.setItem("cpc.passphrase", "test"));
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(`${server.url}${DOOR}`);
-    await page.getByRole("dialog").getByRole("radio").first().tap();
+    await (await settledTeamPicker(page)).getByRole("radio").first().tap();
     const field = page.getByRole("textbox", { name: "Ask a question" });
     const form = page.getByRole("form", { name: "Ask" });
     await field.tap();

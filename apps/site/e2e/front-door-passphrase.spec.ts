@@ -5,6 +5,7 @@ import { SIM_ANNOUNCEMENT } from "../src/app/_routes/sim/announcement";
 import { LOAD_BEAT_MS } from "../src/app/use-announcement";
 import { skipAnnouncements } from "./announcement";
 import { serveDir } from "./serve";
+import { settledTeamPicker } from "./team-picker";
 import { skipTour } from "./tour";
 
 test.beforeEach(async ({ page }) => {
@@ -156,7 +157,7 @@ test.describe("the passphrase box of the passphrase modal with the iOS keyboard 
     await stallKeyboardSlide(page);
     await startClock(page);
     await page.goto(`${server.url}${DOOR}`);
-    await page.getByRole("dialog").getByRole("radio").first().tap();
+    await (await settledTeamPicker(page)).getByRole("radio").first().tap();
     await expect(
       page.getByRole("dialog"),
       "the pick of the team closes the sheet, and no modal opens on its own",
