@@ -1,4 +1,5 @@
 import e2eNoFixedWait from "./rules/e2e-no-fixed-wait.mjs";
+import e2eSettledTeamPicker from "./rules/e2e-settled-team-picker.mjs";
 import noArbitraryValue from "./rules/no-arbitrary-value.mjs";
 import noRawColor from "./rules/no-raw-color.mjs";
 import noRawElement from "./rules/no-raw-element.mjs";
@@ -13,6 +14,7 @@ export default {
   meta: { name: "design" },
   rules: {
     "e2e-no-fixed-wait": e2eNoFixedWait,
+    "e2e-settled-team-picker": e2eSettledTeamPicker,
     "no-arbitrary-value": noArbitraryValue,
     "no-raw-color": noRawColor,
     "no-raw-element": noRawElement,

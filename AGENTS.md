@@ -63,6 +63,7 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 | --- | --- |
 | A git child process drops each `GIT_*` variable of the hook. | `scripts/git_env_rule.py` |
 | A browser test adds no fixed wait. | The lint rule `design/e2e-no-fixed-wait` |
+| A browser test presses a row of the team picker only after the rows rest. It takes the picker from `settledTeamPicker`. | The lint rule `design/e2e-settled-team-picker` |
 | A Python test reads no live file of a real client. | `scripts/live_data_rule.py` |
 | Each route folder that a client builds has a flow. | `apps/site/scripts/flow-pick.test.mjs` |
 | No config sets a retry. | `scripts/retry_rule.py` |

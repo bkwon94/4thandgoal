@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { samplesWhenStill, startSamples } from "./door-motion";
 import { serveDir } from "./serve";
+import { settledTeamPicker } from "./team-picker";
 import { skipTour } from "./tour";
 
 test.beforeEach(({ page }) => skipTour(page));
@@ -63,7 +64,7 @@ async function openDoorWithWeakSpots(page: Page, { kept }: { kept: boolean }) {
   });
   await page.addInitScript(() => localStorage.setItem("cpc.passphrase", "test"));
   await page.goto(`${server.url}${DOOR}`);
-  await page.getByRole("dialog").getByRole("radio").first().click();
+  await (await settledTeamPicker(page)).getByRole("radio").first().click();
 }
 
 const weakSpotsChip = (page: Page) =>

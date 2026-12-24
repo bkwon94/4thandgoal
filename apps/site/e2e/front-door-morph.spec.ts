@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { samplesWhenStill, startSamples } from "./door-motion";
 import { serveDir } from "./serve";
+import { settledTeamPicker } from "./team-picker";
 import { skipTour } from "./tour";
 
 test.beforeEach(({ page }) => skipTour(page));
@@ -41,7 +42,7 @@ async function openDoorWithChips(page: Page) {
   );
   await page.addInitScript(() => localStorage.setItem("cpc.passphrase", "test"));
   await page.goto(`${server.url}${DOOR}`);
-  await page.getByRole("dialog").getByRole("radio").first().click();
+  await (await settledTeamPicker(page)).getByRole("radio").first().click();
 }
 
 test.use({ viewport: { width: 375, height: 812 }, reducedMotion: "no-preference" });

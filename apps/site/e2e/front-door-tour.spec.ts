@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { SIM_ANNOUNCEMENT } from "../src/app/_routes/sim/announcement";
 import { clientValues } from "../src/generated/client-values";
 import { serveDir } from "./serve";
+import { settledTeamPicker } from "./team-picker";
 
 const OUT = join(process.cwd(), "out");
 const DOOR = existsSync(join(OUT, "ask", "index.html")) ? "/ask/" : "/";
@@ -302,8 +303,7 @@ test("a new browser shows no Tour over the team sheet, then Stop 1 on the Sugges
   page,
 }) => {
   await openNew(page);
-  const sheet = page.getByRole("dialog", { name: "Which team is yours?" });
-  await expect(sheet).toBeVisible();
+  const sheet = await settledTeamPicker(page);
   await page.waitForTimeout(1200);
   await expect(page.locator("[data-tour-card]")).toHaveCount(0);
   await expect(hole(page)).toHaveCount(0);

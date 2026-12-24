@@ -312,6 +312,15 @@
     },
     {
       "files": [
+        "apps/site/e2e/**",
+        "packages/design/lint/fixtures/e2e-team-picker/**"
+      ],
+      "rules": {
+        "design/e2e-settled-team-picker": "error"
+      }
+    },
+    {
+      "files": [
         "packages/design/lint/fixtures/e2e-fixed-wait/**"
       ],
       "rules": {
