@@ -126,6 +126,11 @@ function channels(color: string): [number, number, number, number] {
   return [r, g, b, a / 255];
 }
 
+function insideSteadyBox({ target }: MutationRecord): boolean {
+  const el = target instanceof Element ? target : target.parentElement;
+  return Boolean(el?.closest("[data-mesh-steady]"));
+}
+
 export function runMesh({
   canvas,
   ctx,
@@ -492,6 +497,13 @@ export function runMesh({
     schedule();
   }
 
+  function onMutations(records: MutationRecord[]) {
+    if (records.every(insideSteadyBox)) {
+      layoutStale = true;
+      schedule();
+    } else touch();
+  }
+
   function pause() {
     lastNow = 0;
     if (!raf) return;
@@ -510,7 +522,7 @@ export function runMesh({
   });
   sized.observe(canvas);
   if (content) sized.observe(content);
-  const changed = new MutationObserver(touch);
+  const changed = new MutationObserver(onMutations);
   if (content) changed.observe(content, { childList: true, subtree: true, characterData: true });
   const themed = new MutationObserver(() => {
     readColors();
