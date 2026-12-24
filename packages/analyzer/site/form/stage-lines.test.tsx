@@ -1,5 +1,6 @@
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, jest } from "bun:test";
+import { Profiler } from "react";
 import { StageLines } from "./stage-lines";
 
 const LINES = ["Line one", "Line two", "Line three", "Line four"];
@@ -88,6 +89,23 @@ describe("StageLines", () => {
     ]);
   });
 
+  it("makes one render for each new line", () => {
+    const renders: string[] = [];
+    render(
+      <Profiler id="lines" onRender={(_, phase) => renders.push(phase)}>
+        <StageLines lines={LINES} />
+      </Profiler>,
+    );
+    renders.length = 0;
+    act(() => void jest.advanceTimersByTime(2500));
+    expect(renders).toHaveLength(1);
+  });
+
+  it("marks its box as steady, so the mesh does not settle for a new line", () => {
+    const { container } = render(<StageLines lines={LINES} />);
+    expect(container.firstElementChild?.hasAttribute("data-mesh-steady")).toBe(true);
+  });
+
   it("hides every line from a screen reader", () => {
     const { container } = render(<StageLines lines={LINES} />);
     expect(container.firstElementChild?.getAttribute("aria-hidden")).toBe("true");
@@ -138,6 +156,20 @@ describe("StageLines", () => {
       act(() => void jest.advanceTimersByTime(2500));
       expect(live(container).textContent).toBe(FITS);
       expect(live(container).classList.contains("is-scroll")).toBe(false);
+    });
+
+    it("makes one render for a new line that scrolls, and still scrolls it", () => {
+      const renders: string[] = [];
+      const { container } = render(
+        <Profiler id="lines" onRender={(_, phase) => renders.push(phase)}>
+          <StageLines lines={[FITS, LONG]} />
+        </Profiler>,
+      );
+      renders.length = 0;
+      act(() => void jest.advanceTimersByTime(2500));
+      expect(renders).toHaveLength(1);
+      expect(live(container).classList.contains("is-scroll")).toBe(true);
+      expect(live(container).style.getPropertyValue("--think-scroll")).toBe("-170px");
     });
 
     it("keeps the outgoing long line at its end, so it leaves from where the reader saw it", () => {

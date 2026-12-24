@@ -13,21 +13,40 @@ function lineIndex(tick: number, count: number): number {
   return tick < count ? tick : 1 + ((tick - 1) % (count - 1));
 }
 
+const EMPTY_SCROLL = {
+  "--think-scroll": "",
+  "--think-scroll-delay": "",
+  "--think-scroll-time": "",
+};
+
+function scrollStyle(over: number) {
+  return over > 0
+    ? {
+        "--think-scroll": `-${over}px`,
+        "--think-scroll-delay": `${SCROLL_DELAY_MS}ms`,
+        "--think-scroll-time": `${SCROLL_MS}ms`,
+      }
+    : undefined;
+}
+
 export function StageLines({ lines }: { lines: string[] }) {
   const off = useMotionOff();
   const [tick, setTick] = useState(0);
   const [leaving, setLeaving] = useState<{ tick: number; text: string; over: number } | null>(null);
-  const [fit, setFit] = useState({ tick: 0, over: 0 });
-  const over = fit.tick === tick ? fit.over : 0;
-  const overRef = useRef(0);
-  overRef.current = over;
+  const fit = useRef({ tick: -1, over: 0 });
+  const over = fit.current.tick === tick ? fit.current.over : 0;
   const box = useRef<HTMLSpanElement>(null);
   const live = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
+    const line = live.current;
+    if (!line) return;
     const room = box.current?.clientWidth ?? 0;
-    const width = live.current?.scrollWidth ?? 0;
-    setFit({ tick, over: off ? 0 : Math.max(0, Math.ceil(width - room)) });
+    const measured = off ? 0 : Math.max(0, Math.ceil(line.scrollWidth - room));
+    fit.current = { tick, over: measured };
+    line.classList.toggle("is-scroll", measured > 0);
+    for (const [name, value] of Object.entries(scrollStyle(measured) ?? EMPTY_SCROLL))
+      line.style.setProperty(name, value);
   }, [tick, off]);
   const [entered, setEntered] = useState(true);
 
@@ -36,7 +55,7 @@ export function StageLines({ lines }: { lines: string[] }) {
   useLayoutEffect(() => {
     if (!driven || lines[0] === drivenText) return;
     if (!off) {
-      setLeaving({ tick, text: drivenText, over: overRef.current });
+      setLeaving({ tick, text: drivenText, over: fit.current.over });
       setEntered(false);
     }
     setDrivenText(lines[0]);
@@ -47,7 +66,7 @@ export function StageLines({ lines }: { lines: string[] }) {
     if (driven) return;
     const hold = setTimeout(() => {
       if (!off) {
-        setLeaving({ tick, text: lines[lineIndex(tick, lines.length)], over: overRef.current });
+        setLeaving({ tick, text: lines[lineIndex(tick, lines.length)], over: fit.current.over });
         setEntered(false);
       }
       setTick(tick + 1);
@@ -70,18 +89,11 @@ export function StageLines({ lines }: { lines: string[] }) {
   const text = driven ? drivenText : lines[lineIndex(tick, lines.length)];
   const longest = driven ? drivenText : lines.reduce((a, b) => (b.length > a.length ? b : a), "");
   const state = off ? " is-still" : entered ? "" : " is-enter-start";
-  const scroll =
-    over > 0
-      ? ({
-          "--think-scroll": `-${over}px`,
-          "--think-scroll-delay": `${SCROLL_DELAY_MS}ms`,
-          "--think-scroll-time": `${SCROLL_MS}ms`,
-        } as CSSProperties)
-      : undefined;
   return (
     <span
       ref={box}
       aria-hidden="true"
+      data-mesh-steady=""
       className={`t-think text-body leading-body${off ? " is-still" : ""}`}
     >
       <span className="t-think-sizer">{longest}</span>
@@ -101,7 +113,7 @@ export function StageLines({ lines }: { lines: string[] }) {
         className={`t-think-text${state}${over > 0 ? " is-scroll" : ""}`}
         data-text={text}
         data-mesh-skip={off ? "" : undefined}
-        style={scroll}
+        style={scrollStyle(over) as CSSProperties | undefined}
       >
         {text}
       </span>
