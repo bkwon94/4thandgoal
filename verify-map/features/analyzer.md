@@ -6,13 +6,16 @@ The trade analyzer grades a trade between two or more teams. A reader gives the 
 
 - `analyzer-closed` shows the closed page when Trades are closed.
 - `analyzer-passphrase` asks for the league passphrase when Trades are open.
-- `analyzer-pick` picks the two teams and one player for each side.
+- `analyzer-pick` picks the two teams and one player for each side. The button "Add a team" adds a third and a fourth team.
 - `analyzer-grade` grades the trade and shows the Lean and the Case.
+- `analyzer-find` shows the region "Trade Ideas" with the choice "Find a trade" of the radio group "Mode", when Trades are open and the client turns on the finder.
 
 ## How to get to it (user POV)
 
 - Open the route `/analyze/`.
-- Choose the tile "Trade Analyzer" of the Tools chapter of a client that shows it.
+- When Trades are open, choose `Open the menu`, then the link `Trade Analyzer Check a trade`. From 1024 px, choose the link `Trade Analyzer` of the navigation "Site menu".
+- When Trades are open, open the route `/analyze/?mode=find` for the finder.
+- When Trades are open, choose the tile "Trade Analyzer" of the Tools chapter of the home page of a client with `front_door = false`. `cpc` and `norcal` set `front_door = true`, so they show no such chapter.
 - Choose a link "Open it on the Trade page" in a trade answer of the front door.
 
 ## Driving it with verify
@@ -42,4 +45,6 @@ Preconditions:
 - Trades are closed in `cpc`, so `map drive` reports each bullet with `(Trades open)` as `skipped:`. Launch with `--season-state two-seasons`, or a playoff state such as `playoff-15`, to drive them. The launch log then says `build cpc: Trades open`.
 - The grade calls Claude and TypeSafe through the local API. With no key in the shell of the launch, the group "The grade failed" shows "The API did not answer. Try again." with the button "Try Again".
 - The menu of `cpc` has no row for the analyzer while Trades are closed, so the route is the entry point of the closed page.
+- The browser keeps the passphrase in its local storage, so a reload or a later visit shows no dialog "League Passphrase". A new `bin/verify` session has a fresh browser, so it asks again.
+- The page stops its wait for a grade after 60 s with "The grade took too long.", so a longer `--wait` cannot help.
 - The pickers load the teams from the API after the passphrase. During the load, the status says "Loading the teams…" and each team button is disabled. A click has a limit of 3 s, so wait for the enabled button "Pick Your Team" first.
