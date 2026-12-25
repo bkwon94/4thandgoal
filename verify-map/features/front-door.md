@@ -9,21 +9,23 @@ The front door is the home page of the site. A first-visit reader picks a team, 
 - `door-passphrase` asks for the league passphrase on the first question, with the focus in its field.
 - `door-answer` sends the question to Claude and shows one answer marked Checked.
 - `door-wrapped-league` plays the league deck of Wrapped over the home page at `/?wrapped=league`, one card at a time, with one bar per card.
-- `door-wrapped-manager` plays the deck of one manager at `/?wrapped=<roster id>`, moves by tap, key, or swipe, pauses on a press, and closes on Esc, the close button, or a swipe down.
-- `door-wrapped-home` shows the Wrapped home at `/` after the final, with the buttons "Your <season> Fantasy Season Wrapped" and "<season> <league name> Wrapped" and no ask box. With no kept team, the button of Your team opens the team picker first.
+- `door-wrapped-manager` plays the deck of one manager at `/?wrapped=<roster id>`, moves by tap or key, pauses on a press, and closes on Esc, the close button, a swipe down, or a step past the last card.
+- `door-wrapped-home` shows the Wrapped home at `/` after the final, with the buttons "Your <season> Fantasy Season Wrapped" and "<season> <short league name> Wrapped" and no ask box. With no kept team, the button of Your team opens the team picker first.
 - `door-wrapped-menu` keeps only Home, the weekly reports, and Managers in the menu of a site with the Wrapped home.
-- `door-wrapped-offer` offers the deck of Your team on the last card of the league deck.
-- `door-playoffs` answers the chip "Playoffs" in a playoff week with the seed, the bracket, a bye of the week, and the next game or the final place of the team, with no odds.
+- `door-wrapped-offer` offers the deck of Your team on the last card of the league deck, when the reader has a kept team.
+- `door-team-change` opens the dialog "Which team is yours?" again from the button under the h1.
+- `door-clear` empties the thread with the button "Clear".
+- `door-playoffs` answers the topic "Playoffs" in a playoff week with the seed, the bracket, a bye of the week, and the next game or the final place of the team, with no odds.
 
 ## How to get to it (user POV)
 
 - Open the route `/`.
 - Choose the link `Cornerstone Fantasy Football League` in the banner of any page.
-- Choose `Open the menu`, then the link `Home Ask about your team`.
-- On the Wrapped home, choose `Your <season> Fantasy Season Wrapped` or `<season> <league name> Wrapped`.
-- Choose `Your <season> Fantasy Season Wrapped` on the last card of the league deck.
+- Choose `Open the menu`, then the link `Home Ask about your team`. From 1024 px, choose the link `Home` of the navigation "Site menu".
+- On the Wrapped home, choose `Your <season> Fantasy Season Wrapped` or `<season> <short league name> Wrapped`.
+- With a kept team, choose `Your <season> Fantasy Season Wrapped` on the last card of the league deck.
 - Open the route `/?wrapped=league` for the league deck, or `/?wrapped=<roster id>` for the deck of one manager.
-- Choose an award on the last card of the league deck to play the deck of that manager.
+- Choose a title on the last card of the league deck to play the deck of that manager. The button "Show more titles" shows the other titles.
 
 ## Driving it with verify
 
@@ -45,15 +47,18 @@ Preconditions:
 ## Gotchas
 
 - The Tour opens about 1.7 s after the team pick on the Mac, and later on a slow CI runner. The click on `Skip` has a limit of 3 s, so wait for the dialog "Suggestions" with `--wait 10` first. A tap on a topic before the Skip loses the race, and the Tour opens over the answer later.
-- The answer calls Claude through the local API. It costs a few cents, and it takes up to a minute. With no key in the shell of the launch, the route of the question fails before Claude, and the article shows "The question did not go through. Ask again." with the button "Ask again".
+- On a first visit, the Tour has the step "Suggestions" only when the latest week has its `topics.json`. The weeks of `--season-state two-seasons` have none, so the Tour there opens on the dialog "Ask" at "1 of 3".
+- To see the Tour again on a phone or an upright tablet, choose `Open the menu`, then `Show the tour`. From 1024 px, choose the button "Show the tour" of the page.
+- The answer calls Claude through the local API. It costs a few cents, and it takes up to a minute. With no key in the shell of the launch, the route of the question fails before Claude, and the article shows "The question did not go through. Ask again." with the button "Ask again". The route of the suggestions answers 503 then too, so a smoke run of this feature with no key is red.
 - A second session keeps no team and no passphrase, because each session starts a fresh browser context. A kept passphrase skips the sheet.
 - The kept team `cpc.your-team` holds its season, such as `{"season":<season>,"team":1}`. A bare roster id from an older build counts as the first season of the client. With `--season-state two-seasons`, a team of the first season reads as no pick, so the dialog "Which team is yours?" opens again.
 - The names of the radios and of the h1 hold team names and records, which change each week. Use the first radio and the text "Ask about".
 - The status "Checked" has no accessible name, so the handle is a selector inside the article of the question.
 - Each request of the front door holds the season of the build, such as `"season":<season>`. The API answers 422 "The season <n> is not the current season." for another season, so an instance that builds one season against an API of another season gets no answer.
-- In a playoff week, the chip "Playoffs" answers from the brackets of the weekly build, with no model key. Launch `--season-state playoff-15`, `playoff-16`, or `playoff-17`, pick a team, and skip the Tour. The chip "Playoffs" has the name "Playoff race: <fact>". Choose it, give the passphrase, then choose "Open Playoff race". The answer is the article "Playoff race". Its link "Read the full report" goes to `#winners-bracket` or `#toilet-bowl` of the week. After a tied game, the answer says that the next game waits for a result from Sleeper.
-- Wrapped plays only when the published folder of the current season holds `wrapped.json`. Launch `--season-state playoff-17`: it holds the decks of the finished season of the fixture. Open `/?wrapped=league`, then find the bars with `bin/verify browser snapshot`: the list "Cards" holds one item per card, such as "Card 1: now". A card shows for 8 seconds. Press Space or hold the pointer down to pause it. Tap the right half with `bin/verify browser click --selector "[data-testid=wrapped-stage]" --at 0.8,0.5`, and hold with `--at 0.5,0.5 --hold 8`. Read the bar of the card with `bin/verify browser read --selector ".wr-fill[data-state=now]" --property transform`, before and after the hold.
+- In a playoff week, the topic "Playoffs" answers from the brackets of the weekly build, with no model key. The default launch reaches it when the latest week of `cpc` is a playoff week. `--season-state playoff-15` or `playoff-16` gives a fixed round. The state `playoff-17` shows the Wrapped home, which has no chips. Pick a team, and skip the Tour. The topic has the name "Playoff race: <fact>". Only three chips show, and the topic is not always one of them, so open the full list. Run `bin/verify browser click --role button --name "More"`, then `bin/verify browser click --selector 'role=list[name="All Topics"] >> role=button[name=/^Playoff race: /]'`, and give the passphrase. The answer is the article "Playoff race". Its link "Read the full report" goes to `#winners-bracket` or `#toilet-bowl` of the week. After a tied game, the answer says that the next game waits for a result from Sleeper.
+- Wrapped plays only when the published folder of the current season holds `wrapped.json`. Launch `--season-state playoff-17`: it holds the decks of the finished season of the fixture. Open `/?wrapped=league`, then find the bars with `bin/verify browser snapshot`: the list "Cards" holds one item per card, such as "Card 1: now". A card shows for 8 seconds, and the last card stays open. To reach the last card, press ArrowRight one time per card with `bin/verify browser press --key ArrowRight`. One more press closes the deck. Press Space or hold the pointer down to pause it. Tap the right half with `bin/verify browser click --selector "[data-testid=wrapped-stage]" --at 0.8,0.5`, and hold with `--at 0.5,0.5 --hold 8`. Read the bar of the card with `bin/verify browser read --selector ".wr-fill[data-state=now]" --property transform`, before and after the hold.
 - The Wrapped home shows only with `--season-state playoff-17`, whose current season holds `wrapped.json`. The default launch keeps the front door, so this recipe drives the front door. On the Wrapped home, run `bin/verify browser open / --size phone`, `bin/verify browser expect --role button --name "Your <season> Fantasy Season Wrapped"`, and `bin/verify browser click --role button --name "Your <season> Fantasy Season Wrapped"`. With no kept team, the dialog "Which team is yours?" opens. Run `bin/verify browser click --role radio` to pick the first team, and the deck of that team opens. The menu item Home there reads "Home The season, wrapped".
+- `<short league name>` is the short name of the brand, "Cornerstone League" in `cpc`. It is not the name in the banner.
 - The first week of the next season ends the Wrapped home: the current season changes (ADR 0045), and `/` is the front door again with its full menu.
 - The deck loads its file only when it opens, so the first card shows after one fetch of `/<season>/wrapped.json`. An unknown roster id plays the league deck.
 - After Sleeper leaves the current season, the API answers from the last saved week of that season. The state `past-season` of `bin/verify launch --season-state` shows it: Sleeper is in a later season than the current season of the temp root. The Start or sit facts need the live week, so they do not show then.
