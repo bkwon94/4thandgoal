@@ -87,7 +87,7 @@ def test_a_title_of_6_words_and_a_text_of_30_words_pass_and_one_more_word_fails(
     assert card_failures(_out("Title", text + " more")) == ["[1] the text has 31 words; the limit is 30"]
 
 
-@pytest.mark.parametrize("card_id", ["L9", "L14", "M9", "M15"])
+@pytest.mark.parametrize("card_id", ["L4", "L5", "L9", "L14", "M9", "M15"])
 def test_a_card_with_a_visual_that_fills_the_card_has_a_text_of_14_words_or_fewer(card_id):
     card = CardFacts(card_id, "A theme", [], {})
     assert text_words(card_id) == 14
@@ -349,13 +349,35 @@ def test_each_bad_break_fact_names_its_week_so_a_sentence_can_cite_it_alone(mana
     assert "1" in m6["M6.w1.upset"].numbers
 
 
-def test_the_bad_breaks_card_leads_with_the_game_of_its_chart(league, managers):
+def test_the_bad_breaks_card_leads_with_the_leader_and_ends_with_the_worst_bad_break(league, managers):
     l4 = next(card for card in league_cards(league, managers) if card.id == "L4")
-    assert l4.data["worst"]["team"]["team"] == "Pukachu"
-    assert l4.facts[0].text.startswith("The worst bad break of the season: In week 12, Pukachu lost to")
-    assert [f.id for f in l4.facts][-2:] == ["L4.most", "L4.key"]
-    assert template_card(l4).text.startswith("The worst bad break of the season: In week 12, Pukachu lost to")
+    assert [f.id for f in l4.facts] == [
+        "L4.most", "L4.key", "L4.worst", "L4.worst.margin", "L4.worst.collapse", "L4.worst.left", "L4.worst.upset"]
+    assert l4.facts[0].text == "Woody's World had 7 bad breaks, the most in the league."
+    assert l4.facts[2].text.startswith("The worst bad break of the season: In week 12, Pukachu lost to")
+    assert template_card(l4).text == "Woody's World had 7 bad breaks, the most in the league."
+    assert [row["count"] for row in l4.data["teams"]] == [7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2]
 
+
+def test_each_fact_of_the_upsets_card_holds_upset_and_no_fact_names_a_player(league, managers):
+    l5 = next(card for card in league_cards(league, managers) if card.id == "L5")
+    assert l5.theme == "Upsets"
+    assert [f.id for f in l5.facts] == ["L5.upset.count", "L5.upset.wins", "L5.upset.losses", "L5.upset",
+                                        "L5.upset.gap"]
+    assert all(".upset" in f.id for f in l5.facts)
+    assert all(not f.players for f in l5.facts)
+    assert "33" in l5.facts[0].numbers
+    assert l5.facts[1].text == "TOP HEAVY won 6 games as the underdog, the most upset wins in the league."
+    assert l5.facts[2].text == "Woody's World lost 5 games as the favorite, the most upset losses in the league."
+    assert template_card(l5).text == "The regular season had 33 upsets, wins by the team with the smaller projection."
+    assert (l5.data["wins"]["count"], l5.data["losses"]["count"]) == (6, 5)
+
+
+def test_the_writer_gets_the_word_limit_of_14_for_the_bad_breaks_and_the_upsets_cards(league, managers):
+    sheet = deck_sheet(league_cards(league, managers), season_fact(2025, "Cornerstone League", 14, 17))
+    limits = {chapter.key: chapter.max_words for chapter in sheet.chapters}
+    assert limits["L4"] == limits["L5"] == TITLE_WORDS + 14
+    assert limits["L6"] is None
 
 def test_the_luck_card_leads_with_the_luck_rank_and_says_wins_if_you_played_everyone(managers):
     m5 = _manager_cards(managers, "dkim475")["M5"]

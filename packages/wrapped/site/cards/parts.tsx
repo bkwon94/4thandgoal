@@ -36,7 +36,7 @@ export function Hero({ className, children }: { className?: string; children: Re
   );
 }
 
-function Roll({ value, at, className }: { value: string; at: number; className?: string }) {
+export function Roll({ value, at, className }: { value: string; at: number; className?: string }) {
   const digits = [...value];
   return (
     <span className={`wr-roll ${className ?? ""}`} style={{ "--d": `${at}ms` } as CSSProperties}>
@@ -168,9 +168,17 @@ export function Versus({
           {...m(index === 0 ? "left" : "right", at)}
         >
           {side.lead}
-          <p className="wr-vs-name">{side.name}</p>
-          <p className="wr-vs-value">{side.value}</p>
-          {side.note ? <p className="wr-vs-note">{side.note}</p> : null}
+          <p className="wr-vs-name" data-block="hero">
+            {side.name}
+          </p>
+          <p className="wr-vs-value" data-block="hero">
+            {side.value}
+          </p>
+          {side.note ? (
+            <p className="wr-vs-note" data-block="hero">
+              {side.note}
+            </p>
+          ) : null}
           {side.extra}
         </div>
       ))}

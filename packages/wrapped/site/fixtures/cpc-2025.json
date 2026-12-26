@@ -129,10 +129,120 @@
       },
       {
         "id": "L4",
-        "title": "The lead that slipped away",
-        "text": "At the Sunday 4:05 pm kickoff, Pukachu led by 16.7. They lost to TOP HEAVY by 0.72. Woody's World had 7 bad breaks, most in the league.",
-        "template": false,
+        "title": "Bad breaks",
+        "text": "Woody's World had 7 bad breaks, the most in the league.",
+        "template": true,
         "data": {
+          "teams": [
+            {
+              "team": {
+                "roster_id": 9,
+                "team": "Woody's World",
+                "manager": "dkim475"
+              },
+              "count": 7,
+              "losses": 8
+            },
+            {
+              "team": {
+                "roster_id": 4,
+                "team": "Mr. Steinfeld & Sons",
+                "manager": "justinjjoo"
+              },
+              "count": 6,
+              "losses": 6
+            },
+            {
+              "team": {
+                "roster_id": 6,
+                "team": "Super Lamario Bros",
+                "manager": "bkwon"
+              },
+              "count": 6,
+              "losses": 7
+            },
+            {
+              "team": {
+                "roster_id": 1,
+                "team": "Pukachu",
+                "manager": "tjhong0104"
+              },
+              "count": 5,
+              "losses": 5
+            },
+            {
+              "team": {
+                "roster_id": 3,
+                "team": "toot toot",
+                "manager": "heyyitsjk"
+              },
+              "count": 5,
+              "losses": 9
+            },
+            {
+              "team": {
+                "roster_id": 11,
+                "team": "Worst Chase Scenario",
+                "manager": "markim93"
+              },
+              "count": 5,
+              "losses": 9
+            },
+            {
+              "team": {
+                "roster_id": 7,
+                "team": "Hooked on BoNix",
+                "manager": "bjpicard96"
+              },
+              "count": 4,
+              "losses": 9
+            },
+            {
+              "team": {
+                "roster_id": 8,
+                "team": "Tet2 Holiday",
+                "manager": "jkwak03"
+              },
+              "count": 4,
+              "losses": 6
+            },
+            {
+              "team": {
+                "roster_id": 2,
+                "team": "To Infinity and Bijan",
+                "manager": "wsh5022"
+              },
+              "count": 3,
+              "losses": 6
+            },
+            {
+              "team": {
+                "roster_id": 5,
+                "team": "Lieutenant Dan's Legs",
+                "manager": "DumpsterFiresRUs"
+              },
+              "count": 3,
+              "losses": 7
+            },
+            {
+              "team": {
+                "roster_id": 12,
+                "team": "Lil Fridge",
+                "manager": "TeamJu"
+              },
+              "count": 3,
+              "losses": 6
+            },
+            {
+              "team": {
+                "roster_id": 10,
+                "team": "TOP HEAVY",
+                "manager": "steveekimm"
+              },
+              "count": 2,
+              "losses": 6
+            }
+          ],
           "team": {
             "roster_id": 9,
             "team": "Woody's World",
@@ -282,38 +392,148 @@
       },
       {
         "id": "L5",
-        "title": "Underdogs by a mile",
-        "text": "Woody's World was projected for 123.27, Hooked on BoNix for 93.33. Drake London answered with 34.3. Hooked on BoNix won, 101.52 to 101.38.",
-        "template": false,
+        "title": "Upsets",
+        "text": "The regular season had 33 upsets, wins by the team with the smaller projection.",
+        "template": true,
         "data": {
-          "week": 9,
-          "underdog": {
-            "roster_id": 7,
-            "team": "Hooked on BoNix",
-            "manager": "bjpicard96"
-          },
-          "favorite": {
-            "roster_id": 9,
-            "team": "Woody's World",
-            "manager": "dkim475"
-          },
-          "underdog_projection": 93.33,
-          "favorite_projection": 123.27,
-          "gap": 29.94,
-          "score": 101.52,
-          "opponent_score": 101.38,
-          "hero": {
-            "player": {
-              "player_id": "8112",
-              "name": "Drake London",
-              "position": "WR",
-              "nfl_team": "ATL"
+          "count": 33,
+          "wins": {
+            "team": {
+              "roster_id": 10,
+              "team": "TOP HEAVY",
+              "manager": "steveekimm"
             },
-            "points": 34.3,
-            "average": 16.33,
-            "above_average": 17.97
+            "count": 6,
+            "games": [
+              {
+                "week": 2,
+                "opponent": {
+                  "roster_id": 7,
+                  "team": "Hooked on BoNix",
+                  "manager": "bjpicard96"
+                },
+                "gap": 3.48
+              },
+              {
+                "week": 3,
+                "opponent": {
+                  "roster_id": 4,
+                  "team": "Mr. Steinfeld & Sons",
+                  "manager": "justinjjoo"
+                },
+                "gap": 9.21
+              },
+              {
+                "week": 4,
+                "opponent": {
+                  "roster_id": 12,
+                  "team": "Lil Fridge",
+                  "manager": "TeamJu"
+                },
+                "gap": 2.75
+              },
+              {
+                "week": 9,
+                "opponent": {
+                  "roster_id": 2,
+                  "team": "To Infinity and Bijan",
+                  "manager": "wsh5022"
+                },
+                "gap": 17.46
+              },
+              {
+                "week": 11,
+                "opponent": {
+                  "roster_id": 11,
+                  "team": "Worst Chase Scenario",
+                  "manager": "markim93"
+                },
+                "gap": 9.21
+              },
+              {
+                "week": 12,
+                "opponent": {
+                  "roster_id": 1,
+                  "team": "Pukachu",
+                  "manager": "tjhong0104"
+                },
+                "gap": 5.3
+              }
+            ]
           },
-          "upsets": 33
+          "losses": {
+            "team": {
+              "roster_id": 9,
+              "team": "Woody's World",
+              "manager": "dkim475"
+            },
+            "count": 5,
+            "games": [
+              {
+                "week": 2,
+                "opponent": {
+                  "roster_id": 3,
+                  "team": "toot toot",
+                  "manager": "heyyitsjk"
+                },
+                "gap": 5.12
+              },
+              {
+                "week": 9,
+                "opponent": {
+                  "roster_id": 7,
+                  "team": "Hooked on BoNix",
+                  "manager": "bjpicard96"
+                },
+                "gap": 29.94
+              },
+              {
+                "week": 11,
+                "opponent": {
+                  "roster_id": 5,
+                  "team": "Lieutenant Dan's Legs",
+                  "manager": "DumpsterFiresRUs"
+                },
+                "gap": 18.67
+              },
+              {
+                "week": 12,
+                "opponent": {
+                  "roster_id": 12,
+                  "team": "Lil Fridge",
+                  "manager": "TeamJu"
+                },
+                "gap": 1.39
+              },
+              {
+                "week": 13,
+                "opponent": {
+                  "roster_id": 3,
+                  "team": "toot toot",
+                  "manager": "heyyitsjk"
+                },
+                "gap": 9.93
+              }
+            ]
+          },
+          "biggest": {
+            "week": 9,
+            "underdog": {
+              "roster_id": 7,
+              "team": "Hooked on BoNix",
+              "manager": "bjpicard96"
+            },
+            "favorite": {
+              "roster_id": 9,
+              "team": "Woody's World",
+              "manager": "dkim475"
+            },
+            "underdog_projection": 93.33,
+            "favorite_projection": 123.27,
+            "gap": 29.94,
+            "score": 101.52,
+            "opponent_score": 101.38
+          }
         }
       },
       {

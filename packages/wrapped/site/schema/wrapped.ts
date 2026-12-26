@@ -74,6 +74,11 @@ const badBreak = z.object({
   lost_starters: z.array(lostStarter),
   points_lost: z.number(),
 });
+const upsetSide = z.object({
+  team,
+  count: z.number().int(),
+  games: z.array(z.object({ week: z.number().int(), opponent: team, gap: z.number() })),
+});
 const pickup = z.object({
   team,
   player,
@@ -172,28 +177,30 @@ const leagueCards = [
   card("L3", z.object({ most_for: teamPoints, least_for: teamPoints, most_against: teamPoints })),
   card(
     "L4",
-    z.object({ team, count: z.number().int(), key: z.array(breakCount), worst: badBreak }),
+    z.object({
+      teams: z.array(z.object({ team, count: z.number().int(), losses: z.number().int() })),
+      team,
+      count: z.number().int(),
+      key: z.array(breakCount),
+      worst: badBreak,
+    }),
   ),
   card(
     "L5",
     z.object({
-      week: z.number().int(),
-      underdog: team,
-      favorite: team,
-      underdog_projection: z.number(),
-      favorite_projection: z.number(),
-      gap: z.number(),
-      score: z.number(),
-      opponent_score: z.number(),
-      hero: z
-        .object({
-          player,
-          points: z.number(),
-          average: z.number(),
-          above_average: z.number(),
-        })
-        .nullable(),
-      upsets: z.number().int(),
+      count: z.number().int(),
+      wins: upsetSide,
+      losses: upsetSide,
+      biggest: z.object({
+        week: z.number().int(),
+        underdog: team,
+        favorite: team,
+        underdog_projection: z.number(),
+        favorite_projection: z.number(),
+        gap: z.number(),
+        score: z.number(),
+        opponent_score: z.number(),
+      }),
     }),
   ),
   card("L6", z.object({ closest: game, biggest: game })),

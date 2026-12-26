@@ -1,12 +1,12 @@
 """
 The facts of the 13 data cards of the league deck of Wrapped: the season in numbers, the champion, the points, the bad
-breaks, the upset, the margins, the busiest managers, the waiver wire, the draft, the projections, the trades, the
+breaks, the upsets, the margins, the busiest managers, the waiver wire, the draft, the projections, the trades, the
 bottom, and the luck of the league. The awards card needs the titles of the managers, so it is not here. GLOSSARY.md, "Wrapped", "Deck", "Card".
 """
 from collections import Counter
 from collections.abc import Collection
 from decimal import Decimal
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from pydantic import BaseModel
 
@@ -84,25 +84,39 @@ class Points(BaseModel):
     most_against: TeamPoints
 
 
+class TeamBreaks(BaseModel):
+    """The losses with a bad break of one team, and all its losses of the regular season."""
+    team: Team
+    count: int
+    losses: int
+
+
 class BadBreaks(BaseModel):
-    """L4: the team with the most bad breaks, its count, the key of its kinds, and the worst bad break of the season.
-    The count is of losses, and one loss can be more than one kind."""
+    """L4: the count of bad breaks of each team, from high to low, then by the lower roster id. The leader has the
+    most, then the fewer losses, then the lower roster id. The key holds the kinds of the leader, and the worst bad
+    break of the season comes last. The count is of losses, and one loss can be more than one kind."""
+    teams: list[TeamBreaks]
     team: Team
     count: int
     key: list[BreakCount]
     worst: BadBreak
 
 
-class Hero(BaseModel):
-    """The starter of the underdog who beat his average the most in the upset."""
-    player: Player
-    points: float
-    average: float
-    above_average: float
+class UpsetGame(BaseModel):
+    """One upset from the view of one side: its week, the other team, and the gap of the starter projections."""
+    week: int
+    opponent: Team
+    gap: float
 
 
-class Upset(BaseModel):
-    """L5: the win of the team with the smaller sum of the starter projections, with the largest gap of them."""
+class UpsetSide(BaseModel):
+    team: Team
+    count: int
+    games: list[UpsetGame]
+
+
+class BiggestUpset(BaseModel):
+    """The upset with the largest gap of the starter projections."""
     week: int
     underdog: Team
     favorite: Team
@@ -111,8 +125,16 @@ class Upset(BaseModel):
     gap: float
     score: float
     opponent_score: float
-    hero: Hero | None
-    upsets: int
+
+
+class Upsets(BaseModel):
+    """L5: the count of upsets of the regular season, the team with the most upset wins, the team with the most upset
+    losses as the favorite, and the biggest upset. A tie on a side goes to the larger sum of the gaps, then to the
+    lower roster id. When one team leads both sides, the side of the losses takes the next team."""
+    count: int
+    wins: UpsetSide
+    losses: UpsetSide
+    biggest: BiggestUpset
 
 
 class Margins(BaseModel):
@@ -264,7 +286,7 @@ class LeagueFacts(BaseModel):
     champion: Champion | None
     points: Points
     bad_breaks: BadBreaks | None
-    upset: Upset | None
+    upsets: Upsets | None
     margins: Margins
     busiest: Busiest
     waiver_wire: WaiverWire
@@ -373,34 +395,45 @@ def points(season: Season) -> Points:
                   most_against=entry(against, max(against, key=lambda r: (against[r], -r))))
 
 
+def regular_losses(season: Season) -> dict[int, int]:
+    """The losses of each team in the head-to-head games of the regular season."""
+    out = {rid: 0 for rid in season.teams}
+    for number in season.regular_weeks():
+        past = season.history.weeks[number]
+        for a, b in past.pairs:
+            if past.scores[a] != past.scores[b]:
+                out[a if past.scores[a] < past.scores[b] else b] += 1
+    return out
+
+
 def bad_breaks(season: Season) -> BadBreaks | None:
-    """The team with the most losses with a bad break, and the worst one: the loss with the most kinds, then the
-    smallest margin."""
+    """The losses with a bad break of each team, the leader, and the worst one: the loss with the most kinds, then the
+    smallest margin, then the earliest week."""
     by_team = {rid: losses(breaks) for rid, breaks in bad_breaks_by_team(season).items()}
     every = [each for breaks in by_team.values() for each in breaks]
     if not every:
         return None
-    rid = max(by_team, key=lambda r: (len(by_team[r]), -r))
+    lost = regular_losses(season)
+    rows = [TeamBreaks(team=season.teams[rid], count=len(by_team[rid]), losses=lost[rid])
+            for rid in sorted(by_team, key=lambda r: (-len(by_team[r]), r))]
+    rid = min(by_team, key=lambda r: (-len(by_team[r]), lost[r], r))
     worst = min(every, key=lambda b: (-len(b.kinds), -b.margin, b.week))
-    return BadBreaks(team=season.teams[rid], count=len(by_team[rid]), key=break_key(by_team[rid]), worst=worst)
+    return BadBreaks(teams=rows, team=season.teams[rid], count=len(by_team[rid]), key=break_key(by_team[rid]),
+                     worst=worst)
 
 
-def _hero(season: Season, week: int, roster_id: int) -> Hero | None:
-    """The starter who beat his average of the weeks he played in the regular season the most."""
-    best: Hero | None = None
-    for pid in season.history.weeks[week].starters.get(roster_id, []):
-        played = scored_weeks(season.history, pid, season.last_regular_week) or [week]
-        average = sum((Decimal(str(season.points(n, pid))) for n in played), Decimal(0)) / len(played)
-        scored = Decimal(str(season.points(week, pid)))
-        if best is None or scored - average > Decimal(str(best.above_average)):
-            best = Hero(player=season.player(pid), points=float(scored), average=r2(float(average)),
-                        above_average=r2(float(scored - average)))
-    return best
+class _Found(NamedTuple):
+    gap: Decimal
+    week: int
+    underdog: int
+    favorite: int
+    low: Decimal
+    high: Decimal
 
 
-def upset(season: Season) -> Upset | None:
-    """The upset with the largest gap of the starter projections over the regular season. GLOSSARY.md, "Favorite"."""
-    found: list[tuple[Decimal, int, int, int, Decimal, Decimal]] = []
+def _found_upsets(season: Season) -> list[_Found]:
+    """Each upset of the regular season in week order. GLOSSARY.md, "Favorite"."""
+    found = []
     for number in season.regular_weeks():
         past = season.history.weeks[number]
         for a, b in past.pairs:
@@ -409,15 +442,43 @@ def upset(season: Season) -> Upset | None:
                 continue
             favorite, underdog = (a, b) if pa > pb else (b, a)
             if past.scores[underdog] > past.scores[favorite]:
-                found.append((abs(pa - pb), number, underdog, favorite, min(pa, pb), max(pa, pb)))
+                found.append(_Found(abs(pa - pb), number, underdog, favorite, min(pa, pb), max(pa, pb)))
+    return found
+
+
+def upset_counts(season: Season) -> tuple[dict[int, list[UpsetGame]], dict[int, list[UpsetGame]]]:
+    """The upset wins of each team as the underdog, and its upset losses as the favorite, in week order."""
+    wins: dict[int, list[UpsetGame]] = {rid: [] for rid in season.teams}
+    lost: dict[int, list[UpsetGame]] = {rid: [] for rid in season.teams}
+    for f in _found_upsets(season):
+        gap = r2(float(f.gap))
+        wins[f.underdog].append(UpsetGame(week=f.week, opponent=season.teams[f.favorite], gap=gap))
+        lost[f.favorite].append(UpsetGame(week=f.week, opponent=season.teams[f.underdog], gap=gap))
+    return wins, lost
+
+
+def _side_order(games: dict[int, list[UpsetGame]]) -> list[int]:
+    def gaps(rid: int) -> Decimal:
+        return sum((Decimal(str(g.gap)) for g in games[rid]), Decimal(0))
+    return sorted(games, key=lambda r: (-len(games[r]), -gaps(r), r))
+
+
+def upsets(season: Season) -> Upsets | None:
+    found = _found_upsets(season)
     if not found:
         return None
-    gap, number, underdog, favorite, low, high = max(found, key=lambda f: (f[0], -f[1]))
-    scores = season.history.weeks[number].scores
-    return Upset(week=number, underdog=season.teams[underdog], favorite=season.teams[favorite],
-                 underdog_projection=r2(float(low)), favorite_projection=r2(float(high)), gap=r2(float(gap)),
-                 score=scores[underdog], opponent_score=scores[favorite], hero=_hero(season, number, underdog),
-                 upsets=len(found))
+    wins, lost = upset_counts(season)
+    left = _side_order(wins)[0]
+    right = next(rid for rid in _side_order(lost) if rid != left)
+    big = max(found, key=lambda f: (f.gap, -f.week))
+    scores = season.history.weeks[big.week].scores
+    return Upsets(
+        count=len(found),
+        wins=UpsetSide(team=season.teams[left], count=len(wins[left]), games=wins[left]),
+        losses=UpsetSide(team=season.teams[right], count=len(lost[right]), games=lost[right]),
+        biggest=BiggestUpset(week=big.week, underdog=season.teams[big.underdog], favorite=season.teams[big.favorite],
+                             underdog_projection=r2(float(big.low)), favorite_projection=r2(float(big.high)),
+                             gap=r2(float(big.gap)), score=scores[big.underdog], opponent_score=scores[big.favorite]))
 
 
 def margins(season: Season, shown: Collection[tuple[int, int]] = ()) -> Margins:
@@ -588,17 +649,17 @@ def bottom(season: Season, fees: tuple[int, int] | None) -> Bottom | None:
 
 def league_facts(season: Season, *, fees: tuple[int, int] | None = None) -> LeagueFacts:
     """The facts of the data cards of the league deck. `fees` are the last place fee and the 11th place fee."""
-    shown = upset(season)
+    shown = upsets(season)
     breaks = bad_breaks(season)
     games: list[tuple[int, int]] = []
     if shown is not None:
-        games.append((shown.week, shown.underdog.roster_id))
+        games.append((shown.biggest.week, shown.biggest.underdog.roster_id))
     if breaks is not None:
         games.append((breaks.worst.week, breaks.worst.opponent.roster_id))
     return LeagueFacts(
         season=season.year, league_name=season.league_name, last_week=season.last_week, complete=season.complete,
         numbers=season_numbers(season), champion=champion(season), points=points(season),
-        bad_breaks=breaks, upset=shown, margins=margins(season, games), busiest=busiest(season),
+        bad_breaks=breaks, upsets=shown, margins=margins(season, games), busiest=busiest(season),
         waiver_wire=waiver_wire(season), draft=draft(season), projections=projections(season),
         trades=trades(season), bottom=bottom(season, fees), luck=league_luck(season))
 
@@ -641,15 +702,17 @@ def card_lines(facts: LeagueFacts) -> list[str]:
                  f"{p.most_against.points:.2f} by {_who(p.most_against.team)}.")
     b = facts.bad_breaks
     lines.append("L4 Bad breaks: " + (
-        f"{_who(b.team)} has {b.count}. The worst is week {b.worst.week}, {_who(b.worst.team)} lost to "
+        ", ".join(f"{row.team.team} {row.count}" for row in b.teams)
+        + f". The leader is {_who(b.team)} with {b.count}. The worst is week {b.worst.week}, {_who(b.worst.team)} lost to "
         f"{_who(b.worst.opponent)} {b.worst.score:.2f} to {b.worst.opponent_score:.2f} "
         f"({', '.join(b.worst.kinds)})." if b else "none."))
-    u = facts.upset
-    lines.append("L5 The upset of the year: " + (
-        f"week {u.week}, {_who(u.underdog)} beat {_who(u.favorite)} {u.score:.2f} to {u.opponent_score:.2f}, with "
-        f"projections of {u.underdog_projection:.2f} to {u.favorite_projection:.2f}. "
-        + (f"{u.hero.player.name} scored {u.hero.points:.2f}, {u.hero.above_average:.2f} above his average."
-           if u.hero else "") if u else "none."))
+    u = facts.upsets
+    lines.append("L5 Upsets: " + (
+        f"{u.count} upsets. The most upset wins: {_who(u.wins.team)} with {u.wins.count}. The most upset losses as the "
+        f"favorite: {_who(u.losses.team)} with {u.losses.count}. The biggest upset: week {u.biggest.week}, "
+        f"{_who(u.biggest.underdog)} beat {_who(u.biggest.favorite)} {u.biggest.score:.2f} to "
+        f"{u.biggest.opponent_score:.2f}, with projections of {u.biggest.underdog_projection:.2f} to "
+        f"{u.biggest.favorite_projection:.2f}." if u else "none."))
     lines.append(f"L6 The closest game: {_game_line(facts.margins.closest)}, by {facts.margins.closest.margin:.2f}. "
                  f"The biggest blowout: {_game_line(facts.margins.biggest)}, by {facts.margins.biggest.margin:.2f}.")
     busy = facts.busiest

@@ -39,7 +39,7 @@ TITLE_WORDS = 6
 CHART_ROWS = 2
 TEXT_WORDS = 30
 SHORT_TEXT_WORDS = 14
-SHORT_TEXT_CARDS = frozenset({"L9", "L14", "M5", "M9", "M15"})
+SHORT_TEXT_CARDS = frozenset({"L4", "L5", "L9", "L14", "M5", "M9", "M15"})
 EVERYONE = "Wins if you played everyone"
 MIN_SENTENCES = 2
 MAX_SENTENCES = 5
@@ -307,7 +307,7 @@ def _l3(f: LeagueFacts) -> CardFacts:
 
 
 def _l4(f: LeagueFacts) -> CardFacts | None:
-    """The chart draws the worst bad break, so its game leads, and the team with the most bad breaks comes after it."""
+    """The hero is the leader, so its count leads, and the worst bad break of the season comes after it."""
     b = f.bad_breaks
     if b is None:
         return None
@@ -318,31 +318,34 @@ def _l4(f: LeagueFacts) -> CardFacts | None:
     worst = break_facts("L4.worst", b.worst)
     first = worst[0]
     worst[0] = first.model_copy(update={"text": f"The worst bad break of the season: {first.text}"})
-    return CardFacts("L4", "Bad breaks", [*worst, *facts], _dump(b))
+    return CardFacts("L4", "Bad breaks", [*facts, *worst], _dump(b))
 
 
 def _l5(f: LeagueFacts) -> CardFacts | None:
-    u = f.upset
+    """Rule 13 of the notes allows the word upset only with a fact whose id holds `.upset`, so each fact holds it."""
+    u = f.upsets
     if u is None:
         return None
-    teams = [u.underdog.team, u.favorite.team]
     n = Nums(totals=True)
-    facts = [fact("L5.upset", f"In week {n(u.week)}, {u.underdog.team} beat {u.favorite.team} {n(u.score)} to "
-                              f"{n(u.opponent_score)}, the upset of the year.", n, teams, [])]
+    facts = [fact("L5.upset.count", f"The regular season had {n(u.count)} upsets, wins by the team with the smaller "
+                                    f"projection.", n, [], [])]
     n = Nums(totals=True)
-    facts.append(fact("L5.upset.gap", f"{u.favorite.team} was projected for {n(u.favorite_projection)} and "
-                                      f"{u.underdog.team} for {n(u.underdog_projection)}, a gap of {n(u.gap)}.",
+    facts.append(fact("L5.upset.wins", f"{u.wins.team.team} won {n(u.wins.count)} games as the underdog, the most "
+                                       f"upset wins in the league.", n, [u.wins.team.team], []))
+    n = Nums(totals=True)
+    facts.append(fact("L5.upset.losses", f"{u.losses.team.team} lost {n(u.losses.count)} games as the favorite, the "
+                                         f"most upset losses in the league.", n, [u.losses.team.team], []))
+    big = u.biggest
+    teams = [big.underdog.team, big.favorite.team]
+    n = Nums(totals=True)
+    facts.append(fact("L5.upset", f"In week {n(big.week)}, {big.underdog.team} beat {big.favorite.team} "
+                                  f"{n(big.score)} to {n(big.opponent_score)}, the biggest upset of the year.",
                       n, teams, []))
-    if u.hero is not None:
-        h = u.hero
-        n = Nums(totals=True)
-        facts.append(fact("L5.upset.hero", f"{h.player.name} scored {n(h.points)} for {u.underdog.team}, "
-                                           f"{n(h.above_average)} above his average of {n(h.average)}.",
-                          n, [u.underdog.team], [h.player.name]))
     n = Nums(totals=True)
-    facts.append(fact("L5.upset.count", f"In all, {n(u.upsets)} games of the regular season went to the team with the "
-                                        f"smaller projection.", n, [], []))
-    return CardFacts("L5", "The upset of the year", facts, _dump(u))
+    facts.append(fact("L5.upset.gap", f"{big.favorite.team} was projected for {n(big.favorite_projection)} and "
+                                      f"{big.underdog.team} for {n(big.underdog_projection)}, a gap of {n(big.gap)}.",
+                      n, teams, []))
+    return CardFacts("L5", "Upsets", facts, _dump(u))
 
 
 def _l6(f: LeagueFacts) -> CardFacts:

@@ -4,18 +4,17 @@ import type { CardOf, PlayoffGame } from "../schema/wrapped";
 import { dollars, ordinal, points, tenths, thousands } from "./format";
 import {
   BigNumber,
-  ChanceChart,
   GapBars,
   Hero,
+  LeagueBars,
   MAX_ROWS,
-  MarginBars,
   Path,
   PlayerHero,
+  Roll,
   Rows,
   Shot,
   TeamMark,
   Versus,
-  collapseOf,
   m,
   playoffStep,
 } from "./parts";
@@ -92,54 +91,77 @@ export function L3({ card }: Props<CardOf<"L3">>) {
 }
 
 export function L4({ card }: Props<CardOf<"L4">>) {
-  const worst = collapseOf([card.data.worst]);
-  return worst ? (
-    <ChanceChart brk={worst} who={`${worst.team.team}:`} />
-  ) : (
-    <MarginBars breaks={[card.data.worst]} />
+  const data = card.data;
+  const values = data.teams.map((row) => ({ roster_id: row.team.roster_id, value: row.count }));
+  const average = values.reduce((sum, bar) => sum + bar.value, 0) / (values.length || 1);
+  const count = String(data.count);
+  return (
+    <Hero className="wr-lead">
+      <div className="wr-lead-head" data-block="hero">
+        <p className="wr-lead-num" {...m("slam", 300, { "--len": count.length } as CSSProperties)}>
+          <Roll value={count} at={300} />
+        </p>
+        <div className="wr-lead-who" {...m("rise", 700)}>
+          <p className="wr-lead-name">{data.team.team}</p>
+          <p className="wr-lead-unit">
+            {data.count === 1 ? "bad break" : "bad breaks"}, the most in the league
+          </p>
+        </div>
+      </div>
+      <div className="wr-lead-viz" data-block="visual">
+        <LeagueBars
+          values={values}
+          yours={data.team.roster_id}
+          average={average}
+          show={(value) => value.toFixed(2)}
+        />
+      </div>
+    </Hero>
+  );
+}
+
+type UpsetSide = CardOf<"L5">["data"]["wins"];
+
+function upsetMarks(side: UpsetSide, top: number, at: number, label: string) {
+  return (
+    <span className="wr-marks" data-block="visual" role="img" aria-label={label}>
+      {side.games.map((game, index) => (
+        <i
+          key={`${game.week}-${game.opponent.roster_id}`}
+          className="wr-mark"
+          data-mark
+          {...m("grow-y", at + index * 60, {
+            "--h": (game.gap / top).toFixed(4),
+          } as CSSProperties)}
+        />
+      ))}
+    </span>
   );
 }
 
 export function L5({ card }: Props<CardOf<"L5">>) {
-  const data = card.data;
-  const top = Math.max(
-    data.favorite_projection,
-    data.underdog_projection,
-    data.score,
-    data.opponent_score,
-  );
-  const bars = (projection: number, score: number, at: number) => (
-    <span className="wr-vs-bars" aria-hidden>
-      <span
-        className="wr-vs-proj"
-        {...m("grow-y", at, { "--h": (projection / top).toFixed(4) } as CSSProperties)}
-      />
-      <span
-        className="wr-vs-real"
-        {...m("grow-y", at + 900, { "--h": (score / top).toFixed(4) } as CSSProperties)}
-      />
-    </span>
-  );
+  const { wins, losses } = card.data;
+  const top = Math.max(1, ...[...wins.games, ...losses.games].map((game) => game.gap));
   return (
     <Versus
       at={100}
       left={{
-        name: data.underdog.team,
-        value: points(data.score),
-        note: `Won · projected ${points(data.underdog_projection)}`,
+        name: wins.team.team,
+        value: String(wins.count),
+        note: "upset wins as the underdog",
         won: true,
-        extra: bars(data.underdog_projection, data.score, 500),
+        extra: upsetMarks(wins, top, 700, `${wins.count} upset wins, one bar each`),
       }}
       right={{
-        name: data.favorite.team,
-        value: points(data.opponent_score),
-        note: `Lost · projected ${points(data.favorite_projection)}`,
+        name: losses.team.team,
+        value: String(losses.count),
+        note: "upset losses as the favorite",
         won: false,
-        extra: bars(data.favorite_projection, data.opponent_score, 620),
+        extra: upsetMarks(losses, top, 820, `${losses.count} upset losses, one bar each`),
       }}
     >
-      <p className="wr-stamp" aria-hidden {...m("stamp", 2000)}>
-        Upset
+      <p className="wr-marks-key" data-block="visual" {...m("fade", 1500)}>
+        One bar per upset, as tall as its projection gap
       </p>
     </Versus>
   );
