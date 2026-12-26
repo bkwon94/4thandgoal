@@ -334,6 +334,49 @@
     },
     {
       "files": [
+        "apps/site/e2e/**",
+        "packages/design/lint/fixtures/e2e-runner-browser/**"
+      ],
+      "rules": {
+        "design/e2e-runner-browser": [
+          "error",
+          {
+            "known": {
+              "apps/site/e2e/evidence.ts": {
+                "max": 1,
+                "reason": "The smoke run starts its browsers here. It is a script with no Playwright runner."
+              },
+              "apps/site/e2e/evidence-rules.spec.ts": {
+                "max": 2,
+                "reason": "One test compares the full-page shot of WebKit and Chromium."
+              },
+              "apps/site/e2e/front-door-tour-motion.spec.ts": {
+                "max": 1,
+                "reason": "One Chromium test sits in a WebKit file. Replace with a Chromium file."
+              },
+              "apps/site/e2e/playoff-week.spec.ts": {
+                "max": 1,
+                "reason": "One loop opens WebKit and Chromium. PR 237 removes this launch. Remove this entry after it merges."
+              },
+              "apps/site/e2e/wrapped-home.spec.ts": {
+                "max": 3,
+                "reason": "The file opens WebKit and Chromium. PR 237 removes these launches. Remove this entry after it merges."
+              },
+              "packages/design/lint/fixtures/e2e-runner-browser/known.spec.ts": {
+                "max": 1,
+                "reason": "The fixture of a file at its maximum."
+              },
+              "packages/design/lint/fixtures/e2e-runner-browser/over.spec.ts": {
+                "max": 1,
+                "reason": "The fixture of a file past its maximum."
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "files": [
         "packages/design/site/ui/**/*.tsx",
         "packages/design/site/parts/**/*.tsx",
         "packages/design/lint/fixtures/**"

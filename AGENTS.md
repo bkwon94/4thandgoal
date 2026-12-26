@@ -65,6 +65,7 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 | A browser test adds no fixed wait. | The lint rule `design/e2e-no-fixed-wait` |
 | A Python test reads no live file of a real client. | `scripts/live_data_rule.py` |
 | Each route folder that a client builds has a flow. | `apps/site/scripts/flow-pick.test.mjs` |
+| A browser test launches no browser. It uses the browser of the Playwright runner. | The lint rule `design/e2e-runner-browser` |
 | No config sets a retry. | `scripts/retry_rule.py` |
 | No Makefile, workflow, or recipe of the verify map names a season year. `docs/agents/new-season.md` lists the steps of a new season. | `scripts/season_year_rule.py` |
 | A recipe of the verify map names no week number. It uses `<week>`, `<week-1>`, or `<week-2>`. | `bin/verify map check` |

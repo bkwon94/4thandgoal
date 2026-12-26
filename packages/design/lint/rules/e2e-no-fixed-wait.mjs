@@ -1,11 +1,7 @@
+import { knownPath } from "./known-path.mjs";
 import { calledName } from "./test-calls.mjs";
 
 const FIX = "A fixed wait races a loaded runner. Wait on an element, an attribute, or expect.poll.";
-
-function knownPath(filename, known) {
-  const path = filename.replaceAll("\\", "/");
-  return Object.keys(known).find((key) => path.endsWith(`/${key}`));
-}
 
 function isPromiseSleep(node) {
   const [callback] = node.arguments;
