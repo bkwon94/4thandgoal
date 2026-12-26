@@ -1,5 +1,5 @@
 import { BOOT_SCRIPT, DARK_CLASS } from "@cpc/design/lib/theme";
-import { expect, test, type Page } from "@playwright/test";
+import { chromium, expect, test, webkit, type Page } from "@playwright/test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -311,6 +311,7 @@ test("openPage sets each theme through the shipped boot script and the server gi
 });
 
 const HANG_TIMEOUT = 15_000;
+const UNREACHABLE_PICTURE = "http://192.0.2.1/picture.png";
 
 async function openHangPage(page: Parameters<typeof openPage>[0], body: string): Promise<void> {
   const dir = mkdtempSync(join(tmpdir(), "floor-"));
@@ -342,6 +343,22 @@ test("openPage does not hang on an animation with an end time that is not finite
   );
   expect(ends.some((end) => typeof end !== "number" || !Number.isFinite(end))).toBe(true);
 });
+
+for (const type of [chromium, webkit]) {
+  test(`a page in ${type.name()} reaches no outside host, so a picture that never answers does not hold the load`, async () => {
+    test.setTimeout(HANG_TIMEOUT);
+    const browser = await type.launch();
+    try {
+      const page = await (await browser.newContext()).newPage();
+      const refused: string[] = [];
+      page.on("requestfailed", (request) => refused.push(request.url()));
+      await page.setContent(`<img src="${UNREACHABLE_PICTURE}">`);
+      expect(refused).toEqual([UNREACHABLE_PICTURE]);
+    } finally {
+      await browser.close();
+    }
+  });
+}
 
 test("openPage does not hang on a finite animation that never finishes", async ({ page }) => {
   test.setTimeout(HANG_TIMEOUT);
