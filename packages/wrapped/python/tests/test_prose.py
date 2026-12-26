@@ -91,8 +91,10 @@ def test_a_title_of_6_words_and_a_text_of_30_words_pass_and_one_more_word_fails(
 def test_a_card_with_a_visual_that_fills_the_card_has_a_text_of_14_words_or_fewer(card_id):
     card = CardFacts(card_id, "A theme", [], {})
     assert text_words(card_id) == 14
-    assert card_failures(_out("Title", " ".join(["word"] * 14)), card) == []
-    assert card_failures(_out("Title", " ".join(["word"] * 15)), card) == ["[1] the text has 15 words; the limit is 14"]
+    ids = ("L5.upset.count",)
+    assert card_failures(_out("Title", " ".join(["word"] * 14), ids=ids), card) == []
+    assert card_failures(_out("Title", " ".join(["word"] * 15), ids=ids), card) == [
+        "[1] the text has 15 words; the limit is 14"]
     assert card_failures(_out("Title", " ".join(["word"] * 19)), CardFacts("L3", "A theme", [], {})) == []
 
 
@@ -371,6 +373,14 @@ def test_each_fact_of_the_upsets_card_holds_upset_and_no_fact_names_a_player(lea
     assert l5.facts[2].text == "Woody's World lost 5 games as the favorite, the most upset losses in the league."
     assert template_card(l5).text == "The regular season had 33 upsets, wins by the team with the smaller projection."
     assert (l5.data["wins"]["count"], l5.data["losses"]["count"]) == (6, 5)
+
+
+def test_the_text_of_the_upsets_card_cites_the_count_of_upsets(league, managers):
+    l5 = next(card for card in league_cards(league, managers) if card.id == "L5")
+    biggest = _out("Upsets everywhere", "Hooked on BoNix beat Woody's World, 101.52 to 101.38.", ids=("L5.upset",))
+    assert card_failures(biggest, l5) == ["[1] the text does not give the count of upsets; cite L5.upset.count"]
+    counted = _out("Upsets everywhere", "The season had 33 upsets.", ids=("L5.upset.count",))
+    assert card_failures(counted, l5) == []
 
 
 def test_the_writer_gets_the_word_limit_of_14_for_the_bad_breaks_and_the_upsets_cards(league, managers):

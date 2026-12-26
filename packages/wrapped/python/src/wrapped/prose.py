@@ -853,6 +853,13 @@ def phrase_failures(out: WriterOut, card: CardFacts | None) -> list[str]:
     return [f'[1] the text does not say "{EVERYONE}"; say it with the wins of M5.everyone']
 
 
+def count_failures(out: WriterOut, card: CardFacts | None) -> list[str]:
+    """The text of the upsets card gives the count of upsets of the season, and cites its fact."""
+    if card is None or card.id != "L5" or any("L5.upset.count" in s.fact_ids for s in out.sentences[1:]):
+        return []
+    return ["[1] the text does not give the count of upsets; cite L5.upset.count"]
+
+
 def card_failures(out: WriterOut, card: CardFacts | None = None, titles: Sequence[str] = ()) -> list[str]:
     """The word limits of a card: a title of 6 words or fewer, then a text within `text_words`. Then the clock rule,
     the award rule, the limit of numbers in a sentence, the banned words, the number words, the lengths of time, and
@@ -867,7 +874,7 @@ def card_failures(out: WriterOut, card: CardFacts | None = None, titles: Sequenc
     limit = text_words(card.id) if card else TEXT_WORDS
     if text > limit:
         failures.append(f"[1] the text has {text} words; the limit is {limit}")
-    return (failures + phrase_failures(out, card) + clock_failures(out) + award_failures(out, card) + number_failures(out, card)
+    return (failures + phrase_failures(out, card) + count_failures(out, card) + clock_failures(out) + award_failures(out, card) + number_failures(out, card)
             + banned_failures(out, card) + number_word_failures(out, card) + time_span_failures(out, card)
             + title_failures(out, titles))
 
