@@ -129,9 +129,9 @@
       },
       {
         "id": "L4",
-        "title": "Bad breaks",
-        "text": "Woody's World had 7 bad breaks, the most in the league.",
-        "template": true,
+        "title": "The breaks went one way",
+        "text": "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72.",
+        "template": false,
         "data": {
           "teams": [
             {
@@ -392,9 +392,9 @@
       },
       {
         "id": "L5",
-        "title": "Upsets",
-        "text": "The regular season had 33 upsets, wins by the team with the smaller projection.",
-        "template": true,
+        "title": "When the projections lost",
+        "text": "33 upsets in all. The biggest: Hooked on BoNix over Woody's World.",
+        "template": false,
         "data": {
           "count": 33,
           "wins": {
