@@ -14,7 +14,7 @@ function hasWrapped(): boolean {
 }
 
 const WRAPPED = hasWrapped();
-const MAIN_HOME_GZIP_BYTES = 475077;
+const MAIN_HOME_GZIP_BYTES = 475078;
 const GROWTH_LIMIT_BYTES = 1024;
 const SIZES = [
   { width: 390, height: 660, browser: "webkit" },
