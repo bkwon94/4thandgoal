@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { serveDir } from "./serve";
 
 const OUT = join(process.cwd(), "out");
+const PLAYER_PICTURE = join(OUT, "images", "headshot-default.svg");
 
 test.use({ browserName: "webkit" });
 
@@ -183,6 +184,9 @@ async function faultsAt(
   keys: string[],
 ) {
   const context = await browser.newContext({ ...size.context, reducedMotion: "reduce" });
+  await context.route("https://sleepercdn.com/**", (route) =>
+    route.fulfill({ path: PLAYER_PICTURE }),
+  );
   const page = await context.newPage();
   const faults: string[] = [];
   for (const key of keys) faults.push(...(await faultsOfDeck(page, url, key)));

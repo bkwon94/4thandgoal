@@ -63,6 +63,7 @@ The upkeep job runs `/pstack:correct` each day at 18:00 on the brief of `node sc
 | --- | --- |
 | A git child process drops each `GIT_*` variable of the hook. | `scripts/git_env_rule.py` |
 | A browser test adds no fixed wait. | The lint rule `design/e2e-no-fixed-wait` |
+| A browser test reaches no host but `127.0.0.1` and `localhost`. The `proxy` of `apps/site/playwright.config.ts` refuses each other host. | `apps/site/e2e/floor-rules.spec.ts` |
 | A Python test reads no live file of a real client. | `scripts/live_data_rule.py` |
 | Each route folder that a client builds has a flow. | `apps/site/scripts/flow-pick.test.mjs` |
 | No config sets a retry. | `scripts/retry_rule.py` |
