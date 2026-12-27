@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import {
   openPage,
+  renameTeams,
   scanContrast,
   scanContrastInSteps,
   scanScroll,
@@ -255,6 +256,36 @@ for (const width of WORD_WIDTHS) {
     ).toEqual([]);
   });
 }
+
+const LONG_TEAM_NAMES = [
+  { width: 375, name: "Quarterbacks" },
+  { width: 768, name: "Quarterbacking" },
+  { width: 1280, name: "Quarterbacking" },
+] as const;
+
+function newestWeekOfEachEdition(): string[] {
+  const newest = new Map<string, string>();
+  for (const route of routes.filter((each) => /^\/\d{4}\/week-\d{2}\/$/.test(each))) {
+    const file = join(OUT, route, "page.json");
+    if (!existsSync(file)) continue;
+    newest.set(JSON.parse(readFileSync(file, "utf8")).edition ?? "regular", route);
+  }
+  return [...newest.values()];
+}
+
+for (const route of newestWeekOfEachEdition())
+  for (const { width, name } of LONG_TEAM_NAMES) {
+    test(`no split team name: ${CLIENT} ${route} with teams named ${name}, ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await renameTeams(page, name);
+      await openPage(page, `${server.url}${route}`, "dark");
+      const shown = page.getByText(name, { exact: true }).filter({ visible: true });
+      await expect(shown).not.toHaveCount(0);
+      expect(await scanWords(page), `${CLIENT} ${route} ${width}px splits a word`).toEqual([]);
+    });
+  }
 
 const railMark = (page: Page) =>
   page.locator('nav[aria-label="Chapters"] a[aria-current="location"]');
