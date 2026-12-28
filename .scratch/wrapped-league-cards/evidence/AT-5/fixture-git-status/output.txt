@@ -1,4 +1,0 @@
-$ git status --short packages/wrapped/site/fixtures/cpc-2025.json
---- stdout
---- stderr
-exit code: 0

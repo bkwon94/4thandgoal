@@ -1,0 +1,6 @@
+$ sh -c 'git rev-parse --short HEAD && git show HEAD:packages/wrapped/site/fixtures/cpc-2025.json | diff -s - .scratch/wrapped-league-cards/evidence/AT-5/wrapped.json && git diff --exit-code --stat HEAD -- packages/wrapped/site/fixtures/cpc-2025.json'
+--- stdout
+1dee8cc67
+Files - and .scratch/wrapped-league-cards/evidence/AT-5/wrapped.json are identical
+--- stderr
+exit code: 0

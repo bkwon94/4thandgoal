@@ -129,8 +129,8 @@
       },
       {
         "id": "L4",
-        "title": "The breaks went one way",
-        "text": "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72.",
+        "title": "The lead that slipped away",
+        "text": "Pukachu led by 16.7 at the Sunday 4:05 pm kickoff. They lost by 0.72.",
         "template": false,
         "data": {
           "teams": [
@@ -392,8 +392,8 @@
       },
       {
         "id": "L5",
-        "title": "The biggest upset of the year",
-        "text": "Hooked on BoNix beat Woody's World, 101.52 to 101.38. Projected gap: 29.94.",
+        "title": "The night the projections broke",
+        "text": "33 upsets in all. Hooked on BoNix beat Woody's World 101.52 to 101.38.",
         "template": false,
         "data": {
           "count": 33,

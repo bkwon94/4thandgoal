@@ -2,7 +2,7 @@
 
 Writer: claude -p.
 Decks: 1 league deck of 14 cards and 12 manager decks.
-Largest prompt: 8258 characters.
+Largest prompt: 8417 characters.
 Template cards: 0.
 
 Read each card, then publish with make wrapped-publish CLIENT=cpc SEASON=2025.
@@ -36,30 +36,29 @@ Written text.
 Cited facts:
 
 
-### L4: The breaks went one way
+### L4: The lead that slipped away
 
-Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72.
+Pukachu led by 16.7 at the Sunday 4:05 pm kickoff. They lost by 0.72.
 
 Written text.
 
 Cited facts:
-- Woody's World had 7 bad breaks, the most in the league.
+- At the Sunday 4:05 pm kickoff, Pukachu led by 16.7, with a 95.4% win chance. Pukachu still lost.
 - In week 12, Pukachu lost that game by 0.72.
 
 - Attempt 1: passed.
 
-### L5: The biggest upset of the year
+### L5: The night the projections broke
 
-Hooked on BoNix beat Woody's World, 101.52 to 101.38. Projected gap: 29.94.
+33 upsets in all. Hooked on BoNix beat Woody's World 101.52 to 101.38.
 
 Written text.
 
 Cited facts:
+- The regular season had 33 upsets, wins by the team with the smaller projection.
 - In week 9, Hooked on BoNix beat Woody's World 101.52 to 101.38, the biggest upset of the year.
-- Woody's World was projected for 123.27 and Hooked on BoNix for 93.33, a gap of 29.94.
 
-- Attempt 1: failed: writer error: [1] the text has 16 words; the limit is 14; [1] the sentence holds 3 numbers; the limit is 2
-- Attempt 2: passed.
+- Attempt 1: passed.
 
 ### L6: TOP HEAVY at both edges
 

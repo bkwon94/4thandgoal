@@ -1,0 +1,8 @@
+$ sh -c 'for id in L4 L5; do for f in title text; do v=$(jq -r --arg id "$id" --arg f "$f" '\''.league.cards[] | select(.id == $id) | .[$f]'\'' .scratch/wrapped-league-cards/evidence/AT-5/wrapped.json); printf '\''%s %s: %s words: %s\n'\'' "$id" "$f" "$(printf '\''%s'\'' "$v" | wc -w | tr -d '\'' '\'')" "$v"; done; done'
+--- stdout
+L4 title: 5 words: The lead that slipped away
+L4 text: 14 words: Pukachu led by 16.7 at the Sunday 4:05 pm kickoff. They lost by 0.72.
+L5 title: 5 words: The night the projections broke
+L5 text: 13 words: 33 upsets in all. Hooked on BoNix beat Woody's World 101.52 to 101.38.
+--- stderr
+exit code: 0

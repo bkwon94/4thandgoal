@@ -1,8 +1,8 @@
 $ bin/verify browser open '/?wrapped=league' --size phone --record .scratch/wrapped-league-cards/evidence/AT-6 --feature door-wrapped-league --entry 'Open the route /?wrapped=league for the league deck, or /?wrapped=<roster id> for the deck of one manager.'
 feature: door-wrapped-league of front-door.md (Front door)
 entry: Open the route /?wrapped=league for the league deck, or /?wrapped=<roster id> for the deck of one manager.
-ok: opened http://127.0.0.1:65014/?wrapped=league ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 68631
-state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+ok: opened http://127.0.0.1:49820/?wrapped=league ("Cornerstone Fantasy Football League") in webkit at 390x660 in the light theme; session pid 80994
+state: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -90,55 +90,10 @@ $ bin/verify browser snapshot
   - button "Back"
   - button "Next card"
   - paragraph: The season, counted
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 43 lines
-$ bin/verify browser snapshot
-- banner:
-  - link "Cornerstone Fantasy Football League":
-    - /url: /
-  - button "Switch to dark theme"
-  - button "Open the menu"
-- region "2025 is in the books":
-  - paragraph: Cornerstone League
-  - heading "2025 is in the books" [level=1]
-  - paragraph: Every win, every bad break, and every title, told card by card.
-  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
-  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
-  - paragraph: The weekly reports and the manager pages stay in the menu.
-- alert
-- 'dialog "Wrapped: Cornerstone League 2025"':
-  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
-  - group "Card 1 of 14":
-    - paragraph: Cornerstone League · 2025
-    - banner:
-      - paragraph: The season
-      - heading "The season, counted" [level=3]
-    - paragraph: Points scored
-    - paragraph: 20,518
-    - paragraph: by every team, in 98 games
-    - paragraph: 98 games. 20,518 points. The managers made 451 transactions, and 21 of them were trades. They won 160 waiver bids for $1,084.
-  - list "Cards":
-    - 'listitem "Card 1: now"'
-    - 'listitem "Card 2: to come"'
-    - 'listitem "Card 3: to come"'
-    - 'listitem "Card 4: to come"'
-    - 'listitem "Card 5: to come"'
-    - 'listitem "Card 6: to come"'
-    - 'listitem "Card 7: to come"'
-    - 'listitem "Card 8: to come"'
-    - 'listitem "Card 9: to come"'
-    - 'listitem "Card 10: to come"'
-    - 'listitem "Card 11: to come"'
-    - 'listitem "Card 12: to come"'
-    - 'listitem "Card 13: to come"'
-    - 'listitem "Card 14: to come"'
-  - button "Close"
-  - button "Back"
-  - button "Next card"
-  - paragraph: The season, counted
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 43 lines
+ok: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league has 43 lines
 $ bin/verify browser press --key ArrowRight
 ok: pressed ArrowRight
-state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+state: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -226,10 +181,10 @@ $ bin/verify browser snapshot
   - button "Back"
   - button "Next card"
   - paragraph: Nobody stopped Tet2 Holiday
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 43 lines
+ok: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league has 43 lines
 $ bin/verify browser press --key ArrowRight
 ok: pressed ArrowRight
-state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+state: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -319,10 +274,10 @@ $ bin/verify browser snapshot
   - button "Back"
   - button "Next card"
   - paragraph: Where the points went
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 44 lines
+ok: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league has 44 lines
 $ bin/verify browser press --key ArrowRight
 ok: pressed ArrowRight
-state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+state: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -342,12 +297,12 @@ state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the com
       - paragraph: Cornerstone League · 2025
       - banner:
         - paragraph: Bad breaks
-        - heading "The breaks went one way" [level=3]
+        - heading "The lead that slipped away" [level=3]
       - paragraph: "7"
       - paragraph: Woody's World
       - paragraph: bad breaks, the most in the league
       - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
-      - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
+      - paragraph: Pukachu led by 16.7 at the Sunday 4:05 pm kickoff. They lost by 0.72.
     - list "Cards":
       - 'listitem "Card 1: done"'
       - 'listitem "Card 2: done"'
@@ -366,7 +321,7 @@ state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the com
     - button "Close"
     - button "Back"
     - button "Next card"
-    - paragraph: The breaks went one way
+    - paragraph: The lead that slipped away
 $ bin/verify browser snapshot
 - banner:
   - link "Cornerstone Fantasy Football League":
@@ -387,12 +342,12 @@ $ bin/verify browser snapshot
     - paragraph: Cornerstone League · 2025
     - banner:
       - paragraph: Bad breaks
-      - heading "The breaks went one way" [level=3]
+      - heading "The lead that slipped away" [level=3]
     - paragraph: "7"
     - paragraph: Woody's World
     - paragraph: bad breaks, the most in the league
     - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
-    - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
+    - paragraph: Pukachu led by 16.7 at the Sunday 4:05 pm kickoff. They lost by 0.72.
   - list "Cards":
     - 'listitem "Card 1: done"'
     - 'listitem "Card 2: done"'
@@ -411,12 +366,215 @@ $ bin/verify browser snapshot
   - button "Close"
   - button "Back"
   - button "Next card"
-  - paragraph: The breaks went one way
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 44 lines
+  - paragraph: The lead that slipped away
+ok: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league has 44 lines
+$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot > .wr-league-bar:nth-child(12)'
+ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot > .wr-league-bar:nth-child(12) is visible
+$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot:not(:has(> .wr-league-bar:nth-child(13)))'
+ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot:not(:has(> .wr-league-bar:nth-child(13))) is visible
+$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot > .wr-league-bar:first-child[data-yours="true"]'
+ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot > .wr-league-bar:first-child[data-yours="true"] is visible
+$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot:not(:has(> .wr-league-bar[data-yours="true"] ~ .wr-league-bar[data-yours="true"]))'
+ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot:not(:has(> .wr-league-bar[data-yours="true"] ~ .wr-league-bar[data-yours="true"])) is visible
+$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"]:not(:has(.wr-chance, .wr-chance-plot, .wr-chance-pct))'
+ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"]:not(:has(.wr-chance, .wr-chance-plot, .wr-chance-pct)) is visible
+$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"]:not(:has(img, picture, .wr-shot, .wr-shot-pic, .wr-face, .wr-vs-shot))'
+ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"]:not(:has(img, picture, .wr-shot, .wr-shot-pic, .wr-face, .wr-vs-shot)) is visible
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(1)' --property background-color
+background-color: rgb(242, 193, 78)
+ok: read background-color of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(1)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(2)' --property background-color
+background-color: color(srgb 0.343137 0.337255 0.32549)
+ok: read background-color of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(2)
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 4 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Bad breaks
+      - heading "The lead that slipped away" [level=3]
+    - paragraph: "7"
+    - paragraph: Woody's World
+    - paragraph: bad breaks, the most in the league
+    - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
+    - paragraph: Pukachu led by 16.7 at the Sunday 4:05 pm kickoff. They lost by 0.72.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: now"'
+    - 'listitem "Card 5: to come"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: The lead that slipped away
+ok: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league has 44 lines
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(1)' --property height
+height: 286.21875px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(1)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(2)' --property height
+height: 245.328125px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(2)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(3)' --property height
+height: 245.328125px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(3)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(4)' --property height
+height: 204.4375px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(4)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(5)' --property height
+height: 204.4375px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(5)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(6)' --property height
+height: 204.4375px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(6)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(7)' --property height
+height: 163.546875px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(7)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(8)' --property height
+height: 163.546875px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(8)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(9)' --property height
+height: 122.65625px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(9)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(10)' --property height
+height: 122.65625px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(10)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(11)' --property height
+height: 122.65625px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(11)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(12)' --property height
+height: 81.765625px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(12)
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-text' --property height
+height: 43.1875px
+ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-text
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-text' --property line-height
+line-height: 21.6px
+ok: read line-height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-text
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 4 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Bad breaks
+      - heading "The lead that slipped away" [level=3]
+    - paragraph: "7"
+    - paragraph: Woody's World
+    - paragraph: bad breaks, the most in the league
+    - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
+    - paragraph: Pukachu led by 16.7 at the Sunday 4:05 pm kickoff. They lost by 0.72.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: now"'
+    - 'listitem "Card 5: to come"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: The lead that slipped away
+ok: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league has 44 lines
+$ bin/verify browser screenshot --rest --path .scratch/wrapped-league-cards/evidence/AT-6/card-4.png
+ok: wrote a 390x660 shot of http://127.0.0.1:49820/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-6/card-4.png
 $ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/evidence/AT-6/card-4.aria.txt
-ok: wrote the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-6/card-4.aria.txt (44 lines)
-$ bin/verify browser screenshot --path .scratch/wrapped-league-cards/evidence/AT-6/card-4.png
-ok: wrote a 390x660 shot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-6/card-4.png
+ok: wrote the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-6/card-4.aria.txt (49 lines)
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 5 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Upsets
+      - heading "The night the projections broke" [level=3]
+    - paragraph: TOP HEAVY
+    - paragraph: "6"
+    - paragraph: upset wins as the underdog
+    - paragraph: Woody's World
+    - paragraph: "5"
+    - paragraph: upset losses as the favorite
+    - paragraph: "One bar per upset. Height: projection gap."
+    - img "6 upset wins, one bar each"
+    - img "5 upset losses, one bar each"
+    - paragraph: 33 upsets in all. Hooked on BoNix beat Woody's World 101.52 to 101.38.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: now"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: The night the projections broke
+ok: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league has 49 lines
 $ bin/verify browser snapshot
 - banner:
   - link "Cornerstone Fantasy Football League":
@@ -465,10 +623,10 @@ $ bin/verify browser snapshot
   - button "Back"
   - button "Next card"
   - paragraph: Never off the phone
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 47 lines
+ok: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league has 47 lines
 $ bin/verify browser press --key ArrowLeft
 ok: pressed ArrowLeft
-state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+state: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -562,10 +720,10 @@ $ bin/verify browser snapshot
   - button "Back"
   - button "Next card"
   - paragraph: TOP HEAVY at both edges
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 46 lines
+ok: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league has 46 lines
 $ bin/verify browser press --key ArrowLeft
 ok: pressed ArrowLeft
-state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+state: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -585,7 +743,7 @@ state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the com
       - paragraph: Cornerstone League · 2025
       - banner:
         - paragraph: Upsets
-        - heading "When the projections lost" [level=3]
+        - heading "The night the projections broke" [level=3]
       - paragraph: TOP HEAVY
       - paragraph: "6"
       - paragraph: upset wins as the underdog
@@ -595,7 +753,7 @@ state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the com
       - paragraph: "One bar per upset. Height: projection gap."
       - img "6 upset wins, one bar each"
       - img "5 upset losses, one bar each"
-      - paragraph: "33 upsets in all. The biggest: Hooked on BoNix over Woody's World."
+      - paragraph: 33 upsets in all. Hooked on BoNix beat Woody's World 101.52 to 101.38.
     - list "Cards":
       - 'listitem "Card 1: done"'
       - 'listitem "Card 2: done"'
@@ -614,7 +772,7 @@ state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the com
     - button "Close"
     - button "Back"
     - button "Next card"
-    - paragraph: When the projections lost
+    - paragraph: The night the projections broke
 $ bin/verify browser snapshot
 - banner:
   - link "Cornerstone Fantasy Football League":
@@ -635,7 +793,7 @@ $ bin/verify browser snapshot
     - paragraph: Cornerstone League · 2025
     - banner:
       - paragraph: Upsets
-      - heading "When the projections lost" [level=3]
+      - heading "The night the projections broke" [level=3]
     - paragraph: TOP HEAVY
     - paragraph: "6"
     - paragraph: upset wins as the underdog
@@ -645,7 +803,7 @@ $ bin/verify browser snapshot
     - paragraph: "One bar per upset. Height: projection gap."
     - img "6 upset wins, one bar each"
     - img "5 upset losses, one bar each"
-    - paragraph: "33 upsets in all. The biggest: Hooked on BoNix over Woody's World."
+    - paragraph: 33 upsets in all. Hooked on BoNix beat Woody's World 101.52 to 101.38.
   - list "Cards":
     - 'listitem "Card 1: done"'
     - 'listitem "Card 2: done"'
@@ -664,11 +822,11 @@ $ bin/verify browser snapshot
   - button "Close"
   - button "Back"
   - button "Next card"
-  - paragraph: When the projections lost
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 49 lines
+  - paragraph: The night the projections broke
+ok: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league has 49 lines
 $ bin/verify browser press --key ArrowLeft
 ok: pressed ArrowLeft
-state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+state: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league after the command:
   - banner:
     - link "Cornerstone Fantasy Football League":
       - /url: /
@@ -688,12 +846,12 @@ state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the com
       - paragraph: Cornerstone League · 2025
       - banner:
         - paragraph: Bad breaks
-        - heading "The breaks went one way" [level=3]
+        - heading "The lead that slipped away" [level=3]
       - paragraph: "7"
       - paragraph: Woody's World
       - paragraph: bad breaks, the most in the league
       - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
-      - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
+      - paragraph: Pukachu led by 16.7 at the Sunday 4:05 pm kickoff. They lost by 0.72.
     - list "Cards":
       - 'listitem "Card 1: done"'
       - 'listitem "Card 2: done"'
@@ -712,7 +870,7 @@ state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the com
     - button "Close"
     - button "Back"
     - button "Next card"
-    - paragraph: The breaks went one way
+    - paragraph: The lead that slipped away
 $ bin/verify browser snapshot
 - banner:
   - link "Cornerstone Fantasy Football League":
@@ -733,12 +891,12 @@ $ bin/verify browser snapshot
     - paragraph: Cornerstone League · 2025
     - banner:
       - paragraph: Bad breaks
-      - heading "The breaks went one way" [level=3]
+      - heading "The lead that slipped away" [level=3]
     - paragraph: "7"
     - paragraph: Woody's World
     - paragraph: bad breaks, the most in the league
     - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
-    - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
+    - paragraph: Pukachu led by 16.7 at the Sunday 4:05 pm kickoff. They lost by 0.72.
   - list "Cards":
     - 'listitem "Card 1: done"'
     - 'listitem "Card 2: done"'
@@ -757,357 +915,11 @@ $ bin/verify browser snapshot
   - button "Close"
   - button "Back"
   - button "Next card"
-  - paragraph: The breaks went one way
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 44 lines
-$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot > .wr-league-bar:nth-child(12)'
-ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot > .wr-league-bar:nth-child(12) is visible
-$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot:not(:has(> .wr-league-bar:nth-child(13)))'
-ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot:not(:has(> .wr-league-bar:nth-child(13))) is visible
-$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot > .wr-league-bar:first-child[data-yours="true"]'
-ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot > .wr-league-bar:first-child[data-yours="true"] is visible
-$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot:not(:has(> .wr-league-bar[data-yours="true"] ~ .wr-league-bar[data-yours="true"]))'
-ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-plot:not(:has(> .wr-league-bar[data-yours="true"] ~ .wr-league-bar[data-yours="true"])) is visible
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(1)' --property background-color
-background-color: rgb(242, 193, 78)
-ok: read background-color of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(1)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(2)' --property background-color
-background-color: color(srgb 0.343137 0.337255 0.32549)
-ok: read background-color of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(2)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-text' --property height
-height: 43.1875px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-text
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-text' --property line-height
-line-height: 21.6px
-ok: read line-height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-text
-$ bin/verify browser snapshot
-- banner:
-  - link "Cornerstone Fantasy Football League":
-    - /url: /
-  - button "Switch to dark theme"
-  - button "Open the menu"
-- region "2025 is in the books":
-  - paragraph: Cornerstone League
-  - heading "2025 is in the books" [level=1]
-  - paragraph: Every win, every bad break, and every title, told card by card.
-  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
-  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
-  - paragraph: The weekly reports and the manager pages stay in the menu.
-- alert
-- 'dialog "Wrapped: Cornerstone League 2025"':
-  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
-  - group "Card 5 of 14":
-    - paragraph: Cornerstone League · 2025
-    - banner:
-      - paragraph: Upsets
-      - heading "When the projections lost" [level=3]
-    - paragraph: TOP HEAVY
-    - paragraph: "6"
-    - paragraph: upset wins as the underdog
-    - paragraph: Woody's World
-    - paragraph: "5"
-    - paragraph: upset losses as the favorite
-    - paragraph: "One bar per upset. Height: projection gap."
-    - img "6 upset wins, one bar each"
-    - img "5 upset losses, one bar each"
-    - paragraph: "33 upsets in all. The biggest: Hooked on BoNix over Woody's World."
-  - list "Cards":
-    - 'listitem "Card 1: done"'
-    - 'listitem "Card 2: done"'
-    - 'listitem "Card 3: done"'
-    - 'listitem "Card 4: done"'
-    - 'listitem "Card 5: now"'
-    - 'listitem "Card 6: to come"'
-    - 'listitem "Card 7: to come"'
-    - 'listitem "Card 8: to come"'
-    - 'listitem "Card 9: to come"'
-    - 'listitem "Card 10: to come"'
-    - 'listitem "Card 11: to come"'
-    - 'listitem "Card 12: to come"'
-    - 'listitem "Card 13: to come"'
-    - 'listitem "Card 14: to come"'
-  - button "Close"
-  - button "Back"
-  - button "Next card"
-  - paragraph: When the projections lost
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 49 lines
-$ bin/verify browser press --key ArrowLeft
-ok: pressed ArrowLeft
-state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
-  - banner:
-    - link "Cornerstone Fantasy Football League":
-      - /url: /
-    - button "Switch to dark theme"
-    - button "Open the menu"
-  - region "2025 is in the books":
-    - paragraph: Cornerstone League
-    - heading "2025 is in the books" [level=1]
-    - paragraph: Every win, every bad break, and every title, told card by card.
-    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
-    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
-    - paragraph: The weekly reports and the manager pages stay in the menu.
-  - alert
-  - 'dialog "Wrapped: Cornerstone League 2025"':
-    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
-    - group "Card 4 of 14":
-      - paragraph: Cornerstone League · 2025
-      - banner:
-        - paragraph: Bad breaks
-        - heading "The breaks went one way" [level=3]
-      - paragraph: "7"
-      - paragraph: Woody's World
-      - paragraph: bad breaks, the most in the league
-      - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
-      - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
-    - list "Cards":
-      - 'listitem "Card 1: done"'
-      - 'listitem "Card 2: done"'
-      - 'listitem "Card 3: done"'
-      - 'listitem "Card 4: now"'
-      - 'listitem "Card 5: to come"'
-      - 'listitem "Card 6: to come"'
-      - 'listitem "Card 7: to come"'
-      - 'listitem "Card 8: to come"'
-      - 'listitem "Card 9: to come"'
-      - 'listitem "Card 10: to come"'
-      - 'listitem "Card 11: to come"'
-      - 'listitem "Card 12: to come"'
-      - 'listitem "Card 13: to come"'
-      - 'listitem "Card 14: to come"'
-    - button "Close"
-    - button "Back"
-    - button "Next card"
-    - paragraph: The breaks went one way
-$ bin/verify browser snapshot
-- banner:
-  - link "Cornerstone Fantasy Football League":
-    - /url: /
-  - button "Switch to dark theme"
-  - button "Open the menu"
-- region "2025 is in the books":
-  - paragraph: Cornerstone League
-  - heading "2025 is in the books" [level=1]
-  - paragraph: Every win, every bad break, and every title, told card by card.
-  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
-  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
-  - paragraph: The weekly reports and the manager pages stay in the menu.
-- alert
-- 'dialog "Wrapped: Cornerstone League 2025"':
-  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
-  - group "Card 4 of 14":
-    - paragraph: Cornerstone League · 2025
-    - banner:
-      - paragraph: Bad breaks
-      - heading "The breaks went one way" [level=3]
-    - paragraph: "7"
-    - paragraph: Woody's World
-    - paragraph: bad breaks, the most in the league
-    - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
-    - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
-  - list "Cards":
-    - 'listitem "Card 1: done"'
-    - 'listitem "Card 2: done"'
-    - 'listitem "Card 3: done"'
-    - 'listitem "Card 4: now"'
-    - 'listitem "Card 5: to come"'
-    - 'listitem "Card 6: to come"'
-    - 'listitem "Card 7: to come"'
-    - 'listitem "Card 8: to come"'
-    - 'listitem "Card 9: to come"'
-    - 'listitem "Card 10: to come"'
-    - 'listitem "Card 11: to come"'
-    - 'listitem "Card 12: to come"'
-    - 'listitem "Card 13: to come"'
-    - 'listitem "Card 14: to come"'
-  - button "Close"
-  - button "Back"
-  - button "Next card"
-  - paragraph: The breaks went one way
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 44 lines
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(1)' --property height
-height: 286.21875px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(1)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(2)' --property height
-height: 245.328125px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(2)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(3)' --property height
-height: 245.328125px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(3)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(4)' --property height
-height: 204.4375px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(4)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(5)' --property height
-height: 204.4375px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(5)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(6)' --property height
-height: 204.4375px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(6)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(7)' --property height
-height: 163.546875px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(7)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(8)' --property height
-height: 163.546875px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(8)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(9)' --property height
-height: 122.65625px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(9)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(10)' --property height
-height: 122.65625px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(10)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(11)' --property height
-height: 122.65625px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(11)
-$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(12)' --property height
-height: 81.765625px
-ok: read height of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"] .wr-league-bar:nth-child(12)
-$ bin/verify browser snapshot
-- banner:
-  - link "Cornerstone Fantasy Football League":
-    - /url: /
-  - button "Switch to dark theme"
-  - button "Open the menu"
-- region "2025 is in the books":
-  - paragraph: Cornerstone League
-  - heading "2025 is in the books" [level=1]
-  - paragraph: Every win, every bad break, and every title, told card by card.
-  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
-  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
-  - paragraph: The weekly reports and the manager pages stay in the menu.
-- alert
-- 'dialog "Wrapped: Cornerstone League 2025"':
-  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
-  - group "Card 5 of 14":
-    - paragraph: Cornerstone League · 2025
-    - banner:
-      - paragraph: Upsets
-      - heading "When the projections lost" [level=3]
-    - paragraph: TOP HEAVY
-    - paragraph: "6"
-    - paragraph: upset wins as the underdog
-    - paragraph: Woody's World
-    - paragraph: "5"
-    - paragraph: upset losses as the favorite
-    - paragraph: "One bar per upset. Height: projection gap."
-    - img "6 upset wins, one bar each"
-    - img "5 upset losses, one bar each"
-    - paragraph: "33 upsets in all. The biggest: Hooked on BoNix over Woody's World."
-  - list "Cards":
-    - 'listitem "Card 1: done"'
-    - 'listitem "Card 2: done"'
-    - 'listitem "Card 3: done"'
-    - 'listitem "Card 4: done"'
-    - 'listitem "Card 5: now"'
-    - 'listitem "Card 6: to come"'
-    - 'listitem "Card 7: to come"'
-    - 'listitem "Card 8: to come"'
-    - 'listitem "Card 9: to come"'
-    - 'listitem "Card 10: to come"'
-    - 'listitem "Card 11: to come"'
-    - 'listitem "Card 12: to come"'
-    - 'listitem "Card 13: to come"'
-    - 'listitem "Card 14: to come"'
-  - button "Close"
-  - button "Back"
-  - button "Next card"
-  - paragraph: When the projections lost
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 49 lines
-$ bin/verify browser press --key ArrowLeft
-ok: pressed ArrowLeft
-state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
-  - banner:
-    - link "Cornerstone Fantasy Football League":
-      - /url: /
-    - button "Switch to dark theme"
-    - button "Open the menu"
-  - region "2025 is in the books":
-    - paragraph: Cornerstone League
-    - heading "2025 is in the books" [level=1]
-    - paragraph: Every win, every bad break, and every title, told card by card.
-    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
-    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
-    - paragraph: The weekly reports and the manager pages stay in the menu.
-  - alert
-  - 'dialog "Wrapped: Cornerstone League 2025"':
-    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
-    - group "Card 4 of 14":
-      - paragraph: Cornerstone League · 2025
-      - banner:
-        - paragraph: Bad breaks
-        - heading "The breaks went one way" [level=3]
-      - paragraph: "7"
-      - paragraph: Woody's World
-      - paragraph: bad breaks, the most in the league
-      - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
-      - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
-    - list "Cards":
-      - 'listitem "Card 1: done"'
-      - 'listitem "Card 2: done"'
-      - 'listitem "Card 3: done"'
-      - 'listitem "Card 4: now"'
-      - 'listitem "Card 5: to come"'
-      - 'listitem "Card 6: to come"'
-      - 'listitem "Card 7: to come"'
-      - 'listitem "Card 8: to come"'
-      - 'listitem "Card 9: to come"'
-      - 'listitem "Card 10: to come"'
-      - 'listitem "Card 11: to come"'
-      - 'listitem "Card 12: to come"'
-      - 'listitem "Card 13: to come"'
-      - 'listitem "Card 14: to come"'
-    - button "Close"
-    - button "Back"
-    - button "Next card"
-    - paragraph: The breaks went one way
-$ bin/verify browser snapshot
-- banner:
-  - link "Cornerstone Fantasy Football League":
-    - /url: /
-  - button "Switch to dark theme"
-  - button "Open the menu"
-- region "2025 is in the books":
-  - paragraph: Cornerstone League
-  - heading "2025 is in the books" [level=1]
-  - paragraph: Every win, every bad break, and every title, told card by card.
-  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
-  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
-  - paragraph: The weekly reports and the manager pages stay in the menu.
-- alert
-- 'dialog "Wrapped: Cornerstone League 2025"':
-  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
-  - group "Card 4 of 14":
-    - paragraph: Cornerstone League · 2025
-    - banner:
-      - paragraph: Bad breaks
-      - heading "The breaks went one way" [level=3]
-    - paragraph: "7"
-    - paragraph: Woody's World
-    - paragraph: bad breaks, the most in the league
-    - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
-    - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
-  - list "Cards":
-    - 'listitem "Card 1: done"'
-    - 'listitem "Card 2: done"'
-    - 'listitem "Card 3: done"'
-    - 'listitem "Card 4: now"'
-    - 'listitem "Card 5: to come"'
-    - 'listitem "Card 6: to come"'
-    - 'listitem "Card 7: to come"'
-    - 'listitem "Card 8: to come"'
-    - 'listitem "Card 9: to come"'
-    - 'listitem "Card 10: to come"'
-    - 'listitem "Card 11: to come"'
-    - 'listitem "Card 12: to come"'
-    - 'listitem "Card 13: to come"'
-    - 'listitem "Card 14: to come"'
-  - button "Close"
-  - button "Back"
-  - button "Next card"
-  - paragraph: The breaks went one way
-ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 44 lines
-$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"]:not(:has(.wr-chance, .wr-chance-plot, .wr-chance-pct))'
-ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"]:not(:has(.wr-chance, .wr-chance-plot, .wr-chance-pct)) is visible
-$ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/evidence/AT-6/card-4-final.aria.txt
-ok: wrote the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-6/card-4-final.aria.txt (44 lines)
-$ bin/verify browser screenshot --path .scratch/wrapped-league-cards/evidence/AT-6/card-4-final.png
-ok: wrote a 390x660 shot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-6/card-4-final.png
+  - paragraph: The lead that slipped away
+ok: the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league has 44 lines
+$ bin/verify browser screenshot --rest --path .scratch/wrapped-league-cards/evidence/AT-6/card-4.png
+ok: wrote a 390x660 shot of http://127.0.0.1:49820/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-6/card-4.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/evidence/AT-6/card-4.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:49820/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-6/card-4.aria.txt (44 lines)
 $ bin/verify browser close
-ok: closed the webkit session at http://127.0.0.1:65014/?wrapped=league
+ok: closed the webkit session at http://127.0.0.1:49820/?wrapped=league

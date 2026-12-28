@@ -1,4 +1,4 @@
-$ jq '{league_card_count: (.league.cards | length), order: [.league.cards[].id]}' .scratch/wrapped-league-cards/evidence/AT-5/wrapped-L5.json
+$ jq '{league_card_count: (.league.cards | length), order: [.league.cards[].id]}' .scratch/wrapped-league-cards/evidence/AT-5/wrapped.json
 --- stdout
 {
   "league_card_count": 14,

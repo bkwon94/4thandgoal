@@ -1,5 +1,0 @@
-$ diff -s packages/wrapped/site/fixtures/cpc-2025.json .scratch/wrapped-league-cards/evidence/AT-5/wrapped-L5.json
---- stdout
-Files packages/wrapped/site/fixtures/cpc-2025.json and .scratch/wrapped-league-cards/evidence/AT-5/wrapped-L5.json are identical
---- stderr
-exit code: 0

@@ -1,0 +1,7 @@
+$ sh -c 't=$(jq -r '\''.league.cards[] | select(.id == "L4") | .text'\'' .scratch/wrapped-league-cards/evidence/AT-5/wrapped.json); printf '\''L4 text: %s\n'\'' "$t"; printf '\''weeks named: '\''; printf '\''%s'\'' "$t" | grep -oiE '\''week[s]? [0-9]+'\'' | tr '\''\n'\'' '\'','\'' ; echo; printf '\''count of week names: %s\n'\'' "$(printf '\''%s'\'' "$t" | grep -oiE '\''week'\'' | wc -l | tr -d '\'' '\'')"'
+--- stdout
+L4 text: Pukachu led by 16.7 at the Sunday 4:05 pm kickoff. They lost by 0.72.
+weeks named: 
+count of week names: 0
+--- stderr
+exit code: 0

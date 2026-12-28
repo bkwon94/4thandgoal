@@ -1,4 +1,3 @@
-$ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/evidence/AT-7/card-5.aria.txt
 - banner:
   - link "Cornerstone Fantasy Football League":
     - /url: /
@@ -18,7 +17,7 @@ $ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/eviden
     - paragraph: Cornerstone League · 2025
     - banner:
       - paragraph: Upsets
-      - heading "When the projections lost" [level=3]
+      - heading "The night the projections broke" [level=3]
     - paragraph: TOP HEAVY
     - paragraph: "6"
     - paragraph: upset wins as the underdog
@@ -28,7 +27,7 @@ $ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/eviden
     - paragraph: "One bar per upset. Height: projection gap."
     - img "6 upset wins, one bar each"
     - img "5 upset losses, one bar each"
-    - paragraph: "33 upsets in all. The biggest: Hooked on BoNix over Woody's World."
+    - paragraph: 33 upsets in all. Hooked on BoNix beat Woody's World 101.52 to 101.38.
   - list "Cards":
     - 'listitem "Card 1: done"'
     - 'listitem "Card 2: done"'
@@ -47,4 +46,4 @@ $ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/eviden
   - button "Close"
   - button "Back"
   - button "Next card"
-  - paragraph: When the projections lost
+  - paragraph: The night the projections broke

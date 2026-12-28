@@ -1,4 +1,3 @@
-$ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/evidence/AT-6/card-4.aria.txt
 - banner:
   - link "Cornerstone Fantasy Football League":
     - /url: /
@@ -18,12 +17,12 @@ $ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/eviden
     - paragraph: Cornerstone League · 2025
     - banner:
       - paragraph: Bad breaks
-      - heading "The breaks went one way" [level=3]
+      - heading "The lead that slipped away" [level=3]
     - paragraph: "7"
     - paragraph: Woody's World
     - paragraph: bad breaks, the most in the league
     - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
-    - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
+    - paragraph: Pukachu led by 16.7 at the Sunday 4:05 pm kickoff. They lost by 0.72.
   - list "Cards":
     - 'listitem "Card 1: done"'
     - 'listitem "Card 2: done"'
@@ -42,4 +41,4 @@ $ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/eviden
   - button "Close"
   - button "Back"
   - button "Next card"
-  - paragraph: The breaks went one way
+  - paragraph: The lead that slipped away
