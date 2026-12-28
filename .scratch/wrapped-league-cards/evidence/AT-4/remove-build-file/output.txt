@@ -1,0 +1,4 @@
+$ rm clients/norcal/build/2026/wrapped-facts.json
+--- stdout
+--- stderr
+exit code: 0

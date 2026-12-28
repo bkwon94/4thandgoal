@@ -36,7 +36,7 @@ export function Hero({ className, children }: { className?: string; children: Re
   );
 }
 
-function Roll({ value, at, className }: { value: string; at: number; className?: string }) {
+export function Roll({ value, at, className }: { value: string; at: number; className?: string }) {
   const digits = [...value];
   return (
     <span className={`wr-roll ${className ?? ""}`} style={{ "--d": `${at}ms` } as CSSProperties}>
@@ -168,9 +168,17 @@ export function Versus({
           {...m(index === 0 ? "left" : "right", at)}
         >
           {side.lead}
-          <p className="wr-vs-name">{side.name}</p>
-          <p className="wr-vs-value">{side.value}</p>
-          {side.note ? <p className="wr-vs-note">{side.note}</p> : null}
+          <p className="wr-vs-name" data-block="hero">
+            {side.name}
+          </p>
+          <p className="wr-vs-value" data-block="hero">
+            {side.value}
+          </p>
+          {side.note ? (
+            <p className="wr-vs-note" data-block="hero">
+              {side.note}
+            </p>
+          ) : null}
           {side.extra}
         </div>
       ))}
@@ -641,25 +649,37 @@ export function PlayerHero({
   );
 }
 
+const COUNT_INSIDE = 24;
+
 export function LeagueBars({
   values,
   yours,
   average,
   show,
+  counted = false,
 }: {
   values: { roster_id: number; value: number }[];
   yours: number | null;
   average: number;
   show: (value: number) => string;
+  counted?: boolean;
 }) {
   const bars = values.toSorted((a, b) => b.value - a.value || a.roster_id - b.roster_id);
   const all = [0, average, ...bars.map((bar) => bar.value)];
   const [low, high] = [Math.min(...all), Math.max(...all)];
   const at = (value: number) => ((value - low) / (high - low || 1)) * 100;
+  const counts = counted ? ` Their counts: ${bars.map((bar) => bar.value).join(", ")}.` : "";
+  const below = counted
+    ? Math.max(
+        0,
+        bars.findIndex((bar) => bar.value < average),
+      )
+    : 0;
   return (
     <figure
       className="wr-league"
-      aria-label={`Each bar is one manager, high to low. League average ${show(average)}.`}
+      data-counted={counted || undefined}
+      aria-label={`Each bar is one manager, high to low.${counts} League average ${show(average)}.`}
     >
       <div className="wr-league-plot" aria-hidden style={{ "--n": bars.length } as CSSProperties}>
         {bars.map((bar, index) => (
@@ -672,13 +692,42 @@ export function LeagueBars({
               bottom: `${Math.min(at(0), at(bar.value))}%`,
               height: `max(3px, ${Math.abs(at(bar.value) - at(0))}%)`,
             } as CSSProperties)}
-          />
+          >
+            {counted ? (
+              <span
+                className="wr-league-count"
+                data-out={at(bar.value) - at(0) < COUNT_INSIDE || undefined}
+                {...m("fade", 1500 + index * 60)}
+              >
+                {bar.value}
+              </span>
+            ) : null}
+          </span>
         ))}
-        <span className="wr-league-avg" {...m("fade", 1800, { bottom: `${at(average)}%` })} />
+        <span
+          className="wr-league-avg"
+          {...m("fade", 1800, {
+            bottom: `${at(average)}%`,
+            left: below > 0 ? `calc(${below} * 100% / var(--n))` : undefined,
+          })}
+        />
+        {counted ? (
+          <span
+            className="wr-league-avg-key"
+            {...m("fade", 1800, {
+              bottom: `${at(average)}%`,
+              width: `max(calc(${bars.length - below} * 100% / var(--n)), 7em)`,
+            })}
+          >
+            League average {show(average)}
+          </span>
+        ) : null}
       </div>
-      <figcaption className="wr-league-key" {...m("fade", 1800)}>
-        Each bar is one manager. The line is the league average, {show(average)}.
-      </figcaption>
+      {counted ? null : (
+        <figcaption className="wr-league-key" {...m("fade", 1800)}>
+          Each bar is one manager. The line is the league average, {show(average)}.
+        </figcaption>
+      )}
     </figure>
   );
 }

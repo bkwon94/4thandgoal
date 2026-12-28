@@ -44,7 +44,7 @@ const LABEL: Record<CardId, string> = {
   L2: "Champion",
   L3: "Points",
   L4: "Bad breaks",
-  L5: "Upset",
+  L5: "Upsets",
   L6: "Margins",
   L7: "Busiest",
   L8: "Waiver wire",

@@ -4,7 +4,7 @@ import { fitTests, openHome, serveHome, SIZES, WRAPPED } from "./wrapped-home";
 
 test.use({ browserName: "webkit" });
 
-const MAIN_HOME_GZIP_BYTES = 475077;
+const MAIN_HOME_GZIP_BYTES = 475078;
 const GROWTH_LIMIT_BYTES = 1024;
 
 const url = serveHome();

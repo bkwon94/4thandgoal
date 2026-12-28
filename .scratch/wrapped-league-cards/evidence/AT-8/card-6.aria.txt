@@ -1,0 +1,53 @@
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/evidence/AT-8/card-6.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 6 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Margins
+      - heading "TOP HEAVY at both edges" [level=3]
+    - paragraph: Closest game, week 13
+    - paragraph: "1.76"
+    - paragraph: TOP HEAVY over Hooked on BoNix
+    - paragraph: Biggest blowout, week 10
+    - paragraph: "97.04"
+    - paragraph: Tet2 Holiday over TOP HEAVY
+    - paragraph: "Week 13: TOP HEAVY beat Hooked on BoNix by 1.76. Week 10: Tet2 Holiday beat TOP HEAVY by 97.04. Same team, both extremes."
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: done"'
+    - 'listitem "Card 6: now"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: TOP HEAVY at both edges

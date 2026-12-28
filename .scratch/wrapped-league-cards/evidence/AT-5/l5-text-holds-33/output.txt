@@ -1,0 +1,5 @@
+$ sh -c 'jq -r '\''.league.cards[] | select(.id == "L5") | .text'\'' .scratch/wrapped-league-cards/evidence/AT-5/wrapped.json | grep -wo 33'
+--- stdout
+33
+--- stderr
+exit code: 0

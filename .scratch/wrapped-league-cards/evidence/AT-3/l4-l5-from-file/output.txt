@@ -1,0 +1,27 @@
+$ jq '.league | {l4_team_count: (.bad_breaks.teams | length), l4_order: [.bad_breaks.teams[] | "\(.team.team) \(.count)"], l4_leader: .bad_breaks.team.team, l4_leader_count: .bad_breaks.count, l5_count: .upsets.count, l5_left: "\(.upsets.wins.team.team) \(.upsets.wins.count)", l5_right: "\(.upsets.losses.team.team) \(.upsets.losses.count)", l5_biggest: (.upsets.biggest | "week \(.week), \(.underdog.team) beat \(.favorite.team) \(.score) to \(.opponent_score)")}' .scratch/wrapped-league-cards/evidence/AT-3/wrapped-facts.json
+--- stdout
+{
+  "l4_team_count": 12,
+  "l4_order": [
+    "Teez Nuts 7",
+    "Bo Girds 7",
+    "Omarion Himpton 6",
+    "The Blue Tent 5",
+    "NFC Least 5",
+    "Immaculate Concepcion 4",
+    "Chili's Baby Back Gibbs 4",
+    "Unsolicited Dak Picks 4",
+    "💿 🐑 3",
+    "Nico Collinsizer 3",
+    "Bengals Buddies 2",
+    "Lil Fridge 1"
+  ],
+  "l4_leader": "Teez Nuts",
+  "l4_leader_count": 7,
+  "l5_count": 33,
+  "l5_left": "Bengals Buddies 8",
+  "l5_right": "Bo Girds 6",
+  "l5_biggest": "week 8, Immaculate Concepcion beat Bo Girds 118.89 to 88.2"
+}
+--- stderr
+exit code: 0

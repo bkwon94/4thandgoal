@@ -354,6 +354,8 @@ describe("CardView", () => {
       expect(bars).toHaveLength(card.data.league.length);
       expect(bars.filter((bar) => bar.getAttribute("data-yours") === "true")).toHaveLength(1);
       expect(container.querySelector(".wr-league-avg")).not.toBeNull();
+      expect(container.querySelectorAll(".wr-league-count")).toHaveLength(0);
+      expect(container.querySelector(".wr-league-key")!.textContent).toContain("league average");
       unmount();
     }
   });
@@ -418,14 +420,69 @@ describe("CardView", () => {
     expect(faults).toEqual([]);
   });
 
-  it("never shows the game of the upset or of the bad breaks chart as the closest game", () => {
+  it("never shows the game of the biggest upset or of the worst bad break as the closest game", () => {
     const byId = Object.fromEntries(wrapped.league.cards.map((card) => [card.id, card]));
     const [l4, l5, l6] = [byId.L4, byId.L5, byId.L6];
     if (l4?.id !== "L4" || l5?.id !== "L5" || l6?.id !== "L6")
       throw new Error("no L4, L5, or L6 card");
     const closest = `${l6.data.closest.week} ${l6.data.closest.winner.roster_id}`;
     expect(closest).not.toBe(`${l4.data.worst.week} ${l4.data.worst.opponent.roster_id}`);
-    expect(closest).not.toBe(`${l5.data.week} ${l5.data.underdog.roster_id}`);
+    expect(closest).not.toBe(`${l5.data.biggest.week} ${l5.data.biggest.underdog.roster_id}`);
+    expect([l6.data.closest.week, l6.data.closest.margin]).toEqual([13, 1.76]);
+  });
+
+  it("draws one bar per team on the bad breaks card and lights only the bar of the leader", () => {
+    const card = wrapped.league.cards.find((each) => each.id === "L4")!;
+    const { container } = renderCard(wrapped.league, card);
+    const bars = [...container.querySelectorAll(".wr-league-bar")];
+    expect(bars).toHaveLength(12);
+    expect(bars.filter((bar) => bar.getAttribute("data-yours") === "true")).toHaveLength(1);
+    expect(bars[0]!.getAttribute("data-yours")).toBe("true");
+    const hero = container.querySelector('[data-block="hero"]')!.textContent;
+    expect(hero).toContain("7");
+    expect(hero).toContain("Woody's World");
+    expect(hero).toContain("bad breaks, the most in the league");
+    expect(bars.map((bar) => bar.querySelector(".wr-league-count")?.textContent)).toEqual([
+      "7",
+      "6",
+      "6",
+      "5",
+      "5",
+      "5",
+      "4",
+      "4",
+      "3",
+      "3",
+      "3",
+      "2",
+    ]);
+    const plot = container.querySelector('[data-block="visual"] .wr-league-plot')!;
+    expect(plot.querySelector(".wr-league-avg-key")!.textContent).toBe("League average 4.42");
+    expect(container.querySelector(".wr-league-key")).toBeNull();
+    expect(container.textContent).not.toContain("%");
+    expect(container.querySelector(".wr-label")!.textContent).toBe("Bad breaks");
+  });
+
+  it("shows the most upset wins against the most upset losses, with one mark per upset", () => {
+    const card = wrapped.league.cards.find((each) => each.id === "L5")!;
+    const { container } = renderCard(wrapped.league, card);
+    const visual = container.querySelector('[data-block="visual"]')!;
+    const groups = [...visual.querySelectorAll(".wr-marks")];
+    const sides = [...container.querySelectorAll(".wr-vs-side")].map((side, index) => ({
+      name: side.querySelector(".wr-vs-name")!.textContent,
+      value: side.querySelector(".wr-vs-value")!.textContent,
+      marks: groups[index]!.querySelectorAll("[data-mark]").length,
+    }));
+    expect(sides).toEqual([
+      { name: "TOP HEAVY", value: "6", marks: 6 },
+      { name: "Woody's World", value: "5", marks: 5 },
+    ]);
+    expect(container.querySelectorAll('[data-block="visual"]')).toHaveLength(1);
+    expect(visual.querySelector(".wr-marks-key")!.textContent).toBe(
+      "One bar per upset. Height: projection gap.",
+    );
+    expect(container.querySelector(".wr-label")!.textContent).toBe("Upsets");
+    expect(container.querySelector(".wr-shot, img")).toBeNull();
   });
 
   it("gives the starter points of the most valuable player only under that player", () => {

@@ -1,0 +1,31 @@
+$ uv run --exact --package cornerstone python -c 'from functools import partial; from pathlib import Path; from cornerstone.cli import find_root; from cornerstone.value_models import VALUE_MODELS; from cornerstone.pipeline import _wrapped_season; from league.client import load_client; from league.paths import provider_cache_dir, nflverse_cache_dir, nfl_dir; from league.provider.sleeper import SleeperProvider; from wrapped.kickoff import fetch_kickoffs; from wrapped.league_facts import upset_counts; root = find_root(Path.cwd()); p = SleeperProvider(provider_cache_dir(nfl_dir(root))); client = load_client(root, '\''norcal'\'', None, p.fetch_settings, VALUE_MODELS); season = _wrapped_season(2026, client, p.fetch_season, partial(fetch_kickoffs, nflverse_cache_dir(nfl_dir(root)))); wins, lost = upset_counts(season); print('\''Upset losses as the favorite, per team:'\''); [print(season.teams[r].team, len(g), '\''sum of gaps'\'', round(sum(x.gap for x in g), 2)) for r, g in sorted(lost.items(), key=lambda kv: -len(kv[1]))]; print('\''Teams with 4 upset losses:'\'', sum(1 for g in lost.values() if len(g) == 4)); print('\''Upset wins, per team:'\''); [print(season.teams[r].team, len(g)) for r, g in sorted(wins.items(), key=lambda kv: -len(kv[1]))]'
+--- stdout
+Upset losses as the favorite, per team:
+BobBuckstein 4 sum of gaps 19.99
+Hock Tua 💦 4 sum of gaps 43.02
+kaiedmonds 4 sum of gaps 32.85
+Breece Mode 4 sum of gaps 38.74
+VarsityBlue2 3 sum of gaps 57.67
+Bo Girds 3 sum of gaps 45.7
+puurdygood 2 sum of gaps 21.42
+The Mean Machine 2 sum of gaps 7.14
+Skol Daddy 2 sum of gaps 19.5
+Davlionman 2 sum of gaps 11.38
+Mitseeker5000 1 sum of gaps 13.43
+The Dart Side 1 sum of gaps 3.33
+Teams with 4 upset losses: 4
+Upset wins, per team:
+puurdygood 6
+VarsityBlue2 4
+Skol Daddy 4
+Bo Girds 4
+Davlionman 4
+BobBuckstein 3
+kaiedmonds 3
+Mitseeker5000 2
+The Dart Side 2
+The Mean Machine 0
+Hock Tua 💦 0
+Breece Mode 0
+--- stderr
+exit code: 0

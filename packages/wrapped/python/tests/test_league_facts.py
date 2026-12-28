@@ -22,7 +22,8 @@ from wrapped.league_facts import (
     projections,
     season_numbers,
     trades,
-    upset,
+    upset_counts,
+    upsets,
     waiver_wire,
     worst_key,
 )
@@ -65,24 +66,124 @@ def test_the_points_card_names_the_most_and_least_for_and_the_most_against(seaso
     assert (card.most_against.team.manager, card.most_against.points) == ("markim93", 1526.04)
 
 
-def test_the_bad_breaks_card_counts_losses_and_keys_each_kind(season: Season):
+def _with_score(season: Season, week: int, roster_id: int, score: float) -> Season:
+    past = season.history.weeks[week]
+    weeks = {**season.history.weeks, week: past.model_copy(update={"scores": {**past.scores, roster_id: score}})}
+    return season.model_copy(update={"history": season.history.model_copy(update={"weeks": weeks})})
+
+
+def _with_projection(season: Season, week: int, roster_id: int, factor: float) -> Season:
+    past = season.history.weeks[week]
+    projections = {**past.projections}
+    for pid in past.starters.get(roster_id, []):
+        projections[pid] = projections.get(pid, 0.0) * factor
+    weeks = {**season.history.weeks, week: past.model_copy(update={"projections": projections})}
+    return season.model_copy(update={"history": season.history.model_copy(update={"weeks": weeks})})
+
+
+def _roster(season: Season, manager: str) -> int:
+    return next(rid for rid, team in season.teams.items() if team.manager == manager)
+
+
+def test_the_bad_breaks_card_counts_the_losses_with_a_bad_break_of_each_team_from_high_to_low(season: Season):
+    card = bad_breaks(season)
+    assert card is not None
+    assert [(row.team.team, row.count) for row in card.teams] == [
+        ("Woody's World", 7), ("Mr. Steinfeld & Sons", 6), ("Super Lamario Bros", 6), ("Pukachu", 5),
+        ("toot toot", 5), ("Worst Chase Scenario", 5), ("Hooked on BoNix", 4), ("Tet2 Holiday", 4),
+        ("To Infinity and Bijan", 3), ("Lieutenant Dan's Legs", 3), ("Lil Fridge", 3), ("TOP HEAVY", 2)]
+    assert [row.losses for row in card.teams] == [8, 6, 7, 5, 9, 9, 9, 6, 6, 7, 6, 6]
+    assert sum(row.count for row in card.teams) == 53
+
+
+def test_the_bad_breaks_card_lights_the_leader_and_keys_each_kind(season: Season):
     card = bad_breaks(season)
     assert card is not None
     assert (card.team.manager, card.count) == ("dkim475", 7)
     assert [(k.kind, k.count) for k in card.key] == [
         ("one_score_loss", 1), ("collapse", 1), ("lost_as_favorite", 5), ("above_median_loss", 2), ("early_exit", 1)]
+
+
+def test_the_worst_bad_break_has_the_most_kinds_then_the_smallest_margin(season: Season):
+    card = bad_breaks(season)
+    assert card is not None
     assert (card.worst.week, card.worst.team.manager, card.worst.opponent.manager) == (12, "tjhong0104", "steveekimm")
+    assert (card.worst.score, card.worst.opponent_score) == (99.64, 100.36)
     assert card.worst.kinds == ["one_score_loss", "collapse", "lost_as_favorite"]
     assert not card.worst.won
 
 
-def test_the_upset_of_the_year_has_the_largest_gap_of_projections(season: Season):
-    card = upset(season)
+def test_a_tie_for_the_most_bad_breaks_goes_to_the_team_with_fewer_losses(season: Season):
+    woody_wins_week_2 = _with_score(season, 2, _roster(season, "dkim475"), 130.0)
+    card = bad_breaks(woody_wins_week_2)
     assert card is not None
-    assert (card.week, card.underdog.manager, card.favorite.manager) == (9, "bjpicard96", "dkim475")
-    assert (card.score, card.opponent_score, card.gap, card.upsets) == (101.52, 101.38, 29.94, 33)
-    assert card.hero is not None
-    assert (card.hero.player.name, card.hero.points, card.hero.above_average) == ("Drake London", 34.3, 17.97)
+    assert [(row.team.team, row.count, row.losses) for row in card.teams[:4]] == [
+        ("toot toot", 6, 10), ("Mr. Steinfeld & Sons", 6, 6), ("Super Lamario Bros", 6, 7), ("Woody's World", 6, 7)]
+    assert (card.team.team, card.count) == ("Mr. Steinfeld & Sons", 6)
+
+
+def test_a_tie_for_the_most_bad_breaks_at_the_same_losses_goes_to_the_lower_roster_id(season: Season):
+    changed = _with_score(season, 2, _roster(season, "dkim475"), 130.0)
+    changed = _with_score(changed, 3, _roster(season, "justinjjoo"), 100.0)
+    card = bad_breaks(changed)
+    assert card is not None
+    tied = [(row.team.team, row.team.roster_id, row.losses) for row in card.teams if row.count == 6]
+    assert tied == [("toot toot", 3, 10), ("Super Lamario Bros", 6, 7), ("Woody's World", 9, 7)]
+    assert card.team.team == "Super Lamario Bros"
+
+
+def test_the_upsets_card_counts_33_upsets_and_the_upsets_of_each_side(season: Season):
+    card = upsets(season)
+    assert card is not None
+    assert card.count == 33
+    assert (card.wins.team.team, card.wins.count) == ("TOP HEAVY", 6)
+    assert (card.losses.team.team, card.losses.count) == ("Woody's World", 5)
+    assert [(g.week, g.gap) for g in card.losses.games] == [(2, 5.12), (9, 29.94), (11, 18.67), (12, 1.39), (13, 9.93)]
+    assert len(card.wins.games) == 6
+
+
+def test_the_upset_wins_and_losses_of_each_team_match_the_plan(season: Season):
+    wins, lost = upset_counts(season)
+    by_team = {season.teams[rid].team: (len(wins[rid]), len(lost[rid])) for rid in season.teams}
+    assert by_team == {
+        "TOP HEAVY": (6, 0), "Hooked on BoNix": (5, 3), "Lieutenant Dan's Legs": (4, 1), "toot toot": (3, 1),
+        "Worst Chase Scenario": (3, 2), "Lil Fridge": (3, 3), "Mr. Steinfeld & Sons": (2, 3),
+        "Super Lamario Bros": (2, 5), "Tet2 Holiday": (2, 4), "Woody's World": (2, 5), "To Infinity and Bijan": (1, 2),
+        "Pukachu": (0, 4)}
+
+
+def test_a_tie_on_the_side_of_the_upset_losses_goes_to_the_larger_sum_of_the_projection_gaps(season: Season):
+    _, lost = upset_counts(season)
+    woody, lamario = _roster(season, "dkim475"), _roster(season, "bkwon")
+    assert (len(lost[woody]), len(lost[lamario])) == (5, 5)
+    assert (round(sum(g.gap for g in lost[woody]), 2), round(sum(g.gap for g in lost[lamario]), 2)) == (65.05, 46.95)
+    card = upsets(season)
+    assert card is not None and card.losses.team.roster_id == woody
+
+
+def test_when_one_team_leads_both_sides_the_right_side_takes_the_next_team(season: Season):
+    top = _roster(season, "steveekimm")
+    changed = season
+    for number in season.regular_weeks():
+        past = season.history.weeks[number]
+        opponent = next((b if a == top else a for a, b in past.pairs if top in (a, b)), None)
+        if opponent is not None and past.scores[top] < past.scores[opponent]:
+            changed = _with_projection(changed, number, top, 3.0)
+    wins, lost = upset_counts(changed)
+    assert (len(wins[top]), len(lost[top])) == (6, 6)
+    card = upsets(changed)
+    assert card is not None
+    assert (card.wins.team.team, card.wins.count) == ("TOP HEAVY", 6)
+    assert (card.losses.team.team, card.losses.count) == ("Woody's World", 5)
+
+
+def test_the_biggest_upset_has_the_largest_gap_of_projections(season: Season):
+    card = upsets(season)
+    assert card is not None
+    big = card.biggest
+    assert (big.week, big.underdog.manager, big.favorite.manager) == (9, "bjpicard96", "dkim475")
+    assert (big.score, big.opponent_score, big.gap) == (101.52, 101.38, 29.94)
+    assert (big.underdog_projection, big.favorite_projection) == (93.33, 123.27)
 
 
 def test_the_margins_card_has_the_closest_game_and_the_biggest_blowout(season: Season):
@@ -91,22 +192,24 @@ def test_the_margins_card_has_the_closest_game_and_the_biggest_blowout(season: S
     assert (card.biggest.week, card.biggest.winner.manager, card.biggest.margin) == (10, "jkwak03", 97.04)
 
 
-def test_the_margins_card_takes_the_next_closest_game_when_the_closest_is_the_upset(season: Season):
-    shown = upset(season)
+def test_the_margins_card_takes_the_next_closest_game_when_the_closest_is_the_biggest_upset(season: Season):
+    shown = upsets(season)
     assert shown is not None
-    card = margins(season, [(shown.week, shown.underdog.roster_id)])
+    card = margins(season, [(shown.biggest.week, shown.biggest.underdog.roster_id)])
     assert (card.closest.week, card.closest.winner.roster_id, card.closest.loser.roster_id) == (12, 10, 1)
     assert card.closest.margin == 0.72
     assert (card.biggest.week, card.biggest.winner.manager, card.biggest.margin) == (10, "jkwak03", 97.04)
 
 
-def test_the_margins_card_never_shows_the_game_of_the_upset_or_of_the_bad_breaks_chart(season: Season):
+def test_the_margins_card_never_shows_the_biggest_upset_or_the_worst_bad_break(season: Season):
     facts = league_facts(season, fees=(50, 25))
-    assert facts.upset is not None and facts.bad_breaks is not None
-    worst = facts.bad_breaks.worst
-    shown = {(facts.upset.week, facts.upset.underdog.roster_id), (worst.week, worst.opponent.roster_id)}
+    assert facts.upsets is not None and facts.bad_breaks is not None
+    worst, big = facts.bad_breaks.worst, facts.upsets.biggest
+    shown = {(big.week, big.underdog.roster_id), (worst.week, worst.opponent.roster_id)}
     closest = facts.margins.closest
     assert (closest.week, closest.winner.roster_id) not in shown
+    assert (closest.week, closest.winner.team, closest.loser.team, closest.margin) == (
+        13, "TOP HEAVY", "Hooked on BoNix", 1.76)
 
 
 def test_the_busiest_card_ranks_the_transaction_count_with_each_drop(season: Season):
@@ -241,3 +344,16 @@ def test_the_card_lines_give_one_line_per_card_in_deck_order(season: Season):
     assert "Tet2 Holiday (jkwak03), seed 3, week 17, Tet2 Holiday (jkwak03) beat Pukachu (tjhong0104) 143.92 to 80.04" \
         in lines[1]
     assert "the most points for are 1622.80 by Pukachu (tjhong0104)" in lines[2]
+
+
+def test_the_card_lines_of_l4_and_l5_give_each_team_the_leaders_and_the_two_games(season: Season):
+    lines = card_lines(league_facts(season, fees=(50, 25)))
+    assert lines[3] == (
+        "L4 Bad breaks: Woody's World 7, Mr. Steinfeld & Sons 6, Super Lamario Bros 6, Pukachu 5, toot toot 5, "
+        "Worst Chase Scenario 5, Hooked on BoNix 4, Tet2 Holiday 4, To Infinity and Bijan 3, Lieutenant Dan's Legs 3, "
+        "Lil Fridge 3, TOP HEAVY 2. The leader is Woody's World (dkim475) with 7. The worst is week 12, Pukachu "
+        "(tjhong0104) lost to TOP HEAVY (steveekimm) 99.64 to 100.36 (one_score_loss, collapse, lost_as_favorite).")
+    assert lines[4] == (
+        "L5 Upsets: 33 upsets. The most upset wins: TOP HEAVY (steveekimm) with 6. The most upset losses as the "
+        "favorite: Woody's World (dkim475) with 5. The biggest upset: week 9, Hooked on BoNix (bjpicard96) beat "
+        "Woody's World (dkim475) 101.52 to 101.38, with projections of 93.33 to 123.27.")

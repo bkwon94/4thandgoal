@@ -1,0 +1,23 @@
+$ jq '{league_card_count: (.league.cards | length), order: [.league.cards[].id]}' .scratch/wrapped-league-cards/evidence/AT-5/wrapped.json
+--- stdout
+{
+  "league_card_count": 14,
+  "order": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9",
+    "L10",
+    "L11",
+    "L12",
+    "L14",
+    "L13"
+  ]
+}
+--- stderr
+exit code: 0

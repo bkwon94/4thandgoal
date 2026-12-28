@@ -1,0 +1,16 @@
+$ jq -r '. as $r | .league.bad_breaks.teams[] | . as $t | ($r.managers | to_entries[] | select(.value.team.roster_id == $t.team.roster_id) | .value.bad_breaks.count) as $m6 | "\($t.team.team): L4 count \($t.count), M6 count \($m6), equal \($t.count == $m6)"' .scratch/wrapped-league-cards/evidence/AT-1/wrapped-facts.json
+--- stdout
+Woody's World: L4 count 7, M6 count 7, equal true
+Mr. Steinfeld & Sons: L4 count 6, M6 count 6, equal true
+Super Lamario Bros: L4 count 6, M6 count 6, equal true
+Pukachu: L4 count 5, M6 count 5, equal true
+toot toot: L4 count 5, M6 count 5, equal true
+Worst Chase Scenario: L4 count 5, M6 count 5, equal true
+Hooked on BoNix: L4 count 4, M6 count 4, equal true
+Tet2 Holiday: L4 count 4, M6 count 4, equal true
+To Infinity and Bijan: L4 count 3, M6 count 3, equal true
+Lieutenant Dan's Legs: L4 count 3, M6 count 3, equal true
+Lil Fridge: L4 count 3, M6 count 3, equal true
+TOP HEAVY: L4 count 2, M6 count 2, equal true
+--- stderr
+exit code: 0

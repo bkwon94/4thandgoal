@@ -27,3 +27,4 @@ Accuracy is the first rule. A plain sentence is better than a wrong one.
 21. The card "The awards" leads in to a list of titles that the page shows below it. Write the lead-in only, as a short beat in the voice that hands out the awards. Name no team and no title.
 22. A clock time never stands alone. A title holds no clock time: it says what happened in that game, in your own words. In the text, a clock time comes with its kickoff in the same sentence, such as "At the Sunday 4:25 pm kickoff, they led by 30.1." Never write "Week 8, 4:25".
 23. On the card "Your luck", the text says "Wins if you played everyone" with the wins of fact M5.everyone, such as "You won 6. Wins if you played everyone: 7.91." Cite M5.everyone for that sentence.
+24. On the card "Upsets", one sentence of the text gives the count of upsets of the season, such as "33 upsets in all." Cite L5.upset.count for that sentence.

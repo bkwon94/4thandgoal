@@ -1,0 +1,20 @@
+$ jq .league.margins.closest .scratch/wrapped-league-cards/evidence/AT-2/wrapped-facts.json
+--- stdout
+{
+  "week": 13,
+  "winner": {
+    "roster_id": 10,
+    "team": "TOP HEAVY",
+    "manager": "steveekimm"
+  },
+  "loser": {
+    "roster_id": 7,
+    "team": "Hooked on BoNix",
+    "manager": "bjpicard96"
+  },
+  "winner_score": 89.2,
+  "loser_score": 87.44,
+  "margin": 1.76
+}
+--- stderr
+exit code: 0

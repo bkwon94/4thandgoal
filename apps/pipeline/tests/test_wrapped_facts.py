@@ -44,6 +44,8 @@ def test_the_wrapped_facts_command_writes_the_facts_and_prints_one_line_per_card
     assert len(written["managers"]) == 12
     assert written["managers"]["9"]["team"]["manager"] == "dkim475"
     assert written["managers"]["9"]["bad_breaks"]["count"] == 7
+    assert {row["team"]["roster_id"]: row["count"] for row in league["bad_breaks"]["teams"]} == {
+        int(rid): manager["bad_breaks"]["count"] for rid, manager in written["managers"].items()}
     assert league["champion"]["final"]["winner"]["team"] == "Tet2 Holiday"
     assert [fee["amount"] for fee in league["bottom"]["fees"]] == [50, 25]
     assert not (tmp_path / "clients" / "cpc" / "data" / "2025").exists()

@@ -1,0 +1,69 @@
+$ jq '.league.upsets | {count, left: {team: .wins.team.team, count: .wins.count}, right: {team: .losses.team.team, count: .losses.count, games: [.losses.games[] | {week, opponent: .opponent.team, gap}], gaps: [.losses.games[].gap], gap_count: (.losses.games | length), gap_sum: ([.losses.games[].gap] | add * 100 | round / 100)}, biggest}' .scratch/wrapped-league-cards/evidence/AT-2/wrapped-facts.json
+--- stdout
+{
+  "count": 33,
+  "left": {
+    "team": "TOP HEAVY",
+    "count": 6
+  },
+  "right": {
+    "team": "Woody's World",
+    "count": 5,
+    "games": [
+      {
+        "week": 2,
+        "opponent": "toot toot",
+        "gap": 5.12
+      },
+      {
+        "week": 9,
+        "opponent": "Hooked on BoNix",
+        "gap": 29.94
+      },
+      {
+        "week": 11,
+        "opponent": "Lieutenant Dan's Legs",
+        "gap": 18.67
+      },
+      {
+        "week": 12,
+        "opponent": "Lil Fridge",
+        "gap": 1.39
+      },
+      {
+        "week": 13,
+        "opponent": "toot toot",
+        "gap": 9.93
+      }
+    ],
+    "gaps": [
+      5.12,
+      29.94,
+      18.67,
+      1.39,
+      9.93
+    ],
+    "gap_count": 5,
+    "gap_sum": 65.05
+  },
+  "biggest": {
+    "week": 9,
+    "underdog": {
+      "roster_id": 7,
+      "team": "Hooked on BoNix",
+      "manager": "bjpicard96"
+    },
+    "favorite": {
+      "roster_id": 9,
+      "team": "Woody's World",
+      "manager": "dkim475"
+    },
+    "underdog_projection": 93.33,
+    "favorite_projection": 123.27,
+    "gap": 29.94,
+    "score": 101.52,
+    "opponent_score": 101.38
+  }
+}
+--- stderr
+exit code: 0

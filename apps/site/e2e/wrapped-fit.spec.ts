@@ -139,6 +139,44 @@ function faultsOfCard(): string[] {
       }
     }
   });
+  const id = card.querySelector(".wr-card-in")?.getAttribute("data-id");
+  if (id === "L4" || id === "L5") {
+    const blocks = Object.entries({
+      title: ".wr-head",
+      hero: '[data-block="hero"]',
+      visual: '[data-block="visual"]',
+      text: ".wr-text",
+    }).flatMap(([block, selector]) => {
+      const rects = [...card.querySelectorAll(selector)]
+        .filter(shown)
+        .map((element) => element.getBoundingClientRect());
+      if (rects.length === 0) return [];
+      return [
+        {
+          block,
+          top: Math.min(...rects.map((r) => r.top)),
+          bottom: Math.max(...rects.map((r) => r.bottom)),
+          left: Math.min(...rects.map((r) => r.left)),
+          right: Math.max(...rects.map((r) => r.right)),
+        },
+      ];
+    });
+    if (blocks.length < 4) faults.push(`${id} has ${blocks.length} of the 4 blocks`);
+    blocks.forEach((a, index) => {
+      for (const b of blocks.slice(index + 1)) {
+        const gap = Math.max(
+          b.top - a.bottom,
+          a.top - b.bottom,
+          b.left - a.right,
+          a.left - b.right,
+        );
+        if (gap < 23.5)
+          faults.push(
+            `${id} gap of ${gap.toFixed(1)} px between the ${a.block} and the ${b.block}`,
+          );
+      }
+    });
+  }
   const chrome = [...document.querySelectorAll(".wr-bars, .wr-close")].map((element) =>
     element.getBoundingClientRect(),
   );

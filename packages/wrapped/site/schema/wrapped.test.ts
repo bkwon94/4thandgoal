@@ -30,6 +30,17 @@ describe("wrappedSchema", () => {
     expect(dkim?.cards).toHaveLength(14);
   });
 
+  it("takes the bad breaks of each team on L4 and the two sides of the upsets on L5", () => {
+    const wrapped = wrappedSchema.parse(fixture);
+    const [l4, l5] = wrapped.league.cards.filter((card) => card.id === "L4" || card.id === "L5");
+    if (l4?.id !== "L4" || l5?.id !== "L5") throw new Error("no L4 or L5 card");
+    expect(l4.data.teams.map((row) => row.count)).toEqual([7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2]);
+    expect(l4.data.team.team).toBe("Woody's World");
+    expect([l5.data.count, l5.data.wins.count, l5.data.losses.count]).toEqual([33, 6, 5]);
+    expect(l5.data.losses.games.map((game) => game.gap)).toEqual([5.12, 29.94, 18.67, 1.39, 9.93]);
+    expect(l5.data.biggest.week).toBe(9);
+  });
+
   it("takes the median card and the split record of a season with the median game", () => {
     const deck = wrappedSchema.shape.league.parse({ team: median.team, cards: median.cards });
     expect(deck.cards.map((card) => card.id)).toEqual(["M1", "M15"]);

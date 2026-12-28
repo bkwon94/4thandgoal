@@ -1,0 +1,27 @@
+$ jq '.league.bad_breaks | {leader: .team, count, worst: (.worst | {week, team, opponent, score, opponent_score})}' .scratch/wrapped-league-cards/evidence/AT-1/wrapped-facts.json
+--- stdout
+{
+  "leader": {
+    "roster_id": 9,
+    "team": "Woody's World",
+    "manager": "dkim475"
+  },
+  "count": 7,
+  "worst": {
+    "week": 12,
+    "team": {
+      "roster_id": 1,
+      "team": "Pukachu",
+      "manager": "tjhong0104"
+    },
+    "opponent": {
+      "roster_id": 10,
+      "team": "TOP HEAVY",
+      "manager": "steveekimm"
+    },
+    "score": 99.64,
+    "opponent_score": 100.36
+  }
+}
+--- stderr
+exit code: 0
