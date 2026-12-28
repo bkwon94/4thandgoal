@@ -114,6 +114,7 @@ export function L4({ card }: Props<CardOf<"L4">>) {
           yours={data.team.roster_id}
           average={average}
           show={(value) => value.toFixed(2)}
+          counted
         />
       </div>
     </Hero>
@@ -124,7 +125,7 @@ type UpsetSide = CardOf<"L5">["data"]["wins"];
 
 function upsetMarks(side: UpsetSide, top: number, at: number, label: string) {
   return (
-    <span className="wr-marks" data-block="visual" role="img" aria-label={label}>
+    <span className="wr-marks" role="img" aria-label={label}>
       {side.games.map((game, index) => (
         <i
           key={`${game.week}-${game.opponent.roster_id}`}
@@ -150,19 +151,21 @@ export function L5({ card }: Props<CardOf<"L5">>) {
         value: String(wins.count),
         note: "upset wins as the underdog",
         won: true,
-        extra: upsetMarks(wins, top, 700, `${wins.count} upset wins, one bar each`),
       }}
       right={{
         name: losses.team.team,
         value: String(losses.count),
         note: "upset losses as the favorite",
         won: false,
-        extra: upsetMarks(losses, top, 820, `${losses.count} upset losses, one bar each`),
       }}
     >
-      <p className="wr-marks-key" data-block="visual" {...m("fade", 1500)}>
-        One bar per upset, as tall as its projection gap
-      </p>
+      <div className="wr-upsets" data-block="visual">
+        <p className="wr-marks-key" {...m("fade", 900)}>
+          One bar per upset. Height: projection gap.
+        </p>
+        {upsetMarks(wins, top, 700, `${wins.count} upset wins, one bar each`)}
+        {upsetMarks(losses, top, 820, `${losses.count} upset losses, one bar each`)}
+      </div>
     </Versus>
   );
 }

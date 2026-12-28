@@ -426,6 +426,44 @@
   border-top: 2px dashed var(--fg);
 }
 
+.wr-league[data-counted] .wr-league-bar {
+  z-index: 1;
+}
+
+.wr-league-count {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  left: 0;
+  color: var(--fg);
+  font-size: max(16px, calc(var(--u) * 4.1));
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.wr-league-count[data-out] {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.wr-league-bar[data-yours="true"] .wr-league-count:not([data-out]) {
+  color: var(--bg);
+}
+
+.wr-league-avg-key {
+  position: absolute;
+  right: 0;
+  z-index: 2;
+  margin-bottom: 6px;
+  font-size: max(16px, calc(var(--u) * 4.1));
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .wr-league-key {
   font-size: var(--t-small);
   font-weight: 500;
@@ -502,18 +540,29 @@
   line-height: 0.85;
 }
 
+.wr-upsets {
+  display: grid;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: subgrid;
+  row-gap: max(12px, calc(var(--u) * 2.5));
+  min-height: 0;
+}
+
 .wr-marks {
   display: flex;
-  flex: 1 1 auto;
+  grid-row: 2;
+  grid-column: 1;
   align-items: flex-end;
   gap: max(5px, calc(var(--u) * 1.4));
   width: 100%;
   min-height: 72px;
-  margin-top: max(24px, calc(var(--u) * 5));
   border-bottom: 2px solid var(--line);
 }
 
-.wr-vs-side[data-end="true"] .wr-marks {
+.wr-marks + .wr-marks {
+  grid-column: 3;
   justify-content: flex-end;
 }
 
@@ -526,13 +575,13 @@
   transform-origin: 50% 100%;
 }
 
-.wr-vs-side[data-end="true"] .wr-mark {
+.wr-marks + .wr-marks .wr-mark {
   background: transparent;
   box-shadow: inset 0 0 0 2px var(--fg);
 }
 
 .wr-marks-key {
-  grid-row: 2;
+  grid-row: 1;
   grid-column: 1 / -1;
   margin: 0;
   font-weight: 600;
@@ -1302,7 +1351,12 @@
   pointer-events: none;
 }
 
-.wr-card-in[data-id="L5"] .wr-vs,
+.wr-card-in[data-id="L5"] .wr-vs {
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+  row-gap: max(24px, calc(var(--u) * 5));
+}
+
 .wr-card-in[data-id="L9"] .wr-vs {
   grid-template-rows: minmax(0, 1fr) auto;
   align-content: stretch;

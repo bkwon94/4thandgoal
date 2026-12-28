@@ -354,6 +354,8 @@ describe("CardView", () => {
       expect(bars).toHaveLength(card.data.league.length);
       expect(bars.filter((bar) => bar.getAttribute("data-yours") === "true")).toHaveLength(1);
       expect(container.querySelector(".wr-league-avg")).not.toBeNull();
+      expect(container.querySelectorAll(".wr-league-count")).toHaveLength(0);
+      expect(container.querySelector(".wr-league-key")!.textContent).toContain("league average");
       unmount();
     }
   });
@@ -440,7 +442,23 @@ describe("CardView", () => {
     expect(hero).toContain("7");
     expect(hero).toContain("Woody's World");
     expect(hero).toContain("bad breaks, the most in the league");
-    expect(container.querySelector(".wr-league-key")!.textContent).toContain("4.42");
+    expect(bars.map((bar) => bar.querySelector(".wr-league-count")?.textContent)).toEqual([
+      "7",
+      "6",
+      "6",
+      "5",
+      "5",
+      "5",
+      "4",
+      "4",
+      "3",
+      "3",
+      "3",
+      "2",
+    ]);
+    const plot = container.querySelector('[data-block="visual"] .wr-league-plot')!;
+    expect(plot.querySelector(".wr-league-avg-key")!.textContent).toBe("League average 4.42");
+    expect(container.querySelector(".wr-league-key")).toBeNull();
     expect(container.textContent).not.toContain("%");
     expect(container.querySelector(".wr-label")!.textContent).toBe("Bad breaks");
   });
@@ -448,15 +466,21 @@ describe("CardView", () => {
   it("shows the most upset wins against the most upset losses, with one mark per upset", () => {
     const card = wrapped.league.cards.find((each) => each.id === "L5")!;
     const { container } = renderCard(wrapped.league, card);
-    const sides = [...container.querySelectorAll(".wr-vs-side")].map((side) => ({
+    const visual = container.querySelector('[data-block="visual"]')!;
+    const groups = [...visual.querySelectorAll(".wr-marks")];
+    const sides = [...container.querySelectorAll(".wr-vs-side")].map((side, index) => ({
       name: side.querySelector(".wr-vs-name")!.textContent,
       value: side.querySelector(".wr-vs-value")!.textContent,
-      marks: side.querySelectorAll("[data-mark]").length,
+      marks: groups[index]!.querySelectorAll("[data-mark]").length,
     }));
     expect(sides).toEqual([
       { name: "TOP HEAVY", value: "6", marks: 6 },
       { name: "Woody's World", value: "5", marks: 5 },
     ]);
+    expect(container.querySelectorAll('[data-block="visual"]')).toHaveLength(1);
+    expect(visual.querySelector(".wr-marks-key")!.textContent).toBe(
+      "One bar per upset. Height: projection gap.",
+    );
     expect(container.querySelector(".wr-label")!.textContent).toBe("Upsets");
     expect(container.querySelector(".wr-shot, img")).toBeNull();
   });
