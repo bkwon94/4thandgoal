@@ -1,0 +1,4 @@
+$ git status --short --untracked-files=all clients
+--- stdout
+--- stderr
+exit code: 0

@@ -1,0 +1,45 @@
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/evidence/AT-6/card-4-final.aria.txt
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - button "Switch to dark theme"
+  - button "Open the menu"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 4 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Bad breaks
+      - heading "The breaks went one way" [level=3]
+    - paragraph: "7"
+    - paragraph: Woody's World
+    - paragraph: bad breaks, the most in the league
+    - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
+    - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: now"'
+    - 'listitem "Card 5: to come"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: The breaks went one way

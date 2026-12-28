@@ -1,0 +1,5 @@
+$ git rev-parse HEAD:packages/wrapped/site/fixtures/cpc-2025.json
+--- stdout
+6c3d44a3dc3f1e94c2a16b89eae9c8a97b9cccef
+--- stderr
+exit code: 0

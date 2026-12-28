@@ -1,0 +1,523 @@
+$ bin/verify browser open '/?wrapped=league' --size desktop --record .scratch/wrapped-league-cards/evidence/AT-8 --feature door-wrapped-league --entry 'Open the route /?wrapped=league for the league deck, or /?wrapped=<roster id> for the deck of one manager.'
+feature: door-wrapped-league of front-door.md (Front door)
+entry: Open the route /?wrapped=league for the league deck, or /?wrapped=<roster id> for the deck of one manager.
+ok: opened http://127.0.0.1:65014/?wrapped=league ("Cornerstone Fantasy Football League") in chromium at 1280x800 in the light theme; session pid 69347
+state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 1 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: The season
+        - heading "The season, counted" [level=3]
+      - paragraph: Points scored
+      - paragraph: 20,518
+      - paragraph: by every team, in 98 games
+      - paragraph: 98 games. 20,518 points. The managers made 451 transactions, and 21 of them were trades. They won 160 waiver bids for $1,084.
+    - list "Cards":
+      - 'listitem "Card 1: now"'
+      - 'listitem "Card 2: to come"'
+      - 'listitem "Card 3: to come"'
+      - 'listitem "Card 4: to come"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The season, counted
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 2 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Champion
+      - heading "Nobody stopped Tet2 Holiday" [level=3]
+    - paragraph: Tet2 Holiday
+    - paragraph: 3rd seed
+    - text: Final Beat Pukachu 143.92–80.04 Semifinal Beat To Infinity and Bijan 124.50–106.96 Quarterfinal Beat Lil Fridge 115.80–80.80
+    - paragraph: Tet2 Holiday came in as the 3rd seed with an 8-6 record. In the week 17 final, they beat Pukachu by 63.88. It wasn't close.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: now"'
+    - 'listitem "Card 3: to come"'
+    - 'listitem "Card 4: to come"'
+    - 'listitem "Card 5: to come"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: Nobody stopped Tet2 Holiday
+ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 49 lines
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 3 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Points
+        - heading "Where the points went" [level=3]
+      - list "Where the points went, in the regular season":
+        - listitem: Most points for Pukachu 1,623
+        - listitem: Fewest points for Hooked on BoNix 1,292
+        - listitem: Most points against Worst Chase Scenario 1,526
+      - paragraph: Pukachu scored the most points of the regular season, 1,623. Hooked on BoNix scored the fewest, 1,292. Worst Chase Scenario faced the most against, 1,526.
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: now"'
+      - 'listitem "Card 4: to come"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: Where the points went
+$ bin/verify browser screenshot --rest --path .scratch/wrapped-league-cards/evidence/AT-8/card-3.png
+ok: wrote a 1280x800 shot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-8/card-3.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/evidence/AT-8/card-3.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-8/card-3.aria.txt (50 lines)
+$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L3"][data-family="list"][data-ground="accent"]'
+ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L3"][data-family="list"][data-ground="accent"] is visible
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L3"]' --property background-color
+background-color: rgb(242, 193, 78)
+ok: read background-color of selector .wr-card[data-role="current"] .wr-card-in[data-id="L3"]
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 3 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Points
+      - heading "Where the points went" [level=3]
+    - list "Where the points went, in the regular season":
+      - listitem: Most points for Pukachu 1,623
+      - listitem: Fewest points for Hooked on BoNix 1,292
+      - listitem: Most points against Worst Chase Scenario 1,526
+    - paragraph: Pukachu scored the most points of the regular season, 1,623. Hooked on BoNix scored the fewest, 1,292. Worst Chase Scenario faced the most against, 1,526.
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: now"'
+    - 'listitem "Card 4: to come"'
+    - 'listitem "Card 5: to come"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: Where the points went
+ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 50 lines
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 4 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Bad breaks
+        - heading "The breaks went one way" [level=3]
+      - paragraph: "7"
+      - paragraph: Woody's World
+      - paragraph: bad breaks, the most in the league
+      - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
+      - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: now"'
+      - 'listitem "Card 5: to come"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: The breaks went one way
+$ bin/verify browser screenshot --rest --path .scratch/wrapped-league-cards/evidence/AT-8/card-4.png
+ok: wrote a 1280x800 shot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-8/card-4.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/evidence/AT-8/card-4.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-8/card-4.aria.txt (50 lines)
+$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"][data-family="chart"][data-ground="dark"]'
+ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"][data-family="chart"][data-ground="dark"] is visible
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L4"]' --property background-color
+background-color: rgb(20, 20, 20)
+ok: read background-color of selector .wr-card[data-role="current"] .wr-card-in[data-id="L4"]
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 4 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Bad breaks
+      - heading "The breaks went one way" [level=3]
+    - paragraph: "7"
+    - paragraph: Woody's World
+    - paragraph: bad breaks, the most in the league
+    - 'figure "Each bar is one manager, high to low. Their counts: 7, 6, 6, 5, 5, 5, 4, 4, 3, 3, 3, 2. League average 4.42."'
+    - paragraph: "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72."
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: now"'
+    - 'listitem "Card 5: to come"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: The breaks went one way
+ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 50 lines
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 5 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Upsets
+        - heading "When the projections lost" [level=3]
+      - paragraph: TOP HEAVY
+      - paragraph: "6"
+      - paragraph: upset wins as the underdog
+      - paragraph: Woody's World
+      - paragraph: "5"
+      - paragraph: upset losses as the favorite
+      - paragraph: "One bar per upset. Height: projection gap."
+      - img "6 upset wins, one bar each"
+      - img "5 upset losses, one bar each"
+      - paragraph: "33 upsets in all. The biggest: Hooked on BoNix over Woody's World."
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: now"'
+      - 'listitem "Card 6: to come"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: When the projections lost
+$ bin/verify browser screenshot --rest --path .scratch/wrapped-league-cards/evidence/AT-8/card-5.png
+ok: wrote a 1280x800 shot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-8/card-5.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/evidence/AT-8/card-5.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-8/card-5.aria.txt (55 lines)
+$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L5"][data-family="versus"][data-ground="brand"]'
+ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L5"][data-family="versus"][data-ground="brand"] is visible
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L5"]' --property background-color
+background-color: rgb(184, 52, 42)
+ok: read background-color of selector .wr-card[data-role="current"] .wr-card-in[data-id="L5"]
+$ bin/verify browser snapshot
+- banner:
+  - link "Cornerstone Fantasy Football League":
+    - /url: /
+  - navigation "Site menu":
+    - link "Home":
+      - /url: /
+    - link "Week 17":
+      - /url: /2025/week-17/
+    - link "Managers":
+      - /url: /2025/managers/
+  - button "Switch to dark theme"
+- region "2025 is in the books":
+  - paragraph: Cornerstone League
+  - heading "2025 is in the books" [level=1]
+  - paragraph: Every win, every bad break, and every title, told card by card.
+  - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+  - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+  - paragraph: The weekly reports and the manager pages stay in the menu.
+- alert
+- 'dialog "Wrapped: Cornerstone League 2025"':
+  - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+  - group "Card 5 of 14":
+    - paragraph: Cornerstone League · 2025
+    - banner:
+      - paragraph: Upsets
+      - heading "When the projections lost" [level=3]
+    - paragraph: TOP HEAVY
+    - paragraph: "6"
+    - paragraph: upset wins as the underdog
+    - paragraph: Woody's World
+    - paragraph: "5"
+    - paragraph: upset losses as the favorite
+    - paragraph: "One bar per upset. Height: projection gap."
+    - img "6 upset wins, one bar each"
+    - img "5 upset losses, one bar each"
+    - paragraph: "33 upsets in all. The biggest: Hooked on BoNix over Woody's World."
+  - list "Cards":
+    - 'listitem "Card 1: done"'
+    - 'listitem "Card 2: done"'
+    - 'listitem "Card 3: done"'
+    - 'listitem "Card 4: done"'
+    - 'listitem "Card 5: now"'
+    - 'listitem "Card 6: to come"'
+    - 'listitem "Card 7: to come"'
+    - 'listitem "Card 8: to come"'
+    - 'listitem "Card 9: to come"'
+    - 'listitem "Card 10: to come"'
+    - 'listitem "Card 11: to come"'
+    - 'listitem "Card 12: to come"'
+    - 'listitem "Card 13: to come"'
+    - 'listitem "Card 14: to come"'
+  - button "Close"
+  - button "Back"
+  - button "Next card"
+  - paragraph: When the projections lost
+ok: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league has 55 lines
+$ bin/verify browser press --key ArrowRight
+ok: pressed ArrowRight
+state: the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league after the command:
+  - banner:
+    - link "Cornerstone Fantasy Football League":
+      - /url: /
+    - navigation "Site menu":
+      - link "Home":
+        - /url: /
+      - link "Week 17":
+        - /url: /2025/week-17/
+      - link "Managers":
+        - /url: /2025/managers/
+    - button "Switch to dark theme"
+  - region "2025 is in the books":
+    - paragraph: Cornerstone League
+    - heading "2025 is in the books" [level=1]
+    - paragraph: Every win, every bad break, and every title, told card by card.
+    - button "Your 2025 Fantasy Season Wrapped": Your team Your 2025 Fantasy Season Wrapped Pick your team, then play its season.
+    - button "2025 Cornerstone League Wrapped": The league 2025 Cornerstone League Wrapped The title run, the awards, and every team.
+    - paragraph: The weekly reports and the manager pages stay in the menu.
+  - alert
+  - 'dialog "Wrapped: Cornerstone League 2025"':
+    - 'heading "Wrapped: Cornerstone League 2025" [level=2]'
+    - group "Card 6 of 14":
+      - paragraph: Cornerstone League · 2025
+      - banner:
+        - paragraph: Margins
+        - heading "TOP HEAVY at both edges" [level=3]
+      - paragraph: Closest game, week 13
+      - paragraph: "1.76"
+      - paragraph: TOP HEAVY over Hooked on BoNix
+      - paragraph: Biggest blowout, week 10
+      - paragraph: "97.04"
+      - paragraph: Tet2 Holiday over TOP HEAVY
+      - paragraph: "Week 13: TOP HEAVY beat Hooked on BoNix by 1.76. Week 10: Tet2 Holiday beat TOP HEAVY by 97.04. Same team, both extremes."
+    - list "Cards":
+      - 'listitem "Card 1: done"'
+      - 'listitem "Card 2: done"'
+      - 'listitem "Card 3: done"'
+      - 'listitem "Card 4: done"'
+      - 'listitem "Card 5: done"'
+      - 'listitem "Card 6: now"'
+      - 'listitem "Card 7: to come"'
+      - 'listitem "Card 8: to come"'
+      - 'listitem "Card 9: to come"'
+      - 'listitem "Card 10: to come"'
+      - 'listitem "Card 11: to come"'
+      - 'listitem "Card 12: to come"'
+      - 'listitem "Card 13: to come"'
+      - 'listitem "Card 14: to come"'
+    - button "Close"
+    - button "Back"
+    - button "Next card"
+    - paragraph: TOP HEAVY at both edges
+$ bin/verify browser screenshot --rest --path .scratch/wrapped-league-cards/evidence/AT-8/card-6.png
+ok: wrote a 1280x800 shot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-8/card-6.png
+$ bin/verify browser snapshot --aria --path .scratch/wrapped-league-cards/evidence/AT-8/card-6.aria.txt
+ok: wrote the ARIA snapshot of http://127.0.0.1:65014/?wrapped=league to .scratch/wrapped-league-cards/evidence/AT-8/card-6.aria.txt (52 lines)
+$ bin/verify browser expect --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L6"][data-family="number"][data-ground="dark"]'
+ok: selector .wr-card[data-role="current"] .wr-card-in[data-id="L6"][data-family="number"][data-ground="dark"] is visible
+$ bin/verify browser read --selector '.wr-card[data-role="current"] .wr-card-in[data-id="L6"]' --property background-color
+background-color: rgb(20, 20, 20)
+ok: read background-color of selector .wr-card[data-role="current"] .wr-card-in[data-id="L6"]
+$ bin/verify browser close
+ok: closed the chromium session at http://127.0.0.1:65014/?wrapped=league

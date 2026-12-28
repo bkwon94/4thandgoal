@@ -1,0 +1,5 @@
+$ git hash-object .scratch/wrapped-league-cards/evidence/AT-5/wrapped-L5.json
+--- stdout
+6c3d44a3dc3f1e94c2a16b89eae9c8a97b9cccef
+--- stderr
+exit code: 0

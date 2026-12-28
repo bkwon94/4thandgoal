@@ -1,0 +1,5 @@
+$ git status --short --untracked-files=all clients
+--- stdout
+?? clients/norcal/build/2026/wrapped-facts.json
+--- stderr
+exit code: 0

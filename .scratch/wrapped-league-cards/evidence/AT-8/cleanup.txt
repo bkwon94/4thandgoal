@@ -1,0 +1,7 @@
+$ bin/verify cleanup
+stopped site: pid 68330
+stopped API: process group 68252
+removed the root of the season state playoff-17: /var/folders/bz/st0_2tgs66q70nd0m5w3gq3c0000gq/T/season-playoff-17-m1BRL8
+port 65014 (site): free
+port 65015 (API): free
+ok: the instance of cpc is stopped, and each proof file stays

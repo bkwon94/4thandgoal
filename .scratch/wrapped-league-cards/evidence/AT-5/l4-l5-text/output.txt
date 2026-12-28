@@ -1,0 +1,26 @@
+$ jq '.league.cards[] | select(.id == "L4" or .id == "L5") | {id, title, text, template, title_words: (.title | [splits("\\s+")] | length), text_words: (.text | [splits("\\s+")] | length), text_holds_33: (.text | test("\\b33\\b")), weeks_named: [.text | scan("[Ww]eek \\d+")]}' .scratch/wrapped-league-cards/evidence/AT-5/wrapped-L5.json
+--- stdout
+{
+  "id": "L4",
+  "title": "The breaks went one way",
+  "text": "Woody's World: 7 bad breaks, the most. In week 12, Pukachu fell by 0.72.",
+  "template": false,
+  "title_words": 5,
+  "text_words": 14,
+  "text_holds_33": false,
+  "weeks_named": [
+    "week 12"
+  ]
+}
+{
+  "id": "L5",
+  "title": "When the projections lost",
+  "text": "33 upsets in all. The biggest: Hooked on BoNix over Woody's World.",
+  "template": false,
+  "title_words": 4,
+  "text_words": 12,
+  "text_holds_33": true,
+  "weeks_named": []
+}
+--- stderr
+exit code: 0
