@@ -460,7 +460,8 @@
   font-size: max(16px, calc(var(--u) * 4.1));
   font-weight: 600;
   line-height: 1.15;
-  white-space: nowrap;
+  text-align: right;
+  text-wrap: balance;
   font-variant-numeric: tabular-nums;
 }
 

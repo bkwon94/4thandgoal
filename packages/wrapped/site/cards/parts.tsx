@@ -712,7 +712,13 @@ export function LeagueBars({
           })}
         />
         {counted ? (
-          <span className="wr-league-avg-key" {...m("fade", 1800, { bottom: `${at(average)}%` })}>
+          <span
+            className="wr-league-avg-key"
+            {...m("fade", 1800, {
+              bottom: `${at(average)}%`,
+              width: `max(calc(${bars.length - below} * 100% / var(--n)), 7em)`,
+            })}
+          >
             League average {show(average)}
           </span>
         ) : null}
