@@ -8,6 +8,7 @@ import json
 import playoffs
 import pytest
 from cpc import ROOT
+from test_topics import LEAGUE_TOPICS
 
 from cornerstone.topics import team_answers
 from league.client import Client
@@ -37,6 +38,15 @@ def _answer(client: Client, week: int, rid: int, topic: str) -> dict | None:
 
 def _words(answer: dict) -> str:
     return " ".join([answer["fact"], *answer["text"], *(f"{s['label']} {s['value']}" for s in answer["stats"])])
+
+
+@pytest.mark.parametrize("week", playoffs.PLAYOFF_WEEKS)
+def test_only_a_team_with_no_game_lacks_a_league_topic_and_only_the_two_of_its_game(built, week):
+    page = _week_file(built, week, "page.json")
+    played = {str(side["team"]["roster_id"]) for game in page["matchups"] for side in game["sides"]}
+    missing = {rid: LEAGUE_TOPICS - {answer["topic"] for answer in answers}
+               for rid, answers in _week_file(built, week, "topics.json")["teams"].items()}
+    assert missing == {rid: set() if rid in played else {"week_recap", "last_matchup"} for rid in page["teams"]}
 
 
 @pytest.mark.parametrize("week", playoffs.PLAYOFF_WEEKS)
